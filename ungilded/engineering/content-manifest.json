@@ -1,0 +1,5228 @@
+{
+ "version": 1,
+ "required": {
+  "equipment": [
+   {
+    "id": "adze",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "arbalest",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "armored-cloak",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "atlatl",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "bastard-sword",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "bastion-plate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "battle-axe",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "battle-saddle",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "bec-de-corbin",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "blowgun",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "bo-staff",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "bola",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "breastplate",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayRoster.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "broadspear",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "buckle-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "ceramic-plate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "chain-mail",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "chain-shirt",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "chakram",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "club",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "coral-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "corset-knife",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "crossbow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "dagger",
+    "modes": [
+     "freeplay",
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "content/PrologueCast.cs",
+     "freeplay/FreeplayDirector.Shop.cs",
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayEquipmentChoice.cs",
+     "freeplay/FreeplaySession.cs",
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "dancers-spear",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "dart",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "earthbreaker",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "explorers-clothing",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "exquisite-sword-cane-sheath",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "falcata",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "falchion",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "fauchard",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "flail",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "flyssa",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "forked-bipod",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "fortress-plate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "frying-pan",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "full-plate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "gada",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "gaff",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "gakgung",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "gauntlet",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "gauntlet-bow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "gi",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "glaive",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "greataxe",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "greatclub",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "greatpick",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "greatsword",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "griffon-cane",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "guisarme",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "halberd",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "half-plate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "hand-adze",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "hand-crossbow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "harpoon",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "hatchet",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "heavy-crossbow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "hide-armor",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayProgress.cs",
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "javelin",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "kilted-breastplate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "knuckle-duster",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "kris",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "lamellar-breastplate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "lance",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "lattice-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "leaf-weave",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "leather-armor",
+    "modes": [
+     "freeplay",
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "content/PrologueCast.cs",
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayProgress.cs",
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "leather-lamellar",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "light-hammer",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "light-mace",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "light-pick",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "liuyedao",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "long-hammer",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "longbow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "longspear",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "longsword",
+    "modes": [
+     "freeplay",
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "content/PrologueCast.cs",
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "mace",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "machete",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "main-gauche",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "maul",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "meteor-hammer",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "monkeys-fist",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "morningstar",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "niyahaat",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "nodachi",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "o-yoroi",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "padded-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "panabas",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "pick",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "probing-cane",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "quilted-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "ranseur",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "rapier",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "rattan-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "reinforced-stock",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "reinforced-wheels",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "rotary-bow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "rungu",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "sankeit",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "sap",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "scale-mail",
+    "modes": [
+     "freeplay",
+     "prologue"
+    ],
+    "sources": [
+     "content/PrologueCast.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "scimitar",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/PresetDeities.cs",
+     "freeplay/FreeplayRoster.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "scizore",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "scourge",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "scroll-robes",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "scythe",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "shield-boss",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "shield-bow",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "shield-spikes",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "shortbow",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "shortsword",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayEquipmentChoice.cs",
+     "presets/PresetCharacters.cs",
+     "presets/PresetFreeplay.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "sickle",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "sling",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "spear",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "spiked-gauntlet",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "splint-mail",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayProgress.cs",
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "staff",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "starknife",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "steel-shield",
+    "modes": [
+     "freeplay",
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "content/PrologueCast.cs",
+     "freeplay/FreeplayRoster.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetCharacters.cs"
+    ]
+   },
+   {
+    "id": "studded-leather-armor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "sword-cane",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "talwar",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "throwing-knife",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "trident",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "war-flail",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "war-razor",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "warhammer",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "presets/BulwarkWayfarers.cs",
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "wheel-blades",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "wheel-spikes",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "whip",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.Blueprints"
+    ]
+   },
+   {
+    "id": "wooden-breastplate",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "query:FreeplayEquipment.ArmorBlueprints"
+    ]
+   },
+   {
+    "id": "wooden-shield",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayDirector.Equipment.cs",
+     "freeplay/FreeplayEquipment.cs",
+     "presets/BulwarkWayfarers.cs",
+     "presets/PresetFreeplay.cs"
+    ]
+   }
+  ],
+  "creatures": [
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "alchemical-golem",
+    "name": "Alchemical Golem",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "black-dragon-young",
+    "name": "Black Dragon (Young)",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "bloodseeker",
+    "name": "Bloodseeker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "bunyip",
+    "name": "Bunyip",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "centaur",
+    "name": "Centaur",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "chuul",
+    "name": "Chuul",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "clay-golem",
+    "name": "Clay Golem",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "cloaker",
+    "name": "Cloaker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "ettin",
+    "name": "Ettin",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "flesh-golem",
+    "name": "Flesh Golem",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "gelatinous-cube",
+    "name": "Gelatinous Cube",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "ghast",
+    "name": "Ghast",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "ghoul",
+    "name": "Ghoul",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "giant-mantis",
+    "name": "Giant Mantis",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "gibbering-mouther",
+    "name": "Gibbering Mouther",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "hill-giant",
+    "name": "Hill Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "iron-golem",
+    "name": "Iron Golem",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "kapoacinth",
+    "name": "Kapoacinth",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "ochre-jelly",
+    "name": "Ochre Jelly",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "otyugh",
+    "name": "Otyugh",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "owlbear",
+    "name": "Owlbear",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "roper",
+    "name": "Roper",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "rust-monster",
+    "name": "Rust Monster",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "salamander",
+    "name": "Salamander",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "sea-devil-baron",
+    "name": "Sea Devil Baron",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "sea-devil-brute",
+    "name": "Sea Devil Brute",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "sea-devil-scout",
+    "name": "Sea Devil Scout",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "shambler",
+    "name": "Shambler",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "skum",
+    "name": "Skum",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "stone-golem",
+    "name": "Stone Golem",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "tidal-master",
+    "name": "Tidal Master",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "troll",
+    "name": "Troll",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "troll-king",
+    "name": "Troll King",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "web-lurker",
+    "name": "Web Lurker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "white-dragon-young",
+    "name": "White Dragon (Young)",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-bestiary",
+    "slug": "xorn",
+    "name": "Xorn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "aapoph-granitescale",
+    "name": "Aapoph Granitescale",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "aapoph-serpentfolk",
+    "name": "Aapoph Serpentfolk",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "adamantine-dragon-young",
+    "name": "Adamantine Dragon (Young)",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "alce",
+    "name": "Alce",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "animated-armor",
+    "name": "Animated Armor",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "animated-broom",
+    "name": "Animated Broom",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "animated-statue",
+    "name": "Animated Statue",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ankhrav",
+    "name": "Ankhrav",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "arboreal-warden",
+    "name": "Arboreal Warden",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "athamaru-hunter",
+    "name": "Athamaru Hunter",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "azarketi-crab-catcher",
+    "name": "Azarketi Crab Catcher",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "azarketi-tide-tamer",
+    "name": "Azarketi Tide Tamer",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "basilisk",
+    "name": "Basilisk",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "boar",
+    "name": "Boar",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "boggard-scout",
+    "name": "Boggard Scout",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "boggard-warrior",
+    "name": "Boggard Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "bogwid",
+    "name": "Bogwid",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "brine-shark",
+    "name": "Brine Shark",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "bugbear-prowler",
+    "name": "Bugbear Prowler",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "bugbear-tormentor",
+    "name": "Bugbear Tormentor",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "caligni-skulker",
+    "name": "Caligni Skulker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "catfolk-pouncer",
+    "name": "Catfolk Pouncer",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "cauthooj",
+    "name": "Cauthooj",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "cave-bear",
+    "name": "Cave Bear",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "centaur-herbalist",
+    "name": "Centaur Herbalist",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "charnel-creation",
+    "name": "Charnel Creation",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "chimera",
+    "name": "Chimera",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "chupacabra",
+    "name": "Chupacabra",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "cinder-rat",
+    "name": "Cinder Rat",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "clay-effigy",
+    "name": "Clay Effigy",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "cockatrice",
+    "name": "Cockatrice",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "compsognathus",
+    "name": "Compsognathus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "crawling-hand",
+    "name": "Crawling Hand",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "crocodile",
+    "name": "Crocodile",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "cyclops",
+    "name": "Cyclops",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "daeodon",
+    "name": "Daeodon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "deinonychus",
+    "name": "Deinonychus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "desert-drake",
+    "name": "Desert Drake",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dezullon",
+    "name": "Dezullon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dire-wolf",
+    "name": "Dire Wolf",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dromaar-mountaineer",
+    "name": "Dromaar Mountaineer",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dullahan",
+    "name": "Dullahan",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "duskwalker-ghost-hunter",
+    "name": "Duskwalker Ghost Hunter",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dwarf-stonecaster",
+    "name": "Dwarf Stonecaster",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "dwarf-warrior",
+    "name": "Dwarf Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "eagle",
+    "name": "Eagle",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "elananx",
+    "name": "Elananx",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "electric-eel",
+    "name": "Electric Eel",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "elf-ranger",
+    "name": "Elf Ranger",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "envyspawn",
+    "name": "Envyspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "fire-giant",
+    "name": "Fire Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "flame-drake",
+    "name": "Flame Drake",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "flash-beetle",
+    "name": "Flash Beetle",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "forest-troll",
+    "name": "Forest Troll",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "frost-drake",
+    "name": "Frost Drake",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "frost-giant",
+    "name": "Frost Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gargoyle",
+    "name": "Gargoyle",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ghoul-soldier",
+    "name": "Ghoul Soldier",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ghoul-stalker",
+    "name": "Ghoul Stalker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-ant",
+    "name": "Giant Ant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-bat",
+    "name": "Giant Bat",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-centipede",
+    "name": "Giant Centipede",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-crawling-hand",
+    "name": "Giant Crawling Hand",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-eagle",
+    "name": "Giant Eagle",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-frilled-lizard",
+    "name": "Giant Frilled Lizard",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-gecko",
+    "name": "Giant Gecko",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-mantis",
+    "name": "Giant Mantis",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-monitor-lizard",
+    "name": "Giant Monitor Lizard",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-moray-eel",
+    "name": "Giant Moray Eel",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-rat",
+    "name": "Giant Rat",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-scorpion",
+    "name": "Giant Scorpion",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-stag-beetle",
+    "name": "Giant Stag Beetle",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-tarantula",
+    "name": "Giant Tarantula",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-viper",
+    "name": "Giant Viper",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "giant-wasp",
+    "name": "Giant Wasp",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gigantopithecus",
+    "name": "Gigantopithecus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gimmerling",
+    "name": "Gimmerling",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "globster",
+    "name": "Globster",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gluttonyspawn",
+    "name": "Gluttonyspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "goblin-commando",
+    "name": "Goblin Commando",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "goblin-dog",
+    "name": "Goblin Dog",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "goblin-warrior",
+    "name": "Goblin Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gogiteth",
+    "name": "Gogiteth",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "gorilla",
+    "name": "Gorilla",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "graveknight",
+    "name": "Graveknight",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "greater-hell-hound",
+    "name": "Greater Hell Hound",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "greedspawn",
+    "name": "Greedspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "griffon",
+    "name": "Griffon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "grindylow",
+    "name": "Grindylow",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "grizzly-bear",
+    "name": "Grizzly Bear",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "grothlut",
+    "name": "Grothlut",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "guard-dog",
+    "name": "Guard Dog",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "halfling-street-watcher",
+    "name": "Halfling Street Watcher",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "halfling-troublemaker",
+    "name": "Halfling Troublemaker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "harpy",
+    "name": "Harpy",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hell-hound",
+    "name": "Hell Hound",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hippocampus",
+    "name": "Hippocampus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hippogriff",
+    "name": "Hippogriff",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hobgoblin-archer",
+    "name": "Hobgoblin Archer",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hobgoblin-general",
+    "name": "Hobgoblin General",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hobgoblin-soldier",
+    "name": "Hobgoblin Soldier",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "homunculus",
+    "name": "Homunculus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hunting-spider",
+    "name": "Hunting Spider",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hyaenodon",
+    "name": "Hyaenodon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "hyena",
+    "name": "Hyena",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "irnakurse",
+    "name": "Irnakurse",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "iron-warden",
+    "name": "Iron Warden",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "jungle-drake",
+    "name": "Jungle Drake",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "kholo-hunter",
+    "name": "Kholo Hunter",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "kholo-sergeant",
+    "name": "Kholo Sergeant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "kobold-scout",
+    "name": "Kobold Scout",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "kobold-warrior",
+    "name": "Kobold Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "krooth",
+    "name": "Krooth",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "larval-ofalth",
+    "name": "Larval Ofalth",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "leopard",
+    "name": "Leopard",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "lion",
+    "name": "Lion",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "living-landslide",
+    "name": "Living Landslide",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "living-waterfall",
+    "name": "Living Waterfall",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "living-wildfire",
+    "name": "Living Wildfire",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "lizardfolk-defender",
+    "name": "Lizardfolk Defender",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "lizardfolk-scout",
+    "name": "Lizardfolk Scout",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "lustspawn",
+    "name": "Lustspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "manticore-quill-tail",
+    "name": "Manticore (Quill Tail)",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "manticore-scorpion-tail",
+    "name": "Manticore (Scorpion Tail)",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "medusa",
+    "name": "Medusa",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "merfolk-warrior",
+    "name": "Merfolk Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "minotaur-hunter",
+    "name": "Minotaur Hunter",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "mitflit",
+    "name": "Mitflit",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "mummy-guardian",
+    "name": "Mummy Guardian",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "mummy-pharaoh",
+    "name": "Mummy Pharaoh",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "noxious-needler",
+    "name": "Noxious Needler",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ofalth",
+    "name": "Ofalth",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ogre-boss",
+    "name": "Ogre Boss",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ogre-glutton",
+    "name": "Ogre Glutton",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ogre-warrior",
+    "name": "Ogre Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "orc-commander",
+    "name": "Orc Commander",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "orc-scrapper",
+    "name": "Orc Scrapper",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "orc-veteran",
+    "name": "Orc Veteran",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ort",
+    "name": "Ort",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "pachycephalosaurus",
+    "name": "Pachycephalosaurus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "pegasus",
+    "name": "Pegasus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "phade",
+    "name": "Phade",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "plague-zombie",
+    "name": "Plague Zombie",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "poracha",
+    "name": "Poracha",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "pridespawn",
+    "name": "Pridespawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "pteranodon",
+    "name": "Pteranodon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "python",
+    "name": "Python",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "ratfolk-grenadier",
+    "name": "Ratfolk Grenadier",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "redcap",
+    "name": "Redcap",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "reefclaw",
+    "name": "Reefclaw",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "revenant",
+    "name": "Revenant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "rhinoceros",
+    "name": "Rhinoceros",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "riding-dog",
+    "name": "Riding Dog",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "riding-horse",
+    "name": "Riding Horse",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "riding-pony",
+    "name": "Riding Pony",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "river-drake",
+    "name": "River Drake",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sargassum-heap",
+    "name": "Sargassum Heap",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "scarecrow",
+    "name": "Scarecrow",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sedacthy-marauder",
+    "name": "Sedacthy Marauder",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sedacthy-scout",
+    "name": "Sedacthy Scout",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sedacthy-speaker",
+    "name": "Sedacthy Speaker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sewer-ooze",
+    "name": "Sewer Ooze",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "shadow-giant",
+    "name": "Shadow Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "skeletal-champion",
+    "name": "Skeletal Champion",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "skeletal-giant",
+    "name": "Skeletal Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "skeletal-horse",
+    "name": "Skeletal Horse",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "skeleton-guard",
+    "name": "Skeleton Guard",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "slothspawn",
+    "name": "Slothspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "slurk",
+    "name": "Slurk",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "smilodon",
+    "name": "Smilodon",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "snapping-flytrap",
+    "name": "Snapping Flytrap",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sod-hound",
+    "name": "Sod Hound",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "soulbound-homunculus",
+    "name": "Soulbound Homunculus",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "sprigjack",
+    "name": "Sprigjack",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "stone-bulwark",
+    "name": "Stone Bulwark",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "stone-giant",
+    "name": "Stone Giant",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "stone-mauler",
+    "name": "Stone Mauler",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "string-slime",
+    "name": "String Slime",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "tengu-sneak",
+    "name": "Tengu Sneak",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "tiger",
+    "name": "Tiger",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "tomb-jelly",
+    "name": "Tomb Jelly",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "troll-warleader",
+    "name": "Troll Warleader",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "twigjack",
+    "name": "Twigjack",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "vampire-servitor",
+    "name": "Vampire Servitor",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "velociraptor",
+    "name": "Velociraptor",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "vescavor-queen",
+    "name": "Vescavor Queen",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "viper",
+    "name": "Viper",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "war-horse",
+    "name": "War Horse",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "war-pony",
+    "name": "War Pony",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "warg",
+    "name": "Warg",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "werebear",
+    "name": "Werebear",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "wererat",
+    "name": "Wererat",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "werewolf",
+    "name": "Werewolf",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "wight",
+    "name": "Wight",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "winged-chupacabra",
+    "name": "Winged Chupacabra",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "witchwarg",
+    "name": "Witchwarg",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "wolf",
+    "name": "Wolf",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "woolly-rhinoceros",
+    "name": "Woolly Rhinoceros",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "wrathspawn",
+    "name": "Wrathspawn",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "wyvern",
+    "name": "Wyvern",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "xulgath-leader",
+    "name": "Xulgath Leader",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "xulgath-skulker",
+    "name": "Xulgath Skulker",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "xulgath-warrior",
+    "name": "Xulgath Warrior",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "yeti",
+    "name": "Yeti",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "zecui",
+    "name": "Zecui",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "zombie-brute",
+    "name": "Zombie Brute",
+    "modes": [
+     "freeplay"
+    ]
+   },
+   {
+    "pack": "pathfinder-monster-core",
+    "slug": "zombie-shambler",
+    "name": "Zombie Shambler",
+    "modes": [
+     "freeplay"
+    ]
+   }
+  ],
+  "conditions": [
+   {
+    "id": "Blinded",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Clumsy",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Concealed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Confused",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Controlled",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Dazzled",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Deafened",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Doomed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Drained",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Dying",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Encumbered",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Enfeebled",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Fascinated",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Fatigued",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Feinted",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Fleeing",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Frightened",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Grabbed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "GreaterCover",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Hidden",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Immobilized",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Invisible",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "LesserCover",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "OffGuard",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Paralyzed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "PersistentDamage",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Petrified",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Prone",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Quickened",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Restrained",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Sickened",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Slowed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Squeezed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Stance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "StandardCover",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Stunned",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Stupefied",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Unconscious",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Undetected",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Unnoticed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   },
+   {
+    "id": "Wounded",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "query:ConditionDatabase.Conditions"
+    ]
+   }
+  ]
+ },
+ "display": {
+  "feats": [
+   {
+    "id": "advanced-school-spell",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "advanced-weaponry",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs"
+    ]
+   },
+   {
+    "id": "advantageous-assault",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "agile-shield-grip",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "arcane-cascade",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "data/ActionDetails.HostRules.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "archer-dedication",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "assisting-shot",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "barreling-charge",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "basic-lesson",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/RosterFeats.cs",
+     "rules/ClassAction.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "bastion-dedication",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "battle-medicine",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Basic.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "bravery",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "brutish-shove",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "cantrip-expansion",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "cast-down",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "cat-fall",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "certain-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "chalice",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "combat-assessment",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "combat-grab",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "combination-finisher",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "communal-healing",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "confident-finisher",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "dazing-blow",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "deadly-aim",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "deny-advantage",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "devoted-guardian",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "diehard",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "directed-channel",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "disarming-block",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "disarming-stance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "distracting-feint",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "divine-font",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "divine-grace",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "divine-weapon",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "double-shot",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "double-slice",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "dragging-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "dread-striker",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "dual-handed-assault",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "dual-thrower",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "dual-weapon-warrior-dedication",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "dueling-parry",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "eidolons-opportunity",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "presets/PresetEidolon.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "esoteric-warden",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/FeatEncounter.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "everstand-stance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "everstand-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "exacting-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "experienced-smuggler",
+    "modes": [
+     "prologue"
+    ],
+    "sources": [
+     "content/PrologueOrigins.cs"
+    ]
+   },
+   {
+    "id": "exploit-vulnerability",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "fanes-fourberie",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayDirector.Shop.cs",
+     "presets/PresetFreeplay.cs"
+    ]
+   },
+   {
+    "id": "fleet",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs"
+    ]
+   },
+   {
+    "id": "flurry-of-blows",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "furious-footfalls",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs"
+    ]
+   },
+   {
+    "id": "gang-up",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "general-training",
+    "modes": [
+     "prologue"
+    ],
+    "sources": [
+     "content/PrologueOrigins.cs"
+    ]
+   },
+   {
+    "id": "guarded-movement",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/FeatEncounter.cs"
+    ]
+   },
+   {
+    "id": "guardians-deflection-fighter",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "haft-striker-stance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "halo",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "terrain/TerrainStage.cs"
+    ]
+   },
+   {
+    "id": "healing-hands",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "hunt-prey",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "hunters-aim",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "incredible-initiative",
+    "modes": [
+     "freeplay",
+     "prologue"
+    ],
+    "sources": [
+     "content/PrologueOrigins.cs",
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs"
+    ]
+   },
+   {
+    "id": "inspiring-marshal-stance",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ActiveCharacterView.cs",
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "intimidating-glare",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "intimidating-prowess",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "intimidating-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "irresistible-magic",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "knock-sense",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "lightning-swap",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "lingering-composition",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "lunge",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "marshal-dedication",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "mastermind",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayDirector.Rackets.cs",
+     "freeplay/FreeplayRackets.cs"
+    ]
+   },
+   {
+    "id": "medic-dedication",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "mental-buffer",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "minor-magic",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayDirector.Choices.cs",
+     "freeplay/FreeplayDirector.MinorMagic.cs",
+     "freeplay/FreeplayDirector.Retraining.cs",
+     "freeplay/FreeplayDirector.Run.cs",
+     "freeplay/FreeplaySession.cs",
+     "presets/PresetFreeplay.cs"
+    ]
+   },
+   {
+    "id": "mirror",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "terrain/MeshBuffer.cs"
+    ]
+   },
+   {
+    "id": "mobility",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "nimble-dodge",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "opportune-backstab",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "parting-shot",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "pickpocket",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptions.Rogue.cs"
+    ]
+   },
+   {
+    "id": "point-blank-stance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "poison-resistance",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "precise-finisher",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/ClassAction.cs"
+    ]
+   },
+   {
+    "id": "psi-strikes",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "quick-coercion",
+    "modes": [
+     "prologue"
+    ],
+    "sources": [
+     "content/PrologueOrigins.cs"
+    ]
+   },
+   {
+    "id": "quick-reversal",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "quick-shield-block",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptionRequirements.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs",
+     "rules/FeatEncounter.cs"
+    ]
+   },
+   {
+    "id": "quick-tempered",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs"
+    ]
+   },
+   {
+    "id": "quickened-casting",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "rage",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "raging-intimidation",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "reach-spell",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "reactive-shield",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "reactive-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/PresetClasses.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "rebounding-toss",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "reflexive-shield",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "reinforce-eidolon",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs"
+    ]
+   },
+   {
+    "id": "renewed-vigor",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/FeatAi.cs",
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "revealing-stab",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "ricochet-stance-fighter",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "root-to-life",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs"
+    ]
+   },
+   {
+    "id": "ruffian",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayRackets.cs"
+    ]
+   },
+   {
+    "id": "school-of-battle-magic",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "scoundrel",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayRackets.cs"
+    ]
+   },
+   {
+    "id": "scoundrels-surprise",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayDirector.Run.cs",
+     "freeplay/FreeplaySession.RogueEquipment.cs",
+     "presets/PresetFreeplay.cs"
+    ]
+   },
+   {
+    "id": "scouts-warning",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "second-wind",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "selective-energy",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Modifiers.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "shatter-defenses",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "shield",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "freeplay/FreeplayEquipment.cs",
+     "freeplay/FreeplayEquipmentChoice.cs",
+     "presets/PresetFreeplay.cs"
+    ]
+   },
+   {
+    "id": "shield-block",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/PresetClasses.cs",
+     "presets/WayfarerClasses.cs"
+    ]
+   },
+   {
+    "id": "shield-warden",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs"
+    ]
+   },
+   {
+    "id": "shielded-stride",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "combat/actions/SkillActions.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "slam-down",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "sleek-reposition",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "sly-striker",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "snagging-strike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "sneak-attack",
+    "modes": [
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "content/PrologueOrigins.cs",
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "spell-parry",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/FeatAi.cs",
+     "data/ActionDetails.HostRules.cs",
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatAction.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "spellstrike",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "stand-still",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "steady-spellcasting",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "stunning-blows",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/ClassAction.cs"
+    ]
+   },
+   {
+    "id": "sudden-charge",
+    "modes": [
+     "freeplay",
+     "prologue",
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "combat/actions/SkillActionDefinition.cs",
+     "content/PrologueOrigins.cs",
+     "data/ActionDetails.HostRules.cs",
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "surprise-attack",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "swipe",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "sympathetic-vulnerabilities",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "presets/RosterFeats.cs",
+     "rules/FeatEncounter.cs"
+    ]
+   },
+   {
+    "id": "thief",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayRackets.cs",
+     "freeplay/FreeplayRoster.cs"
+    ]
+   },
+   {
+    "id": "toughness",
+    "modes": [
+     "freeplay"
+    ],
+    "sources": [
+     "freeplay/FreeplayOptions.cs",
+     "freeplay/FreeplayProgress.cs"
+    ]
+   },
+   {
+    "id": "treat-condition",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/PresetClasses.cs",
+     "presets/PresetCombos.cs"
+    ]
+   },
+   {
+    "id": "triple-shot",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "tumble-behind-swashbuckler",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   },
+   {
+    "id": "twin-parry",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs",
+     "data/ActionDetails.HostRules.cs"
+    ]
+   },
+   {
+    "id": "united-assault",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "unleash-psyche",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/AbilityBadges.cs",
+     "combat/ClassAi.cs",
+     "combat/SignatureAbilities.cs",
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "rules/ClassAction.cs",
+     "rules/ClassActions.cs"
+    ]
+   },
+   {
+    "id": "vicious-swing",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "combat/actions/SkillActionCatalog.Granted.cs"
+    ]
+   },
+   {
+    "id": "voice-of-nature",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/WayfarerClasses.cs"
+    ]
+   },
+   {
+    "id": "weapon-mastery",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "weapon-tricks",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/PresetClasses.cs"
+    ]
+   },
+   {
+    "id": "well-versed",
+    "modes": [
+     "shared"
+    ],
+    "sources": [
+     "presets/RosterFeats.cs",
+     "rules/RosterFeatRules.cs"
+    ]
+   },
+   {
+    "id": "widen-spell",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.HostRules.cs",
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs"
+    ]
+   },
+   {
+    "id": "youre-next",
+    "modes": [
+     "freeplay",
+     "shared"
+    ],
+    "sources": [
+     "data/ActionDetails.Options.cs",
+     "freeplay/FreeplayOptions.cs",
+     "presets/RosterFeats.cs"
+    ]
+   }
+  ]
+ },
+ "counts": {
+  "conditions": {
+   "loaded": 41,
+   "referenced": 41
+  },
+  "equipment": {
+   "loaded": 1268,
+   "referenced": 133
+  },
+  "creatures": {
+   "loaded": 659,
+   "referenced": 243
+  },
+  "feats": {
+   "indexed": 6810,
+   "referenced": 146
+  }
+ }
+}

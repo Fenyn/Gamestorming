@@ -1,0 +1,281 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/FreeplayDirector.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/choice_button.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/value_label.tscn" id="4"]
+[ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/world_map.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/squad_assembly.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/action_detail_card.tscn" id="action_detail"]
+[ext_resource type="PackedScene" path="res://scenes/ui/granted_detail_panel.tscn" id="granted_detail"]
+[ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="detail_fields"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_detail_fields.tscn" id="equipment_fields"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_palette_row.tscn" id="spell_palette"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_slot.tscn" id="spell_slot"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_palette.tscn" id="spell_palette_layout"]
+[ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="spell_icons"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_preview.tscn" id="spell_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/run_stat_tile.tscn" id="stat_tile"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/run_hero_card.tscn" id="hero_card"]
+
+[node name="Freeplay" type="Node3D"]
+script = ExtResource("1")
+CombatScene = ExtResource("2")
+ButtonScene = ExtResource("3")
+LabelScene = ExtResource("4")
+ActionDetailScene = ExtResource("action_detail")
+GrantedDetailScene = ExtResource("granted_detail")
+DetailFieldGroupScene = ExtResource("detail_fields")
+EquipmentFieldGroupScene = ExtResource("equipment_fields")
+TagListScene = ExtResource("tags")
+SpellbookPaletteScene = ExtResource("spell_palette")
+SpellbookSlotScene = ExtResource("spell_slot")
+SpellbookPaletteLayoutScene = ExtResource("spell_palette_layout")
+SpellIcons = ExtResource("spell_icons")
+SpellbookPreviewScene = ExtResource("spell_preview")
+HeroCardScene = ExtResource("hero_card")
+TitleScenePath = "res://scenes/story/title.tscn"
+SavePath = "user://freeplay.json"
+RunLevelXp = 160
+PartyWinsPerLevel = PackedInt32Array(1, 2, 3, 4, 6, 8, 10, 13, 16)
+StartingLevelXp = 1200
+MaximumLevel = 10
+FeatCost = 3
+HeroCost = 8
+PotionCost = 4
+WeaponCost = 8
+RuneCost = 35
+TravelRestHours = 8
+CampRestHours = 4
+
+[node name="FreeplayUI" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Screen" type="Control" parent="FreeplayUI"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5")
+
+[node name="Background" type="ColorRect" parent="FreeplayUI/Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.071, 0.082, 1)
+
+[node name="Margin" type="MarginContainer" parent="FreeplayUI/Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="Stack" type="VBoxContainer" parent="FreeplayUI/Screen/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Top" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Heading" type="Label" parent="FreeplayUI/Screen/Margin/Stack/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SquadHeading"
+text = "Freeplay"
+
+[node name="Stats" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DayTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Day"
+
+[node name="TimeTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Time"
+
+[node name="ThreatTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Threat"
+
+[node name="LevelTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Party level"
+
+[node name="GoldTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Gold"
+
+[node name="PotionTile" parent="FreeplayUI/Screen/Margin/Stack/Top/Stats" instance=ExtResource("stat_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+Key = "Potions"
+
+[node name="MenuButton" type="Button" parent="FreeplayUI/Screen/Margin/Stack/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+text = "Menu"
+
+[node name="Notice" type="Label" parent="FreeplayUI/Screen/Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.71, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="Left" type="ScrollContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+horizontal_scroll_mode = 0
+
+[node name="LeftRows" type="VBoxContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Middle" type="ScrollContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.3
+horizontal_scroll_mode = 0
+
+[node name="MiddleStack" type="VBoxContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns/Middle"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="WorldMap" parent="FreeplayUI/Screen/Margin/Stack/Columns/Middle/MiddleStack" instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MiddleRows" type="VBoxContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns/Middle/MiddleStack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Right" type="ScrollContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="RightRows" type="VBoxContainer" parent="FreeplayUI/Screen/Margin/Stack/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="PartyStrip" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Footer" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="RunMenu" type="PanelContainer" parent="FreeplayUI/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -368.0
+offset_top = 104.0
+offset_right = -48.0
+offset_bottom = 104.0
+grow_horizontal = 0
+theme_type_variation = &"SquadGear"
+
+[node name="Col" type="VBoxContainer" parent="FreeplayUI/Screen/RunMenu"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AbandonButton" type="Button" parent="FreeplayUI/Screen/RunMenu/Col"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
+text = "Abandon run"
+
+[node name="AbandonConfirm" type="VBoxContainer" parent="FreeplayUI/Screen/RunMenu/Col"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Question" type="Label" parent="FreeplayUI/Screen/RunMenu/Col/AbandonConfirm"]
+layout_mode = 2
+text = "Abandon the expedition?"
+horizontal_alignment = 1
+
+[node name="Choices" type="HBoxContainer" parent="FreeplayUI/Screen/RunMenu/Col/AbandonConfirm"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AbandonYes" type="Button" parent="FreeplayUI/Screen/RunMenu/Col/AbandonConfirm/Choices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
+text = "Abandon"
+
+[node name="AbandonNo" type="Button" parent="FreeplayUI/Screen/RunMenu/Col/AbandonConfirm/Choices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Keep going"
+
+[node name="TitleButton" type="Button" parent="FreeplayUI/Screen/RunMenu/Col"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Save and quit to title"
+
+[node name="SquadAssembly" parent="FreeplayUI" instance=ExtResource("7")]
+unique_name_in_owner = true
+

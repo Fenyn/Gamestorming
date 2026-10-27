@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DetailFieldRow.cs" id="script"]
+
+[node name="DetailFieldRow" type="HBoxContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+script = ExtResource("script")
+
+[node name="FieldLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"DetailContext"
+autowrap_mode = 2
+
+[node name="FieldValue" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2

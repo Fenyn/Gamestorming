@@ -7,9 +7,11 @@ using PF2e.Utilities;
 namespace Ungilded.Tutorial.Encounters;
 
 /// <summary>
-/// Treat Wounds between encounters (spec sections 3 and 8): the healer's trained Medicine check at
-/// DC 15 is forced to a success and the 2d8 is forced to restore all but 1 of the patient's missing
-/// HP. The check and the HP pair go to the combat log, the heal plays on the board, and a popup
+/// Treat Wounds between encounters (spec sections 3 and 8), through the engine resolver: the
+/// healer's trained Medicine check at DC 15 is forced to a success and the 2d8 is forced to restore
+/// all but 1 of the patient's missing HP. A success also removes Wounded. The attempt takes 10
+/// minutes on the Prologue clock, and the patient is then immune to this healer's Treat Wounds for
+/// an hour. The check and the HP pair go to the combat log, the heal plays on the board, and a popup
 /// with the id <c>tipId</c> shows the same values before the screen goes black. A patient at full
 /// HP gets no beat.
 /// </summary>
@@ -18,17 +20,35 @@ internal static class TreatWoundsBeat
     private const string ActionName = "Treat Wounds";
     private const int HealDie = 8;
 
+    /// <summary>Minutes one Treat Wounds takes (Player Core).</summary>
+    internal const int Minutes = 10;
+
     internal static async Task Play(EncounterStage s, string tipId, ICharacter healer, ICharacter patient)
     {
         if (patient.Health == null || patient.Health.CurrentHP >= patient.Health.MaxHP) return;
-        int bonus = SkillCalculator.CalculateSkillBonus(healer, Skill.Medicine);
+        // The beat runs after the fight but before its session is released: the forced dice and the
+        // roll belong to that encounter's runtime.
+        var session = s.Scene.Session
+            ?? throw new InvalidOperationException("Treat Wounds plays before its encounter is released.");
+        int bonus = session.Query(() => SkillCalculator.CalculateSkillBonus(healer, Skill.Medicine));
         int before = patient.Health.CurrentHP;
         int missing = patient.Health.MaxHP - before;
 
-        s.Force(TutorialHooks.D20ForCheck(bonus, TutorialRolls.FlatDc, EncounterStage.Hit), HealDice(missing));
-        var result = TreatWoundsResolver.Resolve(bonus, TutorialRolls.FlatDc, healer);
-        s.Hooks.ClearForcedDice();
-        if (result.HealingOrDamage > 0) patient.Health.Heal(result.HealingOrDamage);
+        var result = session.Query(() =>
+        {
+            s.Force(TutorialHooks.D20ForCheck(bonus, TutorialRolls.FlatDc, EncounterStage.Hit), HealDice(missing));
+            var resolved = TreatWoundsResolver.Resolve(healer, patient, TutorialRolls.FlatDc,
+                new TreatWoundsOptions { CurrentAbsoluteMinute = s.Clock.Minute });
+            s.Hooks.ClearForcedDice();
+            return resolved;
+        });
+        if (result.Refused)
+        {
+            Godot.GD.PushWarning($"[TreatWoundsBeat] {patient.Name} is still immune to {healer.Name}'s Treat Wounds.");
+            return;
+        }
+        session.Run(() => TreatWoundsResolver.ApplyToCharacter(healer, patient, result));
+        s.Clock.Advance(Minutes);
         int after = patient.Health.CurrentHP;
 
         s.Scene.AppendLog($"{healer.Name} uses {ActionName} on {patient.Name}");

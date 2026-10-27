@@ -49,6 +49,8 @@ public partial class RosterShotSpike : SpikeBase
     [Export] public float CloseMetres { get; set; } = 4.5f;
     [Export] public float ClosePitch { get; set; } = 18f;
     [Export] public float CloseHeight { get; set; } = 0.5f;
+    [Export] public float BroomCloseMetres { get; set; } = 6f;
+    [Export] public float BroomCloseHeight { get; set; } = 0.75f;
 
     protected override string Banner => "==================== ROSTER SHOT SPIKE ====================";
 
@@ -120,13 +122,39 @@ public partial class RosterShotSpike : SpikeBase
         var letters = scene.Session!.Letters;
         foreach (var visual in visuals)
         {
-            rig.FocusForInspection(visual.GlobalPosition + Vector3.Up * CloseHeight);
-            rig.SetOrbit(ViewYaws[0], ClosePitch);
-            rig.SetDolly(CloseMetres / rig.Distance);
-            await WaitSeconds(rig.FocusSeconds + SettleSeconds * 0.5f);
             string name = visual.Character.CreatureStats != null ? letters.BaseNameFor(visual.Character) : visual.Character.Name;
+            bool broom = name == EncounterTables.AnimatedBroom.DisplayName;
+            rig.FocusForInspection(visual.GlobalPosition + Vector3.Up * (broom ? BroomCloseHeight : CloseHeight));
+            rig.SetOrbit(ViewYaws[0], ClosePitch);
+            rig.SetDolly((broom ? BroomCloseMetres : CloseMetres) / rig.Distance);
+            await WaitSeconds(rig.FocusSeconds + SettleSeconds * 0.5f);
             string file = $"roster_{CreatureSlug.Normalize(name).Replace('-', '_')}.png";
             Check($"{name} close-up saved", Save(file, CloseShotSize));
+            if (name == EncounterTables.HalflingStreetWatcher.DisplayName)
+            {
+                var sprite = visual.GetNode<BillboardSpriteAnimator>("%Sprite");
+                foreach (string pose in new[] { "sling_staff", "unarmed" })
+                {
+                    Check($"Street Watcher {pose} pose plays", sprite.PlayEnemyAnimation(pose));
+                    await WaitSeconds(PollSeconds);
+                    Check($"Street Watcher {pose} close-up saved",
+                        Save($"roster_halfling_street_watcher_{pose}.png", CloseShotSize));
+                }
+                Check("Street Watcher returns to frying pan pose", sprite.PlayEnemyAnimation("pan"));
+            }
+            if (name == EncounterTables.FlashBeetle.DisplayName)
+            {
+                var glow = visual.GlowComponent;
+                Check("Flash Beetle light starts on", glow is { Enabled: true } && glow.Light.LightEnergy > 0f);
+                visual.SetCreatureGlowEnabled(false);
+                await WaitSeconds(SettleSeconds * 0.5f);
+                Check("Flash Beetle light and emission turn off",
+                    glow is { Enabled: false } && glow.Light.LightEnergy == 0f && !glow.Emission.Visible);
+                Check("Flash Beetle dark close-up saved", Save("roster_flash_beetle_dark.png", CloseShotSize));
+                visual.SetCreatureGlowEnabled(true);
+                await WaitSeconds(SettleSeconds * 0.5f);
+                Check("Flash Beetle light relights", glow is { Enabled: true } && glow.Light.LightEnergy > 0f);
+            }
         }
 
         scene.EndHostedEncounter();

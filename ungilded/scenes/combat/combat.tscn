@@ -27,12 +27,29 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/destination_preview.tscn" id="destination"]
 [ext_resource type="PackedScene" path="res://scenes/ui/caption_button.tscn" id="caption"]
 [ext_resource type="PackedScene" path="res://scenes/ui/combat_journal_panel.tscn" id="journal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/control_panel.tscn" id="control_panel"]
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
 [ext_resource type="PackedScene" path="res://scenes/looks/sewer.tscn" id="look_sewer"]
 [ext_resource type="PackedScene" path="res://scenes/looks/default.tscn" id="look_default"]
 [ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="tile_glow"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tile_readout.tscn" id="tile_readout"]
 [ext_resource type="PackedScene" path="res://scenes/ui/command_prompt.tscn" id="command_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/combat/spell_zone_mesh.tscn" id="spell_zones"]
+[ext_resource type="PackedScene" path="res://scenes/combat/ground_items.tscn" id="ground_items"]
+[ext_resource type="Script" path="res://scripts/combat/EncounterOwner.cs" id="c_owner"]
+[ext_resource type="Script" uid="uid://cm2octxnqdqti" path="res://scripts/combat/CombatBoard.cs" id="c_board"]
+[ext_resource type="Script" uid="uid://dj36qbvogunkt" path="res://scripts/combat/HudSelection.cs" id="c_selection"]
+[ext_resource type="Script" uid="uid://bxyppndwkch6e" path="res://scripts/combat/HudProjector.cs" id="c_projector"]
+[ext_resource type="Script" uid="uid://b76fs6i1smbqo" path="res://scripts/combat/UnitCardProjector.cs" id="c_cards"]
+[ext_resource type="Script" uid="uid://6mf4j4jpeyew" path="res://scripts/combat/BoardPlates.cs" id="c_plates"]
+[ext_resource type="Script" uid="uid://bps3rogb6ns3l" path="res://scripts/combat/TurnStripProjector.cs" id="c_strip"]
+[ext_resource type="Script" uid="uid://b1xhvv12ijfxm" path="res://scripts/combat/HiddenAbilityPulse.cs" id="c_hidden"]
+[ext_resource type="Script" uid="uid://dbajunxgbkv6b" path="res://scripts/combat/HudGeometry.cs" id="c_geometry"]
+[ext_resource type="Script" uid="uid://bbo7tkom75ksf" path="res://scripts/combat/ReactionPromptPlacement.cs" id="c_placement"]
+[ext_resource type="Script" uid="uid://tbcked37ltli" path="res://scripts/combat/TargetingPresenter.cs" id="c_targeting"]
+[ext_resource type="Script" path="res://scripts/combat/ForecastPresenter.cs" id="c_forecast"]
+[ext_resource type="Script" uid="uid://cixjt7oknsuw0" path="res://scripts/combat/TutorialBridge.cs" id="c_tutorial"]
+[ext_resource type="Script" uid="uid://dcleh53tkejhu" path="res://scripts/combat/TutorialFocusResolver.cs" id="c_focus"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 size = Vector2(12, 10)
@@ -69,18 +86,25 @@ shader_parameter/color_a = Color(0.17, 0.18, 0.22, 1)
 shader_parameter/color_b = Color(0.12, 0.13, 0.16, 1)
 shader_parameter/line_color = Color(0.3, 0.32, 0.38, 1)
 
-[node name="Combat" type="Node3D" unique_id=101358353 node_paths=PackedStringArray("JournalButton")]
+[node name="Combat" type="Node3D" unique_id=101358353 node_paths=PackedStringArray("JournalButton", "ControlButton", "_encounter", "_board", "_selection", "_projector", "_cards", "_plates", "_strip", "_hidden", "_targeting", "_tutorial", "_focus", "_geometry", "_placement")]
 process_priority = 1
 script = ExtResource("1_scene")
 RemovedTurnBeatSeconds = 0.5
-BandGap = 8.0
-FocusPadding = 8.0
-FocusCardPadding = 2.0
-FocusUnitPadding = 6.0
-FocusUnitMinShownShare = 0.5
-MaxFocusQuads = 16
-UnitTokenScene = ExtResource("unit_token")
 JournalButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/JournalButton")
+ControlButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/ControlButton")
+_encounter = NodePath("EncounterOwner")
+_board = NodePath("CombatBoard")
+_selection = NodePath("HudSelection")
+_projector = NodePath("HudProjector")
+_cards = NodePath("UnitCardProjector")
+_plates = NodePath("BoardPlates")
+_strip = NodePath("TurnStripProjector")
+_hidden = NodePath("HiddenAbilityPulse")
+_targeting = NodePath("TargetingPresenter")
+_tutorial = NodePath("TutorialBridge")
+_focus = NodePath("TutorialFocusResolver")
+_geometry = NodePath("HudGeometry")
+_placement = NodePath("ReactionPromptPlacement")
 
 [node name="TerrainStage" type="Node3D" parent="." unique_id=1861684916]
 unique_name_in_owner = true
@@ -110,6 +134,12 @@ TileShader = ExtResource("tile_glow")
 unique_name_in_owner = true
 script = ExtResource("2_overlay")
 TileShader = ExtResource("tile_glow")
+
+[node name="SpellZones" parent="." instance=ExtResource("spell_zones")]
+unique_name_in_owner = true
+
+[node name="GroundItems" parent="." instance=ExtResource("ground_items")]
+unique_name_in_owner = true
 
 [node name="UnitLayer" type="Node3D" parent="." unique_id=63708946]
 unique_name_in_owner = true
@@ -248,6 +278,12 @@ theme_type_variation = &"HudButton"
 ActionText = "Journal"
 InputAction = &"combat_journal"
 
+[node name="ControlButton" parent="HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading" instance=ExtResource("caption")]
+layout_mode = 2
+theme_type_variation = &"HudButton"
+toggle_mode = true
+ActionText = "Control"
+
 [node name="DiceRoll" parent="HUD/HudRoot" unique_id=2036442695 instance=ExtResource("dice_roll")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -296,10 +332,14 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="ActionBar" parent="HUD/HudRoot" unique_id=1546362475 instance=ExtResource("7_ab")]
+[node name="ActionBar" parent="HUD/HudRoot" unique_id=1546362475 node_paths=PackedStringArray("DockCard") instance=ExtResource("7_ab")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
+DockCard = NodePath("../UnitInspect")
+
+[node name="ControlPanel" parent="HUD/HudRoot" instance=ExtResource("control_panel")]
+unique_name_in_owner = true
 
 [node name="CombatJournal" parent="HUD/HudRoot" instance=ExtResource("journal")]
 unique_name_in_owner = true
@@ -320,5 +360,161 @@ layout_mode = 1
 
 [node name="DestinationPreview" parent="." instance=ExtResource("destination")]
 unique_name_in_owner = true
+
+[node name="EncounterOwner" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("c_owner")
+
+[node name="CombatBoard" type="Node" parent="." node_paths=PackedStringArray("UnitLayer", "Terrain")]
+unique_name_in_owner = true
+script = ExtResource("c_board")
+UnitTokenScene = ExtResource("unit_token")
+UnitLayer = NodePath("../UnitLayer")
+Terrain = NodePath("../TerrainStage")
+
+[node name="HudSelection" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("c_selection")
+
+[node name="UnitCardProjector" type="Node" parent="." node_paths=PackedStringArray("HeroCard", "ActorCard", "TargetCard", "Dice", "ActionBar", "ReactionPrompt", "Hud", "Selection", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_cards")
+HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
+ActorCard = NodePath("../HUD/HudRoot/ActorCard")
+TargetCard = NodePath("../HUD/HudRoot/TargetCard")
+Dice = NodePath("../HUD/HudRoot/DiceRoll")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+ReactionPrompt = NodePath("../HUD/HudRoot/ReactionPrompt")
+Hud = NodePath("../HUD/HudRoot")
+Selection = NodePath("../HudSelection")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+BandGap = 8.0
+
+[node name="BoardPlates" type="Node" parent="." node_paths=PackedStringArray("CameraRig", "Selection", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_plates")
+CameraRig = NodePath("../CameraRig")
+Selection = NodePath("../HudSelection")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+
+[node name="TurnStripProjector" type="Node" parent="." node_paths=PackedStringArray("TurnBar", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_strip")
+TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+
+[node name="HiddenAbilityPulse" type="Node" parent="." node_paths=PackedStringArray("Cards", "Encounter")]
+unique_name_in_owner = true
+script = ExtResource("c_hidden")
+Cards = NodePath("../UnitCardProjector")
+Encounter = NodePath("../EncounterOwner")
+
+[node name="HudGeometry" type="Node" parent="." node_paths=PackedStringArray("Hud", "HeroCard", "ActorCard", "TargetCard", "TurnBar", "ActionBar", "CommandPrompt", "CameraRig", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_geometry")
+Hud = NodePath("../HUD/HudRoot")
+HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
+ActorCard = NodePath("../HUD/HudRoot/ActorCard")
+TargetCard = NodePath("../HUD/HudRoot/TargetCard")
+TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+CommandPrompt = NodePath("../HUD/HudRoot/CommandPrompt")
+CameraRig = NodePath("../CameraRig")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+UnitPadding = 6.0
+
+[node name="ReactionPromptPlacement" type="Node" parent="." node_paths=PackedStringArray("Prompt", "Hud", "Log", "Dice", "CameraRig", "Geometry", "Selection", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_placement")
+Prompt = NodePath("../HUD/HudRoot/ReactionPrompt")
+Hud = NodePath("../HUD/HudRoot")
+Log = NodePath("../HUD/HudRoot/RightRail/CombatLog")
+Dice = NodePath("../HUD/HudRoot/DiceRoll")
+CameraRig = NodePath("../CameraRig")
+Geometry = NodePath("../HudGeometry")
+Selection = NodePath("../HudSelection")
+Board = NodePath("../CombatBoard")
+
+[node name="TutorialBridge" type="Node" parent="." node_paths=PackedStringArray("MoveBands", "ActionBar", "Log", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_tutorial")
+MoveBands = NodePath("../MoveBands")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+Log = NodePath("../HUD/HudRoot/RightRail/CombatLog")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+
+[node name="ForecastPresenter" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "HeroCard", "TargetCard", "TurnBar", "Cards", "Geometry", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_forecast")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
+TargetCard = NodePath("../HUD/HudRoot/TargetCard")
+TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
+Cards = NodePath("../UnitCardProjector")
+Geometry = NodePath("../HudGeometry")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+
+[node name="TargetingPresenter" type="Node" parent="." node_paths=PackedStringArray("Overlay", "MoveBands", "ActionBar", "ControlPanel", "HeroCard", "Destination", "CameraRig", "Hud", "Selection", "Tutorial", "Encounter", "Board", "Forecasts")]
+unique_name_in_owner = true
+script = ExtResource("c_targeting")
+Overlay = NodePath("../GridOverlay")
+MoveBands = NodePath("../MoveBands")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+ControlPanel = NodePath("../HUD/HudRoot/ControlPanel")
+HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
+Destination = NodePath("../DestinationPreview")
+CameraRig = NodePath("../CameraRig")
+Hud = NodePath("../HUD/HudRoot")
+Selection = NodePath("../HudSelection")
+Tutorial = NodePath("../TutorialBridge")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+Forecasts = NodePath("../ForecastPresenter")
+
+[node name="TutorialFocusResolver" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "Dice", "TurnBar", "HeroCard", "JournalButton", "Cards", "Targeting", "Geometry", "Selection", "CameraRig", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_focus")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+Dice = NodePath("../HUD/HudRoot/DiceRoll")
+TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
+HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
+JournalButton = NodePath("../HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/JournalButton")
+Cards = NodePath("../UnitCardProjector")
+Targeting = NodePath("../TargetingPresenter")
+Geometry = NodePath("../HudGeometry")
+Selection = NodePath("../HudSelection")
+CameraRig = NodePath("../CameraRig")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+FocusPadding = 8.0
+FocusCardPadding = 2.0
+FocusUnitMinShownShare = 0.5
+MaxFocusQuads = 16
+
+[node name="HudProjector" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "CommandPrompt", "TileReadout", "ReactionPrompt", "JournalPanel", "Hud", "CameraRig", "Selection", "Cards", "Plates", "Strip", "HiddenAbilities", "PromptPlacement", "Targeting", "Encounter", "Board")]
+unique_name_in_owner = true
+script = ExtResource("c_projector")
+ActionBar = NodePath("../HUD/HudRoot/ActionBar")
+CommandPrompt = NodePath("../HUD/HudRoot/CommandPrompt")
+TileReadout = NodePath("../HUD/HudRoot/RightRail/TileReadout")
+ReactionPrompt = NodePath("../HUD/HudRoot/ReactionPrompt")
+JournalPanel = NodePath("../HUD/HudRoot/CombatJournal")
+Hud = NodePath("../HUD/HudRoot")
+CameraRig = NodePath("../CameraRig")
+Selection = NodePath("../HudSelection")
+Cards = NodePath("../UnitCardProjector")
+Plates = NodePath("../BoardPlates")
+Strip = NodePath("../TurnStripProjector")
+HiddenAbilities = NodePath("../HiddenAbilityPulse")
+PromptPlacement = NodePath("../ReactionPromptPlacement")
+Targeting = NodePath("../TargetingPresenter")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
 
 [editable path="HUD/HudRoot/RightRail/CombatLog"]

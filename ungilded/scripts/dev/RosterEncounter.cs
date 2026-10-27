@@ -31,7 +31,17 @@ public static class RosterEncounter
     {
         EncounterTables.GiantRat, EncounterTables.Viper, EncounterTables.GoblinWarrior,
         EncounterTables.KoboldWarrior, EncounterTables.Wolf, EncounterTables.HuntingSpider,
-        EncounterTables.Boar, EncounterTables.GiantMonitorLizard, EncounterTables.GiantViper,
+        EncounterTables.Boar, EncounterTables.FlashBeetle, EncounterTables.CrawlingHand,
+        EncounterTables.AnimatedBroom, EncounterTables.Mitflit, EncounterTables.HalflingStreetWatcher,
+        EncounterTables.GiantCentipede, EncounterTables.SewerOoze, EncounterTables.Compsognathus,
+        EncounterTables.Grindylow,
+        EncounterTables.Homunculus,
+        EncounterTables.Eagle,
+        EncounterTables.Bloodseeker,
+        EncounterTables.Sprigjack,
+        EncounterTables.AzarketiCrabCatcher,
+        EncounterTables.GuardDog, EncounterTables.SkeletonGuard, EncounterTables.ZombieShambler,
+        EncounterTables.SkeletalChampion, EncounterTables.GiantMonitorLizard, EncounterTables.GiantViper,
         EncounterTables.DireWolf, EncounterTables.GrizzlyBear, EncounterTables.GiantStagBeetle,
     };
 

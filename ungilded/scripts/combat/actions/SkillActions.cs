@@ -4,7 +4,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using PF2e.Actions;
 using PF2e.Core;
+using PF2e.Data;
+using PF2e.Events;
 using PF2e.Grid;
+using PF2e.Spellcasting.Compulsion;
 using PF2e.Utilities;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -13,10 +16,9 @@ namespace Ungilded.Combat;
 /// <summary>
 /// The skill / maneuver / feat-action half of the player action surface. Every chip it offers comes
 /// from <see cref="SkillActionCatalog"/>, so the bar, the targeting, the gating text and the
-/// dispatch all read one table. Movement-shaped feats (Shielded Stride, Sudden Charge) borrow the
-/// pathfinding from <see cref="MovementActions"/>.
+/// dispatch all read one table. Core movement commands receive this host's grid and presenter.
 /// </summary>
-internal sealed class SkillActions
+internal sealed partial class SkillActions
 {
     private readonly BattleGrid _grid;
     private readonly BattleEventEmitter _events;
@@ -55,24 +57,26 @@ internal sealed class SkillActions
             if (situational && !def.ShowWhen!(character)) continue;
             bool hasTargets = def.Mode == SkillExecutionMode.Self
                               || GetSkillTargets(character, def.Id).Tiles.Count > 0;
-            var action = def.Factory();
-            bool owned = granted?.Any(a => a.ActionName == action.ActionName) == true;
+            var action = def.CreateAction();
+            bool owned = granted?.Any(a => SkillActionCatalog.IdForGrantedAction(a) == def.Id) == true;
             var entry = BuildSkillEntry(character, action, def.Id, hasTargets, actions, owned);
             list.Add(situational ? entry with { SignaturePriority = def.SignaturePriority } : entry);
         }
 
         // Feat-granted actions (Lunge / Sudden Charge / Shielded Stride) surface only when a feature
         // grants them. GetAllGrantedActions returns non-reaction actions from the character's active
-        // features; we map each by ActionName to its chip id + targeting.
+        // features; we map each by stable identity to its chip id and targeting.
         if (granted != null)
         {
             foreach (var action in granted)
             {
-                string? id = SkillActionCatalog.IdForGrantedAction(action.ActionName);
+                string? id = SkillActionCatalog.IdForGrantedAction(action);
                 if (id == null) continue;
+                // A situational chip keeps its own gate (Battle Medicine's toolkit) when a feat grants it.
+                if (SkillActionCatalog.Get(id)?.ShowWhen is { } show && !show(character)) continue;
 
                 bool hasTargets = SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.Self || (SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.MoveTile
-                    ? GetShieldedStrideTiles(character).Count > 0
+                    ? GetMoveTiles(character, id).Count > 0
                     : GetSkillTargets(character, id).Tiles.Count > 0);
                 if (list.All(e => e.ActionId != id))
                     list.Add(BuildSkillEntry(character, action, id, hasTargets, actions, true));
@@ -86,21 +90,29 @@ internal sealed class SkillActions
     private SkillEntryView BuildSkillEntry(
         ICharacter character, BaseAction action, string id, bool hasTargets, int actions, bool owned)
     {
-        bool castable = Ungilded.Rules.ClassAction.Restriction(character,action)==null && action.CanPerform(character) && hasTargets
-                        && actions >= action.ActionCostCount;
+        var def = SkillActionCatalog.Get(id);
+        // A move chip's action takes its destination at execution, so its own tiles stand in for CanPerform.
+        bool performable = def?.Mode == SkillExecutionMode.MoveTile || action.CanPerform(character);
+        bool castable = Ungilded.Rules.ClassAction.Restriction(character,action)==null && performable && hasTargets
+                        && CompulsionRules.Restriction(character, action) == null
+                        && actions >= action.GetEffectiveCost(character).ActionCount;
 
         return new SkillEntryView
         {
             ActionId = id,
             IsCharacterAbility = owned,
-            SignaturePriority = owned ? SkillActionCatalog.Get(id)?.SignaturePriority ?? 0 : 0,
+            Group = ActionMenuGroups.For(id, action),
+            Pinned = ActionMenuGroups.IsPinned(id),
+            SignaturePriority = owned ? def?.SignaturePriority ?? 0 : 0,
             BadgeText = AbilityBadges.For(character, id),
-            Name = action.ActionName,
-            ActionCost = action.ActionCostCount,
-            CostText = $"{action.ActionCostCount}a",
+            Name = def?.DisplayName ?? action.ActionName,
+            ActionCost = action.GetEffectiveCost(character).ActionCount,
+            CostText = $"{action.GetEffectiveCost(character).ActionCount}a",
             Targeting = SkillActionCatalog.Get(id)?.Kind ?? TargetingKind.SingleEnemy,
             Castable = castable,
-            Description = action.Description ?? "",
+            Description = def?.HoverFacts?.Invoke(character) is { Length: > 0 } facts
+                ? string.IsNullOrEmpty(action.Description) ? facts : $"{action.Description}\n{facts}"
+                : action.Description ?? "",
             UnavailableReason = castable ? ""
                 : SkillUnavailableReason(character, action, id, hasTargets, actions),
         };
@@ -117,14 +129,15 @@ internal sealed class SkillActions
         ICharacter c, BaseAction action, string id, bool hasTargets, int actions)
     {
         if (Ungilded.Rules.ClassAction.Restriction(c,action) is { } restriction) return restriction;
-        if (actions < action.ActionCostCount)
-            return CombatantQuery.NeedsActionsReason(action.ActionCostCount, actions);
+        if (CompulsionRules.Restriction(c, action) is { } compelled) return compelled;
+        if (actions < action.GetEffectiveCost(c).ActionCount)
+            return CombatantQuery.NeedsActionsReason(action.GetEffectiveCost(c).ActionCount, actions);
 
-        if (!action.CanPerform(c))
+        if (SkillActionCatalog.Get(id)?.Mode != SkillExecutionMode.MoveTile && !action.CanPerform(c))
         {
             // CanPerform's use-limit gate has no message in GetValidationErrorMessage — cover it.
             if (action.HasUseLimits && c.CooldownTracker?.HasUsesRemaining(
-                    action.AbilityId, action.UsesPerEncounter, action.UsesPerDay) == false)
+                    action.CooldownKey, action.UsesPerEncounter, action.UsesPerDay) == false)
                 return "No uses left this encounter";
             string msg = action.GetValidationErrorMessage(c);
             // The engine's generic fallback explains nothing — show no reason instead.
@@ -147,20 +160,57 @@ internal sealed class SkillActions
         var plan = new TargetingPlan { Kind = def?.Kind ?? TargetingKind.SingleEnemy };
         if (def?.RangeTiles == null) return plan;
 
-        foreach (var t in CombatantQuery.TargetsInRange(actor, def.RangeTiles(actor), def.TargetsEnemies))
+        var acceptsTarget = def.TargetFilter?.Invoke(this, actor);
+        var registry = Encounter?.World.Registry;
+        var candidates = CombatantQuery.TargetsInRange(registry, actor, def.RangeTiles(actor), def.TargetsEnemies);
+        if (def.TargetsAny) candidates = candidates.Concat(CombatantQuery.TargetsInRange(registry, actor, def.RangeTiles(actor), !def.TargetsEnemies));
+        foreach (var t in candidates)
         {
-            if (def.TargetFilter == null || def.TargetFilter(this, actor, t))
+            if (acceptsTarget == null || acceptsTarget(t))
                 plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
         }
         return plan;
     }
 
-    /// <summary>Tiles a Shielded Stride may reach: a normal Stride capped at half Speed (min 1 tile).</summary>
-    internal HashSet<PF2eVec> GetShieldedStrideTiles(ICharacter character)
+    internal BattleGrid Grid => _grid;
+    internal BattleEventEmitter Events => _events;
+
+    /// <summary>Squares a move chip (Shielded Stride, Tap into Blood's Step) can take the actor to.</summary>
+    internal HashSet<PF2eVec> GetMoveTiles(ICharacter actor, string id)
     {
-        if (character.Equipment?.IsShieldRaised != true)
-            return new HashSet<PF2eVec>();
-        return _movement.ReachableTiles(character, ShieldedStrideAction.GetMaxDistanceTiles(character));
+        var def = SkillActionCatalog.Get(id);
+        var action = ResolveOwnedAction(actor, id);
+        if (def?.MoveTiles == null || action == null || CompulsionRules.Restriction(actor, action) != null) return new();
+        return def.MoveTiles(this, actor, action);
+    }
+
+    /// <summary>Move the actor to <paramref name="dest"/> with the move chip's owned action.</summary>
+    internal Task<ActionExecutionResult> ExecuteMoveSkill(ICharacter actor, string id, PF2eVec dest)
+    {
+        var def = SkillActionCatalog.Get(id);
+        var action = ResolveOwnedAction(actor, id);
+        if (def?.MoveTo == null || action == null || Ungilded.Rules.ClassAction.Restriction(actor, action) != null
+            || CompulsionRules.Restriction(actor, action) != null || !GetMoveTiles(actor, id).Contains(dest))
+            return Task.FromResult(ActionExecutionResult.Rejected);
+        return def.MoveTo(this, actor, action, dest);
+    }
+
+    /// <summary>Tap into Blood's Step: Core moves the actor, the board follows.</summary>
+    internal async Task<ActionExecutionResult> ExecuteBloodStep(ICharacter actor, TapIntoBloodStepAction action, PF2eVec dest)
+    {
+        var from = actor.GridPosition;
+        action.Destination = dest;
+        var result = action.ExecuteWithResult(actor, grid: _grid);
+        if (result == ActionExecutionResult.Completed) await _events.EmitPositionSync(actor, from, $"{actor.Name} Steps");
+        return result;
+    }
+
+    /// <summary>Core owns the shield gate, locomotion, effective Speed and reachable destinations.</summary>
+    internal HashSet<PF2eVec> GetShieldedStrideTiles(ICharacter character, PF2e.Data.MovementMode? mode = null)
+    {
+        var action = ResolveOwnedAction(character, "shielded-stride") as ShieldedStrideAction;
+        return action?.GetReachableTiles(character, _grid, mode ?? ShieldedStrideAction.GetDefaultMode(character, _grid))
+            ?? new HashSet<PF2eVec>();
     }
 
     /// <summary>
@@ -187,17 +237,38 @@ internal sealed class SkillActions
     /// via CombatLog). We emit an ActionUsed event plus HP-delta-derived Damage/Heal/Died events so the
     /// board animates without re-implementing any rules.
     /// </summary>
-    internal async Task<bool> ExecuteSkillAction(ICharacter actor, string actionId, PF2eVec tile)
+    internal async Task<ActionExecutionResult> ExecuteSkillAction(ICharacter actor, string actionId, PF2eVec tile)
     {
         var action = ResolveOwnedAction(actor, actionId);
-        if (action == null) return false;
-        if (!GetSkillTargets(actor, actionId).Tiles.Contains(tile)) return false;
+        if (action == null) return ActionExecutionResult.Rejected;
+        if (!GetSkillTargets(actor, actionId).Tiles.Contains(tile)) return ActionExecutionResult.Rejected;
 
         var target = _grid.GetGroundOccupant(tile);
-        if (target == null || target.Health == null || target.Health.IsDead) return false;
-        if (Ungilded.Rules.ClassAction.Restriction(actor,action)!=null || !action.CanPerform(actor, target)) return false;
+        if (target == null || target.Health == null || target.Health.IsDead) return ActionExecutionResult.Rejected;
+        if (action is PF2e.Actions.SkillActions.DisarmAction disarm)
+        {
+            var weapons = new[] { target.Equipment?.MainHandWeapon, target.Equipment?.OffHandWeapon }
+                .OfType<PF2e.Equipment.WeaponInstance>().Distinct().ToArray();
+            var prompts = (Encounter ?? disarm.RequireRuntime(actor)).Choices;
+            disarm.TargetWeapon = await prompts.RequestWeapon(actor, "Disarm", weapons);
+            Encounter?.ThrowIfCancellationRequested();
+            if (disarm.TargetWeapon == null || !weapons.Contains(disarm.TargetWeapon)) return ActionExecutionResult.Rejected;
+        }
+        if (Ungilded.Rules.ClassAction.Restriction(actor,action)!=null || !action.CanPerform(actor, target)
+            || CompulsionRules.Restriction(actor, action, target) != null) return ActionExecutionResult.Rejected;
 
         int preHp = target.Health.CurrentHP;
+        bool tracksSecondary = action is SwipeAction or DoubleShotAction or QuickReversalAction;
+        var startingHp = tracksSecondary
+            ? Encounter?.World.Registry?.All.Where(c => c.Health != null).ToDictionary(c => c, c => c.Health.CurrentHP)
+            : null;
+        var additionalHp = new Dictionary<ICharacter, int>();
+        void ObserveSecondary(ResolvedStrikeEvent strike)
+        {
+            if (strike.Context?.SourceAction == action && strike.Target != target && strike.Target?.Health != null)
+                additionalHp.TryAdd(strike.Target, startingHp?.GetValueOrDefault(strike.Target, strike.Target.Health.CurrentHP)
+                    ?? strike.Target.Health.CurrentHP);
+        }
         // Capture positions so board-moving maneuvers (Shove pushes the target + follow; Tumble
         // Through moves the actor) re-sync the 3D presenter after the rules resolve.
         var eidolon = Ungilded.Rules.EidolonLink.For(actor)?.Eidolon;
@@ -207,14 +278,40 @@ internal sealed class SkillActions
 
         // Awaited: manipulate-trait maneuvers can provoke a (promptable) Reactive Strike, and Trip
         // crit damage can offer the target a Shield Block.
-        await action.ExecuteAsync(actor, target);
+        ActionExecutionResult result;
+        var channel = Channel;
+        if (tracksSecondary) channel.StrikeResolved += ObserveSecondary;
+        var choosing = BeginChoosing(channel, actor, action, target);
+        try
+        {
+            if (action is SneakAction sneak) (result, actorFrom) = await ExecuteSneak(sneak, actor, target);
+            else result = await ExecuteReported(action, actor, target);
+        }
+        finally
+        {
+            if (tracksSecondary) channel.StrikeResolved -= ObserveSecondary;
+            EndChoosing(channel, choosing);
+        }
+        if (result == ActionExecutionResult.Rejected) return result;
 
-        await _events.Emit(new BattleEvent
+        if (action is FeatActionBase { ActivityEvents.Count: > 0 } activity)
+        {
+            await PresentFeatActivity(activity);
+            foreach (var movement in activity.ActivityEvents.Where(entry => entry.Mover != null && entry.Path?.Count > 1))
+            {
+                if (movement.Mover == actor) actorFrom = movement.Path[^1];
+                if (movement.Mover == target) targetFrom = movement.Path[^1];
+            }
+            preHp = target.Health.CurrentHP;
+        }
+        if (result == ActionExecutionResult.Completed) await _events.Emit(new BattleEvent
         {
             Type = BattleEventType.ActionUsed,
             Source = actor,
             Target = target,
-            Description = $"{actor.Name} uses {action.ActionName} on {target.Name}"
+            Description = action is BattleAssessmentAction { LastOutcome: { } assessment }
+                ? $"{actor.Name} assesses {target.Name}: " + (assessment.Facts.Count == 0 ? "No information" : string.Join("; ", assessment.Facts.Select(fact => fact.Label)))
+                : $"{actor.Name} uses {action.ActionName} on {target.Name}"
         });
 
         await _events.EmitPositionSync(target, targetFrom);
@@ -222,7 +319,9 @@ internal sealed class SkillActions
         if (eidolon != null) await _events.EmitPositionSync(eidolon, eidolonFrom);
 
         await _events.EmitHpDelta(actor, target, preHp);
-        return true;
+        foreach (var entry in additionalHp)
+            if (entry.Key.Health.CurrentHP != entry.Value) await _events.EmitHpDelta(actor, entry.Key, entry.Value);
+        return result;
     }
 
     /// <summary>
@@ -230,118 +329,104 @@ internal sealed class SkillActions
     /// engine action owns its cost + state (parry AC bonus, reload progress); we emit an ActionUsed
     /// event for the board, and a position sync when a critical Escape's 5-foot Stride moved the actor.
     /// </summary>
-    internal async Task<bool> ExecuteSelfSkill(ICharacter actor, string actionId)
+    internal async Task<ActionExecutionResult> ExecuteSelfSkill(ICharacter actor, string actionId)
     {
         var action = ResolveOwnedAction(actor, actionId);
-        if (action == null || Ungilded.Rules.ClassAction.Restriction(actor, action) != null || !action.CanPerform(actor)) return false;
+        if (action == null || Ungilded.Rules.ClassAction.Restriction(actor, action) != null || !action.CanPerform(actor)
+            || CompulsionRules.Restriction(actor, action) != null) return ActionExecutionResult.Rejected;
 
         int preHp = actor.Health?.CurrentHP ?? 0;
         var from = actor.GridPosition;
-        await action.ExecuteAsync(actor);
-        await _events.EmitPositionSync(actor, from);
-        await _events.EmitHpDelta(actor, actor, preHp);
-
-        await _events.Emit(new BattleEvent
+        var secondary = action is BarrelingChargeAction or InstinctAreaAction or RageAction or SecondWindRageAction ? Encounter?.World.Registry?.All.Where(c => c != actor && c.Health != null)
+            .ToDictionary(c => c, c => c.Health.CurrentHP) : null;
+        ActionExecutionResult result;
+        var channel = Channel;
+        var choosing = BeginChoosing(channel, actor, action, null);
+        try
+        {
+            (result, var moved) = await ExecuteSelfDispatch(action, actor);
+            from = moved ?? from;
+        }
+        finally { EndChoosing(channel, choosing); }
+        if (result == ActionExecutionResult.Rejected) return result;
+        if (result == ActionExecutionResult.Completed) await _events.Emit(new BattleEvent
         {
             Type = BattleEventType.ActionUsed,
             Source = actor,
             Description = $"{actor.Name} uses {action.ActionName}"
         });
-        return true;
+        if (action is not BarrelingChargeAction and not BashingChargeAction and not JumpAction and not SpeedMovementAction) await _events.EmitPositionSync(actor, from);
+        if (action is JumpAction && result == ActionExecutionResult.Completed && actor.GridPosition != from)
+            await StrideEnd.CheckAsync(actor, from, _events);
+        await _events.EmitHpDelta(actor, actor, preHp);
+        if (secondary != null) foreach (var entry in secondary) await _events.EmitHpDelta(actor, entry.Key, entry.Value);
+        return result;
+    }
+
+    /// <summary>Run a self-targeted action. The second value is the start square a Sneak reports for its position sync.</summary>
+    private async Task<(ActionExecutionResult Result, PF2eVec? From)> ExecuteSelfDispatch(BaseAction action, ICharacter actor)
+    {
+        if (action is BarrelingChargeAction charge) return (await charge.ExecuteSelectionAsync(actor, _grid, _events.Emit), null);
+        if (action is BashingChargeAction bash) return (await bash.ExecuteSelectionAsync(actor, _grid, _events.Emit), null);
+        if (action is JumpAction jump) return (await jump.ExecuteSelectionAsync(actor, _grid, _events.Emit), null);
+        if (action is SpeedMovementAction alternate) return (await alternate.ExecuteSelectionAsync(actor, _events.Emit), null);
+        if (action is SneakAction sneak) { var (result, from) = await ExecuteSneak(sneak, actor, null!); return (result, from); }
+        return (await ExecuteReported(action, actor), null);
+    }
+
+    /// <summary>The Strike-making action a player command is running, with its target and the square the player
+    /// picked to Strike from, for the weapon prompt's forecast. Null between commands.</summary>
+    internal StrikeChoice? Choosing { get; private set; }
+
+    private Action<ResolvedStrikeEvent>? _choosingStruck;
+
+    /// <summary>Start <see cref="Choosing"/> for a command. It records when the action's own Strike resolves.</summary>
+    private StrikeChoice BeginChoosing(EncounterEvents channel, ICharacter actor, BaseAction action, ICharacter? target)
+    {
+        var choosing = Choosing = new StrikeChoice(actor, action) { Target = target };
+        if (_choosingStruck != null) channel.StrikeResolved -= _choosingStruck;
+        // A rogue activity Strikes through a stand-in source that carries the activity's id.
+        _choosingStruck = strike =>
+        {
+            if (ReferenceEquals(strike.Attacker, actor) && strike.Context?.SourceAction is { } source
+                && (ReferenceEquals(source, action) || source.ActionId == action.ActionId)) choosing.Struck = true;
+        };
+        channel.StrikeResolved += _choosingStruck;
+        return choosing;
+    }
+
+    private void EndChoosing(EncounterEvents channel, StrikeChoice choosing)
+    {
+        if (!ReferenceEquals(Choosing, choosing)) return;
+        Choosing = null;
+        if (_choosingStruck != null) channel.StrikeResolved -= _choosingStruck;
+        _choosingStruck = null;
     }
 
     internal static BaseAction? ResolveOwnedAction(ICharacter actor, string id)
     {
         var def = SkillActionCatalog.Get(id);
         if (def == null) return null;
-        return def.GrantedActionName == null ? def.Factory()
-            : actor.Features?.GetAllGrantedActions().FirstOrDefault(a => a.ActionName == def.GrantedActionName);
+        return !def.GrantedOnly ? def.CreateAction()
+            : actor.Features?.GetAllGrantedActions().FirstOrDefault(a => SkillActionCatalog.IdForGrantedAction(a) == id);
+    }
+
+    private static Task<ActionExecutionResult> ExecuteReported(BaseAction action, ICharacter actor, ICharacter? target = null)
+    {
+        if (!action.SupportsExplicitExecutionResults)
+            throw new System.NotSupportedException($"{action.GetType().Name} does not support explicit execution outcomes.");
+        return action.ExecuteWithResultAsync(actor, target);
     }
 
     /// <summary>
-    /// Shielded Stride (feat move token, reaction-free, half-Speed cap). Movement is resolved by the
-    /// movement executor exactly like a normal Stride — the engine action only carries the gate + cap
-    /// — so we route through ExecuteStride with triggersReactions:false (its
-    /// TriggersMovementReactions marker).
+    /// Runs the owned Core Shielded Stride command. Core validates the path, pays its cost, and
+    /// suppresses movement reactions; the host supplies the grid and presentation events.
     /// </summary>
-    internal Task<bool> ExecuteShieldedStride(ICharacter actor, PF2eVec dest)
+    internal Task<ActionExecutionResult> ExecuteShieldedStride(ICharacter actor, PF2eVec dest, PF2e.Data.MovementMode? mode = null)
     {
-        if (actor.Equipment?.IsShieldRaised != true) return Task.FromResult(false);
-        return _movement.ExecuteStride(actor, dest, triggersReactions: false);
-    }
-
-    /// <summary>Sudden Charge against the foe occupying <paramref name="tile"/>.</summary>
-    internal Task<bool> ExecuteSuddenChargeTile(ICharacter actor, PF2eVec tile)
-    {
-        var target = _grid.GetGroundOccupant(tile);
-        if (target == null || target.Health == null || target.Health.IsDead)
-            return Task.FromResult(false);
-        return ExecuteSuddenCharge(actor, target);
-    }
-
-    /// <summary>
-    /// Sudden Charge (2 actions, Flourish): Stride twice, then Strike a foe in reach. The engine
-    /// action handles the 2-action cost, Flourish marking and the Strike, but expects the actor to
-    /// have already moved (it strikes only if already within reach). So we first reposition the actor
-    /// adjacent to the target (via pathfind, no action cost — the cost belongs to SuddenChargeAction),
-    /// emit a position-sync move, then run Execute which resolves the Strike.
-    /// </summary>
-    internal async Task<bool> ExecuteSuddenCharge(ICharacter actor, ICharacter target)
-    {
-        var action = new SuddenChargeAction();
-        if (Ungilded.Rules.ClassAction.Restriction(actor,action)!=null || !action.CanPerform(actor, target)) return false;
-        if (target.Health == null || target.Health.IsDead) return false;
-
-        var weapon = WeaponAttackCalculator.ResolveWeapon(actor);
-        int reach = weapon.IsMelee ? weapon.GetRangeInTiles() : 1;
-
-        var from = actor.GridPosition;
-        var dest = FindChargeTile(actor, target, reach);
-        if (dest.HasValue && dest.Value != from)
-        {
-            _grid.MoveCreature(actor, dest.Value);
-            await _events.EmitPositionSync(actor, from);
-        }
-
-        int preHp = target.Health.CurrentHP;
-        // Consumes 2 actions, marks Flourish, strikes if in reach. Awaited: the strike may prompt.
-        await action.ExecuteAsync(actor, target);
-
-        await _events.Emit(new BattleEvent
-        {
-            Type = BattleEventType.ActionUsed,
-            Source = actor,
-            Target = target,
-            Description = $"{actor.Name} charges {target.Name}"
-        });
-
-        await _events.EmitHpDelta(actor, target, preHp);
-        return true;
-    }
-
-    /// <summary>A tile within melee <paramref name="reach"/> of the target, reachable within 2x Speed.</summary>
-    private PF2eVec? FindChargeTile(ICharacter actor, ICharacter target, int reach)
-    {
-        int span = MovementActions.SpeedInTiles(actor) * 2;
-        if (span <= 0) return null;
-
-        var map = Pathfinder.FindReachableTiles(_grid, MovementActions.BuildRequest(actor, span));
-        PF2eVec? best = null;
-        int bestCost = int.MaxValue;
-        foreach (var kvp in map)
-        {
-            var tile = kvp.Key;
-            if (!_grid.CanCreatureFit(tile, actor.TileWidth, ignore: actor)) continue;
-            if (!FlankingCalculator.IsWithinReach(tile, actor.TileWidth,
-                    target.GridPosition, target.TileWidth, reach))
-                continue;
-            if (kvp.Value.Cost < bestCost)
-            {
-                bestCost = kvp.Value.Cost;
-                best = tile;
-            }
-        }
-        // Already in reach (or nothing better found): stay put.
-        return best;
+        var action = ResolveOwnedAction(actor, "shielded-stride") as ShieldedStrideAction;
+        if (action == null || Ungilded.Rules.ClassAction.Restriction(actor, action) != null)
+            return Task.FromResult(ActionExecutionResult.Rejected);
+        return action.ExecuteToAsync(actor, _grid, dest, mode ?? ShieldedStrideAction.GetDefaultMode(actor, _grid), _events.Emit);
     }
 }

@@ -4,15 +4,21 @@ using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
 
-/// <summary>How a smart move reaches a tile: a careful Step (adjacent, no reactions), Strides, or
-/// 5-foot Crawls while prone.</summary>
-public enum MoveKind { Step, Stride, Crawl }
+/// <summary>How a smart move reaches a tile: a careful Step (adjacent, no reactions), Strides,
+/// 5-foot Crawls while prone, Fly actions through the air, Burrow actions underground, or an
+/// Athletics Climb up the face to an adjacent higher square.</summary>
+public enum MoveKind { Step, Stride, Crawl, Fly, Burrow, Climb }
 
 /// <summary>One reachable tile of a <see cref="MovePlan"/>: the actions it costs and the move kind.</summary>
 public readonly record struct MoveOption(int Actions, MoveKind Kind);
 
-/// <summary>The hovered band tile's cost readout for the action bar (engine-free on purpose).</summary>
-public sealed record MoveHoverView(int Actions, MoveKind Kind);
+/// <summary>The hovered band tile's cost readout for the action bar (engine-free on purpose).
+/// <paramref name="AltitudeFeet"/> is where a Fly ends; null for every other kind.</summary>
+public sealed record MoveHoverView(int Actions, MoveKind Kind, int? AltitudeFeet = null)
+{
+    /// <summary>The hint line: the move kind, with the altitude a Fly ends at.</summary>
+    public string Label => Kind == MoveKind.Fly && AltitudeFeet is { } feet ? $"Fly {feet} ft" : Kind.ToString();
+}
 
 /// <summary>
 /// The banded movement of one actor at one moment: every tile it can end a smart move on, the
@@ -33,12 +39,16 @@ public sealed class MovePlan
         new Dictionary<PF2eVec, MoveOption>());
 
     internal MovePlan(PF2eVec origin, IReadOnlyList<Dictionary<PF2eVec, PathEntry>> bands,
-        IReadOnlyDictionary<PF2eVec, MoveOption> options)
+        IReadOnlyDictionary<PF2eVec, MoveOption> options, int? layerFeet = null)
     {
         _origin = origin;
         _bands = bands;
         Options = options;
+        LayerFeet = layerFeet;
     }
+
+    /// <summary>The altitude a Fly or Burrow plan ends at (negative underground); null for a walk.</summary>
+    public int? LayerFeet { get; }
 
     /// <summary>How many Stride or Crawl bands were built (0 when the actor cannot move).</summary>
     public int BandCount => _bands.Count;
@@ -53,7 +63,7 @@ public sealed class MovePlan
         legEnds = new List<PF2eVec>();
         if (!Options.TryGetValue(dest, out var option)) return null;
 
-        if (option.Kind == MoveKind.Step)
+        if (option.Kind is MoveKind.Step or MoveKind.Climb)
         {
             legEnds.Add(dest);
             return new List<PF2eVec> { _origin, dest };

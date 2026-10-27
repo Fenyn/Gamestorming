@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/detail_field_row.tscn" id="row"]
+
+[node name="ResultUnlockField" instance=ExtResource("row")]
+
+[node name="FieldLabel" parent="." index="0"]
+custom_minimum_size = Vector2(140, 0)
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 18
+
+[node name="FieldValue" parent="." index="1"]
+theme_override_font_sizes/font_size = 21

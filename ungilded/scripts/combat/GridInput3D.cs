@@ -34,6 +34,9 @@ public partial class GridInput3D : Node3D
     /// <summary>The focus hotkey asked to re-centre the camera on the active unit.</summary>
     public event Action? FocusRequested;
 
+    /// <summary>The layer hotkeys asked to raise (+1) or lower (-1) the move layer.</summary>
+    public event Action<int>? LayerStepRequested;
+
     /// <summary>The rig owns the click-vs-drag gesture threshold; CombatScene pushes the rig's
     /// live value in at Setup so the two stay in agreement.</summary>
     [Export] public float DragThresholdPixels { get; set; } = OrbitCameraRig.DefaultDragThresholdPixels;
@@ -122,6 +125,15 @@ public partial class GridInput3D : Node3D
         if (@event.IsActionPressed(Ungilded.UI.InputNames.Focus))
         {
             FocusRequested?.Invoke();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        int layerStep = @event.IsActionPressed(Ungilded.UI.InputNames.LayerUp) ? 1
+            : @event.IsActionPressed(Ungilded.UI.InputNames.LayerDown) ? -1 : 0;
+        if (layerStep != 0)
+        {
+            LayerStepRequested?.Invoke(layerStep);
             GetViewport().SetInputAsHandled();
             return;
         }

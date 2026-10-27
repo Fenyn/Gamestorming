@@ -66,6 +66,14 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Options"
 
+[node name="AbandonRun" type="Button" parent="Center/Frame/Pages/MainPage"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
+text = "Abandon run"
+
 [node name="Quit" type="Button" parent="Center/Frame/Pages/MainPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
@@ -172,6 +180,33 @@ theme_type_variation = &"AccentButton"
 text = "Quit"
 
 [node name="QuitCancel" type="Button" parent="Center/Frame/Pages/QuitPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Cancel"
+
+[node name="AbandonPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Question" type="Label" parent="Center/Frame/Pages/AbandonPage"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+text = "Abandon the expedition?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AbandonConfirm" type="Button" parent="Center/Frame/Pages/AbandonPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
+theme_type_variation = &"AccentButton"
+text = "Abandon"
+
+[node name="AbandonCancel" type="Button" parent="Center/Frame/Pages/AbandonPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2

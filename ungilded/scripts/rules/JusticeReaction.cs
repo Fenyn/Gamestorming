@@ -11,7 +11,7 @@ namespace Ungilded.Rules;
 
 // The engine's ally-reaction discovery currently searches adjacent allies. Keep that limitation
 // explicit in the sheet until the core exposes a configurable protection radius.
-public sealed class JusticeReaction : CharacterFeature, IDamageReaction
+public sealed class JusticeReaction : EncounterBoundFeature, IDamageReaction
 {
     public JusticeReaction()
     {
@@ -38,6 +38,6 @@ public sealed class JusticeReaction : CharacterFeature, IDamageReaction
             { int amount=Math.Min(remaining,damage.TypedDamageBreakdown[key]); damage.TypedDamageBreakdown[key]-=amount; remaining-=amount; }
         }
         if (FlankingCalculator.IsWithinReach(reactor.GridPosition,reactor.TileWidth,source.GridPosition,source.TileWidth,1))
-            ReactionSuspension.Track(StrikeResolver.ExecuteStrike(reactor,source,new StrikeAction(),actionName:"Retributive Strike",mapOverride:0,suppressMapAccrual:true));
+            Owner(reactor).Lifetime.Track(StrikeResolver.ExecuteStrike(reactor,source,new StrikeAction(),actionName:"Retributive Strike",mapOverride:0,suppressMapAccrual:true));
     }
 }

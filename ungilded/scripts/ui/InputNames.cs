@@ -10,17 +10,18 @@ namespace Ungilded.UI;
 public static class InputNames
 {
     public const string Move = "combat_move";
-    public const string Action1 = "combat_action_1";
-    public const string Action2 = "combat_action_2";
     public const string EndTurn = "combat_end_turn";
     public const string Delay = "combat_delay";
-    public const string Spells = "combat_spells";
-    public const string Skills = "combat_skills";
     public const string Confirm = "combat_confirm";
     public const string Decline = "combat_decline";
     public const string Help = "combat_help";
     public const string LogToggle = "combat_log_toggle";
     public const string Journal = "combat_journal";
+    /// <summary>While aiming: hold to open every ledger of the forecast at once.</summary>
+    public const string ForecastDetails = "forecast_details";
+    /// <summary>While moving: raise or lower the layer the move ends at (fly higher, land, burrow).</summary>
+    public const string LayerUp = "combat_layer_up";
+    public const string LayerDown = "combat_layer_down";
     /// <summary>Re-centre the combat camera on the active unit.</summary>
     public const string Focus = "combat_focus";
 

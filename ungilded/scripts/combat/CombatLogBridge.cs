@@ -16,23 +16,31 @@ internal sealed partial class CombatLogBridge : IDisposable
     private readonly CombatLogPanel _panel;
     private readonly HashSet<ICharacter> _units = new();
     private readonly IReadOnlyList<ICharacter> _enemies;
+    private readonly EncounterEvents _events;
+    private readonly ICreatureKnowledgeProvider? _knowledge;
     private bool _disposed;
 
     /// <summary>An attack title named its target, before the roll line arrives, so the board can
     /// label the target while the roll row shows.</summary>
     internal event Action<ICharacter>? AttackTargetNamed;
 
-    internal CombatLogBridge(CombatLogPanel panel, IReadOnlyList<ICharacter> allies, IReadOnlyList<ICharacter> enemies)
+    /// <param name="events">The session runtime's event channel.</param>
+    /// <param name="knowledge">The session's journal, which masks unrevealed facts; null shows them all.</param>
+    internal CombatLogBridge(CombatLogPanel panel, EncounterEvents events, ICreatureKnowledgeProvider? knowledge,
+        IReadOnlyList<ICharacter> allies, IReadOnlyList<ICharacter> enemies)
     {
+        ArgumentNullException.ThrowIfNull(events);
         _panel = panel;
+        _events = events;
+        _knowledge = knowledge;
         _enemies = enemies;
         var actors = new List<(string, Color)>();
         foreach (var unit in allies) { _units.Add(unit); actors.Add((unit.Name, UiColors.LogAlly)); }
         foreach (var unit in enemies) { _units.Add(unit); actors.Add((unit.Name, UiColors.LogEnemy)); }
         panel.SetActors(actors);
         panel.SetEnemies(System.Linq.Enumerable.Select(enemies, unit => unit.Name));
-        CombatLog.OnLogEntry += OnEntry;
-        SpellCastAction.OnSpellResolved += OnSpell;
+        _events.LogEntry += OnEntry;
+        _events.SpellResolved += OnSpell;
         foreach (var unit in _units) WatchPersistentDamage(unit);
     }
 
@@ -47,16 +55,15 @@ internal sealed partial class CombatLogBridge : IDisposable
             _subject = attacked ?? Trailing(line);
             _actor = _units.Where(unit => line.StartsWith(unit.Name + " ", StringComparison.Ordinal))
                 .OrderByDescending(unit => unit.Name.Length).FirstOrDefault();
-            int with = line.LastIndexOf(" with ", StringComparison.Ordinal);
-            _strikeName = with < 0 ? null : line[(with + 6)..];
             if (attacked != null && _actor != null && attacked != _actor) AttackTargetNamed?.Invoke(attacked);
         }
         else
         {
-            breakdown = Breakdown(line);
-            message = CombatLogMasks.Mask(line, _subject, _enemies);
+            if (entry.Roll != null) breakdown = ModifierBreakdown.FromLog(entry.Roll);
+            message = CombatLogMasks.Mask(line, _subject, _enemies, _knowledge);
         }
-        if (message != null) _panel.AppendEntry(message, (int)entry.Severity, entry.IsDetail, breakdown, EnemyRoller(line));
+        if (message != null) _panel.AppendEntry(message, (int)entry.Severity, entry.IsDetail, breakdown, EnemyRoller(line),
+            entry.Roll?.BonusBeforeModifiers);
     }
 
     /// <summary>The roller's side from its team: the creature the roll line names, else the action's actor.</summary>
@@ -72,25 +79,8 @@ internal sealed partial class CombatLogBridge : IDisposable
     /// action title ends with. Its roll and damage lines follow as details.</summary>
     private ICharacter? _subject;
 
-    /// <summary>The creature the last action title starts with, and the strike it names after "with".</summary>
+    /// <summary>The creature the last action title starts with.</summary>
     private ICharacter? _actor;
-    private string? _strikeName;
-
-    /// <summary>The named modifiers behind a roll line, read the moment the engine logs it: a Strike's
-    /// attack and AC modifiers, or a skill check's skill modifiers and the save DC it met.</summary>
-    private RollBreakdown? Breakdown(string message)
-    {
-        if (_actor == null || _subject == null || CombatRoll.Parse(message) is not { } roll) return null;
-        if (roll.IsAttack)
-        {
-            var (weapon, type) = ModifierBreakdown.StrikeWeapon(_actor, _strikeName);
-            return ModifierBreakdown.Attack(_actor, _subject, type, weapon);
-        }
-        if (!Enum.TryParse<Skill>(roll.Prefix.TrimEnd(':', ' '), out var skill)) return null;
-        var saves = Enum.GetValues<SavingThrow>().Where(s => !roll.DcMasked
-            && 10 + PF2e.Utilities.StatsCalculator.CalculateSave(_subject, s) == roll.DC).ToList();
-        return ModifierBreakdown.Check(_actor, skill, _subject, saves.Count == 1 ? saves[0] : null);
-    }
 
     private ICharacter? Find(string name)
     {
@@ -103,8 +93,6 @@ internal sealed partial class CombatLogBridge : IDisposable
     private ICharacter? Trailing(string title)
         => _units.Where(unit => title.EndsWith(" " + unit.Name, StringComparison.Ordinal))
             .OrderByDescending(unit => unit.Name.Length).FirstOrDefault();
-
-    internal static bool ArmorClassKnown(ICharacter target) => CombatLogMasks.Known(target, CreatureKnowledgeField.AC);
 
     internal void Present(BattleEvent evt)
     {
@@ -172,7 +160,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         if (!save && !attack) return;
         foreach (var target in ctx.TargetResults)
         {
-            if (target.Target == null || target.HealingApplied > 0) continue;
+            if (target.Target == null || target.HealingApplied > 0 || target.IsSecondaryDamage) continue;
             // Spell results store degree from the target's perspective. Per-target roll totals
             // are not retained by the engine, so report the resolved degree without inventing dice.
             string result = target.Degree switch {
@@ -191,8 +179,8 @@ internal sealed partial class CombatLogBridge : IDisposable
     {
         if (_disposed) return;
         _disposed = true;
-        CombatLog.OnLogEntry -= OnEntry;
-        SpellCastAction.OnSpellResolved -= OnSpell;
+        _events.LogEntry -= OnEntry;
+        _events.SpellResolved -= OnSpell;
         StopWatchingPersistentDamage();
     }
 }

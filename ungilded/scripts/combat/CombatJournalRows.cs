@@ -6,14 +6,16 @@ using PF2e.Data;
 
 namespace Ungilded.Combat;
 
-/// <summary>One species group in the combat journal: "Goblin Warrior", "A, B", "Known 3 of 11".</summary>
+/// <summary>One species group in the combat journal: "Goblin Warrior", "A, B", "Known 3 of 12".</summary>
 public sealed record JournalGroupView(string Name, string Letters, string KnownText, IReadOnlyList<JournalFact> Facts);
 
 /// <summary>Builds the combat journal from the creatures in the current fight, masked by the same
 /// reveal check the inspect card and the forecast use.</summary>
 internal static class CombatJournalRows
 {
-    internal static IReadOnlyList<JournalGroupView> Build(IEnumerable<ICharacter> enemies, EnemyLetters letters)
+    /// <param name="knowledge">The encounter's journal; null shows every field.</param>
+    internal static IReadOnlyList<JournalGroupView> Build(IEnumerable<ICharacter> enemies, EnemyLetters letters,
+        ICreatureKnowledgeProvider? knowledge)
     {
         var groups = new List<JournalGroupView>();
         foreach (var group in enemies.Where(c => c.CreatureStats != null).GroupBy(letters.BaseNameFor))
@@ -22,7 +24,7 @@ internal static class CombatJournalRows
             var stats = first.CreatureStats!;
             string? id = stats.CreatureId;
             var facts = CreatureFacts.Facts(stats.SourceDefinition, stats.Data,
-                field => UnitInspectFactory.IsCreatureFieldKnown(id, field));
+                field => BestiaryGate.IsFieldKnown(knowledge, id, field));
             string marks = string.Join(", ", group.Select(letters.LetterFor).Where(l => l.Length > 0));
             groups.Add(new JournalGroupView(group.Key, marks, CreatureFacts.KnownText(facts), facts));
         }

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/action_detail_card.tscn" id="card"]
+
+[node name="ActionHover" type="PanelContainer"]
+custom_minimum_size = Vector2(560, 0)
+size_flags_vertical = 8
+theme_type_variation = &"SheetTooltip"
+
+[node name="HoverCard" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+layout_mode = 2
+RulesMaxHeight = 380.0

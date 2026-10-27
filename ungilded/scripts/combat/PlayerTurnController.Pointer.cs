@@ -8,8 +8,14 @@ namespace Ungilded.Combat;
 /// <summary>Board hover and click, routed by the current mode.</summary>
 public sealed partial class PlayerTurnController
 {
-    public void TileHovered(PF2eVec? pos)
+    /// <summary>The tile under the pointer, so a picker that opens under a still pointer shows its forecast.</summary>
+    private PF2eVec? _hoverTile;
+
+    public void TileHovered(PF2eVec? pos) => _exec.Run(() => Hover(pos));
+
+    private void Hover(PF2eVec? pos)
     {
+        _hoverTile = pos;
         HoverTileChanged?.Invoke(pos);
         if (_current == null) return;
 
@@ -20,7 +26,7 @@ public sealed partial class PlayerTurnController
                 if (pos.HasValue && _plan != null && _plan.Options.TryGetValue(pos.Value, out var option))
                 {
                     PathPreviewChanged?.Invoke(_plan.PathTo(pos.Value, out _));
-                    MoveHoverChanged?.Invoke(new MoveHoverView(option.Actions, option.Kind));
+                    MoveHoverChanged?.Invoke(HoverView(option));
                 }
                 else
                 {
@@ -38,7 +44,7 @@ public sealed partial class PlayerTurnController
 
             case PlayerTurnMode.SelectingStrike:
                 if (pos.HasValue && _strikeTargets.TryGetValue(pos.Value, out var target))
-                    AttackPreviewChanged?.Invoke(ActionBarStateBuilder.BuildPreview(_exec, _current, target));
+                    AttackPreviewChanged?.Invoke(ForecastBuilder.Strike(_exec, _current, target, _strikeWeapon));
                 else
                     AttackPreviewChanged?.Invoke(null);
                 break;
@@ -47,9 +53,13 @@ public sealed partial class PlayerTurnController
                 AttackPreviewChanged?.Invoke(pos.HasValue
                     ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, pos.Value) : null);
                 if (pos.HasValue)
-                    AreaPreviewChanged?.Invoke(_exec.GetAreaTemplateTiles(_current, _pendingSpellId, pos.Value));
+                    AreaPreviewChanged?.Invoke(_exec.GetAreaTemplateTiles(_current, _pendingSpellId, pos.Value, _pendingVariant));
                 else
                     AreaPreviewChanged?.Invoke(Array.Empty<PF2eVec>());
+                break;
+
+            case PlayerTurnMode.SelectingAreaSquares:
+                HoverSquares(pos);
                 break;
 
             case PlayerTurnMode.SelectingSpellTarget:
@@ -57,9 +67,25 @@ public sealed partial class PlayerTurnController
                 AttackPreviewChanged?.Invoke(pos.HasValue
                     ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, pos.Value) : null);
                 break;
+            case PlayerTurnMode.SelectingSkillTarget when _skillAreaAim:
+                AreaPreviewChanged?.Invoke(pos.HasValue && _skillTiles.Contains(pos.Value)
+                    ? _exec.GetGrantedAreaTiles(_current, _pendingSkillId, pos.Value) : Array.Empty<PF2eVec>());
+                break;
             case PlayerTurnMode.SelectingSkillTarget:
                 AttackPreviewChanged?.Invoke(pos.HasValue
                     ? _exec.GetAbilityTargetPreview(_current, _pendingSkillId, pos.Value) : null);
+                break;
+
+            // A picker before the command's Strike forecasts that Strike from the hovered square or
+            // against the hovered foe; other pickers forecast nothing.
+            case PlayerTurnMode.SelectingFeatDestination:
+                AttackPreviewChanged?.Invoke(pos.HasValue && _featActor != null && _featDestinationTiles.Contains(pos.Value)
+                    ? _exec.GetFeatChoicePreview(_featActor, pos.Value, null) : null);
+                break;
+
+            case PlayerTurnMode.SelectingFeatTarget:
+                AttackPreviewChanged?.Invoke(pos.HasValue && _featTargets.TryGetValue(pos.Value, out var foe)
+                    ? _exec.GetFeatChoicePreview(_current, null, foe) : null);
                 break;
 
             case PlayerTurnMode.SelectingBombTarget:
@@ -79,12 +105,24 @@ public sealed partial class PlayerTurnController
 
     /// <summary>The Strike forecast against <paramref name="target"/> while Strike aims and it is a
     /// legal target, else null.</summary>
-    public AttackPreviewView? StrikePreview(PF2e.Core.ICharacter target)
-        => _mode == PlayerTurnMode.SelectingStrike && _current != null && _strikeTargets.ContainsValue(target)
-            ? ActionBarStateBuilder.BuildPreview(_exec, _current, target) : null;
+    public Forecast? StrikePreview(PF2e.Core.ICharacter target)
+        => _mode == PlayerTurnMode.SelectingStrike && _current is { } actor && _strikeTargets.ContainsValue(target)
+            ? _exec.GetStrikeForecast(actor, target, _strikeWeapon) : null;
 
-    public void TileClicked(PF2eVec pos)
+    public void TileClicked(PF2eVec pos) => _exec.Run(() => Click(pos));
+
+    private void Click(PF2eVec pos)
     {
+        if (_busy && _mode == PlayerTurnMode.SelectingFeatDestination)
+        {
+            if (_featDestinationTiles.Contains(pos)) _featDestinationChoice?.TrySetResult(pos);
+            return;
+        }
+        if (_busy && _mode == PlayerTurnMode.SelectingFeatTarget)
+        {
+            if (_featTargets.TryGetValue(pos, out var target)) _featTargetChoice?.TrySetResult(target);
+            return;
+        }
         if (!Ready()) return;
 
         if ((_mode is PlayerTurnMode.Moving or PlayerTurnMode.SelectingMove) && MoveFilter?.Invoke(pos) == false)
@@ -100,21 +138,28 @@ public sealed partial class PlayerTurnController
                 {
                     var actor = _current!;
                     var kind = _plan.Options[pos].Kind;
+                    var layer = _plan.LayerFeet;
                     if (kind == MoveKind.Step)
                         RunAction(() => _exec.ExecuteStep(actor, pos));
                     else
-                        RunAction(() => WalkLegs(actor, legs, kind));
+                        RunAction(() => WalkLegs(actor, legs, kind, layer));
                 }
                 break;
 
-            case PlayerTurnMode.SelectingMove: // Shielded Stride
+            case PlayerTurnMode.SelectingMove: // a move chip: Shielded Stride, Tap into Blood's Step
                 if (_moveTiles.Contains(pos))
-                    RunAction(() => _exec.ExecuteShieldedStride(_current!, pos));
+                {
+                    string moveId = _pendingSkillId;
+                    RunAction(() => _exec.ExecuteMoveSkill(_current!, moveId, pos));
+                }
                 break;
 
             case PlayerTurnMode.SelectingStrike:
                 if (_strikeTargets.TryGetValue(pos, out var target))
-                    RunAction(() => _exec.ExecuteStrike(_current!, target), new PlayerOrder(PlayerOrderKind.Strike, target));
+                {
+                    var weapon = _strikeWeapon;
+                    RunAction(() => _exec.ExecuteStrike(_current!, target, weapon), new PlayerOrder(PlayerOrderKind.Strike, target));
+                }
                 break;
 
             case PlayerTurnMode.SelectingBombTarget:
@@ -142,6 +187,10 @@ public sealed partial class PlayerTurnController
                 }
                 break;
 
+            case PlayerTurnMode.SelectingAreaSquares:
+                ClickSquare(pos);
+                break;
+
             // A spell target and an area origin are both just the aim tile ExecuteCast takes.
             case PlayerTurnMode.SelectingSpellTarget:
             case PlayerTurnMode.SelectingAreaOrigin:
@@ -149,7 +198,8 @@ public sealed partial class PlayerTurnController
                 {
                     string sid = _pendingSpellId;
                     int vi = _pendingVariant;
-                    RunAction(() => _exec.ExecuteCast(_current!, sid, vi, pos));
+                    int? rank = _pendingSlotRank;
+                    RunAction(() => _exec.ExecuteCast(_current!, sid, vi, pos, rank));
                 }
                 break;
 
@@ -159,8 +209,11 @@ public sealed partial class PlayerTurnController
                     string aid = _pendingSkillId;
                     // Sudden Charge repositions the actor then Strikes (its own executor path);
                     // every other targeted maneuver resolves through the generic skill executor.
+                    // The order names the foe as a Strike, so the tutorial's strike rules and forced
+                    // rolls cover the charge's Strike.
                     if (SkillActionCatalog.Get(aid)?.Mode == SkillExecutionMode.ChargeTile)
-                        RunAction(() => _exec.ExecuteSuddenChargeTile(_current!, pos));
+                        RunAction(() => _exec.ExecuteSuddenChargeTile(_current!, pos),
+                            new PlayerOrder(PlayerOrderKind.Strike, _exec.GetSpellTargetAt(pos)));
                     else
                         RunAction(() => _exec.ExecuteSkillAction(_current!, aid, pos));
                 }
@@ -168,13 +221,17 @@ public sealed partial class PlayerTurnController
         }
     }
 
-    public void ConfirmSpellTargets()
+    public void ConfirmSpellTargets() => _exec.Run(ConfirmTargets);
+
+    private void ConfirmTargets()
     {
+        if (Ready() && _mode == PlayerTurnMode.SelectingAreaSquares) { ConfirmSquares(); return; }
         if (!Ready() || _mode != PlayerTurnMode.SelectingSpellTargets || _selectedSpellTargets.Count == 0) return;
         var targets = _selectedSpellTargets.ToArray();
         var actor = _current!;
         string id = _pendingSpellId;
         int variant = _pendingVariant;
-        RunAction(() => _exec.ExecuteCastTargets(actor, id, variant, targets));
+        int? rank = _pendingSlotRank;
+        RunAction(() => _exec.ExecuteCastTargets(actor, id, variant, targets, rank));
     }
 }

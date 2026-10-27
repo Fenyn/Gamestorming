@@ -10,9 +10,9 @@ internal static class AbilityBadges
     internal static string For(ICharacter actor, string id)
     {
         if (id == "inspiring-marshal-stance")
-            return StanceRules.IsInStance(actor, id) ? "Active" : "";
+            return StanceState.IsIn(actor, id) ? "Active" : "";
         var feats=FeatEncounter.State(actor);
-        if (id=="reach-spell" && SpellReach.Pending(actor)) return "Ready";
+        if (id=="reach-spell" && ReachSpellRules.IsPending(actor)) return "Ready";
         if (id=="spell-parry" && feats.Parrying || id=="reinforce-eidolon" && feats.Reinforced) return "Active";
         if (id=="psi-strikes" && feats.PsiUsed) return "Spent";
         if (WayfarerFeature.Find(actor) == null) return "";

@@ -11,10 +11,14 @@ public sealed record ResultMemberRow(PF2eCharacter Member, IReadOnlyList<FigureV
 /// headline only.</summary>
 public sealed record CombatResultsView
 {
+    public IReadOnlyList<FigureView> Summary { get; init; } = System.Array.Empty<FigureView>();
     public IReadOnlyList<FigureView> Figures { get; init; } = System.Array.Empty<FigureView>();
+    public IReadOnlyList<FigureView> LevelChanges { get; init; } = System.Array.Empty<FigureView>();
+    public IReadOnlyList<DetailFieldValue> Unlocks { get; init; } = System.Array.Empty<DetailFieldValue>();
     public IReadOnlyList<ResultMemberRow> Members { get; init; } = System.Array.Empty<ResultMemberRow>();
     public IReadOnlyList<string> Notes { get; init; } = System.Array.Empty<string>();
 
     /// <summary>Progress bar fill from 0 to 1; null hides the bar.</summary>
     public double? Progress { get; init; }
+    public string ProgressLabel { get; init; } = "";
 }

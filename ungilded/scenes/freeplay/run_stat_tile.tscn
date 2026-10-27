@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/RunStatTile.cs" id="1_tile"]
+
+[node name="RunStatTile" type="PanelContainer"]
+custom_minimum_size = Vector2(128, 0)
+theme_type_variation = &"SquadGear"
+script = ExtResource("1_tile")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Key" type="Label" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetailContext"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Col"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_type_variation = &"RosterProgress"
+show_percentage = false

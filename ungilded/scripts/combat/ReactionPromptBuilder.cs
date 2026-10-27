@@ -40,6 +40,9 @@ internal static class ReactionPromptBuilder
             AddStrikeFigures(ctx, figures);
         }
 
+        if (ctx.Trigger == ReactionTrigger.ReactionSpell && ctx.ReactionSpell != null)
+            return ReactionSpell(ctx);
+
         return new ReactionPromptView
         {
             ReactorName = ctx.Reactor.Name,
@@ -66,7 +69,33 @@ internal static class ReactionPromptBuilder
             // PF2e: the move trigger is leaving a square within reach, not leaving reach.
             ReactionTrigger.Movement => $"{source} leaves a square in {reactor}'s reach.",
             ReactionTrigger.Action => $"{source} acts within {reactor}'s reach.",
+            ReactionTrigger.Save => ctx.Source == null
+                ? $"{(ctx.ProtectedAlly ?? ctx.Reactor).Name} is about to attempt a saving throw."
+                : $"{(ctx.ProtectedAlly ?? ctx.Reactor).Name} is about to save against {source}'s ability.",
             _ => "",
+        };
+    }
+
+    /// <summary>A spell with a reaction cast time: the spell's prompt line is the trigger, its rules
+    /// text is the hover, and the slot a spontaneous caster would spend is the one figure.</summary>
+    private static ReactionPromptView ReactionSpell(ReactionPromptContext ctx)
+    {
+        var spell = ctx.ReactionSpell;
+        var figures = new List<FigureView>();
+        if (PF2e.Spellcasting.Reactions.ReactionSpells.LowestSlot(ctx.Reactor, spell as PF2e.Actions.SpellCastAction) is int slot)
+            figures.Add(new FigureView("Slot", $"Rank {slot}"));
+        string trigger = ctx.PromptInfo.Description ?? "";
+        return new ReactionPromptView
+        {
+            ReactorName = ctx.Reactor.Name,
+            ReactorId = ctx.Reactor.UniqueId,
+            SourceId = ctx.Source?.UniqueId ?? ctx.ProtectedAlly?.UniqueId,
+            ReactionName = ctx.ReactionName,
+            Title = $"{ctx.ReactionName}?",
+            AcceptLabel = "Cast",
+            Figures = figures,
+            Trigger = trigger == ctx.ReactionName ? "" : trigger,
+            Description = spell.Description ?? "",
         };
     }
 
@@ -74,7 +103,7 @@ internal static class ReactionPromptBuilder
     {
         int incoming = ctx.Damage?.TotalDamage ?? 0;
         var shield = ctx.Reactor.Equipment?.EquippedShield;
-        int absorbed = Math.Min(shield?.Hardness ?? 0, incoming);
+        int absorbed = Math.Min(PF2e.Utilities.ShieldWeaponRules.GetBlockHardness(ctx.Reactor), incoming);
         int rest = incoming - absorbed;
         string target = (ctx.ProtectedAlly ?? ctx.Reactor).Name;
         string description = $"Blocking stops {absorbed}. {target} and the shield each take {rest}.";
@@ -91,19 +120,20 @@ internal static class ReactionPromptBuilder
     private static void AddStrikeFigures(ReactionPromptContext ctx, List<FigureView> figures)
     {
         if (ctx.Source == null) return;
-        AttackPreviewView preview;
+        Forecast preview;
         try
         {
-            preview = ActionBarStateBuilder.BuildPreview(
-                CombatPreviewCalculator.CalculateAttackPreview(ctx.Reactor, ctx.Source, mapOverride: 0));
+            preview = ForecastBuilder.Attack(ctx.Reactor, ctx.Source,
+                ctx.PromptInfo.PreviewStrike is { } strike
+                    ? CombatPreviewCalculator.CalculateAttackPreview(ctx.Reactor, ctx.Source, strike)
+                    : CombatPreviewCalculator.CalculateAttackPreview(ctx.Reactor, ctx.Source, mapOverride: 0));
         }
         catch (Exception e)
         {
             Godot.GD.PushWarning($"[ReactionPrompt] {ctx.ReactionName} forecast failed, so the prompt shows no hit chance: {e.Message}");
             return;
         }
-        // The forecast's lead figure: "Hit 75%", or "Attack +7" while the target's AC is masked.
-        if (preview.Figures.Count > 0) figures.Add(preview.Figures[0]);
-        if (preview.DamageFormula.Length > 0) figures.Add(new FigureView("Damage", preview.DamageFormula));
+        // "Hit 75%", or "Attack +7" while the target's AC is masked, then the damage formula.
+        figures.AddRange(ForecastFigures.Lead(preview));
     }
 }

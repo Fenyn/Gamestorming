@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/SpellbookRanks.cs" id="script"]
+
+[sub_resource type="ButtonGroup" id="ranks"]
+
+[node name="SpellbookRanks" type="HBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("script")
+
+[node name="Rank0" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "Cantrips"
+
+[node name="Rank1" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "1"
+
+[node name="Rank2" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "2"
+
+[node name="Rank3" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "3"
+
+[node name="Rank4" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "4"
+
+[node name="Rank5" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "5"
+
+[node name="Rank6" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "6"
+
+[node name="Rank7" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "7"
+
+[node name="Rank8" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "8"
+
+[node name="Rank9" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RankTab"
+toggle_mode = true
+button_group = SubResource("ranks")
+text = "9"

@@ -34,4 +34,17 @@ public sealed record ReactionPromptView
 
     /// <summary>The consequence as full sentences. Shown on hover, or as the body when there are no figures.</summary>
     public string Description { get; init; } = "";
+
+    /// <summary>A list prompt: one button per option replaces the accept button. Accepting writes the
+    /// picked index to <see cref="Choice"/>; Skip leaves it at -1. Empty for a yes/no prompt.</summary>
+    public IReadOnlyList<string> Options { get; init; } = System.Array.Empty<string>();
+
+    /// <summary>Receives the picked option of a list prompt.</summary>
+    public PromptChoice Choice { get; init; } = new();
+}
+
+/// <summary>The option picked on a list prompt; -1 until one is picked.</summary>
+public sealed class PromptChoice
+{
+    public int Index { get; set; } = -1;
 }

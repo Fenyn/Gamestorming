@@ -231,7 +231,7 @@ public static class PresetClasses
         {
             FeatureId = "bastion-dedication",
             DisplayName = "Bastion Dedication",
-            Description = "Grants Reactive Shield.",
+            Description = "Grants Reactive Shield: when a melee Strike would hit you, use a reaction to Raise a Shield. Its AC bonus applies to the triggering attack and lasts until your next turn.",
             Category = FeatureCategory.DedicationFeat,
             LevelRequirement = 2,
             ReactiveShieldFeature = BuildReactiveShield(),
@@ -523,71 +523,8 @@ public static class PresetClasses
         };
     }
 
-    /// <summary>
-    /// Warpriest doctrine as a subclass overlay, per the pack classfeatures JSON schedule
-    /// (first/second/third/fourth/fifth-doctrine-warpriest.json):
-    ///  - First Doctrine (L1): trained light+medium armor, EXPERT Fortitude, Shield Block.
-    ///    (Deadly Simplicity is NOT granted: it requires the deity's favored weapon to be
-    ///    simple/unarmed, and Aveline's scimitar is martial.)
-    ///  - Second Doctrine (L3): trained martial weapons.
-    ///  - Third Doctrine (L7): expert simple/martial/unarmed + favored weapon; crit-spec on
-    ///    favored-weapon crits (WarpriestThirdDoctrineFeature, compiled).
-    ///  - Fourth Doctrine (L11): expert spell attack/DC.  Fifth Doctrine (L15): master
-    ///    Fortitude (the success→crit-success upgrade rider is NOT implemented — deferred).
-    /// </summary>
-    public static SubclassDefinition BuildWarpriestSubclass()
-    {
-        return new SubclassDefinition
-        {
-            DefinitionId = "cleric-warpriest",
-            SubclassName = "Warpriest",
-            Description = "A cleric trained in the militant doctrine of the church: spells and battle.",
-            KeyAbility = AbilityScore.Wisdom,
-
-            ProficiencyOverrides = new List<ProficiencyOverride>
-            {
-                new ProficiencyOverride { Target = ProficiencyTarget.Fortitude, NewProficiency = ProficiencyLevel.Expert },
-                new ProficiencyOverride { Target = ProficiencyTarget.LightArmor, NewProficiency = ProficiencyLevel.Trained },
-                new ProficiencyOverride { Target = ProficiencyTarget.MediumArmor, NewProficiency = ProficiencyLevel.Trained },
-            },
-
-            SubclassFeatures = new List<LeveledFeature>
-            {
-                new LeveledFeature { Level = 1, Feature = BuildShieldBlock() },
-                new LeveledFeature { Level = 7, Feature = BuildWarpriestThirdDoctrine() },
-            },
-
-            AdditionalProgressions = new List<ProficiencyProgression>
-            {
-                // Second Doctrine (L3): martial weapons trained.
-                new ProficiencyProgression { Level = 3, Target = ProficiencyTarget.MartialWeapon, NewProficiency = ProficiencyLevel.Trained },
-                // Third Doctrine (L7): simple/martial/unarmed + favored weapon expert.
-                new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.SimpleWeapon, NewProficiency = ProficiencyLevel.Expert },
-                new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.MartialWeapon, NewProficiency = ProficiencyLevel.Expert },
-                new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.UnarmedAttack, NewProficiency = ProficiencyLevel.Expert },
-                new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.FavoredWeapon, NewProficiency = ProficiencyLevel.Expert },
-                // Fourth Doctrine (L11): spell attack/DC expert.
-                new ProficiencyProgression { Level = 11, Target = ProficiencyTarget.SpellAttack, NewProficiency = ProficiencyLevel.Expert },
-                // Fifth Doctrine (L15): Fortitude master (success→crit rider deferred).
-                new ProficiencyProgression { Level = 15, Target = ProficiencyTarget.Fortitude, NewProficiency = ProficiencyLevel.Master },
-            },
-        };
-    }
-
-    /// <summary>Third Doctrine (Warpriest, L7) — critical specialization with the deity's favored
-    /// weapon (reads BuildChoices.GetFavoredWeapon). Compiled Pf2e.Core feature; the paired
-    /// weapon-proficiency bumps are AdditionalProgressions on the overlay.</summary>
-    private static WarpriestThirdDoctrineFeature BuildWarpriestThirdDoctrine()
-    {
-        return new WarpriestThirdDoctrineFeature
-        {
-            FeatureId = "warpriest-third-doctrine",
-            DisplayName = "Third Doctrine (Warpriest)",
-            Description = "Critical hits with your deity's favored weapon apply its critical specialization effect.",
-            Category = FeatureCategory.ClassFeature,
-            LevelRequirement = 7,
-        };
-    }
+    /// <summary>Shared Core Warpriest doctrine; retained for story preset callers.</summary>
+    public static SubclassDefinition BuildWarpriestSubclass() => ClericDoctrineCatalog.Create("warpriest");
 
     /// <summary>
     /// Wizard (PF2e Remaster, Player Core "Wizard" class entry) — arcane prepared full caster.
@@ -772,7 +709,7 @@ public static class PresetClasses
         {
             FeatureId = "dual-weapon-warrior-dedication",
             DisplayName = "Dual-Weapon Warrior Dedication",
-            Description = "Grants Double Slice.",
+            Description = "Grants Double Slice: spend two actions to Strike the same foe once with each melee weapon at your current multiple attack penalty, with -2 to the second Strike if its weapon is not agile. Both hits combine damage before resistance and weakness, with precision damage applied once.",
             Category = FeatureCategory.DedicationFeat,
             LevelRequirement = 2,
             DoubleSliceFeature = BuildDoubleSlice(),
@@ -819,8 +756,7 @@ public static class PresetClasses
         {
             FeatureId = "inspiring-marshal-stance",
             DisplayName = "Inspiring Marshal Stance",
-            Description = "Stance: your marshal's aura grants you and "
-                + "allies +1 status to attack rolls and saves against mental effects.",
+            Description = "One action: attempt a Diplomacy check against an easy DC for your level to enter a stance that grants you and allies within 15 feet +1 status to attacks and saves against mental effects. A critical failure prevents another attempt for 1 minute.",
             Category = FeatureCategory.DedicationFeat,
             LevelRequirement = 4,
         };
@@ -835,7 +771,7 @@ public static class PresetClasses
         {
             FeatureId = "battle-medicine",
             DisplayName = "Battle Medicine",
-            Description = "Restore HP to an adjacent ally with a Medicine check.",
+            Description = "One action: attempt a Medicine check to heal yourself or an adjacent ally, using Treat Wounds DCs and healing. The target becomes immune to your Battle Medicine until daily preparations, and its wounded condition stays unchanged.",
             Category = FeatureCategory.SkillFeat,
             LevelRequirement = 1,
             GrantedActions = new List<PF2e.Actions.BaseAction>
@@ -857,7 +793,7 @@ public static class PresetClasses
         {
             FeatureId = "medic-dedication",
             DisplayName = "Medic Dedication",
-            Description = "Grants expert proficiency in Medicine.",
+            Description = "Gain expert Medicine and +5, +10 or +15 HP of healing on successful Battle Medicine or Treat Wounds at DC 20, 30 or 40. Bypass one target's Battle Medicine immunity once per day, or once per encounter with master Medicine.",
             Category = FeatureCategory.DedicationFeat,
             LevelRequirement = 2,
         };
@@ -871,7 +807,7 @@ public static class PresetClasses
         {
             FeatureId = "treat-condition",
             DisplayName = "Treat Condition",
-            Description = "Reduce an ally's Clumsy, Enfeebled or Sickened condition.",
+            Description = "Two actions: attempt a Medicine check against the source DC of an adjacent ally's clumsy, enfeebled or sickened condition. Reduce its value by 1 on success or 2 on critical success, or increase it by 1 on critical failure.",
             Category = FeatureCategory.DedicationFeat,
             LevelRequirement = 4,
             GrantedActions = new List<PF2e.Actions.BaseAction>

@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using Ungilded.Autoload;
 using Godot;
 using PF2e.Core;
-using PF2e.Events;
 
 namespace Ungilded.Dev;
 
@@ -40,6 +39,7 @@ public abstract partial class SpikeBase : Node
     private async Task RunAsync()
     {
         GD.Print(Banner);
+        EncounterRuntime.StrictAmbient = true;
 
         var data = DataManager.Instance;
         if (data == null || !data.IsLoaded)
@@ -71,19 +71,6 @@ public abstract partial class SpikeBase : Node
 
     /// <summary>Record a failure discovered outside a check (e.g. an unhandled exception path).</summary>
     protected void Fail() => _failures++;
-
-    /// <summary>
-    /// Install the pass-through damage-reaction handler for the duration of a spike.
-    /// StrikeResolver / SpellCastAction throw when damage delivery finds no handler, and three
-    /// spikes each carried their own copy of this two-line install/remove pair.
-    /// </summary>
-    protected static IDisposable UsePassthroughReactions()
-    {
-        ReactionEvents.DamageReactionHandler handler =
-            (src, tgt, result, applyDamage) => { applyDamage(); return Task.CompletedTask; };
-        ReactionEvents.OnDamageReactionCheck += handler;
-        return new Scope(() => ReactionEvents.OnDamageReactionCheck -= handler);
-    }
 
     /// <summary>True while the combat HUD's bottom-right hints offer Cancel (every targeting mode).</summary>
     protected static bool CancelHinted(Node combatScene) =>
@@ -140,13 +127,5 @@ public abstract partial class SpikeBase : Node
         GD.PushError(message);
         GD.Print("SPIKE RESULT: FAIL");
         GetTree().Quit(1);
-    }
-
-    /// <summary>Run an action when the scope is disposed.</summary>
-    private sealed class Scope : IDisposable
-    {
-        private Action? _onDispose;
-        public Scope(Action onDispose) => _onDispose = onDispose;
-        public void Dispose() { _onDispose?.Invoke(); _onDispose = null; }
     }
 }

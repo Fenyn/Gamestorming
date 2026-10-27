@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/forecast/ForecastCard.cs" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forecast/roll_row.tscn" id="2_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forecast/ledger.tscn" id="4_ledger"]
+[ext_resource type="Resource" path="res://scenes/ui/forecast/forecast_palette.tres" id="5_pal"]
+
+; The root keeps the height of a two-roll card (header + two rows), so the panel's top edge stays put when a
+; one-roll forecast replaces a two-roll one. The panel itself is as tall as its rows.
+
+[node name="ForecastCard" type="Control"]
+custom_minimum_size = Vector2(560, 146)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 560.0
+offset_bottom = 146.0
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("1_card")
+LedgerScene = ExtResource("4_ledger")
+Palette = ExtResource("5_pal")
+
+[node name="CardPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 0
+offset_right = 560.0
+offset_bottom = 94.0
+theme_type_variation = &"HudInset"
+
+[node name="Col" type="VBoxContainer" parent="CardPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="CardPanel/Col"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Rows" type="VBoxContainer" parent="CardPanel/Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Row0" parent="CardPanel/Col/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Row1" parent="CardPanel/Col/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HoverPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="HoverLedger" parent="HoverPanel" instance=ExtResource("4_ledger")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DetailsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="DetailsColumn" type="GridContainer" parent="DetailsPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12

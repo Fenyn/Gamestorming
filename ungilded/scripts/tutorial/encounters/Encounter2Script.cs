@@ -17,7 +17,7 @@ namespace Ungilded.Tutorial.Encounters;
 /// </summary>
 internal sealed class Encounter2Script : EncounterScript
 {
-	internal const string RecallTip = "Recall Knowledge, under Abilities, is a skill check. A success reveals one ??? "
+	internal const string RecallTip = "Recall Knowledge, under Skills, is a skill check. A success reveals one ??? "
 		+ "on the rat's card.";
 	internal const string HpTip = "HP doesn't refill between fights. At 0 HP a hero is dying.";
 	private const string RecallKnowledge = "recall-knowledge";
@@ -59,10 +59,10 @@ internal sealed class Encounter2Script : EncounterScript
 	{
 		var player = S.Player;
 		S.Hooks.ForceNextReveal(PrologueBestiary.SewerRatId, CreatureKnowledgeField.Strikes);
-		S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _rat1, RecallKnowledge, EncounterStage.Hit));
+		S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _rat1, RecallKnowledge, EncounterStage.Hit), PlayerOrderKind.Other, null);
 		S.Allow("Skills", "Recall Knowledge", "Back");
 		S.Release(gate);
-		if (!await S.StepUntilSpent(player, "e2_01_recall", Recall(_rat1, _rat2), RecallTip, "Recall Knowledge", "Abilities"))
+		if (!await S.StepUntilSpent(player, "e2_01_recall", Recall(_rat1, _rat2), RecallTip, "Recall Knowledge", "Skills"))
 			return;
 		S.Allow();
 
@@ -73,7 +73,7 @@ internal sealed class Encounter2Script : EncounterScript
 		S.ClearMove();
 
 		S.TargetOnly(_rat1);
-		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), 8);
+		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), PlayerOrderKind.Strike, _rat1, 8);
 		S.Allow("Strike");
 		if (!await S.StepUntilSpent(player, "e2_04_strike", Strike(_rat1), "Strike the rat.")) return;
 		S.Unlock();
@@ -88,8 +88,8 @@ internal sealed class Encounter2Script : EncounterScript
 		var script = new ScriptedTurn();
 		if (!EncounterStage.Adjacent(_rat2, S.Player) && S.ApproachTile(_rat2, S.Player) is { } tile)
 			script.StrideTo(tile, provokes: false);
-		S.Hooks.ScriptEnemyTurn(_rat2, round, script.Strike(S.Player).EndTurn());
-		S.Force(TutorialRolls.Strike(_rat2, S.Player, EncounterStage.Hit), 4);
+		S.Hooks.ScriptEnemyTurn(_rat2, round,
+			script.Strike(S.Player, () => S.Force(TutorialRolls.Strike(_rat2, S.Player, EncounterStage.Hit), 4)).EndTurn());
 	}
 
 	private async Task PlayerRoundTwo(TurnGate gate)
@@ -100,7 +100,7 @@ internal sealed class Encounter2Script : EncounterScript
 		await S.Rule("e2_06_hp", TutorialFocus.HpBar(player), HpTip, "HP", "dying");
 
 		S.Hooks.ForceNextReveal(PrologueBestiary.SewerRatId, CreatureKnowledgeField.AC);
-		S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _rat2, RecallKnowledge, EncounterStage.Hit));
+		S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _rat2, RecallKnowledge, EncounterStage.Hit), PlayerOrderKind.Other, null);
 		S.Allow("Skills", "Recall Knowledge", "Back");
 		if (!await S.StepUntilSpent(player, "e2_07_recall", Recall(_rat2), "Use Recall Knowledge on the other rat.",
 				"Recall Knowledge")) return;
@@ -108,13 +108,13 @@ internal sealed class Encounter2Script : EncounterScript
 		await S.Rule("e2_08_ac", TutorialFocus.KnowledgeRow(_rat2, CreatureKnowledgeField.AC), AcTip(_rat2), "every");
 
 		S.TargetOnly(_rat2);
-		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat2, EncounterStage.Hit), 6);
+		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat2, EncounterStage.Hit), PlayerOrderKind.Strike, _rat2, 6);
 		S.Allow("Strike");
 		await S.StepUntilSpent(player, "e2_09_strike", Strike(_rat2), "Strike the rat.");
 		S.Unlock();
 	}
 
-	private static TutorialFocus Recall(params ICharacter[] rats) => TutorialFocus.Command("Abilities") + TutorialFocus.Units(rats);
+	private static TutorialFocus Recall(params ICharacter[] rats) => TutorialFocus.Command("Recall Knowledge") + TutorialFocus.Units(rats);
 
 	private static TutorialFocus Strike(ICharacter rat) => TutorialFocus.Command("Strike") + TutorialFocus.Units(rat);
 }

@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using System.Linq;
+using PF2e.Core;
+using PF2e.Data;
+using PF2e.Import;
+using Ungilded.Presets;
+
+namespace Ungilded.Freeplay;
+
+public sealed record FreeplayEquipmentChoice(string Id, string Name, FreeplayAccess Access,
+    bool Starter, IReadOnlyList<string> Missing)
+{
+    public bool CanEquip => (Starter || Access.Owned) && Missing.Count == 0;
+    public string State => !Starter && !Access.Owned ? "Locked" : Missing.Count > 0 ? "Requires" : "Available";
+}
+
+/// <summary>Starting equipment at the current level retains its non-level assignment gates.</summary>
+public static class FreeplayEquipmentChoices
+{
+    public static IReadOnlyList<FreeplayEquipmentChoice> For(FreeplayHero hero, FreeplayEquipmentSlot slot,
+        PF2eCharacter character, FreeplayProgress progress)
+    {
+        var choices = new List<FreeplayEquipmentChoice>();
+        bool occupied = slot == FreeplayEquipmentSlot.OffHand
+            && character.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands;
+        void Add(string id, string name, bool owned, bool starter, int level, bool proficient, string proficiency)
+        {
+            var missing = new List<string>();
+            if (level > progress.StartingLevel) return;
+            if (!proficient) missing.Add(proficiency);
+            if (occupied) missing.Add("One free hand");
+            choices.Add(new(id, name, FreeplayAccess.Blueprint(owned), starter, missing));
+        }
+
+        if (slot == FreeplayEquipmentSlot.Weapon)
+            Add(hero.Weapon, RosterFeats.Name(hero.Weapon), true, true, 0, true, "");
+        else if (slot == FreeplayEquipmentSlot.Armor)
+        {
+            Add("", "Robes (unarmored)", true, true, 0, true, "");
+            foreach (var armor in FreeplayEquipment.ArmorBlueprints)
+                Add(armor.Id, armor.Name, progress.ArmorBlueprints.Contains(armor.Id), false, armor.Level,
+                    FreeplayEquipment.ArmorProficiency(character, armor.Tier) >= ProficiencyLevel.Trained,
+                    $"Trained {armor.Tier.ToString().ToLowerInvariant()} armor");
+            return choices;
+        }
+        else
+        {
+            Add("", "Free hand", true, true, 0, true, "");
+            Add("dagger", "Dagger", true, true, 0, FreeplayEquipment.Proficient(character, "dagger"), "Trained weapon proficiency");
+            if (hero.Class == "Rogue") Add("shortsword", "Shortsword", true, true, 0, true, "");
+            Add("shield", "Shield", true, true, 0, true, "");
+            foreach (string light in FreeplayLights.LoadoutIds)
+                Add(light, FreeplayLights.Name(light), true, true, 0, true, "");
+        }
+        foreach (var blueprint in FreeplayEquipment.Blueprints.OrderBy(b => b.Name))
+        {
+            if (FreeplayEquipment.IsShieldAttachment(blueprint.Weapon))
+            {
+                if (slot == FreeplayEquipmentSlot.OffHand)
+                    Add(blueprint.Weapon, FreeplayEquipment.ShieldSelectionName(blueprint.Weapon),
+                        progress.Blueprints.Contains(blueprint.Id), false, blueprint.Level, FreeplayEquipment.Proficient(character, blueprint.Weapon), "Trained weapon proficiency");
+                continue;
+            }
+            if (slot == FreeplayEquipmentSlot.OffHand
+                && GameDataLoader.FindEquipment(blueprint.Weapon)?.ToWeaponDefinition().Hands != HandRequirement.OneHand) continue;
+            Add(blueprint.Weapon, blueprint.Name, progress.Blueprints.Contains(blueprint.Id), false, blueprint.Level,
+                FreeplayEquipment.Proficient(character, blueprint.Weapon), "Trained weapon proficiency");
+        }
+        return choices.DistinctBy(choice => choice.Id).ToArray();
+    }
+}

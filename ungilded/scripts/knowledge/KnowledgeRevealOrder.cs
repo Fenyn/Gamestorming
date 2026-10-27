@@ -20,6 +20,7 @@ public static class KnowledgeRevealOrder
         new(CreatureKnowledgeField.FortSave, "Fort"),
         new(CreatureKnowledgeField.RefSave, "Ref"),
         new(CreatureKnowledgeField.WillSave, "Will"),
+        new(CreatureKnowledgeField.Perception, "Perception"),
         new(CreatureKnowledgeField.Speeds, "Speed"),
         new(CreatureKnowledgeField.Strikes, "Strikes"),
         new(CreatureKnowledgeField.Traits, "Traits"),

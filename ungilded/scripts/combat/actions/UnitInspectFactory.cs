@@ -9,8 +9,8 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Builds the hover-inspect snapshot for whatever stands on a tile, and owns the bestiary-knowledge
-/// gate that masks an unstudied creature's exact AC and HP.
+/// Builds the hover-inspect snapshot for whatever stands on a tile. <see cref="BestiaryGate"/> masks an
+/// unstudied creature's exact AC and HP.
 /// </summary>
 internal static class UnitInspectFactory
 {
@@ -25,25 +25,11 @@ internal static class UnitInspectFactory
     /// Recall Knowledge reveals those fields for its species. Allies are never gated. The masking is
     /// resolved here, as text, so the panel renders without knowing the rule.
     /// </summary>
-    internal static UnitInspectView? GetUnitInspect(BattleGrid grid, PF2eVec tile)
+    /// <param name="knowledge">The encounter's journal (the runtime's World.Knowledge); null leaves every field known.</param>
+    internal static UnitInspectView? GetUnitInspect(BattleGrid grid, PF2eVec tile, ICreatureKnowledgeProvider? knowledge)
     {
         var c = grid.GetGroundOccupant(tile);
-        return c == null ? null : BuildInspectView(c);
-    }
-
-    /// <summary>
-    /// Whether a creature's stat-block <paramref name="field"/> is known to the player. Reads the
-    /// game's <see cref="ICreatureKnowledgeProvider"/> through the engine locator, which
-    /// <c>GameState</c> is the only thing that ever sets. UNGATED (true) when there is no journal
-    /// wired (standalone combat scene, headless spike) or the subject has no species id — a
-    /// bestiary-less run must not read as "everything unknown".
-    /// </summary>
-    internal static bool IsCreatureFieldKnown(string? creatureId, CreatureKnowledgeField field)
-    {
-        var provider = CreatureKnowledgeLocator.Instance;
-        if (provider == null || string.IsNullOrEmpty(creatureId))
-            return true;
-        return provider.IsFieldRevealed(creatureId!, field);
+        return c == null ? null : BuildInspectView(c, knowledge);
     }
 
     /// <summary>The mark an unrevealed knowledge row shows.</summary>
@@ -52,13 +38,12 @@ internal static class UnitInspectFactory
     /// <summary>The card's knowledge rows for an enemy: AC, the three saves, weakness and
     /// abilities (its stat-block strikes), each "???" until Recall Knowledge reveals it. Empty for
     /// a party member.</summary>
-    internal static IReadOnlyList<JournalFact> KnowledgeRows(ICharacter c)
+    internal static IReadOnlyList<JournalFact> KnowledgeRows(ICharacter c, ICreatureKnowledgeProvider? knowledge)
     {
         if (c.CreatureStats is not { } stats) return System.Array.Empty<JournalFact>();
-        string? id = stats.CreatureId;
         JournalFact Row(CreatureKnowledgeField field, string label, bool wide, string? known = null)
         {
-            bool isKnown = IsCreatureFieldKnown(id, field);
+            bool isKnown = BestiaryGate.Known(knowledge, c, field);
             string value = isKnown ? known ?? CreatureFacts.Value(field, stats.SourceDefinition, stats.Data) : HiddenMark;
             return new JournalFact($"{label} {value}", isKnown, wide);
         }
@@ -100,19 +85,18 @@ internal static class UnitInspectFactory
         return modifiers == 0 ? $"AC {ac}" : $"AC {ac - modifiers} → {ac}";
     }
 
+    /// <param name="knowledge">The encounter's journal; null leaves every field known.</param>
     /// <param name="shownHp">The HP the board shows, which trails the live HP while a roll plays;
     /// null reads the live HP.</param>
-    internal static UnitInspectView BuildInspectView(ICharacter c, int? shownHp = null)
+    internal static UnitInspectView BuildInspectView(ICharacter c, ICreatureKnowledgeProvider? knowledge, int? shownHp = null)
     {
         var conditions = new List<string>(ConditionMarks.Labels(c));
         if (c.Equipment?.IsShieldRaised == true)
             conditions.Add("Shield Raised");
 
-        // Only creatures (enemies with a stat block) are gated; PC sheets have no CreatureStats.
-        string? creatureId = c.CreatureStats?.CreatureId;
         bool isCreature = c.CreatureStats != null;
-        bool acKnown = !isCreature || IsCreatureFieldKnown(creatureId, CreatureKnowledgeField.AC);
-        bool hpKnown = !isCreature || IsCreatureFieldKnown(creatureId, CreatureKnowledgeField.MaxHP);
+        bool acKnown = BestiaryGate.Known(knowledge, c, CreatureKnowledgeField.AC);
+        bool hpKnown = BestiaryGate.Known(knowledge, c, CreatureKnowledgeField.MaxHP);
 
         int hp = shownHp ?? c.Health?.CurrentHP ?? 0;
         int maxHp = c.Health?.MaxHP ?? 0;
@@ -134,8 +118,8 @@ internal static class UnitInspectFactory
             AcText = acKnown ? AcPair(c, ac) : "AC ?",
             HpText = hpKnown ? $"{hp}/{maxHp}" : "?/?",
             // Hidden creature facts are a rule wherever a journal is wired: the card lists them as ???.
-            KnowledgeRows = CreatureKnowledgeLocator.Instance != null
-                ? KnowledgeRows(c) : System.Array.Empty<JournalFact>(),
+            KnowledgeRows = knowledge != null
+                ? KnowledgeRows(c, knowledge) : System.Array.Empty<JournalFact>(),
         };
     }
 }

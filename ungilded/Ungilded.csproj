@@ -6,6 +6,9 @@
     <RootNamespace>Ungilded</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="F:\dev\Pf2e.Core\Pf2e.Core\Pf2e.Core.csproj" />
+    <Compile Remove="tests/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(Pf2eCoreProject)" SetConfiguration="Configuration=Debug" />
   </ItemGroup>
 </Project>

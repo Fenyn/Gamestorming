@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/GroundItems3D.cs" id="1_ground"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="2_icons"]
+
+[node name="GroundItems" type="Node3D"]
+script = ExtResource("1_ground")
+Icons = ExtResource("2_icons")
+PixelSize = 0.016
+Lift = 0.22

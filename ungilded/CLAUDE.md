@@ -33,6 +33,8 @@ On-screen text follows the repo rule "A screen is not a narrator" in `G:\Godot\G
 ## Sprites
 
 - The style target is the shipped cast: the Player, the Friend and the 11 creature bases. `design/sprite-style/README.md` measures them, names the style axis by axis, lists every material ramp and gives the brief fields and checks. Read it before drawing or briefing any sprite, and build with the `aseprite-sprite-studio` skill.
+- Do not use Paizo or other published Pathfinder art, crops, or image-generated drafts based on that art as imagegen inputs, tracing bases, or appearance targets. Design original sprites from creature facts and use only approved project-owned or permitted references for style. Permission to use PF2e rules data does not grant permission to use the art.
+- Licensing work before distribution is recorded in `legal/ORC_REVIEW.md`. The full review is deferred at the user's request.
 
 ## Godot
 

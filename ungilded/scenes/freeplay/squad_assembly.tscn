@@ -1,0 +1,388 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/SquadAssembly.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/squad_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/squad_card.tscn" id="card"]
+[ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/roster_row.tscn" id="roster_row"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/assembly_choice.tscn" id="choice"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_slot_bar.tscn" id="slot_bar"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_ranks.tscn" id="spell_ranks"]
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.3, 0.62, 1)
+colors = PackedColorArray(0.015, 0.025, 0.03, 0.5, 0.015, 0.025, 0.03, 0, 0.015, 0.025, 0.03, 0, 0.015, 0.025, 0.03, 0.85)
+[sub_resource type="GradientTexture2D" id="Vignette"]
+gradient = SubResource("Fade")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[node name="SquadAssembly" type="Control"]
+
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+CardScene = ExtResource("card")
+RosterRowScene = ExtResource("roster_row")
+ChoiceScene = ExtResource("choice")
+StagePanelEdges = Vector2(0.35, 0.68)
+SpellbookLeftBounds = Rect2(0.03, 0.18, 0.275, 0.5)
+SpellbookDetailBounds = Rect2(0.32, 0.18, 0.65, 0.5)
+SpellbookSubtitleBounds = Rect2(0.03, 0.1, 0.275, 0.05)
+theme = ExtResource("theme")
+texture_filter = 1
+
+[node name="Stage" type="SubViewportContainer" parent="."]
+
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+mouse_filter = 2
+
+[node name="StageViewport" type="SubViewport" parent="Stage"]
+unique_name_in_owner = true
+size = Vector2i(1920, 1080)
+own_world_3d = true
+render_target_update_mode = 4
+msaa_3d = 1
+
+[node name="SquadStage" parent="Stage/StageViewport" instance=ExtResource("stage")]
+unique_name_in_owner = true
+
+
+[node name="Vignette" type="TextureRect" parent="."]
+
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("Vignette")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Camp" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Header" type="VBoxContainer" parent="Camp"]
+
+layout_mode = 1
+anchor_left = 0.02
+anchor_top = 0.035
+anchor_right = 0.28
+anchor_bottom = 0.22
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Camp/Header"]
+
+layout_mode = 2
+text = "Assemble party"
+theme_type_variation = &"SquadHeading"
+
+[node name="Rule" type="HSeparator" parent="Camp/Header"]
+
+layout_mode = 2
+
+[node name="CampStatus" type="Label" parent="Camp/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="CampNotice" type="Label" parent="Camp/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.73, 0.48, 1)
+
+[node name="Resources" type="VBoxContainer" parent="Camp"]
+
+layout_mode = 1
+anchor_left = 0.78
+anchor_top = 0.04
+anchor_right = 0.97
+anchor_bottom = 0.17
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Points" type="Label" parent="Camp/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="ProgressText" type="Label" parent="Camp/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="RosterProgress" type="ProgressBar" parent="Camp/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 6)
+theme_type_variation = &"RosterProgress"
+show_percentage = false
+
+[node name="Cards" type="HBoxContainer" parent="Camp"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.18
+anchor_top = 0.675
+anchor_right = 0.82
+anchor_bottom = 0.925
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="CampTitle" type="Button" parent="Camp"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.02
+anchor_top = 0.955
+anchor_right = 0.1
+anchor_bottom = 0.99
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+
+[node name="Nav" type="HBoxContainer" parent="Camp"]
+
+layout_mode = 1
+anchor_left = 0.23
+anchor_top = 0.955
+anchor_right = 0.85
+anchor_bottom = 0.99
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Heroes" type="Button" parent="Camp/Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Roster"
+theme_override_font_sizes/font_size = 18
+
+[node name="Unlocks" type="Button" parent="Camp/Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Feats & archetypes"
+theme_override_font_sizes/font_size = 18
+
+[node name="Blueprints" type="Button" parent="Camp/Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blueprints"
+theme_override_font_sizes/font_size = 18
+
+[node name="Achievements" type="Button" parent="Camp/Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Achievements"
+theme_override_font_sizes/font_size = 18
+
+[node name="Bestiary" type="Button" parent="Camp/Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bestiary"
+theme_override_font_sizes/font_size = 18
+
+[node name="Depart" type="Button" parent="Camp"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.875
+anchor_top = 0.93
+anchor_right = 0.98
+anchor_bottom = 0.99
+grow_horizontal = 2
+grow_vertical = 2
+text = "Depart"
+theme_type_variation = &"AccentButton"
+theme_override_font_sizes/font_size = 27
+
+[node name="Details" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+
+[node name="LibraryShade" type="ColorRect" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.025, 0.03, 0.65)
+mouse_filter = 2
+
+[node name="DetailTitle" type="Label" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.035
+anchor_right = 0.9
+anchor_bottom = 0.09
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"SquadHeading"
+
+[node name="DetailSubtitle" type="Label" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.1
+anchor_right = 0.95
+anchor_bottom = 0.15
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="SpellbookRanks" parent="Details" instance=ExtResource("spell_ranks")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.32
+anchor_top = 0.1
+anchor_right = 0.97
+anchor_bottom = 0.15
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DetailLeft" type="PanelContainer" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.18
+anchor_right = 0.305
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+
+[node name="DetailLeftContent" type="VBoxContainer" parent="Details/DetailLeft"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailLeftScroll" type="ScrollContainer" parent="Details/DetailLeft/DetailLeftContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="DetailLeftRows" type="VBoxContainer" parent="Details/DetailLeft/DetailLeftContent/DetailLeftScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SpellbookResourceDivider" type="HSeparator" parent="Details/DetailLeft/DetailLeftContent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SpellbookResources" type="VBoxContainer" parent="Details/DetailLeft/DetailLeftContent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DetailMiddle" type="PanelContainer" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.32
+anchor_top = 0.18
+anchor_right = 0.665
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+
+[node name="DetailMiddleScroll" type="ScrollContainer" parent="Details/DetailMiddle"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DetailMiddleRows" type="VBoxContainer" parent="Details/DetailMiddle/DetailMiddleScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="DetailRight" type="PanelContainer" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.68
+anchor_top = 0.18
+anchor_right = 0.97
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+
+[node name="DetailRightScroll" type="ScrollContainer" parent="Details/DetailRight"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DetailRightRows" type="VBoxContainer" parent="Details/DetailRight/DetailRightScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SpellbookSlotBar" parent="Details" instance=ExtResource("slot_bar")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.70
+anchor_right = 0.97
+anchor_bottom = 0.91
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Back" type="Button" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.94
+anchor_right = 0.15
+anchor_bottom = 0.985
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back to party"

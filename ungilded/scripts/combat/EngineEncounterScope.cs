@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using PF2e.Actions;
 using PF2e.AI;
@@ -13,36 +14,38 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Owns the engine globals that one encounter claims: the TurnManager / CombatantRegistry
-/// singletons, the grid's tile delegates, the spatial (flanking / cover / line) delegates, the
-/// ReactionManager and its two static policies, the forced-movement executor, and Step destination
-/// validation. The constructor claims them all and remembers each instance it installed.
+/// Owns the encounter runtime, spatial providers, reaction subscriptions, world references,
+/// planning services, spell zones and the runtime's movement policy (forced-movement grid,
+/// push-rider routing and Step validation). The constructor remembers each service it wired.
 ///
-/// <para><b>Why ownership is tracked.</b> Every one of these is a process-wide static, and a new
-/// encounter overwrites all of them. A scope that is disposed AFTER a newer scope started must
-/// therefore release nothing it no longer owns — anything else would strip the live encounter's
-/// wiring and break the fight in progress. The newest scope is <see cref="_live"/>, and
-/// <see cref="Dispose"/> releases the shared statics only while this scope is still it.</para>
-///
-/// <para>Delegate identity alone cannot decide ownership: the compiler caches the delegate it builds
-/// for a static method group or a closure-free lambda, so two encounters that wire the same code get
-/// the SAME delegate instance. The reference checks below stay as a second guard for globals set
-/// outside a scope, but <see cref="_live"/> is what makes a stale dispose safe.</para>
+/// Code that drives a scope enters its runtime, and code outside never sees it, so any number of
+/// scopes can run at once. Construction rolls back partial setup on failure.
+/// Disposal cancels this scope's awaited reaction policies and movement gates before it releases
+/// the services. The runtime also owns session execution and guarded presenter waits. Callbacks
+/// that start other work must observe Cancellation themselves; disposal cannot forcibly stop
+/// arbitrary callback code.
 /// </summary>
 public sealed class EngineEncounterScope : IDisposable
 {
-    /// <summary>This encounter's turn manager (also installed as TurnManager.Instance).</summary>
+    /// <summary>This encounter's turn manager.</summary>
     public TurnManager Turns { get; }
 
-    /// <summary>This encounter's combatant registry (also installed as CombatantRegistry.Instance).</summary>
+    /// <summary>This encounter's combatant registry.</summary>
     public CombatantRegistry Registry { get; }
 
     /// <summary>This encounter's reaction manager, already subscribed to the reaction events.</summary>
     public ReactionManager Reactions { get; }
     public SharedHealthEffects SharedHealth { get; }
+    public EncounterRuntime Runtime { get; } = new();
+    public CancellationToken Cancellation => _cancellation;
+
+    /// <summary>This encounter's spell zones. The board draws them.</summary>
+    public SpellZoneBridge SpellZones { get; }
 
     private readonly BattleGrid _grid;
-    private readonly IDisposable _spatial;
+    private readonly IDisposable? _spatial;
+    private readonly IDisposable? _counteractRiders;
+    private readonly CancellationToken _cancellation;
     private readonly Func<ICharacter, bool> _isPlayerControlled;
     private readonly Func<ReactionPromptContext, Task<bool>> _reactionPolicy;
     private readonly Func<ICharacter, PF2eVec, string?> _validateStep;
@@ -64,13 +67,7 @@ public sealed class EngineEncounterScope : IDisposable
 
     private bool _disposed;
 
-    /// <summary>
-    /// The scope that currently owns the engine globals: the most recent one constructed. Static,
-    /// because the globals it guards are static — there is exactly one owner per process.
-    /// </summary>
-    private static EngineEncounterScope? _live;
-
-    /// <param name="grid">The encounter's grid. Tile, spatial and forced-movement globals point at it.</param>
+    /// <param name="grid">The encounter's grid. The runtime's tile, spatial and forced-movement services point at it.</param>
     /// <param name="isPlayerControlled">Reaction ownership test (ReactionManager.IsPlayerControlled).</param>
     /// <param name="reactionPolicy">Player reaction decision (ReactionManager.PlayerReactionPolicy).</param>
     /// <param name="validateStep">Step destination legality (StepAction.ValidateDestination).</param>
@@ -78,7 +75,7 @@ public sealed class EngineEncounterScope : IDisposable
     /// <param name="movementGate">Awaited at every tile exit of a Stride BEFORE the movement
     /// reactions, so a tutorial can hold an enemy mid-stride ahead of the Reactive Strike prompt.</param>
     /// <param name="knowledge">The journal that masks unrevealed creature fields
-    /// (CreatureKnowledgeLocator.Instance). Null leaves every field known.</param>
+    /// (the runtime's World.Knowledge). Null leaves every field known.</param>
     public EngineEncounterScope(
         BattleGrid grid,
         Func<ICharacter, bool> isPlayerControlled,
@@ -87,146 +84,176 @@ public sealed class EngineEncounterScope : IDisposable
         Func<ICharacter, AIProfile, AIProfile>? aiProfile = null,
         Func<BeforeMoveEventArgs, Task>? movementGate = null,
         ICreatureKnowledgeProvider? knowledge = null)
+        : this(grid, isPlayerControlled, reactionPolicy, validateStep, aiProfile, movementGate,
+            knowledge, SpatialDelegates.Wire) { }
+
+    // The adapter seam also lets lifecycle checks fail after grid wiring and verify rollback.
+    internal EngineEncounterScope(BattleGrid grid, Func<ICharacter, bool> isPlayerControlled,
+        Func<ReactionPromptContext, Task<bool>> reactionPolicy,
+        Func<ICharacter, PF2eVec, string?> validateStep,
+        Func<ICharacter, AIProfile, AIProfile>? aiProfile, Func<BeforeMoveEventArgs, Task>? movementGate,
+        ICreatureKnowledgeProvider? knowledge, Func<BattleGrid, EncounterSpatial, CombatantRegistry, IDisposable> wireSpatial)
     {
+        ArgumentNullException.ThrowIfNull(grid);
+        ArgumentNullException.ThrowIfNull(isPlayerControlled);
+        ArgumentNullException.ThrowIfNull(reactionPolicy);
+        ArgumentNullException.ThrowIfNull(validateStep);
+        ArgumentNullException.ThrowIfNull(wireSpatial);
         _grid = grid;
+        _cancellation = Runtime.Cancellation;
 
-        // Engine singletons (mirrors BattleSimulator's constructor).
-        // Delve rulings (user, 2026-09-27): combatants may react before their first turn, and a
-        // Delay may return after a combatant who acts next round.
-        Turns = new TurnManager { ReactionsBeforeFirstTurn = true, DelayAcrossRounds = true };
-        TurnManager.Instance = Turns;
-        Registry = new CombatantRegistry();
-        CombatantRegistry.Instance = Registry;
-
-        grid.WireDelegates();
-        _tileElevation = AreaCalculator.GetTileElevation;
-        _characterAltitude = AreaCalculator.GetCharacterAltitudeFeet;
-        _movementCost = TileEffectRules.TileMovementCostModifier;
-        _blockedByZone = TileEffectRules.TileBlockedByZone;
-        _concealmentDc = TileEffectRules.TileConcealmentDC;
-        _balanceDc = TileEffectRules.TileBalanceDC;
-
-        _spatial = SpatialDelegates.Wire(grid);
-
-        // Reactions: a subscribed ReactionManager OWNS damage delivery (its damage handler runs
-        // reactions then calls the applyDamage continuation). It replaces the old pass-through — never
-        // both, or the multicast event would deliver damage twice.
-        SharedHealth = new SharedHealthEffects(() => ReferenceEquals(_live,this));
-        // Movement reaction handlers run in subscription order, so the gate goes in first.
-        if (movementGate != null)
+        try
         {
-            _movementGate = args => movementGate(args);
-            ReactionEvents.OnMovementReactionCheck += _movementGate;
+            using var binding = Runtime.Enter();
+            // Delve rulings (user, 2026-09-27): combatants may react before their first turn, and a
+            // Delay may return after a combatant who acts next round.
+            Registry = new CombatantRegistry();
+            Runtime.World.Registry = Registry;
+            Turns = new TurnManager(Runtime, Registry) { ReactionsBeforeFirstTurn = true, DelayAcrossRounds = true };
+            Runtime.World.Turns = Turns;
+
+            var spatial = Runtime.Spatial;
+            grid.WireDelegates(spatial);
+            _tileElevation = spatial.GetTileElevation;
+            _characterAltitude = spatial.GetCharacterAltitudeFeet;
+            _movementCost = spatial.TileMovementCostModifier;
+            _blockedByZone = spatial.TileBlockedByZone;
+            _concealmentDc = spatial.TileConcealmentDC;
+            _balanceDc = spatial.TileBalanceDC;
+
+            // Reactions: a subscribed ReactionManager OWNS damage delivery (its damage handler runs
+            // reactions then calls the applyDamage continuation). It replaces the old pass-through — never
+            // both, or the multicast event would deliver damage twice.
+            SharedHealth = new SharedHealthEffects(Runtime);
+            // Movement reaction handlers run in subscription order, so the gate goes in first.
+            if (movementGate != null)
+            {
+                _movementGate = args => AwaitOwned(() => movementGate(args));
+                Runtime.Reactions.OnMovementReactionCheck += _movementGate;
+            }
+            Reactions = new ReactionManager(Runtime, Registry);
+            Reactions.Subscribe();
+            _isPlayerControlled = isPlayerControlled;
+            Runtime.Reactions.IsPlayerControlled = _isPlayerControlled;
+            _reactionPolicy = context => AwaitOwned(() => reactionPolicy(context));
+            Runtime.Reactions.PlayerReactionPolicy = _reactionPolicy;
+
+            // Forced movement (Shove push/follow, Tumble Through exit-move, push-strike riders) resolves
+            // against this grid, and this runtime's policy routes push riders.
+            Runtime.MovementPolicy.Grid = grid;
+            Runtime.MovementPolicy.InstallForcedMovement();
+
+            _validateStep = validateStep;
+            // The engine delegate is un-annotated; the delegate legally returns null for "legal step".
+            Runtime.MovementPolicy.ValidateStep = _validateStep!;
+
+            // Who plans with which AI profile. Null leaves every actor on the engine's own resolution.
+            _aiProfile = aiProfile;
+            Runtime.Planning.ProfileOverride = _aiProfile;
+
+            // Flanking and reactive-strike exposure for the planner. Without it the AI cannot tell a
+            // flanking tile from any other, and walks through free swings.
+            CombatQueries = new RegistryCombatQueries(Runtime, Registry);
+            Runtime.Planning.CombatQueries = CombatQueries;
+
+            _knowledge = knowledge;
+            Runtime.World.Knowledge = _knowledge;
+            _spatial = wireSpatial(grid, Runtime.Spatial, Registry);
+            SpellZones = SpellZoneBridge.Attach(Runtime, grid);
+            _counteractRiders = PF2e.Spellcasting.Counteract.CounteractRiders.Install(Runtime);
         }
-        Reactions = new ReactionManager();
-        Reactions.Subscribe();
-        _isPlayerControlled = isPlayerControlled;
-        ReactionManager.IsPlayerControlled = _isPlayerControlled;
-        _reactionPolicy = reactionPolicy;
-        ReactionManager.PlayerReactionPolicy = _reactionPolicy;
-
-        // Forced movement (Shove push/follow, Tumble Through exit-move, push-strike riders) resolves
-        // against this grid. Install() routes push-rider events so rider displacement moves creatures.
-        ForcedMovementExecutor.Grid = grid;
-        ForcedMovementExecutor.Install();
-
-        _validateStep = validateStep;
-        // The engine field is un-annotated; the delegate legally returns null for "legal step".
-        StepAction.ValidateDestination = _validateStep!;
-
-        // Who plans with which AI profile. Null leaves every actor on the engine's own resolution.
-        _aiProfile = aiProfile;
-        if (_aiProfile != null)
-            AIContextBuilder.ProfileOverride = _aiProfile;
-
-        // Flanking and reactive-strike exposure for the planner. Without it the AI cannot tell a
-        // flanking tile from any other, and walks through free swings.
-        CombatQueries = new UngildedCombatQueries();
-        AIContextBuilder.CombatQueries = CombatQueries;
-
-        _knowledge = knowledge;
-        if (_knowledge != null)
-            CreatureKnowledgeLocator.Instance = _knowledge;
-
-        // Claimed last: from here on this scope is the owner, and an older scope's Dispose is a no-op
-        // for every shared static below.
-        _live = this;
+        catch
+        {
+            Dispose();
+            throw;
+        }
     }
 
-    /// <summary>Empty the DiceRoller override queues when this scope still owns the globals: the
-    /// encounter ended and its forced rolls must not reach the next one.</summary>
-    public void ReleaseDiceOverrides()
+    private async Task AwaitOwned(Func<Task> start)
     {
-        if (ReferenceEquals(_live, this)) DiceRoller.ClearAllOverrides();
+        using var binding = Runtime.Enter();
+        await Runtime.Lifetime.AwaitAsync(start);
     }
 
-    /// <summary>Release every global this scope still owns. Idempotent; safe on a stale scope.</summary>
+    private async Task<T> AwaitOwned<T>(Func<Task<T>> start)
+    {
+        using var binding = Runtime.Enter();
+        return await Runtime.Lifetime.AwaitAsync(start);
+    }
+
+    /// <summary>Empty the runtime's forced-dice queues: the encounter ended and its forced rolls
+    /// must not reach a later check.</summary>
+    public void ReleaseDiceOverrides() => Runtime.Random.ClearAllOverrides();
+
+    /// <summary>Release every service this scope wired. Idempotent.</summary>
     public void Dispose()
     {
         if (_disposed) return;
         _disposed = true;
+        try { Runtime.Cancel(); }
+        finally
+        {
+            try { ReleaseServices(); }
+            finally { Runtime.Dispose(); }
+        }
+    }
 
-        // Instance-scoped work runs whatever the ownership: Unsubscribe detaches only THIS manager's
-        // handlers, and the two singleton clears below identity-check their own instances.
-        SharedHealth.Dispose();
+    private void ReleaseServices()
+    {
+        using var binding = Runtime.EnterForCleanup();
+
+        SharedHealth?.Dispose();
+        _counteractRiders?.Dispose();
         if (_movementGate != null)
-            ReactionEvents.OnMovementReactionCheck -= _movementGate;
-        Reactions.Unsubscribe();
-        // Unsubscribe also clears the shared reaction-strike bridge, which it matches by STATIC method
-        // identity — so a stale scope strips it from a manager that is still live. Put it back.
-        if (ReactionManager.Instance != null && ReactionStrikeBridge.Execute == null)
-            ReactionStrikeBridge.Execute = ReactionStrikeResolver.Execute;
-
-        if (ReferenceEquals(TurnManager.Instance, Turns))
-            TurnManager.Instance = null!;
-        if (ReferenceEquals(CombatantRegistry.Instance, Registry))
-            CombatantRegistry.Instance = null!;
-
-        // Everything below is a shared static that a newer scope may already have overwritten. Only
-        // the live owner releases it.
-        if (!ReferenceEquals(_live, this))
-            return;
-        _live = null;
+            Runtime.Reactions.OnMovementReactionCheck -= _movementGate;
+        Reactions?.Unsubscribe();
+        if (Turns != null) TurnEndCountdown.ClearAll(Turns);
+        Runtime.MovementPolicy.UninstallForcedMovement();
+        if (ReferenceEquals(Runtime.MovementPolicy.Grid, _grid))
+            Runtime.MovementPolicy.Grid = null!;
+        if (ReferenceEquals(Runtime.MovementPolicy.ValidateStep, _validateStep))
+            Runtime.MovementPolicy.ValidateStep = null!;
+        if (ReferenceEquals(Runtime.World.Turns, Turns))
+            Runtime.World.Turns = null!;
+        if (ReferenceEquals(Runtime.World.Registry, Registry))
+            Runtime.World.Registry = null!;
 
         // A forced roll left over from this fight must not decide the next one.
-        DiceRoller.ClearAllOverrides();
+        Runtime.Random.ClearAllOverrides();
 
-        if (_knowledge != null && ReferenceEquals(CreatureKnowledgeLocator.Instance, _knowledge))
-            CreatureKnowledgeLocator.Instance = null!;
+        // A cancelled scene can leave a reaction task tracked or a strike claim open; the next
+        // encounter must not await the one or match the other.
+        Runtime.Cancel();
+        Runtime.Events.ClearStrikeClaims();
 
-        if (ReferenceEquals(ReactionManager.IsPlayerControlled, _isPlayerControlled))
-            ReactionManager.IsPlayerControlled = null;
-        if (ReferenceEquals(ReactionManager.PlayerReactionPolicy, _reactionPolicy))
-            ReactionManager.PlayerReactionPolicy = null;
+        if (ReferenceEquals(Runtime.World.Knowledge, _knowledge))
+            Runtime.World.Knowledge = null!;
 
-        if (ReferenceEquals(StepAction.ValidateDestination, _validateStep))
-            StepAction.ValidateDestination = null;
+        if (ReferenceEquals(Runtime.Reactions.IsPlayerControlled, _isPlayerControlled))
+            Runtime.Reactions.IsPlayerControlled = null;
+        if (ReferenceEquals(Runtime.Reactions.PlayerReactionPolicy, _reactionPolicy))
+            Runtime.Reactions.PlayerReactionPolicy = null;
 
-        if (_aiProfile != null && ReferenceEquals(AIContextBuilder.ProfileOverride, _aiProfile))
-            AIContextBuilder.ProfileOverride = null!;
+        if (ReferenceEquals(Runtime.Planning.ProfileOverride, _aiProfile))
+            Runtime.Planning.ProfileOverride = null!;
 
-        if (ReferenceEquals(AIContextBuilder.CombatQueries, CombatQueries))
-            AIContextBuilder.CombatQueries = null!;
+        if (ReferenceEquals(Runtime.Planning.CombatQueries, CombatQueries))
+            Runtime.Planning.CombatQueries = null!;
 
-        _spatial.Dispose();
+        _spatial?.Dispose();
 
-        if (ReferenceEquals(ForcedMovementExecutor.Grid, _grid))
-        {
-            ForcedMovementExecutor.Uninstall();
-            ForcedMovementExecutor.Grid = null;
-        }
-
-        if (ReferenceEquals(AreaCalculator.GetTileElevation, _tileElevation))
-            AreaCalculator.GetTileElevation = null;
-        if (ReferenceEquals(AreaCalculator.GetCharacterAltitudeFeet, _characterAltitude))
-            AreaCalculator.GetCharacterAltitudeFeet = null;
-        if (ReferenceEquals(TileEffectRules.TileMovementCostModifier, _movementCost))
-            TileEffectRules.TileMovementCostModifier = null;
-        if (ReferenceEquals(TileEffectRules.TileBlockedByZone, _blockedByZone))
-            TileEffectRules.TileBlockedByZone = null;
-        if (ReferenceEquals(TileEffectRules.TileConcealmentDC, _concealmentDc))
-            TileEffectRules.TileConcealmentDC = null;
-        if (ReferenceEquals(TileEffectRules.TileBalanceDC, _balanceDc))
-            TileEffectRules.TileBalanceDC = null;
+        var spatial = Runtime.Spatial;
+        if (ReferenceEquals(spatial.GetTileElevation, _tileElevation))
+            spatial.GetTileElevation = null;
+        if (ReferenceEquals(spatial.GetCharacterAltitudeFeet, _characterAltitude))
+            spatial.GetCharacterAltitudeFeet = null;
+        if (ReferenceEquals(spatial.TileMovementCostModifier, _movementCost))
+            spatial.TileMovementCostModifier = null;
+        if (ReferenceEquals(spatial.TileBlockedByZone, _blockedByZone))
+            spatial.TileBlockedByZone = null;
+        if (ReferenceEquals(spatial.TileConcealmentDC, _concealmentDc))
+            spatial.TileConcealmentDC = null;
+        if (ReferenceEquals(spatial.TileBalanceDC, _balanceDc))
+            spatial.TileBalanceDC = null;
     }
 }

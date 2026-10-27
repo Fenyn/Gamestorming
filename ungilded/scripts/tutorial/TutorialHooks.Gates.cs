@@ -100,28 +100,39 @@ public sealed partial class TutorialHooks
     internal Task RaiseFinished(BattleResult result) => Run(_encounterFinished, c => c(result));
     internal Task RaisePartyWiped() => Run(_partyWiped, c => c());
 
-    /// <summary>Damage callbacks, then any HP threshold the new HP crossed for the first time.</summary>
+    /// <summary>Damage callbacks, then any HP threshold the new HP crossed for the first time. A
+    /// blow that drops the unit to 0 HP or kills it marks its thresholds fired without running them:
+    /// the death plays instead.</summary>
     internal async Task RaiseDamage(ICharacter unit, int hp)
     {
-        await Run(_damageTaken, c => c(unit, hp));
+        var runtime = _runtime;
+        await Guard(runtime, () => Run(_damageTaken, c => c(unit, hp)));
+        bool down = hp <= 0 || unit.Health?.IsDead == true;
         foreach (var threshold in _thresholds.ToArray())
         {
             if (threshold.Fired || !ReferenceEquals(threshold.Unit, unit) || unit.Health == null) continue;
             int limit = (int)MathF.Floor(unit.Health.MaxHP * threshold.Fraction);
             if (hp > limit) continue;
             threshold.Fired = true;
-            await threshold.Callback();
+            if (!down) await Guard(runtime, threshold.Callback);
         }
     }
 
     /// <summary>Await each callback in registration order. A snapshot, so a callback may register
-    /// or dispose others.</summary>
-    private static async Task Run<T>(List<T> callbacks, Func<T, Task> invoke)
+    /// or dispose others. The runtime is read once, so a later rebinding cannot resume a cancelled chain.</summary>
+    private async Task Run<T>(List<T> callbacks, Func<T, Task> invoke)
     {
+        var runtime = _runtime;
+        runtime?.ThrowIfCancellationRequested();
         if (callbacks.Count == 0) return;
         foreach (var callback in callbacks.ToArray())
-            await invoke(callback);
+            await Guard(runtime, () => invoke(callback));
     }
+
+    // Guard each callback, since cancelling the caller alone cannot stop a suspended callback list.
+    // Unbound hooks (a rules check with no session) run the callback as given.
+    private static Task Guard(EncounterRuntime? runtime, Func<Task> callback)
+        => runtime != null ? runtime.Lifetime.AwaitAsync(callback) : callback();
 
     private static IDisposable Add<T>(List<T> list, T callback)
     {

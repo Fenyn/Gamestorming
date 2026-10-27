@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[node name="LedgerLine" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+
+[node name="Value" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2

@@ -109,6 +109,9 @@ public partial class PrologueRunSpike
         }
         if (popup.StepShowing && popup.Current is { } step && !_tipsSeen.Contains(step))
         {
+            // The tutorial shows the tip before the released turn gate resumes the session.
+            // Sample the menu once PlayerTurnStarted has initialized it, before giving orders.
+            if (step.Id is ("e3_20_free" or "e3_24_free") && !scene.Session.PlayerTurnActive) return;
             NoteGuidedTurnStart(scene, step.Id);
             await CaptureTip(scene, step);
             return;
@@ -200,13 +203,13 @@ public partial class PrologueRunSpike
             return ClickTarget(scene, controller, session);
         if (bar.IsChipEnabled("Recall Knowledge"))
         {
-            Press(scene, "Abilities");
+            Press(scene, "Recall Knowledge");
             controller.BeginSkill(RecallKnowledge);
             return true;
         }
         if (bar.IsChipEnabled(FlaskEntry))
         {
-            Press(scene, "Abilities");
+            Press(scene, FlaskEntry);
             controller.BeginSkill(FlaskId);
             return true;
         }

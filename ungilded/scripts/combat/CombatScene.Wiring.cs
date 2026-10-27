@@ -1,62 +1,72 @@
-using System.Collections.Generic;
+using System.Linq;
 using Ungilded.UI;
 using Godot;
 
 namespace Ungilded.Combat;
 
-/// <summary>Controller, action bar and session wiring, the board input handlers and the result.</summary>
+/// <summary>Routes between the components, the controller, the session and the persistent HUD
+/// nodes; the board input handlers and the result.</summary>
 public partial class CombatScene
 {
+    /// <summary>Component signals; the components outlive encounters, so this runs once.</summary>
+    private void WireComponents()
+    {
+        _encounter.Stopping += OnEncounterStopping;
+        _encounter.Cancelled += OnEncounterCancelled;
+        _targeting.TargetPreviewed += _projector.NotePlayerTarget;
+        _targeting.ModeChanging += _projector.ClearPartyFocus;
+        _targeting.PartyMemberPicked += FocusPartyMember;
+        _tutorial.Changed += () => InEncounter(() =>
+        {
+            RefreshControlLock();
+            if (_session != null) _cards.Refresh();
+        });
+    }
+
     private void WireControllerToView()
     {
+        var controller = _controller;
         _session.CombatantRemoved += character =>
         {
-            _tacticalUnits.Remove(character.UniqueId);
-            if (_focusedMember == character.UniqueId) _focusedMember = null;
+            _board.Units.Remove(character.UniqueId);
+            _projector.ForgetUnit(character);
             _presenter.RetireUnit(character);
-            RefreshBarVisibility();
+            _projector.RefreshBarVisibility();
         };
-        _controller.HighlightsChanged += (tiles, kind) => _overlay.SetHighlights(tiles, kind);
-        _controller.MoveBandsChanged += bands =>
+        _session.CombatantRestored += character =>
         {
-            _lastBands = bands;
-            _moveBands.SetBands(bands);
-            _overlay.SetPathBands(bands);
+            if (_board.Units.For(character) == null) AddUnitVisual(character);
+            _ruleViews?.MarkTokensDirty();
+            _projector.RefreshBarVisibility();
         };
-        _controller.HoverTileChanged += tile => _moveBands.SetHoverTile(tile);
-        _controller.MoveHoverChanged += hover =>
+        _targeting.Bind(controller);
+        controller.ButtonStateChanged += state => _actionBar.Render(_tutorial.WithMoveHint(state));
+        controller.ModeChanged += _ => _projector.RefreshCommandPrompt();
+        controller.MoveLayerChanged += _projector.RefreshCommandPrompt;
+        controller.ModeChanged += _ => _projector.RefreshMenuShown();
+        controller.BusyChanged += _ => { _projector.RefreshMenuShown(); _projector.RefreshCommandPrompt(); };
+        controller.EndTurnRequested += () => _session.RequestEndPlayerTurn();
+        controller.DelayBlockedReason = character => _session.DelayBlockedReason(character);
+        controller.DelayAnchors = _ => _session.GetDelayAnchors();
+        controller.DelayAnchorsChanged += ids =>
         {
-            _actionBar.SetMoveHint(hover);
-            _inspectPanel.PreviewSpend(hover?.Actions ?? 0);
-        };
-        _controller.PathPreviewChanged += path => { _overlay.SetPathPreview(path); PreviewDestination(path); };
-        _controller.AreaPreviewChanged += tiles => _overlay.SetAreaPreview(tiles);
-        _controller.AttackPreviewChanged += preview =>
-        {
-            _actionBar.ShowAttackPreview(preview);
-            NotePlayerTarget(preview != null);
-            // A Strike costs one action; other aimed actions carry their cost on their own chip.
-            if (_controller.Mode == PlayerTurnMode.SelectingStrike) _inspectPanel.PreviewSpend(preview != null ? 1 : 0);
-        };
-        _controller.ButtonStateChanged += state => _actionBar.Render(WithTutorialHint(state));
-        _controller.SpellTargetsChanged += _actionBar.SetSpellTargetSelection;
-        _controller.ModeChanged += _ => { ClearStagedOrder(); ClearPartyFocus(); _inspectPanel.PreviewSpend(0); };
-        _controller.ActionCompleted += () => _cameraRig.RestorePlanningView();
-        _controller.ModeChanged += mode => _actionBar.SetTargetingHint(
-            mode is not (PlayerTurnMode.Idle or PlayerTurnMode.Moving), mode == PlayerTurnMode.SelectingDelaySlot);
-        _controller.ModeChanged += _ => RefreshCommandPrompt();
-        _controller.ModeChanged += _ => RefreshMenuShown();
-        _controller.BusyChanged += _ => { RefreshMenuShown(); RefreshCommandPrompt(); };
-        _controller.EndTurnRequested += () => _session.RequestEndPlayerTurn();
-        _controller.DelayBlockedReason = character => _session.DelayBlockedReason(character);
-        _controller.DelayAnchors = _ => _session.GetDelayAnchors();
-        _controller.DelayAnchorsChanged += ids =>
-        {
-            _delayPickIds = new HashSet<int>(ids);
+            _strip.SetPickable(ids);
             RefreshTurnOrder();
         };
-        _controller.DelayRequested += (_, after) => _session.RequestDelay(after);
-        WireHeldPreview();
+        controller.DelayRequested += (_, after) => _session.RequestDelay(after);
+    }
+
+    private void WireInput()
+    {
+        _input.TileClicked += ClickTile;
+        _input.TileHovered += OnTileHovered;
+        _input.Cancelled += OnCancel;
+        _input.HasCancellable = () => _targeting.HasStagedOrder
+            || _controller != null && _controller.Mode != PlayerTurnMode.Idle;
+        _input.FocusRequested += () => InEncounter(() => { _projector.ClearPartyFocus(); _cards.Refresh(); _cameraRig.FocusOnActive(); });
+        _input.LayerStepRequested += step => _controller?.ChangeMoveLayer(step);
+        _turnBar.ChipPressed += id => _controller.DelayAnchorClicked(id);
+        _turnBar.UnitPressed += FocusPartyMember;
     }
 
     private void WireActionBar()
@@ -64,72 +74,68 @@ public partial class CombatScene
         _actionBar.ConfirmTargetsPressed += () => _controller.ConfirmSpellTargets();
         _actionBar.SpendPreviewed += actions => _inspectPanel.PreviewSpend(actions);
         _actionBar.ConfirmOrderPressed += ConfirmStagedOrder;
-        _actionBar.StagingChanged += () => ClearStagedOrder();
-        _actionBar.OverviewPressed += () => { if (!_tacticalHud.ModalActive && !_tacticalFinished) _cameraRig.ToggleOverview(); };
         _actionBar.MovePressed += () => _controller.BeginMove();
         _actionBar.StrikePressed += () => _controller.BeginStrike();
         _actionBar.RaiseShieldPressed += () => _controller.RaiseShield();
         _actionBar.EndTurnPressed += () => _controller.EndTurn();
         _actionBar.DelayPressed += () => _controller.BeginDelay();
         _actionBar.SpellChipPressed += (spellId, variant) => _controller.BeginSpell(spellId, variant);
+        _actionBar.SpellRankPressed += (spellId, variant, rank) => _controller.BeginSpell(spellId, variant, rank);
         _actionBar.SkillChipPressed += actionId => _controller.BeginSkill(actionId);
-        _actionBar.AiToggled += on =>
-        {
-            var actor = _session.CurrentActor;
-            if (actor != null) _session.SetAiToggle(actor, on);
-        };
-        _actionBar.AutoReactToggled += on =>
-        {
-            var actor = _session.CurrentActor;
-            if (actor != null) _session.SetAutoReactions(actor, on);
-        };
     }
 
     private void WireSession()
     {
         var session = _session;
-        _session.PlayerTurnStarted += character =>
+        session.PlayerTurnStarted += character =>
         {
-            if (!ReferenceEquals(_session, session)) return;
-            _controller.BeginTurn(character);
+            if (!_encounter.IsCurrent(session)) return;
             _actionBar.SetInteractable(true);
-            _actionBar.SetAiToggle(_session.IsAiToggled(character));
-            _actionBar.SetAutoReactToggle(_session.IsAutoReactions(character));
-            RefreshBarVisibility();
+            _controller.BeginTurn(character);
+            RefreshControlPanel();
+            _projector.RefreshBarVisibility();
         };
-        _session.PlayerTurnEnded += () =>
+        session.PlayerTurnEnded += () =>
         {
-            if (!ReferenceEquals(_session, session)) return;
+            if (!_encounter.IsCurrent(session)) return;
             // EndControl clears the overlay through the controller's own transient reset.
             _controller.EndControl();
             _actionBar.SetInteractable(false);
-            RefreshBarVisibility();
+            _projector.RefreshBarVisibility();
         };
-        _session.TurnChanged += () => { if (ReferenceEquals(_session, session)) { ClearPartyFocus(); ClearBoardTargets(); RefreshTurnOrder(); } };
-        _session.EncounterFinished += result => { if (ReferenceEquals(_session, session)) ShowResult(result); };
-        _session.RecallKnowledgeLearned += (target, degree) =>
+        session.TurnChanged += () =>
         {
-            if (ReferenceEquals(_session, session)) OnKnowledgeLearned(target, degree);
+            if (!_encounter.IsCurrent(session)) return;
+            _projector.TurnChanged();
+            RefreshTurnOrder();
+        };
+        session.EncounterFinished += result => { if (_encounter.IsCurrent(session)) ShowResult(result); };
+        session.RecallKnowledgeLearned += (target, degree) =>
+        {
+            if (_encounter.IsCurrent(session)) OnKnowledgeLearned(target, degree);
         };
     }
 
-    // ---------------------------------------------------------------- Input handlers
-
-    private void OnTileClicked(PF2e.Vector2Int pos) => HandleTacticalClick(pos);
+    /// <summary>Rebuild the strip from the engine's order and show the actor's controls.</summary>
+    private void RefreshTurnOrder()
+    {
+        if (!_projector.RebuildTurnOrder()) return;
+        RefreshControlPanel();
+        _projector.ProjectTurn();
+    }
 
     /// <summary>Forwards hover to the targeting controller (path/attack preview) and, independently,
     /// to the card slot and the board badges. This Node3D reads engine occupancy and hands the UI a
     /// view model, nothing more.</summary>
-    private void OnTileHovered(PF2e.Vector2Int? pos)
+    private void OnTileHovered(PF2e.Vector2Int? pos) => InEncounter(() =>
     {
-        _hoveredId = pos.HasValue ? _session.Grid.GetGroundOccupant(pos.Value)?.UniqueId : null;
-        if (_stagedTile == null) _controller.TileHovered(pos);
-        RefreshCard();
-        RefreshPlates();
-        RefreshTileReadout(pos);
-    }
+        _projector.NoteHover(pos.HasValue ? _session.Grid.GetGroundOccupant(pos.Value)?.UniqueId : null);
+        _targeting.Hover(pos);
+        _ruleViews?.SetHoverTile(pos);
+        _projector.RefreshAfterHover(pos);
+    });
 
-    private void OnCancel() { ClearStagedOrder(); _controller.Cancel(); }
+    private void OnCancel() => InEncounter(() => { _targeting.ClearStagedOrder(); _controller.Cancel(); });
 
     private void ShowResult(PF2e.Core.BattleResult result)
     {
@@ -139,13 +145,18 @@ public partial class CombatScene
         Color color = result == PF2e.Core.BattleResult.Team1Wins
             ? UiColors.Victory
             : UiColors.Defeat;
-        _tacticalFinished = true;
-        ClearStagedOrder();
+        _projector.Finish();
         if (ResultBannerEnabled && (result == PF2e.Core.BattleResult.Team1Wins || DefeatBannerEnabled))
-            _victoryBanner.ShowResult(text, color);
-        _actionBar.SetInteractable(false);
-        RefreshBarVisibility();
-        RefreshPlates();
+            _victoryBanner.ShowResult(text, color, new CombatResultsView
+            {
+                Summary = new FigureView[]
+                {
+                    new("Rounds", _session.RoundNumber.ToString()),
+                    new("Foes defeated", _session.Team2.Count(foe => foe.Health.CurrentHP <= 0 || foe.Health.IsDead).ToString())
+                        { Max = _session.Team2.Count.ToString() }
+                }
+            });
+        _projector.AfterFinish();
 
         EncounterFinished?.Invoke(result);
     }

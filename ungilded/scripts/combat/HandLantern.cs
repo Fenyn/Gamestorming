@@ -1,26 +1,34 @@
+using System;
 using System.Linq;
 using Godot;
+using PF2e.Equipment;
 using Ungilded.Props;
 
 namespace Ungilded.Combat;
 
 /// <summary>
-/// A hand lantern pinned to a hero body (scenes/combat/hand_lantern.tscn): a lit pixel sprite hung
-/// from a pixel of the body's frame, its flame glow and its light. It sits on the body's billboard
-/// in the body's own pixel grid, so the body's frames stay untouched, and follows the body's flip.
-/// It sways while its carrier moves and hangs still at rest. The owner binds it to the body and
-/// names the carrier; it shows only for the ids in <see cref="Carriers"/>.
+/// The light a hero body holds (scenes/combat/hand_lantern.tscn): a lantern hung from the hand or a
+/// torch gripped in it, its flame glow and its light. It sits on the body's billboard in the body's
+/// own pixel grid, so the body's frames stay untouched, and follows the body's flip. A lantern sways
+/// while its carrier moves and hangs still at rest.
+/// It shows the light item the character holds in a hand (Core <see cref="ItemInstance.Light"/>). A
+/// character in <see cref="Carriers"/> that holds none carries the scripted lantern instead, whose
+/// rule radii come from <see cref="Rule"/>.
 /// </summary>
 public partial class HandLantern : Sprite3D
 {
-    /// <summary>Hero ids that carry the lantern.</summary>
+    /// <summary>Hero ids that carry the scripted lantern when they hold no light item.</summary>
     [Export] public string[] Carriers { get; set; } = { "friend" };
 
-    /// <summary>Body frame pixel (from the top left, facing right) the lantern's ring hangs from. The
-    /// hand does not move in the rest clip, so one point serves every frame.</summary>
+    /// <summary>Body frame pixel (from the top left, facing right) the light hangs from or is gripped at,
+    /// for a body not in <see cref="HandPixels"/>. The hand does not move in the rest clip, so one point
+    /// serves every frame.</summary>
     [Export] public Vector2I HookPixel { get; set; } = new(29, 45);
 
-    /// <summary>Largest sideways swing, body pixels.</summary>
+    /// <summary>The free hand's pixel per body id, where it differs from <see cref="HookPixel"/>.</summary>
+    [Export] public Godot.Collections.Dictionary<string, Vector2I> HandPixels { get; set; } = new();
+
+    /// <summary>Largest sideways swing of a lantern, body pixels.</summary>
     [Export] public float SwayPixels { get; set; } = 2f;
 
     /// <summary>Swings per second while the carrier walks.</summary>
@@ -32,7 +40,7 @@ public partial class HandLantern : Sprite3D
     /// <summary>How fast the sway follows the carrier's speed, per second.</summary>
     [Export] public float SwayEase { get; set; } = 6f;
 
-    /// <summary>The light's place from the lantern: x up, y toward the camera, metres.</summary>
+    /// <summary>The light's place from the flame: x up, y toward the camera, metres.</summary>
     [Export] public Vector2 LightLead { get; set; } = new(0.15f, 0.3f);
 
     /// <summary>The glow's distance toward the camera from the flame, metres.</summary>
@@ -47,58 +55,128 @@ public partial class HandLantern : Sprite3D
     [Export] public FlickerLight Light { get; set; } = null!;
     [Export] public Node3D Glow { get; set; } = null!;
 
+    /// <summary>The scripted lantern's rule radii. The combat rules move this light with its carrier.</summary>
+    [Export] public RuleLight? Rule { get; set; }
+
+    /// <summary>The held torch sprite: a strip of flicker frames.</summary>
+    [Export] public Sprite3D Torch { get; set; } = null!;
+
+    /// <summary>Torch frames per second.</summary>
+    [Export] public float TorchFps { get; set; } = 7f;
+
+    /// <summary>Torch pixel rows from its top edge to the hand's grip and to the flame's middle.</summary>
+    [Export] public int TorchGripRow { get; set; } = 26;
+    [Export] public int TorchFlameRow { get; set; } = 12;
+
+    /// <summary>Torch texel size over the body's; the pack torch is drawn larger than the cast.</summary>
+    [Export] public float TorchScale { get; set; } = 1f;
+
+    /// <summary>Bound to a body whose character carries the scripted lantern.</summary>
+    public bool IsCarried => _body != null && _scripted;
+
+    /// <summary>What the body shows: nothing, the lantern or the torch.</summary>
+    public string Shown => _shown switch { Held.Torch => "torch", Held.Lantern => "lantern", _ => "" };
+
+    private enum Held { None, Lantern, Torch }
+
     private Sprite3D? _body;
-    private System.Func<bool>? _burning;
+    private Func<bool>? _burning;
+    private Func<ItemInstance?>? _heldLight;
+    private Texture2D? _lanternTexture;
+    private Vector2I _hand;
+    private bool _scripted;
+    private Held _shown;
     private Vector3 _lastPosition;
     private float _sway;
     private float _phase;
+    private float _clock;
     private float _level = 1f;
 
-    /// <summary>Hang the lantern on <paramref name="body"/> if <paramref name="carrierId"/> carries one.
-    /// While <paramref name="burning"/> returns false (the carrier is dying or dead) the light and
-    /// glow fade out; the lantern sprite stays.</summary>
-    public void Bind(Sprite3D body, string carrierId, System.Func<bool>? burning = null)
+    /// <summary>Hang the light on <paramref name="body"/>. <paramref name="heldLight"/> returns the light item
+    /// the character holds, or null. While <paramref name="burning"/> returns false (the carrier is dying or
+    /// dead) a scripted lantern's light and glow fade out; the sprite stays.</summary>
+    public void Bind(Sprite3D body, string carrierId, Func<bool>? burning = null, Func<ItemInstance?>? heldLight = null)
     {
         _body = body;
         _burning = burning;
-        Visible = Carriers.Contains(carrierId);
+        _heldLight = heldLight;
+        _lanternTexture ??= Texture;
+        _hand = HandPixels.TryGetValue(carrierId, out var hand) ? hand : HookPixel;
+        _scripted = Carriers.Contains(carrierId) && heldLight?.Invoke() == null;
         _lastPosition = GlobalPosition;
+        Show(Current(), force: true);
     }
 
     public override void _Process(double delta)
     {
-        if (!Visible || _body == null) return;
+        if (_body == null) return;
         float dt = Mathf.Max((float)delta, 0.0001f);
-        float target = _burning?.Invoke() ?? true ? 1f : 0f;
-        _level = Mathf.MoveToward(_level, target, dt / Mathf.Max(FadeSeconds, 0.01f));
+        var item = _heldLight?.Invoke();
+        Show(item != null ? KindOf(item) : _scripted ? Held.Lantern : Held.None);
+        if (_shown == Held.None) return;
+
+        bool lit = item != null ? item.Light.Shedding : _burning?.Invoke() ?? true;
+        _level = Mathf.MoveToward(_level, lit ? 1f : 0f, dt / Mathf.Max(FadeSeconds, 0.01f));
         Light.Level = _level;
         var position = GlobalPosition;
         float speed = new Vector2(position.X - _lastPosition.X, position.Z - _lastPosition.Z).Length() / dt;
         _lastPosition = position;
         _sway = Mathf.Lerp(_sway, Mathf.Clamp(speed / FullSwaySpeed, 0f, 1f), 1f - Mathf.Exp(-SwayEase * dt));
         _phase += dt * SwayRate * Mathf.Tau * _sway;
+        _clock += dt;
 
-        if (_body.Texture is not { } sheet || Texture == null) return;
+        if (_body.Texture is not { } sheet) return;
+        int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
+        int column = _body.FlipH ? bodyWidth - 1 - _hand.X : _hand.X;
+        float hookUp = bodyHeight * 0.5f - _hand.Y + _body.Offset.Y;
+        float hookX = column + 0.5f - bodyWidth * 0.5f + _body.Offset.X;
+
+        if (_shown == Held.Torch)
+        {
+            float scale = Mathf.Max(TorchScale, 0.01f);
+            Torch.PixelSize = _body.PixelSize * scale;
+            Torch.FlipH = _body.FlipH;
+            Torch.Frame = (int)(_clock * TorchFps) % Math.Max(1, Torch.Hframes);
+            int height = Torch.Texture.GetHeight();
+            // The hook is in body pixels; the offset is in torch pixels.
+            Torch.Offset = new Vector2(hookX / scale, hookUp / scale - height * 0.5f + TorchGripRow);
+            PlaceLights(Torch, height * 0.5f - TorchFlameRow);
+            return;
+        }
+        if (Texture == null) return;
         PixelSize = _body.PixelSize;
         FlipH = _body.FlipH;
-        int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
-        int column = _body.FlipH ? bodyWidth - 1 - HookPixel.X : HookPixel.X;
         float swing = Mathf.Round(SwayPixels * _sway * Mathf.Sin(_phase));
-        Offset = new Vector2(
-            column + 0.5f - bodyWidth * 0.5f + _body.Offset.X + swing,
-            bodyHeight * 0.5f - HookPixel.Y - Texture.GetHeight() * 0.5f + _body.Offset.Y);
-        PlaceLights();
+        Offset = new Vector2(hookX + swing, hookUp - Texture.GetHeight() * 0.5f);
+        PlaceLights(this, Texture.GetHeight() * 0.5f - FlameRow);
+    }
+
+    private Held Current()
+    {
+        var item = _heldLight?.Invoke();
+        return item != null ? KindOf(item) : _scripted ? Held.Lantern : Held.None;
+    }
+
+    /// <summary>A torch shows the torch sprite; every other light item shows the lantern.</summary>
+    private static Held KindOf(ItemInstance item) => item.Light.Profile.ImprovisedWeapon ? Held.Torch : Held.Lantern;
+
+    private void Show(Held held, bool force = false)
+    {
+        if (held == _shown && !force) return;
+        _shown = held;
+        Visible = held != Held.None;
+        Texture = held == Held.Lantern ? _lanternTexture : null;
+        Torch.Visible = held == Held.Torch;
     }
 
     /// <summary>The sprite is a billboard, so its offset lies in the camera's plane; the light and
-    /// glow follow it there.</summary>
-    private void PlaceLights()
+    /// glow follow it there. <paramref name="offsetToFlame"/> is the flame's height over the sprite's middle, pixels.</summary>
+    private void PlaceLights(Sprite3D sprite, float offsetToFlame)
     {
         var camera = GetViewport()?.GetCamera3D();
-        if (camera == null || Texture == null) return;
+        if (camera == null) return;
         var basis = camera.GlobalBasis;
-        float hookToFlame = Texture.GetHeight() * 0.5f - FlameRow;
-        var flame = GlobalPosition + (basis.X * Offset.X + basis.Y * (Offset.Y + hookToFlame)) * PixelSize;
+        var flame = GlobalPosition + (basis.X * sprite.Offset.X + basis.Y * (sprite.Offset.Y + offsetToFlame)) * sprite.PixelSize;
         Glow.GlobalPosition = flame + basis.Z * GlowLead;
         Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * LightLead.Y;
     }

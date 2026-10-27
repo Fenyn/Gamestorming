@@ -97,7 +97,7 @@ public partial class ReactionKillSpike : SpikeBase
             _playerStarts++;
             if (_scene.CommandBar.Visible) _playerStartsWithBar++;
         };
-        var turns = TurnManager.Instance!;
+        var turns = session.Runtime!.World.Turns;
         turns.OnTurnEnd += c => Note($"end {c.Name}");
         turns.OnTurnStart += c =>
         {
@@ -109,6 +109,7 @@ public partial class ReactionKillSpike : SpikeBase
         CheckOrder(session);
         GD.Print($"[ReactionKill] timeline: {string.Join(" | ", _timeline)}");
         await RunTickKill(setup, ratDef);
+        await RunFlurryShieldBlock(setup);
         _scene.EndHostedEncounter();
     }
 

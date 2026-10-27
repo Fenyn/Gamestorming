@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using PF2e.Conditions;
@@ -12,8 +13,9 @@ namespace Ungilded.Data;
 /// Plain C# adapter over Pf2e.Core's data importers. Owns all pack-loading logic so the
 /// DataManager autoload can stay a thin Node adapter (see CLAUDE.md engineering standards).
 ///
-/// Mirrors the autobattler's proven pattern: GameDataLoader.LoadAll (conditions + spells +
-/// equipment) followed by CreatureImporter.ImportAll for the monster packs.
+/// Runs the conditions and equipment steps of GameDataLoader.LoadAll, then CreatureImporter.ImportAll
+/// for the monster packs. The spell pack is not loaded: the game's spells are authored in
+/// PresetSpells and UtilityCantrips, and nothing reads GameDataLoader.Spells.
 /// No Godot dependency — diagnostics are surfaced through the optional <c>log</c> callback.
 /// </summary>
 public sealed class PackLoader
@@ -24,7 +26,17 @@ public sealed class PackLoader
         "pathfinder-bestiary",
     };
 
+    /// <summary>Project path of the content manifest. The caller globalizes it.</summary>
+    public const string ManifestResourcePath = "res://engineering/content-manifest.json";
+
+    private const string ConditionsFolder = "conditions";
+    private const string EquipmentFolder = "equipment";
+    private const double MillisecondsPerSecond = 1000.0;
+    private const double BytesPerMegabyte = 1024.0 * 1024.0;
+
     private readonly List<EnemyDefinition> _creatures = new();
+    private readonly Dictionary<EnemyDefinition, CreatureOrigin> _origins = new();
+    private readonly List<PackStage> _stages = new();
 
     public PackLoader(string dataRoot)
     {
@@ -38,10 +50,19 @@ public sealed class PackLoader
 
     public IReadOnlyList<EnemyDefinition> Creatures => _creatures;
 
+    /// <summary>Time, record count and allocation of each import step in the last <see cref="LoadAll"/>.</summary>
+    public IReadOnlyList<PackStage> Stages => _stages;
+
+    /// <summary>The result of the last <see cref="ValidateRequiredContent"/>, or null before it runs.</summary>
+    public ContentReport? LastReport { get; private set; }
+
     public int ConditionCount { get; private set; }
-    public int SpellCount { get; private set; }
     public int EquipmentCount { get; private set; }
     public int CreatureCount => _creatures.Count;
+
+    /// <summary>Pack folder and file slug that a loaded creature came from.</summary>
+    public CreatureOrigin? OriginOf(EnemyDefinition creature) =>
+        _origins.TryGetValue(creature, out var origin) ? origin : null;
 
     /// <summary>
     /// Load every pack under <see cref="DataRoot"/>. Safe to call once at startup.
@@ -55,10 +76,23 @@ public sealed class PackLoader
         }
 
         log?.Invoke($"PackLoader: loading packs from {DataRoot}");
-        GameDataLoader.LoadAll(DataRoot);
+        _stages.Clear();
+        _origins.Clear();
+
+        // Two of the three GameDataLoader.LoadAll steps, split so each one is timed.
+        string conditionsDir = Path.Combine(DataRoot, ConditionsFolder);
+        if (Directory.Exists(conditionsDir))
+            Measure(ConditionsFolder, () =>
+            {
+                ConditionDatabase.Instance = GameDataLoader.LoadConditions(conditionsDir);
+                return ConditionDatabase.Instance?.Conditions.Count ?? 0;
+            }, log);
+
+        string equipmentDir = Path.Combine(DataRoot, EquipmentFolder);
+        if (Directory.Exists(equipmentDir))
+            Measure(EquipmentFolder, () => { GameDataLoader.LoadEquipment(equipmentDir); return GameDataLoader.Equipment.Count; }, log);
 
         ConditionCount = ConditionDatabase.Instance?.Conditions.Count ?? 0;
-        SpellCount = GameDataLoader.Spells.Count;
         EquipmentCount = GameDataLoader.Equipment.Count;
 
         // Import creatures file-by-file so a single malformed JSON (e.g. a null splashDamage.value
@@ -71,28 +105,114 @@ public sealed class PackLoader
             if (!Directory.Exists(dir))
                 continue;
 
-            foreach (var file in Directory.EnumerateFiles(dir, "*.json"))
+            Measure(pack, () =>
             {
-                try
+                int before = _creatures.Count;
+                foreach (var file in Directory.EnumerateFiles(dir, "*.json"))
                 {
-                    var def = CreatureImporter.Import(file);
-                    if (def != null)
+                    try
+                    {
+                        var def = CreatureImporter.Import(file);
+                        if (def == null) continue;
                         _creatures.Add(def);
+                        _origins[def] = new CreatureOrigin(pack, Path.GetFileNameWithoutExtension(file));
+                    }
+                    catch (Exception ex)
+                    {
+                        skipped++;
+                        log?.Invoke($"PackLoader: skipped {Path.GetFileName(file)} ({ex.GetType().Name}: {ex.Message})");
+                    }
                 }
-                catch (Exception ex)
-                {
-                    skipped++;
-                    log?.Invoke($"PackLoader: skipped {Path.GetFileName(file)} ({ex.GetType().Name}: {ex.Message})");
-                }
-            }
+                return _creatures.Count - before;
+            }, log);
         }
         if (skipped > 0)
             log?.Invoke($"PackLoader: skipped {skipped} malformed creature file(s)");
 
         IsLoaded = true;
         log?.Invoke(
-            $"PackLoader: loaded {ConditionCount} conditions, {SpellCount} spells, "
-            + $"{EquipmentCount} equipment, {CreatureCount} creatures");
+            $"PackLoader: loaded {ConditionCount} conditions, {EquipmentCount} equipment, {CreatureCount} creatures");
+    }
+
+    /// <summary>
+    /// Check that every required ID in the manifest file exists in the loaded content. It loads
+    /// nothing and changes nothing. A missing manifest skips the check, so development imports
+    /// run without one. All missing required IDs go to <paramref name="reportError"/> in one message.
+    /// </summary>
+    public ContentReport ValidateRequiredContent(
+        string manifestPath, Action<string> reportError, Action<string>? log = null)
+    {
+        if (!File.Exists(manifestPath))
+        {
+            log?.Invoke($"PackLoader: no content manifest at {manifestPath}; content check skipped");
+            return LastReport = new ContentReport { ManifestFound = false };
+        }
+
+        long start = Stopwatch.GetTimestamp();
+        var manifest = ContentManifest.Parse(File.ReadAllText(manifestPath));
+        var missing = new List<string>();
+        int count = 0;
+
+        // Freeplay armor is found by slug or base item without the level 0 limit that FindEquipment applies.
+        var equipmentIds = GameDataLoader.Equipment
+            .Select(item => item.Slug ?? item.BaseItem).Where(id => !string.IsNullOrEmpty(id)).ToHashSet();
+        foreach (var entry in manifest.Required.Equipment)
+        {
+            count++;
+            if (!equipmentIds.Contains(entry.Id) && GameDataLoader.FindEquipment(entry.Id) == null)
+                missing.Add($"equipment:{entry.Id}");
+        }
+
+        foreach (var entry in manifest.Required.Conditions)
+        {
+            count++;
+            bool known = Enum.TryParse<Condition>(entry.Id, out var condition)
+                && ConditionDatabase.Instance?.HasCondition(condition) == true;
+            if (!known) missing.Add($"condition:{entry.Id}");
+        }
+
+        foreach (var creature in manifest.Required.Creatures)
+        {
+            count++;
+            bool loaded = FindCreature(creature.Name) != null;
+            bool onDisk = File.Exists(Path.Combine(DataRoot, creature.Pack, creature.Slug + ".json"));
+            if (!loaded && !onDisk) missing.Add($"creature:{creature.Pack}/{creature.Slug}");
+        }
+
+        var missingDisplay = new List<string>();
+        foreach (var entry in manifest.Display.Feats)
+        {
+            count++;
+            if (FeatLookup.Find(entry.Id) == null) missingDisplay.Add($"feat:{entry.Id}");
+        }
+
+        double elapsed = (Stopwatch.GetTimestamp() - start) * MillisecondsPerSecond / Stopwatch.Frequency;
+        var report = new ContentReport
+        {
+            ManifestFound = true,
+            Checked = count,
+            MissingRequired = missing,
+            MissingDisplay = missingDisplay,
+            Milliseconds = elapsed,
+        };
+        LastReport = report;
+
+        if (!report.Ok) reportError($"PackLoader: {report.ErrorMessage}");
+        if (missingDisplay.Count > 0)
+            log?.Invoke($"PackLoader: {missingDisplay.Count} display entries have no pack record: {string.Join(", ", missingDisplay)}");
+        log?.Invoke($"PackLoader: checked {count} manifest entries in {elapsed:F1} ms, {missing.Count} required missing");
+        return report;
+    }
+
+    private void Measure(string name, Func<int> import, Action<string>? log)
+    {
+        long bytesBefore = GC.GetAllocatedBytesForCurrentThread();
+        long start = Stopwatch.GetTimestamp();
+        int records = import();
+        double elapsed = (Stopwatch.GetTimestamp() - start) * MillisecondsPerSecond / Stopwatch.Frequency;
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - bytesBefore;
+        _stages.Add(new PackStage(name, records, elapsed, allocated));
+        log?.Invoke($"PackLoader: stage {name}: {records} records, {elapsed:F1} ms, {allocated / BytesPerMegabyte:F1} MB allocated");
     }
 
     /// <summary>Find an imported creature definition by display name (case-insensitive).</summary>
@@ -109,3 +229,9 @@ public sealed class PackLoader
         return GameDataLoader.LoadCreature(path);
     }
 }
+
+/// <summary>Timing and allocation of one import step.</summary>
+public sealed record PackStage(string Name, int Records, double Milliseconds, long AllocatedBytes);
+
+/// <summary>The pack folder and file slug a creature was imported from.</summary>
+public sealed record CreatureOrigin(string Pack, string Slug);

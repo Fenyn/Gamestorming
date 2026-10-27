@@ -1,50 +1,93 @@
 using System.Collections.Generic;
+using System.Linq;
 using PF2e.Actions;
-using PF2e.Conditions;
 using PF2e.Data;
 using PF2e.Spellcasting;
-using PF2e.Utilities;
+using PF2e.Spellcasting.Catalog;
 
 namespace Ungilded.Data;
 
 /// <summary>
-/// Code-authored PLACEHOLDER spell list that exercises every lane of the PF2e spell pipeline:
-/// spell attacks, basic/effect saves, multi-target, per-degree conditions, cones, and the
-/// variable-action-cost Heal (touch / ranged / self-centered emanation).
+/// The spells the host offers to heroes and the freeplay spellbook. Each one is built once and
+/// registered into <see cref="SpellDatabase"/>, so characters share one canonical instance per
+/// spell and PreparationIdentity can match a cast to its preparation.
 ///
-/// Each spell is a <see cref="SpellDefinition"/> wrapped in a <see cref="SpellCastAction"/>. A single
-/// canonical instance per spell is built once and registered into <see cref="SpellDatabase"/> via the
-/// idempotent <see cref="EnsureRegistered"/>. SpellCastAction holds no per-character state (its only
-/// per-cast field, ActiveVariant, is cleared after each synchronous cast), so preset characters share
-/// the canonical instances safely — the same way creature abilities are shared across a monster stack.
-///
-/// PLACEHOLDER numbers: approximate PF2e Remaster values at rank 1 / cantrip-heightened-to-1. Exact
-/// fidelity is intentionally NOT required here; these back throwaway placeholder characters.
+/// Spells come from the Core <see cref="SpellCatalog"/> under their pack ids. The old
+/// <c>preset-*</c> and <c>freeplay-*</c> ids still resolve through <see cref="Get"/>, so saves keep working.
+/// Heal and Harm keep their host ids on the Core definitions. Force Bolt and Sudden Bolt are not in
+/// the Core catalog and stay host definitions.
 /// </summary>
 public static partial class PresetSpells
 {
-    public const string DivineLanceId = "preset-divine-lance";
-    public const string ElectricArcId = "preset-electric-arc";
-    public const string IgnitionId = "preset-ignition";
-    public const string DazeId = "preset-daze";
-    public const string FrostbiteId = "preset-frostbite";
+    public const string DivineLanceId = "divine-lance";
+    public const string ElectricArcId = "electric-arc";
+    public const string IgnitionId = "ignition";
+    public const string DazeId = "daze";
+    public const string FrostbiteId = "frostbite";
+    public const string TelekineticProjectileId = "telekinetic-projectile";
+    public const string NeedleDartsId = "needle-darts";
+    public const string SootheId = "soothe";
+    public const string FearId = "fear";
+    public const string BreatheFireId = "breathe-fire";
+    public const string ForceBarrageId = "force-barrage";
+    public const string EnfeebleId = "enfeeble";
+    public const string ThunderstrikeId = "thunderstrike";
+    public const string GrimTendrilsId = "grim-tendrils";
+    public const string BlazingBoltId = "blazing-bolt";
+    public const string SplinterVolleyId = "splinter-volley";
+    public const string NoiseBlastId = "noise-blast";
+    public const string FireballId = "fireball";
+    public const string LightningBoltId = "lightning-bolt";
+    public const string SlowId = "slow";
+    public const string HolyLightId = "holy-light";
+
     public const string HealId = "preset-heal";
-    public const string FearId = "preset-fear";
-    public const string BreatheFireId = "preset-breathe-fire";
-    public const string TelekineticProjectileId = "preset-telekinetic-projectile";
-    public const string ForceBarrageId = "preset-force-barrage";
+    public const string HarmId = "freeplay-harm";
     public const string ForceBoltId = "preset-force-bolt";
-    public const string FireballId = "preset-fireball";
+    public const string SuddenBoltId = "freeplay-sudden-bolt";
+
+    private const string RankSuffix = "-rank-";
+
+    private static readonly string[] CatalogIds =
+    {
+        DivineLanceId, ElectricArcId, IgnitionId, DazeId, FrostbiteId, TelekineticProjectileId, NeedleDartsId,
+        SootheId, FearId, BreatheFireId, ForceBarrageId, EnfeebleId, ThunderstrikeId,
+        GrimTendrilsId, BlazingBoltId, SplinterVolleyId, NoiseBlastId,
+        FireballId, LightningBoltId, SlowId, HolyLightId,
+        "admonishing-ray", "bone-spray", "agonizing-despair",
+    };
+
+    /// <summary>
+    /// Host ids that the Core catalog does not alias. The legacy and off-pack presets point at
+    /// their Remaster replacements of the same rank band and tradition.
+    /// </summary>
+    private static readonly Dictionary<string, string> HostAliases = new()
+    {
+        ["heal"] = HealId,
+        ["harm"] = HarmId,
+        ["freeplay-scorching-ray"] = BlazingBoltId,
+        ["freeplay-shocking-grasp"] = ThunderstrikeId,
+        ["freeplay-acid-arrow"] = SplinterVolleyId,
+        ["freeplay-inner-radiance-torrent"] = NoiseBlastId,
+    };
 
     /// <summary>
     /// Canonical shared identity for Heal. DeityDefinition.FontSpellIdentity and the Heal
     /// SpellDefinition.Identity must be the SAME instance — DivineFontPool.MatchesSpell compares
     /// by reference, which is how a cast of Heal gets routed to divine-font slots.
     /// </summary>
-    public static readonly SpellIdentity HealIdentity = new() { SpellName = "Heal" };
+    public static readonly SpellIdentity HealIdentity = DivineSpellCatalog.HealIdentity;
 
     private static bool _registered;
     private static readonly Dictionary<string, SpellCastAction> _byId = new();
+    private static readonly List<SpellCastAction> _canonical = new();
+
+    /// <summary>The registered preset spells, without rank variants.</summary>
+    public static IReadOnlyList<SpellCastAction> Canonical()
+    {
+        EnsureRegistered();
+        return _canonical;
+    }
 
     /// <summary>Register the canonical preset spells into SpellDatabase exactly once. Safe to spam.</summary>
     public static void EnsureRegistered()
@@ -52,23 +95,15 @@ public static partial class PresetSpells
         if (_registered) return;
         _registered = true;
 
-        var all = new List<SpellCastAction>
-        {
-            BuildDivineLance(),
-            BuildElectricArc(),
-            BuildIgnition(),
-            BuildDaze(),
-            BuildFrostbite(),
-            BuildHeal(),
-            BuildSoothe(),
-            BuildFear(),
-            BuildBreatheFire(),
-            BuildTelekineticProjectile(),
-            BuildForceBarrage(),
-            BuildForceBolt(),
-            BuildFireball(),
-        };
+        var all = CatalogIds.Select(SpellCatalog.Create).ToList();
+        // The Core text "Slows the target." is too short for the action card. Remove this when Core DMG-2 extends it.
+        all.Single(s => s.SpellId == SlowId).Description = "Slows the target, so it regains fewer actions at the start of each turn.";
+        all.Add(DivineSpellCatalog.Heal(HealId));
+        all.Add(DivineSpellCatalog.Harm(HarmId));
+        all.Add(BuildForceBolt());
+        all.Add(BuildSuddenBolt());
 
+        _canonical.AddRange(all);
         foreach (var s in all)
             _byId[s.SpellId] = s;
 
@@ -78,218 +113,25 @@ public static partial class PresetSpells
         SpellDatabase.Instance = db;
     }
 
-    /// <summary>Fetch a canonical preset spell instance by id (registers on first use), or null when
-    /// no preset carries that id.</summary>
+    /// <summary>Fetch a canonical preset spell instance by id, old id or rank id (registers on first
+    /// use), or null when no preset carries that id.</summary>
     public static SpellCastAction? Get(string spellId)
     {
         EnsureRegistered();
-        return _byId.TryGetValue(spellId, out var spell) ? spell : null;
+        if (string.IsNullOrEmpty(spellId)) return null;
+        if (_byId.TryGetValue(spellId, out var spell)) return spell;
+
+        int suffix = spellId.LastIndexOf(RankSuffix, System.StringComparison.Ordinal);
+        if (suffix > 0)
+        {
+            if (!int.TryParse(spellId[(suffix + RankSuffix.Length)..], out int rank)) return null;
+            var source = Get(spellId[..suffix]);
+            return source != null && rank >= source.Spell.SpellLevel && rank <= 10 ? AtRank(source, rank) : null;
+        }
+
+        string? canonical = HostAliases.GetValueOrDefault(spellId) ?? SpellCatalog.Resolve(spellId);
+        return canonical != null && _byId.TryGetValue(canonical, out spell) ? spell : null;
     }
-
-    // ─────────────────────────────── Cantrips ───────────────────────────────
-
-    /// <summary>
-    /// The shape every preset cantrip shares: 2 actions, 30 ft range, enemy-targeted, spell level 0.
-    /// Only the damage lane and the tradition list vary, so each cantrip below is one call.
-    /// <paramref name="save"/> is read only when <paramref name="defense"/> is a save.
-    /// </summary>
-    private static SpellCastAction Cantrip(
-        string id, string name, SpellDefenseType defense, DamageType damageType,
-        DiceFormula damage, DiceFormula heightenDamage,
-        List<SpellcastingTradition> traditions,
-        SavingThrow save = default, int maxTargets = 1, int heightenIncrement = 1) => new()
-    {
-        SpellId = id,
-        ActionName = name,
-        ActionCostCount = 2,
-        RequiresTarget = true,
-        TargetMode = TargetMode.Enemies,
-        MaxTargets = maxTargets,
-        Area = new AreaDefinition { RangeInFeet = 30 }, // range carrier; Type stays None
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 0,
-            Traditions = traditions,
-            DefenseType = defense,
-            SaveType = save,
-            DamageFormula = damage,      // PLACEHOLDER numbers
-            DamageType = damageType,
-            HeightenIncrement = heightenIncrement,
-            HeightenBonusDamage = heightenDamage,
-        },
-    };
-
-    private static SpellCastAction BuildDivineLance() => Cantrip(
-        DivineLanceId, "Divine Lance", SpellDefenseType.SpellAttack, DamageType.Spirit,
-        new DiceFormula(1, 4, 0), new DiceFormula(1, 4, 0),
-        new List<SpellcastingTradition> { SpellcastingTradition.Divine });
-
-    private static SpellCastAction BuildElectricArc() => Cantrip(
-        ElectricArcId, "Electric Arc", SpellDefenseType.BasicSave, DamageType.Electricity,
-        new DiceFormula(1, 4, 0), new DiceFormula(1, 4, 0),
-        new List<SpellcastingTradition> { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
-        save: SavingThrow.Reflex, maxTargets: 2); // PF2e: up to two creatures
-
-    private static SpellCastAction BuildIgnition() => Cantrip(
-        IgnitionId, "Ignition", SpellDefenseType.SpellAttack, DamageType.Fire,
-        new DiceFormula(2, 4, 0), new DiceFormula(1, 4, 0), // ranged Ignition
-        new List<SpellcastingTradition> { SpellcastingTradition.Arcane, SpellcastingTradition.Primal });
-
-    private static SpellCastAction BuildDaze() => Cantrip(
-        DazeId, "Daze", SpellDefenseType.BasicSave, DamageType.Mental,
-        new DiceFormula(1, 6, 0), new DiceFormula(1, 6, 0),
-        new List<SpellcastingTradition>
-            { SpellcastingTradition.Arcane, SpellcastingTradition.Divine, SpellcastingTradition.Occult },
-        save: SavingThrow.Will, heightenIncrement: 2);
-
-    private static SpellCastAction BuildFrostbite() => Cantrip(
-        FrostbiteId, "Frostbite", SpellDefenseType.BasicSave, DamageType.Cold,
-        new DiceFormula(2, 4, 0), new DiceFormula(1, 4, 0),
-        new List<SpellcastingTradition> { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
-        save: SavingThrow.Fortitude);
-
-    // ─────────────────────────────── Rank 1 ───────────────────────────────
-
-    /// <summary>
-    /// Heal — three cost variants modelled through <see cref="SpellCostVariant"/>:
-    ///   1 action: touch, single ally, 1d8.
-    ///   2 action: 30 ft, single ally, 1d8 + 8 flat.
-    ///   3 action: 30 ft self-centered emanation, allies only, 1d8.
-    /// </summary>
-    private static SpellCastAction BuildHeal() => new()
-    {
-        SpellId = HealId,
-        ActionName = "Heal",
-        Spell = new SpellDefinition
-        {
-            // Shared identity + font flag: lets DivineFontPool slots (Aveline's heal font)
-            // pay for casts of this spell, and enables the undead-reversal channel rules.
-            Identity = HealIdentity,
-            IsDivineFontSpell = true,
-            SpellLevel = 1,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Divine, SpellcastingTradition.Primal },
-            DefenseType = SpellDefenseType.None,
-            HealingFormula = new DiceFormula(1, 8, 0), // fallback if no variant is applied
-            HeightenIncrement = 1,
-            HeightenBonusHealing = new DiceFormula(1, 8, 0),
-            CostVariants = new List<SpellCostVariant>
-            {
-                new SpellCostVariant // [0] Touch
-                {
-                    Label = "Touch",
-                    ActionCost = 1,
-                    HealingFormula = new DiceFormula(1, 8, 0), // PLACEHOLDER numbers
-                    RangeInFeet = 0,
-                    MaxTargets = 1,
-                    TargetMode = TargetMode.Allies,
-                    CanTargetSelf = true,
-                },
-                new SpellCostVariant // [1] Ranged
-                {
-                    Label = "30 ft",
-                    ActionCost = 2,
-                    HealingFormula = new DiceFormula(1, 8, 8), // PLACEHOLDER numbers (1d8 + 8)
-                    RangeInFeet = 30,
-                    MaxTargets = 1,
-                    TargetMode = TargetMode.Allies,
-                    CanTargetSelf = true,
-                },
-                new SpellCostVariant // [2] Channel (self-centered emanation)
-                {
-                    Label = "Burst",
-                    ActionCost = 3,
-                    HealingFormula = new DiceFormula(1, 8, 0), // PLACEHOLDER numbers
-                    IsAreaEffect = true,
-                    IsSelfCentered = true,
-                    CanTargetSelf = true,
-                    TargetMode = TargetMode.Allies,
-                    Area = new AreaDefinition { Type = AreaType.Emanation, SizeInFeet = 30 },
-                },
-            },
-        },
-    };
-
-    /// <summary>Fear — Will save, Frightened 1 / 2 / 3 by degree via ConditionEffect.</summary>
-    private static SpellCastAction BuildFear() => new()
-    {
-        SpellId = FearId,
-        ActionName = "Fear",
-        ActionCostCount = 2,
-        RequiresTarget = true,
-        TargetMode = TargetMode.Enemies,
-        MaxTargets = 1,
-        Area = new AreaDefinition { RangeInFeet = 30 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 1,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Arcane, SpellcastingTradition.Divine, SpellcastingTradition.Occult },
-            DefenseType = SpellDefenseType.Save,
-            SaveType = SavingThrow.Will,
-            ConditionEffect = new SpellConditionEffect
-            {
-                Condition = ConditionDatabase.Instance?.Frightened,
-                ValueOnSuccess = 1,     // PLACEHOLDER numbers
-                ValueOnFailure = 2,
-                ValueOnCritFailure = 3,
-                DurationInRounds = 0,   // Frightened decays by its own value each turn
-            },
-        },
-    };
-
-    /// <summary>
-    /// Telekinetic Projectile — Battle Magic curriculum cantrip. Spell attack, 2d6 bludgeoning
-    /// (hurled debris), heightened +1d6. PLACEHOLDER-faithful numbers like the other cantrips.
-    /// </summary>
-    private static SpellCastAction BuildTelekineticProjectile() => new()
-    {
-        SpellId = TelekineticProjectileId,
-        ActionName = "Telekinetic Projectile",
-        ActionCostCount = 2,
-        RequiresTarget = true,
-        TargetMode = TargetMode.Enemies,
-        MaxTargets = 1,
-        Area = new AreaDefinition { RangeInFeet = 30 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 0,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Arcane, SpellcastingTradition.Occult },
-            DefenseType = SpellDefenseType.SpellAttack,
-            DamageFormula = new DiceFormula(2, 6, 0),
-            DamageType = DamageType.Bludgeoning,
-            HeightenIncrement = 1,
-            HeightenBonusDamage = new DiceFormula(1, 6, 0),
-        },
-    };
-
-    /// <summary>
-    /// Force Barrage — Battle Magic curriculum rank 1. Unerring force darts (no attack roll, no
-    /// save). MVP simplification: fixed 2-action cast = two darts (2d4+2 force) instead of the
-    /// RAW 1-3 action scaling; heightened (+2) adds another dart's worth per RAW pacing.
-    /// </summary>
-    private static SpellCastAction BuildForceBarrage() => new()
-    {
-        SpellId = ForceBarrageId,
-        ActionName = "Force Barrage",
-        ActionCostCount = 2,
-        RequiresTarget = true,
-        TargetMode = TargetMode.Enemies,
-        MaxTargets = 1,
-        Area = new AreaDefinition { RangeInFeet = 120 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 1,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Arcane, SpellcastingTradition.Occult },
-            DefenseType = SpellDefenseType.None, // auto-hit: full damage, no roll
-            DamageFormula = new DiceFormula(2, 4, 2),
-            DamageType = DamageType.Force,
-            HeightenIncrement = 2,
-            HeightenBonusDamage = new DiceFormula(1, 4, 1),
-        },
-    };
 
     /// <summary>
     /// Force Bolt — School of Battle Magic initial focus spell. 1 action, unerring force bolt
@@ -300,6 +142,7 @@ public static partial class PresetSpells
     {
         SpellId = ForceBoltId,
         ActionName = "Force Bolt",
+        Description = "Strike a foe with a bolt of force. The bolt hits without an attack roll or a saving throw.",
         ActionCostCount = 1,
         RequiresTarget = true,
         TargetMode = TargetMode.Enemies,
@@ -318,52 +161,18 @@ public static partial class PresetSpells
         },
     };
 
-    /// <summary>
-    /// Fireball — Battle Magic curriculum rank 3 (also Aveline's rank-3 granted spell).
-    /// 20 ft burst, basic Reflex, 6d6 fire, heightened (+1) +2d6.
-    /// </summary>
-    private static SpellCastAction BuildFireball() => new()
+    private static SpellCastAction BuildSuddenBolt() => new()
     {
-        SpellId = FireballId,
-        ActionName = "Fireball",
-        ActionCostCount = 2,
-        RequiresAreaTarget = true,
-        TargetMode = TargetMode.Enemies,
-        Area = new AreaDefinition { Type = AreaType.Burst, SizeInFeet = 20, RangeInFeet = 500 },
+        SpellId = SuddenBoltId, ActionName = "Sudden Bolt", ActionCostCount = 2, RequiresTarget = true,
+        Description = "Call down a bolt of lightning that deals electricity damage to a foe.",
+        TargetMode = TargetMode.Enemies, MaxTargets = 1, Area = new AreaDefinition { RangeInFeet = 30 },
         Spell = new SpellDefinition
         {
-            SpellLevel = 3,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
-            DefenseType = SpellDefenseType.BasicSave,
-            SaveType = SavingThrow.Reflex,
-            DamageFormula = new DiceFormula(6, 6, 0),
-            DamageType = DamageType.Fire,
-            HeightenIncrement = 1,
-            HeightenBonusDamage = new DiceFormula(2, 6, 0),
-        },
-    };
-
-    /// <summary>Breathe Fire — 15 ft cone, basic Reflex, 2d6 fire.</summary>
-    private static SpellCastAction BuildBreatheFire() => new()
-    {
-        SpellId = BreatheFireId,
-        ActionName = "Breathe Fire",
-        ActionCostCount = 2,
-        RequiresAreaTarget = true,
-        TargetMode = TargetMode.Enemies,
-        Area = new AreaDefinition { Type = AreaType.Cone, SizeInFeet = 15 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 1,
-            Traditions = new List<SpellcastingTradition>
-                { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
-            DefenseType = SpellDefenseType.BasicSave,
-            SaveType = SavingThrow.Reflex,
-            DamageFormula = new DiceFormula(2, 6, 0), // PLACEHOLDER numbers
-            DamageType = DamageType.Fire,
-            HeightenIncrement = 1,
-            HeightenBonusDamage = new DiceFormula(1, 6, 0),
+            SpellLevel = 2,
+            Traditions = new List<SpellcastingTradition> { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
+            DefenseType = SpellDefenseType.BasicSave, SaveType = SavingThrow.Reflex,
+            DamageFormula = new DiceFormula(4, 12, 0), DamageType = DamageType.Electricity,
+            HeightenIncrement = 1, HeightenBonusDamage = new DiceFormula(2, 12, 0),
         },
     };
 }

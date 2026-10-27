@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using PF2e;
 using PF2e.Core;
+using PF2e.Actions;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -17,23 +18,33 @@ public sealed partial class PlayerTurnController
     /// ends the chain before an illegal Stride; the executor refuses one as well. A leg that ends
     /// short ends the chain too, since the next leg's route assumed the planned tile.
     /// </summary>
-    private async Task<bool> WalkLegs(ICharacter actor, IReadOnlyList<PF2eVec> legs, MoveKind kind)
+    private async Task<ActionExecutionResult> WalkLegs(ICharacter actor, IReadOnlyList<PF2eVec> legs, MoveKind kind, int? layer = null)
     {
-        bool moved = false;
-        foreach (var leg in legs)
+        var result = ActionExecutionResult.Rejected;
+        for (int i = 0; i < legs.Count; i++)
         {
-            if (CancellationToken.IsCancellationRequested || !ReferenceEquals(_current, actor)) break;
-            if (!CanAct(actor) || (actor.Actions?.TotalActionsRemaining ?? 0) <= 0) break;
-            if (kind == MoveKind.Stride && _exec.MoveRestriction(actor) != null) break;
+            var leg = legs[i];
+            if (CancellationToken.IsCancellationRequested || !ReferenceEquals(_current, actor)
+                || !CanAct(actor) || (actor.Actions?.TotalActionsRemaining ?? 0) <= 0
+                || kind == MoveKind.Stride && _exec.MoveRestriction(actor) != null)
+                return result == ActionExecutionResult.Rejected ? result : ActionExecutionResult.Disrupted;
 
-            bool walked = kind == MoveKind.Crawl
-                ? await _exec.ExecuteCrawl(actor, leg)
-                : await _exec.ExecuteStride(actor, leg);
-            if (!walked) break;
-            moved = true;
-            if (actor.GridPosition != leg) break;
+            var legResult = kind switch
+            {
+                MoveKind.Crawl => await _exec.ExecuteCrawl(actor, leg),
+                // A Burrow surfaces on its last leg only; earlier legs stay underground.
+                MoveKind.Burrow => await _exec.ExecuteBurrow(actor, leg, layer == 0 && i == legs.Count - 1),
+                MoveKind.Fly => await _exec.ExecuteFly(actor, leg, layer ?? actor.AltitudeFeet),
+                MoveKind.Climb => await _exec.ExecuteClimb(actor, leg),
+                _ => await _exec.ExecuteStride(actor, leg),
+            };
+            if (legResult != ActionExecutionResult.Completed)
+                return legResult == ActionExecutionResult.Rejected && result != ActionExecutionResult.Rejected
+                    ? ActionExecutionResult.Disrupted : legResult;
+            result = ActionExecutionResult.Completed;
+            if (actor.GridPosition != leg) return ActionExecutionResult.Disrupted;
         }
-        return moved;
+        return result;
     }
 
     /// <summary>
@@ -43,7 +54,7 @@ public sealed partial class PlayerTurnController
     /// the action animates. A changed <see cref="_current"/> or a cancelled encounter means the state
     /// this continuation would publish belongs to a turn that is over — drop it.
     /// </summary>
-    private async void RunAction(Func<Task<bool>> action, PlayerOrder order = default)
+    private async void RunAction(Func<Task<ActionExecutionResult>> action, PlayerOrder order = default)
     {
         if (_busy || _current == null) return;
         var actor = _current;
@@ -55,7 +66,7 @@ public sealed partial class PlayerTurnController
         try
         {
             BeforeCommand?.Invoke(order);
-            if (await action()) _actedThisTurn = true;
+            if (await action() is ActionExecutionResult.Disrupted or ActionExecutionResult.Completed) _actedThisTurn = true;
             if (AfterAction != null && !CancellationToken.IsCancellationRequested) await AfterAction();
         }
         catch (OperationCanceledException)
@@ -72,12 +83,92 @@ public sealed partial class PlayerTurnController
             return;
 
         SetBusy(false);
+        SettleControl();
         ActionCompleted?.Invoke();
-
-        int remaining = _current?.Actions?.TotalActionsRemaining ?? 0;
         PublishState();
+        if (DirectingCompanion) return;
 
-        if (!CanAct(actor) || remaining <= 0 && AutoEndTurn)
+        // The turn's owner decides the end of turn, also after an action its companion took.
+        var owner = _current!;
+        int remaining = owner.Actions?.TotalActionsRemaining ?? 0;
+        if (!CanAct(owner) || remaining <= 0 && AutoEndTurn)
             EndTurnRequested?.Invoke();
+    }
+
+    internal async Task<PF2eVec?> RequestFeatDestination(ICharacter actor, ICharacter target,
+        IReadOnlyList<PF2eVec> destinations)
+    {
+        if (destinations.Count == 0 || _featDestinationChoice != null || _featTargetChoice != null) return null;
+        var previousActor = _current;
+        var previousMode = _mode;
+        bool previousBusy = _busy;
+        _featDestinationTiles = new HashSet<PF2eVec>(destinations);
+        _featActor = actor;
+        var choice = new TaskCompletionSource<PF2eVec?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _featDestinationChoice = choice;
+        SetBusy(true);
+        SetMode(PlayerTurnMode.SelectingFeatDestination);
+        HighlightsChanged?.Invoke(_featDestinationTiles, HighlightKind.Move);
+        TileHovered(_hoverTile);
+        try
+        {
+            return await choice.Task.WaitAsync(CancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
+        finally
+        {
+            if (ReferenceEquals(_featDestinationChoice, choice))
+            {
+                _featDestinationChoice = null;
+                _featDestinationTiles.Clear();
+                _featActor = null;
+                HighlightsChanged?.Invoke(Array.Empty<PF2eVec>(), HighlightKind.None);
+                AttackPreviewChanged?.Invoke(null);
+                if (ReferenceEquals(_current, previousActor) && !CancellationToken.IsCancellationRequested)
+                {
+                    if (_mode == PlayerTurnMode.SelectingFeatDestination) SetMode(previousMode);
+                    SetBusy(previousBusy);
+                }
+            }
+        }
+    }
+
+    internal async Task<ICharacter> RequestFeatTarget(ICharacter actor, IReadOnlyList<ICharacter> targets)
+    {
+        if (!ReferenceEquals(_current, actor) || !_busy || targets.Count == 0
+            || _featDestinationChoice != null || _featTargetChoice != null) return null!;
+        _featTargets.Clear();
+        var tiles = new List<PF2eVec>();
+        foreach (var target in targets)
+        {
+            for (int x = 0; x < target.TileWidth; x++)
+            for (int y = 0; y < target.TileWidth; y++)
+            {
+                var tile = new PF2eVec(target.GridPosition.x + x, target.GridPosition.y + y);
+                _featTargets[tile] = target;
+                tiles.Add(tile);
+            }
+        }
+        var choice = new TaskCompletionSource<ICharacter>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _featTargetChoice = choice;
+        SetMode(PlayerTurnMode.SelectingFeatTarget);
+        HighlightsChanged?.Invoke(tiles, HighlightKind.StrikeTarget);
+        TileHovered(_hoverTile);
+        try { return await choice.Task.WaitAsync(CancellationToken); }
+        catch (OperationCanceledException) { return null!; }
+        finally
+        {
+            if (ReferenceEquals(_featTargetChoice, choice))
+            {
+                _featTargetChoice = null;
+                _featTargets.Clear();
+                HighlightsChanged?.Invoke(Array.Empty<PF2eVec>(), HighlightKind.None);
+                AttackPreviewChanged?.Invoke(null);
+                if (_mode == PlayerTurnMode.SelectingFeatTarget) SetMode(PlayerTurnMode.Idle);
+            }
+        }
     }
 }

@@ -14,8 +14,10 @@ public sealed record StrideToStep(PF2eVec Tile, bool Provokes) : ScriptedStep;
 /// <see cref="MaxTiles"/> tiles of path away.</summary>
 public sealed record StrideAwayStep(ICharacter From, int MaxTiles, bool Provokes) : ScriptedStep;
 
-/// <summary>Strike the target with the actor's first melee strike.</summary>
-public sealed record StrikeStep(ICharacter Target) : ScriptedStep;
+/// <summary>Strike the target with the actor's first melee strike. <see cref="BeforeStrike"/> runs
+/// once the target is known to be in reach, right before the roll, so a forced d20 reads the
+/// flanking and position the earlier steps left.</summary>
+public sealed record StrikeStep(ICharacter Target, System.Action? BeforeStrike = null) : ScriptedStep;
 
 /// <summary>End the turn here; later steps do not run.</summary>
 public sealed record EndTurnStep : ScriptedStep;
@@ -43,9 +45,9 @@ public sealed class ScriptedTurn
         return this;
     }
 
-    public ScriptedTurn Strike(ICharacter target)
+    public ScriptedTurn Strike(ICharacter target, System.Action? beforeStrike = null)
     {
-        _steps.Add(new StrikeStep(target));
+        _steps.Add(new StrikeStep(target, beforeStrike));
         return this;
     }
 

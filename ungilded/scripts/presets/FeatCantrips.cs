@@ -1,4 +1,7 @@
 using System.Linq;
+using System.Collections.Generic;
+using PF2e.Actions;
+using PF2e.RuleEvents.Features;
 using Ungilded.Data;
 using PF2e.Core;
 
@@ -9,15 +12,18 @@ internal static class FeatCantrips
 {
     internal static void Apply(PF2eCharacter c)
     {
-        if (!RosterFeats.Has(c,"cantrip-expansion") || c.Spellcasting==null) return;
+        foreach (var feature in c.Features.ActiveFeatures.OfType<CantripExpansionFeature>())
+            feature.RefreshSelections(c);
+    }
+    internal static IEnumerable<SpellAction> Choices(ICharacter c)
+    {
         foreach(var id in ExtraIds(c))
         {
             var spell=id.StartsWith("feat-")?UtilityCantrips.Get(id):PresetSpells.Get(id);
-            if (spell!=null && c.Spellcasting.Cantrips.All(s=>s.SpellId!=id)) c.Spellcasting.Cantrips.Add(spell);
+            if (spell!=null) yield return spell;
         }
     }
-    internal static void Remove(PF2eCharacter c) => c.Spellcasting.Cantrips.RemoveAll(s=>ExtraIds(c).Contains(s.SpellId));
-    private static string[] ExtraIds(PF2eCharacter c) => c.Id switch
+    private static string[] ExtraIds(ICharacter c) => c.Id switch
         {
             "fenwick"=>[PresetSpells.DazeId,"feat-caustic-blast"],
             "sera"=>[PresetSpells.IgnitionId,PresetSpells.TelekineticProjectileId],

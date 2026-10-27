@@ -19,6 +19,12 @@ public partial class ReactionPromptPanel : Control
 {
     [Export] public PackedScene? FigureScene { get; set; }
 
+    /// <summary>The button a list prompt instances per option.</summary>
+    [Export] public PackedScene? OptionScene { get; set; }
+
+    /// <summary>Style of an option button.</summary>
+    [Export] public StringName OptionVariation { get; set; } = "";
+
     /// <summary>Pixels between the trigger and the box.</summary>
     [Export] public float Gap { get; set; } = 32f;
 
@@ -48,6 +54,8 @@ public partial class ReactionPromptPanel : Control
 
     public string TriggerText => _triggerLabel.Text;
     private HBoxContainer _figures = null!;
+    private VBoxContainer _options = null!;
+    private PromptChoice? _choice;
     private CaptionButton _useButton = null!;
     private CaptionButton _skipButton = null!;
     private Control _panel = null!;
@@ -83,6 +91,7 @@ public partial class ReactionPromptPanel : Control
         _descriptionLabel = GetNode<Label>("%DescriptionLabel");
         _triggerLabel = GetNode<Label>("%TriggerLabel");
         _figures = GetNode<HBoxContainer>("%Figures");
+        _options = GetNode<VBoxContainer>("%Options");
         _useButton = GetNode<CaptionButton>("%UseButton");
         _skipButton = GetNode<CaptionButton>("%SkipButton");
         _panel = GetNode<Control>("%Panel");
@@ -128,10 +137,57 @@ public partial class ReactionPromptPanel : Control
                 label.Render(figure);
             }
         _figures.Visible = _figures.GetChildCount() > 0;
-        _descriptionLabel.Visible = !_figures.Visible && view.Description.Length > 0;
+        _descriptionLabel.Visible = !_figures.Visible && view.Description.Length > 0 && view.Options.Count == 0;
         _descriptionLabel.Text = view.Description;
+        RenderOptions(view);
         _panel.ResetSize();
     }
+
+    /// <summary>A list prompt: one button per option in place of the accept button.</summary>
+    private void RenderOptions(ReactionPromptView view)
+    {
+        foreach (var child in _options.GetChildren())
+        {
+            _options.RemoveChild(child);
+            child.QueueFree();
+        }
+        _choice = view.Options.Count > 0 ? view.Choice : null;
+        _useButton.Visible = view.Options.Count == 0;
+        _options.Visible = view.Options.Count > 0;
+        if (OptionScene == null) return;
+        for (int i = 0; i < view.Options.Count; i++)
+        {
+            int index = i;
+            var option = OptionScene.Instantiate<CaptionButton>();
+            option.FillRow = true;
+            if (!OptionVariation.IsEmpty) option.ThemeTypeVariation = OptionVariation;
+            _options.AddChild(option);
+            option.SetActionText(view.Options[i]);
+            option.SetKeyText("");
+            option.Pressed += () => Pick(index);
+        }
+    }
+
+    private void Pick(int index)
+    {
+        if (_choice != null) _choice.Index = index;
+        Resolve(true);
+    }
+
+    /// <summary>The option labels of the open list prompt, top to bottom. Dev spikes read it.</summary>
+    public IReadOnlyList<string> OptionTexts
+    {
+        get
+        {
+            var texts = new List<string>();
+            foreach (var child in _options.GetChildren())
+                if (child is CaptionButton button) texts.Add(button.ActionText);
+            return texts;
+        }
+    }
+
+    /// <summary>Answer the open list prompt with option <paramref name="index"/>, as its button does.</summary>
+    public void ChooseOption(int index) => Pick(index);
 
     /// <summary>Put the box beside <paramref name="trigger"/> (the unit that set the reaction off,
     /// with its plate), never over <paramref name="keepOff"/>, off <paramref name="panels"/> where
@@ -165,7 +221,8 @@ public partial class ReactionPromptPanel : Control
 
         if (@event.IsActionPressed(InputNames.Confirm))
         {
-            Resolve(true);
+            if (_choice != null) Pick(0);
+            else Resolve(true);
             GetViewport().SetInputAsHandled();
         }
         else if (@event.IsActionPressed(InputNames.Decline))
@@ -178,7 +235,11 @@ public partial class ReactionPromptPanel : Control
     public override void _ExitTree() => ReleaseModal();
 
     /// <summary>Answer the open prompt as the accept or Skip button does.</summary>
-    public void Choose(bool use) => Resolve(use);
+    public void Choose(bool use)
+    {
+        if (use && _choice != null) Pick(0);
+        else Resolve(use);
+    }
 
     private void Resolve(bool use)
     {

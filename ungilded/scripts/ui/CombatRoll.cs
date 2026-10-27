@@ -67,6 +67,11 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
         return this with { Modifiers = $"{bonus - named:+0;-0;+0}{rest}", Breakdown = breakdown };
     }
 
+    /// <summary>The roll as the engine resolved it: the bonus before modifiers, then every named modifier
+    /// (MAP included) from the resolved roll's own breakdown.</summary>
+    public CombatRoll WithEngineBreakdown(int bonusBeforeModifiers, Ungilded.Combat.RollBreakdown breakdown)
+        => this with { Modifiers = $"{bonusBeforeModifiers:+0;-0;+0}", Breakdown = breakdown };
+
     public bool IsAttack => Defense == "AC";
 
     public bool Critical => Degree is "CriticalSuccess" or "CriticalFailure";

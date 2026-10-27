@@ -18,7 +18,10 @@ public sealed class WayfarerFeature : CharacterFeature
 {
     public string Class { get; }
     private static readonly ConditionalWeakTable<ICharacter, WayfarerState> States = new();
-    public static WayfarerState State(ICharacter c) => States.GetValue(c, _ => new());
+    public static WayfarerState State(ICharacter c) => States.GetValue(c, owner => new(owner));
+
+    /// <summary>The finisher lockout: after a finisher resolves, no more attacks this turn.</summary>
+    public static bool AttacksLocked(ICharacter c) { var s = State(c); return s.FinisherUsed && !s.ResolvingFinisher; }
     public static WayfarerFeature? Find(ICharacter c) => c.Features?.ActiveFeatures.OfType<WayfarerFeature>().FirstOrDefault();
     private readonly Dictionary<ICharacter, DamageHandler> _handlers = new();
 
@@ -26,7 +29,7 @@ public sealed class WayfarerFeature : CharacterFeature
     {
         Class = name; FeatureId = $"{name.ToLowerInvariant()}-identity"; DisplayName = specialty;
         Description = ClassActions.Description(name); Category = FeatureCategory.ClassFeature; LevelRequirement = 1;
-        GrantedActions = ClassActions.For(name).Where(a=>a.Id!="life-boost").Select(a => (BaseAction)new ClassAction(a)).ToList();
+        GrantedActions = ClassActions.For(name).Where(a=>a.Id!="life-boost" && a.Id!="rage").Select(a => (BaseAction)new ClassAction(a)).ToList();
     }
 
     public override void OnGranted(ICharacter c, RuleEventBus bus)
@@ -85,14 +88,14 @@ public sealed class WayfarerFeature : CharacterFeature
                 c.Conditions?.AddCondition(ConditionDatabase.Instance.Stupefied, value:2, duration:2, source:c);
             }
             else if (s.PsycheRecovery > 0) s.PsycheRecovery--;
-            if (feature.Class == "Barbarian" && s.Turns == 1) ClassAction.EnterRage(c);
         }
         void Resolved(SpellCompletionEvent _) { s.ExposedToSpell=false; }
-        SpellCastAction.OnSpellResolved += Resolved;
+        var events = EncounterBinding.Events(turns);
+        events.SpellResolved += Resolved;
         void Cast(ICharacter actor) { if (actor == c) s.SpellCastThisTurn = true; }
-        SpellCastAction.OnSpellCasted += Cast;
+        events.SpellCasted += Cast;
         turns.OnTurnStart += Start;
-        return new Binding(() => { turns.OnTurnStart -= Start; SpellCastAction.OnSpellCasted -= Cast; SpellCastAction.OnSpellResolved -= Resolved; if (s.BindingId!=bindingId) return; SetPanache(c,false); s.ResetEncounter(); if (feature.Class=="Oracle") c.Stats.CharacterClass.MartialWeaponProficiency=ProficiencyLevel.Untrained; c.Health?.ClearTempHP(s); });
+        return new Binding(() => { turns.OnTurnStart -= Start; events.SpellCasted -= Cast; events.SpellResolved -= Resolved; if (s.BindingId!=bindingId) return; SetPanache(c,false); s.ResetEncounter(); if (feature.Class=="Oracle") c.Stats.CharacterClass.MartialWeaponProficiency=ProficiencyLevel.Untrained; c.Health?.ClearTempHP(s); });
     }
 
     public static void SetPanache(ICharacter c,bool active)
@@ -130,15 +133,15 @@ public sealed class WayfarerFeature : CharacterFeature
         public void HandleEvent(SkillCheckContext ctx)
         {
             if (name=="Swashbuckler" && ctx.Actor==owner &&
-                (ctx.SourceAction is PF2e.Actions.SkillActions.DemoralizeAction || ctx.SourceAction?.ActionName=="Tumble Through"))
+                (ctx.SourceAction is PF2e.Actions.SkillActions.DemoralizeAction || ActionIdentity.Is(ctx.SourceAction, ActionIds.TumbleThrough)))
                 ctx.Modifiers.Add(ModifierType.Circumstance,1);
         }
         public void HandleEvent(AttackRollContext ctx)
         {
             if (name=="Oracle" && ctx.Defender==owner && ctx.SourceAction is SpellAction) State(owner).ExposedToSpell=true;
             if (ctx.Attacker != owner) return;
-            // A finisher closes the attack lane for the rest of this turn.
-            if (State(owner).FinisherUsed && !State(owner).ResolvingFinisher) ctx.Cancelled = true;
+            // Backstop for attacks that skip ClassAction.Restriction (engine AI strikes).
+            if (AttacksLocked(owner)) ctx.Cancelled = true;
         }
         public void HandleEvent(SavingThrowContext ctx)
         {
@@ -159,8 +162,6 @@ public sealed class WayfarerFeature : CharacterFeature
             int level = owner.StatProvider.Level;
             void Bonus(string label, int flat, DamageType type = DamageType.Untyped, DiceFormula? dice = null, bool doubles = true)
                 => ctx.BonusDamage.Add(new BonusDamage { Source = label, FlatBonus = flat, Dice = dice, Type = type, DoublesOnCrit = doubles });
-            if (name == "Barbarian" && s.Raging && ctx.GetAttackType() == AttackType.Melee)
-                Bonus("Fury Rage", level >= 7 ? 7 : 3);
             if (name == "Ranger" && s.Prey == ctx.Target && !s.PrecisionUsed)
             {
                 Bonus("Precision edge", 0, DamageType.Precision, new DiceFormula(1,8,0));
@@ -171,11 +172,14 @@ public sealed class WayfarerFeature : CharacterFeature
                 Bonus("Implement's empowerment", 2 * (ctx.Weapon?.WeaponDef.DamageDice.NumberOfDice ?? 1));
                 if (FeatEncounter.SameAntithesis(owner,ctx.Target)) Bonus("Personal antithesis", 2 + level / 2, doubles:false);
             }
+            // A preview runs before the action sets its flag, so the action itself also counts.
+            bool finisher = s.ResolvingFinisher || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "confident-finisher" };
+            bool spellstriking = s.Spellstriking || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "spellstrike" };
             bool precise = ctx.StrikeHasTrait("agile") || ctx.StrikeHasTrait("finesse");
             if (name == "Swashbuckler" && precise && ctx.GetAttackType()==AttackType.Melee)
-                Bonus(s.ResolvingFinisher ? "Confident finisher" : "Precise strike", s.ResolvingFinisher ? 0 : level >= 9 ? 4 : level >= 5 ? 3 : 2,
-                    DamageType.Precision, s.ResolvingFinisher ? new DiceFormula(2 + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0),6,0) : null);
-            if (name == "Magus" && s.Spellstriking)
+                Bonus(finisher ? "Confident finisher" : "Precise strike", finisher ? 0 : level >= 9 ? 4 : level >= 5 ? 3 : 2,
+                    DamageType.Precision, finisher ? new DiceFormula(2 + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0),6,0) : null);
+            if (name == "Magus" && spellstriking)
                 Bonus("Spellstrike: Ignition", 0, DamageType.Fire, new DiceFormula((level + 1) / 2 + 1,6,0));
             if (name == "Magus" && s.Cascade && ctx.GetAttackType()==AttackType.Melee) Bonus("Arcane cascade", level >= 7 ? 2 : 1, DamageType.Fire);
             if (level >= 7 && name is "Barbarian" or "Champion" or "Monk" or "Ranger" or "Magus" or "Thaumaturge" or "Swashbuckler")
@@ -186,8 +190,23 @@ public sealed class WayfarerFeature : CharacterFeature
 
 public sealed class WayfarerState
 {
+    private readonly ICharacter _owner;
+    internal WayfarerState(ICharacter owner) => _owner = owner;
+    public bool Raging
+    {
+        get => _owner.Combat?.Rage.IsActive == true;
+        set
+        {
+            if (value) _owner.Combat?.Rage.Begin();
+            else
+            {
+                _owner.Combat?.Rage.End();
+                _owner.Health?.ClearTempHP(this);
+            }
+        }
+    }
     public ICharacter? Prey;
-    public bool Raging, Panache, Cascade, Spellstriking, ResolvingFinisher, FinisherUsed, PrecisionUsed, HexUsed;
+    public bool Panache, Cascade, Spellstriking, ResolvingFinisher, FinisherUsed, PrecisionUsed, HexUsed;
     public bool SpellstrikeReady = true, CastLastTurn, SpellCastThisTurn;
     public readonly Guid PanacheModifier=Guid.NewGuid();
     public Guid BindingId;
@@ -216,7 +235,7 @@ public sealed class WayfarerState
     {
         public void HandleEvent(SavingThrowContext ctx)
         {
-            if (ctx.SourceAction?.Traits?.HasTraitById("fear")==true || ctx.SourceAction is SpellAction { SpellId: var id } && id.StartsWith("preset-fear"))
+            if (ctx.SourceAction?.Traits?.HasTraitById("fear")==true || ctx.SourceAction is SpellAction { SpellId: var id } && PF2e.Spellcasting.Catalog.SpellCatalog.Resolve(id.Split("-rank-")[0])=="fear")
                 ctx.Modifiers.Add(ModifierType.Status,1);
         }
     }

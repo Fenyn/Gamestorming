@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/VictoryBanner.cs" id="1_vb"]
 [ext_resource type="Texture2D" path="res://assets/ui/kenney/rule_ornament.png" id="rule"]
-[ext_resource type="PackedScene" path="res://scenes/ui/figure_label.tscn" id="figure"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_figure.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_member_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/figure_label.tscn" id="summary_figure"]
+[ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="unlock_fields"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_unlock_field.tscn" id="unlock_row"]
 
 [node name="VictoryBanner" type="Control"]
 visible = false
@@ -16,7 +19,11 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_vb")
 FigureScene = ExtResource("figure")
+SummaryFigureScene = ExtResource("summary_figure")
 RowScene = ExtResource("row")
+MaximumFrameWidth = 760.0
+ScreenMargin = 32.0
+TwoColumnWidth = 560.0
 
 [node name="Dim" type="Panel" parent="."]
 layout_mode = 1
@@ -51,22 +58,25 @@ size_flags_vertical = 3
 
 [node name="Frame" type="PanelContainer" parent="Margin/Scroll/Center"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(620, 0)
+custom_minimum_size = Vector2(760, 0)
 layout_mode = 2
 theme_type_variation = &"ResultFrame"
 
 [node name="Box" type="VBoxContainer" parent="Margin/Scroll/Center/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 18
 
-[node name="ResultLabel" type="Label" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="Header" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultLabel" type="Label" parent="Margin/Scroll/Center/Frame/Box/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 theme_type_variation = &"BannerLabel"
 
-[node name="Rule" type="TextureRect" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="Rule" type="TextureRect" parent="Margin/Scroll/Center/Frame/Box/Header"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 14)
 texture = ExtResource("rule")
@@ -74,36 +84,132 @@ expand_mode = 1
 stretch_mode = 3
 mouse_filter = 2
 
-[node name="Figures" type="HBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="Summary" type="HFlowContainer" parent="Margin/Scroll/Center/Frame/Box/Header"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 alignment = 1
-theme_override_constants/separation = 32
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 12
 
-[node name="XpProgress" type="ProgressBar" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="RewardsSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/RewardsSection"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Scroll/Center/Frame/Box/RewardsSection"]
+layout_mode = 2
+text = "Rewards"
+theme_type_variation = &"ResultSectionHeading"
+
+[node name="Figures" type="GridContainer" parent="Margin/Scroll/Center/Frame/Box/RewardsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 10
+
+[node name="ProgressSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+layout_mode = 2
+text = "Progression"
+theme_type_variation = &"ResultSectionHeading"
+
+[node name="LevelChanges" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ProgressLabel" type="Label" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+
+[node name="XpProgress" type="ProgressBar" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
 show_percentage = false
 
-[node name="Members" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="MembersSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/MembersSection"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Scroll/Center/Frame/Box/MembersSection"]
+layout_mode = 2
+text = "Party"
+theme_type_variation = &"ResultSectionHeading"
+
+[node name="Members" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box/MembersSection"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Notes" type="Label" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="UnlocksSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/UnlocksSection"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Scroll/Center/Frame/Box/UnlocksSection"]
+layout_mode = 2
+text = "Unlocks"
+theme_type_variation = &"ResultSectionHeading"
+
+[node name="UnlockFields" parent="Margin/Scroll/Center/Frame/Box/UnlocksSection" instance=ExtResource("unlock_fields")]
+unique_name_in_owner = true
+layout_mode = 2
+FieldLabelWidth = 140.0
+RowScene = ExtResource("unlock_row")
+
+[node name="Notes" type="Label" parent="Margin/Scroll/Center/Frame/Box/UnlocksSection"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 autowrap_mode = 2
 theme_type_variation = &"TipBody"
-theme_override_constants/line_spacing = 12
+theme_override_font_sizes/font_size = 21
+theme_override_constants/line_spacing = 8
 
-[node name="ContinueButton" type="Button" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="Actions" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/Actions"]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Margin/Scroll/Center/Frame/Box/Actions"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(240, 52)
@@ -112,7 +218,7 @@ size_flags_horizontal = 4
 theme_type_variation = &"AccentButton"
 text = "Continue"
 
-[node name="RestartButton" type="Button" parent="Margin/Scroll/Center/Frame/Box"]
+[node name="RestartButton" type="Button" parent="Margin/Scroll/Center/Frame/Box/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 48)
 layout_mode = 2

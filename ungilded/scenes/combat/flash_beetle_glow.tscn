@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/CreatureGlow.cs" id="1_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/emission_mask.png" id="2_mask"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="3_pulse"]
+
+[sub_resource type="StandardMaterial3D" id="EmissionMaterial"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.92, 0.55, 0.24)
+albedo_texture = ExtResource("2_mask")
+billboard_mode = 1
+texture_filter = 0
+
+[node name="FlashBeetleGlow" type="Node3D" node_paths=PackedStringArray("Emission", "Light")]
+script = ExtResource("1_glow")
+OrganPixel = Vector2(22.8, 23.98)
+EmissionLead = 0.035
+LightLead = 0.12
+FlashMultiplier = 2.0
+FlashRiseSeconds = 0.08
+FlashFallSeconds = 0.2
+Emission = NodePath("Emission")
+Light = NodePath("Light")
+
+[node name="Emission" type="Sprite3D" parent="."]
+layers = 2
+material_override = SubResource("EmissionMaterial")
+cast_shadow = 0
+billboard = 1
+texture_filter = 0
+texture = ExtResource("2_mask")
+
+[node name="Light" type="OmniLight3D" parent="." node_paths=PackedStringArray("Glow")]
+light_color = Color(1, 0.9765, 0.6392, 1)
+light_energy = 0.62
+light_cull_mask = 4294967293
+omni_range = 2.0
+omni_attenuation = 1.15
+script = ExtResource("3_pulse")
+EnergySwing = 0.12
+RangeSwing = 0.0
+Rate = 1.2
+GutterDepth = 0.0
+Glow = NodePath("../Emission")

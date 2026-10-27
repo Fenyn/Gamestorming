@@ -18,10 +18,14 @@ internal static class CombatantQuery
     /// (weapon reach uses FlankingCalculator, spell range uses the PF2e diagonal distance). Allies
     /// include the source itself. Yields nothing when no registry is wired.
     /// </summary>
-    internal static IEnumerable<ICharacter> ScanCombatants(
+    /// <summary>The registry of the encounter <paramref name="actor"/> fights in, for callers that
+    /// hold only the actor (catalog rules, class and feat AI). Null when it fights in none.</summary>
+    internal static CombatantRegistry? RegistryOf(ICharacter actor) => EncounterRuntime.Of(actor)?.World.Registry;
+
+    /// <param name="registry">The encounter's registry (the runtime's World.Registry). Null yields nothing.</param>
+    internal static IEnumerable<ICharacter> ScanCombatants(CombatantRegistry? registry,
         ICharacter source, bool enemies, Func<ICharacter, bool> inRange)
     {
-        var registry = CombatantRegistry.Instance;
         if (registry == null) yield break;
 
         foreach (var other in registry.All)
@@ -33,15 +37,16 @@ internal static class CombatantQuery
     }
 
     /// <summary>Living combatants on the wanted side within <paramref name="rangeTiles"/>.</summary>
-    internal static IEnumerable<ICharacter> TargetsInRange(
+    /// <param name="registry">The encounter's registry. Null yields nothing.</param>
+    internal static IEnumerable<ICharacter> TargetsInRange(CombatantRegistry? registry,
         ICharacter caster, int rangeTiles, bool enemies)
-        => ScanCombatants(caster, enemies, other => AreaCalculator.GetPF2eDistance(
+        => ScanCombatants(registry, caster, enemies, other => AreaCalculator.GetPF2eDistance(
             caster.GridPosition, caster.TileWidth, other.GridPosition, other.TileWidth) <= rangeTiles);
 
     /// <summary>True when at least one living combatant on the wanted side is in range.</summary>
-    internal static bool AnyTargetInRange(ICharacter actor, int rangeTiles, bool enemies)
+    internal static bool AnyTargetInRange(CombatantRegistry? registry, ICharacter actor, int rangeTiles, bool enemies)
     {
-        foreach (var _ in TargetsInRange(actor, rangeTiles, enemies))
+        foreach (var _ in TargetsInRange(registry, actor, rangeTiles, enemies))
             return true;
         return false;
     }

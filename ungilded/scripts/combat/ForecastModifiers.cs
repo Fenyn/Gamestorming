@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using PF2e.Core;
-using PF2e.Data;
 using PF2e.Utilities;
 
 namespace Ungilded.Combat;
@@ -10,52 +9,38 @@ namespace Ungilded.Combat;
 /// The forecast's modifier line. Each entry reads as its effect on the acting creature's chance:
 /// the actor's own modifiers keep their sign and the other side's flip, so a target's off-guard AC -2
 /// reads "Off-guard (Prone) +2". The actor's entries come first, then the target's.
+/// Every line reads the breakdown Core computed for the forecast, the same one the real roll uses.
 /// </summary>
 internal static class ForecastModifiers
 {
-    internal static IReadOnlyList<ModifierChip> Strike(ICharacter attacker, ICharacter target, int map)
+    /// <summary>A Strike, bomb or spell attack: the attack modifiers, then the target's AC modifiers.</summary>
+    internal static IReadOnlyList<ModifierChip> Attack(ICharacter attacker, ICharacter target, AttackPreviewData data)
+        => ModifierBreakdown.FromEngine(attacker, data.AttackModifiers).Select(m => Named(m, data))
+            .Concat(ModifierBreakdown.FromEngine(target, data.DefenseModifiers).Select(m => Named(m, data).Negated))
+            .ToList();
+
+    /// <summary>Names what Core's fixed labels leave out: which attack the MAP is for, which range increment,
+    /// and the ally that completes a flank. The value is unchanged.</summary>
+    private static ModifierChip Named(ModifierChip chip, AttackPreviewData data) => chip.Label switch
     {
-        var (weapon, type) = ModifierBreakdown.StrikeWeapon(attacker);
-        var chips = Map(map);
-        float distance = ModifierBreakdown.DistanceFeet(attacker, target);
-        if (weapon != null)
-        {
-            Add(chips, "Range", weapon.GetRangeIncrementPenalty(distance));
-            if (weapon.HasVolley) Add(chips, "Volley", WeaponAttackCalculator.GetVolleyPenalty(weapon, distance));
-        }
-        return ActorRolls(chips, ModifierBreakdown.Attack(attacker, target, type, weapon));
-    }
+        "MAP" when data.AttackOrdinal > 1 => chip with { Label = $"MAP ({Ordinal(data.AttackOrdinal)} attack)" },
+        "Range" when data.RangeIncrement > 1 => chip with { Label = $"Range ({Ordinal(data.RangeIncrement)} increment)" },
+        "Off-guard (Flanking)" when !string.IsNullOrEmpty(data.FlankingAlly) => chip with { Label = $"Off-guard (Flanking with {data.FlankingAlly})" },
+        _ => chip,
+    };
 
-    internal static IReadOnlyList<ModifierChip> SpellAttack(ICharacter caster, ICharacter target, int map)
-        => ActorRolls(Map(map), ModifierBreakdown.Attack(caster, target, AttackType.Spell, null));
+    private static string Ordinal(int n) => n switch { 2 => "2nd", 3 => "3rd", _ => $"{n}th" };
 
-    internal static IReadOnlyList<ModifierChip> Check(ICharacter actor, ICharacter target, Skill skill, SavingThrow? save, int map)
-        => ActorRolls(Map(map), ModifierBreakdown.Check(actor, skill, target, save));
+    /// <summary>A skill check: MAP and the check modifiers, then the DC's modifiers flipped.</summary>
+    internal static IReadOnlyList<ModifierChip> Check(ICharacter actor, ICharacter target, SkillCheckPreviewData data)
+        => ModifierBreakdown.FromEngine(actor, data.CheckModifiers)
+            .Concat(ModifierBreakdown.FromEngine(target, data.DCModifiers).Select(m => m.Negated))
+            .ToList();
 
     /// <summary>The target rolls: the caster's DC modifiers are the actor's own, the target's save
     /// modifiers flip.</summary>
-    internal static IReadOnlyList<ModifierChip> Save(ICharacter caster, ICharacter target, SavingThrow save)
-    {
-        var breakdown = ModifierBreakdown.Save(caster, target, save);
-        return breakdown.Defense.Concat(breakdown.Roll.Select(m => m.Negated)).ToList();
-    }
-
-    private static List<ModifierChip> ActorRolls(List<ModifierChip> chips, RollBreakdown breakdown)
-    {
-        chips.AddRange(breakdown.Roll);
-        chips.AddRange(breakdown.Defense.Select(m => m.Negated));
-        return chips;
-    }
-
-    private static List<ModifierChip> Map(int map)
-    {
-        var chips = new List<ModifierChip>();
-        Add(chips, "MAP", map);
-        return chips;
-    }
-
-    private static void Add(List<ModifierChip> chips, string label, int value)
-    {
-        if (value != 0) chips.Add(new ModifierChip(label, value));
-    }
+    internal static IReadOnlyList<ModifierChip> Save(ICharacter caster, ICharacter target, SavePreviewData data)
+        => ModifierBreakdown.FromEngine(caster, data.DCModifiers)
+            .Concat(ModifierBreakdown.FromEngine(target, data.SaveModifiers).Select(m => m.Negated))
+            .ToList();
 }

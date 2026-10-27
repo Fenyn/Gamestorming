@@ -50,16 +50,16 @@ public partial class CombatScene
     private void OnKnowledgeLearned(ICharacter target, DegreeOfSuccess degree)
     {
         if (Journal == null || target.CreatureStats == null) return;
-        IReadOnlyList<CreatureKnowledgeField> fields = RevealFor(target, degree, Journal);
+        IReadOnlyList<CreatureKnowledgeField> fields = _tutorial.RevealFor(_session, target, degree, Journal, SpeciesName(target));
         if (fields.Count == 0) return;
         _log.AppendEntry(CombatJournalRows.LearnedLine(target, _session.Letters.BaseNameFor(target), fields),
             (int)CombatLogSeverity.Info, false);
         RefreshJournal();
-        RefreshCard();
+        _cards.Refresh();
     }
 
     private void RefreshJournal()
         => _journalPanel.Render(_session == null
             ? new List<JournalGroupView>()
-            : CombatJournalRows.Build(_session.Team2, _session.Letters));
+            : CombatJournalRows.Build(_session.Team2, _session.Letters, _session.Knowledge));
 }

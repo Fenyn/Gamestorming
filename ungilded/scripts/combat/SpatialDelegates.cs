@@ -7,58 +7,53 @@ using PF2e.Utilities;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Wires the engine's static spatial delegates for a combat encounter. The engine ships no
-/// defaults: flanking (off-guard) and cover/line-of-sight/line-of-effect must be supplied by the
-/// client. Flanking is always real (mirrors <c>BattleSimulator.WireFlankingDelegate</c>); the five
-/// <see cref="CoverHelper"/> seams get <see cref="TerrainSpatial"/> on a grid with terrain in it and
-/// open stubs on a flat board.
+/// Configures an encounter's spatial providers. Flanking uses <see cref="FlankingRules"/> with the
+/// captured combatant registry. The five <see cref="CoverHelper"/> seams get Core's
+/// <see cref="GridSpatialRules"/> on a grid with terrain in it, and open stubs on a flat board.
 /// </summary>
 public static class SpatialDelegates
 {
     /// <summary>
-    /// Install the spatial delegates for <paramref name="grid"/>.
+    /// Install the spatial delegates for <paramref name="grid"/> on <paramref name="spatial"/>.
     ///
-    /// <para><b>Why flat boards keep the stubs.</b> The obvious move is to wire
-    /// <see cref="TerrainSpatial"/> unconditionally, on the grounds that its terrain branches are all
-    /// unreachable on a flat board. They are — but one branch is not about terrain at all: an intervening
-    /// LIVING CREATURE grants lesser cover, and on a flat board that branch fires (eye height 3 clears the
-    /// interpolated line of 3 exactly). That is a genuine PF2e rule the stubs have been silently skipping,
-    /// so switching it on is a real balance change: +1 AC turns hits into misses, which changes damage,
-    /// deaths and every downstream roll. It has no business riding along in a milestone about terrain, and
-    /// it would desync the ~10 flat-board headless spikes that assert exact combat outcomes.</para>
-    ///
-    /// <para>So the wiring keys off <see cref="TerrainSpatial.HasSpatialFeatures"/> — any blocking or
-    /// cover-granting tile, or any variation in corner heights. <see cref="BattleGrid.CreateFlat"/> boards
-    /// have none of that and stay bit-identical; generated layouts get the real thing, creature cover
-    /// included. Flat boards can opt in later by giving their grid real tiles, not by a flag.</para>
+    /// <para>A flat board keeps the open stubs. On a flat board the terrain branches of
+    /// <see cref="GridSpatialRules"/> cannot fire, but its creature-cover branch can: an intervening
+    /// living creature grants lesser cover. Wiring it there changes the AC of flat-board attacks and
+    /// every outcome after them. <see cref="GridSpatialRules.HasSpatialFeatures"/> decides, so
+    /// <see cref="BattleGrid.CreateFlat"/> boards stay unchanged and generated layouts get the full
+    /// rule, creature cover included.</para>
     /// </summary>
     /// <returns>
-    /// A handle that removes exactly the delegates this call installed. Dispose it to unwire; there is
-    /// no global unwire, because a second encounter overwrites all six delegates and a stale handle
-    /// must not clear the live encounter's wiring. Each release is identity-guarded.
+    /// A handle that removes exactly the delegates this call installed on the captured service.
+    /// Disposal does not resolve the ambient runtime. Each release checks delegate identity.
     /// </returns>
-    public static IDisposable Wire(BattleGrid grid)
+    /// <param name="registry">The encounter's combatants for flanking. Null keeps Core's own flanking test.</param>
+    public static IDisposable Wire(BattleGrid grid, EncounterSpatial spatial, CombatantRegistry? registry = null)
     {
-        Func<ICharacter, ICharacter, bool> flanking = IsFlankingAttacker;
+        ArgumentNullException.ThrowIfNull(grid);
+        ArgumentNullException.ThrowIfNull(spatial);
+        // OffGuardHelper invokes this callback as (target, attacker), the order FlankingRules takes.
+        Func<ICharacter, ICharacter, bool> flanking = registry != null
+            ? (target, attacker) => FlankingRules.IsFlanking(target, attacker, registry.All)
+            : FlankingRules.IsFlankingAttacker;
         Func<ICharacter, ICharacter, CoverLevel> cover;
         Func<ICharacter, bool> adjacentCover;
         Func<ICharacter, ICharacter, bool> lineOfSight;
         Func<PF2e.Vector2Int, PF2e.Vector2Int, bool> lineOfEffect;
         Func<PF2e.Vector2Int, ICharacter, ICharacter, CoverLevel> tileCover;
 
-        if (TerrainSpatial.HasSpatialFeatures(grid))
+        if (GridSpatialRules.HasSpatialFeatures(grid))
         {
-            var spatial = new TerrainSpatial(grid);
-            cover = spatial.GetPositionalCover;
-            adjacentCover = spatial.IsAdjacentToTerrainCover;
-            lineOfSight = spatial.HasLineOfSight;
-            lineOfEffect = spatial.HasLineOfEffect;
-            tileCover = spatial.GetTileCover;
+            var terrain = new GridSpatialRules(grid);
+            cover = terrain.GetPositionalCover;
+            adjacentCover = terrain.IsAdjacentToTerrainCover;
+            lineOfSight = terrain.HasLineOfSight;
+            lineOfEffect = terrain.HasLineOfEffect;
+            tileCover = terrain.GetTileCover;
         }
         else
         {
-            // Flat board — no blocking terrain, so every attack has clear cover/LOS/LOE. Set explicitly
-            // rather than left null so a previous terrain encounter's delegates can never leak in.
+            // Set explicitly, not left null, so a previous terrain encounter's delegates never leak in.
             cover = (attacker, defender) => CoverLevel.None;
             adjacentCover = _ => false;
             lineOfSight = (a, b) => true;
@@ -66,19 +61,20 @@ public static class SpatialDelegates
             tileCover = (tile, defender, attacker) => CoverLevel.None;
         }
 
-        OffGuardHelper.IsFlankingAttacker = flanking;
-        CoverHelper.GetPositionalCover = cover;
-        CoverHelper.IsAdjacentToTerrainCover = adjacentCover;
-        CoverHelper.HasLineOfSight = lineOfSight;
-        CoverHelper.HasLineOfEffect = lineOfEffect;
-        CoverHelper.GetTileCover = tileCover;
+        spatial.IsFlankingAttacker = flanking;
+        spatial.GetPositionalCover = cover;
+        spatial.IsAdjacentToTerrainCover = adjacentCover;
+        spatial.HasLineOfSight = lineOfSight;
+        spatial.HasLineOfEffect = lineOfEffect;
+        spatial.GetTileCover = tileCover;
 
-        return new Handle(flanking, cover, adjacentCover, lineOfSight, lineOfEffect, tileCover);
+        return new Handle(spatial, flanking, cover, adjacentCover, lineOfSight, lineOfEffect, tileCover);
     }
 
     /// <summary>Releases the six delegates one <see cref="Wire"/> call installed, and only those.</summary>
     private sealed class Handle : IDisposable
     {
+        private readonly EncounterSpatial _spatial;
         private readonly Func<ICharacter, ICharacter, bool> _flanking;
         private readonly Func<ICharacter, ICharacter, CoverLevel> _cover;
         private readonly Func<ICharacter, bool> _adjacentCover;
@@ -88,6 +84,7 @@ public static class SpatialDelegates
         private bool _disposed;
 
         public Handle(
+            EncounterSpatial spatial,
             Func<ICharacter, ICharacter, bool> flanking,
             Func<ICharacter, ICharacter, CoverLevel> cover,
             Func<ICharacter, bool> adjacentCover,
@@ -95,6 +92,7 @@ public static class SpatialDelegates
             Func<PF2e.Vector2Int, PF2e.Vector2Int, bool> lineOfEffect,
             Func<PF2e.Vector2Int, ICharacter, ICharacter, CoverLevel> tileCover)
         {
+            _spatial = spatial;
             _flanking = flanking;
             _cover = cover;
             _adjacentCover = adjacentCover;
@@ -108,61 +106,18 @@ public static class SpatialDelegates
             if (_disposed) return;
             _disposed = true;
 
-            if (ReferenceEquals(OffGuardHelper.IsFlankingAttacker, _flanking))
-                OffGuardHelper.IsFlankingAttacker = null;
-            if (ReferenceEquals(CoverHelper.GetPositionalCover, _cover))
-                CoverHelper.GetPositionalCover = null;
-            if (ReferenceEquals(CoverHelper.IsAdjacentToTerrainCover, _adjacentCover))
-                CoverHelper.IsAdjacentToTerrainCover = null;
-            if (ReferenceEquals(CoverHelper.HasLineOfSight, _lineOfSight))
-                CoverHelper.HasLineOfSight = null;
-            if (ReferenceEquals(CoverHelper.HasLineOfEffect, _lineOfEffect))
-                CoverHelper.HasLineOfEffect = null;
-            if (ReferenceEquals(CoverHelper.GetTileCover, _tileCover))
-                CoverHelper.GetTileCover = null;
+            if (ReferenceEquals(_spatial.IsFlankingAttacker, _flanking))
+                _spatial.IsFlankingAttacker = null;
+            if (ReferenceEquals(_spatial.GetPositionalCover, _cover))
+                _spatial.GetPositionalCover = null;
+            if (ReferenceEquals(_spatial.IsAdjacentToTerrainCover, _adjacentCover))
+                _spatial.IsAdjacentToTerrainCover = null;
+            if (ReferenceEquals(_spatial.HasLineOfSight, _lineOfSight))
+                _spatial.HasLineOfSight = null;
+            if (ReferenceEquals(_spatial.HasLineOfEffect, _lineOfEffect))
+                _spatial.HasLineOfEffect = null;
+            if (ReferenceEquals(_spatial.GetTileCover, _tileCover))
+                _spatial.GetTileCover = null;
         }
-    }
-
-    // OffGuardHelper invokes this callback as (target, attacker), including for its reason text.
-    // Keep that contract separate from the attacker-first positioning query below.
-    private static bool IsFlankingAttacker(ICharacter target, ICharacter attacker)
-        => IsFlankedFrom(attacker.GridPosition, attacker.TileWidth, attacker, target);
-
-    /// <summary>
-    /// The flanking test with the attacker's position passed in rather than read off the character,
-    /// so the AI can ask what a tile would be worth before moving to it.
-    /// <see cref="UngildedCombatQueries"/> answers that question through here.
-    /// </summary>
-    internal static bool IsFlankedFrom(PF2e.Vector2Int attackerPos, int attackerWidth,
-        ICharacter attacker, ICharacter target)
-    {
-        var registry = CombatantRegistry.Instance;
-        if (registry == null || attacker == null || target == null)
-            return false;
-
-        var (boundsMin, boundsMax) = CreatureSizeHelper.GetSpaceBounds(
-            target.GridPosition, target.TileWidth);
-        var attackerCenter = CreatureSizeHelper.GetSpaceCenter(attackerPos, attackerWidth);
-
-        foreach (var ally in registry.All)
-        {
-            if (ally == attacker || ally == target) continue;
-            if (ally.TeamId != attacker.TeamId) continue;
-            if (ally.Health == null || ally.Health.IsDead) continue;
-
-            // The ally's strike reach, not its size reach: the Large Tyrant's Jaws reach 5 ft.
-            if (!MeleeThreatHelper.TryGetMeleeThreatReach(ally, out int reach)) continue;
-            if (!FlankingCalculator.IsWithinReach(
-                ally.GridPosition, ally.TileWidth,
-                target.GridPosition, target.TileWidth, reach))
-                continue;
-
-            var allyCenter = CreatureSizeHelper.GetSpaceCenter(ally.GridPosition, ally.TileWidth);
-
-            if (FlankingCalculator.AreOnOppositeSides(
-                attackerCenter, allyCenter, boundsMin, boundsMax))
-                return true;
-        }
-        return false;
     }
 }

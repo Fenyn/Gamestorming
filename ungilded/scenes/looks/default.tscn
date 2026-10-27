@@ -46,6 +46,7 @@ shader_parameter/grain_strength = 0.0
 script = ExtResource("look")
 Environment = NodePath("WorldEnvironment")
 Post = NodePath("Post")
+AmbientLight = 0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")

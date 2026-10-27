@@ -15,14 +15,14 @@ public sealed record DestinationTactics(IReadOnlyList<ICharacter> Targets, strin
     public static DestinationTactics Read(BattleGrid grid, ICharacter actor, PF2eVec tile,
         IReadOnlyList<PF2eVec> path, MoveKind kind, IReadOnlyList<ICharacter> enemies)
     {
-        var spatial = new TerrainSpatial(grid);
-        bool terrain = TerrainSpatial.HasSpatialFeatures(grid);
+        var spatial = new GridSpatialRules(grid);
+        bool terrain = GridSpatialRules.HasSpatialFeatures(grid);
         var weapon = WeaponAttackCalculator.ResolveWeapon(actor);
         var targets = enemies.Where(e => e.Health?.IsAlive == true
             && FlankingCalculator.IsWithinReach(tile, actor.TileWidth, e.GridPosition, e.TileWidth, weapon.GetRangeInTiles())
             && (!terrain || spatial.HasLineOfSightFrom(tile, actor, e))).ToArray();
         var words = new List<string>();
-        if (!weapon.IsRanged && targets.Any(e => SpatialDelegates.IsFlankedFrom(tile, actor.TileWidth, actor, e))) words.Add("Flank");
+        if (!weapon.IsRanged && targets.Any(e => FlankingRules.WouldFlankFrom(e, actor, tile, actor.TileWidth))) words.Add("Flank");
         if (targets.Length > 0) words.Add($"{targets.Length} in reach");
         // Cover names its attacker; a single shield must never imply protection from every direction.
         var threat = enemies.Where(e => e.Health?.IsAlive == true)
@@ -35,8 +35,7 @@ public sealed record DestinationTactics(IReadOnlyList<ICharacter> Targets, strin
 
     private static bool KnownReactionOnPath(ICharacter enemy, ICharacter actor, IReadOnlyList<PF2eVec> path)
     {
-        if (enemy.Health?.IsAlive != true || !PlayerActionExecutor.IsCreatureFieldKnown(
-                enemy.CreatureStats?.CreatureId, CreatureKnowledgeField.All)) return false;
+        if (enemy.Health?.IsAlive != true || !BestiaryGate.Complete(BestiaryGate.KnowledgeOf(actor), enemy)) return false;
         var reactions = enemy.Features?.ActiveFeatures.OfType<IMovementReaction>();
         return reactions != null && reactions.Any(reaction => path.Take(System.Math.Max(0, path.Count - 1)).Any(tile =>
             FlankingCalculator.IsWithinReach(enemy.GridPosition, enemy.TileWidth, tile, actor.TileWidth, reaction.GetReachTiles(enemy))));

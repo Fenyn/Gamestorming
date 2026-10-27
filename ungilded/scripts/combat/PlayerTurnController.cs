@@ -12,7 +12,7 @@ namespace Ungilded.Combat;
 /// Plain-C# state machine translating player intents (from input / action bar) into validated
 /// executor commands, and raising view-model events the presentation layer renders. Owns no Godot
 /// types. Engine types (ICharacter, positions) are internal; everything crossing to UI is a Delve
-/// view model (<see cref="ActionBarState"/>, <see cref="AttackPreviewView"/>, <see cref="MoveHoverView"/>).
+/// view model (<see cref="ActionBarState"/>, <see cref="Forecast"/>, <see cref="MoveHoverView"/>).
 ///
 /// Movement is a command, as in FFT: Idle shows no bands. <see cref="BeginMove"/> enters Moving,
 /// which shows the <see cref="MovePlan"/> bands; hovering a band tile previews the route and cost,
@@ -76,6 +76,9 @@ public sealed partial class PlayerTurnController
     private MovePlan? _plan;
     private HashSet<PF2eVec> _moveTiles = new();
     private readonly Dictionary<PF2eVec, ICharacter> _strikeTargets = new();
+
+    /// <summary>The held weapon the pending Strike uses; null for the equipped one.</summary>
+    private PF2e.Equipment.WeaponInstance? _strikeWeapon;
     private readonly Dictionary<PF2eVec, ICharacter> _bombTargets = new();
     private string _pendingBombId = "";
 
@@ -89,8 +92,19 @@ public sealed partial class PlayerTurnController
     private string _pendingSkillId = "";
     private HashSet<PF2eVec> _spellTiles = new();
     private HashSet<PF2eVec> _skillTiles = new();
+    private HashSet<PF2eVec> _featDestinationTiles = new();
+    private TaskCompletionSource<PF2eVec?>? _featDestinationChoice;
 
-    public PlayerTurnController(PlayerActionExecutor exec) => _exec = exec;
+    /// <summary>The creature the open destination picker moves; null while none is open.</summary>
+    private ICharacter? _featActor;
+    private readonly Dictionary<PF2eVec, ICharacter> _featTargets = new();
+    private TaskCompletionSource<ICharacter>? _featTargetChoice;
+
+    public PlayerTurnController(PlayerActionExecutor exec)
+    {
+        _exec = exec;
+        _exec.CompanionControlChanged += OnCompanionControlChanged;
+    }
 
     /// <summary>
     /// The encounter's cancellation token, set by <see cref="CombatScene"/> from the same source it
@@ -118,7 +132,7 @@ public sealed partial class PlayerTurnController
 
     /// <summary>Publish the action bar state again, for a change that is not an action (a tutorial
     /// restriction). No-op off-turn.</summary>
-    public void RefreshState() => PublishState();
+    public void RefreshState() => _exec.Run(PublishState);
 
     // ---------------------------------------------------------------- View events
     public event Action<IReadOnlyCollection<PF2eVec>, HighlightKind>? HighlightsChanged;
@@ -129,7 +143,8 @@ public sealed partial class PlayerTurnController
     /// <summary>The tile under the cursor in every mode (null off-board), for the board cursor.</summary>
     public event Action<PF2eVec?>? HoverTileChanged;
     public event Action<IReadOnlyList<PF2eVec>?>? PathPreviewChanged;
-    public event Action<AttackPreviewView?>? AttackPreviewChanged;
+    /// <summary>The forecast of the aimed action against the hovered target; null clears it.</summary>
+    public event Action<Forecast?>? AttackPreviewChanged;
     /// <summary>Tiles an area template currently covers (hover preview during SelectingAreaOrigin).</summary>
     public event Action<IReadOnlyCollection<PF2eVec>>? AreaPreviewChanged;
     public event Action<ActionBarState>? ButtonStateChanged;
@@ -142,9 +157,15 @@ public sealed partial class PlayerTurnController
 
     // ---------------------------------------------------------------- Turn lifecycle
 
-    public void BeginTurn(ICharacter character)
+    // Every public intent is a Godot entry point (input, the command menu, the tutorial), so each one
+    // runs inside the encounter's runtime through the executor.
+
+    public void BeginTurn(ICharacter character) => _exec.Run(() => StartTurn(character));
+
+    private void StartTurn(ICharacter character)
     {
         _current = character;
+        ResetControl(character);
         SetBusy(false);
         _actedThisTurn = false;
         SetMode(PlayerTurnMode.Idle);
@@ -152,9 +173,12 @@ public sealed partial class PlayerTurnController
         PublishState();
     }
 
-    public void EndControl()
+    public void EndControl() => _exec.Run(ReleaseControl);
+
+    private void ReleaseControl()
     {
         _current = null;
+        ResetControl(null);
         SetBusy(false);
         SetMode(PlayerTurnMode.Idle);
         ClearTransient();
@@ -164,22 +188,31 @@ public sealed partial class PlayerTurnController
 
     /// <summary>Show the smart-move bands: Step, Stride legs or Crawl, whichever the actor can take.
     /// A second Move while the bands are up puts them away.</summary>
-    public void BeginMove()
+    public void BeginMove() => _exec.Run(ShowMove);
+
+    private void ShowMove()
     {
         if (!Ready()) return;
         if (_mode == PlayerTurnMode.Moving) { Cancel(); return; }
+        if (_exec.MoveCompulsion(_current!) != null) return;
         ClearTransient();
-        _plan = _exec.GetMovePlan(_current!);
-        if (_plan.Options.Count == 0) { Cancel(); return; }
+        _plan = PlanMove(_current!);
+        if (_plan.Options.Count == 0 && _layers.Count <= 1) { Cancel(); return; }
         SetMode(PlayerTurnMode.Moving);
         MoveBandsChanged?.Invoke(_plan.Options);
     }
 
-    public void BeginStrike()
+    public void BeginStrike() => BeginStrike(null);
+
+    /// <param name="weapon">The held weapon to Strike with; null for the equipped one.</param>
+    public void BeginStrike(PF2e.Equipment.WeaponInstance? weapon) => _exec.Run(() => AimStrike(weapon));
+
+    private void AimStrike(PF2e.Equipment.WeaponInstance? weapon)
     {
         if (!Ready()) return;
         ClearTransient();
-        foreach (var t in _exec.GetStrikeTargets(_current!))
+        _strikeWeapon = weapon;
+        foreach (var t in _exec.GetStrikeTargets(_current!, weapon))
         {
             if (!Targetable(t)) continue;
             foreach (var tile in CreatureTargetTiles.For(t))
@@ -190,22 +223,34 @@ public sealed partial class PlayerTurnController
         HighlightsChanged?.Invoke(new List<PF2eVec>(_strikeTargets.Keys), HighlightKind.StrikeTarget);
     }
 
-    public void RaiseShield()
+    public void RaiseShield() => _exec.Run(() =>
     {
         if (!Ready()) return;
         if (_current!.Equipment?.CanRaiseShield() != true) return;
         RunAction(() => _exec.ExecuteRaiseShield(_current!));
-    }
+    });
 
-    public void EndTurn()
+    public void EndTurn() => _exec.Run(() =>
     {
         if (_busy) return;
         BeforeCommand?.Invoke(new PlayerOrder(PlayerOrderKind.EndTurn));
         EndTurnRequested?.Invoke();
-    }
+    });
 
-    public void Cancel()
+    public void Cancel() => _exec.Run(CancelIntent);
+
+    private void CancelIntent()
     {
+        if (_busy && _mode == PlayerTurnMode.SelectingFeatTarget)
+        {
+            _featTargetChoice?.TrySetResult(null!);
+            return;
+        }
+        if (_busy && _mode == PlayerTurnMode.SelectingFeatDestination)
+        {
+            _featDestinationChoice?.TrySetResult(null);
+            return;
+        }
         SetMode(PlayerTurnMode.Idle);
         ClearTransient();
         PublishState();
@@ -231,19 +276,29 @@ public sealed partial class PlayerTurnController
 
     private void ClearTransient()
     {
+        _featDestinationChoice?.TrySetResult(null);
+        _featTargetChoice?.TrySetResult(null!);
+        _featDestinationChoice = null;
+        _featTargetChoice = null;
+        _featDestinationTiles.Clear();
+        _featTargets.Clear();
         _plan = null;
         _moveTiles = new();
         _strikeTargets.Clear();
+        _strikeWeapon = null;
         _bombTargets.Clear();
         _pendingBombId = "";
         _spellTiles = new();
         _selectedSpellTargets.Clear();
         _spellTargetLimit = 0;
         SpellTargetsChanged?.Invoke(0, 0);
+        ClearSquares();
         _skillTiles = new();
         _pendingSpellId = "";
         _pendingVariant = -1;
+        _pendingSlotRank = null;
         _pendingSkillId = "";
+        _skillAreaAim = false;
         _delayAnchors.Clear();
         DelayAnchorsChanged?.Invoke(Array.Empty<int>());
         MoveBandsChanged?.Invoke(EmptyOptions);

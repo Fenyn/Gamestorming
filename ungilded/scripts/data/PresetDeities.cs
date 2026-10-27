@@ -51,6 +51,7 @@ public static class PresetDeities
         FontSpellIdentity = PresetSpells.HealIdentity,
 
         AllowedSanctification = SanctificationType.Holy,
+        LegacyGoodAligned = true,
 
         // Scimitar (martial sword) — resolved from the pack so the equipped weapon and the
         // favored weapon are the same definition instance (see BuildTharr).
@@ -61,11 +62,13 @@ public static class PresetDeities
 
         Domains = new List<DomainDefinition>
         {
-            new() { DefinitionId = "fire", DisplayName = "Fire" },
-            new() { DefinitionId = "healing", DisplayName = "Healing" },
-            new() { DefinitionId = "sun", DisplayName = "Sun" },
-            new() { DefinitionId = "truth", DisplayName = "Truth" },
+            ClericDomainCatalog.Create("fire"),
+            ClericDomainCatalog.Create("healing"),
+            ClericDomainCatalog.Create("sun"),
+            ClericDomainCatalog.Create("truth"),
         },
+
+        AlternateDomains = new List<DomainDefinition> { ClericDomainCatalog.Create("repose") },
 
         GrantedSpells = new List<LeveledSpellGrant>
         {

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/SpellbookPaletteRow.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_drag_preview.tscn" id="preview"]
+
+[node name="SpellbookPaletteRow" type="Button"]
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"AssemblyChoice"
+toggle_mode = true
+script = ExtResource("script")
+DragPreviewScene = ExtResource("preview")
+
+[node name="Content" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 10
+
+[node name="Identity" type="HBoxContainer" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SpellIcon" type="TextureRect" parent="Content/Identity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpellName" type="Label" parent="Content/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="SpellState" type="Label" parent="Content/Identity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DetailContext"
+horizontal_alignment = 2

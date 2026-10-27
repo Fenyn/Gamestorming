@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 ; World-space health bar, FFT style: the unit's timeline number, then a dark background quad with
 ; a team-coloured fill quad in front of it. Sizes are screen pixels; WorldHpBar scales the node so
@@ -7,6 +7,7 @@
 
 [ext_resource type="Script" path="res://scripts/combat/WorldHpBar.cs" id="1_hpbar"]
 [ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="2_bold"]
+[ext_resource type="Shader" path="res://assets/shaders/hp_ghost_hatch.gdshader" id="3_hatch"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hpbg"]
 size = Vector2(64, 12)
@@ -14,8 +15,12 @@ size = Vector2(64, 12)
 [sub_resource type="QuadMesh" id="QuadMesh_hpfill"]
 size = Vector2(60, 8)
 
+[sub_resource type="QuadMesh" id="QuadMesh_hptemp"]
+size = Vector2(60, 3)
+
 [node name="WorldHpBar" type="Node3D"]
 script = ExtResource("1_hpbar")
+GhostHatchShader = ExtResource("3_hatch")
 
 [node name="HpBarBg" type="MeshInstance3D" parent="."]
 layers = 4
@@ -27,6 +32,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
 layers = 4
 cast_shadow = 0
 mesh = SubResource("QuadMesh_hpfill")
+
+[node name="GhostSolid" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+visible = false
+layers = 4
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hpfill")
+
+[node name="GhostHatch" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.065)
+visible = false
+layers = 4
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hpfill")
+
+[node name="TempFill" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.07)
+visible = false
+layers = 4
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hptemp")
 
 [node name="Number" type="Label3D" parent="."]
 unique_name_in_owner = true

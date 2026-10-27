@@ -68,6 +68,7 @@ Post = NodePath("Post")
 HaloDesaturate = 0.55
 HaloDarken = 0.75
 HaloFalloffMetres = 3.0
+AmbientLight = 0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")

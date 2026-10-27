@@ -38,6 +38,7 @@ public static class CreatureFacts
         CreatureKnowledgeField.FortSave => Signed(stats.FortSave),
         CreatureKnowledgeField.RefSave => Signed(stats.RefSave),
         CreatureKnowledgeField.WillSave => Signed(stats.WillSave),
+        CreatureKnowledgeField.Perception => Signed(stats.Perception),
         CreatureKnowledgeField.Speeds => Speeds(stats),
         CreatureKnowledgeField.Weaknesses => Affinities(def?.Weaknesses),
         CreatureKnowledgeField.Resistances => Affinities(def?.Resistances),

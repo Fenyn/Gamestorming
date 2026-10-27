@@ -103,9 +103,10 @@ public partial class UnitVisual3D : Node3D
     public void SetMoving(bool moving)
     {
         if (_sprite == null) return;
+        _walking = moving;
         _sprite.SetMoving(moving);
         // A tile-conforming footprint belongs to discrete occupied squares, not the sliding pose.
-        _ring.Visible = !moving && !_ringHidden;
+        _ring.Visible = !moving && !_ringHidden && Presence is TokenPresence.Shown or TokenPresence.Translucent;
     }
 
     /// <summary>Pop the ring and start its breath while this unit has the turn.</summary>
@@ -169,10 +170,15 @@ public partial class UnitVisual3D : Node3D
         _ring.SetTeamColor(_character.TeamId == 1 ? UiColors.Ally : UiColors.Enemy);
         _ring.SetFootprint(_character.TileWidth);
         ConfigureSprite();
+        _renderedWidth = _character.TileWidth;
+        _renderedSize = CurrentSize;
+        ConfigureCreatureGlow();
         ConfigureLantern();
-        _restTint = Ungilded.Look.LookScene.ActiveSpriteTint;
+        _restTint = _lookTint = Ungilded.Look.LookScene.ActiveSpriteTint;
         _sprite.Modulate = _restTint;
+        _shownTeam = _character.TeamId;
         ConfigureMarkers();
+        ConfigureAltitude();
         // The column reaches the HP bar: the one size cue that already separates a hero from a rat.
         _pick.Configure(_character.TileWidth, _hpBarY);
         _pick.Sprite = _sprite;
@@ -217,12 +223,14 @@ public partial class UnitVisual3D : Node3D
         }
         else
         {
-            _sprite.ConfigureEnemy(heroFolder ?? _enemyFolder ?? EnemySpriteMap.DefaultFolder);
+            _sprite.ConfigureEnemy(heroFolder ?? FamiliarFolder ?? _enemyFolder ?? EnemySpriteMap.DefaultFolder);
             // Bar height follows the body, so a Large placeholder's bar sits above its head.
             _hpBarY = _sprite.BodyHeight > 0f
                 ? _sprite.BodyHeight + BodyHpBarLift
                 : EnemyHpBarFallbackY;
         }
+
+        ApplyFamiliarScale();
 
         // Rest pose for every %Sprite-position effect (hurt shake, dodge lean) to snap back to.
         _spriteRest = _sprite.Position;
@@ -232,13 +240,20 @@ public partial class UnitVisual3D : Node3D
 
     /// <param name="instant">Snap instead of travelling — used at spawn, where there is no previous
     /// value to animate from.</param>
-    public void UpdateHealthBar(bool instant = false)
+    /// <param name="hp">The HP to show, when the presenter knows the HP right after one hit; null
+    /// shows the live HP.</param>
+    public void UpdateHealthBar(bool instant = false, int? hp = null)
     {
         if (_character.Health == null) return;
         int max = _character.Health.MaxHP;
-        ShownHp = _character.Health.CurrentHP;
+        ShownHp = System.Math.Clamp(hp ?? _character.Health.CurrentHP, 0, System.Math.Max(0, max));
         _hpBar.SetRatio(max > 0 ? (float)ShownHp / max : 0f, instant);
+        ShownTempHp = _character.Health.TempHP;
+        _hpBar.SetTempRatio(max > 0 ? (float)ShownTempHp / max : 0f);
     }
+
+    /// <summary>The temporary HP the bar last showed.</summary>
+    public int ShownTempHp { get; private set; }
 
     public void DisablePicking() => _pick.SetPickable(false);
 }

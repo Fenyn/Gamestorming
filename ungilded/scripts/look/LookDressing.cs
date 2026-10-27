@@ -26,4 +26,12 @@ public abstract partial class LookDressing : Node3D
 
     /// <summary>Remove every prop the last <see cref="Dress"/> placed.</summary>
     public abstract void Clear();
+
+    /// <summary>The lights the last <see cref="Dress"/> placed, each with the board tile it lights
+    /// from. The combat rules take the board's light levels from these.</summary>
+    public virtual System.Collections.Generic.IReadOnlyList<PlacedLight> PlacedLights => System.Array.Empty<PlacedLight>();
 }
+
+/// <summary>A light a dressing placed: the board tile (board coordinates; a halo tile may lie
+/// outside the board) it sheds light from, and its rule radii.</summary>
+public readonly record struct PlacedLight(PF2e.Vector2Int Tile, Ungilded.Props.RuleLight Light);

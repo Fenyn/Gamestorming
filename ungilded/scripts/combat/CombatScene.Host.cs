@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Ungilded.UI;
 using Godot;
 using PF2e.Core;
 
@@ -16,6 +17,47 @@ public partial class CombatScene
     private Func<ICharacter, bool>? _targetFilter;
     private bool _autoEndTurn = true;
     private bool _storyModal;
+
+    /// <summary>
+    /// Opt in to the victory banner's Restart button (hidden by default — see
+    /// <see cref="VictoryBanner.SetRestartVisible"/>). Call before or after StartEncounter; the
+    /// host decides, this scene doesn't know which flow it's running in.
+    /// </summary>
+    public void SetVictoryRestartVisible(bool visible) => _victoryBanner.SetRestartVisible(visible);
+
+    public event Action? ResultsContinued;
+
+    public void ShowRewards(Ungilded.UI.CombatResultsView results) => _victoryBanner.ShowRewards(results);
+
+    /// <summary>
+    /// Show or hide the whole fight - the 3D board and the HUD CanvasLayer, which visibility does not
+    /// reach on its own. A run host parks the scene here between fights instead of freeing it: the
+    /// encounter loop keeps its process mode, so a fight that is still unwinding finishes normally.
+    /// </summary>
+    public void SetPresentationVisible(bool visible)
+    {
+        Visible = visible;
+        _hud.Visible = visible;
+    }
+
+    /// <summary>
+    /// Toggle AI control for every player unit of the CURRENT encounter. The session hands off a
+    /// turn that is already parked, so this works whenever it is called. Headless spikes use it to
+    /// play a fight through with no input.
+    /// </summary>
+    public void SetAllPlayerAi(bool aiControlled) => InEncounter(() =>
+    {
+        if (_session == null) return;
+        foreach (var unit in _session.Team1)
+        {
+            if (_session.IsAlly(unit)) continue;
+            _session.SetAiToggle(unit, aiControlled);
+        }
+    });
+
+    /// <summary>True while the current actor is under player control (its bands are showing).</summary>
+    public bool IsPlayerTurn =>
+        _session != null && _session.CurrentActor is { } actor && _session.IsPlayerControlled(actor);
 
     /// <summary>False drops a creature from Strike, skill and bomb target sets. Applies to the
     /// running encounter and every later one until it is cleared.</summary>
@@ -103,11 +145,11 @@ public partial class CombatScene
             IntValue = amount,
         };
         _session?.ClaimPresented(heal);
-        return _presenter.Present(heal);
+        return InEncounter(() => _presenter.Present(heal));
     }
 
     /// <summary>Dev use: true while the reaction prompt waits for a choice.</summary>
-    public bool ReactionPromptOpen => _promptOpen;
+    public bool ReactionPromptOpen => _selection.PromptOpen;
 
     /// <summary>Dev use: answer the open reaction prompt as its buttons do.</summary>
     public void ChooseReaction(bool use) => _reactionPrompt.Choose(use);

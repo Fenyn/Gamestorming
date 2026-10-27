@@ -1,0 +1,3 @@
+/Directory.Build.local.props
+/override.cfg
+/tests/**/TestResults/

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/FreeplaySpike.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/freeplay.tscn" id="2"]
+
+[node name="FreeplaySpike" type="Node"]
+script = ExtResource("1")
+FreeplayScene = ExtResource("2")
+SavePath = "res://.godot/freeplay_spike.json"
+ShotPath = "res://.godot/freeplay_shots"

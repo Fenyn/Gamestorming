@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 ; FFT-style unit card: a portrait tile framed in the team colour, then the name in the display
 ; face with level and class, and the HP and AC lines over a wide HP bar. Used for the hovered or
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/UnitInspectPanel.cs" id="1_uip"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="2_pips"]
 [ext_resource type="PackedScene" path="res://scenes/ui/journal_facts_grid.tscn" id="3_facts"]
+[ext_resource type="Script" path="res://scripts/ui/HpGhost.cs" id="4_ghost"]
 
 [node name="UnitInspectPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(520, 154)
@@ -150,6 +151,14 @@ mouse_filter = 2
 text = ""
 theme_type_variation = &"EmphasisLabel"
 
+[node name="ShieldLabel" type="Label" parent="Row/Col/StatRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 1
+text = ""
+theme_type_variation = &"EmphasisLabel"
+
 [node name="HpBar" type="ProgressBar" parent="Row/Col"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 10)
@@ -157,6 +166,18 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"HpBarHigh"
 show_percentage = false
+
+[node name="HpGhost" type="Control" parent="Row/Col/HpBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_ghost")
 
 [node name="KnowledgeGrid" parent="Row/Col" instance=ExtResource("3_facts")]
 unique_name_in_owner = true

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Ungilded.Combat;
 
@@ -15,12 +16,18 @@ internal static class SignatureAbilities
         ["amped-daze"] = 10, ["unleash-psyche"] = 20,
         ["braggarts-boast"] = 10, ["confident-finisher"] = 20,
         ["act-together"] = 10, ["eidolon-strike"] = 20, ["eidolon-advance"] = 30,
-        ["elemental-toss"] = 10, ["preset-heal"] = 10, ["preset-force-bolt"] = 10,
+        ["preset-heal"] = 10, ["preset-force-bolt"] = 10,
     };
+
+    /// <summary>Every sorcerer bloodline's initial focus spell, by Core id.</summary>
+    private static readonly HashSet<string> BloodlineFocus = PF2e.RuleEvents.Features.SorcererBloodlineCatalog.Ids
+        .Select(PF2e.RuleEvents.Features.SorcererBloodlineCatalog.Get)
+        .Select(bloodline => bloodline.InitialFocusSpellId).Where(id => !string.IsNullOrEmpty(id)).ToHashSet();
 
     internal static int Priority(string id)
     {
-        return Priorities.GetValueOrDefault(BaseId(id));
+        string baseId = BaseId(id);
+        return BloodlineFocus.Contains(baseId) ? 10 : Priorities.GetValueOrDefault(baseId);
     }
 
     internal static string BaseId(string id)

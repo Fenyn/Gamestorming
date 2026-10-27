@@ -152,6 +152,7 @@ public partial class SewerDressing : LookDressing
         Skeleton = null;
         _wet.Clear();
         _torches.Clear();
+        _lights.Clear();
         _torchNotes.Clear();
         _ledger.Clear();
         Openings = Array.Empty<SewerOpening>();

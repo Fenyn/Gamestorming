@@ -83,6 +83,12 @@ public partial class CutsceneActor : Node3D
         _body = GetNode<Node3D>("%Body");
         _glow = GetNode<CutsceneGlow>("%Glow");
         _sprite.ConfigureEnemy(_definition);
+        if (_definition?.GlowScene is { } glowScene)
+        {
+            var creatureGlow = glowScene.Instantiate<CreatureGlow>();
+            _body.AddChild(creatureGlow);
+            creatureGlow.Bind(_sprite);
+        }
         var shadow = GetNode<Decal>("%Shadow");
         shadow.Size = shadow.Size with { X = shadow.Size.X * Width, Z = shadow.Size.Z * Width };
         GetNode<HandLantern>("%Lantern").Bind(_sprite, Name);

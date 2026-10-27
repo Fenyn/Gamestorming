@@ -24,6 +24,7 @@ namespace Ungilded.Tutorial;
 internal sealed class TutorialWatch
 {
     private readonly TutorialHooks _hooks;
+    private readonly EncounterRuntime _runtime;
     private readonly Func<IEnumerable<ICharacter>> _combatants;
     private readonly Dictionary<ICharacter, int> _hp = new();
     private readonly Dictionary<ICharacter, HashSet<Condition>> _conditions = new();
@@ -37,12 +38,17 @@ internal sealed class TutorialWatch
     /// <summary>Presentation for a held stride: the scene leans the token toward the next tile.</summary>
     internal Func<ICharacter, PF2eVec, Task>? HoldStride { get; set; }
 
-    internal TutorialWatch(TutorialHooks hooks, Func<IEnumerable<ICharacter>> combatants)
+    /// <param name="runtime">The session's runtime. Each callback is guarded on its lifetime, so a
+    /// torn-down encounter stops the chain.</param>
+    internal TutorialWatch(TutorialHooks hooks, EncounterRuntime runtime, Func<IEnumerable<ICharacter>> combatants)
     {
         _hooks = hooks;
+        _runtime = runtime;
         _combatants = combatants;
         Snapshot();
     }
+
+    private Task Guard(Func<Task> callback) => _runtime.Lifetime.AwaitAsync(callback);
 
     /// <summary>Take the current HP and conditions as the baseline, with no callbacks.</summary>
     internal void Snapshot()
@@ -65,8 +71,8 @@ internal sealed class TutorialWatch
 
     internal async Task BeforeEvent(BattleEvent evt)
     {
-        if (_pendingStrike != null && !ContinuesStrike(evt)) await FlushStrike();
-        await FlushDeferred();
+        if (_pendingStrike != null && !ContinuesStrike(evt)) await Guard(FlushStrike);
+        await Guard(FlushDeferred);
     }
 
     internal async Task AfterEvent(BattleEvent evt)
@@ -74,7 +80,7 @@ internal sealed class TutorialWatch
         switch (evt.Type)
         {
             case BattleEventType.AttackRolled:
-                if (_pendingStrike != null) await FlushStrike();
+                if (_pendingStrike != null) await Guard(FlushStrike);
                 _pendingStrike = StrikeFrom(evt);
                 // The engine applied the damage already; it reports after its DamageDealt plays.
                 return;
@@ -84,15 +90,17 @@ internal sealed class TutorialWatch
                 _strideStarting = evt.Source;
                 break;
         }
-        await Compare();
+        await Guard(Compare);
     }
 
-    /// <summary>The end of a player action or turn: everything still pending reports now.</summary>
+    /// <summary>The end of a player action or of the encounter: forced dice the action left unused
+    /// are dropped before any callback can queue new ones, then everything still pending reports.</summary>
     internal async Task Settle()
     {
-        await FlushStrike();
-        await FlushDeferred();
-        await Compare();
+        _hooks.DiscardForcedDice("the end of a player action");
+        await Guard(FlushStrike);
+        await Guard(FlushDeferred);
+        await Guard(Compare);
     }
 
     /// <summary>Movement reaction check for one tile exit. The first exit of an enemy Stride holds
@@ -104,8 +112,8 @@ internal sealed class TutorialWatch
         var path = _plannedPath ?? new[] { args.FromTile, args.ToTile };
         _plannedPath = null;
         if (!_hooks.HasStrideGates) return;
-        if (HoldStride != null) await HoldStride(args.Actor, args.ToTile);
-        await _hooks.RaiseEnemyStride(new EnemyStride(args.Actor, args.FromTile, args.ToTile, path));
+        if (HoldStride != null) await Guard(() => HoldStride(args.Actor, args.ToTile));
+        await Guard(() => _hooks.RaiseEnemyStride(new EnemyStride(args.Actor, args.FromTile, args.ToTile, path)));
     }
 
     private static bool ContinuesStrike(BattleEvent evt) => evt.Type is BattleEventType.DamageDealt
@@ -129,13 +137,13 @@ internal sealed class TutorialWatch
     {
         if (_pendingStrike is not { } strike) return;
         _pendingStrike = null;
-        await Compare();
-        await _hooks.RaiseStrike(strike);
+        await Guard(Compare);
+        await Guard(() => _hooks.RaiseStrike(strike));
     }
 
     private async Task FlushDeferred()
     {
-        while (_deferred.Count > 0) await _deferred.Dequeue()();
+        while (_deferred.Count > 0) await Guard(_deferred.Dequeue());
     }
 
     /// <summary>Report HP lost and conditions gained since the last snapshot.</summary>
@@ -146,13 +154,13 @@ internal sealed class TutorialWatch
             int hp = c.Health?.CurrentHP ?? 0;
             int before = _hp.TryGetValue(c, out int seen) ? seen : hp;
             _hp[c] = hp;
-            if (hp < before) await _hooks.RaiseDamage(c, hp);
+            if (hp < before) await Guard(() => _hooks.RaiseDamage(c, hp));
 
             var now = ConditionsOf(c);
             var had = _conditions.TryGetValue(c, out var previous) ? previous : now;
             _conditions[c] = now;
             foreach (var condition in now.Where(x => !had.Contains(x)).ToArray())
-                await _hooks.RaiseCondition(c, condition);
+                await Guard(() => _hooks.RaiseCondition(c, condition));
         }
     }
 

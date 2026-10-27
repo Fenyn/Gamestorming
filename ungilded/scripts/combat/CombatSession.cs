@@ -28,7 +28,7 @@ namespace Ungilded.Combat;
 ///
 /// Turn loop: while the encounter is active, the current combatant either runs engine AI
 /// (team 2, or an ally toggled to AI) or hands control to the player (awaiting an End-Turn / AI
-/// hand-off signal). After each turn <c>BattleSimulator.CheckVictory</c> decides whether to end.
+/// hand-off signal). After each turn <c>EncounterOutcome.Evaluate</c> decides whether to end.
 /// </summary>
 public sealed partial class CombatSession
 {
@@ -47,6 +47,8 @@ public sealed partial class CombatSession
     public PF2e.MapGen.MapLayout? MapLayout { get; private set; }
 
     private BattleRunner _runner = null!;
+    private EncounterRuntime? _runtime;
+    private string? _mapKey;
     private TurnManager _turnManager = null!;
     private AITurnExecutor _ai = null!;
 
@@ -154,14 +156,12 @@ public sealed partial class CombatSession
     public void Setup(CombatSetup setup, ICreatureKnowledgeProvider? knowledge = null,
         Ungilded.Tutorial.TutorialHooks? tutorial = null)
     {
+        if (_runtime != null) throw new InvalidOperationException("Create a new CombatSession for each encounter.");
         Tutorial = tutorial;
         _knowledge = knowledge;
-        // Ordering trap: SetupCore wires engine statics (TurnManager.Instance,
-        // CombatantRegistry.Instance) and global delegates (reactions, forced movement, step
-        // validation, spatial) incrementally. If it throws partway, those are left half-wired and
-        // would poison the next encounter. Teardown is null-tolerant (every step guards on null /
-        // identity), so it is safe to call on a partially-constructed session — unwind through it,
-        // then surface the fault.
+        // The scope owns the runtime and everything wired on it. SetupCore subscribes the session
+        // step by step, so a throw partway leaves some of it wired. Teardown checks each step for null
+        // or identity, so it unwinds a half-built session and disposes the scope; then the fault surfaces.
         try
         {
             SetupCore(setup);
@@ -175,9 +175,7 @@ public sealed partial class CombatSession
 
     private void SetupCore(CombatSetup setup)
     {
-        if (setup.RngSeed.HasValue)
-            Rng.Seed(setup.RngSeed.Value);
-
+        _mapKey = setup.MapKey;
         // Self-heal out-of-bounds/stacked anchors BEFORE placement; the scene surfaces these
         // loudly so data/board mismatches never silently render units off the visible board.
         SetupCorrections = setup.Normalize();
@@ -189,29 +187,29 @@ public sealed partial class CombatSession
         Grid = setup.Layout != null
             ? PF2e.MapGen.MapLayoutGridBuilder.Build(setup.Layout)
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
-        _runner = new BattleRunner();
+        foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
 
-        // One owner for every engine global this encounter claims: the TurnManager /
-        // CombatantRegistry singletons, grid + spatial delegates, the ReactionManager and its two
-        // static policies, forced movement, and Step validation. Player-team members (not toggled to
+        // The scope owns this encounter's runtime: turn manager, registry, grid and spatial delegates,
+        // the reaction manager and its two policies, forced movement and Step validation. Player-team members (not toggled to
         // AI) count as "player controlled" for reactions; the policy prompts through the
         // scene-supplied handler unless the ally is toggled to auto-reactions.
         _allyAi = setup.AllyAi;
         _scope = new EngineEncounterScope(
             Grid, IsPlayerControlled, DecidePlayerReaction, ValidateStepDestination, ShapeAiProfile,
             movementGate: Tutorial != null ? TutorialMovementGate : null, knowledge: _knowledge);
+        _runtime = _scope.Runtime;
+        _runtime.Choices.UtilityCastsInEncounter = hero => hero.TeamId == 1;
+        using var binding = _runtime.Enter();
+        if (setup.RngSeed.HasValue) _runtime.Random.Seed(setup.RngSeed.Value);
+        _runner = new BattleRunner(_runtime);
         _turnManager = _scope.Turns;
-        StrikeResolver.OnStrikeResolved += OnStrikeResolved;
+        _runtime.Events.StrikeResolved += OnStrikeResolved;
 
-        // Battle Medicine's per-target immunity set is a STATIC in the engine, cleared only by
-        // CombatManager.OnClearFeatureState — and bulwark never constructs a CombatManager, so
-        // without this the set would leak across every encounter of the process: a medic who treated
-        // an ally in fight one could never Battle Medicine them again all session. Clearing at setup
-        // (not teardown) also covers a session that ended abnormally.
-        BattleMedicineAction.ResetImmunities();
-
-        _ai = new AITurnExecutor(_runner, Grid);
+        _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = () => _runtime.Cancellation.IsCancellationRequested || _pendingResult != BattleResult.InProgress };
         PlayerActions = new PlayerActionExecutor(_runner, Grid, PresetSpells.Get);
+        SubscribeChoices(_runtime.Choices);
+        PlayerActions.ActionStarting = OnPlayerActionStarting;
+        PlayerActions.ActionFinished = OnPlayerActionFinishedAsync;
         PlayerActions.HasRecallAttempted = HasRecallAttempted;
         _recallAfterSuccess = setup.RecallAfterSuccess;
         _fixedInitiative = setup.FixedInitiative;
@@ -243,10 +241,13 @@ public sealed partial class CombatSession
             var link = new EidolonLink(summoner, Grid, _runner);
             _scope.SharedHealth.Register(link);
             _eidolons.Add(link); _team1.Add(link.Eidolon); _allies.Add(link.Eidolon);
+            link.Unmanifested += OnEidolonUnmanifested;
+            link.Manifested += OnEidolonManifested;
         }
+        PlaceFamiliars();
         // Ordering trap: components must be subscribed to the TurnManager (which now exists) so
         // shield auto-lower and condition/cooldown ticking fire on turn boundaries.
-        foreach (var c in _team1) if (!_eidolons.Any(e => e.Eidolon == c)) SubscribeCharacter(c);
+        foreach (var c in _team1) if (!IsCompanionToken(c)) SubscribeCharacter(c);
         foreach (var c in _team2) SubscribeCharacter(c);
         // After the summoners, so the shared pool's events name the summoner.
         foreach (var link in _eidolons) _runner.Watch(link.Eidolon);
@@ -275,13 +276,9 @@ public sealed partial class CombatSession
             _recallAttempts.Add((actorId, creatureId));
     }
 
-    /// <summary>
-    /// Subscribe the engine's Recall Knowledge resolution event. It is STATIC, so the subscription
-    /// MUST be undone in <see cref="Teardown"/> — otherwise every past session's handler would still
-    /// be live and a single check would be recorded once per stale session.
-    /// </summary>
+    /// <summary>Subscribe the runtime's Recall Knowledge resolution event; <see cref="Teardown"/> undoes it.</summary>
     private void WireRecallKnowledge()
-        => RecallKnowledgeAction.OnKnowledgeResolved += OnKnowledgeResolved;
+        => _runtime!.Events.KnowledgeResolved += OnKnowledgeResolved;
 
     /// <summary>
     /// One resolved Recall Knowledge. The ATTEMPT is spent on every degree — a failed check still
@@ -290,8 +287,7 @@ public sealed partial class CombatSession
     /// </summary>
     private void OnKnowledgeResolved(ICharacter actor, ICharacter target, DegreeOfSuccess degree)
     {
-        // The event is static: a session torn down after a newer one started could otherwise see the
-        // new session's checks. Only ours count.
+        // Only this session's combatants count.
         if (actor == null || (!_team1.Contains(actor) && !_team2.Contains(actor)))
             return;
 
@@ -302,8 +298,9 @@ public sealed partial class CombatSession
         bool learned = degree is DegreeOfSuccess.Success or DegreeOfSuccess.CriticalSuccess;
         if (!learned || !_recallAfterSuccess) MarkRecallAttempted(actor.UniqueId, creatureId!);
 
+        // The reveal waits until the check's roll has played (QueueReveal).
         if (actor.TeamId == 1 && learned)
-            RecallKnowledgeLearned?.Invoke(target!, degree);
+            QueueReveal(actor, target!, degree);
     }
 
     public void SetPresenter(Func<BattleEvent, Task> presenter)
@@ -312,159 +309,70 @@ public sealed partial class CombatSession
         _runner.SetPresenter(OnBattleEvent);
     }
 
-    private void OnStrikeResolved(StrikeStatEvent strike)
+    /// <summary>The engine's victory rule: allies outside the party do not count for the loss,
+    /// and a combatant that left the fight counts for neither side. Sides come from each creature's
+    /// current team, so a foe that changed sides (a Bind Undead minion) no longer holds the fight open.</summary>
+    internal BattleResult EvaluateEncounter()
     {
-        if (_scope == null || !ReferenceEquals(CombatantRegistry.Instance, _scope.Registry)) return;
-        _watch?.NoteStrike(strike.Context);
-        // Ordinary strikes are presented by their executor. Reactions bypass those executors.
-        if (strike.Context.SourceAction?.IsReaction != true) return;
-        ReactionSuspension.Track(PresentReactionStrikeAsync(strike.Context));
-    }
-
-    private async Task PresentReactionStrikeAsync(StrikeContext ctx)
-    {
-        var events = new BattleEventEmitter(_runner);
-        await events.Emit(new BattleEvent
-        {
-            Type = BattleEventType.AttackRolled,
-            Source = ctx.Attacker,
-            Target = ctx.Defender,
-            Degree = ctx.Degree,
-            Description = $"{ctx.Attacker.Name} uses {ctx.SourceAction.ActionName} against {ctx.Defender.Name}"
-        });
-        if (ctx.Hit && ctx.DamageResult != null)
-            await events.EmitDamage(ctx.Attacker, ctx.Defender, ctx.DamageResult.TotalDamage,
-                type: ctx.DamageResult.DamageType, degree: ctx.Degree, result: ctx.DamageResult);
-    }
-
-    /// <summary>
-    /// Presenter shim: forwards every event to the real presentation sink, then — for a
-    /// <see cref="BattleEventType.CreatureDied"/> — evaluates victory immediately. If the encounter is
-    /// decided mid-turn, latch the result and unblock any in-progress player turn so the turn loop
-    /// reaches its single end-of-encounter gate at once (remaining player actions / AI plan stop).
-    /// The victory flow itself still fires exactly once, from the loop's gate — never here.
-    /// </summary>
-    private async Task OnBattleEvent(BattleEvent evt)
-    {
-        ReconcileOccupancy();
-        if (_watch != null) await _watch.BeforeEvent(evt);
-        if (_presenter != null)
-            await _presenter(evt);
-        EventPresented?.Invoke(evt);
-        if (_watch != null) await _watch.AfterEvent(evt);
-
-        // Watch both deaths (enemy slain → win) and damage (a PC dropped to Dying/Unconscious mid-turn
-        // → potential defeat, since dying emits no CreatureDied). Latch a decisive result the instant
-        // it appears so remaining player actions / AI plans stop; the victory flow still fires once,
-        // from the loop's gate.
-        if ((evt.Type == BattleEventType.CreatureDied || evt.Type == BattleEventType.DamageDealt)
-            && !_finished
-            && _pendingResult == BattleResult.InProgress)
-        {
-            var result = EvaluateEncounter();
-            if (result != BattleResult.InProgress)
-            {
-                _pendingResult = result;
-                _playerTurnTcs?.TrySetResult(PlayerTurnResolution.EndTurn);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Decide the encounter. Win when no enemy is alive (enemies die outright). Loss when NO
-    /// player-team member can still act — dying, unconscious, and dead all count as "down" (a dying
-    /// PC is Unconscious, not dead, so this can't rely on IsDead / CheckVictory alone).
-    /// </summary>
-    private BattleResult EvaluateEncounter()
-    {
-        bool anyEnemyAlive = false;
-        foreach (var c in _team2)
-            if (!_removed.Contains(c) && c.Health != null && c.Health.IsAlive) { anyEnemyAlive = true; break; }
-
-        bool anyPlayerActive = false;
-        foreach (var c in _team1)
-            if (!_removed.Contains(c) && !_allies.Contains(c) && IsConsciousAndAble(c)) { anyPlayerActive = true; break; }
-
-        if (!anyEnemyAlive && !anyPlayerActive) return BattleResult.Draw;
-        if (!anyEnemyAlive) return BattleResult.Team1Wins;
-        if (!anyPlayerActive) return BattleResult.Team2Wins;
-        return BattleResult.InProgress;
-    }
-
-    /// <summary>A combatant still in the fight: alive and not Unconscious (dying/knocked-out PCs are
-    /// Unconscious at 0 HP and cannot act).</summary>
-    private static bool IsConsciousAndAble(ICharacter c)
-        => c.Health != null && !c.Health.IsDead
-           && c.Conditions?.HasCondition(Condition.Unconscious) != true;
-
-    public void Teardown()
-    {
-        try
-        {
-            // A player turn parked on RunPlayerTurn's TCS would otherwise hang forever once the scene
-            // exits (nothing left to press End Turn / hand off to AI). Complete it as an EndTurn so the
-            // awaiting turn loop unwinds; after cancellation RunAsync's next boundary check bails out
-            // before an AI plan can start. TrySetResult is idempotent — harmless if already resolved or
-            // never created.
-            _playerTurnTcs?.TrySetResult(PlayerTurnResolution.EndTurn);
-
-            if (_turnManager != null)
-            {
-                _turnManager.OnTurnStart -= HandleTurnStart;
-                _turnManager.OnTurnResumed -= HandleTurnResumed;
-                foreach (var c in _team1) UnsubscribeCharacter(c);
-                foreach (var c in _team2) UnsubscribeCharacter(c);
-                if (_turnManager.IsEncounterActive)
-                    _turnManager.EndEncounter();
-            }
-            _runner?.ClearPending();
-
-            // Static engine event — leaving this subscribed would keep the whole session (and its teams)
-            // alive and let a later encounter's checks re-enter this dead one. Detaching a handler that
-            // was never attached (Setup faulted before WireRecallKnowledge) is a harmless no-op.
-            RecallKnowledgeAction.OnKnowledgeResolved -= OnKnowledgeResolved;
-            StrikeResolver.OnStrikeResolved -= OnStrikeResolved;
-
-            // Releases every engine global this encounter still owns, and only those: a session torn down
-            // after the next encounter began leaves the live fight's wiring alone.
-            foreach (var link in _eidolons) link.Dispose();
-            _eidolons.Clear();
-            _scope?.Dispose();
-            _scope = null;
-        }
-        finally
-        {
-            Letters.Restore();
-        }
+        var everyone = _team1.Concat(_team2).ToList();
+        return PF2e.Core.EncounterOutcome.Evaluate(
+            everyone.Where(c => c.TeamId == 1), everyone.Where(c => c.TeamId != 1),
+            c => _team1.Contains(c) && !_allies.Contains(c), c => _removed.Contains(c));
     }
 
     // ---------------------------------------------------------------- Turn loop
 
     /// <summary>
-    /// Runs the encounter to completion (or abort). CANCELLATION CONTRACT: the owner passes a token
-    /// whose source it cancels on scene exit (<c>CombatScene._ExitTree</c>, before/around Teardown).
-    /// Cancellation is cooperative and surfaces two ways — a boundary check between turns, and, mid-turn,
-    /// the presenter's pacing delays / tween waits observing the SAME token and throwing
-    /// <see cref="OperationCanceledException"/> up through the AI plan and Emit chain. Either path unwinds
-    /// the loop WITHOUT running the victory flow: a torn-down scene must not raise EncounterFinished or
-    /// touch freed nodes. A NON-cancel exception (AI-planning bug, Emit fault) is logged through the
-    /// engine <see cref="Log"/> and routed to an abort finish (Team2Wins) so the encounter still ends and
-    /// the owning scene can route out instead of soft-locking. The task therefore never faults for
-    /// cancellation; the fire-and-forget caller attaches a faulted continuation only as a last backstop.
+    /// Runs the encounter to completion or cancellation. The optional scene token cancels the
+    /// encounter's owned lifetime; Teardown also cancels it before releasing engine services.
+    /// Guarded presenter and tutorial waits stop even when a callback ignores cancellation.
+    /// Cancellation exits without a result. Other loop faults are logged and finish as a loss
+    /// only while this encounter still owns an active lifetime.
     /// </summary>
     public async Task RunAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var runtime = _runtime ?? throw new InvalidOperationException("Set up the encounter before running it.");
+            using var binding = runtime.Enter();
+            using var registration = cancellationToken.Register(runtime.Cancel);
+            await runtime.Lifetime.RunAsync(() => RunCoreAsync(runtime.Cancellation));
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private async Task RunCoreAsync(CancellationToken cancellationToken)
     {
         try
         {
             var all = new List<ICharacter>(_team1.Count + _team2.Count);
             all.AddRange(_team1);
             all.AddRange(_team2);
-            all.RemoveAll(c => _removed.Contains(c) || _eidolons.Any(e => e.Eidolon == c));
+            all.RemoveAll(c => _removed.Contains(c) || IsCompanionToken(c));
 
             await _runner.Emit(BattleEventType.EncounterStarted);
-            if (_fixedInitiative) _turnManager.StartEncounterWithFixedOrder(all);
-            else _turnManager.StartEncounter(all);
-            foreach (var link in _eidolons) _scope!.Registry.Register(link.Eidolon);
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (var disguised in all.Where(actor => PF2e.Utilities.DisguiseRules.Current(actor) != null))
+                foreach (var observer in all.Where(observer => observer.TeamId != disguised.TeamId))
+                    await PF2e.Utilities.DisguiseRules.InteractAsync(disguised, observer);
+            // Eidolons have no initiative entry; they are registered before the first turn starts,
+            // so the turn-start reconcile does not take them off the board.
+            var companions = _eidolons.Select(e => (ICharacter)e.Eidolon).ToList();
+            companions.AddRange(JoinFamiliars());
+            if (_fixedInitiative) EncounterCompanions.StartEncounterWithFixedOrder(_turnManager, all, companions);
+            else
+            {
+                var warnings = await PF2e.Utilities.ScoutWarningRules.ChooseAsync(all);
+                await PF2e.Utilities.RageEntryRules.PrepareQuickTemperedAsync(all);
+                cancellationToken.ThrowIfCancellationRequested();
+                EncounterCompanions.StartEncounter(_turnManager, all, companions, warnings);
+            }
+            // Spell effects, lasting spells and zones carried in from an earlier encounter join this turn order.
+            PF2e.Spellcasting.Effects.SpellDurations.OnEncounterStart(_turnManager, _runtime, _mapKey);
+            // Carried spell lights (Light on a creature) join this board's lighting; lights left on a square end.
+            if (Lighting is { } lighting) PF2e.Spellcasting.Zones.Light.SpellLights.Rejoin(lighting, all.Concat(companions));
+            // Held torches and lanterns shed from their holders; a creature that needs light lights its own.
+            if (Lighting is { } carried) PF2e.Utilities.CarriedLights.Register(carried, all.Concat(companions));
 
             while (_turnManager.IsEncounterActive && !_finished)
             {
@@ -474,6 +382,13 @@ public sealed partial class CombatSession
 
                 var current = _turnManager.CurrentTurn?.Character;
                 if (current == null) break;
+
+                // A ridden mount with its own initiative entry acts on its rider's turn, so its entry passes.
+                if (PF2e.Mounted.MountedRules.KeepsOwnTurn(current))
+                {
+                    if (await EndTurnAsync(cancellationToken)) return;
+                    continue;
+                }
 
                 await _runner.Emit(BattleEventType.TurnStarted, source: current);
 
@@ -546,30 +461,9 @@ public sealed partial class CombatSession
             // ends and the owning scene routes out. Guarded by _finished so a fault raised during the
             // end-of-encounter flow itself is a harmless no-op.
             Log.Error($"[CombatSession] Encounter loop faulted, aborting encounter: {e}");
-            if (!_finished)
+            if (!_finished && !cancellationToken.IsCancellationRequested)
                 Finish(BattleResult.Team2Wins);
         }
-    }
-
-    /// <summary>
-    /// The single victory gate: runs the end-of-encounter flow (EndEncounter, EncounterEnded event,
-    /// <see cref="Finish"/>) exactly once. Prefers a result already latched by a mid-turn death,
-    /// otherwise checks now. Returns true when the encounter ended.
-    /// </summary>
-    private async Task<bool> EndIfDecided(CancellationToken cancellationToken)
-    {
-        var result = _pendingResult != BattleResult.InProgress
-            ? _pendingResult
-            : EvaluateEncounter();
-        if (result == BattleResult.InProgress)
-            return false;
-
-        if (_turnManager.IsEncounterActive)
-            _turnManager.EndEncounter();
-        await _runner.Emit(BattleEventType.EncounterEnded, description: result.ToString());
-        await TutorialEncounterEnded(result, cancellationToken);
-        Finish(result);
-        return true;
     }
 
     /// <summary>The current actor died mid-turn: hold its turn for the scene's beat, unless the
@@ -578,7 +472,7 @@ public sealed partial class CombatSession
     {
         if (!_turnManager.CurrentTurnRemoved || RemovedTurnBeat == null) return;
         if (_pendingResult != BattleResult.InProgress || EvaluateEncounter() != BattleResult.InProgress) return;
-        await RemovedTurnBeat();
+        await AwaitEncounter(RemovedTurnBeat);
     }
 
     /// <summary>
@@ -604,23 +498,27 @@ public sealed partial class CombatSession
         _playerTurnTcs = new TaskCompletionSource<PlayerTurnResolution>(
             TaskCreationOptions.RunContinuationsAsynchronously);
         PlayerTurnActive = true;
-        PlayerTurnStarted?.Invoke(current);
-        // Scene exit while the turn is parked here would suspend this task forever (nothing left to
-        // press End Turn / hand off to AI). Completing the TCS as an EndTurn on cancellation unblocks
-        // it; the loop's next boundary check then throws before an AI plan starts. Teardown does the
-        // same as a backstop for a session with no live token. Register is disposed when the turn ends.
-        using (cancellationToken.Register(
-            static tcs => ((TaskCompletionSource<PlayerTurnResolution>)tcs!)
-                .TrySetResult(PlayerTurnResolution.EndTurn),
-            _playerTurnTcs))
+        try
         {
-            var resolution = await _playerTurnTcs.Task;
+            PlayerTurnStarted?.Invoke(current);
+            var completion = _playerTurnTcs.Task;
+            var resolution = await _runtime!.Lifetime.AwaitAsync(() => completion);
+            cancellationToken.ThrowIfCancellationRequested();
             _playerTurnTcs = null;
             PlayerTurnActive = false;
             PlayerTurnEnded?.Invoke();
+            cancellationToken.ThrowIfCancellationRequested();
             return resolution;
         }
+        finally
+        {
+            _playerTurnTcs = null;
+            PlayerTurnActive = false;
+        }
     }
+
+    private Task AwaitEncounter(Func<Task> callback)
+        => _runtime != null ? _runtime.Lifetime.AwaitAsync(callback) : callback();
 
     // ---------------------------------------------------------------- Player intents
 
@@ -707,7 +605,8 @@ public sealed partial class CombatSession
 
     private async Task RunAiTurn(ICharacter actor)
     {
-        await ClassAi.Act(actor,PlayerActions);
+        await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions));
+        _runtime?.Lifetime.ThrowIfCancellationRequested();
         if (actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0) await _ai.ExecuteTurn(actor);
     }
 
@@ -761,9 +660,12 @@ public sealed partial class CombatSession
 
     private void Finish(BattleResult result)
     {
-        if (_finished) return;
+        if (_finished || _runtime?.Cancellation.IsCancellationRequested == true) return;
         _finished = true;
         _scope?.ReleaseDiceOverrides();
+        // Each round is 6 seconds of burn time for the lights that stayed on.
+        var burned = TimeSpan.FromSeconds(6 * Math.Max(1, RoundNumber));
+        foreach (var c in _team1.Concat(_team2)) PF2e.Utilities.CarriedLights.Burn(c, burned);
         EncounterFinished?.Invoke(result);
     }
 
@@ -791,19 +693,61 @@ public sealed partial class CombatSession
         c.Health?.DyingSystem?.SubscribeToTurnEvents(_turnManager);
     }
 
-    private void UnsubscribeCharacter(ICharacter c)
+    private Task<PF2eVec?> RequestFighterFeatDestination(ICharacter actor, ICharacter target,
+        IReadOnlyList<PF2eVec> destinations)
     {
-        if (_classBindings.Remove(c, out var binding)) binding.Dispose();
-        if (_featBindings.Remove(c,out var featBinding)) featBinding.Dispose();
-        if (c.Health != null) c.Health.OnDeath -= RemoveCombatant;
-        _runner?.Unwatch(c);
-        c.Health?.UnsubscribeFromTurnEvents(_turnManager);
-        c.Equipment?.Shield?.UnsubscribeFromTurnEvents(_turnManager);
-        c.Conditions?.UnsubscribeFromTurnEvents(_turnManager);
-        c.CooldownTracker?.UnsubscribeFromTurnEvents();
-        // Detach the per-encounter turn wiring only. We deliberately do NOT Dispose() the DyingSystem:
-        // Dispose severs its permanent ConditionTracker wiring (dying/wounded/doomed), which the
-        // character keeps across encounters for cross-encounter attrition (carried damage/wounds).
-        c.Health?.DyingSystem?.UnsubscribeFromTurnEvents(_turnManager);
+        if (destinations.Count == 0) return Task.FromResult<PF2eVec?>(null);
+        if (!IsPlayerControlled(actor)) return Task.FromResult<PF2eVec?>(destinations[0]);
+        var chooser = PlayerActions?.ForcedMovementDestinationChooser;
+        return chooser != null ? NoteStrikeDestination(actor, target, chooser(actor, target, destinations)) : Task.FromResult<PF2eVec?>(null);
     }
+
+    /// <summary>A destination picked toward the running command's target is the square its Strike comes from.</summary>
+    private async Task<PF2eVec?> NoteStrikeDestination(ICharacter actor, ICharacter target, Task<PF2eVec?> choice)
+    {
+        var picked = await choice;
+        if (PlayerActions?.Skills.Choosing is { } running && ReferenceEquals(running.Actor, actor)
+            && target != null && ReferenceEquals(running.Target, target) && running.Destination == null)
+            running.Destination = picked;
+        return picked;
+    }
+
+    private Task<ICharacter> RequestFighterFeatTarget(ICharacter actor, IReadOnlyList<ICharacter> targets)
+    {
+        if (targets.Count == 0) return Task.FromResult<ICharacter>(null!);
+        if (!IsPlayerControlled(actor)) return Task.FromResult(targets[0]);
+        var chooser = PlayerActions?.FighterFeatTargetChooser;
+        return chooser != null ? NoteStrikeTarget(actor, chooser(actor, targets)) : Task.FromResult<ICharacter>(null!);
+    }
+
+    /// <summary>A target picked during a self-targeted command (Barreling Charge) is its Strike's target.</summary>
+    private async Task<ICharacter> NoteStrikeTarget(ICharacter actor, Task<ICharacter> choice)
+    {
+        var picked = await choice;
+        if (PlayerActions?.Skills.Choosing is { Target: null } running && ReferenceEquals(running.Actor, actor))
+            running.Target = picked;
+        return picked;
+    }
+
+    private Task<bool> DecideBladeBrake(ICharacter owner, ICharacter source, int distanceFeet)
+    {
+        if (!IsPlayerControlled(owner) || _autoReactions.Contains(owner) || ReactionPromptHandler == null)
+            return Task.FromResult(true);
+
+        var prompt = new ReactionPromptView
+        {
+            ReactorName = owner.Name,
+            ReactorId = owner.UniqueId,
+            SourceId = source?.UniqueId,
+            ReactionName = "Blade Brake",
+            Title = "Use Blade Brake?",
+            AcceptLabel = "Brace",
+            Trigger = $"{source?.Name ?? "A creature"} would move you {distanceFeet} feet.",
+            Description = distanceFeet >= 20
+                ? "Move only 5 feet instead."
+                : "Do not move.",
+        };
+        return ReactionPromptHandler(prompt);
+    }
+
 }

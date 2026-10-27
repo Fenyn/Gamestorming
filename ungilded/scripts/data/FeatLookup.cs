@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace Ungilded.Data;
@@ -34,6 +35,15 @@ public static class FeatLookup
     private static readonly string[] Folders = { "feats", "class-features" };
 
     public static int IndexedCount => Paths.Count;
+    internal static IEnumerable<FeatEntry> ClassFeats(string classTrait, int maximumLevel)
+    {
+        foreach (var entry in Paths)
+        {
+            if (!entry.Value.Replace('\\', '/').Contains("/feats/class/")) continue;
+            var feat = Find(entry.Key);
+            if (feat != null && feat.Level <= maximumLevel && feat.Traits.Contains(classTrait)) yield return feat;
+        }
+    }
 
     /// <summary>Walk the pack once and remember where every slug lives. Safe to call again.</summary>
     public static void Index(string dataRoot)

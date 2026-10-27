@@ -60,6 +60,16 @@ public sealed record UnitInspectView
     /// <summary>The HP fraction to draw: "4/10", or "?/?" while that species' MaxHP is unrevealed.</summary>
     public required string HpText { get; init; }
 
+    /// <summary>Temporary HP; 0 draws nothing.</summary>
+    public int TempHp { get; init; }
+
+    /// <summary>The held shield: "Shield 20/20", "Shield 6/20 Broken", "Shield Destroyed". Empty
+    /// draws nothing.</summary>
+    public string ShieldText { get; init; } = "";
+
+    /// <summary>The shield line's hover: its Hardness and Broken Threshold.</summary>
+    public string ShieldHover { get; init; } = "";
+
     /// <summary>An enemy's AC, saves, weakness and abilities, "???" while unrevealed. Empty hides the
     /// rows; the tutorial turns them on.</summary>
     public IReadOnlyList<Ungilded.Knowledge.JournalFact> KnowledgeRows { get; init; }

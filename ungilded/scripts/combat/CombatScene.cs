@@ -1,8 +1,5 @@
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
-using Ungilded.Data;
 using Ungilded.Terrain;
 using Ungilded.UI;
 using Godot;
@@ -11,17 +8,18 @@ using PF2e.Core;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Node3D root that assembles a 2.5D tactical combat: builds the <see cref="CombatSession"/>, spawns
-/// billboard-sprite unit tokens on the 3D board, instances the 2D CanvasLayer HUD scenes, and wires
-/// controller &lt;-&gt; UI &lt;-&gt; session together, then starts the encounter loop. Thin adapter — all rules
-/// live in the plain-C# session/controller; this only owns node types and grid&lt;-&gt;world coordinates.
+/// Node3D root that assembles a 2.5D tactical combat. It composes child components and routes
+/// between them: <see cref="EncounterOwner"/> owns the session and its loop,
+/// <see cref="CombatBoard"/> the surface and the unit tokens, <see cref="HudProjector"/> and its
+/// parts the HUD, <see cref="TargetingPresenter"/> the aiming feedback and
+/// <see cref="TutorialBridge"/> the tutorial hooks. All rules live in the plain-C# session and
+/// controller. Its public members are the facade hosts and spikes call.
 /// </summary>
 public partial class CombatScene : Node3D
 {
     [Export] public bool EncounterIntroEnabled { get; set; } = true;
     /// <summary>False when the host shows its own defeat screen (the run end).</summary>
     [Export] public bool DefeatBannerEnabled { get; set; } = true;
-    private Tween? _introFade;
     [Export(PropertyHint.Range, "0,2,0.05")] public float AiActionDelaySeconds { get; set; } = 0.6f;
     /// <summary>How long a turn stays current after its creature died mid-turn (a Reactive Strike
     /// kill during its Stride), before the turn ends and the next combatant starts.</summary>
@@ -43,10 +41,6 @@ public partial class CombatScene : Node3D
         Ungilded.Settings.CombatSpeed.Fast => FastPace,
         _ => NormalPace,
     };
-    private DiceRollPanel _dice = null!;
-    /// <summary>The unit token (scenes/combat/unit_token.tscn); each unit is an instance whose
-    /// per-unit visuals are applied by UnitVisual3D.Spawn.</summary>
-    [Export] public PackedScene UnitTokenScene { get; set; } = null!;
 
     private GridOverlay3D _overlay = null!;
     private MoveBandOverlay3D _moveBands = null!;
@@ -55,41 +49,38 @@ public partial class CombatScene : Node3D
     private GridInput3D _input = null!;
     private OrbitCameraRig _cameraRig = null!;
     private CanvasLayer _hud = null!;
+    private HudRoot _tacticalHud = null!;
 
-    /// <summary>
-    /// The ground under the fight: terrain view, backdrop and placeholder floor. Owns the board's
-    /// surface heights, which every elevation-aware view piece reads (unit spawn, presenter tweens,
-    /// overlay, input, camera pivot).
-    /// </summary>
+    /// <summary>The ground under the fight: terrain view, backdrop and placeholder floor.</summary>
     private TerrainStage _terrain = null!;
-    private TerrainHeightMap? _borrowedHeights;
-    private TerrainHeightMap SurfaceHeights => _borrowedHeights ?? _terrain.HeightMap;
     public Camera3D ActiveCamera => _cameraRig.Camera;
 
+    private DiceRollPanel _dice = null!;
     private ActionBar _actionBar = null!;
     private CombatLogPanel _log = null!;
     private TurnOrderBar _turnBar = null!;
     private VictoryBanner _victoryBanner = null!;
     private ReactionPromptPanel _reactionPrompt = null!;
-    private HelpOverlay _help = null!;
     private UnitInspectPanel _inspectPanel = null!;
 
-    private CombatSession _session = null!;
-    private PlayerTurnController _controller = null!;
+    // Components are exports, not %-names: hosts set facade members on a fresh instance before
+    // _Ready, and exported node references resolve when the scene is instantiated.
+    [Export] private EncounterOwner _encounter = null!;
+    [Export] private CombatBoard _board = null!;
+    [Export] private HudSelection _selection = null!;
+    [Export] private HudProjector _projector = null!;
+    [Export] private UnitCardProjector _cards = null!;
+    [Export] private BoardPlates _plates = null!;
+    [Export] private TurnStripProjector _strip = null!;
+    [Export] private HiddenAbilityPulse _hidden = null!;
+    [Export] private TargetingPresenter _targeting = null!;
+    [Export] private TutorialBridge _tutorial = null!;
+    [Export] private TutorialFocusResolver _focus = null!;
+    [Export] private HudGeometry _geometry = null!;
+    [Export] private ReactionPromptPlacement _placement = null!;
+
     private GodotPresenter3D _presenter = null!;
-
-    // Cancels the fire-and-forget encounter loop on scene exit. Shared with the presenter so its paced
-    // Pacing delays and tween waits observe the same signal (see _ExitTree for the cancel-then-teardown order).
-    private CancellationTokenSource? _encounterCts;
-
     private CombatLogBridge? _logBridge;
-
-    /// <summary>Combatant ids the turn order bar offers while the player picks a Delay slot.</summary>
-    private HashSet<int> _delayPickIds = new();
-
-    /// <summary>The Idle bands last pushed by the controller (empty while hidden). Dev captures read it.</summary>
-    private IReadOnlyDictionary<PF2e.Vector2Int, MoveOption> _lastBands =
-        new Dictionary<PF2e.Vector2Int, MoveOption>();
 
     /// <summary>
     /// True once the persistent scene nodes (input, action bar) are subscribed. Those nodes outlive
@@ -115,6 +106,7 @@ public partial class CombatScene : Node3D
         _cameraRig = GetNode<OrbitCameraRig>("%CameraRig");
         _terrain = GetNode<TerrainStage>("%TerrainStage");
         _hud = GetNode<CanvasLayer>("%HUD");
+        _tacticalHud = GetNode<HudRoot>("%HudRoot");
 
         _turnBar = GetNode<TurnOrderBar>("%TurnOrderBar");
         _log = GetNode<CombatLogPanel>("%CombatLog");
@@ -126,54 +118,13 @@ public partial class CombatScene : Node3D
         _victoryBanner = GetNode<VictoryBanner>("%VictoryBanner");
         _victoryBanner.Continued += () => ResultsContinued?.Invoke();
         _reactionPrompt = GetNode<ReactionPromptPanel>("%ReactionPrompt");
-        _help = GetNode<HelpOverlay>("%HelpOverlay");
         _inspectPanel = GetNode<UnitInspectPanel>("%UnitInspect");
         BuildJournal();
-        BuildTacticalPresentation();
+        BuildControlPanel();
+        WireComponents();
         // Modal blocking needs no wiring here: the reaction prompt pushes HudRoot's modal state
         // and the action bar's hotkeys query it directly through their shared parent.
     }
-
-    /// <summary>
-    /// Opt in to the victory banner's Restart button (hidden by default — see
-    /// <see cref="VictoryBanner.SetRestartVisible"/>). Call before or after StartEncounter; the
-    /// host decides, this scene doesn't know which flow it's running in.
-    /// </summary>
-    public void SetVictoryRestartVisible(bool visible) => _victoryBanner.SetRestartVisible(visible);
-
-    public event System.Action? ResultsContinued;
-
-    public void ShowRewards(Ungilded.UI.CombatResultsView results) => _victoryBanner.ShowRewards(results);
-
-    /// <summary>
-    /// Show or hide the whole fight - the 3D board and the HUD CanvasLayer, which visibility does not
-    /// reach on its own. A run host parks the scene here between fights instead of freeing it: the
-    /// encounter loop keeps its process mode, so a fight that is still unwinding finishes normally.
-    /// </summary>
-    public void SetPresentationVisible(bool visible)
-    {
-        Visible = visible;
-        _hud.Visible = visible;
-    }
-
-    /// <summary>
-    /// Toggle AI control for every player unit of the CURRENT encounter. The session hands off a
-    /// turn that is already parked, so this works whenever it is called. Headless spikes use it to
-    /// play a fight through with no input.
-    /// </summary>
-    public void SetAllPlayerAi(bool aiControlled)
-    {
-        if (_session == null) return;
-        foreach (var unit in _session.Team1)
-        {
-            if (_session.IsAlly(unit)) continue;
-            _session.SetAiToggle(unit, aiControlled);
-        }
-    }
-
-    /// <summary>True while the current actor is under player control (its bands are showing).</summary>
-    public bool IsPlayerTurn =>
-        _session != null && _session.CurrentActor is { } actor && _session.IsPlayerControlled(actor);
 
     /// <summary>
     /// Entry point: hand an assembled encounter and it plays out. Callable again on the same scene —
@@ -187,15 +138,21 @@ public partial class CombatScene : Node3D
             ? outgoingCamera?.GlobalTransform : null;
         float outgoingFov = outgoingCamera?.Fov ?? _cameraRig.Camera.Fov;
         ResetEncounter();
-        _borrowedHeights = borrowedHeights;
+        _board.Borrow(borrowedHeights);
         ProcessMode = ProcessModeEnum.Inherit;
         _cameraRig.Camera.Current = true;
 
-        _session = new CombatSession();
-        _session.Setup(setup, Journal, Tutorial);
-        foreach (string correction in _session.SetupCorrections)
-            GD.PushWarning($"[CombatScene] {correction}");
-        _controller = new PlayerTurnController(_session.PlayerActions);
+        var session = _encounter.Begin(setup, Journal, Tutorial);
+        session.Run(() => PresentEncounter(session, setup, borrowedHeights, outgoingPose, outgoingFov));
+    }
+
+    /// <summary>Build the board, the HUD and the presenter for a session that just set up, then start its loop.</summary>
+    private void PresentEncounter(CombatSession session, CombatSetup setup, TerrainHeightMap? borrowedHeights,
+        Transform3D? outgoingPose, float outgoingFov)
+    {
+        var controller = _encounter.Controller!;
+        session.PlayerActions.ForcedMovementDestinationChooser = controller.RequestFeatDestination;
+        session.PlayerActions.FighterFeatTargetChooser = controller.RequestFeatTarget;
         ApplyHostControls();
 
         // A restart reuses this scene, so the previous encounter's history must not bleed through.
@@ -204,109 +161,102 @@ public partial class CombatScene : Node3D
         // Board surface first: everything below is positioned against it.
         _terrain.Visible = borrowedHeights == null;
         if (borrowedHeights == null)
-            _terrain.Build(_session.MapLayout, setup.BiomeId, setup.GridWidth, setup.GridHeight, setup.Halo);
+            _terrain.Build(session.MapLayout, setup.BiomeId, setup.GridWidth, setup.GridHeight, setup.Halo);
         else
             _terrain.SetLookActive(false);
+        var heights = _board.Heights;
 
         // The HD-2D effects load here, as the board builds, and not in the frame of the first hit.
         Ungilded.Fx.FxLibrary.PreloadEncounterEffects();
-        _presenter = new GodotPresenter3D(_popupLayer, SurfaceHeights) { Pace = PresentationPace };
+        _presenter = new GodotPresenter3D(_popupLayer, heights) { Pace = PresentationPace };
         // Crits and deaths kick the camera through the rig's shake seam (rig > ShakePivot > Camera3D);
         // turn starts and walks move the rig itself through its focus seam.
         _presenter.Shake = _cameraRig.Shake;
         _presenter.Focus = _cameraRig;
         _presenter.Cutaway = borrowedHeights == null ? _terrain.Cutaway : null;
         _presenter.DamageRolled += _dice.ShowDamage;
-        _overlay.SetHeightMap(SurfaceHeights);
-        _moveBands.SetHeightMap(SurfaceHeights);
+        _strip.Presenter = _presenter;
+        _overlay.SetHeightMap(heights);
+        _moveBands.SetHeightMap(heights);
+        ShowSpellZones(session, heights);
+        WatchGroundItems(session.Runtime, heights);
 
-        _cameraRig.FrameBoard(GridSpace.BoardCenter(setup.GridWidth, setup.GridHeight, SurfaceHeights),
+        _cameraRig.FrameBoard(GridSpace.BoardCenter(setup.GridWidth, setup.GridHeight, heights),
             setup.GridWidth, setup.GridHeight);
         SpawnUnits();
-        _partyMembers = setup.Party.Select(p => p.Unit).ToArray();
+        InstallRuleViews(session, heights);
+        InstallLighting(setup, borrowedHeights == null);
         NoteEncountered();
 
-        var logBridge = new CombatLogBridge(_log, _session.Team1, _session.Team2);
-        logBridge.AttackTargetNamed += NoteBoardTarget;
+        var logBridge = new CombatLogBridge(_log, session.Runtime!.Events, session.Knowledge, session.Team1, session.Team2);
+        logBridge.AttackTargetNamed += _projector.NoteBoardTarget;
         _logBridge = logBridge;
         var presenter = _presenter;
-        var session = _session;
         var tree = GetTree();
-        _session.SetPresenter(async evt =>
-        {
-            if (evt.Source != null)
-                await AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
-            await _dice.WaitForResultsAsync(presenter.CancellationToken);
-            logBridge.Present(evt);
-            if (evt.Type is BattleEventType.AttackRolled or BattleEventType.SpellCast
-                && evt.Source != null && evt.Target != null)
-            {
-                NoteBoardTarget(evt.Target);
-                _cameraRig.FrameAction(GridSpace.CreatureToWorld(evt.Source.GridPosition, evt.Source.TileWidth, SurfaceHeights),
-                    GridSpace.CreatureToWorld(evt.Target.GridPosition, evt.Target.TileWidth, SurfaceHeights));
-            }
-            PulseHiddenAbility(evt);
-            await presenter.Present(evt);
-            if (evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded) SyncShownHealth();
-            else if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed && evt.Target?.Health is { } hit)
-                SyncShownHealth(hit);
-            if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed
-                or BattleEventType.CreatureDied
-                || evt.Type == BattleEventType.AttackRolled && evt.Degree < PF2e.Data.DegreeOfSuccess.Success)
-                _cameraRig.RestorePlanningView();
-            RefreshCard();
-        });
-        WatchHiddenAbilities();
+        session.SetPresenter(evt => PresentAsync(evt, session, presenter, logBridge, tree));
+        _hidden.Watch();
         // Interactive reaction prompts: the session suspends combat on this Task until the modal
         // panel resolves (works mid-enemy-turn too — the enemy's strike awaits it). The roll that
         // raised the prompt plays the full beat.
-        _session.ReactionPromptHandler = async view =>
+        session.ReactionPromptHandler = async view =>
         {
             _dice.PromoteLatest();
             await _dice.WaitForResultsAsync(presenter.CancellationToken);
-            bool use = await ShowReactionPrompt(view);
+            bool use = await _projector.ShowReactionPrompt(view);
             if (use) _beforePlayerCommand?.Invoke(new PlayerOrder(PlayerOrderKind.Reaction, CombatantById(view.SourceId)));
             return use;
         };
-        _session.RemovedTurnBeat = () => PausableDelay.Wait(tree, RemovedTurnBeatSeconds * PresentationPace, presenter.CancellationToken);
-        _input.Setup(_cameraRig.Camera, setup.GridWidth, setup.GridHeight, SurfaceHeights);
+        session.RemovedTurnBeat = () => PausableDelay.Wait(tree, RemovedTurnBeatSeconds * PresentationPace, presenter.CancellationToken);
+        _input.Setup(_cameraRig.Camera, setup.GridWidth, setup.GridHeight, heights);
         // One click-vs-drag threshold for the whole gesture: the rig's value wins.
         _input.DragThresholdPixels = _cameraRig.DragThresholdPixels;
 
         // Per-encounter objects: wire every time.
         WireControllerToView();
         WireSession();
-        WireTutorial();
+        _tutorial.Bind(session, controller);
+        RefreshControlLock();
         // Persistent scene nodes: wire once (see _viewWired). Their handlers read the CURRENT
-        // controller / session fields, so they stay correct across encounters.
+        // controller / session, so they stay correct across encounters.
         if (!_viewWired)
         {
             _viewWired = true;
-            _input.TileClicked += OnTileClicked;
-            _input.TileHovered += OnTileHovered;
-            _input.Cancelled += OnCancel;
-            _input.HasCancellable = () => _stagedTile != null
-                || _controller != null && _controller.Mode != PlayerTurnMode.Idle;
-            _input.FocusRequested += () => { ClearPartyFocus(); RefreshCard(); _cameraRig.FocusOnActive(); };
-            _turnBar.ChipPressed += id => _controller.DelayAnchorClicked(id);
-            _turnBar.UnitPressed += FocusPartyMember;
+            WireInput();
             WireActionBar();
         }
 
         RefreshTurnOrder();
         _actionBar.SetInteractable(false);
 
-        _encounterCts = new CancellationTokenSource();
-        _presenter.CancellationToken = _encounterCts.Token;
-        _controller.CancellationToken = _encounterCts.Token;
+        _presenter.CancellationToken = _encounter.Token;
+        controller.CancellationToken = _encounter.Token;
+        _encounter.Run(token => RunIntroAndEncounter(session, setup, outgoingPose, outgoingFov, token));
+    }
 
-        // Fire-and-forget encounter loop. RunAsync owns its own error/cancellation handling — it logs
-        // faults through the engine Log and routes to an abort finish, and treats cancellation as a clean
-        // stop — so this continuation is only a last backstop: surface anything that still escapes as a
-        // loud editor error instead of a silent unobserved-Task soft-lock. Faulted path only.
-        RunIntroAndEncounter(session, setup, outgoingPose, outgoingFov, _encounterCts.Token).ContinueWith(
-            t => GD.PushError($"[CombatScene] Encounter loop faulted unexpectedly: {t.Exception}"),
-            TaskContinuationOptions.OnlyOnFaulted);
+    /// <summary>Pace, log, frame and play one battle event, then bring the HUD up to date.</summary>
+    private async Task PresentAsync(BattleEvent evt, CombatSession session, GodotPresenter3D presenter,
+        CombatLogBridge logBridge, SceneTree tree)
+    {
+        if (evt.Source != null)
+            await AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
+        await _dice.WaitForResultsAsync(presenter.CancellationToken);
+        logBridge.Present(evt);
+        if (evt.Type is BattleEventType.AttackRolled or BattleEventType.SpellCast
+            && evt.Source != null && evt.Target != null)
+        {
+            _projector.NoteBoardTarget(evt.Target);
+            var heights = _board.Heights;
+            _cameraRig.FrameAction(GridSpace.CreatureToWorld(evt.Source.GridPosition, evt.Source.TileWidth, heights),
+                GridSpace.CreatureToWorld(evt.Target.GridPosition, evt.Target.TileWidth, heights));
+        }
+        _hidden.BeforePresented(evt);
+        await presenter.Present(evt);
+        _projector.Presented(evt);
+        if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed
+            or BattleEventType.CreatureDied
+            || evt.Type == BattleEventType.AttackRolled && evt.Degree < PF2e.Data.DegreeOfSuccess.Success)
+            _cameraRig.RestorePlanningView();
+        _cards.Refresh();
     }
 
     /// <summary>The options apply at once, mid-fight included.</summary>
@@ -316,10 +266,10 @@ public partial class CombatScene : Node3D
         float pace = PresentationPace;
         _dice.Pace = pace;
         if (_presenter != null) _presenter.Pace = pace;
-        foreach (var unit in _tacticalUnits.Values) unit.ApplyPace(pace);
+        foreach (var unit in _board.Units.Values) unit.ApplyPace(pace);
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) => InEncounter(() =>
     {
         _session?.ReconcileOccupancy();
         if (_session != null && _terrain.Cutaway is { } cutaway)
@@ -327,12 +277,11 @@ public partial class CombatScene : Node3D
                 .Where(u => u.Health is not { IsDead: true })
                 .SelectMany(u => PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(u.GridPosition, u.TileWidth))
                 .Select(t => (t.x, t.y)));
-        RefreshTurnRowsThrottled(delta);
-        LayoutBand();
-        if (_session != null) LayoutPlates();
-        AnchorCommandMenu();
-        LayoutReactionPrompt();
-    }
+        _strip.Tick(delta);
+        _cards.LayoutBand();
+        if (_session != null) _plates.Layout();
+        _placement.Layout();
+    });
 
     private void SpawnUnits()
     {
@@ -340,41 +289,13 @@ public partial class CombatScene : Node3D
         foreach (var unit in _session.Team2) AddUnitVisual(unit);
     }
 
-    /// <summary>The board's HP bars follow the presenter, not the engine. HP that changes with no
-    /// event of its own (persistent damage as a turn ends) shows at the next turn boundary.</summary>
-    /// <param name="only">Sync only the bars on this pool: an eidolon shares its summoner's HP, so a
-    /// hit on one moves both bars.</param>
-    private void SyncShownHealth(PF2e.CharacterComponents.Health? only = null)
-    {
-        foreach (var unit in _tacticalUnits.Values)
-            if (unit.Character.Health is { } health && (only == null || ReferenceEquals(health, only))
-                && health.CurrentHP != unit.ShownHp) unit.UpdateHealthBar();
-    }
-
     /// <summary>The unit's token on the board, or null for one without a token.</summary>
-    public UnitVisual3D? UnitVisual(ICharacter character) => _tacticalUnits.GetValueOrDefault(character.UniqueId);
-
-    /// <summary>The HP the board shows for a unit, or null for one without a token.</summary>
-    private int? ShownHp(ICharacter character)
-        => _tacticalUnits.TryGetValue(character.UniqueId, out var unit) ? unit.ShownHp : null;
+    public UnitVisual3D? UnitVisual(ICharacter character) => _board.Units.For(character);
 
     private void AddUnitVisual(ICharacter character)
     {
-        var visual = UnitVisual3D.Spawn(UnitTokenScene, character, EnemyFolderFor(character), _session.Letters.LetterFor(character));
-        visual.Position = GridSpace.CreatureToWorld(character.GridPosition, character.TileWidth, SurfaceHeights);
-        _unitLayer.AddChild(visual);
-        visual.FollowLiveHealth = false;
-        visual.ApplyPace(PresentationPace);
-        visual.PlaceOnGround(character.GridPosition, SurfaceHeights);
+        var visual = _board.Spawn(_session, character, PresentationPace);
         _presenter.RegisterUnit(character, visual);
-        _tacticalUnits[character.UniqueId] = visual;
+        _strip.Track(character);
     }
-
-    /// <summary>Heroes (PC sheets) have no CreatureStatBlock and resolve their sheet from
-    /// HeroSpriteMap, so they get null. Enemies get their sprite folder by creature from
-    /// EnemySpriteMap: real art or the size-matched missing-art placeholder.</summary>
-    private string? EnemyFolderFor(ICharacter character) => character.CreatureStats != null
-        ? EnemySpriteMap.FolderForCreature(_session.Letters.BaseNameFor(character), character.CreatureStats.Size)
-        : null;
-
 }

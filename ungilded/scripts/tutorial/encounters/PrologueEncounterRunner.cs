@@ -8,6 +8,7 @@ using Ungilded.Combat;
 using Ungilded.Content;
 using Ungilded.Knowledge;
 using Ungilded.Story;
+using EncounterOutcome = Ungilded.Story.EncounterOutcome;
 
 namespace Ungilded.Tutorial.Encounters;
 
@@ -16,8 +17,8 @@ namespace Ungilded.Tutorial.Encounters;
 /// encounters, the two heroes kept across them, one creature journal, and an
 /// <see cref="EncounterScript"/> per encounter. <see cref="Prepare"/> builds the board with the HUD
 /// hidden and holds the first turn; <see cref="Run"/> shows the HUD and plays the script;
-/// <see cref="Release"/> tears the fight down. HP carries from fight to fight; the Friend's flasks
-/// go back to two each fight. Each script sets whether a hero's turn ends at 0 actions. While the story box
+/// <see cref="Release"/> tears the fight down. HP, Wounded and the Friend's consumables carry from
+/// fight to fight (PrologueEncounterRunner.Heroes.cs). Each script sets whether a hero's turn ends at 0 actions. While the story box
 /// or a rule tip shows, the HUD takes no input; a step tip leaves it live. Each Prepare and each
 /// accessory cue lights the hero tokens' glow from the dialogue box's <see cref="Wardrobe"/>.
 /// </summary>
@@ -80,7 +81,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     {
         var scene = EnsureScene();
         int attempt = _attempts[index] = _attempts.GetValueOrDefault(index) + 1;
-        PrepareHeroes();
+        PrepareHeroes(index, attempt);
 
         var battle = PrologueMaps.Encounter(index);
         var enemies = battle.CreateEnemies();
@@ -102,6 +103,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             Enemies = enemies,
             Lines = new PrologueLines(FriendStrikeLines, HalfHpLines, QuarterHpLines, VictoryLines, ClosingLines),
             PopupLog = PopupLog,
+            Clock = Clock,
         };
         var stage = _stage;
         Hooks.OnTurnStarted(stage.OnTurnStarted);
@@ -194,22 +196,6 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         _ => throw new ArgumentOutOfRangeException(nameof(index), index, "The Prologue has encounters 1 to 4."),
     };
 
-    /// <summary>Build the heroes once. Every fight clears their conditions and resets the Friend's
-    /// flasks; HP carries over, except that a fallen party or a hero at 0 HP starts full.</summary>
-    private void PrepareHeroes()
-    {
-        Player ??= PrologueCast.BuildPlayer();
-        Friend ??= PrologueCast.BuildFriend();
-        bool fallen = Player.Health.CurrentHP <= 0 && Friend.Health.CurrentHP <= 0;
-        foreach (var hero in new[] { Player, Friend })
-        {
-            hero.Health.ClearPermanentDeath();
-            hero.Conditions?.RemoveAllConditions();
-            if (fallen || hero.Health.CurrentHP <= 0) hero.Health.RestoreToFull();
-        }
-        Friend.Equipment.Consumables.SetCount(AlchemicalItems.AcidFlaskLesserId, PrologueCast.FriendAcidFlasks);
-    }
-
     private void ResetHooks()
     {
         Hooks.ClearCallbacks();
@@ -217,6 +203,9 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         Hooks.ClearMoveRestriction();
         Hooks.ShowHiddenFieldsCallout(false);
         Hooks.ClearForcedDice();
+        Hooks.ClearForcedReveals();
+        // The Prologue's fights are scripted: no hero goes to the AI or to automatic reactions.
+        Hooks.ControlLocked = true;
         if (Player != null) Hooks.ClearAutoPass(Player);
         if (Friend != null) Hooks.ClearAutoPass(Friend);
     }

@@ -93,7 +93,9 @@ public static class PrologueMaps
             .HaloFloor(-Rim, -1, 7 + Rim, -1)
             .Run(BoardSide.West, 0, 4)
             .Run(BoardSide.East, 0, 4)
-            .Mark(OutfallMark, 3, -2);
+            .Mark(OutfallMark, 3, -2)
+            .Torch(1, 0)
+            .Torch(7, 0);
         Ribbed(board, ledgeY: -1, nicheY: 5, -Rim, 7 + Rim, _ => true);
         return new()
         {
@@ -126,7 +128,9 @@ public static class PrologueMaps
             .HaloFloor(5, 8, 6, 8)
             .HaloBridge(-1, 1, -1, 1)
             .Mark(OutfallMark, 2, -1)
-            .Mark(OutfallMark, 9, -1);
+            .Mark(OutfallMark, 9, -1)
+            .Torch(0, 6)
+            .Torch(7, 6);
         Ribbed(board, ledgeY: 0, nicheY: 6, -Rim, 7 + Rim, x => x < 0 || x > 7);
         return new()
         {
@@ -162,7 +166,11 @@ public static class PrologueMaps
             .Run(BoardSide.West, 4, 5)
             .Run(BoardSide.North, 5, 6)
             .Run(BoardSide.South, 5, 6)
-            .Mark(SkeletonMark, 11, 5);
+            .Mark(SkeletonMark, 11, 5)
+            .Torch(1, 2)
+            .Torch(2, 8)
+            .Torch(9, 3)
+            .Torch(9, 6);
         return new()
         {
             Id = "prologue_e3",
@@ -208,7 +216,13 @@ public static class PrologueMaps
             .Run(BoardSide.North, 5, 7)
             .Run(BoardSide.East, 4, 6, rise: 1)
             .Mark(OutfallMark, 10, -1)
-            .Mark(OutfallMark, 9, 12);
+            .Mark(OutfallMark, 9, 12)
+            .Torch(0, 3)
+            .Torch(0, 8)
+            .Torch(4, 2)
+            .Torch(4, 9)
+            .Torch(10, 3)
+            .Torch(10, 7);
         return new()
         {
             Id = "prologue_e4",

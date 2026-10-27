@@ -1,0 +1,193 @@
+using System.Collections.Generic;
+using System.Linq;
+using Ungilded.UI;
+using Godot;
+using PF2e.Core;
+
+namespace Ungilded.Combat;
+
+/// <summary>The turn order strip: built from the engine's order, its rows follow the HP and the
+/// conditions the board has shown, and a death drops its chip once the death has played.</summary>
+public partial class TurnStripProjector : Node
+{
+    [Export] public TurnOrderBar TurnBar { get; set; } = null!;
+    [Export] public EncounterOwner Encounter { get; set; } = null!;
+    [Export] public CombatBoard Board { get; set; } = null!;
+
+    /// <summary>Seconds between refreshes of the timeline rows' HP and conditions.</summary>
+    [Export] public double RefreshSeconds { get; set; } = 0.1;
+
+    /// <summary>A unit that left the fight keeps its token here until its death has played.</summary>
+    public GodotPresenter3D? Presenter { get; set; }
+
+    /// <summary>Refresh calls and strip renders since the scene was built, for the turn rows spike.</summary>
+    public int RefreshCount { get; private set; }
+    public int RenderCount { get; private set; }
+
+    public IReadOnlyList<UnitView> Rows => _rows;
+
+    private IReadOnlyList<UnitView> _rows = System.Array.Empty<UnitView>();
+    private HashSet<int> _pickIds = new();
+    private int _wrap = -1;
+    private int _round;
+    private bool _conditionsDirty;
+    private double _untilRefresh;
+
+    /// <summary>The conditions each unit's row shows; they change as their events play.</summary>
+    private readonly ShownConditions _shownConditions = new();
+
+    private CombatSession? Session => Encounter.Session;
+
+    /// <summary>Combatant ids the strip offers while the player picks a Delay slot.</summary>
+    public void SetPickable(IEnumerable<int> ids) => _pickIds = new HashSet<int>(ids);
+
+    /// <summary>Start showing <paramref name="unit"/>'s current conditions.</summary>
+    public void Track(ICharacter unit) => _shownConditions.Sync(unit);
+
+    public void Reset()
+    {
+        _shownConditions.Clear();
+        _rows = System.Array.Empty<UnitView>();
+        _pickIds.Clear();
+    }
+
+    public void Tick(double delta)
+    {
+        if (Session == null) return;
+        _untilRefresh -= delta;
+        if (_untilRefresh > 0) return;
+        _untilRefresh = RefreshSeconds;
+        Refresh();
+    }
+
+    /// <summary>Rebuild the strip from the engine's order and set the board's timeline numbers.
+    /// False when there is no order (the encounter has not started, or has ended).</summary>
+    public bool Rebuild()
+    {
+        var session = Session;
+        var order = session?.TurnOrder;
+        if (session == null || order == null || order.Count == 0) return false;
+
+        var current = session.CurrentActor;
+        var delayed = session.DelayedEntries ?? System.Array.Empty<PF2e.TurnManagement.TurnEntry>();
+        var views = new List<UnitView>(order.Count + delayed.Count);
+        foreach (var entry in order)
+        {
+            views.Add(ViewFor(session, entry, current));
+            // A delayer shows at the slot it returns to, right after its anchor.
+            foreach (var waiting in delayed)
+                if (waiting.ReturnAfter == entry.Character)
+                    views.Add(ViewFor(session, waiting, current, delayed: true));
+        }
+        // The strip starts at the actor; the combatants before it act next round.
+        int currentIndex = views.FindIndex(v => v.IsCurrent);
+        int wrapIndex = -1;
+        if (currentIndex > 0)
+        {
+            views = views.Skip(currentIndex).Concat(views.Take(currentIndex)).ToList();
+            wrapIndex = views.Count - currentIndex;
+        }
+        _wrap = wrapIndex;
+        _round = session.RoundNumber + 1;
+        _conditionsDirty = false;
+        TurnBar.Render(views, _wrap, _round);
+        foreach (var (id, visual) in Board.Units)
+            visual.SetTimelineNumber(TurnBar.Numbers.TryGetValue(id, out int number) ? number : 0);
+        _rows = views;
+        return true;
+    }
+
+    private UnitView ViewFor(CombatSession session, PF2e.TurnManagement.TurnEntry entry, ICharacter? current, bool delayed = false)
+    {
+        var c = entry.Character;
+        return new UnitView
+        {
+            Name = c.Name,
+            Letter = session.Letters.LetterFor(c),
+            BaseName = session.Letters.BaseNameFor(c),
+            Id = c.UniqueId,
+            TeamId = c.TeamId,
+            HeroId = c.CreatureStats == null ? c.Id : "",
+            SpriteFolder = CombatBoard.EnemyFolderFor(session, c) ?? "",
+            IsCurrent = c == current,
+            IsDead = c.Health != null && c.Health.IsDead,
+            IsDelayed = delayed,
+            IsPickable = _pickIds.Contains(c.UniqueId),
+            Initiative = entry.Initiative,
+            Hp = Board.Units.ShownHp(c) ?? c.Health?.CurrentHP ?? 0,
+            MaxHp = c.Health?.MaxHP ?? 0,
+            Conditions = _shownConditions.For(c),
+        };
+    }
+
+    /// <summary>Conditions and HP change inside a turn; the rows follow them without rebuilding the
+    /// order. Shown HP has no change signal, so the throttled poll compares it per row and renders
+    /// only a row that differs. Conditions change when an event plays, which sets
+    /// <see cref="_conditionsDirty"/>. A unit that left the fight keeps its token until its death
+    /// has played, so its row follows that token.</summary>
+    public void Refresh()
+    {
+        RefreshCount++;
+        var rows = _rows;
+        List<UnitView>? next = null;
+        for (int i = 0; i < rows.Count; i++)
+        {
+            var row = rows[i];
+            if (RowUnit(row.Id) is not { } unit) continue;
+            bool hpChanged = row.Hp != unit.ShownHp;
+            var conditions = _conditionsDirty ? _shownConditions.For(unit.Character) : row.Conditions;
+            bool conditionsChanged = _conditionsDirty && !SameMarks(row.Conditions, conditions);
+            if (!hpChanged && !conditionsChanged) continue;
+            next ??= new List<UnitView>(rows);
+            next[i] = row with { Hp = unit.ShownHp, Conditions = conditions };
+        }
+        _conditionsDirty = false;
+        if (next == null) return;
+        _rows = next;
+        RenderCount++;
+        TurnBar.Render(next, _wrap, _round);
+    }
+
+    private static bool SameMarks(IReadOnlyList<ConditionMarkView> a, IReadOnlyList<ConditionMarkView> b)
+    {
+        if (a.Count != b.Count) return false;
+        for (int i = 0; i < a.Count; i++)
+            if (a[i] != b[i]) return false;
+        return true;
+    }
+
+    public UnitVisual3D? RowUnit(int id)
+        => Board.Units.TryGetValue(id, out var unit) || Presenter != null && Presenter.TryGetUnit(id, out unit)
+            ? unit : null;
+
+    /// <summary>Strip and condition upkeep after the presenter played <paramref name="evt"/>.</summary>
+    public void AfterPresented(BattleEvent evt)
+    {
+        if (_shownConditions.Apply(evt))
+        {
+            _conditionsDirty = true;
+            Refresh();
+            return;
+        }
+        switch (evt.Type)
+        {
+            // Every queued condition change plays before a turn edge, so the tracker is what was shown.
+            case BattleEventType.TurnStarted or BattleEventType.TurnEnded:
+                SyncShownConditions();
+                _conditionsDirty = true;
+                Refresh();
+                break;
+            // The engine took the creature out of the order when it died; its chip goes once the
+            // death has played.
+            case BattleEventType.CreatureDied:
+                if (!Rebuild()) Refresh();
+                break;
+        }
+    }
+
+    private void SyncShownConditions()
+    {
+        if (Session is not { } session) return;
+        foreach (var unit in session.Team1.Concat(session.Team2)) _shownConditions.Sync(unit);
+    }
+}

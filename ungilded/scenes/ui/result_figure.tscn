@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/figure_label.tscn" id="figure"]
+
+[node name="ResultFigure" instance=ExtResource("figure")]
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Caption" parent="." index="0"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Before" parent="." index="1"]
+size_flags_vertical = 4
+
+[node name="Arrow" parent="." index="2"]
+size_flags_vertical = 4
+
+[node name="Value" parent="." index="3"]
+size_flags_vertical = 4
+
+[node name="Max" parent="." index="4"]
+size_flags_vertical = 4

@@ -15,6 +15,8 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rpp")
 FigureScene = ExtResource("3_fig")
+OptionScene = ExtResource("2_cap")
+OptionVariation = &"HudButton"
 Gap = 32.0
 ScreenMargin = 16.0
 PlacementStep = 16.0
@@ -86,6 +88,12 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 40
+
+[node name="Options" type="VBoxContainer" parent="Panel/Col"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="DescriptionLabel" type="Label" parent="Panel/Col"]
 unique_name_in_owner = true

@@ -1,0 +1,160 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using Ungilded.Characters;
+using Ungilded.Data;
+using Ungilded.Freeplay;
+using PF2e.CharacterComponents;
+using PF2e.Core;
+using PF2e.Data;
+using PF2e.RuleEvents;
+using PF2e.Utilities;
+using PF2e.Actions;
+using PF2e.Spellcasting;
+
+namespace Ungilded.Presets;
+
+public static partial class PresetCharacters
+{
+    /// <summary>Freeplay owns every chosen feat. None of the preset tracks are replayed.</summary>
+    public static PF2eCharacter BuildFreeplay(FreeplayBuild build, int level)
+    {
+        var h = FreeplayRoster.Find(build.HeroId);
+        PresetSpells.EnsureRegistered();
+        var definition = h.Class switch
+        {
+            "Fighter" => PresetClasses.BuildFighter(),
+            "Rogue" => PresetClasses.BuildRogue().ResolveSubclass(FreeplayRackets.Subclass(build.Racket, build.MastermindSkill)),
+            "Barbarian" => FreeplayInstincts.Class(build, level),
+            "Sorcerer" => FreeplayBloodlines.Class(build, level),
+            "Cleric" => PresetClasses.BuildCleric().ResolveSubclass(FreeplayDoctrines.Subclass(build)),
+            "Wizard" => PresetClasses.BuildWizard().ResolveSubclass(PresetClasses.BuildBattleMagicSubclass()),
+            _ => WayfarerClasses.Build(h.Class, level),
+        };
+        string weaponId = string.IsNullOrEmpty(build.Weapon) ? h.Weapon : build.Weapon;
+        var weapon = h.Class == "Monk" && weaponId == "fist" ? WayfarerClasses.PowerfulFist() : FindWeapon(weaponId);
+        if (h.Class == "Cleric" && weaponId == h.Weapon) weapon = PresetDeities.Aveline.FavoredWeapon;
+        string offHand = build.OffHand ?? FreeplayLights.DefaultOffHand(h);
+        if (weapon?.Hands == HandRequirement.TwoHands) offHand = "";
+        string lightId = FreeplayLights.IsLight(offHand) ? offHand : "";
+        if (lightId != "") offHand = "";
+        string armor = FreeplayEquipment.ArmorId(build);
+        var c = CharacterFactory.Build(new CharacterBuildSpec
+        {
+            Id = h.Id, Name = h.Name, Class = definition,
+            Strength = h.Abilities[0], Dexterity = h.Abilities[1], Constitution = h.Abilities[2],
+            Intelligence = h.Abilities[3], Wisdom = h.Abilities[4], Charisma = h.Abilities[5],
+            MainHand = weapon, OffHand = offHand == "" || FreeplayEquipment.IsShieldSelection(offHand) ? null : FindWeapon(offHand),
+            Armor = string.IsNullOrEmpty(armor) ? null : FreeplayEquipment.ArmorItem(armor)?.ToArmorDefinition() ?? FindArmor(armor),
+            Shield = FreeplayEquipment.IsShieldSelection(offHand) ? FindShield(h.Shield ?? "wooden-shield") : null,
+            TrainedSkills = h.Class == "Rogue" ? FreeplayRackets.TrainedChoices(definition, h) : h.Skills,
+            BuildChoices = new CharacterBuildChoices
+            {
+                ChosenWeaponGroup = weapon?.Group ?? WeaponGroup.Sword,
+                Deity = h.Class == "Cleric" ? PresetDeities.Aveline : null,
+                Sanctification = h.Class == "Cleric" ? PresetDeities.Aveline.AllowedSanctification : SanctificationType.None,
+            },
+            ConfigureSpellcasting = (hero, stats) =>
+            {
+                if (definition.SpellcastingSource == null) return;
+                hero.Spellcasting = new Spellcasting(hero, stats);
+                hero.Spellcasting.Sources.Add(definition.SpellcastingSource);
+                hero.Spellcasting.InitializeSlots();
+            },
+        });
+        if (FreeplayEquipment.IsShieldAttachment(offHand))
+            c.Equipment.EquippedShield.SetWeaponAttachment(new PF2e.Equipment.WeaponInstance(FindWeapon(offHand)));
+        if (lightId != "") CarriedLights.PlaceInHand(c, PF2e.Equipment.LightItems.Create(lightId));
+        if (h.Class == "Barbarian" && build.Instinct == "giant" && c.Equipment.MainHandWeapon is { } giantWeapon)
+        {
+            c.Equipment.StowMainHand();
+            giantWeapon.BuiltForSize = PF2e.Data.CreatureSize.Large;
+            c.Equipment.DrawMainHand(giantWeapon);
+        }
+        // Replay choices at their original level so prerequisites cannot borrow future increases.
+        for (int n = 1; n <= level; n++)
+        {
+            if (n > 1) LevelUpApplicator.ApplyLevelUp(c, n - 1, n);
+            c.Features.ResolveAndGrantFeatures();
+            foreach (var pick in build.Picks.Where(p => p.Level == n))
+            {
+                var option = FreeplayOptions.Find(pick.Option);
+                var earlier = build.Copy(); earlier.Picks = build.Picks.TakeWhile(p => p != pick).ToList();
+                if (!FreeplayOptions.Eligible(earlier, new(n, pick.Slot), c).Any(o => o.Id == option.Id)) continue;
+                var feature = new LeveledFeature { Level = n, Feature = option.Id == "minor-magic"
+                    ? new PF2e.RuleEvents.Features.MinorMagicFeature(_ => FreeplayMinorMagic.Selection(build.MinorMagic ?? FreeplayMinorMagic.Default()))
+                    : option.Id == "elemental-evolution" ? new PF2e.RuleEvents.Features.ElementalEvolutionFeature(
+                        FreeplayInstincts.EvolutionDamage(build.InstinctChoice, build.ElementalEvolutionDamage)) : option.Factory() };
+                if (pick.Slot == FreeplayOptions.Archetype) c.Features.AddFreeArchetypeFeat(feature);
+                else c.Features.AddChosenFeat(feature);
+                c.Features.ResolveAndGrantFeatures();
+            }
+        }
+        if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(c, "fanes-fourberie"))
+            CarriedItemRules.Add(c, new PF2e.Equipment.PlayingCardDeck());
+        if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(c, "scoundrels-surprise"))
+            CarriedItemRules.Add(c, new PF2e.Equipment.ItemInstance(new PF2e.Equipment.MiscItemDefinition
+            { ItemId = "disguise-kit", ItemName = "Disguise kit", Bulk = 0.1f, Description = "Cosmetics and tools for disguises." }));
+        DailyPreparationRules.Prepare(c);
+        if (FreeplayEmblazon.Item(c, build.Emblazon) is { } armament)
+            EmblazonArmamentRules.Prepare(c, armament, EmblazonArmamentRules.PreparationTime);
+        RefreshFreeplayCasting(c, build);
+        if (c.Skills.GetProficiency(Skill.Medicine) >= ProficiencyLevel.Trained) Ungilded.Rules.HealersToolkit.Give(c);
+        c.Health.Initialize();
+        return c;
+    }
+
+    public static void PrepareFreeplayCasting(PF2eCharacter c)
+    {
+        if (c.Spellcasting == null) return;
+        if (BulwarkWayfarers.Find(c.Id) is { } spec)
+        { WayfarerCasting.Configure(c, spec, fresh: true); return; }
+        var casting = c.Spellcasting;
+        string[] cantrips = c.Id == TharrId ? MedicCantripIds : FenwickCantripIds;
+        foreach (string id in cantrips)
+        {
+            var spell = PresetSpells.Get(id);
+            if (spell != null && !casting.Cantrips.Any(s => s.SpellId == spell.SpellId)) casting.Cantrips.Add(spell);
+        }
+        RefreshDailyCasting(c);
+        var loadout = c.Id == TharrId ? MedicPreparedSpellIds : FenwickPreparedSpellIds;
+        var known = loadout.Distinct().Select(PresetSpells.Get).Where(s => s != null).Cast<SpellCastAction>().ToArray();
+        var preparations = new List<SpellAction>();
+        for (int rank = 1; rank <= casting.HighestSlotRank; rank++)
+        {
+            var candidates = known.Where(s => s.Spell.SpellLevel <= rank).ToArray();
+            if (candidates.Length == 0) continue;
+            int unrestricted = casting.GetMaxSlots(rank) - casting.GetSchoolBonusSlots(rank);
+            for (int slot = 0; slot < casting.GetMaxSlots(rank); slot++)
+            {
+                var pool = slot >= unrestricted && casting.SchoolSlotSchool is { } school
+                    ? candidates.Where(school.IsCurriculumSpell).ToArray() : candidates;
+                if (pool.Length == 0) continue;
+                var original = pool[slot % pool.Length];
+                var spell = PresetSpells.AtRank(original, rank);
+                if (casting.SchoolSlotSchool is { } curriculum && curriculum.IsCurriculumSpell(original)
+                    && !curriculum.IsCurriculumSpell(spell))
+                    curriculum.CurriculumSpells.Add(new LeveledSpellGrant { SpellRank = rank, Spell = spell });
+                casting.LearnSpell(spell); preparations.Add(spell);
+            }
+        }
+        if (!casting.PrepareSpells(preparations)) throw new InvalidOperationException($"Invalid freeplay preparations for {c.Name}.");
+        casting.RefillSlots(); casting.RefillFocusPoints();
+    }
+
+    public static void RefreshFreeplayCasting(PF2eCharacter c, FreeplayBuild build)
+    {
+        if (c.Spellcasting == null) return;
+        if (c.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
+        { FreeplayMinorMagic.Apply(c, build); return; }
+        var focus = c.Spellcasting.LeveledSpells.Where(s => s.Spell.IsFocusSpell).ToArray();
+        c.Spellcasting.Cantrips.Clear();
+        PrepareFreeplayCasting(c);
+        foreach (var spell in focus)
+            if (!c.Spellcasting.LeveledSpells.Any(s => s.SpellId == spell.SpellId)) c.Spellcasting.LeveledSpells.Add(spell);
+        FeatCantrips.Apply(c);
+        FreeplaySpellbook.FillSlots(c, build);
+        FreeplaySpellbook.Apply(c, build);
+        WayfarerCasting.RefreshSignatures(c);
+    }
+}

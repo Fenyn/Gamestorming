@@ -1,0 +1,853 @@
+{
+  "packs": {
+    "conditions": {
+      "files": 43,
+      "records": 43,
+      "licenses": {
+        "ORC": 43
+      },
+      "missing_license": [],
+      "missing_title": [],
+      "invalid_json": []
+    },
+    "spells": {
+      "files": 1796,
+      "records": 1795,
+      "licenses": {
+        "OGL": 673,
+        "ORC": 1122
+      },
+      "missing_license": [],
+      "missing_title": [],
+      "invalid_json": []
+    },
+    "equipment": {
+      "files": 5636,
+      "records": 5636,
+      "licenses": {
+        "OGL": 1896,
+        "ORC": 3740
+      },
+      "missing_license": [],
+      "missing_title": [],
+      "invalid_json": []
+    },
+    "pathfinder-monster-core": {
+      "files": 492,
+      "records": 492,
+      "licenses": {
+        "ORC": 492
+      },
+      "missing_license": [],
+      "missing_title": [],
+      "invalid_json": []
+    },
+    "pathfinder-bestiary": {
+      "files": 167,
+      "records": 167,
+      "licenses": {
+        "OGL": 166,
+        "ORC": 1
+      },
+      "missing_license": [],
+      "missing_title": [],
+      "invalid_json": []
+    }
+  },
+  "publications": [
+    {
+      "license": "OGL",
+      "title": "Pathfinder #145: Hellknight Hill",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #146: Cult of Cinders",
+      "records": 2
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #147: Tomorrow Must Burn",
+      "records": 11
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #148: Fires of the Haunted City",
+      "records": 9
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #149: Against the Scarlet Triad",
+      "records": 12
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #150: Broken Promises",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #151: The Show Must Go On",
+      "records": 20
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #152: Legacy of the Lost God",
+      "records": 21
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #153: Life's Long Shadows",
+      "records": 5
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #154: Siege of the Dinosaurs",
+      "records": 9
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #155: Lord of the Black Sands",
+      "records": 16
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #156: The Apocalypse Prophet",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #157: Devil at the Dreaming Palace",
+      "records": 16
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #158: Sixty Feet Under",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #159: All or Nothing",
+      "records": 3
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #160: Assault on Hunting Lodge Seven",
+      "records": 23
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #161: Belly of the Black Whale",
+      "records": 12
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #162: Ruins of the Radiant Siege",
+      "records": 5
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #163: Ruins of Gauntlight",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #164: Hands of the Devil",
+      "records": 13
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #165: Eyes of Empty Death",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #166: Despair on Danger Island",
+      "records": 9
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #167: Ready? Fight!",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #168: King of the Mountain",
+      "records": 5
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #169: Kindled Magic",
+      "records": 15
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #170: Spoken on the Song Wind",
+      "records": 16
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #171: Hurricane's Howl",
+      "records": 18
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #172: Secrets of the Temple-City",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #173: Doorway to the Red Star",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #174: Shadows of the Ancients",
+      "records": 3
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #175: Broken Tusk Moon",
+      "records": 21
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #176: Lost Mammoth Valley",
+      "records": 30
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #177: Burning Tundra",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #178: Punks in a Powder Keg",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #179: Cradle of Quartz",
+      "records": 25
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #180: The Smoking Gun",
+      "records": 18
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #181: Zombie Feast",
+      "records": 7
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #182: Graveclaw",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #183: Field of Maidens",
+      "records": 15
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #184: The Ghouls Hunger",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #185: A Taste of Ashes",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #186: Ghost King's Rage",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #188: They Watched the Stars",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #190: The Choosing",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #191: The Destiny War",
+      "records": 22
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #192: Worst of All Possible Worlds",
+      "records": 25
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #193: Mantle of Gold",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #194: Cult of the Cave Worm",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #195: Heavy is the Crown",
+      "records": 11
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder #200: Seven Dooms for Sandpoint",
+      "records": 17
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Abomination Vaults Hardcover Compilation",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Advanced Player's Guide",
+      "records": 49
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: A Few Flowers More",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: A Fistful of Flowers",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Crown of the Kobold King",
+      "records": 14
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Little Trouble in Big Absalom",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Malevolence",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Night of the Gray Death",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Rusthenge",
+      "records": 5
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Shadows at Sundown",
+      "records": 2
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: The Enmity Cycle",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: The Fall of Plaguestone",
+      "records": 7
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: The Slithering",
+      "records": 9
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Threshold of Knowledge",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Adventure: Troubles in Otari",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Bestiary",
+      "records": 172
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Bestiary 2",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Blog",
+      "records": 16
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Blog: April Fools",
+      "records": 3
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Blog: The Waters of Stone Ring Pond",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Book of the Dead",
+      "records": 21
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Core Rulebook",
+      "records": 174
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Dark Archive",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Gamemastery Guide",
+      "records": 29
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Guns & Gears",
+      "records": 18
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Kingmaker",
+      "records": 39
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Absalom, City of Lost Omens",
+      "records": 6
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Ancestry Guide",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Character Guide",
+      "records": 34
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Firebrands",
+      "records": 63
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Gods & Magic",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Highhelm",
+      "records": 41
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Impossible Lands",
+      "records": 64
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Knights of Lastwall",
+      "records": 45
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Legends",
+      "records": 39
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Monsters of Myth",
+      "records": 33
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Pathfinder Society Guide",
+      "records": 86
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens The Grand Bazaar",
+      "records": 295
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens The Mwangi Expanse",
+      "records": 5
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens Travel Guide",
+      "records": 19
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Lost Omens World Guide",
+      "records": 16
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder One-Shot #2: Dinner at Lionlodge",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Rage of Elements",
+      "records": 282
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Secrets of Magic",
+      "records": 359
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Quest #5: The Dragon who Stole Evoking Day",
+      "records": 2
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Scenario #1-03: Escaping the Grave",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Scenario #1-23: The Star-Crossed Court",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Scenario #1-24: Lightning Strikes, Stars Fall",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Scenario #2-22: Breaking the Storm: Excising Ruination",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Society Scenario #4-11: Prisoners of the Electric Castle",
+      "records": 1
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Special: Fumbus!",
+      "records": 21
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Stolen Fate Player's Guide",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Treasure Vault",
+      "records": 21
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Treasure Vault (Remastered)",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Wake the Dead #1",
+      "records": 8
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Wake the Dead #2",
+      "records": 2
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Wake the Dead #3",
+      "records": 2
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Wake the Dead #4",
+      "records": 4
+    },
+    {
+      "license": "OGL",
+      "title": "Pathfinder Wake the Dead #5",
+      "records": 12
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #201: Pactbreaker",
+      "records": 14
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #202: Severed at the Root",
+      "records": 50
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #203: Shepherd of Decay",
+      "records": 32
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #204: Stage Fright",
+      "records": 8
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #205: Singer, Stalker, Skinsaw Man",
+      "records": 13
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #206: Bring the House Down",
+      "records": 12
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #207: The Resurrection Flood",
+      "records": 11
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #208: Hoof, Cinder, and Storm",
+      "records": 31
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #209: Destroyer's Doom",
+      "records": 13
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #210: Whispers in the Dirt",
+      "records": 14
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #211: The Secret of Deathstalk Tower",
+      "records": 11
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #212: A Voice in the Blight",
+      "records": 12
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #213: Thirst for Blood",
+      "records": 8
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #214: The Broken Palace",
+      "records": 9
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #215: To Blot Out the Sun",
+      "records": 10
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #216: The Acropolis Pyre",
+      "records": 12
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #217: Death Sails a Wine-Dark Sea",
+      "records": 4
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #218: Titanbane",
+      "records": 19
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #219: Lord of the Trinity Star",
+      "records": 21
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #220: Crypt of Runes",
+      "records": 13
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder #221: Into the Apocalypse Archive",
+      "records": 7
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Adventure Path: Gatewalkers",
+      "records": 35
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Adventure Path: Hellbreakers",
+      "records": 49
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Adventure: Prey for Death",
+      "records": 32
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Adventures: Troubles in Grayce",
+      "records": 11
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Battlecry!",
+      "records": 278
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Beginner Box",
+      "records": 2
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Beginner Box: Secrets of the Unlit Star",
+      "records": 8
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Claws of the Tyrant",
+      "records": 5
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Dark Archive (Remastered)",
+      "records": 126
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder GM Core",
+      "records": 776
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Guns & Gears",
+      "records": 290
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Howl of the Wild",
+      "records": 147
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Divine Mysteries",
+      "records": 98
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Draconic Codex",
+      "records": 25
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Hellfire Dispatches",
+      "records": 7
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Rival Academies",
+      "records": 110
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Shining Kingdoms",
+      "records": 56
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Tian Xia Character Guide",
+      "records": 57
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Lost Omens Tian Xia World Guide",
+      "records": 5
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Monster Core",
+      "records": 500
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Monster Core 2",
+      "records": 3
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder NPC Core",
+      "records": 15
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Player Core",
+      "records": 753
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Player Core 2",
+      "records": 436
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Season of Ghosts Hardcover Compilation",
+      "records": 80
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Society Scenario #6-05: Silver Bark, Golden Blades",
+      "records": 1
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder Treasure Vault (Remastered)",
+      "records": 1090
+    },
+    {
+      "license": "ORC",
+      "title": "Pathfinder War of Immortals",
+      "records": 79
+    }
+  ],
+  "licenses": {
+    "OGL": 2735,
+    "ORC": 5398
+  }
+}

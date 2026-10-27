@@ -26,6 +26,26 @@ public static class ConditionMarks
                 c.Definition.HasValue ? c.Value : 0, c.Definition.Description ?? ""))
             .ToArray() ?? Array.Empty<ConditionMarkView>();
 
+    /// <summary>Marks for conditions at the values given, not the tracker's current ones: the
+    /// conditions the board has shown so far (<see cref="ShownConditions"/>).</summary>
+    public static ConditionMarkView[] For(IEnumerable<(ConditionInstance Instance, int Value)> shown)
+        => shown
+            .Where(s => s.Instance?.Definition != null)
+            .GroupBy(s => (s.Instance.Definition.Condition, s.Instance.PersistentDamage?.DamageType))
+            .Select(g => g.OrderByDescending(s => s.Value).First())
+            .OrderBy(s => Rank(s.Instance.Definition.Condition))
+            .ThenBy(s => Name(s.Instance.Definition))
+            .Select(s => new ConditionMarkView(IconKey(s.Instance), Label(s.Instance, s.Value),
+                s.Instance.Definition.HasValue ? s.Value : 0, s.Instance.Definition.Description ?? ""))
+            .ToArray();
+
+    private static string Label(ConditionInstance instance, int value)
+    {
+        if (instance.PersistentDamage != null) return instance.DisplayLabel;
+        var definition = instance.Definition;
+        return definition.HasValue && value > 0 ? $"{Name(definition)} {value}" : Name(definition);
+    }
+
     /// <summary>"Off-Guard" reads "Off-guard", the case the rest of the UI uses.</summary>
     public static string Name(ConditionDefinition definition)
     {

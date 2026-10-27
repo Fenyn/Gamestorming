@@ -6,6 +6,7 @@ using Ungilded.Terrain;
 using Godot;
 using PF2e.Core;
 using PF2e.Data;
+using PF2e.Grid;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -17,7 +18,7 @@ namespace Ungilded.Combat;
 /// Positions/tweens live in world space via
 /// <see cref="GridSpace"/>, and facing is driven from per-step movement deltas.
 /// </summary>
-public sealed class GodotPresenter3D
+public sealed partial class GodotPresenter3D
 {
     private const float MoveDuration = 0.14f;
     private const float AttackDuration = 0.14f;
@@ -105,13 +106,15 @@ public sealed class GodotPresenter3D
     public void RegisterUnit(ICharacter character, UnitVisual3D visual)
     {
         _units[character.UniqueId] = visual;
-        if (_unwatch.ContainsKey(character.UniqueId) || character.Health is not { } health) return;
+        // An eidolon shares its summoner's pool: one dice row per hit, not one per token.
+        if (_unwatch.ContainsKey(character.UniqueId) || character.Health is not { } health
+            || !_rolledPools.Add(health)) return;
         System.Action<PF2e.Events.DamageEvent> rolled = e =>
         {
             if (Ungilded.UI.DamageRoll.From(e.Result) is { } roll) DamageRolled?.Invoke(roll);
         };
         health.OnDamageTaken += rolled;
-        _unwatch[character.UniqueId] = () => health.OnDamageTaken -= rolled;
+        _unwatch[character.UniqueId] = () => { health.OnDamageTaken -= rolled; _rolledPools.Remove(health); };
     }
 
     /// <summary>How many unit visuals are registered. The reset spike asserts on it.</summary>
@@ -148,6 +151,8 @@ public sealed class GodotPresenter3D
     public async Task Present(BattleEvent evt)
     {
         CancellationToken.ThrowIfCancellationRequested();
+        foreach (var visual in _units.Values)
+            if (GodotObject.IsInstanceValid(visual)) visual.RefreshSize(_height);
         switch (evt.Type)
         {
             case BattleEventType.TurnStarted:
@@ -198,7 +203,12 @@ public sealed class GodotPresenter3D
                 // executor before this was emitted (the prompt appeared while the token still sat on
                 // `from`); now walk the single tile. Walk state stays raised across the whole stride.
                 if (evt.Path is { Count: >= 2 } && TryGet(evt.Source, out var stepUnit))
+                {
+                    // A Fly or Burrow step carries the altitude it ends at; the lift rides the segment.
+                    if (evt.Extra?.ContainsKey(FlightRules.AltitudeEventKey) == true)
+                        stepUnit.ShowAltitude(evt.Get(FlightRules.AltitudeEventKey, 0), MoveDuration);
                     await AnimateSegment(stepUnit, evt.Path[0], evt.Path[1]);
+                }
                 break;
 
             case BattleEventType.MovementCompleted:
@@ -209,6 +219,7 @@ public sealed class GodotPresenter3D
                 {
                     movedUnit.SetMoving(false);
                     movedUnit.PlaceOnGround(evt.Source.GridPosition, _height);
+                    movedUnit.ShowAltitude(evt.Source.AltitudeFeet);
                 }
                 await Delay(PauseDuration);
                 break;
@@ -266,14 +277,13 @@ public sealed class GodotPresenter3D
                     // A killing blow skips the flinch: the CreatureDied that follows immediately owns
                     // that beat, and a corpse jittering into its own death fade reads as a glitch.
                     if (hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurtShake();
-                    var popup = DamagePopup3D.Create(evt.IntValue ?? 0, evt.DamageType, evt.Degree,
-                        evt.Get<string>(BombEventKeys.PopupLabel));
+                    var popup = DamagePopupFor(evt);
                     float drainAfter = popup.LandSeconds + popup.HitStopSeconds;
                     SpawnPopup(popup, hitUnit);
                     if (crit) Shake?.AddTrauma(ShakePivot.CritTrauma);
                     // The bar holds until the number has landed and the hit-stop has passed.
                     await Delay(drainAfter);
-                    if (GodotObject.IsInstanceValid(hitUnit)) hitUnit.UpdateHealthBar();
+                    if (GodotObject.IsInstanceValid(hitUnit)) hitUnit.UpdateHealthBar(hp: HpAfter(evt));
                 }
                 await Delay(PauseDuration);
                 break;
@@ -359,7 +369,8 @@ public sealed class GodotPresenter3D
         CancellationToken.ThrowIfCancellationRequested();
         if (!GodotObject.IsInstanceValid(unit) || !unit.IsInsideTree()) return;
 
-        unit.Facing = new Vector2(to.x - from.x, to.y - from.y);
+        // A straight climb or dive stays on its tile and keeps its facing.
+        if (from != to) unit.Facing = new Vector2(to.x - from.x, to.y - from.y);
 
         // Y is interpolated linearly with X/Z across the segment, so a step onto a ramp walks up it and
         // a hop off a ledge cuts the corner diagonally. Accepted for v1 — a two-stage tween (out, then
@@ -549,7 +560,7 @@ public sealed class GodotPresenter3D
         }
         // Just above THIS unit's own HP bar rather than a fixed height: a rat's bar sits at 0.9 m, so
         // the old constant 1.9 left its numbers floating a metre over its head.
-        popup.Position = on.Position + new Vector3(0f, on.HpBarHeight + PopupClearance, 0f);
+        popup.Position = on.Position + new Vector3(0f, on.LiftMetres + on.HpBarHeight + PopupClearance, 0f);
         popup.Pace = Pace;
         _popupLayer.AddChild(popup);
     }

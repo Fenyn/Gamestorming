@@ -24,6 +24,8 @@ public static class ThemeNames
     public const string CommandButton = "CommandButton";
     public const string CommandLabel = "CommandLabel";
     public const string CommandLabelDisabled = "CommandLabelDisabled";
+    /// <summary>The label of the row whose sub-menu is open, on the light pressed row.</summary>
+    public const string CommandLabelOpen = "CommandLabelOpen";
     public const string CommandKey = "CommandKey";
     public const string TimelineNumberAlly = "TimelineNumberAlly";
     public const string TimelineNumberEnemy = "TimelineNumberEnemy";

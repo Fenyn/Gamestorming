@@ -2,11 +2,13 @@
 
 ; Wall torch: the flame sprite (unshaded), an additive glow over the flame that blooms past the
 ; look's glow threshold, and the warm light. FlickerLight breathes the light and the glow together.
+; The light reaches 8.5 m so the rule light's dim band (20 to 40 ft, 4 to 8 tiles) still shows a glow.
 
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_0.png" id="1_t0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_1.png" id="2_t1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_2.png" id="3_t2"]
 [ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="4_flicker"]
+[ext_resource type="Script" path="res://scripts/props/RuleLight.cs" id="5_rule"]
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{
@@ -62,7 +64,14 @@ light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 3.5
 shadow_enabled = true
 shadow_blur = 2.0
-omni_range = 6.5
+omni_range = 8.5
 omni_attenuation = 0.8
 script = ExtResource("4_flicker")
 Glow = NodePath("../Glow")
+
+[node name="RuleLight" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_rule")
+LightName = "Torch"
+BrightFeet = 20
+DimFeet = 40

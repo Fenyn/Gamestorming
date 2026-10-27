@@ -21,7 +21,7 @@ public sealed record ActiveCharacterView(string Id, string Name, int Hp, int Max
     internal static ActiveCharacterView? From(ICharacter? actor)
     {
         if (actor == null) return null;
-        var inspect = UnitInspectFactory.BuildInspectView(actor);
+        var inspect = UnitInspectFactory.BuildInspectView(actor, BestiaryGate.KnowledgeOf(actor));
         bool hero = actor.CreatureStats == null;
         var gear = new List<string>();
         var bonuses = new List<string> { inspect.AcText };
@@ -41,7 +41,7 @@ public sealed record ActiveCharacterView(string Id, string Name, int Hp, int Max
                 bonuses.Add($"Spell {StatsCalculator.CalculateSpellAttack(actor):+0;-0;0} / DC {StatsCalculator.CalculateSpellDC(actor)}");
         }
         var status = hero ? Ungilded.Rules.ClassStatus.Active(actor).ToList() : new List<string>();
-        if (hero && StanceRules.IsInStance(actor, "inspiring-marshal-stance")) status.Add("Marshal Stance");
+        if (hero && StanceState.IsIn(actor, "inspiring-marshal-stance")) status.Add("Marshal Stance");
         var reactions = ReactionNames(actor);
         bool ready = ReactionReady(actor);
         if (reactions.Length > 0)

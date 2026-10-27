@@ -6,10 +6,11 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>
-/// The FFT command menu for the active ally, a parchment panel beside the unit: the actor's name,
-/// action and resource pips, then Move, Strike, Shield, Spells, Abilities, Delay, End Turn and
-/// Control, with the signature row and flyouts stacked above it. The <see cref="DecisionSlot"/>
-/// (forecast) sits apart at the bottom centre, between the unit cards.
+/// The command menu for the active ally, a slate panel beside the hero card: class resource pips
+/// when the hero has any, then any pinned rows (Stand, Escape), Move,
+/// Strike, the Attack, Defend, Skills, Items and Spells sub-menus, Delay and End Turn. Every entry
+/// can carry a player hotkey (<see cref="HotkeyBinds"/>). The <see cref="DecisionSlot"/> (forecast)
+/// sits apart at the bottom centre, between the unit cards.
 /// Renders from <see cref="ActionBarState"/> and raises intent events only. Hotkeys gate on
 /// <see cref="HudRoot.ModalActive"/> so the reaction prompt blocks them.
 /// </summary>
@@ -17,6 +18,11 @@ public partial class ActionBar : Control
 {
     [Export] public SpellIconCatalog? SpellIcons { get; set; }
     [Export] public PackedScene? ResourcePipScene { get; set; }
+    [Export] public StringName ResourcePipFilled { get; set; } = "";
+    [Export] public StringName ResourcePipSpent { get; set; } = "";
+
+    /// <summary>Height of every menu and sub-menu row. 28 centres the 18 px font with 5 px each side.</summary>
+    [Export] public float RowHeight { get; set; } = 28f;
 
     public event Action? ConfirmTargetsPressed;
     public event Action? ConfirmOrderPressed;
@@ -25,13 +31,10 @@ public partial class ActionBar : Control
     public event Action? RaiseShieldPressed;
     public event Action? DelayPressed;
     public event Action? EndTurnPressed;
-    public event Action? OverviewPressed;
-    public event Action? StagingChanged;
-    public event Action<bool>? AiToggled;
-    /// <summary>Raised when the per-ally auto-reactions toggle changes (true = auto-use, no prompt).</summary>
-    public event Action<bool>? AutoReactToggled;
     /// <summary>Raised with (spellId, variantIndex) when a spell chip is pressed.</summary>
     public event Action<string, int>? SpellChipPressed;
+    /// <summary>Raised with (spellId, variantIndex, slotRank) when a row of a spell's rank list is pressed.</summary>
+    public event Action<string, int, int>? SpellRankPressed;
     /// <summary>Raised with the skill action id when a skill chip is pressed.</summary>
     public event Action<string>? SkillChipPressed;
 
@@ -40,40 +43,34 @@ public partial class ActionBar : Control
     public event Action<int>? SpendPreviewed;
 
     private Control _stack = null!;
-    private Label _menuTitle = null!;
-    private PipRow _actionPips = null!;
+    private Control _header = null!;
     private VBoxContainer _resources = null!;
     private CaptionButton _moveBtn = null!;
     private CaptionButton _strikeBtn = null!;
-    private CaptionButton _shieldBtn = null!;
     private CaptionButton _delayBtn = null!;
     private CaptionButton _endBtn = null!;
-    private CaptionButton _spellsBtn = null!;
-    private CaptionButton _skillsBtn = null!;
-    private CheckBox _aiToggle = null!;
-    private CheckBox _autoReactToggle = null!;
-    private CheckBox _stageOrders = null!;
-    private Button _controlButton = null!;
-    private Control _controlOptions = null!;
     private Control _bar = null!;
     private ChipFlyout _flyout = null!;
+    private ChipFlyout _pinned = null!;
+
+    /// <summary>The sub-menu rows, in menu order.</summary>
+    private readonly Dictionary<ActionMenuGroup, CaptionButton> _groupButtons = new();
 
     /// <summary>Every caption button on the bar. Their labels are plain children, so
     /// <see cref="RefreshCaptionColors"/> re-applies colours whenever Disabled changes.</summary>
     private CaptionButton[] _captions = Array.Empty<CaptionButton>();
 
     private HudRoot? _hud;
-    private bool _suppressToggle;
     private bool _interactable = true;
     private string _lastActorName = "";
-    private IReadOnlyList<SpellEntryView> _spells = Array.Empty<SpellEntryView>();
-    private IReadOnlyList<SkillEntryView> _skills = Array.Empty<SkillEntryView>();
+    private ActionBarState _state = new();
 
-    private const string DelayTooltip = "Act after a combatant you pick, this round or next. The choice is final.";
+    private const string WaitingReason = "Waiting for this ally's turn";
+    private const string DelayTooltip ="Act after a combatant you pick, this round or next. The choice is final.";
 
     /// <summary>Tutorial gate on menu labels and sub-entry names. A refused entry shows disabled and
-    /// its hotkey does nothing. Null allows every entry. Call <see cref="RefreshCommandGate"/> after
-    /// the answer changes.</summary>
+    /// its hotkey does nothing. A sub-menu row stays open while one of its entries is allowed. Null
+    /// allows every entry. Call <see cref="RefreshCommandGate"/> after the answer changes.</summary>
     public Func<string, bool>? CommandAllowed { get; set; }
 
     private bool Allowed(string label) => CommandAllowed?.Invoke(label) ?? true;
@@ -86,7 +83,6 @@ public partial class ActionBar : Control
     public DecisionSlot Decision { get; private set; } = null!;
     public Control BarPanel => _bar;
     public string ActorName => _lastActorName;
-    public bool StageOrders => _stageOrders.ButtonPressed;
 
     /// <summary>Global top edge of the forecast slot at the bottom centre (its bottom edge when empty).</summary>
     public float DecisionTop => Decision.GetGlobalRect().Position.Y;
@@ -94,52 +90,53 @@ public partial class ActionBar : Control
     public override void _Ready()
     {
         _stack = GetNode<Control>("%Stack");
-        _menuTitle = GetNode<Label>("%MenuTitle");
-        _actionPips = GetNode<PipRow>("%ActionPips");
+        _header = GetNode<Control>("%Header");
         _resources = GetNode<VBoxContainer>("%Resources");
         _moveBtn = GetNode<CaptionButton>("%MoveButton");
         _strikeBtn = GetNode<CaptionButton>("%StrikeButton");
-        _shieldBtn = GetNode<CaptionButton>("%ShieldButton");
-        _spellsBtn = GetNode<CaptionButton>("%SpellsButton");
-        _skillsBtn = GetNode<CaptionButton>("%SkillsButton");
         _delayBtn = GetNode<CaptionButton>("%DelayButton");
         _endBtn = GetNode<CaptionButton>("%EndButton");
-        _aiToggle = GetNode<CheckBox>("%AiToggle");
-        _autoReactToggle = GetNode<CheckBox>("%AutoReactToggle");
-        _stageOrders = GetNode<CheckBox>("%StageOrders");
-        _controlButton = GetNode<Button>("%ControlButton");
-        _controlOptions = GetNode<Control>("%ControlOptions");
+        _groupButtons[ActionMenuGroup.Attack] = GetNode<CaptionButton>("%AttackButton");
+        _groupButtons[ActionMenuGroup.Defend] = GetNode<CaptionButton>("%DefendButton");
+        _groupButtons[ActionMenuGroup.Skills] = GetNode<CaptionButton>("%SkillsButton");
+        _groupButtons[ActionMenuGroup.Items] = GetNode<CaptionButton>("%ItemsButton");
+        _groupButtons[ActionMenuGroup.Spells] = GetNode<CaptionButton>("%SpellsButton");
         _bar = GetNode<Control>("%Bar");
         _flyout = GetNode<ChipFlyout>("%Flyout");
-        _signatures = GetNode<ChipFlyout>("%SignatureActions");
+        _pinned = GetNode<ChipFlyout>("%PinnedActions");
         Decision = GetNode<DecisionSlot>("%DecisionSlot");
         _hud = HudRoot.Find(this);
+        _hotkeys = new HotkeyBinds(HotkeyFile);
 
-        _captions = new[] { _moveBtn, _strikeBtn, _shieldBtn, _spellsBtn, _skillsBtn, _delayBtn, _endBtn };
+        var captions = new List<CaptionButton> { _moveBtn, _strikeBtn, _delayBtn, _endBtn };
+        foreach (var (group, button) in _groupButtons)
+        {
+            captions.Add(button);
+            button.SetKeyText("");
+            button.Toggled += on => SetFlyout(on ? group : null);
+        }
+        _captions = captions.ToArray();
+        foreach (var caption in _captions) caption.SetMinHeight(RowHeight);
+        _flyout.RowHeight = RowHeight;
+        _pinned.RowHeight = RowHeight;
         RefreshCaptionColors();
 
-        _controlButton.Toggled += on => SetFlyout(on ? FlyoutCategory.Control : FlyoutCategory.None);
-        _signatures.ChipPressed += OnSignaturePressed;
-        _flyout.ChipPressed += OnChipPressed;
-        _flyout.ChipHovered += spec => SpendPreviewed?.Invoke(spec?.ActionCost ?? 0);
-        _signatures.ChipHovered += spec => SpendPreviewed?.Invoke(spec?.ActionCost ?? 0);
+        _pinned.ChipPressed += OnEntryPressed;
+        _flyout.ChipPressed += OnEntryPressed;
+        _flyout.ChipHovered += OnEntryHovered;
+        _pinned.ChipHovered += OnEntryHovered;
         Decision.ConfirmTargetsPressed += () => ConfirmTargetsPressed?.Invoke();
         Decision.ConfirmOrderPressed += () => ConfirmOrderPressed?.Invoke();
-        GetNode<Button>("%Overview").Pressed += () => OverviewPressed?.Invoke();
-        _stageOrders.Toggled += _ => StagingChanged?.Invoke();
 
         _moveBtn.Pressed += () => { if (!Blocked) MovePressed?.Invoke(); };
         _strikeBtn.Pressed += () => { if (!Blocked) StrikePressed?.Invoke(); };
-        _shieldBtn.Pressed += () => { if (!Blocked) RaiseShieldPressed?.Invoke(); };
         _delayBtn.Pressed += () => { if (!Blocked) DelayPressed?.Invoke(); };
         _endBtn.Pressed += () => { if (!Blocked) EndTurnPressed?.Invoke(); };
-        _spellsBtn.Toggled += on => SetFlyout(on ? FlyoutCategory.Spells : FlyoutCategory.None);
-        _skillsBtn.Toggled += on => SetFlyout(on ? FlyoutCategory.Skills : FlyoutCategory.None);
-        _aiToggle.Toggled += on => { if (!_suppressToggle) AiToggled?.Invoke(on); };
-        _autoReactToggle.Toggled += on => { if (!_suppressToggle) AutoReactToggled?.Invoke(on); };
 
         if (_hud != null)
             _hud.ModalChanged += modal => { if (modal) CloseFlyout(); };
+        WireHover();
+        WireDock();
     }
 
     /// <summary>
@@ -154,54 +151,41 @@ public partial class ActionBar : Control
         {
             _moveBtn.Disabled = true;
             _strikeBtn.Disabled = true;
-            _shieldBtn.Disabled = true;
             _delayBtn.Disabled = true;
             CloseFlyout();
-            string waiting = UnavailableTooltip("Waiting for this ally's turn");
+            string waiting = UnavailableTooltip(WaitingReason);
             foreach (var btn in _captions)
                 btn.TooltipText = waiting;
         }
-        _spellsBtn.Disabled = !interactable || !Allowed(_spellsBtn);
-        _skillsBtn.Disabled = !interactable || !Allowed(_skillsBtn);
-        _endBtn.Disabled = !interactable || !Allowed(_endBtn);
-        RefreshCaptionColors();
+        RefreshCommandGate();
         Decision.SetInteractable(interactable);
-        RebuildSignatures();
     }
 
     /// <summary>Re-apply <see cref="CommandAllowed"/> to the entries that do not wait for the next
-    /// <see cref="Render"/>: the category buttons, the Control button and an open sub-menu.</summary>
+    /// <see cref="Render"/>: the sub-menu rows, End Turn and an open sub-menu.</summary>
     public void RefreshCommandGate()
     {
-        _spellsBtn.Disabled = !_interactable || !Allowed(_spellsBtn);
-        _skillsBtn.Disabled = !_interactable || !Allowed(_skillsBtn);
         _endBtn.Disabled = !_interactable || !Allowed(_endBtn);
-        _controlButton.Disabled = !Allowed(_controlButton.Text);
-        if (_controlButton.Disabled && _openCategory == FlyoutCategory.Control) CloseFlyout();
-        if ((_openCategory == FlyoutCategory.Spells && _spellsBtn.Disabled)
-            || (_openCategory == FlyoutCategory.Skills && _skillsBtn.Disabled)) CloseFlyout();
-        else if (_openCategory is FlyoutCategory.Spells or FlyoutCategory.Skills) RebuildFlyout();
+        RebuildEntries();
         RefreshCaptionColors();
-        RebuildSignatures();
     }
 
-    /// <summary>True when the menu entry whose label starts with <paramref name="label"/> is enabled
-    /// now ("Strike" also finds "Strike -5"). Dev spikes read it.</summary>
+    /// <summary>True when the menu entry or sub-menu entry whose label starts with
+    /// <paramref name="label"/> is enabled now ("Strike" also finds "Strike -5"). Dev spikes read it.</summary>
     public bool IsCommandEnabled(string label)
     {
         foreach (var button in _captions)
             if (button.ActionText.StartsWith(label, StringComparison.OrdinalIgnoreCase)) return !button.Disabled;
+        foreach (var entry in _entries)
+            if (entry.Chip.Name.StartsWith(label, StringComparison.OrdinalIgnoreCase)) return entry.Chip.Enabled;
         return false;
     }
 
-    /// <summary>True when the sub-menu or quick-slot chip with this name would be enabled now.
-    /// Dev spikes read it.</summary>
+    /// <summary>True when the sub-menu entry with this name would be enabled now. Dev spikes read it.</summary>
     public bool IsChipEnabled(string name)
     {
-        foreach (var skill in _skills)
-            if (skill.Name == name) return SkillChip(skill).Enabled;
-        foreach (var spell in _spells)
-            if (spell.Name == name) return _interactable && spell.Castable && Allowed(spell.Name);
+        foreach (var entry in _entries)
+            if (entry.Chip.Name == name) return entry.Chip.Enabled;
         return false;
     }
 
@@ -210,43 +194,21 @@ public partial class ActionBar : Control
 
     private void RefreshCaptionColors()
     {
-        // The command menu is parchment, so its captions take the dark ink labels.
+        // Caption labels are plain children, so they take the menu's label styles here.
         foreach (var btn in _captions)
         {
-            if (btn.ActionLabel != null) btn.ActionLabel.ThemeTypeVariation = btn.Disabled ? ThemeNames.CommandLabelDisabled : ThemeNames.CommandLabel;
+            if (btn.ActionLabel != null)
+                btn.ActionLabel.ThemeTypeVariation = btn.Disabled ? ThemeNames.CommandLabelDisabled
+                    : btn.ButtonPressed ? ThemeNames.CommandLabelOpen : ThemeNames.CommandLabel;
             if (btn.KeyLabel != null) btn.KeyLabel.ThemeTypeVariation = ThemeNames.CommandKey;
         }
-    }
-
-    public void SetAiToggle(bool on)
-    {
-        _suppressToggle = true;
-        _aiToggle.ButtonPressed = on;
-        _suppressToggle = false;
-    }
-
-    /// <summary>The AI and reaction preferences apply only to a combatant the player may command.
-    /// Plan orders and Overview stay available.</summary>
-    public void SetControlOptionsEnabled(bool enabled)
-    {
-        _aiToggle.Disabled = !enabled;
-        _autoReactToggle.Disabled = !enabled;
-        _aiToggle.TooltipText = enabled ? "" : UnavailableTooltip("This combatant is AI controlled");
-        _autoReactToggle.TooltipText = enabled ? "" : UnavailableTooltip("This combatant is AI controlled");
-    }
-
-    public void SetAutoReactToggle(bool on)
-    {
-        _suppressToggle = true;
-        _autoReactToggle.ButtonPressed = on;
-        _suppressToggle = false;
     }
 
     public void SetStaged(bool staged) => Decision.SetStaged(staged);
 
     public void Render(ActionBarState state)
     {
-        _actionPips.SetActionEconomy(state.ActionsRemaining, state.MaxActions);
+        _state = state;
         RenderResources(state);
         Decision.SetMoveRestriction(state.MoveRestriction);
 
@@ -254,40 +216,19 @@ public partial class ActionBar : Control
         _moveBtn.TooltipText = UnavailableTooltip(state.MoveDisabledReason);
         _strikeBtn.SetActionText(state.Map < 0 ? $"Strike {state.Map}" : "Strike");
         _strikeBtn.Disabled = !_interactable || !state.CanStrike || !Allowed(_strikeBtn);
-        _shieldBtn.Disabled = !_interactable || !state.CanRaiseShield || !Allowed(_shieldBtn);
-        _shieldBtn.Visible = state.HasShield;
-        _delayBtn.Disabled = !_interactable || !state.CanDelay || !Allowed(_delayBtn);
-        _spellsBtn.Disabled = !_interactable || !Allowed(_spellsBtn);
-        _skillsBtn.Disabled = !_interactable || !Allowed(_skillsBtn);
-        _endBtn.Disabled = !_interactable || !Allowed(_endBtn);
-        _controlButton.Disabled = !Allowed(_controlButton.Text);
-        RefreshCaptionColors();
-
         _strikeBtn.TooltipText = UnavailableTooltip(state.StrikeDisabledReason);
-        _shieldBtn.TooltipText = UnavailableTooltip(state.ShieldDisabledReason);
+        _delayBtn.Disabled = !_interactable || !state.CanDelay || !Allowed(_delayBtn);
         _delayBtn.TooltipText = state.CanDelay ? DelayTooltip : UnavailableTooltip(state.DelayDisabledReason);
-        _spellsBtn.TooltipText = "";
-        _skillsBtn.TooltipText = "";
         _endBtn.TooltipText = "";
 
         bool actorChanged = state.ActorName != _lastActorName;
         _lastActorName = state.ActorName;
-        _menuTitle.Text = state.ActorName;
-        _spells = state.SpellEntries;
-        _skills = state.SkillEntries;
-        RebuildSignatures();
-
-        // Martials get no Spells button at all: an always-disabled category fails kitchen-sink.
-        _spellsBtn.Visible = _spells.Count > 0;
-        _skillsBtn.Visible = _skills.Count > 0;
-
-        if (_openCategory != FlyoutCategory.None)
+        if (actorChanged)
         {
-            bool empty = _openCategory == FlyoutCategory.Spells ? _spells.Count == 0
-                : _openCategory == FlyoutCategory.Skills && _skills.Count == 0;
-            if (actorChanged || empty) CloseFlyout();
-            else if (_openCategory != FlyoutCategory.Control) RebuildFlyout();
+            CloseFlyout();
+            LoadBinds(state);
         }
+        RefreshCommandGate();
     }
 
     private void RenderResources(ActionBarState state)
@@ -303,8 +244,8 @@ public partial class ActionBar : Control
             var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.End };
             row.AddChild(new Label { ThemeTypeVariation = ThemeNames.CommandKey, MouseFilter = MouseFilterEnum.Ignore });
             var pips = ResourcePipScene.Instantiate<PipRow>();
-            pips.FilledVariation = _actionPips.FilledVariation;
-            pips.SpentVariation = _actionPips.SpentVariation;
+            pips.FilledVariation = ResourcePipFilled;
+            pips.SpentVariation = ResourcePipSpent;
             row.AddChild(pips);
             _resources.AddChild(row);
         }
@@ -317,11 +258,12 @@ public partial class ActionBar : Control
             pips.SizeFlagsVertical = SizeFlags.ShrinkCenter;
             pips.SetActionEconomy(resource.Current, resource.Max);
         }
-        _resources.Visible = state.ResourcePips.Count > 0;
+        // The hero card shows the name and action pips; the header carries only class resources.
+        _header.Visible = state.ResourcePips.Count > 0;
         _resources.TooltipText = state.Resources;
     }
 
-    public void ShowAttackPreview(AttackPreviewView? preview) => Decision.ShowPreview(preview);
+    public void ShowAttackPreview(Forecast? forecast) => Decision.ShowPreview(forecast);
 
     public void SetTargetingHint(bool targeting, bool pickingDelaySlot = false)
         => Decision.SetTargeting(targeting, pickingDelaySlot);
@@ -329,4 +271,6 @@ public partial class ActionBar : Control
     public void SetMoveHint(MoveHoverView? hover) => Decision.SetMoveHover(hover);
 
     public void SetSpellTargetSelection(int count, int limit) => Decision.SetSpellTargetSelection(count, limit);
+
+    public void SetSquareSelection(int count, int needed) => Decision.SetSquareSelection(count, needed);
 }

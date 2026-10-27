@@ -1,0 +1,161 @@
+name: Ungilded CI
+
+# Builds Ungilded against the pinned Pf2e.Core commit and runs the Core and host tests.
+# The Godot spike job needs the local-only art (ungilded/assets is not in git), so it runs only
+# on a self-hosted runner and only when the repository variable UNGILDED_SPIKES is "true".
+# Pins live in ungilded/Directory.Build.props. See ungilded/engineering/build.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ungilded/**'
+      - '.github/workflows/ungilded-ci.yml'
+  pull_request:
+    paths:
+      - 'ungilded/**'
+      - '.github/workflows/ungilded-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ungilded-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Gamestorming
+
+      - name: Read pins
+        id: pins
+        shell: pwsh
+        run: |
+          $props = ([xml](Get-Content Gamestorming/ungilded/Directory.Build.props)).Project.PropertyGroup
+          "core_repo=$($props.Pf2eCoreRepository)" >> $env:GITHUB_OUTPUT
+          "core_ref=$($props.Pf2eCoreCommit)" >> $env:GITHUB_OUTPUT
+          "data_repo=$($props.Pf2eDataRepository)" >> $env:GITHUB_OUTPUT
+          "data_ref=$($props.Pf2eDataCommit)" >> $env:GITHUB_OUTPUT
+
+      - name: Check out Pf2e.Core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pins.outputs.core_repo }}
+          ref: ${{ steps.pins.outputs.core_ref }}
+          token: ${{ secrets.PF2E_CORE_TOKEN || github.token }}
+          path: Pf2e.Core
+
+      - name: Check out pf2e packs
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pins.outputs.data_repo }}
+          ref: ${{ steps.pins.outputs.data_ref }}
+          path: Pf2e.Core/Data/pf2e-source
+          filter: blob:none
+          sparse-checkout: |
+            packs/pf2e/ancestries
+            packs/pf2e/ancestry-features
+            packs/pf2e/backgrounds
+            packs/pf2e/class-features
+            packs/pf2e/classes
+            packs/pf2e/conditions
+            packs/pf2e/deities
+            packs/pf2e/equipment
+            packs/pf2e/feats
+            packs/pf2e/heritages
+            packs/pf2e/pathfinder-bestiary
+            packs/pf2e/pathfinder-monster-core
+            packs/pf2e/spells
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Set paths
+        shell: pwsh
+        run: |
+          "PF2E_CORE_ROOT=$env:GITHUB_WORKSPACE\Pf2e.Core" >> $env:GITHUB_ENV
+          "PF2E_TEST_DATA=$env:GITHUB_WORKSPACE\Pf2e.Core\Data\pf2e-source\packs\pf2e" >> $env:GITHUB_ENV
+
+      - name: Build Ungilded
+        run: dotnet build Gamestorming/ungilded/Ungilded.sln -c Debug
+
+      - name: Core tests
+        run: dotnet test Pf2e.Core/Pf2e.Core.Tests/Pf2e.Core.Tests.csproj -c Debug --logger trx --results-directory TestResults/core
+
+      - name: Host contract tests
+        run: dotnet test Gamestorming/ungilded/tests/Ungilded.HostTests/Ungilded.HostTests.csproj -c Debug --logger trx --results-directory TestResults/host
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: TestResults
+
+  godot-spikes:
+    needs: build-and-test
+    if: vars.UNGILDED_SPIKES == 'true'
+    runs-on: [self-hosted, windows, ungilded]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Gamestorming
+
+      - name: Read pins
+        id: pins
+        shell: pwsh
+        run: |
+          $props = ([xml](Get-Content Gamestorming/ungilded/Directory.Build.props)).Project.PropertyGroup
+          "core_repo=$($props.Pf2eCoreRepository)" >> $env:GITHUB_OUTPUT
+          "core_ref=$($props.Pf2eCoreCommit)" >> $env:GITHUB_OUTPUT
+
+      - name: Check out Pf2e.Core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pins.outputs.core_repo }}
+          ref: ${{ steps.pins.outputs.core_ref }}
+          token: ${{ secrets.PF2E_CORE_TOKEN || github.token }}
+          path: Pf2e.Core
+
+      # The runner supplies UNGILDED_ASSETS_DIR (a copy of ungilded/assets), PF2E_TEST_DATA (the
+      # pf2e packs folder) and GODOT_BIN (the Godot 4.6.2 mono console executable).
+      - name: Link assets and packs
+        shell: pwsh
+        run: |
+          foreach ($name in 'UNGILDED_ASSETS_DIR', 'PF2E_TEST_DATA', 'GODOT_BIN') {
+            if (-not [Environment]::GetEnvironmentVariable($name)) { throw "Runner variable $name is not set." }
+          }
+          New-Item -ItemType Junction -Path Gamestorming/ungilded/assets -Target $env:UNGILDED_ASSETS_DIR | Out-Null
+          $packs = $env:PF2E_TEST_DATA -replace '\\', '/'
+          "[ungilded]`npf2e_pack_path=`"$packs`"" | Set-Content -Encoding ascii Gamestorming/ungilded/override.cfg
+          "PF2E_CORE_ROOT=$env:GITHUB_WORKSPACE\Pf2e.Core" >> $env:GITHUB_ENV
+
+      - name: Build Ungilded
+        run: dotnet build Gamestorming/ungilded/Ungilded.csproj -c Debug
+
+      - name: Import resources
+        shell: pwsh
+        run: |
+          & $env:GODOT_BIN --path Gamestorming/ungilded --headless --import --log-file "$env:RUNNER_TEMP/godot-import.log"
+          if ($LASTEXITCODE -ne 0) { throw "Godot import failed with exit code $LASTEXITCODE" }
+
+      - name: Engineering spikes
+        shell: pwsh
+        run: Gamestorming/ungilded/tools/ci/run_spikes.ps1 -Godot $env:GODOT_BIN -TimeoutSeconds 300 -LogDir "$env:RUNNER_TEMP/spikes"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spike-logs
+          path: ${{ runner.temp }}/spikes

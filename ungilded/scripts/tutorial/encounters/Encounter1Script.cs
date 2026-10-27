@@ -4,6 +4,7 @@ using PF2e.Utilities;
 using Ungilded.Combat;
 using Ungilded.Content;
 using Ungilded.Story;
+using EncounterOutcome = Ungilded.Story.EncounterOutcome;
 
 namespace Ungilded.Tutorial.Encounters;
 
@@ -52,7 +53,7 @@ internal sealed class Encounter1Script : EncounterScript
 			_fleeShown = true;
 			await S.Rule("e1_08_flee", TutorialFocus.Units(_rat), FleeEvent);
 			await S.Rule("e1_08_reaction", TutorialFocus.Reaction(S.Player), FleePopup, "Reactive Strike");
-			S.ForceOnCommit(() => TutorialRolls.ReactionStrike(S.Player, _rat, EncounterStage.Hit), 6);
+			S.ForceOnCommit(() => TutorialRolls.ReactionStrike(S.Player, _rat, EncounterStage.Hit), PlayerOrderKind.Reaction, _rat, 6);
 		});
 	}
 
@@ -76,13 +77,13 @@ internal sealed class Encounter1Script : EncounterScript
 		S.ClearMove();
 
 		S.TargetOnly(_rat);
-		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat, EncounterStage.Hit), 4);
+		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat, EncounterStage.Hit), PlayerOrderKind.Strike, _rat, 4);
 		S.Allow("Strike");
 		if (!await FirstStrike(player)) return await Outcome();
 		S.Allow();
 
 		await S.Say(S.Lines.FriendStrike);
-		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat, EncounterStage.Miss));
+		S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat, EncounterStage.Miss), PlayerOrderKind.Strike, _rat);
 		S.Allow("Strike");
 		if (!await S.StepUntilSpent(player, "e1_06_map", Strike, MapTip, "multiple attack penalty (MAP)")) return await Outcome();
 

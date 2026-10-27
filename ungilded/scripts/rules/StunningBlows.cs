@@ -12,10 +12,11 @@ namespace Ungilded.Rules;
 
 internal static class StunningBlows
 {
-    internal static async Task Resolve(ICharacter actor,ICharacter target,BaseAction action)
+    internal static async Task Resolve(EncounterRuntime runtime,ICharacter actor,ICharacter target,BaseAction action)
     {
-        int reaction=await ReactionEvents.CheckSaveReactions(target,action);
-        int roll=DiceRoller.RollD20(),dc=StatsCalculator.CalculateClassDC(actor);
+        int reaction=await runtime.Reactions.CheckSaveReactions(target,action);
+        runtime.ThrowIfCancellationRequested();
+        int roll=runtime.Random.RollD20(),dc=StatsCalculator.CalculateClassDC(actor);
         var context=ModifierContext.Save(SavingThrow.Fortitude);
         int total=StatsCalculator.CalculateSave(target,SavingThrow.Fortitude,context);
         var save=new SavingThrowContext { Saver=target,Source=actor,SaveType=SavingThrow.Fortitude,D20Roll=roll,BaseSaveBonus=total,DC=dc,SourceAction=action };
@@ -26,9 +27,9 @@ internal static class StunningBlows
         var degree=DegreeOfSuccessCalculator.Calculate(roll,dc,total-stacked+save.Modifiers.Total);
         var adjusted=new DegreeAdjustmentContext { Actor=target,Reactor=actor,CheckType=DegreeCheckType.SavingThrow,SaveType=SavingThrow.Fortitude,SourceAction=action,OriginalDegree=degree,AdjustedDegree=degree };
         target.RuleEvents.Publish(adjusted); degree=adjusted.AdjustedDegree;
-        if (target.StatProvider.Level>actor.StatProvider.Level && degree<DegreeOfSuccess.CriticalSuccess) degree++;
+        degree=DegreeOfSuccessCalculator.ApplyIncapacitation(degree,target.StatProvider.Level,actor.StatProvider.Level,isSpell:false);
         if (degree<=DegreeOfSuccess.Failure)
             target.Conditions.AddCondition(ConditionDatabase.Instance.Stunned,degree==DegreeOfSuccess.CriticalFailure?3:1,source:actor);
-        CombatLog.Emit($"Stunning Blows: {target.Name} Fortitude {roll+total-stacked+save.Modifiers.Total} vs DC {dc}: {degree}");
+        runtime.Events.Log($"Stunning Blows:{target.Name} Fortitude {roll+total-stacked+save.Modifiers.Total} vs DC {dc}: {degree}");
     }
 }

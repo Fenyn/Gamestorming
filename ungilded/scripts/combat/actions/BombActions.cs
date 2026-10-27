@@ -71,6 +71,7 @@ internal sealed class BombActions
             {
                 ActionId = id,
                 IsCharacterAbility = true,
+                Group = ActionMenuGroup.Items,
                 Name = action.ActionName,
                 ActionCost = action.ActionCostCount,
                 CostText = $"{action.ActionCostCount}a",
@@ -104,7 +105,7 @@ internal sealed class BombActions
 
     /// <summary>Living foes within the bomb's range.</summary>
     internal static List<ICharacter> GetTargets(ICharacter actor, ThrowBombAction action)
-        => CombatantQuery.ScanCombatants(actor, enemies: true, t => action.IsInRange(actor, t)).ToList();
+        => CombatantQuery.ScanCombatants(CombatantQuery.RegistryOf(actor), actor, enemies: true, t => action.IsInRange(actor, t)).ToList();
 
     /// <summary>The tiles of every creature a bomb landing on <paramref name="primary"/> would splash.</summary>
     internal static HashSet<PF2eVec> SplashTiles(ICharacter primary)
@@ -116,23 +117,21 @@ internal sealed class BombActions
     }
 
     /// <summary>The hover forecast: the bomb's attack against the target, as a Strike preview.</summary>
-    internal static AttackPreviewView? GetPreview(ICharacter actor, ThrowBombAction action, ICharacter target)
+    internal static Forecast? GetPreview(ICharacter actor, ThrowBombAction action, ICharacter target)
     {
         var data = CombatPreviewCalculator.CalculateAttackPreview(actor, target, new WeaponInstance(action.Bomb.ToWeaponDefinition(null)));
-        return data == null ? null : ActionBarStateBuilder.BuildPreview(data);
+        return data == null ? null : ForecastBuilder.Attack(actor, target, data, action.Bomb.Name);
     }
 
     /// <summary>Throw the bomb (1 action), then play the roll, the direct hit and every splash.</summary>
-    internal async Task<bool> ExecuteThrow(ICharacter actor, string id, ICharacter target)
+    internal async Task<ActionExecutionResult> ExecuteThrow(ICharacter actor, string id, ICharacter target)
     {
         var action = Resolve(actor, id);
-        if (action == null || target.Health == null || target.Health.IsDead || !action.CanPerform(actor, target)) return false;
+        if (action == null || target.Health == null || target.Health.IsDead || !action.CanPerform(actor, target)) return ActionExecutionResult.Rejected;
 
-        var hpBefore = ThrowBombAction.GetSplashArea(target)
-            .Where(c => c.Health != null).ToDictionary(c => c, c => c.Health.CurrentHP);
-        var result = await action.ThrowAsync(actor, target);
-        if (result == null) return false;
-        if (result.Cancelled) return true;
+        var execution = await action.ThrowWithResultAsync(actor, target);
+        if (execution.Status != ActionExecutionResult.Completed) return execution.Status;
+        var result = execution.Throw;
 
         var thrown = new BattleEvent
         {
@@ -145,38 +144,37 @@ internal sealed class BombActions
         thrown.Set(BombEventKeys.Thrown, true);
         await _events.Emit(thrown);
 
-        await EmitDamage(actor, target, result, hpBefore, primary: true, direct: result.Hit ? result.DirectDamageAmount : 0);
-        foreach (var splash in result.Splash)
-            await EmitDamage(actor, splash.Creature, result, hpBefore, primary: false, direct: 0);
-        return true;
+        await EmitDamage(actor, target, result, result.PrimaryDamage,
+            direct: result.Hit ? result.DirectDamageAmount : 0, splash: result.PrimarySplashAmount);
+        foreach (var hit in result.Splash)
+            await EmitDamage(actor, hit.Creature, result, hit.Damage, direct: 0, splash: hit.Damage?.PreMitigationDamage ?? 0);
+        return ActionExecutionResult.Completed;
     }
 
+    /// <summary>One creature's hit, presented from the damage outcome the journal recorded for its
+    /// damage instance. The popup shows the HP the outcome took; the runner presents the outcome once
+    /// and follows a kill with its CreatureDied.</summary>
     private async Task EmitDamage(ICharacter actor, ICharacter creature, BombThrowResult result,
-        IReadOnlyDictionary<ICharacter, int> hpBefore, bool primary, int direct)
+        DamageResult? damage, int direct, int splash)
     {
-        if (creature.Health == null || !hpBefore.TryGetValue(creature, out int before)) return;
-        int lost = before - creature.Health.CurrentHP;
-        if (lost <= 0) return;
-        int splash = primary ? result.PrimarySplashAmount : result.Bomb.SplashDamage;
-        int weakness = creature.DefenseProfile?.GetWeakness(result.DamageType) ?? 0;
+        if (_events.OutcomeFor(damage) is not { Amount: > 0 } outcome) return;
         bool splashOnly = direct == 0;
         var evt = new BattleEvent
         {
             Type = BattleEventType.DamageDealt,
             Source = actor,
             Target = creature,
-            IntValue = lost,
+            IntValue = outcome.Amount,
             DamageType = result.DamageType,
             Degree = splashOnly ? null : result.Degree,
-            Description = $"{creature.Name} takes {lost} {result.DamageType} damage",
+            Damage = damage,
+            Description = $"{creature.Name} takes {outcome.Amount} {result.DamageType} damage",
         };
         evt.Set(BombEventKeys.Direct, direct);
         evt.Set(BombEventKeys.Splash, splash);
-        evt.Set(BombEventKeys.Weakness, weakness);
+        evt.Set(BombEventKeys.Weakness, outcome.Damage?.WeaknessApplied ?? 0);
         evt.Set(BombEventKeys.SplashOnly, splashOnly);
         if (splashOnly) evt.Set(BombEventKeys.PopupLabel, SplashWord);
-        // No Damage reference: the event claims every HP loss the throw left on this creature, and
-        // the runner follows a kill with its CreatureDied.
         await _events.Emit(evt);
     }
 }

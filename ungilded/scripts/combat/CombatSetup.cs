@@ -16,6 +16,7 @@ namespace Ungilded.Combat;
 /// </summary>
 public sealed record CombatSetup
 {
+    public List<PF2e.Grid.ThrowableObject> ThrowableObjects { get; init; } = new();
     private readonly int _gridWidth = 12;
     private readonly int _gridHeight = 10;
     // Whether the caller wrote a board size at all. A layout-only setup leaves the 12x10 defaults in
@@ -74,8 +75,16 @@ public sealed record CombatSetup
         init { _gridHeight = value; _sizeAuthored = true; }
     }
 
-    /// <summary>Optional deterministic RNG seed (applied via Rng.Seed before initiative).</summary>
+    /// <summary>The rules light level where no placed or carried light reaches. Null takes the
+    /// biome look's level (sewer darkness, forest daylight), or darkness without a look.</summary>
+    public PF2e.Data.LightLevel? AmbientLight { get; init; }
+
+    /// <summary>Optional deterministic RNG seed (applied to the encounter runtime's Random before initiative).</summary>
     public int? RngSeed { get; init; }
+
+    /// <summary>Stable id of the board this fight is on (a freeplay node, a Prologue battle). Spell zones and walls
+    /// that outlast the fight carry over only to a later fight with the same key. Null ends them with the fight.</summary>
+    public string? MapKey { get; init; }
 
     /// <summary>Skip the initiative roll: turns run in setup order, party first, then allies, then
     /// enemies.</summary>

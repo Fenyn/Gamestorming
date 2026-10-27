@@ -146,7 +146,11 @@ public partial class UnitVisual3D
         }
         _erosionTween = CreateTween();
         _erosionTween.TweenMethod(Callable.From<float>(Erode), 0f, 1f, seconds);
-        _erosionTween.TweenCallback(Callable.From(_sprite.Hide));
+        _erosionTween.TweenCallback(Callable.From(() =>
+        {
+            _sprite.Hide();
+            SetCreatureGlowEnabled(false);
+        }));
         return erosion;
     }
 

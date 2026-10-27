@@ -14,19 +14,14 @@ namespace Ungilded.Rules;
 
 /// <summary>Character-owned passive feat handlers. Action and encounter consumers use the same IDs.</summary>
 public sealed class RosterFeatRules(string id) : CharacterFeature,
-    IRuleEventHandler<HealingRollContext>, IRuleEventHandler<DisruptionContext>,
     IRuleEventHandler<DamageMitigationContext>, IRuleEventHandler<SavingThrowContext>,
     IRuleEventHandler<DamageRollContext>, IRuleEventHandler<AttackRollContext>
 {
     private ICharacter? _owner;
-    private bool _addedFocus,_addedCantrips;
+    private bool _addedFocus;
     public override void OnGranted(ICharacter c,RuleEventBus bus)
     {
         _owner=c;
-        if (id=="cantrip-expansion" && c is PF2eCharacter pc)
-        { pc.Spellcasting.Sources[0].CantripsKnown+=2; _addedCantrips=true; FeatCantrips.Apply(pc); }
-        bus.Subscribe<HealingRollContext>(this,RuleEventPriority.Bonus);
-        bus.Subscribe<DisruptionContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<DamageMitigationContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<SavingThrowContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<DamageRollContext>(this,RuleEventPriority.Bonus);
@@ -35,24 +30,10 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
     }
     public override void OnRevoked(ICharacter c,RuleEventBus bus)
     {
-        bus.Unsubscribe<HealingRollContext>(this); bus.Unsubscribe<DisruptionContext>(this);
         bus.Unsubscribe<DamageMitigationContext>(this); bus.Unsubscribe<SavingThrowContext>(this);
         bus.Unsubscribe<DamageRollContext>(this); bus.Unsubscribe<AttackRollContext>(this);
         if (_addedFocus) { c.Spellcasting.DecrementMaxFocusPoints(1); _addedFocus=false; }
-        if (_addedCantrips && c is PF2eCharacter pc) { pc.Spellcasting.Sources[0].CantripsKnown-=2; FeatCantrips.Remove(pc); _addedCantrips=false; }
         _owner=null;
-    }
-    public void HandleEvent(HealingRollContext ctx)
-    {
-        if (id!="healing-hands" || ctx.Caster!=_owner || !ctx.SourceSpell.SpellId.StartsWith("preset-heal")) return;
-        var f=ctx.ModifiedFormula;
-        if (f.DieSize==8) ctx.ModifiedFormula=new DiceFormula(f.NumberOfDice,10,f.Modifier);
-    }
-    public void HandleEvent(DisruptionContext ctx)
-    {
-        if (id!="steady-spellcasting" || ctx.Target!=_owner || ctx.Prevented) return;
-        if (DiceRoller.RollD20()<15) return;
-        ctx.Prevented=true; ctx.PreventionSource="Steady Spellcasting";
     }
     public void HandleEvent(DamageMitigationContext ctx)
     {
@@ -85,19 +66,26 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
         if (ctx.Defender==_owner && id=="esoteric-warden" && s.WardTarget==ctx.Attacker && s.WardAC>0)
         { int existing=_owner.Modifiers.GetAllModifiers(StatType.AC).Where(m=>m.Type==ModifierType.Status).Select(m=>m.Value).DefaultIfEmpty(0).Max(); ctx.DefenderACBonus+=Math.Max(0,s.WardAC-existing); s.WardAC=0; }
         if (ctx.Attacker!=_owner) return;
-        if (id=="combination-finisher" && WayfarerFeature.State(_owner).ResolvingFinisher)
+        if (id=="combination-finisher" && (WayfarerFeature.State(_owner).ResolvingFinisher
+            || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "confident-finisher" }))
         {
             int n=_owner.Combat.AttacksMadeThisTurn;
             int desired=n==0?0:-(ctx.StrikeHasTrait("agile")?3:4)*Math.Min(2,n);
-            ctx.Modifiers.Add(ModifierType.Untyped,desired-ctx.MAP);
+            ctx.Modifiers.Add(ModifierType.Untyped,desired-ctx.MAP,RosterFeats.Name(id));
         }
-        if (id=="hunters-aim" && s.Aiming) ctx.Modifiers.Add(ModifierType.Circumstance,2);
-        if (id=="deadly-aim" && s.DeadlyAim) ctx.Modifiers.Add(ModifierType.Untyped,-2);
+        if (id=="hunters-aim" && Aiming(s.Aiming,ctx.SourceAction,ctx.IsPreview)) ctx.Modifiers.Add(ModifierType.Circumstance,2,RosterFeats.Name(id));
+        if (id=="deadly-aim" && Aiming(s.DeadlyAim,ctx.SourceAction,ctx.IsPreview)) ctx.Modifiers.Add(ModifierType.Untyped,-2,RosterFeats.Name(id));
     }
+
+    /// <summary>The aim flag the action sets while it Strikes, or the action itself in a preview.</summary>
+    private bool Aiming(bool flag, BaseAction? source, bool preview)
+        => flag || preview && source is RosterFeatAction action && action.Id==id;
     public void HandleEvent(DamageRollContext ctx)
     {
         if (_owner==null || ctx.Attacker!=_owner) return;
         var s=FeatEncounter.State(_owner);
+        if (id=="deadly-aim" && Aiming(s.DeadlyAim,ctx.SourceAction,ctx.IsPreview))
+            ctx.Modifiers.Add(ModifierType.Circumstance,_owner.StatProvider.Level>=15?8:_owner.StatProvider.Level>=11?6:4,RosterFeats.Name(id));
         if (id=="psi-strikes" && s.PsiStrikes && ctx.Weapon==s.PsiWeapon && (s.PsiTurns==s.Turn || s.PsiUnleashed && WayfarerFeature.State(_owner).PsycheTurns>0))
             ctx.BonusDamage.Add(new BonusDamage { Source="Psi Strikes",Dice=new DiceFormula(1,6,0),Type=DamageType.Force,DoublesOnCrit=true });
     }

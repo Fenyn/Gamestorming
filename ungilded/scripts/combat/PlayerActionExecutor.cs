@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Grid;
 using PF2e.Spellcasting;
+using PF2e.Spellcasting.Compulsion;
 using PF2e.Utilities;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -24,41 +26,120 @@ namespace Ungilded.Combat;
 /// Plain C#: the only Godot-free dependency is the engine. Consumes actions from
 /// <c>ICharacter.Actions</c> so the action bar stays in sync.
 /// </summary>
-public sealed class PlayerActionExecutor
+public sealed partial class PlayerActionExecutor
 {
     private readonly MovementActions _movement;
+    private readonly LayeredMovementActions _layered;
     private readonly MovementPlanner _planner;
     private readonly StrikeActions _strikes;
     private readonly SpellActions _spells;
     private readonly SkillActions _skills;
     private readonly BombActions _bombs;
+    private readonly GrantedActions _granted;
     private readonly BattleGrid _grid;
     private readonly BattleRunner _runner;
+    private readonly EncounterRuntime _runtime;
 
-    /// <param name="resolveSpell">Spell lookup by id, injected so this type never names a content
-    /// source. Null ids and unknown ids return null.</param>
+    /// <summary>Uses the runner's runtime.</summary>
     public PlayerActionExecutor(
         BattleRunner runner, BattleGrid grid, Func<string, SpellCastAction?> resolveSpell)
+        : this(runner.Runtime, runner, grid, resolveSpell) { }
+
+    /// <param name="runtime">The encounter this executor queries and commands. It must be the
+    /// runner's runtime when the runner has one.</param>
+    /// <param name="resolveSpell">Spell lookup by id, injected so this type never names a content
+    /// source. Null ids and unknown ids return null.</param>
+    public PlayerActionExecutor(EncounterRuntime runtime,
+        BattleRunner runner, BattleGrid grid, Func<string, SpellCastAction?> resolveSpell)
     {
+        ArgumentNullException.ThrowIfNull(runner);
+        ArgumentNullException.ThrowIfNull(runtime);
+        if (runner.Runtime != null && !ReferenceEquals(runtime, runner.Runtime))
+            throw new ArgumentException("The runner belongs to another encounter runtime.", nameof(runtime));
         _grid = grid;
         _runner = runner;
+        _runtime = runtime;
         var events = new BattleEventEmitter(runner);
         _movement = new MovementActions(grid, events);
-        _planner = new MovementPlanner(grid, _movement);
-        _strikes = new StrikeActions(events);
+        _layered = new LayeredMovementActions(grid, events);
+        _planner = new MovementPlanner(grid, _movement, _layered);
+        _strikes = new StrikeActions(events, runtime, runner);
         _spells = new SpellActions(grid, events, resolveSpell);
-        _skills = new SkillActions(grid, events, _movement);
+        _skills = new SkillActions(grid, events, _movement) { Runtime = runtime, Runner = runner };
         _bombs = new BombActions(events);
+        _granted = new GrantedActions(grid, events) { ControlChanged = creature => CompanionControlChanged?.Invoke(creature) };
     }
+
+    /// <summary>A command handed the menu to a commanded creature, or back to the turn's owner (null).</summary>
+    public event Action<ICharacter?>? CompanionControlChanged;
+
+    /// <summary>The encounter this executor belongs to.</summary>
+    public EncounterRuntime Runtime => _runtime;
+
+    /// <summary>Called before each action starts. The session marks where the action's HP delta begins.</summary>
+    public Action? ActionStarting { get; set; }
+
+    /// <summary>Awaited after each action and its flush. The session plays what the action left queued.</summary>
+    public Func<Task>? ActionFinished { get; set; }
+    /// <summary>The board's square pick. Feats ask it for a destination; staged casts (walls, summons,
+    /// Phantasmal Treasure) ask it for their squares.</summary>
+    internal Func<ICharacter, ICharacter, IReadOnlyList<PF2eVec>, Task<PF2eVec?>>? ForcedMovementDestinationChooser
+    {
+        get => _destinationChooser;
+        set
+        {
+            _destinationChooser = value;
+            _spells.TileChooser = value == null ? null : (actor, target, tiles) => value(actor, target!, tiles);
+        }
+    }
+    private Func<ICharacter, ICharacter, IReadOnlyList<PF2eVec>, Task<PF2eVec?>>? _destinationChooser;
+    internal Func<ICharacter, IReadOnlyList<ICharacter>, Task<ICharacter>>? FighterFeatTargetChooser { get; set; }
 
     /// <summary>Run an action, then play the HP changes and deaths its own events did not present
     /// (a Trip's damage, a fall, a crit-spec splash) before the next order.</summary>
-    private async Task<bool> Flushed(Task<bool> action)
+    private Task<ActionExecutionResult> Flushed(Func<Task<ActionExecutionResult>> action)
     {
-        bool done = await action;
-        await _runner.FlushAsync();
-        return done;
+        using var binding = _runtime.Enter();
+        return _runtime.Lifetime.RunAsync(() => FlushedCore(action));
     }
+
+    private async Task<ActionExecutionResult> FlushedCore(Func<Task<ActionExecutionResult>> action)
+    {
+        _runtime.Lifetime.ThrowIfCancellationRequested();
+        ActionStarting?.Invoke();
+        try
+        {
+            _runtime.Lifetime.ThrowIfCancellationRequested();
+            var result = await action();
+            await _runner.FlushAsync();
+            return result;
+        }
+        finally
+        {
+            if (ActionFinished != null && !_runtime.Cancellation.IsCancellationRequested)
+                await _runtime.Lifetime.AwaitAsync(ActionFinished);
+        }
+    }
+
+    /// <summary>Read-only queries select this executor's runtime, also after it was cancelled, so a
+    /// stale query reads its own encounter and never a newer one. Selecting does not throw. The
+    /// player-turn controller runs its intents through this and <see cref="Run"/>.</summary>
+    public T Query<T>(Func<T> query)
+    {
+        using var binding = _runtime.EnterForCleanup();
+        return query();
+    }
+
+    /// <summary>Synchronous work inside this executor's runtime, selected as <see cref="Query{T}"/> selects it.
+    /// An action the work starts keeps the runtime through its awaits.</summary>
+    public void Run(Action work)
+    {
+        using var binding = _runtime.EnterForCleanup();
+        work();
+    }
+
+    /// <summary>The journal that masks this encounter's creatures, or null when every field shows.</summary>
+    public PF2e.Data.ICreatureKnowledgeProvider? Knowledge => _runtime.World.Knowledge;
 
     /// <summary>Stride, Step and the pathfinding queries the UI highlights them with.</summary>
     internal MovementActions Movement => _movement;
@@ -72,16 +153,37 @@ public sealed class PlayerActionExecutor
     /// <summary>The skill / maneuver / feat-action chips, driven by SkillActionCatalog.</summary>
     internal SkillActions Skills => _skills;
 
-    public AttackPreviewView? GetSpellTargetPreview(ICharacter actor, string id, int variant, PF2eVec tile)
-        => _spells.GetTargetPreview(actor, id, variant, tile);
+    public Forecast? GetSpellTargetPreview(ICharacter actor, string id, int variant, PF2eVec tile)
+        => Query(() => _spells.GetTargetPreview(actor, id, variant, tile));
 
-    public AttackPreviewView? GetAbilityTargetPreview(ICharacter actor, string id, PF2eVec tile)
+    public Forecast? GetAbilityTargetPreview(ICharacter actor, string id, PF2eVec tile) => Query<Forecast?>(() =>
     {
         if (!_skills.GetSkillTargets(actor, id).Tiles.Contains(tile)) return null;
         var target = _grid.GetGroundOccupant(tile);
         var action = SkillActions.ResolveOwnedAction(actor, id);
-        return target == null || action == null ? null : TargetPreviewFactory.Ability(actor, target, action);
-    }
+        return target == null || action == null ? null
+            : ForecastBuilder.Ability(actor, target, action, _skills.StrikeOrigin(actor, action, target));
+    });
+
+    /// <summary>The Strike forecast against <paramref name="target"/> with <paramref name="weapon"/> (null: the held one).</summary>
+    public Forecast? GetStrikeForecast(ICharacter actor, ICharacter target, PF2e.Equipment.WeaponInstance? weapon = null)
+        => Query(() => ForecastBuilder.Strike(this, actor, target, weapon));
+
+    /// <summary>
+    /// The forecast of the running command's Strike while a picker is open before it: from
+    /// <paramref name="square"/> in a destination picker (Skirmish Strike, Stella's Stab and Snag, Underhanded
+    /// Assault), or against <paramref name="target"/> in a target picker (Barreling Charge after its charge).
+    /// Null when no Strike of <paramref name="actor"/>'s command is still to come.
+    /// </summary>
+    public Forecast? GetFeatChoicePreview(ICharacter actor, PF2eVec? square, ICharacter? target) => Query<Forecast?>(() =>
+    {
+        if (_skills.Choosing is not { Struck: false } choice || !ReferenceEquals(choice.Actor, actor)
+            || choice.Action is not IOpeningStrike) return null;
+        if (square.HasValue && (choice.Target == null || choice.Destination != null)) return null;
+        if (target != null && choice.Target != null) return null;
+        var foe = target ?? choice.Target;
+        return foe == null ? null : ForecastBuilder.OpeningStrike(actor, foe, choice.Action, square);
+    });
 
     // ---------------------------------------------------------------- Movement
 
@@ -90,92 +192,145 @@ public sealed class PlayerActionExecutor
     /// character can end on with its remaining actions, Step tiles included. See <see cref="MovePlan"/>.
     /// </summary>
     public MovePlan GetMovePlan(ICharacter character)
-        => _planner.Plan(character);
+        => Query(() => _planner.Plan(character));
 
     /// <summary>Tiles reachable with a single Stride (unoccupied, creature fits).</summary>
     public HashSet<PF2eVec> GetReachableTiles(ICharacter character)
-        => _movement.GetReachableTiles(character);
+        => Query(() => _movement.GetReachableTiles(character));
 
     /// <summary>Adjacent tiles a Step can legally land on (unoccupied, fits).</summary>
     public HashSet<PF2eVec> GetStepTiles(ICharacter character)
-        => _movement.GetStepTiles(character);
+        => Query(() => _movement.GetStepTiles(character));
 
     /// <summary>Why a Step to <paramref name="dest"/> is illegal, or null when it is legal.</summary>
     public string? StepBlockedReason(ICharacter actor, PF2eVec dest)
-        => _movement.StepBlockedReason(actor, dest);
+        => Query(() => _movement.StepBlockedReason(actor, dest));
 
     public List<PF2eVec>? GetPathTo(ICharacter character, PF2eVec dest)
-        => _movement.GetPathTo(character, dest);
+        => Query(() => _movement.GetPathTo(character, dest));
 
     /// <summary>Stride to <paramref name="dest"/> (1 action).</summary>
-    public Task<bool> ExecuteStride(ICharacter character, PF2eVec dest, bool triggersReactions = true)
-        => Flushed(_movement.ExecuteStride(character, dest, triggersReactions));
+    public Task<ActionExecutionResult> ExecuteStride(ICharacter character, PF2eVec dest, bool triggersReactions = true)
+        => MoveCompulsion(character) != null ? RejectedTask
+            : Flushed(() => _movement.ExecuteStride(character, dest, triggersReactions));
 
     /// <summary>Step to an adjacent tile (1 action, no reactions).</summary>
-    public Task<bool> ExecuteStep(ICharacter character, PF2eVec dest)
-        => Flushed(_movement.ExecuteStep(character, dest));
+    public Task<ActionExecutionResult> ExecuteStep(ICharacter character, PF2eVec dest)
+        => MoveCompulsion(character) != null ? RejectedTask : Flushed(() => _movement.ExecuteStep(character, dest));
 
     /// <summary>Crawl to an adjacent tile while prone (1 action).</summary>
-    public Task<bool> ExecuteCrawl(ICharacter character, PF2eVec dest)
-        => Flushed(_movement.ExecuteCrawl(character, dest));
+    public Task<ActionExecutionResult> ExecuteCrawl(ICharacter character, PF2eVec dest)
+        => MoveCompulsion(character) != null ? RejectedTask : Flushed(() => _movement.ExecuteCrawl(character, dest));
 
     /// <summary>Why the move bands are limited ("Immobilized: cannot move", "Prone: Crawl 5 ft or
     /// Stand"), or null when the character may Stride.</summary>
     public string? MoveRestriction(ICharacter character)
-        => _movement.MoveRestriction(character);
+        => Query(() => _movement.MoveRestriction(character));
 
     // ---------------------------------------------------------------- Strikes
 
-    /// <summary>Living enemies within the character's weapon reach.</summary>
-    public List<ICharacter> GetStrikeTargets(ICharacter character)
-        => _strikes.GetStrikeTargets(character);
+    /// <summary>Living enemies within the character's weapon reach that no compulsion protects.</summary>
+    /// <param name="weapon">The held weapon to Strike with; null for the equipped one.</param>
+    public List<ICharacter> GetStrikeTargets(ICharacter character, PF2e.Equipment.WeaponInstance? weapon = null) => Query(() =>
+    {
+        var strike = new StrikeAction();
+        return _strikes.GetStrikeTargets(character, weapon).Where(t => CompulsionRules.Restriction(character, strike, t) == null).ToList();
+    });
 
-    public AttackPreviewData? GetAttackPreview(ICharacter attacker, ICharacter target)
-        => _strikes.GetAttackPreview(attacker, target);
+    public AttackPreviewData? GetAttackPreview(ICharacter attacker, ICharacter target, PF2e.Equipment.WeaponInstance? weapon = null)
+        => Query(() => _strikes.GetAttackPreview(attacker, target, weapon));
+
+    /// <summary>True for an Attack entry id that Strikes with another held weapon.</summary>
+    public static bool IsWeaponStrike(string id) => StrikeActions.IsWeaponStrikeId(id);
+
+    /// <summary>The held weapon a Strike entry id names, or null.</summary>
+    public PF2e.Equipment.WeaponInstance? GetStrikeWeapon(ICharacter character, string id)
+        => Query(() => StrikeActions.ResolveWeapon(character, id));
 
     /// <summary>Current MAP the character would suffer on their next Strike (0 / -4/-5 / -8/-10).</summary>
     public int GetCurrentMap(ICharacter character)
-        => _strikes.GetCurrentMap(character);
+        => Query(() => _strikes.GetCurrentMap(character));
 
     /// <summary>Why Raise a Shield is disabled right now, or null when it can be performed.</summary>
     public string? GetRaiseShieldDisabledReason(ICharacter character)
-        => _strikes.GetRaiseShieldDisabledReason(character);
+        => Query(() => _strikes.GetRaiseShieldDisabledReason(character));
 
     /// <summary>Strike a target (1 action).</summary>
-    public Task<bool> ExecuteStrike(ICharacter character, ICharacter target)
-        => Flushed(_strikes.ExecuteStrike(character, target));
+    /// <param name="weapon">The held weapon to Strike with; null for the equipped one.</param>
+    public Task<ActionExecutionResult> ExecuteStrike(ICharacter character, ICharacter target, PF2e.Equipment.WeaponInstance? weapon = null)
+        => Query(() => CompulsionRules.Restriction(character, new StrikeAction(), target)) != null ? RejectedTask
+            : Flushed(() => _strikes.ExecuteStrike(character, target, weapon));
 
     /// <summary>Raise a Shield (1 action). Emits a ShieldRaised battle event on success.</summary>
-    public Task<bool> ExecuteRaiseShield(ICharacter character)
-        => Flushed(_strikes.ExecuteRaiseShield(character));
+    public Task<ActionExecutionResult> ExecuteRaiseShield(ICharacter character)
+        => ShieldCompulsion(character) != null ? RejectedTask : Flushed(() => _strikes.ExecuteRaiseShield(character));
 
     // ---------------------------------------------------------------- Spells
 
     /// <summary>Every castable spell / cost-variant for the action bar, with UI-facing text + gating.</summary>
     public List<SpellEntryView> GetSpellEntries(ICharacter character)
-        => _spells.GetSpellEntries(character);
+        => Query(() => _spells.GetSpellEntries(character));
 
     /// <summary>The tiles a spell (variant) may be aimed at, plus how the interaction should behave.</summary>
     public TargetingPlan GetSpellTargets(ICharacter caster, string spellId, int variantIndex)
-        => _spells.GetSpellTargets(caster, spellId, variantIndex);
+        => Query(() => _spells.GetSpellTargets(caster, spellId, variantIndex));
 
     /// <summary>Candidate origin tiles the player can aim an area template at.</summary>
-    public List<PF2eVec> GetAreaOriginTiles(ICharacter caster, string spellId)
-        => _spells.GetAreaOriginTiles(caster, spellId);
+    public List<PF2eVec> GetAreaOriginTiles(ICharacter caster, string spellId, int variantIndex = -1)
+        => Query(() => _spells.GetAreaOriginTiles(caster, spellId, variantIndex));
 
     /// <summary>The tiles an area template covers when aimed at <paramref name="origin"/>.</summary>
-    public List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin)
-        => _spells.GetAreaTemplateTiles(caster, spellId, origin);
+    public List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin, int variantIndex = -1)
+        => Query(() => _spells.GetAreaTemplateTiles(caster, spellId, origin, variantIndex));
 
     /// <summary>Cast a preset spell at the clicked tile, area origin, or nothing (SelfArea).</summary>
     public ICharacter? GetSpellTargetAt(PF2eVec tile) => _grid.GetGroundOccupant(tile);
 
-    public Task<bool> ExecuteCastTargets(ICharacter caster, string spellId, int variantIndex,
-        IReadOnlyList<ICharacter> targets)
-        => Flushed(_spells.ExecuteCast(caster, spellId, variantIndex, null, targets));
+    /// <param name="slotRank">The spontaneous slot rank to spend; null spends the lowest free one.</param>
+    public Task<ActionExecutionResult> ExecuteCastTargets(ICharacter caster, string spellId, int variantIndex,
+        IReadOnlyList<ICharacter> targets, int? slotRank = null)
+        => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, null, targets, slotRank));
 
-    public Task<bool> ExecuteCast(ICharacter caster, string spellId, int variantIndex, PF2eVec? aim)
-        => Flushed(_spells.ExecuteCast(caster, spellId, variantIndex, aim));
+    /// <param name="slotRank">The spontaneous slot rank to spend; null spends the lowest free one.</param>
+    public Task<ActionExecutionResult> ExecuteCast(ICharacter caster, string spellId, int variantIndex, PF2eVec? aim,
+        int? slotRank = null)
+        => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, aim, slotRank: slotRank));
+
+    /// <summary>The forecast for the creatures on the chosen squares of a SquaresAim spell.</summary>
+    public Forecast? GetSpellSquaresPreview(ICharacter caster, string spellId, int variantIndex, IReadOnlyCollection<PF2eVec> squares)
+        => Query(() => _spells.GetSquaresPreview(caster, spellId, variantIndex, squares));
+
+    /// <summary>Cast a SquaresAim spell at the chosen squares.</summary>
+    /// <param name="slotRank">The spontaneous slot rank to spend; null spends the lowest free one.</param>
+    public Task<ActionExecutionResult> ExecuteCastSquares(ICharacter caster, string spellId, int variantIndex,
+        IReadOnlyList<PF2eVec> squares, int? slotRank = null)
+        => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, null, slotRank: slotRank, squares: squares));
+
+    // ---------------------------------------------------------------- Compulsions
+
+    /// <summary>Why a compulsion forbids the actor's Strike, or every Strike target in reach. Null
+    /// when a Strike is allowed.</summary>
+    public string? StrikeCompulsion(ICharacter actor) => Query(() =>
+    {
+        var strike = new StrikeAction();
+        if (CompulsionRules.Restriction(actor, strike) is { } reason) return reason;
+        string? first = null;
+        foreach (var target in _strikes.GetStrikeTargets(actor))
+        {
+            var barred = CompulsionRules.Restriction(actor, strike, target);
+            if (barred == null) return null;
+            first ??= barred;
+        }
+        return first;
+    });
+
+    /// <summary>Why a compulsion forbids the actor to move, or null.</summary>
+    public string? MoveCompulsion(ICharacter actor) => Query(() => CompulsionRules.Restriction(actor, new StrideAction()));
+
+    /// <summary>Why a compulsion forbids Raise a Shield, or null.</summary>
+    public string? ShieldCompulsion(ICharacter actor) => Query(() => CompulsionRules.Restriction(actor, new RaiseShieldAction()));
+
+    private static readonly Task<ActionExecutionResult> RejectedTask = Task.FromResult(ActionExecutionResult.Rejected);
 
     // ---------------------------------------------------------------- Skill actions
 
@@ -198,13 +353,39 @@ public sealed class PlayerActionExecutor
         => SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.MoveTile;
 
     /// <summary>Every basic + feat-granted action chip for the action bar, with UI text and gating,
-    /// then one Throw entry per carried bomb.</summary>
-    public List<SkillEntryView> GetSkillEntries(ICharacter character)
+    /// then one Strike entry per other held weapon and one Throw entry per carried bomb.</summary>
+    public List<SkillEntryView> GetSkillEntries(ICharacter character) => Query(() =>
     {
         var entries = _skills.GetSkillEntries(character);
+        entries.AddRange(_strikes.GetWeaponEntries(character));
         entries.AddRange(_bombs.GetEntries(character));
+        entries.AddRange(_granted.GetEntries(character));
         return entries;
-    }
+    });
+
+    // ---------------------------------------------------------------- Spell-granted commands
+
+    /// <summary>True for an Abilities entry id that a spell or compulsion grants (Sustain, Dismiss,
+    /// Lashing Rope, Drop Prone, Air Bubble).</summary>
+    public static bool IsGrantedAction(string id) => GrantedActions.IsGranted(id);
+
+    /// <summary>The squares a granted area action covers when aimed at <paramref name="origin"/>.</summary>
+    public List<PF2eVec> GetGrantedAreaTiles(ICharacter actor, string id, PF2eVec origin)
+        => Query(() => _granted.GetAreaTiles(actor, id, origin));
+
+    /// <summary>Use a granted action: at once (<paramref name="tile"/> null), at a creature, or aimed at a square.</summary>
+    public Task<ActionExecutionResult> ExecuteGrantedAction(ICharacter actor, string id, PF2eVec? tile)
+        => Flushed(() => _granted.Execute(actor, id, tile));
+
+    // ---------------------------------------------------------------- Move chips
+
+    /// <summary>Squares a move chip (Shielded Stride, Tap into Blood's Step) can reach.</summary>
+    public HashSet<PF2eVec> GetMoveSkillTiles(ICharacter actor, string id)
+        => Query(() => _skills.GetMoveTiles(actor, id));
+
+    /// <summary>Move the actor to <paramref name="dest"/> with the move chip <paramref name="id"/>.</summary>
+    public Task<ActionExecutionResult> ExecuteMoveSkill(ICharacter actor, string id, PF2eVec dest)
+        => Flushed(() => _skills.ExecuteMoveSkill(actor, id, dest));
 
     // ---------------------------------------------------------------- Bombs
 
@@ -213,46 +394,49 @@ public sealed class PlayerActionExecutor
 
     /// <summary>Living foes within range of the bomb the entry id names.</summary>
     public List<ICharacter> GetBombTargets(ICharacter actor, string id)
-        => BombActions.Resolve(actor, id) is { } action ? BombActions.GetTargets(actor, action) : new();
+        => Query(() => BombActions.Resolve(actor, id) is { } action ? BombActions.GetTargets(actor, action) : new());
 
     /// <summary>Tiles of every creature a bomb landing on <paramref name="primary"/> would splash.</summary>
-    public HashSet<PF2eVec> GetSplashTiles(ICharacter primary) => BombActions.SplashTiles(primary);
+    public HashSet<PF2eVec> GetSplashTiles(ICharacter primary) => Query(() => BombActions.SplashTiles(primary));
 
     /// <summary>The bomb's attack forecast against the target.</summary>
-    public AttackPreviewView? GetBombPreview(ICharacter actor, string id, ICharacter target)
-        => BombActions.Resolve(actor, id) is { } action ? BombActions.GetPreview(actor, action, target) : null;
+    public Forecast? GetBombPreview(ICharacter actor, string id, ICharacter target)
+        => Query(() => BombActions.Resolve(actor, id) is { } action ? BombActions.GetPreview(actor, action, target) : null);
 
     /// <summary>Throw the bomb the entry id names at the target (1 action).</summary>
-    public Task<bool> ExecuteBombThrow(ICharacter actor, string id, ICharacter target)
-        => Flushed(_bombs.ExecuteThrow(actor, id, target));
+    public Task<ActionExecutionResult> ExecuteBombThrow(ICharacter actor, string id, ICharacter target)
+        => Query(() => BombActions.Resolve(actor, id) is { } bomb ? CompulsionRules.Restriction(actor, bomb, target) : null) != null
+            ? RejectedTask : Flushed(() => _bombs.ExecuteThrow(actor, id, target));
 
     /// <summary>Legal target tiles for a skill / maneuver / feat action.</summary>
     public TargetingPlan GetSkillTargets(ICharacter actor, string actionId)
-        => _skills.GetSkillTargets(actor, actionId);
+        => Query(() => GrantedActions.IsGranted(actionId) ? _granted.GetTargets(actor, actionId) : _skills.GetSkillTargets(actor, actionId));
 
     /// <summary>Tiles a Shielded Stride may reach: a normal Stride capped at half Speed.</summary>
-    public HashSet<PF2eVec> GetShieldedStrideTiles(ICharacter character)
-        => _skills.GetShieldedStrideTiles(character);
+    public HashSet<PF2eVec> GetShieldedStrideTiles(ICharacter character, MovementMode? mode = null)
+        => Query(() => _skills.GetShieldedStrideTiles(character, mode));
 
     /// <summary>Perform a skill action against the target on <paramref name="tile"/>.</summary>
-    public Task<bool> ExecuteSkillAction(ICharacter actor, string actionId, PF2eVec tile)
-        => Flushed(_skills.ExecuteSkillAction(actor, actionId, tile));
+    public Task<ActionExecutionResult> ExecuteSkillAction(ICharacter actor, string actionId, PF2eVec tile)
+        => GrantedActions.IsGranted(actionId) ? ExecuteGrantedAction(actor, actionId, tile)
+            : Flushed(() => _skills.ExecuteSkillAction(actor, actionId, tile));
 
     /// <summary>Execute a self-targeted action that fires immediately (Parry, Reload).</summary>
-    public Task<bool> ExecuteSelfSkill(ICharacter actor, string actionId)
-        => Flushed(_skills.ExecuteSelfSkill(actor, actionId));
+    public Task<ActionExecutionResult> ExecuteSelfSkill(ICharacter actor, string actionId)
+        => GrantedActions.IsGranted(actionId) ? ExecuteGrantedAction(actor, actionId, null)
+            : Flushed(() => _skills.ExecuteSelfSkill(actor, actionId));
 
     /// <summary>Shielded Stride (feat move token, reaction-free, half-Speed cap).</summary>
-    public Task<bool> ExecuteShieldedStride(ICharacter actor, PF2eVec dest)
-        => Flushed(_skills.ExecuteShieldedStride(actor, dest));
+    public Task<ActionExecutionResult> ExecuteShieldedStride(ICharacter actor, PF2eVec dest, MovementMode? mode = null)
+        => Flushed(() => _skills.ExecuteShieldedStride(actor, dest, mode));
 
     /// <summary>Sudden Charge against the foe occupying <paramref name="tile"/>.</summary>
-    public Task<bool> ExecuteSuddenChargeTile(ICharacter actor, PF2eVec tile)
-        => Flushed(_skills.ExecuteSuddenChargeTile(actor, tile));
+    public Task<ActionExecutionResult> ExecuteSuddenChargeTile(ICharacter actor, PF2eVec tile)
+        => Flushed(() => _skills.ExecuteSuddenChargeTile(actor, tile));
 
     /// <summary>Sudden Charge (2 actions, Flourish): Stride twice, then Strike a foe in reach.</summary>
-    public Task<bool> ExecuteSuddenCharge(ICharacter actor, ICharacter target)
-        => Flushed(_skills.ExecuteSuddenCharge(actor, target));
+    public Task<ActionExecutionResult> ExecuteSuddenCharge(ICharacter actor, ICharacter target)
+        => Flushed(() => _skills.ExecuteSuddenCharge(actor, target));
 
     // ---------------------------------------------------------------- Inspect
 
@@ -261,9 +445,5 @@ public sealed class PlayerActionExecutor
     /// tile is empty. Read-only — feeds the hover-inspect panel.
     /// </summary>
     public UnitInspectView? GetUnitInspect(PF2eVec tile)
-        => UnitInspectFactory.GetUnitInspect(_grid, tile);
-
-    /// <summary>Whether a creature's stat-block <paramref name="field"/> is known to the player.</summary>
-    public static bool IsCreatureFieldKnown(string? creatureId, CreatureKnowledgeField field)
-        => UnitInspectFactory.IsCreatureFieldKnown(creatureId, field);
+        => Query(() => UnitInspectFactory.GetUnitInspect(_grid, tile, Knowledge));
 }

@@ -36,6 +36,9 @@ internal static class ScriptedTurnRunner
                         await Stride(actor, exec, tile, away.Provokes, planned);
                     break;
                 case StrikeStep strike:
+                    // A refused Strike (the Stride found no tile) forces nothing, so no d20 is left queued.
+                    if (!StrikeActions.CanCreatureStrike(actor, strike.Target)) break;
+                    strike.BeforeStrike?.Invoke();
                     await exec.Strikes.ExecuteCreatureStrike(actor, strike.Target);
                     break;
             }

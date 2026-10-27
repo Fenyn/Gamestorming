@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using Ungilded.Combat;
 
@@ -6,25 +5,27 @@ namespace Ungilded.UI;
 
 public partial class ActionBar
 {
-    /// <summary>Which chip category the flyout currently shows (None = closed).</summary>
-    private enum FlyoutCategory { None, Spells, Skills, Control }
+    /// <summary>The sub-menu the flyout shows, or null when it is closed.</summary>
+    private ActionMenuGroup? _openGroup;
 
-    private FlyoutCategory _openCategory = FlyoutCategory.None;
+    /// <summary>When set, the Spells sub-menu lists only this spell's cost variants, or one spell's
+    /// slot ranks.</summary>
+    private string? _spellFilter;
 
-    /// <summary>Open the flyout on one category (None = close). Opening a category closes the
-    /// other; the toggle buttons' pressed states mirror it without re-firing Toggled.</summary>
-    private void SetFlyout(FlyoutCategory category, string? spellFilter = null)
+    /// <summary>Open the flyout on one sub-menu (null closes it). Opening one closes the other; the
+    /// rows' pressed states mirror it without re-firing Toggled.</summary>
+    private void SetFlyout(ActionMenuGroup? group, string? spellFilter = null)
     {
-        _openCategory = category;
+        _openGroup = group;
         _spellFilter = spellFilter;
         // Rebuilt rows never report their pointer leaving, so a stale cost preview clears here.
         SpendPreviewed?.Invoke(0);
-        RebuildSignatures();
-        _spellsBtn.SetPressedNoSignal(category == FlyoutCategory.Spells);
-        _skillsBtn.SetPressedNoSignal(category == FlyoutCategory.Skills);
-        _controlButton.SetPressedNoSignal(category == FlyoutCategory.Control);
-        _controlOptions.Visible = category == FlyoutCategory.Control;
-        if (category is FlyoutCategory.None or FlyoutCategory.Control)
+        HideHover();
+        foreach (var (key, button) in _groupButtons) button.SetPressedNoSignal(key == group);
+        RefreshCaptionColors();
+        // An open sub-menu reaches the bottom-centre slot; its hint and buttons step aside.
+        Decision.Visible = group == null;
+        if (group == null)
         {
             _flyout.Visible = false;
             _flyout.Clear();
@@ -34,75 +35,26 @@ public partial class ActionBar
         _flyout.Visible = true;
     }
 
-    private void CloseFlyout() => SetFlyout(FlyoutCategory.None);
+    private void CloseFlyout() => SetFlyout(null);
 
-    /// <summary>Rebuild the open category from the last rendered state: Cantrips and Spells
-    /// sections for spells, Character and General for abilities.</summary>
+    /// <summary>Rebuild the open sub-menu from the current entries, one flow per section.</summary>
     private void RebuildFlyout()
     {
         _flyout.Clear();
-
-        if (_openCategory == FlyoutCategory.Spells)
+        if (_hover.Visible) PresentHover(null);
+        if (_openGroup is not { } group) return;
+        string? section = null;
+        Godot.Container? flow = null;
+        foreach (var entry in _entries.Where(e => e.Group == group
+                     && (_spellFilter == null ? !e.RankRow : e.SpellBase == _spellFilter)))
         {
-            var cantrips = new List<SpellEntryView>();
-            var slotted = new List<SpellEntryView>();
-            foreach (var spell in _spells)
+            if (flow == null || entry.Section != section)
             {
-                if (_spellFilter != null && SignatureAbilities.BaseId(spell.SpellId) != _spellFilter) continue;
-                (spell.IsCantrip ? cantrips : slotted).Add(spell);
+                if (entry.Section.Length > 0) _flyout.AddSection(entry.Section);
+                flow = _flyout.AddFlow();
+                section = entry.Section;
             }
-
-            AddSpellSection("Cantrips", cantrips);
-            AddSpellSection("Spells", slotted);
-        }
-        else if (_openCategory == FlyoutCategory.Skills)
-        {
-            AddAbilitySection("Character", _skills.Where(s => s.IsCharacterAbility));
-            AddAbilitySection("General", _skills.Where(s => !s.IsCharacterAbility));
+            _flyout.AddChip(flow, entry.Chip with { KeyText = KeyFor(entry.Chip.Id) });
         }
     }
-
-    private void AddSpellSection(string header, List<SpellEntryView> spells)
-    {
-        if (spells.Count == 0) return;
-
-        _flyout.AddSection(header);
-        var flow = _flyout.AddFlow();
-        foreach (var spell in spells)
-            _flyout.AddChip(flow, new ChipSpec
-            {
-                Id = spell.SpellId,
-                Icon = SpellIcons?.ForSpell(spell.SpellId),
-                Variant = spell.VariantIndex,
-                Name = spell.Name,
-                ActionCost = spell.ActionCost,
-                CostText = SpellOutCost(spell.ActionCost, spell.CostText),
-                BadgeText = spell.IsCantrip ? null : $"[{spell.SlotsText}]",
-                Enabled = _interactable && spell.Castable && Allowed(spell.Name),
-                Detail = spell.IsCantrip ? "cantrip"
-                    : string.IsNullOrEmpty(spell.SlotsText) ? "" : $"{spell.SlotsText.TrimStart('x')} remaining",
-                Description = spell.Description,
-                UnavailableReason = spell.UnavailableReason,
-            });
-    }
-
-    /// <summary>A pressed chip fires the category's intent and folds the flyout away.</summary>
-    private void OnChipPressed(ChipSpec spec)
-    {
-        if (Blocked) return;
-        if (_openCategory == FlyoutCategory.Spells)
-            SpellChipPressed?.Invoke(spec.Id, spec.Variant);
-        else if (_openCategory == FlyoutCategory.Skills)
-            SkillChipPressed?.Invoke(spec.Id);
-        CloseFlyout();
-    }
-
-    /// <summary>1 -> "1 action", 2 -> "2 actions"; the raw cost text when there is no action count.</summary>
-    private static string SpellOutCost(int actionCost, string costText)
-        => actionCost switch
-        {
-            1 => "1 action",
-            > 1 => $"{actionCost} actions",
-            _ => costText,
-        };
 }

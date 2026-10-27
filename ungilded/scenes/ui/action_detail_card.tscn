@@ -1,0 +1,109 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ActionDetailCard.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="field"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
+
+[node name="ActionDetailCard" type="VBoxContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+script = ExtResource("script")
+FieldScene = ExtResource("field")
+RulesMaxHeight = 420.0
+
+[node name="ActionIdentity" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ActionName" type="Label" parent="ActionIdentity"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DetailHeading"
+autowrap_mode = 2
+
+[node name="Use" type="HBoxContainer" parent="ActionIdentity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ActionPips" parent="ActionIdentity/Use" instance=ExtResource("pips")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+PipSize = Vector2(10, 10)
+
+[node name="ActionReaction" type="Control" parent="ActionIdentity/Use"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Reaction" type="Panel" parent="ActionIdentity/Use/ActionReaction"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 14.0
+offset_bottom = 14.0
+rotation = 0.785398
+pivot_offset = Vector2(6, 6)
+mouse_filter = 2
+theme_type_variation = &"ReactionReady"
+
+[node name="ActionUse" type="Label" parent="ActionIdentity/Use"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DetailContext"
+
+[node name="ActionTraits" parent="ActionIdentity" instance=ExtResource("tags")]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IdentityDivider" type="HSeparator" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActionRules" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2
+
+[node name="RulesDivider" type="HSeparator" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActionFields" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="DetailsDivider" type="HSeparator" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RulesTextScroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+horizontal_scroll_mode = 0
+
+[node name="RulesText" type="Label" parent="RulesTextScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3

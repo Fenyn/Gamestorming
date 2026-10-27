@@ -26,15 +26,16 @@ public sealed class WallProps
     public static Vector3 Out(WallFace face) => new(face.Normal.X, 0f, face.Normal.Y);
 
     /// <summary>With <paramref name="keepLights"/> the prop's lights stay on while its wall is cut
-    /// and only its visuals hide.</summary>
-    public Node3D? AddScene(PackedScene scene, WallFace face, Vector3 at, float shade, bool keepLights = false)
+    /// and only its visuals hide. Without <paramref name="track"/> the prop stays shown whatever the
+    /// cutaway does, as one standing on the wall's stub does.</summary>
+    public Node3D? AddScene(PackedScene scene, WallFace face, Vector3 at, float shade, bool keepLights = false, bool track = true)
     {
         if (scene.Instantiate() is not Node3D prop) return null;
         prop.Name = $"{prop.Name}_{face.Wall.x}_{face.Wall.y}";
         prop.Transform = new Transform3D(face.Facing, at);
         _parent.AddChild(prop);
         if (shade < 1f) Shade(prop, shade);
-        _cutaway?.Track(prop, face.Wall.x, face.Wall.y, keepLights);
+        if (track) _cutaway?.Track(prop, face.Wall.x, face.Wall.y, keepLights);
         return prop;
     }
 

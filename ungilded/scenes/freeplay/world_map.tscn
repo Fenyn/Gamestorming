@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/FreeplayMap.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/choice_button.tscn" id="2"]
+
+[node name="WorldMap" type="Control"]
+custom_minimum_size = Vector2(0, 450)
+size_flags_horizontal = 3
+script = ExtResource("1")
+NodeScene = ExtResource("2")
+OriginX = 0.08
+BranchX = 0.24
+NodeWidth = 0.48
+RowHeight = 150.0
+NodeHeight = 100.0
+PathColor = Color(0.7, 0.52, 0.3, 1)
+PathWidth = 3.0
+

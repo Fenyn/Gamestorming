@@ -60,12 +60,13 @@ internal sealed partial class Encounter3Script
     }
 
     /// <summary>A hero Strike on a rat hits. On Rat 4 the dice kill it; on Rat 5 the Player's die
-    /// leaves it low and the Friend's dagger and Sneak Attack finish it. Other orders roll live.</summary>
+    /// leaves it low and the Friend's dagger and Sneak Attack finish it. Other orders roll live.
+    /// Sudden Charge commits as a Strike order at its target, so its Strike is forced the same way.</summary>
     private ForcedRoll? RoundThreeRoll(PlayerOrder order)
     {
         if (order.Kind != PlayerOrderKind.Strike || order.Target is not { } rat
             || S.Session.CurrentActor is not { } hero) return null;
-        if (TutorialRolls.TryStrike(hero, rat, EncounterStage.Hit) is not { } d20) return null;
+        if (TutorialRolls.Strike(hero, rat, EncounterStage.Hit) is not { } d20) return null;
         bool friend = ReferenceEquals(hero, S.Friend);
         bool sneak = friend && TutorialRolls.OffGuardTo(hero, rat);
         if (ReferenceEquals(rat, _rat5))

@@ -926,3 +926,14 @@ From a lens review (Flow 4/10, Feedback 5/10, Rules 5/10): the player made no fr
 **Treat Wounds after Encounter 3.** The silent restore to full before Encounter 4 is gone. After Encounter 3's victory and before Scene 6, `TreatWoundsBeat` plays once per hero below full HP: the Friend treats the Player (`e3_27_treat_wounds`), then himself (`e3_28_treat_wounds`). `PrepareHeroes(4)` restores only a fallen or 0 HP hero.
 
 **Checks.** `prologue_run`: step id lists updated; round 3 opens with the full menu; each forced round 3 Strike hits its committed target; no End Turn step tip shows after Encounter 1; the popup log has no `e3_01`, `e2_02` or removed end-turn ids; both heroes enter Encounter 4 at full or full-minus-1 HP through the beat, not through a restore.
+
+### Consumables and time between fights (house rules, 2026-10-23)
+
+This replaces "The Friend carries 2 Acid Flasks in Encounter 4 and 2 in Encounter 3" above.
+
+- The Friend makes her daily preparations once, at the start of the Prologue (Player Core 2). Advanced Alchemy fills its batch of 4 + Int with lesser acid flasks, and she gets 2 + Int versatile vials. With Int 18 that is 8 flasks and 6 vials. Nothing resets them per fight. A retry of an encounter restores what she carried at its first start.
+- Quick Alchemy has its Quick Vial option: 1 action, a vial that works only as a bomb and is gone at the end of her turn.
+- 60 minutes pass between encounters. She regains 2 versatile vials per 10 minutes, up to 2 + Int. Treat Wounds takes 10 minutes and makes the patient immune to that healer's Treat Wounds for 1 hour.
+- Between fights every condition clears except Wounded, and persistent damage ends. Wounded ends on a Treat Wounds success or at full HP. Shields are repaired to full HP and lowered, and reactions come back.
+- The Treat Wounds and Battle Medicine immunities clear only at the daily preparations. Battle Medicine needs the feat and a healer's toolkit. Neither pregen has them.
+- The Control flyout (AI toggle, automatic reactions) is locked in every Prologue fight.

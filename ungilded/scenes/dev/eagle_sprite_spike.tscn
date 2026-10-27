@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/EagleSpriteSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2_combat"]
+
+[node name="EagleSpriteSpike" type="Node"]
+script = ExtResource("1_spike")
+CombatScene = ExtResource("2_combat")
+PairMetres = 6.0
+CloseMetres = 4.0
+PairHeight = 0.7
+CloseHeight = 0.7
+SettleSeconds = 3.0

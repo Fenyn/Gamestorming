@@ -11,7 +11,7 @@ public static class ClassStatus
         var s=WayfarerFeature.State(c);
         foreach (var buff in s.ActiveBuffs.Values.Distinct()) yield return buff;
         var feats=FeatEncounter.State(c);
-        if (SpellReach.Pending(c)) yield return "Reach Spell ready";
+        if (PF2e.Utilities.ReachSpellRules.IsPending(c)) yield return "Reach Spell ready";
         if (feats.Parrying) yield return "Spell Parry";
         if (feats.Reinforced) yield return "Eidolon reinforced";
         if (feats.PsiStrikes && (feats.PsiTurns==feats.Turn || feats.PsiUnleashed && s.PsycheTurns>0)) yield return "Psi Strikes";

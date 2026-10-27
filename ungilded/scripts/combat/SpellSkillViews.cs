@@ -21,6 +21,12 @@ public enum TargetingKind
     AreaAim,
     /// <summary>Self-centered emanation — no target selection, cast fires immediately (Heal 3-action).</summary>
     SelfArea,
+    /// <summary>Choose a creature on either side, subject to the spell's targeting rules.</summary>
+    SingleAny,
+    /// <summary>Choose up to MaxTargets creatures on either side (Forbidding Ward: an ally and an enemy).</summary>
+    MultiAny,
+    /// <summary>Pick <see cref="TargetingPlan.SquareCount"/> contiguous squares in range one at a time, then cast (Grease).</summary>
+    SquaresAim,
 }
 
 /// <summary>
@@ -50,12 +56,27 @@ public sealed record SpellEntryView
     /// derived in the executor from the exact gate that failed. Empty when castable, or when the
     /// cause isn't determinable — the tooltip then adds nothing.</summary>
     public string UnavailableReason { get; init; } = "";
+
+    /// <summary>The hover card: rows and rulebook text at the rank the cast would take effect at.</summary>
+    public Ungilded.Data.ActionDetail? Card { get; init; }
+
+    /// <summary>The slot ranks a spontaneous cast may spend, lowest first. Empty for cantrips, focus
+    /// spells and prepared casts. The command menu offers a choice when it holds two or more.</summary>
+    public IReadOnlyList<SlotRankView> SlotRanks { get; init; } = System.Array.Empty<SlotRankView>();
 }
+
+/// <summary>One spell slot rank a spontaneous cast can spend: the slot, the rank the spell takes effect
+/// at from it (lower than the slot when the spell is not heightened), and the slots of that rank left.</summary>
+public sealed record SlotRankView(int SlotRank, int EffectiveRank, int SlotsLeft);
 
 /// <summary>UI-facing snapshot of one castable skill action (Trip / Demoralize / Battle Medicine).</summary>
 public sealed record SkillEntryView
 {
     public bool IsCharacterAbility { get; init; }
+    /// <summary>The command sub-menu that lists this entry.</summary>
+    public ActionMenuGroup Group { get; init; } = ActionMenuGroup.Skills;
+    /// <summary>True when the entry also gets a row on the command menu itself.</summary>
+    public bool Pinned { get; init; }
     public int SignaturePriority { get; init; }
     public string BadgeText { get; init; } = "";
     public required string ActionId { get; init; }
@@ -85,5 +106,7 @@ public sealed class TargetingPlan
 {
     public TargetingKind Kind { get; init; }
     public int MaxTargets { get; init; } = 1;
+    /// <summary><see cref="TargetingKind.SquaresAim"/> only: how many contiguous squares the cast takes.</summary>
+    public int SquareCount { get; init; }
     public HashSet<PF2eVec> Tiles { get; init; } = new();
 }

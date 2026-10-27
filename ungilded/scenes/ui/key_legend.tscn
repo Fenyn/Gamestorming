@@ -8,4 +8,4 @@ columns = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 4
 script = ExtResource("1_legend")
-Rows = PackedStringArray("LMB|Move or confirm", "ui_cancel,RMB|Cancel targeting", "MMB,RMB drag|Orbit camera", "Wheel,WASD|Zoom or pan camera", "combat_focus|Centre on active unit", "combat_action_1,combat_action_2|Strike or raise shield", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_spells,combat_skills|Spells / Abilities", "combat_help|Controls help", "combat_log_toggle|Combat log", "combat_journal|Creature journal")
+Rows = PackedStringArray("LMB|Move or confirm", "ui_cancel,RMB|Cancel targeting", "MMB,RMB drag|Orbit camera", "Wheel,WASD|Zoom or pan camera", "combat_focus|Centre on active unit", "combat_end_turn|End turn", "combat_delay|Delay turn", "1-0|Bound actions", "Hover + key|Bind a hotkey to the row under the pointer", "Hover + Backspace|Clear that row's hotkey", "combat_help|Controls help", "combat_log_toggle|Combat log", "combat_journal|Creature journal")

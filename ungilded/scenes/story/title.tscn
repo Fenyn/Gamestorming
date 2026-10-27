@@ -14,6 +14,7 @@ grow_vertical = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_title")
 PrologueScenePath = "res://scenes/story/prologue.tscn"
+FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
 
 [node name="Background" type="ColorRect" parent="." unique_id=93803119]
 layout_mode = 1
@@ -58,6 +59,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StoryAccentButton"
 text = "Prologue"
+
+[node name="Freeplay" type="Button" parent="Center/Stack/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "Freeplay"
 
 [node name="Quit" type="Button" parent="Center/Stack/Buttons" unique_id=409755803]
 unique_name_in_owner = true

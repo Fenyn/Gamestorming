@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/forecast/LedgerView.cs" id="1_view"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forecast/ledger_line.tscn" id="2_line"]
+[ext_resource type="Resource" path="res://scenes/ui/forecast/forecast_palette.tres" id="3_pal"]
+
+[node name="Ledger" type="VBoxContainer"]
+custom_minimum_size = Vector2(260, 0)
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("1_view")
+LineScene = ExtResource("2_line")
+Palette = ExtResource("3_pal")
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="Lines" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2

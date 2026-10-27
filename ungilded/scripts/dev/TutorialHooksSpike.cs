@@ -60,6 +60,7 @@ public partial class TutorialHooksSpike : SpikeBase
     private bool _friendHadPlayerTurn, _wipeArmed, _heroRoundOneDone;
     private (ICharacter Rat, PF2eVec Tile)? _scriptedApproach;
     private PF2eVec? _approachLanded;
+    private PF2eVec? _forcedAt;
     private ICharacter? _fleeing;
     private int _reactionStrikesAtGate = -1;
     private EnemyStride? _held;
@@ -85,6 +86,7 @@ public partial class TutorialHooksSpike : SpikeBase
         };
 
         CheckMonsterJournalCritical();
+        await CheckTutorialRules();
         RegisterHooks();
 
         _scene = CombatScene.Instantiate<CombatScene>();
@@ -148,9 +150,13 @@ public partial class TutorialHooksSpike : SpikeBase
         else if (round == 1 && _ratTurnsSeen++ == 0 && ApproachTile(session, unit) is { } tile)
         {
             // The first rat walks up to the hero and bites; the forced roll keeps the hero standing.
+            // It is worked out after the Stride, from where the rat then stands.
             _scriptedApproach = (unit, tile);
-            _hooks.ForceNextD20(TutorialHooks.D20For(unit, _hero, DegreeOfSuccess.Failure));
-            _hooks.ScriptEnemyTurn(unit, round, new ScriptedTurn().StrideTo(tile).Strike(_hero));
+            _hooks.ScriptEnemyTurn(unit, round, new ScriptedTurn().StrideTo(tile).Strike(_hero, () =>
+            {
+                _forcedAt = unit.GridPosition;
+                _hooks.ForceNextD20(TutorialHooks.D20For(unit, _hero, DegreeOfSuccess.Failure));
+            }));
         }
         else if (round == 1)
             _hooks.ScriptEnemyTurn(unit, round, new ScriptedTurn().EndTurn());
@@ -229,6 +235,9 @@ public partial class TutorialHooksSpike : SpikeBase
         bool keyRan = bar.HandleCommandKey(new InputEventAction { Action = InputNames.EndTurn, Pressed = true });
         await WaitSeconds(PollSeconds);
         Check("restricted: the End Turn hotkey is refused", !keyRan && ReferenceEquals(session.CurrentActor, _hero));
+        bool strikeKey = bar.HandleCommandKey(new InputEventKey { Keycode = Key.Key1, Pressed = true });
+        Check("restricted: the default Strike hotkey (1) is refused",
+            !strikeKey && controller.Mode != PlayerTurnMode.SelectingStrike);
         bool moveKey = bar.HandleCommandKey(new InputEventAction { Action = InputNames.Move, Pressed = true });
         Check("restricted: the Move hotkey still works", moveKey && controller.Mode == PlayerTurnMode.Moving);
         controller.Cancel();
@@ -275,29 +284,35 @@ public partial class TutorialHooksSpike : SpikeBase
 
     private async Task StrikeHitThenMiss(CombatSession session, PlayerTurnController controller, ICharacter target)
     {
+        using var entered = session.Runtime!.Enter();
         var preview = session.PlayerActions.GetAttackPreview(_hero, target)!;
-        int hit = TutorialHooks.D20For(_hero, target, DegreeOfSuccess.Success);
+        int hit = TutorialHooks.D20For(_hero, target, DegreeOfSuccess.Success) ?? 0;
         Check($"D20For gives a plain hit (d20 {hit}, {preview.TotalAttackBonus:+0} vs AC {preview.TargetAC})",
             DegreeOfSuccessCalculator.Calculate(hit, preview.TargetAC, preview.TotalAttackBonus) == DegreeOfSuccess.Success);
         int mapStep = session.PlayerActions.GetCurrentMap(_hero) - 5;
-        int miss = TutorialHooks.D20ForCheck(preview.TotalAttackBonus + mapStep, preview.TargetAC, DegreeOfSuccess.Failure);
+        int miss = TutorialHooks.D20ForCheck(preview.TotalAttackBonus + mapStep, preview.TargetAC, DegreeOfSuccess.Failure) ?? 0;
 
         _hooks.OnHpBelow(target, 0.9f, () => { _thresholdFires++; return Task.CompletedTask; });
-        _hooks.ClearForcedDice();
-        _hooks.ForceNextD20(hit, miss);
-        _hooks.ForceNextDice(1);
+        // Each player action ends with empty queues, so each Strike gets its own force. The first
+        // carries a spare d20 that the end of the action must drop.
         int before = _strikes.Count;
-        for (int i = 0; i < 2; i++)
+        int leftovers = _hooks.LeftoverDiceCount;
+        foreach (var (d20s, dice) in new[] { (new[] { hit, 19 }, new[] { 1 }), (new[] { miss }, Array.Empty<int>()) })
         {
+            _hooks.ClearForcedDice();
+            _hooks.ForceNextD20(d20s);
+            _hooks.ForceNextDice(dice);
             controller.BeginStrike();
             _scene.ClickTile(target.GridPosition);
             await WaitIdle(controller);
         }
+        Check($"the spare forced d20 was dropped at the end of its action, and nothing else was left over ({_hooks.LeftoverDiceCount - leftovers})",
+            _hooks.LeftoverDiceCount == leftovers + 1);
         var mine = _strikes.Skip(before).Where(s => ReferenceEquals(s.Attacker, _hero)).ToArray();
         Check($"the forced strikes hit then miss ({string.Join(", ", mine.Select(s => $"d20 {s.D20} {s.Degree}"))})",
             mine.Length == 2 && mine[0].D20 == hit && mine[0].Degree == DegreeOfSuccess.Success
             && mine[1].D20 == miss && mine[1].Degree == DegreeOfSuccess.Failure);
-        Check("the forced d20 queue is empty after the strikes", !DiceRoller.HasD20Overrides);
+        Check("the forced d20 queue is empty after the strikes", _scene.Session?.Runtime?.Random.HasD20Overrides == false);
         Check("the HP threshold fired on the hit", _thresholdFires == 1);
     }
 
@@ -323,8 +338,8 @@ public partial class TutorialHooksSpike : SpikeBase
             Check("the callout shows beside the ??? rows", card.CalloutShown && card.CalloutText == Callout);
             _scene.HoverTile(null);
             _hooks.RestrictCommands("Skills", "Recall Knowledge");
-            Check("restricted: Abilities and Recall Knowledge stay enabled",
-                _scene.CommandBar.IsCommandEnabled("Abilities") && _scene.CommandBar.IsChipEnabled("Recall Knowledge"));
+            Check("restricted: Skills and Recall Knowledge stay enabled",
+                _scene.CommandBar.IsCommandEnabled("Skills") && _scene.CommandBar.IsChipEnabled("Recall Knowledge"));
             Check("restricted: Move shows disabled", !_scene.CommandBar.IsCommandEnabled("Move"));
         }
 
@@ -382,9 +397,13 @@ public partial class TutorialHooksSpike : SpikeBase
         Check("auto-pass wrote its log line", log.Contains(FriendLine));
         Check("auto-pass ended the second hero's round 1 turn with no player turn", !_friendHadPlayerTurn);
         if (_scriptedApproach is { } approach)
+        {
             Check($"the scripted rat strode to ({approach.Tile.x},{approach.Tile.y}) and struck",
                 _strikes.Any(s => ReferenceEquals(s.Attacker, approach.Rat) && ReferenceEquals(s.Target, _hero))
                 && _approachLanded is { } landed && landed.Equals(approach.Tile));
+            Check($"the scripted bite's d20 was forced after the Stride, from ({approach.Tile.x},{approach.Tile.y})",
+                _forcedAt is { } forcedAt && forcedAt.Equals(approach.Tile));
+        }
         else
             Check("a rat had a scripted approach", false);
         Check("the stride gate ran", _held != null);
@@ -400,15 +419,16 @@ public partial class TutorialHooksSpike : SpikeBase
         Check("the HP threshold fired once", _thresholdFires == 1);
         Check($"the party wipe fired OnPartyWiped, then OnEncounterFinished ({_result})",
             _wipes == 1 && _finishes == 1 && _result == BattleResult.Team2Wins);
-        Check("encounter end emptied the forced d20 queue", !DiceRoller.HasD20Overrides);
+        Check("encounter end emptied the forced d20 queue", _scene.Session?.Runtime?.Random.HasD20Overrides == false);
         GD.Print($"[TutorialHooks] turns: {string.Join(", ", _turns)}");
     }
 
     private async Task CheckRestart()
     {
+        var ended = _scene.Session!.Runtime!;
         _hooks.ForceNextD20(9);
         _scene.EndHostedEncounter();
-        Check("encounter reset emptied the forced d20 queue", !DiceRoller.HasD20Overrides);
+        Check("encounter reset emptied the forced d20 queue", !ended.Random.HasD20Overrides);
 
         foreach (var (unit, _) in _setup.Party.Concat(_setup.Enemies))
         {

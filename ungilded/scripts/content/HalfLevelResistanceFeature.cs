@@ -1,7 +1,7 @@
-using System;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.RuleEvents;
+using PF2e.RuleEvents.Features;
 
 namespace Ungilded.Content;
 
@@ -14,14 +14,16 @@ public sealed class HalfLevelResistanceFeature : CharacterFeature
 {
     public DamageType ResistanceType { get; init; }
 
-    public static int ValueAt(int level) => Math.Max(1, level / 2);
+    private readonly ElementalResistanceFeature _resistance = new() { RegisterInDefenseProfile = true };
+
+    public static int ValueAt(int level) => ElementalResistanceFeature.ValueAt(level);
 
     public override void OnGranted(ICharacter character, RuleEventBus bus)
     {
-        int level = character.StatProvider?.Level ?? 1;
-        character.DefenseProfile?.AddResistance(new DamageAffinity(ResistanceType, ValueAt(level)), this);
+        _resistance.ResistanceType = ResistanceType;
+        _resistance.OnGranted(character, bus);
     }
 
     public override void OnRevoked(ICharacter character, RuleEventBus bus)
-        => character.DefenseProfile?.RemoveAllFromSource(this);
+        => _resistance.OnRevoked(character, bus);
 }

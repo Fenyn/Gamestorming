@@ -6,7 +6,8 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>
-/// Esc menu for exploration and combat: Resume, Controls, Options and Quit. Autoloaded, so it
+/// Esc menu for exploration and combat: Resume, Controls, Options, Abandon run (only while a host
+/// has set <see cref="AbandonRun"/>) and Quit. Autoloaded, so it
 /// receives Esc only after every scene node has passed on it: a flyout, a targeting cancel, a
 /// modal or a tooltip always closes first. Pauses the tree while open and holds the modal stack.
 /// </summary>
@@ -19,8 +20,12 @@ public partial class PauseMenu : CanvasLayer
 
     [Export] public string SettingsPath { get; set; } = "";
 
-    private Control _main = null!, _controls = null!, _options = null!, _quitConfirm = null!;
-    private Button _resume = null!, _fullscreen = null!, _dice = null!;
+    /// <summary>Set by a scene that runs an expedition (freeplay during a fight): ends the run.
+    /// Null hides Abandon run. The menu closes and unpauses before it calls this.</summary>
+    public System.Action? AbandonRun { get; set; }
+
+    private Control _main = null!, _controls = null!, _options = null!, _quitConfirm = null!, _abandonConfirm = null!;
+    private Button _resume = null!, _fullscreen = null!, _dice = null!, _abandon = null!;
     private OptionButton _combatSpeed = null!;
 
     public bool IsOpen => Visible;
@@ -41,6 +46,8 @@ public partial class PauseMenu : CanvasLayer
         _controls = GetNode<Control>("%ControlsPage");
         _options = GetNode<Control>("%OptionsPage");
         _quitConfirm = GetNode<Control>("%QuitPage");
+        _abandonConfirm = GetNode<Control>("%AbandonPage");
+        _abandon = GetNode<Button>("%AbandonRun");
         _resume = GetNode<Button>("%Resume");
         _fullscreen = GetNode<Button>("%Fullscreen");
         _dice = GetNode<Button>("%DiceReveal");
@@ -52,6 +59,14 @@ public partial class PauseMenu : CanvasLayer
         GetNode<Button>("%OptionsBack").Pressed += Back;
         GetNode<Button>("%QuitCancel").Pressed += Back;
         GetNode<Button>("%QuitConfirm").Pressed += () => GetTree().Quit();
+        _abandon.Pressed += () => ShowPage(_abandonConfirm, GetNode<Button>("%AbandonCancel"));
+        GetNode<Button>("%AbandonCancel").Pressed += Back;
+        GetNode<Button>("%AbandonConfirm").Pressed += () =>
+        {
+            var abandon = AbandonRun;
+            Close();
+            abandon?.Invoke();
+        };
         _fullscreen.Toggled += on => { UserSettings.Fullscreen = on; UserSettings.Save(); };
         _dice.Toggled += on => { UserSettings.DiceReveal = on; UserSettings.Save(); };
         _combatSpeed = GetNode<OptionButton>("%CombatSpeed");
@@ -86,6 +101,7 @@ public partial class PauseMenu : CanvasLayer
         _fullscreen.SetPressedNoSignal(UserSettings.Fullscreen);
         _dice.SetPressedNoSignal(UserSettings.DiceReveal);
         _combatSpeed.Select(_combatSpeed.GetItemIndex((int)UserSettings.CombatSpeed));
+        _abandon.Visible = AbandonRun != null;
         ModalStack.Instance?.Push(this);
         GetTree().Paused = true;
         Show();
@@ -102,14 +118,15 @@ public partial class PauseMenu : CanvasLayer
 
     private void ShowPage(Control page, Control focus)
     {
-        foreach (var each in new[] { _main, _controls, _options, _quitConfirm }) each.Visible = each == page;
+        foreach (var each in new[] { _main, _controls, _options, _quitConfirm, _abandonConfirm }) each.Visible = each == page;
         UiFocus.Grab(focus);
     }
 
     private void Back()
     {
         var from = _options.Visible ? GetNode<Button>("%Options")
-            : _controls.Visible ? GetNode<Button>("%Controls") : GetNode<Button>("%Quit");
+            : _controls.Visible ? GetNode<Button>("%Controls")
+            : _abandonConfirm.Visible ? _abandon : GetNode<Button>("%Quit");
         ShowPage(_main, from);
     }
 

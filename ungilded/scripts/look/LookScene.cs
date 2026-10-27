@@ -46,6 +46,10 @@ public partial class LookScene : Node3D
     /// <summary>Props this look places on each board, or null for none.</summary>
     [Export] public LookDressing? Dressing { get; set; }
 
+    /// <summary>The rules light level where none of the dressing's lights reach. Darkness unless
+    /// the look declares otherwise: an open-air look in daylight declares bright light.</summary>
+    [Export] public PF2e.Data.LightLevel AmbientLight { get; set; } = PF2e.Data.LightLevel.Darkness;
+
     /// <summary>Dress a freshly built board with this look's props.</summary>
     public void Dress(DressingContext context) => Dressing?.Dress(context, HaloShade);
 

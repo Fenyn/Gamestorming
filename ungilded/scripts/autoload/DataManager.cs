@@ -40,13 +40,18 @@ public partial class DataManager : Node
     public bool IsLoaded => _loader?.IsLoaded ?? false;
 
     public int ConditionCount => _loader?.ConditionCount ?? 0;
-    public int SpellCount => _loader?.SpellCount ?? 0;
     public int EquipmentCount => _loader?.EquipmentCount ?? 0;
     public int CreatureCount => _loader?.CreatureCount ?? 0;
+
+    public System.Collections.Generic.IReadOnlyList<EnemyDefinition> Creatures =>
+        _loader?.Creatures ?? System.Array.Empty<EnemyDefinition>();
 
     public override void _Ready()
     {
         Instance = this;
+        // Engine code resolves its services only through an entered encounter runtime. A rule read
+        // outside one throws and names its facade instead of reaching shared unbound state.
+        EncounterRuntime.StrictAmbient = true;
         WireLogging();
 
         string packPath = ResolvePackPath();
@@ -59,11 +64,13 @@ public partial class DataManager : Node
         }
 
         _loader = new PackLoader(packPath);
+        PF2e.Spellcasting.Summoning.SummonCreatures.PackRoot = packPath;
         _loader.LoadAll(msg => GD.Print($"[DataManager] {msg}"));
         FeatLookup.Index(packPath);
+        _loader.ValidateRequiredContent(ProjectSettings.GlobalizePath(PackLoader.ManifestResourcePath), GD.PushError, msg => GD.Print($"[DataManager] {msg}"));
 
         GD.Print(
-            $"[DataManager] Ready — {ConditionCount} conditions, {SpellCount} spells, "
+            $"[DataManager] Ready: {ConditionCount} conditions, "
             + $"{EquipmentCount} equipment, {CreatureCount} creatures, "
             + $"{FeatLookup.IndexedCount} feat entries indexed");
     }

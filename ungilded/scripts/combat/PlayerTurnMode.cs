@@ -14,7 +14,11 @@ public enum PlayerTurnMode
     SelectingSpellTargets,
     SelectingAreaOrigin,
     SelectingSkillTarget,
+    SelectingFeatDestination,
+    SelectingFeatTarget,
     SelectingDelaySlot,
     /// <summary>A carried bomb was picked: foes in range are lit, hover shows the splash.</summary>
-    SelectingBombTarget
+    SelectingBombTarget,
+    /// <summary>A SquaresAim spell: squares in range are lit, clicks add or remove chosen squares, Confirm casts.</summary>
+    SelectingAreaSquares
 }

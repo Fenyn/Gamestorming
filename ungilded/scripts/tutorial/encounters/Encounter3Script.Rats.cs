@@ -31,8 +31,7 @@ internal sealed partial class Encounter3Script
         {
             if (!EncounterStage.Adjacent(rat, S.Player) && S.ApproachTile(rat, S.Player) is { } tile)
                 script.StrideTo(tile, provokes: false);
-            S.Force(TutorialRolls.Strike(rat, S.Player, EncounterStage.Miss));
-            return script.Strike(S.Player).EndTurn();
+            return script.Strike(S.Player, () => S.Force(TutorialRolls.Strike(rat, S.Player, EncounterStage.Miss))).EndTurn();
         }
         if (ReferenceEquals(rat, _rat3))
         {
@@ -43,8 +42,7 @@ internal sealed partial class Encounter3Script
         {
             if (S.ApproachTile(rat, S.Friend, prefer: Offset(_rat3Anchor, 1, 0)) is { } tile)
                 script.StrideTo(tile, provokes: false);
-            S.Force(TutorialRolls.Strike(rat, S.Friend, EncounterStage.Hit), 1);
-            return script.Strike(S.Friend).EndTurn();
+            return script.Strike(S.Friend, () => S.Force(TutorialRolls.Strike(rat, S.Friend, EncounterStage.Hit), 1)).EndTurn();
         }
         return script.StrideTo(Offset(_rat5Anchor, 1, 0), provokes: false).EndTurn();
     }
@@ -58,8 +56,7 @@ internal sealed partial class Encounter3Script
             var between = BetweenHeroes();
             if (S.ApproachTile(rat, S.Player, prefer: between) is { } tile) script.StrideTo(tile, provokes: false);
             var target = between != null ? S.Friend : S.Player;
-            S.Force(TutorialRolls.Strike(rat, target, EncounterStage.Miss));
-            return script.Strike(target).EndTurn();
+            return script.Strike(target, () => S.Force(TutorialRolls.Strike(rat, target, EncounterStage.Miss))).EndTurn();
         }
         if (ReferenceEquals(rat, _rat5))
             return script.StrideTo(Offset(_rat5Anchor, 2, -1), provokes: false).EndTurn();

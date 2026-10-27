@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/RunHeroCard.cs" id="1_card"]
+
+[node name="RunHeroCard" type="PanelContainer"]
+size_flags_horizontal = 3
+theme_type_variation = &"SquadGear"
+script = ExtResource("1_card")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeroName" type="Label" parent="Col/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DetailHeading"
+text_overrun_behavior = 3
+
+[node name="HeroClass" type="Label" parent="Col/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"DetailContext"
+horizontal_alignment = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HealthText" type="Label" parent="Col/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Col/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SquadHealth"
+show_percentage = false
+
+[node name="Light" type="Label" parent="Col"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 0
+theme_type_variation = &"DetailContext"
+
+[node name="Casting" type="Label" parent="Col"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"DetailContext"
+
+[node name="Actions" type="HBoxContainer" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8

@@ -14,14 +14,14 @@ public partial class CombatScene
         _terrain.SetLookActive(false);
     }
 
-    /// <summary>The torn-down session may still resume once on the sync context; with
-    /// <see cref="_session"/> cleared, its handlers see a stale session and leave the freed HUD alone.</summary>
+    /// <summary>The torn-down session may still resume once on the sync context; with the lifetime's
+    /// session released, its handlers see a stale session and leave the freed HUD alone.</summary>
     public override void _ExitTree()
     {
         Ungilded.Settings.UserSettings.Changed -= ApplyUserSettings;
-        StopListeningToTutorial();
+        _tutorial.StopListening();
         StopEncounter();
-        _session = null!;
+        _encounter.ReleaseSession();
     }
 
     /// <summary>
@@ -31,24 +31,27 @@ public partial class CombatScene
     /// terrain included.
     /// Null-tolerant and idempotent, so it is safe before the first encounter and twice in a row.
     /// </summary>
-    private void StopEncounter()
+    private void StopEncounter() => _encounter.Stop();
+
+    /// <summary>Before the cancel: per-encounter subscriptions detach.</summary>
+    private void OnEncounterStopping()
     {
         _logBridge?.Dispose();
-        StopWatchingHiddenAbilities();
-        // Cancel the awaited pipeline before clearing dice can release its presentation gate.
-        _encounterCts?.Cancel();
+        _logBridge = null;
+        _hidden.Unwatch();
+        _groundItems?.Watch(null, null);
+    }
+
+    /// <summary>After the cancel, before the session teardown. The loop may be parked in a presenter
+    /// pacing delay, a tween wait or on the player-turn gate; the cancel released those, so the
+    /// views can let go without the loop resuming on freed nodes.</summary>
+    private void OnEncounterCancelled()
+    {
         _cameraRig?.CancelIntro();
         _cameraRig?.RestorePlanningView(true);
         EndIntro();
         _dice?.ClearRoll();
         _inspectPanel?.Render(null);
-        _logBridge = null;
-        // Cancel BEFORE teardown: the loop may be parked in a presenter pacing delay / tween wait or on the
-        // player-turn TCS. Cancelling releases those so it unwinds without resuming on freed nodes;
-        // Teardown then clears the engine statics/delegates and completes any still-pending player turn.
-        _session?.Teardown();
-        _encounterCts?.Dispose();
-        _encounterCts = null;
     }
 
     /// <summary>
@@ -61,13 +64,13 @@ public partial class CombatScene
     private void ResetEncounter()
     {
         StopEncounter();
-        ResetTacticalPresentation();
+        _projector.Reset();
+        _board.Units.Clear();
 
-        _controller?.EndControl();
-        _controller = null!;
-        _session = null!;
+        _encounter.Release();
 
         // Registrations first, nodes second: the map must never hand out a freed visual.
+        _strip.Presenter = null;
         if (_presenter != null) _presenter.DamageRolled -= _dice.ShowDamage;
         _presenter?.ClearUnits();
         _presenter = null!;
@@ -79,12 +82,12 @@ public partial class CombatScene
         // resolving a position against the map when its meshes and collider go away. Clear also shows
         // the checker plane again, which a generated map hid.
         _terrain.Clear();
-        _borrowedHeights = null;
+        _board.Borrow(null);
 
         _victoryBanner.HideResult();
         _journalPanel.Hide();
-        ResetTutorialPresentation();
-        ReleaseFocusHolds();
+        _tutorial.ResetPresentation();
+        _focus.ReleaseHolds();
     }
 
     /// <summary>

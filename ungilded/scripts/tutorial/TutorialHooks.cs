@@ -25,10 +25,6 @@ public sealed partial class TutorialHooks
 
     // ---------------------------------------------------------------- 1. Command restriction
 
-    /// <summary>Allow-list names that match a menu label other than their own.</summary>
-    private static readonly IReadOnlyDictionary<string, string> CommandAliases =
-        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Skills"] = "Abilities" };
-
     private string[]? _allowedCommands;
 
     public bool CommandsRestricted => _allowedCommands != null;
@@ -36,7 +32,7 @@ public sealed partial class TutorialHooks
     /// <summary>
     /// Only menu entries and sub-entries whose label contains one of <paramref name="allowed"/>
     /// (case-insensitive) stay enabled; every other entry shows disabled, and its hotkey is refused.
-    /// No names disables every entry. "Skills" also names the Abilities entry.
+    /// A sub-menu row stays enabled while one of its entries is allowed. No names disables every entry.
     /// </summary>
     public void RestrictCommands(params string[] allowed)
     {
@@ -50,17 +46,30 @@ public sealed partial class TutorialHooks
         Changed?.Invoke();
     }
 
+    /// <summary>The menu label of the Control flyout (AI toggle, automatic reactions, plans).</summary>
+    public const string ControlCommand = "Control";
+
+    private bool _controlLocked;
+
+    /// <summary>True keeps the Control flyout closed whatever the restriction, so a scripted fight
+    /// cannot hand a hero to the AI or to automatic reactions.</summary>
+    public bool ControlLocked
+    {
+        get => _controlLocked;
+        set
+        {
+            if (_controlLocked == value) return;
+            _controlLocked = value;
+            Changed?.Invoke();
+        }
+    }
+
     /// <summary>True when the menu label may be used under the current restriction.</summary>
     public bool IsCommandAllowed(string label)
     {
+        if (_controlLocked && string.Equals(label, ControlCommand, StringComparison.OrdinalIgnoreCase)) return false;
         if (_allowedCommands == null) return true;
-        foreach (string name in _allowedCommands)
-        {
-            if (label.Contains(name, StringComparison.OrdinalIgnoreCase)) return true;
-            if (CommandAliases.TryGetValue(name, out string? alias)
-                && label.Contains(alias, StringComparison.OrdinalIgnoreCase)) return true;
-        }
-        return false;
+        return _allowedCommands.Any(name => label.Contains(name, StringComparison.OrdinalIgnoreCase));
     }
 
     // ---------------------------------------------------------------- 2. Move restriction
@@ -113,27 +122,68 @@ public sealed partial class TutorialHooks
 
     // ---------------------------------------------------------------- 3. Forced dice
 
-    /// <summary>Queue the next d20 results, in order. The queue is global: any d20 rolled first
-    /// takes the value. Encounter reset and encounter end empty it.</summary>
-    public void ForceNextD20(params int[] values) => DiceRoller.EnqueueD20(values);
+    private EncounterRuntime? _runtime;
+
+    /// <summary>The session binds the hooks to its runtime at setup. Forced dice and pause points
+    /// then use that runtime's random stream and lifetime.</summary>
+    internal void Bind(EncounterRuntime runtime) => _runtime = runtime;
+
+    /// <summary>Release the binding when it still names <paramref name="runtime"/>.</summary>
+    internal void Unbind(EncounterRuntime runtime)
+    {
+        if (ReferenceEquals(_runtime, runtime)) _runtime = null;
+    }
+
+    /// <summary>The running encounter's runtime. Forcing dice needs one.</summary>
+    private EncounterRuntime BoundRuntime => _runtime
+        ?? throw new InvalidOperationException("Tutorial dice need a running encounter. Force them after the session starts.");
+
+    /// <summary>Queue the next d20 results, in order. Any d20 the encounter rolls first takes the
+    /// value. Encounter reset and encounter end empty the queue.</summary>
+    public void ForceNextD20(params int[] values) => BoundRuntime.Random.EnqueueD20(values);
+
+    /// <summary>Queue one d20, or nothing when it is null (no d20 gives the wanted degree).</summary>
+    public void ForceNextD20(int? value)
+    {
+        if (value is { } d20) ForceNextD20(new[] { d20 });
+    }
 
     /// <summary>Queue the next non-d20 die results (damage, persistent damage), in order.</summary>
-    public void ForceNextDice(params int[] values) => DiceRoller.EnqueueDie(values);
+    public void ForceNextDice(params int[] values) => BoundRuntime.Random.EnqueueDie(values);
 
-    public void ClearForcedDice() => DiceRoller.ClearAllOverrides();
+    /// <summary>Empty the running encounter's dice queues. With no encounter there is nothing to clear.</summary>
+    public void ClearForcedDice() => _runtime?.Random.ClearAllOverrides();
+
+    private bool HasForcedDice => _runtime is { } runtime && (runtime.Random.HasD20Overrides || runtime.Random.HasDieOverrides);
+
+    /// <summary>Empty both dice queues. A forced value nothing used is a script fault: dev builds
+    /// warn with <paramref name="where"/>.</summary>
+    public void DiscardForcedDice(string where)
+    {
+        if (HasForcedDice)
+        {
+            if (Godot.OS.IsDebugBuild()) Godot.GD.PushWarning($"[TutorialHooks] forced dice left unused at {where}.");
+            LeftoverDiceCount++;
+        }
+        ClearForcedDice();
+    }
+
+    /// <summary>How many times <see cref="DiscardForcedDice"/> found unused forced dice. Spikes read it.</summary>
+    public int LeftoverDiceCount { get; private set; }
 
     /// <summary>A d20 that gives <paramref name="degree"/> on the attacker's next Strike against
-    /// the target, read from the live attack bonus (MAP, off-guard included) and AC.</summary>
-    public static int D20For(ICharacter attacker, ICharacter target, DegreeOfSuccess degree)
+    /// the target, read from the live attack bonus (MAP, off-guard included) and AC. Null, with a
+    /// warning, when no d20 gives it: the roll then stays live.</summary>
+    public static int? D20For(ICharacter attacker, ICharacter target, DegreeOfSuccess degree)
         => TutorialDice.ForStrike(attacker, target, degree);
 
     /// <summary>A d20 that gives <paramref name="degree"/> on the actor's skill action (by
-    /// SkillActionCatalog id, e.g. "recall-knowledge") against the target.</summary>
-    public static int D20ForSkill(ICharacter actor, ICharacter target, string actionId, DegreeOfSuccess degree)
+    /// SkillActionCatalog id, e.g. "recall-knowledge") against the target, or null.</summary>
+    public static int? D20ForSkill(ICharacter actor, ICharacter target, string actionId, DegreeOfSuccess degree)
         => TutorialDice.ForSkill(actor, target, actionId, degree);
 
-    /// <summary>A d20 that gives <paramref name="degree"/> for a check with this modifier against this DC.</summary>
-    public static int D20ForCheck(int modifier, int dc, DegreeOfSuccess degree)
+    /// <summary>A d20 that gives <paramref name="degree"/> for a check with this modifier against this DC, or null.</summary>
+    public static int? D20ForCheck(int modifier, int dc, DegreeOfSuccess degree)
         => TutorialDice.ForCheck(modifier, dc, degree);
 
     // ---------------------------------------------------------------- 4. Turn control
@@ -178,6 +228,9 @@ public sealed partial class TutorialHooks
             _forcedReveals[key] = queue = new Queue<CreatureKnowledgeField>();
         queue.Enqueue(field);
     }
+
+    /// <summary>Drop every queued reveal, for a reset or a retry.</summary>
+    public void ClearForcedReveals() => _forcedReveals.Clear();
 
     /// <summary>Up to <paramref name="count"/> queued fields for the species, removed from the queue.</summary>
     internal IReadOnlyList<CreatureKnowledgeField> TakeForcedReveals(string? creatureId, int count)

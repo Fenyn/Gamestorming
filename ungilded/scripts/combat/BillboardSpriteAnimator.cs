@@ -48,6 +48,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     private float _animTimer;
     private int _animFrame;
     private bool _moving;
+    private bool _glowEnabled = true;
     private Camera3D? _camera;
 
     /// <summary>
@@ -143,6 +144,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _animTimer = 0;
         _isHero = true;
         _enemyDefinition = null;
+        BodyHeight = 0f;
         _enemyAnimation.Clear();
         _enemyAttacking = false;
         _swing.Stop();
@@ -169,6 +171,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     {
         Frozen = false;
         _moving = false;
+        _glowEnabled = true;
         _isHero = false;
         _walkSheet = null;
         _swingSheet = null;
@@ -190,11 +193,12 @@ public partial class BillboardSpriteAnimator : Sprite3D
         ApplyEnemyTexture();
         // Transparent headroom is canvas padding, not body height. Use the idle bounds once so
         // attack poses cannot bounce the HP bar and name.
-        BodyHeight = ((Texture?.GetHeight() ?? 0) - definition.FootMarginPixels) * definition.PixelSize;
+        BodyHeight = ((Texture?.GetHeight() ?? 0) - definition.FootMarginPixels) * definition.PixelSize
+            + definition.VisualElevationMetres;
         using var image = Texture?.GetImage();
         if (image != null && Texture != null)
             BodyHeight = (Texture.GetHeight() - definition.FootMarginPixels - image.GetUsedRect().Position.Y)
-                * definition.PixelSize;
+                * definition.PixelSize + definition.VisualElevationMetres;
         ApplyFacing();
     }
 
@@ -204,6 +208,9 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (_isHero || Frozen || _enemyDefinition == null || _enemyAttacking) return false;
         var definition = _enemyDefinition;
         if (definition.Frames == null) return false;
+        if (!_glowEnabled && (name == definition.IdleAnimation || name == definition.MoveAnimation)
+            && !string.IsNullOrEmpty(definition.UnlitAnimation.ToString()))
+            name = definition.UnlitAnimation;
         if (!definition.Frames.HasAnimation(name) || definition.Frames.GetFrameCount(name) == 0)
             name = definition.IdleAnimation;
         if (_enemyAnimation.Animation == name && _enemyAnimation.Playing) return true;
@@ -214,12 +221,23 @@ public partial class BillboardSpriteAnimator : Sprite3D
         return true;
     }
 
+    /// <summary>Select the authored unlit rest clip, if this creature has one. A running attack
+    /// finishes first; its recovery then selects the correct resting clip.</summary>
+    public void SetGlowEnabled(bool enabled)
+    {
+        if (_glowEnabled == enabled) return;
+        _glowEnabled = enabled;
+        if (!_isHero && _enemyDefinition != null && !_enemyAttacking && !Frozen)
+            PlayEnemyAnimation(_moving ? _enemyDefinition.MoveAnimation : _enemyDefinition.IdleAnimation);
+    }
+
     private void ApplyEnemyTexture()
     {
         Texture = _enemyAnimation.Texture;
         if (Texture == null || _enemyDefinition == null) return;
         float margin = _enemyDefinition.FootMarginPixels;
-        Position = new Vector3(0, (Texture.GetHeight() * 0.5f - margin) * _enemyDefinition.PixelSize, 0);
+        Position = new Vector3(0, (Texture.GetHeight() * 0.5f - margin) * _enemyDefinition.PixelSize
+            + _enemyDefinition.VisualElevationMetres, 0);
         ApplyGroundAnchor();
     }
 

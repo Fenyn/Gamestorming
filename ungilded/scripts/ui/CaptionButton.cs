@@ -31,8 +31,8 @@ public partial class CaptionButton : Button
     /// <summary>Inset of a <see cref="FillRow"/> caption from the button's edges, pixels.</summary>
     [Export] public float RowInset { get; set; } = 14f;
 
-    /// <summary>Caption and keycap label styles for this button's surface (the parchment menus
-    /// use dark ink). Empty keeps the labels as authored.</summary>
+    /// <summary>Caption and keycap label styles for this button's surface. Empty keeps the labels
+    /// as authored.</summary>
     [Export] public StringName LabelVariation { get; set; } = "";
     [Export] public StringName DisabledLabelVariation { get; set; } = "";
     [Export] public StringName KeyVariation { get; set; } = "";
@@ -112,10 +112,19 @@ public partial class CaptionButton : Button
         FitToContent();
     }
 
-    /// <summary>Show or hide the keycap, for a menu drawn too small for it to stay legible.</summary>
-    public void SetKeycapShown(bool shown)
+    /// <summary>Set the height the button never shrinks below, in place of the authored one.</summary>
+    public void SetMinHeight(float height)
     {
-        if (GetNodeOrNull<Control>("Content/Keycap") is { } keycap) keycap.Visible = shown;
+        _authoredMinHeight = height;
+        FitToContent();
+    }
+
+    /// <summary>Write the keycap's text, for a key that does not come from the input map (a player
+    /// hotkey). Empty hides the keycap.</summary>
+    public void SetKeyText(string text)
+    {
+        if (KeyLabel != null) KeyLabel.Text = text;
+        if (GetNodeOrNull<Control>("Content/Keycap") is { } keycap) keycap.Visible = text.Length > 0;
     }
 
     public void SetActionText(string text)

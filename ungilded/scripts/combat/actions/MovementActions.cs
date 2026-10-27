@@ -5,6 +5,7 @@ using PF2e.Conditions;
 using PF2e.Core;
 using PF2e.Events;
 using PF2e.Grid;
+using PF2e.Utilities;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -22,12 +23,15 @@ internal sealed class MovementActions
     private readonly BattleGrid _grid;
     private readonly BattleEventEmitter _events;
     private readonly StepAction _step = new();
+    private readonly StrideAction _stride;
     private readonly CrawlAction _crawl = new();
 
-    internal MovementActions(BattleGrid grid, BattleEventEmitter events)
+    /// <param name="stride">The Stride this surface spends, when it needs extra traits (the eidolon's).</param>
+    internal MovementActions(BattleGrid grid, BattleEventEmitter events, StrideAction? stride = null)
     {
         _grid = grid;
         _events = events;
+        _stride = stride ?? new StrideAction();
     }
 
     // ---------------------------------------------------------------- Queries
@@ -40,38 +44,20 @@ internal sealed class MovementActions
     internal HashSet<PF2eVec> GetStepTiles(ICharacter character)
     {
         var result = new HashSet<PF2eVec>();
-        if (character.Actions == null || character.Actions.TotalActionsRemaining <= 0
-            || character.Conditions?.GetActionRestriction(_step, null) != null)
-            return result;
-
         foreach (var neighbor in _grid.GetNeighbors(character.GridPosition))
         {
-            if (StepBlockedReason(character, neighbor) == null)
+            if (_step.CanPerformAt(character, neighbor, _grid))
                 result.Add(neighbor);
         }
         return result;
     }
 
     /// <summary>
-    /// Why a Step to <paramref name="dest"/> is illegal ("Blocked." / "Occupied." / "Difficult
-    /// terrain." / "Too steep."), or null when it is legal. The single source of step legality:
-    /// <see cref="GetStepTiles"/> filters neighbors with it, and CombatSession installs it as the
-    /// engine's StepAction.ValidateDestination. The terrain and elevation clauses mirror the engine's
-    /// own StepAction gates, so a highlighted tile and an accepted Step never disagree: a Step enters
-    /// no difficult terrain and neither scrambles up a cliff (the one-elevation rise the Pathfinder
-    /// allows a Stride) nor drops off one — falling is not careful movement.
+    /// Core destination validation against this session's grid. Safe to install as the optional
+    /// Step callback because this query does not invoke the callback again.
     /// </summary>
     internal string? StepBlockedReason(ICharacter actor, PF2eVec dest)
-    {
-        var tile = _grid.GetTile(dest);
-        if (tile == null || tile.IsBlocked) return "Blocked.";
-        if (!_grid.CanCreatureFit(dest, actor.TileWidth, ignore: actor)) return "Occupied.";
-        if (!_grid.CanTraverseEdge(actor.GridPosition, dest)) return "Too steep.";
-        if (_grid.GetEdgeStepUp(dest, actor.GridPosition) >= TileCornerHeights.FallDamageThreshold)
-            return "Too steep.";
-        if (tile.EffectiveMovementCost > 1) return "Difficult terrain.";
-        return null;
-    }
+        => StepAction.GetDestinationBlockReason(actor, dest, _grid);
 
     internal List<PF2eVec>? GetPathTo(ICharacter character, PF2eVec dest)
     {
@@ -87,17 +73,18 @@ internal sealed class MovementActions
     /// including the per-tile-exit movement-reaction publish (Reactive Strike). Set
     /// <paramref name="triggersReactions"/> false for reaction-free strides (Shielded Stride).
     /// </summary>
-    internal async Task<bool> ExecuteStride(ICharacter character, PF2eVec dest, bool triggersReactions = true)
+    internal async Task<ActionExecutionResult> ExecuteStride(ICharacter character, PF2eVec dest, bool triggersReactions = true)
     {
-        if (MoveLegality.StrideBlockedReason(character) != null) return false;
-        return await Walk(character, dest, SpeedInTiles(character), "strides", triggersReactions);
+        if (MoveLegality.StrideBlockedReason(character) != null) return ActionExecutionResult.Rejected;
+        if (!_stride.CanPerform(character)) return ActionExecutionResult.Rejected;
+        return await Walk(character, dest, SpeedInTiles(character), "strides", triggersReactions, action: _stride);
     }
 
     /// <summary>Crawl to an adjacent tile (1 action, stays prone, provokes like any move action).</summary>
-    internal async Task<bool> ExecuteCrawl(ICharacter character, PF2eVec dest)
+    internal async Task<ActionExecutionResult> ExecuteCrawl(ICharacter character, PF2eVec dest)
     {
-        if (!_crawl.CanPerform(character)) return false;
-        return await Walk(character, dest, 1, "crawls", triggersReactions: true);
+        if (!_crawl.CanPerform(character)) return ActionExecutionResult.Rejected;
+        return await Walk(character, dest, 1, "crawls", triggersReactions: true, action: _crawl);
     }
 
     /// <summary>
@@ -116,97 +103,47 @@ internal sealed class MovementActions
     /// <summary>True when the actor may Crawl now: prone, Speed 10 ft or more, not immobilized.</summary>
     internal bool CanCrawl(ICharacter character) => _crawl.CanPerform(character);
 
-    private async Task<bool> Walk(ICharacter character, PF2eVec dest, int speed, string verb, bool triggersReactions)
+    /// <summary>The double Stride of Sudden Charge: up to 2x Speed along one path, provoking like a
+    /// Stride. It spends no action; the charge action pays for itself. Reports rejection when no path exists.</summary>
+    internal Task<ActionExecutionResult> ExecuteCharge(ICharacter character, PF2eVec dest)
+        => Walk(character, dest, SpeedInTiles(character) * 2, "charges", triggersReactions: true, spendAction: false);
+
+    private async Task<ActionExecutionResult> Walk(ICharacter character, PF2eVec dest, int speed, string verb, bool triggersReactions,
+        bool spendAction = true, BaseAction? action = null)
     {
         using var featGuard=Ungilded.Rules.FeatEncounter.MovementGuard(character);
-        if (speed <= 0) return false;
+        if (speed <= 0) return ActionExecutionResult.Rejected;
 
-        var path = Pathfinder.FindPath(_grid, character.GridPosition, dest, BuildRequest(character, speed));
-        if (path == null || path.Count < 2) return false;
+        var request = BuildRequest(character, speed);
+        request.IsStride = action is not CrawlAction;
+        var path = Pathfinder.FindPath(_grid, character.GridPosition, dest, request);
+        if (path == null || path.Count < 2) return ActionExecutionResult.Rejected;
 
-        if (character.Actions == null || !character.Actions.TryConsumeActions(1))
-            return false;
-
-        // Walk-animation CUE only — deliberately carries NO Path. The per-tile MovementStep events
-        // in the loop below drive the actual segment-by-segment animation so movement reactions
-        // (Reactive Strike) resolve BETWEEN tiles. Emitting the whole path here would animate the
-        // token to the destination before the first tile-exit prompt could appear, and a
-        // reaction-cancelled stride would then teleport it back on MovementCompleted. The presenter
-        // reads a pathless MovementStarted as SetMoving(true) (lowered by MovementCompleted); a
-        // 2-point Path (Step / EmitPositionSync) still animates immediately as a slide.
-        await _events.Emit(new BattleEvent
+        if (spendAction)
         {
-            Type = BattleEventType.MovementStarted,
-            Source = character,
-            Description = $"{character.Name} {verb} {(path.Count - 1) * FeetPerTile} ft"
-        });
-
-        for (int i = 1; i < path.Count; i++)
-        {
-            var from = path[i - 1];
-            var to = path[i];
-
-            var args = new BeforeMoveEventArgs(character, from, to, path.Count, path.Count * FeetPerTile);
-            MovementEvents.FireBeforeMove(args);
-
-            // Publish the AoO/Reactive-Strike check at the tile-exit point (the FROM tile the reactor
-            // threatens), mirroring AITurnExecutor.ExecuteMove. Gated on an active subscriber so a
-            // stride with no ReactionManager present does not throw. Awaited: an interactive reaction
-            // prompt may suspend the walk here; a reaction that drops the mover (setting
-            // args.Cancelled) has fully resolved when the await completes.
-            if (triggersReactions && !args.Cancelled
-                && ReactionEvents.HasMovementReactionSubscriber)
-            {
-                await ReactionEvents.CheckMovementReactions(args);
-            }
-
-            if (args.Cancelled || character.Health?.IsAlive != true
-                || character.Conditions?.HasCondition(Condition.Unconscious) == true)
-            {
-                // The actor has not left this tile. Re-placing it would restore a slain
-                // creature to occupancy after the reaction's death event removed it.
-                // Reconcile-only: no MovementStep ran for this tile, so the token still sits on the
-                // FROM tile. MovementCompleted snaps to the authoritative GridPosition (== from) —
-                // never a teleport back across the already-animated segments.
-                await _events.Emit(BattleEventType.MovementCompleted, source: character,
-                    description: $"{character.Name} movement interrupted!");
-                return true;
-            }
-
-            _grid.MoveCreature(character, to);
-
-            // Animate exactly this one segment now that the tile-exit reaction has resolved. The
-            // 2-point Path is the animation payload; the presenter tweens from -> to without toggling
-            // the walk state (raised by MovementStarted, lowered by MovementCompleted).
-            await _events.Emit(new BattleEvent
-            {
-                Type = BattleEventType.MovementStep,
-                Source = character,
-                Path = new List<PF2eVec> { from, to }
-            });
+            var commitment = (action ?? _stride).CommitCost(character);
+            if (commitment != ActionCommitResult.Committed)
+                return commitment == ActionCommitResult.Disrupted ? ActionExecutionResult.Disrupted : ActionExecutionResult.Rejected;
         }
-
-        await _events.Emit(BattleEventType.MovementCompleted, source: character);
-        return true;
+        var result = await MovementExecutor.WalkAsync(_grid, character, path, _events.Emit,
+            $"{character.Name} {verb} {(path.Count - 1) * FeetPerTile} ft", triggersReactions, true, null, null,
+            PF2e.Data.MovementMode.Land, action is not CrawlAction);
+        if (action is StrideAction && result == ActionExecutionResult.Completed && character.GridPosition == path[^1])
+            await StrideEnd.CheckAsync(character, path[^2], _events);
+        return result;
     }
 
     /// <summary>Step to an adjacent tile (1 action, no reactions).</summary>
-    internal async Task<bool> ExecuteStep(ICharacter character, PF2eVec dest)
+    internal async Task<ActionExecutionResult> ExecuteStep(ICharacter character, PF2eVec dest)
     {
         var from = character.GridPosition;
         _step.Destination = dest;
-        if (!_step.CanPerform(character))
-            return false;
-
-        // Execute consumes the action and sets GridPosition, but does NOT update grid occupancy.
-        _step.Execute(character);
-
-        // Rewind GridPosition so MoveCreature clears the *old* tile before occupying the new one.
-        character.GridPosition = from;
-        _grid.MoveCreature(character, dest);
+        var result = _step.ExecuteWithResult(character, grid: _grid);
+        if (result != ActionExecutionResult.Completed)
+            return result;
 
         await _events.EmitPositionSync(character, from, $"{character.Name} Steps");
-        return true;
+        return ActionExecutionResult.Completed;
     }
 
     // ---------------------------------------------------------------- Helpers
@@ -234,20 +171,29 @@ internal sealed class MovementActions
         return result;
     }
 
+    /// <summary>
+    /// The mover's own request, as AITurnExecutor builds it. House rule (C-06): a mover two or more
+    /// tiles wide may squeeze through a gap one size narrower at half Speed and is Squeezed inside it.
+    /// </summary>
     internal static PathfindingRequest BuildRequest(ICharacter character, int maxDistance) => new()
     {
         Origin = character.GridPosition,
         MaxDistance = maxDistance,
         TileWidth = character.TileWidth,
         MaxStepUpElevations = 1,
-        OriginTeamId = character.TeamId
+        OriginTeamId = character.TeamId,
+        Mover = character,
+        IsStride = character.Conditions?.HasCondition(Condition.Prone) != true,
+        CanSqueeze = character.TileWidth > 1,
     };
 
+    /// <summary>Speed after armour, status penalties, Squeezed and bonuses, in whole tiles.</summary>
     internal static int SpeedInTiles(ICharacter character)
     {
-        int feet = character.StatProvider?.BaseSpeedInFeet
-                   ?? character.CreatureStats?.BaseSpeedInFeet
-                   ?? 25;
-        return feet / FeetPerTile;
+        if (character.StatProvider == null && character.CreatureStats == null) return DefaultSpeedFeet / FeetPerTile;
+        return StatsCalculator.GetEffectiveSpeed(character) / FeetPerTile;
     }
+
+    /// <summary>Speed of a combatant with no stat source (bare test doubles).</summary>
+    private const int DefaultSpeedFeet = 25;
 }

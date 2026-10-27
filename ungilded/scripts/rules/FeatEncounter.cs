@@ -22,23 +22,21 @@ public static class FeatEncounter
         void Start(ICharacter actor)
         {
             if (actor!=c || s.Epoch!=epoch) return;
-            foreach (var tumble in c.Features.ActiveFeatures.OfType<ScopedTumbleBehindFeat>()) tumble.OnRevoked(c,c.RuleEvents);
             if (!s.PsiUnleashed || WayfarerFeature.State(c).PsycheTurns<=0) s.PsiStrikes=false;
-            s.Turn++; s.ReachSequence=-1; s.PsiUsed=false; s.Parrying=false;
+            s.Turn++; s.PsiUsed=false; s.Parrying=false;
             c.Modifiers.RemoveModifier(s.BuffId);
             EidolonLink.For(c)?.Eidolon.Modifiers.RemoveModifier(s.BuffId);
             s.Reinforced=false;
             if (RosterFeats.Has(c,"quick-shield-block")) c.Actions.GrantBonusReaction(BonusReactionType.ShieldBlock);
         }
         void Cast(ICharacter actor) { if (actor==c) s.LastSpellSequence=c.Combat.ActionSequence; }
-        turns.OnTurnStart+=Start; SpellCastAction.OnSpellCasted+=Cast;
-        return new Release(()=> { turns.OnTurnStart-=Start; SpellCastAction.OnSpellCasted-=Cast; if(s.Epoch==epoch)s.Clear(c); });
+        var events = EncounterBinding.Events(turns);
+        turns.OnTurnStart+=Start; events.SpellCasted+=Cast;
+        return new Release(()=> { turns.OnTurnStart-=Start; events.SpellCasted-=Cast; if(s.Epoch==epoch)s.Clear(c); });
     }
     public static void Prepare(IReadOnlyList<ICharacter> team)
     {
-        foreach (var scout in team.Where(c=>RosterFeats.Has(c,"scouts-warning")))
-            foreach (var ally in team.Where(c=>c!=scout))
-                ally.Modifiers.AddModifier(new ConditionModifier { Source="Scout's Warning",SourceInstanceId=State(ally).BuffId,TargetStat=StatType.Initiative,Type=ModifierType.Circumstance,Value=1 });
+        // Initiative warnings resolve in Core immediately before initiative is rolled.
     }
     public static IDisposable MovementGuard(ICharacter c)
     {
@@ -66,8 +64,7 @@ public static class FeatEncounter
 public sealed class FeatState
 {
     public Guid Epoch,BuffId=Guid.NewGuid();
-    public int ReachActions;
-    public int Turn,ReachSequence=-1,LastSpellSequence=-1,UnleashSequence=-1,PsiTurns;
+    public int Turn,LastSpellSequence=-1,UnleashSequence=-1,PsiTurns;
     public bool Aiming,DeadlyAim,Parrying,Reinforced,PsiStrikes,PsiUsed,PsiUnleashed;
     public PF2e.Equipment.WeaponInstance? PsiWeapon;
     public ICharacter? WardTarget;
@@ -77,7 +74,7 @@ public sealed class FeatState
     {
         c.Actions?.TryConsumeBonusReaction(BonusReactionType.ShieldBlock);
         c.Modifiers.RemoveModifier(BuffId); EidolonLink.For(c)?.Eidolon.Modifiers.RemoveModifier(BuffId);
-        Turn=0; ReachSequence=LastSpellSequence=-1; Aiming=DeadlyAim=Parrying=Reinforced=PsiStrikes=PsiUsed=false;
+        Turn=0; LastSpellSequence=-1; Aiming=DeadlyAim=Parrying=Reinforced=PsiStrikes=PsiUsed=false;
         WardTarget=null; WardAC=WardSave=0; PsiWeapon=null; PsiUnleashed=false;
     }
 }

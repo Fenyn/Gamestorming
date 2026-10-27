@@ -151,6 +151,7 @@ public partial class PrologueRunSpike : SpikeBase
     private void OnPrepared(int index)
     {
         int attempt = _prepares[index] = _prepares.GetValueOrDefault(index) + 1;
+        NoteKit(index, attempt);
         var hooks = _runner.Hooks;
         if (!_pulseWatched)
         {
@@ -243,6 +244,7 @@ public partial class PrologueRunSpike : SpikeBase
         CheckFlaskThrows();
         CheckTreatWounds();
         CheckDeathDust();
+        CheckKit();
     }
 
     /// <summary>Every focused tip cut out something on screen and kept its box on screen and off the

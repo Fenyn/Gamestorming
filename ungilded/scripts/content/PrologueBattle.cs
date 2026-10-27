@@ -53,7 +53,8 @@ public sealed record PrologueBattle
     {
         if (enemies.Count != Enemies.Count)
             throw new ArgumentException($"[PrologueBattle] {Id} expects {Enemies.Count} enemies, got {enemies.Count}.");
-        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, RngSeed = rngSeed };
+        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, RngSeed = rngSeed,
+            MapKey = $"prologue/{Id}" };
         setup.Party.Add((player, Anchor(PlayerAnchor)));
         setup.Party.Add((friend, Anchor(FriendAnchor)));
         for (int i = 0; i < enemies.Count; i++)

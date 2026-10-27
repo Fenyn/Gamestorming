@@ -12,7 +12,10 @@ public partial class CombatSmokeSpike
     private void CheckKills(List<BattleEvent> presented)
     {
         var deaths = presented.Select((e, i) => (e, i)).Where(p => p.e.Type == BattleEventType.CreatureDied).ToList();
-        Check($"the fight had a kill ({deaths.Count})", deaths.Count > 0);
+        // The torch run spends the Friend's turn on its forecasts, so its fight may end the check window
+        // without a kill; the default run keeps the kill as a requirement.
+        if (TorchRun && deaths.Count == 0) GD.Print("[CombatSmoke] the torch run had no kill; kill checks skipped");
+        else Check($"the fight had a kill ({deaths.Count})", deaths.Count > 0);
         foreach (var (death, at) in deaths)
         {
             var dead = death.Source!;

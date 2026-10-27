@@ -7,15 +7,17 @@ using PF2e.Data;
 using PF2e.Equipment;
 using PF2e.Import;
 using PF2e.RuleEvents;
+using Ungilded.Characters;
 using Ungilded.Presets;
 
 namespace Ungilded.Content;
 
 /// <summary>
 /// The two Prologue pregens (spec section 4), level 1 only. The Player is a Guard Fighter with a
-/// longsword, scale mail and a steel shield. The Friend is a Criminal Alchemist (Bomber) with a
-/// dagger, leather armour, Sneak Attack 1d6 and two lesser acid flasks. Both are Wintertouched
-/// Humans. Requires GameDataLoader (equipment comes from the packs).
+/// longsword, scale mail and a steel shield, and a torch in the pack. The Friend is a Criminal Alchemist (Bomber) with a
+/// dagger, leather armour, Sneak Attack 1d6, and the versatile vials and lesser acid flasks of her
+/// daily preparations. Both are Wintertouched Humans. Requires GameDataLoader (equipment comes from
+/// the packs).
 /// </summary>
 public static class PrologueCast
 {
@@ -24,15 +26,17 @@ public static class PrologueCast
     public const string PlayerName = "The Player";
     public const string FriendName = "The Friend";
     public const int Level = 1;
-    public const int FriendAcidFlasks = 2;
     public const int FriendSneakAttackDie = 6;
+
+    /// <summary>The formula the Friend makes with Advanced Alchemy each morning.</summary>
+    public const string FriendDailyFormula = AlchemicalItems.AcidFlaskLesserId;
 
     /// <summary>General Training takes Intimidating Prowess when the Player qualifies and
     /// Intimidating Glare otherwise. At level 1 the Player does not qualify.</summary>
     public static PF2eCharacter BuildPlayer(int teamId = 1)
     {
         var generalPick = PrologueOrigins.IntimidatingProwess();
-        return Assemble(new HeroSpec
+        var player = Assemble(new HeroSpec
         {
             Id = PlayerId,
             Name = PlayerName,
@@ -57,9 +61,13 @@ public static class PrologueCast
             // Prerequisites read skills, so the pick is checked once skills are trained.
             GeneralFeat = c => generalPick.MeetsPrerequisites(c) ? generalPick : PrologueOrigins.IntimidatingGlare(),
         });
+        // Sword and shield fill both hands, so the torch stays in the pack and no hand or roll changes.
+        player.Equipment.CarryItem(LightItems.Create(LightItems.TorchId));
+        return player;
     }
 
-    public static PF2eCharacter BuildFriend(int teamId = 1, int acidFlasks = FriendAcidFlasks)
+    /// <summary>The Friend after her daily preparations (<see cref="PrepareFriendDay"/>).</summary>
+    public static PF2eCharacter BuildFriend(int teamId = 1)
     {
         var character = Assemble(new HeroSpec
         {
@@ -94,9 +102,21 @@ public static class PrologueCast
                 AlchemicalItems.FrostVialLesserId,
                 AlchemicalItems.ElixirOfLifeMinorId),
         });
-        // Encounter loadout only: no daily preparations, so no versatile vials or infused items.
-        character.Equipment.Consumables.SetCount(AlchemicalItems.AcidFlaskLesserId, acidFlasks);
+        PrepareFriendDay(character);
         return character;
+    }
+
+    /// <summary>
+    /// The Friend's daily preparations (Player Core 2, house rule 2026-10-23): versatile vials up to
+    /// 2 + Int, and Advanced Alchemy fills its whole batch (4 + Int) with lesser acid flasks. Every
+    /// item is infused; the previous day's are destroyed first.
+    /// </summary>
+    public static AlchemistPreparationResult PrepareFriendDay(ICharacter friend)
+    {
+        int batch = AlchemistDailyPreparation.GetAdvancedAlchemyLimit(friend);
+        var formulas = new string[batch];
+        Array.Fill(formulas, FriendDailyFormula);
+        return AlchemistDailyPreparation.Prepare(friend, formulas);
     }
 
     /// <summary>Base 10 plus 2 per boost, 1 per boost once a score is 18 or more (Player Core).</summary>
@@ -132,14 +152,15 @@ public static class PrologueCast
     private static PF2eCharacter Assemble(HeroSpec spec)
     {
         var ancestry = PrologueOrigins.Human();
-        var modifiers = new ModifierStack();
-        var stats = new PF2eCharacterStats(modifiers)
+        var character = CharacterFactory.Build(new CharacterBuildSpec
         {
-            CharacterClass = spec.Class,
+            Id = spec.Id,
+            Name = spec.Name,
+            TeamId = spec.TeamId,
+            Class = spec.Class,
             Ancestry = ancestry,
             Heritage = PrologueOrigins.Wintertouched(),
             Background = spec.Background,
-            Level = Level,
             Strength = ScoreFor(AbilityScore.Strength, spec.Boosts),
             Dexterity = ScoreFor(AbilityScore.Dexterity, spec.Boosts),
             Constitution = ScoreFor(AbilityScore.Constitution, spec.Boosts),
@@ -147,69 +168,28 @@ public static class PrologueCast
             Wisdom = ScoreFor(AbilityScore.Wisdom, spec.Boosts),
             Charisma = ScoreFor(AbilityScore.Charisma, spec.Boosts),
             BaseSpeedInFeet = ancestry.BaseSpeedInFeet,
-        };
-
-        var character = new PF2eCharacter
-        {
-            Id = spec.Id,
-            Name = spec.Name,
-            TeamId = spec.TeamId,
-            Stats = stats,
-            StatProvider = stats,
-            Modifiers = modifiers,
-            Combat = new CombatState(),
-            RuleEvents = new RuleEventBus(),
-            Actions = new ActionResource(),
             BuildChoices = new CharacterBuildChoices
             {
                 ChosenWeaponGroup = spec.WeaponGroup,
                 FormulaBook = spec.FormulaBook,
             },
-        };
-
-        character.DefenseProfile = new DefenseProfile(character.RuleEvents);
-        character.Health = new Health(character, usesDying: true);
-        character.Health.Initialize();
-        character.CooldownTracker = new AbilityCooldownTracker();
-
-        var appendages = new AppendageTracker(AppendageLayout.Humanoid());
-        character.Appendages = appendages;
-        ShieldManager? shield = null;
-        if (spec.ShieldSlug != null)
-        {
-            shield = new ShieldManager(character, appendages);
-            shield.SetEquippedShield(Equipment(spec.ShieldSlug).ToShieldDefinition());
-        }
-        character.Equipment = new EquipmentHolder(appendages, shield!, modifiers);
-        character.Equipment.SetStartingLoadout(
-            mainHand: spec.MainHand,
-            offHand: null,
-            armor: spec.ArmorSlug != null ? Equipment(spec.ArmorSlug).ToArmorDefinition() : null);
-        character.Equipment.Initialize();
-
-        character.Conditions = new ConditionTracker(character, character.Actions, modifiers, character.DefenseProfile);
-        character.Health.DyingSystem = new DyingSystem(character, character.Health, character.Conditions);
-
-        character.Skills = new SkillProficiencies();
-        character.Skills.ApplyClassSkills(spec.Class);
-        foreach (var skill in spec.Background.GrantedSkills)
-            character.Skills.SetProficiency(skill, ProficiencyLevel.Trained);
-        foreach (var skill in spec.ChosenSkills)
-            character.Skills.SetProficiency(skill, ProficiencyLevel.Trained);
-        foreach (string lore in spec.Lores)
-            character.Skills.SetSpecificLore(lore, ProficiencyLevel.Trained);
-
-        var features = new FeatureHolder();
-        character.Features = features;
-        features.Initialize(character);
-        foreach (var feat in spec.Feats)
-            features.AddChosenFeat(new LeveledFeature { Level = Level, Feature = feat });
-        features.AddChosenFeat(new LeveledFeature { Level = Level, Feature = spec.GeneralFeat(character) });
-        features.ResolveAndGrantFeatures();
+            MainHand = spec.MainHand,
+            Armor = spec.ArmorSlug != null ? Equipment(spec.ArmorSlug).ToArmorDefinition() : null,
+            Shield = spec.ShieldSlug != null ? Equipment(spec.ShieldSlug).ToShieldDefinition() : null,
+            TrainedSkills = spec.ChosenSkills,
+            TrainedLores = spec.Lores,
+            ChooseFeats = c => ChooseFeats(spec, c),
+        });
 
         character.Health.Initialize();
         character.Actions.RefillActions();
         return character;
+    }
+
+    private static IEnumerable<CharacterFeature> ChooseFeats(HeroSpec spec, PF2eCharacter character)
+    {
+        foreach (var feat in spec.Feats) yield return feat;
+        yield return spec.GeneralFeat(character);
     }
 
     private static WeaponDefinition Weapon(string slug) => Equipment(slug).ToWeaponDefinition();

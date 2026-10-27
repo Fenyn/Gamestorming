@@ -76,4 +76,94 @@ public static class EncounterTables
     {
         DisplayName = "Giant Stag Beetle", Pack = "pathfinder-monster-core", Slug = "giant-stag-beetle",
     };
+
+    public static readonly CreatureRef FlashBeetle = new()
+    {
+        DisplayName = "Flash Beetle", Pack = "pathfinder-monster-core", Slug = "flash-beetle",
+    };
+
+    public static readonly CreatureRef GuardDog = new()
+    {
+        DisplayName = "Guard Dog", Pack = "pathfinder-monster-core", Slug = "guard-dog",
+    };
+
+    public static readonly CreatureRef SkeletonGuard = new()
+    {
+        DisplayName = "Skeleton Guard", Pack = "pathfinder-monster-core", Slug = "skeleton-guard",
+    };
+
+    public static readonly CreatureRef SkeletalChampion = new()
+    {
+        DisplayName = "Skeletal Champion", Pack = "pathfinder-monster-core", Slug = "skeletal-champion",
+    };
+
+    public static readonly CreatureRef Mitflit = new()
+    {
+        DisplayName = "Mitflit", Pack = "pathfinder-monster-core", Slug = "mitflit",
+    };
+
+    public static readonly CreatureRef HalflingStreetWatcher = new()
+    {
+        DisplayName = "Halfling Street Watcher", Pack = "pathfinder-monster-core", Slug = "halfling-street-watcher",
+    };
+
+    public static readonly CreatureRef SewerOoze = new()
+    {
+        DisplayName = "Sewer Ooze", Pack = "pathfinder-monster-core", Slug = "sewer-ooze",
+    };
+
+    public static readonly CreatureRef Compsognathus = new()
+    {
+        DisplayName = "Compsognathus", Pack = "pathfinder-monster-core", Slug = "compsognathus",
+    };
+
+    public static readonly CreatureRef Grindylow = new()
+    {
+        DisplayName = "Grindylow", Pack = "pathfinder-monster-core", Slug = "grindylow",
+    };
+
+    public static readonly CreatureRef Homunculus = new()
+    {
+        DisplayName = "Homunculus", Pack = "pathfinder-monster-core", Slug = "homunculus",
+    };
+
+    public static readonly CreatureRef Eagle = new()
+    {
+        DisplayName = "Eagle", Pack = "pathfinder-monster-core", Slug = "eagle",
+    };
+
+    public static readonly CreatureRef Bloodseeker = new()
+    {
+        DisplayName = "Bloodseeker", Pack = "pathfinder-bestiary", Slug = "bloodseeker",
+    };
+
+    public static readonly CreatureRef Sprigjack = new()
+    {
+        DisplayName = "Sprigjack", Pack = "pathfinder-monster-core", Slug = "sprigjack",
+    };
+
+    public static readonly CreatureRef AzarketiCrabCatcher = new()
+    {
+        DisplayName = "Azarketi Crab Catcher", Pack = "pathfinder-monster-core", Slug = "azarketi-crab-catcher",
+    };
+
+    public static readonly CreatureRef GiantCentipede = new()
+    {
+        DisplayName = "Giant Centipede", Pack = "pathfinder-monster-core", Slug = "giant-centipede",
+    };
+
+    public static readonly CreatureRef CrawlingHand = new()
+    {
+        DisplayName = "Crawling Hand", Pack = "pathfinder-monster-core", Slug = "crawling-hand",
+    };
+
+    public static readonly CreatureRef AnimatedBroom = new()
+    {
+        DisplayName = "Animated Broom", Pack = "pathfinder-monster-core", Slug = "animated-broom",
+    };
+
+    public static readonly CreatureRef ZombieShambler = new()
+    {
+        DisplayName = "Zombie Shambler", Pack = "pathfinder-monster-core", Slug = "zombie-shambler",
+    };
 }

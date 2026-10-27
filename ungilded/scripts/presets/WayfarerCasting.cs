@@ -5,13 +5,15 @@ using Ungilded.Data;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
+using PF2e.RuleEvents.Features;
 using PF2e.Spellcasting;
+using PF2e.Spellcasting.Catalog;
 
 namespace Ungilded.Presets;
 
 internal static class WayfarerCasting
 {
-    internal static SpellcastingSource? Source(string name, int level)
+    internal static SpellcastingSource? Source(string name, int level, SpellcastingTradition? tradition = null)
     {
         if (name is "Barbarian" or "Monk" or "Ranger" or "Thaumaturge" or "Swashbuckler") return null;
         bool prepared = name is "Witch" or "Druid" or "Magus" or "Champion";
@@ -19,7 +21,7 @@ internal static class WayfarerCasting
         {
             SourceName = $"{name} spellcasting", CastingType = prepared ? SpellcastingType.Prepared : SpellcastingType.Spontaneous,
             KnowledgeType = name == "Druid" ? SpellKnowledgeType.TraditionList : prepared ? SpellKnowledgeType.Spellbook : SpellKnowledgeType.Repertoire,
-            Tradition = name switch
+            Tradition = tradition is { } chosen && chosen != SpellcastingTradition.None ? chosen : name switch
             {
                 "Witch" or "Druid" or "Summoner" or "Sorcerer" => SpellcastingTradition.Primal,
                 "Champion" or "Oracle" => SpellcastingTradition.Divine,
@@ -32,6 +34,7 @@ internal static class WayfarerCasting
             },
             ProgressionFormula = SpellProgressionFormula.Explicit, ExplicitSlotsByRank = Slots(name, level),
             CantripsKnown = name == "Champion" ? 0 : 5,
+            UsesSignatureSpells = name == "Sorcerer",
         };
     }
 
@@ -60,12 +63,16 @@ internal static class WayfarerCasting
         if (casting == null) return;
         casting.Sources[0].ExplicitSlotsByRank = Slots(spec.IntendedClass, c.Stats.Level);
         casting.RecalculateMaxSlots();
+        var gifts = Gifts(c);
+        foreach (var gift in gifts.Where(s => s.Spell.IsCantrip))
+            if (!casting.Cantrips.Any(s => IsGift(c, s))) casting.Cantrips.Insert(0, gift);
         foreach (var id in spec.Cantrips)
         {
             var spell = PresetSpells.Get(id);
-            if (spell != null && !casting.Cantrips.Any(s=>s.SpellId==spell.SpellId)) casting.Cantrips.Add(spell);
+            if (spell != null && !casting.Cantrips.Any(s => s.SpellId == spell.SpellId || SameSpell(s, spell))) casting.Cantrips.Add(spell);
         }
-        var known = spec.Spells.Distinct().Select(PresetSpells.Get).Where(s => s != null).Cast<SpellCastAction>().ToArray();
+        var known = spec.Spells.Distinct().Select(PresetSpells.Get).Where(s => s != null).Cast<SpellCastAction>()
+            .Where(s => !gifts.Any(g => SameSpell(g, s))).ToArray();
         if (casting.IsPreparedCaster)
         {
             var preparations = new List<SpellAction>();
@@ -84,25 +91,104 @@ internal static class WayfarerCasting
         }
         else
         {
+            var focus = casting.LeveledSpells.Where(s => s.Spell.IsFocusSpell).ToList();
             casting.LeveledSpells.Clear();
-            foreach (var spell in known.Where(s => s.Spell.SpellLevel <= casting.HighestSlotRank))
+            foreach (var spell in gifts.Where(s => !s.Spell.IsCantrip && s.Spell.SpellLevel <= casting.HighestSlotRank)
+                .Concat(known.Where(s => s.Spell.SpellLevel <= casting.HighestSlotRank)))
             {
                 casting.LearnSpell(spell);
                 casting.LeveledSpells.Add(spell);
             }
+            casting.LeveledSpells.AddRange(focus);
         }
-        if (spec.IntendedClass is "Sorcerer" or "Psychic")
-        {
-            for (int i=0;i<casting.LeveledSpells.Count;i++)
-                if (casting.LeveledSpells[i] is SpellCastAction spell && spell is not Ungilded.Rules.NativeSpell)
-                    casting.LeveledSpells[i] = new Ungilded.Rules.NativeSpell(spell,spec.IntendedClass);
-            for (int i=0;i<casting.Cantrips.Count;i++)
-                if (casting.Cantrips[i] is SpellCastAction spell && spell is not Ungilded.Rules.NativeSpell)
-                    casting.Cantrips[i] = new Ungilded.Rules.NativeSpell(spell,spec.IntendedClass);
-        }
+        RefreshSignatures(c);
         if (!fresh) return;
         Ungilded.Rules.WayfarerFeature.State(c).Cursebound=0;
         casting.RefillSlots();
         casting.RefillFocusPoints();
+    }
+
+    internal static string BaseId(SpellAction spell) => spell.SpellId.Split("-rank-")[0];
+
+    /// <summary>The spell at another rank. Every rank copy shares one Identity, so Core treats them as one repertoire spell.</summary>
+    internal static SpellCastAction Ranked(SpellCastAction spell, int rank)
+    {
+        spell.Spell.Identity ??= new SpellIdentity { SpellName = spell.ActionName };
+        var copy = PresetSpells.AtRank(spell, rank);
+        copy.Spell.Identity ??= spell.Spell.Identity;
+        return copy;
+    }
+
+    private static bool SameSpell(SpellAction a, SpellAction b) => Canonical(BaseId(a)) == Canonical(BaseId(b));
+    private static string Canonical(string id) => SpellCatalog.Resolve(id) ?? id;
+
+    /// <summary>The bloodline's gift spells up to the highest slot rank, cantrip first. Gifts ignore the tradition.</summary>
+    internal static List<SpellCastAction> Gifts(PF2eCharacter c)
+    {
+        var result = new List<SpellCastAction>();
+        var bloodline = SorcererBloodlineFeature.Get(c);
+        if (bloodline == null || c.Spellcasting == null) return result;
+        int top = c.Spellcasting.HighestSlotRank;
+        for (int rank = 0; rank <= Math.Min(top, BloodlineDefinition.MaxGiftRank); rank++)
+        {
+            string? id = bloodline.Bloodline.GetGiftSpellId(rank, bloodline.Choice);
+            if (string.IsNullOrEmpty(id) || ResolveGift(id) is not { } spell) continue;
+            if (rank > 0 && spell.Spell.SpellLevel < rank) spell = Ranked(spell, rank);
+            result.Add(spell);
+        }
+        return result;
+    }
+
+    private static SpellCastAction? ResolveGift(string id)
+    {
+        if (SpellDatabase.Instance?.GetById(id) is SpellCastAction spell) return spell;
+        return SpellCatalog.TryCreate(id, out var created) ? created : null;
+    }
+
+    /// <summary>True when the spell is the bloodline's gift spell at its rank.</summary>
+    internal static bool IsGift(ICharacter c, SpellAction spell)
+    {
+        var bloodline = SorcererBloodlineFeature.Get(c);
+        if (bloodline == null || spell?.Spell == null || spell.Spell.IsFocusSpell) return false;
+        int rank = spell.Spell.SpellLevel;
+        if (rank > BloodlineDefinition.MaxGiftRank) return false;
+        string? gift = bloodline.Bloodline.GetGiftSpellId(rank, bloodline.Choice);
+        return !string.IsNullOrEmpty(gift) && Canonical(gift) == Canonical(BaseId(spell));
+    }
+
+    /// <summary>True when the spell id, or the Core spell it aliases, is one of the bloodline's gift spells at any rank.</summary>
+    internal static bool IsGiftId(ICharacter c, string spellId)
+    {
+        var bloodline = SorcererBloodlineFeature.Get(c);
+        if (bloodline == null) return false;
+        string canonical = Canonical(spellId.Split("-rank-")[0]);
+        return bloodline.GiftSpellIds(BloodlineDefinition.MaxGiftRank).Any(id => Canonical(id) == canonical);
+    }
+
+    /// <summary>
+    /// Signature spells for each rank with slots: the saved pick when it is in the repertoire at that rank,
+    /// otherwise the gift spell, otherwise the first repertoire spell of the rank.
+    /// </summary>
+    internal static Func<ICharacter, IEnumerable<SpellAction>> SignatureSelector(Func<int, string?>? picks) => c => Select(c, picks);
+
+    private static IEnumerable<SpellAction> Select(ICharacter c, Func<int, string?>? picks)
+    {
+        var casting = c.Spellcasting;
+        if (casting == null) yield break;
+        for (int rank = 1; rank <= 10; rank++)
+        {
+            if (casting.GetMaxSlots(rank) <= 0) continue;
+            var candidates = casting.LeveledSpells.Where(s => !s.Spell.IsFocusSpell && s.Spell.SpellLevel == rank).ToArray();
+            string? id = picks?.Invoke(rank);
+            var chosen = candidates.FirstOrDefault(s => id != null && BaseId(s) == id)
+                ?? candidates.FirstOrDefault(s => IsGift(c, s)) ?? candidates.FirstOrDefault();
+            if (chosen != null) yield return chosen;
+        }
+    }
+
+    internal static void RefreshSignatures(ICharacter c)
+    {
+        foreach (var feature in c.Features?.ActiveFeatures.OfType<SignatureSpellsFeature>() ?? Enumerable.Empty<SignatureSpellsFeature>())
+            feature.RefreshSelections(c);
     }
 }

@@ -5,6 +5,7 @@ using PF2e.Equipment;
 using Ungilded.Combat;
 using Ungilded.Content;
 using Ungilded.Story;
+using EncounterOutcome = Ungilded.Story.EncounterOutcome;
 using DamageType = PF2e.Data.DamageType;
 
 namespace Ungilded.Tutorial.Encounters;
@@ -105,10 +106,10 @@ internal sealed partial class Encounter3Script : EncounterScript
         if (!await Move(player, "e3_02_move", TutorialFocus.GuideTiles, "Stride next to the front rat.")) return;
 
         S.TargetOnly(_rat1);
-        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), 6);
+        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), PlayerOrderKind.Strike, _rat1, 6);
         if (!await Act(player, Strike, "e3_03_strike", StrikeAt(_rat1), StrikeRat)) return;
 
-        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), 1);
+        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Hit), PlayerOrderKind.Strike, _rat1, 1);
         await Act(player, Strike, "e3_04_strike_map", StrikeAt(_rat1), "Strike again at -5 MAP.", "-5 MAP");
         S.Unlock();
     }
@@ -170,22 +171,22 @@ internal sealed partial class Encounter3Script : EncounterScript
             string.Format(FlankedTip, $"1d{PrologueCast.FriendSneakAttackDie}"), "off-guard", "Sneak Attack");
 
         S.TargetOnly(_rat1);
-        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Crit), 6);
+        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat1, EncounterStage.Crit), PlayerOrderKind.Strike, _rat1, 6);
         if (!await Act(player, Strike, "e3_10_strike", StrikeAt(_rat1), "Strike the flanked rat.")) return;
         await S.Rule("e3_11_crit", TutorialFocus.RollBanner, CritPopup, "critical hit");
 
         S.TargetOnly(_rat2);
         S.ForceOnCommit(() =>
         {
-            int d20 = TutorialRolls.Strike(player, _rat2, EncounterStage.Fumble);
+            int? d20 = TutorialRolls.Strike(player, _rat2, EncounterStage.Fumble);
             _fumbleByNaturalOne = TutorialRolls.FumbleByNaturalOne(player, _rat2, d20);
             return d20;
-        });
+        }, PlayerOrderKind.Strike, _rat2);
         if (!await Act(player, Strike, "e3_12_strike_map", StrikeAt(_rat2), StrikeNextStep, "-5 MAP")) return;
         await S.Rule("e3_12b_fumble", TutorialFocus.RollBanner,
             _fumbleByNaturalOne ? FumbleNaturalTip : FumbleMarginTip, "critical miss");
 
-        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat2, EncounterStage.Hit), 1);
+        S.ForceOnCommit(() => TutorialRolls.Strike(player, _rat2, EncounterStage.Hit), PlayerOrderKind.Strike, _rat2, 1);
         await Act(player, Strike, "e3_13_strike_map", StrikeAt(_rat2), "Strike again at -10 MAP.", "-10 MAP");
         S.Unlock();
     }
@@ -203,7 +204,7 @@ internal sealed partial class Encounter3Script : EncounterScript
                 "Stride to flank this rat too.")) return;
 
         S.TargetOnly(_rat2);
-        S.ForceOnCommit(() => TutorialRolls.Strike(friend, _rat2, EncounterStage.Hit), 2, 3);
+        S.ForceOnCommit(() => TutorialRolls.Strike(friend, _rat2, EncounterStage.Hit), PlayerOrderKind.Strike, _rat2, 2, 3);
         if (!await Act(friend, Strike, "e3_17_sneak", StrikeAt(_rat2), SneakStep,
                 "Sneak Attack")) return;
 
@@ -213,7 +214,7 @@ internal sealed partial class Encounter3Script : EncounterScript
         try
         {
             if (!await ThrowFlask(friend, _rat3, "e3_18_flask", "Throw the second flask at the far rat.")) return;
-            S.ForceOnCommit(() => TutorialRolls.Flat(EncounterStage.Hit), 2);
+            S.ForceOnCommit(() => TutorialRolls.Flat(EncounterStage.Hit), PlayerOrderKind.EndTurn, null, 2);
             await S.EndTurn(friend);
         }
         finally { S.AutoEndTurn = true; }
@@ -251,10 +252,11 @@ internal sealed partial class Encounter3Script : EncounterScript
     private async Task<bool> ThrowFlask(ICharacter thrower, ICharacter target, string id, string text, params string[] gold)
     {
         S.TargetOnly(target);
-        S.ForceOnCommit(() => TutorialRolls.Bomb(thrower, target, _flask, EncounterStage.Hit));
-        S.Allow("Abilities", "Throw Acid Flask");
+        S.ForceOnCommit(() => TutorialRolls.Bomb(thrower, target, _flask, EncounterStage.Hit), PlayerOrderKind.Bomb, target,
+            TutorialRolls.BombDice(_flask));
+        S.Allow("Throw Acid Flask");
         bool thrown = await S.StepUntilSpent(thrower, id,
-            TutorialFocus.Command("Abilities") + TutorialFocus.Units(target), text, gold);
+            TutorialFocus.Command("Throw Acid Flask") + TutorialFocus.Units(target), text, gold);
         S.Allow();
         return thrown;
     }

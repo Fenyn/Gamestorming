@@ -16,7 +16,9 @@ namespace Ungilded.Combat;
 /// damage continuation; ReactionManager remains the single damage-delivery owner.</summary>
 public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageMitigationContext>
 {
-    private readonly Func<bool> _isLive;
+    private readonly EncounterRuntime _runtime;
+    private readonly EncounterReactions _reactions;
+    private readonly EncounterEvents _events;
     private readonly List<EidolonLink> _links = new();
     private readonly Dictionary<DamageResult,ICharacter> _spellTargets = new();
     private readonly Dictionary<DamageResult,ICharacter> _damageBodies = new();
@@ -24,12 +26,21 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     private readonly Dictionary<EidolonLink,int> _applied = new();
     private readonly Dictionary<EidolonLink,int> _initialHp = new();
     private ICharacter? _caster;
-    public SharedHealthEffects(Func<bool> isLive)
+    private bool _disposed;
+    // A character's rule events carry no runtime, so the mitigation handler asks which encounter the body fights in.
+    private bool InEncounter(ICharacter? character)
+        => !_disposed && character != null && ReferenceEquals(EncounterRuntime.Of(character), _runtime);
+
+    /// <param name="runtime">The encounter whose reactions and event channel this observer subscribes to.</param>
+    public SharedHealthEffects(EncounterRuntime runtime)
     {
-        _isLive=isLive;
-        ReactionEvents.OnDamageReactionCheck+=ObserveDamage;
-        SpellCastAction.OnSpellCasted+=Begin;
-        SpellCastAction.OnSpellResolved+=End;
+        ArgumentNullException.ThrowIfNull(runtime);
+        _runtime=runtime;
+        _reactions=runtime.Reactions;
+        _events=runtime.Events;
+        _reactions.OnDamageReactionCheck+=ObserveDamage;
+        _events.SpellCasted+=Begin;
+        _events.SpellResolved+=End;
     }
     public void Register(EidolonLink link)
     {
@@ -38,14 +49,15 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     }
     private void Begin(ICharacter caster)
     {
-        if (!_isLive()) return;
+        if (_disposed) return;
         _caster=caster; _spellTargets.Clear(); _bodyDamage.Clear(); _applied.Clear(); _initialHp.Clear();
         foreach (var link in _links) _initialHp[link]=link.Owner.Health.CurrentHP;
     }
     private Task ObserveDamage(ICharacter source,ICharacter target,DamageResult damage,Action applyDamage)
     {
-        if (_isLive() && _links.Any(l=>l.Owner==target || l.Eidolon==target)) _damageBodies[damage]=target;
-        if (_isLive() && _caster!=null && source==_caster)
+        if (_disposed) return Task.CompletedTask;
+        if (_links.Any(l=>l.Owner==target || l.Eidolon==target)) _damageBodies[damage]=target;
+        if (_caster!=null && source==_caster)
         {
             _spellTargets[damage]=target;
             if (WayfarerFeature.Find(target)?.Class=="Oracle") WayfarerFeature.State(target).ExposedToSpell=true;
@@ -54,7 +66,7 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     }
     public void HandleEvent(DamageMitigationContext ctx)
     {
-        if (!_isLive()) return;
+        if (!InEncounter(ctx.Target)) return;
         if (_damageBodies.Remove(ctx.DamageResult,out var actualBody))
         {
             var reinforced=_links.FirstOrDefault(l=>l.Eidolon==actualBody && FeatEncounter.State(l.Owner).Reinforced);
@@ -72,7 +84,7 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     }
     private void End(SpellCompletionEvent completed)
     {
-        if (!_isLive() || completed.Caster!=_caster) return;
+        if (_disposed || completed.Caster!=_caster) return;
         // Healing has no pre-delivery reaction seam. Resolve simultaneous healing from the pool
         // before the spell and the greatest body result, avoiding an artificial second heal.
         foreach (var link in _links)
@@ -86,9 +98,10 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     }
     public void Dispose()
     {
-        ReactionEvents.OnDamageReactionCheck-=ObserveDamage;
-        SpellCastAction.OnSpellCasted-=Begin;
-        SpellCastAction.OnSpellResolved-=End;
+        _disposed=true;
+        _reactions.OnDamageReactionCheck-=ObserveDamage;
+        _events.SpellCasted-=Begin;
+        _events.SpellResolved-=End;
         foreach (var link in _links) link.Owner.RuleEvents.Unsubscribe<DamageMitigationContext>(this);
         _links.Clear(); _spellTargets.Clear(); _damageBodies.Clear(); _caster=null;
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Ungilded.Rules;
@@ -19,7 +20,7 @@ internal static class ClassAi
             "Oracle"=>["weapon-trance"],
             "Thaumaturge"=>["chalice","exploit-vulnerability"], "Bard"=>["courageous-anthem"],
             "Psychic"=>["unleash-psyche","amped-daze"], "Swashbuckler"=>["braggarts-boast","confident-finisher"],
-            "Summoner"=>["eidolon-advance","act-together","eidolon-strike"], "Sorcerer"=>["elemental-toss"], _=>[],
+            "Summoner"=>["manifest-eidolon","eidolon-advance","act-together","eidolon-strike"], _=>[],
         };
         foreach (string id in sequence)
         {
@@ -30,7 +31,7 @@ internal static class ClassAi
                 if (action.CanPerform(actor)) await executor.ExecuteSelfSkill(actor,id);
                 continue;
             }
-            var targets=CombatantQuery.TargetsInRange(actor,action.Spec.Range,!action.Spec.Ally)
+            var targets=CombatantQuery.TargetsInRange(executor.Runtime?.World.Registry,actor,action.Spec.Range,!action.Spec.Ally)
                 .Where(t=>action.CanPerform(actor,t));
             if (action.Spec.Ally) targets=targets.Where(t=>t.Health.CurrentHP<t.Health.MaxHP/2);
             var target=targets.OrderBy(t=>action.Spec.Ally?t.Health.HealthPercentage:PF2e.Utilities.AreaCalculator.GetPF2eDistance(actor.GridPosition,actor.TileWidth,t.GridPosition,t.TileWidth)).FirstOrDefault();

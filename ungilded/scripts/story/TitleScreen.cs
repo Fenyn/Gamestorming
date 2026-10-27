@@ -7,6 +7,7 @@ public partial class TitleScreen : Control
 {
     /// <summary>Scene the Prologue button loads.</summary>
     [Export(PropertyHint.File, "*.tscn")] public string PrologueScenePath { get; set; } = "";
+    [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
 
     private Button _prologue = null!;
 
@@ -14,6 +15,7 @@ public partial class TitleScreen : Control
     {
         _prologue = GetNode<Button>("%Prologue");
         _prologue.Pressed += StartPrologue;
+        GetNode<Button>("%Freeplay").Pressed += () => GetTree().ChangeSceneToFile(FreeplayScenePath);
         GetNode<Button>("%Quit").Pressed += Quit;
         _prologue.GrabFocus();
     }

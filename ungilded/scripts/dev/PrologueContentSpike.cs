@@ -48,6 +48,7 @@ public partial class PrologueContentSpike : SpikeBase
         for (int n = 1; n <= 4; n++) CheckMap(n);
         if (CombatScene == null) { Check("CombatScene is assigned", false); return; }
         CheckEncounter4InScene();
+        await CheckActionsInScene();
         if (!Headless)
         {
             await Capture(PrologueMaps.Encounter3(), ShotE3Path);
@@ -111,9 +112,13 @@ public partial class PrologueContentSpike : SpikeBase
         Check("Friend wields a dagger in leather armour",
             friend.Equipment.MainHandWeapon?.WeaponDef?.ItemName == "Dagger"
             && friend.Equipment.WornArmorDef?.ItemName == "Leather Armor");
-        Check($"Friend carries 2 lesser acid flasks (got {friend.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId)})",
-            friend.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId) == 2
-            && friend.Equipment.Consumables.GetCount(AlchemicalItems.VersatileVialId) == 0);
+        int flasks = friend.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId);
+        int vials = AlchemistDailyPreparation.GetVersatileVialCount(friend);
+        GD.Print($"[Prologue] Friend after daily preparations: {flasks} lesser acid flasks, {vials} versatile vials.");
+        Check($"daily preparations give the Friend 4 + Int lesser acid flasks and 2 + Int versatile vials (got {flasks} and {vials})",
+            flasks == AlchemistDailyPreparation.GetAdvancedAlchemyLimit(friend) && flasks == 8
+            && vials == AlchemistDailyPreparation.GetVersatileVialMax(friend) && vials == 6
+            && friend.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId, ConsumableLifetime.Infused) == flasks);
         Check("Friend's formula book holds the acid flask", friend.BuildChoices.FormulaBook?.Find(AlchemicalItems.AcidFlaskLesserId) != null);
     }
 
@@ -224,9 +229,7 @@ public partial class PrologueContentSpike : SpikeBase
 
     private void CheckEncounter4InScene()
     {
-        var previous = CreatureKnowledgeLocator.Instance;
         var journal = new MonsterJournal();
-        CreatureKnowledgeLocator.Instance = journal;
         var scene = CombatScene!.Instantiate<CombatScene>();
         AddChild(scene);
         try
@@ -250,8 +253,8 @@ public partial class PrologueContentSpike : SpikeBase
                 && tyrant.Health.MaxHP == 35 && tyrant.Health.CurrentHP == 35);
             Check("the journal lists the Tyrant", journal.IsEncountered(PrologueBestiary.SewerTyrantId));
 
-            var inspect = UnitInspectFactory.BuildInspectView(tyrant);
-            var rows = CombatJournalRows.Build(session.Team2, session.Letters);
+            var inspect = session.Query(() => UnitInspectFactory.BuildInspectView(tyrant, session.Knowledge));
+            var rows = CombatJournalRows.Build(session.Team2, session.Letters, session.Knowledge);
             var tyrantRow = rows.FirstOrDefault(r => r.Name == "Sewer Tyrant");
             GD.Print($"[Prologue] E4 inspect: {inspect.AcText}  HP {inspect.HpText}; journal: {string.Join("  ", tyrantRow?.Facts.Select(f => f.Text) ?? Array.Empty<string>())}");
             Check("before any reveal the Tyrant's AC reads ? on the card and in the journal",
@@ -259,9 +262,9 @@ public partial class PrologueContentSpike : SpikeBase
                 && tyrantRow?.Facts.Any(f => f.Text == $"AC {CreatureFacts.Unknown}") == true);
 
             journal.Reveal(PrologueBestiary.SewerTyrantId, DegreeOfSuccess.CriticalSuccess, tyrant.Name);
-            var after = CombatJournalRows.Build(session.Team2, session.Letters).First(r => r.Name == "Sewer Tyrant");
+            var after = CombatJournalRows.Build(session.Team2, session.Letters, session.Knowledge).First(r => r.Name == "Sewer Tyrant");
             Check($"a critical Recall Knowledge reveals AC 17 then Weakness acid {PrologueBestiary.TyrantAcidWeakness}",
-                UnitInspectFactory.BuildInspectView(tyrant).AcText == "AC 17"
+                session.Query(() => UnitInspectFactory.BuildInspectView(tyrant, session.Knowledge)).AcText == "AC 17"
                 && after.Facts.Any(f => f.Text == "AC 17")
                 && after.Facts.Any(f => f.Text == $"Weakness acid {PrologueBestiary.TyrantAcidWeakness}"));
         }
@@ -269,7 +272,6 @@ public partial class PrologueContentSpike : SpikeBase
         {
             scene.EndHostedEncounter();
             scene.QueueFree();
-            CreatureKnowledgeLocator.Instance = previous;
         }
     }
 

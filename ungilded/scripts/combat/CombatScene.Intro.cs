@@ -12,9 +12,9 @@ public partial class CombatScene
     [Export] public double IntroFadeInSeconds { get; set; } = 0.2;
     [Export] public double IntroHoldSeconds { get; set; } = 1.05;
     [Export] public double IntroFadeOutSeconds { get; set; } = 0.3;
-    private bool _introPlaying;
+    private Tween? _introFade;
 
-    public bool IntroPlaying => _introPlaying;
+    public bool IntroPlaying => _selection.IntroPlaying;
 
     private async Task RunIntroAndEncounter(CombatSession session, CombatSetup setup,
         Transform3D? outgoingPose, float outgoingFov, CancellationToken token)
@@ -30,7 +30,7 @@ public partial class CombatScene
                 intro.Modulate = Colors.Transparent;
                 intro.Show();
                 _input.ProcessMode = ProcessModeEnum.Disabled;
-                SetIntroPlaying(true);
+                _projector.SetIntroPlaying(true);
                 _introFade = CreateTween();
                 _introFade.TweenProperty(intro, "modulate", Colors.White, IntroFadeInSeconds);
                 _introFade.TweenInterval(IntroHoldSeconds);
@@ -47,7 +47,7 @@ public partial class CombatScene
     /// <summary>Finish the title fade and the camera reveal at once.</summary>
     public void SkipIntro()
     {
-        if (!_introPlaying) return;
+        if (!IntroPlaying) return;
         if (_introFade?.IsValid() == true)
             _introFade.CustomStep(2 * (IntroFadeInSeconds + IntroHoldSeconds + IntroFadeOutSeconds));
         _cameraRig.SkipIntro();
@@ -59,21 +59,13 @@ public partial class CombatScene
         _introFade = null;
         GetNodeOrNull<Control>("%EncounterIntro")?.Hide();
         if (_input != null) _input.ProcessMode = ProcessModeEnum.Inherit;
-        if (!_introPlaying) return;
-        SetIntroPlaying(false);
-    }
-
-    private void SetIntroPlaying(bool playing)
-    {
-        _introPlaying = playing;
-        GetNode<HudRoot>("%HudRoot").IntroPlaying = playing;
-        if (playing) _journalPanel.Visible = false;
-        RefreshBarVisibility();
+        if (!IntroPlaying) return;
+        _projector.SetIntroPlaying(false);
     }
 
     public override void _Input(InputEvent @event)
     {
-        if (!_introPlaying) return;
+        if (!IntroPlaying) return;
         bool skip = @event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }
             || @event.IsActionPressed(InputNames.Confirm) || @event.IsActionPressed(InputNames.Decline);
         if (!skip) return;

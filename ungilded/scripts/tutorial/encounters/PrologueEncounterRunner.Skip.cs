@@ -1,4 +1,5 @@
 using PF2e.Data;
+using PF2e.Equipment;
 using Ungilded.Content;
 
 namespace Ungilded.Tutorial.Encounters;
@@ -13,10 +14,14 @@ public partial class PrologueEncounterRunner
     /// Wounds heal. The Player's 1 missing HP heals in full.</summary>
     private const int Encounter3FriendShortfall = 1;
 
+    /// <summary>Lesser acid flasks the Friend throws in Encounter 3.</summary>
+    private const int Encounter3Flasks = 2;
+
     public void Skip(int index)
     {
-        Player ??= PrologueCast.BuildPlayer();
-        Friend ??= PrologueCast.BuildFriend();
+        EnsureHeroes();
+        if (index == 3)
+            for (int i = 0; i < Encounter3Flasks; i++) Friend!.Equipment.Consumables.TryConsume(AlchemicalItems.AcidFlaskLesserId);
         foreach (var spawn in PrologueMaps.Encounter(index).Enemies)
             if (PrologueBestiary.Find(spawn.CreatureId) is { } creature)
                 Journal.MarkEncountered(creature.CreatureId, creature.CreatureName);

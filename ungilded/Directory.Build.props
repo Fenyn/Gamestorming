@@ -1,0 +1,30 @@
+<Project>
+  <!--
+    Pf2e.Core location. Precedence, highest first:
+    1. -p:Pf2eCoreRoot=<path> on the command line.
+    2. Directory.Build.local.props beside this file (untracked).
+    3. The PF2E_CORE_ROOT environment variable.
+    4. The default below.
+    The *Repository and *Commit values pin Core and the pf2e packs for CI
+    (.github/workflows/ungilded-ci.yml). See engineering/build.md.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.local.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+
+  <PropertyGroup>
+    <Pf2eCoreRepository>Fenyn/PF2e.Core</Pf2eCoreRepository>
+    <Pf2eCoreCommit>a42a8605004526c9f43958e7b58969e1ea29ab6c</Pf2eCoreCommit>
+    <Pf2eDataRepository>foundryvtt/pf2e</Pf2eDataRepository>
+    <Pf2eDataCommit>eef28769ed9a0507e7e5a15b586c0e8049d386c1</Pf2eDataCommit>
+
+    <Pf2eCoreRoot Condition="'$(Pf2eCoreRoot)' == ''">$(PF2E_CORE_ROOT)</Pf2eCoreRoot>
+    <Pf2eCoreRoot Condition="'$(Pf2eCoreRoot)' == ''">F:\dev\Pf2e.Core</Pf2eCoreRoot>
+    <Pf2eCoreProject>$([MSBuild]::NormalizePath('$(Pf2eCoreRoot)', 'Pf2e.Core', 'Pf2e.Core.csproj'))</Pf2eCoreProject>
+  </PropertyGroup>
+
+  <Target Name="CheckPf2eCoreProject"
+          BeforeTargets="Restore;CollectPackageReferences;ResolveProjectReferences"
+          Condition="!Exists('$(Pf2eCoreProject)')">
+    <Error Text="Pf2e.Core project not found at '$(Pf2eCoreProject)'. Set -p:Pf2eCoreRoot=&lt;path&gt;, the PF2E_CORE_ROOT environment variable, or Pf2eCoreRoot in ungilded/Directory.Build.local.props. See ungilded/engineering/build.md." />
+  </Target>
+</Project>

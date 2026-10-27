@@ -15,13 +15,45 @@ public sealed partial class CombatSession
     /// </summary>
     private async Task<bool> EndTurnAsync(CancellationToken cancellationToken)
     {
-        _turnManager.FinishTurn();
+        await _turnManager.FinishTurnAsync();
         await _runner.FlushAsync();
         if (await EndIfDecided(cancellationToken))
             return true;
+        await ChooseCommitmentsAsync();
         _turnManager.AdvanceTurn();
         await _runner.FlushAsync();
-        return await EndIfDecided(cancellationToken);
+        // The new turn has only started: its end-of-turn effects do not run if this ends the fight.
+        return await EndIfDecided(cancellationToken, finishCurrentTurn: false);
+    }
+
+    /// <summary>
+    /// The single victory gate: runs the end-of-encounter flow (EndEncounter, EncounterEnded event,
+    /// <see cref="Finish"/>) exactly once. Prefers a result already latched by a mid-turn death,
+    /// otherwise checks now. Returns true when the encounter ended.
+    /// House rule (audit C2), as BattleSimulator.End: the end-of-turn effects of a turn the result
+    /// interrupted still run, and they play before EncounterEnded, which drops anything still queued.
+    /// The result stays the one decided here.
+    /// </summary>
+    private async Task<bool> EndIfDecided(CancellationToken cancellationToken, bool finishCurrentTurn = true)
+    {
+        var result = _pendingResult != BattleResult.InProgress
+            ? _pendingResult
+            : EvaluateEncounter();
+        if (result == BattleResult.InProgress)
+            return false;
+        _pendingResult = result;
+
+        if (finishCurrentTurn && _turnManager.IsEncounterActive && !_turnManager.CurrentTurnFinished)
+        {
+            await _turnManager.FinishTurnAsync();
+            await _runner.FlushAsync();
+        }
+        if (_turnManager.IsEncounterActive)
+            _turnManager.EndEncounter();
+        await _runner.Emit(BattleEventType.EncounterEnded, description: result.ToString());
+        await TutorialEncounterEnded(result, cancellationToken);
+        Finish(result);
+        return true;
     }
 
     /// <summary>Mark the HP change an event shows as presented, for an event the scene plays outside

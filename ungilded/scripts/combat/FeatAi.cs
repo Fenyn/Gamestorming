@@ -14,12 +14,18 @@ internal static class FeatAi
         {
             if (actor.Health?.IsAlive!=true) return;
             if (!RosterFeats.Has(actor,id)) continue;
+            if (id == "renewed-vigor")
+            {
+                var vigor = new PF2e.Actions.RenewedVigorAction();
+                if (vigor.CanPerform(actor) && actor.Health.TempHP < vigor.GetTemporaryHitPoints(actor))
+                    await executor.ExecuteSelfSkill(actor, id);
+                continue;
+            }
             var action=new RosterFeatAction(id);
             if (!action.CanPerform(actor)) continue;
-            if (id=="renewed-vigor" && actor.Health.TempHP>=actor.StatProvider.Level/2+(actor.Stats.Constitution-10)/2) continue;
             if (id=="reinforce-eidolon" && actor.Health.HealthPercentage>0.5f) continue;
             if (action.Range==0) { await executor.ExecuteSelfSkill(actor,id); continue; }
-            var target=CombatantQuery.TargetsInRange(actor,action.Range,!action.Ally).FirstOrDefault(t=>action.CanPerform(actor,t));
+            var target=CombatantQuery.TargetsInRange(executor.Runtime?.World.Registry,actor,action.Range,!action.Ally).FirstOrDefault(t=>action.CanPerform(actor,t));
             if (target!=null) await executor.ExecuteSkillAction(actor,id,target.GridPosition);
         }
     }

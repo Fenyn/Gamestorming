@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/SpellbookPreview.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/action_detail_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
+
+[node name="SpellbookPreview" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+script = ExtResource("script")
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SpellPreviewIcon" type="TextureRect" parent="Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Identity" type="VBoxContainer" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="ActionName" type="Label" parent="Header/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetailHeading"
+autowrap_mode = 2
+
+[node name="Use" type="HBoxContainer" parent="Header/Identity"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ActionPips" parent="Header/Identity/Use" instance=ExtResource("pips")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+PipSize = Vector2(10, 10)
+
+[node name="ActionReaction" type="Control" parent="Header/Identity/Use"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Reaction" type="Panel" parent="Header/Identity/Use/ActionReaction"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 14.0
+offset_bottom = 14.0
+rotation = 0.785398
+pivot_offset = Vector2(6, 6)
+mouse_filter = 2
+theme_type_variation = &"ReactionReady"
+
+[node name="ActionUse" type="Label" parent="Header/Identity/Use"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetailContext"
+
+[node name="ActionTraits" parent="Header/Identity" instance=ExtResource("tags")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Assignment" type="VBoxContainer" parent="Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="SpellTargetContext" type="Label" parent="Header/Assignment"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetailContext"
+autowrap_mode = 2
+horizontal_alignment = 2
+
+[node name="AssignSpell" type="Button" parent="Header/Assignment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Assigned"
+theme_type_variation = &"AssemblyChoice"
+theme_override_font_sizes/font_size = 21
+
+[node name="HeaderDivider" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="SpellDetail" parent="." instance=ExtResource("card")]
+unique_name_in_owner = true
+layout_mode = 2
+ShowIdentity = false

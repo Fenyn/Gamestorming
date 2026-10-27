@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/SpellZoneMesh3D.cs" id="1_zone"]
+[ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="2_glow"]
+
+[node name="SpellZones" type="Node3D"]
+script = ExtResource("1_zone")
+EdgeWidth = 0.08
+EdgeAlpha = 0.8
+TileShader = ExtResource("2_glow")
+HarmfulColor = Color(0.78, 0.36, 0.22, 0.35)
+HelpfulColor = Color(0.36, 0.62, 0.78, 0.35)
+OtherColor = Color(0.62, 0.58, 0.7, 0.3)

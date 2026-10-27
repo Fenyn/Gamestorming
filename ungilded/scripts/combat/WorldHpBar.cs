@@ -29,6 +29,9 @@ public partial class WorldHpBar : Node3D
     /// <summary>Colour of the quad behind the fill.</summary>
     [Export] public Color BackgroundColor { get; set; } = new(0.08f, 0.08f, 0.1f, 0.9f);
 
+    /// <summary>Colour of the temporary HP strip along the top of the bar.</summary>
+    [Export] public Color TempColor { get; set; } = new(0.62f, 0.86f, 0.96f, 1f);
+
     /// <summary>How long the bar takes to travel to a new value. Short enough to finish inside the
     /// hit own beat, long enough that the drop reads as a drop rather than a jump cut.</summary>
     [Export] public float TweenDuration { get; set; } = 0.2f;
@@ -43,6 +46,12 @@ public partial class WorldHpBar : Node3D
 
     /// <summary>The plate's current size step: 1 or <see cref="ZoomScale.Small"/>.</summary>
     public float Zoom { get; private set; } = 1f;
+
+    /// <summary>Stripes the forecast ghost draws over the HP only some outcomes take or give.</summary>
+    [Export] public Shader? GhostHatchShader { get; set; }
+
+    /// <summary>Colour of the HP a forecast gives for certain, and of the stripes over HP it may give.</summary>
+    [Export] public Color GhostGainColor { get; set; } = new(0.56f, 0.8f, 0.48f, 1f);
 
     /// <summary>Plate-pixel extent of the number and bar around the node's centre: the number sits
     /// right-aligned at <see cref="NumberRight"/> left of centre, the bar spans the background quad.</summary>
@@ -77,6 +86,7 @@ public partial class WorldHpBar : Node3D
 
     private MeshInstance3D _bg = null!;
     private MeshInstance3D _fill = null!;
+    private MeshInstance3D _tempFill = null!;
     private Label3D _number = null!;
     private Color? _teamFill;
     private StandardMaterial3D _fillMat = null!;
@@ -108,9 +118,66 @@ public partial class WorldHpBar : Node3D
         _fillMat = BarMaterial(UiColors.HpHigh);
         _fillMat.RenderPriority = 1;
         _fill.MaterialOverride = _fillMat;
+        _tempFill = GetNode<MeshInstance3D>("%TempFill");
+        var tempMat = BarMaterial(TempColor);
+        tempMat.RenderPriority = 2;
+        _tempFill.MaterialOverride = tempMat;
+        _tempFill.Visible = false;
 
         if (_fill.Mesh is QuadMesh fill) _width = fill.Size.X;
         Scale = Vector3.One * FallbackMetresPerPixel;
+
+        _ghostSolid = GetNode<MeshInstance3D>("%GhostSolid");
+        _ghostHatch = GetNode<MeshInstance3D>("%GhostHatch");
+        _ghostSolidMat = BarMaterial(BackgroundColor);
+        _ghostSolidMat.RenderPriority = 3;
+        _ghostSolid.MaterialOverride = _ghostSolidMat;
+        if (GhostHatchShader != null)
+        {
+            _ghostHatchMat = new ShaderMaterial { Shader = GhostHatchShader, RenderPriority = 4 };
+            _ghostHatch.MaterialOverride = _ghostHatchMat;
+        }
+    }
+
+    private MeshInstance3D _ghostSolid = null!;
+    private MeshInstance3D _ghostHatch = null!;
+    private StandardMaterial3D _ghostSolidMat = null!;
+    private ShaderMaterial? _ghostHatchMat;
+
+    public bool GhostShown => _ghostSolid.Visible || _ghostHatch.Visible;
+
+    /// <summary>
+    /// The forecast ghost, as shares of max HP. A loss paints <paramref name="now"/> down to
+    /// <paramref name="certain"/> as empty bar and stripes <paramref name="certain"/> down to
+    /// <paramref name="possible"/>; a gain (<paramref name="gain"/>) paints upward in the gain colour.
+    /// </summary>
+    public void ShowGhost(float now, float certain, float possible, bool gain)
+    {
+        now = Mathf.Clamp(now, 0f, 1f);
+        certain = Mathf.Clamp(certain, 0f, 1f);
+        possible = Mathf.Clamp(possible, 0f, 1f);
+        var empty = new Color(BackgroundColor, 1f);
+        _ghostSolidMat.AlbedoColor = gain ? GhostGainColor : empty;
+        _ghostHatchMat?.SetShaderParameter(HatchColorParameter, gain ? GhostGainColor : empty);
+        Span(_ghostSolid, Mathf.Min(now, certain), Mathf.Max(now, certain));
+        Span(_ghostHatch, Mathf.Min(certain, possible), Mathf.Max(certain, possible));
+    }
+
+    public void ClearGhost()
+    {
+        _ghostSolid.Visible = false;
+        _ghostHatch.Visible = false;
+    }
+
+    private const string HatchColorParameter = "line_color";
+
+    /// <summary>Stretch a fill-sized quad over the bar from share <paramref name="from"/> to <paramref name="to"/>.</summary>
+    private void Span(MeshInstance3D quad, float from, float to)
+    {
+        quad.Visible = to - from > 0.0005f;
+        if (!quad.Visible) return;
+        quad.Scale = new Vector3(to - from, 1f, 1f);
+        quad.Position = new Vector3(-_width * 0.5f + _width * (from + to) * 0.5f, 0f, quad.Position.Z);
     }
 
     public override void _Process(double delta)
@@ -204,6 +271,20 @@ public partial class WorldHpBar : Node3D
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
         _tween.TweenProperty(_fillMat, "albedo_color", color, TweenDuration);
     }
+
+    /// <summary>Temporary HP: a strip along the top of the bar from its left end, as a share of max
+    /// HP. 0 hides it.</summary>
+    public void SetTempRatio(float ratio)
+    {
+        ratio = Mathf.Clamp(ratio, 0f, 1f);
+        _tempFill.Visible = ratio > 0f;
+        if (ratio <= 0f) return;
+        float width = _tempFill.Mesh is QuadMesh strip ? strip.Size.X : _width;
+        _tempFill.Scale = new Vector3(ratio, 1f, 1f);
+        _tempFill.Position = new Vector3(-width * 0.5f + width * ratio * 0.5f, _tempFill.Position.Y, _tempFill.Position.Z);
+    }
+
+    public bool TempShown => _tempFill.Visible;
 
     private static StandardMaterial3D BarMaterial(Color color) => new()
     {

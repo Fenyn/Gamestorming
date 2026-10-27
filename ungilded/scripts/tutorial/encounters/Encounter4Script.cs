@@ -4,6 +4,7 @@ using PF2e.Core;
 using PF2e.Data;
 using PF2e.Equipment;
 using PF2e.MapGen;
+using Ungilded.Combat;
 using Ungilded.Content;
 using Ungilded.Story;
 using EncounterOutcome = Ungilded.Story.EncounterOutcome;
@@ -30,7 +31,8 @@ internal sealed class Encounter4Script : EncounterScript
         + "Tools: Recall Knowledge for Weakness, Acid Flask splash, flanking, Reactive Strike.";
 
     internal const string SludgeTip = "Sludge is difficult terrain. Each sludge tile costs {0} extra feet.";
-    internal static readonly string WeaknessPopup = $"The Sewer Tyrant takes {PrologueBestiary.TyrantAcidWeakness} extra damage from acid.";
+    internal static readonly string WeaknessGold = $"{PrologueBestiary.TyrantAcidWeakness} extra damage";
+    internal static readonly string WeaknessPopup = $"The Sewer Tyrant takes {WeaknessGold} from acid.";
     internal const string UnlockedTip = "All actions are unlocked.";
     private const string RecallKnowledge = "recall-knowledge";
 
@@ -82,14 +84,14 @@ internal sealed class Encounter4Script : EncounterScript
         S.TargetOnly(_tyrant);
         S.Hooks.ForceNextReveal(PrologueBestiary.SewerTyrantId, CreatureKnowledgeField.AC);
         S.Hooks.ForceNextReveal(PrologueBestiary.SewerTyrantId, CreatureKnowledgeField.Weaknesses);
-        S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _tyrant, RecallKnowledge, EncounterStage.Crit));
+        S.ForceOnCommit(() => TutorialHooks.D20ForSkill(player, _tyrant, RecallKnowledge, EncounterStage.Crit), PlayerOrderKind.Other, null);
         S.Allow("Skills", "Recall Knowledge", "Back");
-        if (!await S.StepUntilSpent(player, "e4_02_recall", TutorialFocus.Command("Abilities") + TutorialFocus.Units(_tyrant),
+        if (!await S.StepUntilSpent(player, "e4_02_recall", TutorialFocus.Command("Recall Knowledge") + TutorialFocus.Units(_tyrant),
                 $"Use Recall Knowledge on the {TyrantName}.", "Recall Knowledge")) return;
         S.AnyTarget();
         S.Allow();
         await S.Rule("e4_03_weak", TutorialFocus.KnowledgeRow(_tyrant, CreatureKnowledgeField.Weaknesses),
-            WeaknessPopup, "10 extra damage");
+            WeaknessPopup, WeaknessGold);
         S.Unlock();
         await S.Rule("e4_05_unlocked", TutorialFocus.CommandMenu, UnlockedTip);
         await S.WaitTurnEnd(player);
@@ -99,10 +101,12 @@ internal sealed class Encounter4Script : EncounterScript
     {
         var friend = S.Friend;
         S.TargetOnly(_tyrant);
-        S.ForceOnCommit(() => TutorialRolls.Bomb(friend, _tyrant, AlchemicalItems.AcidFlaskLesser(), EncounterStage.Hit));
-        S.Allow("Abilities", "Throw Acid Flask", "Back");
+        var flask = AlchemicalItems.AcidFlaskLesser();
+        S.ForceOnCommit(() => TutorialRolls.Bomb(friend, _tyrant, flask, EncounterStage.Hit), PlayerOrderKind.Bomb, _tyrant,
+            TutorialRolls.BombDice(flask));
+        S.Allow("Throw Acid Flask", "Back");
         S.Release(gate);
-        if (!await S.StepUntilSpent(friend, "e4_04_flask", TutorialFocus.Command("Abilities") + TutorialFocus.Units(_tyrant),
+        if (!await S.StepUntilSpent(friend, "e4_04_flask", TutorialFocus.Command("Throw Acid Flask") + TutorialFocus.Units(_tyrant),
                 "Throw an Acid Flask at the Sewer Tyrant.", "Acid Flask")) return;
         S.AnyTarget();
         S.Unlock();

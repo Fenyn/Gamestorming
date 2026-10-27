@@ -6,9 +6,16 @@ namespace Ungilded.Combat;
 /// <summary>Spell, skill and bomb intents: each enters its target-selection mode or runs at once.</summary>
 public sealed partial class PlayerTurnController
 {
+    /// <summary>The slot rank the pending spontaneous cast spends; null spends the lowest free slot.</summary>
+    private int? _pendingSlotRank;
+
     /// <summary>Begin casting a spell (or a cost-variant). Enters the matching selection mode, or
-    /// casts immediately for a self-centered emanation.</summary>
-    public void BeginSpell(string spellId, int variantIndex)
+    /// casts immediately for a self-centered emanation or a cast the host places itself.</summary>
+    /// <param name="slotRank">The spontaneous slot rank to spend, from the command menu's rank list.</param>
+    public void BeginSpell(string spellId, int variantIndex, int? slotRank = null)
+        => _exec.Run(() => AimSpell(spellId, variantIndex, slotRank));
+
+    private void AimSpell(string spellId, int variantIndex, int? slotRank)
     {
         if (!Ready()) return;
         ClearTransient();
@@ -16,11 +23,12 @@ public sealed partial class PlayerTurnController
         var plan = _exec.GetSpellTargets(_current!, spellId, variantIndex);
         _pendingSpellId = spellId;
         _pendingVariant = variantIndex;
+        _pendingSlotRank = slotRank;
 
         switch (plan.Kind)
         {
             case TargetingKind.SelfArea:
-                RunAction(() => _exec.ExecuteCast(_current!, spellId, variantIndex, null));
+                RunAction(() => _exec.ExecuteCast(_current!, spellId, variantIndex, null, slotRank));
                 return;
 
             case TargetingKind.AreaAim:
@@ -30,8 +38,14 @@ public sealed partial class PlayerTurnController
                 HighlightsChanged?.Invoke(_spellTiles, HighlightKind.AreaOrigin);
                 break;
 
+            case TargetingKind.SquaresAim:
+                if (plan.Tiles.Count == 0) { Cancel(); return; }
+                BeginSquares(plan);
+                break;
+
             case TargetingKind.MultiEnemy:
             case TargetingKind.MultiAlly:
+            case TargetingKind.MultiAny:
                 if (plan.Tiles.Count == 0) { Cancel(); return; }
                 _spellTiles = plan.Tiles;
                 _spellTargetLimit = plan.MaxTargets;
@@ -51,11 +65,14 @@ public sealed partial class PlayerTurnController
 
     /// <summary>
     /// Begin a skill / maneuver / feat action. Self-actions (Parry, Reload) fire immediately;
-    /// Shielded Stride enters a (reaction-free, half-Speed) move selection; everything else enters
-    /// target-a-creature selection (Trip, Demoralize, Battle Medicine, Shove, Tumble Through, Seek,
-    /// Lunge, Sudden Charge).
+    /// move chips (Shielded Stride, Tap into Blood's Step) enter a destination selection; everything
+    /// else enters target-a-creature selection (Trip, Demoralize, Battle Medicine, Shove, Tumble
+    /// Through, Seek, Lunge, Sudden Charge). Spell-granted commands follow their own plan: at once,
+    /// at a creature, or aimed at a square.
     /// </summary>
-    public void BeginSkill(string actionId)
+    public void BeginSkill(string actionId) => _exec.Run(() => AimSkill(actionId));
+
+    private void AimSkill(string actionId)
     {
         if (!Ready()) return;
         ClearTransient();
@@ -66,16 +83,30 @@ public sealed partial class PlayerTurnController
             return;
         }
 
+        if (PlayerActionExecutor.IsWeaponStrike(actionId))
+        {
+            if (_exec.GetStrikeWeapon(_current!, actionId) is { } weapon) BeginStrike(weapon);
+            else Cancel();
+            return;
+        }
+
+        if (PlayerActionExecutor.IsGrantedAction(actionId) && _exec.GetSkillTargets(_current!, actionId).Kind == TargetingKind.SelfArea)
+        {
+            RunAction(() => _exec.ExecuteGrantedAction(_current!, actionId, null));
+            return;
+        }
+
         if (PlayerActionExecutor.IsSelfSkill(actionId))
         {
             RunAction(() => _exec.ExecuteSelfSkill(_current!, actionId));
             return;
         }
 
-        if (PlayerActionExecutor.IsMoveSkill(actionId)) // Shielded Stride
+        if (PlayerActionExecutor.IsMoveSkill(actionId))
         {
-            _moveTiles = _exec.GetShieldedStrideTiles(_current!);
+            _moveTiles = _exec.GetMoveSkillTiles(_current!, actionId);
             if (_moveTiles.Count == 0) { Cancel(); return; }
+            _pendingSkillId = actionId;
             SetMode(PlayerTurnMode.SelectingMove);
             HighlightsChanged?.Invoke(_moveTiles, HighlightKind.Move);
             PathPreviewChanged?.Invoke(null);
@@ -83,15 +114,19 @@ public sealed partial class PlayerTurnController
         }
 
         var plan = _exec.GetSkillTargets(_current!, actionId);
-        if (TargetFilter != null)
+        if (TargetFilter != null && plan.Kind != TargetingKind.AreaAim)
             plan.Tiles.RemoveWhere(tile => _exec.GetSpellTargetAt(tile) is { } creature && !Targetable(creature));
         if (plan.Tiles.Count == 0) { Cancel(); return; }
 
         _pendingSkillId = actionId;
         _skillTiles = plan.Tiles;
+        _skillAreaAim = plan.Kind == TargetingKind.AreaAim;
         SetMode(PlayerTurnMode.SelectingSkillTarget);
-        HighlightsChanged?.Invoke(_skillTiles, HighlightFor(plan.Kind));
+        HighlightsChanged?.Invoke(_skillTiles, _skillAreaAim ? HighlightKind.AreaOrigin : HighlightFor(plan.Kind));
     }
+
+    /// <summary>True while the pending skill aims an area at a square rather than a creature.</summary>
+    private bool _skillAreaAim;
 
     /// <summary>Light the foes in range of the bomb; the hover shows its splash, a click throws.</summary>
     private void BeginBomb(string bombId)

@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ControlPanel.cs" id="1_cp"]
+
+[node name="ControlPanel" type="PanelContainer"]
+visible = false
+offset_right = 320.0
+theme_type_variation = &"HudInset"
+script = ExtResource("1_cp")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeroRows" type="GridContainer" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="Corner" type="Control" parent="Col/HeroRows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AiHeading" type="Label" parent="Col/HeroRows"]
+layout_mode = 2
+mouse_filter = 0
+tooltip_text = "The AI plays this hero's turns."
+theme_type_variation = &"HintLabel"
+text = "AI turns"
+horizontal_alignment = 1
+
+[node name="AutoReactHeading" type="Label" parent="Col/HeroRows"]
+layout_mode = 2
+mouse_filter = 0
+tooltip_text = "This hero's reactions fire without a prompt."
+theme_type_variation = &"HintLabel"
+text = "Auto reactions"
+horizontal_alignment = 1
+
+[node name="StageOrders" type="CheckBox" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Moves and single-target actions wait for a confirm before they resolve."
+text = "Plan orders"
+
+[node name="Overview" type="Button" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Overview"

@@ -25,6 +25,10 @@ internal sealed record PrologueLines(
 /// <summary>The d20 and damage dice a forced roll queues.</summary>
 internal readonly record struct ForcedRoll(int D20, params int[] Dice);
 
+/// <summary>A forced roll waiting for the player's next order of <see cref="Kind"/> at
+/// <see cref="Target"/> (any target when null).</summary>
+internal sealed record PendingCommit(Func<int?> D20, PlayerOrderKind Kind, ICharacter? Target, int[] Dice);
+
 /// <summary>A turn held at its start until the script releases it.</summary>
 internal sealed class TurnGate
 {
@@ -62,6 +66,9 @@ internal sealed partial class EncounterStage
     public required IReadOnlyList<ICharacter> Enemies { get; init; }
     public required PrologueLines Lines { get; init; }
 
+    /// <summary>The Prologue's clock: Treat Wounds advances it and reads its immunity from it.</summary>
+    public required PrologueClock Clock { get; init; }
+
     /// <summary>Plain text of every popup shown, in order.</summary>
     public required List<string> PopupLog { get; init; }
 
@@ -85,8 +92,12 @@ internal sealed partial class EncounterStage
 
     // ---------------------------------------------------------------- Hooks the runner wires
 
+    /// <summary>Every turn starts with empty dice queues and no pending commit force: what the last
+    /// turn left must not reach a recovery check or an enemy's roll.</summary>
     internal async Task OnTurnStarted(ICharacter unit)
     {
+        Hooks.DiscardForcedDice($"{unit.Name}'s turn start");
+        _commit = null;
         if (!HoldTurns || _cts.IsCancellationRequested) return;
         var gate = new TurnGate { Unit = unit, Round = Scene.Session?.RoundNumber ?? 0 };
         _gates.Add(gate);
@@ -200,42 +211,49 @@ internal sealed partial class EncounterStage
         if (dice.Length > 0) Hooks.ForceNextDice(dice);
     }
 
-    public void Force(int d20, params int[] dice) => Force(new[] { d20 }, dice);
+    /// <summary>Empty both dice queues, then queue the d20 and its damage dice. A null d20 (no d20
+    /// gives the degree) queues nothing, so the roll and its damage stay live.</summary>
+    public void Force(int? d20, params int[] dice)
+    {
+        if (d20 is { } value) Force(new[] { value }, dice);
+        else Hooks.ClearForcedDice();
+    }
 
-    private Func<int>? _commitD20;
-    private int[] _commitDice = Array.Empty<int>();
+    private PendingCommit? _commit;
     private Func<PlayerOrder, ForcedRoll?>? _orderRule;
 
-    /// <summary>Force the roll of the player's next committed order: the d20 is worked out and
-    /// queued when the order starts (or the reaction prompt is accepted), so it reads the live MAP,
-    /// flanking and range of the order the player actually gave.</summary>
-    public void ForceOnCommit(Func<int> d20, params int[] dice)
-    {
-        _commitD20 = d20;
-        _commitDice = dice;
-    }
+    /// <summary>
+    /// Force the roll of the player's next committed order of <paramref name="kind"/> at
+    /// <paramref name="target"/> (any target when null). The d20 is worked out and queued when the
+    /// order starts (or the reaction prompt is accepted), so it reads the live MAP, flanking and
+    /// range of the order the player actually gave. Any other order rolls live and leaves the force
+    /// waiting; the next turn start drops it, so a declined reaction never forces a later roll.
+    /// </summary>
+    public void ForceOnCommit(Func<int?> d20, PlayerOrderKind kind, ICharacter? target, params int[] dice)
+        => _commit = new PendingCommit(d20, kind, target, dice);
+
+    /// <summary>True while a <see cref="ForceOnCommit"/> waits for its order.</summary>
+    public bool CommitForcePending => _commit != null;
 
     /// <summary>Force the roll of every committed order <paramref name="rule"/> answers, read from
     /// the order's kind and target as it is committed; null lets the order roll live. The rule
     /// stays until it is replaced or cleared with null. A pending <see cref="ForceOnCommit"/> wins.</summary>
     public void ForceByOrder(Func<PlayerOrder, ForcedRoll?>? rule) => _orderRule = rule;
 
-    /// <summary>The scene's <c>BeforePlayerCommand</c>: queue what <see cref="ForceOnCommit"/> left,
-    /// or what the order rule gives for this order.</summary>
+    /// <summary>The scene's <c>BeforePlayerCommand</c>: queue what <see cref="ForceOnCommit"/> left
+    /// when the order matches it, or what the order rule gives for this order. Every other order
+    /// starts with empty queues.</summary>
     internal void OnCommit(PlayerOrder order)
     {
-        if (_commitD20 == null && _commitDice.Length == 0)
+        Hooks.DiscardForcedDice($"{order.Kind} commit");
+        if (_commit is { } pending)
         {
-            if (_orderRule?.Invoke(order) is { } roll) Force(roll.D20, roll.Dice);
+            if (pending.Kind != order.Kind || pending.Target != null && !ReferenceEquals(pending.Target, order.Target)) return;
+            _commit = null;
+            Force(pending.D20(), pending.Dice);
             return;
         }
-        var d20 = _commitD20;
-        var dice = _commitDice;
-        _commitD20 = null;
-        _commitDice = Array.Empty<int>();
-        Hooks.ClearForcedDice();
-        int[] d20s = d20 == null ? Array.Empty<int>() : new[] { d20() };
-        Force(d20s, dice);
+        if (_orderRule?.Invoke(order) is { } roll) Force(roll.D20, roll.Dice);
     }
 
     // ---------------------------------------------------------------- Turn end

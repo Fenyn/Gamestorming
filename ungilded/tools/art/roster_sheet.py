@@ -13,7 +13,9 @@ from PIL import Image, ImageDraw, ImageFont
 ORDER = [
     "the_player", "the_friend",
     "giant_rat", "viper", "goblin_warrior", "kobold_warrior", "wolf", "hunting_spider",
-    "boar", "giant_monitor_lizard", "giant_viper", "dire_wolf", "grizzly_bear",
+    "boar", "flash_beetle", "crawling_hand", "animated_broom", "mitflit", "halfling_street_watcher",
+    "giant_centipede", "sewer_ooze", "compsognathus", "grindylow", "homunculus", "eagle", "bloodseeker", "sprigjack", "azarketi_crab_catcher", "guard_dog", "skeleton_guard", "zombie_shambler",
+    "skeletal_champion", "giant_monitor_lizard", "giant_viper", "dire_wolf", "grizzly_bear",
     "giant_stag_beetle", "dire_sewer_rat", "sewer_tyrant",
 ]
 COLUMNS = 4
@@ -25,7 +27,10 @@ GAP = 6
 def main():
     shots = Path(sys.argv[1])
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else shots / "roster_sheet.png"
-    files = {p.stem[len("roster_"):]: p for p in shots.glob("roster_*.png") if not p.stem.startswith("roster_forest")}
+    variant_shots = {"roster_flash_beetle_dark", "roster_halfling_street_watcher_sling_staff",
+                     "roster_halfling_street_watcher_unarmed"}
+    files = {p.stem[len("roster_"):]: p for p in shots.glob("roster_*.png")
+             if not p.stem.startswith("roster_forest") and p.stem not in variant_shots}
     slugs = [s for s in ORDER if s in files] + sorted(s for s in files if s not in ORDER)
     rows = (len(slugs) + COLUMNS - 1) // COLUMNS
     cell = (TILE[0] + GAP, TILE[1] + LABEL + GAP)

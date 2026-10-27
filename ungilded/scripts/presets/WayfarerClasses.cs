@@ -18,15 +18,32 @@ internal static partial class WayfarerClasses
         "Monk" => "Quiet Hand", "Ranger" => "Precision edge", "Druid" => "Leaf order",
         "Magus" => "Laughing Shadow", "Oracle" => "Battle mystery", "Thaumaturge" => "Chalice implement",
         "Bard" => "Maestro muse", "Psychic" => "Silent Whisper", "Swashbuckler" => "Braggart style",
-        "Summoner" => "Earth eidolon", "Sorcerer" => "Elemental bloodline", _ => name,
+        "Summoner" => "Earth eidolon", _ => name,
     };
 
-    internal static ClassDefinition Build(string name, int level)
+    internal static ClassDefinition Build(string name, int level, SorcererChoice? sorcerer = null)
     {
         var c = Initial(name);
-        c.SpellcastingSource = WayfarerCasting.Source(name, level);
+        var bloodline = name == "Sorcerer" ? (sorcerer ?? SorcererChoice.Default).CreateFeature() : null;
+        c.SpellcastingSource = WayfarerCasting.Source(name, level, bloodline?.Tradition);
         c.ClassFeatures = new List<LeveledFeature>();
+        // The bloodline grants the first Focus Point, so it resolves before the identity feature's fallback point.
+        if (bloodline != null)
+        {
+            c.ClassFeatures.Add(new() { Level = 1, Feature = bloodline });
+            c.ClassFeatures.Add(new() { Level = 1, Feature = new SorcerousPotencyFeature() });
+            c.ClassFeatures.Add(new() { Level = 3, Feature = new SignatureSpellsFeature(WayfarerCasting.SignatureSelector(sorcerer?.Signature)) });
+        }
         c.ClassFeatures.Add(new() { Level = 1, Feature = new WayfarerFeature(name, Specialty(name)) });
+        if (name == "Psychic") c.ClassFeatures.Add(new() { Level = 1, Feature = new UnleashPsycheFeature() });
+        if (name == "Barbarian")
+        {
+            c.ClassFeatures.Add(new() { Level = 1, Feature = new RageFeature() });
+            c.ClassFeatures.Add(new() { Level = 1, Feature = new FuryInstinctFeature { FeatureId = "fury-instinct", DisplayName = "Fury instinct" } });
+            c.ClassFeatures.Add(new() { Level = 1, Feature = new QuickTemperedFeature() });
+            c.ClassFeatures.Add(new() { Level = 3, Feature = new FuriousFootfallsFeature { FeatureId = "furious-footfalls", DisplayName = "Furious Footfalls" } });
+            c.ClassFeatures.Add(new() { Level = 5, Feature = new BrutalityFeature() });
+        }
         if (name is "Champion" or "Druid")
             c.ClassFeatures.Add(new() { Level = 1, Feature = new ShieldBlockFeature
                 { FeatureId = "shield-block", DisplayName = "Shield Block", Category = FeatureCategory.ClassFeature } });

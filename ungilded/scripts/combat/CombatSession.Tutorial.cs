@@ -46,13 +46,14 @@ public sealed partial class CombatSession
 
     private void StartTutorialWatch()
     {
-        if (Tutorial == null) return;
-        _watch = new TutorialWatch(Tutorial, AllCombatants) { HoldStride = _strideHold };
+        if (Tutorial == null || _runtime == null) return;
+        Tutorial.Bind(_runtime);
+        _watch = new TutorialWatch(Tutorial, _runtime, AllCombatants) { HoldStride = _strideHold };
     }
 
     /// <summary>Report everything the last player action left pending (strike, damage, reveals).
     /// The controller awaits it before the menu opens again.</summary>
-    public Task SettleTutorialAsync() => _watch?.Settle() ?? Task.CompletedTask;
+    public Task SettleTutorialAsync() => AwaitEncounter(() => _watch?.Settle() ?? Task.CompletedTask);
 
     /// <summary>Run a tutorial callback at the next pause point. For callers on a synchronous
     /// engine path, such as the Recall Knowledge result.</summary>
@@ -64,7 +65,7 @@ public sealed partial class CombatSession
     private async Task TutorialTurnStarted(ICharacter current, CancellationToken cancellationToken)
     {
         if (Tutorial == null) return;
-        await Tutorial.RaiseTurnStarted(current);
+        await AwaitEncounter(() => Tutorial.RaiseTurnStarted(current));
         cancellationToken.ThrowIfCancellationRequested();
     }
 
@@ -76,11 +77,11 @@ public sealed partial class CombatSession
     private async Task TutorialEncounterEnded(BattleResult result, CancellationToken cancellationToken)
     {
         if (Tutorial == null || _watch == null) return;
-        await _watch.Settle();
+        await AwaitEncounter(() => _watch.Settle());
         if (result is BattleResult.Team2Wins or BattleResult.Draw)
-            await Tutorial.RaisePartyWiped();
+            await AwaitEncounter(() => Tutorial.RaisePartyWiped());
         cancellationToken.ThrowIfCancellationRequested();
-        await Tutorial.RaiseFinished(result);
+        await AwaitEncounter(() => Tutorial.RaiseFinished(result));
         cancellationToken.ThrowIfCancellationRequested();
     }
 }

@@ -40,7 +40,7 @@ public partial class PrologueContentSpike
         // Low enough to see a rat over from the camera, above a creature's eye line.
         Check($"{tag} pillars are {pillarTop} units tall, above eye height, and still give cover",
             pillars.All(p => grid.GetTile(p) is { ProvidesCover: true } t && t.CornerHeights.MaxHeight == pillarTop
-                && pillarTop > TerrainSpatial.CreatureEyeHeight + 1));
+                && pillarTop > GridSpatialRules.CreatureEyeHeight + 1));
         var water = Tiles(layout, TileRole.Water);
         Check($"{tag} channels sit {SewerBoard.ChannelRecessUnits} units below the floor and stay one step from it",
             water.All(p => layout.GetCornerHeights(p.x, p.y).MaxHeight == -SewerBoard.ChannelRecessUnits)
@@ -98,7 +98,7 @@ public partial class PrologueContentSpike
     /// flank marks hold, and every tile the Encounter 3 script moves a unit to is open floor.</summary>
     private void CheckEncounter3Tiles(PrologueBattle battle, BattleGrid grid)
     {
-        var spatial = new TerrainSpatial(grid);
+        var spatial = new GridSpatialRules(grid);
         var beside = PrologueBestiary.Create(PrologueBestiary.SewerRatId);
         beside.GridPosition = new PF2eVec(2, 2);
         Check("E3 a low pillar still blocks line of effect and gives cover",

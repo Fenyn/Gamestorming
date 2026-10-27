@@ -24,6 +24,9 @@ public static class CommandPrompts
     private static readonly KeyHint Zoom = new("Wheel", "Zoom", IsAction: false);
     private static readonly KeyHint Cancel = new(Ungilded.UI.InputNames.UiCancel, "Cancel", MouseButton: RightClick);
 
+    /// <summary>Held while a forecast shows: every ledger at once.</summary>
+    private static readonly KeyHint Details = new(Ungilded.UI.InputNames.ForecastDetails, "Details");
+
     private static readonly CommandPrompt Idle = new("", new[]
     {
         new KeyHint(Ungilded.UI.InputNames.Move, "Move"),
@@ -38,14 +41,34 @@ public static class CommandPrompts
             [PlayerTurnMode.Idle] = Idle,
             [PlayerTurnMode.Moving] = new("Move", new[] { new KeyHint(Click, "Move here", false), Cancel, Rotate }),
             [PlayerTurnMode.SelectingMove] = new("Move", new[] { new KeyHint(Click, "Move here", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingStrike] = new("Strike", new[] { new KeyHint(Click, "Strike", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSpellTarget] = new("Cast", new[] { new KeyHint(Click, "Cast", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSpellTargets] = new("Cast", new[] { new KeyHint(Click, "Add target", false), new KeyHint(Ungilded.UI.InputNames.Confirm, "Cast"), Cancel }),
-            [PlayerTurnMode.SelectingAreaOrigin] = new("Cast", new[] { new KeyHint(Click, "Cast", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSkillTarget] = new("Skill", new[] { new KeyHint(Click, "Use", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingStrike] = new("Strike", new[] { Details, new KeyHint(Click, "Strike", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSpellTarget] = new("Cast", new[] { Details, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSpellTargets] = new("Cast", new[] { Details, new KeyHint(Click, "Add target", false), new KeyHint(Ungilded.UI.InputNames.Confirm, "Cast"), Cancel }),
+            [PlayerTurnMode.SelectingAreaOrigin] = new("Cast", new[] { Details, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingAreaSquares] = new("Cast", new[] { Details, new KeyHint(Click, "Add or remove square", false), new KeyHint(Ungilded.UI.InputNames.Confirm, "Cast"), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSkillTarget] = new("Skill", new[] { Details, new KeyHint(Click, "Use", false), Cancel, Rotate }),
             [PlayerTurnMode.SelectingDelaySlot] = new("Delay", new[] { new KeyHint(Click, "Act after", false), Cancel }),
-            [PlayerTurnMode.SelectingBombTarget] = new("Throw", new[] { new KeyHint(Click, "Throw", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingBombTarget] = new("Throw", new[] { Details, new KeyHint(Click, "Throw", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingFeatDestination] = new("Destination", new[] { Details, new KeyHint(Click, "Choose", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingFeatTarget] = new("Target", new[] { Details, new KeyHint(Click, "Choose", false), Cancel, Rotate }),
         };
 
     public static CommandPrompt For(PlayerTurnMode mode) => Table.TryGetValue(mode, out var prompt) ? prompt : Idle;
+
+    private static readonly KeyHint Layer = new($"{Ungilded.UI.InputNames.LayerUp}+{Ungilded.UI.InputNames.LayerDown}", "Height");
+
+    /// <summary>The Moving prompt for an actor with more than one move layer: the pill names the
+    /// layer (walk, burrow, ground, or the altitude a Fly ends at) and a hint row adds the layer keys.</summary>
+    public static CommandPrompt For(PlayerTurnMode mode, int? layerFeet, bool canChangeLayer)
+    {
+        if (mode != PlayerTurnMode.Moving || !canChangeLayer) return For(mode);
+        string instruction = layerFeet switch
+        {
+            null => "Move",
+            < 0 => "Burrow",
+            0 => "Ground",
+            { } feet => $"Fly {feet} ft",
+        };
+        return new CommandPrompt(instruction, new[] { new KeyHint(Click, "Move here", false), Layer, Cancel, Rotate });
+    }
 }

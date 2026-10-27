@@ -68,7 +68,7 @@ public partial class PrologueRunSpike
             return true;
         }
         var targets = session.PlayerActions.GetStrikeTargets(hero).Where(c => c.Health?.IsAlive == true).ToList();
-        var flanked = targets.FirstOrDefault(t => TutorialRolls.OffGuardTo(hero, t));
+        var flanked = session.Query(() => targets.FirstOrDefault(t => TutorialRolls.OffGuardTo(hero, t)));
         bool canStrike = bar.IsCommandEnabled("Strike");
         int actions = hero.Actions?.TotalActionsRemaining ?? 0;
         GD.Print($"[PrologueRun] free turn {hero.Name} at {hero.GridPosition.x},{hero.GridPosition.y} actions {actions} "
@@ -110,7 +110,11 @@ public partial class PrologueRunSpike
         var hooks = _runner.Hooks;
         bool open = !hooks.CommandsRestricted && scene.TargetFilter == null && scene.CommandBar.IsCommandEnabled("Move")
             && (hooks.MoveTiles == null || hooks.MoveTilesAreHint);
-        (open ? _guidedStarts : _guidedStartsLocked).Add(id);
+        if (open) _guidedStarts.Add(id);
+        else _guidedStartsLocked.Add($"{id}: actor {scene.Session?.CurrentActor?.Name}, "
+            + $"active {scene.Session?.PlayerTurnActive}, restricted {hooks.CommandsRestricted}, "
+            + $"target filter {scene.TargetFilter != null}, move enabled {scene.CommandBar.IsCommandEnabled("Move")}, "
+            + $"move tiles {hooks.MoveTiles?.Count}, hint {hooks.MoveTilesAreHint}");
         _reactionHover = scene.InspectPanel.ReactionHover;
         _timelineHover = scene.TurnBar.TitleHover;
     }
@@ -151,8 +155,9 @@ public partial class PrologueRunSpike
         var endTurnTips = ids.Where(id => id.Contains("end_turn") && !id.StartsWith("e1_")).Distinct().ToArray();
         CheckWith("no End Turn step tip shows after Encounter 1", endTurnTips.Length == 0, string.Join(", ", endTurnTips));
 
-        Check($"E3 round 3 opens with the full menu, no target filter and no move lock ({string.Join(", ", _guidedStarts)})",
-            _guidedStarts.Contains("e3_20_free") && _guidedStartsLocked.Count == 0);
+        CheckWith($"E3 round 3 opens with the full menu, no target filter and no move lock ({string.Join(", ", _guidedStarts)})",
+            _guidedStarts.Contains("e3_20_free") && _guidedStarts.Contains("e3_24_free") && _guidedStartsLocked.Count == 0,
+            string.Join("; ", _guidedStartsLocked));
         CheckRoundThreeStrikes();
         CheckTreatWoundsIntoE4();
 

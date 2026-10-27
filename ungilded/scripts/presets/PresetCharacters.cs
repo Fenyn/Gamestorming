@@ -8,7 +8,7 @@ using PF2e.Core;
 using PF2e.Data;
 using PF2e.Equipment;
 using PF2e.Import;
-using PF2e.RuleEvents;
+using Ungilded.Characters;
 using PF2e.Utilities;
 
 namespace Ungilded.Presets;
@@ -335,99 +335,31 @@ public static partial class PresetCharacters
         // --- Resolve class + subclass overlay ---
         ClassDefinition resolvedClass = spec.BaseClass.ResolveSubclass(spec.Combo.Subclass);
 
-        // --- Ability scores + stats (start at level 1; level up applied below) ---
-        var modifiers = new ModifierStack();
-        var stats = new PF2eCharacterStats(modifiers)
+        var character = CharacterFactory.Build(new CharacterBuildSpec
         {
-            CharacterClass = resolvedClass,
-            Level = 1,
+            Id = spec.Id,
+            Name = spec.Name,
+            TeamId = spec.TeamId,
+            Class = resolvedClass,
             Strength = spec.Strength,
             Dexterity = spec.Dexterity,
             Constitution = spec.Constitution,
             Intelligence = spec.Intelligence,
             Wisdom = spec.Wisdom,
             Charisma = spec.Charisma,
-            BaseSpeedInFeet = 25,
-        };
-
-        var character = new PF2eCharacter
-        {
-            Id = spec.Id,
-            Name = spec.Name,
-            TeamId = spec.TeamId,
-            Stats = stats,
-            StatProvider = stats,
-            Modifiers = modifiers,
-            Combat = new CombatState(),
-            RuleEvents = new RuleEventBus(),
-            Actions = new ActionResource(),
-            // Build choices must exist BEFORE features resolve: WeaponMasteryFeature (L5) reads
-            // ChosenWeaponGroup for its critical-specialization gate and WeaponAttackCalculator
-            // consults it for group-restricted progressions; HealingFontFeature reads the deity's
-            // FontSpellIdentity, favored-weapon proficiency reads GetFavoredWeapon(), and
-            // WarpriestThirdDoctrine compares strikes against it.
             BuildChoices = new CharacterBuildChoices
             {
                 ChosenWeaponGroup = spec.ChosenWeaponGroup,
                 Deity = spec.Deity,
                 Sanctification = spec.Deity?.AllowedSanctification ?? SanctificationType.None,
             },
-        };
-
-        // --- Defenses / health / conditions ---
-        character.DefenseProfile = new DefenseProfile(character.RuleEvents);
-        // usesDying:true — PCs use the full PF2e dying rules. A downed PC becomes
-        // Dying + Unconscious (not dead); the DyingSystem is wired below once Conditions exists.
-        character.Health = new Health(character, usesDying: true);
-        character.Health.Initialize();
-        character.CooldownTracker = new AbilityCooldownTracker();
-
-        // --- Equipment (main hand / optional off-hand, shield and armor, resolved from packs) ---
-        var appendages = new AppendageTracker(AppendageLayout.Humanoid());
-        character.Appendages = appendages;
-
-        ShieldManager? shield = null;
-        if (spec.ShieldSlug != null)
-        {
-            var shieldDef = FindShield(spec.ShieldSlug);
-            if (shieldDef != null)
-            {
-                shield = new ShieldManager(character, appendages);
-                shield.SetEquippedShield(shieldDef);
-            }
-        }
-
-        var equipment = new EquipmentHolder(appendages, shield!, character.Modifiers);
-        character.Equipment = equipment;
-        equipment.SetStartingLoadout(
-            mainHand: spec.MainHand,
-            offHand: spec.OffHand,
-            armor: spec.ArmorSlug != null ? FindArmor(spec.ArmorSlug) : null);
-        equipment.Initialize();
-
-        character.Conditions = new ConditionTracker(
-            character, character.Actions, character.Modifiers, character.DefenseProfile);
-
-        // Dying rules: Health delegates zero-HP handling to the DyingSystem, which drives
-        // Dying/Wounded/Unconscious via the ConditionTracker. Must be constructed after Conditions.
-        // CombatSession subscribes/unsubscribes it to the per-encounter TurnManager (recovery checks).
-        character.Health.DyingSystem = new DyingSystem(character, character.Health, character.Conditions);
-
-        // --- Skills (class + subclass overlay auto-trained list, then the spec's extra picks) ---
-        character.Skills = new SkillProficiencies();
-        character.Skills.ApplyClassSkills(resolvedClass);
-        if (spec.ExtraTrainedSkills != null)
-            foreach (var skill in spec.ExtraTrainedSkills)
-                character.Skills.SetProficiency(skill, ProficiencyLevel.Trained);
-
-        // --- Pre-feature hook (casters inject Spellcasting here) ---
-        spec.BeforeFeatures?.Invoke(character, stats);
-
-        // --- Features (ancestry/heritage/background are null; class + subclass features grant here) ---
-        var features = new FeatureHolder();
-        character.Features = features;
-        features.Initialize(character);
-        features.ResolveAndGrantFeatures();
+            MainHand = spec.MainHand,
+            OffHand = spec.OffHand,
+            Armor = spec.ArmorSlug != null ? FindArmor(spec.ArmorSlug) : null,
+            Shield = spec.ShieldSlug != null ? FindShield(spec.ShieldSlug) : null,
+            TrainedSkills = spec.ExtraTrainedSkills ?? Array.Empty<Skill>(),
+            ConfigureSpellcasting = spec.BeforeFeatures,
+        });
 
         // --- Level up (replays the combo's scripted choices, incl. Free Archetype feats) ---
         if (level >= 2)
@@ -438,7 +370,7 @@ public static partial class PresetCharacters
             // ApplyLevelUp only appends the chosen feats to the FeatureHolder; re-resolve so the
             // newly granted feats (e.g. the free-archetype dedication) are actually granted at
             // their level.
-            features.ResolveAndGrantFeatures();
+            character.Features.ResolveAndGrantFeatures();
 
             // Health caches MaxHP at Initialize; recompute now that the level (and HP) changed.
             character.Health.Initialize();

@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/SpellbookSlot.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney/focus.png" id="focus"]
+
+[sub_resource type="StyleBoxTexture" id="recess"]
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[node name="SpellbookSlot" type="Button"]
+custom_minimum_size = Vector2(220, 124)
+size_flags_horizontal = 0
+theme_type_variation = &"AssemblyChoice"
+theme_override_styles/normal = SubResource("recess")
+toggle_mode = true
+script = ExtResource("script")
+FeedbackSeconds = 0.24
+FeedbackOpacity = 0.3
+MinimumHeight = 124.0
+MinimumWidth = 220.0
+
+[node name="Content" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="Rows" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Identity" type="HBoxContainer" parent="Content/Rows"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SlotNumber" type="Label" parent="Content/Rows/Identity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="SpellIcon" type="TextureRect" parent="Content/Rows/Identity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotName" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="DropHint" type="Label" parent="Content/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+text = "Replace spell"
+theme_type_variation = &"DetailContext"
+horizontal_alignment = 1
+
+[node name="TargetFrame" type="NinePatchRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("focus")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="SavedFlash" type="NinePatchRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("focus")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12

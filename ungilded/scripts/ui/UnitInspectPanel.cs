@@ -29,6 +29,7 @@ public partial class UnitInspectPanel : PanelContainer
     private Label _acLabel = null!;
     private ProgressBar _hpBar = null!;
     private Label _hpLabel = null!;
+    private Label _shieldLabel = null!;
     private Label _conditionsLabel = null!;
     private JournalFactsGrid _knowledge = null!;
     private Label _callout = null!;
@@ -38,6 +39,9 @@ public partial class UnitInspectPanel : PanelContainer
     [Export] public bool ShowConditions { get; set; } = true;
 
     public string NameText => _nameLabel.Text;
+
+    /// <summary>The enemy letter on the badge, empty when the badge is hidden.</summary>
+    public string LetterText => _badge.Visible ? _badgeLabel.Text : "";
     public bool AcShown => _acLabel.Visible;
     public bool HpShown => _hpLabel.Visible;
 
@@ -109,13 +113,28 @@ public partial class UnitInspectPanel : PanelContainer
         _nameLabel = GetNode<Label>("%NameLabel");
         _acLabel = GetNode<Label>("%AcLabel");
         _hpBar = GetNode<ProgressBar>("%HpBar");
+        _hpGhost = GetNode<HpGhost>("%HpGhost");
         _hpLabel = GetNode<Label>("%HpLabel");
+        _shieldLabel = GetNode<Label>("%ShieldLabel");
         _conditionsLabel = GetNode<Label>("%ConditionsLabel");
         _knowledge = GetNode<JournalFactsGrid>("%KnowledgeGrid");
         _knowledgeWide = GetNode<JournalFactsGrid>("%KnowledgeWide");
         _callout = GetNode<Label>("%HiddenCallout");
         Visible = false;
     }
+
+    private HpGhost _hpGhost = null!;
+
+    /// <summary>The card's HP bar.</summary>
+    public Control HpBar => _hpBar;
+
+    /// <summary>The forecast's HP change drawn over the HP bar.</summary>
+    public HpGhost HpGhost => _hpGhost;
+
+    /// <summary>Preview a loss (or a gain) of <paramref name="min"/> to <paramref name="max"/> HP on the bar.</summary>
+    public void ShowHpChange(int hp, int maxHp, int min, int max, bool healing) => _hpGhost.ShowChange(hp, maxHp, min, max, healing);
+
+    public void ClearHpChange() => _hpGhost.Clear();
 
     private int _remaining, _max, _previewSpend;
 
@@ -178,7 +197,11 @@ public partial class UnitInspectPanel : PanelContainer
         _hpBar.ThemeTypeVariation =
             ThemeNames.HpBarFor(view.MaxHp > 0 ? (float)view.Hp / view.MaxHp : 0f);
         _hpLabel.Text = view.HpText.Length > 0 ? $"HP {view.HpText}" : "";
+        if (view.TempHp > 0) _hpLabel.Text += $"  Temp {view.TempHp}";
         _hpLabel.Visible = view.HpText.Length > 0 && !Masked(view.HpText);
+        _shieldLabel.Text = view.ShieldText;
+        _shieldLabel.TooltipText = view.ShieldHover;
+        _shieldLabel.Visible = view.ShieldText.Length > 0;
 
         _conditionsLabel.Visible = ShowConditions && view.Conditions.Count > 0;
         _conditionsLabel.Text = string.Join("   ", view.Conditions);

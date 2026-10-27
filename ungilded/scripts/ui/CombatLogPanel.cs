@@ -78,8 +78,10 @@ public partial class CombatLogPanel : Control
     /// <param name="breakdown">The named modifiers behind a roll line, for the roll row.</param>
     /// <param name="enemyRoll">True when the roller is on the enemy side. The caller knows the roller's
     /// team; without it the panel falls back to the enemy names.</param>
+    /// <param name="bonusBeforeModifiers">The roll's bonus before the named modifiers, when the engine sent the
+    /// resolved roll's breakdown; the row then shows that bonus and every modifier by name.</param>
     public void AppendEntry(string message, int severity, bool isDetail, Ungilded.Combat.RollBreakdown? breakdown = null,
-        bool? enemyRoll = null)
+        bool? enemyRoll = null, int? bonusBeforeModifiers = null)
     {
         if (!isDetail || _action == null)
         {
@@ -94,7 +96,9 @@ public partial class CombatLogPanel : Control
         if (CombatRoll.Parse(message) is { } roll)
         {
             string? roller = _format.LeadingActor(roll.Prefix) ?? _format.LeadingActor(_actionTitle);
-            var observed = breakdown == null ? roll : roll.WithBreakdown(breakdown);
+            var observed = breakdown == null ? roll
+                : bonusBeforeModifiers is { } before ? roll.WithEngineBreakdown(before, breakdown)
+                : roll.WithBreakdown(breakdown);
             bool enemy = enemyRoll ?? (roller != null && _enemies.Contains(roller));
             RollObserved?.Invoke(observed with { EnemyRoll = enemy }, _actionTitle);
         }

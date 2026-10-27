@@ -1,5 +1,6 @@
 using Ungilded.Data;
 using PF2e.Classes;
+using PF2e.Companions;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Equipment;
@@ -27,12 +28,18 @@ public static partial class PresetCharacters
                 Subclass=new SubclassDefinition { DefinitionId="earth-eidolon",SubclassName="Earth eidolon",KeyAbility=AbilityScore.Strength } },
             Strength=18,Dexterity=14,Constitution=16,Intelligence=8,Wisdom=12,Charisma=10,MainHand=weapon,
         });
-        // Same pool, action resource and MAP; the companion never receives an initiative entry.
         if (RosterFeats.Has(summoner,"eidolons-opportunity"))
             result.Features.GrantFeature(new PF2e.RuleEvents.Features.ReactiveStrikeFeature { FeatureId="eidolons-opportunity",DisplayName="Eidolon's Opportunity",Category=PF2e.RuleEvents.FeatureCategory.ClassFeat });
-        result.Health = summoner.Health;
-        result.Actions = summoner.Actions;
-        result.Combat = summoner.Combat;
+        CompanionRules.Bind(summoner, result, EidolonProfile());
         return result;
+    }
+
+    /// <summary>The eidolon profile: shared HP, actions and MAP, no initiative entry. The eidolon unmanifests
+    /// when Hilde is reduced to 0 HP or dies (Impossible Magic pg. 64); Manifest Eidolon brings it back.</summary>
+    public static CompanionProfile EidolonProfile()
+    {
+        var profile = CompanionProfile.Eidolon();
+        profile.MasterLoss = MasterLossRule.MasterAtZeroHitPointsOrDead;
+        return profile;
     }
 }

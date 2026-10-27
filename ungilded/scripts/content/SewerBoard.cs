@@ -34,6 +34,10 @@ public sealed class SewerBoard
     public const string FloorGrateMark = "floor_grate";
     public const string CulvertMark = "culvert";
 
+    /// <summary>A wall torch hung beside the marked floor tile (board or halo), which it lights
+    /// from. A board with any torch mark gets only its marked torches.</summary>
+    public const string TorchMark = "torch";
+
     /// <summary>Depth of a water channel below the floor, in corner units (0.25 m). Half an
     /// elevation: a step a creature takes in its stride, too shallow to block a line or give cover.</summary>
     public const int ChannelRecessUnits = 2;
@@ -150,6 +154,13 @@ public sealed class SewerBoard
     public SewerBoard Mark(string kind, int x, int y)
     {
         _halo.Mark(kind, x, y);
+        return this;
+    }
+
+    /// <summary>A wall torch beside floor tile (<paramref name="x"/>, <paramref name="y"/>).</summary>
+    public SewerBoard Torch(int x, int y)
+    {
+        _halo.Plan.Mark(TorchMark, x, y);
         return this;
     }
 

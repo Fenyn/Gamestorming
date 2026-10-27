@@ -4,6 +4,8 @@ using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Spellcasting;
+using PF2e.Spellcasting.Compulsion;
+using PF2e.Spellcasting.Reactions;
 
 namespace Ungilded.Combat;
 
@@ -32,7 +34,7 @@ internal static class SpellEntryFactory
 
         foreach (var cantrip in sc.GetUniqueCantrips())
             AppendSpellEntries(list, character, cantrip as SpellCastAction, isCantrip: true, targets);
-        foreach (var leveled in sc.GetUniqueLeveledSpells())
+        foreach (var leveled in sc.GetCastableLeveledSpells())
             AppendSpellEntries(list, character, leveled as SpellCastAction, isCantrip: false, targets);
 
         return list;
@@ -42,9 +44,13 @@ internal static class SpellEntryFactory
         List<SpellEntryView> list, ICharacter c, SpellCastAction? spell, bool isCantrip, TargetResolver targets)
     {
         if (spell?.Spell == null || string.IsNullOrEmpty(spell.SpellId)) return;
+        // A reaction spell with a host trigger (Air Bubble) is offered as its own action chip.
+        if (spell is ReactionSpellCastAction { TriggerKind: ReactionSpellTriggerKind.Manual }) return;
 
         int actions = c.Actions?.TotalActionsRemaining ?? 0;
         string slotsText = isCantrip ? "cantrip" : $"x{c.Spellcasting?.GetPreparedCount(spell) ?? 0}";
+        var font = c.Spellcasting?.DivineFont;
+        if (font?.MatchesSpell(spell.Spell.Identity) == true && font.HasSlots) slotsText = $"font x{font.CurrentSlots}";
         bool baseCan = spell.CanPerform(c);
 
         if (!spell.Spell.HasCostVariants)
@@ -53,7 +59,7 @@ internal static class SpellEntryFactory
             return;
         }
 
-        var variants = spell.Spell.CostVariants;
+        var variants = SpellVariantRules.Available(spell, c);
         for (int i = 0; i < variants.Count; i++)
             list.Add(BuildSpellEntry(c, spell, isCantrip, actions, baseCan, variants[i], i, slotsText, targets));
     }
@@ -73,8 +79,11 @@ internal static class SpellEntryFactory
         SpellCostVariant? variant, int variantIndex, string slotsText, TargetResolver targets)
     {
         int cost = variant?.ActionCost ?? spell.ActionCostCount;
+        if (variant != null && spell.SupportsIsolatedExecution) baseCan = spell.CreateExecution(variant).CanPerform(c);
         bool hasTargets = HasTargets(targets(spell.SpellId, variantIndex));
-        bool castable = baseCan && actions >= cost && hasTargets;
+        string? compelled = CompulsionRules.Restriction(c, spell);
+        bool reaction = spell is IReactionSpell;
+        bool castable = baseCan && actions >= cost && hasTargets && compelled == null && !reaction;
 
         return new SpellEntryView
         {
@@ -90,8 +99,29 @@ internal static class SpellEntryFactory
             Targeting = SpellActions.KindOf(spell, variant),
             Castable = castable,
             Description = spell.Description ?? "",
-            UnavailableReason = castable ? "" : SpellUnavailableReason(c, spell, isCantrip, actions, cost, hasTargets),
+            Card = Ungilded.Data.ActionDetails.ForSpell(variant == null ? spell : spell.CreateExecution(variant),
+                effectiveRank: spell.GetPlannedCastRank(c)),
+            UnavailableReason = castable ? ""
+                : reaction ? ReactionReason
+                : compelled ?? SpellUnavailableReason(c, spell, isCantrip, actions, cost, hasTargets),
+            SlotRanks = SlotRanks(c, spell),
         };
+    }
+
+    internal const string ReactionReason = "Cast as a reaction when its trigger happens";
+
+    /// <summary>The slots a spontaneous cast may spend. Empty when the divine font pays, for a
+    /// prepared caster, and for spells that use no slot.</summary>
+    private static IReadOnlyList<SlotRankView> SlotRanks(ICharacter c, SpellCastAction spell)
+    {
+        var sc = c.Spellcasting;
+        if (sc == null || sc.IsPreparedCaster || spell is IReactionSpell) return Array.Empty<SlotRankView>();
+        var font = sc.DivineFont;
+        if (font != null && spell.Spell.Identity != null && font.HasSlotsFor(spell.Spell.Identity)) return Array.Empty<SlotRankView>();
+        var ranks = new List<SlotRankView>();
+        foreach (var rank in sc.GetCastableSlotRanks(spell))
+            ranks.Add(new SlotRankView(rank.SlotRank, rank.EffectiveRank, rank.SlotsRemaining));
+        return ranks;
     }
 
     /// <summary>

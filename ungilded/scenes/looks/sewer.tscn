@@ -205,7 +205,6 @@ light_indirect_energy = 0.552
 
 [node name="Dressing" type="Node3D" parent="." unique_id=1561665748]
 script = ExtResource("dressing")
-TorchesEnabled = false
 TorchScene = ExtResource("torch")
 SludgePipeScene = ExtResource("pipe_sludge")
 WaterPipeScene = ExtResource("pipe_water")

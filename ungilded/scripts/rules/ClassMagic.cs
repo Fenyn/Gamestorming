@@ -11,7 +11,6 @@ internal static class ClassMagic
     internal static SpellCastAction? Build(ClassActionSpec spec, ICharacter caster)
     {
         int rank = (caster.StatProvider.Level+1)/2;
-        var state = WayfarerFeature.State(caster);
         int dice, size;
         DamageType type;
         SavingThrow save;
@@ -19,12 +18,10 @@ internal static class ClassMagic
         {
             case "clinging-ice": dice=rank; size=4; type=DamageType.Cold; save=SavingThrow.Reflex; break;
             case "amped-daze": dice=1+2*((rank-1)/2); size=10; type=DamageType.Mental; save=SavingThrow.Will; break;
-            case "elemental-toss": dice=rank; size=8; type=DamageType.Fire; save=SavingThrow.Reflex; break;
             default: return null;
         }
-        int flat = spec.Class == "Psychic" && state.PsycheTurns>0 ? 2*rank : 0;
         // Construct per execution. Its formula is already heightened, so the shared source spell
-        // and other characters' casts cannot be mutated by an amp or Unleash Psyche.
+        // and other characters' casts cannot be mutated by an amp. UnleashPsycheFeature adds the psyche bonus.
         return new HexSpell(spec.Id, caster)
         {
             SpellId = spec.Id, ActionName = spec.Name, Description = spec.Description,
@@ -38,14 +35,17 @@ internal static class ClassMagic
             Spell = new SpellDefinition
             {
                 SpellLevel = spec.Focus>0 ? 1 : 0, IsFocusSpell = spec.Focus>0,
-                DefenseType = spec.Id=="elemental-toss" ? SpellDefenseType.SpellAttack : SpellDefenseType.BasicSave,
-                SaveType = save, DamageType = type, DamageFormula = new DiceFormula(dice,size,flat),
+                DefenseType = SpellDefenseType.BasicSave,
+                SaveType = save, DamageType = type, DamageFormula = new DiceFormula(dice,size,0),
             },
         };
     }
 
     private sealed class HexSpell(string id, ICharacter owner) : SpellCastAction
     {
+        public override bool SupportsIsolatedExecution => true;
+        public override bool SupportsExplicitExecutionResults => true;
+        protected override SpellCastAction CreateExecutionInstance() => new HexSpell(id, owner);
         protected override void OnSpellEffectApplied(ICharacter caster, ICharacter target, DegreeOfSuccess degree)
         {
             base.OnSpellEffectApplied(caster,target,degree);

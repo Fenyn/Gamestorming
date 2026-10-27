@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/SpellHoverCaptureSpike.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/action_hover.tscn" id="hover"]
+
+[node name="SpellHoverCaptureSpike" type="Node"]
+script = ExtResource("script")
+HoverScene = ExtResource("hover")
+ShotPath = "res://dev_shots"
+SpellIds = PackedStringArray("fear", "grease", "heal")

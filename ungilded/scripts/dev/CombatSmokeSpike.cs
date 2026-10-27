@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Ungilded.Autoload;
 using Ungilded.Combat;
 using Godot;
 using PF2e.Core;
+using PF2e.Actions;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Dev;
@@ -79,13 +81,17 @@ public partial class CombatSmokeSpike : SpikeBase
         Check("the harness encounter builds", setup != null);
         if (setup == null) return;
 
+        int familiars = PrepareFamiliar(setup);
+        PrepareTorch(setup);
         var scene = CombatScene.Instantiate<CombatScene>();
         AddChild(scene);
+        PrepareBestiary(scene);
         scene.StartEncounter(setup);
         var session = scene.Session;
         Check("the encounter started a session", session != null);
         if (session == null) return;
-        Check("two heroes and two rats are on the board", session.Team1.Count == 2 && session.Team2.Count == 2);
+        Check($"two heroes, {familiars} familiar(s) and two rats are on the board",
+            session.Team1.Count == 2 + familiars && session.Team2.Count == 2);
         foreach (var hero in session.Team1) session.SetAutoReactions(hero, true);
 
         BattleResult result = BattleResult.InProgress;
@@ -98,10 +104,37 @@ public partial class CombatSmokeSpike : SpikeBase
         if (!scene.IsPlayerTurn) return;
         var actor = session.CurrentActor!;
 
-        if (!Headless && shotPath.Length > 0)
+        if (BestiaryRun)
+            await CheckBestiary(scene, Headless || shotPath.Length == 0 ? "" : shotPath.GetBaseDir().PathJoin("combat_smoke_bestiary.png"));
+        if (TorchRun) await CheckTorch(scene, Headless || shotPath.Length == 0 ? "" : shotPath.GetBaseDir().PathJoin("combat_smoke_torch.png"));
+        else if (!Headless && shotPath.Length > 0)
         {
             await WaitSeconds(SettleSeconds);
             Check("the board capture saved", SaveViewportCapture(shotPath, ShotSize) == Error.Ok);
+            foreach (var unit in session.Team1.Concat(session.Team2))
+                GD.Print($"[CombatSmoke] {unit.Name} at ({unit.GridPosition.x},{unit.GridPosition.y}): {scene.UnitVisual(unit)?.Presence}");
+            string areaShot = OS.GetEnvironment("UNGILDED_AREA_COLOR_SHOT");
+            if (areaShot.Length > 0) await CaptureAreaColors(scene, shotPath.GetBaseDir().PathJoin(areaShot));
+            string menuGroup = OS.GetEnvironment("UNGILDED_SMOKE_MENU_GROUP");
+            if (menuGroup.Length > 0) await CaptureMenuGroup(scene, menuGroup, shotPath.GetBaseDir().PathJoin("combat_smoke_menu.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_CONTROL").Length > 0)
+                await CaptureControlPanel(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_control.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_LAYERS").Length > 0)
+                await CaptureLayers(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_layers.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_GREASE").Length > 0)
+                await CaptureGrease(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_grease.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_GREASE_OBJECT").Length > 0)
+                await CaptureGreaseObject(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_grease_object.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_AREA_WALL").Length > 0)
+                await CaptureAreaWall(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_area_wall.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_TARGET_WALL").Length > 0)
+                await CaptureTargetWall(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_target_wall.png"));
+            if (FamiliarRun)
+                await CaptureFamiliar(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_familiar.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_AURA").Length > 0)
+                await CaptureAura(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_aura.png"));
+            if (OS.GetEnvironment("UNGILDED_SMOKE_DROPPED_SHIELD").Length > 0)
+                await CaptureDroppedShield(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_dropped_shield.png"));
         }
 
         // A large map can keep the rats out of reach for a turn or two, so the hero closes in over
@@ -111,7 +144,8 @@ public partial class CombatSmokeSpike : SpikeBase
         bool struck = false;
         for (int turn = 1; turn <= MaxApproachTurns && result == BattleResult.InProgress; turn++)
         {
-            if (turn > 1)
+            // The torch check plays the Friend's turn, so the hero may not be the one acting.
+            if (turn > 1 || !ReferenceEquals(session.CurrentActor, actor))
             {
                 await WaitFor(() =>
                 {
@@ -161,7 +195,7 @@ public partial class CombatSmokeSpike : SpikeBase
             if (dest == null || Distance(distances, dest.Value) >= Distance(distances, hero.GridPosition)) break;
             var before = hero.GridPosition;
             int actionsBefore = hero.Actions.TotalActionsRemaining;
-            bool ok = await exec.ExecuteStride(hero, dest.Value);
+            bool ok = await exec.ExecuteStride(hero, dest.Value) == ActionExecutionResult.Completed;
             Check($"{hero.Name} Strides to ({dest.Value.x},{dest.Value.y})", ok);
             if (!ok) break;
             Check("the Stride moved the hero and spent one action",
@@ -179,7 +213,7 @@ public partial class CombatSmokeSpike : SpikeBase
         int hpBefore = target.Health.CurrentHP;
         var strike = exec.ExecuteStrike(hero, target);
         await CaptureStrikeFrames(strike);
-        Check("the Strike resolves", await strike);
+        Check("the Strike resolves", await strike == ActionExecutionResult.Completed);
         Check("the Strike spent one action", hero.Actions.TotalActionsRemaining == actionsLeft - 1);
         Check($"the next Strike takes the multiple attack penalty ({mapBefore} -> {exec.GetCurrentMap(hero)})",
             exec.GetCurrentMap(hero) < mapBefore);

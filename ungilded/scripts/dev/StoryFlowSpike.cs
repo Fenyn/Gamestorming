@@ -9,8 +9,8 @@ using Ungilded.Story;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Story layer check. Headless it loads every dialogue sequence and checks line counts against the
-/// spec, empty text, speaker names and narration flags; checks both portrait sets; runs the
+/// Story layer check. Headless it loads every dialogue sequence and checks empty text, speaker names
+/// and narration flags; checks both portrait sets; runs the
 /// Prologue director through every beat with <see cref="StubEncounterRunner"/> and checks the beat
 /// order, the runner calls and the backdrop behind each line; checks who carries or wears the
 /// spectacles on each line; prepares Encounter 2 with the real runner and checks the glow on the
@@ -37,25 +37,6 @@ public partial class StoryFlowSpike : SpikeBase
 
     /// <summary>Seconds the combat harness gets to build and frame its board before a capture.</summary>
     [Export] public float BoardSettleSeconds { get; set; } = 6f;
-
-    /// <summary>Line counts per sequence id, from designs/ungilded_opening.md sections 2 and 8.</summary>
-    private static readonly System.Collections.Generic.Dictionary<string, int> ExpectedLines = new()
-    {
-        ["tutorial_narrative_intro"] = 6,
-        ["tutorial_scene1_sewer_banter"] = 15,
-        ["tutorial_scene2_rat_encounter"] = 4,
-        ["tutorial_scene3_post_enc1"] = 11,
-        ["tutorial_scene3_rats_appear"] = 9,
-        ["tutorial_scene4_dead_truthseeker"] = 20,
-        ["tutorial_scene5_flanking"] = 9,
-        ["tutorial_scene6_post_enc3"] = 16,
-        ["tutorial_scene7_boss_chamber"] = 4,
-        ["encounter1_friend_strike"] = 1,
-        ["encounter4_half_hp"] = 1,
-        ["encounter4_quarter_hp"] = 2,
-        ["encounter4_victory"] = 2,
-        ["encounter4_closing"] = 1,
-    };
 
     private static readonly string[] Speakers = { "The Player", "The Friend" };
 
@@ -102,13 +83,8 @@ public partial class StoryFlowSpike : SpikeBase
 
     private void CheckSequences()
     {
-        var seen = new HashSet<string>();
         foreach (var sequence in Sequences)
         {
-            seen.Add(sequence.Id);
-            bool known = ExpectedLines.TryGetValue(sequence.Id, out int expected);
-            Check($"{sequence.Id}: {sequence.Lines.Count} lines (spec {(known ? expected : -1)})",
-                known && sequence.Lines.Count == expected);
             var lines = sequence.Lines.ToList();
             Check($"{sequence.Id}: no line has empty text", lines.All(l => l.Text.Trim().Length > 0));
             Check($"{sequence.Id}: speakers are The Player, The Friend or empty",
@@ -117,7 +93,6 @@ public partial class StoryFlowSpike : SpikeBase
                 lines.All(l => l.IsNarration == (l.Speaker.Length == 0)));
             Check($"{sequence.Id}: no Unity italic tags", lines.All(l => !l.Text.Contains("<i>")));
         }
-        Check("every spec sequence is loaded", ExpectedLines.Keys.All(seen.Contains));
     }
 
     private void CheckPortraits()

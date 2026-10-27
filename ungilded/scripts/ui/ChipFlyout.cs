@@ -33,6 +33,11 @@ public sealed record ChipSpec
     public string Description { get; init; } = "";
     /// <summary>Why a disabled chip is greyed out; appends as an "Unavailable: reason" line.</summary>
     public string UnavailableReason { get; init; } = "";
+    /// <summary>The hotkey bound to the entry, drawn as a keycap at the row's end. Empty draws none.</summary>
+    public string KeyText { get; init; } = "";
+    /// <summary>The detail card the owner shows on hover. A chip with a card keeps only the
+    /// "Unavailable" line in its tooltip.</summary>
+    public Ungilded.Data.ActionDetail? Card { get; init; }
 }
 
 /// <summary>
@@ -59,14 +64,14 @@ public partial class ChipFlyout : PanelContainer
     /// <summary>Icon opacity on a chip that cannot be used now.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float DisabledIconAlpha { get; set; } = 0.45f;
 
-    /// <summary>Style of section headers and cost text; the parchment command menu uses dark ink.</summary>
+    /// <summary>Style of section headers and cost text.</summary>
     [Export] public StringName TextVariation { get; set; } = ThemeNames.HintLabel;
 
     /// <summary>Style of a disabled chip's labels.</summary>
     [Export] public StringName DisabledVariation { get; set; } = ThemeNames.CaptionDisabled;
 
-    /// <summary>Draw each entry as a full-width menu row (FFT's sub-menu): icon and name at the
-    /// left, cost pips at the right, stacked with no gap. Off, entries flow as centred chips.</summary>
+    /// <summary>Draw each entry as a full-width menu row (FFT's sub-menu): icon, name and hotkey at
+    /// the left, cost pips at the right, stacked with no gap. Off, entries flow as centred chips.</summary>
     [Export] public bool Rows { get; set; }
 
     /// <summary>Row style and height in rows mode; the command menu's own row style.</summary>
@@ -76,13 +81,65 @@ public partial class ChipFlyout : PanelContainer
     /// <summary>Icon size in rows mode, where the icon leads the row.</summary>
     [Export] public Vector2 RowIconSize { get; set; } = new(28, 28);
 
-    private VBoxContainer _column = null!;
+    /// <summary>In rows mode, the most rows shown before the list scrolls. 0 shows every row.</summary>
+    [Export] public int MaxRows { get; set; }
 
-    public override void _Ready() => _column = GetNode<VBoxContainer>("%Column");
+    private VBoxContainer _column = null!;
+    private ScrollContainer _scroll = null!;
+    private readonly List<(Button Chip, ChipSpec Spec)> _chips = new();
+
+    public override void _Ready()
+    {
+        _column = GetNode<VBoxContainer>("%Column");
+        _scroll = GetNode<ScrollContainer>("%Scroll");
+        // A scrolling container reports no height of its own, so the list's height is set here:
+        // all of it, or MaxRows rows.
+        _column.MinimumSizeChanged += FitScroll;
+    }
+
+    private void FitScroll()
+    {
+        float height = _column.GetCombinedMinimumSize().Y;
+        if (Rows && MaxRows > 0) height = Mathf.Min(height, HeightOfFirstRows(MaxRows));
+        _scroll.CustomMinimumSize = _scroll.CustomMinimumSize with { Y = height };
+    }
+
+    /// <summary>The column's height down to the end of its <paramref name="rows"/>th row, section
+    /// headers and separation included, so the cut falls between rows.</summary>
+    private float HeightOfFirstRows(int rows)
+    {
+        float separation = _column.GetThemeConstant("separation");
+        float height = 0;
+        foreach (var child in _column.GetChildren())
+        {
+            if (child is not Control part || !part.Visible) continue;
+            if (height > 0) height += separation;
+            if (part is not VBoxContainer list)
+            {
+                height += part.GetCombinedMinimumSize().Y;
+                continue;
+            }
+            int count = list.GetChildCount();
+            if (count >= rows) return height + rows * RowHeight;
+            height += count * RowHeight;
+            rows -= count;
+        }
+        return height;
+    }
+
+    /// <summary>The spec of the shown chip under a global point, or null.</summary>
+    public ChipSpec? SpecAt(Vector2 globalPoint)
+    {
+        if (!IsVisibleInTree()) return null;
+        foreach (var (chip, spec) in _chips)
+            if (chip.GetGlobalRect().HasPoint(globalPoint)) return spec;
+        return null;
+    }
 
     /// <summary>Drop every section and chip. The owner rebuilds from scratch on each state change.</summary>
     public void Clear()
     {
+        _chips.Clear();
         foreach (var child in _column.GetChildren())
         {
             _column.RemoveChild(child);
@@ -134,7 +191,6 @@ public partial class ChipFlyout : PanelContainer
             chip.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             if (chip is CaptionButton row) row.FillRow = true;
             chip.GetNode<TextureRect>("%ChipIcon").CustomMinimumSize = RowIconSize;
-            chip.GetNode<Label>("%NameLabel").SizeFlagsHorizontal = SizeFlags.ExpandFill;
         }
         chip.Disabled = !spec.Enabled;
         chip.TooltipText = BuildChipTooltip(spec);
@@ -173,10 +229,14 @@ public partial class ChipFlyout : PanelContainer
         badgeLabel.Text = spec.BadgeText ?? "";
         if (!spec.Enabled) badgeLabel.ThemeTypeVariation = DisabledVariation;
 
+        chip.GetNode<Control>("%ChipKeycap").Visible = spec.KeyText.Length > 0;
+        chip.GetNode<Label>("%ChipKeyLabel").Text = spec.KeyText;
+
         chip.Pressed += () => ChipPressed?.Invoke(spec);
         chip.MouseEntered += () => ChipHovered?.Invoke(spec);
         chip.MouseExited += () => ChipHovered?.Invoke(null);
         parent.AddChild(chip);
+        _chips.Add((chip, spec));
     }
 
     /// <summary>Name, cost in words, and the caller's detail part on one line; the description on
@@ -185,6 +245,8 @@ public partial class ChipFlyout : PanelContainer
     /// explains itself.</summary>
     private static string BuildChipTooltip(ChipSpec spec)
     {
+        if (spec.Card != null)
+            return string.IsNullOrEmpty(spec.UnavailableReason) ? "" : $"Unavailable: {spec.UnavailableReason}";
         var parts = new List<string> { spec.Name, spec.CostText };
         if (!string.IsNullOrEmpty(spec.Detail))
             parts.Add(spec.Detail);

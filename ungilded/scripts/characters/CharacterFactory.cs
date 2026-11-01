@@ -81,6 +81,7 @@ public static class CharacterFactory
             foreach (var feat in spec.ChooseFeats(character))
                 features.AddChosenFeat(new LeveledFeature { Level = 1, Feature = feat });
         features.ResolveAndGrantFeatures();
+        SpellcastingMaterials.Give(character);
         return character;
     }
 }

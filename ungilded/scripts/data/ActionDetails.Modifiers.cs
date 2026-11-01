@@ -18,6 +18,18 @@ public static partial class ActionDetails
         }
         switch (option)
         {
+            case "command-undead":
+                fields.RemoveAll(field => field.Label is "Damage" or "Healing" or "1 action" or "2 actions" or "3 actions");
+                card = card with { ActionCost = null, RulesText = "", Description = "Replace a single-target Harm's effects with an attempt to command one undead creature. The spell's normal actions and slot cost still apply." };
+                Set("Actions", "1 or 2, as for single-target Harm");
+                Set("Targets", "One undead creature at least 3 levels below you");
+                Set("Defense", "Will save; an existing controller also saves and uses the better result.");
+                Set("Failure", "Controlled minion for 1 minute; 1 hour on a critical failure.");
+                Set("Critical success", "Unaffected and immune to Command Undead for 24 hours.");
+                break;
+            case "versatile-font":
+                Set("Divine font", "Prepare Heal and Harm within the same daily font slot total, at your highest spell rank.");
+                break;
             case "precise-finisher": Set("Failure", "Full precision damage"); break;
             case "combination-finisher": Set("Multiple attack penalty", "-4 / -8; -3 / -6 with an agile weapon"); break;
             case "intimidating-glare":

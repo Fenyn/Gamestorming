@@ -43,7 +43,7 @@ public static partial class PresetSpells
 
     public const string HealId = "preset-heal";
     public const string HarmId = "freeplay-harm";
-    public const string ForceBoltId = "preset-force-bolt";
+    public const string ForceBoltId = "force-bolt";
     public const string SuddenBoltId = "freeplay-sudden-bolt";
 
     private const string RankSuffix = "-rank-";
@@ -51,8 +51,8 @@ public static partial class PresetSpells
     private static readonly string[] CatalogIds =
     {
         DivineLanceId, ElectricArcId, IgnitionId, DazeId, FrostbiteId, TelekineticProjectileId, NeedleDartsId,
-        SootheId, FearId, BreatheFireId, ForceBarrageId, EnfeebleId, ThunderstrikeId,
-        GrimTendrilsId, BlazingBoltId, SplinterVolleyId, NoiseBlastId,
+        SootheId, FearId, BreatheFireId, ForceBarrageId, EnfeebleId, ThunderstrikeId, "embed-message", "levitate",
+        GrimTendrilsId, BlazingBoltId, SplinterVolleyId, NoiseBlastId, ForceBoltId,
         FireballId, LightningBoltId, SlowId, HolyLightId,
         "admonishing-ray", "bone-spray", "agonizing-despair",
     };
@@ -69,6 +69,7 @@ public static partial class PresetSpells
         ["freeplay-shocking-grasp"] = ThunderstrikeId,
         ["freeplay-acid-arrow"] = SplinterVolleyId,
         ["freeplay-inner-radiance-torrent"] = NoiseBlastId,
+        ["preset-force-bolt"] = ForceBoltId,
     };
 
     /// <summary>
@@ -100,7 +101,6 @@ public static partial class PresetSpells
         all.Single(s => s.SpellId == SlowId).Description = "Slows the target, so it regains fewer actions at the start of each turn.";
         all.Add(DivineSpellCatalog.Heal(HealId));
         all.Add(DivineSpellCatalog.Harm(HarmId));
-        all.Add(BuildForceBolt());
         all.Add(BuildSuddenBolt());
 
         _canonical.AddRange(all);
@@ -132,34 +132,6 @@ public static partial class PresetSpells
         string? canonical = HostAliases.GetValueOrDefault(spellId) ?? SpellCatalog.Resolve(spellId);
         return canonical != null && _byId.TryGetValue(canonical, out spell) ? spell : null;
     }
-
-    /// <summary>
-    /// Force Bolt — School of Battle Magic initial focus spell. 1 action, unerring force bolt
-    /// (1d4+1, no roll), heightened (+2) +1d4+1. IsFocusSpell: consumes a focus point and
-    /// auto-heightens with character level.
-    /// </summary>
-    private static SpellCastAction BuildForceBolt() => new()
-    {
-        SpellId = ForceBoltId,
-        ActionName = "Force Bolt",
-        Description = "Strike a foe with a bolt of force. The bolt hits without an attack roll or a saving throw.",
-        ActionCostCount = 1,
-        RequiresTarget = true,
-        TargetMode = TargetMode.Enemies,
-        MaxTargets = 1,
-        Area = new AreaDefinition { RangeInFeet = 30 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 1,
-            IsFocusSpell = true,
-            Traditions = new List<SpellcastingTradition> { SpellcastingTradition.Arcane },
-            DefenseType = SpellDefenseType.None, // auto-hit: full damage, no roll
-            DamageFormula = new DiceFormula(1, 4, 1),
-            DamageType = DamageType.Force,
-            HeightenIncrement = 2,
-            HeightenBonusDamage = new DiceFormula(1, 4, 1),
-        },
-    };
 
     private static SpellCastAction BuildSuddenBolt() => new()
     {

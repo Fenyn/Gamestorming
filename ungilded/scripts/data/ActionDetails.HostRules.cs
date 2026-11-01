@@ -8,6 +8,7 @@ public static partial class ActionDetails
     // Weapon-dependent ranges remain symbolic; scan radii must not become promised weapon reach.
     private static readonly IReadOnlyDictionary<string, ActionDetailField[]> HostFields = new Dictionary<string, ActionDetailField[]>
     {
+        ["command-undead"] = Rows("Spellshape", "Your next action must cast Harm on one undead creature", "Target level", "At least 3 levels below you", "Defense", "Will save; an existing controller also saves and uses the better result", "Failure", "Controlled minion for 1 minute", "Critical failure", "Controlled minion for 1 hour", "Critical success", "Unaffected and immune for 24 hours", "Dismissal", "An attack by you or an ally ends control"),
         ["prayer-touched-weapon"] = Rows("Requirements", "Your last action cast a non-cantrip divine spell; wield a weapon", "Frequency", "Once per turn", "Damage", "1d6 additional vitality with the chosen weapon", "Duration", "Until your turn ends"),
         ["detonating-spell"] = Rows("Spellshape", "Your next action must Cast a Spell that damages one target", "Splash", "Damage equal to the spell's rank to creatures adjacent to that target", "Damage type", "A type the spell dealt; choose if it dealt several", "Exclusion", "The original target takes no splash damage"),
         ["inner-strength"] = Rows("Requirements", "Raging", "Effect", "Reduce enfeebled by 1"),

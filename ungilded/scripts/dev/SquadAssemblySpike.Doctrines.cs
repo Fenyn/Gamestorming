@@ -18,7 +18,7 @@ public partial class SquadAssemblySpike
             progress.Unlocked.Add("warpriests-armor");
             progress.Builds["tharr"] = new() { HeroId = "tharr", Weapon = "scimitar", Doctrine = "warpriest",
                 Picks = [new(1, FreeplayOptions.Class, "healing-hands"), new(2, FreeplayOptions.Class, "warpriests-armor")] };
-            screen.ShowCharacter("tharr");
+            screen.ShowCharacterFeats("tharr");
             Press(assembly.Left.GetChildren().OfType<Button>().Single(button => Caption(button).StartsWith("Doctrine\n")));
             Check("Cleric loadout opens both doctrine choices", assembly.GetNode<Label>("%DetailSubtitle").Text == "Cleric doctrine"
                 && assembly.Left.GetChildren().OfType<AssemblyChoice>().Select(row => row.Title).Order()

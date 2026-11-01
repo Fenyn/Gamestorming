@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/FreeplayDebugPanel.cs" id="1"]
+
+[node name="FreeplayPanel" type="VBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 12
+
+[node name="DebugSummary" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open Freeplay to edit its progression."
+autowrap_mode = 2
+
+[node name="AmountRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Caption" type="Label" parent="AmountRow"]
+layout_mode = 2
+text = "Grant amount"
+
+[node name="GrantAmount" type="SpinBox" parent="AmountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+min_value = 1.0
+max_value = 100000.0
+value = 100.0
+
+[node name="Hint" type="Label" parent="AmountRow"]
+layout_mode = 2
+text = "Used for points, XP, gold and potions."
+
+[node name="RosterHeading" type="Label" parent="."]
+layout_mode = 2
+text = "ROSTER PROGRESSION"
+
+[node name="RosterRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddPoints" type="Button" parent="RosterRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Add unlock points"
+tooltip_text = ""
+
+[node name="AddRosterXp" type="Button" parent="RosterRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Add roster XP"
+tooltip_text = "Advances starting levels using the normal roster XP thresholds."
+
+[node name="LevelRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StartingLevel" type="SpinBox" parent="LevelRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="SetStartingLevel" type="Button" parent="LevelRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Set starting level"
+tooltip_text = "Applies to future expeditions. Does not change the current party level."
+
+[node name="UnlockRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UnlockHeroes" type="Button" parent="UnlockRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "All characters"
+tooltip_text = ""
+
+[node name="UnlockOptions" type="Button" parent="UnlockRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "All feats / archetypes"
+tooltip_text = "Includes boss unlocks. Normal level, class and prerequisite requirements still apply."
+
+[node name="UnlockBlueprints" type="Button" parent="UnlockRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "All blueprints"
+tooltip_text = "Unlocks starting equipment only. Normal level and proficiency requirements still apply."
+
+[node name="RunHeading" type="Label" parent="."]
+layout_mode = 2
+text = "CURRENT EXPEDITION"
+
+[node name="RunRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddGold" type="Button" parent="RunRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Add gold"
+tooltip_text = ""
+
+[node name="AddPotions" type="Button" parent="RunRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Add potions"
+tooltip_text = ""
+
+[node name="PartyRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AdvancePartyLevel" type="Button" parent="PartyRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Party level +1"
+tooltip_text = "Uses normal level-up choices. Finish pending choices before granting another level."
+
+[node name="RestoreParty" type="Button" parent="PartyRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Restore party resources"
+tooltip_text = "Restores health, spells, focus, daily uses and equipment. Does not advance the world clock."
+
+[node name="SaveHeading" type="Label" parent="."]
+layout_mode = 2
+text = "SAVE MANAGEMENT"
+
+[node name="SaveRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResetProgress" type="Button" parent="SaveRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Reset freeplay progress..."
+tooltip_text = "Clears the roster and expedition after confirmation. Keeps one pre-reset backup."
+
+[node name="RestoreBackup" type="Button" parent="SaveRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "Restore pre-reset backup..."
+tooltip_text = "Replaces current progress after confirmation."
+
+[node name="DebugResult" type="Label" parent="."]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+autowrap_mode = 2
+
+[node name="DebugConfirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+initial_position = 2
+size = Vector2i(640, 190)
+dialog_autowrap = true
+ok_button_text = "Confirm"

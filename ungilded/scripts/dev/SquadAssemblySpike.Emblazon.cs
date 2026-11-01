@@ -17,7 +17,7 @@ public partial class SquadAssemblySpike
             progress.Unlocked.Add("emblazon-armament");
             progress.Builds["tharr"] = new() { HeroId = "tharr", Weapon = "scimitar",
                 Picks = [new(1, FreeplayOptions.Class, "healing-hands"), new(2, FreeplayOptions.Class, "emblazon-armament")] };
-            screen.ShowCharacter("tharr");
+            screen.ShowCharacterFeats("tharr");
             Press(assembly.Left.GetChildren().OfType<Button>().Single(button => button is not AssemblyChoice && Caption(button) == "Emblazon Armament"));
             Check("Cleric preparation opens weapon and shield choices", assembly.Left.GetChildren().OfType<AssemblyChoice>().Count() >= 3);
             var actor = PresetCharacters.BuildFreeplay(progress.BuildFor("tharr"), progress.StartingLevel);

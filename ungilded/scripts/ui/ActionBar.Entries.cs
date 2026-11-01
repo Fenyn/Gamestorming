@@ -89,11 +89,18 @@ public partial class ActionBar
 
     private ChipSpec SkillChip(SkillEntryView skill) => new()
     {
-        Id = SkillPrefix + skill.ActionId, Name = skill.Name, Icon = AbilityIcons?.For(skill.ActionId),
+        Id = SkillPrefix + skill.ActionId, Name = skill.Name, Icon = SkillIcon(skill),
         ActionCost = skill.ActionCost, CostText = SpellOutCost(skill.ActionCost, skill.CostText),
         BadgeText = skill.BadgeText, Enabled = _interactable && skill.Castable && Allowed(skill.Name),
         Description = skill.Description, UnavailableReason = skill.UnavailableReason,
     };
+
+    private Texture2D? SkillIcon(SkillEntryView skill)
+    {
+        if (skill.Group == ActionMenuGroup.Spells && SpellIcons is { } icons
+            && icons.Icons.TryGetValue(skill.ActionId, out var spellIcon)) return spellIcon;
+        return AbilityIcons?.For(skill.ActionId);
+    }
 
     private ChipSpec SpellChip(SpellEntryView spell) => new()
     {

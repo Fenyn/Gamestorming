@@ -1,19 +1,22 @@
 using Godot;
 using Ungilded.Story;
 using Ungilded.UI;
+using Ungilded.Freeplay;
 
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Debug builds only, autoloaded: <see cref="InputNames.DevJump"/> opens a list of the title and
-/// every Prologue beat. A beat loads a fresh Prologue scene that starts at it (the director
-/// fast-forwards the beats before it). The tree is paused while the list shows, and the list
-/// swallows the input it does not use.
+/// Debug builds only: freeplay testing controls and jumps to story beats or the spell range.
+/// Pauses the tree while open. Freeplay owns its commands; this autoload only routes them.
 /// </summary>
 public partial class DevJumpMenu : CanvasLayer
 {
+    public static DevJumpMenu? Instance { get; private set; }
+    [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
     [Export(PropertyHint.File, "*.tscn")] public string PrologueScenePath { get; set; } = "";
     [Export(PropertyHint.File, "*.tscn")] public string TitleScenePath { get; set; } = "";
+    [Export(PropertyHint.File, "*.tscn")] public string SpellRangeScenePath { get; set; } = "";
+    [Export] public Button SpellRangeButton { get; set; } = null!;
 
     /// <summary>A hidden button each beat's entry is copied from.</summary>
     [Export] public Button? BeatTemplate { get; set; }
@@ -25,6 +28,31 @@ public partial class DevJumpMenu : CanvasLayer
     private PackedScene? _prologue;
     private bool _pausedBefore;
     private Control? _focusBefore;
+    private FreeplayDebugPanel _freeplayPanel = null!;
+    private FreeplayDirector? _freeplay;
+    private TabContainer _tabs = null!;
+
+    public override void _ExitTree()
+    {
+        if (Instance == this) Instance = null;
+        if (Visible) GetTree().Paused = _pausedBefore;
+    }
+
+    public void BindFreeplay(FreeplayDirector host) => _freeplay = host;
+    public void UnbindFreeplay(FreeplayDirector host)
+    {
+        if (_freeplay != host) return;
+        _freeplay = null;
+        if (Visible) RefreshFreeplay();
+    }
+
+    private void RefreshFreeplay(string result = "")
+    {
+        var state = _freeplay?.DebugState()
+            ?? new(false, false, false, false, false, 1, 10, "Open Freeplay to edit its progression and expedition.");
+        GetNode<Button>("%OpenFreeplay").Visible = !state.Available;
+        _freeplayPanel.Present(state, result);
+    }
 
     public override void _Ready()
     {
@@ -33,9 +61,31 @@ public partial class DevJumpMenu : CanvasLayer
             QueueFree();
             return;
         }
+        Instance = this;
+        _tabs = GetNode<TabContainer>("%DebugTabs");
+        _freeplayPanel = GetNode<FreeplayDebugPanel>("%FreeplayPanel");
+        _freeplayPanel.CommandRequested += (command, amount) =>
+            RefreshFreeplay(_freeplay?.ExecuteDebugCommand(command, amount) ?? "Open Freeplay first.");
+        GetNode<Button>("%CloseDebug").Pressed += Close;
+        GetNode<Button>("%OpenFreeplay").Pressed += () =>
+        {
+            _pausedBefore = false;
+            _focusBefore = null;
+            Close();
+            PauseMenu.Instance?.Close();
+            GetTree().ChangeSceneToFile(FreeplayScenePath);
+        };
         _entries = GetNode<Container>("%Entries");
         _title = GetNode<Button>("%Title");
         _title.Pressed += () => Jump(null);
+        SpellRangeButton.Pressed += () =>
+        {
+            _pausedBefore = false;
+            _focusBefore = null;
+            Close();
+            PauseMenu.Instance?.Close();
+            GetTree().ChangeSceneToFile(SpellRangeScenePath);
+        };
         Hide();
     }
 
@@ -62,17 +112,22 @@ public partial class DevJumpMenu : CanvasLayer
     public void Open()
     {
         if (Visible) return;
-        if (_prologue == null && !LoadBeats()) return;
+        if (_prologue == null) LoadBeats();
+        RefreshFreeplay();
+        _tabs.CurrentTab = 0;
+        // Two pause overlays must not compete for Escape or unpause each other's scenes.
+        if (PauseMenu.Instance?.IsOpen == true) PauseMenu.Instance.Close();
         _pausedBefore = GetTree().Paused;
         _focusBefore = GetViewport().GuiGetFocusOwner();
         GetTree().Paused = true;
         Show();
-        UiFocus.Grab(_title);
+        UiFocus.Grab(GetNode<Button>("%CloseDebug"));
     }
 
     public void Close()
     {
         if (!Visible) return;
+        _freeplayPanel.CancelConfirmation();
         Hide();
         GetTree().Paused = _pausedBefore;
         if (_focusBefore != null && IsInstanceValid(_focusBefore) && _focusBefore.IsVisibleInTree()) _focusBefore.GrabFocus();

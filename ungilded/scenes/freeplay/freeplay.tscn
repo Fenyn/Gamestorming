@@ -7,8 +7,8 @@
 [ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/world_map.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/squad_assembly.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://scenes/ui/action_detail_card.tscn" id="action_detail"]
-[ext_resource type="PackedScene" path="res://scenes/ui/granted_detail_panel.tscn" id="granted_detail"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_action_detail.tscn" id="action_detail"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_granted_detail.tscn" id="granted_detail"]
 [ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="detail_fields"]
 [ext_resource type="PackedScene" path="res://scenes/ui/equipment_detail_fields.tscn" id="equipment_fields"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_palette_row.tscn" id="spell_palette"]
@@ -20,9 +20,20 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_stat_tile.tscn" id="stat_tile"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_hero_card.tscn" id="hero_card"]
 
+[ext_resource type="PackedScene" path="res://scenes/freeplay/character_field_group.tscn" id="character_fields"]
+
+[ext_resource type="PackedScene" path="res://scenes/freeplay/equipment_comparison_row.tscn" id="comparison"]
+
+[ext_resource type="PackedScene" path="res://scenes/freeplay/character_stat_section.tscn" id="stat_section"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/detail_divider.tscn" id="detail_divider"]
+
 [node name="Freeplay" type="Node3D"]
 script = ExtResource("1")
 CombatScene = ExtResource("2")
+CharacterFieldGroupScene = ExtResource("character_fields")
+EquipmentComparisonRowScene = ExtResource("comparison")
+CharacterStatSectionScene = ExtResource("stat_section")
+DetailDividerScene = ExtResource("detail_divider")
 ButtonScene = ExtResource("3")
 LabelScene = ExtResource("4")
 ActionDetailScene = ExtResource("action_detail")

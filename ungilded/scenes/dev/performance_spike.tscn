@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/PerformanceSpike.cs" id="1_spike"]
+
+[node name="PerformanceSpike" type="Node"]
+script = ExtResource("1_spike")
+Samples = 7
+Warmups = 1
+Seed = 1701
+Levels = PackedInt32Array(1, 5, 10)

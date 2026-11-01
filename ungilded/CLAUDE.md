@@ -24,9 +24,10 @@ On-screen text follows the repo rule "A screen is not a narrator" in `G:\Godot\G
 
 ## Effects (HD-2D)
 
-- Combat effects match the sprites: pixel-art frames drawn by code on a locked palette at the sprites' pixel size, nearest filtering, lit and bloomed by the 3D look. Octopath Traveler and Triangle Strategy are the reference.
-- An effect is a scene under `scenes/fx/` written by a build script under `tools/vfx/<effect>/`, with its frames under `assets/fx/<effect>/` and a `NOTES.md` round log. Build with the `vfx-studio` skill: rebuild, audit, capture two contact sheets, score, repeat. No hand edits in the editor.
-- Layers are `GPUParticles3D` with the VFX Essential shaders in `assets/shaders/vfx/`; a light rides an `AnimationPlayer` named `Anim` with a `play` animation. Every node game code touches is a unique name.
+- Spell VFX use reusable stock 3D effects from the local EffectBlocks pack, as chosen by the user after the spell VFX lab tests. Preserve the fantasy HD-2D presentation through scale, timing and lighting. Use shared effect families and data-driven spell assignments. Pixel conversion and palette reduction are optional experiments, not the default spell pipeline.
+- Existing custom pixel effects remain supported. For new custom pixel effects, use frames drawn by code on a locked palette at the sprites' pixel size, nearest filtering, lit and bloomed by the 3D look. Octopath Traveler and Triangle Strategy are the reference.
+- Custom effects are scenes under `scenes/fx/` written by build scripts under `tools/vfx/<effect>/`, with frames under `assets/fx/<effect>/` and a `NOTES.md` round log. Build with the `vfx-studio` skill: rebuild, audit, capture two contact sheets, score, repeat. Stock effects use adapters around the imported pack scenes. No hand edits in the editor.
+- Custom pixel layers are `GPUParticles3D` with the VFX Essential shaders in `assets/shaders/vfx/`; a light rides an `AnimationPlayer` named `Anim` with a `play` animation. Stock 3D adapters preserve the pack's meshes, materials, lights and decals, detach demo input scripts, and own playback and cleanup. Every node game code touches is a unique name.
 - The `OneShotFx` subclass only starts the scene and frees it after `Lifetime`. The presenter spawns it at the unit's feet and sets the impact height and unit scale before `AddChild`.
 - Textures import lossless, no mipmaps, no 3D compression.
 

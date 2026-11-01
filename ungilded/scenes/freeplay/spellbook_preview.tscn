@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/freeplay/SpellbookPreview.cs" id="script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/action_detail_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_action_detail.tscn" id="card"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="pips"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
 

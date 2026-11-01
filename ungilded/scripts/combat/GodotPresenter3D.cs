@@ -143,6 +143,7 @@ public sealed partial class GodotPresenter3D
     /// </summary>
     public void ClearUnits()
     {
+        StopSpellEffects();
         _units.Clear();
         foreach (var unwatch in _unwatch.Values) unwatch();
         _unwatch.Clear();
@@ -157,6 +158,7 @@ public sealed partial class GodotPresenter3D
         {
             case BattleEventType.TurnStarted:
             {
+                ClearSpellOutcomes();
                 // The gate holds until the camera has arrived, so a player's bands appear on a
                 // view that is already framing the actor rather than sliding under it.
                 float gate = PauseDuration;
@@ -272,14 +274,14 @@ public sealed partial class GodotPresenter3D
                 if (TryGet(evt.Target, out var hitUnit))
                 {
                     bool crit = evt.Degree == DegreeOfSuccess.CriticalSuccess;
-                    SpawnHitEffect(hitUnit, evt, crit);
+                    bool spellEffect = SpawnHitEffect(hitUnit, evt, crit);
                     hitUnit.FlashHit();
                     // A killing blow skips the flinch: the CreatureDied that follows immediately owns
                     // that beat, and a corpse jittering into its own death fade reads as a glitch.
                     if (hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurtShake();
                     var popup = DamagePopupFor(evt);
                     float drainAfter = popup.LandSeconds + popup.HitStopSeconds;
-                    SpawnPopup(popup, hitUnit);
+                    SpawnPopup(popup, hitUnit, spellEffect);
                     if (crit) Shake?.AddTrauma(ShakePivot.CritTrauma);
                     // The bar holds until the number has landed and the hit-stop has passed.
                     await Delay(drainAfter);
@@ -291,9 +293,10 @@ public sealed partial class GodotPresenter3D
             case BattleEventType.Healed:
                 if (TryGet(evt.Target, out var healUnit))
                 {
-                    SpawnTreatWounds(healUnit, evt.Source);
+                    bool spellEffect = ConsumeSpellHealing(evt);
+                    if (!spellEffect) SpawnTreatWounds(healUnit, evt.Source);
                     healUnit.UpdateHealthBar();
-                    SpawnPopup(DamagePopup3D.CreateHeal(evt.IntValue ?? 0), healUnit);
+                    SpawnPopup(DamagePopup3D.CreateHeal(evt.IntValue ?? 0), healUnit, spellEffect);
                 }
                 await Delay(PauseDuration);
                 break;
@@ -439,10 +442,12 @@ public sealed partial class GodotPresenter3D
     /// <summary>The impact effect of one damage event. Acid gets an <see cref="AcidSplash"/>: the full
     /// shatter where a flask struck the creature, the <see cref="AcidSplash.Minor"/> one for the splash
     /// alone and any other acid. Every other type gets a <see cref="HitSpark"/>.</summary>
-    private void SpawnHitEffect(UnitVisual3D on, BattleEvent evt, bool crit)
+    private bool SpawnHitEffect(UnitVisual3D on, BattleEvent evt, bool crit)
     {
+        if (ConsumeSpellDamage(evt)) return true;
         if (evt.DamageType == DamageType.Acid) SpawnAcidSplash(on, minor: !IsDirectBombHit(evt));
         else SpawnHitSpark(on, HorizontalDirection(evt.Source, evt.Target), evt.DamageType, crit);
+        return false;
     }
 
     /// <summary>True when a thrown bomb struck this creature: the event carries the bomb extras and
@@ -549,7 +554,7 @@ public sealed partial class GodotPresenter3D
         _popupLayer.AddChild(fx);
     }
 
-    private void SpawnPopup(DamagePopup3D popup, UnitVisual3D on)
+    private void SpawnPopup(DamagePopup3D popup, UnitVisual3D on, bool spellEffect = false)
     {
         // A continuation can reach here just as the scene tears down; reading a freed unit's position
         // or adding a child to a freed popup layer throws. Drop the orphan popup if either side is gone.
@@ -561,6 +566,7 @@ public sealed partial class GodotPresenter3D
         // Just above THIS unit's own HP bar rather than a fixed height: a rat's bar sits at 0.9 m, so
         // the old constant 1.9 left its numbers floating a metre over its head.
         popup.Position = on.Position + new Vector3(0f, on.LiftMetres + on.HpBarHeight + PopupClearance, 0f);
+        if (spellEffect) popup.Position += Vector3.Up * SpellPopupClearance;
         popup.Pace = Pace;
         _popupLayer.AddChild(popup);
     }

@@ -49,12 +49,19 @@ internal sealed class SpellActions
     /// <summary>The tiles a spell (variant) may be aimed at, plus how the interaction should behave.</summary>
     internal TargetingPlan GetSpellTargets(ICharacter caster, string spellId, int variantIndex)
     {
-        var spell = caster.Spellcasting?.Cantrips.Concat(caster.Spellcasting.GetCastableLeveledSpells()).OfType<SpellCastAction>().FirstOrDefault(s=>s.SpellId==spellId) ?? _resolveSpell(spellId);
+        var spell = Find(caster, spellId);
         if (spell == null) return new TargetingPlan();
 
         var variant = ResolveVariant(caster, spell, variantIndex);
-        var kind = KindOf(spell, variant);
-        var plan = new TargetingPlan { Kind = kind, MaxTargets = Math.Max(1, variant?.MaxTargets > 0 ? variant.MaxTargets : spell.MaxTargets) };
+        return GetExecutionTargets(caster, spell, variant);
+    }
+
+    internal TargetingPlan GetExecutionTargets(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant = null)
+    {
+        variant ??= spell.ActiveVariant;
+        var kind = ExecutionKind(caster, spell, variant);
+        int targetCount = PlannedMaxTargets(caster, spell, variant);
+        var plan = new TargetingPlan { Kind = kind, MaxTargets = Math.Max(1, targetCount) };
 
         switch (kind)
         {
@@ -80,7 +87,7 @@ internal sealed class SpellActions
                 break;
 
             case TargetingKind.AreaAim:
-                foreach (var t in GetAreaOriginTiles(caster, spellId, variantIndex))
+                foreach (var t in GetAreaOriginTiles(caster, spell, variant))
                     plan.Tiles.Add(t);
                 break;
 
@@ -117,8 +124,9 @@ internal sealed class SpellActions
     }
 
     private SpellCastAction? Find(ICharacter caster, string spellId)
-        => caster.Spellcasting?.Cantrips.Concat(caster.Spellcasting.GetCastableLeveledSpells()).OfType<SpellCastAction>()
-            .FirstOrDefault(s => s.SpellId == spellId) ?? _resolveSpell(spellId);
+        => StaffSpells.IsStaffId(spellId) ? StaffSpells.Find(caster, spellId)
+            : caster.Spellcasting?.Cantrips.Concat(caster.Spellcasting.GetCastableLeveledSpells()).OfType<SpellCastAction>()
+                .FirstOrDefault(s => s.SpellId == spellId) ?? _resolveSpell(spellId);
 
     /// <summary>The chosen squares as a cast area: the first square is the origin, each living ground occupant counts once.</summary>
     private AreaTargetResult SquaresResult(IReadOnlyCollection<PF2eVec> squares)
@@ -133,44 +141,89 @@ internal sealed class SpellActions
     }
 
     /// <summary>
-    /// Candidate origin tiles the player can aim an area template at. A burst or cube starts on a square within range
-    /// that the caster can place it on (line of effect, no wall in it); a cone or line takes any board tile near the
-    /// caster as its direction.
+    /// Candidate aim points for an area template. A burst starts at a grid intersection within range that the caster can
+    /// place it at; the point is the corner's coordinate (the minimum corner of that square). A cube starts on a square
+    /// within range that the caster can place it on (line of effect, no wall in it). A cone or line takes any board tile
+    /// near the caster outside its space: a tile next to the space is the first square, a farther one sets the direction.
     /// </summary>
     internal List<PF2eVec> GetAreaOriginTiles(ICharacter caster, string spellId, int variantIndex = -1)
     {
         var spell = Find(caster, spellId);
-        var result = new List<PF2eVec>();
         var variant = ResolveVariant(caster, spell, variantIndex);
+        return spell == null ? new() : GetAreaOriginTiles(caster, spell, variant);
+    }
+
+    private List<PF2eVec> GetAreaOriginTiles(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant)
+    {
+        var result = new List<PF2eVec>();
         var area = AreaFor(caster, spell, variant);
         if (spell == null || area == null) return result;
+        var execution = spell.CreateExecution(variant);
 
         bool placed = AreaLineOfEffect.IsPlaced(area.Type) && ReachSpellRules.GetRangeKind(spell, variant) == SpellRangeKind.Distance;
+        bool corner = area.Type == AreaType.Burst;
         int reach = placed
-            ? ReachSpellRules.GetRangeFeet(caster, spell, variant) / MovementActions.FeetPerTile + caster.TileWidth
-            : System.Math.Max(area.SizeInTiles, 3) + 1;
+            ? ReachSpellRules.GetRangeFeet(caster, spell, variant) / MovementActions.FeetPerTile + caster.TileWidth + 1
+            : System.Math.Max(area.SizeInTiles, 3) + caster.TileWidth;
         var origin = caster.GridPosition;
+        var space = CreatureSizeHelper.GetOccupiedTiles(origin, caster.TileWidth);
         for (int dx = -reach; dx <= reach; dx++)
         for (int dy = -reach; dy <= reach; dy++)
         {
             var tile = new PF2eVec(origin.x + dx, origin.y + dy);
-            if (_grid.GetTile(tile) == null) continue;
+            if (corner ? !TouchesBoard(tile) : _grid.GetTile(tile) == null) continue;
+            if (execution is ISpellAreaOriginRequirement requirement && !requirement.CanTargetAreaOrigin(caster, tile)) continue;
             if (placed ? !PF2e.RuleEvents.Features.SpellRelayRules.IsWithinRange(caster, spell, tile, variant)
-                    || !AreaLineOfEffect.CanPlaceAt(caster, spell, tile)
-                : dx == 0 && dy == 0) continue;
+                    || !AreaLineOfEffect.CanPlaceAt(caster, spell, tile, area.Type)
+                : space.Contains(tile)) continue;
             result.Add(tile);
         }
         return result;
     }
 
+    /// <summary>True when a square of the board touches <paramref name="corner"/>.</summary>
+    private bool TouchesBoard(PF2eVec corner)
+    {
+        foreach (var square in AreaTemplates.CornerSquares(corner))
+            if (_grid.GetTile(square) != null) return true;
+        return false;
+    }
+
     /// <summary>The tiles an area template covers when aimed at <paramref name="origin"/> (for hover preview).
-    /// Squares the area's start has no line of effect to are left out.</summary>
-    internal List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin, int variantIndex = -1)
+    /// Squares the area's start has no line of effect to are left out. A cone or line aims at <paramref name="point"/>
+    /// when given (the pointer's ground point), else at the centre of <paramref name="origin"/>.</summary>
+    internal List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin, int variantIndex = -1,
+        PF2e.Vector2? point = null)
     {
         var spell = Find(caster, spellId);
         var area = AreaFor(caster, spell, ResolveVariant(caster, spell, variantIndex));
         if (area == null) return new List<PF2eVec>();
-        return AreaCalculator.GetAreaTiles(caster.GridPosition, origin, area, caster.TileWidth);
+        return AreaTiles(caster, area, origin, point, out _);
+    }
+
+    /// <summary>True when the spell's area is a cone or line, aimed at the pointer's exact point.</summary>
+    internal bool AimsAtPoint(ICharacter caster, string spellId, int variantIndex = -1)
+    {
+        var spell = Find(caster, spellId);
+        return AreaFor(caster, spell, ResolveVariant(caster, spell, variantIndex))?.Type is AreaType.Cone or AreaType.Line;
+    }
+
+    /// <summary>The squares <paramref name="area"/> covers at <paramref name="origin"/>, a cone or line aimed at
+    /// <paramref name="point"/> (else the centre of <paramref name="origin"/>), with that exact aim.</summary>
+    private static List<PF2eVec> AreaTiles(ICharacter caster, AreaDefinition area, PF2eVec origin, PF2e.Vector2? point, out AreaAim? aim)
+    {
+        aim = AreaTemplates.DefaultAim(caster.GridPosition, caster.TileWidth,
+            point is { } p && AreaTemplates.SquareOf(p).Equals(origin) ? p : AreaTemplates.CentreOf(origin), area);
+        return aim is { } exact
+            ? AreaCalculator.GetAreaTiles(caster.GridPosition, exact, area, caster.TileWidth)
+            : AreaCalculator.GetAreaTiles(caster.GridPosition, origin, area, caster.TileWidth);
+    }
+
+    /// <summary>True when the spell's area is a burst, so its aim point is a grid intersection rather than a square.</summary>
+    internal bool AimsAtCorner(ICharacter caster, string spellId, int variantIndex = -1)
+    {
+        var spell = Find(caster, spellId);
+        return AreaFor(caster, spell, ResolveVariant(caster, spell, variantIndex))?.Type == AreaType.Burst;
     }
 
     /// <summary>The shape a cast covers: an aimed area variant's (Pillar of Water), else the spell's. Null when neither has one.</summary>
@@ -184,14 +237,13 @@ internal sealed class SpellActions
 
     /// <summary>The forecast for the creature on <paramref name="aim"/> (or the first one the area covers), with
     /// the count of the other creatures the cast affects.</summary>
-    internal Forecast? GetTargetPreview(ICharacter caster, string spellId, int variantIndex, PF2eVec aim)
+    internal Forecast? GetTargetPreview(ICharacter caster, string spellId, int variantIndex, PF2eVec aim, PF2e.Vector2? point = null)
     {
         if (!GetSpellTargets(caster, spellId, variantIndex).Tiles.Contains(aim)) return null;
-        var spell = caster.Spellcasting?.Cantrips.Concat(caster.Spellcasting.GetCastableLeveledSpells())
-            .OfType<SpellCastAction>().FirstOrDefault(s => s.SpellId == spellId) ?? _resolveSpell(spellId);
+        var spell = Find(caster, spellId);
         if (spell == null) return null;
         var targets = KindOf(spell, ResolveVariant(caster, spell, variantIndex)) == TargetingKind.AreaAim
-            ? BuildAreaResult(caster, spell, ResolveVariant(caster, spell, variantIndex), aim).AffectedCharacters
+            ? BuildAreaResult(caster, spell, ResolveVariant(caster, spell, variantIndex), aim, point).AffectedCharacters
             : new List<ICharacter>();
         if (targets.Count == 0 && _grid.GetGroundOccupant(aim) is { } target
             && KindOf(spell, ResolveVariant(caster, spell, variantIndex)) != TargetingKind.AreaAim) targets.Add(target);
@@ -207,18 +259,27 @@ internal sealed class SpellActions
     /// origin (AreaAim), or null (SelfArea). <paramref name="squares"/> are the chosen squares (SquaresAim).
     /// Mirrors AITurnExecutor.ExecuteSpell's emission pattern.
     /// </summary>
+    /// <param name="point">The exact point a cone or line aims at (the pointer's ground point); null aims at the centre of <paramref name="aim"/>.</param>
     internal async Task<ActionExecutionResult> ExecuteCast(ICharacter caster, string spellId, int variantIndex, PF2eVec? aim,
-        IReadOnlyList<ICharacter>? selectedTargets = null, int? slotRank = null, IReadOnlyList<PF2eVec>? squares = null)
+        IReadOnlyList<ICharacter>? selectedTargets = null, int? slotRank = null, IReadOnlyList<PF2eVec>? squares = null,
+        PF2e.Vector2? point = null)
     {
-        var spell = caster.Spellcasting?.Cantrips.Concat(caster.Spellcasting.GetCastableLeveledSpells()).OfType<SpellCastAction>().FirstOrDefault(s=>s.SpellId==spellId) ?? _resolveSpell(spellId);
+        var spell = Find(caster, spellId);
         if (spell?.Spell == null) return ActionExecutionResult.Rejected;
 
         var variant = ResolveVariant(caster, spell, variantIndex);
         spell = spell.CreateExecution(variant);
         if (variantIndex >= 0 && variant == null) return ActionExecutionResult.Rejected;
+        return await ExecuteExecution(caster, spell, aim, selectedTargets, slotRank, squares, point);
+    }
+
+    internal async Task<ActionExecutionResult> ExecuteExecution(ICharacter caster, SpellCastAction spell, PF2eVec? aim,
+        IReadOnlyList<ICharacter>? selectedTargets = null, int? slotRank = null, IReadOnlyList<PF2eVec>? squares = null,
+        PF2e.Vector2? point = null)
+    {
         if (slotRank.HasValue) spell.RequestedSlotRank = slotRank;
-        variant = spell.ActiveVariant;
-        var kind = KindOf(spell, variant);
+        var variant = spell.ActiveVariant;
+        var kind = ExecutionKind(caster, spell, variant);
         var channel = _events.Channel;
         SpellContext? resolved = null;
         void Capture(SpellCompletionEvent e)
@@ -242,9 +303,9 @@ internal sealed class SpellActions
                     ? AnyInRange(caster, spell, variant).Where(t => SpellLineOfEffect.Reaches(caster, spell, t))
                     : Reachable(caster, spell, variant, enemies: kind == TargetingKind.MultiEnemy));
                 var seen = new HashSet<ICharacter>();
-                if (targets.Count == 0 || targets.Count > Math.Max(1, spell.EffectiveMaxTargets)
+                if (targets.Count == 0 || targets.Count > Math.Max(1, PlannedMaxTargets(caster, spell, variant))
                     || targets.Exists(t => !legal.Contains(t) || t.Health?.IsAlive != true
-                        || !ReferenceEquals(_grid.GetGroundOccupant(t.GridPosition), t) || !seen.Add(t)))
+                        || !ReferenceEquals(_grid.GetGroundOccupant(t.GridPosition), t) || !spell.EffectiveAllowDuplicateTargets && !seen.Add(t)))
                     return ActionExecutionResult.Rejected;
                 primary = targets[0];
             }
@@ -287,7 +348,7 @@ internal sealed class SpellActions
                     result = await spell.ExecuteMultiTargetWithResultAsync(caster, targets!);
                     break;
                 case TargetingKind.AreaAim:
-                    result = await spell.ExecuteAreaWithResultAsync(caster, BuildAreaResult(caster, spell, variant, aim!.Value));
+                    result = await spell.ExecuteAreaWithResultAsync(caster, BuildAreaResult(caster, spell, variant, aim!.Value, point));
                     break;
                 case TargetingKind.SquaresAim:
                     result = await spell.ExecuteAreaWithResultAsync(caster, SquaresResult(squares!));
@@ -326,11 +387,13 @@ internal sealed class SpellActions
     private Task EmitSpellOutcomes(ICharacter caster, SpellContext? resolved)
         => SpellOutcomePresentation.EmitAsync(_events, caster, resolved);
 
-    private AreaTargetResult BuildAreaResult(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant, PF2eVec origin)
+    private AreaTargetResult BuildAreaResult(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant, PF2eVec origin,
+        PF2e.Vector2? point = null)
     {
         var area = AreaFor(caster, spell, variant) ?? spell.Area;
-        var tiles = area == null ? new List<PF2eVec>() : AreaCalculator.GetAreaTiles(caster.GridPosition, origin, area, caster.TileWidth);
-        var result = new AreaTargetResult { Origin = origin, AffectedTiles = tiles, AreaType = area?.Type ?? AreaType.None };
+        AreaAim? aim = null;
+        var tiles = area == null ? new List<PF2eVec>() : AreaTiles(caster, area, origin, point, out aim);
+        var result = new AreaTargetResult { Origin = origin, AffectedTiles = tiles, AreaType = area?.Type ?? AreaType.None, Aim = aim };
         var seen = new HashSet<ICharacter>();
         foreach (var tile in tiles)
         {
@@ -369,6 +432,18 @@ internal sealed class SpellActions
         if (mode == TargetMode.Any) return max <= 1 ? TargetingKind.SingleAny : TargetingKind.MultiAny;
         if (mode == TargetMode.Allies) return max > 1 ? TargetingKind.MultiAlly : TargetingKind.SingleAlly;
         return max > 1 ? TargetingKind.MultiEnemy : TargetingKind.SingleEnemy;
+    }
+
+    private static int PlannedMaxTargets(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant)
+        => PF2e.Spellcasting.Heightening.SpellHeightening.MaxTargetsAt(spell.Spell,
+            variant?.MaxTargets > 0 ? variant.MaxTargets : spell.EffectiveMaxTargets, spell.GetPlannedCastRank(caster));
+
+    private static TargetingKind ExecutionKind(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant)
+    {
+        var kind = KindOf(spell, variant);
+        if (PlannedMaxTargets(caster, spell, variant) <= 1) return kind;
+        return kind switch { TargetingKind.SingleEnemy => TargetingKind.MultiEnemy, TargetingKind.SingleAlly => TargetingKind.MultiAlly,
+            TargetingKind.SingleAny => TargetingKind.MultiAny, _ => kind };
     }
 
     private static bool IsMulti(TargetingKind kind)

@@ -83,7 +83,7 @@ public partial class DataManager : Node
 
     /// <summary>The configured pack root as an OS-absolute path. A res:// or user:// value is
     /// globalized, so both a packaged path and a raw drive path work.</summary>
-    private static string ResolvePackPath()
+    public static string ResolvePackPath()
     {
         // A packaged build carries its packs in a folder beside the executable; the pack reader
         // uses plain file IO, which cannot read inside the .pck.

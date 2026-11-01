@@ -38,14 +38,14 @@ public static partial class ActionDetails
                 string cost = v.ActionCost == 1 ? "1 action" : $"{v.ActionCost} actions";
                 var area = v.IsAreaEffect ? SpellHeightening.AreaAt(spell, v.Area, rank) : null;
                 int rangeFeet = SpellHeightening.RangeAt(spell, v.RangeInFeet, rank);
-                string range = area != null ? AreaText(area) : rangeFeet > 0 ? Feet(rangeFeet) : "Touch";
+                string range = area != null ? AreaText(area) : v.RangeKind == SpellRangeKind.Self ? "Self" : rangeFeet > 0 ? Feet(rangeFeet) : "Touch";
                 string targets = v.IsAreaEffect ? v.TargetMode.ToString().ToLowerInvariant()
-                    : TargetText(v.TargetMode, SpellHeightening.MaxTargetsAt(spell, v.MaxTargets, rank), v.CanTargetSelf);
+                    : v.RangeKind == SpellRangeKind.Self ? "Self" : TargetText(v.TargetMode, SpellHeightening.MaxTargetsAt(spell, v.MaxTargets, rank), v.CanTargetSelf);
                 var parts = new List<string> { range, targets };
                 var healing = v.GetEffectiveHealing(spell, rank);
                 var damage = v.GetEffectiveDamage(spell, rank) ?? spell.GetEffectiveDamage(rank);
                 if (healing != null) parts.Add($"{HealingText(healing, healingDieSize)} healing");
-                if (damage != null) parts.Add($"{damage} {DamageTypeText(v.DamageTypeOverride ?? spell.DamageType)} damage");
+                if (damage != null) parts.Add($"{SpellDamageText(action, damage, v.DamageTypeOverride ?? spell.DamageType, rank)} damage");
                 Add(fields, cost, string.Join("; ", parts));
             }
         }
@@ -54,18 +54,19 @@ public static partial class ActionDetails
             var baseArea = variant?.Area ?? action.Area;
             var area = baseArea?.HasArea == true ? SpellHeightening.AreaAt(spell, baseArea, rank) : null;
             int range = SpellHeightening.RangeAt(spell, variant?.RangeInFeet ?? action.RuntimeRangeOverride ?? baseArea?.RangeInFeet ?? 0, rank);
+            bool self = (variant?.RangeKind ?? action.RangeKind) == SpellRangeKind.Self;
             if (area != null) Add(fields, "Area", AreaText(area));
-            Add(fields, "Range", variant?.IsSelfCentered == true ? "Self" : range > 0 ? Feet(range)
+            Add(fields, "Range", self || variant?.IsSelfCentered == true ? "Self" : range > 0 ? Feet(range)
                 : area != null ? "Self" : "Touch");
             bool isArea = variant?.IsAreaEffect ?? (action.RequiresAreaTarget || area != null);
             int maxTargets = SpellHeightening.MaxTargetsAt(spell, variant?.MaxTargets ?? action.EffectiveMaxTargets, rank);
             Add(fields, "Targets", isArea ? (variant?.TargetMode ?? action.EffectiveTargetMode).ToString()
-                : TargetText(variant?.TargetMode ?? action.EffectiveTargetMode, maxTargets,
+                : self ? "Self" : TargetText(variant?.TargetMode ?? action.EffectiveTargetMode, maxTargets,
                     variant?.CanTargetSelf ?? action.EffectiveCanTargetSelf));
             var healing = variant?.GetEffectiveHealing(spell, rank) ?? spell.GetEffectiveHealing(rank);
             var damage = variant?.GetEffectiveDamage(spell, rank) ?? spell.GetEffectiveDamage(rank);
             if (healing != null) Add(fields, "Healing", HealingText(healing, healingDieSize));
-            if (damage != null) Add(fields, "Damage", $"{damage} {DamageTypeText(variant?.DamageTypeOverride ?? spell.DamageType)}");
+            if (damage != null) Add(fields, "Damage", SpellDamageText(action, damage, variant?.DamageTypeOverride ?? spell.DamageType, rank));
         }
         Add(fields, "Defense", spell.DefenseType switch
         {
@@ -107,4 +108,14 @@ public static partial class ActionDetails
         ? new DiceFormula(formula.NumberOfDice, dieSize.Value, formula.Modifier).ToString() : formula.ToString();
 
     private static string DamageTypeText(DamageType type) => type.ToString().ToLowerInvariant();
+
+    private static string SpellDamageText(SpellAction action, DiceFormula primary, DamageType type, int rank)
+    {
+        var parts = new List<string> { $"{primary} {DamageTypeText(type)}" };
+        if (action is SpellCastAction cast)
+            foreach (var partition in cast.AdditionalDamage ?? [])
+                if (partition?.GetEffectiveDice(action.Spell, rank) is { } dice)
+                    parts.Add($"{dice} {DamageTypeText(partition.Type)}");
+        return string.Join(" + ", parts);
+    }
 }

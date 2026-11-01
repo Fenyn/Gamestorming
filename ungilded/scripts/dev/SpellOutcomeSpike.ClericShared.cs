@@ -53,7 +53,7 @@ public partial class SpellOutcomeSpike
 
             hero.Actions.RefillActions(); events.Clear(); _runtime.Random.ClearAllOverrides();
             Check("The Cleric combat command arms the shared Detonating Spell",
-                await executor.Skills.ExecuteSkillAction(hero, "detonating-spell", hero.GridPosition) == ActionExecutionResult.Completed
+                await executor.Skills.ExecuteSelfSkill(hero, "detonating-spell") == ActionExecutionResult.Completed
                 && hero.Actions.TotalActionsRemaining == 2);
             int hp = bystander.Health.CurrentHP;
             _runtime.Random.EnqueueD20(20); _runtime.Random.EnqueueDie(3, 3, 3, 3, 3, 3);

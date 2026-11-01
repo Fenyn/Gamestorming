@@ -16,11 +16,11 @@ public static class FreeplayDoctrines
     public static string Name(string doctrine) => ClericDoctrineCatalog.Name(Normalize(doctrine));
     public static string Domain(string? domain) => ClericDomainCatalog.Ids.Contains(domain ?? "") ? domain! : "healing";
     public static SubclassDefinition Subclass(FreeplayBuild build) => ClericDoctrineCatalog.Create(Normalize(build.Doctrine),
-        Normalize(build.Doctrine) == "cloistered-cleric" ? ClericDomainCatalog.Create(Domain(build.DoctrineDomain)) : null);
+        Normalize(build.Doctrine) == "cloistered-cleric" ? ClericDomainCatalog.Create(FreeplayFaith.Domain(build, build.DoctrineDomain)) : null);
 
     public static FreeplayBuild Change(FreeplayBuild build, string doctrine, string domain, int level)
     {
-        var replacement = build.Copy(); replacement.Doctrine = Normalize(doctrine); replacement.DoctrineDomain = Domain(domain);
+        var replacement = build.Copy(); replacement.Doctrine = Normalize(doctrine); replacement.DoctrineDomain = FreeplayFaith.Domain(build, domain);
         replacement.Picks.Clear();
         foreach (var pick in build.Picks.OrderBy(pick => pick.Level))
         {
@@ -32,7 +32,7 @@ public static class FreeplayDoctrines
         var armor = FreeplayEquipment.ArmorItem(armorId)?.ToArmorDefinition();
         if (armor != null && FreeplayEquipment.ArmorProficiency(hero, armor.Category) < ProficiencyLevel.Trained) replacement.Armor = "";
         if (!FreeplayEquipment.Proficient(hero, string.IsNullOrEmpty(replacement.Weapon) ? FreeplayRoster.Find(build.HeroId).Weapon : replacement.Weapon))
-            replacement.Weapon = FreeplayRoster.Find(build.HeroId).Weapon;
+            replacement.Weapon = FreeplayFaith.StarterWeapon(replacement);
         if (replacement.OffHand is { Length: > 0 } offHand && !FreeplayEquipment.IsShieldSelection(offHand)
             && !FreeplayLights.IsLight(offHand) && !FreeplayEquipment.Proficient(hero, offHand)) replacement.OffHand = "";
         return replacement;

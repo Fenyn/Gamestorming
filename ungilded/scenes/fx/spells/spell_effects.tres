@@ -1,0 +1,85 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/SpellVfxLibrary.cs" id="library"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/fire.tscn" id="fire"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/fire-burst.tscn" id="fire-burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/sonic.tscn" id="sonic"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/shadow-wave.tscn" id="shadow-wave"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/spirit.tscn" id="spirit"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/runic.tscn" id="runic"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/electric.tscn" id="electric"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/frost.tscn" id="frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/acid.tscn" id="acid"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/force.tscn" id="force"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/vitality.tscn" id="vitality"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/void.tscn" id="void"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/mental.tscn" id="mental"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/earth.tscn" id="earth"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/growth.tscn" id="growth"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/water.tscn" id="water"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/slick.tscn" id="slick"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/healing.tscn" id="healing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/ward.tscn" id="ward"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/boon.tscn" id="boon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/spirit-link.tscn" id="spirit-link"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/splinters.tscn" id="splinters"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/bone.tscn" id="bone"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/crashing-wave.tscn" id="crashing-wave"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/temporal.tscn" id="temporal"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/force-bolt.tscn" id="force-bolt"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/blazing-bolt.tscn" id="blazing-bolt"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/fireball.tscn" id="fireball"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/noise-blast.tscn" id="noise-blast"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/agonizing-despair.tscn" id="agonizing-despair"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/stupefy.tscn" id="stupefy"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/sudden-bolt.tscn" id="sudden-bolt"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/blistering-invective.tscn" id="blistering-invective"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/holy-light.tscn" id="holy-light"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/admonishing-ray.tscn" id="admonishing-ray"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/sudden-blight.tscn" id="sudden-blight"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/electric_link.tscn" id="electric_link"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/fire-ray_link.tscn" id="fire-ray_link"]
+
+[resource]
+script = ExtResource("library")
+Links = Dictionary[String, PackedScene]({"electric": ExtResource("electric_link"), "fire-ray": ExtResource("fire-ray_link")})
+Effects = Dictionary[String, PackedScene]({
+"fire": ExtResource("fire"),
+"fire-burst": ExtResource("fire-burst"),
+"sonic": ExtResource("sonic"),
+"shadow-wave": ExtResource("shadow-wave"),
+"spirit": ExtResource("spirit"),
+"runic": ExtResource("runic"),
+"electric": ExtResource("electric"),
+"frost": ExtResource("frost"),
+"acid": ExtResource("acid"),
+"force": ExtResource("force"),
+"vitality": ExtResource("vitality"),
+"void": ExtResource("void"),
+"mental": ExtResource("mental"),
+"wind": ExtResource("wind"),
+"earth": ExtResource("earth"),
+"growth": ExtResource("growth"),
+"water": ExtResource("water"),
+"slick": ExtResource("slick"),
+"healing": ExtResource("healing"),
+"ward": ExtResource("ward"),
+"boon": ExtResource("boon"),
+"spirit-link": ExtResource("spirit-link"),
+"splinters": ExtResource("splinters"),
+"bone": ExtResource("bone"),
+"crashing-wave": ExtResource("crashing-wave"),
+"temporal": ExtResource("temporal"),
+"force-bolt": ExtResource("force-bolt"),
+"blazing-bolt": ExtResource("blazing-bolt"),
+"fireball": ExtResource("fireball"),
+"noise-blast": ExtResource("noise-blast"),
+"agonizing-despair": ExtResource("agonizing-despair"),
+"stupefy": ExtResource("stupefy"),
+"sudden-bolt": ExtResource("sudden-bolt"),
+"blistering-invective": ExtResource("blistering-invective"),
+"holy-light": ExtResource("holy-light"),
+"admonishing-ray": ExtResource("admonishing-ray"),
+"sudden-blight": ExtResource("sudden-blight")
+})

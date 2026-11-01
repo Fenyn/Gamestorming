@@ -119,7 +119,7 @@ public partial class ClassBombResultsSpike : SpikeBase
     private async Task CheckCentralizedFeatCommands()
     {
         var wizardBuild = new FreeplayBuild { HeroId = "fenwick",
-            Picks = new() { new FreeplayPick(1, FreeplayOptions.Class, "reach-spell") } };
+            Picks = new() { new FreeplayPick(2, FreeplayOptions.Class, "reach-spell") } };
         using (var arena = new Arena(PresetCharacters.BuildFreeplay(wizardBuild, 3)))
         {
             var spell = new SpellCastAction

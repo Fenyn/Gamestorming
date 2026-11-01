@@ -245,6 +245,11 @@ internal sealed partial class SkillActions
 
         var target = _grid.GetGroundOccupant(tile);
         if (target == null || target.Health == null || target.Health.IsDead) return ActionExecutionResult.Rejected;
+        return await ExecuteSkillExecution(actor, action, target);
+    }
+
+    internal async Task<ActionExecutionResult> ExecuteSkillExecution(ICharacter actor, BaseAction action, ICharacter target)
+    {
         if (action is PF2e.Actions.SkillActions.DisarmAction disarm)
         {
             var weapons = new[] { target.Equipment?.MainHandWeapon, target.Equipment?.OffHandWeapon }
@@ -333,6 +338,13 @@ internal sealed partial class SkillActions
     {
         var action = ResolveOwnedAction(actor, actionId);
         if (action == null || Ungilded.Rules.ClassAction.Restriction(actor, action) != null || !action.CanPerform(actor)
+            || CompulsionRules.Restriction(actor, action) != null) return ActionExecutionResult.Rejected;
+        return await ExecuteSelfExecution(actor, action);
+    }
+
+    internal async Task<ActionExecutionResult> ExecuteSelfExecution(ICharacter actor, BaseAction action)
+    {
+        if (Ungilded.Rules.ClassAction.Restriction(actor, action) != null || !action.CanPerform(actor)
             || CompulsionRules.Restriction(actor, action) != null) return ActionExecutionResult.Rejected;
 
         int preHp = actor.Health?.CurrentHP ?? 0;

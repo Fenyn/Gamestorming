@@ -14,7 +14,7 @@ public partial class FreeplayDirector
         var actor = inRun ? Session.Heroes.FirstOrDefault(h => h.Id == heroId) : PresetCharacters.BuildFreeplay(build, progress.StartingLevel);
         if (actor == null || !FreeplayEmblazon.HasFeat(actor)) return;
         CampDetail(actor.Name, "Emblazon Armament"); _assembly.Stage.Focus(heroId);
-        SetCampBack(() => { if (inRun) ShowRun(); else ShowCharacter(heroId); }, inRun ? "Back to run" : "Back to loadout");
+        SetCampBack(() => { if (inRun) ShowRun(); else ShowCharacterFeats(heroId); }, inRun ? "Back to run" : "Back to loadout");
         var choices = FreeplayEmblazon.Choices(actor).ToArray(); var group = new ButtonGroup();
         if (!inRun) _assembly.AddChoice(_assembly.Left, "None", "", build.Emblazon == "" ? "Assigned" : "", build.Emblazon == "", group,
             () => Guard(() => Preview("")));
@@ -41,7 +41,7 @@ public partial class FreeplayDirector
                 if (inRun) { Session.EmblazonArmament(heroId, slot); Save(); ShowRun(); return; }
                 if (progress.Run != null || !progress.Heroes.Contains(heroId)) return;
                 var replacement = build.Copy(); replacement.Emblazon = slot; progress.Builds[heroId] = replacement;
-                Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
             }, disabled: busy || inRun && item == null || !inRun && (slot == build.Emblazon || !progress.Heroes.Contains(heroId)));
         }
     }

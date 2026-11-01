@@ -1,0 +1,1765 @@
+{
+    "notes":  [
+                  "Debug Godot headless, .NET runtime 10.0.6, three serial fresh processes, seed 1701.",
+                  "Each process has one first observation, one warmup and seven measured samples per operation.",
+                  "Nearest-rank p95 of seven samples equals maximum and does not estimate a reliable tail.",
+                  "First observation is per operation, not isolated cold JIT or uncached disk.",
+                  "Allocation is synchronous current-thread allocation; timings include GC and production logging.",
+                  "Sewer seed 1708 emits validation warnings and retries, included in map timings.",
+                  "All operations return materialized values; EligibleCreatures ends in ToArray, readiness returns List.",
+                  "Empty-pick readiness is synthetic; prepared_party fixtures call PrepareBuilds outside measurement before querying selected four heroes.",
+                  "No rendered frame or GPU timings measured."
+              ],
+    "operations":  [
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  187.9069,
+                           "min_process_median_ms":  187.0996,
+                           "max_process_median_ms":  191.8378,
+                           "mean_allocated_bytes":  101561185.52380951,
+                           "max_sample_ms":  221.9625,
+                           "first_ms":  [
+                                            187.2445,
+                                            201.1183,
+                                            188.9849
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.fenwick.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  180.2734,
+                           "min_process_median_ms":  179.2332,
+                           "max_process_median_ms":  180.6202,
+                           "mean_allocated_bytes":  24777709.714285716,
+                           "max_sample_ms":  226.9678,
+                           "first_ms":  [
+                                            193.9834,
+                                            198.999,
+                                            211.2802
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_10.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  137.0559,
+                           "min_process_median_ms":  136.3303,
+                           "max_process_median_ms":  139.8554,
+                           "mean_allocated_bytes":  65111245.714285709,
+                           "max_sample_ms":  143.3586,
+                           "first_ms":  [
+                                            136.2766,
+                                            141.3115,
+                                            138.0058
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_10.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  124.3603,
+                           "min_process_median_ms":  124.0042,
+                           "max_process_median_ms":  130.1121,
+                           "mean_allocated_bytes":  59858460.571428575,
+                           "max_sample_ms":  162.7686,
+                           "first_ms":  [
+                                            122.4637,
+                                            125.9809,
+                                            123.743
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  50.7983,
+                           "min_process_median_ms":  50.4263,
+                           "max_process_median_ms":  51.2193,
+                           "mean_allocated_bytes":  27313594.285714287,
+                           "max_sample_ms":  53.8428,
+                           "first_ms":  [
+                                            69.7471,
+                                            69.864,
+                                            69.2778
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.fenwick.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  36.4187,
+                           "min_process_median_ms":  36.3302,
+                           "max_process_median_ms":  43.6442,
+                           "mean_allocated_bytes":  6406528,
+                           "max_sample_ms":  54.4772,
+                           "first_ms":  [
+                                            38.4717,
+                                            34.3412,
+                                            33.9059
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_5.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  29.7372,
+                           "min_process_median_ms":  28.9177,
+                           "max_process_median_ms":  30.3607,
+                           "mean_allocated_bytes":  15591123.047619047,
+                           "max_sample_ms":  34.1149,
+                           "first_ms":  [
+                                            37.2675,
+                                            28.9356,
+                                            29.3758
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.grub.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  21.9119,
+                           "min_process_median_ms":  20.2549,
+                           "max_process_median_ms":  23.6332,
+                           "mean_allocated_bytes":  4082475.4285714286,
+                           "max_sample_ms":  24.0441,
+                           "first_ms":  [
+                                            23.1841,
+                                            23.5217,
+                                            21.1739
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_5.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  21.4133,
+                           "min_process_median_ms":  21.2181,
+                           "max_process_median_ms":  21.8087,
+                           "mean_allocated_bytes":  11810678.476190478,
+                           "max_sample_ms":  25.5156,
+                           "first_ms":  [
+                                            21.6583,
+                                            22.0757,
+                                            21.5565
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  18.7033,
+                           "min_process_median_ms":  18.0985,
+                           "max_process_median_ms":  19.3987,
+                           "mean_allocated_bytes":  1974704,
+                           "max_sample_ms":  29.734,
+                           "first_ms":  [
+                                            22.1298,
+                                            19.2775,
+                                            18.1049
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  10.1586,
+                           "min_process_median_ms":  7.8059,
+                           "max_process_median_ms":  10.4561,
+                           "mean_allocated_bytes":  3442976,
+                           "max_sample_ms":  11.4748,
+                           "first_ms":  [
+                                            11.545,
+                                            10.154,
+                                            8.1224
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.flick.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  8.5092,
+                           "min_process_median_ms":  8.3542,
+                           "max_process_median_ms":  10.4154,
+                           "mean_allocated_bytes":  3499786.2857142859,
+                           "max_sample_ms":  11.1818,
+                           "first_ms":  [
+                                            8.453,
+                                            10.796,
+                                            8.5524
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.6815,
+                           "min_process_median_ms":  7.4589,
+                           "max_process_median_ms":  7.8482,
+                           "mean_allocated_bytes":  3306429.3333333335,
+                           "max_sample_ms":  9.8854,
+                           "first_ms":  [
+                                            7.9408,
+                                            8.3196,
+                                            7.9521
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.5502,
+                           "min_process_median_ms":  7.3961,
+                           "max_process_median_ms":  8.5434,
+                           "mean_allocated_bytes":  1176762.2857142857,
+                           "max_sample_ms":  22.9838,
+                           "first_ms":  [
+                                            15.8181,
+                                            13.0993,
+                                            13.5418
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.2141,
+                           "min_process_median_ms":  7.2021,
+                           "max_process_median_ms":  7.3132,
+                           "mean_allocated_bytes":  3282003.0476190471,
+                           "max_sample_ms":  9.1327,
+                           "first_ms":  [
+                                            7.5718,
+                                            7.3701,
+                                            7.4282
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.0978,
+                           "min_process_median_ms":  7.0826,
+                           "max_process_median_ms":  7.2034,
+                           "mean_allocated_bytes":  3264429.7142857141,
+                           "max_sample_ms":  7.4866,
+                           "first_ms":  [
+                                            7.5653,
+                                            7.3355,
+                                            7.3305
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.sera.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.7899,
+                           "min_process_median_ms":  6.7317,
+                           "max_process_median_ms":  6.8164,
+                           "mean_allocated_bytes":  3230880,
+                           "max_sample_ms":  7.4839,
+                           "first_ms":  [
+                                            7.5902,
+                                            7.7413,
+                                            7.476
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.spore.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.7382,
+                           "min_process_median_ms":  6.6563,
+                           "max_process_median_ms":  7.1227,
+                           "mean_allocated_bytes":  3188402.6666666665,
+                           "max_sample_ms":  7.8561,
+                           "first_ms":  [
+                                            7.2312,
+                                            8.3871,
+                                            6.9328
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.start.starter_party",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.5904,
+                           "min_process_median_ms":  6.4505,
+                           "max_process_median_ms":  6.6715,
+                           "mean_allocated_bytes":  2327902.8571428573,
+                           "max_sample_ms":  7.7843,
+                           "first_ms":  [
+                                            42.5812,
+                                            42.9469,
+                                            42.5754
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.5792,
+                           "min_process_median_ms":  6.47,
+                           "max_process_median_ms":  6.6364,
+                           "mean_allocated_bytes":  3241758.8571428568,
+                           "max_sample_ms":  7.3617,
+                           "first_ms":  [
+                                            6.8826,
+                                            6.7661,
+                                            6.787
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.5075,
+                           "min_process_median_ms":  6.4754,
+                           "max_process_median_ms":  6.6958,
+                           "mean_allocated_bytes":  3199792,
+                           "max_sample_ms":  7.1165,
+                           "first_ms":  [
+                                            6.8934,
+                                            7.3156,
+                                            6.8039
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.grub.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.2393,
+                           "min_process_median_ms":  5.7212,
+                           "max_process_median_ms":  6.6096,
+                           "mean_allocated_bytes":  1309616,
+                           "max_sample_ms":  6.8997,
+                           "first_ms":  [
+                                            6.6142,
+                                            6.2626,
+                                            5.9177
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.elara.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.9802,
+                           "min_process_median_ms":  4.9471,
+                           "max_process_median_ms":  5.252,
+                           "mean_allocated_bytes":  2415957.7142857141,
+                           "max_sample_ms":  5.3988,
+                           "first_ms":  [
+                                            5.5226,
+                                            5.0963,
+                                            5.256
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.9223,
+                           "min_process_median_ms":  3.5955,
+                           "max_process_median_ms":  4.4322,
+                           "mean_allocated_bytes":  2333400,
+                           "max_sample_ms":  4.4809,
+                           "first_ms":  [
+                                            3.7482,
+                                            4.0256,
+                                            3.8679
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.7726,
+                           "min_process_median_ms":  2.9294,
+                           "max_process_median_ms":  4.3257,
+                           "mean_allocated_bytes":  1199032,
+                           "max_sample_ms":  4.5975,
+                           "first_ms":  [
+                                            5.4267,
+                                            4.5789,
+                                            3.915
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.player.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.4128,
+                           "min_process_median_ms":  3.3359,
+                           "max_process_median_ms":  3.5313,
+                           "mean_allocated_bytes":  2069568,
+                           "max_sample_ms":  4.2365,
+                           "first_ms":  [
+                                            9.1214,
+                                            8.8729,
+                                            8.9762
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.2727,
+                           "min_process_median_ms":  3.2653,
+                           "max_process_median_ms":  3.4209,
+                           "mean_allocated_bytes":  1256248,
+                           "max_sample_ms":  3.9951,
+                           "first_ms":  [
+                                            3.2267,
+                                            4.1741,
+                                            3.212
+                                        ]
+                       },
+                       {
+                           "operation":  "map.forest.varying_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.0609,
+                           "min_process_median_ms":  3.0568,
+                           "max_process_median_ms":  3.0627,
+                           "mean_allocated_bytes":  171353.14285714287,
+                           "max_sample_ms":  9.341,
+                           "first_ms":  [
+                                            1.5605,
+                                            1.6043,
+                                            1.5574
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.flick.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.0465,
+                           "min_process_median_ms":  3.0419,
+                           "max_process_median_ms":  3.8045,
+                           "mean_allocated_bytes":  1180194.2857142857,
+                           "max_sample_ms":  3.9145,
+                           "first_ms":  [
+                                            3.0951,
+                                            3.8713,
+                                            3.0882
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.0098,
+                           "min_process_median_ms":  2.9454,
+                           "max_process_median_ms":  3.1457,
+                           "mean_allocated_bytes":  506140.57142857142,
+                           "max_sample_ms":  3.7507,
+                           "first_ms":  [
+                                            178.4413,
+                                            179.0143,
+                                            182.6687
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_1.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.9789,
+                           "min_process_median_ms":  2.961,
+                           "max_process_median_ms":  3.0152,
+                           "mean_allocated_bytes":  946336,
+                           "max_sample_ms":  3.0763,
+                           "first_ms":  [
+                                            4.0329,
+                                            4.0451,
+                                            3.9257
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.7561,
+                           "min_process_median_ms":  2.7126,
+                           "max_process_median_ms":  2.7638,
+                           "mean_allocated_bytes":  1114872,
+                           "max_sample_ms":  3.0075,
+                           "first_ms":  [
+                                            2.9154,
+                                            2.7803,
+                                            2.8005
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.7435,
+                           "min_process_median_ms":  2.713,
+                           "max_process_median_ms":  2.7846,
+                           "mean_allocated_bytes":  1123530.2857142857,
+                           "max_sample_ms":  3.5306,
+                           "first_ms":  [
+                                            2.8581,
+                                            2.9687,
+                                            2.8117
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.6122,
+                           "min_process_median_ms":  2.5696,
+                           "max_process_median_ms":  2.6828,
+                           "mean_allocated_bytes":  2094952,
+                           "max_sample_ms":  2.8154,
+                           "first_ms":  [
+                                            2.6803,
+                                            2.7761,
+                                            2.7166
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.raven.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.6001,
+                           "min_process_median_ms":  2.5664,
+                           "max_process_median_ms":  2.6064,
+                           "mean_allocated_bytes":  2097760,
+                           "max_sample_ms":  2.7835,
+                           "first_ms":  [
+                                            2.7041,
+                                            2.6642,
+                                            2.6625
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.spore.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.5937,
+                           "min_process_median_ms":  2.513,
+                           "max_process_median_ms":  2.6582,
+                           "mean_allocated_bytes":  1097024,
+                           "max_sample_ms":  3.8898,
+                           "first_ms":  [
+                                            2.7011,
+                                            2.6911,
+                                            2.6158
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.sera.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.581,
+                           "min_process_median_ms":  2.5778,
+                           "max_process_median_ms":  2.582,
+                           "mean_allocated_bytes":  1122992,
+                           "max_sample_ms":  2.7527,
+                           "first_ms":  [
+                                            2.6537,
+                                            2.6683,
+                                            2.654
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.528,
+                           "min_process_median_ms":  2.526,
+                           "max_process_median_ms":  2.5608,
+                           "mean_allocated_bytes":  2056424,
+                           "max_sample_ms":  3.0373,
+                           "first_ms":  [
+                                            2.6584,
+                                            2.7319,
+                                            2.6122
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.4922,
+                           "min_process_median_ms":  2.4488,
+                           "max_process_median_ms":  2.5411,
+                           "mean_allocated_bytes":  1098696,
+                           "max_sample_ms":  2.7559,
+                           "first_ms":  [
+                                            2.6696,
+                                            2.7234,
+                                            2.7494
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.4697,
+                           "min_process_median_ms":  2.4541,
+                           "max_process_median_ms":  2.5312,
+                           "mean_allocated_bytes":  1119901.7142857143,
+                           "max_sample_ms":  2.6414,
+                           "first_ms":  [
+                                            2.6652,
+                                            2.6418,
+                                            2.6657
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.josen.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.4145,
+                           "min_process_median_ms":  2.1405,
+                           "max_process_median_ms":  2.5906,
+                           "mean_allocated_bytes":  2006021.7142857143,
+                           "max_sample_ms":  3.2556,
+                           "first_ms":  [
+                                            2.1913,
+                                            2.1553,
+                                            2.127
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.rebuild.starter_party",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.3438,
+                           "min_process_median_ms":  2.3079,
+                           "max_process_median_ms":  2.3976,
+                           "mean_allocated_bytes":  851976.761904762,
+                           "max_sample_ms":  2.5439,
+                           "first_ms":  [
+                                            20.5629,
+                                            20.7045,
+                                            20.5237
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.elara.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.0557,
+                           "min_process_median_ms":  2.0377,
+                           "max_process_median_ms":  2.1707,
+                           "mean_allocated_bytes":  873814.85714285716,
+                           "max_sample_ms":  2.2333,
+                           "first_ms":  [
+                                            2.236,
+                                            2.1007,
+                                            2.1285
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.grub.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.6389,
+                           "min_process_median_ms":  1.5757,
+                           "max_process_median_ms":  1.9507,
+                           "mean_allocated_bytes":  189816,
+                           "max_sample_ms":  2.0337,
+                           "first_ms":  [
+                                            1.6735,
+                                            1.6885,
+                                            1.6136
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.4999,
+                           "min_process_median_ms":  1.4848,
+                           "max_process_median_ms":  1.5965,
+                           "mean_allocated_bytes":  889242.2857142858,
+                           "max_sample_ms":  2.0919,
+                           "first_ms":  [
+                                            1.8869,
+                                            1.6868,
+                                            1.6154
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.encounter.build",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.4531,
+                           "min_process_median_ms":  1.4078,
+                           "max_process_median_ms":  1.4648,
+                           "mean_allocated_bytes":  239304,
+                           "max_sample_ms":  1.5677,
+                           "first_ms":  [
+                                            52.7155,
+                                            52.2136,
+                                            52.1264
+                                        ]
+                       },
+                       {
+                           "operation":  "map.forest.fixed_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.385,
+                           "min_process_median_ms":  1.382,
+                           "max_process_median_ms":  1.3981,
+                           "mean_allocated_bytes":  146952,
+                           "max_sample_ms":  1.4718,
+                           "first_ms":  [
+                                            4.9205,
+                                            4.9991,
+                                            5.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.player.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.2281,
+                           "min_process_median_ms":  1.2184,
+                           "max_process_median_ms":  1.3236,
+                           "mean_allocated_bytes":  706424,
+                           "max_sample_ms":  1.4689,
+                           "first_ms":  [
+                                            15.9791,
+                                            15.8908,
+                                            16.0292
+                                        ]
+                       },
+                       {
+                           "operation":  "map.sewer.varying_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.2041,
+                           "min_process_median_ms":  1.2011,
+                           "max_process_median_ms":  1.2849,
+                           "mean_allocated_bytes":  172848,
+                           "max_sample_ms":  7.9127,
+                           "first_ms":  [
+                                            1.1075,
+                                            1.1223,
+                                            1.1553
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.grub.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.1691,
+                           "min_process_median_ms":  1.1466,
+                           "max_process_median_ms":  1.2481,
+                           "mean_allocated_bytes":  154616,
+                           "max_sample_ms":  1.3984,
+                           "first_ms":  [
+                                            1.2669,
+                                            1.2273,
+                                            1.1766
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.1171,
+                           "min_process_median_ms":  1.1138,
+                           "max_process_median_ms":  1.1648,
+                           "mean_allocated_bytes":  741424,
+                           "max_sample_ms":  1.197,
+                           "first_ms":  [
+                                            12.1171,
+                                            11.7829,
+                                            11.9662
+                                        ]
+                       },
+                       {
+                           "operation":  "map.sewer.fixed_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.0971,
+                           "min_process_median_ms":  1.0776,
+                           "max_process_median_ms":  1.126,
+                           "mean_allocated_bytes":  134696,
+                           "max_sample_ms":  1.1816,
+                           "first_ms":  [
+                                            4.2072,
+                                            4.1922,
+                                            4.2416
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.raven.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.0226,
+                           "min_process_median_ms":  1.01,
+                           "max_process_median_ms":  1.025,
+                           "mean_allocated_bytes":  725336,
+                           "max_sample_ms":  1.2825,
+                           "first_ms":  [
+                                            1.0847,
+                                            1.1109,
+                                            1.0442
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.0063,
+                           "min_process_median_ms":  0.9828,
+                           "max_process_median_ms":  1.0182,
+                           "mean_allocated_bytes":  721736,
+                           "max_sample_ms":  1.1686,
+                           "first_ms":  [
+                                            1.0484,
+                                            1.1135,
+                                            1.0366
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.9809,
+                           "min_process_median_ms":  0.9712,
+                           "max_process_median_ms":  1.0116,
+                           "mean_allocated_bytes":  706440,
+                           "max_sample_ms":  1.0552,
+                           "first_ms":  [
+                                            1.0536,
+                                            1.0256,
+                                            1.0159
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.josen.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.7776,
+                           "min_process_median_ms":  0.7647,
+                           "max_process_median_ms":  0.7849,
+                           "mean_allocated_bytes":  684456,
+                           "max_sample_ms":  0.9146,
+                           "first_ms":  [
+                                            0.8324,
+                                            0.8131,
+                                            0.8284
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.grub.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6541,
+                           "min_process_median_ms":  0.6126,
+                           "max_process_median_ms":  0.6687,
+                           "mean_allocated_bytes":  109600,
+                           "max_sample_ms":  0.841,
+                           "first_ms":  [
+                                            1.4927,
+                                            1.5494,
+                                            1.4556
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.tharr.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5104,
+                           "min_process_median_ms":  0.4488,
+                           "max_process_median_ms":  0.5225,
+                           "mean_allocated_bytes":  103296,
+                           "max_sample_ms":  0.5555,
+                           "first_ms":  [
+                                            14.2157,
+                                            14.0266,
+                                            15.4786
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.tharr.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5005,
+                           "min_process_median_ms":  0.3729,
+                           "max_process_median_ms":  0.5558,
+                           "mean_allocated_bytes":  123992,
+                           "max_sample_ms":  0.5893,
+                           "first_ms":  [
+                                            0.8506,
+                                            0.749,
+                                            0.6711
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.tharr.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.4613,
+                           "min_process_median_ms":  0.3622,
+                           "max_process_median_ms":  0.5749,
+                           "mean_allocated_bytes":  112200,
+                           "max_sample_ms":  0.851,
+                           "first_ms":  [
+                                            0.8498,
+                                            0.7642,
+                                            0.6797
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.4175,
+                           "min_process_median_ms":  0.4161,
+                           "max_process_median_ms":  0.5322,
+                           "mean_allocated_bytes":  178714.28571428571,
+                           "max_sample_ms":  0.5664,
+                           "first_ms":  [
+                                            0.4458,
+                                            0.5612,
+                                            0.4498
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.flick.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.4143,
+                           "min_process_median_ms":  0.411,
+                           "max_process_median_ms":  0.5286,
+                           "mean_allocated_bytes":  136120,
+                           "max_sample_ms":  0.5419,
+                           "first_ms":  [
+                                            0.5242,
+                                            0.6461,
+                                            0.5311
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.flick.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3935,
+                           "min_process_median_ms":  0.3917,
+                           "max_process_median_ms":  0.4935,
+                           "mean_allocated_bytes":  115450.28571428572,
+                           "max_sample_ms":  0.5614,
+                           "first_ms":  [
+                                            2.9116,
+                                            2.8726,
+                                            2.8129
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3824,
+                           "min_process_median_ms":  0.373,
+                           "max_process_median_ms":  0.4046,
+                           "mean_allocated_bytes":  236088,
+                           "max_sample_ms":  0.4315,
+                           "first_ms":  [
+                                            0.4602,
+                                            0.481,
+                                            0.4564
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.elara.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3673,
+                           "min_process_median_ms":  0.365,
+                           "max_process_median_ms":  0.3909,
+                           "mean_allocated_bytes":  149882.28571428571,
+                           "max_sample_ms":  0.3958,
+                           "first_ms":  [
+                                            0.5266,
+                                            0.5127,
+                                            0.5135
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.oskar.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3541,
+                           "min_process_median_ms":  0.3438,
+                           "max_process_median_ms":  0.3595,
+                           "mean_allocated_bytes":  118256,
+                           "max_sample_ms":  0.3838,
+                           "first_ms":  [
+                                            0.4407,
+                                            0.4401,
+                                            0.4465
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.wynn.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.35,
+                           "min_process_median_ms":  0.3495,
+                           "max_process_median_ms":  0.3524,
+                           "mean_allocated_bytes":  116080,
+                           "max_sample_ms":  0.4155,
+                           "first_ms":  [
+                                            0.4385,
+                                            0.4248,
+                                            0.4121
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.flick.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3469,
+                           "min_process_median_ms":  0.3403,
+                           "max_process_median_ms":  0.4475,
+                           "mean_allocated_bytes":  97196.571428571435,
+                           "max_sample_ms":  0.5336,
+                           "first_ms":  [
+                                            15.0052,
+                                            14.9874,
+                                            15.0911
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.aldric.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3425,
+                           "min_process_median_ms":  0.3312,
+                           "max_process_median_ms":  0.3507,
+                           "mean_allocated_bytes":  104912,
+                           "max_sample_ms":  0.3835,
+                           "first_ms":  [
+                                            0.4234,
+                                            0.404,
+                                            0.3982
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.wynn.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3356,
+                           "min_process_median_ms":  0.3343,
+                           "max_process_median_ms":  0.3463,
+                           "mean_allocated_bytes":  102856,
+                           "max_sample_ms":  0.376,
+                           "first_ms":  [
+                                            0.6055,
+                                            0.5807,
+                                            0.6267
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.aldric.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3269,
+                           "min_process_median_ms":  0.3208,
+                           "max_process_median_ms":  0.4222,
+                           "mean_allocated_bytes":  96024,
+                           "max_sample_ms":  0.425,
+                           "first_ms":  [
+                                            0.3652,
+                                            0.4656,
+                                            0.3588
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.vasska.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3249,
+                           "min_process_median_ms":  0.315,
+                           "max_process_median_ms":  0.421,
+                           "mean_allocated_bytes":  112709.71428571428,
+                           "max_sample_ms":  1.2866,
+                           "first_ms":  [
+                                            0.3847,
+                                            0.3781,
+                                            0.3728
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.oskar.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3231,
+                           "min_process_median_ms":  0.3199,
+                           "max_process_median_ms":  0.3317,
+                           "mean_allocated_bytes":  103064,
+                           "max_sample_ms":  0.3405,
+                           "first_ms":  [
+                                            0.3926,
+                                            0.412,
+                                            0.3988
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.sera.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.32,
+                           "min_process_median_ms":  0.3093,
+                           "max_process_median_ms":  0.3245,
+                           "mean_allocated_bytes":  102048,
+                           "max_sample_ms":  0.4362,
+                           "first_ms":  [
+                                            0.3678,
+                                            0.3682,
+                                            0.3667
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.spore.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3168,
+                           "min_process_median_ms":  0.3092,
+                           "max_process_median_ms":  0.3247,
+                           "mean_allocated_bytes":  108608,
+                           "max_sample_ms":  0.3488,
+                           "first_ms":  [
+                                            0.3857,
+                                            0.4699,
+                                            0.3538
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.sera.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.316,
+                           "min_process_median_ms":  0.3153,
+                           "max_process_median_ms":  0.3202,
+                           "mean_allocated_bytes":  110680,
+                           "max_sample_ms":  0.3364,
+                           "first_ms":  [
+                                            0.3848,
+                                            0.4159,
+                                            0.3771
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.wynn.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3124,
+                           "min_process_median_ms":  0.3096,
+                           "max_process_median_ms":  0.3891,
+                           "mean_allocated_bytes":  92248,
+                           "max_sample_ms":  0.5611,
+                           "first_ms":  [
+                                            0.4149,
+                                            0.3823,
+                                            0.3674
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.oskar.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3115,
+                           "min_process_median_ms":  0.3092,
+                           "max_process_median_ms":  0.312,
+                           "mean_allocated_bytes":  90672,
+                           "max_sample_ms":  0.3365,
+                           "first_ms":  [
+                                            0.3932,
+                                            0.4965,
+                                            0.432
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.aldric.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3095,
+                           "min_process_median_ms":  0.3005,
+                           "max_process_median_ms":  0.4035,
+                           "mean_allocated_bytes":  88480,
+                           "max_sample_ms":  0.4166,
+                           "first_ms":  [
+                                            0.6586,
+                                            0.7823,
+                                            0.7065
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hilde.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3069,
+                           "min_process_median_ms":  0.2996,
+                           "max_process_median_ms":  0.3368,
+                           "mean_allocated_bytes":  112568,
+                           "max_sample_ms":  0.3578,
+                           "first_ms":  [
+                                            0.3684,
+                                            0.3524,
+                                            0.3709
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.spore.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.306,
+                           "min_process_median_ms":  0.2985,
+                           "max_process_median_ms":  0.3287,
+                           "mean_allocated_bytes":  98496,
+                           "max_sample_ms":  0.3637,
+                           "first_ms":  [
+                                            0.3591,
+                                            0.3788,
+                                            0.3469
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.sera.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2923,
+                           "min_process_median_ms":  0.285,
+                           "max_process_median_ms":  0.2937,
+                           "mean_allocated_bytes":  94192,
+                           "max_sample_ms":  0.3106,
+                           "first_ms":  [
+                                            0.4057,
+                                            0.3623,
+                                            0.3503
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.spore.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2903,
+                           "min_process_median_ms":  0.2895,
+                           "max_process_median_ms":  0.3119,
+                           "mean_allocated_bytes":  90224,
+                           "max_sample_ms":  0.3464,
+                           "first_ms":  [
+                                            0.4477,
+                                            0.4397,
+                                            0.4272
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hilde.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2893,
+                           "min_process_median_ms":  0.2874,
+                           "max_process_median_ms":  0.2896,
+                           "mean_allocated_bytes":  103344,
+                           "max_sample_ms":  0.3137,
+                           "first_ms":  [
+                                            0.3517,
+                                            0.3468,
+                                            0.3362
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.vasska.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2889,
+                           "min_process_median_ms":  0.2823,
+                           "max_process_median_ms":  0.3141,
+                           "mean_allocated_bytes":  100224,
+                           "max_sample_ms":  0.3514,
+                           "first_ms":  [
+                                            0.3657,
+                                            0.3492,
+                                            0.3409
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.vasska.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2847,
+                           "min_process_median_ms":  0.2727,
+                           "max_process_median_ms":  0.2868,
+                           "mean_allocated_bytes":  90952,
+                           "max_sample_ms":  0.3097,
+                           "first_ms":  [
+                                            0.7442,
+                                            0.7624,
+                                            0.7229
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hilde.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2828,
+                           "min_process_median_ms":  0.2808,
+                           "max_process_median_ms":  0.2845,
+                           "mean_allocated_bytes":  93832,
+                           "max_sample_ms":  0.3082,
+                           "first_ms":  [
+                                            0.3649,
+                                            0.3429,
+                                            0.3401
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.player.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2056,
+                           "min_process_median_ms":  0.1941,
+                           "max_process_median_ms":  0.2144,
+                           "mean_allocated_bytes":  111896,
+                           "max_sample_ms":  0.3115,
+                           "first_ms":  [
+                                            27.7783,
+                                            27.7638,
+                                            27.7767
+                                        ]
+                       },
+                       {
+                           "operation":  "freeplay.eligible_creatures",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1702,
+                           "min_process_median_ms":  0.169,
+                           "max_process_median_ms":  0.1843,
+                           "mean_allocated_bytes":  58320,
+                           "max_sample_ms":  0.2204,
+                           "first_ms":  [
+                                            3.266,
+                                            3.2261,
+                                            3.2781
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.raven.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1518,
+                           "min_process_median_ms":  0.151,
+                           "max_process_median_ms":  0.1533,
+                           "mean_allocated_bytes":  113088,
+                           "max_sample_ms":  0.1599,
+                           "first_ms":  [
+                                            0.1793,
+                                            0.1776,
+                                            0.1778
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1468,
+                           "min_process_median_ms":  0.1468,
+                           "max_process_median_ms":  0.1488,
+                           "mean_allocated_bytes":  111312,
+                           "max_sample_ms":  0.1696,
+                           "first_ms":  [
+                                            0.1736,
+                                            0.1728,
+                                            0.1737
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1441,
+                           "min_process_median_ms":  0.1403,
+                           "max_process_median_ms":  0.1478,
+                           "mean_allocated_bytes":  109480,
+                           "max_sample_ms":  0.197,
+                           "first_ms":  [
+                                            0.1731,
+                                            0.1769,
+                                            0.172
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.elara.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1343,
+                           "min_process_median_ms":  0.1329,
+                           "max_process_median_ms":  0.1391,
+                           "mean_allocated_bytes":  44504,
+                           "max_sample_ms":  0.142,
+                           "first_ms":  [
+                                            0.1841,
+                                            0.1705,
+                                            0.1766
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.elara.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1187,
+                           "min_process_median_ms":  0.1162,
+                           "max_process_median_ms":  0.1199,
+                           "mean_allocated_bytes":  34309.714285714283,
+                           "max_sample_ms":  0.1478,
+                           "first_ms":  [
+                                            0.4223,
+                                            0.407,
+                                            0.4135
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.josen.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.117,
+                           "min_process_median_ms":  0.1129,
+                           "max_process_median_ms":  0.1188,
+                           "mean_allocated_bytes":  106776,
+                           "max_sample_ms":  0.1266,
+                           "first_ms":  [
+                                            0.1452,
+                                            0.1484,
+                                            0.1382
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.elara.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0985,
+                           "min_process_median_ms":  0.0918,
+                           "max_process_median_ms":  0.1141,
+                           "mean_allocated_bytes":  25078.857142857145,
+                           "max_sample_ms":  4.8549,
+                           "first_ms":  [
+                                            11.2401,
+                                            11.1557,
+                                            11.3423
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.arkus.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0978,
+                           "min_process_median_ms":  0.0971,
+                           "max_process_median_ms":  0.1056,
+                           "mean_allocated_bytes":  42040,
+                           "max_sample_ms":  0.1331,
+                           "first_ms":  [
+                                            0.1437,
+                                            0.143,
+                                            0.1514
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.arkus.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.088,
+                           "min_process_median_ms":  0.0851,
+                           "max_process_median_ms":  0.0911,
+                           "mean_allocated_bytes":  33176,
+                           "max_sample_ms":  0.1047,
+                           "first_ms":  [
+                                            3.9388,
+                                            3.6278,
+                                            3.696
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.player.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0773,
+                           "min_process_median_ms":  0.0758,
+                           "max_process_median_ms":  0.0785,
+                           "mean_allocated_bytes":  35408,
+                           "max_sample_ms":  0.0853,
+                           "first_ms":  [
+                                            0.1248,
+                                            0.116,
+                                            0.1175
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hazel.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0684,
+                           "min_process_median_ms":  0.0675,
+                           "max_process_median_ms":  0.0689,
+                           "mean_allocated_bytes":  37824,
+                           "max_sample_ms":  0.0747,
+                           "first_ms":  [
+                                            0.1014,
+                                            0.1007,
+                                            0.0997
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.arkus.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0674,
+                           "min_process_median_ms":  0.067,
+                           "max_process_median_ms":  0.0701,
+                           "mean_allocated_bytes":  23936,
+                           "max_sample_ms":  0.0788,
+                           "first_ms":  [
+                                            7.0581,
+                                            7.029,
+                                            7.298
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.player.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.066,
+                           "min_process_median_ms":  0.065,
+                           "max_process_median_ms":  0.0669,
+                           "mean_allocated_bytes":  26792,
+                           "max_sample_ms":  0.0835,
+                           "first_ms":  [
+                                            6.2318,
+                                            6.3412,
+                                            6.2675
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.raven.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0656,
+                           "min_process_median_ms":  0.0653,
+                           "max_process_median_ms":  0.0685,
+                           "mean_allocated_bytes":  37008,
+                           "max_sample_ms":  0.0751,
+                           "first_ms":  [
+                                            0.104,
+                                            0.1063,
+                                            0.1024
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.thistle.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0648,
+                           "min_process_median_ms":  0.0636,
+                           "max_process_median_ms":  0.0675,
+                           "mean_allocated_bytes":  35344,
+                           "max_sample_ms":  0.0846,
+                           "first_ms":  [
+                                            0.0937,
+                                            0.0983,
+                                            0.0988
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hazel.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0593,
+                           "min_process_median_ms":  0.0591,
+                           "max_process_median_ms":  0.0628,
+                           "mean_allocated_bytes":  29208,
+                           "max_sample_ms":  0.1067,
+                           "first_ms":  [
+                                            0.0899,
+                                            0.0923,
+                                            0.0912
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.raven.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0585,
+                           "min_process_median_ms":  0.0582,
+                           "max_process_median_ms":  0.0589,
+                           "mean_allocated_bytes":  28712,
+                           "max_sample_ms":  0.0949,
+                           "first_ms":  [
+                                            0.0976,
+                                            0.0878,
+                                            0.0889
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.thistle.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0575,
+                           "min_process_median_ms":  0.0571,
+                           "max_process_median_ms":  0.0578,
+                           "mean_allocated_bytes":  27048,
+                           "max_sample_ms":  0.0659,
+                           "first_ms":  [
+                                            0.0915,
+                                            0.0875,
+                                            0.089
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.hazel.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0508,
+                           "min_process_median_ms":  0.0506,
+                           "max_process_median_ms":  0.0539,
+                           "mean_allocated_bytes":  21824,
+                           "max_sample_ms":  0.0826,
+                           "first_ms":  [
+                                            0.0847,
+                                            0.0844,
+                                            0.0865
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.raven.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0493,
+                           "min_process_median_ms":  0.0489,
+                           "max_process_median_ms":  0.0498,
+                           "mean_allocated_bytes":  21640,
+                           "max_sample_ms":  0.0546,
+                           "first_ms":  [
+                                            0.081,
+                                            0.0786,
+                                            0.0814
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.thistle.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0485,
+                           "min_process_median_ms":  0.0478,
+                           "max_process_median_ms":  0.0486,
+                           "mean_allocated_bytes":  19992,
+                           "max_sample_ms":  0.0535,
+                           "first_ms":  [
+                                            0.1325,
+                                            0.1347,
+                                            0.137
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.player.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0437,
+                           "min_process_median_ms":  0.0426,
+                           "max_process_median_ms":  0.0464,
+                           "mean_allocated_bytes":  17856,
+                           "max_sample_ms":  0.0572,
+                           "first_ms":  [
+                                            95.4639,
+                                            94.9963,
+                                            94.9965
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.josen.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0407,
+                           "min_process_median_ms":  0.0388,
+                           "max_process_median_ms":  0.044,
+                           "mean_allocated_bytes":  32232,
+                           "max_sample_ms":  0.0628,
+                           "first_ms":  [
+                                            0.0689,
+                                            0.0698,
+                                            0.0662
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.josen.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0312,
+                           "min_process_median_ms":  0.0296,
+                           "max_process_median_ms":  0.0322,
+                           "mean_allocated_bytes":  24144,
+                           "max_sample_ms":  0.0356,
+                           "first_ms":  [
+                                            0.0641,
+                                            0.0601,
+                                            0.0588
+                                        ]
+                       },
+                       {
+                           "operation":  "hero.josen.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0216,
+                           "min_process_median_ms":  0.0206,
+                           "max_process_median_ms":  0.0232,
+                           "mean_allocated_bytes":  17288,
+                           "max_sample_ms":  0.0267,
+                           "first_ms":  [
+                                            0.2086,
+                                            0.2089,
+                                            0.2072
+                                        ]
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_1.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0013,
+                           "min_process_median_ms":  0.0013,
+                           "max_process_median_ms":  0.0014,
+                           "mean_allocated_bytes":  1392,
+                           "max_sample_ms":  0.0018,
+                           "first_ms":  [
+                                            0.3226,
+                                            0.3186,
+                                            0.3136
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.fenwick.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0004,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0011,
+                           "first_ms":  [
+                                            0.0113,
+                                            0.0125,
+                                            0.0129
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.sera.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0012,
+                           "first_ms":  [
+                                            0.0017,
+                                            0.002,
+                                            0.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.grub.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0002,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0019,
+                                            0.0018
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0014,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0045,
+                                            0.0018
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0005,
+                           "first_ms":  [
+                                            0.0019,
+                                            0.0018,
+                                            0.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0005,
+                           "first_ms":  [
+                                            0.0017,
+                                            0.0018,
+                                            0.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0031,
+                                            0.0019,
+                                            0.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.spore.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0044,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0019,
+                                            0.0019
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0002,
+                           "min_process_median_ms":  0.0002,
+                           "max_process_median_ms":  0.0002,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0031,
+                           "first_ms":  [
+                                            0.0039,
+                                            0.0037,
+                                            0.0039
+                                        ]
+                       },
+                       {
+                           "operation":  "readiness.flick.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0002,
+                           "min_process_median_ms":  0.0002,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0016,
+                                            0.0018,
+                                            0.0019
+                                        ]
+                       }
+                   ]
+}

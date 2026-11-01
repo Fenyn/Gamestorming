@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/SpellIconSpike.cs" id="1_script"]
+[ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="2_icons"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="3_theme"]
+
+[node name="SpellIconSpike" type="Node"]
+script = ExtResource("1_script")
+SpellIcons = ExtResource("2_icons")
+SheetTheme = ExtResource("3_theme")
+ShotPath = "res://.godot/spell_icon_shots"

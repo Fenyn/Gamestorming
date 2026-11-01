@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/WayfarerSpriteSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2_combat"]
+
+[node name="HildeSpriteSpike" type="Node"]
+script = ExtResource("1_spike")
+CombatScene = ExtResource("2_combat")
+HeroId = "hilde"
+SpriteFolderName = "hilde"
+ExpectedClass = "Summoner"
+CompanionSpriteFolderName = "slate_eidolon"
+CompanionShotPath = "res://dev_shots/hilde_eidolon_combat.png"
+CompanionShotOrbit = Vector2(0, 35)
+ShotPath = "res://dev_shots/hilde_combat.png"

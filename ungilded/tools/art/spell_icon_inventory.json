@@ -1,0 +1,3337 @@
+{
+  "schema_version": 1,
+  "authoritative_source": "F:/dev/Pf2e.Core/Pf2e.Core/Spellcasting/Catalog/SpellCatalog.cs EnsureInitialized invokes the listed registration partials. Imported PF2e pack entries without a factory are excluded. Host additions are separate.",
+  "core_registered_count": 405,
+  "host_action_count": 4,
+  "spells": [
+    {
+      "id": "aberrant-whispers",
+      "name": "Aberrant Whispers",
+      "aliases": [],
+      "effect": "You utter phrases in an unknown tongue, assaulting the minds of those nearby.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "acid-grip",
+      "name": "Acid Grip",
+      "aliases": [],
+      "effect": "An ephemeral, taloned hand grips the target, burning it with magical acid.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "acidic-burst",
+      "name": "Acidic Burst",
+      "aliases": [],
+      "effect": "You create a shell of acid around yourself that immediately bursts outward, dealing 2d6 acid damage to each creature in the area with a basic Reflex save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "act-together-arc",
+      "name": "Act Together Arc",
+      "aliases": [],
+      "effect": "Host spell action or alias; see cited Ungilded source.",
+      "source": "G:/Godot/Gamestorming/ungilded/scripts/data/PresetSpells.cs; G:/Godot/Gamestorming/ungilded/scripts/freeplay/FreeplaySpellbook.cs; G:/Godot/Gamestorming/ungilded/scripts/rules/ClassMagic.cs",
+      "availability": "Host preset, freeplay utility cantrip, or class-granted combat action"
+    },
+    {
+      "id": "admonishing-ray",
+      "name": "Admonishing Ray",
+      "aliases": [],
+      "effect": "A ray of energy bludgeons your target into submission without causing lasting harm.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Dmg4.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "advanced-scurvy",
+      "name": "Advanced Scurvy",
+      "aliases": [],
+      "effect": "Your touch afflicts the target with an advanced form of scurvy, a mariner's disease stemming from improper nutrition.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "agitate",
+      "name": "Agitate",
+      "aliases": [],
+      "effect": "You send the target's mind and body into overdrive, forcing it to become restless and hyperactive.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "agonizing-despair",
+      "name": "Agonizing Despair",
+      "aliases": [],
+      "effect": "Your target's mind tumbles down a deep well of dread, dwelling so intently on deep-seated fears that it's painful.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Dmg4.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "air-bubble",
+      "name": "Air Bubble",
+      "aliases": [],
+      "effect": "Trigger A creature within range enters an environment where it can't breathe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "alarm",
+      "name": "Alarm",
+      "aliases": [],
+      "effect": "You ward an area to alert you when creatures enter without your permission.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "albatross-curse",
+      "name": "Albatross Curse",
+      "aliases": [],
+      "effect": "You create a spectral albatross, a guiding bird for sailors, to hover around the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "amped-daze",
+      "name": "Amped Daze",
+      "aliases": [],
+      "effect": "Host spell action or alias; see cited Ungilded source.",
+      "source": "G:/Godot/Gamestorming/ungilded/scripts/data/PresetSpells.cs; G:/Godot/Gamestorming/ungilded/scripts/freeplay/FreeplaySpellbook.cs; G:/Godot/Gamestorming/ungilded/scripts/rules/ClassMagic.cs",
+      "availability": "Host preset, freeplay utility cantrip, or class-granted combat action"
+    },
+    {
+      "id": "ancestral-memories",
+      "name": "Ancestral Memories",
+      "aliases": [],
+      "effect": "The memories of long-dead spellcasters grant you their knowledge, making your spells more formidable.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "angelic-halo",
+      "name": "Angelic Halo",
+      "aliases": [],
+      "effect": "You gain an angelic halo with an aura that increases allies' healing from the @UUID[Compendium.pf2e.spells-srd.Item.Heal] spell.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "angelic-wings",
+      "name": "Angelic Wings",
+      "aliases": [],
+      "effect": "Wings of pure light spread out from your back, granting you a fly Speed equal to your Speed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "animal-form",
+      "name": "Animal Form",
+      "aliases": [],
+      "effect": "You call upon primal energy to transform yourself into a Medium animal battle form.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "animal-messenger",
+      "name": "Animal Messenger",
+      "aliases": [],
+      "effect": "You offer food, and an ordinary Tiny animal within range approaches to eat it.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "animal-vision",
+      "name": "Animal Vision",
+      "aliases": [],
+      "effect": "You tap into the target's senses, allowing you to sense whatever it senses for the spell's duration.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "animated-assault",
+      "name": "Animated Assault",
+      "aliases": [],
+      "effect": "You use your mind to manipulate unattended objects in the area, temporarily animating them to attack.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "animus-mine",
+      "name": "Animus Mine",
+      "aliases": [],
+      "effect": "You implant a mental mine within your psyche that detonates against anyone attempting to magically manipulate your thoughts.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "anointed-ground",
+      "name": "Anointed Ground",
+      "aliases": [],
+      "effect": "You sanctify the area, sprinkling it with certain oils and warding it against your foes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ant-haul",
+      "name": "Ant Haul",
+      "aliases": [],
+      "effect": "You reinforce the target's musculoskeletal system to bear more weight.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "anticipate-peril",
+      "name": "Anticipate Peril",
+      "aliases": [],
+      "effect": "You grant the target brief foresight.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "antlion-trap",
+      "name": "Antlion Trap",
+      "aliases": [],
+      "effect": "You transmute the ground into a conical pit trap of loose sand that becomes difficult terrain for the duration.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "aqueous-orb",
+      "name": "Aqueous Orb",
+      "aliases": [],
+      "effect": "A sphere of water 10 feet in diameter forms in an unoccupied space in range, either on the ground or on the surface of a liquid.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "augmented-body",
+      "name": "Augmented Body",
+      "aliases": [],
+      "effect": "You magically augment your body with clockwork parts and magitech innovations.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "augury",
+      "name": "Augury",
+      "aliases": [],
+      "effect": "You gain a vague glimpse of the future.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "bane",
+      "name": "Bane",
+      "aliases": [],
+      "effect": "You fill the minds of your enemies with doubt.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "barbed-spear",
+      "name": "Barbed Spear",
+      "aliases": [],
+      "effect": "You conjure a vicious barbed spear and hurl it at a foe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "befuddle",
+      "name": "Befuddle",
+      "aliases": [],
+      "effect": "You sow seeds of confusion in your target's mind, causing its actions and thoughts to become clumsy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "behold-the-weave",
+      "name": "Behold the Weave",
+      "aliases": [],
+      "effect": "You behold the many timelines that weave around a creature, and in so doing, you make one more likely to occur.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "benediction",
+      "name": "Benediction",
+      "aliases": [],
+      "effect": "Divine protection helps protect your companions.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bind-undead",
+      "name": "Bind Undead",
+      "aliases": [],
+      "effect": "With a word of power, you seize control of the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blastback",
+      "name": "Blastback",
+      "aliases": [],
+      "effect": "Trigger You fall more than 10 feet.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blazing-armory",
+      "name": "Blazing Armory",
+      "aliases": [],
+      "effect": "As long as you have magic, you're never unarmed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blazing-bolt",
+      "name": "Blazing Bolt",
+      "aliases": [
+        "freeplay-scorching-ray"
+      ],
+      "effect": "You fire a ray of heat and flame.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bless",
+      "name": "Bless",
+      "aliases": [],
+      "effect": "Blessings from beyond help your companions strike true.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blindness",
+      "name": "Blindness",
+      "aliases": [],
+      "effect": "You blind the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blister-bomb",
+      "name": "Blister Bomb",
+      "aliases": [],
+      "effect": "You launch a small bomb enchanted with a fast-acting skin disease at your foes, causing their skin to break out in horrible bleeding sores.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blistering-invective",
+      "name": "Blistering Invective",
+      "aliases": [],
+      "effect": "A heap of insults and invectives spew from your mouth-words so devastating your foes burn from the intensity of your diatribe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blood-vendetta",
+      "name": "Blood Vendetta",
+      "aliases": [],
+      "effect": "Requirements You can bleed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "blur",
+      "name": "Blur",
+      "aliases": [],
+      "effect": "The target's form appears blurry.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bone-spray",
+      "name": "Bone Spray",
+      "aliases": [],
+      "effect": "You fire a torrent of jagged bone shards from your hands, dealing 2d10 piercing damage and 1 persistent bleed damage to all creatures in the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Dmg4.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bracing-tendrils",
+      "name": "Bracing Tendrils",
+      "aliases": [],
+      "effect": "Visible tendrils of force anchor your body to the ground, preventing unwanted movement.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bramble-bush",
+      "name": "Bramble Bush",
+      "aliases": [],
+      "effect": "In a sudden burst of growth, you cause a thorned bush to sprout from the ground, lash around, and wither.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.CombatCantrips.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "breathe-fire",
+      "name": "Breathe Fire",
+      "aliases": [
+        "preset-breathe-fire"
+      ],
+      "effect": "A gout of flame sprays from your mouth.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "brine-dragon-bile",
+      "name": "Brine Dragon Bile",
+      "aliases": [],
+      "effect": "Trigger A creature within range takes damage from a slashing or piercing attack, or one that inflicts persistent bleed damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "briny-bolt",
+      "name": "Briny Bolt",
+      "aliases": [],
+      "effect": "You hurl a bolt of saltwater from your extended hand.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "bullhorn",
+      "name": "Bullhorn",
+      "aliases": [],
+      "effect": "You amplify your voice, loud enough for you to be heard easily at a great distance.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "buoyant-bubbles",
+      "name": "Buoyant Bubbles",
+      "aliases": [],
+      "effect": "You create a thin layer of foamy bubbles that adhere to the target, causing it to float in water and similar liquids.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "burrow-ward",
+      "name": "Burrow Ward",
+      "aliases": [],
+      "effect": "You solidify the earth around you, hindering burrowing creatures.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "aliases": [],
+      "effect": "You forcibly calm creatures in the area, soothing them into a nonviolent state; each creature must attempt a Will save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "camel-spit",
+      "name": "Camel Spit",
+      "aliases": [],
+      "effect": "You alter your stomach, esophagus, and tongue to be able to spit partially digested food with force.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "carryall",
+      "name": "Carryall",
+      "aliases": [],
+      "effect": "A small platform of magical force materializes adjacent to you to carry cargo.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "caustic-blast",
+      "name": "Caustic Blast",
+      "aliases": [
+        "feat-caustic-blast"
+      ],
+      "effect": "You fling a large glob of acid that immediately detonates, spraying nearby creatures.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cauterize-wounds",
+      "name": "Cauterize Wounds",
+      "aliases": [],
+      "effect": "You seal bleeding wounds with fire.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cave-fangs",
+      "name": "Cave Fangs",
+      "aliases": [],
+      "effect": "Sharp flowstone formations protrude from the ground and ceiling, dealing 6d6 piercing damage to creatures in the area with a basic Reflex save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "charitable-urge",
+      "name": "Charitable Urge",
+      "aliases": [],
+      "effect": "You speak on the virtue of charity, compelling the target to give away its possessions.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "charm",
+      "name": "Charm",
+      "aliases": [],
+      "effect": "To the target, your words are honey and your visage seems bathed in a dreamy haze.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "charming-push",
+      "name": "Charming Push",
+      "aliases": [],
+      "effect": "You push at the target's mind to deflect their ire.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "chilling-darkness",
+      "name": "Chilling Darkness",
+      "aliases": [],
+      "effect": "You shoot an utterly cold ray of darkness tinged with unholy energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "chilling-spray",
+      "name": "Chilling Spray",
+      "aliases": [],
+      "effect": "A cone of icy shards bursts from your spread hands and coats the targets in a layer of frost.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "clad-in-metal",
+      "name": "Clad In Metal",
+      "aliases": [],
+      "effect": "You briefly swap the outer surface of the metal in an object with a suitable amount of a common precious metal from the Plane of Metal.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "clairaudience",
+      "name": "Clairaudience",
+      "aliases": [],
+      "effect": "You create an @UUID[Compendium.pf2e.conditionitems.Item.Invisible] floating ear at a location within range (even if it's outside your line of sight or line of effect).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "claws-of-the-otter",
+      "name": "Claws of the Otter",
+      "aliases": [],
+      "effect": "Webbing grows between your fingers and your nails extend into vicious claws.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cleanse-affliction",
+      "name": "Cleanse Affliction",
+      "aliases": [],
+      "effect": "Gentle restorative magic pushes back the effects of toxins and more complex maladies.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Counter1\\Counter1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cleanse-air",
+      "name": "Cleanse Air",
+      "aliases": [],
+      "effect": "You purify the air in the area, making it clean and breathable.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cleanse-cuisine",
+      "name": "Cleanse Cuisine",
+      "aliases": [],
+      "effect": "You transform all food and beverages in the area into delicious fare, changing water into wine or another fine beverage, or enhancing the food's taste and ingredients to make it a gourmet treat.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "clear-mind",
+      "name": "Clear Mind",
+      "aliases": [],
+      "effect": "You drive mental contamination from the target's mind.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Counter1\\Counter1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "clinging-ice",
+      "name": "Clinging Ice",
+      "aliases": [],
+      "effect": "Freezing sleet and heavy snowfall collect on the target's feet and legs, dealing 1d4 cold damage and other effects depending on its Reflex save.",
+      "source": "G:/Godot/Gamestorming/ungilded/scripts/data/PresetSpells.cs; G:/Godot/Gamestorming/ungilded/scripts/freeplay/FreeplaySpellbook.cs; G:/Godot/Gamestorming/ungilded/scripts/rules/ClassMagic.cs",
+      "availability": "Host preset, freeplay utility cantrip, or class-granted combat action"
+    },
+    {
+      "id": "cloud-dragons-cloak",
+      "name": "Cloud Dragon's Cloak",
+      "aliases": [],
+      "effect": "Trigger You or an ally in range is targeted by a ranged attack.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "aliases": [],
+      "effect": "You shout a command that's hard to ignore.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "concordant-choir",
+      "name": "Concordant Choir",
+      "aliases": [],
+      "effect": "You unleash a dangerous consonance of reverberating sound, focusing on a single target or spreading out to damage many foes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "conductive-weapon",
+      "name": "Conductive Weapon",
+      "aliases": [],
+      "effect": "You channel powerful electric current through the metal of a weapon, zapping anyone the item hits.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "coral-scourge",
+      "name": "Coral Scourge",
+      "aliases": [],
+      "effect": "Barnacles, coral, and other rough aquatic creatures grow on the target's body, getting in between their joints and stiffening their movement.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cozy-cabin",
+      "name": "Cozy Cabin",
+      "aliases": [],
+      "effect": "You shape a cabin 20 feet on each side and 10 feet high.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "crashing-wave",
+      "name": "Crashing Wave",
+      "aliases": [],
+      "effect": "You summon a crashing wave that sweeps away from you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "create-food",
+      "name": "Create Food",
+      "aliases": [],
+      "effect": "You create enough food to feed six Medium creatures for a day.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "create-water",
+      "name": "Create Water",
+      "aliases": [],
+      "effect": "As you cup your hands, water begins to flow forth from them.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "crisis-of-faith",
+      "name": "Crisis of Faith",
+      "aliases": [],
+      "effect": "You assault the target's faith, riddling the creature with doubt and mental turmoil that deal 6d6 mental damage, or 6d8 mental damage if it can cast divine spells.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "croak-voice",
+      "name": "Croak Voice",
+      "aliases": [],
+      "effect": "You cause the target creature's vocal chords to swell like those of a frog.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cry-of-destruction",
+      "name": "Cry of Destruction",
+      "aliases": [],
+      "effect": "Your voice booms, smashing what's in front of you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.NethysDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "cup-of-dust",
+      "name": "Cup of Dust",
+      "aliases": [],
+      "effect": "You curse the target with a thirst no drink can quench.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "curse-of-lost-time",
+      "name": "Curse of Lost Time",
+      "aliases": [],
+      "effect": "You curse the target with rapid aging or erosion.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "curse-of-recoil",
+      "name": "Curse of Recoil",
+      "aliases": [],
+      "effect": "Trigger An enemy you can see is about to make a ranged attack.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dancing-shield",
+      "name": "Dancing Shield",
+      "aliases": [],
+      "effect": "You levitate the touched shield and send it to orbit around a creature.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "darkness",
+      "name": "Darkness",
+      "aliases": [],
+      "effect": "You create a shroud of darkness that prevents light from penetrating or emanating within the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "darkvision",
+      "name": "Darkvision",
+      "aliases": [],
+      "effect": "You grant yourself supernatural sight in areas of darkness.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "daze",
+      "name": "Daze",
+      "aliases": [
+        "preset-daze"
+      ],
+      "effect": "You push into the target's mind and daze it with a mental jolt.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dazzling-flash",
+      "name": "Dazzling Flash",
+      "aliases": [],
+      "effect": "You raise your religious symbol and create a blinding flash of light.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Domains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "deafness",
+      "name": "Deafness",
+      "aliases": [],
+      "effect": "The target loses hearing; it must attempt a Fortitude save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "debilitating-terror",
+      "name": "Debilitating Terror",
+      "aliases": [],
+      "effect": "You fill the target's mind with terrifying images to disrupt their combat focus.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "deep-breath",
+      "name": "Deep Breath",
+      "aliases": [],
+      "effect": "You take an incredibly deep breath and can hold it for the spell's duration.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "dehydrate",
+      "name": "Dehydrate",
+      "aliases": [],
+      "effect": "You stir the inner fire of all things within the area, driving out moisture.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "detect-magic",
+      "name": "Detect Magic",
+      "aliases": [],
+      "effect": "You send out a pulse that registers the presence of magic.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "detect-metal",
+      "name": "Detect Metal",
+      "aliases": [],
+      "effect": "You attune yourself to magnetic fields, becoming aware of the presence or absence of metallic objects, veins, and deposits within the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "diabolic-edict",
+      "name": "Diabolic Edict",
+      "aliases": [],
+      "effect": "You issue a diabolic edict, demanding the target perform a particular task and offering rewards for its fulfillment.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "disguise-magic",
+      "name": "Disguise Magic",
+      "aliases": [],
+      "effect": "You alter how an item's or spell's magical aura appears to effects like detect magic.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "dismantle",
+      "name": "Dismantle",
+      "aliases": [],
+      "effect": "You touch an object, and it immediately disassembles itself into its component pieces.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "dispel-magic",
+      "name": "Dispel Magic",
+      "aliases": [],
+      "effect": "You unravel the magic behind a spell or effect.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Counter1\\Counter1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dive-and-breach",
+      "name": "Dive and Breach",
+      "aliases": [],
+      "effect": "You make the briefest of dives through the Plane of Water.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dividing-trench",
+      "name": "Dividing Trench",
+      "aliases": [],
+      "effect": "You dig an earthen trench across the surrounding terrain, which must be soil, clay, sand, or other soft earth, but not flooring or stone.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "divine-lance",
+      "name": "Divine Lance",
+      "aliases": [],
+      "effect": "You unleash a beam of divine energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dizzying-colors",
+      "name": "Dizzying Colors",
+      "aliases": [],
+      "effect": "You unleash a swirling multitude of colors that overwhelms creatures based on their Will saves.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "dragon-breath",
+      "name": "Dragon Breath",
+      "aliases": [],
+      "effect": "You spew energy from your mouth, dealing 5d6 damage with a basic Reflex save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "drain-life",
+      "name": "Drain Life",
+      "aliases": [],
+      "effect": "You close your hand and pull life energy from another creature into yourself.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "draw-moisture",
+      "name": "Draw Moisture",
+      "aliases": [],
+      "effect": "You draw water out of an object, possibly to clean up spills or quickly dry a soaked book or shirt.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "dream-message",
+      "name": "Dream Message",
+      "aliases": [],
+      "effect": "You send a message to your target's dream.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "d\u00e9j\u00e0-vu",
+      "name": "D\u00e9j\u00e0 Vu",
+      "aliases": [
+        "deja-vu"
+      ],
+      "effect": "Implemented in the cited Core spell registration and rules.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "earthbind",
+      "name": "Earthbind",
+      "aliases": [],
+      "effect": "Using the weight of earth, you hamper a target's flight, with effects based on its Fortitude save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "earthworks",
+      "name": "Earthworks",
+      "aliases": [],
+      "effect": "With a ripple of earth, you raise small barriers from the ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "eat-fire",
+      "name": "Eat Fire",
+      "aliases": [],
+      "effect": "Trigger You would take fire damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "echo-jump",
+      "name": "Echo Jump",
+      "aliases": [],
+      "effect": "You teleport to an unoccupied space within range, leaving behind a faint echo of your form that explodes with magical force.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "electric-arc",
+      "name": "Electric Arc",
+      "aliases": [
+        "preset-electric-arc"
+      ],
+      "effect": "An arc of lightning leaps from one target to another.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-absorption",
+      "name": "Elemental Absorption",
+      "aliases": [],
+      "effect": "You absorb elemental energy, which you can release as a powerful counterattack.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-annihilation-wave",
+      "name": "Elemental Annihilation Wave",
+      "aliases": [],
+      "effect": "You draw elemental power from your surroundings, and combining it with your own magical energy, unleash a wave of utter destruction and swirling colors that deals 1d6 fire damage and 3d6 bludgeoning damage with a basic Reflex save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-counter",
+      "name": "Elemental Counter",
+      "aliases": [],
+      "effect": "Trigger You or a creature within 60 feet rolls a saving throw against a spell with the earth, fire, metal, plant, water, or wood trait, or are targeted by a spell attack with such a trait.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.CombatCantrips.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-motion",
+      "name": "Elemental Motion",
+      "aliases": [],
+      "effect": "You call upon your element to propel you, improving your Speed depending on your element.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-toss",
+      "name": "Elemental Toss",
+      "aliases": [],
+      "effect": "With a flick of your wrist, you fling a chunk of your elemental matter at your foe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "elemental-zone",
+      "name": "Elemental Zone",
+      "aliases": [],
+      "effect": "Select an elemental trait: air, earth, fire, metal, water, or wood.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "embed-message",
+      "name": "Embed Message",
+      "aliases": [],
+      "effect": "You specify a trigger and a message up to 25 words long.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "embrace-the-pit",
+      "name": "Embrace the Pit",
+      "aliases": [],
+      "effect": "Devil horns grow from your skull, and your skin takes on features of the devil responsible for your diabolic bloodline.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "empty-pack",
+      "name": "Empty Pack",
+      "aliases": [],
+      "effect": "You render every item inside the container you touch @UUID[Compendium.pf2e.conditionitems.Item.Invisible], although the container itself remains visible.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "endure",
+      "name": "Endure",
+      "aliases": [],
+      "effect": "You invigorate the touched creature's mind and urge it to press on.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "enfeeble",
+      "name": "Enfeeble",
+      "aliases": [
+        "freeplay-enfeeble"
+      ],
+      "effect": "You sap the target's strength, depending on its Fortitude save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "enlarge",
+      "name": "Enlarge",
+      "aliases": [],
+      "effect": "Bolstered by magical power, the target grows to size Large.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "entangling-flora",
+      "name": "Entangling Flora",
+      "aliases": [],
+      "effect": "Plants and fungi burst out or quickly grow, entangling creatures.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "enthrall",
+      "name": "Enthrall",
+      "aliases": [],
+      "effect": "Your words fascinate your targets.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "environmental-endurance",
+      "name": "Environmental Endurance",
+      "aliases": [],
+      "effect": "You shield the target against dangerous temperatures.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "everlight",
+      "name": "Everlight",
+      "aliases": [],
+      "effect": "The gemstone you touch glows, spreading bright light with a color of your choice in a 20-foot radius (and dim light for the next 20 feet).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "expeditious-excavation",
+      "name": "Expeditious Excavation",
+      "aliases": [],
+      "effect": "Area (continued) cube of dirt 5 feet across or smaller You remove loose dirt, dust, gravel, sand, and the like (though not solid stone) up to the size of a 5-foot cube.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "exploding-earth",
+      "name": "Exploding Earth",
+      "aliases": [],
+      "effect": "You throw a hard-packed ball of earth and stone at a creature, and the projectile explodes upon impact.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "extend-blood-magic",
+      "name": "Extend Blood Magic",
+      "aliases": [],
+      "effect": "You call upon the arcane energy coursing through your blood to extend the magic it grants.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "faerie-dust",
+      "name": "Faerie Dust",
+      "aliases": [],
+      "effect": "You sprinkle magical dust in the spell's area, making those within easier to trick.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "false-vitality",
+      "name": "False Vitality",
+      "aliases": [],
+      "effect": "You augment your flesh with the energies typically used to manipulate the undead.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "falsify-heat",
+      "name": "Falsify Heat",
+      "aliases": [],
+      "effect": "You veil the signs of the fires of vitality, altering the target's apparent body temperature.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "familiars-face",
+      "name": "Familiar's Face",
+      "aliases": [],
+      "effect": "The target becomes a scrying sensor, allowing you to see through its eyes, smell what it smells, and similarly use its other senses.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "fear",
+      "name": "Fear",
+      "aliases": [
+        "preset-fear"
+      ],
+      "effect": "You plant fear in the target; it must attempt a Will save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fear-the-sun",
+      "name": "Fear the Sun",
+      "aliases": [],
+      "effect": "You cause the creature's vision to become particularly sensitive.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "feast-of-ashes",
+      "name": "Feast of Ashes",
+      "aliases": [],
+      "effect": "You curse the target with a hunger no food can sate.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "feet-to-fins",
+      "name": "Feet to Fins",
+      "aliases": [],
+      "effect": "The target's feet transform into fins, improving mobility in the water but reducing it on land.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fey-disappearance",
+      "name": "Fey Disappearance",
+      "aliases": [],
+      "effect": "You become @UUID[Compendium.pf2e.conditionitems.Item.Invisible] and ignore natural difficult terrain (such as underbrush).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "figment",
+      "name": "Figment",
+      "aliases": [],
+      "effect": "You create a simple illusory sound or vision.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Illu1\\Illu1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "final-sacrifice",
+      "name": "Final Sacrifice",
+      "aliases": [],
+      "effect": "You channel disruptive energies through the bond between you and your minion, causing it to violently explode.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fire-ray",
+      "name": "Fire Ray",
+      "aliases": [],
+      "effect": "A blazing band of fire arcs through the air, lighting your opponent and the ground they stand upon on fire.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Domains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "aliases": [
+        "preset-fireball"
+      ],
+      "effect": "A roaring blast of fire detonates at a spot you designate, dealing 6d6 fire damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fireproof",
+      "name": "Fireproof",
+      "aliases": [],
+      "effect": "You prevent the target item from conducting heat or catching fire for the spell's duration.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "fleet-step",
+      "name": "Fleet Step",
+      "aliases": [],
+      "effect": "You gain a +30-foot status bonus to your Speed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "floating-flame",
+      "name": "Floating Flame",
+      "aliases": [],
+      "effect": "You create a fire that burns without fuel and moves to your commands.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "flourishing-flora",
+      "name": "Flourishing Flora",
+      "aliases": [],
+      "effect": "Plants rapidly grow up from the ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "flurry-of-claws",
+      "name": "Flurry of Claws",
+      "aliases": [],
+      "effect": "Vicious dragon claws appear and slash at two nearby foes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "focusing-hum",
+      "name": "Focusing Hum",
+      "aliases": [],
+      "effect": "You infuse the air around you with a sustained hum that allows creatures within it to resist distractions.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fold-metal",
+      "name": "Fold Metal",
+      "aliases": [],
+      "effect": "You bend the target object into a smooth metallic ball no larger than an egg.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "foraging-friends",
+      "name": "Foraging Friends",
+      "aliases": [],
+      "effect": "Giving a cheerful whistle, you call forth a handful of small animals, such as birds or mice, to collect food for you and your allies.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "forbidding-ward",
+      "name": "Forbidding Ward",
+      "aliases": [],
+      "effect": "You ward an ally against the attacks and hostile spells from the target enemy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "force-barrage",
+      "name": "Force Barrage",
+      "aliases": [
+        "preset-force-barrage"
+      ],
+      "effect": "You fire a shard of solidified magic toward a creature that you can see.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "force-bolt",
+      "name": "Force Bolt",
+      "aliases": [
+        "preset-force-bolt"
+      ],
+      "effect": "You fire an arrow-shaped bolt of force, one of the most common and reliable forms of battle magic.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "forced-mercy",
+      "name": "Forced Mercy",
+      "aliases": [],
+      "effect": "You soften the target's blows, ensuring they avoid vital areas and cause no lasting harm.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fortify-summoning",
+      "name": "Fortify Summoning",
+      "aliases": [],
+      "effect": "As you call a creature to your side, your magic transforms its body, heightening its ferocity and fortifying its resilience.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "freeplay-sudden-bolt",
+      "name": "Freeplay Sudden Bolt",
+      "aliases": [],
+      "effect": "Host spell action or alias; see cited Ungilded source.",
+      "source": "G:/Godot/Gamestorming/ungilded/scripts/data/PresetSpells.cs; G:/Godot/Gamestorming/ungilded/scripts/freeplay/FreeplaySpellbook.cs; G:/Godot/Gamestorming/ungilded/scripts/rules/ClassMagic.cs",
+      "availability": "Host preset, freeplay utility cantrip, or class-granted combat action"
+    },
+    {
+      "id": "friendly-push",
+      "name": "Friendly Push",
+      "aliases": [],
+      "effect": "You exert magical force to propel a willing creature up to 10 feet in a straight line, including upward, though if they aren't on solid ground or have another way to maintain their height (such as a fly Speed) when the movement ends, they fall.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "frog-tongue",
+      "name": "Frog Tongue",
+      "aliases": [],
+      "effect": "Your tongue extends unnaturally, flicking out toward a creature within range and dealing 2d8 bludgeoning damage (basic Reflex save).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "frostbite",
+      "name": "Frostbite",
+      "aliases": [
+        "preset-frostbite"
+      ],
+      "effect": "An orb of biting cold coalesces around your target, freezing its body.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fungal-hyphae",
+      "name": "Fungal Hyphae",
+      "aliases": [],
+      "effect": "Thin hyphae grow from your feet and plunge into the earth, creating a symbiotic fungal network that attaches to plants within 30 feet and connects you to their root systems.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "fungal-infestation",
+      "name": "Fungal Infestation",
+      "aliases": [],
+      "effect": "Toxic spores swarm over creatures in the area, causing them to erupt in grotesque fungal growths.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gale-blast",
+      "name": "Gale Blast",
+      "aliases": [],
+      "effect": "Wind flows from your outstretched hands and whirls around you in a 5-foot emanation.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gecko-grip",
+      "name": "Gecko Grip",
+      "aliases": [],
+      "effect": "Tiny clinging hairs sprout across the creature's hands and feet, offering purchase on nearly any surface.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gentle-breeze",
+      "name": "Gentle Breeze",
+      "aliases": [],
+      "effect": "A light, soothing breeze flows through the area, making it easier to rest and recover.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gentle-landing",
+      "name": "Gentle Landing",
+      "aliases": [],
+      "effect": "Trigger a creature within range is falling You raise a magical updraft to arrest a fall.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ghostly-carrier",
+      "name": "Ghostly Carrier",
+      "aliases": [],
+      "effect": "You create a Tiny, semi-corporeal figure with a form you choose.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ghostly-weapon",
+      "name": "Ghostly Weapon",
+      "aliases": [],
+      "effect": "The target weapon becomes translucent and ghostly, and it can affect material and incorporeal creatures and objects.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ghoulish-cravings",
+      "name": "Ghoulish Cravings",
+      "aliases": [],
+      "effect": "You touch the target to afflict it with the overwhelming desire to eat raw meat.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "glamorize",
+      "name": "Glamorize",
+      "aliases": [],
+      "effect": "Using simple magical gestures, you alter a minor detail of your appearance (add or remove highlights to your hair color, apply or remove cosmetics, add polish or accessories to your nails, etc.) or create a small environmental effect that's confined to your pe",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "glass-shield",
+      "name": "Glass Shield",
+      "aliases": [],
+      "effect": "You summon a layer of clear glass to keep you from harm.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gluttons-jaws",
+      "name": "Glutton's Jaws",
+      "aliases": [],
+      "effect": "A slavering maw opens beneath a target and tries to take a bite out of them.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "goblin-pox",
+      "name": "Goblin Pox",
+      "aliases": [],
+      "effect": "Your touch afflicts the target with goblin pox, an irritating allergenic rash.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gouging-claw",
+      "name": "Gouging Claw",
+      "aliases": [],
+      "effect": "You temporarily morph your limb into a clawed appendage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "grasping-vine",
+      "name": "Grasping Vine",
+      "aliases": [],
+      "effect": "A thick, curling vine erupts from the ground beneath you and stretches to the target, allowing you to move it around.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gravity-well",
+      "name": "Gravity Well",
+      "aliases": [],
+      "effect": "You create a sphere of altered gravity.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "grease",
+      "name": "Grease",
+      "aliases": [],
+      "effect": "You conjure grease, choosing an area or target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "grim-tendrils",
+      "name": "Grim Tendrils",
+      "aliases": [
+        "freeplay-grim-tendrils"
+      ],
+      "effect": "Tendrils of darkness curl out from your fingertips and race through the air.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "guidance",
+      "name": "Guidance",
+      "aliases": [],
+      "effect": "You ask for the guidance of supernatural entities, granting the target a +1 status bonus to one attack roll, Perception check, saving throw, or skill check the target attempts before the duration ends.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "gust-of-wind",
+      "name": "Gust of Wind",
+      "aliases": [],
+      "effect": "A violent wind issues forth from your palm, blowing from the point where you are when you Cast the Spell to the line's opposite end.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "halcyon-mists",
+      "name": "Halcyon Mists",
+      "aliases": [],
+      "effect": "In a moment of dire need, you call upon ancestral power to strengthen and sustain.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hand-of-the-apprentice",
+      "name": "Hand of the Apprentice",
+      "aliases": [],
+      "effect": "You take advantage of one of the most fundamental lessons of magic to levitate and propel your weapon.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "harm",
+      "name": "Harm",
+      "aliases": [
+        "freeplay-harm"
+      ],
+      "effect": "You channel void energy to harm the living or heal the undead.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "haste",
+      "name": "Haste",
+      "aliases": [],
+      "effect": "Magic empowers the target to act faster.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "haunting-hymn",
+      "name": "Haunting Hymn",
+      "aliases": [
+        "feat-haunting-hymn"
+      ],
+      "effect": "You echo a jarring hymn that only creatures in the area can hear.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "heal",
+      "name": "Heal",
+      "aliases": [
+        "preset-heal"
+      ],
+      "effect": "You channel vital energy to heal the living or damage the undead.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "healers-blessing",
+      "name": "Healer's Blessing",
+      "aliases": [],
+      "effect": "Your words bless a creature with an enhanced connection to vital energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Domains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "helpful-reload",
+      "name": "Helpful Reload",
+      "aliases": [],
+      "effect": "Trigger One of your allies makes a ranged Strike with a weapon with a reload of 1 or less Requirements Your ally has more ammunition for their ranged weapon available.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "helpful-wood-spirits",
+      "name": "Helpful Wood Spirits",
+      "aliases": [],
+      "effect": "Upon casting this spell, a cluster of little wood spirits tumbles into the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "heroism",
+      "name": "Heroism",
+      "aliases": [],
+      "effect": "You unlock the target's inner heroism, granting it a +1 status bonus to attack rolls, Perception checks, saving throws, and skill checks.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hidebound",
+      "name": "Hidebound",
+      "aliases": [],
+      "effect": "Trigger A creature within range is hit with a Strike that deals physical damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hippocampus-retreat",
+      "name": "Hippocampus Retreat",
+      "aliases": [],
+      "effect": "Requirements You're mostly or totally submerged in water.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "holy-light",
+      "name": "Holy Light",
+      "aliases": [
+        "freeplay-searing-light"
+      ],
+      "effect": "You shine a blazing ray of light tinged with holy energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "horrific-visage",
+      "name": "Horrific Visage",
+      "aliases": [],
+      "effect": "You briefly transform your features into the horrific visage of a hag, striking fear into your enemies.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "humanoid-form",
+      "name": "Humanoid Form",
+      "aliases": [],
+      "effect": "You transform your appearance to that of a Small or Medium humanoid, such as a dwarf, elf, goblin, halfling, human, or orc.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hurtling-stone",
+      "name": "Hurtling Stone",
+      "aliases": [],
+      "effect": "You evoke a magical stone and throw it, with divine guide to your aim.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.DutyEarthDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hydraulic-push",
+      "name": "Hydraulic Push",
+      "aliases": [],
+      "effect": "You call forth a powerful blast of pressurized water that bludgeons the target and knocks it back.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hypercognition",
+      "name": "Hypercognition",
+      "aliases": [],
+      "effect": "You rapidly catalog and collate information relevant to your current situation.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "hypnotize",
+      "name": "Hypnotize",
+      "aliases": [],
+      "effect": "You create a cloud of mesmerizing patterns and colors that hovers in the air.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ibexs-harvest",
+      "name": "Ibex's Harvest",
+      "aliases": [],
+      "effect": "In the tale \"Ibex's Harvest,\" Ibex turns from the path of a warrior to the path of a farmer, building up their community by working hard and sharing a bountiful harvest not just with their humanoid neighbors but also with their animal neighbors.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ignition",
+      "name": "Ignition",
+      "aliases": [
+        "preset-ignition"
+      ],
+      "effect": "You snap your fingers and point at a target, which begins to smolder.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ill-omen",
+      "name": "Ill Omen",
+      "aliases": [],
+      "effect": "The target is struck with misfortune, which throws it off balance.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "illuminate",
+      "name": "Illuminate",
+      "aliases": [],
+      "effect": "You light all non-magical light sources in the area that use fire to provide their light\u2014such as candles, lamps, and sconces.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "illusory-creature",
+      "name": "Illusory Creature",
+      "aliases": [],
+      "effect": "You create an illusory image of a Large or smaller creature.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "illusory-disguise",
+      "name": "Illusory Disguise",
+      "aliases": [],
+      "effect": "You create an illusion that causes the target to appear as another creature of the same body shape, and with roughly similar height (within 6 inches) and weight (within 50 pounds).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "illusory-object",
+      "name": "Illusory Object",
+      "aliases": [],
+      "effect": "You create an illusory visual image of a stationary object.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Illu1\\Illu1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "imprint-message",
+      "name": "Imprint Message",
+      "aliases": [],
+      "effect": "You project psychic vibrations onto the target object, imprinting it with a short message or emotional theme of your design.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "infuse-vitality",
+      "name": "Infuse Vitality",
+      "aliases": [],
+      "effect": "You empower attacks with vital energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "insect-form",
+      "name": "Insect Form",
+      "aliases": [],
+      "effect": "You envision a simple bug and transform into a Medium animal battle form.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "instant-armor",
+      "name": "Instant Armor",
+      "aliases": [],
+      "effect": "Upon casting this spell, the armor you're wearing is whisked away into an extradimensional space that's linked to you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "instant-pottery",
+      "name": "Instant Pottery",
+      "aliases": [],
+      "effect": "You pull earthen material out of the environment, then shape it into one or more earthenware objects that, in combination, can be up to light Bulk.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "interposing-earth",
+      "name": "Interposing Earth",
+      "aliases": [],
+      "effect": "Trigger You are the target of a Strike or would attempt a Reflex save against a damaging area effect.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "invisibility",
+      "name": "Invisibility",
+      "aliases": [],
+      "effect": "Illusions bend light around the target, rendering it @UUID[Compendium.pf2e.conditionitems.Item.Invisible].",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Illu1\\Illu1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "invisible-item",
+      "name": "Invisible Item",
+      "aliases": [],
+      "effect": "You make the object @UUID[Compendium.pf2e.conditionitems.Item.Invisible].",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "item-facade",
+      "name": "Item Facade",
+      "aliases": [],
+      "effect": "You make the target object look and feel as though it were in much better or worse physical condition.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "jealous-hex",
+      "name": "Jealous Hex",
+      "aliases": [],
+      "effect": "You draw forth a hag's innate jealousy to deny a target its greatest attribute.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "jump",
+      "name": "Jump",
+      "aliases": [],
+      "effect": "Your legs surge with strength, ready to leap high and far.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "kgalaserkes-axes",
+      "name": "Kgalaserke's Axes",
+      "aliases": [],
+      "effect": "The folklore and tales surrounding the legendary hero Kgalaserke are so widespread and well known that a hundred lifetimes would not be enough to have accomplished everything she is reputed to have done.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "kinetic-ram",
+      "name": "Kinetic Ram",
+      "aliases": [],
+      "effect": "Gathering kinetic energy, you either focus it in a straight line or disperse it as an encircling ripple.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "knock",
+      "name": "Knock",
+      "aliases": [],
+      "effect": "You make the target easier to open.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "know-the-way",
+      "name": "Know the Way",
+      "aliases": [],
+      "effect": "In your mind's eye, you magically reorient yourself.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "lashing-rope",
+      "name": "Lashing Rope",
+      "aliases": [],
+      "effect": "You cause a section of rope or a rope-like object to animate, slither to your square, and encircle you, wreathing you in twisting, lashing fibers.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "laughing-fit",
+      "name": "Laughing Fit",
+      "aliases": [],
+      "effect": "The target is overtaken with uncontrollable laughter.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "leaden-steps",
+      "name": "Leaden Steps",
+      "aliases": [],
+      "effect": "You partially transform a foe's feet into unwieldy slabs of metal, slowing their steps.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "levitate",
+      "name": "Levitate",
+      "aliases": [],
+      "effect": "You defy gravity and levitate the target 5 feet off the ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "liberating-command",
+      "name": "Liberating Command",
+      "aliases": [],
+      "effect": "You call out a liberating cry, urging an ally to break free of an effect that holds them in place.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "aliases": [],
+      "effect": "You create an orb of light that sheds bright light in a 20-foot radius (and dim light for the next 20 feet) in a color you choose.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "lightning-bolt",
+      "name": "Lightning Bolt",
+      "aliases": [
+        "freeplay-lightning-bolt"
+      ],
+      "effect": "A bolt of lightning strikes outward from your hand, dealing 4d12 electricity damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "live-wire",
+      "name": "Live Wire",
+      "aliases": [],
+      "effect": "You conjure up a length of sharp copper filament humming with electrical current that strikes out at your foe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "locate",
+      "name": "Locate",
+      "aliases": [],
+      "effect": "You learn the direction to the target (if you picked a specific object, such as \"my mother's sword\") or the nearest target (if you picked a type of object, such as \"swords\").",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "lock",
+      "name": "Lock",
+      "aliases": [],
+      "effect": "The target's latch mechanism clinks shut, held fast by unseen magical wards.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "lock-item",
+      "name": "Lock Item",
+      "aliases": [],
+      "effect": "One object held by a creature becomes fused to that creature's hand and can't be put down.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "loose-times-arrow",
+      "name": "Loose Time's Arrow",
+      "aliases": [],
+      "effect": "You pluck the time stream like a bow\u2014pull one string back, release, and watch a creature fly.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "lotus-walk",
+      "name": "Lotus Walk",
+      "aliases": [],
+      "effect": "Lotuses, water lilies, and other watery plants bloom at your feet, allowing you to walk on the surface of water and other liquids.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "mad-monkeys",
+      "name": "Mad Monkeys",
+      "aliases": [],
+      "effect": "Magical monkey spirits fill the area as they pile and climb on top of one another.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "magics-vessel",
+      "name": "Magic's Vessel",
+      "aliases": [],
+      "effect": "A creature becomes a divine receptacle for pure magical energy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.NethysDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "magnetic-acceleration",
+      "name": "Magnetic Acceleration",
+      "aliases": [],
+      "effect": "You magnetize a small metal object, such as a nail or coin, and launch it away from you at massive speed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "magnetic-attraction",
+      "name": "Magnetic Attraction",
+      "aliases": [],
+      "effect": "You adjust your magnetic polarity, plucking daggers from hands and coins from belts.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "magnetic-repulsion",
+      "name": "Magnetic Repulsion",
+      "aliases": [],
+      "effect": "You adjust your magnetic polarity, causing metal objects to jump and shudder away from you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "malediction",
+      "name": "Malediction",
+      "aliases": [],
+      "effect": "You incite distress in the minds of your enemies, making it more difficult for them to defend themselves.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "marvelous-mount",
+      "name": "Marvelous Mount",
+      "aliases": [],
+      "effect": "You conjure a Large fantastical creature to serve as a mount for the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "mending",
+      "name": "Mending",
+      "aliases": [],
+      "effect": "You repair the target item.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "mental-map",
+      "name": "Mental Map",
+      "aliases": [],
+      "effect": "You glean detailed information about a specific place visited by a creature directly from its mind, unless it fends you off with a Will save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "aliases": [],
+      "effect": "You mouth words quietly, but instead of coming out of your mouth, they're transferred directly to the ears of the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "message-rune",
+      "name": "Message Rune",
+      "aliases": [],
+      "effect": "You record a message up to 5 minutes long and inscribe a special rune on any flat unattended surface or small object within reach.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "mind-reading",
+      "name": "Mind Reading",
+      "aliases": [],
+      "effect": "With a cursory mental touch, you attempt to read the target's mind.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "mindlink",
+      "name": "Mindlink",
+      "aliases": [],
+      "effect": "You link your mind to the target's mind and mentally impart to that target an amount of information in an instant that could otherwise be communicated in 10 minutes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "mist",
+      "name": "Mist",
+      "aliases": [],
+      "effect": "You call forth a cloud of mist.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "moonlight-ray",
+      "name": "Moonlight Ray",
+      "aliases": [],
+      "effect": "You unleash a holy beam of freezing moonlight.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "moths-supper",
+      "name": "Moth's Supper",
+      "aliases": [],
+      "effect": "You sigh, and your breath transforms into delicate, black-winged butterflies and huge death's-head hawkmoths.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "mud-pit",
+      "name": "Mud Pit",
+      "aliases": [],
+      "effect": "Thick, clinging mud covers the ground, 1 foot deep.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "mystic-armor",
+      "name": "Mystic Armor",
+      "aliases": [],
+      "effect": "You ward yourself with shimmering magical energy, gaining a +1 item bonus to AC and a maximum Dexterity modifier of +5.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "needle-darts",
+      "name": "Needle Darts",
+      "aliases": [
+        "freeplay-needle-darts"
+      ],
+      "effect": "You shape three needles out of a piece of metal in your possession and send them flying in a tight group toward one target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "noise-blast",
+      "name": "Noise Blast",
+      "aliases": [
+        "freeplay-inner-radiance-torrent"
+      ],
+      "effect": "A cacophonous noise blasts out, dealing 2d10 sonic damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "noxious-metals",
+      "name": "Noxious Metals",
+      "aliases": [],
+      "effect": "This spell forces toxic metal to coalesce on the skin or surface of all living creatures in the area, dealing 4d6 poison damage with a basic Fortitude save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "noxious-vapors",
+      "name": "Noxious Vapors",
+      "aliases": [],
+      "effect": "You emit a cloud of toxic smoke that temporarily obscures you from sight.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "oaken-resilience",
+      "name": "Oaken Resilience",
+      "aliases": [],
+      "effect": "The target's skin becomes tough, with a consistency like bark or wood.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "object-reading",
+      "name": "Object Reading",
+      "aliases": [],
+      "effect": "You place a hand on an object to learn a piece of information about an emotional event that occurred involving the object within the past week, determined by the GM.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "one-with-plants",
+      "name": "One with Plants",
+      "aliases": [],
+      "effect": "You can either transform into a plant or merge with plant matter.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "one-with-stone",
+      "name": "One with Stone",
+      "aliases": [],
+      "effect": "You can either transform into a stone or merge with stone.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "overwhelming-memory",
+      "name": "Overwhelming Memory",
+      "aliases": [],
+      "effect": "You cause the target to recall a specific type of memory you choose from the list below, bringing it to the forefront of their mind with perfect clarity.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "paralyze",
+      "name": "Paralyze",
+      "aliases": [],
+      "effect": "You block the target's motor impulses before they can leave its mind, threatening to freeze the target in place.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "paranoia",
+      "name": "Paranoia",
+      "aliases": [],
+      "effect": "You cause the target to see all other creatures as dire threats.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pave-ground",
+      "name": "Pave Ground",
+      "aliases": [],
+      "effect": "You even out the ground and push aside low obstacles.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "peaceful-rest",
+      "name": "Peaceful Rest",
+      "aliases": [],
+      "effect": "The targeted corpse doesn't decay, nor can it be transformed into an undead.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "penumbral-disguise",
+      "name": "Penumbral Disguise",
+      "aliases": [],
+      "effect": "You wrap the target in shadows, granting it a +1 status bonus to Stealth checks to Hide while in dim light or darkness.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "penumbral-shroud",
+      "name": "Penumbral Shroud",
+      "aliases": [],
+      "effect": "You envelop the target in a shroud of shadow.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pest-form",
+      "name": "Pest Form",
+      "aliases": [],
+      "effect": "You transform into the battle form of a Tiny animal, such as a cat, insect, lizard, or rat.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pet-cache",
+      "name": "Pet Cache",
+      "aliases": [],
+      "effect": "You open your cloak or create a gap with your hands, drawing the target into a pocket dimension just large enough for its basic comfort.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "phantasmal-minion",
+      "name": "Phantasmal Minion",
+      "aliases": [],
+      "effect": "You summon a @UUID[Compendium.pf2e.pathfinder-bestiary.Actor.Phantasmal Minion].",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "phantasmal-treasure",
+      "name": "Phantasmal Treasure",
+      "aliases": [],
+      "effect": "A phantasmal image of the most precious thing imaginable to the target appears in a location of your choice within the spell's range.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "phantom-pain",
+      "name": "Phantom Pain",
+      "aliases": [],
+      "effect": "Illusory pain wracks the target, dealing 2d4 mental damage and @Damage[(@item.level)d4[persistent,mental]] damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "phase-bolt",
+      "name": "Phase Bolt",
+      "aliases": [],
+      "effect": "You point your finger and project a bolt of magical energy that stutters in and out of phase until it reaches the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pillar-of-water",
+      "name": "Pillar of Water",
+      "aliases": [],
+      "effect": "You create a large, self-contained cylinder of still, clear fresh water.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "prestidigitation",
+      "name": "Prestidigitation",
+      "aliases": [],
+      "effect": "The simplest magic does your bidding.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "primal-chorus",
+      "name": "Primal Chorus",
+      "aliases": [],
+      "effect": "You let loose a primal howl that incites animals and beasts to join in the chorus.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "propulsive-breeze",
+      "name": "Propulsive Breeze",
+      "aliases": [],
+      "effect": "Trigger An ally in range Strides or Leaps.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "protection",
+      "name": "Protection",
+      "aliases": [],
+      "effect": "You ward a creature against harm.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "protective-wards",
+      "name": "Protective Wards",
+      "aliases": [],
+      "effect": "You expand a ring of glyphs that shields your allies.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "protector-tree",
+      "name": "Protector Tree",
+      "aliases": [],
+      "effect": "A Medium tree suddenly grows in an unoccupied square within range.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "protectors-sacrifice",
+      "name": "Protector's Sacrifice",
+      "aliases": [],
+      "effect": "Trigger An ally within 30 feet takes damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.NethysDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "puff-of-poison",
+      "name": "Puff of Poison",
+      "aliases": [],
+      "effect": "You exhale a shimmering cloud of toxic breath at an enemy's face.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pummeling-rubble",
+      "name": "Pummeling Rubble",
+      "aliases": [],
+      "effect": "A spray of heavy rocks flies through the air in front of you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "radiant-field",
+      "name": "Radiant Field",
+      "aliases": [],
+      "effect": "You create an area of bright light.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "read-aura",
+      "name": "Read Aura",
+      "aliases": [],
+      "effect": "You focus on the target object, opening your mind to perceive magical auras.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "reapers-lantern",
+      "name": "Reaper's Lantern",
+      "aliases": [],
+      "effect": "You call forth a ghostly lantern that guides the living toward death and the undead toward true death.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "resist-energy",
+      "name": "Resist Energy",
+      "aliases": [],
+      "effect": "A shield of elemental energy protects a creature against one type of energy damage.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "revealing-light",
+      "name": "Revealing Light",
+      "aliases": [],
+      "effect": "A wave of magical light washes over the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "root-reading",
+      "name": "Root Reading",
+      "aliases": [],
+      "effect": "You gain general insights into the immediate vicinity by sending your sense through the root systems of trees and bushes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "rouse-skeletons",
+      "name": "Rouse Skeletons",
+      "aliases": [],
+      "effect": "Misshapen skeletal forms erupt from a solid surface, such as a stone floor, and fill the burst.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "rousing-splash",
+      "name": "Rousing Splash",
+      "aliases": [],
+      "effect": "You cause a splash of cold water to descend on an ally's head, granting some temporary vigor.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "rubble-step",
+      "name": "Rubble Step",
+      "aliases": [],
+      "effect": "The target leaves behind a trail of shifting rubble that typically consists of stones, but you could choose another earthen material, such as loose sand or soil.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "runic-body",
+      "name": "Runic Body",
+      "aliases": [],
+      "effect": "Glowing runes appear on the target's body.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "runic-weapon",
+      "name": "Runic Weapon",
+      "aliases": [],
+      "effect": "The weapon glimmers with magic as temporary runes carve down its length.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sacred-beasts",
+      "name": "Sacred Beasts",
+      "aliases": [],
+      "effect": "Requirements You worship a deity.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "safe-passage",
+      "name": "Safe Passage",
+      "aliases": [],
+      "effect": "Area 10-foot-wide, 10-foot-tall, 60-foot-long section of terrain You make passage through the area safe for a brief amount of time.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sanctuary",
+      "name": "Sanctuary",
+      "aliases": [],
+      "effect": "You ward a creature with protective energy that deters attacks.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Compel1\\Compel1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sand-form",
+      "name": "Sand Form",
+      "aliases": [],
+      "effect": "You grant the target's body and gear aspects of sand.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "scatter-scree",
+      "name": "Scatter Scree",
+      "aliases": [],
+      "effect": "A jumble of rocks cascades into the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "schadenfreude",
+      "name": "Schadenfreude",
+      "aliases": [],
+      "effect": "Trigger You critically fail a saving throw against a foe's effect.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "scholarly-recollection",
+      "name": "Scholarly Recollection",
+      "aliases": [],
+      "effect": "Trigger You attempt a Perception check to Seek, or you attempt a skill check to Recall Knowledge with a skill you're trained in.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.NethysDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "scramble-body",
+      "name": "Scramble Body",
+      "aliases": [],
+      "effect": "Your magic throws the creature's biology into disarray, inducing nausea, fever, and other unpleasant conditions.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "scrying-ripples",
+      "name": "Scrying Ripples",
+      "aliases": [],
+      "effect": "You touch the water's surface, and as the ripples spread out, so do your senses.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "sea-of-thought",
+      "name": "Sea of Thought",
+      "aliases": [],
+      "effect": "You cover the area in a sloshing torrent of semi-solidified thought, roughly ankle high.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "see-the-unseen",
+      "name": "See the Unseen",
+      "aliases": [],
+      "effect": "Your gaze pierces through illusions and finds @UUID[Compendium.pf2e.conditionitems.Item.Invisible] creatures and spirits.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Illu1\\Illu1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shadow-spy",
+      "name": "Shadow Spy",
+      "aliases": [],
+      "effect": "You mix blood, soil, and shadow together to form a half-real homunculus in the shape of a crow, sparrow, or other bird.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "shape-wood",
+      "name": "Shape Wood",
+      "aliases": [],
+      "effect": "You shape the wood into a rough shape of your choice.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "share-burden",
+      "name": "Share Burden",
+      "aliases": [],
+      "effect": "Trigger An ally within range is about to attempt a saving throw against a harmful emotion effect, and you would not otherwise have to save against the effect.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.AlternateDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "share-life",
+      "name": "Share Life",
+      "aliases": [],
+      "effect": "You forge a temporary link between the target's life essence and your own.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "share-lore",
+      "name": "Share Lore",
+      "aliases": [],
+      "effect": "You share your knowledge with the touched creatures.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "shared-invisibility",
+      "name": "Shared Invisibility",
+      "aliases": [],
+      "effect": "You and all targets are @UUID[Compendium.pf2e.conditionitems.Item.Invisible] except to each other as long as the targets remain within the emanation.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Illu1\\Illu1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter",
+      "aliases": [],
+      "effect": "A high-frequency sonic attack shatters a nearby object.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shattering-gem",
+      "name": "Shattering Gem",
+      "aliases": [],
+      "effect": "A large gem floats around the target in an erratic pattern.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "aliases": [],
+      "effect": "You raise a magical shield of force.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shielded-arm",
+      "name": "Shielded Arm",
+      "aliases": [],
+      "effect": "Reinforcing veins of ore run through the target's arm, letting it ward off blows with its bare skin.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shifting-sand",
+      "name": "Shifting Sand",
+      "aliases": [],
+      "effect": "Area (continued) a horizontal earthen or sandy surface within a 20-foot burst You cause the surface to heave.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shockwave",
+      "name": "Shockwave",
+      "aliases": [],
+      "effect": "You create a wave of energy that ripples through the earth.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "show-the-way",
+      "name": "Show the Way",
+      "aliases": [],
+      "effect": "You and allies in the area gain preternatural knowledge of the path ahead, allowing you to intuit the best way forward and avoid potential obstacles, such as difficult or confusing terrain.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "shrink",
+      "name": "Shrink",
+      "aliases": [],
+      "effect": "You warp space to make a creature smaller.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Form1\\Form1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "shrink-item",
+      "name": "Shrink Item",
+      "aliases": [],
+      "effect": "You shrink the target to roughly the size of a coin with negligible Bulk.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "sigil",
+      "name": "Sigil",
+      "aliases": [],
+      "effect": "You harmlessly place your unique magical sigil, which is about 1 square inch in size, on the targeted creature or object.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "signal-skyrocket",
+      "name": "Signal Skyrocket",
+      "aliases": [],
+      "effect": "With a pinch of metallic powder and gunpowder, you call forth blistering red energy that shoots straight upward into the air and explodes, unleashing a crackling boom.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "silence",
+      "name": "Silence",
+      "aliases": [],
+      "effect": "The target makes no sound, preventing creatures from noticing it using hearing alone.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "slashing-gust",
+      "name": "Slashing Gust",
+      "aliases": [],
+      "effect": "You slash your hand through the air, channeling miniature ripples of air from each finger to slice your enemy.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "aliases": [],
+      "effect": "Each creature in the area becomes drowsy, possibly nodding off.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "slough-skin",
+      "name": "Slough Skin",
+      "aliases": [],
+      "effect": "You continually and harmlessly slough off the top layer of your skin while new skin regenerates immediately, quickly moving damaging substances away from your body.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "slow",
+      "name": "Slow",
+      "aliases": [
+        "freeplay-slow"
+      ],
+      "effect": "You dilate the flow of time around the target, slowing its actions.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "soothe",
+      "name": "Soothe",
+      "aliases": [
+        "preset-soothe"
+      ],
+      "effect": "You grace the target's mind, boosting its mental defenses and healing its wounds.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "soothing-blossoms",
+      "name": "Soothing Blossoms",
+      "aliases": [],
+      "effect": "Blossoms grow from the ground in a small area, soothing away afflictions and persistent pains and harm.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sound-body",
+      "name": "Sound Body",
+      "aliases": [],
+      "effect": "You send a surge of healing energy to restore the target's body.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Counter1\\Counter1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "speak-with-animals",
+      "name": "Speak with Animals",
+      "aliases": [],
+      "effect": "You can ask questions of, receive answers from, and use the Diplomacy skill with animals.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "speak-with-plants",
+      "name": "Speak with Plants",
+      "aliases": [],
+      "effect": "You can ask questions of and receive answers from plants and fungi, but the spell doesn't make them more friendly or intelligent than normal.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "spider-sting",
+      "name": "Spider Sting",
+      "aliases": [],
+      "effect": "You magically duplicate a spider's venomous sting.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "spirit-link",
+      "name": "Spirit Link",
+      "aliases": [],
+      "effect": "You form a spiritual link with another creature, taking in its pain.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "spirit-sense",
+      "name": "Spirit Sense",
+      "aliases": [],
+      "effect": "You open your mind to the metaphysical, enabling you to sense nearby spirits.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "spiritual-armament",
+      "name": "Spiritual Armament",
+      "aliases": [],
+      "effect": "You create a ghostly, magical echo of one weapon you're wielding or wearing and fling it.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Sus1\\Sus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "splinter-volley",
+      "name": "Splinter Volley",
+      "aliases": [
+        "freeplay-acid-arrow"
+      ],
+      "effect": "You launch a volley of splinters at your foes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "spout",
+      "name": "Spout",
+      "aliases": [],
+      "effect": "Water blasts upward, coming out of the ground, rising from a pool, or even manifesting from thin air.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "stabilize",
+      "name": "Stabilize",
+      "aliases": [],
+      "effect": "Life energy shuts death's door.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "aliases": [],
+      "effect": "As long as you and the target are on the same plane of existence and both alive, you remain aware of its present state.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "steel-fortifications",
+      "name": "Steel Fortifications",
+      "aliases": [],
+      "effect": "You conjure several metal structures that consist of angled beams attached to one another at a central point, which can help block attacks.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sticky-fire",
+      "name": "Sticky Fire",
+      "aliases": [],
+      "effect": "You send a bubble of viscous liquid that sparks into flame.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "stupefy",
+      "name": "Stupefy",
+      "aliases": [],
+      "effect": "You dull the target's mind, depending on its Will save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sudden-blight",
+      "name": "Sudden Blight",
+      "aliases": [],
+      "effect": "You accelerate the processes of decay in the area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sudden-shift",
+      "name": "Sudden Shift",
+      "aliases": [],
+      "effect": "Trigger An enemy misses you with a melee attack.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.DroskarDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-animal",
+      "name": "Summon Animal",
+      "aliases": [],
+      "effect": "You summon a creature that has the animal trait and whose level is \u20131 to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-construct",
+      "name": "Summon Construct",
+      "aliases": [],
+      "effect": "You summon a creature that has the construct trait and whose level is \u20131 to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-elemental",
+      "name": "Summon Elemental",
+      "aliases": [],
+      "effect": "You summon a creature that has the elemental trait and whose level is 1 or lower to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon2\\Summon2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-fey",
+      "name": "Summon Fey",
+      "aliases": [],
+      "effect": "You summon a creature that has the fey trait and whose level is \u20131 to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-instrument",
+      "name": "Summon Instrument",
+      "aliases": [],
+      "effect": "You materialize a @UUID[Compendium.pf2e.equipment-srd.Item.Musical Instrument (Handheld)] in your grasp.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "summon-lesser-servitor",
+      "name": "Summon Lesser Servitor",
+      "aliases": [],
+      "effect": "While deities jealously guard their most powerful servants from the summoning spells of those who aren't steeped in the faith, this spell allows you to conjure an inhabitant of the Outer Sphere with or without the deity's permission.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-plant-or-fungus",
+      "name": "Summon Plant or Fungus",
+      "aliases": [],
+      "effect": "You summon a creature that has the plant or fungus trait and whose level is -1 to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "summon-undead",
+      "name": "Summon Undead",
+      "aliases": [],
+      "effect": "You summon a creature that has the undead trait and whose level is -1 to fight for you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Summon1\\Summon1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sure-footing",
+      "name": "Sure Footing",
+      "aliases": [],
+      "effect": "You free the target's limbs from ailments that impede mobility.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Counter1\\Counter1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "sure-strike",
+      "name": "Sure Strike",
+      "aliases": [],
+      "effect": "The next time you make an attack roll before the end of your turn, roll it twice and use the better result.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "swamp-of-sloth",
+      "name": "Swamp of Sloth",
+      "aliases": [],
+      "effect": "Ground in the area turns swampy and fetid.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "swear-oath",
+      "name": "Swear Oath",
+      "aliases": [],
+      "effect": "You loudly and firmly state a course of action that you swear to fulfill.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.DutyEarthDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind",
+      "aliases": [],
+      "effect": "The wind at your back pushes you to find new horizons.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "take-root",
+      "name": "Take Root",
+      "aliases": [],
+      "effect": "Roots sprout from the flesh of the target and coil across the floor or around objects, reinforcing their stance or grip.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "tangle-vine",
+      "name": "Tangle Vine",
+      "aliases": [],
+      "effect": "A vine appears from thin air, flicking from your hand and lashing itself to the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "telekinetic-hand",
+      "name": "Telekinetic Hand",
+      "aliases": [],
+      "effect": "You create a floating, magical hand, either invisible or ghostlike, that grasps the target object and levitates it slowly up to 20 feet in any direction.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "telekinetic-maneuver",
+      "name": "Telekinetic Maneuver",
+      "aliases": [],
+      "effect": "With a rush of telekinetic power, you move a foe or something they carry.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "telekinetic-projectile",
+      "name": "Telekinetic Projectile",
+      "aliases": [
+        "preset-telekinetic-projectile"
+      ],
+      "effect": "You hurl a loose, unattended object that is within range and that has 1 Bulk or less at the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "tempest-cloak",
+      "name": "Tempest Cloak",
+      "aliases": [],
+      "effect": "You shroud one creature in a cloak of fierce, howling winds, shielding it from attacks and making it difficult to approach.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Aura1\\Aura1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "temporary-tool",
+      "name": "Temporary Tool",
+      "aliases": [],
+      "effect": "You conjure a temporary simple tool, such as a shovel or rope into your hands.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "tentacular-limbs",
+      "name": "Tentacular Limbs",
+      "aliases": [],
+      "effect": "Your arms turn into long, pliable tentacles, increasing your reach when you're delivering touch range spells and making unarmed Strikes with your arms (such as fist and claw Strikes) to 10 feet.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "tether",
+      "name": "Tether",
+      "aliases": [],
+      "effect": "You use magical chains, vines, or other tethers to bind your target to you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "thermal-remedy",
+      "name": "Thermal Remedy",
+      "aliases": [],
+      "effect": "You adjust the delicate levels of bitter ingredients in food and drink to draw out their full restorative and fortifying properties.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "thoughtful-gift",
+      "name": "Thoughtful Gift",
+      "aliases": [],
+      "effect": "You teleport one object of light or negligible Bulk held in your hand to the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "threefold-aspect",
+      "name": "Threefold Aspect",
+      "aliases": [],
+      "effect": "This spell allows you to change between three versions of yourself of different ages: a maiden (young adult), a mother (adult), or a matriarch (elderly).",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "thunderstrike",
+      "name": "Thunderstrike",
+      "aliases": [
+        "freeplay-shocking-grasp",
+        "freeplay-thunderstrike"
+      ],
+      "effect": "You call down a tendril of lightning that cracks with thunder, dealing 1d12 electricity damage and 1d4 sonic damage to the target with a basic Reflex save.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "timber",
+      "name": "Timber",
+      "aliases": [
+        "feat-timber"
+      ],
+      "effect": "You create a small dead tree in your space that falls over on anyone in its path, then immediately decomposes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "time-pocket",
+      "name": "Time Pocket",
+      "aliases": [],
+      "effect": "You fling the target item forward in time and link it to the future of the creature holding it.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "time-sense",
+      "name": "Time Sense",
+      "aliases": [],
+      "effect": "When you Cast the Spell, you gain a perfect sense of time.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "touch-of-obedience",
+      "name": "Touch of Obedience",
+      "aliases": [],
+      "effect": "Your imperious touch erodes the target's willpower, making it easier to control.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.DroskarDomains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "translate",
+      "name": "Translate",
+      "aliases": [],
+      "effect": "The target can understand the meaning of a single language it is hearing or reading when you cast the spell.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "tremor-signs",
+      "name": "Tremor Signs",
+      "aliases": [],
+      "effect": "You send a series of tremors, no longer than a short sentence of speech, toward your target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl1\\Expl1.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "tremorsense",
+      "name": "Tremorsense",
+      "aliases": [],
+      "effect": "You become aware of vibrations in the ground around you.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "undeaths-blessing",
+      "name": "Undeath's Blessing",
+      "aliases": [],
+      "effect": "You instill within a creature the touch of the grave.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus1\\Focus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "unexpected-windfall",
+      "name": "Unexpected Windfall",
+      "aliases": [],
+      "effect": "Coins, trinkets carved from heavy stone, and other cumbersome treasures rain down upon a foe.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\WizFocus1\\WizFocus1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "vampiric-feast",
+      "name": "Vampiric Feast",
+      "aliases": [],
+      "effect": "Your touch leeches the lifeblood out of a target to empower yourself.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg3\\Dmg3.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "vanishing-tracks",
+      "name": "Vanishing Tracks",
+      "aliases": [],
+      "effect": "You obscure the tracks you leave behind.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "veil-of-privacy",
+      "name": "Veil of Privacy",
+      "aliases": [],
+      "effect": "You erect protective wards that make the target difficult to detect via magic.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "ventriloquism",
+      "name": "Ventriloquism",
+      "aliases": [],
+      "effect": "Whenever you speak or make any other sound vocally, you can make your vocalization seem to originate from somewhere else within 60 feet, and you can change that apparent location freely as you vocalize.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "vitality-lash",
+      "name": "Vitality Lash",
+      "aliases": [],
+      "effect": "You demolish the target's corrupted essence with energy from Creation's Forge.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "voice-on-the-breeze",
+      "name": "Voice on the Breeze",
+      "aliases": [],
+      "effect": "You whisper a secret message or sound into the wind, which carries it to a designated spot.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "void-warp",
+      "name": "Void Warp",
+      "aliases": [
+        "feat-void-warp"
+      ],
+      "effect": "You call upon the Void to harm life force.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg1\\Dmg1.Registration.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "vomit-swarm",
+      "name": "Vomit Swarm",
+      "aliases": [],
+      "effect": "You belch forth a swarm of magical vermin.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wall-of-shadow",
+      "name": "Wall of Shadow",
+      "aliases": [],
+      "effect": "You form a wall of pure darkness in a straight line up to 60 feet long and 10 feet high.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wall-of-shrubs",
+      "name": "Wall of Shrubs",
+      "aliases": [],
+      "effect": "You call forth a line of bushes native to the region to spring from the ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wall-of-thorns",
+      "name": "Wall of Thorns",
+      "aliases": [],
+      "effect": "You grow a wall of thorny brambles from the ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wall-of-wind",
+      "name": "Wall of Wind",
+      "aliases": [],
+      "effect": "You create a barrier of gusting winds that hinders anything moving through it.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wall1\\Wall1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wanderers-guide",
+      "name": "Wanderer's Guide",
+      "aliases": [],
+      "effect": "You call upon the beyond to guide your route.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl4\\Expl4.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "warp-step",
+      "name": "Warp Step",
+      "aliases": [],
+      "effect": "When you walk, the earth warps beneath your feet\u2014your steps extend, distance contracts, and everything is just a little bit closer.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "warping-pull",
+      "name": "Warping Pull",
+      "aliases": [],
+      "effect": "Trigger An effect would deal damage to an ally within range.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Wiz1\\Wiz1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "water-breathing",
+      "name": "Water Breathing",
+      "aliases": [],
+      "effect": "The targets can breathe underwater.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "water-walk",
+      "name": "Water Walk",
+      "aliases": [],
+      "effect": "The target can walk on the surface of water and other liquids without falling through.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "waterproof",
+      "name": "Waterproof",
+      "aliases": [],
+      "effect": "You prevent the target item from taking on water or becoming wet for the duration of the spell.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl3\\Expl3.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "weaken-earth",
+      "name": "Weaken Earth",
+      "aliases": [],
+      "effect": "You weaken the bonds that hold earth and stone together.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff2\\Eff2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "weave-wood",
+      "name": "Weave Wood",
+      "aliases": [],
+      "effect": "With a touch, you cause the target to break into fibrous strands that then weave themselves into a woven mundane object of the same Bulk or less, such as a basket, hat, shield, or mat.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
+      "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "aliases": [],
+      "effect": "You create a sticky web in the area that impedes creatures' movement.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone1\\Zone1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "whirling-scarves",
+      "name": "Whirling Scarves",
+      "aliases": [],
+      "effect": "You surround yourself in a vortex of whirling colorful scarves of force that obfuscate you and disorient your foes.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wings-of-the-valkyrie",
+      "name": "Wings of the Valkyrie",
+      "aliases": [],
+      "effect": "Powerful feathered wings\u2014usually vibrant white or jet black\u2014emerge from your back, granting you a fly Speed equal to your Speed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Focus2\\Focus2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wooden-double",
+      "name": "Wooden Double",
+      "aliases": [],
+      "effect": "Trigger You're critically hit by a damage-dealing effect or a Strike.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\React1\\React1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "wooden-fists",
+      "name": "Wooden Fists",
+      "aliases": [],
+      "effect": "Your arms and hands swell with new growth, transforming into tree trunks twice as big as their current size.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Strike1\\Strike1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "word-of-truth",
+      "name": "Word of Truth",
+      "aliases": [],
+      "effect": "You speak a statement you believe to be true and that is free of any attempt to deceive through twisting words, omission, and so on.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\SpellCatalog.Domains.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    }
+  ]
+}

@@ -49,6 +49,7 @@ public partial class SpellCoverageSpike : SpikeBase
         double castSeconds = clock.Elapsed.TotalSeconds;
 
         CheckSorcererFeats();
+        CheckWizardSchools();
         PrintSummary(results);
         Check($"every catalog spell casts with an outcome and its cost ({results.Count(r => r.Verdict == Verdict.Pass)}/{results.Count})",
             results.All(r => r.Verdict != Verdict.Fail));

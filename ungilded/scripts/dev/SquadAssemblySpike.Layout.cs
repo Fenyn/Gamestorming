@@ -27,7 +27,7 @@ public partial class SquadAssemblySpike
             var panels = new[] { "%DetailLeft", "%DetailMiddle", "%DetailRight" }
                 .Select(name => ui.GetNode<Control>(name)).Where(c => c.Visible).Select(c => c.GetGlobalRect()).ToArray();
             Check($"{view} panels fit at {resolution}", panels.All(viewport.Encloses));
-            Check($"{view} panels stay separate at {resolution}", panels.Zip(panels.Skip(1)).All(p => p.First.End.X <= p.Second.Position.X));
+            Check($"{view} panels stay separate at {resolution}", panels.SelectMany((a, i) => panels.Skip(i + 1).Select(b => (a, b))).All(p => !p.a.Intersects(p.b)));
             var back = ui.GetNode<Button>("%Back").GetGlobalRect();
             Check($"{view} navigation stays below panels at {resolution}", viewport.Encloses(back) && panels.All(p => p.End.Y <= back.Position.Y));
             if (view == "spellbook") CheckSpellBarBounds(ui, resolution);
@@ -46,7 +46,7 @@ public partial class SquadAssemblySpike
         Check($"spell rank is selected at {resolution}", SpellRankTabs(ui).Single(b => b.ButtonPressed).Text == "1");
         ui.GetNode<Button>("%Back").EmitSignal(Button.SignalName.Pressed);
         Check($"spellbook back returns to its caster at {resolution}", ui.GetNode<Label>("%DetailTitle").Text == "Fenwick"
-            && ui.GetNode<Label>("%DetailSubtitle").Text.Contains("Starting loadout"));
+            && ui.GetNode<Button>("%TabEquipment").ButtonPressed);
     }
     private static IEnumerable<AssemblyChoice> ChoiceRows(Node parent)
     {

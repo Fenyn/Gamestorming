@@ -50,12 +50,16 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingAreaOrigin:
-                AttackPreviewChanged?.Invoke(pos.HasValue
-                    ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, pos.Value) : null);
-                if (pos.HasValue)
-                    AreaPreviewChanged?.Invoke(_exec.GetAreaTemplateTiles(_current, _pendingSpellId, pos.Value, _pendingVariant));
+                // A cone or line previews from any hovered square; a burst only from a legal corner.
+                var areaAim = !pos.HasValue ? null : _cornerAim ? AimFor(pos.Value, _spellTiles) : pos;
+                var point = areaAim.HasValue ? PointFor(areaAim.Value) : null;
+                AttackPreviewChanged?.Invoke(areaAim.HasValue
+                    ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, areaAim.Value, point) : null);
+                if (areaAim.HasValue)
+                    AreaPreviewChanged?.Invoke(_exec.GetAreaTemplateTiles(_current, _pendingSpellId, areaAim.Value, _pendingVariant, point));
                 else
                     AreaPreviewChanged?.Invoke(Array.Empty<PF2eVec>());
+                ShowAimCorner(areaAim);
                 break;
 
             case PlayerTurnMode.SelectingAreaSquares:
@@ -68,8 +72,10 @@ public sealed partial class PlayerTurnController
                     ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, pos.Value) : null);
                 break;
             case PlayerTurnMode.SelectingSkillTarget when _skillAreaAim:
-                AreaPreviewChanged?.Invoke(pos.HasValue && _skillTiles.Contains(pos.Value)
-                    ? _exec.GetGrantedAreaTiles(_current, _pendingSkillId, pos.Value) : Array.Empty<PF2eVec>());
+                var skillAim = pos.HasValue ? AimFor(pos.Value, _skillTiles) : null;
+                AreaPreviewChanged?.Invoke(skillAim.HasValue
+                    ? _exec.GetGrantedAreaTiles(_current, _pendingSkillId, skillAim.Value) : Array.Empty<PF2eVec>());
+                ShowAimCorner(skillAim);
                 break;
             case PlayerTurnMode.SelectingSkillTarget:
                 AttackPreviewChanged?.Invoke(pos.HasValue
@@ -191,21 +197,23 @@ public sealed partial class PlayerTurnController
                 ClickSquare(pos);
                 break;
 
-            // A spell target and an area origin are both just the aim tile ExecuteCast takes.
+            // A spell target and an area origin are both just the aim point ExecuteCast takes; a burst's is a corner.
             case PlayerTurnMode.SelectingSpellTarget:
             case PlayerTurnMode.SelectingAreaOrigin:
-                if (_spellTiles.Contains(pos))
+                if (AimFor(pos, _spellTiles) is { } spellAim)
                 {
                     string sid = _pendingSpellId;
                     int vi = _pendingVariant;
                     int? rank = _pendingSlotRank;
-                    RunAction(() => _exec.ExecuteCast(_current!, sid, vi, pos, rank));
+                    var point = PointFor(spellAim);
+                    RunAction(() => _exec.ExecuteCast(_current!, sid, vi, spellAim, rank, point));
                 }
                 break;
 
             case PlayerTurnMode.SelectingSkillTarget:
-                if (_skillTiles.Contains(pos))
+                if (AimFor(pos, _skillTiles) is { } skillTile)
                 {
+                    pos = skillTile;
                     string aid = _pendingSkillId;
                     // Sudden Charge repositions the actor then Strikes (its own executor path);
                     // every other targeted maneuver resolves through the generic skill executor.

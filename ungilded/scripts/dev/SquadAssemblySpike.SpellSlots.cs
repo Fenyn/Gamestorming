@@ -56,8 +56,10 @@ public partial class SquadAssemblySpike
         var supported = FreeplayRoster.All.Select(entry => PresetCharacters.BuildFreeplay(new FreeplayBuild { HeroId = entry.Id }, 10))
             .SelectMany(caster => Enumerable.Range(0, 6).SelectMany(rank => FreeplaySpellbook.Pool(caster, rank)))
             .DistinctBy(spell => spell.SpellId).ToArray();
-        Check("all supported spells have explicit authored icons", supported.Length > 0 && supported.All(spell =>
-            icons.Icons.ContainsKey(spell.SpellId) && icons.ForSpell(spell.SpellId) != icons.Fallback));
+        var missingIcons = supported.Where(spell => !icons.Icons.ContainsKey(spell.SpellId)
+            || icons.ForSpell(spell.SpellId) == icons.Fallback).Select(spell => spell.SpellId).OrderBy(id => id).ToArray();
+        Check($"all supported spells have explicit authored icons{(missingIcons.Length > 0 ? $" (missing: {string.Join(", ", missingIcons)})" : "")}",
+            supported.Length > 0 && missingIcons.Length == 0);
         Check("heightened spell icons resolve to base artwork", supported.All(spell =>
             icons.ForSpell(spell.SpellId + "-rank-5") == icons.ForSpell(spell.SpellId)));
         await Capture("spell_slots_updated.png");

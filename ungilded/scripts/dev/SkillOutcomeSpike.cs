@@ -53,6 +53,7 @@ public partial class SkillOutcomeSpike : SpikeBase
         await CheckRemainingBarbarianLevelFour();
         await CheckBarbarianLevelSix();
         await CheckCompletedSorcererRange();
+        CheckWizardFeatRange();
     }
 
     private async Task CheckDisrupted(string id)

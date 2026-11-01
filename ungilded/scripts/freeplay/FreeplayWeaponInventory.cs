@@ -10,7 +10,7 @@ namespace Ungilded.Freeplay;
 public sealed record FreeplayCarriedWeapon(string Id, int Potency, int Striking, string[] Runes, int Shots, int ReloadProgress, string Hand, string Name = "", ItemStateSnapshot? State = null, PF2e.Data.CreatureSize? BuiltForSize = null);
 public sealed record FreeplayCarriedShield(string Id, int Hp, string? Attachment, int Potency, int Striking, string[] Runes, ItemStateSnapshot? State = null, ItemStateSnapshot? AttachmentState = null);
 public sealed record FreeplayCarriedItem(string Id, string Name, string Description, float Bulk, string[] Traits,
-    bool CloselyGuarded, bool TimeConsumingToRemove, string Hand, ItemStateSnapshot? State = null);
+    bool CloselyGuarded, bool TimeConsumingToRemove, string Hand, ItemStateSnapshot? State = null, bool IsMetal = false);
 
 public sealed record FreeplayCarriedLight(string Id, string Hand, ItemStateSnapshot? State = null);
 
@@ -46,7 +46,7 @@ public sealed class FreeplayWeaponInventory
                 .Where(item => item is not WeaponInstance && item is not ShieldInstance && item is not PlayingCardDeck && item.Light == null).Distinct()
                 .Select(item => new FreeplayCarriedItem(item.ItemId, item.ItemName, item.Definition.Description, item.Bulk,
                     item.Definition.Traits?.Traits.Select(trait => trait.TraitId).ToArray() ?? [], item.CloselyGuarded, item.TimeConsumingToRemove,
-                    hero.Appendages.MainHand?.HeldItem == item ? "main" : hero.Appendages.OffHand?.HeldItem == item ? "off" : "", item.CaptureState())).ToArray(),
+                    hero.Appendages.MainHand?.HeldItem == item ? "main" : hero.Appendages.OffHand?.HeldItem == item ? "off" : "", item.CaptureState(), item.Definition.IsMetal)).ToArray(),
             ShieldHeld = equipment.IsShieldInHand, ShieldBraced = ShieldWeaponRules.IsTwoHanded(hero),
             ShieldId = equipment.EquippedShield?.ItemId, ShieldAttachmentId = equipment.EquippedShield?.WeaponAttachment?.ItemId,
             ShieldRunes = equipment.EquippedShield?.WeaponAttachment?.PropertyRunes.Select(rune => rune.ItemId).ToArray() ?? [],
@@ -134,7 +134,7 @@ public sealed class FreeplayWeaponInventory
         foreach (var item in OtherItems)
         {
             ItemInstance carried = item.State?.Dose is { } dose ? new PoisonDose(dose.Poison.Create(), dose.RestoreBatch(batches))
-                : new ItemInstance(new MiscItemDefinition { ItemId = item.Id, ItemName = item.Name, Description = item.Description, Bulk = item.Bulk,
+                : new ItemInstance(new MiscItemDefinition { ItemId = item.Id, ItemName = item.Name, Description = item.Description, Bulk = item.Bulk, IsMetal = item.IsMetal,
                 Traits = new PF2e.Core.TraitCollection(item.Traits.Select(id => new PF2e.Core.TraitDefinition { TraitId = id }).ToArray()) })
                 { CloselyGuarded = item.CloselyGuarded, TimeConsumingToRemove = item.TimeConsumingToRemove };
             carried.RestoreState(item.State, batches);

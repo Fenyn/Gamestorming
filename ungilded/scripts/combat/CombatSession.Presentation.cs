@@ -139,6 +139,7 @@ public sealed partial class CombatSession
         if (_queuedStrikes.Count > 0)
             await PlayQueuedStrikes(new BattleEvent { Type = BattleEventType.ActionUsed });
         ReleaseReveals(null);
+        CompleteReadiedTurnRequest();
     }
 
     private void QueueReveal(ICharacter actor, ICharacter target, DegreeOfSuccess degree)

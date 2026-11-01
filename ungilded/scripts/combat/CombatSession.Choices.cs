@@ -8,6 +8,7 @@ public sealed partial class CombatSession
 {
     private void SubscribeChoices(EncounterChoices choices)
     {
+        SubscribeReadyChoices();
         choices.DestinationRequested += RequestFighterFeatDestination;
         choices.TargetRequested += RequestFighterFeatTarget;
         choices.CreatureSubsetRequested += ChooseCreatureSubset;
@@ -27,6 +28,7 @@ public sealed partial class CombatSession
 
     private void UnsubscribeChoices(EncounterChoices choices)
     {
+        UnsubscribeReadyChoices();
         choices.DestinationRequested -= RequestFighterFeatDestination;
         choices.TargetRequested -= RequestFighterFeatTarget;
         choices.CreatureSubsetRequested -= ChooseCreatureSubset;

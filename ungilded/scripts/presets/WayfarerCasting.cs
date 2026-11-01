@@ -69,10 +69,11 @@ internal static class WayfarerCasting
         foreach (var id in spec.Cantrips)
         {
             var spell = PresetSpells.Get(id);
-            if (spell != null && !casting.Cantrips.Any(s => s.SpellId == spell.SpellId || SameSpell(s, spell))) casting.Cantrips.Add(spell);
+            if (spell != null && spell.Spell.Traditions.Contains(casting.PrimaryTradition)
+                && !casting.Cantrips.Any(s => s.SpellId == spell.SpellId || SameSpell(s, spell))) casting.Cantrips.Add(spell);
         }
         var known = spec.Spells.Distinct().Select(PresetSpells.Get).Where(s => s != null).Cast<SpellCastAction>()
-            .Where(s => !gifts.Any(g => SameSpell(g, s))).ToArray();
+            .Where(s => s.Spell.Traditions.Contains(casting.PrimaryTradition) && !gifts.Any(g => SameSpell(g, s))).ToArray();
         if (casting.IsPreparedCaster)
         {
             var preparations = new List<SpellAction>();

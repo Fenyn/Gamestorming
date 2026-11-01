@@ -61,41 +61,58 @@ public partial class FreeplayDirector
         if (slot == p.Party.Count) p.Party.Add(heroId); else p.Party[slot] = heroId;
         _selectedHero = heroId; Save(); ShowCamp(); return true;
     }
-    public void ShowCharacter(string heroId)
+    private void ShowReadyChoice(string heroId)
+    {
+        var p = Session.Progress;
+        var slots = FreeplayReadiness.ActionableSlots(p.PreviewBuild(heroId), p.StartingLevel, p.Unlocked);
+        if (slots.Count > 0) ShowBuildChoices(heroId, slots[0]);
+        else ShowCharacterFeats(heroId);
+    }
+
+    public void ShowCharacterFeats(string heroId)
     {
         _selectedHero = heroId;
         var p = Session.Progress; var h = FreeplayRoster.Find(heroId); var build = p.PreviewBuild(heroId);
         var character = PresetCharacters.BuildFreeplay(build, p.StartingLevel);
         CampDetail(h.Name, $"{h.Class}     /     Level {p.StartingLevel}     /     Starting loadout");
         _assembly.Stage.Focus(heroId);
+        CharacterNavigation(heroId, "Feats", character);
         if (h.Class == "Rogue") Button(_assembly.Left, $"Racket\n{RosterFeats.Name(build.Racket)}", () => ShowRacket(heroId));
         if (h.Class == "Barbarian") Button(_assembly.Left, $"Instinct\n{RosterFeats.Name(build.Instinct)}", () => ShowInstinct(heroId));
         if (h.Class == "Sorcerer") Button(_assembly.Left, $"Bloodline\n{FreeplayBloodlines.Label(build)}", () => ShowBloodline(heroId));
+        if (h.Class == "Wizard") Button(_assembly.Left, $"School\n{FreeplayWizardChassis.Label(build)}", () => ShowWizardSchool(heroId));
+        if (h.Class == "Wizard") Button(_assembly.Left, $"Thesis\n{FreeplayWizardChassis.ThesisName(FreeplayWizardChassis.Choice(build).Thesis)}", () => ShowWizardThesis(heroId));
         if (h.Class == "Cleric") Button(_assembly.Left, $"Doctrine\n{FreeplayDoctrines.Name(build.Doctrine)}", () => ShowDoctrine(heroId));
+        if (h.Class == "Cleric") Button(_assembly.Left, $"Faith and font\n{FreeplayFaith.Name(build.Deity)}", () => ShowFaith(heroId));
         if (FreeplayEmblazon.HasFeat(character)) Button(_assembly.Left, "Emblazon Armament", () => ShowEmblazon(heroId));
-        Button(_assembly.Left, $"Primary weapon\n{RosterFeats.Name(build.Weapon)}", () => ShowEquipment(heroId, FreeplayEquipmentSlot.Weapon, true));
-        Button(_assembly.Left, $"Armor\n{ArmorName(build)}", () => ShowEquipment(heroId, FreeplayEquipmentSlot.Armor, true));
-        Button(_assembly.Left, $"Off hand\n{OffHandName(build)}", () => ShowEquipment(heroId, FreeplayEquipmentSlot.OffHand, true));
-        if (character.Spellcasting != null) Button(_assembly.Left, "Spellbook", () => ShowSpellbook(heroId));
         if (character.Spellcasting != null && character.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
             Button(_assembly.Left, $"Minor Magic\n{character.Spellcasting.PrimaryTradition}", () => ShowMinorMagic(heroId));
         CampHeading(_assembly.Left, "Feats & archetypes");
         var feats = new ButtonGroup();
+        var actionable = FreeplayReadiness.ActionableSlots(build, p.StartingLevel, p.Unlocked);
+        System.Action? initialPreview = null;
         foreach (var slot in FreeplayOptions.Slots(h.Id, p.StartingLevel, build.Instinct))
         {
             var pick = build.Picks.FirstOrDefault(x => x.Level == slot.Level && x.Slot == slot.Kind);
             var option = pick == null ? null : FreeplayOptions.Find(pick.Option);
-            _assembly.AddChoice(_assembly.Left, option?.Name ?? "Unassigned", $"L{slot.Level} {slot.Kind}", "", false, feats, () => Guard(() =>
+            bool ready = actionable.Contains(slot);
+            bool selected = ready && initialPreview == null;
+            void Preview()
             {
                 ClearCampPreview();
                 CampContext(_assembly.Right, $"Level {slot.Level}   /   {slot.Kind}");
                 if (option != null) CampOption(_assembly.Right, option);
                 else CampHeading(_assembly.Right, "Unassigned");
                 Button(_assembly.Right, option == null ? "Choose feat" : "Change feat", () => ShowBuildChoices(h.Id, slot));
-            }), option?.Description ?? "");
+            }
+            _assembly.AddChoice(_assembly.Left, option?.Name ?? "Unassigned", $"L{slot.Level} {slot.Kind}",
+                option != null ? "" : ready ? "Choose feat" : "No choices", selected, feats,
+                () => Guard(Preview), option?.Description ?? (ready ? "" : "No unlocked feats meet this slot's requirements."));
+            if (selected) initialPreview = Preview;
         }
-        CampHeading(_assembly.Right, "Character stats");
-        CampStats(_assembly.Right, character);
+        if (initialPreview != null) { initialPreview(); return; }
+        CampHeading(_assembly.Right, "Combat stats");
+        CharacterCombatStats(_assembly.Right, character);
         _assembly.Right.AddChild(new HSeparator());
         CampFields(_assembly.Right, new("Armor", ArmorName(build)));
         if (Ungilded.Rules.HealersToolkit.Carries(character)) Text(_assembly.Right, "Healer's toolkit");

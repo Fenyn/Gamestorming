@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using Ungilded.Presets;
 using PF2e.Data;
+using PF2e.Utilities;
 
 namespace Ungilded.Freeplay;
 
@@ -45,6 +46,8 @@ public partial class FreeplayDirector
                         choice => { Session.Choose(id, choice); Save(); ShowRun(); }, ShowRun);
                     else if (id == "elemental-evolution") ShowEvolutionSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
                         damage => { Session.Choose(id, null, damage); Save(); ShowRun(); }, ShowRun);
+                    else if (FreeplayFaithSelections.RequiresChoice(id)) ShowFaithFeatSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
+                        id, draft.Level, false, choice => { Session.Choose(id, null, null, choice); Save(); ShowRun(); }, ShowRun);
                     else { Session.Choose(id); Save(); ShowRun(); }
                 }), option.Description);
             }
@@ -98,7 +101,8 @@ public partial class FreeplayDirector
             var card = AddHeroCard();
             string casting = h.Spellcasting is { } spells
                 ? $"Focus {spells.CurrentFocusPoints} / {spells.MaxFocusPoints}     Spell slots "
-                    + string.Join(" · ", Enumerable.Range(1, spells.HighestSlotRank).Select(r => spells.GetCurrentSlots(r)))
+                    + string.Join(" · ", Enumerable.Range(1, spells.HighestSlotRank).Select(r => spells.IsPreparedCaster
+                        ? spells.LeveledSpells.Count(s => !s.Spell.IsFocusSpell && s.Spell.SpellLevel == r) : spells.GetCurrentSlots(r)))
                 : "";
             card.Present(h.Name, FreeplayRoster.Find(h.Id).Class, h.Health.CurrentHP, h.Health.MaxHP, casting,
                 FreeplayLights.Label(h), FreeplayLights.Tooltip(h));
@@ -106,6 +110,9 @@ public partial class FreeplayDirector
                 Button(card.Actions, "Spells", () => ShowExplorationSpells(h.Id),
                     "Cast spells outside combat. Only on the map, before choosing the next node.",
                     !Session.CanCastExploration || Session.ExplorationOptions(h.Id).Count == 0);
+            if (FreeplayPreparation.Applies(h))
+                Button(card.Actions, "Prepare", () => ShowPreparation(h.Id),
+                    "Fill spell slots from the spellbook. Slots change after a rest.", run.Defeated || run.Drafts.Count > 0);
             Button(card.Actions, "Drink potion", () => { Session.Drink(h.Id); Save(); ShowRun(); },
                 "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated);
             if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(h, "scoundrels-surprise"))
@@ -114,6 +121,8 @@ public partial class FreeplayDirector
                     busy || !PF2e.Utilities.DisguiseRules.HasKit(h));
             if (FreeplayEmblazon.HasFeat(h))
                 Button(card.Actions, "Emblazon", () => ShowEmblazon(h.Id), "Mark a weapon or shield with your deity's symbol. Takes 10 minutes.", busy);
+            if (FalseFaithRules.HasFeature(h))
+                Button(card.Actions, "False Faith", () => ShowFalseFaith(h.Id), "Pray to Droskar for 1 hour to use another deity's symbol and prayers.", busy);
             if (PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
                 Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", busy);
             if (h.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.SacredGroundFeature>().Any())

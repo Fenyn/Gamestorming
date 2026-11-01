@@ -488,7 +488,9 @@ material = SubResource("Brass")
 
 script = ExtResource("script")
 FigureScene = ExtResource("figure")
-Spacing = 2.4
+Spacing = 3.25
+PartyCameraOffset = -1.35
+DetailCameraOffset = -0.5
 BodyHeight = 2.65
 AuthoredReferenceHeight = 1.18
 FlickPresentationScale = 0.71
@@ -1063,7 +1065,10 @@ mesh = SubResource("Marker3Mesh")
 
 environment = SubResource("Environment")
 
-[node name="Camera" type="Camera3D" parent="."]
+[node name="StageCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+
+
 
 position = Vector3(0, 3.8, 10.5)
 rotation_degrees = Vector3(-11, 0, 0)

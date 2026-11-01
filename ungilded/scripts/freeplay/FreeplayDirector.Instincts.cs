@@ -12,7 +12,7 @@ public partial class FreeplayDirector
         if (FreeplayRoster.Find(heroId).Class != "Barbarian") return;
         CampDetail(FreeplayRoster.Find(heroId).Name, "Barbarian instinct");
         _assembly.Stage.Focus(heroId);
-        SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
+        SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         var group = new ButtonGroup();
         foreach (string instinct in FreeplayInstincts.Available)
             _assembly.AddChoice(_assembly.Left, RosterFeats.Name(instinct), "", instinct == build.Instinct ? "Assigned" : "Available",
@@ -38,7 +38,7 @@ public partial class FreeplayDirector
                     var actor = PresetCharacters.BuildFreeplay(replacement, pick.Level);
                     if (FreeplayOptions.Eligible(replacement, new(pick.Level, pick.Slot), actor).Any(option => option.Id == pick.Option)) replacement.Picks.Add(pick);
                 }
-                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
             }, tooltip: FreeplayInstincts.Description(instinct), disabled: assigned || !p.Heroes.Contains(heroId) || p.Run != null);
             if (hasEvolution)
             {

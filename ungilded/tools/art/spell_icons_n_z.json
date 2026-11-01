@@ -1,0 +1,618 @@
+{
+  "needle-darts": {
+    "icon": 499,
+    "reason": "Three metal slivers match the launched needles."
+  },
+  "noise-blast": {
+    "icon": 3332,
+    "reason": "Notes breaking apart suggest the blast of sound."
+  },
+  "noxious-metals": {
+    "icon": 529,
+    "reason": "Green ore depicts the toxic metal."
+  },
+  "noxious-vapors": {
+    "icon": 3541,
+    "reason": "Green vapor rises in a cloud."
+  },
+  "oaken-resilience": {
+    "icon": 3203,
+    "reason": "A leafy figure matches the bark and plant covering."
+  },
+  "object-reading": {
+    "icon": 3997,
+    "reason": "An open eye represents learning an object's past."
+  },
+  "one-with-plants": {
+    "icon": 1431,
+    "reason": "A plant with roots matches merging into a plant."
+  },
+  "one-with-stone": {
+    "icon": 2844,
+    "reason": "Earthen spikes mark the spell's earth or terrain effect."
+  },
+  "overwhelming-memory": {
+    "icon": 2720,
+    "reason": "A brain represents the memory forced into the mind."
+  },
+  "paralyze": {
+    "icon": 4388,
+    "reason": "A person held between bars matches the loss of movement."
+  },
+  "paranoia": {
+    "icon": 3969,
+    "reason": "A frightened face matches distrust and fear."
+  },
+  "pave-ground": {
+    "icon": 539,
+    "reason": "A flat stone slab matches the paved surface."
+  },
+  "peaceful-rest": {
+    "icon": 338,
+    "reason": "A headstone represents the preserved corpse."
+  },
+  "penumbral-disguise": {
+    "icon": 3479,
+    "reason": "The dark shield silhouette suggests a covering of shadow."
+  },
+  "penumbral-shroud": {
+    "icon": 3477,
+    "reason": "A dark cloak matches the shroud of shadow."
+  },
+  "pest-form": {
+    "icon": 999,
+    "reason": "A pale claw represents the tiny animal form."
+  },
+  "pet-cache": {
+    "icon": 259,
+    "reason": "A purple pouch represents the familiar's pocket space."
+  },
+  "phantasmal-minion": {
+    "icon": 4387,
+    "reason": "A translucent figure represents the magical servant."
+  },
+  "phantasmal-treasure": {
+    "icon": 285,
+    "reason": "A treasure chest matches the illusory valuables."
+  },
+  "phantom-pain": {
+    "icon": 4436,
+    "reason": "A spectral person matches pain inflicted on an illusory body."
+  },
+  "phase-bolt": {
+    "icon": 3688,
+    "reason": "A purple piercing streak matches the bolt that passes through defenses."
+  },
+  "pillar-of-water": {
+    "icon": 3519,
+    "reason": "An upright blue column matches the rising water pillar."
+  },
+  "prestidigitation": {
+    "icon": 4255,
+    "reason": "Purple star seal marks a spell of simple magical tricks."
+  },
+  "primal-chorus": {
+    "icon": 3329,
+    "reason": "Notes beside a leaf match a song of nature."
+  },
+  "propulsive-breeze": {
+    "icon": 2886,
+    "reason": "Blue motion streaks match a push of air."
+  },
+  "protection": {
+    "icon": 3209,
+    "reason": "A purple shield depicts magical protection."
+  },
+  "protective-wards": {
+    "icon": 4321,
+    "reason": "A figure inside a geometric ward matches the protective area."
+  },
+  "protector-tree": {
+    "icon": 110,
+    "reason": "A leafy tree represents the summoned protector."
+  },
+  "protectors-sacrifice": {
+    "icon": 3213,
+    "reason": "A heart over crossed marks matches taking an ally's harm."
+  },
+  "puff-of-poison": {
+    "icon": 3539,
+    "reason": "A spreading green burst matches the poisonous puff."
+  },
+  "pummeling-rubble": {
+    "icon": 2847,
+    "reason": "Loose flying rocks match the rubble attack."
+  },
+  "radiant-field": {
+    "icon": 3126,
+    "reason": "A golden cross with rays matches the field of sacred light."
+  },
+  "read-aura": {
+    "icon": 4256,
+    "reason": "A figure between magical rays matches inspection of an aura."
+  },
+  "reapers-lantern": {
+    "icon": 4435,
+    "reason": "A spectral purple skull represents the lantern's death magic."
+  },
+  "resist-energy": {
+    "icon": 3210,
+    "reason": "A turquoise shield marks resistance to energy."
+  },
+  "revealing-light": {
+    "icon": 3125,
+    "reason": "Golden sparkles match the revealing light."
+  },
+  "root-reading": {
+    "icon": 1429,
+    "reason": "A branching root matches the roots used for reading."
+  },
+  "rouse-skeletons": {
+    "icon": 993,
+    "reason": "A pale skull matches the marching skeletons."
+  },
+  "rousing-splash": {
+    "icon": 2879,
+    "reason": "Several water drops match the restorative splash."
+  },
+  "rubble-step": {
+    "icon": 2850,
+    "reason": "A rock slab matches the stone path left by the step."
+  },
+  "runic-body": {
+    "icon": 4387,
+    "reason": "A glowing figure represents magic applied to the body."
+  },
+  "runic-weapon": {
+    "icon": 2777,
+    "reason": "A glowing sword matches the empowered weapon."
+  },
+  "sacred-beasts": {
+    "icon": 3341,
+    "reason": "A feather with a flash suggests the sacred animal forms."
+  },
+  "safe-passage": {
+    "icon": 3,
+    "reason": "A forward arrow represents the cleared route."
+  },
+  "sanctuary": {
+    "icon": 3136,
+    "reason": "A shield glowing with gold matches the protective blessing."
+  },
+  "sand-form": {
+    "icon": 2847,
+    "reason": "Scattered earth fragments match the loose sand body."
+  },
+  "scatter-scree": {
+    "icon": 2854,
+    "reason": "Loose stone fragments match the scattered scree."
+  },
+  "schadenfreude": {
+    "icon": 4430,
+    "reason": "A spectral grinning skull suggests spiteful amusement."
+  },
+  "scholarly-recollection": {
+    "icon": 25,
+    "reason": "A book matches recalled scholarly knowledge."
+  },
+  "scramble-body": {
+    "icon": 3537,
+    "reason": "Green liquid marks the spell's sickness and bodily disruption."
+  },
+  "scrying-ripples": {
+    "icon": 2881,
+    "reason": "Concentric blue rings match the water used for remote sight."
+  },
+  "sea-of-thought": {
+    "icon": 4389,
+    "reason": "Purple dust burst marks the area filled with semi-solid thought."
+  },
+  "see-the-unseen": {
+    "icon": 4331,
+    "reason": "A bright blue eye matches sight through concealment."
+  },
+  "shadow-spy": {
+    "icon": 3957,
+    "reason": "A person inside a dark circle matches the detached shadow scout."
+  },
+  "shape-wood": {
+    "icon": 635,
+    "reason": "A wooden beam matches the material being shaped."
+  },
+  "share-burden": {
+    "icon": 3116,
+    "reason": "Two linked hearts represent a shared burden."
+  },
+  "share-life": {
+    "icon": 3106,
+    "reason": "Two green hearts represent shared life."
+  },
+  "share-lore": {
+    "icon": 1697,
+    "reason": "A written scroll represents knowledge passed to another."
+  },
+  "shared-invisibility": {
+    "icon": 4323,
+    "reason": "Several fading figures match invisibility shared with allies."
+  },
+  "shatter": {
+    "icon": 3327,
+    "reason": "A struck note with a flash matches destructive resonance."
+  },
+  "shattering-gem": {
+    "icon": 581,
+    "reason": "A pointed purple gem matches the protective gem."
+  },
+  "shield": {
+    "icon": 3208,
+    "reason": "A blue shield matches the conjured barrier."
+  },
+  "shielded-arm": {
+    "icon": 4320,
+    "reason": "A glowing raised hand matches an arm used as a shield."
+  },
+  "shifting-sand": {
+    "icon": 2850,
+    "reason": "A floating slab of earth represents the moving ground."
+  },
+  "shockwave": {
+    "icon": 2849,
+    "reason": "Earth spikes rising from the ground match the shockwave."
+  },
+  "show-the-way": {
+    "icon": 1983,
+    "reason": "A compass rose represents finding a route."
+  },
+  "shrink": {
+    "icon": 3245,
+    "reason": "A downward arrow over a person matches reduced size."
+  },
+  "shrink-item": {
+    "icon": 3265,
+    "reason": "A downward arrow over a small object matches shrinking an item."
+  },
+  "sigil": {
+    "icon": 2690,
+    "reason": "A gold rune matches the personal mark."
+  },
+  "signal-skyrocket": {
+    "icon": 3493,
+    "reason": "A vertical fire trail matches a launched signal."
+  },
+  "silence": {
+    "icon": 4391,
+    "reason": "An ear represents the hearing suppressed by the spell."
+  },
+  "slashing-gust": {
+    "icon": 2887,
+    "reason": "Crossing blue slash trails match cutting wind."
+  },
+  "sleep": {
+    "icon": 4324,
+    "reason": "Blue Z marks depict sleep."
+  },
+  "slough-skin": {
+    "icon": 3105,
+    "reason": "Green heart marks the skin's rapid renewal."
+  },
+  "slow": {
+    "icon": 3980,
+    "reason": "A figure beneath Z marks depicts slowed action."
+  },
+  "soothe": {
+    "icon": 3110,
+    "reason": "A blue heart matches calming restorative magic."
+  },
+  "soothing-blossoms": {
+    "icon": 1253,
+    "reason": "A flower stalk matches the healing blossoms."
+  },
+  "sound-body": {
+    "icon": 3109,
+    "reason": "A green healing cross matches recovery from bodily afflictions."
+  },
+  "speak-with-animals": {
+    "icon": 3334,
+    "reason": "A speech bubble matches communication with creatures."
+  },
+  "speak-with-plants": {
+    "icon": 3342,
+    "reason": "A leaf beside a small figure matches speech with plants."
+  },
+  "spider-sting": {
+    "icon": 1020,
+    "reason": "A pale web represents the spider whose sting the spell imitates."
+  },
+  "spirit-link": {
+    "icon": 3116,
+    "reason": "Purple hearts mark the shared bond and pain."
+  },
+  "spirit-sense": {
+    "icon": 4397,
+    "reason": "A purple eye represents sight of spirits."
+  },
+  "spiritual-armament": {
+    "icon": 4695,
+    "reason": "A purple spectral sword matches the conjured weapon."
+  },
+  "splinter-volley": {
+    "icon": 2819,
+    "reason": "Several narrow brown projectiles match the wooden splinters."
+  },
+  "spout": {
+    "icon": 2940,
+    "reason": "A rising blue wave matches the spout of water."
+  },
+  "stabilize": {
+    "icon": 3114,
+    "reason": "A blue healing cross marks stopping a creature from dying."
+  },
+  "status": {
+    "icon": 4385,
+    "reason": "A person inside a circle matches tracking one creature's condition."
+  },
+  "steel-fortifications": {
+    "icon": 152,
+    "reason": "A stone battlement represents the conjured fortification."
+  },
+  "sticky-fire": {
+    "icon": 3489,
+    "reason": "Orange fire art marks the spell's fire attack."
+  },
+  "stupefy": {
+    "icon": 4385,
+    "reason": "Dazed face marks a spell that changes thought or behavior."
+  },
+  "sudden-blight": {
+    "icon": 3477,
+    "reason": "A dark withered leaf matches the plants killed by the spell."
+  },
+  "sudden-shift": {
+    "icon": 4379,
+    "reason": "A moving figure matches the quick reposition."
+  },
+  "summon-animal": {
+    "icon": 999,
+    "reason": "An animal claw represents the creature summoned."
+  },
+  "summon-construct": {
+    "icon": 2,
+    "reason": "Steel cog identifies a constructed servant."
+  },
+  "summon-elemental": {
+    "icon": 3094,
+    "reason": "Fire and frost together represent elemental creatures."
+  },
+  "summon-fey": {
+    "icon": 3341,
+    "reason": "A feather with a flash suggests the magical fey summoned."
+  },
+  "summon-instrument": {
+    "icon": 3330,
+    "reason": "A stringed instrument beside a note matches the conjured instrument."
+  },
+  "summon-lesser-servitor": {
+    "icon": 4313,
+    "reason": "A blue person beneath a cross represents a divine servant."
+  },
+  "summon-plant-or-fungus": {
+    "icon": 1377,
+    "reason": "A pale mushroom matches the summoned fungus."
+  },
+  "summon-undead": {
+    "icon": 993,
+    "reason": "A pale skull matches the summoned undead."
+  },
+  "sure-footing": {
+    "icon": 3313,
+    "reason": "A pale boot matches restored footing."
+  },
+  "sure-strike": {
+    "icon": 2814,
+    "reason": "A target reticle matches the spell's improved accuracy."
+  },
+  "swamp-of-sloth": {
+    "icon": 3990,
+    "reason": "Green Z marks match the swamp's slowing effect."
+  },
+  "swear-oath": {
+    "icon": 2622,
+    "reason": "A gold cross above a person matches a sacred oath."
+  },
+  "tailwind": {
+    "icon": 2888,
+    "reason": "Long blue motion trails match a sustained wind at the back."
+  },
+  "take-root": {
+    "icon": 1429,
+    "reason": "Branching roots match the anchoring roots."
+  },
+  "tangle-vine": {
+    "icon": 2930,
+    "reason": "A winding green strand matches the binding vine."
+  },
+  "telekinetic-hand": {
+    "icon": 4386,
+    "reason": "An open purple hand matches the floating magical hand."
+  },
+  "telekinetic-maneuver": {
+    "icon": 4275,
+    "reason": "A grasping purple hand matches the remote shove or grapple."
+  },
+  "telekinetic-projectile": {
+    "icon": 2865,
+    "reason": "A purple projectile trail matches an object hurled by mental force."
+  },
+  "tempest-cloak": {
+    "icon": 2937,
+    "reason": "Blue curling wind conveys the storm surrounding the caster."
+  },
+  "temporary-tool": {
+    "icon": 333,
+    "reason": "An anvil represents the conjured working tool."
+  },
+  "tentacular-limbs": {
+    "icon": 4271,
+    "reason": "Purple hooked tendril matches the spell's extended limbs."
+  },
+  "tether": {
+    "icon": 3008,
+    "reason": "Red web strands mark a spell that binds or impedes."
+  },
+  "thermal-remedy": {
+    "icon": 2180,
+    "reason": "A steaming bowl represents the restorative hot food."
+  },
+  "thoughtful-gift": {
+    "icon": 300,
+    "reason": "A wrapped gift matches the object sent to an ally."
+  },
+  "threefold-aspect": {
+    "icon": 4389,
+    "reason": "Three violet figures represent the three age aspects."
+  },
+  "thunderstrike": {
+    "icon": 3521,
+    "reason": "Yellow lightning marks the spell's electricity and thunder."
+  },
+  "timber": {
+    "icon": 635,
+    "reason": "A cut wooden log matches the falling timber."
+  },
+  "time-pocket": {
+    "icon": 1735,
+    "reason": "Golden watch identifies a brief pocket outside normal time."
+  },
+  "time-sense": {
+    "icon": 1735,
+    "reason": "Golden watch identifies precise awareness of elapsed time."
+  },
+  "touch-of-obedience": {
+    "icon": 4386,
+    "reason": "A purple hand matches the touch that commands obedience."
+  },
+  "translate": {
+    "icon": 1697,
+    "reason": "Written text on a scroll represents translated language."
+  },
+  "tremor-signs": {
+    "icon": 2849,
+    "reason": "Ground spikes represent messages sent through earth vibrations."
+  },
+  "tremorsense": {
+    "icon": 2854,
+    "reason": "Scattered stones represent sensing movement through the ground."
+  },
+  "undeaths-blessing": {
+    "icon": 3119,
+    "reason": "A purple healing cross matches restoration through void energy."
+  },
+  "unexpected-windfall": {
+    "icon": 173,
+    "reason": "Gold coins match the treasure that rains down."
+  },
+  "vampiric-feast": {
+    "icon": 3095,
+    "reason": "Red linked hearts represent life drained from a foe."
+  },
+  "vanishing-tracks": {
+    "icon": 3307,
+    "reason": "A blue fading foot matches tracks disappearing."
+  },
+  "veil-of-privacy": {
+    "icon": 3479,
+    "reason": "A dark barrier represents protection from divination."
+  },
+  "ventriloquism": {
+    "icon": 3334,
+    "reason": "A speech bubble represents a voice placed elsewhere."
+  },
+  "vitality-lash": {
+    "icon": 3124,
+    "reason": "A curling gold stroke matches a lash of vitality."
+  },
+  "voice-on-the-breeze": {
+    "icon": 3341,
+    "reason": "A leaf with a flash represents a message carried by air."
+  },
+  "void-warp": {
+    "icon": 4428,
+    "reason": "A purple jagged bolt matches twisted void energy."
+  },
+  "vomit-swarm": {
+    "icon": 1020,
+    "reason": "A web represents the mass of crawling vermin."
+  },
+  "wall-of-shadow": {
+    "icon": 3483,
+    "reason": "A dark circular veil represents the barrier of shadow."
+  },
+  "wall-of-shrubs": {
+    "icon": 104,
+    "reason": "A cluster of leafy branches matches the shrub wall."
+  },
+  "wall-of-thorns": {
+    "icon": 2932,
+    "reason": "Crossed green strands match the thorn barrier."
+  },
+  "wall-of-wind": {
+    "icon": 2937,
+    "reason": "A vertical blue coil matches the wall of circulating air."
+  },
+  "wanderers-guide": {
+    "icon": 1983,
+    "reason": "A compass rose matches travel guidance."
+  },
+  "warp-step": {
+    "icon": 4379,
+    "reason": "A figure in motion matches the extended step."
+  },
+  "warping-pull": {
+    "icon": 4403,
+    "reason": "A hooked purple trail matches pulling a creature through warped space."
+  },
+  "water-breathing": {
+    "icon": 2879,
+    "reason": "Water drops represent breathing beneath water."
+  },
+  "water-walk": {
+    "icon": 2940,
+    "reason": "A blue wave represents the water surface walked upon."
+  },
+  "waterproof": {
+    "icon": 3208,
+    "reason": "A blue shield represents protection against water."
+  },
+  "weaken-earth": {
+    "icon": 2854,
+    "reason": "Broken stone fragments match weakened earth."
+  },
+  "weave-wood": {
+    "icon": 159,
+    "reason": "Several wooden planks match wood woven into a structure."
+  },
+  "web": {
+    "icon": 1020,
+    "reason": "A pale web matches the strands that hinder movement."
+  },
+  "whirling-scarves": {
+    "icon": 4271,
+    "reason": "A curling purple strip matches the scarves whirling around the caster."
+  },
+  "wings-of-the-valkyrie": {
+    "icon": 3341,
+    "reason": "A feather with a flash matches the granted magical wings."
+  },
+  "wooden-double": {
+    "icon": 3203,
+    "reason": "A leafy person matches the wooden duplicate."
+  },
+  "wooden-fists": {
+    "icon": 4007,
+    "reason": "A green grasping hand matches the transformed fists."
+  },
+  "word-of-truth": {
+    "icon": 1698,
+    "reason": "A scroll bearing a seal represents a statement bound to truth."
+  }
+}

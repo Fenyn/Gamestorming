@@ -84,6 +84,35 @@ public static class GridSpace
     public static PF2eVec WorldToGrid(Vector3 world) =>
         new(Mathf.FloorToInt(world.X), Mathf.FloorToInt(world.Z));
 
+    /// <summary>The grid intersection nearest a world point. Corner (x, y) is the minimum corner of tile (x, y),
+    /// at world (x, z = y).</summary>
+    public static PF2eVec WorldToCorner(Vector3 world) =>
+        new(Mathf.RoundToInt(world.X), Mathf.RoundToInt(world.Z));
+
+    /// <summary>A grid intersection in world space, on the highest surface of the tiles that touch it.</summary>
+    public static Vector3 CornerToWorld(PF2eVec corner, TerrainHeightMap height)
+    {
+        float y = float.NegativeInfinity;
+        for (int dx = -1; dx <= 0; dx++)
+            for (int dy = -1; dy <= 0; dy++)
+                y = Mathf.Max(y, height.CenterY(new PF2eVec(corner.x + dx, corner.y + dy)));
+        return new Vector3(corner.x, float.IsNegativeInfinity(y) ? 0f : y, corner.y);
+    }
+
+    /// <summary>Cast a screen ray onto the flat floor plane (y = 0). False if the ray never meets it.</summary>
+    public static bool TryRayToFloor(Camera3D camera, Vector2 screenPos, out Vector3 hit)
+    {
+        hit = default;
+        if (camera == null) return false;
+        Vector3 origin = camera.ProjectRayOrigin(screenPos);
+        Vector3 dir = camera.ProjectRayNormal(screenPos);
+        if (Mathf.IsZeroApprox(dir.Y)) return false;
+        float t = -origin.Y / dir.Y;
+        if (t <= 0f) return false;
+        hit = origin + dir * t;
+        return true;
+    }
+
     /// <summary>
     /// Cast a screen ray from <paramref name="camera"/> onto the flat floor plane (y = 0) and
     /// return the grid tile it lands on. False if the ray is parallel/above the plane or the hit

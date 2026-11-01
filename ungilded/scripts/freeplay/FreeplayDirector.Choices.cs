@@ -28,7 +28,7 @@ public partial class FreeplayDirector
     private void ShowBuildChoices(string heroId, FreeplaySlot slot, string? selectedId = null)
     {
         CampDetail(FreeplayRoster.Find(heroId).Name, $"Level {slot.Level}     /     {slot.Kind}");
-        SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
+        SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         _assembly.Stage.Focus(heroId);
         var p = Session.Progress;
         var build = p.PreviewBuild(heroId);
@@ -38,6 +38,7 @@ public partial class FreeplayDirector
         var allowedSlots = FreeplayOptions.Slots(heroId, Session.Progress.StartingLevel, build.Instinct).Take(slotOrder).ToHashSet();
         candidate.Picks = candidate.Picks.Where(p => allowedSlots.Contains(new(p.Level, p.Slot))).ToList();
         var hero = PresetCharacters.BuildFreeplay(candidate, slot.Level);
+        hero.BuildChoices.FaithRetrainingAllowed = true;
         var eligible = FreeplayOptions.Eligible(candidate, slot, hero, p.Unlocked).Select(o => o.Id).ToHashSet();
         var options = FreeplayOptions.ForSlot(slot).Where(o => o.Heroes.Length == 0 || o.Heroes.Contains(heroId))
             .OrderBy(o => o.Level).ThenBy(o => o.Name).ToArray();
@@ -82,10 +83,12 @@ public partial class FreeplayDirector
                 void Assign()
                 {
                     p.Builds[heroId] = replacement;
-                    Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                    Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
                 }
                 if (option.Id == "minor-magic") ShowMinorMagicSelection(heroId, build.MinorMagic,
                     choice => { replacement.MinorMagic = choice; Assign(); }, () => ShowBuildChoices(heroId, slot, option.Id));
+                else if (FreeplayFaithSelections.RequiresChoice(option.Id)) ShowFaithFeatSelection(candidate, option.Id, slot.Level, true,
+                    choice => { FreeplayFaithSelections.Apply(replacement, choice); Assign(); }, () => ShowBuildChoices(heroId, slot, option.Id));
                 else Assign();
             }, disabled: !p.Heroes.Contains(heroId) || assigned || !eligible.Contains(option.Id));
             _assembly.Right.AddChild(new HSeparator());

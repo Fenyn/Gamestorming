@@ -1,0 +1,821 @@
+[gd_scene format=3 uid="uid://bdwsg31wkecnq"]
+
+[ext_resource type="Theme" uid="uid://dour2osfl3agd" path="res://scenes/freeplay/assembly_theme.tres" id="1_2ke5m"]
+[ext_resource type="Script" uid="uid://b5tr5qlg4cher" path="res://scripts/dev/vfx_lab/spell_vfx_lab.gd" id="2_4a23p"]
+[ext_resource type="Script" uid="uid://c5pmtr3et1tff" path="res://scripts/dev/vfx_lab/lab_lane.gd" id="3_51pme"]
+[ext_resource type="Texture2D" uid="uid://b153r2v2bgsr8" path="res://assets/textures/terrain/sewer/floor_a.png" id="4_7iw81"]
+[ext_resource type="Texture2D" uid="uid://oqr6r8hxw3j4" path="res://assets/sprites/heroes/player/rest_1.png" id="5_tr7nw"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/lab_pixel_surface.gdshader" id="6_e7sxe"]
+
+[sub_resource type="Gradient" id="Gradient_25lvg"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3cllt"]
+gradient = SubResource("Gradient_25lvg")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_x2xqe"]
+panorama = SubResource("GradientTexture2D_3cllt")
+
+[sub_resource type="Sky" id="Sky_uj4ma"]
+sky_material = SubResource("PanoramaSkyMaterial_x2xqe")
+
+[sub_resource type="Environment" id="Environment_6c8bn"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_uj4ma")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_je0yv"]
+albedo_texture = ExtResource("4_7iw81")
+uv1_scale = Vector3(8, 8, 8)
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_17jjx"]
+material = SubResource("StandardMaterial3D_je0yv")
+size = Vector2(12, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmltu"]
+render_priority = 0
+shader = ExtResource("6_e7sxe")
+shader_parameter/use_palette = false
+shader_parameter/shadow_color = Color(0.12, 0.17, 0.22, 1)
+shader_parameter/body_color = Color(0.23, 0.55, 0.64, 1)
+shader_parameter/light_color = Color(0.56, 0.84, 0.86, 1)
+shader_parameter/core_color = Color(0.94, 0.91, 0.82, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_arej4"]
+size = Vector2(5.12, 5.12)
+
+[sub_resource type="Gradient" id="Gradient_202cd"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wa76k"]
+gradient = SubResource("Gradient_202cd")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_241xv"]
+panorama = SubResource("GradientTexture2D_wa76k")
+
+[sub_resource type="Sky" id="Sky_0gmg0"]
+sky_material = SubResource("PanoramaSkyMaterial_241xv")
+
+[sub_resource type="Environment" id="Environment_mmqjf"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_0gmg0")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[sub_resource type="Gradient" id="Gradient_qqx54"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tsw7g"]
+gradient = SubResource("Gradient_qqx54")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mi43f"]
+panorama = SubResource("GradientTexture2D_tsw7g")
+
+[sub_resource type="Sky" id="Sky_p74qp"]
+sky_material = SubResource("PanoramaSkyMaterial_mi43f")
+
+[sub_resource type="Environment" id="Environment_f2jxp"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_p74qp")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5bwr"]
+albedo_texture = ExtResource("4_7iw81")
+uv1_scale = Vector3(8, 8, 8)
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eye4m"]
+material = SubResource("StandardMaterial3D_y5bwr")
+size = Vector2(12, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mewxw"]
+render_priority = 0
+shader = ExtResource("6_e7sxe")
+shader_parameter/use_palette = false
+shader_parameter/shadow_color = Color(0.12, 0.17, 0.22, 1)
+shader_parameter/body_color = Color(0.23, 0.55, 0.64, 1)
+shader_parameter/light_color = Color(0.56, 0.84, 0.86, 1)
+shader_parameter/core_color = Color(0.94, 0.91, 0.82, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_tvqlw"]
+size = Vector2(5.12, 5.12)
+
+[sub_resource type="Gradient" id="Gradient_1yug1"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_on2yv"]
+gradient = SubResource("Gradient_1yug1")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iudhm"]
+panorama = SubResource("GradientTexture2D_on2yv")
+
+[sub_resource type="Sky" id="Sky_kbugw"]
+sky_material = SubResource("PanoramaSkyMaterial_iudhm")
+
+[sub_resource type="Environment" id="Environment_7x3b0"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_kbugw")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[sub_resource type="Gradient" id="Gradient_i66g3"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qqg23"]
+gradient = SubResource("Gradient_i66g3")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2bl3a"]
+panorama = SubResource("GradientTexture2D_qqg23")
+
+[sub_resource type="Sky" id="Sky_7a62p"]
+sky_material = SubResource("PanoramaSkyMaterial_2bl3a")
+
+[sub_resource type="Environment" id="Environment_jbgul"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_7a62p")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktak6"]
+albedo_texture = ExtResource("4_7iw81")
+uv1_scale = Vector3(8, 8, 8)
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k8d5m"]
+material = SubResource("StandardMaterial3D_ktak6")
+size = Vector2(12, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0sd4"]
+render_priority = 0
+shader = ExtResource("6_e7sxe")
+shader_parameter/use_palette = false
+shader_parameter/shadow_color = Color(0.12, 0.17, 0.22, 1)
+shader_parameter/body_color = Color(0.23, 0.55, 0.64, 1)
+shader_parameter/light_color = Color(0.56, 0.84, 0.86, 1)
+shader_parameter/core_color = Color(0.94, 0.91, 0.82, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_665fb"]
+size = Vector2(5.12, 5.12)
+
+[sub_resource type="Gradient" id="Gradient_0rsks"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.56, 0.6, 1, 0.26, 0.29, 0.31, 1, 0.12, 0.09, 0.07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jtre7"]
+gradient = SubResource("Gradient_0rsks")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_yg8ud"]
+panorama = SubResource("GradientTexture2D_jtre7")
+
+[sub_resource type="Sky" id="Sky_3kaef"]
+sky_material = SubResource("PanoramaSkyMaterial_yg8ud")
+
+[sub_resource type="Environment" id="Environment_58pc0"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.016, 1)
+sky = SubResource("Sky_3kaef")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.4
+ssao_enabled = true
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.7
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.045, 0.045, 1)
+fog_density = 0.018
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+
+[node name="SpellVfxLab" type="Control" unique_id=910207463 node_paths=PackedStringArray("effect_choice", "pixel_choice", "replay_button", "pause_button", "slow_button", "loop_button", "bright_button", "close_button", "capture_button", "spell_range_button", "scale_slider", "height_slider", "palette_choice", "comparison_button", "status")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_2ke5m")
+script = ExtResource("2_4a23p")
+catalog_path = "res://assets/fx/spell_lab/catalog.json"
+capture_path = "res://.godot/vfx_lab_shots"
+lane_paths = Array[NodePath]([NodePath("Margin/Layout/Columns/Lane0"), NodePath("Margin/Layout/Columns/Lane1"), NodePath("Margin/Layout/Columns/Lane2")])
+effect_choice = NodePath("Margin/Layout/Controls/Effect")
+pixel_choice = NodePath("Margin/Layout/Settings/Pixels")
+replay_button = NodePath("Margin/Layout/Controls/Replay")
+pause_button = NodePath("Margin/Layout/Controls/Pause")
+slow_button = NodePath("Margin/Layout/Controls/Slow")
+loop_button = NodePath("Margin/Layout/Controls/Loop")
+bright_button = NodePath("Margin/Layout/Controls/Bright")
+close_button = NodePath("Margin/Layout/Controls/Close")
+capture_button = NodePath("Margin/Layout/Controls/Capture")
+spell_range_button = NodePath("Margin/Layout/HeadingRow/SpellRange")
+spell_range_path = "res://scenes/dev/spell_vfx_range.tscn"
+scale_slider = NodePath("Margin/Layout/Settings/Scale")
+height_slider = NodePath("Margin/Layout/Settings/Height")
+palette_choice = NodePath("Margin/Layout/Settings/Palette")
+comparison_button = NodePath("Margin/Layout/Controls/Compare")
+status = NodePath("Margin/Layout/Status")
+initial_effect = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=883500447]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.078431375, 0.105882354, 0.13725491, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=389804326]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1208905433]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeadingRow" type="HBoxContainer" parent="Margin/Layout" unique_id=2106762849]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Layout/HeadingRow" unique_id=1374383061]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Spell VFX lab"
+
+[node name="SpellRange" type="Button" parent="Margin/Layout/HeadingRow" unique_id=1922308140]
+layout_mode = 2
+text = "PF2e casting range"
+
+[node name="Controls" type="HBoxContainer" parent="Margin/Layout" unique_id=1485030561]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Effect" type="OptionButton" parent="Margin/Layout/Controls" unique_id=247276125]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="Replay" type="Button" parent="Margin/Layout/Controls" unique_id=1599866087]
+layout_mode = 2
+text = "Replay"
+
+[node name="Pause" type="Button" parent="Margin/Layout/Controls" unique_id=1455639454]
+layout_mode = 2
+text = "Pause"
+
+[node name="Capture" type="Button" parent="Margin/Layout/Controls" unique_id=335055454]
+layout_mode = 2
+text = "Capture"
+
+[node name="Loop" type="CheckButton" parent="Margin/Layout/Controls" unique_id=1929241988]
+layout_mode = 2
+button_pressed = true
+text = "Loop"
+
+[node name="Slow" type="CheckButton" parent="Margin/Layout/Controls" unique_id=1520883984]
+layout_mode = 2
+text = "Slow"
+
+[node name="Bright" type="CheckButton" parent="Margin/Layout/Controls" unique_id=963484466]
+layout_mode = 2
+text = "Bright"
+
+[node name="Close" type="CheckButton" parent="Margin/Layout/Controls" unique_id=2028714528]
+layout_mode = 2
+text = "Close"
+
+[node name="Compare" type="CheckButton" parent="Margin/Layout/Controls" unique_id=1098576732]
+layout_mode = 2
+text = "Compare"
+
+[node name="Settings" type="HBoxContainer" parent="Margin/Layout" unique_id=547020164]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PixelsLabel" type="Label" parent="Margin/Layout/Settings" unique_id=1985485452]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Effect pixels"
+
+[node name="Pixels" type="OptionButton" parent="Margin/Layout/Settings" unique_id=163362293]
+layout_mode = 2
+selected = 2
+item_count = 3
+popup/item_0/text = "64"
+popup/item_0/id = 0
+popup/item_1/text = "128"
+popup/item_1/id = 1
+popup/item_2/text = "256"
+popup/item_2/id = 2
+
+[node name="ScaleLabel" type="Label" parent="Margin/Layout/Settings" unique_id=1754694986]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Scale"
+
+[node name="Scale" type="HSlider" parent="Margin/Layout/Settings" unique_id=1251902194]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="HeightLabel" type="Label" parent="Margin/Layout/Settings" unique_id=322449250]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Height"
+
+[node name="Height" type="HSlider" parent="Margin/Layout/Settings" unique_id=1737461750]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+max_value = 2.0
+step = 0.05
+
+[node name="PaletteLabel" type="Label" parent="Margin/Layout/Settings" unique_id=1005595721]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Palette"
+
+[node name="Palette" type="OptionButton" parent="Margin/Layout/Settings" unique_id=294554621]
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "Auto"
+popup/item_0/id = 0
+popup/item_1/text = "Fire"
+popup/item_1/id = 1
+popup/item_2/text = "Ice"
+popup/item_2/id = 2
+popup/item_3/text = "Green"
+popup/item_3/id = 3
+popup/item_4/text = "Gold"
+popup/item_4/id = 4
+popup/item_5/text = "Arcane"
+popup/item_5/id = 5
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Layout" unique_id=1968551416]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Lane0" type="VBoxContainer" parent="Margin/Layout/Columns" unique_id=1123425648 node_paths=PackedStringArray("stage_camera", "effect_camera", "stage_environment", "effect_environment", "stage_effects", "support_root", "isolated_effects", "effect_viewport", "pixel_surface", "floor_surface", "key_light", "effect_key", "title")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_51pme")
+stage_camera = NodePath("Display/Stage/World/Camera")
+effect_camera = NodePath("EffectViewport/World/Camera")
+stage_environment = NodePath("Display/Stage/World/Environment")
+effect_environment = NodePath("EffectViewport/World/Environment")
+stage_effects = NodePath("Display/Stage/World/Effects")
+support_root = NodePath("Display/Stage/World/EffectSupport")
+isolated_effects = NodePath("EffectViewport/World/Effects")
+effect_viewport = NodePath("EffectViewport")
+pixel_surface = NodePath("Display/Stage/World/PixelEffect")
+floor_surface = NodePath("Display/Stage/World/Floor")
+key_light = NodePath("Display/Stage/World/Key")
+effect_key = NodePath("EffectViewport/World/Key")
+title = NodePath("Title")
+
+[node name="Title" type="Label" parent="Margin/Layout/Columns/Lane0" unique_id=1555452839]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Stock 3D"
+horizontal_alignment = 1
+
+[node name="Display" type="SubViewportContainer" parent="Margin/Layout/Columns/Lane0" unique_id=174872515]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="Margin/Layout/Columns/Lane0/Display" unique_id=278655940]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(618, 845)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane0/Display/Stage" unique_id=370334109]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=395727266]
+environment = SubResource("Environment_6c8bn")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=506599581]
+projection = 1
+current = true
+size = 8.0
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=561967581]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Floor" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=1074626693]
+mesh = SubResource("PlaneMesh_17jjx")
+
+[node name="Target" type="Sprite3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=1009187674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="Caster" type="Sprite3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=1283975325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="TorchLight" type="OmniLight3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=223881504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2, 1)
+light_color = Color(1, 0.7176471, 0.41960785, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=357755149]
+
+[node name="EffectSupport" type="Node3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=1169799987]
+
+[node name="PixelEffect" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane0/Display/Stage/World" unique_id=458445988]
+material_override = SubResource("ShaderMaterial_wmltu")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_arej4")
+
+[node name="EffectViewport" type="SubViewport" parent="Margin/Layout/Columns/Lane0" unique_id=1284937725]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane0/EffectViewport" unique_id=840459563]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane0/EffectViewport/World" unique_id=1094930319]
+environment = SubResource("Environment_mmqjf")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane0/EffectViewport/World" unique_id=54415255]
+projection = 1
+current = true
+size = 5.12
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane0/EffectViewport/World" unique_id=95424022]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane0/EffectViewport/World" unique_id=1244623989]
+
+[node name="Lane1" type="VBoxContainer" parent="Margin/Layout/Columns" unique_id=881781214 node_paths=PackedStringArray("stage_camera", "effect_camera", "stage_environment", "effect_environment", "stage_effects", "support_root", "isolated_effects", "effect_viewport", "pixel_surface", "floor_surface", "key_light", "effect_key", "title")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_51pme")
+style = 1
+stage_camera = NodePath("Display/Stage/World/Camera")
+effect_camera = NodePath("EffectViewport/World/Camera")
+stage_environment = NodePath("Display/Stage/World/Environment")
+effect_environment = NodePath("EffectViewport/World/Environment")
+stage_effects = NodePath("Display/Stage/World/Effects")
+support_root = NodePath("Display/Stage/World/EffectSupport")
+isolated_effects = NodePath("EffectViewport/World/Effects")
+effect_viewport = NodePath("EffectViewport")
+pixel_surface = NodePath("Display/Stage/World/PixelEffect")
+floor_surface = NodePath("Display/Stage/World/Floor")
+key_light = NodePath("Display/Stage/World/Key")
+effect_key = NodePath("EffectViewport/World/Key")
+title = NodePath("Title")
+
+[node name="Title" type="Label" parent="Margin/Layout/Columns/Lane1" unique_id=2090477545]
+layout_mode = 2
+tooltip_text = "Lights and ground decals keep their source rendering."
+theme_override_font_sizes/font_size = 18
+text = "Pixel render"
+horizontal_alignment = 1
+
+[node name="Display" type="SubViewportContainer" parent="Margin/Layout/Columns/Lane1" unique_id=910065150]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="Margin/Layout/Columns/Lane1/Display" unique_id=2142937717]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(619, 845)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane1/Display/Stage" unique_id=2127157859]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=617432939]
+environment = SubResource("Environment_f2jxp")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1740238785]
+projection = 1
+current = true
+size = 8.0
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1446725483]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Floor" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1617181134]
+mesh = SubResource("PlaneMesh_eye4m")
+
+[node name="Target" type="Sprite3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=2089239778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="Caster" type="Sprite3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1172297082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="TorchLight" type="OmniLight3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1703232134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2, 1)
+light_color = Color(1, 0.7176471, 0.41960785, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1267849766]
+
+[node name="EffectSupport" type="Node3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1321306084]
+
+[node name="PixelEffect" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane1/Display/Stage/World" unique_id=1347249314]
+material_override = SubResource("ShaderMaterial_mewxw")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_tvqlw")
+
+[node name="EffectViewport" type="SubViewport" parent="Margin/Layout/Columns/Lane1" unique_id=1748720638]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane1/EffectViewport" unique_id=105878662]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane1/EffectViewport/World" unique_id=636967844]
+environment = SubResource("Environment_7x3b0")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane1/EffectViewport/World" unique_id=1071831495]
+projection = 1
+current = true
+size = 5.12
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane1/EffectViewport/World" unique_id=1390721629]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane1/EffectViewport/World" unique_id=325896879]
+
+[node name="Lane2" type="VBoxContainer" parent="Margin/Layout/Columns" unique_id=1760582829 node_paths=PackedStringArray("stage_camera", "effect_camera", "stage_environment", "effect_environment", "stage_effects", "support_root", "isolated_effects", "effect_viewport", "pixel_surface", "floor_surface", "key_light", "effect_key", "title")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_51pme")
+style = 2
+stage_camera = NodePath("Display/Stage/World/Camera")
+effect_camera = NodePath("EffectViewport/World/Camera")
+stage_environment = NodePath("Display/Stage/World/Environment")
+effect_environment = NodePath("EffectViewport/World/Environment")
+stage_effects = NodePath("Display/Stage/World/Effects")
+support_root = NodePath("Display/Stage/World/EffectSupport")
+isolated_effects = NodePath("EffectViewport/World/Effects")
+effect_viewport = NodePath("EffectViewport")
+pixel_surface = NodePath("Display/Stage/World/PixelEffect")
+floor_surface = NodePath("Display/Stage/World/Floor")
+key_light = NodePath("Display/Stage/World/Key")
+effect_key = NodePath("EffectViewport/World/Key")
+title = NodePath("Title")
+
+[node name="Title" type="Label" parent="Margin/Layout/Columns/Lane2" unique_id=352070047]
+layout_mode = 2
+tooltip_text = "Lights and ground decals keep their source rendering."
+theme_override_font_sizes/font_size = 18
+text = "Pixel + palette"
+horizontal_alignment = 1
+
+[node name="Display" type="SubViewportContainer" parent="Margin/Layout/Columns/Lane2" unique_id=451608240]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="Margin/Layout/Columns/Lane2/Display" unique_id=1045273034]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(619, 845)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane2/Display/Stage" unique_id=986414256]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=1200381196]
+environment = SubResource("Environment_jbgul")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=832278895]
+projection = 1
+current = true
+size = 8.0
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=1031084659]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Floor" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=221036336]
+mesh = SubResource("PlaneMesh_k8d5m")
+
+[node name="Target" type="Sprite3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=320130735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="Caster" type="Sprite3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=1084542446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.6, 0)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_tr7nw")
+
+[node name="TorchLight" type="OmniLight3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=568137424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2, 1)
+light_color = Color(1, 0.7176471, 0.41960785, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=1460876784]
+
+[node name="EffectSupport" type="Node3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=1778717696]
+
+[node name="PixelEffect" type="MeshInstance3D" parent="Margin/Layout/Columns/Lane2/Display/Stage/World" unique_id=323257858]
+material_override = SubResource("ShaderMaterial_h0sd4")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_665fb")
+
+[node name="EffectViewport" type="SubViewport" parent="Margin/Layout/Columns/Lane2" unique_id=1191802743]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="World" type="Node3D" parent="Margin/Layout/Columns/Lane2/EffectViewport" unique_id=1254293782]
+
+[node name="Environment" type="WorldEnvironment" parent="Margin/Layout/Columns/Lane2/EffectViewport/World" unique_id=1373712382]
+environment = SubResource("Environment_58pc0")
+
+[node name="Camera" type="Camera3D" parent="Margin/Layout/Columns/Lane2/EffectViewport/World" unique_id=766161659]
+projection = 1
+current = true
+size = 5.12
+
+[node name="Key" type="DirectionalLight3D" parent="Margin/Layout/Columns/Lane2/EffectViewport/World" unique_id=1457920645]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(0.7137255, 0.76862746, 0.8156863, 1)
+light_energy = 0.32
+
+[node name="Effects" type="Node3D" parent="Margin/Layout/Columns/Lane2/EffectViewport/World" unique_id=229072248]
+
+[node name="Status" type="Label" parent="Margin/Layout" unique_id=612573222]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18

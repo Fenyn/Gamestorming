@@ -18,7 +18,7 @@ public static class FreeplayOptionRequirements
     public static IReadOnlyList<FreeplayRequirement> Check(FreeplayOption option, PF2eCharacter hero,
         HashSet<string> chosen)
     {
-        var feature = option.Factory();
+        var feature = FreeplayFaithSelections.Feature(option, hero);
         feature.LevelRequirement = option.Level;
         var errors = feature.GetPrerequisiteErrors(hero).ToHashSet();
         var facts = NativeFacts(option, feature).ToArray();

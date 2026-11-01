@@ -80,6 +80,11 @@ internal sealed class MovementActions
         return await Walk(character, dest, SpeedInTiles(character), "strides", triggersReactions, action: _stride);
     }
 
+    internal Task<ActionExecutionResult> ExecuteReadiedStride(ICharacter actor, PF2eVec destination, StrideAction action)
+        => MoveLegality.StrideBlockedReason(actor) != null || !action.CanPerform(actor)
+            ? Task.FromResult(ActionExecutionResult.Rejected)
+            : Walk(actor, destination, SpeedInTiles(actor), "strides", triggersReactions: true, action: action);
+
     /// <summary>Crawl to an adjacent tile (1 action, stays prone, provokes like any move action).</summary>
     internal async Task<ActionExecutionResult> ExecuteCrawl(ICharacter character, PF2eVec dest)
     {

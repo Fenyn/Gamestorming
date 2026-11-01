@@ -64,6 +64,17 @@ public partial class SquadAssemblySpike : SpikeBase
         screen.SavePath = SavePath; AddChild(screen);
         await WaitSeconds(1);
         var assembly = screen.GetNode<SquadAssembly>("%SquadAssembly");
+        if (OS.GetEnvironment("UNGILDED_CANTRIPS_ONLY") == "1")
+        {
+            await CheckCombatCantripSelection(screen, assembly, store);
+            screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); return;
+        }
+        if (OS.GetEnvironment("UNGILDED_FAITH_ONLY") == "1")
+        {
+            await CheckFaithSelection(screen, assembly, store);
+            await CheckFalseFaithSelection(screen, assembly, store);
+            screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); return;
+        }
         if (arkusParty)
         {
             Check("Arkus party uses four saved heroes", screen.Session.Progress.Party.SequenceEqual(new[] { "player", "flick", "tharr", "arkus" }));
@@ -75,7 +86,7 @@ public partial class SquadAssemblySpike : SpikeBase
             {
                 var card = arkusCards.GetChild<SquadCard>(i);
                 Check($"Arkus party card {i + 1} identity", card.GetNode<Label>("%HeroName").Text == names[i]);
-                Check($"Arkus party card {i + 1} loadout", card.GetNode<Button>("%Weapon").Text.Contains("Primary weapon")
+                Check($"Arkus party card {i + 1} loadout", card.GetNode<Button>("%Weapon").TooltipText.Contains("Primary weapon")
                     && card.GetNode<Label>("%Health").Text.EndsWith(" HP"));
             }
             if (!DisplayServer.GetName().Equals("headless"))
@@ -93,11 +104,17 @@ public partial class SquadAssemblySpike : SpikeBase
             {
                 var card = mixedCards.GetChild<SquadCard>(i);
                 Check($"mixed party card {i + 1} identity", card.GetNode<Label>("%HeroName").Text == names[i]);
-                Check($"mixed party card {i + 1} loadout", card.GetNode<Button>("%Weapon").Text.Contains("Primary weapon")
+                Check($"mixed party card {i + 1} loadout", card.GetNode<Button>("%Weapon").TooltipText.Contains("Primary weapon")
                     && card.GetNode<Label>("%Health").Text.EndsWith(" HP"));
             }
             if (!DisplayServer.GetName().Equals("headless"))
                 SaveViewportCapture(ShotPath.PathJoin("squad_mixed_party.png"));
+            screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            return;
+        }
+        if (OS.GetEnvironment("UNGILDED_ASSEMBLY_UI_ONLY") == "1")
+        {
+            await CheckAssemblyEditor(screen, assembly, store);
             screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             return;
         }
@@ -255,12 +272,13 @@ public partial class SquadAssemblySpike : SpikeBase
         cards.GetChild<SquadCard>(0).GetNode<Button>("%Identity").EmitSignal(Button.SignalName.Pressed);
         Check("identity opens character loadout", assembly.IsDetail && assembly.GetNode<Label>("%DetailTitle").Text == "Aldric");
         await Capture("squad_loadout.png");
-        assembly.Left.GetChildren().OfType<Button>().First(b => Caption(b).StartsWith("Off hand\n")).EmitSignal(Button.SignalName.Pressed);
+        assembly.GetNode<Button>("%SlotOffHand").EmitSignal(Button.SignalName.Pressed);
         var dagger = assembly.Left.GetChildren().OfType<Button>().First(b => Caption(b) == "Dagger");
         Press(dagger);
         assembly.Right.GetChildren().OfType<Button>().First(b => Caption(b) == "Equip").EmitSignal(Button.SignalName.Pressed);
         Check("loadout edits stay on the selected character", screen.Session.Progress.BuildFor("player").OffHand == "dagger"
             && assembly.IsDetail && assembly.GetNode<Label>("%DetailTitle").Text == "Aldric");
+        assembly.GetNode<Button>("%TabFeats").EmitSignal(Button.SignalName.Pressed);
         var feat = assembly.Left.GetChildren().OfType<AssemblyChoice>().First(b => b.GetNode<Label>("%ChoiceContext").Text.StartsWith("L1 "));
         var initialPicks = screen.Session.Progress.BuildFor("player").Picks.ToArray();
         Press(feat);
@@ -290,10 +308,13 @@ public partial class SquadAssemblySpike : SpikeBase
         await CheckRacketSelection(screen, assembly, store);
         await CheckInstinctSelection(screen, assembly, store);
         await CheckDoctrineSelection(screen, assembly, store);
+        await CheckFaithSelection(screen, assembly, store);
         await CheckEmblazonSelection(screen, assembly, store);
         await CheckTreatWoundsSelection(screen, assembly, store);
         await CheckSacredGroundSelection(screen, assembly, store);
+        await CheckFalseFaithSelection(screen, assembly, store);
         await CheckMinorMagicSelection(screen, assembly, store);
+        await CheckCombatCantripSelection(screen, assembly, store);
         screen.ShowRoster(1); await Capture("squad_roster.png");
         screen.ShowUnlocks(); await Capture("squad_unlocks.png");
         await CheckOptionRules(screen, assembly);

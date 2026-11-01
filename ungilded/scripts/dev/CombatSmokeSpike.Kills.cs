@@ -15,6 +15,8 @@ public partial class CombatSmokeSpike
         // The torch run spends the Friend's turn on its forecasts, so its fight may end the check window
         // without a kill; the default run keeps the kill as a requirement.
         if (TorchRun && deaths.Count == 0) GD.Print("[CombatSmoke] the torch run had no kill; kill checks skipped");
+        // The area template run fights the Large Sewer Tyrant, which the hero may not kill in the check window.
+        else if (AreaTemplatesRun && deaths.Count == 0) GD.Print("[CombatSmoke] the area template run had no kill; kill checks skipped");
         else Check($"the fight had a kill ({deaths.Count})", deaths.Count > 0);
         foreach (var (death, at) in deaths)
         {

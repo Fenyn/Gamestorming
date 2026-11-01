@@ -36,6 +36,7 @@ public partial class CombatScene
     /// <summary>Before the cancel: per-encounter subscriptions detach.</summary>
     private void OnEncounterStopping()
     {
+        _presenter?.StopSpellEffects();
         _logBridge?.Dispose();
         _logBridge = null;
         _hidden.Unwatch();

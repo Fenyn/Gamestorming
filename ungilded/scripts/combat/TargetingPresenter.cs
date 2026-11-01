@@ -68,6 +68,7 @@ public partial class TargetingPresenter : Node
         };
         controller.PathPreviewChanged += path => { Overlay.SetPathPreview(path); PreviewDestination(path); };
         controller.AreaPreviewChanged += tiles => Overlay.SetAreaPreview(tiles);
+        controller.AimCornerChanged += corner => Overlay.SetAimCorner(corner);
         controller.AttackPreviewChanged += preview =>
         {
             Forecasts.Show(preview);
@@ -99,6 +100,18 @@ public partial class TargetingPresenter : Node
     public void Hover(PF2eVec? tile)
     {
         if (_stagedTile == null) Encounter.Controller?.TileHovered(tile);
+    }
+
+    /// <summary>Forward the intersection nearest the pointer unless a staged order holds the aim.</summary>
+    public void HoverCorner(PF2eVec? corner)
+    {
+        if (_stagedTile == null) Encounter.Controller?.CornerHovered(corner);
+    }
+
+    /// <summary>Forward the pointer's ground point (grid units) unless a staged order holds the aim.</summary>
+    public void HoverPoint(Vector2? point)
+    {
+        if (_stagedTile == null) Encounter.Controller?.PointHovered(point is { } p ? new PF2e.Vector2(p.X, p.Y) : null);
     }
 
     /// <summary>A board click: picks a party member, stages an order, confirms a staged one, or

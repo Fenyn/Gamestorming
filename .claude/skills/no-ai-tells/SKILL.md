@@ -86,10 +86,23 @@ placeholder brackets like `[character name]`.
 argument", "the trap is", "the real question is", "the honest answer is", "to be clear", "let me be
 direct", and "real" or "actual" used for emphasis.
 
+## 7. Orwell's rules (repo CLAUDE.md)
+
+1. Never use a metaphor, simile, or other figure of speech which you are used to seeing in print.
+2. Never use a long word where a short one will do.
+3. If it is possible to cut a word out, always cut it out.
+4. Never use the passive where you can use the active.
+5. Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday
+   English equivalent.
+6. Break any of these rules sooner than say anything outright barbarous.
+
+Game rule names and keywords are labels and are exempt from rule 5. A character's voice may break
+rules 1 to 5 on purpose.
+
 ## How to use it
 
 1. Before writing, decide what the reader needs and does not already know. If nothing, write
    nothing (CLAUDE.md "A screen is not a narrator").
 2. Write the plain version first.
-3. Read it against sections 1 to 6. For dialogue, also follow the `ivalice` skill.
+3. Read it against sections 1 to 7. For dialogue, also follow the `ivalice` skill.
 4. Fix anything the hook reports, or say in your message why a hit was kept.

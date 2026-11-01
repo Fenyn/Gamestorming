@@ -109,7 +109,7 @@ public partial class SquadAssemblySpike
                 && !progress.Heroes.Contains("aldric"));
             screen.ShowSpellbook("fenwick", 1); await WaitSeconds(.1f);
             CheckSpellRankBounds(ui, resolution); CheckSpellBarBounds(ui, resolution);
-            screen.ShowCharacter("fenwick");
+            screen.ShowCharacterFeats("fenwick");
             Check($"leaving spellbook restores option menus at {resolution}", !ui.SpellRanks.Visible && !ui.SlotBar.Visible);
         }
     }
@@ -120,7 +120,7 @@ public partial class SquadAssemblySpike
         var locked = FreeplayRoster.All.First(entry => !progress.Heroes.Contains(entry.Id)
             && Ungilded.Presets.PresetCharacters.BuildFreeplay(progress.PreviewBuild(entry.Id), progress.StartingLevel).Spellcasting != null);
         screen.Save(); string save = SpellSave(); int builds = progress.Builds.Count;
-        screen.ShowCharacter(locked.Id);
+        screen.ShowCharacterFeats(locked.Id);
         var slot = FreeplayOptions.Slots(locked.Id, progress.StartingLevel).First();
         OpenBuildChoices(screen, ui, locked.Id, slot.Level, slot.Kind);
         Check("locked character feat preview has no legal assignment action", !Descendants<Button>(ui.Right).Any(button => button.Text == "Assign" && !button.Disabled));
@@ -146,7 +146,7 @@ public partial class SquadAssemblySpike
     { screen.ShowUnlocks(); SelectChoice(ui.Left, category); SelectChoice(ui.Middle, title); }
     private static void OpenBuildChoices(FreeplayDirector screen, SquadAssembly ui, string hero, int level, string kind)
     {
-        screen.ShowCharacter(hero);
+        screen.ShowCharacterFeats(hero);
         Press(Descendants<AssemblyChoice>(ui.Left).Single(row => row.GetNode<Label>("%ChoiceContext").Text == $"L{level} {kind}"));
         Press(Descendants<Button>(ui.Right).Single(button => button.Text is "Choose feat" or "Change feat"));
     }

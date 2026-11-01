@@ -35,7 +35,7 @@ public static class FreeplayEquipment
         return build.OffHand ?? FreeplayLights.DefaultOffHand(hero);
     }
     public static string OffHandName(string id) => string.IsNullOrEmpty(id) ? "Free hand"
-        : IsShieldSelection(id) ? ShieldSelectionName(id) : FreeplayLights.IsLight(id) ? FreeplayLights.Name(id) : Presets.RosterFeats.Name(id);
+        : id == FreeplaySymbols.SelectionId ? "Religious symbol" : IsShieldSelection(id) ? ShieldSelectionName(id) : FreeplayLights.IsLight(id) ? FreeplayLights.Name(id) : Presets.RosterFeats.Name(id);
     private static IEnumerable<ImportedEquipment> BasicArmors => GameDataLoader.Equipment
         .Where(e => !string.IsNullOrEmpty(Id(e)) && e.IsArmor && e.Rarity == "common" && e.PotencyRune == 0 && e.ResilientRune == 0
             && e.PropertyRunes.Count == 0 && string.IsNullOrEmpty(e.MaterialType) && !e.Traits.Contains("magical"))
@@ -75,7 +75,7 @@ public static class FreeplayEquipment
         var weapon = GameDataLoader.FindEquipment(id)?.ToWeaponDefinition();
         return weapon != null && PF2e.Utilities.WeaponAttackCalculator.ResolveWeaponProficiency(
             hero.Stats.CharacterClass, hero.Stats.Level, new PF2e.Equipment.WeaponInstance(weapon),
-            favoredWeapon: hero.BuildChoices?.GetFavoredWeapon(), features: hero.Features)
+            favoredWeapon: PF2e.Utilities.FavoredWeaponRules.ForWeapon(hero, weapon), features: hero.Features)
             >= ProficiencyLevel.Trained;
     }
     public static IEnumerable<FreeplayBlueprint> Available(FreeplayHero hero, FreeplayProgress progress)

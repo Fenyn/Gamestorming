@@ -57,6 +57,7 @@ public partial class FreeplayDirector : Node3D
         _assembly = GetNode<SquadAssembly>("%SquadAssembly");
         _runScreen = GetNode<Control>("%Screen");
         _assembly.EditRequested += slot => Guard(() => ShowCharacter(Session.Progress.Party[slot]));
+        _assembly.ReadinessRequested += slot => Guard(() => ShowReadyChoice(Session.Progress.Party[slot]));
         _assembly.EquipmentRequested += (slot, equipment) => Guard(() => ShowEquipment(Session.Progress.Party[slot], equipment));
         _assembly.SpellbookRequested += slot => Guard(() => ShowSpellbook(Session.Progress.Party[slot]));
         _assembly.SpellRankRequested += rank => Guard(() => ShowSpellbook(_selectedHero, rank));
@@ -68,6 +69,7 @@ public partial class FreeplayDirector : Node3D
         _assembly.BlueprintsRequested += () => Guard(ShowBlueprints);
         _assembly.AchievementsRequested += () => Guard(() => ShowAchievements());
         _assembly.BestiaryRequested += () => Guard(() => ShowBestiary());
+        WireCharacterEditor();
         _assembly.TitleRequested += () => Guard(() => { Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
         GetNode<Button>("%TitleButton").Pressed += () => Guard(() =>
         { if (_loaded) Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
@@ -82,6 +84,7 @@ public partial class FreeplayDirector : Node3D
             if (Session.Progress.Run == null) { Session.PrepareBuilds(); ShowCamp(); }
             else if (Session.Run.Current is { Kind: FreeplayNodeKind.Battle or FreeplayNodeKind.Boss } && !Session.Run.CurrentResolved) StartFight();
             else ShowRun();
+            Ungilded.Dev.DevJumpMenu.Instance?.BindFreeplay(this);
         });
     }
     /// <summary>Every map screen handler runs here, with its fault shown.</summary>
@@ -161,6 +164,7 @@ public partial class FreeplayDirector : Node3D
     });
     public override void _ExitTree()
     {
+        Ungilded.Dev.DevJumpMenu.Instance?.UnbindFreeplay(this);
         SetPauseAbandon(false);
         // Fights resume from their entry checkpoint; never save half a turn or a different draft.
         if (_loaded && (_combat == null || _ui.Visible || _combatFinished))

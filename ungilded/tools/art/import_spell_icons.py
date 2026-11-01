@@ -1,95 +1,87 @@
-"""Copy authored Raven spell icons and rebuild the shared spell icon resource."""
+"""Import reviewed Raven artwork for each executable Ungilded spell."""
 
-from pathlib import Path
 import argparse
+import json
 import shutil
-
+from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = Path(
-    r"F:\UnityNVME\Art\Sprites\Raven Megapack\Icons Premium\Separated Files\64x64"
-)
-
-# Each entry keeps the shipped file name and adds its executable spell IDs.
-ICONS = {
-    "divine-lance": (4001, ["preset-divine-lance"]),
-    "electric-arc": (3521, ["preset-electric-arc"]),
-    "ignition": (3489, ["preset-ignition", "elemental-toss"]),
-    "daze": (4385, ["preset-daze", "amped-daze"]),
-    "frostbite": (4321, ["preset-frostbite", "clinging-ice"]),
-    "heal": (3105, ["preset-heal"]),
-    "fear": (3969, ["preset-fear"]),
-    "breathe-fire": (4129, ["preset-breathe-fire"]),
-    "telekinetic-projectile": (2849, ["preset-telekinetic-projectile"]),
-    "force-barrage": (3777, ["preset-force-barrage"]),
-    "force-bolt": (3681, ["preset-force-bolt"]),
-    "fireball": (3009, ["preset-fireball"]),
-    "needle-darts": (2819, ["freeplay-needle-darts"]),
-    "shocking-grasp": (3523, ["freeplay-shocking-grasp"]),
-    "harm": (4267, ["freeplay-harm"]),
-    "acid-arrow": (2825, ["freeplay-acid-arrow"]),
-    "sudden-bolt": (3535, ["freeplay-sudden-bolt"]),
-    "lightning-bolt": (3525, ["freeplay-lightning-bolt"]),
-    "enfeeble": (4389, ["freeplay-enfeeble"]),
-    "scorching-ray": (3491, ["freeplay-scorching-ray"]),
-    "slow": (4391, ["freeplay-slow"]),
-    "thunderstrike": (3527, ["freeplay-thunderstrike"]),
-    "grim-tendrils": (4271, ["freeplay-grim-tendrils"]),
-    "inner-radiance-torrent": (3129, ["freeplay-inner-radiance-torrent"]),
-    "searing-light": (3127, ["freeplay-searing-light"]),
-    "soothe": (3116, ["preset-soothe"]),
-    "haunting-hymn": (3331, ["feat-haunting-hymn"]),
-    "timber": (2849, ["feat-timber"]),
-    "caustic-blast": (4079, ["feat-caustic-blast"]),
-    "void-warp": (4425, ["feat-void-warp"]),
-    "spell": (2977, []),
-}
+DATA = Path(__file__).resolve().parent
+DEFAULT_SOURCE = Path(r"F:\UnityNVME\Art\Sprites\Raven Megapack\Icons Premium\Separated Files\64x64")
+FALLBACK = 2977
 
 
-def import_icons(source: Path) -> None:
+def read_assignments():
+    inventory = json.loads((DATA / "spell_icon_inventory.json").read_text(encoding="utf-8"))
+    assignments = {}
+    for filename in ("spell_icons_a_m.json", "spell_icons_n_z.json"):
+        batch = json.loads((DATA / filename).read_text(encoding="utf-8"))
+        duplicate = assignments.keys() & batch.keys()
+        if duplicate:
+            raise ValueError(f"Duplicate spell assignments: {sorted(duplicate)}")
+        assignments.update(batch)
+    expected = {entry["id"] for entry in inventory["spells"]}
+    for spell, choice in assignments.items():
+        if choice["icon"] == FALLBACK or not choice["reason"].strip():
+            raise ValueError(f"Spell needs a reviewed icon and reason: {spell}")
+    if expected != assignments.keys():
+        raise ValueError(f"Missing: {sorted(expected - assignments.keys())}; extra: {sorted(assignments.keys() - expected)}")
+    aliases = {}
+    for entry in inventory["spells"]:
+        canonical = entry["id"]
+        for alias in [canonical, *entry["aliases"]]:
+            number = assignments[canonical]["icon"]
+            if alias in aliases and aliases[alias] != number:
+                raise ValueError(f"Conflicting icon for {alias}")
+            aliases[alias] = number
+    return assignments, aliases
+
+
+def import_icons(source: Path, check: bool = False):
+    assignments, aliases = read_assignments()
+    numbers = sorted({FALLBACK, *aliases.values()})
+    for number in numbers:
+        if not (source / f"c{number}.png").is_file():
+            raise FileNotFoundError(source / f"c{number}.png")
     output = PROJECT / "assets/icons/spells"
-    output.mkdir(parents=True, exist_ok=True)
-    for name, (number, _) in ICONS.items():
-        shutil.copyfile(source / f"c{number}.png", output / f"{name}.png")
-
     lines = [
-        f'[gd_resource type="Resource" script_class="SpellIconCatalog" load_steps={len(ICONS) + 2} format=3]',
-        "",
-        '[ext_resource type="Script" path="res://scripts/ui/SpellIconCatalog.cs" id="1"]',
+        f'[gd_resource type="Resource" script_class="SpellIconCatalog" load_steps={len(numbers) + 2} format=3]',
+        '', '[ext_resource type="Script" path="res://scripts/ui/SpellIconCatalog.cs" id="1"]',
     ]
-    for name in ICONS:
-        lines.append(
-            f'[ext_resource type="Texture2D" path="res://assets/icons/spells/{name}.png" id="{name}"]'
-        )
-    lines.extend(["", "[resource]", 'script = ExtResource("1")', "Icons = Dictionary[String, Texture2D]({"])
-    aliases = []
-    for name, (_, ids) in ICONS.items():
-        if name != "spell":
-            aliases.extend(f'"{spell_id}": ExtResource("{name}")' for spell_id in [name, *ids])
-    lines.extend(",\n".join(aliases).splitlines())
-    lines.extend(["})", 'Fallback = ExtResource("spell")', ""])
-    (PROJECT / "assets/ui/spell_icons.tres").write_text("\n".join(lines), encoding="utf-8")
+    lines.extend(f'[ext_resource type="Texture2D" path="res://assets/icons/spells/raven_{n}.png" id="c{n}"]' for n in numbers)
+    lines.extend(['', '[resource]', 'script = ExtResource("1")', 'Icons = Dictionary[String, Texture2D]({'])
+    lines.append(',\n'.join(f'"{alias}": ExtResource("c{number}")' for alias, number in sorted(aliases.items())))
+    lines.extend(['})', f'Fallback = ExtResource("c{FALLBACK}")', ''])
+    resource = '\n'.join(lines)
+    destination = PROJECT / "assets/ui/spell_icons.tres"
+    if check:
+        if destination.read_text(encoding="utf-8") != resource:
+            raise ValueError("spell_icons.tres differs from reviewed assignments; rerun importer")
+        for number in numbers:
+            if (output / f"raven_{number}.png").read_bytes() != (source / f"c{number}.png").read_bytes():
+                raise ValueError(f"Imported artwork differs: c{number}")
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+        for number in numbers:
+            shutil.copyfile(source / f"c{number}.png", output / f"raven_{number}.png")
+        destination.write_text(resource, encoding="utf-8", newline="\n")
+        notes = [
+            '# Spell icon sources', '',
+            'Artwork is copied unchanged from the local Raven Megapack, Icons Premium / Separated Files / 64x64.', '',
+            'Rebuild with `python tools/art/import_spell_icons.py`. Use `--source` to select the pack directory and `--check` to verify the imported files.', '',
+            'The assignments and visual reasons are in `tools/art/spell_icons_a_m.json` and `spell_icons_n_z.json`. `spell_icon_inventory.json` records executable spell IDs and aliases. The runtime `spell_icon_spike` checks these against the current spell catalogs.', '',
+            'Heightened casts and alternate action costs share their spell icon. Related effects can share artwork. Unknown IDs use the magic-seal fallback.', '',
+            'Each `raven_N.png` is the pack file `cN.png`. The table records each spell and source.', '',
+            '| Spell ID | Source |', '| --- | --- |',
+        ]
+        notes.extend(f'| `{spell}` | `c{assignment["icon"]}.png` |' for spell, assignment in sorted(assignments.items()))
+        (output / 'README.md').write_text('\n'.join(notes) + '\n', encoding='utf-8', newline='\n')
+    print(f'{"Verified" if check else "Imported"} {len(assignments)} spell assignments, {len(aliases)} IDs, {len(numbers)} textures')
 
-    provenance = [
-        "Spell icons copied unchanged from the locally supplied Raven Megapack, Icons Premium / Separated Files / 64x64.",
-        "",
-        "Rebuild with `python tools/art/import_spell_icons.py` from the project directory. Use `--source` to set the source folder.",
-        "",
-        "Source mapping:",
-        "",
-    ]
-    provenance.extend(f"- `{name}.png`: `c{number}.png`" for name, (number, _) in ICONS.items())
-    provenance.extend([
-        "",
-        "The spell catalog shares artwork across rank and action-cost variants. Unknown spells use spell.png.",
-        "Elemental Toss uses Ignition, Clinging Ice uses Frostbite, and Amped Daze uses Daze because each pair shares its spell family.",
-        "Timber and Telekinetic Projectile share the authored wooden spike icon.",
-        "",
-    ])
-    (output / "README.md").write_text("\n".join(provenance), encoding="utf-8")
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
-    import_icons(parser.parse_args().source)
+    parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    import_icons(args.source, args.check)

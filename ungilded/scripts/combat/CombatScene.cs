@@ -18,6 +18,7 @@ namespace Ungilded.Combat;
 public partial class CombatScene : Node3D
 {
     [Export] public bool EncounterIntroEnabled { get; set; } = true;
+    [Export] public Ungilded.Fx.SpellVfxLibrary? SpellEffects { get; set; }
     /// <summary>False when the host shows its own defeat screen (the run end).</summary>
     [Export] public bool DefeatBannerEnabled { get; set; } = true;
     [Export(PropertyHint.Range, "0,2,0.05")] public float AiActionDelaySeconds { get; set; } = 0.6f;
@@ -184,6 +185,7 @@ public partial class CombatScene : Node3D
         _cameraRig.FrameBoard(GridSpace.BoardCenter(setup.GridWidth, setup.GridHeight, heights),
             setup.GridWidth, setup.GridHeight);
         SpawnUnits();
+        _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);
         NoteEncountered();

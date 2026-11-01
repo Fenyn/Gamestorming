@@ -21,7 +21,7 @@ namespace Ungilded.Data;
 /// focus spells are not authored (Domain Initiate is not part of the locked combos); the domains
 /// carry ids/names only.
 /// </summary>
-public static class PresetDeities
+public static partial class PresetDeities
 {
     private static DeityDefinition? _aveline;
 
@@ -47,11 +47,13 @@ public static class PresetDeities
         DisplayName = "Aveline, the Lady of Dawn",
 
         DivineFontType = DivineFontType.Heal,
+        AllowedFonts = [DivineFontType.Heal],
         // Same instance as the preset Heal spell's SpellDefinition.Identity (reference-compared).
         FontSpellIdentity = PresetSpells.HealIdentity,
 
         AllowedSanctification = SanctificationType.Holy,
         LegacyGoodAligned = true,
+        AllowedFollowerAlignments = [LegacyAlignment.LawfulGood, LegacyAlignment.NeutralGood, LegacyAlignment.ChaoticGood],
 
         // Scimitar (martial sword) — resolved from the pack so the equipped weapon and the
         // favored weapon are the same definition instance (see BuildTharr).

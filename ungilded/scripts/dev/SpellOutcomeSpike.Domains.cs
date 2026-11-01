@@ -1,16 +1,19 @@
 using System.Linq;
 using System.Threading.Tasks;
 using PF2e.Actions;
+using PF2e.CharacterComponents;
 using PF2e.Conditions;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Grid;
+using PF2e.Equipment;
 using PF2e.RuleEvents;
 using PF2e.Spellcasting;
 using PF2e.Spellcasting.Catalog.Spells.Domains;
 using PF2e.Spellcasting.Effects;
 using PF2e.Utilities;
 using Ungilded.Combat;
+using Ungilded.Data;
 
 namespace Ungilded.Dev;
 
@@ -19,6 +22,13 @@ public partial class SpellOutcomeSpike
     private async Task CheckDomainSpells(BattleGrid grid)
     {
         var caster = Caster(); caster.Stats.Level = 6;
+        caster.Stats.CharacterClass.ClassName = "Cleric";
+        caster.Spellcasting.Sources[0].Tradition = SpellcastingTradition.Divine;
+        caster.BuildChoices = new() { Deity = PresetDeities.Aveline };
+        caster.Appendages = new AppendageTracker();
+        var symbol = new ItemInstance(new MiscItemDefinition { ItemId = "religious-symbol-wooden", ItemName = "Religious symbol" });
+        ReligiousSymbolRules.Bind(symbol, caster.BuildChoices.Deity.DefinitionId);
+        caster.Appendages.SetOffHand(symbol);
         var target = Caster(); target.TeamId = 2; var ally = Caster();
         grid.PlaceCreature(caster, new(0, 2)); grid.PlaceCreature(target, new(4, 2)); grid.PlaceCreature(ally, new(1, 2));
         foreach (var actor in new[] { caster, target, ally }) _runtime.World.Registry.Register(actor);

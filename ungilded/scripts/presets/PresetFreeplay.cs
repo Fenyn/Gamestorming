@@ -16,11 +16,16 @@ namespace Ungilded.Presets;
 
 public static partial class PresetCharacters
 {
+    private static SpellIdentity? FontIdentity(PF2eCharacter hero) => hero.BuildChoices?.ChosenDivineFont is { } font
+        ? font == DivineFontType.Heal ? DivineSpellCatalog.HealIdentity : DivineSpellCatalog.HarmIdentity
+        : hero.BuildChoices?.Deity?.FontSpellIdentity;
+
     /// <summary>Freeplay owns every chosen feat. None of the preset tracks are replayed.</summary>
     public static PF2eCharacter BuildFreeplay(FreeplayBuild build, int level)
     {
         var h = FreeplayRoster.Find(build.HeroId);
         PresetSpells.EnsureRegistered();
+        var deity = h.Class == "Cleric" ? FreeplayFaith.Deity(build) : null;
         var definition = h.Class switch
         {
             "Fighter" => PresetClasses.BuildFighter(),
@@ -28,16 +33,18 @@ public static partial class PresetCharacters
             "Barbarian" => FreeplayInstincts.Class(build, level),
             "Sorcerer" => FreeplayBloodlines.Class(build, level),
             "Cleric" => PresetClasses.BuildCleric().ResolveSubclass(FreeplayDoctrines.Subclass(build)),
-            "Wizard" => PresetClasses.BuildWizard().ResolveSubclass(PresetClasses.BuildBattleMagicSubclass()),
+            "Wizard" => FreeplayWizardChassis.Class(build, level),
             _ => WayfarerClasses.Build(h.Class, level),
         };
-        string weaponId = string.IsNullOrEmpty(build.Weapon) ? h.Weapon : build.Weapon;
+        string weaponId = string.IsNullOrEmpty(build.Weapon) ? deity != null ? FreeplayFaith.StarterWeapon(build) : h.Weapon : build.Weapon;
         var weapon = h.Class == "Monk" && weaponId == "fist" ? WayfarerClasses.PowerfulFist() : FindWeapon(weaponId);
-        if (h.Class == "Cleric" && weaponId == h.Weapon) weapon = PresetDeities.Aveline.FavoredWeapon;
+        if (deity != null && weaponId == FreeplayFaith.StarterWeapon(build)) weapon = deity.FavoredWeapon;
         string offHand = build.OffHand ?? FreeplayLights.DefaultOffHand(h);
         if (weapon?.Hands == HandRequirement.TwoHands) offHand = "";
         string lightId = FreeplayLights.IsLight(offHand) ? offHand : "";
         if (lightId != "") offHand = "";
+        bool religiousSymbol = offHand == FreeplaySymbols.SelectionId;
+        if (religiousSymbol) offHand = "";
         string armor = FreeplayEquipment.ArmorId(build);
         var c = CharacterFactory.Build(new CharacterBuildSpec
         {
@@ -51,8 +58,14 @@ public static partial class PresetCharacters
             BuildChoices = new CharacterBuildChoices
             {
                 ChosenWeaponGroup = weapon?.Group ?? WeaponGroup.Sword,
-                Deity = h.Class == "Cleric" ? PresetDeities.Aveline : null,
-                Sanctification = h.Class == "Cleric" ? PresetDeities.Aveline.AllowedSanctification : SanctificationType.None,
+                Deity = deity,
+                ChosenDivineFont = deity != null ? FreeplayFaith.Font(build) : null,
+                LegacyAlignment = deity != null ? FreeplayFaith.Alignment(build) : null,
+                SecondaryDeity = deity != null ? FreeplayFaith.SecondaryDeity(build) : null,
+                SyncreticDomain = deity != null ? FreeplayFaith.SecondaryDomain(build) : null,
+                SplinterDomains = deity != null ? FreeplayFaith.SelectedDomains(build).ToList() : new(),
+                FaithRetrainingAllowed = build.SplinterRetrained,
+                Sanctification = deity != null ? FreeplayFaith.Sanctification(build) : SanctificationType.None,
             },
             ConfigureSpellcasting = (hero, stats) =>
             {
@@ -84,7 +97,8 @@ public static partial class PresetCharacters
                 var feature = new LeveledFeature { Level = n, Feature = option.Id == "minor-magic"
                     ? new PF2e.RuleEvents.Features.MinorMagicFeature(_ => FreeplayMinorMagic.Selection(build.MinorMagic ?? FreeplayMinorMagic.Default()))
                     : option.Id == "elemental-evolution" ? new PF2e.RuleEvents.Features.ElementalEvolutionFeature(
-                        FreeplayInstincts.EvolutionDamage(build.InstinctChoice, build.ElementalEvolutionDamage)) : option.Factory() };
+                        FreeplayInstincts.EvolutionDamage(build.InstinctChoice, build.ElementalEvolutionDamage))
+                    : FreeplayFaithSelections.Feature(option, c, pick.Level, build.SplinterRetrained) };
                 if (pick.Slot == FreeplayOptions.Archetype) c.Features.AddFreeArchetypeFeat(feature);
                 else c.Features.AddChosenFeat(feature);
                 c.Features.ResolveAndGrantFeatures();
@@ -99,7 +113,15 @@ public static partial class PresetCharacters
         if (FreeplayEmblazon.Item(c, build.Emblazon) is { } armament)
             EmblazonArmamentRules.Prepare(c, armament, EmblazonArmamentRules.PreparationTime);
         RefreshFreeplayCasting(c, build);
+        FreeplayWizardChassis.Prepare(c, build);
+        if (deity != null)
+        {
+            c.Skills.SetProficiency(deity.DivineSkill, ProficiencyLevel.Trained);
+            FreeplayFaith.Prepare(c, build);
+        }
         if (c.Skills.GetProficiency(Skill.Medicine) >= ProficiencyLevel.Trained) Ungilded.Rules.HealersToolkit.Give(c);
+        FreeplaySymbols.Materialize(c, religiousSymbol);
+        SpellcastingMaterials.Give(c);
         c.Health.Initialize();
         return c;
     }
@@ -155,6 +177,7 @@ public static partial class PresetCharacters
         FeatCantrips.Apply(c);
         FreeplaySpellbook.FillSlots(c, build);
         FreeplaySpellbook.Apply(c, build);
+        FreeplayPreparation.Apply(c, build);
         WayfarerCasting.RefreshSignatures(c);
     }
 }

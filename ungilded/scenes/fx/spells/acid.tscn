@@ -1,0 +1,1117 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/fx/StockSpellFx.cs" id="1_lboi7"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/spell_elemental_pool.gdshader" id="2_1mlmd"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/spell_elemental_liquid.gdshader" id="3_ck6hd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6lkg"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("2_1mlmd")
+shader_parameter/body_color = Color(0.07, 0.16, 0.025, 0.66)
+shader_parameter/rim_color = Color(0.36, 0.64, 0.07, 1)
+shader_parameter/age = null
+shader_parameter/oil = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ymd8c"]
+size = Vector2(1.4, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diahs"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8, 1, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ohils"]
+radius = 0.085
+height = 0.17
+radial_segments = 10
+rings = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tk0e"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.45, 0.73, 0.055, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_f1gkj"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k7ir6"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.45, 0.73, 0.055, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_q683y"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6losb"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.45, 0.73, 0.055, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wvfmk"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jw7fm"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2wm2n"]
+radius = 0.085
+height = 0.255
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bhutj"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5eswb"]
+radius = 0.105
+height = 0.315
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cptls"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5beh5"]
+radius = 0.085
+height = 0.255
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dvow"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_c1wy0"]
+radius = 0.105
+height = 0.315
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjht5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sjg1c"]
+radius = 0.085
+height = 0.255
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xnkxk"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_n621m"]
+radius = 0.105
+height = 0.315
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0483q"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ck6hd")
+shader_parameter/tint = Color(0.56, 0.79, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4rdwg"]
+radius = 0.085
+height = 0.255
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipnim"]
+transparency = 1
+cull_mode = 2
+vertex_color_use_as_albedo = true
+roughness = 0.95
+emission = Color(0.39, 0.64, 0.065, 0.7)
+emission_energy_multiplier = 0.0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_mdske"]
+offsets = PackedFloat32Array(0, 0.18, 0.65, 1)
+colors = PackedColorArray(0.6035, 0.766, 0.39225, 0.7, 0.39, 0.64, 0.065, 0.7, 0.27299997, 0.44799998, 0.0455, 0.7, 0.39, 0.64, 0.065, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d2pd1"]
+gradient = SubResource("Gradient_mdske")
+
+[sub_resource type="Curve" id="Curve_l51pu"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.152985, 1), 0.0, 0.0, 0, 0, Vector2(0.686567, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ti67e"]
+curve = SubResource("Curve_l51pu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_acobh"]
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 100.0
+initial_velocity_min = 0.45
+initial_velocity_max = 0.9
+gravity = Vector3(0, -2.6, 0)
+damping_min = 0.4
+damping_max = 1.0
+scale_min = 0.03
+scale_max = 0.055
+scale_curve = SubResource("CurveTexture_ti67e")
+color_ramp = SubResource("GradientTexture1D_d2pd1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fppak"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2oxcc"]
+_surfaces = [{
+"aabb": AABB(-1.15811, -1.02635, -4.7252e-08, 2.17129, 2.09224, 1.00998e-05),
+"format": 34896613377,
+"index_count": 18,
+"index_data": PackedByteArray("BAABAAcAAAAHAAEAAQADAAIABAADAAEABAAGAAUABgAEAAcA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("apP+/4cCAAAnQ/fuugIAAAAAzYBJAQAAFSTpJFoAAADqoQAAAAAAAPbrpTbZAAAA///keh8BAAAa8Oq7TgEAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0cvcu"]
+resource_name = "particle_circle_particle_circle"
+_surfaces = [{
+"aabb": AABB(-1.15811, -1.02635, -4.7252e-08, 2.17129, 2.09224, 1.00998e-05),
+"attribute_data": PackedByteArray("AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8="),
+"format": 34896613399,
+"index_count": 18,
+"index_data": PackedByteArray("BAABAAcAAAAHAAEAAQADAAIABAADAAEABAAGAAUABgAEAAcA"),
+"material": SubResource("StandardMaterial3D_fppak"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("apP+/4cC/n8nQ/fuugL+fwAAzYBJAf5/FSTpJFoA/n/qoQAAAAD+f/brpTbZAP5////keh8B/n8a8Oq7TgH+f/9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2oxcc")
+
+[sub_resource type="Animation" id="Animation_7rn0x"]
+length = 1.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ground/AcidResidue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ground/AcidResidue:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 1.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.026, 0), Vector3(0, 0.026, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ground/AcidResidue:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 1.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ground/AcidResidue:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.18, 0.27, 0.45, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.08, 0.08, 0.08), Vector3(1, 1, 1), Vector3(0.85, 0.85, 0.85), Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ground/AcidResidue:transparency")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 0.135, 0.59, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ground/AcidResidue:material_override:shader_parameter/age")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 1.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AcidContact:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.01, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AcidContact:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.01, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.02, 0), Vector3(0, 0.099999994, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AcidContact:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.01, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AcidContact:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.01, 0.038, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.05, 0.05, 0.05)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("AcidContact:transparency")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.01, 0.045, 0.08, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AcidSplash0:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.008, 0.448),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("AcidSplash0:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.008, 0.158, 0.448),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.14736976, -0.05, 0.062306933), Vector3(0.46053052, 0.06999999, 0.19470918), Vector3(0.6539533, -0.5, 0.27648702)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("AcidSplash0:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.008, 0.448),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.4, 0), Vector3(0, -0.4, -0.2)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("AcidSplash0:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.008, 0.078, 0.088, 0.228, 0.448),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(0.72, 0.25, 0.35), Vector3(0.72, 0.25, 0.35), Vector3(0.79200006, 0.1875, 0.2975), Vector3(0.15, 0.15, 0.15)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AcidSplash0:transparency")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.008, 0.043, 0.228, 0.448),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 1.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("AcidSplash1:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.473),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("AcidSplash1:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.033, 0.183, 0.473),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.14465155, 0.02, 0.06838078), Vector3(-0.45203608, 0.14, 0.21368995), Vector3(-0.64189124, -0.42999998, 0.3034397)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("AcidSplash1:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.033, 0.473),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -2.7, 0), Vector3(0, -2.7, -0.2)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("AcidSplash1:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.033, 0.103, 0.113, 0.253, 0.473),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(0.65, 0.28, 0.35), Vector3(0.65, 0.28, 0.35), Vector3(0.715, 0.21000001, 0.2975), Vector3(0.15, 0.15, 0.15)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("AcidSplash1:transparency")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.033, 0.068, 0.253, 0.473),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 1.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("AcidSplash2:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.058, 0.498),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("AcidSplash2:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.058, 0.208, 0.498),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.029841978, 0.09, -0.15719242), Vector3(0.09325619, 0.21000001, -0.49122632), Vector3(0.13242379, -0.35999998, -0.69754136)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("AcidSplash2:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0.058, 0.498),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -4.9, 0), Vector3(0, -4.9, -0.2)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("AcidSplash2:scale")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.058, 0.128, 0.138, 0.278, 0.498),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(0.58, 0.31, 0.35), Vector3(0.58, 0.31, 0.35), Vector3(0.638, 0.2325, 0.2975), Vector3(0.15, 0.15, 0.15)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("AcidSplash2:transparency")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0.058, 0.093, 0.278, 0.498),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 1.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("AcidDrop0:visible")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("AcidDrop0:position")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0.07, 0.25, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.35, 0.08, 0), Vector3(0.686, 0.33999997, 0), Vector3(0.90999997, -0.17999999, 0)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("AcidDrop0:rotation")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0.07, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("AcidDrop0:scale")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0.07, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("AcidDrop0:transparency")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0.07, 0.105, 0.335, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("AcidDrop1:visible")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.086, 0.616),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("AcidDrop1:position")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0.086, 0.266, 0.616),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.2580878, 0.08, 0.23641212), Vector3(-0.5058521, 0.33999997, 0.46336776), Vector3(-0.6710283, -0.17999999, 0.6146715)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("AcidDrop1:rotation")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0.086, 0.616),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("AcidDrop1:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0.086, 0.166, 0.616),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("AcidDrop1:transparency")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0.086, 0.121, 0.351, 0.466, 0.616),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("AcidDrop2:visible")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.102, 0.632),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("AcidDrop2:position")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0.102, 0.282, 0.632),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.030624645, 0.08, -0.3486576), Vector3(0.060024306, 0.33999997, -0.6833689), Vector3(0.07962408, -0.17999999, -0.9065098)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("AcidDrop2:rotation")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0.102, 0.632),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("AcidDrop2:scale")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0.102, 0.182, 0.632),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("AcidDrop2:transparency")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0.102, 0.137, 0.367, 0.482, 0.632),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("AcidDrop3:visible")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.118, 0.648),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("AcidDrop3:position")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0.118, 0.298, 0.648),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.21292295, 0.08, 0.27778375), Vector3(0.41732898, 0.33999997, 0.5444562), Vector3(0.55359966, -0.17999999, 0.72223777)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("AcidDrop3:rotation")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0.118, 0.648),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("AcidDrop3:scale")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0.118, 0.198, 0.648),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("AcidDrop3:transparency")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0.118, 0.153, 0.383, 0.498, 0.648),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("AcidDrop4:visible")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 0.134, 0.664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("AcidDrop4:position")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0.134, 0.314, 0.664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.34464076, 0.08, -0.061014373), Vector3(-0.67549586, 0.33999997, -0.119588174), Vector3(-0.89606595, -0.17999999, -0.15863737)]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("AcidDrop4:rotation")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0.134, 0.664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("AcidDrop4:scale")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0.134, 0.214, 0.664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("AcidDrop4:transparency")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0.134, 0.169, 0.399, 0.514, 0.664),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("AcidDrop5:visible")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("AcidDrop5:position")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0.15, 0.33, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.29534888, 0.08, -0.18780053), Vector3(0.5788838, 0.33999997, -0.36808902), Vector3(0.7679071, -0.17999999, -0.48828137)]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("AcidDrop5:rotation")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0.15, 0.68),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("AcidDrop5:scale")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0.15, 0.23, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("AcidDrop5:transparency")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0.15, 0.185, 0.415, 0.53, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("AcidDrop6:visible")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.696),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("AcidDrop6:position")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0.166, 0.346, 0.696),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.09093607, 0.08, 0.3379802), Vector3(-0.17823471, 0.33999997, 0.66244125), Vector3(-0.2364338, -0.17999999, 0.87874854)]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("AcidDrop6:rotation")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0.166, 0.696),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.35, 0.4, 0.25)]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("AcidDrop6:scale")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0.166, 0.246, 0.696),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(1, 1, 1), Vector3(0.18, 0.18, 0.18)]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("AcidDrop6:transparency")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0.166, 0.201, 0.431, 0.546, 0.696),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.1, 0.05, 1.0]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("CausticSpray:emitting")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.22),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("CausticLight:light_energy")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0, 0.01, 0.04, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.35, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a3ox8"]
+_data = {
+&"play": SubResource("Animation_7rn0x")
+}
+
+[node name="SpellAcid" type="Node3D" unique_id=1540149829 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+script = ExtResource("1_lboi7")
+Family = "acid"
+EmissionSeconds = 0.12
+Effect = NodePath("Effect")
+GroundAnchor = NodePath("Effect/Ground")
+TimelineEmitters = Array[NodePath]([NodePath("Effect/CausticSpray")])
+Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
+Draws = Array[NodePath]([NodePath("Effect/Ground/AcidResidue"), NodePath("Effect/AcidContact"), NodePath("Effect/AcidSplash0"), NodePath("Effect/AcidSplash1"), NodePath("Effect/AcidSplash2"), NodePath("Effect/AcidDrop0"), NodePath("Effect/AcidDrop1"), NodePath("Effect/AcidDrop2"), NodePath("Effect/AcidDrop3"), NodePath("Effect/AcidDrop4"), NodePath("Effect/AcidDrop5"), NodePath("Effect/AcidDrop6"), NodePath("Effect/CausticSpray")])
+Lights = Array[NodePath]([NodePath("Effect/CausticLight")])
+Lifetime = 1.8
+
+[node name="Effect" type="Node3D" parent="." unique_id=323057988]
+
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1213889331]
+
+[node name="AcidResidue" type="MeshInstance3D" parent="Effect/Ground" unique_id=545469338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_b6lkg")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ymd8c")
+
+[node name="AcidContact" type="MeshInstance3D" parent="Effect" unique_id=65216872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_diahs")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ohils")
+
+[node name="AcidSplash0" type="MeshInstance3D" parent="Effect" unique_id=1599424855]
+transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 0.14736976, -0.05, 0.062306933)
+visible = false
+material_override = SubResource("ShaderMaterial_6tk0e")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_f1gkj")
+
+[node name="AcidSplash1" type="MeshInstance3D" parent="Effect" unique_id=689272866]
+transform = Transform3D(-0.90407217, 0, -0.42737985, 0, 1, 0, 0.42737985, 0, -0.90407217, -0.14465155, 0.02, 0.06838078)
+visible = false
+material_override = SubResource("ShaderMaterial_k7ir6")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_q683y")
+
+[node name="AcidSplash2" type="MeshInstance3D" parent="Effect" unique_id=2117946243]
+transform = Transform3D(0.18651247, 0, 0.9824526, 0, 1, 0, -0.9824526, 0, 0.18651247, 0.029841978, 0.09, -0.15719242)
+visible = false
+material_override = SubResource("ShaderMaterial_6losb")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_wvfmk")
+
+[node name="AcidDrop0" type="MeshInstance3D" parent="Effect" unique_id=540901044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.08, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_jw7fm")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_2wm2n")
+
+[node name="AcidDrop1" type="MeshInstance3D" parent="Effect" unique_id=2051277457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2580878, 0.08, 0.23641212)
+visible = false
+material_override = SubResource("ShaderMaterial_bhutj")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_5eswb")
+
+[node name="AcidDrop2" type="MeshInstance3D" parent="Effect" unique_id=486222301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030624645, 0.08, -0.3486576)
+visible = false
+material_override = SubResource("ShaderMaterial_cptls")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_5beh5")
+
+[node name="AcidDrop3" type="MeshInstance3D" parent="Effect" unique_id=1618144001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21292295, 0.08, 0.27778375)
+visible = false
+material_override = SubResource("ShaderMaterial_8dvow")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_c1wy0")
+
+[node name="AcidDrop4" type="MeshInstance3D" parent="Effect" unique_id=825169058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34464076, 0.08, -0.061014373)
+visible = false
+material_override = SubResource("ShaderMaterial_kjht5")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_sjg1c")
+
+[node name="AcidDrop5" type="MeshInstance3D" parent="Effect" unique_id=1329561354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29534888, 0.08, -0.18780053)
+visible = false
+material_override = SubResource("ShaderMaterial_xnkxk")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_n621m")
+
+[node name="AcidDrop6" type="MeshInstance3D" parent="Effect" unique_id=645048534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09093607, 0.08, 0.3379802)
+visible = false
+material_override = SubResource("ShaderMaterial_0483q")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_4rdwg")
+
+[node name="CausticSpray" type="GPUParticles3D" parent="Effect" unique_id=315086902]
+layers = 2
+material_override = SubResource("StandardMaterial3D_ipnim")
+emitting = false
+amount = 14
+lifetime = 0.56
+one_shot = true
+explosiveness = 0.95
+randomness = 1.0
+fixed_fps = 60
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_acobh")
+draw_pass_1 = SubResource("ArrayMesh_0cvcu")
+metadata/timeline_emitter = true
+
+[node name="CausticLight" type="OmniLight3D" parent="Effect" unique_id=1243453802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(0.45, 0.8, 0.08, 1)
+light_energy = 0.0
+omni_range = 2.6
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1111664554]
+libraries/ = SubResource("AnimationLibrary_a3ox8")

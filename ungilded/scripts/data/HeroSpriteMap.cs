@@ -31,9 +31,10 @@ public static class HeroSpriteMap
         [PresetCharacters.FenwickId] = Root + "fenwick",
         ["arkus"] = Root + "arkus",
         ["flick"] = Root + "flick",
+        ["hilde-eidolon"] = Root + "slate_eidolon",
         [PresetCharacters.ElaraId] = Root + "elara",
-        [PresetCharacters.RavenId] = Root + "rogue",
-        [PresetCharacters.ThistleId] = Root + "recruit",
+        [PresetCharacters.RavenId] = Root + "raven",
+        [PresetCharacters.ThistleId] = Root + "thistle",
     };
 
     /// <summary>True when the folder holds a <c>sprite.tres</c> instead of a Mana Seed sheet.</summary>

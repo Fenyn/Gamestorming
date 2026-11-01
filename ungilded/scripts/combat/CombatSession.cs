@@ -205,7 +205,8 @@ public sealed partial class CombatSession
         _turnManager = _scope.Turns;
         _runtime.Events.StrikeResolved += OnStrikeResolved;
 
-        _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = () => _runtime.Cancellation.IsCancellationRequested || _pendingResult != BattleResult.InProgress };
+        _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = () => _runtime.Cancellation.IsCancellationRequested
+            || _pendingResult != BattleResult.InProgress || _turnManager.EndTurnRequested };
         PlayerActions = new PlayerActionExecutor(_runner, Grid, PresetSpells.Get);
         SubscribeChoices(_runtime.Choices);
         PlayerActions.ActionStarting = OnPlayerActionStarting;
@@ -343,6 +344,7 @@ public sealed partial class CombatSession
 
     private async Task RunCoreAsync(CancellationToken cancellationToken)
     {
+        _readyHostLoopActive = true;
         try
         {
             var all = new List<ICharacter>(_team1.Count + _team2.Count);
@@ -464,6 +466,7 @@ public sealed partial class CombatSession
             if (!_finished && !cancellationToken.IsCancellationRequested)
                 Finish(BattleResult.Team2Wins);
         }
+        finally { _readyHostLoopActive = false; }
     }
 
     /// <summary>The current actor died mid-turn: hold its turn for the scene's beat, unless the
@@ -607,7 +610,7 @@ public sealed partial class CombatSession
     {
         await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions));
         _runtime?.Lifetime.ThrowIfCancellationRequested();
-        if (actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0) await _ai.ExecuteTurn(actor);
+        if (actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0 && !_turnManager.EndTurnRequested) await _ai.ExecuteTurn(actor);
     }
 
     // ---------------------------------------------------------------- Helpers
@@ -617,6 +620,7 @@ public sealed partial class CombatSession
 
     private void HandleTurnStart(ICharacter character)
     {
+        if (_readiedTurnEndOwner != character) _readiedTurnEndOwner = null;
         _resumedActor = null;
         ReconcileOccupancy();
         TurnChanged?.Invoke();

@@ -42,7 +42,9 @@ public partial class ActionDetailCard : VBoxContainer
 
     private void FitRulesText()
     {
-        float height = Mathf.Min(_rulesText.GetCombinedMinimumSize().Y, RulesMaxHeight);
+        float contentHeight = _rulesText.GetCombinedMinimumSize().Y;
+        float height = RulesMaxHeight > 0 ? Mathf.Min(contentHeight, RulesMaxHeight) : contentHeight;
+        _rulesScroll.VerticalScrollMode = RulesMaxHeight > 0 ? ScrollContainer.ScrollMode.Auto : ScrollContainer.ScrollMode.Disabled;
         if (!Mathf.IsEqualApprox(_rulesScroll.CustomMinimumSize.Y, height))
             _rulesScroll.CustomMinimumSize = _rulesScroll.CustomMinimumSize with { Y = height };
     }

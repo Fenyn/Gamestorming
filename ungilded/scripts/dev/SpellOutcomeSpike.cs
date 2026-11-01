@@ -40,6 +40,7 @@ public partial class SpellOutcomeSpike : SpikeBase
         await CheckClericRestorativeBatch(grid);
         await CheckClericAlliedSaveBatch(grid);
         await CheckClericSharedBatch(grid);
+        await CheckClericFontBatch(grid);
         await CheckHostOutcomes(grid);
         await CheckPotencyBonus();
         await CheckPotencyConsumedRank();

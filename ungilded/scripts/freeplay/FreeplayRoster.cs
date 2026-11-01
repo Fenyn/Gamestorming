@@ -41,6 +41,24 @@ public sealed class FreeplayBuild
     public string Racket { get; set; } = "thief";
     public string Doctrine { get; set; } = "warpriest";
     public string DoctrineDomain { get; set; } = "healing";
+    public string Deity { get; set; } = "aveline";
+    public DivineFontType Font { get; set; } = DivineFontType.Heal;
+    public int? HealingFontSlots { get; set; }
+    public SanctificationType? Sanctification { get; set; }
+    public LegacyAlignment? Alignment { get; set; }
+    public bool LegacyEvilAligned
+    {
+        get => Alignment is LegacyAlignment.LawfulEvil or LegacyAlignment.NeutralEvil or LegacyAlignment.ChaoticEvil;
+        set
+        {
+            if (value && !LegacyEvilAligned) Alignment = LegacyAlignment.NeutralEvil;
+            else if (!value && LegacyEvilAligned) Alignment = LegacyAlignment.Neutral;
+        }
+    }
+    public string SyncreticDeity { get; set; } = "";
+    public string SyncreticDomain { get; set; } = "";
+    public List<string> SplinterDomains { get; set; } = new();
+    public bool SplinterRetrained { get; set; }
     public string Emblazon { get; set; } = "";
     public string Instinct { get; set; } = "fury";
     public string InstinctChoice { get; set; } = "";
@@ -52,8 +70,14 @@ public sealed class FreeplayBuild
     public FreeplayMinorMagicChoice? MinorMagic { get; set; }
     public List<FreeplaySpellPick> Spells { get; set; } = new();
     public List<FreeplayPick> Picks { get; set; } = new();
-    public FreeplayBuild Copy() => new() { HeroId = HeroId, Weapon = Weapon, OffHand = OffHand, Armor = Armor, Racket = Racket, MastermindSkill = MastermindSkill,
+    /// <summary>Wizard spellbook. Null uses the default book for the hero's level.</summary>
+    public FreeplayWizardBook? WizardBook { get; set; }
+    /// <summary>Wizard school and thesis. Null uses School of Battle Magic and Spell Blending.</summary>
+    public FreeplayWizardChoice? Wizard { get; set; }
+    public FreeplayBuild Copy() => new() { WizardBook = WizardBook?.Copy(), Wizard = Wizard?.Copy(), HeroId = HeroId, Weapon = Weapon, OffHand = OffHand, Armor = Armor, Racket = Racket, MastermindSkill = MastermindSkill,
         Doctrine = Doctrine, DoctrineDomain = DoctrineDomain, Emblazon = Emblazon, Instinct = Instinct, InstinctChoice = InstinctChoice,
+        Deity = Deity, Font = Font, HealingFontSlots = HealingFontSlots, Sanctification = Sanctification, Alignment = Alignment,
+        SyncreticDeity = SyncreticDeity, SyncreticDomain = SyncreticDomain, SplinterDomains = SplinterDomains.ToList(), SplinterRetrained = SplinterRetrained,
         ElementalEvolutionDamage = ElementalEvolutionDamage,
         Bloodline = Bloodline, BloodlineChoice = BloodlineChoice, Signatures = Signatures.Select(s => s with { }).ToList(),
         MinorMagic = MinorMagic?.Copy(), Spells = Spells.Select(p => p with { }).ToList(), Picks = Picks.Select(p => p with { }).ToList() };

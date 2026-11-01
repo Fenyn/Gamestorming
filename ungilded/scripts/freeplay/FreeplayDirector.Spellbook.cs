@@ -24,10 +24,12 @@ public partial class FreeplayDirector
         if (hero.Spellcasting is not { } casting) return;
         var rankLayout = FreeplaySpellbookLayout.Ranks(hero, MaximumLevel);
         rank = Math.Clamp(rank, 0, rankLayout.Count - 1);
+        if (rank == 0 && selectedId != null) selectedId = FreeplaySpellbook.NormalizeCantripId(selectedId);
         if (rankLayout[rank].CurrentPositionCount == 0 && !rankLayout[rank].IsAvailable)
             rank = rankLayout.FirstOrDefault(r => r.IsAvailable)?.Rank ?? 0;
         CampDetail($"{hero.Name}'s spellbook", $"{casting.PrimaryTradition}   /   "
             + (casting.IsPreparedCaster ? "Prepared spells" : "Spell repertoire"), true);
+        CharacterNavigation(heroId, "Spellbook", hero);
         SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
         string contextToken = Guid.NewGuid().ToString("N");
         var assigned = FreeplaySpellbook.Assigned(hero, rank);
@@ -46,6 +48,8 @@ public partial class FreeplayDirector
 
         _assembly.SpellRanks.Present(rank, rankLayout);
         CampHeading(_assembly.Left, "Spells");
+        if (p.Run == null && FreeplayPreparation.Applies(hero))
+            Button(_assembly.Left, "Edit spellbook", () => Guard(() => ShowCampWizardBook(heroId))).Name = "EditWizardBook";
         var count = CampContext(_assembly.Left, "");
         var palette = SpellbookPaletteLayoutScene.Instantiate<VBoxContainer>(); _assembly.Left.AddChild(palette);
         var emptyPreview = CampContext(_assembly.Middle, "No eligible spells");
@@ -214,7 +218,13 @@ public partial class FreeplayDirector
                 row.Name = $"Signature_{id}";
             }
         }
-        if (casting.DivineFont != null) CampContext(_assembly.SpellbookResources, $"Divine font   /   {casting.DivineFont.CurrentSlots} slots");
+        if (casting.DivineFont is { } font)
+        {
+            if (font.FontSpellIdentity != null) CampContext(_assembly.SpellbookResources,
+                $"Divine font   /   Heal {font.GetRemainingFontSlots(PF2e.Spellcasting.DivineSpellCatalog.HealIdentity)}   /   Harm {font.GetRemainingFontSlots(PF2e.Spellcasting.DivineSpellCatalog.HarmIdentity)}");
+            if (font.RestrictedGrantOwners.Count > 0) CampContext(_assembly.SpellbookResources,
+                $"Restricted slots   /   {font.CurrentSlots - font.FontSlotsRemaining}");
+        }
         _assembly.SetSpellbookResourcesVisible(_assembly.SpellbookResources.GetChildCount() > 0);
         RefreshRows(); RefreshSlots(); RefreshPreview();
 

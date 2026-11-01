@@ -27,12 +27,14 @@ public sealed class SpellZoneBridge : IDisposable
     public event Action? Changed;
 
     private readonly IDisposable _installation;
+    private readonly EncounterRuntime _runtime;
     private readonly SpellZoneGridSync _gridSync;
     private readonly System.Threading.CancellationTokenRegistration _release;
     private bool _disposed;
 
     private SpellZoneBridge(EncounterRuntime runtime, BattleGrid grid)
     {
+        _runtime = runtime;
         Registry = SpellZoneRegistry.For(runtime);
         _installation = SpellZoneRegistry.Install(runtime, grid);
         _gridSync = new SpellZoneGridSync(grid, Registry);
@@ -58,8 +60,12 @@ public sealed class SpellZoneBridge : IDisposable
         if (_disposed) return;
         _disposed = true;
         _release.Unregister();
-        _installation.Dispose();
-        Registry.Changed -= RaiseChanged;
-        _gridSync.Dispose();
+        using var cleanup = _runtime.EnterForCleanup();
+        try { _installation.Dispose(); }
+        finally
+        {
+            Registry.Changed -= RaiseChanged;
+            _gridSync.Dispose();
+        }
     }
 }

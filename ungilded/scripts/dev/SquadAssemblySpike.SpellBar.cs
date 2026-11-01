@@ -17,11 +17,13 @@ public partial class SquadAssemblySpike
             screen.ShowSpellbook("fenwick", 0); await WaitSeconds(.2f);
             build = screen.Session.Progress.BuildFor("fenwick");
             var slots = SpellSlots(ui);
+            int preparedCount = FreeplaySpellbook.Assigned(PresetCharacters.BuildFreeplay(build,
+                screen.Session.Progress.StartingLevel), 0).Count;
             var scroll = ui.SlotBar.Scroll;
             var bar = ui.SlotBar.GetGlobalRect();
             var header = ui.SlotBar.GetNode<Label>("%SlotBarTitle").GetGlobalRect();
             var last = slots.Last();
-            Check($"seven cantrips share one horizontal row at {resolution}", slots.Length >= 7
+            Check($"prepared cantrips share one horizontal row at {resolution}", preparedCount > 1 && slots.Length == preparedCount
                 && slots.All(s => Mathf.IsEqualApprox(s.GlobalPosition.Y, slots[0].GlobalPosition.Y))
                 && slots.Zip(slots.Skip(1)).All(pair => pair.First.GetGlobalRect().End.X <= pair.Second.GlobalPosition.X));
             CheckSpellBarBounds(ui, resolution);
@@ -36,7 +38,7 @@ public partial class SquadAssemblySpike
             await Capture($"spell_slots_cantrip_focus_{resolution.X}x{resolution.Y}.png");
             if (resolution == DetailResolutions[0])
             {
-                // The authored seven tiles fit the logical 1920px viewport at every window size.
+                // The default preparations fit the logical 1920px viewport at every window size.
                 // Constrain only this fixture's bar to exercise overflow with valid assignment indices.
                 float anchorRight = ui.SlotBar.AnchorRight;
                 ui.SlotBar.AnchorRight = .72f; scroll.ScrollHorizontal = 0;
@@ -84,7 +86,7 @@ public partial class SquadAssemblySpike
                 SaveViewportCapture(ShotPath.PathJoin("spell_slots_1280x720_settled.png"), new(1600, 900));
                 await ClickControl(ui.GetNode<Button>("%Back"));
                 Check("native Back click returns from the 720p spellbook to its caster", ui.GetNode<Label>("%DetailTitle").Text == "Fenwick"
-                    && ui.GetNode<Label>("%DetailSubtitle").Text.Contains("Starting loadout") && !ui.SlotBar.Visible);
+                    && ui.GetNode<Button>("%TabEquipment").ButtonPressed && !ui.SlotBar.Visible);
             }
             screen.ShowCharacter("fenwick"); await WaitSeconds(.1f);
             Check($"leaving spellbook removes its strip at {resolution}", !ui.SlotBar.Visible && SpellSlots(ui).Length == 0);

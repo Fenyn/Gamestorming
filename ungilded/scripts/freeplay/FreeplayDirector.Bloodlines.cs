@@ -12,7 +12,7 @@ public partial class FreeplayDirector
         if (FreeplayRoster.Find(heroId).Class != "Sorcerer") return;
         CampDetail(FreeplayRoster.Find(heroId).Name, "Sorcerer bloodline");
         _assembly.Stage.Focus(heroId);
-        SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
+        SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         string current = new SorcererChoice(build.Bloodline, build.BloodlineChoice).BloodlineId;
         var group = new ButtonGroup();
         foreach (string bloodline in FreeplayBloodlines.Available)
@@ -36,7 +36,7 @@ public partial class FreeplayDirector
                     var actor = PresetCharacters.BuildFreeplay(replacement, pick.Level);
                     if (FreeplayOptions.Eligible(replacement, new(pick.Level, pick.Slot), actor).Any(option => option.Id == pick.Option)) replacement.Picks.Add(pick);
                 }
-                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
             }, tooltip: FreeplayBloodlines.Description(bloodline), disabled: assigned || !p.Heroes.Contains(heroId) || p.Run != null);
             var choices = new ButtonGroup();
             foreach (string option in FreeplayBloodlines.Choices(bloodline))

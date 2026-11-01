@@ -15,7 +15,7 @@ public partial class SquadAssemblySpike
         int points = progress.Points;
         progress.Builds["arkus"] = new() { HeroId = "arkus", Weapon = original.Weapon, Picks =
             [new(1, FreeplayOptions.Class, "raging-intimidation"), new(1, FreeplayOptions.Fury, "sudden-charge")] };
-        screen.ShowCharacter("arkus"); await Capture("barbarian_instinct_loadout.png");
+        screen.ShowCharacterFeats("arkus"); await Capture("barbarian_instinct_loadout.png");
         Press(assembly.Left.GetChildren().OfType<Button>().Single(row => Caption(row).StartsWith("Instinct\n")));
         Check("Barbarian loadout opens instinct selection", assembly.GetNode<Label>("%DetailSubtitle").Text == "Barbarian instinct");
         Check("Instinct menu contains seven native instincts", assembly.Left.GetChildren().OfType<AssemblyChoice>().Select(row => row.Title).Order()

@@ -31,6 +31,9 @@ public abstract partial class OneShotFx : Node3D
     /// <summary>Total lifetime in seconds. The node frees itself when the tween ends.</summary>
     [Export] public float Lifetime { get; set; } = 0.5f;
 
+    /// <summary>Cosmetic staging only. The effect owns its delayed start and frees normally if cancelled.</summary>
+    public float PlaybackDelay { get; set; }
+
     /// <summary>Stand-in for "invisible" in a scale tween. A literal <see cref="Vector3.Zero"/> makes a
     /// singular billboard transform, which trips the renderer's determinant assertion.</summary>
     protected static readonly Vector3 NearZeroScale = Vector3.One * 0.001f;
@@ -38,7 +41,18 @@ public abstract partial class OneShotFx : Node3D
     public sealed override void _Ready()
     {
         AddToGroup(FxGroup);
+        if (PlaybackDelay > 0)
+        {
+            Hide();
+            var delay = CreateTween();
+            delay.TweenInterval(PlaybackDelay);
+            delay.TweenCallback(Callable.From(() => { Show(); StartEffect(); }));
+        }
+        else StartEffect();
+    }
 
+    private void StartEffect()
+    {
         var tween = CreateTween();
         tween.SetParallel(true);
         Build(tween);

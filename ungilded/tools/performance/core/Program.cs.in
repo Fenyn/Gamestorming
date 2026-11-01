@@ -1,0 +1,95 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using PF2e;
+using PF2e.Actions;
+using PF2e.Conditions;
+using PF2e.Core;
+using PF2e.Import;
+using PF2e.TurnManagement;
+using PF2e.Utilities;
+
+EncounterRuntime.StrictAmbient = true;
+string packs = args.Length > 0 ? Path.GetFullPath(args[0]) : @"F:\dev\Pf2e.Core\Data\pf2e-source\packs\pf2e";
+int samples = args.Length > 1 ? int.Parse(args[1]) : 7;
+int scale = args.Length > 2 ? int.Parse(args[2]) : 1;
+if (samples < 1 || scale < 1) throw new ArgumentOutOfRangeException();
+var results = new List<object>();
+long sink = 0;
+Console.WriteLine(JsonSerializer.Serialize(new { type = "environment", runtime = RuntimeInformation.FrameworkDescription,
+    os = RuntimeInformation.OSDescription, cpu_count = Environment.ProcessorCount, process_arch = RuntimeInformation.ProcessArchitecture.ToString(),
+    core_assembly = typeof(CreatureFactory).Assembly.Location, configuration = "Release", packs, samples, scale, utc = DateTimeOffset.UtcNow }));
+
+Measure("conditions_import", 1, () => { ConditionDatabase.Instance = GameDataLoader.LoadConditions(Path.Combine(packs, "conditions")); return ConditionDatabase.Instance.Conditions.Count; });
+Measure("equipment_import_and_index", 1, () => { GameDataLoader.LoadEquipment(Path.Combine(packs, "equipment")); return GameDataLoader.Equipment.Count; });
+foreach (string pack in new[] { "pathfinder-monster-core", "pathfinder-bestiary" })
+{
+    var files = Directory.GetFiles(Path.Combine(packs, pack), "*.json");
+    var skippedFiles = new Dictionary<string, string>();
+    Measure(pack + "_import", 1, () =>
+    {
+        int loaded = 0;
+        foreach (string file in files)
+        {
+            try { if (CreatureImporter.Import(file) != null) loaded++; }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { skippedFiles[file] = ex.GetType().Name + ": " + ex.Message; }
+        }
+        return loaded;
+    });
+    Console.WriteLine(JsonSerializer.Serialize(new { type = "import_diagnostics", pack, file_count = files.Length, skipped = skippedFiles }));
+}
+var definition = GameDataLoader.LoadCreature(Path.Combine(packs, "pathfinder-monster-core", "goblin-warrior.json"));
+using (var runtime = new EncounterRuntime(seed: 42))
+using (runtime.Enter())
+{
+    var registry = new CombatantRegistry();
+    runtime.World.Registry = registry;
+    var turns = new TurnManager(runtime, registry);
+    runtime.World.Turns = turns;
+    Measure("goblin_factory_warm_definition", 1000 * scale, () => CreatureFactory.Create(definition, 1).Health.MaxHP);
+    var first = CreatureFactory.Create(definition, 1);
+    var second = CreatureFactory.Create(definition, 2);
+    first.GridPosition = new Vector2Int(0, 0);
+    second.GridPosition = new Vector2Int(1, 0);
+    turns.StartEncounter(new List<ICharacter> { first, second });
+    ICharacter actor = turns.CurrentTurn.Character;
+    ICharacter target = ReferenceEquals(actor, first) ? second : first;
+    var strike = StrikeAction.CreateForCreatureStrike(0, "Strike", null);
+    if (!strike.CanPerform(actor, target)) throw new InvalidOperationException("Strike fixture is illegal.");
+    Measure("adjacent_goblin_strike_can_perform", 10000 * scale, () => strike.CanPerform(actor, target) ? 1 : 0);
+    Measure("adjacent_goblin_strike_preview", 10000 * scale, () => AttackResolver.PreviewStrike(actor, target, creatureStrikeIndex: 0, sourceAction: strike).TargetAC);
+    Measure("goblin_ac_and_speed_queries", 10000 * scale, () => StatsCalculator.CalculateAC(actor) + StatsCalculator.GetEffectiveSpeed(actor));
+    turns.EndEncounter();
+}
+AiBench.Run(Measure, scale, packs);
+Console.WriteLine(JsonSerializer.Serialize(new { type = "complete", sink, results }));
+
+void Measure(string name, int operations, Func<int> operation)
+{
+    var rows = new List<object>();
+    long? expected = null;
+    // First call is retained separately. Import timing here includes filesystem cache state inherited from prior processes.
+    for (int sample = -1; sample < samples; sample++)
+    {
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
+        long allocated = GC.GetTotalAllocatedBytes(true);
+        int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+        long started = Stopwatch.GetTimestamp();
+        long value = 0;
+        for (int n = 0; n < operations; n++) value += operation();
+        double ms = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        long bytes = GC.GetTotalAllocatedBytes(true) - allocated;
+        if (value <= 0 || (expected.HasValue && expected.Value != value))
+            throw new InvalidOperationException($"Benchmark checksum changed: {name}, expected {expected}, observed {value}.");
+        expected = value;
+        sink += value;
+        var row = new { type = "sample", name, sample, operations, elapsed_ms = ms, ns_per_op = ms * 1000000 / operations,
+            allocated_bytes = bytes, bytes_per_op = (double)bytes / operations, gen0 = GC.CollectionCount(0) - g0,
+            gen1 = GC.CollectionCount(1) - g1, gen2 = GC.CollectionCount(2) - g2, checksum = value };
+        Console.WriteLine(JsonSerializer.Serialize(row));
+        if (sample >= 0) rows.Add(row);
+    }
+    results.Add(new { name, rows });
+}

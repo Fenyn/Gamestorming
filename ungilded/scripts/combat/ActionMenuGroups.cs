@@ -38,6 +38,7 @@ internal static class ActionMenuGroups
         ["stow-held-item"] = ActionMenuGroup.Items, ["steal"] = ActionMenuGroup.Items,
 
         ["reach-spell"] = ActionMenuGroup.Spells,
+        ["drain-bonded-item"] = ActionMenuGroup.Spells, ["drain-familiar"] = ActionMenuGroup.Spells,
     };
 
     /// <summary>Actions that also get a row on the menu itself while they are listed, because the

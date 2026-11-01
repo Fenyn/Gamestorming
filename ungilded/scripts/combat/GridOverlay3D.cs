@@ -22,6 +22,11 @@ public partial class GridOverlay3D : Node3D
 {
     private const float PathLift = 0.01f;
     private const float AreaLift = 0.005f;
+    private const float CornerLift = 0.02f;
+
+    /// <summary>The dot on the grid intersection an aimed burst starts at.</summary>
+    private MeshInstance3D? _cornerMarker;
+    private StandardMaterial3D _cornerMat = null!;
 
     private readonly HighlightMeshes _meshes = new();
     private readonly List<MeshInstance3D> _tilePool = new();
@@ -51,6 +56,25 @@ public partial class GridOverlay3D : Node3D
         }
         _pathMat = HighlightMeshes.FlatMaterial(UiColors.BoardPath);
         _areaTemplateMat = HighlightMeshes.TileMaterial(TileShader, UiColors.BoardArea);
+        _cornerMat = HighlightMeshes.FlatMaterial(UiColors.BoardPath);
+    }
+
+    /// <summary>Show the dot on the grid intersection an aimed burst starts at; null hides it.</summary>
+    public void SetAimCorner(PF2eVec? corner)
+    {
+        if (corner is not { } at)
+        {
+            if (_cornerMarker != null) _cornerMarker.Visible = false;
+            return;
+        }
+        if (_cornerMarker == null)
+        {
+            _cornerMarker = HighlightMeshes.NewMarker();
+            _cornerMarker.MaterialOverride = _cornerMat;
+            AddChild(_cornerMarker);
+        }
+        _meshes.PlaceAtCorner(_cornerMarker, at, CornerLift);
+        _cornerMarker.Visible = true;
     }
 
     /// <summary>

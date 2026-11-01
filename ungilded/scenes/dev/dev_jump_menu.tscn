@@ -2,13 +2,18 @@
 
 [ext_resource type="Script" path="res://scripts/dev/DevJumpMenu.cs" id="1_jump"]
 
-[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate")]
+[ext_resource type="PackedScene" path="res://scenes/dev/freeplay_debug_panel.tscn" id="2_freeplay"]
+
+[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton")]
 process_mode = 3
 layer = 40
 visible = false
 script = ExtResource("1_jump")
 PrologueScenePath = "res://scenes/story/prologue.tscn"
 TitleScenePath = "res://scenes/story/title.tscn"
+SpellRangeScenePath = "res://scenes/dev/spell_vfx_range.tscn"
+SpellRangeButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/SpellRange")
+FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
 BeatTemplate = NodePath("BeatTemplate")
 
 [node name="Dim" type="Panel" parent="."]
@@ -29,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Frame" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(480, 0)
+custom_minimum_size = Vector2(1050, 850)
 layout_mode = 2
 theme_type_variation = &"ModalPanel"
 
@@ -39,21 +44,62 @@ theme_override_constants/separation = 12
 
 [node name="Heading" type="Label" parent="Center/Frame/Rows"]
 layout_mode = 2
-text = "Jump"
+text = "Developer tools"
 horizontal_alignment = 1
 theme_type_variation = &"TitleLabel"
 
-[node name="Entries" type="VBoxContainer" parent="Center/Frame/Rows"]
+[node name="DebugTabs" type="TabContainer" parent="Center/Frame/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Freeplay" type="ScrollContainer" parent="Center/Frame/Rows/DebugTabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Center/Frame/Rows/DebugTabs/Freeplay"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="OpenFreeplay" type="Button" parent="Center/Frame/Rows/DebugTabs/Freeplay/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open Freeplay"
+
+[node name="FreeplayPanel" parent="Center/Frame/Rows/DebugTabs/Freeplay/Content" instance=ExtResource("2_freeplay")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Jump" type="ScrollContainer" parent="Center/Frame/Rows/DebugTabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="JumpRows" type="VBoxContainer" parent="Center/Frame/Rows/DebugTabs/Jump"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SpellRange" type="Button" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
+layout_mode = 2
+text = "Spell casting range"
+
+[node name="Entries" type="VBoxContainer" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Button" parent="Center/Frame/Rows/Entries"]
+[node name="Title" type="Button" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows/Entries"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Title"
 alignment = 0
+
+[node name="CloseDebug" type="Button" parent="Center/Frame/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close  [F9 / Esc]"
 
 [node name="BeatTemplate" type="Button" parent="."]
 visible = false

@@ -100,6 +100,16 @@ public sealed class HighlightMeshes
         mi.Position = at with { Y = at.Y + lift };
     }
 
+    /// <summary>Give <paramref name="mi"/> the dot shape centred on the grid intersection <paramref name="corner"/>,
+    /// flat at the height of the highest tile that touches it.</summary>
+    public void PlaceAtCorner(MeshInstance3D mi, PF2eVec corner, float lift)
+    {
+        mi.Mesh = _flat[MarkerShape.Dot];
+        mi.RotationDegrees = new Vector3(-90f, 0f, 0f);
+        var at = GridSpace.CornerToWorld(corner, _height);
+        mi.Position = at with { Y = at.Y + SurfaceY + lift };
+    }
+
     /// <summary>Render layer bit of every board marker ("Board markers" in project.godot). Kept off
     /// the World layer so the units' blob-shadow decals never darken a marker.</summary>
     public const uint MarkerLayer = 1u << 2;

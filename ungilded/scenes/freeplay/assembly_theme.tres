@@ -1,44 +1,41 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://dour2osfl3agd"]
 
-; Compact squad variants. Buttons, focus states, scrollbars and tooltips fall
-; through to the same project theme used by the Prologue.
-[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="body"]
-[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="display"]
-[ext_resource type="Texture2D" path="res://assets/ui/kenney/modal.png" id="modal"]
-[ext_resource type="Texture2D" path="res://assets/ui/kenney/panel.png" id="panel"]
+[ext_resource type="FontFile" uid="uid://c661nppyui4xu" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="body"]
+[ext_resource type="FontFile" uid="uid://dar0nf3nbx7mq" path="res://assets/fonts/alagard/alagard.ttf" id="display"]
+[ext_resource type="Texture2D" uid="uid://iuv56vmt87ur" path="res://assets/ui/kenney/modal.png" id="modal"]
+[ext_resource type="Texture2D" uid="uid://cpejkservo8r2" path="res://assets/ui/kenney/panel.png" id="panel"]
 
-[sub_resource type="StyleBoxTexture" id="Details"]
-texture = ExtResource("modal")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
+[sub_resource type="StyleBoxLine" id="DetailRule"]
+color = Color(0.32, 0.39, 0.43, 1)
+thickness = 2
 
-[sub_resource type="StyleBoxTexture" id="Identity"]
-texture = ExtResource("modal")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
+[sub_resource type="StyleBoxTexture" id="GrantedPanel"]
 content_margin_left = 12.0
-content_margin_top = 10.0
+content_margin_top = 12.0
 content_margin_right = 12.0
-content_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxTexture" id="Gear"]
+content_margin_bottom = 12.0
 texture = ExtResource("panel")
 texture_margin_left = 12.0
 texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="Details"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+texture = ExtResource("modal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="Quiet"]
 content_margin_left = 8.0
-content_margin_top = 6.0
+content_margin_top = 4.0
 content_margin_right = 8.0
-content_margin_bottom = 6.0
+content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="ProgressTrack"]
 bg_color = Color(0.078431, 0.101961, 0.121569, 1)
@@ -48,61 +45,99 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.321569, 0.380392, 0.419608, 1)
 
-[sub_resource type="StyleBoxTexture" id="GrantedPanel"]
+[sub_resource type="StyleBoxFlat" id="RosterFill"]
+bg_color = Color(0.980392, 0.768627, 0.341176, 1)
+
+[sub_resource type="StyleBoxTexture" id="Gear"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
 texture = ExtResource("panel")
 texture_margin_left = 12.0
 texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxFlat" id="RosterFill"]
-bg_color = Color(0.980392, 0.768627, 0.341176, 1)
 
 [sub_resource type="StyleBoxFlat" id="HealthFill"]
 bg_color = Color(0.435294, 0.658824, 0.360784, 1)
 
+[sub_resource type="StyleBoxTexture" id="Identity"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("modal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StatInset"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
 [resource]
 default_font = ExtResource("body")
 default_font_size = 18
-PanelContainer/styles/panel = SubResource("Details")
+AssemblyChoice/base_type = &"Button"
+BrowseSectionHeading/base_type = &"Label"
+BrowseSectionHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+BrowseSectionHeading/font_sizes/font_size = 18
+DetailContext/base_type = &"Label"
+DetailContext/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+DetailContext/font_sizes/font_size = 17
+DetailDivider/base_type = &"HSeparator"
+DetailDivider/constants/separation = 6
+DetailDivider/styles/separator = SubResource("DetailRule")
+DetailHeading/base_type = &"Label"
+DetailHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+DetailHeading/font_sizes/font_size = 32
+DetailHeading/fonts/font = ExtResource("display")
 GrantedDetail/base_type = &"PanelContainer"
 GrantedDetail/styles/panel = SubResource("GrantedPanel")
-SquadIdentity/base_type = &"Button"
-SquadIdentity/styles/normal = SubResource("Identity")
-SquadGear/base_type = &"PanelContainer"
-SquadGear/styles/panel = SubResource("Gear")
-SquadHeading/base_type = &"TitleLabel"
-SquadHeading/fonts/font = ExtResource("display")
-SquadHeading/font_sizes/font_size = 48
-SquadHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
-SquadHeading/colors/font_outline_color = Color(0.0352941, 0.0313726, 0.0705882, 1)
-SquadHeading/constants/outline_size = 4
-SquadName/base_type = &"CardName"
-SquadName/fonts/font = ExtResource("display")
-SquadName/font_sizes/font_size = 32
-SquadName/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
-SquadHealth/base_type = &"ProgressBar"
-SquadHealth/styles/background = SubResource("ProgressTrack")
-SquadHealth/styles/fill = SubResource("HealthFill")
+GrantedDetailHeading/base_type = &"DetailHeading"
+GrantedDetailHeading/font_sizes/font_size = 26
+Palette/colors/comparison_improved = Color(0.55, 0.85, 0.45, 1)
+Palette/colors/comparison_worsened = Color(0.94, 0.51, 0.48, 1)
+PanelContainer/styles/panel = SubResource("Details")
+RankTab/base_type = &"AssemblyChoice"
+RankTab/font_sizes/font_size = 18
+ReadinessButton/base_type = &"SquadQuietButton"
+ReadinessButton/colors/font_color = Color(0.98, 0.77, 0.34, 1)
+ReadinessButton/colors/font_hover_color = Color(1, 0.85, 0.55, 1)
+ReadinessButton/styles/disabled = SubResource("Quiet")
 RosterProgress/base_type = &"ProgressBar"
 RosterProgress/styles/background = SubResource("ProgressTrack")
 RosterProgress/styles/fill = SubResource("RosterFill")
-AssemblyChoice/base_type = &"Button"
-RankTab/base_type = &"AssemblyChoice"
-RankTab/font_sizes/font_size = 18
-DetailHeading/base_type = &"Label"
-DetailHeading/fonts/font = ExtResource("display")
-DetailHeading/font_sizes/font_size = 32
-DetailHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
-GrantedDetailHeading/base_type = &"DetailHeading"
-GrantedDetailHeading/font_sizes/font_size = 26
-DetailContext/base_type = &"Label"
-DetailContext/font_sizes/font_size = 17
-DetailContext/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
-BrowseSectionHeading/base_type = &"Label"
-BrowseSectionHeading/font_sizes/font_size = 18
-BrowseSectionHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+SquadGear/base_type = &"PanelContainer"
+SquadGear/styles/panel = SubResource("Gear")
+SquadHeading/base_type = &"TitleLabel"
+SquadHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+SquadHeading/colors/font_outline_color = Color(0.0352941, 0.0313726, 0.0705882, 1)
+SquadHeading/constants/outline_size = 4
+SquadHeading/font_sizes/font_size = 48
+SquadHeading/fonts/font = ExtResource("display")
+SquadHealth/base_type = &"ProgressBar"
+SquadHealth/styles/background = SubResource("ProgressTrack")
+SquadHealth/styles/fill = SubResource("HealthFill")
+SquadIdentity/base_type = &"Button"
+SquadIdentity/styles/normal = SubResource("Identity")
+SquadName/base_type = &"CardName"
+SquadName/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+SquadName/font_sizes/font_size = 32
+SquadName/fonts/font = ExtResource("display")
+SquadQuietButton/base_type = &"Button"
+SquadQuietButton/styles/normal = SubResource("Quiet")
+SquadStatSection/base_type = &"PanelContainer"
+SquadStatSection/styles/panel = SubResource("StatInset")
+StatSectionHeading/base_type = &"DetailContext"
+StatSectionHeading/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+StatSectionHeading/font_sizes/font_size = 20

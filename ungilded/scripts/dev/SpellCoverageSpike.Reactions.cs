@@ -26,6 +26,35 @@ public partial class SpellCoverageSpike
         var friends = new ICharacter[] { a.Caster, a.Ally };
         switch (kind)
         {
+            case ReactionSpellTriggerKind.BeforeSpellDefense:
+                var fire = SpellCatalog.Create("ignition");
+                var fireSource = new PF2e.Spellcasting.SpellcastingSource
+                {
+                    SourceName = "Spike arcane spellcasting", Tradition = SpellcastingTradition.Arcane,
+                    CastingType = SpellcastingType.Innate, ProgressionFormula = SpellProgressionFormula.Explicit,
+                    PrintedSpellDC = 17, PrintedSpellAttackBonus = 7, CantripsKnown = 1,
+                };
+                a.Enemy.Spellcasting ??= new PF2e.CharacterComponents.Spellcasting(a.Enemy, creature: a.Enemy.CreatureStats);
+                a.Enemy.Spellcasting.Sources.Add(fireSource);
+                a.Enemy.Spellcasting.Cantrips.Add(fire);
+                a.Enemy.Spellcasting.InitializeSlots();
+                fire.CastingSource = fireSource;
+                var pending = new SpellContext
+                {
+                    Caster = a.Enemy, CurrentTarget = a.Ally, Targets = new List<ICharacter> { a.Ally },
+                    SourceAction = fire, Spell = fire.Spell,
+                    CastLevel = fire.Spell.GetEffectiveLevel(a.Enemy.StatProvider.Level),
+                };
+                a.Probe = () => pending.Counteracted ? "counteracted Ignition before the ally's defense roll" : null;
+                yield return new ReactionSpellTrigger(kind)
+                {
+                    Source = a.Enemy, Subject = a.Ally, SourceAction = fire, SpellContext = pending,
+                };
+                break;
+            case ReactionSpellTriggerKind.BeforeCheck:
+                yield return new ReactionSpellTrigger(kind) { Subject = a.Caster, Source = a.Caster,
+                    SourceAction = new SeekAction(), IsPerceptionCheck = true };
+                break;
             case ReactionSpellTriggerKind.BeforeSavingThrow:
                 var emotion = SpellCatalog.Create("fear");
                 var effect = new SharedSaveEffect(new[] { a.Ally }, (recipient, degree) =>
@@ -72,6 +101,11 @@ public partial class SpellCoverageSpike
             case ReactionSpellTriggerKind.SaveCriticalFailure:
                 yield return new ReactionSpellTrigger(kind) { Source = a.Enemy, Subject = a.Caster };
                 break;
+            case ReactionSpellTriggerKind.MeleeMiss:
+                yield return new ReactionSpellTrigger(kind) { Source = a.Enemy, Subject = a.Caster,
+                    ResolvedAttack = new AttackResolvedContext { Attacker = a.Enemy, Target = a.Caster, AttackType = AttackType.Melee,
+                        Degree = DegreeOfSuccess.Failure, IsMeleeAttack = true } };
+                break;
             case ReactionSpellTriggerKind.StrideEnd:
                 foreach (var subject in friends)
                     yield return new ReactionSpellTrigger(kind) { Source = subject, Subject = subject, Direction = new PF2eVec(1, 0) };
@@ -94,6 +128,13 @@ public partial class SpellCoverageSpike
         bool cast = await ReactionSpells.CastAsync(a.Caster, spell, trigger);
         if (!cast) return (ActionExecutionResult.Rejected, "ReactionSpells.CastAsync returned false");
         var changes = new List<string>();
+        if (trigger.CheckFortune) changes.Add("fortune on the triggering check");
+        if (spell.SpellId == "protectors-sacrifice" && trigger.Subject != null && trigger.Damage != null)
+        {
+            int before = a.Caster.Health.CurrentHP;
+            trigger.Subject.Health.TakeDamage(trigger.Damage);
+            if (a.Caster.Health.CurrentHP < before) changes.Add($"redirected {before - a.Caster.Health.CurrentHP} damage");
+        }
         if (trigger.SaveContext?.EffectKey is SharedSaveEffect shared)
         {
             var result = await shared.CompleteSaveAsync(a.Ally, DegreeOfSuccess.Failure);

@@ -16,6 +16,7 @@ public partial class StarterSpriteSpike : SpikeBase
 
     protected override async Task RunSpikeAsync(DataManager data)
     {
+        if (!Headless) GetWindow().SetFlag(Window.Flags.NoFocus, true);
         var unlocked = new FreeplayProgress().Heroes;
         Check("six named starters remain unlocked",
             FreeplayRoster.All.Where(hero => hero.Starter).Select(hero => hero.Id).Order()
@@ -40,6 +41,7 @@ public partial class StarterSpriteSpike : SpikeBase
             var frame = frames.GetFrameTexture(art.IdleAnimation, 0);
             Check($"{hero.Name} idle texture loads", frame != null && frame.GetWidth() > 0 && frame.GetHeight() > 0);
             if (frame == null) continue;
+            CheckIdle(hero.Name, art);
             var faceRect = art.FaceRect;
             Check($"{hero.Name} face crop fits its frame",
                 faceRect.Size.X > 0 && faceRect.Size.Y > 0
@@ -57,6 +59,40 @@ public partial class StarterSpriteSpike : SpikeBase
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             Check("six-starter sprite and portrait lineup captured", SaveViewportCapture("res://dev_shots/starter_roster.png") == Error.Ok);
         }
+    }
+
+    private void CheckIdle(string name, EnemySpriteDefinition art)
+    {
+        var frames = art.Frames!;
+        var clip = art.IdleAnimation;
+        Check($"{name} has five looping idle frames", frames.GetFrameCount(clip) == 5 && frames.GetAnimationLoop(clip));
+        if (frames.GetFrameCount(clip) != 5) return;
+        double duration = Enumerable.Range(0, 5).Sum(i => frames.GetFrameDuration(clip, i)) / frames.GetAnimationSpeed(clip);
+        Check($"{name} idle lasts two seconds", System.Math.Abs(duration - 2.0) < 0.001);
+        using var rest = frames.GetFrameTexture(clip, 0).GetImage();
+        using var inhale = frames.GetFrameTexture(clip, 1).GetImage();
+        using var blink = frames.GetFrameTexture(clip, 2).GetImage();
+        using var end = frames.GetFrameTexture(clip, 4).GetImage();
+        foreach (var image in new[] { rest, inhale, blink, end })
+        {
+            if (image.IsCompressed()) image.Decompress();
+            image.Convert(Image.Format.Rgba8);
+        }
+        Check($"{name} blink differs from the open-eye inhale", !inhale.GetData().SequenceEqual(blink.GetData()));
+        bool faceOnly = true;
+        bool planted = true;
+        int breathingPixels = 0;
+        for (int y = 0; y < rest.GetHeight(); y++)
+        for (int x = 0; x < rest.GetWidth(); x++)
+        {
+            if (rest.GetPixel(x, y) != inhale.GetPixel(x, y)) breathingPixels++;
+            if (inhale.GetPixel(x, y) != blink.GetPixel(x, y) && !art.FaceRect.HasPoint(new Vector2I(x, y))) faceOnly = false;
+            if (y >= rest.GetHeight() - art.FootMarginPixels - 5 && rest.GetPixel(x, y) != inhale.GetPixel(x, y)) planted = false;
+        }
+        Check($"{name} breathing changes more than the eye pixels", breathingPixels > 16);
+        Check($"{name} blink changes only the face", faceOnly);
+        Check($"{name} feet remain planted", planted);
+        Check($"{name} loop returns to its approved pose", rest.GetData().SequenceEqual(end.GetData()));
     }
 
     private void BuildRosterStage()
@@ -81,13 +117,15 @@ public partial class StarterSpriteSpike : SpikeBase
             var frame = definition?.Frames?.GetFrameTexture(definition.IdleAnimation, 0);
             if (frame != null)
             {
-                AddChild(new Sprite2D
+                var sprite = new AnimatedSprite2D
                 {
-                    Texture = frame,
+                    SpriteFrames = definition!.Frames,
                     Position = new Vector2(centre, 190),
                     Scale = new Vector2(2.5f, 2.5f),
                     TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                });
+                };
+                AddChild(sprite);
+                sprite.Play(definition.IdleAnimation);
             }
 
             AddChild(new Label

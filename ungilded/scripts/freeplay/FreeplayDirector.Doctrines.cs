@@ -12,7 +12,7 @@ public partial class FreeplayDirector
         if (FreeplayRoster.Find(heroId).Class != "Cleric") return;
         var progress = Session.Progress; var build = progress.PreviewBuild(heroId);
         CampDetail(FreeplayRoster.Find(heroId).Name, "Cleric doctrine"); _assembly.Stage.Focus(heroId);
-        SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
+        SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         var group = new ButtonGroup();
         foreach (string doctrine in FreeplayDoctrines.Available)
             _assembly.AddChoice(_assembly.Left, FreeplayDoctrines.Name(doctrine), "", doctrine == FreeplayDoctrines.Normalize(build.Doctrine) ? "Assigned" : "Available",
@@ -21,20 +21,20 @@ public partial class FreeplayDirector
 
         void Preview(string doctrine, string domain)
         {
-            domain = FreeplayDoctrines.Domain(domain);
+            domain = FreeplayFaith.Domain(build, domain);
             ClearCampPreview(); CampHeading(_assembly.Right, FreeplayDoctrines.Name(doctrine)).TooltipText = ClericDoctrineCatalog.Description(doctrine);
             bool assigned = doctrine == FreeplayDoctrines.Normalize(build.Doctrine)
-                && (doctrine != "cloistered-cleric" || domain == FreeplayDoctrines.Domain(build.DoctrineDomain));
+                && (doctrine != "cloistered-cleric" || domain == FreeplayFaith.Domain(build, build.DoctrineDomain));
             Button(_assembly.Right, assigned ? "Assigned" : "Assign doctrine", () =>
             {
                 if (!progress.Heroes.Contains(heroId) || progress.Run != null) return;
                 progress.Builds[heroId] = FreeplayDoctrines.Change(build, doctrine, domain, progress.StartingLevel);
-                Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
             }, tooltip: ClericDoctrineCatalog.Description(doctrine), disabled: assigned || !progress.Heroes.Contains(heroId) || progress.Run != null);
             if (doctrine == "cloistered-cleric")
             {
                 CampHeading(_assembly.Right, "Initial domain"); var domains = new ButtonGroup();
-                foreach (string id in ClericDomainCatalog.Ids)
+                foreach (string id in FreeplayFaith.Domains(build))
                 {
                     var selected = ClericDomainCatalog.Create(id);
                     _assembly.AddChoice(_assembly.Right, selected.DisplayName, selected.InitialSpell.ActionName, "", id == domain,

@@ -70,7 +70,7 @@ public partial class SquadAssemblySpike
                         && rows.All(row => row.Size == rows[0].Size));
                 }
                 if (heroId == "tharr" && rank == 0)
-                    Check($"Thattr shows five uniform cantrip choices at {resolution}", rows.Length == 5);
+                    Check($"Tharr shows its complete cantrip palette at {resolution}", rows.Length == pool.Count && rows.Length > 5);
                 CheckSpellRankBounds(ui, resolution);
                 CheckSpellBarBounds(ui, resolution);
                 CheckSpellPreviewHierarchy(ui, resolution);

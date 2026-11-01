@@ -260,7 +260,7 @@ internal static partial class SkillActionCatalog
         TargetsEnemies = !spec.Ally,
         TargetFilter = (_, actor) => target => new ClassAction(spec).CanPerform(actor,target),
         NoTargetReason = _ => "No eligible target in range, or class resource unavailable",
-    })).Concat(RosterFeatAction.Ids.Select(FeatDefinition)).Concat(RogueDefinitions()).Concat(BarbarianDefinitions()).Concat(SorcererDefinitions()).Concat(ClericDefinitions()).Concat(IllusionDefinitions()).Concat(LightDefinitions()).ToArray();
+    })).Concat(RosterFeatAction.Ids.Select(FeatDefinition)).Concat(RogueDefinitions()).Concat(BarbarianDefinitions()).Concat(SorcererDefinitions()).Concat(WizardDefinitions()).Concat(ClericDefinitions()).Concat(IllusionDefinitions()).Concat(LightDefinitions()).Concat(PreparedCastingDefinitions()).ToArray();
 
     private static SkillActionDefinition FeatDefinition(string id)
     {

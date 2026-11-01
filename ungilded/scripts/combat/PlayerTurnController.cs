@@ -47,7 +47,7 @@ public sealed partial class PlayerTurnController
         PlayerTurnMode.Moving => _plan?.Options.ContainsKey(tile) == true && MoveFilter?.Invoke(tile) != false,
         PlayerTurnMode.SelectingStrike => _strikeTargets.ContainsKey(tile),
         PlayerTurnMode.SelectingSpellTarget => _spellTiles.Contains(tile),
-        PlayerTurnMode.SelectingSkillTarget => _skillTiles.Contains(tile),
+        PlayerTurnMode.SelectingSkillTarget => AimFor(tile, _skillTiles) != null,
         PlayerTurnMode.SelectingBombTarget => _bombTargets.ContainsKey(tile),
         _ => false,
     };
@@ -299,6 +299,7 @@ public sealed partial class PlayerTurnController
         _pendingSlotRank = null;
         _pendingSkillId = "";
         _skillAreaAim = false;
+        ClearCornerAim();
         _delayAnchors.Clear();
         DelayAnchorsChanged?.Invoke(Array.Empty<int>());
         MoveBandsChanged?.Invoke(EmptyOptions);

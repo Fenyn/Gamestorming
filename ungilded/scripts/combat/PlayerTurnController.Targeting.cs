@@ -34,8 +34,10 @@ public sealed partial class PlayerTurnController
             case TargetingKind.AreaAim:
                 if (plan.Tiles.Count == 0) { Cancel(); return; }
                 _spellTiles = plan.Tiles;
+                _cornerAim = _exec.SpellAimsAtCorner(_current!, spellId, variantIndex);
+                _pointAim = _exec.SpellAimsAtPoint(_current!, spellId, variantIndex);
                 SetMode(PlayerTurnMode.SelectingAreaOrigin);
-                HighlightsChanged?.Invoke(_spellTiles, HighlightKind.AreaOrigin);
+                HighlightsChanged?.Invoke(AimHighlight(_spellTiles), HighlightKind.AreaOrigin);
                 break;
 
             case TargetingKind.SquaresAim:
@@ -121,8 +123,9 @@ public sealed partial class PlayerTurnController
         _pendingSkillId = actionId;
         _skillTiles = plan.Tiles;
         _skillAreaAim = plan.Kind == TargetingKind.AreaAim;
+        _cornerAim = _skillAreaAim && PlayerActionExecutor.IsGrantedAction(actionId) && _exec.GrantedAimsAtCorner(_current!, actionId);
         SetMode(PlayerTurnMode.SelectingSkillTarget);
-        HighlightsChanged?.Invoke(_skillTiles, _skillAreaAim ? HighlightKind.AreaOrigin : HighlightFor(plan.Kind));
+        HighlightsChanged?.Invoke(AimHighlight(_skillTiles), _skillAreaAim ? HighlightKind.AreaOrigin : HighlightFor(plan.Kind));
     }
 
     /// <summary>True while the pending skill aims an area at a square rather than a creature.</summary>

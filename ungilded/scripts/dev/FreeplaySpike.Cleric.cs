@@ -10,7 +10,7 @@ public partial class FreeplaySpike
     private void CheckClericFoundations()
     {
         var build = new FreeplayBuild { HeroId = "tharr" }; var cleric = PresetCharacters.BuildFreeplay(build, 2);
-        Check("Seven first-level Cleric feats have native freeplay entries", ClericFeatCatalog.Ids.Count(id => ClericFeatCatalog.Create(id).LevelRequirement == 1) == 7
+        Check("Ten first-level Cleric feats have native freeplay entries", ClericFeatCatalog.Ids.Count(id => ClericFeatCatalog.Create(id).LevelRequirement == 1) == 10
             && ClericFeatCatalog.Ids.Where(id => id is not ("domain-initiate" or "expanded-domain-initiate"))
                 .All(id => FreeplayOptions.Find(id).Heroes.Contains("tharr"))
             && PF2e.Spellcasting.ClericDomainCatalog.Ids.All(id => FreeplayOptions.Find("domain-initiate-" + id).Heroes.Contains("tharr")));

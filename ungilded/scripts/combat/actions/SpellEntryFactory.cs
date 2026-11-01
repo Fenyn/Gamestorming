@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
@@ -36,8 +37,48 @@ internal static class SpellEntryFactory
             AppendSpellEntries(list, character, cantrip as SpellCastAction, isCantrip: true, targets);
         foreach (var leveled in sc.GetCastableLeveledSpells())
             AppendSpellEntries(list, character, leveled as SpellCastAction, isCantrip: false, targets);
+        AppendSpentPreparations(list, character, targets);
+        AppendStaffSpells(list, character, targets);
 
         return list;
+    }
+
+    /// <summary>Staff Nexus: the staff's cantrip and spell, paid with staff charges instead of slots.</summary>
+    private static void AppendStaffSpells(List<SpellEntryView> list, ICharacter c, TargetResolver targets)
+    {
+        var staff = StaffSpells.Staff(c);
+        if (staff == null) return;
+        foreach (var spell in staff.Spells)
+        {
+            string id = StaffSpells.MenuId(spell);
+            int start = list.Count;
+            AppendSpellEntries(list, c, spell, spell.Spell.IsCantrip, (_, variant) => targets(id, variant));
+            string reason = StaffSpells.Reason(c, spell);
+            for (int i = start; i < list.Count; i++)
+                list[i] = list[i] with
+                {
+                    SpellId = id,
+                    SlotsText = spell.Spell.IsCantrip ? "staff" : $"staff {staff.Charges}",
+                    UnavailableReason = list[i].Castable ? "" : reason.Length > 0 ? reason : list[i].UnavailableReason,
+                };
+        }
+    }
+
+    internal const string SpentReason = "Cast today";
+
+    /// <summary>A prepared caster's spells that are all cast today, shown greyed out with no slot left.</summary>
+    private static void AppendSpentPreparations(List<SpellEntryView> list, ICharacter c, TargetResolver targets)
+    {
+        var sc = c.Spellcasting;
+        if (sc == null || !sc.IsPreparedCaster) return;
+        foreach (var spent in sc.ConsumedPreparedSpells.OfType<SpellCastAction>().DistinctBy(s => s.SpellId).ToList())
+        {
+            if (list.Any(e => e.SpellId == spent.SpellId)) continue;
+            int start = list.Count;
+            AppendSpellEntries(list, c, spent, isCantrip: false, targets);
+            for (int i = start; i < list.Count; i++)
+                list[i] = list[i] with { SlotsText = "spent", Castable = false, UnavailableReason = SpentReason };
+        }
     }
 
     private static void AppendSpellEntries(
@@ -50,7 +91,9 @@ internal static class SpellEntryFactory
         int actions = c.Actions?.TotalActionsRemaining ?? 0;
         string slotsText = isCantrip ? "cantrip" : $"x{c.Spellcasting?.GetPreparedCount(spell) ?? 0}";
         var font = c.Spellcasting?.DivineFont;
-        if (font?.MatchesSpell(spell.Spell.Identity) == true && font.HasSlots) slotsText = $"font x{font.CurrentSlots}";
+        if (font?.HasFont(spell.Spell.Identity) == true && font.GetRemainingFontSlots(spell.Spell.Identity) > 0)
+            slotsText = $"font x{font.GetRemainingFontSlots(spell.Spell.Identity)}";
+        else if (font?.HasSlotsFor(spell.Spell.Identity) == true) slotsText = "restricted slots";
         bool baseCan = spell.CanPerform(c);
 
         if (!spell.Spell.HasCostVariants)
@@ -149,7 +192,7 @@ internal static class SpellEntryFactory
             var sc = c.Spellcasting;
             var font = sc?.DivineFont;
             bool fontPays = font != null && spell.Spell.Identity != null
-                && font.MatchesSpell(spell.Spell.Identity) && font.HasSlots;
+                && font.HasSlotsFor(spell.Spell.Identity);
             bool hasSlot = sc != null && (sc.IsPreparedCaster
                 ? sc.HasPreparedSpell(spell)
                 : sc.HasSlotsAvailableAtOrAbove(spell.Spell.SpellLevel));

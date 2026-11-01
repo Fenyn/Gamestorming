@@ -112,9 +112,11 @@ public partial class SquadAssemblySpike
             ("Divine Weapon", "divine_weapon"), ("Divine Rebuttal", "divine_rebuttal"), ("Sacred Ground", "sacred_ground"),
             ("Expanded Domain Initiate (Repose)", "expanded_repose"), ("Resilient Mind", "resilient_mind"),
             ("Prayer-Touched Weapon", "prayer_touched"), ("Undying Conviction", "undying_conviction"),
-            ("Detonating Spell", "detonating_spell"), (longest, "long_rules") })
+            ("Detonating Spell", "detonating_spell"), ("Versatile Font", "versatile_font"), ("Command Undead", "command_undead"),
+            ("Domain Initiate (Destruction)", "domain_destruction"), ("Domain Initiate (Knowledge)", "domain_knowledge"),
+            ("Domain Initiate (Magic)", "domain_magic"), ("Domain Initiate (Protection)", "domain_protection"), (longest, "long_rules") })
         {
-            screen.Session.Progress.StartingLevel = file is "cast_down" or "directed_channel" or "divine_infusion" or "selective_energy" or "magic_hands" or "raise_symbol" or "channel_smite" or "restorative_strike" or "divine_weapon" or "divine_rebuttal" or "sacred_ground" or "expanded_repose" or "resilient_mind" or "prayer_touched" or "undying_conviction" or "detonating_spell" ? 6 : startingLevel;
+            screen.Session.Progress.StartingLevel = file is "cast_down" or "directed_channel" or "divine_infusion" or "selective_energy" or "magic_hands" or "raise_symbol" or "channel_smite" or "restorative_strike" or "divine_weapon" or "divine_rebuttal" or "sacred_ground" or "expanded_repose" or "resilient_mind" or "prayer_touched" or "undying_conviction" or "detonating_spell" or "versatile_font" or "command_undead" ? 6 : startingLevel;
             screen.ShowUnlocks();
             Press(ui.Middle.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == name));
             await WaitSeconds(.25f);

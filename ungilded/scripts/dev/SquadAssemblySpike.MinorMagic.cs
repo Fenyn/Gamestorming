@@ -16,7 +16,7 @@ public partial class SquadAssemblySpike
         {
             progress.Unlocked.Add("minor-magic");
             progress.Builds["elara"] = new() { HeroId = "elara", Picks = [new(2, FreeplayOptions.Class, "mobility")] };
-            screen.ShowCharacter("elara");
+            screen.ShowCharacterFeats("elara");
             Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Mobility"));
             Press(assembly.Right.GetChildren().OfType<Button>().Single(row => Caption(row) == "Change feat"));
             Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Minor Magic"));
@@ -36,7 +36,8 @@ public partial class SquadAssemblySpike
             var saved = store.Load().BuildFor("elara");
             Check("Minor Magic saves its feat and two selected cantrips without spending points", saved.Picks.Any(pick => pick.Option == "minor-magic")
                 && saved.MinorMagic?.Tradition == SpellcastingTradition.Divine && saved.MinorMagic.Cantrips.Length == 2 && progress.Points == points);
-            Check("Minor Magic adds the spellbook button", assembly.Left.GetChildren().OfType<Button>().Any(row => Caption(row) == "Spellbook"));
+            Check("Minor Magic enables the spellbook tab", assembly.GetNode<Button>("%TabSpellbook").IsVisibleInTree()
+                && !assembly.GetNode<Button>("%TabSpellbook").Disabled);
             screen.ShowMinorMagic("elara");
             Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Primal"));
             Press(assembly.GetNode<Button>("%Back"));

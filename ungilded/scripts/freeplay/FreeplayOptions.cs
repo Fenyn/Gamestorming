@@ -134,17 +134,9 @@ public static partial class FreeplayOptions
             "Reactive Strike", "Strike a foe that leaves your reach or uses a triggering action.", 6));
         Add("shield-warden-fighter", 6, ["player"], () => Mark(new ShieldWardenFeature(), "shield-warden-fighter",
             "Shield Warden", "Use Shield Block to reduce damage to an adjacent ally while your shield is raised.", 6));
-        Add("widen-spell-fenwick", 1, ["fenwick"], () => Spellshape("widen-spell-fenwick", "Widen Spell",
-            "Increase the area of your next eligible spell.", new PF2e.Actions.WidenSpellAction { ActionId = "widen-spell", ActionName = "Widen Spell", ActionCostCount = 1 }, 1));
         Add("quickened-casting-fenwick", 10, ["fenwick"], () => Spellshape("quickened-casting-fenwick", "Quickened Casting",
             "Once per day, reduce the actions needed for your next eligible spell by 1.",
             new PF2e.Actions.QuickenedCastingAction { ActionId = "quickened-casting", ActionName = "Quickened Casting", ActionCostCount = 0, IsFreeAction = true }, 10));
-        Add("spell-penetration", 6, ["fenwick"], () => Mark(new SpellPenetrationFeature(), "spell-penetration",
-            "Spell Penetration", "Reduce resistance to your spell damage by 2.", 6));
-        Add("irresistible-magic", 6, ["fenwick"], () => Mark(new IrresistibleMagicFeature(), "irresistible-magic",
-            "Irresistible Magic", "Reduce status bonuses to saves against your spells by 1.", 6));
-        Add("advanced-school-spell", 8, ["fenwick"], () => Mark(new AdvancedSchoolSpellFeature(), "advanced-school-spell",
-            "Advanced School Spell", "Gain your school's advanced focus spell and 1 focus point.", 8));
         Add("communal-healing", 4, ["tharr"], () => Mark(new CommunalHealingFeature(), "communal-healing",
             "Communal Healing", "When your Heal spell restores an ally's Hit Points, you regain Hit Points equal to its rank.", 4));
         Add("steady-spellcasting-tharr", 6, ["tharr"], () => Mark(new SteadySpellcastingFeature(), "steady-spellcasting-tharr",
@@ -181,6 +173,7 @@ public static partial class FreeplayOptions
         AddBarbarianOptions(result);
         AddClericOptions(result);
         AddSorcererOptions(result);
+        AddWizardOptions(result);
         return result;
     }
 
@@ -210,12 +203,14 @@ public static partial class FreeplayOptions
         return feature;
     }
 
+    /// <summary>Classes whose pack classFeatLevels (classes/&lt;class&gt;.json) include level 1. Every class has one at each even level.</summary>
+    public static readonly IReadOnlySet<string> LevelOneClassFeat = new HashSet<string>
+        { "Barbarian", "Champion", "Fighter", "Monk", "Ranger", "Rogue", "Swashbuckler", "Thaumaturge" };
+
     public static IEnumerable<FreeplaySlot> Slots(string heroId, int level, string instinct = "fury")
     {
         string cls = FreeplayRoster.Find(heroId).Class;
-        if (cls is "Fighter" or "Rogue" or "Barbarian" or "Monk" or "Ranger" or "Thaumaturge" or "Swashbuckler"
-            or "Sorcerer" or "Wizard" or "Cleric")
-            yield return new(1, Class);
+        if (LevelOneClassFeat.Contains(cls)) yield return new(1, Class);
         if (cls == "Rogue") yield return new(1, Skill);
         if (cls == "Barbarian" && instinct == "fury") yield return new(1, Fury);
         for (int n = 2; n <= level; n++)
@@ -231,15 +226,30 @@ public static partial class FreeplayOptions
     {
         if (slot.Kind == Fury && !hero.Features.ActiveFeatures.OfType<FuryInstinctFeature>().Any()) return [];
         var chosen = build.Picks.Where(p => p.Level <= slot.Level).Select(p => p.Option).ToHashSet();
-        return ForSlot(slot).Where(o => !chosen.Contains(o.Id) && !FreeplayDoctrines.Granted(hero, o)
-            && (o.Heroes.Length == 0 || o.Heroes.Contains(build.HeroId))
-            && (unlocked == null || unlocked.Contains(o.Id))
+        return Candidates(build, slot, unlocked, chosen).Where(o => !FreeplayDoctrines.Granted(hero, o) && !FreeplayWizardChassis.Granted(hero, o)
             && Prerequisites(o, hero, chosen)).ToList();
     }
 
+    // An empty catalog result needs no character. Runtime grants and prerequisites still use Eligible.
+    internal static bool HasCandidates(FreeplayBuild build, FreeplaySlot slot, IReadOnlySet<string>? unlocked = null)
+        => Candidates(build, slot, unlocked,
+            build.Picks.Where(p => p.Level <= slot.Level).Select(p => p.Option).ToHashSet()).Any();
+
+    private static IEnumerable<FreeplayOption> Candidates(FreeplayBuild build, FreeplaySlot slot,
+        IReadOnlySet<string>? unlocked, HashSet<string> chosen)
+        => All.Where(option => MatchesSlot(option, slot)
+            && (option.Heroes.Length == 0 || option.Heroes.Contains(build.HeroId))
+            && (unlocked == null || unlocked.Contains(option.Id))
+            && !chosen.Contains(option.Id)
+            && option.Factory().Category != FeatureCategory.ClassFeature);
+
     public static IEnumerable<FreeplayOption> ForSlot(FreeplaySlot slot) => All.Where(option =>
-        option.Slot == (slot.Kind == Fury ? Class : slot.Kind) && option.Level <= (slot.Kind == Fury ? 1 : slot.Level)
+        MatchesSlot(option, slot)
         && option.Factory().Category != FeatureCategory.ClassFeature);
+
+    private static bool MatchesSlot(FreeplayOption option, FreeplaySlot slot)
+        => option.Slot == (slot.Kind == Fury ? Class : slot.Kind)
+            && option.Level <= (slot.Kind == Fury ? 1 : slot.Level);
 
     private static bool Prerequisites(FreeplayOption o, PF2eCharacter hero, HashSet<string> chosen)
         => FreeplayOptionRequirements.Check(o, hero, chosen).All(r => r.Met);

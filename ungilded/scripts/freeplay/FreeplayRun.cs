@@ -20,6 +20,8 @@ public sealed class FreeplayRun
     public int Step { get; set; }
     public int Hours { get; set; }
     public int PreparationMinutes { get; set; }
+    /// <summary>Run time in minutes at the last daily preparations. Preparation stays open until time passes.</summary>
+    public long PreparedAtMinute { get; set; }
     public int ExplorationSeconds { get; set; }
     public Dictionary<string, PF2e.Data.ExplorationActivity> Exploration { get; set; } = new();
     public int Level { get; set; } = 1;

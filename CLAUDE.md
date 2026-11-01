@@ -14,6 +14,19 @@ This applies to new text and to any existing text you touch while editing a scre
 
 Before you write any text a player or reader sees (screens, dialogue, card text, store pages, docs for me), use the `no-ai-tells` skill. The hook `.claude/hooks/ai_tells.py` checks the result after every write.
 
+## Orwell's rules (every project)
+
+These apply to prose, dialogue, narration, card text, hovers and any other words a player reads. They come from George Orwell's "Politics and the English Language" (1946).
+
+1. Never use a metaphor, simile, or other figure of speech which you are used to seeing in print.
+2. Never use a long word where a short one will do.
+3. If it is possible to cut a word out, always cut it out.
+4. Never use the passive where you can use the active.
+5. Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.
+6. Break any of these rules sooner than say anything outright barbarous.
+
+A game's own rule names and keywords (Strike, Shield, Aspect) are labels, so rule 5 does not touch them. A character's voice can break rules 1 to 5 when the break is the voice, and rule 6 covers that.
+
 ## Pixel art is drawn by code (every project)
 
 This applies when you draw a sprite from scratch, and when you write a prompt asking an agent to draw one.

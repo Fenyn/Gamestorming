@@ -15,7 +15,7 @@ public partial class SquadAssemblySpike
         var unlocked = progress.Unlocked.ToArray(); int points = progress.Points;
         progress.Unlocked.Add("unbalancing-blow");
         progress.Builds["elara"] = new() { HeroId = "elara", Weapon = "rapier", Racket = "thief", Picks = [new(2, FreeplayOptions.Class, "unbalancing-blow")] };
-        screen.ShowCharacter("elara"); await Capture("rogue_racket_loadout.png");
+        screen.ShowCharacterFeats("elara"); await Capture("rogue_racket_loadout.png");
         var button = assembly.Left.GetChildren().OfType<Button>().Single(row => Caption(row).StartsWith("Racket\n"));
         Press(button);
         Check("Rogue loadout opens racket selection", assembly.GetNode<Label>("%DetailSubtitle").Text == "Rogue racket");

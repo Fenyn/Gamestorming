@@ -66,6 +66,7 @@ public sealed class FreeplaySave
             ?? throw new InvalidDataException("Freeplay save is empty.");
         if (result.Version != 1) throw new InvalidDataException($"Unsupported freeplay save version: {result.Version}");
         result.Unlocked.UnionWith(FreeplayOptions.StarterUnlocks);
+        FreeplayPickRepair.Repair(result);
         FreeplayAchievements.Reconcile(result);
         return result;
     }

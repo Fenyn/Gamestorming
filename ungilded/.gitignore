@@ -1,3 +1,5 @@
 /Directory.Build.local.props
 /override.cfg
 /tests/**/TestResults/
+/PolyBlocks/EffectBlocks/assets/
+/PolyBlocks/EffectBlocks/source_files/

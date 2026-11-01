@@ -1,0 +1,24 @@
+{
+  "core_head": "f59f95dc77a0d3837dccd43b1ca261e774ecfaef",
+  "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+  "configuration": "Release",
+  "runtime": ".NET 8.0.26",
+  "os": "Microsoft Windows 10.0.19045",
+  "architecture": "X64",
+  "logical_processors": 16,
+  "processes": 3,
+  "measured_samples_per_process": 7,
+  "tiered_compilation": "runtime default",
+  "dynamic_pgo": "runtime default",
+  "filesystem_cache": "not cleared; samples follow first batch",
+  "gc": "forced full collection before each batch, outside timing",
+  "timing": "exclusive benchmark window, no concurrent agent builds or benchmarks",
+  "allocation": "process-wide managed bytes allocated; not retained memory",
+  "source_changes": "No Pf2e.Core source changes were made for these benchmarks.",
+  "limitations": [
+    "Tiered compilation transitions affect short batches; independent stage medians must not be summed.",
+    "AI fixtures use goblins on flat maps without obstacles, spells or complex player builds.",
+    "Creature import pre-enumerates filenames and does not retain the complete catalog like the game adapter.",
+    "Release core console measurements are not directly comparable to Debug Godot gameplay measurements."
+  ]
+}

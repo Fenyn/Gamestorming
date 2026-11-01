@@ -8,13 +8,14 @@ using PF2e.Utilities;
 
 namespace Ungilded.Freeplay;
 
-public sealed class FreeplayResources
+public sealed partial class FreeplayResources
 {
     public int Hp { get; set; }
     public int MaxHp { get; set; }
     public int ShieldHp { get; set; }
     public int Focus { get; set; }
     public int Font { get; set; }
+    public DivineFontPreparationState? FontPreparation { get; set; }
     public int Potency { get; set; }
     public int Striking { get; set; }
     public int UnarmedPotency { get; set; }
@@ -42,6 +43,7 @@ public sealed class FreeplayResources
     /// spell afflictions, daily repertoire changes and restricted font slots. HP, conditions, slots, focus, font
     /// and shield are left empty because the fields above restore them. Null in older saves.</summary>
     public CharacterLiveState? Lasting { get; set; }
+    public bool SpellMaterialsInitialized { get; set; }
 
     public static FreeplayResources Capture(PF2eCharacter hero)
     {
@@ -49,7 +51,9 @@ public sealed class FreeplayResources
         return new()
         {
             Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, ShieldHp = snapshot.ShieldHP,
+            SpellMaterialsInitialized = hero.Spellcasting != null,
             Weapons = FreeplayWeaponInventory.Capture(hero),
+            FalseFaith = FreeplayFalseFaithState.Capture(hero),
             CharacterIdentity = PF2e.Utilities.CharacterIdentity.Get(hero), Disguise = DisguiseRules.Capture(hero),
             PoisonPreparation = PoisonRules.CurrentBatch(hero) is { } batch ? new() { Id = batch.Id, Creator = batch.Creator, Expired = batch.Expired } : null,
             Afflictions = PoisonAfflictionRules.Capture(hero),
@@ -63,6 +67,7 @@ public sealed class FreeplayResources
             ExplorationRecords = PF2e.Spellcasting.Exploration.ExplorationSpells.Capture(hero),
             Lasting = CaptureLasting(hero),
             Focus = snapshot.CurrentFocusPoints, Font = hero.Spellcasting?.DivineFont?.CurrentSlots ?? 0,
+            FontPreparation = hero.Spellcasting?.DivineFont?.CapturePreparation(),
             Spells = snapshot.SpellsByLevel, Conditions = snapshot.PersistingConditions,
             Potency = hero.Equipment.MainHandWeapon?.PotencyBonus ?? 0,
             Striking = (int)(hero.Equipment.MainHandWeapon?.Striking ?? StrikingRuneLevel.None),
@@ -92,6 +97,7 @@ public sealed class FreeplayResources
         if (PoisonPreparation != null) PoisonRules.RestoreBatch(hero, new PoisonItemSnapshot { Batch = PoisonPreparation }.RestoreBatch(batches));
         DisguiseRules.Restore(hero, Disguise);
         Weapons?.Restore(hero, shared, batches);
+        if (!SpellMaterialsInitialized) Ungilded.Characters.SpellcastingMaterials.Give(hero);
         if (UnarmedPotency > 0 || UnarmedStriking != StrikingRuneLevel.None || UnarmedRunes.Length > 0)
         {
             var unarmed = hero.Equipment.EnsureUnarmedAttack(); unarmed.PotencyBonus = UnarmedPotency; unarmed.Striking = UnarmedStriking;
@@ -123,7 +129,11 @@ public sealed class FreeplayResources
             }
             casting.RestoreSlotState(restored, Focus);
         }
-        if (hero.Spellcasting?.DivineFont is { } font) font.RestoreState(Font, font.FontRank);
+        if (hero.Spellcasting?.DivineFont is { } font)
+        {
+            if (FontPreparation != null) font.RestorePreparation(FontPreparation);
+            else font.RestoreState(Font, font.FontRank);
+        }
         if (Weapons == null && hero.Equipment.MainHandWeapon is { } weapon)
         { weapon.PotencyBonus = Potency; weapon.Striking = (StrikingRuneLevel)Striking; }
         foreach (var condition in Conditions ?? Array.Empty<ConditionSnapshot>())
@@ -135,6 +145,7 @@ public sealed class FreeplayResources
         hero.Health.SetCurrentHP(Hp <= 0 ? 0 : Math.Max(1, hero.Health.MaxHP - (MaxHp - Hp)));
         RageExhaustionRules.Restore(hero, RageExhaustion);
         WatchYourBackRules.Restore(hero, Watched);
+        FalseFaith?.Restore(hero);
         if (!restoreAfflictions) return;
         PoisonAfflictionRules.Restore(hero, Afflictions);
         RestoreLasting(hero, null);
@@ -145,6 +156,7 @@ public sealed class FreeplayResources
         var state = CharacterLiveState.Capture(hero);
         state.CurrentHP = 0; state.IsDead = false; state.Conditions.Clear(); state.SpellSlots = null!;
         state.FocusPoints = 0; state.DivineFontSlotsRemaining = -1; state.ShieldCurrentHP = -1;
+        state.FontPreparation = null!; state.FontOnlySlotsRemaining = -1;
         return state;
     }
 

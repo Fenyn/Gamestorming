@@ -11,7 +11,7 @@ using Ungilded.Presets;
 namespace Ungilded.Freeplay;
 
 /// <summary>Persistent replacements of existing spell slots, using executable game spells.</summary>
-public static class FreeplaySpellbook
+public static partial class FreeplaySpellbook
 {
     private static readonly string[] UtilityIds = ["feat-haunting-hymn", "feat-timber", "feat-caustic-blast", "feat-void-warp"];
     internal static List<SpellCastAction> Catalog()
@@ -21,13 +21,23 @@ public static class FreeplaySpellbook
         foreach (string id in UtilityIds)
             if (!db.Spells.Any(s => s.SpellId == id)) db.Spells.Add(UtilityCantrips.Get(id));
         SpellDatabase.Instance = db;
-        return db.Spells.OfType<SpellCastAction>().Where(s => !s.SpellId.Contains("-rank-")
-            && (PresetSpells.Get(s.SpellId) != null || UtilityIds.Contains(s.SpellId)) && !s.Spell.IsFocusSpell)
-            .Concat(ExplorationCatalog())
-            .DistinctBy(s => s.SpellId).OrderBy(s => s.ActionName).ToList();
+        return CantripCatalog(db).Concat(db.Spells.OfType<SpellCastAction>().Where(s => !s.SpellId.Contains("-rank-")
+            && (PresetSpells.Get(s.SpellId) != null || UtilityIds.Contains(s.SpellId)) && !s.Spell.IsFocusSpell))
+            .Concat(ExplorationCatalog()).Concat(CurriculumCatalog())
+            .DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
     }
 
-    private static List<SpellCastAction>? _exploration;
+    private static List<SpellCastAction>? _exploration, _curriculum;
+
+    /// <summary>Every school's curriculum cantrips and spells that Core implements, so any school's curriculum can be prepared.</summary>
+    private static List<SpellCastAction> CurriculumCatalog()
+        => _curriculum ??= PF2e.Classes.WizardSchoolCatalog.Ids.Select(PF2e.Classes.WizardSchoolCatalog.Get)
+            .SelectMany(entry => entry.Branches.Prepend(entry))
+            .SelectMany(entry => entry.CurriculumCantripIds.Concat(entry.CurriculumSpellIds.SelectMany(ids => ids)))
+            .Distinct()
+            .Select(id => PF2e.Spellcasting.Catalog.SpellCatalog.TryCreate(id, out var spell) ? spell : null)
+            .Where(s => s?.Spell != null && !s.Spell.IsFocusSpell && s.Spell.Traditions is { Count: > 0 })
+            .ToList()!;
 
     /// <summary>Core catalog spells with an exploration profile, cast on the map between nodes.</summary>
     private static List<SpellCastAction> ExplorationCatalog()
@@ -40,7 +50,7 @@ public static class FreeplaySpellbook
     /// <summary>Spells that fill empty slots by default. Exploration spells wait for the player to pick them.</summary>
     private static IEnumerable<SpellCastAction> DefaultPool()
     {
-        var exploration = ExplorationCatalog().Select(s => s.SpellId).ToHashSet();
+        var exploration = ExplorationCatalog().Concat(CurriculumCatalog()).Select(s => s.SpellId).ToHashSet();
         return Catalog().Where(s => !exploration.Contains(s.SpellId) || PresetSpells.Get(s.SpellId) != null);
     }
 
@@ -51,7 +61,7 @@ public static class FreeplaySpellbook
         var pool = DefaultPool().Where(s => s.Spell.Traditions.Contains(casting.PrimaryTradition)).ToArray();
         foreach (var spell in pool.Where(s => s.Spell.IsCantrip && !WayfarerCasting.IsGiftId(hero, s.SpellId)))
         {
-            if (casting.Cantrips.Count(s => !WayfarerCasting.IsGift(hero, s)) >= casting.CantripCapacity) break;
+            if (casting.Cantrips.Count(s => !s.Spell.IsFocusSpell) >= casting.CantripCapacity) break;
             if (casting.Cantrips.All(s => BaseId(s) != spell.SpellId)) casting.Cantrips.Add(spell);
         }
         if (casting.IsPreparedCaster) return;
@@ -72,7 +82,8 @@ public static class FreeplaySpellbook
         : (rank == 0 ? hero.Spellcasting.Cantrips : hero.Spellcasting.LeveledSpells)
             .Where(s => !s.Spell.IsFocusSpell && s.Spell.SpellLevel == rank).ToList();
 
-    public static string BaseId(SpellAction spell) => spell.SpellId.Split("-rank-")[0];
+    public static string BaseId(SpellAction spell) => spell.Spell.IsCantrip ? NormalizeCantripId(spell.SpellId)
+        : spell.SpellId.Split("-rank-")[0];
 
     public static List<SpellCastAction> Eligible(PF2eCharacter hero, int rank, int slot)
         => Eligible(hero, rank, slot, Catalog());
@@ -89,16 +100,24 @@ public static class FreeplaySpellbook
         if (casting == null || rank < 0 || rank > casting.HighestSlotRank
             || slot < 0 || slot >= assigned.Count || WayfarerCasting.IsGift(hero, assigned[slot])) return new();
         var others = assigned.Where((_, i) => i != slot).ToArray();
+        bool curriculumCantripOnly = rank == 0 && casting.SchoolSlotSchool is { } cantripSchool
+            && others.Count(cantripSchool.IsCurriculumSpell) < CurriculumCantripsRequired(hero);
         return catalog
+            .Where(s => !curriculumCantripOnly || casting.SchoolSlotSchool!.IsCurriculumSpell(s))
             .Where(s => (rank == 0 ? s.Spell.IsCantrip : !s.Spell.IsCantrip && s.Spell.SpellLevel <= rank)
                 && !WayfarerCasting.IsGiftId(hero, s.SpellId)
-                && s.Spell.Traditions.Contains(casting.PrimaryTradition)
+                && OnSpellList(hero, s, rank)
+                && FreeplayPreparation.InBook(hero, s)
                 && ((rank > 0 && casting.IsPreparedCaster) || others.All(o => BaseId(o) != s.SpellId))
                 && (rank == 0 || casting.SchoolSlotSchool == null || casting.SchoolSlotSchool.IsCurriculumSpell(s)
                     || others.Count(o => !casting.SchoolSlotSchool.IsCurriculumSpell(o))
                         < casting.GetMaxSlots(rank) - casting.GetSchoolBonusSlots(rank)))
             .DistinctBy(s => s.SpellId).OrderBy(s => s.ActionName).ToList();
     }
+
+    /// <summary>Prepared cantrips that must be curriculum cantrips: one for a wizard school with a curriculum.</summary>
+    public static int CurriculumCantripsRequired(PF2eCharacter hero)
+        => PF2e.Classes.ArcaneSchoolFeature.Get(hero)?.CurriculumCantripSlots ?? 0;
 
     public static List<SpellCastAction> Pool(PF2eCharacter hero, int rank)
     {
@@ -108,8 +127,13 @@ public static class FreeplaySpellbook
             .DistinctBy(s => s.SpellId).OrderBy(s => s.ActionName).ToList();
     }
 
+    private static bool OnSpellList(PF2eCharacter hero, SpellCastAction spell, int rank)
+        => spell.Spell.Traditions.Contains(hero.Spellcasting.PrimaryTradition) || hero.BuildChoices?.Deity?.GrantedSpells
+            .Any(grant => grant.SpellRank <= rank && BaseId(grant.Spell) == spell.SpellId) == true;
+
     public static bool CanAssign(PF2eCharacter hero, int rank, int slot, string id)
     {
+        if (rank == 0) id = NormalizeCantripId(id);
         var assigned = Assigned(hero, rank);
         return slot >= 0 && slot < assigned.Count && BaseId(assigned[slot]) != id
             && Eligible(hero, rank, slot).Any(s => s.SpellId == id);
@@ -117,6 +141,7 @@ public static class FreeplaySpellbook
 
     public static bool Assign(FreeplayBuild build, PF2eCharacter hero, int rank, int slot, string id)
     {
+        if (rank == 0) id = NormalizeCantripId(id);
         if (build.HeroId != hero.Id || !CanAssign(hero, rank, slot, id)) return false;
         if (hero.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
         {
@@ -150,10 +175,11 @@ public static class FreeplaySpellbook
             var desired = Assigned(hero, rank);
             foreach (var pick in group)
             {
+                string id = rank == 0 ? NormalizeCantripId(pick.SpellId) : pick.SpellId;
                 if (pick.Slot < 0 || pick.Slot >= desired.Count || WayfarerCasting.IsGift(hero, desired[pick.Slot])
-                    || WayfarerCasting.IsGiftId(hero, pick.SpellId)) continue;
-                var original = catalog.FirstOrDefault(s => s.SpellId == pick.SpellId
-                    && s.Spell.Traditions.Contains(casting.PrimaryTradition)
+                    || WayfarerCasting.IsGiftId(hero, id)) continue;
+                var original = catalog.FirstOrDefault(s => s.SpellId == id
+                    && OnSpellList(hero, s, rank)
                     && (rank == 0 ? s.Spell.IsCantrip : !s.Spell.IsCantrip && s.Spell.SpellLevel <= rank));
                 if (original == null) continue;
                 SpellCastAction spell = rank == 0 ? original : WayfarerCasting.Ranked(original, rank);

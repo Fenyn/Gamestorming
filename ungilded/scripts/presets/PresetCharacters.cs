@@ -272,7 +272,7 @@ public static partial class PresetCharacters
         spellcasting.RefillSlots();
         spellcasting.RefillFocusPoints();
         if (deity?.FontSpellIdentity != null && spellcasting.DivineFont != null)
-            spellcasting.DivineFont.Configure(deity.FontSpellIdentity, level, spellcasting.HighestSlotRank);
+            spellcasting.DivineFont.Configure(FontIdentity(character), level, spellcasting.HighestSlotRank);
 
         // --- Cantrips (school curriculum cantrips were already added by the feature) ---
         foreach (var cantripId in cantripIds)
@@ -399,6 +399,9 @@ public static partial class PresetCharacters
         var health = member.Health;
         int missing = health != null ? health.MaxHP - health.CurrentHP : 0;
         int fontSpent = member.Spellcasting?.DivineFont is { } font ? font.MaxSlots - font.CurrentSlots : 0;
+        var fontPreparation = member.Spellcasting?.DivineFont?.CapturePreparation();
+        var restrictedSlots = member.Spellcasting?.DivineFont is { } existingFont
+            ? existingFont.RestrictedGrantOwners.ToDictionary(owner => owner, existingFont.GetRestrictedSlots) : null;
         int hpBefore = health?.CurrentHP ?? 0;
 
         LevelUpApplicator.ApplyLevelUp(member, fromLevel: from, toLevel: toLevel, choices);
@@ -413,7 +416,11 @@ public static partial class PresetCharacters
         if (useScriptedFeats) RosterFeats.Apply(member);
         RefreshDailyCasting(member, keepPreparations: !useScriptedFeats);
         if (member.Spellcasting?.DivineFont is { } updatedFont)
-            updatedFont.RestoreState(updatedFont.MaxSlots - fontSpent, updatedFont.FontRank);
+        {
+            if (fontPreparation != null) updatedFont.RestorePreparation(fontPreparation);
+            else updatedFont.RestoreState(updatedFont.MaxSlots - fontSpent, updatedFont.FontRank);
+            if (restrictedSlots != null) foreach (var pair in restrictedSlots) updatedFont.SetRestrictedSlots(pair.Key, pair.Value);
+        }
         FeatCantrips.Apply(member);
     }
 
@@ -457,7 +464,7 @@ public static partial class PresetCharacters
         if (deity?.FontSpellIdentity != null && spellcasting.DivineFont != null)
         {
             spellcasting.DivineFont.Configure(
-                deity.FontSpellIdentity, character.Stats?.Level ?? 1, spellcasting.HighestSlotRank);
+                FontIdentity(character), character.Stats?.Level ?? 1, spellcasting.HighestSlotRank);
         }
 
         string[]? loadout = character.Id switch

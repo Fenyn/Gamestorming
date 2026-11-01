@@ -7,6 +7,7 @@ public partial class SpellCoverageSpike
 {
     private static readonly (string Lane, string Ids)[] LaneTable =
     {
+        ("CANTRIP-1", "bramble-bush elemental-counter"),
         ("DMG-1", "caustic-blast daze divine-lance electric-arc frostbite haunting-hymn ignition needle-darts telekinetic-projectile timber void-warp vitality-lash live-wire phase-bolt slashing-gust gouging-claw puff-of-poison spout"),
         ("DMG-2", "acidic-burst breathe-fire concordant-choir force-barrage sacred-beasts thunderstrike enfeeble fear shockwave signal-skyrocket blazing-bolt splinter-volley noise-blast sudden-blight vomit-swarm blistering-invective deafness fear-the-sun ghoulish-cravings stupefy crashing-wave fireball lightning-bolt blindness slow"),
         ("DMG-3", "exploding-earth chilling-darkness crisis-of-faith holy-light magnetic-acceleration moonlight-ray noxious-metals vampiric-feast curse-of-lost-time elemental-annihilation-wave"),
@@ -34,6 +35,8 @@ public partial class SpellCoverageSpike
         ("FOCUS-1", "tentacular-limbs barbed-spear gluttons-jaws diabolic-edict flurry-of-claws elemental-toss faerie-dust jealous-hex ancestral-memories undeaths-blessing"),
         ("FOCUS-2", "aberrant-whispers wings-of-the-valkyrie angelic-wings swamp-of-sloth embrace-the-pit dragon-breath elemental-motion fey-disappearance horrific-visage extend-blood-magic drain-life"),
         ("HEAL", "heal harm"),
+        ("WIZFOCUS-1", "force-bolt protective-wards earthworks charming-push scramble-body fortify-summoning hand-of-the-apprentice friendly-push unexpected-windfall augmented-body halcyon-mists grasping-vine debilitating-terror"),
+        ("WIZ-1", "warping-pull kgalaserkes-axes mental-map veil-of-privacy mind-reading echo-jump locate overwhelming-memory ibexs-harvest"),
     };
 
     private static Dictionary<string, string>? _laneOf;

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/assembly_choice.tscn" id="choice"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_slot_bar.tscn" id="slot_bar"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_ranks.tscn" id="spell_ranks"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="item_icons"]
 [sub_resource type="Gradient" id="Fade"]
 offsets = PackedFloat32Array(0, 0.3, 0.62, 1)
 colors = PackedColorArray(0.015, 0.025, 0.03, 0.5, 0.015, 0.025, 0.03, 0, 0.015, 0.025, 0.03, 0, 0.015, 0.025, 0.03, 0.85)
@@ -26,6 +27,7 @@ anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("script")
+ItemIcons = ExtResource("item_icons")
 CardScene = ExtResource("card")
 RosterRowScene = ExtResource("roster_row")
 ChoiceScene = ExtResource("choice")
@@ -33,6 +35,8 @@ StagePanelEdges = Vector2(0.35, 0.68)
 SpellbookLeftBounds = Rect2(0.03, 0.18, 0.275, 0.5)
 SpellbookDetailBounds = Rect2(0.32, 0.18, 0.65, 0.5)
 SpellbookSubtitleBounds = Rect2(0.03, 0.1, 0.275, 0.05)
+EquipmentChoicesBounds = Rect2(0.65, 0.24, 0.32, 0.255)
+EquipmentPreviewBounds = Rect2(0.65, 0.51, 0.32, 0.39)
 theme = ExtResource("theme")
 texture_filter = 1
 
@@ -148,10 +152,10 @@ show_percentage = false
 [node name="Cards" type="HBoxContainer" parent="Camp"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.18
-anchor_top = 0.675
-anchor_right = 0.82
-anchor_bottom = 0.925
+anchor_left = 0.03
+anchor_top = 0.50
+anchor_right = 0.97
+anchor_bottom = 0.91
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
@@ -160,9 +164,9 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.02
-anchor_top = 0.955
+anchor_top = 0.94
 anchor_right = 0.1
-anchor_bottom = 0.99
+anchor_bottom = 0.985
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back"
@@ -170,10 +174,10 @@ text = "Back"
 [node name="Nav" type="HBoxContainer" parent="Camp"]
 
 layout_mode = 1
-anchor_left = 0.23
-anchor_top = 0.955
-anchor_right = 0.85
-anchor_bottom = 0.99
+anchor_left = 0.29
+anchor_top = 0.94
+anchor_right = 0.65
+anchor_bottom = 0.985
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
@@ -185,46 +189,91 @@ size_flags_horizontal = 3
 text = "Roster"
 theme_override_font_sizes/font_size = 18
 
-[node name="Unlocks" type="Button" parent="Camp/Nav"]
+[node name="UnlocksMenu" type="Button" parent="Camp/Nav"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Feats & archetypes"
-theme_override_font_sizes/font_size = 18
+text = "Unlocks"
 
-[node name="Blueprints" type="Button" parent="Camp/Nav"]
+[node name="JournalMenu" type="Button" parent="Camp/Nav"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Blueprints"
-theme_override_font_sizes/font_size = 18
+text = "Journal"
 
-[node name="Achievements" type="Button" parent="Camp/Nav"]
+[node name="DepartureNotice" type="Button" parent="Camp"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Achievements"
-theme_override_font_sizes/font_size = 18
-
-[node name="Bestiary" type="Button" parent="Camp/Nav"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Bestiary"
-theme_override_font_sizes/font_size = 18
+layout_mode = 1
+anchor_left = 0.66
+anchor_right = 0.86
+anchor_top = 0.94
+anchor_bottom = 0.985
+alignment = 2
+theme_type_variation = &"ReadinessButton"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.98, 0.77, 0.34, 1)
 
 [node name="Depart" type="Button" parent="Camp"]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.875
-anchor_top = 0.93
+anchor_top = 0.94
 anchor_right = 0.98
-anchor_bottom = 0.99
+anchor_bottom = 0.985
 grow_horizontal = 2
 grow_vertical = 2
 text = "Depart"
 theme_type_variation = &"AccentButton"
 theme_override_font_sizes/font_size = 27
+
+[node name="UnlocksPopup" type="PanelContainer" parent="Camp"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.4
+anchor_right = 0.62
+anchor_top = 0.76
+anchor_bottom = 0.925
+
+[node name="Rows" type="VBoxContainer" parent="Camp/UnlocksPopup"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Unlocks" type="Button" parent="Camp/UnlocksPopup/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Feats & archetypes"
+
+[node name="Blueprints" type="Button" parent="Camp/UnlocksPopup/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Blueprints"
+[node name="JournalPopup" type="PanelContainer" parent="Camp"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.52
+anchor_right = 0.72
+anchor_top = 0.76
+anchor_bottom = 0.925
+
+[node name="Rows" type="VBoxContainer" parent="Camp/JournalPopup"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Bestiary" type="Button" parent="Camp/JournalPopup/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Bestiary"
+
+[node name="Achievements" type="Button" parent="Camp/JournalPopup/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Achievements"
 
 [node name="Details" type="Control" parent="."]
 unique_name_in_owner = true
@@ -337,6 +386,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
+follow_focus = true
 
 [node name="DetailMiddleRows" type="VBoxContainer" parent="Details/DetailMiddle/DetailMiddleScroll"]
 unique_name_in_owner = true
@@ -359,6 +409,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
+follow_focus = true
 
 [node name="DetailRightRows" type="VBoxContainer" parent="Details/DetailRight/DetailRightScroll"]
 unique_name_in_owner = true
@@ -386,3 +437,138 @@ anchor_bottom = 0.985
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back to party"
+
+[node name="CharacterTabs" type="HBoxContainer" parent="Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.03
+anchor_right = 0.65
+anchor_top = 0.16
+anchor_bottom = 0.21
+theme_override_constants/separation = 10
+
+[node name="TabEquipment" type="Button" parent="Details/CharacterTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Equipment"
+
+[node name="TabFeats" type="Button" parent="Details/CharacterTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Feats"
+
+[node name="TabSpellbook" type="Button" parent="Details/CharacterTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Spellbook"
+
+[node name="TabStats" type="Button" parent="Details/CharacterTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Stats"
+
+[node name="HeroNavigation" type="HBoxContainer" parent="Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.78
+anchor_right = 0.97
+anchor_top = 0.035
+anchor_bottom = 0.09
+
+[node name="PreviousHero" type="Button" parent="Details/HeroNavigation"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(64, 0)
+text = "<"
+
+[node name="HeroIndex" type="Label" parent="Details/HeroNavigation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextHero" type="Button" parent="Details/HeroNavigation"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(64, 0)
+text = ">"
+
+[node name="EquipmentSlots" type="PanelContainer" parent="Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.03
+anchor_right = 0.34
+anchor_top = 0.24
+anchor_bottom = 0.90
+
+[node name="Rows" type="VBoxContainer" parent="Details/EquipmentSlots"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotHeading" type="Label" parent="Details/EquipmentSlots/Rows"]
+layout_mode = 2
+text = "Equipment"
+theme_type_variation = &"DetailHeading"
+
+[node name="SlotWeapon" type="Button" parent="Details/EquipmentSlots/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 90)
+expand_icon = true
+theme_override_constants/icon_max_width = 60
+theme_override_constants/h_separation = 20
+toggle_mode = true
+alignment = 0
+text_overrun_behavior = 3
+
+[node name="SlotArmor" type="Button" parent="Details/EquipmentSlots/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 90)
+expand_icon = true
+theme_override_constants/icon_max_width = 60
+theme_override_constants/h_separation = 20
+toggle_mode = true
+alignment = 0
+text_overrun_behavior = 3
+
+[node name="SlotOffHand" type="Button" parent="Details/EquipmentSlots/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 90)
+expand_icon = true
+theme_override_constants/icon_max_width = 60
+theme_override_constants/h_separation = 20
+toggle_mode = true
+alignment = 0
+text_overrun_behavior = 3
+
+[node name="SummaryRule" type="HSeparator" parent="Details/EquipmentSlots/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CombatSummary" type="ScrollContainer" parent="Details/EquipmentSlots/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="CombatSummaryRows" type="VBoxContainer" parent="Details/EquipmentSlots/Rows/CombatSummary"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

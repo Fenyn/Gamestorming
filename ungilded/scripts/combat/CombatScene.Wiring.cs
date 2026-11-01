@@ -60,6 +60,8 @@ public partial class CombatScene
     {
         _input.TileClicked += ClickTile;
         _input.TileHovered += OnTileHovered;
+        _input.CornerHovered += corner => InEncounter(() => _targeting.HoverCorner(corner));
+        _input.PointHovered += point => InEncounter(() => _targeting.HoverPoint(point));
         _input.Cancelled += OnCancel;
         _input.HasCancellable = () => _targeting.HasStagedOrder
             || _controller != null && _controller.Mode != PlayerTurnMode.Idle;

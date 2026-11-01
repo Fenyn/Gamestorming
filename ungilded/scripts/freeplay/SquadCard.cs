@@ -6,6 +6,7 @@ namespace Ungilded.Freeplay;
 public partial class SquadCard : VBoxContainer
 {
     public event Action? EditRequested;
+    public event Action? ReadinessRequested;
     public event Action? ReplaceRequested;
     public event Action<FreeplayEquipmentSlot>? EquipmentRequested;
     public event Action? SpellbookRequested;
@@ -16,23 +17,37 @@ public partial class SquadCard : VBoxContainer
         GetNode<Button>("%OffHandPanel").Pressed += () => EquipmentRequested?.Invoke(FreeplayEquipmentSlot.OffHand);
         GetNode<Button>("%Spellbook").Pressed += () => SpellbookRequested?.Invoke();
         GetNode<Button>("%Identity").Pressed += () => EditRequested?.Invoke();
+        GetNode<Button>("%Readiness").Pressed += () => ReadinessRequested?.Invoke();
+        GetNode<Button>("%Edit").Pressed += () => EditRequested?.Invoke();
         GetNode<Button>("%Replace").Pressed += () => ReplaceRequested?.Invoke();
     }
-    public void Present(string name, string role, string weapon, string armor, string offHand, int level, int hp, bool caster)
+    public void Present(string name, string role, string weapon, string armor, string offHand, int level, int hp, bool caster, int unassigned = 0)
     {
-        GetNode<Button>("%Weapon").Text = weapon + "\nPrimary weapon";
+        GetNode<Label>("%WeaponName").Text = weapon;
+        GetNode<Button>("%Weapon").TooltipText = $"Primary weapon: {weapon}";
+        GetNode<Button>("%Readiness").Text = unassigned == 0 ? "" : $"{unassigned} feat{(unassigned == 1 ? "" : "s")} unassigned";
+        GetNode<Button>("%Readiness").Disabled = unassigned == 0;
+        GetNode<Button>("%Readiness").TooltipText = unassigned == 0 ? "" : "Choose an unassigned feat";
         GetNode<Label>("%Armor").Text = armor;
-        GetNode<Label>("%Armor").TooltipText = armor;
+        GetNode<Button>("%ArmorPanel").TooltipText = armor;
         GetNode<Label>("%OffHand").Text = offHand;
-        GetNode<Label>("%OffHand").TooltipText = offHand;
-        GetNode<Label>("%Rank").Text = $"Level {level}   /   {role}";
+        GetNode<Button>("%OffHandPanel").TooltipText = offHand;
+        GetNode<Label>("%Rank").Text = $"{role} / Level {level}";
         GetNode<Label>("%HeroName").Text = name;
-        GetNode<Label>("%Health").Text = $"+  {hp} HP";
+        GetNode<Label>("%Health").Text = $"{hp} HP";
         GetNode<Button>("%Spellbook").Visible = caster;
+    }
+    public void PresentIcons(Texture2D? weapon, Texture2D? armor, Texture2D? offHand)
+    {
+        GetNode<TextureRect>("%WeaponIcon").Texture = weapon;
+        GetNode<TextureRect>("%ArmorIcon").Texture = armor;
+        GetNode<TextureRect>("%OffHandIcon").Texture = offHand;
     }
     public void Empty(int slot)
     {
-        GetNode<Button>("%Weapon").Text = "No weapon";
+        GetNode<Label>("%WeaponName").Text = "No weapon";
+        GetNode<Button>("%Readiness").Disabled = true;
+        GetNode<Button>("%Edit").Disabled = true;
         GetNode<Button>("%Weapon").Disabled = true;
         GetNode<Button>("%ArmorPanel").Disabled = true;
         GetNode<Button>("%OffHandPanel").Disabled = true;

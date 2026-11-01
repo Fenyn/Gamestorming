@@ -16,7 +16,7 @@ internal static class SignatureAbilities
         ["amped-daze"] = 10, ["unleash-psyche"] = 20,
         ["braggarts-boast"] = 10, ["confident-finisher"] = 20,
         ["act-together"] = 10, ["eidolon-strike"] = 20, ["eidolon-advance"] = 30,
-        ["preset-heal"] = 10, ["preset-force-bolt"] = 10,
+        ["preset-heal"] = 10, ["force-bolt"] = 10,
     };
 
     /// <summary>Every sorcerer bloodline's initial focus spell, by Core id.</summary>

@@ -3,14 +3,14 @@
 [ext_resource type="Script" path="res://scripts/freeplay/AssemblyChoice.cs" id="script"]
 
 [node name="AssemblyChoice" type="Button"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 40)
 size_flags_horizontal = 3
 theme_type_variation = &"AssemblyChoice"
 toggle_mode = true
 script = ExtResource("script")
-ContentInset = Vector2(12, 10)
-SingleLineHeight = 58.0
-TwoLineHeight = 78.0
+ContentInset = Vector2(12, 4)
+SingleLineHeight = 40.0
+TwoLineHeight = 60.0
 
 [node name="ChoiceContent" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
@@ -18,9 +18,9 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0
-offset_top = 10.0
+offset_top = 4.0
 offset_right = -12.0
-offset_bottom = -10.0
+offset_bottom = -4.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 

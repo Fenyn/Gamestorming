@@ -93,7 +93,9 @@ public partial class SquadAssemblySpike
                     var before = build.Spells.ToArray(); string save = SpellSave();
                     Check("future ranks stay visible and disabled while future preparations are hidden", tabs[9].Visible && tabs[9].Disabled
                         && ui.SlotBar.Slots.GetChildCount() == layout[rank].CurrentPositionCount);
+                    tabs[1].GrabFocus();
                     await ClickControl(tabs[9]); await AcceptFocused();
+                    tabs = SpellRankTabs(ui);
                     Check("unavailable rank navigation preserves the selection and save", tabs[1].ButtonPressed
                         && !tabs[9].HasFocus() && before.SequenceEqual(build.Spells) && save == SpellSave());
                     screen.ShowSpellbook(heroId, 9); await WaitSeconds(.1f);

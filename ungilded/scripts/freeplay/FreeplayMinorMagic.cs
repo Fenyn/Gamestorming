@@ -22,7 +22,8 @@ public static class FreeplayMinorMagic
     {
         var pool = Pool(choice.Tradition);
         return new() { Tradition = choice.Tradition, Cantrips = choice.Cantrips
-            .Select(id => pool.FirstOrDefault(spell => spell.SpellId == id)).ToArray()! };
+            .Select(id => pool.FirstOrDefault(spell => spell.SpellId == FreeplaySpellbook.NormalizeCantripId(id)) is { } spell
+                ? id == spell.SpellId ? spell : Ungilded.Data.UtilityCantrips.Get(id) : null).ToArray()! };
     }
     public static bool IsValid(FreeplayMinorMagicChoice choice) => choice?.Cantrips?.Length == 2
         && Traditions.Contains(choice.Tradition) && MinorMagicFeature.IsValid(Selection(choice));

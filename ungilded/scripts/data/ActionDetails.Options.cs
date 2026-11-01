@@ -141,6 +141,11 @@ public static partial class ActionDetails
             "Damage", "Melee Strike damage", "Critical hit", "Disrupt the triggering movement."),
         ["youre-next"] = Reaction("Trigger", "You reduce an enemy to 0 HP.", "Range", "60 ft", "Targets", "1 other enemy",
             "Check", "Intimidation vs Will DC; +2 circumstance"),
+        ["counterspell-prepared"] = Reaction("Trigger", "A foe casts a spell you have prepared and you can see it.",
+            "Cost", "Expend one prepared copy of that spell", "Check", "Counteract the triggering spell"),
+        ["convincing-illusion"] = Reaction("Trigger", "A creature succeeds, but not critically, at disbelieving an illusion spell you cast.",
+            "Requirements", "Within 30 ft of the creature and the illusion.", "Check", "Deception vs Perception DC",
+            "Success", "The creature fails to disbelieve the illusion."),
         ["disarming-block"] = new(ActionUseKind.FreeAction, Rows("Trigger", "You Shield Block a melee Strike from a held weapon.",
             "Check", "Athletics vs Reflex DC", "Requirements", "A free hand is not required.")),
     };
@@ -176,6 +181,8 @@ public static partial class ActionDetails
         ["restorative-strike"] = ["heal", "harm", "strike"],
         ["divine-rebuttal"] = ["strike"],
         ["prayer-touched-weapon"] = ["strike"], ["detonating-spell"] = ["cast-a-spell"],
+        ["command-undead"] = ["harm"],
+        ["versatile-font"] = ["heal", "harm"],
         ["cantrip-expansion"] = ["cast-a-spell"], ["advanced-school-spell"] = ["cast-a-spell"],
     };
 }

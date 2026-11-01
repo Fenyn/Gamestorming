@@ -17,14 +17,18 @@ public partial class SquadStage : Node3D
     [Export] public float ArkusPresentationScale { get; set; } = 1.06f;
     [Export] public Vector3 DetailPosition { get; set; } = new(0.5f, 0, 0.5f);
     [Export] public float DetailScale { get; set; } = 1.2f;
+    [Export] public float PartyCameraOffset { get; set; }
+    [Export] public float DetailCameraOffset { get; set; }
     private readonly List<Node3D> _figures = new();
     public void ShowParty(IReadOnlyList<string> party)
     {
+        GetNode<Camera3D>("%StageCamera").VOffset = PartyCameraOffset;
         Clear();
         for (int i = 0; i < party.Count; i++) Spawn(party[i], new((i - 1.5f) * Spacing, 0, 0), 1);
     }
     public void Focus(string heroId)
     {
+        GetNode<Camera3D>("%StageCamera").VOffset = DetailCameraOffset;
         Clear(); Spawn(heroId, DetailPosition, DetailScale);
     }
     private void Clear()

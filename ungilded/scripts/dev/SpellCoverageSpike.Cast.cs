@@ -37,6 +37,8 @@ public partial class SpellCoverageSpike
     /// <summary>A Flick build whose bloodline gives the spell's tradition, or the bloodline that owns a focus spell.</summary>
     private static PF2eCharacter BuildCaster(SpellCastAction spell)
     {
+        if (ClericCaster(spell) is { } cleric) return cleric;
+        if (WizardCaster(spell) is { } wizard) return wizard;
         string bloodline = "elemental";
         var remaster = SorcererBloodlineCatalog.Ids.Where(id => SorcererBloodlineCatalog.Get(id).Remaster).OrderBy(id => id).ToList();
         if (spell.Spell.IsFocusSpell)
@@ -190,7 +192,7 @@ public partial class SpellCoverageSpike
                 return new(id, lane, Verdict.Fail, $"{result}: {note ?? "no reason"}", path);
 
             if (arena.CostBaseline is { } baseline) (slots, focus) = baseline;
-            var spent = Spent(definition, caster, slots, focus);
+            var spent = Spent(definition, caster, slots, focus, arena.ExpectedAdditionalSlotCost);
             if (spent != null) return new(id, lane, Verdict.Fail, spent, path);
             var changes = observer.Changes();
             if (arena.Probe?.Invoke() is { } probed) changes.Insert(0, probed);
@@ -225,13 +227,14 @@ public partial class SpellCoverageSpike
 
     private static int SlotTotal(ICharacter caster) => Enumerable.Range(1, 10).Sum(rank => caster.Spellcasting.GetCurrentSlots(rank));
 
-    /// <summary>Why the cast's cost is wrong, or null: a cantrip spends nothing, a focus spell one Focus Point, others one slot.</summary>
-    private static string? Spent(SpellCastAction spell, ICharacter caster, int slots, int focus)
+    /// <summary>Check the ordinary casting cost and any additional printed slot cost exactly.</summary>
+    private static string? Spent(SpellCastAction spell, ICharacter caster, int slots, int focus, int additionalSlotCost)
     {
         int slotsSpent = slots - SlotTotal(caster), focusSpent = focus - caster.Spellcasting.CurrentFocusPoints;
-        if (spell.Spell.IsCantrip) return slotsSpent == 0 && focusSpent == 0 ? null : $"cantrip spent {slotsSpent} slots, {focusSpent} focus";
-        if (spell.Spell.IsFocusSpell) return focusSpent == 1 && slotsSpent == 0 ? null : $"focus spell spent {focusSpent} focus, {slotsSpent} slots";
-        return slotsSpent == 1 && focusSpent == 0 ? null : $"spent {slotsSpent} slots, {focusSpent} focus";
+        int expectedSlots = (spell.Spell.IsCantrip || spell.Spell.IsFocusSpell ? 0 : 1) + additionalSlotCost;
+        int expectedFocus = spell.Spell.IsFocusSpell ? 1 : 0;
+        return slotsSpent == expectedSlots && focusSpent == expectedFocus ? null
+            : $"spent {slotsSpent} slots, {focusSpent} focus; expected {expectedSlots} slots, {expectedFocus} focus";
     }
 
     /// <summary>The variant with the most actions that fits in one turn, or -1 without variants.</summary>

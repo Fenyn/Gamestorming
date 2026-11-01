@@ -88,6 +88,26 @@ public partial class CombatScene
     /// <summary>Dev use: hover a tile as if the mouse were there; null ends the hover.</summary>
     public void HoverTile(PF2e.Vector2Int? tile) => OnTileHovered(tile);
 
+    /// <summary>Dev use: put the pointer on grid intersection <paramref name="corner"/> (the minimum corner of that
+    /// square) and hover a square it touches, as the mouse does when it aims a burst.</summary>
+    public void HoverCorner(PF2e.Vector2Int corner)
+    {
+        InEncounter(() => _targeting.HoverCorner(corner));
+        OnTileHovered(corner);
+    }
+
+    /// <summary>Dev use: put the pointer's ground point at <paramref name="point"/> (grid units) and hover the square
+    /// under it, as the mouse does when it aims a cone or line.</summary>
+    public void HoverPoint(PF2e.Vector2 point)
+    {
+        InEncounter(() => _targeting.HoverPoint(new Vector2(point.x, point.y)));
+        OnTileHovered(new PF2e.Vector2Int((int)System.Math.Floor(point.x), (int)System.Math.Floor(point.y)));
+    }
+
+    /// <summary>Dev use: draw <paramref name="tiles"/> as the area template preview; an empty set clears it.</summary>
+    public void ShowAreaPreview(System.Collections.Generic.IReadOnlyCollection<PF2e.Vector2Int> tiles)
+        => _targeting.Overlay.SetAreaPreview(tiles);
+
     /// <summary>Dev use: stand a unit's visual on its engine square after a spike moved it on the grid.</summary>
     public void SnapUnitVisual(PF2e.Core.ICharacter character)
     {

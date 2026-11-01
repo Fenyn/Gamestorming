@@ -23,7 +23,7 @@ public static partial class FreeplayOptions
             }
             else result.Add(new(id, Class, ["tharr"], access.Level, access.CreateFeature));
         }
-        foreach (string domain in ClericDomainCatalog.Ids)
+        foreach (string domain in ClericDomainCatalog.PrimaryIds)
             result.Add(new("domain-initiate-" + domain, Class, ["tharr"], 1,
                 () => new DomainInitiateFeature(ClericDomainCatalog.Create(domain))));
         foreach (string domain in ClericDomainCatalog.AlternateIds)

@@ -33,7 +33,16 @@ public static class FreeplayEquipmentChoices
         }
 
         if (slot == FreeplayEquipmentSlot.Weapon)
-            Add(hero.Weapon, RosterFeats.Name(hero.Weapon), true, true, 0, true, "");
+        {
+            Add(hero.Weapon, RosterFeats.Name(hero.Weapon), true, true, 0,
+                character.BuildChoices?.Deity == null || FreeplayEquipment.Proficient(character, hero.Weapon), "Trained weapon proficiency");
+            if (character.BuildChoices?.Deity is { } deity)
+            {
+                string starter = FreeplayFaith.StarterWeapon(new() { Deity = deity.DefinitionId });
+                Add(starter, RosterFeats.Name(starter), true, true, 0,
+                    FreeplayEquipment.Proficient(character, starter), "Trained weapon proficiency");
+            }
+        }
         else if (slot == FreeplayEquipmentSlot.Armor)
         {
             Add("", "Robes (unarmored)", true, true, 0, true, "");
@@ -49,6 +58,7 @@ public static class FreeplayEquipmentChoices
             Add("dagger", "Dagger", true, true, 0, FreeplayEquipment.Proficient(character, "dagger"), "Trained weapon proficiency");
             if (hero.Class == "Rogue") Add("shortsword", "Shortsword", true, true, 0, true, "");
             Add("shield", "Shield", true, true, 0, true, "");
+            if (character.BuildChoices?.Deity != null) Add(FreeplaySymbols.SelectionId, "Religious symbol", true, true, 0, true, "");
             foreach (string light in FreeplayLights.LoadoutIds)
                 Add(light, FreeplayLights.Name(light), true, true, 0, true, "");
         }

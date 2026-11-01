@@ -58,7 +58,10 @@ public partial class SquadAssemblySpike
                 MeaningfulDescription(card.Description) && (option.Id == "restorative-strike"
                     ? card.Description.Contains("heal yourself", StringComparison.OrdinalIgnoreCase) && card.ActionCost == 1
                         && Field(card, "Healing").Length > 0 && Field(card, "2 actions").Length == 0 && Field(card, "3 actions").Length == 0
-                    : card.Description == PresetSpells.Get(card.Id)!.Description)
+                    : option.Id == "command-undead"
+                        ? Field(card, "Defense").Contains("Will") && Field(card, "Failure").Contains("Controlled")
+                            && Field(card, "Healing").Length == 0 && Field(card, "Damage").Length == 0
+                        : card.Description == PresetSpells.Get(card.Id)!.Description)
                 && Field(card, "Relation").Length > 0));
         }
     }
@@ -69,6 +72,11 @@ public partial class SquadAssemblySpike
 
     private async Task CheckSpellDescriptionLayout(FreeplayDirector screen, SquadAssembly ui, Vector2I resolution)
     {
+        var wizardBuild = screen.Session.Progress.BuildFor("fenwick");
+        wizardBuild.WizardBook ??= FreeplayPreparation.Default(PresetCharacters.BuildFreeplay(wizardBuild,
+            screen.Session.Progress.StartingLevel));
+        if (!FreeplayPreparation.Contains(wizardBuild.WizardBook, PresetSpells.ThunderstrikeId))
+            wizardBuild.WizardBook.Learned.Add(PresetSpells.ThunderstrikeId);
         foreach (var (hero, id, file) in new[]
         {
             ("fenwick", PresetSpells.ThunderstrikeId, "thunderstrike"),
@@ -86,7 +94,9 @@ public partial class SquadAssemblySpike
             Check($"{file} renders its rulebook text at {resolution}", body.IsVisibleInTree()
                 && body.Text == card.Detail!.RulesText && MeaningfulDescription(body.Text)
                 && !card.GetNode<Label>("%ActionRules").Visible);
-            Check($"{file} caps its rulebook text panel at {resolution}", bodyPanel.Size.Y <= card.RulesMaxHeight + 1);
+            Check($"{file} delegates rulebook scrolling to its preview at {resolution}",
+                card.RulesMaxHeight == 0 && bodyPanel.VerticalScrollMode == ScrollContainer.ScrollMode.Disabled
+                && bodyPanel.Size.Y + 1 >= body.GetCombinedMinimumSize().Y);
             Check($"{file} rulebook text wraps within its preview at {resolution}",
                 body.GetGlobalRect().Position.X >= scroll.GlobalPosition.X
                 && body.GetGlobalRect().End.X <= scroll.GetGlobalRect().End.X + 1);

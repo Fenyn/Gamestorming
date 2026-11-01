@@ -12,7 +12,7 @@ public partial class FreeplayDirector
         var p = Session.Progress; var build = p.PreviewBuild(heroId);
         if (FreeplayRoster.Find(heroId).Class != "Rogue") return;
         CampDetail(FreeplayRoster.Find(heroId).Name, "Rogue racket");
-        SetCampBack(() => ShowCharacter(heroId), "Back to loadout");
+        SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         var group = new ButtonGroup();
         foreach (string racket in FreeplayRackets.Available)
             _assembly.AddChoice(_assembly.Left, RosterFeats.Name(racket), "", racket == build.Racket ? "Assigned" : "Available",
@@ -41,7 +41,7 @@ public partial class FreeplayDirector
                     var actor = PresetCharacters.BuildFreeplay(replacement, pick.Level);
                     if (FreeplayOptions.Eligible(replacement, new(pick.Level, pick.Slot), actor).Any(option => option.Id == pick.Option)) replacement.Picks.Add(pick);
                 }
-                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacter(heroId);
+                p.Builds[heroId] = replacement; Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
             }, disabled: assigned || !p.Heroes.Contains(heroId) || p.Run != null);
             var preview = build.Copy(); preview.Racket = racket; preview.MastermindSkill = chosenSkill;
             CampStats(_assembly.Right, PresetCharacters.BuildFreeplay(preview, p.StartingLevel));

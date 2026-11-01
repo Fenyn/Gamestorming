@@ -20,8 +20,9 @@ public static class HarnessEncounter
     public const string SewerBiome = "sewer";
 
     /// <summary>Build the encounter, or null (with an error pushed) when content or the map is missing.</summary>
+    /// <param name="largeFoe">The second foe is the Large Sewer Tyrant instead of a rat (area template captures).</param>
     public static CombatSetup? Build(DataManager data, int level, bool generatedMap, string biome,
-        int mapSeed, int combatSeed)
+        int mapSeed, int combatSeed, bool largeFoe = false)
     {
         var ratDef = data.ResolveCreature(EncounterTables.GiantRat);
         if (ratDef == null)
@@ -38,7 +39,8 @@ public static class HarnessEncounter
         var enemies = new List<ICharacter>
         {
             CreatureFactory.Create(ratDef, teamId: 2),
-            CreatureFactory.Create(ratDef, teamId: 2),
+            largeFoe ? Ungilded.Content.PrologueBestiary.Create(Ungilded.Content.PrologueBestiary.SewerTyrantId)
+                : CreatureFactory.Create(ratDef, teamId: 2),
         };
         return generatedMap
             ? BuildGenerated(party, enemies, biome, mapSeed, combatSeed)

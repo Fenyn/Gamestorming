@@ -22,6 +22,9 @@ public partial class FreeplaySpike : SpikeBase
         {
             CheckClericInfusionAccess(); await CheckClericExclusionPrompt(); CheckClericTreatment(); return;
         }
+        if (OS.GetEnvironment("UNGILDED_WIZARD_PREP_ONLY") == "1") { await CheckWizardPreparationAsync(); return; }
+        await CheckWizardPreparationAsync();
+        CheckWizardChassis();
         CheckMinorMagicRunChoices();
         CheckBarbarianCompletion();
         CheckClericFoundations();
@@ -34,6 +37,9 @@ public partial class FreeplaySpike : SpikeBase
         CheckSacredGround();
         CheckClericAlternateAccess();
         CheckClericSharedAccess();
+        CheckClericFaith();
+        CheckClericFaithCompletion();
+        await CheckFalseFaithAsync();
         await CheckClericExclusionPrompt();
         CheckSorcererBloodlineSave();
         CheckRogueEquipmentPersistence();
@@ -79,9 +85,10 @@ public partial class FreeplaySpike : SpikeBase
             var baseline = PresetCharacters.BuildFreeplay(build, 3);
             Check($"{casterId} Cantrip Expansion adds two character-owned slots",
                 expanded.Spellcasting.CantripCapacity == baseline.Spellcasting.CantripCapacity + 2);
+            int school = PF2e.Classes.ArcaneSchoolFeature.Get(baseline)?.CurriculumCantripSlots ?? 0;
             Check($"{casterId} reconfiguration restores base cantrip capacity",
-                baseline.Spellcasting.CantripCapacity == baseline.Spellcasting.Sources.Sum(s => s.CantripsKnown)
-                && expanded.Spellcasting.Sources.Sum(s => s.CantripsKnown) == baseline.Spellcasting.CantripCapacity);
+                baseline.Spellcasting.CantripCapacity == baseline.Spellcasting.Sources.Sum(s => s.CantripsKnown) + school
+                && expanded.Spellcasting.Sources.Sum(s => s.CantripsKnown) + school == baseline.Spellcasting.CantripCapacity);
         }
         var session = new FreeplaySession(progress, Rules);
         session.Start(1701);

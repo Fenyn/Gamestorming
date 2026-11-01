@@ -1,0 +1,1022 @@
+{
+  "aberrant-whispers": {
+    "icon": 4391,
+    "reason": "Violet ear suggests the intrusive supernatural whispers."
+  },
+  "acid-grip": {
+    "icon": 4079,
+    "reason": "Green grasping hand conveys acid pulling the target."
+  },
+  "acidic-burst": {
+    "icon": 3539,
+    "reason": "The green splash reads as an acid shell bursting outward."
+  },
+  "act-together-arc": {
+    "icon": 3521,
+    "reason": "The lightning arc matches this electric utility spell."
+  },
+  "admonishing-ray": {
+    "icon": 3514,
+    "reason": "The straight energy bolt suits a nonlethal ray attack."
+  },
+  "advanced-scurvy": {
+    "icon": 3537,
+    "reason": "The green drop suggests the disease's sickening bodily effects."
+  },
+  "agitate": {
+    "icon": 4383,
+    "reason": "Violet silhouette surrounded by energy conveys compelled agitation."
+  },
+  "agonizing-despair": {
+    "icon": 3969,
+    "reason": "The frightened face fits fear that causes mental pain."
+  },
+  "air-bubble": {
+    "icon": 2881,
+    "reason": "Blue circular ripple suggests the protective air bubble."
+  },
+  "alarm": {
+    "icon": 3334,
+    "reason": "Speech bubble marks an audible warning."
+  },
+  "albatross-curse": {
+    "icon": 3978,
+    "reason": "The winged figure evokes the spectral bird that circles the target."
+  },
+  "amped-daze": {
+    "icon": 4385,
+    "reason": "The dazed face matches this stronger mental daze."
+  },
+  "ancestral-memories": {
+    "icon": 1733,
+    "reason": "Scroll suggests knowledge recalled from ancestors."
+  },
+  "angelic-halo": {
+    "icon": 3135,
+    "reason": "Gold aura surrounds a protected figure."
+  },
+  "angelic-wings": {
+    "icon": 3138,
+    "reason": "Gold wings frame the figure gaining flight."
+  },
+  "animal-form": {
+    "icon": 3960,
+    "reason": "The claws fit a battle form with animal attacks."
+  },
+  "animal-messenger": {
+    "icon": 3978,
+    "reason": "The winged figure evokes the small animal carrying a message."
+  },
+  "animal-vision": {
+    "icon": 3997,
+    "reason": "Green eye conveys seeing through an animal."
+  },
+  "animated-assault": {
+    "icon": 2848,
+    "reason": "The flying stone shards fit objects hurling themselves in a debris flurry."
+  },
+  "animus-mine": {
+    "icon": 4401,
+    "reason": "Violet burst conveys the retaliatory mental explosion."
+  },
+  "anointed-ground": {
+    "icon": 2807,
+    "reason": "The gold cross marks ground sanctified against chosen foes."
+  },
+  "ant-haul": {
+    "icon": 3221,
+    "reason": "Upward arrow and torso convey greater carrying strength."
+  },
+  "anticipate-peril": {
+    "icon": 1735,
+    "reason": "Golden watch conveys advance warning of danger."
+  },
+  "antlion-trap": {
+    "icon": 3959,
+    "reason": "Brown ground spiral suggests a sinking earth trap."
+  },
+  "aqueous-orb": {
+    "icon": 2881,
+    "reason": "Blue concentric water orb distinguishes the enclosing sphere."
+  },
+  "augmented-body": {
+    "icon": 4130,
+    "reason": "The armored torso fits a body reinforced with clockwork plating."
+  },
+  "augury": {
+    "icon": 1727,
+    "reason": "Blue crystal ball suggests divination."
+  },
+  "bane": {
+    "icon": 3268,
+    "reason": "Downward red marker conveys a weakening aura."
+  },
+  "barbed-spear": {
+    "icon": 2817,
+    "reason": "Single physical spear conveys the piercing weapon."
+  },
+  "befuddle": {
+    "icon": 4385,
+    "reason": "The dazed face fits confusion that clouds thought and coordination."
+  },
+  "behold-the-weave": {
+    "icon": 4397,
+    "reason": "Violet eye conveys glimpsing the threads of possible futures."
+  },
+  "benediction": {
+    "icon": 2807,
+    "reason": "The gold cross marks divine protection for nearby allies."
+  },
+  "bind-undead": {
+    "icon": 4434,
+    "reason": "Violet encircling ring suggests binding an undead target."
+  },
+  "blastback": {
+    "icon": 3494,
+    "reason": "Fire burst conveys the explosive counterblast."
+  },
+  "blazing-armory": {
+    "icon": 3192,
+    "reason": "Flaming blade conveys weapons formed from fire."
+  },
+  "blazing-bolt": {
+    "icon": 3491,
+    "reason": "The fan of fire streaks fits several rays fired at separate targets."
+  },
+  "bless": {
+    "icon": 3221,
+    "reason": "Golden upward marker conveys the beneficial attack aura."
+  },
+  "blindness": {
+    "icon": 4397,
+    "reason": "Violet eye identifies an effect on sight."
+  },
+  "blister-bomb": {
+    "icon": 3010,
+    "reason": "The red sores fit the bomb's blistering disease."
+  },
+  "blistering-invective": {
+    "icon": 3334,
+    "reason": "Speech bubble identifies the spoken invective."
+  },
+  "blood-vendetta": {
+    "icon": 2950,
+    "reason": "Red droplet conveys retaliatory bleeding."
+  },
+  "blur": {
+    "icon": 4395,
+    "reason": "Streaked oval conveys a blurred silhouette."
+  },
+  "bone-spray": {
+    "icon": 499,
+    "reason": "Scattered white shards convey a spray of bone."
+  },
+  "bracing-tendrils": {
+    "icon": 4271,
+    "reason": "The hooked purple shape fits tendrils that anchor the caster."
+  },
+  "bramble-bush": {
+    "icon": 2933,
+    "reason": "Green jagged growth suggests spreading brambles."
+  },
+  "breathe-fire": {
+    "icon": 3496,
+    "reason": "Broad orange wedge conveys the cone of flame."
+  },
+  "brine-dragon-bile": {
+    "icon": 3537,
+    "reason": "The green acid drop fits caustic brine burning an open wound."
+  },
+  "briny-bolt": {
+    "icon": 2884,
+    "reason": "Blue liquid projectile distinguishes the briny missile."
+  },
+  "bullhorn": {
+    "icon": 2693,
+    "reason": "Loudspeaker glyph conveys amplified speech."
+  },
+  "buoyant-bubbles": {
+    "icon": 2882,
+    "reason": "Clustered blue bubbles conveys buoyancy."
+  },
+  "burrow-ward": {
+    "icon": 2850,
+    "reason": "The earth icon fits solidifying ground against burrowing creatures."
+  },
+  "calm": {
+    "icon": 3116,
+    "reason": "The purple hearts fit magic that soothes violent urges."
+  },
+  "camel-spit": {
+    "icon": 3537,
+    "reason": "The green drop fits the corrosive spit."
+  },
+  "carryall": {
+    "icon": 262,
+    "reason": "Purple bag indicates a magical carrier."
+  },
+  "caustic-blast": {
+    "icon": 3539,
+    "reason": "The green splash fits an area burst of caustic liquid."
+  },
+  "cauterize-wounds": {
+    "icon": 3127,
+    "reason": "The golden ray fits heat applied to seal and heal a wound."
+  },
+  "cave-fangs": {
+    "icon": 2844,
+    "reason": "The earthen spikes fit fangs that erupt from the ground."
+  },
+  "charitable-urge": {
+    "icon": 300,
+    "reason": "Wrapped gift conveys compelled generosity."
+  },
+  "charm": {
+    "icon": 3116,
+    "reason": "Paired violet hearts convey magical affection."
+  },
+  "charming-push": {
+    "icon": 3677,
+    "reason": "The purple hand fits a magical shove paired with a charming effect."
+  },
+  "chilling-darkness": {
+    "icon": 2958,
+    "reason": "Dark spiraling ray conveys cold shadow energy."
+  },
+  "chilling-spray": {
+    "icon": 3512,
+    "reason": "Blue wedge of ice conveys a cold cone."
+  },
+  "clad-in-metal": {
+    "icon": 4130,
+    "reason": "The armored torso fits metal plates added to the target's body."
+  },
+  "clairaudience": {
+    "icon": 4391,
+    "reason": "Violet ear conveys magical distant hearing."
+  },
+  "claws-of-the-otter": {
+    "icon": 3960,
+    "reason": "The claw slash fits the temporary animal attack."
+  },
+  "cleanse-affliction": {
+    "icon": 3099,
+    "reason": "The green cross marks removing a harmful condition."
+  },
+  "cleanse-air": {
+    "icon": 2938,
+    "reason": "Blue circular airflow conveys clearing tainted air."
+  },
+  "cleanse-cuisine": {
+    "icon": 2185,
+    "reason": "Bread identifies food being purified."
+  },
+  "clear-mind": {
+    "icon": 2720,
+    "reason": "Pink brain identifies restored mental faculties."
+  },
+  "clinging-ice": {
+    "icon": 3510,
+    "reason": "The ice crystals fit cold that sticks to the target."
+  },
+  "cloud-dragons-cloak": {
+    "icon": 2940,
+    "reason": "Blue curling wave suggests the concealing vapor cloak."
+  },
+  "command": {
+    "icon": 3334,
+    "reason": "Speech bubble identifies a spoken command."
+  },
+  "concordant-choir": {
+    "icon": 3331,
+    "reason": "The notes fit a choir whose sound harms foes."
+  },
+  "conductive-weapon": {
+    "icon": 3534,
+    "reason": "Electrified sword conveys a charged weapon."
+  },
+  "coral-scourge": {
+    "icon": 2849,
+    "reason": "The branch-like coral fits a conjured scourge of the sea."
+  },
+  "cozy-cabin": {
+    "icon": 65,
+    "reason": "Small house directly represents the conjured shelter."
+  },
+  "crashing-wave": {
+    "icon": 2940,
+    "reason": "Cresting blue wave conveys the rushing water."
+  },
+  "create-food": {
+    "icon": 2185,
+    "reason": "Loaf of bread represents conjured food."
+  },
+  "create-water": {
+    "icon": 2936,
+    "reason": "Blue droplet represents created water."
+  },
+  "crisis-of-faith": {
+    "icon": 4435,
+    "reason": "The skull fits a spell that turns a target's faith against it."
+  },
+  "croak-voice": {
+    "icon": 3334,
+    "reason": "Speech bubble identifies the altered voice."
+  },
+  "cry-of-destruction": {
+    "icon": 3331,
+    "reason": "The notes fit a damaging cry carried by sound."
+  },
+  "cup-of-dust": {
+    "icon": 378,
+    "reason": "Goblet identifies the thirst curse."
+  },
+  "curse-of-lost-time": {
+    "icon": 1735,
+    "reason": "Watch identifies accelerated aging and elapsed time."
+  },
+  "curse-of-recoil": {
+    "icon": 4425,
+    "reason": "The turning spiral fits a curse that sends force back toward its source."
+  },
+  "dancing-shield": {
+    "icon": 3208,
+    "reason": "Blue shield conveys the animated protective shield."
+  },
+  "darkness": {
+    "icon": 2959,
+    "reason": "Dark swirl conveys an area obscured by shadow."
+  },
+  "darkvision": {
+    "icon": 3997,
+    "reason": "Green eye identifies sight in darkness."
+  },
+  "daze": {
+    "icon": 4385,
+    "reason": "The dazed face directly matches the spell's effect."
+  },
+  "dazzling-flash": {
+    "icon": 3125,
+    "reason": "The bright sparks fit a sudden flash that dazzles."
+  },
+  "deafness": {
+    "icon": 4391,
+    "reason": "Violet ear identifies loss of hearing."
+  },
+  "debilitating-terror": {
+    "icon": 3969,
+    "reason": "The frightened face fits terror that weakens its victims."
+  },
+  "deep-breath": {
+    "icon": 2881,
+    "reason": "Blue air ring conveys held breath."
+  },
+  "dehydrate": {
+    "icon": 2950,
+    "reason": "Red drop conveys drained moisture and damage."
+  },
+  "detect-magic": {
+    "icon": 4397,
+    "reason": "Violet eye represents sensing magical auras."
+  },
+  "detect-metal": {
+    "icon": 537,
+    "reason": "Metal ingot identifies the material being sensed."
+  },
+  "diabolic-edict": {
+    "icon": 3334,
+    "reason": "Speech bubble identifies an infernal command."
+  },
+  "disguise-magic": {
+    "icon": 4425,
+    "reason": "The spiral fits magic that masks another spell's appearance."
+  },
+  "dismantle": {
+    "icon": 3298,
+    "reason": "Hammer identifies breaking an object apart."
+  },
+  "dispel-magic": {
+    "icon": 3214,
+    "reason": "Gray crossed symbol conveys removal of magic."
+  },
+  "dive-and-breach": {
+    "icon": 2940,
+    "reason": "Blue wave conveys diving and breaching."
+  },
+  "dividing-trench": {
+    "icon": 2847,
+    "reason": "Separated brown fragments suggest a split in the ground."
+  },
+  "divine-lance": {
+    "icon": 3127,
+    "reason": "The golden ray fits a lance of holy light."
+  },
+  "dizzying-colors": {
+    "icon": 2981,
+    "reason": "The purple spiral fits color patterns that disorient the mind."
+  },
+  "dragon-breath": {
+    "icon": 3494,
+    "reason": "The orange burst fits a dragon's area breath attack."
+  },
+  "drain-life": {
+    "icon": 4435,
+    "reason": "The skull fits life drained into necromantic power."
+  },
+  "draw-moisture": {
+    "icon": 2936,
+    "reason": "Single water drop represents condensed moisture."
+  },
+  "dream-message": {
+    "icon": 4390,
+    "reason": "Violet sleep marks identify a message delivered through dreams."
+  },
+  "earthbind": {
+    "icon": 3274,
+    "reason": "Downward gray arrow conveys being forced to the ground."
+  },
+  "earthworks": {
+    "icon": 2850,
+    "reason": "Solid rock conveys shaped earth."
+  },
+  "eat-fire": {
+    "icon": 3489,
+    "reason": "The flame fits a spell that consumes fire."
+  },
+  "echo-jump": {
+    "icon": 3246,
+    "reason": "Violet running figure conveys an echoed leap."
+  },
+  "electric-arc": {
+    "icon": 3521,
+    "reason": "The yellow bolt fits an arc that jumps between targets."
+  },
+  "elemental-absorption": {
+    "icon": 3209,
+    "reason": "Violet shield identifies protection that absorbs energy."
+  },
+  "elemental-annihilation-wave": {
+    "icon": 2975,
+    "reason": "The burst fits a destructive wave made from elemental power."
+  },
+  "elemental-counter": {
+    "icon": 3210,
+    "reason": "Cyan shield conveys countering elemental energy."
+  },
+  "elemental-motion": {
+    "icon": 3243,
+    "reason": "Blue running figure conveys elemental movement."
+  },
+  "elemental-toss": {
+    "icon": 3676,
+    "reason": "The purple darts fit a projectile made from elemental matter."
+  },
+  "elemental-zone": {
+    "icon": 3126,
+    "reason": "The bright sigil fits an area charged with an elemental trait."
+  },
+  "embed-message": {
+    "icon": 1733,
+    "reason": "Scroll identifies the stored message."
+  },
+  "embrace-the-pit": {
+    "icon": 4435,
+    "reason": "The skull fits devilish features and resistance granted by infernal power."
+  },
+  "empty-pack": {
+    "icon": 262,
+    "reason": "Purple bag identifies an extradimensional emptying pack."
+  },
+  "endure": {
+    "icon": 3105,
+    "reason": "The green heart fits temporary vitality that helps a creature press on."
+  },
+  "enfeeble": {
+    "icon": 4389,
+    "reason": "The purple burst fits magic that saps a target's strength."
+  },
+  "enlarge": {
+    "icon": 3224,
+    "reason": "Upward red arrow around a body conveys increased size."
+  },
+  "entangling-flora": {
+    "icon": 2933,
+    "reason": "Jagged green growth conveys restraining vegetation."
+  },
+  "enthrall": {
+    "icon": 3331,
+    "reason": "The notes fit speech or song that captures attention."
+  },
+  "environmental-endurance": {
+    "icon": 3210,
+    "reason": "Cyan shield conveys protection from environmental extremes."
+  },
+  "everlight": {
+    "icon": 3133,
+    "reason": "Bright golden flare represents lasting illumination."
+  },
+  "expeditious-excavation": {
+    "icon": 3302,
+    "reason": "Shovel identifies earth removal."
+  },
+  "exploding-earth": {
+    "icon": 2848,
+    "reason": "The flying stone shards fit an earth projectile that bursts on impact."
+  },
+  "extend-blood-magic": {
+    "icon": 2950,
+    "reason": "Red blood drop identifies the blood magic extension."
+  },
+  "faerie-dust": {
+    "icon": 3125,
+    "reason": "The bright sparks fit magical dust sprinkled over an area."
+  },
+  "false-vitality": {
+    "icon": 3095,
+    "reason": "Red paired hearts convey borrowed vitality."
+  },
+  "falsify-heat": {
+    "icon": 3489,
+    "reason": "The flame fits an illusion that changes apparent body heat."
+  },
+  "familiars-face": {
+    "icon": 4397,
+    "reason": "Violet eye identifies seeing through the familiar."
+  },
+  "fear": {
+    "icon": 3969,
+    "reason": "The frightened face directly matches the spell's effect."
+  },
+  "fear-the-sun": {
+    "icon": 3127,
+    "reason": "The golden ray fits a spell that makes sunlight painful to see."
+  },
+  "feast-of-ashes": {
+    "icon": 2847,
+    "reason": "The scattered rubble fits food reduced to dry ash."
+  },
+  "feet-to-fins": {
+    "icon": 2940,
+    "reason": "Cresting water conveys aquatic movement."
+  },
+  "fey-disappearance": {
+    "icon": 4380,
+    "reason": "Violet figure fading to points conveys disappearance."
+  },
+  "figment": {
+    "icon": 3331,
+    "reason": "The notes fit a simple illusory sound."
+  },
+  "final-sacrifice": {
+    "icon": 2975,
+    "reason": "The burst fits the explosion caused by sacrificing a summoned ally."
+  },
+  "fire-ray": {
+    "icon": 3498,
+    "reason": "Horizontal orange beam distinguishes the ray from a fireball."
+  },
+  "fireball": {
+    "icon": 3494,
+    "reason": "The orange burst directly matches an area fire explosion."
+  },
+  "fireproof": {
+    "icon": 3205,
+    "reason": "Orange shield conveys fire protection."
+  },
+  "fleet-step": {
+    "icon": 3243,
+    "reason": "Blue runner conveys increased walking speed."
+  },
+  "floating-flame": {
+    "icon": 2964,
+    "reason": "Upright orange flame distinguishes the sustained fire."
+  },
+  "flourishing-flora": {
+    "icon": 3130,
+    "reason": "The sprouting plant fits fast-growing hazardous flora."
+  },
+  "flurry-of-claws": {
+    "icon": 3960,
+    "reason": "The claw slash fits two rapid magical claw attacks."
+  },
+  "focusing-hum": {
+    "icon": 3331,
+    "reason": "The notes fit a sustained hum that steadies minds."
+  },
+  "fold-metal": {
+    "icon": 537,
+    "reason": "Metal ingot identifies the shaped material."
+  },
+  "foraging-friends": {
+    "icon": 3978,
+    "reason": "The winged figure fits small animals called to gather food."
+  },
+  "forbidding-ward": {
+    "icon": 3209,
+    "reason": "Violet shield identifies the ward against a specific enemy."
+  },
+  "force-barrage": {
+    "icon": 3676,
+    "reason": "Violet projectile volley conveys multiple force missiles."
+  },
+  "force-bolt": {
+    "icon": 4393,
+    "reason": "Single violet missile distinguishes the force bolt."
+  },
+  "forced-mercy": {
+    "icon": 2807,
+    "reason": "The gold cross fits magic that prevents lasting harm."
+  },
+  "fortify-summoning": {
+    "icon": 4130,
+    "reason": "The armored torso fits a summoned creature made tougher."
+  },
+  "freeplay-sudden-bolt": {
+    "icon": 3535,
+    "reason": "The gold bolt fits sudden electrical damage."
+  },
+  "friendly-push": {
+    "icon": 3677,
+    "reason": "The purple hand fits magical force moving a willing target."
+  },
+  "frog-tongue": {
+    "icon": 4271,
+    "reason": "The hooked purple shape fits a tongue that catches and holds a creature."
+  },
+  "frostbite": {
+    "icon": 3510,
+    "reason": "The blue ice crystals fit cold damage and weakness to bludgeoning."
+  },
+  "fungal-hyphae": {
+    "icon": 1377,
+    "reason": "Mushroom identifies the underground fungal network."
+  },
+  "fungal-infestation": {
+    "icon": 1377,
+    "reason": "Mushroom identifies the spreading fungal growth."
+  },
+  "gale-blast": {
+    "icon": 2756,
+    "reason": "The gray wind curl marks a strong blast of air."
+  },
+  "gecko-grip": {
+    "icon": 4271,
+    "reason": "The hooked tendril marks a spell that lets the target cling to surfaces."
+  },
+  "gentle-breeze": {
+    "icon": 2757,
+    "reason": "The gray spiral marks a light, steady breeze."
+  },
+  "gentle-landing": {
+    "icon": 1007,
+    "reason": "The feathered wing marks a slow, gentle descent."
+  },
+  "ghostly-carrier": {
+    "icon": 3478,
+    "reason": "The dark purple hand reads as a spectral carrier."
+  },
+  "ghostly-weapon": {
+    "icon": 3681,
+    "reason": "The spectral blade marks the ghostly weapon."
+  },
+  "ghoulish-cravings": {
+    "icon": 4435,
+    "reason": "The purple skull marks the spell's ghoulish hunger."
+  },
+  "glamorize": {
+    "icon": 145,
+    "reason": "The human face marks a spell that changes appearance."
+  },
+  "glass-shield": {
+    "icon": 3136,
+    "reason": "The blue and gold shield matches the barrier that protects its target."
+  },
+  "gluttons-jaws": {
+    "icon": 4435,
+    "reason": "The purple skull marks the biting maw beneath the target."
+  },
+  "goblin-pox": {
+    "icon": 3537,
+    "reason": "The green liquid drop marks the pox infection."
+  },
+  "gouging-claw": {
+    "icon": 3681,
+    "reason": "The energy blade marks the transformed claw used to gouge a foe."
+  },
+  "grasping-vine": {
+    "icon": 3130,
+    "reason": "The green plant marks the vine that grabs and moves a target."
+  },
+  "gravity-well": {
+    "icon": 2981,
+    "reason": "The spiral marks the sphere of altered gravity."
+  },
+  "grease": {
+    "icon": 3539,
+    "reason": "The green splash marks the slick grease-covered area."
+  },
+  "grim-tendrils": {
+    "icon": 4271,
+    "reason": "The hooked purple tendril marks the spell's dark tendrils."
+  },
+  "guidance": {
+    "icon": 4001,
+    "reason": "The green starburst marks supernatural guidance."
+  },
+  "gust-of-wind": {
+    "icon": 2756,
+    "reason": "The gray wind curl marks the line of strong air."
+  },
+  "halcyon-mists": {
+    "icon": 3116,
+    "reason": "The purple hearts mark the spell's sustaining ancestral power."
+  },
+  "hand-of-the-apprentice": {
+    "icon": 3681,
+    "reason": "The energy blade marks the levitated weapon the spell propels."
+  },
+  "harm": {
+    "icon": 4267,
+    "reason": "The purple force block marks void energy channeled against the living."
+  },
+  "haste": {
+    "icon": 6295,
+    "reason": "The boot marks a spell that sharply raises movement speed."
+  },
+  "haunting-hymn": {
+    "icon": 3331,
+    "reason": "The blue notes mark the audible hymn."
+  },
+  "heal": {
+    "icon": 3105,
+    "reason": "The green heart marks vital energy restoring health."
+  },
+  "healers-blessing": {
+    "icon": 3099,
+    "reason": "The green cross marks a blessing tied to vital energy."
+  },
+  "helpful-reload": {
+    "icon": 2811,
+    "reason": "The flying arrows mark help with a ranged weapon reload."
+  },
+  "helpful-wood-spirits": {
+    "icon": 3130,
+    "reason": "The green plant marks the cluster of helpful wood spirits."
+  },
+  "heroism": {
+    "icon": 4001,
+    "reason": "The green starburst marks the target's increased courage and skill."
+  },
+  "hidebound": {
+    "icon": 3136,
+    "reason": "The shield marks protection from physical harm."
+  },
+  "hippocampus-retreat": {
+    "icon": 85,
+    "reason": "The boat at sea marks quick movement through water."
+  },
+  "holy-light": {
+    "icon": 3127,
+    "reason": "The golden beam marks holy light."
+  },
+  "horrific-visage": {
+    "icon": 3969,
+    "reason": "The frightened face marks the hag's fear-inducing visage."
+  },
+  "humanoid-form": {
+    "icon": 145,
+    "reason": "The human face fits a spell that changes the target into humanoid shape."
+  },
+  "hurtling-stone": {
+    "icon": 2850,
+    "reason": "The brown rock marks the conjured stone projectile."
+  },
+  "hydraulic-push": {
+    "icon": 3511,
+    "reason": "The blue rain cloud marks the spell's forceful surge of water."
+  },
+  "hypercognition": {
+    "icon": 2720,
+    "reason": "The brain marks a burst of rapid thought."
+  },
+  "hypnotize": {
+    "icon": 2703,
+    "reason": "The eye marks a gaze that holds a creature's attention."
+  },
+  "ibexs-harvest": {
+    "icon": 3130,
+    "reason": "The green plant marks the tale's harvest and growing crops."
+  },
+  "ignition": {
+    "icon": 3489,
+    "reason": "The orange fireball marks the spell's smoldering fire damage."
+  },
+  "ill-omen": {
+    "icon": 3969,
+    "reason": "The frightened face marks the spell's harmful misfortune."
+  },
+  "illuminate": {
+    "icon": 4001,
+    "reason": "The green starburst marks the spell's light."
+  },
+  "illusory-creature": {
+    "icon": 156,
+    "reason": "The monster head marks a creature made from an illusion."
+  },
+  "illusory-disguise": {
+    "icon": 100,
+    "reason": "The shadowed face marks a disguise that changes the target's appearance."
+  },
+  "illusory-object": {
+    "icon": 25,
+    "reason": "The red book gives the illusion a clear object subject."
+  },
+  "imprint-message": {
+    "icon": 3331,
+    "reason": "The blue notes mark the message imprinted as psychic vibrations."
+  },
+  "infuse-vitality": {
+    "icon": 3105,
+    "reason": "The green heart marks vital energy infused into attacks."
+  },
+  "insect-form": {
+    "icon": 2981,
+    "reason": "The purple spiral marks the transformation into an animal battle form."
+  },
+  "instant-armor": {
+    "icon": 4130,
+    "reason": "The red armor marks armor stored for later use."
+  },
+  "instant-pottery": {
+    "icon": 286,
+    "reason": "The green earth pillar marks pottery shaped from earthen material."
+  },
+  "interposing-earth": {
+    "icon": 2844,
+    "reason": "The earthen spikes mark the barrier raised against an attack."
+  },
+  "invisibility": {
+    "icon": 3478,
+    "reason": "The ghostly hand marks a creature fading from view."
+  },
+  "invisible-item": {
+    "icon": 257,
+    "reason": "The empty item card marks an object hidden from sight."
+  },
+  "item-facade": {
+    "icon": 25,
+    "reason": "The book marks an object whose appearance is changed by illusion."
+  },
+  "jealous-hex": {
+    "icon": 4255,
+    "reason": "The purple seal marks the hag's hex against a target's strength."
+  },
+  "jump": {
+    "icon": 6295,
+    "reason": "The boot marks the spell's sudden leaping movement."
+  },
+  "kgalaserkes-axes": {
+    "icon": 4255,
+    "reason": "The star seal marks the legendary magical tale."
+  },
+  "kinetic-ram": {
+    "icon": 3677,
+    "reason": "The purple impact marks the spell's kinetic ram."
+  },
+  "knock": {
+    "icon": 215,
+    "reason": "The silver key marks a spell that opens a lock."
+  },
+  "know-the-way": {
+    "icon": 1802,
+    "reason": "The blue map marks magical help finding a route."
+  },
+  "lashing-rope": {
+    "icon": 1979,
+    "reason": "The net marks a cord that wraps around a target."
+  },
+  "laughing-fit": {
+    "icon": 4385,
+    "reason": "The dazed face marks the target's uncontrollable laughter."
+  },
+  "leaden-steps": {
+    "icon": 2850,
+    "reason": "The heavy rock marks the slabs of metal weighing down the target's feet."
+  },
+  "levitate": {
+    "icon": 1007,
+    "reason": "The feathered wing marks a target lifted into the air."
+  },
+  "liberating-command": {
+    "icon": 3334,
+    "reason": "The speech bubble marks a shouted command that frees an ally."
+  },
+  "light": {
+    "icon": 12,
+    "reason": "The gold star marks the glowing orb created by the spell."
+  },
+  "lightning-bolt": {
+    "icon": 3525,
+    "reason": "The yellow arc marks a bolt of lightning."
+  },
+  "live-wire": {
+    "icon": 3521,
+    "reason": "The yellow bolt marks the charged copper filament."
+  },
+  "locate": {
+    "icon": 1802,
+    "reason": "The blue map marks finding a creature or object."
+  },
+  "lock": {
+    "icon": 282,
+    "reason": "The gray padlock directly marks a spell that secures a latch."
+  },
+  "lock-item": {
+    "icon": 2598,
+    "reason": "The dark chest lock marks an object fixed in place."
+  },
+  "loose-times-arrow": {
+    "icon": 3676,
+    "reason": "The purple volley marks the arrow-like pull on the time stream."
+  },
+  "lotus-walk": {
+    "icon": 86,
+    "reason": "The green lotus-like plant marks walking across water."
+  },
+  "mad-monkeys": {
+    "icon": 149,
+    "reason": "The small creature figure marks a group of summoned monkeys."
+  },
+  "magics-vessel": {
+    "icon": 4255,
+    "reason": "The purple seal marks a creature made a vessel for magical energy."
+  },
+  "magnetic-acceleration": {
+    "icon": 3521,
+    "reason": "The yellow bolt marks the small metal object's magnetic launch."
+  },
+  "magnetic-attraction": {
+    "icon": 3521,
+    "reason": "The yellow bolt marks the magnetic pull on metal objects."
+  },
+  "magnetic-repulsion": {
+    "icon": 3527,
+    "reason": "The blue-gray impact marks metal objects jumping away under magnetic force."
+  },
+  "malediction": {
+    "icon": 3969,
+    "reason": "The frightened face marks distress that weakens enemies' defenses."
+  },
+  "marvelous-mount": {
+    "icon": 149,
+    "reason": "The creature figure marks a summoned mount. I found no distinct horse icon in the reviewed Premium sheets."
+  },
+  "mending": {
+    "icon": 334,
+    "reason": "The hammer marks repair work on a damaged item."
+  },
+  "mental-map": {
+    "icon": 1802,
+    "reason": "The blue map marks a route drawn from the target's thoughts."
+  },
+  "message": {
+    "icon": 3334,
+    "reason": "The speech bubble marks words sent directly to a target."
+  },
+  "message-rune": {
+    "icon": 40,
+    "reason": "The marked parchment fits a message stored in a rune."
+  },
+  "mind-reading": {
+    "icon": 1004,
+    "reason": "The open eye directly marks reading another creature's thoughts."
+  },
+  "mindlink": {
+    "icon": 2720,
+    "reason": "The brain marks thoughts linked between two creatures."
+  },
+  "mist": {
+    "icon": 3511,
+    "reason": "The rain cloud marks a misty area that obscures vision."
+  },
+  "moonlight-ray": {
+    "icon": 1010,
+    "reason": "The crescent moon directly marks moonlight."
+  },
+  "moths-supper": {
+    "icon": 1007,
+    "reason": "The feathered wing marks the moths that fill the spell's area."
+  },
+  "mud-pit": {
+    "icon": 3539,
+    "reason": "The green splash marks the clinging mud covering the ground."
+  },
+  "mystic-armor": {
+    "icon": 4130,
+    "reason": "The red armor marks the protective ward that raises AC."
+  },
+  "d\u00e9j\u00e0-vu": {
+    "icon": 4425,
+    "reason": "The spiral fits an effect that makes events seem to repeat."
+  }
+}

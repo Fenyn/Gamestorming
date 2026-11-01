@@ -1,0 +1,84 @@
+using PF2e;
+using PF2e.AI;
+using PF2e.Core;
+using PF2e.Grid;
+using PF2e.Import;
+using PF2e.TurnManagement;
+
+internal static class AiBench
+{
+    public static void Run(Action<string, int, Func<int>> measure, int scale, string packs)
+    {
+        var definition = GameDataLoader.LoadCreature(Path.Combine(packs, "pathfinder-monster-core", "goblin-warrior.json"));
+        var oldInfo = Log.OnInfo;
+        var oldWarn = Log.OnWarn;
+        var oldError = Log.OnError;
+        Log.OnInfo = _ => { };
+        Log.OnWarn = _ => { };
+        Log.OnError = message => throw new InvalidOperationException(message);
+        try
+        {
+            foreach (var (size, enemies) in new[] { (12, 1), (24, 4), (40, 8) })
+            {
+                using var runtime = new EncounterRuntime(seed: 42);
+                using var entered = runtime.Enter();
+                var registry = new CombatantRegistry();
+                runtime.World.Registry = registry;
+                var turns = new TurnManager(runtime, registry);
+                runtime.World.Turns = turns;
+                runtime.Planning.CombatQueries = new RegistryCombatQueries(runtime, registry);
+                var grid = BattleGrid.CreateFlat(size, size);
+                var actor = CreatureFactory.Create(definition, 1);
+                grid.PlaceCreature(actor, new Vector2Int(2, size / 2));
+                var combatants = new List<ICharacter> { actor };
+                for (int i = 0; i < enemies; i++)
+                {
+                    var enemy = CreatureFactory.Create(definition, 2);
+                    grid.PlaceCreature(enemy, new Vector2Int(5 + i % 3, size / 2 - enemies / 2 + i));
+                    combatants.Add(enemy);
+                }
+                turns.StartEncounter(combatants);
+                // The benchmark actor need not win initiative. Give it a complete planning budget.
+                actor.Actions.RefillActions();
+                try
+                {
+                    AIContext Context()
+                    {
+                        var context = AIContextBuilder.Build(actor, grid, runtime);
+                        context.CurrentStrategy = StrategyEvaluator.Evaluate(context);
+                        return context;
+                    }
+                    var context = Context();
+                    var plans = PlanGenerator.GeneratePlans(context);
+                    TurnPlanEvaluator.ScoreAllPlans(plans, context);
+                    if (context.PerceivedEnemies.Count != enemies || context.PathMap == null || context.PathMap.Count < 1
+                        || plans.Count == 0 || TurnPlanEvaluator.SelectBest(plans) is not { Nodes.Count: > 0 })
+                        throw new InvalidOperationException("AI planning fixture has no usable plan or path map.");
+                    string prefix = $"ai_goblin_{size}x{size}_{enemies}_enemies";
+                    int operations = checked(10 * scale);
+                    measure(prefix + "_context_and_strategy", operations, () => Context().PathMap.Count);
+                    measure(prefix + "_generate", operations, () => PlanGenerator.GeneratePlans(context).Count);
+                    measure(prefix + "_score_and_select", operations, () =>
+                    {
+                        TurnPlanEvaluator.ScoreAllPlans(plans, context);
+                        return TurnPlanEvaluator.SelectBest(plans).Nodes.Count;
+                    });
+                    measure(prefix + "_full_planning", operations, () =>
+                    {
+                        var fresh = Context();
+                        var candidates = PlanGenerator.GeneratePlans(fresh);
+                        TurnPlanEvaluator.ScoreAllPlans(candidates, fresh);
+                        return TurnPlanEvaluator.SelectBest(candidates).Nodes.Count;
+                    });
+                }
+                finally { turns.EndEncounter(); }
+            }
+        }
+        finally
+        {
+            Log.OnInfo = oldInfo;
+            Log.OnWarn = oldWarn;
+            Log.OnError = oldError;
+        }
+    }
+}

@@ -15,6 +15,8 @@ internal static partial class ForecastBuilder
     /// automatic hit).</summary>
     public static Forecast Spell(ICharacter actor, ICharacter target, SpellCastAction spell, SpellCostVariant? variant = null)
     {
+        if (SpellshapeRules.Preview(actor, spell, target, variant)?.ReplacesEffects == true)
+            return Save(actor, target, spell, variant);
         // Heal and harm heal a creature their energy restores; only the creatures it damages roll.
         if (spell.Spell.VitalityVoid != VitalityVoidSpell.None && VitalityVoidRules.Heals(spell.Spell.VitalityVoid, target))
             return NoRollSpell(actor, target, spell, variant);
@@ -28,20 +30,26 @@ internal static partial class ForecastBuilder
     private static Forecast Save(ICharacter caster, ICharacter target, SpellCastAction spell, SpellCostVariant? variant)
     {
         var save = CombatPreviewCalculator.CalculateSavePreview(caster, target, spell);
-        bool known = target.TeamId == caster.TeamId
-            || BestiaryGate.Known(BestiaryGate.KnowledgeOf(caster), target, BestiaryGate.SaveField(spell.Spell.SaveType));
+        var shape = SpellshapeRules.Preview(caster, spell, target, variant);
+        if (save.ReplacesNormalEffects && !save.CanAffectTarget)
+            return new Forecast(save.EffectName, target.Name, Array.Empty<RollStep>(), null, Array.Empty<Warning>())
+                { TargetId = target.UniqueId, Hover = "This target cannot be affected." };
+        var effectiveSave = shape?.SaveType ?? spell.Spell.SaveType;
+        bool Known(ICharacter creature) => creature.TeamId == caster.TeamId
+            || BestiaryGate.Known(BestiaryGate.KnowledgeOf(caster), creature, BestiaryGate.SaveField(effectiveSave));
+        bool known = Known(target) && (shape?.AdditionalSaver == null || Known(shape.AdditionalSaver));
         var mods = ForecastModifiers.Save(caster, target, save);
         int own = ModifierBreakdown.FromEngine(caster, save.DCModifiers).Count;
         // The target rolls, so the strip runs in the target's zone order and the caster's chance is its failure.
         var bands = Bands.From(save.Degrees, target.TeamId != 1);
         var ledger = new RollLedger(SpellDcLabel, save.SpellDC - mods.Take(own).Sum(m => m.Value),
             save.SaveName, known ? save.SaveBonus + mods.Skip(own).Sum(m => m.Value) : null,
-            mods.Select(m => new LedgerMod(m.Label, m.Value)).ToList(), known && save.SuccessFace > 0 ? save.SuccessFace : null,
+            mods.Select(m => new LedgerMod(m.Label, m.Value)).ToList(), known && shape?.AdditionalSaver == null && save.SuccessFace > 0 ? save.SuccessFace : null,
             known ? bands : null, RollSide.Save);
-        var step = new RollStep($"{save.SaveName} save", $"DC {save.SpellDC}", known ? bands.FailureOrWorse : null,
+        var step = new RollStep($"{save.SaveName} {(shape?.AdditionalSaver == null ? "save" : "saves")}", $"DC {save.SpellDC}", known ? bands.FailureOrWorse : null,
             known ? bands : null, ledger, null, save.SpellDC);
         var result = SaveResult(caster, target, spell, variant, save, known ? bands : null, out var failure);
-        return new Forecast(spell.ActionName, target.Name, new[] { step }, result, Array.Empty<Warning>())
+        return new Forecast(save.ReplacesNormalEffects ? save.EffectName : spell.ActionName, target.Name, new[] { step }, result, Array.Empty<Warning>())
         {
             TargetId = target.UniqueId,
             Hp = failure is { } range ? HpLoss(caster, target, range) : null,

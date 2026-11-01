@@ -1,0 +1,413 @@
+{
+  "processes": 3,
+  "benchmarks": [
+    {
+      "name": "adjacent_goblin_strike_can_perform",
+      "samples": 21,
+      "median_ns_per_op": 1569.41,
+      "min_ns_per_op": 1526.23,
+      "max_ns_per_op": 1860.97,
+      "process_medians_ns_per_op": [
+        1556.62,
+        1572.63,
+        1593.7
+      ],
+      "median_bytes_per_op": 440.1008,
+      "checksums": [
+        10000
+      ]
+    },
+    {
+      "name": "adjacent_goblin_strike_preview",
+      "samples": 21,
+      "median_ns_per_op": 1341.93,
+      "min_ns_per_op": 1185.95,
+      "max_ns_per_op": 6441.800000000001,
+      "process_medians_ns_per_op": [
+        1356.05,
+        1341.93,
+        1290.77
+      ],
+      "median_bytes_per_op": 2768.1008,
+      "checksums": [
+        160000
+      ]
+    },
+    {
+      "name": "ai_goblin_12x12_1_enemies_context_and_strategy",
+      "samples": 21,
+      "median_ns_per_op": 2065460,
+      "min_ns_per_op": 545110,
+      "max_ns_per_op": 2235460,
+      "process_medians_ns_per_op": [
+        2032970,
+        2065460,
+        2071950
+      ],
+      "median_bytes_per_op": 95497.6,
+      "checksums": [
+        1430
+      ]
+    },
+    {
+      "name": "ai_goblin_12x12_1_enemies_full_planning",
+      "samples": 21,
+      "median_ns_per_op": 1185850,
+      "min_ns_per_op": 1140380,
+      "max_ns_per_op": 1456660,
+      "process_medians_ns_per_op": [
+        1223850,
+        1153680,
+        1186370
+      ],
+      "median_bytes_per_op": 187372,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_12x12_1_enemies_generate",
+      "samples": 21,
+      "median_ns_per_op": 589680,
+      "min_ns_per_op": 572230,
+      "max_ns_per_op": 632790,
+      "process_medians_ns_per_op": [
+        595860,
+        584730,
+        587690
+      ],
+      "median_bytes_per_op": 89784,
+      "checksums": [
+        10
+      ]
+    },
+    {
+      "name": "ai_goblin_12x12_1_enemies_score_and_select",
+      "samples": 21,
+      "median_ns_per_op": 6310,
+      "min_ns_per_op": 5230,
+      "max_ns_per_op": 7790,
+      "process_medians_ns_per_op": [
+        6329.999999999999,
+        6180,
+        6310
+      ],
+      "median_bytes_per_op": 1892.8,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_24x24_4_enemies_context_and_strategy",
+      "samples": 21,
+      "median_ns_per_op": 1221860,
+      "min_ns_per_op": 1186690,
+      "max_ns_per_op": 1287720,
+      "process_medians_ns_per_op": [
+        1261440,
+        1219910,
+        1201090
+      ],
+      "median_bytes_per_op": 219313.6,
+      "checksums": [
+        3570
+      ]
+    },
+    {
+      "name": "ai_goblin_24x24_4_enemies_full_planning",
+      "samples": 21,
+      "median_ns_per_op": 2426970,
+      "min_ns_per_op": 2371190,
+      "max_ns_per_op": 2826600,
+      "process_medians_ns_per_op": [
+        2442680,
+        2448700,
+        2414890
+      ],
+      "median_bytes_per_op": 487492,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_24x24_4_enemies_generate",
+      "samples": 21,
+      "median_ns_per_op": 1545680,
+      "min_ns_per_op": 1464610,
+      "max_ns_per_op": 3219850.0000000005,
+      "process_medians_ns_per_op": [
+        1556230,
+        1518020,
+        1523660
+      ],
+      "median_bytes_per_op": 262744,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_24x24_4_enemies_score_and_select",
+      "samples": 21,
+      "median_ns_per_op": 14090,
+      "min_ns_per_op": 12190,
+      "max_ns_per_op": 15560,
+      "process_medians_ns_per_op": [
+        14360,
+        13710,
+        14090
+      ],
+      "median_bytes_per_op": 5236.8,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_40x40_8_enemies_context_and_strategy",
+      "samples": 21,
+      "median_ns_per_op": 1237980,
+      "min_ns_per_op": 1210730,
+      "max_ns_per_op": 1257170,
+      "process_medians_ns_per_op": [
+        1238070,
+        1237130,
+        1228940
+      ],
+      "median_bytes_per_op": 218665.6,
+      "checksums": [
+        3960
+      ]
+    },
+    {
+      "name": "ai_goblin_40x40_8_enemies_full_planning",
+      "samples": 21,
+      "median_ns_per_op": 2444570,
+      "min_ns_per_op": 2381200,
+      "max_ns_per_op": 2541630,
+      "process_medians_ns_per_op": [
+        2444700,
+        2449160,
+        2419020
+      ],
+      "median_bytes_per_op": 486124,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_40x40_8_enemies_generate",
+      "samples": 21,
+      "median_ns_per_op": 1147840,
+      "min_ns_per_op": 1130090,
+      "max_ns_per_op": 1204920,
+      "process_medians_ns_per_op": [
+        1147840,
+        1142640,
+        1150140
+      ],
+      "median_bytes_per_op": 262288,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "ai_goblin_40x40_8_enemies_score_and_select",
+      "samples": 21,
+      "median_ns_per_op": 6300,
+      "min_ns_per_op": 4760,
+      "max_ns_per_op": 7200,
+      "process_medians_ns_per_op": [
+        6250,
+        6820,
+        6300
+      ],
+      "median_bytes_per_op": 4972.8,
+      "checksums": [
+        30
+      ]
+    },
+    {
+      "name": "conditions_import",
+      "samples": 21,
+      "median_ns_per_op": 5261400,
+      "min_ns_per_op": 4700100,
+      "max_ns_per_op": 6431000,
+      "process_medians_ns_per_op": [
+        5470000,
+        4734600,
+        5290800
+      ],
+      "median_bytes_per_op": 965128,
+      "checksums": [
+        44
+      ]
+    },
+    {
+      "name": "equipment_import_and_index",
+      "samples": 21,
+      "median_ns_per_op": 470100200,
+      "min_ns_per_op": 426630900,
+      "max_ns_per_op": 762531400,
+      "process_medians_ns_per_op": [
+        478298100,
+        456933600,
+        470100200
+      ],
+      "median_bytes_per_op": 154502648,
+      "checksums": [
+        1292
+      ]
+    },
+    {
+      "name": "goblin_ac_and_speed_queries",
+      "samples": 21,
+      "median_ns_per_op": 215.41,
+      "min_ns_per_op": 190.26,
+      "max_ns_per_op": 248.91,
+      "process_medians_ns_per_op": [
+        191.33,
+        215.41,
+        226.19
+      ],
+      "median_bytes_per_op": 32.1008,
+      "checksums": [
+        410000
+      ]
+    },
+    {
+      "name": "goblin_factory_warm_definition",
+      "samples": 21,
+      "median_ns_per_op": 4884.3,
+      "min_ns_per_op": 4695.1,
+      "max_ns_per_op": 5417,
+      "process_medians_ns_per_op": [
+        5093.1,
+        4776.8,
+        4844.7
+      ],
+      "median_bytes_per_op": 6721.664,
+      "checksums": [
+        6000
+      ]
+    },
+    {
+      "name": "pathfinder-bestiary_import",
+      "samples": 21,
+      "median_ns_per_op": 88306700,
+      "min_ns_per_op": 84697800,
+      "max_ns_per_op": 106826200,
+      "process_medians_ns_per_op": [
+        88490600,
+        88306700,
+        88188800
+      ],
+      "median_bytes_per_op": 71607096,
+      "checksums": [
+        167
+      ]
+    },
+    {
+      "name": "pathfinder-monster-core_import",
+      "samples": 21,
+      "median_ns_per_op": 228173200,
+      "min_ns_per_op": 211437600,
+      "max_ns_per_op": 277775900,
+      "process_medians_ns_per_op": [
+        228173200,
+        228326100,
+        228082900
+      ],
+      "median_bytes_per_op": 157077096,
+      "checksums": [
+        492
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "file": "run1.jsonl",
+      "type": "environment",
+      "runtime": ".NET 8.0.26",
+      "os": "Microsoft Windows 10.0.19045",
+      "cpu_count": 16,
+      "process_arch": "X64",
+      "core_assembly": "G:\\Godot\\Gamestorming\\ungilded\\.godot\\performance-build\\core\\bin\\CoreBench\\release\\Pf2e.Core.dll",
+      "configuration": "Release",
+      "packs": "F:\\dev\\Pf2e.Core\\Data\\pf2e-source\\packs\\pf2e",
+      "samples": 7,
+      "scale": 1,
+      "utc": "2026-10-28T19:09:22.7569385+00:00"
+    },
+    {
+      "file": "run2.jsonl",
+      "type": "environment",
+      "runtime": ".NET 8.0.26",
+      "os": "Microsoft Windows 10.0.19045",
+      "cpu_count": 16,
+      "process_arch": "X64",
+      "core_assembly": "G:\\Godot\\Gamestorming\\ungilded\\.godot\\performance-build\\core\\bin\\CoreBench\\release\\Pf2e.Core.dll",
+      "configuration": "Release",
+      "packs": "F:\\dev\\Pf2e.Core\\Data\\pf2e-source\\packs\\pf2e",
+      "samples": 7,
+      "scale": 1,
+      "utc": "2026-10-28T19:09:45.5171717+00:00"
+    },
+    {
+      "file": "run3.jsonl",
+      "type": "environment",
+      "runtime": ".NET 8.0.26",
+      "os": "Microsoft Windows 10.0.19045",
+      "cpu_count": 16,
+      "process_arch": "X64",
+      "core_assembly": "G:\\Godot\\Gamestorming\\ungilded\\.godot\\performance-build\\core\\bin\\CoreBench\\release\\Pf2e.Core.dll",
+      "configuration": "Release",
+      "packs": "F:\\dev\\Pf2e.Core\\Data\\pf2e-source\\packs\\pf2e",
+      "samples": 7,
+      "scale": 1,
+      "utc": "2026-10-28T19:09:55.2641238+00:00"
+    }
+  ],
+  "import_diagnostics": [
+    {
+      "file": "run1.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-monster-core",
+      "file_count": 492,
+      "skipped": {}
+    },
+    {
+      "file": "run1.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-bestiary",
+      "file_count": 167,
+      "skipped": {}
+    },
+    {
+      "file": "run2.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-monster-core",
+      "file_count": 492,
+      "skipped": {}
+    },
+    {
+      "file": "run2.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-bestiary",
+      "file_count": 167,
+      "skipped": {}
+    },
+    {
+      "file": "run3.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-monster-core",
+      "file_count": 492,
+      "skipped": {}
+    },
+    {
+      "file": "run3.jsonl",
+      "type": "import_diagnostics",
+      "pack": "pathfinder-bestiary",
+      "file_count": 167,
+      "skipped": {}
+    }
+  ]
+}

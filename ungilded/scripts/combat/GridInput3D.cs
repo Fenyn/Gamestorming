@@ -25,6 +25,14 @@ public partial class GridInput3D : Node3D
     /// <summary>The hovered tile changed. Null means the cursor left the board.</summary>
     public event Action<PF2eVec?>? TileHovered;
 
+    /// <summary>The grid intersection nearest the cursor's ground point changed (a burst's aim point). Raised
+    /// before the tile hover and before a click. Null means the cursor left the board.</summary>
+    public event Action<PF2eVec?>? CornerHovered;
+
+    /// <summary>The cursor's ground point changed, in grid units (x along X, y along Z; square (x, y) spans x..x+1).
+    /// A line or cone aims at it. Raised before the tile hover and before a click. Null off the board.</summary>
+    public event Action<Vector2?>? PointHovered;
+
     /// <summary>Esc, or a stationary right-click, asked to cancel targeting.</summary>
     public event Action? Cancelled;
 
@@ -65,6 +73,8 @@ public partial class GridInput3D : Node3D
     private int _gridHeight;
 
     private PF2eVec? _lastHover;
+    private PF2eVec? _lastCorner;
+    private Vector2? _lastPoint;
     private Vector2 _rightPressPos;
 
     private bool _terrain;
@@ -83,6 +93,8 @@ public partial class GridInput3D : Node3D
         _terrain = heightMap.HasTerrain;
         _clicks.Clear();
         _lastHover = null;
+        _lastCorner = null;
+        _lastPoint = null;
         _pointer = GetViewport().GetMousePosition();
         SetPhysicsProcess(true);
     }
@@ -95,7 +107,8 @@ public partial class GridInput3D : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        PF2eVec? cell = PickTile(_pointer);
+        PF2eVec? cell = PickTile(_pointer, out var ground);
+        ReportGround(ground);
         if (!Equals(cell, _lastHover))
         {
             _lastHover = cell;
@@ -103,8 +116,25 @@ public partial class GridInput3D : Node3D
         }
         while (_clicks.TryDequeue(out var click))
         {
-            var clicked = PickTile(click);
+            var clicked = PickTile(click, out var clickGround);
+            ReportGround(clickGround);
             if (clicked.HasValue) TileClicked?.Invoke(clicked.Value);
+        }
+    }
+
+    /// <summary>Raise <see cref="PointHovered"/> and <see cref="CornerHovered"/> for a new ground point.</summary>
+    private void ReportGround(Vector2? ground)
+    {
+        if (!Equals(ground, _lastPoint))
+        {
+            _lastPoint = ground;
+            PointHovered?.Invoke(ground);
+        }
+        PF2eVec? corner = ground is { } g ? OnCornerBoard(new PF2eVec(Mathf.RoundToInt(g.X), Mathf.RoundToInt(g.Y))) : null;
+        if (!Equals(corner, _lastCorner))
+        {
+            _lastCorner = corner;
+            CornerHovered?.Invoke(corner);
         }
     }
 
@@ -159,10 +189,12 @@ public partial class GridInput3D : Node3D
     /// <summary>
     /// The tile under a screen point: the nearest opaque unit pixel, else the
     /// terrain tile struck, else (flat board only) the floor-plane tile. Null when the ray misses the
-    /// board or lands off it. Must only be called from the physics step.
+    /// board or lands off it. <paramref name="ground"/> is the ground point the ray strikes, ignoring units, in grid
+    /// units (x along X, y along Z), or null off the board. Must only be called from the physics step.
     /// </summary>
-    private PF2eVec? PickTile(Vector2 screen)
+    private PF2eVec? PickTile(Vector2 screen, out Vector2? ground)
     {
+        ground = null;
         var world = GetWorld3D();
         if (world == null) return null;
 
@@ -174,6 +206,10 @@ public partial class GridInput3D : Node3D
         query.CollideWithAreas = true;
         var hit = world.DirectSpaceState.IntersectRay(query);
         float terrainDistance = hit.Count > 0 ? origin.DistanceTo((Vector3)hit["position"]) : RayLength;
+        if (hit.Count > 0 && hit["collider"].AsGodotObject() is not UnitPickArea)
+            ground = OnGroundBoard((Vector3)hit["position"]);
+        else if (!_terrain && GridSpace.TryRayToFloor(_camera, screen, out var floor))
+            ground = OnGroundBoard(floor);
         float distance = RayLength;
         UnitPickArea? picked = null;
         foreach (var node in GetTree().GetNodesInGroup(UnitPickArea.PickGroup))
@@ -201,4 +237,10 @@ public partial class GridInput3D : Node3D
 
     private PF2eVec? OnBoard(PF2eVec cell)
         => cell.x < 0 || cell.y < 0 || cell.x >= _gridWidth || cell.y >= _gridHeight ? null : cell;
+
+    private Vector2? OnGroundBoard(Vector3 world)
+        => world.X < 0 || world.Z < 0 || world.X > _gridWidth || world.Z > _gridHeight ? null : new Vector2(world.X, world.Z);
+
+    private PF2eVec? OnCornerBoard(PF2eVec corner)
+        => corner.x < 0 || corner.y < 0 || corner.x > _gridWidth || corner.y > _gridHeight ? null : corner;
 }

@@ -1,0 +1,2141 @@
+{
+    "notes":  [
+                  "Debug Godot headless, .NET runtime 10.0.6, three serial fresh processes, seed 1701.",
+                  "Same unchanged fixture as 2026-10-28 baseline; comparison across days is not an interleaved A/B experiment.",
+                  "Only measured host candidate filtering was changed; no mutable character caching.",
+                  "Each process has one first observation, one warmup and seven measured samples per operation.",
+                  "Nearest-rank p95 of seven samples equals maximum and does not estimate a reliable tail.",
+                  "First observation is per operation, not isolated cold JIT or uncached disk.",
+                  "Allocation is synchronous current-thread allocation; timings include GC and production logging.",
+                  "Sewer seed 1708 emits validation warnings and retries, included in map timings.",
+                  "Empty-pick readiness is synthetic; prepared_party fixtures call PrepareBuilds outside measurement before querying selected four heroes.",
+                  "No rendered frame or GPU timings measured."
+              ],
+    "operations":  [
+                       {
+                           "operation":  "readiness.fenwick.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  126.8635,
+                           "min_process_median_ms":  125.5889,
+                           "max_process_median_ms":  128.6479,
+                           "mean_allocated_bytes":  15476189.714285715,
+                           "max_sample_ms":  146.9408,
+                           "first_ms":  [
+                                            138.516,
+                                            154.2649,
+                                            171.8645
+                                        ],
+                           "baseline_median_ms":  180.2734,
+                           "speedup":  1.4210028889318046561855852944,
+                           "allocated_reduction_percent":  37.539869936555019022175281190
+                       },
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  39.0748,
+                           "min_process_median_ms":  39.027,
+                           "max_process_median_ms":  39.8097,
+                           "mean_allocated_bytes":  14667558.476190476,
+                           "max_sample_ms":  50.3652,
+                           "first_ms":  [
+                                            41.7377,
+                                            40.6707,
+                                            40.4849
+                                        ],
+                           "baseline_median_ms":  187.9069,
+                           "speedup":  4.8089024128082549366855364583,
+                           "allocated_reduction_percent":  85.55790935233627320839471670
+                       },
+                       {
+                           "operation":  "readiness.fenwick.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  28.8748,
+                           "min_process_median_ms":  24.998,
+                           "max_process_median_ms":  31.4723,
+                           "mean_allocated_bytes":  4038829.7142857141,
+                           "max_sample_ms":  39.0808,
+                           "first_ms":  [
+                                            25.2194,
+                                            25.102,
+                                            25.4325
+                                        ],
+                           "baseline_median_ms":  36.4187,
+                           "speedup":  1.2612624156704115699502680538,
+                           "allocated_reduction_percent":  36.957588973532715
+                       },
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  22.2253,
+                           "min_process_median_ms":  21.9543,
+                           "max_process_median_ms":  30.0011,
+                           "mean_allocated_bytes":  7095745.1428571427,
+                           "max_sample_ms":  48.9053,
+                           "first_ms":  [
+                                            43.1674,
+                                            44.0065,
+                                            43.2264
+                                        ],
+                           "baseline_median_ms":  50.7983,
+                           "speedup":  2.285606943438333790769978358,
+                           "allocated_reduction_percent":  74.021195934039346151906965600
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  20.4819,
+                           "min_process_median_ms":  18.0569,
+                           "max_process_median_ms":  22.8784,
+                           "mean_allocated_bytes":  1975269.7142857143,
+                           "max_sample_ms":  27.5312,
+                           "first_ms":  [
+                                            18.8373,
+                                            16.1135,
+                                            15.0985
+                                        ],
+                           "baseline_median_ms":  18.7033,
+                           "speedup":  0.9131623531020071380096573072,
+                           "allocated_reduction_percent":  -0.028648054883895213
+                       },
+                       {
+                           "operation":  "readiness.grub.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  14.8335,
+                           "min_process_median_ms":  13.8278,
+                           "max_process_median_ms":  17.2468,
+                           "mean_allocated_bytes":  1933269.7142857143,
+                           "max_sample_ms":  21.3681,
+                           "first_ms":  [
+                                            14.9859,
+                                            15.273,
+                                            14.2309
+                                        ],
+                           "baseline_median_ms":  21.9119,
+                           "speedup":  1.4771901439309670677857552162,
+                           "allocated_reduction_percent":  52.644669928553257654846737750
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_10.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  13.7406,
+                           "min_process_median_ms":  13.4439,
+                           "max_process_median_ms":  14.1984,
+                           "mean_allocated_bytes":  4733277.7142857146,
+                           "max_sample_ms":  17.0953,
+                           "first_ms":  [
+                                            13.3706,
+                                            13.9628,
+                                            13.6649
+                                        ],
+                           "baseline_median_ms":  137.0559,
+                           "speedup":  9.974520763285446050390812628,
+                           "allocated_reduction_percent":  92.73047587653939335085149968
+                       },
+                       {
+                           "operation":  "readiness.flick.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  8.4326,
+                           "min_process_median_ms":  7.5317,
+                           "max_process_median_ms":  8.5248,
+                           "mean_allocated_bytes":  1525559.6190476192,
+                           "max_sample_ms":  9.7722,
+                           "first_ms":  [
+                                            8.3816,
+                                            8.4872,
+                                            8.6531
+                                        ],
+                           "baseline_median_ms":  8.5092,
+                           "speedup":  1.009083793847686360078742025,
+                           "allocated_reduction_percent":  56.409920649304384327594172930
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  8.0066,
+                           "min_process_median_ms":  7.0461,
+                           "max_process_median_ms":  8.048,
+                           "mean_allocated_bytes":  1491728,
+                           "max_sample_ms":  8.1932,
+                           "first_ms":  [
+                                            7.1749,
+                                            8.2587,
+                                            8.3065
+                                        ],
+                           "baseline_median_ms":  10.1586,
+                           "speedup":  1.2687782579372018085079809157,
+                           "allocated_reduction_percent":  56.673296589926856
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.819,
+                           "min_process_median_ms":  7.7562,
+                           "max_process_median_ms":  7.9262,
+                           "mean_allocated_bytes":  1176716.5714285714,
+                           "max_sample_ms":  8.3977,
+                           "first_ms":  [
+                                            21.1644,
+                                            19.4085,
+                                            21.5536
+                                        ],
+                           "baseline_median_ms":  7.5502,
+                           "speedup":  0.9656222023276633840644583706,
+                           "allocated_reduction_percent":  0.0038847510895500681759825200
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_5.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  7.8101,
+                           "min_process_median_ms":  7.6075,
+                           "max_process_median_ms":  8.0219,
+                           "mean_allocated_bytes":  2782643.8095238097,
+                           "max_sample_ms":  11.6862,
+                           "first_ms":  [
+                                            10.8053,
+                                            10.9155,
+                                            10.9298
+                                        ],
+                           "baseline_median_ms":  29.7372,
+                           "speedup":  3.8075312736072521478598225375,
+                           "allocated_reduction_percent":  82.15238375693049671384736694
+                       },
+                       {
+                           "operation":  "readiness.spore.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  6.0109,
+                           "min_process_median_ms":  4.4148,
+                           "max_process_median_ms":  6.4101,
+                           "mean_allocated_bytes":  1297024,
+                           "max_sample_ms":  6.6852,
+                           "first_ms":  [
+                                            4.8439,
+                                            6.0863,
+                                            7.4936
+                                        ],
+                           "baseline_median_ms":  6.7382,
+                           "speedup":  1.1209968557121229765925235822,
+                           "allocated_reduction_percent":  59.320570969287858628927409070
+                       },
+                       {
+                           "operation":  "freeplay.start.starter_party",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  5.946,
+                           "min_process_median_ms":  5.7938,
+                           "max_process_median_ms":  6.0099,
+                           "mean_allocated_bytes":  1657863.6190476192,
+                           "max_sample_ms":  10.0057,
+                           "first_ms":  [
+                                            42.5147,
+                                            42.0712,
+                                            42.2247
+                                        ],
+                           "baseline_median_ms":  6.5904,
+                           "speedup":  1.1083753784056508577194752775,
+                           "allocated_reduction_percent":  28.782955269774762222450937030
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.619,
+                           "min_process_median_ms":  4.3691,
+                           "max_process_median_ms":  6.5344,
+                           "mean_allocated_bytes":  1354528,
+                           "max_sample_ms":  6.6351,
+                           "first_ms":  [
+                                            4.5323,
+                                            4.4685,
+                                            5.1204
+                                        ],
+                           "baseline_median_ms":  7.0978,
+                           "speedup":  1.5366529551851050010824853864,
+                           "allocated_reduction_percent":  58.506443129335911398673356910
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.5304,
+                           "min_process_median_ms":  4.457,
+                           "max_process_median_ms":  4.9893,
+                           "mean_allocated_bytes":  1368773.7142857143,
+                           "max_sample_ms":  6.6364,
+                           "first_ms":  [
+                                            4.8545,
+                                            4.5297,
+                                            4.8861
+                                        ],
+                           "baseline_median_ms":  7.2141,
+                           "speedup":  1.5923759491435634822532226735,
+                           "allocated_reduction_percent":  58.294562971880942877896639800
+                       },
+                       {
+                           "operation":  "readiness.grub.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.4897,
+                           "min_process_median_ms":  4.1451,
+                           "max_process_median_ms":  4.5176,
+                           "mean_allocated_bytes":  664660.57142857148,
+                           "max_sample_ms":  4.8881,
+                           "first_ms":  [
+                                            4.2321,
+                                            4.9598,
+                                            5.021
+                                        ],
+                           "baseline_median_ms":  6.2393,
+                           "speedup":  1.3896919616009978394992983941,
+                           "allocated_reduction_percent":  49.247674781877173
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.4324,
+                           "min_process_median_ms":  3.9501,
+                           "max_process_median_ms":  4.5344,
+                           "mean_allocated_bytes":  753994.2857142858,
+                           "max_sample_ms":  4.6993,
+                           "first_ms":  [
+                                            3.9967,
+                                            4.5312,
+                                            4.6076
+                                        ],
+                           "baseline_median_ms":  7.6815,
+                           "speedup":  1.7330340222001624402129771681,
+                           "allocated_reduction_percent":  77.196116725889419825489655820
+                       },
+                       {
+                           "operation":  "readiness.sera.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  4.1726,
+                           "min_process_median_ms":  4.1211,
+                           "max_process_median_ms":  4.192,
+                           "mean_allocated_bytes":  1324952,
+                           "max_sample_ms":  4.5087,
+                           "first_ms":  [
+                                            4.174,
+                                            4.3621,
+                                            4.2836
+                                        ],
+                           "baseline_median_ms":  6.7899,
+                           "speedup":  1.6272587834923069548962277717,
+                           "allocated_reduction_percent":  58.990986975684642
+                       },
+                       {
+                           "operation":  "readiness.flick.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.3318,
+                           "min_process_median_ms":  3.2603,
+                           "max_process_median_ms":  4.0785,
+                           "mean_allocated_bytes":  571589.71428571432,
+                           "max_sample_ms":  4.1653,
+                           "first_ms":  [
+                                            2.9612,
+                                            3.3494,
+                                            3.3509
+                                        ],
+                           "baseline_median_ms":  3.0465,
+                           "speedup":  0.9143706104808211777417612102,
+                           "allocated_reduction_percent":  51.568167952976289031928979650
+                       },
+                       {
+                           "operation":  "hero.fenwick.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.2125,
+                           "min_process_median_ms":  3.1515,
+                           "max_process_median_ms":  3.349,
+                           "mean_allocated_bytes":  506140.57142857142,
+                           "max_sample_ms":  3.8431,
+                           "first_ms":  [
+                                            196.2262,
+                                            189.7484,
+                                            187.2801
+                                        ],
+                           "baseline_median_ms":  3.0098,
+                           "speedup":  0.9369027237354085603112840467,
+                           "allocated_reduction_percent":  0.0000000000000829808997161700
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.2124,
+                           "min_process_median_ms":  2.8377,
+                           "max_process_median_ms":  3.2541,
+                           "mean_allocated_bytes":  587285.71428571432,
+                           "max_sample_ms":  3.2856,
+                           "first_ms":  [
+                                            3.1711,
+                                            3.5276,
+                                            3.6579
+                                        ],
+                           "baseline_median_ms":  3.7726,
+                           "speedup":  1.1743867513385630681110696053,
+                           "allocated_reduction_percent":  51.020013286908572
+                       },
+                       {
+                           "operation":  "map.forest.varying_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.143,
+                           "min_process_median_ms":  3.0929,
+                           "max_process_median_ms":  3.2871,
+                           "mean_allocated_bytes":  171353.14285714287,
+                           "max_sample_ms":  12.3041,
+                           "first_ms":  [
+                                            1.5482,
+                                            1.6192,
+                                            1.5679
+                                        ],
+                           "baseline_median_ms":  3.0609,
+                           "speedup":  0.9738784600699968183264397073,
+                           "allocated_reduction_percent":  -0.000000000000075866714687800
+                       },
+                       {
+                           "operation":  "readiness.elara.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  3.0281,
+                           "min_process_median_ms":  2.9983,
+                           "max_process_median_ms":  3.0282,
+                           "mean_allocated_bytes":  763605.7142857142,
+                           "max_sample_ms":  3.218,
+                           "first_ms":  [
+                                            3.0762,
+                                            3.1792,
+                                            3.1899
+                                        ],
+                           "baseline_median_ms":  4.9802,
+                           "speedup":  1.6446616690333872725471417721,
+                           "allocated_reduction_percent":  68.393250023770529504964433560
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_1.build_and_readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.9076,
+                           "min_process_median_ms":  2.8194,
+                           "max_process_median_ms":  2.9426,
+                           "mean_allocated_bytes":  786144,
+                           "max_sample_ms":  3.1259,
+                           "first_ms":  [
+                                            6.6863,
+                                            7.1689,
+                                            6.9089
+                                        ],
+                           "baseline_median_ms":  2.9789,
+                           "speedup":  1.02452194249552895859127803,
+                           "allocated_reduction_percent":  16.927602881006322
+                       },
+                       {
+                           "operation":  "readiness.spore.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.7651,
+                           "min_process_median_ms":  1.9569,
+                           "max_process_median_ms":  3.0924,
+                           "mean_allocated_bytes":  509746.28571428568,
+                           "max_sample_ms":  4.4108,
+                           "first_ms":  [
+                                            2.2504,
+                                            2.8517,
+                                            3.0552
+                                        ],
+                           "baseline_median_ms":  2.5937,
+                           "speedup":  0.938013091750750424939423529,
+                           "allocated_reduction_percent":  53.533716152583196
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.5516,
+                           "min_process_median_ms":  2.4664,
+                           "max_process_median_ms":  2.5573,
+                           "mean_allocated_bytes":  798032,
+                           "max_sample_ms":  3.2396,
+                           "first_ms":  [
+                                            3.0249,
+                                            3.2361,
+                                            2.5991
+                                        ],
+                           "baseline_median_ms":  6.5792,
+                           "speedup":  2.5784605737576422636776924283,
+                           "allocated_reduction_percent":  75.382746368021025839878778470
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.464,
+                           "min_process_median_ms":  2.446,
+                           "max_process_median_ms":  3.4686,
+                           "mean_allocated_bytes":  782160,
+                           "max_sample_ms":  4.176,
+                           "first_ms":  [
+                                            2.836,
+                                            3.4924,
+                                            2.5781
+                                        ],
+                           "baseline_median_ms":  6.5075,
+                           "speedup":  2.6410308441558441558441558442,
+                           "allocated_reduction_percent":  75.555911134223734
+                       },
+                       {
+                           "operation":  "freeplay.rebuild.starter_party",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.2402,
+                           "min_process_median_ms":  2.1604,
+                           "max_process_median_ms":  2.2976,
+                           "mean_allocated_bytes":  691172.57142857148,
+                           "max_sample_ms":  3.2774,
+                           "first_ms":  [
+                                            20.1913,
+                                            21.4598,
+                                            20.2684
+                                        ],
+                           "baseline_median_ms":  2.3438,
+                           "speedup":  1.0462458709043835371841799839,
+                           "allocated_reduction_percent":  18.87424606707353533069244600
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  2.071,
+                           "min_process_median_ms":  2.0658,
+                           "max_process_median_ms":  2.5531,
+                           "mean_allocated_bytes":  621760,
+                           "max_sample_ms":  2.7517,
+                           "first_ms":  [
+                                            2.1688,
+                                            2.2544,
+                                            2.2812
+                                        ],
+                           "baseline_median_ms":  3.9223,
+                           "speedup":  1.8939159826170931916948334138,
+                           "allocated_reduction_percent":  73.353904174166445
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_10.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.8998,
+                           "min_process_median_ms":  1.8917,
+                           "max_process_median_ms":  1.9776,
+                           "mean_allocated_bytes":  1020928,
+                           "max_sample_ms":  2.2946,
+                           "first_ms":  [
+                                            2.0596,
+                                            1.9963,
+                                            1.9669
+                                        ],
+                           "baseline_median_ms":  124.3603,
+                           "speedup":  65.45967996631224339404147805,
+                           "allocated_reduction_percent":  98.29442990973392042233240254
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.8734,
+                           "min_process_median_ms":  1.6887,
+                           "max_process_median_ms":  1.9271,
+                           "mean_allocated_bytes":  307664,
+                           "max_sample_ms":  2.0279,
+                           "first_ms":  [
+                                            1.747,
+                                            1.8995,
+                                            1.9744
+                                        ],
+                           "baseline_median_ms":  3.2727,
+                           "speedup":  1.7469307142094587381231984627,
+                           "allocated_reduction_percent":  75.509294343155176
+                       },
+                       {
+                           "operation":  "hero.grub.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.8281,
+                           "min_process_median_ms":  1.6039,
+                           "max_process_median_ms":  2.7754,
+                           "mean_allocated_bytes":  190445.71428571429,
+                           "max_sample_ms":  2.9133,
+                           "first_ms":  [
+                                            1.6933,
+                                            1.7785,
+                                            1.6692
+                                        ],
+                           "baseline_median_ms":  1.6389,
+                           "speedup":  0.8965045675838302062250423937,
+                           "allocated_reduction_percent":  -0.3317498449626477
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.8061,
+                           "min_process_median_ms":  1.7719,
+                           "max_process_median_ms":  1.8389,
+                           "mean_allocated_bytes":  526205.71428571432,
+                           "max_sample_ms":  2.2858,
+                           "first_ms":  [
+                                            1.8365,
+                                            2.2114,
+                                            1.8937
+                                        ],
+                           "baseline_median_ms":  2.7435,
+                           "speedup":  1.51901888046066109296273739,
+                           "allocated_reduction_percent":  53.164972855967287208545880080
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.796,
+                           "min_process_median_ms":  1.789,
+                           "max_process_median_ms":  1.8787,
+                           "mean_allocated_bytes":  525725.71428571432,
+                           "max_sample_ms":  2.3663,
+                           "first_ms":  [
+                                            1.8599,
+                                            1.923,
+                                            1.8713
+                                        ],
+                           "baseline_median_ms":  2.7561,
+                           "speedup":  1.5345768374164810690423162584,
+                           "allocated_reduction_percent":  52.8442983332872
+                       },
+                       {
+                           "operation":  "readiness.sera.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.7411,
+                           "min_process_median_ms":  1.688,
+                           "max_process_median_ms":  1.7453,
+                           "mean_allocated_bytes":  524984,
+                           "max_sample_ms":  1.9655,
+                           "first_ms":  [
+                                            1.7493,
+                                            1.7482,
+                                            1.808
+                                        ],
+                           "baseline_median_ms":  2.581,
+                           "speedup":  1.4823961863189937395899144219,
+                           "allocated_reduction_percent":  53.251314345961511
+                       },
+                       {
+                           "operation":  "readiness.player.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.519,
+                           "min_process_median_ms":  1.4608,
+                           "max_process_median_ms":  1.5305,
+                           "mean_allocated_bytes":  464464,
+                           "max_sample_ms":  1.8706,
+                           "first_ms":  [
+                                            1.5891,
+                                            1.7105,
+                                            1.7942
+                                        ],
+                           "baseline_median_ms":  3.4128,
+                           "speedup":  2.2467412771560236998025016458,
+                           "allocated_reduction_percent":  77.557441939573863
+                       },
+                       {
+                           "operation":  "freeplay.encounter.build",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.4157,
+                           "min_process_median_ms":  1.3956,
+                           "max_process_median_ms":  1.5634,
+                           "mean_allocated_bytes":  239304,
+                           "max_sample_ms":  1.8087,
+                           "first_ms":  [
+                                            52.4915,
+                                            58.3768,
+                                            51.6722
+                                        ],
+                           "baseline_median_ms":  1.4531,
+                           "speedup":  1.0264180264180264180264180264,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.elara.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.3948,
+                           "min_process_median_ms":  1.3723,
+                           "max_process_median_ms":  1.4348,
+                           "mean_allocated_bytes":  327476.57142857142,
+                           "max_sample_ms":  1.5731,
+                           "first_ms":  [
+                                            1.4253,
+                                            1.4603,
+                                            1.4446
+                                        ],
+                           "baseline_median_ms":  2.0557,
+                           "speedup":  1.4738313736736449670203613421,
+                           "allocated_reduction_percent":  62.523345906553644658495570690
+                       },
+                       {
+                           "operation":  "map.forest.fixed_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.387,
+                           "min_process_median_ms":  1.3733,
+                           "max_process_median_ms":  1.4287,
+                           "mean_allocated_bytes":  146952,
+                           "max_sample_ms":  2.3012,
+                           "first_ms":  [
+                                            4.9437,
+                                            5.1276,
+                                            4.9296
+                                        ],
+                           "baseline_median_ms":  1.385,
+                           "speedup":  0.9985580389329488103821196828,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "map.sewer.varying_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.374,
+                           "min_process_median_ms":  1.1996,
+                           "max_process_median_ms":  1.733,
+                           "mean_allocated_bytes":  173166.47619047621,
+                           "max_sample_ms":  13.0186,
+                           "first_ms":  [
+                                            1.3462,
+                                            1.1542,
+                                            1.1322
+                                        ],
+                           "baseline_median_ms":  1.2041,
+                           "speedup":  0.8763464337700145560407569141,
+                           "allocated_reduction_percent":  -0.18425216981174941
+                       },
+                       {
+                           "operation":  "readiness.raven.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.3175,
+                           "min_process_median_ms":  1.1652,
+                           "max_process_median_ms":  1.3692,
+                           "mean_allocated_bytes":  471016,
+                           "max_sample_ms":  1.9432,
+                           "first_ms":  [
+                                            1.2067,
+                                            1.3566,
+                                            1.3886
+                                        ],
+                           "baseline_median_ms":  2.6001,
+                           "speedup":  1.9735104364326375711574952562,
+                           "allocated_reduction_percent":  77.54671649759743
+                       },
+                       {
+                           "operation":  "hero.grub.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.3112,
+                           "min_process_median_ms":  1.1732,
+                           "max_process_median_ms":  1.3938,
+                           "mean_allocated_bytes":  154616,
+                           "max_sample_ms":  1.6971,
+                           "first_ms":  [
+                                            1.243,
+                                            1.4176,
+                                            1.3501
+                                        ],
+                           "baseline_median_ms":  1.1691,
+                           "speedup":  0.8916259914582062233068944478,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.119,
+                           "min_process_median_ms":  1.06,
+                           "max_process_median_ms":  1.1194,
+                           "mean_allocated_bytes":  323032,
+                           "max_sample_ms":  1.5163,
+                           "first_ms":  [
+                                            1.0763,
+                                            1.1098,
+                                            1.0748
+                                        ],
+                           "baseline_median_ms":  2.4697,
+                           "speedup":  2.2070598748882931188561215371,
+                           "allocated_reduction_percent":  71.155325875536016793880306390
+                       },
+                       {
+                           "operation":  "map.sewer.fixed_seed",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.1009,
+                           "min_process_median_ms":  1.0788,
+                           "max_process_median_ms":  1.1256,
+                           "mean_allocated_bytes":  134696,
+                           "max_sample_ms":  1.1865,
+                           "first_ms":  [
+                                            4.2139,
+                                            4.6228,
+                                            4.2929
+                                        ],
+                           "baseline_median_ms":  1.0971,
+                           "speedup":  0.9965482786810791170860205287,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  1.0382,
+                           "min_process_median_ms":  1.035,
+                           "max_process_median_ms":  1.2426,
+                           "mean_allocated_bytes":  314376,
+                           "max_sample_ms":  1.4696,
+                           "first_ms":  [
+                                            1.1023,
+                                            1.1432,
+                                            1.2153
+                                        ],
+                           "baseline_median_ms":  2.4922,
+                           "speedup":  2.4005008668849932575611635523,
+                           "allocated_reduction_percent":  71.386443565827136
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.9275,
+                           "min_process_median_ms":  0.8824,
+                           "max_process_median_ms":  0.9477,
+                           "mean_allocated_bytes":  263072,
+                           "max_sample_ms":  1.0491,
+                           "first_ms":  [
+                                            1.022,
+                                            1.0775,
+                                            1.0847
+                                        ],
+                           "baseline_median_ms":  1.4999,
+                           "speedup":  1.6171428571428571428571428571,
+                           "allocated_reduction_percent":  70.416161688859988945693570690
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.8509,
+                           "min_process_median_ms":  0.8081,
+                           "max_process_median_ms":  1.1919,
+                           "mean_allocated_bytes":  268984,
+                           "max_sample_ms":  1.2326,
+                           "first_ms":  [
+                                            0.739,
+                                            0.9024,
+                                            0.8703
+                                        ],
+                           "baseline_median_ms":  2.528,
+                           "speedup":  2.9709719120930779174991185803,
+                           "allocated_reduction_percent":  86.919818091988816
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.8231,
+                           "min_process_median_ms":  0.773,
+                           "max_process_median_ms":  0.8489,
+                           "mean_allocated_bytes":  284096,
+                           "max_sample_ms":  0.92,
+                           "first_ms":  [
+                                            0.8032,
+                                            0.8688,
+                                            0.9012
+                                        ],
+                           "baseline_median_ms":  2.6122,
+                           "speedup":  3.173611954805005467136435427,
+                           "allocated_reduction_percent":  86.439021037236174
+                       },
+                       {
+                           "operation":  "hero.grub.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.7749,
+                           "min_process_median_ms":  0.6291,
+                           "max_process_median_ms":  0.7928,
+                           "mean_allocated_bytes":  109600,
+                           "max_sample_ms":  0.8664,
+                           "first_ms":  [
+                                            1.4794,
+                                            1.6542,
+                                            1.6753
+                                        ],
+                           "baseline_median_ms":  0.6541,
+                           "speedup":  0.8441089172796489869660601368,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "freeplay.prepare_builds.starter_roster.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.7453,
+                           "min_process_median_ms":  0.7218,
+                           "max_process_median_ms":  0.796,
+                           "mean_allocated_bytes":  236200,
+                           "max_sample_ms":  0.8224,
+                           "first_ms":  [
+                                            13.8399,
+                                            14.4825,
+                                            13.964
+                                        ],
+                           "baseline_median_ms":  1.1171,
+                           "speedup":  1.4988595196565141553736750302,
+                           "allocated_reduction_percent":  68.142385463648324
+                       },
+                       {
+                           "operation":  "readiness.josen.level_10.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.7307,
+                           "min_process_median_ms":  0.6299,
+                           "max_process_median_ms":  0.7321,
+                           "mean_allocated_bytes":  249232,
+                           "max_sample_ms":  0.8072,
+                           "first_ms":  [
+                                            0.6726,
+                                            0.7896,
+                                            0.7665
+                                        ],
+                           "baseline_median_ms":  2.4145,
+                           "speedup":  3.3043656767483235253866155741,
+                           "allocated_reduction_percent":  87.57580746882671553779073557
+                       },
+                       {
+                           "operation":  "hero.flick.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.7057,
+                           "min_process_median_ms":  0.6166,
+                           "max_process_median_ms":  0.7069,
+                           "mean_allocated_bytes":  136312,
+                           "max_sample_ms":  0.9554,
+                           "first_ms":  [
+                                            0.7776,
+                                            0.7868,
+                                            0.7989
+                                        ],
+                           "baseline_median_ms":  0.4143,
+                           "speedup":  0.5870766614708799773274762647,
+                           "allocated_reduction_percent":  -0.14105201292977654
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_5.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6724,
+                           "min_process_median_ms":  0.6451,
+                           "max_process_median_ms":  0.7412,
+                           "mean_allocated_bytes":  362642.28571428574,
+                           "max_sample_ms":  1.1891,
+                           "first_ms":  [
+                                            1.0008,
+                                            1.0541,
+                                            1.1142
+                                        ],
+                           "baseline_median_ms":  21.4133,
+                           "speedup":  31.84607376561570493753718025,
+                           "allocated_reduction_percent":  96.92953892153318620958996308
+                       },
+                       {
+                           "operation":  "hero.flick.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6465,
+                           "min_process_median_ms":  0.5777,
+                           "max_process_median_ms":  0.6518,
+                           "mean_allocated_bytes":  115498.28571428572,
+                           "max_sample_ms":  0.6825,
+                           "first_ms":  [
+                                            2.9377,
+                                            2.9991,
+                                            2.9868
+                                        ],
+                           "baseline_median_ms":  0.3935,
+                           "speedup":  0.6086620262954369682907965971,
+                           "allocated_reduction_percent":  -0.0415763371249418405658174600
+                       },
+                       {
+                           "operation":  "hero.tharr.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6259,
+                           "min_process_median_ms":  0.5503,
+                           "max_process_median_ms":  0.6627,
+                           "mean_allocated_bytes":  124184,
+                           "max_sample_ms":  0.7014,
+                           "first_ms":  [
+                                            0.8232,
+                                            0.9103,
+                                            0.8972
+                                        ],
+                           "baseline_median_ms":  0.5005,
+                           "speedup":  0.7996485061511423550087873462,
+                           "allocated_reduction_percent":  -0.15484869991613248
+                       },
+                       {
+                           "operation":  "readiness.player.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6259,
+                           "min_process_median_ms":  0.6217,
+                           "max_process_median_ms":  0.6322,
+                           "mean_allocated_bytes":  179128,
+                           "max_sample_ms":  0.6963,
+                           "first_ms":  [
+                                            3.3885,
+                                            3.3947,
+                                            3.3211
+                                        ],
+                           "baseline_median_ms":  1.2281,
+                           "speedup":  1.9621345262821536986739095702,
+                           "allocated_reduction_percent":  74.6429906118705
+                       },
+                       {
+                           "operation":  "hero.tharr.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.6118,
+                           "min_process_median_ms":  0.5278,
+                           "max_process_median_ms":  0.6131,
+                           "mean_allocated_bytes":  112280,
+                           "max_sample_ms":  0.6539,
+                           "first_ms":  [
+                                            0.8848,
+                                            0.9179,
+                                            0.9256
+                                        ],
+                           "baseline_median_ms":  0.4613,
+                           "speedup":  0.7540045766590389016018306636,
+                           "allocated_reduction_percent":  -0.071301247771837772
+                       },
+                       {
+                           "operation":  "hero.flick.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5786,
+                           "min_process_median_ms":  0.5121,
+                           "max_process_median_ms":  0.5932,
+                           "mean_allocated_bytes":  97196.571428571435,
+                           "max_sample_ms":  0.6463,
+                           "first_ms":  [
+                                            15.2046,
+                                            14.9698,
+                                            14.9965
+                                        ],
+                           "baseline_median_ms":  0.3469,
+                           "speedup":  0.5995506394745938472174213619,
+                           "allocated_reduction_percent":  0.0000000000000360095006290600
+                       },
+                       {
+                           "operation":  "hero.tharr.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5729,
+                           "min_process_median_ms":  0.5397,
+                           "max_process_median_ms":  0.5856,
+                           "mean_allocated_bytes":  103296,
+                           "max_sample_ms":  0.6607,
+                           "first_ms":  [
+                                            15.983,
+                                            14.7169,
+                                            14.6825
+                                        ],
+                           "baseline_median_ms":  0.5104,
+                           "speedup":  0.8909059172630476522953395008,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.aldric.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5715,
+                           "min_process_median_ms":  0.503,
+                           "max_process_median_ms":  0.5938,
+                           "mean_allocated_bytes":  104912,
+                           "max_sample_ms":  0.6444,
+                           "first_ms":  [
+                                            0.5508,
+                                            0.6434,
+                                            0.6314
+                                        ],
+                           "baseline_median_ms":  0.3425,
+                           "speedup":  0.5993000874890638670166229221,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.aldric.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5584,
+                           "min_process_median_ms":  0.4954,
+                           "max_process_median_ms":  0.582,
+                           "mean_allocated_bytes":  96024,
+                           "max_sample_ms":  0.7241,
+                           "first_ms":  [
+                                            0.531,
+                                            0.5926,
+                                            0.6217
+                                        ],
+                           "baseline_median_ms":  0.3269,
+                           "speedup":  0.5854226361031518624641833811,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.spore.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5449,
+                           "min_process_median_ms":  0.4045,
+                           "max_process_median_ms":  0.5642,
+                           "mean_allocated_bytes":  98576,
+                           "max_sample_ms":  0.6167,
+                           "first_ms":  [
+                                            0.4499,
+                                            0.5723,
+                                            0.5959
+                                        ],
+                           "baseline_median_ms":  0.306,
+                           "speedup":  0.5615709304459533859423747477,
+                           "allocated_reduction_percent":  -0.081221572449652335
+                       },
+                       {
+                           "operation":  "hero.aldric.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5431,
+                           "min_process_median_ms":  0.4755,
+                           "max_process_median_ms":  0.5637,
+                           "mean_allocated_bytes":  88480,
+                           "max_sample_ms":  0.6311,
+                           "first_ms":  [
+                                            1.2661,
+                                            1.2689,
+                                            1.3274
+                                        ],
+                           "baseline_median_ms":  0.3095,
+                           "speedup":  0.5698766341373596022831890996,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.raven.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5383,
+                           "min_process_median_ms":  0.4959,
+                           "max_process_median_ms":  0.5542,
+                           "mean_allocated_bytes":  186456,
+                           "max_sample_ms":  0.7422,
+                           "first_ms":  [
+                                            0.5419,
+                                            0.5838,
+                                            0.599
+                                        ],
+                           "baseline_median_ms":  1.0226,
+                           "speedup":  1.8996841909715771874419468698,
+                           "allocated_reduction_percent":  74.2938445079246
+                       },
+                       {
+                           "operation":  "hero.spore.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.5182,
+                           "min_process_median_ms":  0.4043,
+                           "max_process_median_ms":  0.567,
+                           "mean_allocated_bytes":  90224,
+                           "max_sample_ms":  0.6255,
+                           "first_ms":  [
+                                            0.6415,
+                                            0.6504,
+                                            0.7654
+                                        ],
+                           "baseline_median_ms":  0.2903,
+                           "speedup":  0.5602084137398687765341566963,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.spore.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.4865,
+                           "min_process_median_ms":  0.3578,
+                           "max_process_median_ms":  0.6081,
+                           "mean_allocated_bytes":  108608,
+                           "max_sample_ms":  0.7402,
+                           "first_ms":  [
+                                            0.3983,
+                                            0.5549,
+                                            0.5968
+                                        ],
+                           "baseline_median_ms":  0.3168,
+                           "speedup":  0.651181911613566289825282631,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.vasska.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3683,
+                           "min_process_median_ms":  0.3164,
+                           "max_process_median_ms":  0.5224,
+                           "mean_allocated_bytes":  112144,
+                           "max_sample_ms":  0.555,
+                           "first_ms":  [
+                                            0.3818,
+                                            0.5931,
+                                            0.3676
+                                        ],
+                           "baseline_median_ms":  0.3249,
+                           "speedup":  0.8821612815639424382297040456,
+                           "allocated_reduction_percent":  0.5019214974498281553584681500
+                       },
+                       {
+                           "operation":  "hero.wynn.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.356,
+                           "min_process_median_ms":  0.3516,
+                           "max_process_median_ms":  0.3623,
+                           "mean_allocated_bytes":  116080,
+                           "max_sample_ms":  0.374,
+                           "first_ms":  [
+                                            0.4314,
+                                            0.4118,
+                                            0.4356
+                                        ],
+                           "baseline_median_ms":  0.35,
+                           "speedup":  0.9831460674157303370786516854,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.oskar.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3553,
+                           "min_process_median_ms":  0.3548,
+                           "max_process_median_ms":  0.4321,
+                           "mean_allocated_bytes":  118256,
+                           "max_sample_ms":  0.607,
+                           "first_ms":  [
+                                            0.4535,
+                                            0.4605,
+                                            0.4478
+                                        ],
+                           "baseline_median_ms":  0.3541,
+                           "speedup":  0.9966225724739656628201519842,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.oskar.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3366,
+                           "min_process_median_ms":  0.3299,
+                           "max_process_median_ms":  0.3377,
+                           "mean_allocated_bytes":  103064,
+                           "max_sample_ms":  0.349,
+                           "first_ms":  [
+                                            0.4136,
+                                            0.4068,
+                                            0.4279
+                                        ],
+                           "baseline_median_ms":  0.3231,
+                           "speedup":  0.9598930481283422459893048128,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3339,
+                           "min_process_median_ms":  0.2955,
+                           "max_process_median_ms":  0.3539,
+                           "mean_allocated_bytes":  106912,
+                           "max_sample_ms":  0.3911,
+                           "first_ms":  [
+                                            0.334,
+                                            0.3726,
+                                            0.4076
+                                        ],
+                           "baseline_median_ms":  1.0063,
+                           "speedup":  3.0137765798143156633722671459,
+                           "allocated_reduction_percent":  85.186827316359455
+                       },
+                       {
+                           "operation":  "hero.wynn.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3307,
+                           "min_process_median_ms":  0.3305,
+                           "max_process_median_ms":  0.3415,
+                           "mean_allocated_bytes":  102856,
+                           "max_sample_ms":  0.3518,
+                           "first_ms":  [
+                                            0.7019,
+                                            0.6022,
+                                            0.6555
+                                        ],
+                           "baseline_median_ms":  0.3356,
+                           "speedup":  1.0148170547323858482007862111,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3302,
+                           "min_process_median_ms":  0.2867,
+                           "max_process_median_ms":  0.3404,
+                           "mean_allocated_bytes":  101096,
+                           "max_sample_ms":  0.3999,
+                           "first_ms":  [
+                                            0.3184,
+                                            0.3816,
+                                            0.3832
+                                        ],
+                           "baseline_median_ms":  0.9809,
+                           "speedup":  2.9706238643246517262265293761,
+                           "allocated_reduction_percent":  85.6893720627371
+                       },
+                       {
+                           "operation":  "hero.sera.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3227,
+                           "min_process_median_ms":  0.3055,
+                           "max_process_median_ms":  0.3261,
+                           "mean_allocated_bytes":  102048,
+                           "max_sample_ms":  0.3507,
+                           "first_ms":  [
+                                            0.3738,
+                                            0.3801,
+                                            0.3741
+                                        ],
+                           "baseline_median_ms":  0.32,
+                           "speedup":  0.9916330957545708088007437248,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.sera.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3226,
+                           "min_process_median_ms":  0.3176,
+                           "max_process_median_ms":  0.3421,
+                           "mean_allocated_bytes":  110680,
+                           "max_sample_ms":  0.3636,
+                           "first_ms":  [
+                                            0.3929,
+                                            0.3691,
+                                            0.3693
+                                        ],
+                           "baseline_median_ms":  0.316,
+                           "speedup":  0.9795412275263484190948543087,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.hilde.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3185,
+                           "min_process_median_ms":  0.3159,
+                           "max_process_median_ms":  0.352,
+                           "mean_allocated_bytes":  112568,
+                           "max_sample_ms":  0.8636,
+                           "first_ms":  [
+                                            0.3782,
+                                            0.4669,
+                                            0.354
+                                        ],
+                           "baseline_median_ms":  0.3069,
+                           "speedup":  0.9635792778649921507064364207,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.wynn.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3146,
+                           "min_process_median_ms":  0.3124,
+                           "max_process_median_ms":  0.3166,
+                           "mean_allocated_bytes":  92248,
+                           "max_sample_ms":  0.36,
+                           "first_ms":  [
+                                            0.4431,
+                                            0.3709,
+                                            0.3755
+                                        ],
+                           "baseline_median_ms":  0.3124,
+                           "speedup":  0.993006993006993006993006993,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.oskar.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.314,
+                           "min_process_median_ms":  0.3118,
+                           "max_process_median_ms":  0.3412,
+                           "mean_allocated_bytes":  90672,
+                           "max_sample_ms":  0.4859,
+                           "first_ms":  [
+                                            0.5895,
+                                            0.3934,
+                                            0.4074
+                                        ],
+                           "baseline_median_ms":  0.3115,
+                           "speedup":  0.9920382165605095541401273885,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.sera.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3106,
+                           "min_process_median_ms":  0.2985,
+                           "max_process_median_ms":  0.3231,
+                           "mean_allocated_bytes":  94192,
+                           "max_sample_ms":  0.3496,
+                           "first_ms":  [
+                                            0.3708,
+                                            0.3769,
+                                            0.3759
+                                        ],
+                           "baseline_median_ms":  0.2923,
+                           "speedup":  0.9410817772054088860270444301,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.vasska.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3063,
+                           "min_process_median_ms":  0.3062,
+                           "max_process_median_ms":  0.3588,
+                           "mean_allocated_bytes":  100224,
+                           "max_sample_ms":  0.4516,
+                           "first_ms":  [
+                                            0.3701,
+                                            0.3877,
+                                            0.4795
+                                        ],
+                           "baseline_median_ms":  0.2889,
+                           "speedup":  0.9431929480901077375122428991,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.hilde.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.3042,
+                           "min_process_median_ms":  0.2992,
+                           "max_process_median_ms":  0.3413,
+                           "mean_allocated_bytes":  103344,
+                           "max_sample_ms":  0.3908,
+                           "first_ms":  [
+                                            0.3564,
+                                            0.4742,
+                                            0.3372
+                                        ],
+                           "baseline_median_ms":  0.2893,
+                           "speedup":  0.9510190664036817882971729126,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.vasska.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2897,
+                           "min_process_median_ms":  0.2873,
+                           "max_process_median_ms":  0.2912,
+                           "mean_allocated_bytes":  90952,
+                           "max_sample_ms":  0.3147,
+                           "first_ms":  [
+                                            0.7523,
+                                            0.8059,
+                                            0.7444
+                                        ],
+                           "baseline_median_ms":  0.2847,
+                           "speedup":  0.9827407663099758370728339662,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.josen.level_5.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2875,
+                           "min_process_median_ms":  0.2541,
+                           "max_process_median_ms":  0.2924,
+                           "mean_allocated_bytes":  93064,
+                           "max_sample_ms":  0.3012,
+                           "first_ms":  [
+                                            0.2929,
+                                            0.3473,
+                                            0.3247
+                                        ],
+                           "baseline_median_ms":  0.7776,
+                           "speedup":  2.7046956521739130434782608696,
+                           "allocated_reduction_percent":  86.4032165690709
+                       },
+                       {
+                           "operation":  "readiness.elara.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2856,
+                           "min_process_median_ms":  0.2828,
+                           "max_process_median_ms":  0.295,
+                           "mean_allocated_bytes":  64386.285714285717,
+                           "max_sample_ms":  0.434,
+                           "first_ms":  [
+                                            2.0831,
+                                            2.1595,
+                                            2.1543
+                                        ],
+                           "baseline_median_ms":  0.3673,
+                           "speedup":  1.2860644257703081232492997199,
+                           "allocated_reduction_percent":  57.042097798653427748311945720
+                       },
+                       {
+                           "operation":  "hero.hilde.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2814,
+                           "min_process_median_ms":  0.2762,
+                           "max_process_median_ms":  0.2901,
+                           "mean_allocated_bytes":  93832,
+                           "max_sample_ms":  0.2996,
+                           "first_ms":  [
+                                            0.3486,
+                                            0.3504,
+                                            0.3309
+                                        ],
+                           "baseline_median_ms":  0.2828,
+                           "speedup":  1.004975124378109452736318408,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.arkus.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.2413,
+                           "min_process_median_ms":  0.2284,
+                           "max_process_median_ms":  0.2423,
+                           "mean_allocated_bytes":  67064,
+                           "max_sample_ms":  0.2533,
+                           "first_ms":  [
+                                            0.4914,
+                                            0.5112,
+                                            0.5095
+                                        ],
+                           "baseline_median_ms":  0.3824,
+                           "speedup":  1.5847492747617074181516784086,
+                           "allocated_reduction_percent":  71.593643048354849
+                       },
+                       {
+                           "operation":  "freeplay.eligible_creatures",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1728,
+                           "min_process_median_ms":  0.171,
+                           "max_process_median_ms":  0.1755,
+                           "mean_allocated_bytes":  58320,
+                           "max_sample_ms":  0.2299,
+                           "first_ms":  [
+                                            3.3076,
+                                            3.2379,
+                                            3.216
+                                        ],
+                           "baseline_median_ms":  0.1702,
+                           "speedup":  0.9849537037037037037037037037,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.elara.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.137,
+                           "min_process_median_ms":  0.1347,
+                           "max_process_median_ms":  0.143,
+                           "mean_allocated_bytes":  44504,
+                           "max_sample_ms":  0.1692,
+                           "first_ms":  [
+                                            0.1707,
+                                            0.1708,
+                                            0.1735
+                                        ],
+                           "baseline_median_ms":  0.1343,
+                           "speedup":  0.9802919708029197080291970803,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.elara.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1175,
+                           "min_process_median_ms":  0.1167,
+                           "max_process_median_ms":  0.1181,
+                           "mean_allocated_bytes":  34309.714285714283,
+                           "max_sample_ms":  0.1382,
+                           "first_ms":  [
+                                            0.4032,
+                                            0.4098,
+                                            0.4109
+                                        ],
+                           "baseline_median_ms":  0.1187,
+                           "speedup":  1.0102127659574468085106382979,
+                           "allocated_reduction_percent":  -0.0000000000000495486492788400
+                       },
+                       {
+                           "operation":  "hero.arkus.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.1082,
+                           "min_process_median_ms":  0.1018,
+                           "max_process_median_ms":  0.1096,
+                           "mean_allocated_bytes":  42040,
+                           "max_sample_ms":  0.1121,
+                           "first_ms":  [
+                                            0.1392,
+                                            0.1423,
+                                            0.1413
+                                        ],
+                           "baseline_median_ms":  0.0978,
+                           "speedup":  0.9038817005545286506469500924,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.player.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0994,
+                           "min_process_median_ms":  0.0914,
+                           "max_process_median_ms":  0.0997,
+                           "mean_allocated_bytes":  27232,
+                           "max_sample_ms":  0.106,
+                           "first_ms":  [
+                                            13.7363,
+                                            13.5571,
+                                            13.6982
+                                        ],
+                           "baseline_median_ms":  0.2056,
+                           "speedup":  2.0684104627766599597585513078,
+                           "allocated_reduction_percent":  75.6631157503396
+                       },
+                       {
+                           "operation":  "hero.arkus.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0985,
+                           "min_process_median_ms":  0.0917,
+                           "max_process_median_ms":  0.1026,
+                           "mean_allocated_bytes":  33176,
+                           "max_sample_ms":  0.1208,
+                           "first_ms":  [
+                                            4.0196,
+                                            3.6244,
+                                            3.9219
+                                        ],
+                           "baseline_median_ms":  0.088,
+                           "speedup":  0.8934010152284263959390862944,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.elara.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0939,
+                           "min_process_median_ms":  0.0919,
+                           "max_process_median_ms":  0.0951,
+                           "mean_allocated_bytes":  24796.571428571431,
+                           "max_sample_ms":  0.1105,
+                           "first_ms":  [
+                                            11.1337,
+                                            11.3436,
+                                            11.3875
+                                        ],
+                           "baseline_median_ms":  0.0985,
+                           "speedup":  1.0489882854100106496272630458,
+                           "allocated_reduction_percent":  1.1255924170617337490664517900
+                       },
+                       {
+                           "operation":  "readiness.raven.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0841,
+                           "min_process_median_ms":  0.0801,
+                           "max_process_median_ms":  0.0851,
+                           "mean_allocated_bytes":  26800,
+                           "max_sample_ms":  0.109,
+                           "first_ms":  [
+                                            0.1078,
+                                            0.1131,
+                                            0.115
+                                        ],
+                           "baseline_median_ms":  0.1518,
+                           "speedup":  1.8049940546967895362663495838,
+                           "allocated_reduction_percent":  76.301641199773627
+                       },
+                       {
+                           "operation":  "hero.player.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0761,
+                           "min_process_median_ms":  0.0754,
+                           "max_process_median_ms":  0.0765,
+                           "mean_allocated_bytes":  35408,
+                           "max_sample_ms":  0.0886,
+                           "first_ms":  [
+                                            0.1124,
+                                            0.1112,
+                                            0.1146
+                                        ],
+                           "baseline_median_ms":  0.0773,
+                           "speedup":  1.015768725361366622864651774,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.arkus.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0747,
+                           "min_process_median_ms":  0.0683,
+                           "max_process_median_ms":  0.0749,
+                           "mean_allocated_bytes":  23936,
+                           "max_sample_ms":  0.0815,
+                           "first_ms":  [
+                                            8.019,
+                                            7.8549,
+                                            7.8233
+                                        ],
+                           "baseline_median_ms":  0.0674,
+                           "speedup":  0.9022757697456492637215528782,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.hazel.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0717,
+                           "min_process_median_ms":  0.0676,
+                           "max_process_median_ms":  0.0745,
+                           "mean_allocated_bytes":  37824,
+                           "max_sample_ms":  0.0772,
+                           "first_ms":  [
+                                            0.1011,
+                                            0.1016,
+                                            0.1038
+                                        ],
+                           "baseline_median_ms":  0.0684,
+                           "speedup":  0.9539748953974895397489539749,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.raven.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0707,
+                           "min_process_median_ms":  0.0641,
+                           "max_process_median_ms":  0.071,
+                           "mean_allocated_bytes":  37008,
+                           "max_sample_ms":  0.0735,
+                           "first_ms":  [
+                                            0.0959,
+                                            0.0984,
+                                            0.1013
+                                        ],
+                           "baseline_median_ms":  0.0656,
+                           "speedup":  0.9278642149929278642149929279,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.thistle.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0698,
+                           "min_process_median_ms":  0.0618,
+                           "max_process_median_ms":  0.0705,
+                           "mean_allocated_bytes":  35344,
+                           "max_sample_ms":  0.0754,
+                           "first_ms":  [
+                                            0.0922,
+                                            0.1,
+                                            0.0981
+                                        ],
+                           "baseline_median_ms":  0.0648,
+                           "speedup":  0.9283667621776504297994269341,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.player.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0665,
+                           "min_process_median_ms":  0.0659,
+                           "max_process_median_ms":  0.0667,
+                           "mean_allocated_bytes":  26792,
+                           "max_sample_ms":  0.075,
+                           "first_ms":  [
+                                            6.3191,
+                                            6.1905,
+                                            6.2909
+                                        ],
+                           "baseline_median_ms":  0.066,
+                           "speedup":  0.992481203007518796992481203,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.hazel.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0645,
+                           "min_process_median_ms":  0.0613,
+                           "max_process_median_ms":  0.0649,
+                           "mean_allocated_bytes":  29208,
+                           "max_sample_ms":  0.0703,
+                           "first_ms":  [
+                                            0.0947,
+                                            0.0939,
+                                            0.0965
+                                        ],
+                           "baseline_median_ms":  0.0593,
+                           "speedup":  0.9193798449612403100775193798,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.thistle.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0621,
+                           "min_process_median_ms":  0.0565,
+                           "max_process_median_ms":  0.0773,
+                           "mean_allocated_bytes":  27048,
+                           "max_sample_ms":  0.0915,
+                           "first_ms":  [
+                                            0.0892,
+                                            0.0948,
+                                            0.0928
+                                        ],
+                           "baseline_median_ms":  0.0575,
+                           "speedup":  0.9259259259259259259259259259,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.raven.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0612,
+                           "min_process_median_ms":  0.0571,
+                           "max_process_median_ms":  0.0626,
+                           "mean_allocated_bytes":  28712,
+                           "max_sample_ms":  0.0703,
+                           "first_ms":  [
+                                            0.0903,
+                                            0.0925,
+                                            0.093
+                                        ],
+                           "baseline_median_ms":  0.0585,
+                           "speedup":  0.9558823529411764705882352941,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.hazel.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0539,
+                           "min_process_median_ms":  0.0523,
+                           "max_process_median_ms":  0.0802,
+                           "mean_allocated_bytes":  21824,
+                           "max_sample_ms":  0.0868,
+                           "first_ms":  [
+                                            0.1063,
+                                            0.0868,
+                                            0.0877
+                                        ],
+                           "baseline_median_ms":  0.0508,
+                           "speedup":  0.9424860853432282003710575139,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.raven.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0528,
+                           "min_process_median_ms":  0.0478,
+                           "max_process_median_ms":  0.053,
+                           "mean_allocated_bytes":  21640,
+                           "max_sample_ms":  0.0607,
+                           "first_ms":  [
+                                            0.0809,
+                                            0.0825,
+                                            0.0834
+                                        ],
+                           "baseline_median_ms":  0.0493,
+                           "speedup":  0.9337121212121212121212121212,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.thistle.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0512,
+                           "min_process_median_ms":  0.0478,
+                           "max_process_median_ms":  0.0517,
+                           "mean_allocated_bytes":  19992,
+                           "max_sample_ms":  0.0573,
+                           "first_ms":  [
+                                            0.1377,
+                                            0.1464,
+                                            0.143
+                                        ],
+                           "baseline_median_ms":  0.0485,
+                           "speedup":  0.947265625,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.josen.level_10",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0441,
+                           "min_process_median_ms":  0.0405,
+                           "max_process_median_ms":  0.0445,
+                           "mean_allocated_bytes":  32232,
+                           "max_sample_ms":  0.0483,
+                           "first_ms":  [
+                                            0.0704,
+                                            0.0738,
+                                            0.073
+                                        ],
+                           "baseline_median_ms":  0.0407,
+                           "speedup":  0.9229024943310657596371882086,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.player.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0438,
+                           "min_process_median_ms":  0.0421,
+                           "max_process_median_ms":  0.0451,
+                           "mean_allocated_bytes":  17856,
+                           "max_sample_ms":  0.0602,
+                           "first_ms":  [
+                                            100.7587,
+                                            95.0797,
+                                            94.7498
+                                        ],
+                           "baseline_median_ms":  0.0437,
+                           "speedup":  0.9977168949771689497716894977,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.josen.level_5",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0346,
+                           "min_process_median_ms":  0.0325,
+                           "max_process_median_ms":  0.0354,
+                           "mean_allocated_bytes":  24144,
+                           "max_sample_ms":  0.0432,
+                           "first_ms":  [
+                                            0.0623,
+                                            0.0658,
+                                            0.0669
+                                        ],
+                           "baseline_median_ms":  0.0312,
+                           "speedup":  0.9017341040462427745664739884,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "hero.josen.level_1",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0244,
+                           "min_process_median_ms":  0.0223,
+                           "max_process_median_ms":  0.0244,
+                           "mean_allocated_bytes":  17288,
+                           "max_sample_ms":  0.0283,
+                           "first_ms":  [
+                                            0.2102,
+                                            0.2115,
+                                            0.216
+                                        ],
+                           "baseline_median_ms":  0.0216,
+                           "speedup":  0.8852459016393442622950819672,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.aldric.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0179,
+                           "min_process_median_ms":  0.0179,
+                           "max_process_median_ms":  0.018,
+                           "mean_allocated_bytes":  1800,
+                           "max_sample_ms":  0.0219,
+                           "first_ms":  [
+                                            0.0248,
+                                            0.0266,
+                                            0.0271
+                                        ],
+                           "baseline_median_ms":  0.4175,
+                           "speedup":  23.324022346368715083798882682,
+                           "allocated_reduction_percent":  98.99280575539568342908407087
+                       },
+                       {
+                           "operation":  "readiness.josen.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0176,
+                           "min_process_median_ms":  0.0165,
+                           "max_process_median_ms":  0.018,
+                           "mean_allocated_bytes":  1800,
+                           "max_sample_ms":  0.0202,
+                           "first_ms":  [
+                                            0.0233,
+                                            0.0249,
+                                            0.0252
+                                        ],
+                           "baseline_median_ms":  0.117,
+                           "speedup":  6.6477272727272727272727272727,
+                           "allocated_reduction_percent":  98.3142279163857
+                       },
+                       {
+                           "operation":  "readiness.hazel.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0154,
+                           "min_process_median_ms":  0.0102,
+                           "max_process_median_ms":  0.0159,
+                           "mean_allocated_bytes":  1800,
+                           "max_sample_ms":  0.0187,
+                           "first_ms":  [
+                                            0.0177,
+                                            0.0237,
+                                            0.0232
+                                        ],
+                           "baseline_median_ms":  0.1468,
+                           "speedup":  9.532467532467532467532467532,
+                           "allocated_reduction_percent":  98.382923673997411
+                       },
+                       {
+                           "operation":  "readiness.thistle.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0152,
+                           "min_process_median_ms":  0.0099,
+                           "max_process_median_ms":  0.0153,
+                           "mean_allocated_bytes":  1800,
+                           "max_sample_ms":  0.016,
+                           "first_ms":  [
+                                            0.017,
+                                            0.0226,
+                                            0.0223
+                                        ],
+                           "baseline_median_ms":  0.1441,
+                           "speedup":  9.480263157894736842105263158,
+                           "allocated_reduction_percent":  98.355864084764349
+                       },
+                       {
+                           "operation":  "assembly.prepared_party.level_1.readiness",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0012,
+                           "min_process_median_ms":  0.0012,
+                           "max_process_median_ms":  0.0017,
+                           "mean_allocated_bytes":  1392,
+                           "max_sample_ms":  0.0027,
+                           "first_ms":  [
+                                            0.3244,
+                                            0.4262,
+                                            0.3375
+                                        ],
+                           "baseline_median_ms":  0.0013,
+                           "speedup":  1.0833333333333333333333333333,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.flick.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0004,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0004,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0006,
+                           "first_ms":  [
+                                            0.0019,
+                                            0.0032,
+                                            0.002
+                                        ],
+                           "baseline_median_ms":  0.0002,
+                           "speedup":  0.5,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.spore.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0004,
+                           "min_process_median_ms":  0.0002,
+                           "max_process_median_ms":  0.0005,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0006,
+                           "first_ms":  [
+                                            0.0019,
+                                            0.0022,
+                                            0.002
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  0.75,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.tharr.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0004,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0004,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0005,
+                           "first_ms":  [
+                                            0.0035,
+                                            0.0042,
+                                            0.005
+                                        ],
+                           "baseline_median_ms":  0.0002,
+                           "speedup":  0.5,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.sera.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0018,
+                                            0.0019
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.oskar.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0019,
+                                            0.0019
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.hilde.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0013,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0019,
+                                            0.0019
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.wynn.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0013,
+                           "first_ms":  [
+                                            0.0019,
+                                            0.0019,
+                                            0.0019
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.fenwick.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0004,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0005,
+                           "first_ms":  [
+                                            0.0135,
+                                            0.0189,
+                                            0.0119
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.vasska.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0011,
+                           "first_ms":  [
+                                            0.0018,
+                                            0.0022,
+                                            0.002
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       },
+                       {
+                           "operation":  "readiness.grub.level_1.empty_picks",
+                           "process_count":  3,
+                           "median_of_process_medians_ms":  0.0003,
+                           "min_process_median_ms":  0.0003,
+                           "max_process_median_ms":  0.0003,
+                           "mean_allocated_bytes":  208,
+                           "max_sample_ms":  0.0004,
+                           "first_ms":  [
+                                            0.0021,
+                                            0.0017,
+                                            0.0018
+                                        ],
+                           "baseline_median_ms":  0.0003,
+                           "speedup":  1,
+                           "allocated_reduction_percent":  0
+                       }
+                   ]
+}

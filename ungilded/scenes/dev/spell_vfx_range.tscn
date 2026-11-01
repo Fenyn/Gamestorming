@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/SpellVfxRange.cs" id="range"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="combat"]
+[ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/dev/vfx_occluder.tscn" id="occluder"]
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="lit_look"]
+
+[sub_resource type="FastNoiseLite" id="floor_noise"]
+seed = 709
+frequency = 0.08
+
+[sub_resource type="Gradient" id="floor_ramp"]
+colors = PackedColorArray(0.32, 0.29, 0.23, 1, 0.64, 0.59, 0.48, 1)
+
+[sub_resource type="NoiseTexture2D" id="floor_texture"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("floor_noise")
+color_ramp = SubResource("floor_ramp")
+
+[sub_resource type="StandardMaterial3D" id="lit_floor"]
+albedo_texture = SubResource("floor_texture")
+roughness = 0.85
+uv1_scale = Vector3(5, 5, 1)
+
+[sub_resource type="CameraAttributesPractical" id="range_focus"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 22.0
+dof_blur_far_transition = 4.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 12.0
+dof_blur_near_transition = 2.0
+dof_blur_amount = 0.045
+
+[node name="SpellVfxRange" type="Node" node_paths=PackedStringArray("RefillButton", "ResetButton", "Status", "AutoControls", "Search", "SpellChoice", "VariantChoice", "CastButton", "RepeatButton", "HitButton", "AutoAim", "LabButton", "RangeCamera")]
+script = ExtResource("range")
+CombatScene = ExtResource("combat")
+RangeCamera = NodePath("RangeCamera")
+RefillButton = NodePath("Controls/Panel/Bar/Footer/Refill")
+ResetButton = NodePath("Controls/Panel/Bar/Footer/Reset")
+Status = NodePath("Controls/Panel/Bar/Footer/Status")
+AutoControls = NodePath("Controls/Panel/Bar/Auto")
+Search = NodePath("Controls/Panel/Bar/Auto/Selection/Search")
+SpellChoice = NodePath("Controls/Panel/Bar/Auto/Selection/Spell")
+VariantChoice = NodePath("Controls/Panel/Bar/Auto/Casting/Variant")
+CastButton = NodePath("Controls/Panel/Bar/Auto/Casting/Cast")
+RepeatButton = NodePath("Controls/Panel/Bar/Auto/Casting/Repeat")
+HitButton = NodePath("Controls/Panel/Bar/Auto/Casting/Hit")
+AutoAim = NodePath("Controls/Panel/Bar/Auto/Aim")
+LabButton = NodePath("Controls/Panel/Bar/Auto/Heading/Lab")
+LabScenePath = "res://scenes/dev/spell_vfx_lab.tscn"
+RepeatDelay = 3.0
+ShotPath = "res://.godot/spell_vfx_shots"
+CaptureEye = Vector3(14, 11, 13)
+CaptureLookAt = Vector3(6, 0.7, 4.5)
+CaptureFov = 40.0
+OccluderScene = ExtResource("occluder")
+LitLook = ExtResource("lit_look")
+LitFloor = SubResource("lit_floor")
+
+[node name="RangeCamera" type="Camera3D" parent="."]
+attributes = SubResource("range_focus")
+
+[node name="Controls" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Panel" type="PanelContainer" parent="Controls"]
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 1080.0
+theme = ExtResource("theme")
+theme_type_variation = &"AssemblyPanel"
+
+[node name="Bar" type="VBoxContainer" parent="Controls/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Auto" type="VBoxContainer" parent="Controls/Panel/Bar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="HBoxContainer" parent="Controls/Panel/Bar/Auto"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls/Panel/Bar/Auto/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Spell casting range"
+theme_override_font_sizes/font_size = 24
+
+[node name="Lab" type="Button" parent="Controls/Panel/Bar/Auto/Heading"]
+layout_mode = 2
+text = "Asset lab"
+
+[node name="Selection" type="HBoxContainer" parent="Controls/Panel/Bar/Auto"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Search" type="LineEdit" parent="Controls/Panel/Bar/Auto/Selection"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+placeholder_text = "Search spells"
+clear_button_enabled = true
+
+[node name="Spell" type="OptionButton" parent="Controls/Panel/Bar/Auto/Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="Casting" type="HBoxContainer" parent="Controls/Panel/Bar/Auto"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Variant" type="OptionButton" parent="Controls/Panel/Bar/Auto/Casting"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+fit_to_longest_item = false
+
+[node name="Cast" type="Button" parent="Controls/Panel/Bar/Auto/Casting"]
+layout_mode = 2
+text = "Cast"
+tooltip_text = "Resets the encounter and casts at legal auto-targets. Casters are level 6."
+
+[node name="Repeat" type="CheckButton" parent="Controls/Panel/Bar/Auto/Casting"]
+layout_mode = 2
+text = "Repeat"
+tooltip_text = "Casts again after a three-second pause. Each cast starts a fresh encounter."
+
+[node name="Hit" type="CheckButton" parent="Controls/Panel/Bar/Auto/Casting"]
+layout_mode = 2
+text = "Force hit rolls"
+button_pressed = true
+tooltip_text = "Spell attacks roll 20 and saves roll 1. Disable for normal rolls."
+
+[node name="Aim" type="Label" parent="Controls/Panel/Bar/Auto"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Auto-targets"
+
+[node name="Footer" type="HBoxContainer" parent="Controls/Panel/Bar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Refill" type="Button" parent="Controls/Panel/Bar/Footer"]
+layout_mode = 2
+text = "Refill party"
+
+[node name="Reset" type="Button" parent="Controls/Panel/Bar/Footer"]
+layout_mode = 2
+text = "Reset encounter"
+
+[node name="Status" type="Label" parent="Controls/Panel/Bar/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18

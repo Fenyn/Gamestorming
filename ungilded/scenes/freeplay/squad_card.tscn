@@ -3,142 +3,233 @@
 [ext_resource type="Script" path="res://scripts/freeplay/SquadCard.cs" id="script"]
 
 [node name="SquadCard" type="VBoxContainer"]
-
 texture_filter = 1
 size_flags_horizontal = 3
 script = ExtResource("script")
-theme_override_constants/separation = 4
+theme_override_constants/separation = 0
 
-[node name="Weapon" type="Button" parent="."]
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Identity" type="Button" parent="Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 56)
-theme_override_font_sizes/font_size = 19
-alignment = 0
-text = "Longsword\nPrimary weapon"
-text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 76)
+theme_type_variation = &"SquadQuietButton"
+tooltip_text = "Edit character"
 
-[node name="Gear" type="HBoxContainer" parent="."]
-
-layout_mode = 2
-custom_minimum_size = Vector2(0, 54)
-theme_override_constants/separation = 4
-
-[node name="ArmorPanel" type="Button" parent="Gear"]
-unique_name_in_owner = true
-
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.0
-
-
-[node name="Armor" type="Label" parent="Gear/ArmorPanel"]
-unique_name_in_owner = true
+[node name="Names" type="VBoxContainer" parent="Panel/Rows/Identity"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
 offset_right = -8.0
-vertical_alignment = 1
 mouse_filter = 2
-theme_override_font_sizes/font_size = 16
-text = "Armor"
-autowrap_mode = 2
-horizontal_alignment = 1
+theme_override_constants/separation = 4
 
-[node name="OffHandPanel" type="Button" parent="Gear"]
-unique_name_in_owner = true
-
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.0
-
-
-[node name="OffHand" type="Label" parent="Gear/OffHandPanel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_right = -8.0
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_font_sizes/font_size = 16
-text = "Shield"
-autowrap_mode = 2
-horizontal_alignment = 1
-
-[node name="Identity" type="Button" parent="."]
-theme_type_variation = &"SquadIdentity"
+[node name="HeroName" type="Label" parent="Panel/Rows/Identity/Names"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 88)
-theme_override_font_sizes/font_size = 22
-alignment = 0
-text_overrun_behavior = 3
-
-[node name="Names" type="VBoxContainer" parent="Identity"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 10.0
-offset_right = -8.0
-offset_bottom = -10.0
-mouse_filter = 2
-alignment = 1
-theme_override_constants/separation = 5
-
-[node name="Rank" type="Label" parent="Identity/Names"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text_overrun_behavior = 3
-mouse_filter = 2
-
-[node name="HeroName" type="Label" parent="Identity/Names"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
 theme_type_variation = &"SquadName"
+theme_override_font_sizes/font_size = 36
 text_overrun_behavior = 3
 mouse_filter = 2
 
-[node name="HealthRow" type="HBoxContainer" parent="."]
-
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Health" type="Label" parent="HealthRow"]
+[node name="Rank" type="Label" parent="Panel/Rows/Identity/Names"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 22
+text_overrun_behavior = 3
+mouse_filter = 2
 
-[node name="HealthBar" type="ProgressBar" parent="HealthRow"]
-theme_type_variation = &"SquadHealth"
+[node name="Readiness" type="Button" parent="Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-custom_minimum_size = Vector2(0, 8)
-value = 100.0
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"ReadinessButton"
+alignment = 0
+theme_override_colors/font_disabled_color = Color(0.98, 0.77, 0.34, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.98, 0.77, 0.34, 1)
+text_overrun_behavior = 3
+
+[node name="Rule" type="HSeparator" parent="Panel/Rows"]
+layout_mode = 2
+
+[node name="Health" type="Label" parent="Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+
+[node name="HealthBar" type="ProgressBar" parent="Panel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
 show_percentage = false
 
-[node name="Actions" type="HBoxContainer" parent="."]
+[node name="GearRule" type="HSeparator" parent="Panel/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 4
 
-[node name="Replace" type="Button" parent="Actions"]
-size_flags_horizontal = 3
+[node name="Weapon" type="Button" parent="Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SquadQuietButton"
+
+[node name="Slot" type="Label" parent="Panel/Rows/Weapon"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 116.0
+text = "Weapon"
+theme_type_variation = &"DetailContext"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="WeaponName" type="Label" parent="Panel/Rows/Weapon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 170.0
+offset_right = -8.0
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="ArmorPanel" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SquadQuietButton"
+
+[node name="Slot" type="Label" parent="Panel/Rows/ArmorPanel"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 116.0
+text = "Armor"
+theme_type_variation = &"DetailContext"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Armor" type="Label" parent="Panel/Rows/ArmorPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 170.0
+offset_right = -8.0
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="OffHandPanel" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SquadQuietButton"
+
+[node name="Slot" type="Label" parent="Panel/Rows/OffHandPanel"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 116.0
+text = "Off hand"
+theme_type_variation = &"DetailContext"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="OffHand" type="Label" parent="Panel/Rows/OffHandPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 170.0
+offset_right = -8.0
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="Space" type="Control" parent="Panel/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Edit" type="Button" parent="Panel/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 20
+text = "Edit"
+
+[node name="Replace" type="Button" parent="Panel/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 20
 text = "Replace"
-custom_minimum_size = Vector2(0, 30)
-theme_override_font_sizes/font_size = 17
 
-[node name="Spellbook" type="Button" parent="Actions"]
+[node name="Spellbook" type="Button" parent="Panel/Rows/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 20
 text = "Spellbook"
-theme_override_font_sizes/font_size = 17
+
+[node name="WeaponIcon" type="TextureRect" parent="Panel/Rows/Weapon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 128.0
+offset_right = 160.0
+offset_top = -16.0
+offset_bottom = 16.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ArmorIcon" type="TextureRect" parent="Panel/Rows/ArmorPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 128.0
+offset_right = 160.0
+offset_top = -16.0
+offset_bottom = 16.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="OffHandIcon" type="TextureRect" parent="Panel/Rows/OffHandPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 128.0
+offset_right = 160.0
+offset_top = -16.0
+offset_bottom = 16.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2

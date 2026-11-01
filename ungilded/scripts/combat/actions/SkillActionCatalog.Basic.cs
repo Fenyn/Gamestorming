@@ -18,6 +18,11 @@ internal static partial class SkillActionCatalog
     {
         new SkillActionDefinition
         {
+            Id = "ready", Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
+            Factory = () => new ReadyAction(), NoTargetReason = _ => "Requires your turn",
+        },
+        new SkillActionDefinition
+        {
             Id = "shield-strike", Kind = TargetingKind.SingleEnemy, Mode = SkillExecutionMode.Tile,
             Factory = () => new ShieldStrikeAction(), RangeTiles = _ => 1,
             ShowWhen = ShieldWeaponRules.CanStrike,

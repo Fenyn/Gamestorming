@@ -40,6 +40,8 @@ public partial class SpellCoverageSpike
         public int[]? Dice;
         /// <summary>Slots and Focus Points before the attempt that counted, when a path tries more than once.</summary>
         public (int Slots, int Focus)? CostBaseline;
+        /// <summary>Slots spent by an additional printed cost, beyond the spell's ordinary casting cost.</summary>
+        public int ExpectedAdditionalSlotCost;
     }
 
     /// <summary>Spells that need a Flick carrying a shield.</summary>
@@ -47,7 +49,23 @@ public partial class SpellCoverageSpike
 
     private static readonly Dictionary<string, Func<Arena, Task>> Setups = new()
     {
+        ["elemental-counter"] = a =>
+        {
+            AddSpell(a.Caster, "hydraulic-push");
+            a.ExpectedAdditionalSlotCost = 1;
+            a.D20 = 20;
+            return Task.CompletedTask;
+        },
         ["earthbind"] = a => { a.Enemy.AltitudeFeet = 20; return Task.CompletedTask; },
+        ["swear-oath"] = a =>
+        {
+            var choices = ReadyRules.Choices(a.Scope.Runtime);
+            choices.SelectTrigger = _ => Task.FromResult<ReadyTriggerKind?>(ReadyTriggerKind.EnemyActs);
+            choices.QualifiesForEdict = (_, _) => Task.FromResult(true);
+            a.Probe = () => ReadyRules.HasReadiedAction(a.Caster) && a.Scope.Turns.CurrentTurn?.Character != a.Caster
+                ? "readied native action and ended the casting turn" : null;
+            return Task.CompletedTask;
+        },
         ["stabilize"] = a =>
         {
             a.Ally.Health.SetCurrentHP(0);

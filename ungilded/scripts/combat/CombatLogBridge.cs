@@ -171,7 +171,7 @@ internal sealed partial class CombatLogBridge : IDisposable
             };
             if (target.ConcealmentMiss) result = "is missed due to concealment";
             int severity = target.Degree >= DegreeOfSuccess.Success ? 1 : 4;
-            _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({ctx.Spell.SaveType})" : "")}.", severity, true);
+            _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({target.EffectiveSaveType ?? ctx.Spell.SaveType})" : "")}.", severity, true);
         }
     }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
@@ -65,34 +66,38 @@ public partial class CombatSmokeSpike
         await WithLentSpell(hero, spell, async () =>
         {
             var plan = session.PlayerActions.GetSpellTargets(hero, "mud-pit", -1);
-            Check("Mud Pit aims at a burst origin", plan.Kind == TargetingKind.AreaAim && plan.Tiles.Count > 0);
-            int range = spell.Area.RangeInTiles;
-            var hidden = grid.AllTiles.Where(t => !t.IsBlocked
-                    && AreaCalculator.GetPF2eDistance(hero.GridPosition, t.GridPosition) <= range
-                    && !sight.HasLineOfEffect(hero.GridPosition, t.GridPosition))
-                .Select(t => t.GridPosition).ToList();
-            Check($"no origin is lit behind a wall ({hidden.Count} squares in range have no line of effect)",
-                hidden.All(t => !plan.Tiles.Contains(t)));
-            Check("no origin is lit on a wall", plan.Tiles.All(t => grid.GetTile(t)?.Inaccessible != true || grid.GetTile(t)?.ProvidesCover != true));
+            Check("Mud Pit aims at a burst corner", plan.Kind == TargetingKind.AreaAim && plan.Tiles.Count > 0);
+            // A burst starts at a grid intersection; its aim point is that corner (the minimum corner of the square).
+            bool Solid(PF2eVec s) => grid.GetTile(s) is not { } tile
+                || tile.DynamicBlocked || tile.Obstacle is { IsOpen: false } || tile.Inaccessible && tile.ProvidesCover;
+            bool Seen(PF2eVec s) => s == hero.GridPosition || sight.HasLineOfEffect(hero.GridPosition, s);
+            var unseen = plan.Tiles.Where(c => !AreaTemplates.CornerSquares(c).Any(s => !Solid(s) && Seen(s))).ToList();
+            Check($"every lit corner touches an open square the hero has line of effect to ({string.Join(" ", unseen.Take(6).Select(c => $"({c.x},{c.y})"))})",
+                unseen.Count == 0);
+            int From(PF2eVec corner) => session.Query(() => AreaTemplates.DistanceToCorner(hero.GridPosition, hero.TileWidth, 0, corner));
+            Check("every lit corner is within range", plan.Tiles.All(c => From(c) <= spell.Area.RangeInTiles));
 
             int size = spell.Area.SizeInTiles;
-            int Cut(PF2eVec origin) => AreaCalculator.GetBurstTiles(origin, size)
-                .Count(t => grid.GetTile(t) is { IsBlocked: false } && !sight.HasLineOfEffect(origin, t));
-            // The origin in the opening camera frame (6 squares from the hero) whose burst the walls cut most.
-            var origin = plan.Tiles.Where(t => Cut(t) > 0 && AreaCalculator.GetPF2eDistance(hero.GridPosition, t) <= 6)
-                .OrderByDescending(Cut).ThenBy(t => AreaCalculator.GetPF2eDistance(hero.GridPosition, t)).FirstOrDefault();
-            Check("an origin near a wall exists", Cut(origin) > 0);
+            bool Reached(PF2eVec corner, PF2eVec t) => AreaTemplates.CornerSquares(corner)
+                .Any(s => !Solid(s) && (s == t || sight.HasLineOfEffect(s, t)));
+            List<PF2eVec> Full(PF2eVec corner) => session.Query(() => AreaCalculator.GetBurstTiles(corner, size));
+            int Cut(PF2eVec corner) => Full(corner).Count(t => grid.GetTile(t) is { IsBlocked: false } && !Reached(corner, t));
+            // The corner in the opening camera frame (6 squares from the hero) whose burst the walls cut most.
+            var origin = plan.Tiles.Where(t => Cut(t) > 0 && From(t) <= 6)
+                .OrderByDescending(Cut).ThenBy(From).FirstOrDefault();
+            Check("a corner near a wall exists", Cut(origin) > 0);
             if (Cut(origin) == 0) return;
 
             var template = session.PlayerActions.GetAreaTemplateTiles(hero, "mud-pit", origin);
-            var full = AreaCalculator.GetBurstTiles(origin, size);
-            Check($"the template leaves out the {full.Count - template.Count} squares the wall hides from ({origin.x},{origin.y})",
-                template.Count < full.Count && template.All(t => t == origin || sight.HasLineOfEffect(origin, t)));
+            var full = Full(origin);
+            Check($"a 15-foot burst is 24 squares around its corner ({full.Count})", full.Count == 24);
+            Check($"the template leaves out the {full.Count - template.Count} squares the wall hides from corner ({origin.x},{origin.y})",
+                template.Count < full.Count && template.All(t => Reached(origin, t)));
 
             var controller = scene.Controller!;
             controller.BeginSpell("mud-pit", -1);
-            Check("the controller picks a burst origin", controller.Mode == PlayerTurnMode.SelectingAreaOrigin);
-            controller.TileHovered(origin);
+            Check("the controller picks a burst corner", controller.Mode == PlayerTurnMode.SelectingAreaOrigin);
+            scene.HoverCorner(origin);
             await WaitSeconds(SettleSeconds);
             Check("the area-wall capture saved", SaveViewportCapture(path, ShotSize) == Error.Ok);
             controller.Cancel();

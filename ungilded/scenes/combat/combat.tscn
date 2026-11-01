@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bunfducfyvhdd"]
 
 [ext_resource type="Script" uid="uid://bjtg3pssqsbl7" path="res://scripts/combat/CombatScene.cs" id="1_scene"]
+[ext_resource type="Resource" path="res://scenes/fx/spells/spell_effects.tres" id="spell_effects"]
 [ext_resource type="Script" uid="uid://c76m1vlod31d0" path="res://scripts/combat/MoveBandOverlay3D.cs" id="2_bands"]
 [ext_resource type="Script" uid="uid://ch85xfjhpoypy" path="res://scripts/combat/GridOverlay3D.cs" id="2_overlay"]
 [ext_resource type="Script" uid="uid://bf0pbjwkiohre" path="res://scripts/combat/OrbitCameraRig.cs" id="3_camera"]
@@ -89,6 +90,7 @@ shader_parameter/line_color = Color(0.3, 0.32, 0.38, 1)
 [node name="Combat" type="Node3D" unique_id=101358353 node_paths=PackedStringArray("JournalButton", "ControlButton", "_encounter", "_board", "_selection", "_projector", "_cards", "_plates", "_strip", "_hidden", "_targeting", "_tutorial", "_focus", "_geometry", "_placement")]
 process_priority = 1
 script = ExtResource("1_scene")
+SpellEffects = ExtResource("spell_effects")
 RemovedTurnBeatSeconds = 0.5
 JournalButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/JournalButton")
 ControlButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/ControlButton")

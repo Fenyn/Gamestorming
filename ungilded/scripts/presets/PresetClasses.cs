@@ -539,8 +539,11 @@ public static class PresetClasses
     /// Arcane school: School of Battle Magic, granted by the subclass overlay below as a
     /// WizardSchoolFeature (focus spell + curriculum cantrips + the curriculum-restricted
     /// bonus slot per rank).
+    ///
+    /// With <paramref name="chassis"/> (freeplay) the school, thesis and arcane bond come from the Core
+    /// wizard chassis instead, and the class has no subclass overlay.
     /// </summary>
-    public static ClassDefinition BuildWizard()
+    public static ClassDefinition BuildWizard(WizardChassisChoice? chassis = null)
     {
         var wizard = new ClassDefinition
         {
@@ -560,6 +563,7 @@ public static class PresetClasses
             MartialWeaponProficiency = ProficiencyLevel.Untrained,
 
             UnarmoredProficiency = ProficiencyLevel.Trained,
+            LightArmorProficiency = ProficiencyLevel.Untrained,
 
             ClassDCProficiency = ProficiencyLevel.Trained,
             SpellProficiency = ProficiencyLevel.Trained,
@@ -574,13 +578,19 @@ public static class PresetClasses
                 ProgressionFormula = SpellProgressionFormula.Wizard,
                 CantripsKnown = 5,
                 MaxSpellLevel = 10,
-                ArcaneThesis = ArcaneThesis.SpellBlending,
+                ArcaneThesis = chassis == null ? ArcaneThesis.SpellBlending : ArcaneThesis.None,
             },
 
             AutoTrainedSkills = new List<Skill> { Skill.Arcana },
             AdditionalSkillChoices = 2,
+            ProficiencyProgressions = WizardChassis.Progressions(),
         };
 
+        if (chassis != null)
+        {
+            wizard.ClassFeatures = WizardChassis.Features(chassis);
+            return wizard;
+        }
         wizard.Subclasses = new List<SubclassDefinition> { BuildBattleMagicSubclass() };
         return wizard;
     }

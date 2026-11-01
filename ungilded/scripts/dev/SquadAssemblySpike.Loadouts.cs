@@ -109,7 +109,8 @@ public partial class SquadAssemblySpike
             // H1: Core Fear is primal too, so Flick's first rank-1 slot can be the locked bloodline gift; use the first open slot.
             int slot = FreeplaySpellbook.Assigned(hero, 1).FindIndex(s => !WayfarerCasting.IsGift(hero, s));
             var choices = FreeplaySpellbook.Eligible(hero, 1, slot);
-            Check($"{id} has tradition-valid spell choices", choices.Count > 0 && choices.All(s => s.Spell.Traditions.Contains(hero.Spellcasting.PrimaryTradition)));
+            Check($"{id} has spells from its tradition or deity", choices.Count > 0 && choices.All(s => s.Spell.Traditions.Contains(hero.Spellcasting.PrimaryTradition)
+                || hero.BuildChoices?.Deity?.GrantedSpells.Any(grant => grant.SpellRank <= 1 && FreeplaySpellbook.BaseId(grant.Spell) == s.SpellId) == true));
             FreeplaySpellbook.Assign(b, hero, 1, slot, choices[0].SpellId);
             var recast = PresetCharacters.BuildFreeplay(b, 3);
             Check($"{id} applies prepared or repertoire assignment", FreeplaySpellbook.BaseId(FreeplaySpellbook.Assigned(recast, 1)[slot]) == choices[0].SpellId);
@@ -128,7 +129,8 @@ public partial class SquadAssemblySpike
         Check("sorcerer keeps its bloodline gift in the rank two repertoire", repertoire.Any(s => WayfarerCasting.IsGift(sorcerer, s)));
         foreach (var casterWithPool in new[] { rebuilt, sorcerer })
         {
-            var cantrips = FreeplaySpellbook.Assigned(casterWithPool, 0);
+            // A sorcerer's bloodline gift cantrip sits outside cantrip capacity.
+            var cantrips = FreeplaySpellbook.Assigned(casterWithPool, 0).Where(s => !WayfarerCasting.IsGift(casterWithPool, s)).ToList();
             int pool = cantrips.Select(FreeplaySpellbook.BaseId)
                 .Concat(FreeplaySpellbook.Eligible(casterWithPool, 0, 0).Select(s => s.SpellId)).Distinct().Count();
             GD.Print($"[Spellbook pool] {casterWithPool.Name}: {cantrips.Count} assigned, {pool} supported, {casterWithPool.Spellcasting.CantripCapacity} slots");

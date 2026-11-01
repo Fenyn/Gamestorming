@@ -153,8 +153,8 @@ public sealed partial class PlayerActionExecutor
     /// <summary>The skill / maneuver / feat-action chips, driven by SkillActionCatalog.</summary>
     internal SkillActions Skills => _skills;
 
-    public Forecast? GetSpellTargetPreview(ICharacter actor, string id, int variant, PF2eVec tile)
-        => Query(() => _spells.GetTargetPreview(actor, id, variant, tile));
+    public Forecast? GetSpellTargetPreview(ICharacter actor, string id, int variant, PF2eVec tile, PF2e.Vector2? point = null)
+        => Query(() => _spells.GetTargetPreview(actor, id, variant, tile, point));
 
     public Forecast? GetAbilityTargetPreview(ICharacter actor, string id, PF2eVec tile) => Query<Forecast?>(() =>
     {
@@ -280,8 +280,17 @@ public sealed partial class PlayerActionExecutor
         => Query(() => _spells.GetAreaOriginTiles(caster, spellId, variantIndex));
 
     /// <summary>The tiles an area template covers when aimed at <paramref name="origin"/>.</summary>
-    public List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin, int variantIndex = -1)
-        => Query(() => _spells.GetAreaTemplateTiles(caster, spellId, origin, variantIndex));
+    public List<PF2eVec> GetAreaTemplateTiles(ICharacter caster, string spellId, PF2eVec origin, int variantIndex = -1,
+        PF2e.Vector2? point = null)
+        => Query(() => _spells.GetAreaTemplateTiles(caster, spellId, origin, variantIndex, point));
+
+    /// <summary>True when the spell's area is a burst, aimed at a grid intersection.</summary>
+    public bool SpellAimsAtCorner(ICharacter caster, string spellId, int variantIndex = -1)
+        => Query(() => _spells.AimsAtCorner(caster, spellId, variantIndex));
+
+    /// <summary>True when the spell's area is a cone or line, aimed at the pointer's exact point.</summary>
+    public bool SpellAimsAtPoint(ICharacter caster, string spellId, int variantIndex = -1)
+        => Query(() => _spells.AimsAtPoint(caster, spellId, variantIndex));
 
     /// <summary>Cast a preset spell at the clicked tile, area origin, or nothing (SelfArea).</summary>
     public ICharacter? GetSpellTargetAt(PF2eVec tile) => _grid.GetGroundOccupant(tile);
@@ -292,9 +301,10 @@ public sealed partial class PlayerActionExecutor
         => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, null, targets, slotRank));
 
     /// <param name="slotRank">The spontaneous slot rank to spend; null spends the lowest free one.</param>
+    /// <param name="point">The exact point a cone or line aims at; null aims at the centre of <paramref name="aim"/>.</param>
     public Task<ActionExecutionResult> ExecuteCast(ICharacter caster, string spellId, int variantIndex, PF2eVec? aim,
-        int? slotRank = null)
-        => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, aim, slotRank: slotRank));
+        int? slotRank = null, PF2e.Vector2? point = null)
+        => Flushed(() => _spells.ExecuteCast(caster, spellId, variantIndex, aim, slotRank: slotRank, point: point));
 
     /// <summary>The forecast for the creatures on the chosen squares of a SquaresAim spell.</summary>
     public Forecast? GetSpellSquaresPreview(ICharacter caster, string spellId, int variantIndex, IReadOnlyCollection<PF2eVec> squares)
@@ -372,6 +382,10 @@ public sealed partial class PlayerActionExecutor
     /// <summary>The squares a granted area action covers when aimed at <paramref name="origin"/>.</summary>
     public List<PF2eVec> GetGrantedAreaTiles(ICharacter actor, string id, PF2eVec origin)
         => Query(() => _granted.GetAreaTiles(actor, id, origin));
+
+    /// <summary>True when a granted action's area is a burst, aimed at a grid intersection.</summary>
+    public bool GrantedAimsAtCorner(ICharacter actor, string id)
+        => Query(() => _granted.AimsAtCorner(actor, id));
 
     /// <summary>Use a granted action: at once (<paramref name="tile"/> null), at a creature, or aimed at a square.</summary>
     public Task<ActionExecutionResult> ExecuteGrantedAction(ICharacter actor, string id, PF2eVec? tile)

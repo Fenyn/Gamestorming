@@ -17,8 +17,8 @@ public partial class FreeplayDirector
         ShowMinorMagicSelection(heroId, build.MinorMagic, choice =>
         {
             var replacement = build.Copy(); replacement.MinorMagic = choice;
-            Session.Progress.Builds[heroId] = replacement; Save(); ShowCharacter(heroId);
-        }, () => ShowCharacter(heroId));
+            Session.Progress.Builds[heroId] = replacement; Save(); ShowCharacterFeats(heroId);
+        }, () => ShowCharacterFeats(heroId));
     }
     private void ShowMinorMagicSelection(string heroId, FreeplayMinorMagicChoice? initial,
         Action<FreeplayMinorMagicChoice> confirm, Action back)

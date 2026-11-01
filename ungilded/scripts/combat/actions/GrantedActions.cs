@@ -101,12 +101,18 @@ internal sealed partial class GrantedActions
                 return plan;
             case Targeting.Area:
                 var area = new TargetingPlan { Kind = TargetingKind.AreaAim };
-                int reach = Math.Max(1, (offer.Action.Area?.RangeInFeet ?? 0) / PF2eRules.FeetPerTile);
+                int range = Math.Max(1, (offer.Action.Area?.RangeInFeet ?? 0) / PF2eRules.FeetPerTile);
+                bool corner = offer.Action.Area?.Type == AreaType.Burst;
+                int reach = range + (corner ? actor.TileWidth : 0);
                 for (int dx = -reach; dx <= reach; dx++)
                 for (int dy = -reach; dy <= reach; dy++)
                 {
                     var tile = new PF2eVec(actor.GridPosition.x + dx, actor.GridPosition.y + dy);
-                    if (_grid.GetTile(tile) != null) area.Tiles.Add(tile);
+                    if (!corner) { if (_grid.GetTile(tile) != null) area.Tiles.Add(tile); continue; }
+                    // A burst starts at a grid intersection within range that touches the board.
+                    if (AreaTemplates.DistanceToCorner(actor.GridPosition, actor.TileWidth, actor.AltitudeFeet, tile) <= range
+                        && AreaTemplates.CornerSquares(tile).Any(s => _grid.GetTile(s) != null))
+                        area.Tiles.Add(tile);
                 }
                 return area;
             case Targeting.Tile:
@@ -118,6 +124,10 @@ internal sealed partial class GrantedActions
                 return new TargetingPlan { Kind = TargetingKind.SelfArea };
         }
     }
+
+    /// <summary>True when the offer aims a burst, whose aim point is a grid intersection.</summary>
+    internal bool AimsAtCorner(ICharacter actor, string id)
+        => Offers(actor).FirstOrDefault(o => o.Id == id) is { Aim: Targeting.Area, Action.Area.Type: AreaType.Burst };
 
     /// <summary>The squares the offer's area covers when aimed at <paramref name="origin"/>.</summary>
     internal List<PF2eVec> GetAreaTiles(ICharacter actor, string id, PF2eVec origin)

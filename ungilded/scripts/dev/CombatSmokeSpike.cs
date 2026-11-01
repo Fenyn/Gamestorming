@@ -74,10 +74,12 @@ public partial class CombatSmokeSpike : SpikeBase
             Biome = biomeOverride;
             shotPath = ShotPath.GetBaseDir().PathJoin($"{ShotPath.GetFile().GetBaseName()}_{Biome}.png");
         }
+        string shotDirectory = OS.GetEnvironment("UNGILDED_SHOT_DIRECTORY");
+        if (shotDirectory.Length > 0 && shotPath.Length > 0) shotPath = shotDirectory.PathJoin(shotPath.GetFile());
 
         CheckDamageRoll();
 
-        var setup = HarnessEncounter.Build(data, StartLevel, UseGeneratedMap, Biome, MapSeed, CombatSeed);
+        var setup = HarnessEncounter.Build(data, StartLevel, UseGeneratedMap, Biome, MapSeed, CombatSeed, largeFoe: AreaTemplatesRun);
         Check("the harness encounter builds", setup != null);
         if (setup == null) return;
 
@@ -127,6 +129,8 @@ public partial class CombatSmokeSpike : SpikeBase
                 await CaptureGreaseObject(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_grease_object.png"));
             if (OS.GetEnvironment("UNGILDED_SMOKE_AREA_WALL").Length > 0)
                 await CaptureAreaWall(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_area_wall.png"));
+            if (AreaTemplatesRun)
+                await CaptureAreaTemplates(scene, shotPath.GetBaseDir());
             if (OS.GetEnvironment("UNGILDED_SMOKE_TARGET_WALL").Length > 0)
                 await CaptureTargetWall(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_target_wall.png"));
             if (FamiliarRun)

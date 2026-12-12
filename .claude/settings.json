@@ -1,6 +1,19 @@
 {
+  "extraKnownMarketplaces": {
+    "headcount": {
+      "source": {
+        "source": "github",
+        "repo": "cbrock84/headcount"
+      }
+    }
+  },
   "enabledPlugins": {
-    "codex@openai-codex": true
+    "codex@openai-codex": true,
+    "executive@headcount": true,
+    "product@headcount": true,
+    "marketing@headcount": true,
+    "finance@headcount": true,
+    "legal-risk@headcount": true
   },
   "hooks": {
     "PostToolUse": [

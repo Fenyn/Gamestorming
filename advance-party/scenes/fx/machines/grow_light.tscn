@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_lit.gdshader" id="1_122u0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wiq7"]
+render_priority = 0
+shader = ExtResource("1_122u0")
+shader_parameter/albedo = Color(0.2, 0.18, 0.2, 1)
+shader_parameter/glow = Color(1, 0.35, 0.85, 1)
+shader_parameter/energy = 4.0
+shader_parameter/mode = 0
+shader_parameter/sweep_speed = null
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8epfn"]
+_surfaces = [{
+"aabb": AABB(-0.8, -0.035, 0, 1.6, 0.07, 1e-05),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAAAAAACAPwAAgD8AAAAAAAAAAAAAAAA="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAQADAAIA"),
+"material": SubResource("ShaderMaterial_7wiq7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("zcxMPylcD70AAAAAzcxMvylcD70AAAAAzcxMPylcDz0AAAAAzcxMvylcDz0AAAAA/3//f////7//f/9/////v/9//3////+//3//f////78=")
+}]
+
+[node name="GrowLight" type="Node3D" unique_id=590270244]
+
+[node name="Bar" type="MeshInstance3D" parent="." unique_id=1108206096]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.005, 0)
+mesh = SubResource("ArrayMesh_8epfn")
+metadata/fx_role = "lit"
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=2007514864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+light_color = Color(1, 0.4, 0.85, 1)
+light_energy = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 50.0
+omni_range = 1.5
+metadata/fx_role = "light"

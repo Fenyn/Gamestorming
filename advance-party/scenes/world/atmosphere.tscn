@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/atmosphere.gd" id="1_v11cv"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="2_wmqwn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gvc2c"]
+shader = ExtResource("2_wmqwn")
+shader_parameter/sun_dir = null
+shader_parameter/moon_a_dir = null
+shader_parameter/moon_b_dir = null
+shader_parameter/star_basis = null
+shader_parameter/sun_tint = null
+shader_parameter/moon_tint = null
+shader_parameter/moon_light = null
+shader_parameter/thin_dust_zenith = null
+shader_parameter/thin_dust_horizon = null
+shader_parameter/thin_dust_falloff = null
+shader_parameter/thin_dust_albedo = null
+shader_parameter/thin_dust_g = null
+shader_parameter/thin_gas = null
+shader_parameter/thin_horizon_eps = null
+shader_parameter/thin_energy = null
+shader_parameter/thin_fill = null
+shader_parameter/thin_aureole_color = null
+shader_parameter/thin_aureole_energy = null
+shader_parameter/thin_aureole_width_high = null
+shader_parameter/thin_aureole_width_low = null
+shader_parameter/air_dust_zenith = null
+shader_parameter/air_dust_horizon = null
+shader_parameter/air_dust_falloff = null
+shader_parameter/air_sunset_color = null
+shader_parameter/air_sunset_energy = null
+shader_parameter/air_belt_color = null
+shader_parameter/air_belt_energy = null
+shader_parameter/air_dust_albedo = null
+shader_parameter/air_dust_g = null
+shader_parameter/air_gas = null
+shader_parameter/air_horizon_eps = null
+shader_parameter/air_energy = null
+shader_parameter/air_fill = null
+shader_parameter/air_fill_color = null
+shader_parameter/air_ozone = null
+shader_parameter/sun_path_lift = null
+shader_parameter/haze_pressure_lo = null
+shader_parameter/haze_pressure_hi = null
+shader_parameter/haze_pressure_gain = null
+shader_parameter/haze_humidity_gain = null
+shader_parameter/sweep_soft = null
+shader_parameter/sweep_waves = null
+shader_parameter/sweep_streaks = null
+shader_parameter/sweep_rim_width = null
+shader_parameter/sweep_trail = null
+shader_parameter/sweep_rim_energy = null
+shader_parameter/sweep_trail_energy = null
+shader_parameter/sweep_rim_color = null
+shader_parameter/sun_radius_thin = null
+shader_parameter/sun_radius_air = null
+shader_parameter/sun_energy = null
+shader_parameter/sun_aureole_thin = null
+shader_parameter/sun_aureole_air = null
+shader_parameter/night_color = null
+shader_parameter/airglow_color = null
+shader_parameter/airglow_energy = null
+shader_parameter/star_energy = null
+shader_parameter/star_wash = null
+shader_parameter/band_axis = null
+shader_parameter/band_energy = null
+shader_parameter/moon_a_radius = null
+shader_parameter/moon_b_radius = null
+shader_parameter/moon_a_albedo = null
+shader_parameter/moon_b_albedo = null
+shader_parameter/moon_energy = null
+shader_parameter/ground_bounce_albedo = null
+shader_parameter/ground_bounce_sun = null
+shader_parameter/cloud_scale = null
+shader_parameter/cloud_wind = null
+shader_parameter/cirrus_wind = null
+shader_parameter/cloud_shadow_color = null
+shader_parameter/rain_sky_dim = null
+
+[sub_resource type="Sky" id="Sky_11fow"]
+sky_material = SubResource("ShaderMaterial_gvc2c")
+process_mode = 3
+
+[sub_resource type="Environment" id="Environment_gxebl"]
+background_mode = 2
+sky = SubResource("Sky_11fow")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 2.6
+ssao_power = 1.6
+ssao_detail = 0.6
+ssao_light_affect = 0.35
+glow_enabled = true
+glow_levels/3 = 1.0
+glow_levels/4 = 0.6
+glow_levels/5 = 0.35
+glow_intensity = 0.55
+glow_hdr_threshold = 1.4
+fog_enabled = true
+fog_density = 0.002
+fog_aerial_perspective = 1.0
+fog_sky_affect = 0.0
+fog_height = 6.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.006
+volumetric_fog_anisotropy = 0.45
+volumetric_fog_length = 96.0
+volumetric_fog_ambient_inject = 0.35
+volumetric_fog_sky_affect = 0.0
+
+[node name="Atmosphere" type="Node3D" unique_id=1945316223]
+script = ExtResource("1_v11cv")
+fog_volume_size = PackedInt32Array(0, 64, 128)
+fog_volume_depth = PackedInt32Array(0, 64, 128)
+fog_volume_length = PackedFloat32Array(0, 96, 96)
+soft_shadow_quality = PackedInt32Array(2, 3, 4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=184101734]
+environment = SubResource("Environment_gxebl")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1723111360]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.0
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 180.0
+sky_mode = 1
+
+[node name="MoonLight" type="DirectionalLight3D" parent="." unique_id=2093037756]
+transform = Transform3D(-1, 5.6194274e-08, -6.696973e-08, 0, 0.76604444, 0.6427876, 8.742278e-08, 0.6427876, -0.76604444, 0, 0, 0)
+visible = false
+light_volumetric_fog_energy = 0.6
+light_specular = 0.35
+shadow_enabled = true
+shadow_opacity = 0.85
+directional_shadow_mode = 1
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 70.0
+sky_mode = 1

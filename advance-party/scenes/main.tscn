@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="1_world"]
+[ext_resource type="Script" path="res://scripts/dev/dev_keys.gd" id="2_dev"]
+
+[node name="Main" type="Node"]
+
+[node name="World" parent="." instance=ExtResource("1_world")]
+continue_from_save = true
+autosave = true
+
+[node name="DevKeys" type="Node" parent="."]
+script = ExtResource("2_dev")
+enabled = true

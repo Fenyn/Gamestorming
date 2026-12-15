@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/walk/walk.gd" id="1_walk"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_basin"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/machines/lander.tscn" id="4_lander"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/fx/stages/blue_sky.tscn" id="6_blue"]
+
+[node name="Walk" type="Node3D"]
+script = ExtResource("1_walk")
+
+[node name="Basin" parent="." instance=ExtResource("2_basin")]
+
+[node name="Atmosphere" parent="." instance=ExtResource("3_atmo")]
+
+[node name="Lander" parent="." instance=ExtResource("4_lander")]
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+
+[node name="BlueSky" parent="." instance=ExtResource("6_blue")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="Hud"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 64.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22

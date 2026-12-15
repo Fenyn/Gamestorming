@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_survey_pack.res" id="1_qx7ba"]
+
+[node name="survey_pack" type="MeshInstance3D" unique_id=2071300814]
+mesh = ExtResource("1_qx7ba")

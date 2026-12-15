@@ -114,13 +114,13 @@ public partial class UnitVisual3D : Node3D
     public void SetActive(bool active)
     {
         _active = active;
-        _ring.SetActive(active);
+        _ring.SetActive(ShownActive);
         ShowCrystal(active);
         RefreshSelection();
     }
     public void SetFocused(bool focused) { _focused = focused; RefreshSelection(); }
-    private void RefreshSelection() => _sprite.SetHoverHighlight(_active || _focused,
-        _active && _isHero ? UiColors.CharacterAccent(_character.Id) : UiColors.Accent);
+    private void RefreshSelection() => _sprite.SetHoverHighlight(OutlineShown,
+        ShownActive && _isHero ? UiColors.CharacterAccent(_character.Id) : UiColors.Accent);
 
     /// <summary>See <see cref="BillboardSpriteAnimator.PlaySwing"/>.</summary>
     public bool PlaySwing() => _sprite.PlaySwing();

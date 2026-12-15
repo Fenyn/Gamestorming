@@ -29,15 +29,16 @@ public static class BestiaryGate
            || knowledge.IsFieldRevealed(creatureId!, field);
 
     /// <summary>Whether the player may see <paramref name="target"/>'s <paramref name="field"/>.
-    /// Party members (team 1) and characters without a stat block always show.</summary>
+    /// Party members (team 1) and characters without a stat block always show. Knowledge is read
+    /// under the creature's knowledge id, so a variant shares its base creature's page.</summary>
     public static bool Known(ICreatureKnowledgeProvider? knowledge, ICharacter target, CreatureKnowledgeField field)
         => target.TeamId == 1 || target.CreatureStats == null
-           || IsFieldKnown(knowledge, target.CreatureStats.CreatureId, field);
+           || IsFieldKnown(knowledge, target.CreatureStats.KnowledgeId, field);
 
     /// <summary>Every field of the species is revealed.</summary>
     public static bool Complete(ICreatureKnowledgeProvider? knowledge, ICharacter target)
         => target.TeamId == 1 || target.CreatureStats == null || knowledge == null
-           || string.IsNullOrEmpty(target.CreatureStats.CreatureId) || knowledge.IsComplete(target.CreatureStats.CreatureId);
+           || string.IsNullOrEmpty(target.CreatureStats.KnowledgeId) || knowledge.IsComplete(target.CreatureStats.KnowledgeId);
 
     public static CreatureKnowledgeField SaveField(SavingThrow save) => save switch
     {

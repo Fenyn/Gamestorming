@@ -21,8 +21,8 @@ namespace Ungilded.Dev;
 /// acts during the hero's player turn and checks the presented sequence: every HP outcome (damage,
 /// healing, death) reaches the presenter exactly once, carried by its event, and each HP pool shows
 /// its outcomes in engine order. Cases: Double Slice, Swipe, Double Shot, Triple Shot, an awaited
-/// Shield Block, a Reactive Strike kill, shared eidolon HP, a heal spell, Lay on Hands, a
-/// persistent damage tick, the movement outcomes of a Stride, a bomb with a direct hit, a weakness
+/// Shield Block, a Reactive Strike kill, shared eidolon HP, a heal spell, Lay on Hands, a drunk
+/// elixir, a persistent damage tick, the movement outcomes of a Stride, a bomb with a direct hit, a weakness
 /// and a lethal splash, a spell captured on the runner's channel, a skill action on a target no one
 /// watched before, and the order of a Shove and its follow.
 /// </summary>
@@ -42,6 +42,7 @@ public partial class CombatEventsSpike : SpikeBase
         await CheckSharedHealth();
         await CheckHealSpell();
         await CheckLayOnHands();
+        await CheckElixir();
         await CheckPersistentTick();
         await CheckStrideSteps();
         await CheckBombOutcomes();

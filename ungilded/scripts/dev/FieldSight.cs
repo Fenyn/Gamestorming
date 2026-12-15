@@ -1,0 +1,56 @@
+using Godot;
+using PF2e.MapGen;
+using Ungilded.Terrain;
+
+namespace Ungilded.Dev;
+
+/// <summary>
+/// Whether the terrain as the GPU draws it hides a point from the camera, for a stage at any world
+/// position. Walls are found in the stage's own layout; whether a wall is cut is read the way
+/// cutaway.gdshaderinc reads it, through the world rect <see cref="TerrainCutaway.WorldRect"/>
+/// wrote, so a rect that does not match the stage's world position shows up as an uncut wall.
+/// </summary>
+public static class FieldSight
+{
+    private const float Step = 0.04f;
+    private const float Reach = 16f;
+
+    /// <summary>Null when the line from <paramref name="point"/> to <paramref name="camera"/> is
+    /// clear; else the world tile of the first full-height wall that blocks it.</summary>
+    public static Vector2I? FirstBlocker(TerrainStage stage, Vector3 point, Vector3 camera)
+    {
+        if (stage.Cutaway is not { } cutaway || cutaway.Map is not { } map || stage.Skirt is not { } skirt) return null;
+        var layout = skirt.Layout;
+        float scale = stage.HeightMap.HeightScale;
+        var stageAt = stage.GlobalPosition;
+        var own = Tile(point);
+        var direction = (camera - point).Normalized();
+        float flat = new Vector2(direction.X, direction.Z).Length();
+        for (float t = Step; t * flat < Reach; t += Step)
+        {
+            var p = point + direction * t;
+            var world = Tile(p);
+            if (world == own) continue;
+            int sx = world.X - Mathf.RoundToInt(stageAt.X) + skirt.Margin;
+            int sy = world.Y - Mathf.RoundToInt(stageAt.Z) + skirt.Margin;
+            if (!layout.IsInBounds(sx, sy)) return null;
+            if (layout.GetTile(sx, sy) != TileRole.Wall || map.IsLowWall(sx, sy)) continue;
+            float limit = ShaderLimit(cutaway, map, p) ?? layout.GetCornerHeights(sx, sy).MaxHeight * scale;
+            if (p.Y - stageAt.Y >= limit) continue;
+            return world;
+        }
+        return null;
+    }
+
+    /// <summary>The shader's read: the height the map texel under world XZ, through the written
+    /// rect, cuts the tile at this frame (its stub), or null when the tile stands.</summary>
+    private static float? ShaderLimit(TerrainCutaway cutaway, CutawayMap map, Vector3 world)
+    {
+        var rect = cutaway.WorldRect;
+        int x = Mathf.FloorToInt(world.X - rect.X), y = Mathf.FloorToInt(world.Z - rect.Y);
+        if (x < 0 || y < 0 || x >= map.Width || y >= map.Height) return null;
+        return cutaway.LimitNow(x, y);
+    }
+
+    private static Vector2I Tile(Vector3 world) => new(Mathf.FloorToInt(world.X), Mathf.FloorToInt(world.Z));
+}

@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/machine_panel.gd" id="1_panel"]
+
+[node name="MachinePanel" type="PanelContainer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenPanel"
+script = ExtResource("1_panel")
+
+[node name="Box" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Left" type="VBoxContainer" parent="Box"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Box/Left"]
+layout_mode = 2
+mouse_filter = 1
+theme_type_variation = &"TitleLabel"
+
+[node name="Sep" type="HSeparator" parent="Box/Left"]
+layout_mode = 2
+
+[node name="Recipe" type="VBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Box/Left/Recipe"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Picks" type="HFlowContainer" parent="Box/Left/Recipe"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Value" type="Label" parent="Box/Left/Recipe"]
+layout_mode = 2
+
+[node name="Input" type="VBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Box/Left/Input"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Tiles" type="GridContainer" parent="Box/Left/Input"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="Progress" type="ProgressBar" parent="Box/Left"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Output" type="VBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Box/Left/Output"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Tiles" type="GridContainer" parent="Box/Left/Output"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="Fluids" type="VBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Box/Left/Fluids"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Tiles" type="GridContainer" parent="Box/Left/Fluids"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="Stats" type="VBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Output" type="HBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Output"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Output"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Stock" type="VBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Stored" type="VBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 4
+
+[node name="Row" type="HBoxContainer" parent="Box/Left/Stats/Stored"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Stored/Row"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Stored/Row"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Box/Left/Stats/Stored"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Supply" type="HBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Supply"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Supply"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Demand" type="HBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Demand"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Demand"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="NoNetwork" type="Label" parent="Box/Left/Stats"]
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="Fluid" type="HBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Fluid"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Box/Left/Stats/Fluid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Fluid"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Amount" type="VBoxContainer" parent="Box/Left/Stats"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 4
+
+[node name="Row" type="HBoxContainer" parent="Box/Left/Stats/Amount"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Box/Left/Stats/Amount/Row"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Stats/Amount/Row"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Box/Left/Stats/Amount"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Power" type="HBoxContainer" parent="Box/Left"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 12
+
+[node name="Caption" type="Label" parent="Box/Left/Power"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Box/Left/Power"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Box/Left"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Refill" type="Button" parent="Box/Left/Actions"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Right" type="VBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box/Right"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Sep" type="HSeparator" parent="Box/Right"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Box/Right"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6

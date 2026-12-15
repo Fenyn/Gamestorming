@@ -77,7 +77,7 @@ public partial class SewerDressing
             || !_ledger.IsFree(board) || !GrateFits(board)) return false;
         var centre = new Vector3(board.X + 0.5f, pass.FloorY(tile), board.Y + 0.5f);
         if (_ledger.OfKind(DressKind.Torch).Any(t => t.At.DistanceTo(new Vector2(centre.X, centre.Z)) < WallPropGap)) return false;
-        FloorClutter.AddDecal(_props!, FloorGrate!, centre, 0, pass.FloorShade(tile));
+        FloorClutter.AddDecal(_props!, FloorGrate!, centre, 0, pass.FloorShade(tile), pass.Props.Painter);
         pass.Taken.Add(centre);
         _ledger.Add(new DressPlacement(DressKind.FloorGrate, board, board, new Vector2(centre.X, centre.Z), reason));
         return true;

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[node name="StatRow" type="HBoxContainer"]
+mouse_filter = 1
+
+[node name="Caption" type="Label" parent="."]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 2
+vertical_alignment = 1

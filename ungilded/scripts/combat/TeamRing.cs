@@ -90,6 +90,9 @@ public partial class TeamRing : MeshInstance3D
         MaterialOverride = _mat;
     }
 
+    /// <summary>True while the ring shows the active colour.</summary>
+    public bool IsActive => _active;
+
     public void SetActive(bool active)
     {
         _active = active;

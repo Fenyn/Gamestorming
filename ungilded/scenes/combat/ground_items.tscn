@@ -6,5 +6,5 @@
 [node name="GroundItems" type="Node3D"]
 script = ExtResource("1_ground")
 Icons = ExtResource("2_icons")
-PixelSize = 0.016
+PixelSize = 0.024
 Lift = 0.22

@@ -104,6 +104,10 @@ public partial class CombatScene
     /// <summary>Dev use: true while the prompt's pointer aims at its trigger.</summary>
     public bool ReactionPromptPointing => _reactionPrompt.Pointing;
 
+    /// <summary>Dev use: the open prompt's title and accept button text.</summary>
+    public string ReactionPromptTitle => _reactionPrompt.TitleText;
+    public string ReactionPromptAccept => _reactionPrompt.AcceptText;
+
     // Tunables moved to the components; these keep the old names.
     public PackedScene UnitTokenScene { get => _board.UnitTokenScene; set => _board.UnitTokenScene = value; }
     public float StrideHoldFraction { get => _tutorial.StrideHoldFraction; set => _tutorial.StrideHoldFraction = value; }

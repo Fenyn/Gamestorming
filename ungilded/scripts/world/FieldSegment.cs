@@ -1,0 +1,290 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Ungilded.Combat;
+using Ungilded.Look;
+using Ungilded.Story;
+using Ungilded.Terrain;
+using PF2eVec = PF2e.Vector2Int;
+
+namespace Ungilded.World;
+
+/// <summary>
+/// A field: several screens on one or more floors (contract: <c>engineering/screens.md</c>,
+/// "Segments" and "Floors"). <see cref="WorldPlan"/> places every floor; the segment builds one floor
+/// at a time. That floor's screen scenes are hosted under %Rooms without their own stages, and %Stage
+/// builds the floor's merged layout once, with the gaps between rooms filled with rock
+/// (<see cref="SegmentVoidFill"/>). Global tile (x, y) spans world x..x+1, z..z+1 on every floor, so
+/// %Stage stands at the floor's origin. A climb to another floor frees this floor and builds that one
+/// (<see cref="FloorTransition"/>). The room that holds the leader's tile is lit. The floor's
+/// roamers stand under %Roamers (FieldSegment.Roamers.cs).
+/// </summary>
+public partial class FieldSegment : Node3D
+{
+    [Export] public PackedScene[] Screens { get; set; } = Array.Empty<PackedScene>();
+
+    /// <summary>Global tile of each screen's layout tile (0, 0), index for index with
+    /// <see cref="Screens"/>. A screen past the end of this list is auto-placed with a warning. Each
+    /// screen's floor comes from its own <see cref="ScreenScene.Floor"/>.</summary>
+    [Export] public Godot.Collections.Array<Vector2I> Offsets { get; set; } = new();
+
+    [Export] public string StartScreen { get; set; } = "";
+
+    [Export] public string StartExit { get; set; } = "";
+
+    /// <summary>Seconds the fade takes to go down, and again to come up, on a jump or a climb.</summary>
+    [Export] public float JumpDipSeconds { get; set; } = 0.25f;
+
+    /// <summary>Collision layers of the party bodies; the exits and spots watch these.</summary>
+    [Export(PropertyHint.Layers3DPhysics)] public uint PartyLayers { get; set; }
+
+    [Export] public PackedScene? WalkerScene { get; set; }
+
+    [Export] public PackedScene? FollowerScene { get; set; }
+
+    public TerrainStage Stage => GetNode<TerrainStage>("%Stage");
+
+    public OrbitCameraRig Camera => GetNode<OrbitCameraRig>("%Camera");
+
+    /// <summary>Parent of the current floor's screen nodes.</summary>
+    public Node3D RoomLayer => GetNode<Node3D>("%Rooms");
+
+    private Node3D Party => GetNode<Node3D>("%Party");
+
+    internal FadeOverlay Fade => GetNode<FadeOverlay>("%Fade");
+
+    /// <summary>Every floor of the field, set in <see cref="_Ready"/>.</summary>
+    public WorldPlan World { get; private set; } = null!;
+
+    /// <summary>The plan of the floor that is built.</summary>
+    public FloorPlan Plan { get; private set; } = null!;
+
+    /// <summary>The floor that is built.</summary>
+    public int CurrentFloor => Plan.Floor;
+
+    /// <summary>The current floor's screen nodes by id.</summary>
+    public IReadOnlyDictionary<string, ScreenScene> ScreenNodes => _screens;
+
+    /// <summary>Every screen's definition, in <see cref="Screens"/> order.</summary>
+    public IReadOnlyList<ScreenDefinition> Definitions => _definitions;
+
+    /// <summary>The body whose tile picks the lit room and which uses exits and spots. The spawn
+    /// sets it to the walker; a host may set its own.</summary>
+    public Node3D? Leader
+    {
+        get => _leader;
+        set
+        {
+            _leader = value;
+            foreach (var exit in _exitScreen.Keys) exit.Leader = value;
+            foreach (var spot in _spots) spot.Leader = value;
+            foreach (var roamer in _roamers) roamer.Leader = value;
+            foreach (var gate in _gates) gate.Leader = value;
+        }
+    }
+
+    /// <summary>Screen id, spot id, kind, beat id.</summary>
+    public event Action<string, string, StorySpotKind, string>? SpotTriggered;
+
+    /// <summary>"screen:exit" of the exit that leaves the field.</summary>
+    public event Action<string>? SegmentLeft;
+
+    private readonly Dictionary<string, ScreenScene> _screens = new();
+    private readonly Dictionary<string, PackedScene> _sceneOf = new();
+    private readonly List<ScreenDefinition> _definitions = new();
+    private readonly List<StorySpot> _spots = new();
+    private Node3D? _leader;
+
+    public override void _Ready()
+    {
+        ReadScreens();
+        var authored = new Dictionary<string, PF2eVec>();
+        for (int i = 0; i < _definitions.Count && i < Offsets.Count; i++)
+            authored[_definitions[i].Layout.Name] = new PF2eVec(Offsets[i].X, Offsets[i].Y);
+
+        World = WorldPlan.Build(_definitions, authored, StartScreen);
+        foreach (var plan in World.Floors.Values)
+        {
+            foreach (var line in plan.AutoPlaced) GD.PushWarning(line);
+            foreach (var line in plan.Pending) GD.Print($"[FieldSegment] floor {plan.Floor}: {line}");
+        }
+
+        AddCue();
+        _transition = new FloorTransition(this);
+        BuildFloor(World.FloorOf[StartScreen]);
+        SetActiveRoom(StartScreen, false);
+        SpawnParty();
+        if (Leader == null) FrameWhole();
+        if (GetTree().CurrentScene == this)
+            GD.PushWarning("[FieldSegment] the field runs with no host: roamers chase and touch, but no fight runs and no beat plays. Run the title's Prologue or scenes/dev/field_play.tscn for those.");
+    }
+
+    /// <summary>Stop following and frame the whole floor.</summary>
+    public void FrameWhole()
+    {
+        var layout = Plan.Layout;
+        Camera.Unfollow();
+        Camera.FrameBoard(GridSpace.BoardCenter(layout.Width, layout.Height, Stage.HeightMap) + Stage.Position,
+            layout.Width, layout.Height);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_leader == null || _moving) return;
+        Stage.Cutaway?.SetFigures(Figures().Concat(PackFigures()));
+        var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
+        if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
+        ReportNearRoamer();
+    }
+
+    /// <summary>Where the party stands, for the cutaway to keep in view: the leader, the walker and
+    /// the follower, each once.</summary>
+    private IEnumerable<Vector3> Figures()
+    {
+        if (_leader != null) yield return _leader.GlobalPosition;
+        if (Walker != null && Walker != _leader) yield return Walker.GlobalPosition;
+        if (Companion != null) yield return Companion.GlobalPosition;
+    }
+
+    /// <summary>World centre of a screen's layout tile on the current floor, standing on the built terrain.</summary>
+    public Vector3 TileCentre(string screenId, PF2eVec tile) =>
+        GridSpace.GridToWorld(Plan.Merged(Plan.Global(screenId, tile)), Stage.HeightMap) + Stage.Position;
+
+    /// <summary>World centre of an exit's tile on the current floor.</summary>
+    public Vector3 ExitCentre(string screenId, string exitId) =>
+        TileCentre(screenId, Plan.Screens[screenId].Exits.First(exit => exit.Id == exitId).Tile);
+
+    /// <summary>Instance every screen once to read its definition; only the built floor's screens
+    /// stay in the tree.</summary>
+    private void ReadScreens()
+    {
+        foreach (var scene in Screens)
+        {
+            var screen = Host(scene);
+            var def = GridMapLayoutReader.Read(screen);
+            _definitions.Add(def);
+            _sceneOf[def.Layout.Name] = scene;
+            RoomLayer.RemoveChild(screen);
+            screen.QueueFree();
+        }
+    }
+
+    private ScreenScene Host(PackedScene scene)
+    {
+        var screen = scene.Instantiate<ScreenScene>();
+        screen.BuildsOwnStage = false;
+        RoomLayer.AddChild(screen);
+        return screen;
+    }
+
+    /// <summary>Host the floor's screens, build its terrain and wire its exits, spots and torches.
+    /// The party, if any, takes the new floor's ground.</summary>
+    internal void BuildFloor(int floor)
+    {
+        Plan = World.Floors[floor];
+        foreach (var id in Plan.Screens.Keys) _screens[id] = Host(_sceneOf[id]);
+        PlaceScreens();
+
+        var layout = Plan.Layout;
+        Stage.Position = new Vector3(Plan.Origin.x, 0f, Plan.Origin.y);
+        var render = SegmentVoidFill.Fill(layout);
+        Stage.FieldDressing = true;
+        Stage.FieldTorches = MergedTorches();
+        Stage.FieldAuthoredRooms = AuthoredRooms();
+        Stage.FieldProps = Plan.Screens
+            .SelectMany(pair => FieldSites.Props(pair.Value, layout, tile => Plan.Merged(Plan.Global(pair.Key, tile))))
+            .ToList();
+        Stage.FieldClimbs = Plan.Links.Where(l => l.Kind == SegmentLinkKind.Climb)
+            .Select(l => FieldSites.Climb(layout, Plan.Merged(Plan.ExitTile(l.FromScreen, l.FromExit)), Plan.Floor,
+                World.FloorOf[l.ToScreen], Plan.Screens[l.FromScreen].Exits.First(e => e.Id == l.FromExit).Stairs))
+            .ToList();
+        Stage.Build(render, Biome(), layout.Width, layout.Height, new HaloPlan());
+        Ground = new FieldGround(Stage.HeightMap, layout, new Vector2I(Plan.Origin.x, Plan.Origin.y));
+        if (Walker != null) Walker.Ground = Ground;
+        if (Companion != null) Companion.Ground = Ground;
+
+        WireExits();
+        WireGates();
+        WireSpots();
+        WireTorches();
+        WireRoamers();
+        ApplyDim();
+        Leader = _leader;
+        FreezeRoamers(Blocked);
+    }
+
+    /// <summary>Free the built floor: its screen nodes, the stage's terrain and everything wired to
+    /// them. The stage's reused nodes (look, backdrop, cutaway) stay and are re-set by the next build.</summary>
+    internal void TearDownFloor()
+    {
+        _roomTween?.Kill();
+        _roomTween = null;
+        ForgetCue();
+        _deferredSpots.Clear();
+        _exitScreen.Clear();
+        _exitNodes.Clear();
+        _links.Clear();
+        _spots.Clear();
+        _torchRooms.Clear();
+        _rooms.Clear();
+        FreeRoamers();
+        FreeGates();
+        foreach (var screen in _screens.Values)
+        {
+            RoomLayer.RemoveChild(screen);
+            screen.QueueFree();
+        }
+        _screens.Clear();
+        Stage.Clear();
+        ActiveScreen = "";
+    }
+
+    /// <summary>Move each screen root so its cells, exits and spots land on their global tiles.</summary>
+    private void PlaceScreens()
+    {
+        foreach (var (id, def) in Plan.Screens)
+        {
+            var offset = Plan.Offsets[id];
+            var screen = _screens[id];
+            screen.Position = new Vector3(offset.x - def.Origin.x, 0f, offset.y - def.Origin.y);
+            screen.Cells.Visible = false;
+            var rect = Plan.Rooms[id];
+            _rooms[id] = new Rect2(rect.X, rect.Y, rect.Width, rect.Height);
+        }
+    }
+
+    /// <summary>The floor's authored torches, in merged layout tiles.</summary>
+    private List<AuthoredTorch> MergedTorches()
+    {
+        var torches = new List<AuthoredTorch>();
+        foreach (var (id, def) in Plan.Screens)
+            foreach (var torch in def.Torches)
+            {
+                var merged = Plan.Merged(Plan.Global(id, new PF2eVec(torch.Tile.X, torch.Tile.Y)));
+                torches.Add(torch with { Tile = new Vector2I(merged.x, merged.y) });
+            }
+        return torches;
+    }
+
+    /// <summary>Merged-tile rects of the floor's rooms whose screens place their torches by hand.</summary>
+    private List<Rect2I> AuthoredRooms()
+    {
+        var rooms = new List<Rect2I>();
+        foreach (var (id, def) in Plan.Screens)
+        {
+            if (def.Torches.Count == 0) continue;
+            var corner = Plan.Merged(Plan.Offsets[id]);
+            rooms.Add(new Rect2I(corner.x, corner.y, def.Width, def.Height));
+        }
+        return rooms;
+    }
+
+    private string Biome()
+    {
+        var biomes = Plan.Screens.Values.Select(def => def.BiomeId).Distinct().ToList();
+        if (biomes.Count != 1)
+            throw new InvalidOperationException($"Floor {Plan.Floor} screens disagree on biome: {string.Join(", ", biomes)}.");
+        return biomes[0];
+    }
+}

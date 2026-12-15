@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/duel_audio.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/audio/ui_audio.tscn" id="2"]
+
+[node name="DuelAudio" type="Node"]
+script = ExtResource("1")
+
+[node name="Ui" parent="." instance=ExtResource("2")]
+track = &"duel"
+root_path = NodePath("../..")
+
+[node name="Pool" type="Node" parent="."]
+
+[node name="V0" type="AudioStreamPlayer" parent="Pool"]
+bus = &"SFX"
+
+[node name="V1" type="AudioStreamPlayer" parent="Pool"]
+bus = &"SFX"
+
+[node name="V2" type="AudioStreamPlayer" parent="Pool"]
+bus = &"SFX"
+
+[node name="V3" type="AudioStreamPlayer" parent="Pool"]
+bus = &"SFX"
+
+[node name="V4" type="AudioStreamPlayer" parent="Pool"]
+bus = &"SFX"

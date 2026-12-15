@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hover_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="2"]
+
+[node name="HoverPanel" type="Control"]
+custom_minimum_size = Vector2(206, 59)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 206.0
+offset_bottom = 59.0
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Shadow" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.09411765, 0.07843138, 0.14509805, 1)
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"HoverPanel"
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 22.0
+offset_bottom = 21.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 7.0
+offset_right = 198.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Title"
+
+[node name="Body" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 54.0
+mouse_filter = 2
+autowrap_mode = 2
+text = "Text"

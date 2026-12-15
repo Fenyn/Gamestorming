@@ -19,4 +19,6 @@ public partial class EmoteCue : StageCue
         set.Actor(Actor).ShowEmote(Emote, Hold);
         return Task.CompletedTask;
     }
+
+    public override bool PlayOnField(IFieldCast cast) => cast.ShowEmote(Actor, Emote, Hold);
 }

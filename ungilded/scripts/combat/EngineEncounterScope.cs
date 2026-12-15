@@ -66,6 +66,7 @@ public sealed class EngineEncounterScope : IDisposable
     private readonly Func<PF2eVec, int> _balanceDc;
 
     private bool _disposed;
+    private readonly IDisposable _detection;
 
     /// <param name="grid">The encounter's grid. The runtime's tile, spatial and forced-movement services point at it.</param>
     /// <param name="isPlayerControlled">Reaction ownership test (ReactionManager.IsPlayerControlled).</param>
@@ -101,6 +102,7 @@ public sealed class EngineEncounterScope : IDisposable
         ArgumentNullException.ThrowIfNull(wireSpatial);
         _grid = grid;
         _cancellation = Runtime.Cancellation;
+        _detection = PerObserverDetection.Claim();
 
         try
         {
@@ -194,7 +196,11 @@ public sealed class EngineEncounterScope : IDisposable
         finally
         {
             try { ReleaseServices(); }
-            finally { Runtime.Dispose(); }
+            finally
+            {
+                try { Runtime.Dispose(); }
+                finally { _detection.Dispose(); }
+            }
         }
     }
 

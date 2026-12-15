@@ -161,12 +161,15 @@ internal sealed partial class SkillActions
         if (def?.RangeTiles == null) return plan;
 
         var acceptsTarget = def.TargetFilter?.Invoke(this, actor);
+        // A creature the action would refuse is not offered (a fascinated actor's concentrate action at a creature that is
+        // not the subject). Sudden Charge's own executor moves before it judges the target, so it keeps its range rule.
+        var action = def.Mode == SkillExecutionMode.ChargeTile ? null : ResolveOwnedAction(actor, actionId);
         var registry = Encounter?.World.Registry;
         var candidates = CombatantQuery.TargetsInRange(registry, actor, def.RangeTiles(actor), def.TargetsEnemies);
         if (def.TargetsAny) candidates = candidates.Concat(CombatantQuery.TargetsInRange(registry, actor, def.RangeTiles(actor), !def.TargetsEnemies));
         foreach (var t in candidates)
         {
-            if (acceptsTarget == null || acceptsTarget(t))
+            if ((acceptsTarget == null || acceptsTarget(t)) && action?.CanPerform(actor, t) != false)
                 plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
         }
         return plan;
@@ -383,7 +386,17 @@ internal sealed partial class SkillActions
         if (action is JumpAction jump) return (await jump.ExecuteSelectionAsync(actor, _grid, _events.Emit), null);
         if (action is SpeedMovementAction alternate) return (await alternate.ExecuteSelectionAsync(actor, _events.Emit), null);
         if (action is SneakAction sneak) { var (result, from) = await ExecuteSneak(sneak, actor, null!); return (result, from); }
+        if (action is AdministerElixirAction elixir) return (await ExecuteElixir(elixir, actor), null);
         return (await ExecuteReported(action, actor), null);
+    }
+
+    /// <summary>Drink a carried elixir. The engine action reports no explicit outcome, so the spent
+    /// elixir is the sign it completed; the heal it applied reaches the board through the HP delta.</summary>
+    private static async Task<ActionExecutionResult> ExecuteElixir(AdministerElixirAction elixir, ICharacter actor)
+    {
+        int before = elixir.GetRemaining(actor);
+        await elixir.ExecuteAsync(actor);
+        return elixir.GetRemaining(actor) < before ? ActionExecutionResult.Completed : ActionExecutionResult.Rejected;
     }
 
     /// <summary>The Strike-making action a player command is running, with its target and the square the player

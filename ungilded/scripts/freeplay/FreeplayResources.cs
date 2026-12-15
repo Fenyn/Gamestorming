@@ -12,6 +12,8 @@ public sealed partial class FreeplayResources
 {
     public int Hp { get; set; }
     public int MaxHp { get; set; }
+    /// <summary>A dead hero stays dead through a Rebuild and a reload. False in older saves.</summary>
+    public bool IsDead { get; set; }
     public int ShieldHp { get; set; }
     public int Focus { get; set; }
     public int Font { get; set; }
@@ -45,12 +47,13 @@ public sealed partial class FreeplayResources
     public CharacterLiveState? Lasting { get; set; }
     public bool SpellMaterialsInitialized { get; set; }
 
-    public static FreeplayResources Capture(PF2eCharacter hero)
+    /// <param name="unsavedLogged">Conditions a save already logged as not saved, so each logs once.</param>
+    public static FreeplayResources Capture(PF2eCharacter hero, System.Collections.Generic.ISet<string>? unsavedLogged = null)
     {
         var snapshot = PartyMemberSnapshot.CaptureFrom(hero.UniqueId, hero);
         return new()
         {
-            Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, ShieldHp = snapshot.ShieldHP,
+            Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, IsDead = hero.Health.IsDead, ShieldHp = snapshot.ShieldHP,
             SpellMaterialsInitialized = hero.Spellcasting != null,
             Weapons = FreeplayWeaponInventory.Capture(hero),
             FalseFaith = FreeplayFalseFaithState.Capture(hero),
@@ -68,7 +71,9 @@ public sealed partial class FreeplayResources
             Lasting = CaptureLasting(hero),
             Focus = snapshot.CurrentFocusPoints, Font = hero.Spellcasting?.DivineFont?.CurrentSlots ?? 0,
             FontPreparation = hero.Spellcasting?.DivineFont?.CapturePreparation(),
-            Spells = snapshot.SpellsByLevel, Conditions = snapshot.PersistingConditions,
+            // Every application on its own, kept ones included (frightened, persistent damage, prone, timers), since
+            // freeplay passes condition time between fights.
+            Spells = snapshot.SpellsByLevel, Conditions = ConditionSnapshots.Capture(hero, unsavedLogged),
             Potency = hero.Equipment.MainHandWeapon?.PotencyBonus ?? 0,
             Striking = (int)(hero.Equipment.MainHandWeapon?.Striking ?? StrikingRuneLevel.None),
             UnarmedPotency = hero.Equipment.UnarmedAttack?.PotencyBonus ?? 0,
@@ -82,8 +87,11 @@ public sealed partial class FreeplayResources
     public void Restore(PF2eCharacter hero) => Restore(hero, null);
     public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared)
         => Restore(hero, shared, null);
+    /// <param name="sources">Finds a condition's source creature by its identity (the party members rebuilt so far). The
+    /// hero itself is always found; a source not found restores as none.</param>
     public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared,
-        System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches, bool restoreAfflictions = true)
+        System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches, bool restoreAfflictions = true,
+        Func<Guid, ICharacter?>? sources = null)
     {
         batches ??= new();
         hero.Combat.Rage.RestoreTemporaryHpRecovery(RageTemporaryHpRecoverySeconds);
@@ -136,13 +144,13 @@ public sealed partial class FreeplayResources
         }
         if (Weapons == null && hero.Equipment.MainHandWeapon is { } weapon)
         { weapon.PotencyBonus = Potency; weapon.Striking = (StrikingRuneLevel)Striking; }
-        foreach (var condition in Conditions ?? Array.Empty<ConditionSnapshot>())
-        {
-            if (condition.ConditionId == Condition.Fatigued && RageExhaustion is { IndependentFatigue: false }) continue;
-            var definition = ConditionDatabase.Instance?.GetCondition(condition.ConditionId);
-            if (definition != null) hero.Conditions.AddCondition(definition, condition.Value);
-        }
-        hero.Health.SetCurrentHP(Hp <= 0 ? 0 : Math.Max(1, hero.Health.MaxHP - (MaxHp - Hp)));
+        ConditionSnapshots.Restore(hero, (Conditions ?? Array.Empty<ConditionSnapshot>())
+                .Where(condition => condition.ConditionId != Condition.Fatigued || RageExhaustion is not { IndependentFatigue: false }),
+            identity => identity == PF2e.Utilities.CharacterIdentity.Get(hero) ? hero : sources?.Invoke(identity)!);
+        // A save taken as a fight ends can hold a downed hero at 0 HP with its dying, unconscious and wounded: the HP
+        // comes back as saved, with no new drop to 0 HP that would add dying again.
+        if (IsDead) hero.Health.ForceDeadState();
+        else hero.Health.RestoreSavedHP(Hp <= 0 ? 0 : Math.Max(1, hero.Health.MaxHP - (MaxHp - Hp)));
         RageExhaustionRules.Restore(hero, RageExhaustion);
         WatchYourBackRules.Restore(hero, Watched);
         FalseFaith?.Restore(hero);
@@ -154,7 +162,7 @@ public sealed partial class FreeplayResources
     private static CharacterLiveState CaptureLasting(PF2eCharacter hero)
     {
         var state = CharacterLiveState.Capture(hero);
-        state.CurrentHP = 0; state.IsDead = false; state.Conditions.Clear(); state.SpellSlots = null!;
+        state.CurrentHP = 0; state.Conditions.Clear(); state.SpellSlots = null!;
         state.FocusPoints = 0; state.DivineFontSlotsRemaining = -1; state.ShieldCurrentHP = -1;
         state.FontPreparation = null!; state.FontOnlySlotsRemaining = -1;
         return state;
@@ -167,6 +175,6 @@ public sealed partial class FreeplayResources
         if (Lasting == null) return;
         int hp = hero.Health.CurrentHP;
         Lasting.Restore(hero, null!, characters!);
-        if (hero.Health.CurrentHP != hp) hero.Health.SetCurrentHP(hp);
+        if (hero.Health.CurrentHP != hp) hero.Health.RestoreSavedHP(hp);
     }
 }

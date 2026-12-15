@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/ozea/SM_Battery_T1.fbx" id="1_case"]
+[ext_resource type="PackedScene" path="res://assets/models/ozea/SM_Cell.fbx" id="2_tank"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+albedo_color = Color(1, 0.62, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.48, 0.1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beacon"]
+albedo_color = Color(1, 0.62, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.12, 1)
+emission_energy_multiplier = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mast"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mast"]
+top_radius = 0.012
+bottom_radius = 0.016
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_beacon"]
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pack"]
+size = Vector3(0.62, 0.52, 0.36)
+
+[node name="DroppedPack" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Case" parent="Model" instance=ExtResource("1_case")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+
+[node name="SM_Battery_T1" parent="Model/Case" index="0"]
+layers = 1024
+surface_material_override/4 = SubResource("StandardMaterial3D_glow")
+
+[node name="TankLeft" parent="Model" instance=ExtResource("2_tank")]
+transform = Transform3D(0, -0.6, 0, 0.6, 0, 0, 0, 0, 0.6, 0, 0.394, -0.078)
+
+[node name="SM_Cell" parent="Model/TankLeft" index="0"]
+layers = 1024
+surface_material_override/1 = SubResource("StandardMaterial3D_glow")
+
+[node name="TankRight" parent="Model" instance=ExtResource("2_tank")]
+transform = Transform3D(0, -0.6, 0, 0.6, 0, 0, 0, 0, 0.6, 0, 0.394, 0.078)
+
+[node name="SM_Cell" parent="Model/TankRight" index="0"]
+layers = 1024
+surface_material_override/1 = SubResource("StandardMaterial3D_glow")
+
+[node name="Mast" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.76, 0)
+layers = 1024
+mesh = SubResource("CylinderMesh_mast")
+surface_material_override/0 = SubResource("StandardMaterial3D_mast")
+
+[node name="Beacon" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.26, 0)
+mesh = SubResource("SphereMesh_beacon")
+surface_material_override/0 = SubResource("StandardMaterial3D_beacon")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.2
+light_cull_mask = 4294966271
+omni_range = 5.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+shape = SubResource("BoxShape3D_pack")
+
+[editable path="Model/Case"]
+[editable path="Model/TankLeft"]
+[editable path="Model/TankRight"]

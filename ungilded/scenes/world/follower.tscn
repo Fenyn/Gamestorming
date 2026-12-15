@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+; A party member who trails the leader along its path. No collider: it walks only where the leader
+; walked.
+
+[ext_resource type="Script" path="res://scripts/world/Follower.cs" id="1_follower"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+
+[node name="Follower" type="Node3D"]
+script = ExtResource("1_follower")
+Gap = 1.6
+CrumbSpacing = 0.25
+HeroId = &"friend"
+ClipSpeed = 2.0
+ActorScene = ExtResource("2_actor")

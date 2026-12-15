@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/belt_corner_left_body.res" id="1_n7tgl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/belt_corner_left_surface.res" id="2_osq1p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1p8xt"]
+size = Vector3(1, 0.30001003, 1)
+
+[node name="belt_corner_left" type="Node3D" unique_id=155175216]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1806275127]
+mesh = ExtResource("1_n7tgl")
+
+[node name="Surface" type="MeshInstance3D" parent="." unique_id=234605260]
+mesh = ExtResource("2_osq1p")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=2007946811]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=1268582919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15000501, 0)
+shape = SubResource("BoxShape3D_1p8xt")
+
+[node name="belt_in" type="Marker3D" parent="." unique_id=1918492920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="belt_out" type="Marker3D" parent="." unique_id=1159842069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)

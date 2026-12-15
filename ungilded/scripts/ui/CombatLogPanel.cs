@@ -80,8 +80,9 @@ public partial class CombatLogPanel : Control
     /// team; without it the panel falls back to the enemy names.</param>
     /// <param name="bonusBeforeModifiers">The roll's bonus before the named modifiers, when the engine sent the
     /// resolved roll's breakdown; the row then shows that bonus and every modifier by name.</param>
+    /// <param name="showRoll">False logs a roll line without handing it to the dice panel.</param>
     public void AppendEntry(string message, int severity, bool isDetail, Ungilded.Combat.RollBreakdown? breakdown = null,
-        bool? enemyRoll = null, int? bonusBeforeModifiers = null)
+        bool? enemyRoll = null, int? bonusBeforeModifiers = null, bool showRoll = true)
     {
         if (!isDetail || _action == null)
         {
@@ -93,7 +94,7 @@ public partial class CombatLogPanel : Control
         else
             _action.AddDetail(_format.Entry(message, severity, true),
                 _format.Summary(message, severity, ref _subject, out bool lead), lead);
-        if (CombatRoll.Parse(message) is { } roll)
+        if (showRoll && CombatRoll.Parse(message) is { } roll)
         {
             string? roller = _format.LeadingActor(roll.Prefix) ?? _format.LeadingActor(_actionTitle);
             var observed = breakdown == null ? roll

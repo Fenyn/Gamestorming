@@ -1,4 +1,7 @@
-# --- Engine / IDE / OS artifacts (global) ---
+# Ignore rules for the whole repo. delve, gemellion, kotodama and ungilded add their own file.
+# A rule stops new files from being added. A file git already tracks stays tracked.
+
+# --- Engine, IDE and OS files ---
 .godot/
 .idea/
 bin/
@@ -9,63 +12,91 @@ Thumbs.db
 .DS_Store
 Desktop.ini
 
+# --- Script caches and tool output ---
+__pycache__/
+*.pyc
+/.build/
+/.codex-attachments/
+/reports_*/
+
 # --- Export builds ---
 *.apk
 *.zip
 /coinshot/build/
-/zenith/build/
 /life-magic/android/
 /life-magic/build/
 /life-magic/wear/build/
 /skeleton-crew/android/
+/zenith/build/
 
-# --- Local-only asset packs (deliberately untracked) ---
-/worldseed/assets
-/end-of-the-line/kenney_train-kit
-/the-maw-of-rrrbl/kenney_marble-kit
-/skeleton-crew/assets/Sci-Fi Modular Environment Pack Vol.1
+# --- Whole folders kept local ---
+/coral-mods
+/experiments
+/pngtuber
+
+# Owned reference books
+/docs/*.pdf
+
+# --- Asset packs kept local ---
+/bulwark/assets/tilesets/
 /drifter/assets/sprites
+/end-of-the-line/kenney_train-kit
 /heirloom/assets
 /heirloom/demo/assets
 /heirloom/terrain_data
+/skeleton-crew/assets/Sci-Fi Modular Environment Pack Vol.1
 /spacefarm/assets
-/bulwark/assets/tilesets/
+/the-maw-of-rrrbl/kenney_marble-kit
+/worldseed/assets
 
-# --- Third-party addons kept local (godot_base stays tracked) ---
+# heirloom: third-party addons stay local, godot_base stays tracked.
 /heirloom/addons/*
 !/heirloom/addons/godot_base
+
+# --- delve ---
+/delve/assets/models/village
+/delve/assets/sprites/village
+/delve/assets/textures/terrain/gs
+/delve/assets/ui/kenney
+/delve/tools/village_models
+# From delve/design, only the three files named here are tracked.
 /delve/design/*
 !/delve/design/human_sprite_guidelines.md
 !/delve/design/sprite-style/
 /delve/design/sprite-style/*
 !/delve/design/sprite-style/README.md
 !/delve/design/sprite-style/reference-profile.json
-/zenith/docs/NewZ Starters
-zenith/docs/card_roster.csv
-zenith/docs/Card List (GBA)
-/zenith/docs/NewZ Tournament Ready
-/zenith/design
-/zenith/assets/fonts
-/zenith/assets/adventure_map
-/zenith/assets/ui/borders
-/zenith/assets/courtyard/models
-/zenith/assets/courtyard/textures
-/delve/assets/ui/kenney
-/zenith/reports
-/delve/assets/textures/terrain/gs
-/delve/assets/models/village
-/delve/assets/sprites/village
-/delve/tools/village_models
-/zenith/store
-/ungilded/assets
 
-# Owned reference books, not for the repo
-docs/*.pdf
-/experiments
-/ungilded/design/artist-stills
+# --- ungilded ---
+/ungilded/assets
 /ungilded/design
 /ungilded/dev_shots
-/ungilded/dev_shots
-/ungilded/dev_shots
-/pngtuber
-/coral-mods
+
+# --- zenith ---
+/zenith/assets/adventure_map
+/zenith/assets/courtyard/models
+/zenith/assets/courtyard/textures
+/zenith/assets/fonts
+/zenith/assets/ui/borders
+/zenith/design
+/zenith/docs/Card List (GBA)
+/zenith/docs/NewZ Starters
+/zenith/docs/NewZ Tournament Ready
+/zenith/docs/card_roster.csv
+/zenith/reports
+/zenith/store
+
+# --- advance-party ---
+# Pack art and sound stay local. assets/models/ozea/ must never be committed,
+# because the Ozea licence forbids redistribution.
+/advance-party/assets
+/advance-party/audio/*
+!/advance-party/audio/CREDITS.md
+# A junction to /godot-base/addons/godot_base, which is tracked there.
+/advance-party/addons
+# Screenshots the checks write. The check scenes and scripts beside them are tracked.
+/advance-party/scenes/dev/**/sheets/
+/advance-party/scenes/dev/**/shots/
+# Preview renders made while picking pack models.
+/advance-party/tools/assets/previews/
+/advance-party/tools/assets/picks_sheet_*.png

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/pipe_body.res" id="1_fb1q3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sku5b"]
+size = Vector3(0.40148398, 0.125, 0.25076923)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qp4yp"]
+size = Vector3(0.31024858, 0.08499999, 0.5015385)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkhl4"]
+size = Vector3(0.40148398, 0.125, 0.25076926)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jnpr4"]
+size = Vector3(0.44, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_83kqm"]
+size = Vector3(0.21936047, 0.02000001, 0.08000001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dd12j"]
+size = Vector3(0.21936047, 0.02000001, 0.08000001)
+
+[node name="pipe" type="Node3D" unique_id=124521864]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1735689399]
+mesh = ExtResource("1_fb1q3")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=2058777670]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=1230254089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, -0.37461537)
+shape = SubResource("BoxShape3D_sku5b")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collider" unique_id=1572592971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901161e-08, 0.0825, 0)
+shape = SubResource("BoxShape3D_qp4yp")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collider" unique_id=1607784896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0.37461537)
+shape = SubResource("BoxShape3D_wkhl4")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collider" unique_id=1180262167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_jnpr4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collider" unique_id=1309742675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, -0.45999998)
+shape = SubResource("BoxShape3D_83kqm")
+
+[node name="Shape6" type="CollisionShape3D" parent="Collider" unique_id=2007198405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0.45999998)
+shape = SubResource("BoxShape3D_dd12j")
+
+[node name="pipe_port_1" type="Marker3D" parent="." unique_id=1640205544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.5)
+
+[node name="pipe_port_2" type="Marker3D" parent="." unique_id=2122688197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.5)

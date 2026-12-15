@@ -1,0 +1,50 @@
+extends RefCounted
+
+const ScreenText = preload("res://tools/world/screen_text.gd")
+
+
+static func write(data: Dictionary) -> String:
+	var out: Array = []
+	out.append("screen: %s" % data.screen)
+	out.append("biome: %s" % data.biome)
+	out.append("seed: %d" % data.seed)
+	out.append("start: %s" % data.start)
+	if data.get("yaw", ScreenText.DEFAULT_YAW) != ScreenText.DEFAULT_YAW:
+		out.append("yaw: %d" % data.yaw)
+	if data.get("floor", 0) != 0:
+		out.append("floor: %d" % data.floor)
+	for e in data.exits:
+		var target: String = e.target_screen
+		if e.target_exit != "":
+			target += ":" + e.target_exit
+		if e.get("stairs", false):
+			target += " stairs"
+		if e.get("gate", "") != "":
+			target += " gate " + e.gate
+		out.append("exit: %s -> %s" % [e.id, target])
+	for s in data.spots:
+		var size: Vector2i = s.get("size", Vector2i.ONE)
+		var size_text := "" if size == Vector2i.ONE else " %dx%d" % [size.x, size.y]
+		out.append("spot: %s %s %s%s" % [s.id, s.kind, s.beat, size_text])
+	for t in data.get("torches", []):
+		out.append("torch: %d %d %s %s" % [t.x, t.y, ScreenText.FACES[t.face], ScreenText.format_number(t.height)])
+	for p in data.get("props", []):
+		var side_text: String = "" if p.side < 0 else " " + ScreenText.FACES[p.side]
+		out.append("prop: %d %d %s%s" % [p.x, p.y, ScreenText.PROP_KINDS[p.kind], side_text])
+	for r in data.get("roamers", []):
+		out.append("roam: %d %d %s %d" % [r.x, r.y, ScreenText.ROAM_TABLES[r.table], r.range])
+	for p in data.get("packs", []):
+		var facing_text: String = "" if p.facing < 0 else " " + ScreenText.FACES[p.facing]
+		out.append("pack: %d %d %s %s%s" % [p.x, p.y, p.creature, p.spot, facing_text])
+	out.append("")
+	out.append_array(data.rows)
+	var heights: Array = data.get("heights", [])
+	var any_height := false
+	for row in heights:
+		for x in row.length():
+			if ScreenText.level_of(row[x]) > 0:
+				any_height = true
+	if any_height:
+		out.append("")
+		out.append_array(heights)
+	return "\n".join(out) + "\n"

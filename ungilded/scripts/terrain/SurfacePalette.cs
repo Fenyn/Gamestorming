@@ -10,6 +10,7 @@ internal enum FaceKind
     TopGridLine,
     EdgeStrip,
     CliffBand,
+    Void,
 }
 
 internal readonly record struct PaletteKey(SurfaceType Surface, FaceKind Kind);
@@ -33,6 +34,9 @@ internal sealed class SurfacePalette
     public MeshBuffer Wall(SurfaceType surface) => Get(new PaletteKey(surface, FaceKind.Wall));
 
     public MeshBuffer Overlay(FaceKind kind) => Get(new PaletteKey(default, kind));
+
+    /// <summary>The floor drawn under Empty tiles, one buffer map-wide.</summary>
+    public MeshBuffer Void() => Get(new PaletteKey(default, FaceKind.Void));
 
     private MeshBuffer Get(PaletteKey key)
     {

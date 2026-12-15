@@ -1,0 +1,130 @@
+{
+	"lander": {
+		"name": "Lander", "kind": "lander", "size": [5, 5], "fixed": true,
+		"slots": 20, "accepts": ["ration"], "supply_kw": 15, "fluid_capacity": 5000,
+		"fluid_ports": [
+			{"cell": [2, 4], "side": "s", "dir": "in", "fluid": "oxygen"},
+			{"cell": [4, 2], "side": "e", "dir": "in", "fluid": "water"}
+		]
+	},
+	"solar_panel": {
+		"name": "Solar panel", "kind": "generator", "size": [2, 2], "cost": {"copper_plate": 4, "iron_plate": 2},
+		"source": "solar", "supply_kw": 10
+	},
+	"wind_turbine": {
+		"name": "Wind turbine", "kind": "generator", "size": [2, 2], "cost": {"frame": 2, "gear": 4, "circuit": 2},
+		"source": "wind", "kw_per_kpa": 3, "max_kw": 18
+	},
+	"battery": {
+		"name": "Battery", "kind": "battery", "size": [2, 2], "cost": {"frame": 1, "copper_plate": 6, "circuit": 2},
+		"capacity_kj": 3000, "rate_kw": 10
+	},
+	"power_pole": {
+		"name": "Power pole", "kind": "pole", "size": [1, 1], "cost": {"iron_plate": 1, "wire": 2},
+		"supply_radius": 6, "link_radius": 12
+	},
+	"drill": {
+		"name": "Drill", "kind": "drill", "size": [2, 2], "power_kw": 4, "cost": {"gear": 3, "iron_plate": 3},
+		"seconds": 2, "output_slots": 1,
+		"ports": [{"cell": [0, 0], "side": "n", "dir": "out"}]
+	},
+	"smelter": {
+		"name": "Smelter", "kind": "crafter", "size": [2, 2], "power_kw": 6, "cost": {"iron_plate": 6},
+		"crafts": ["smelting"], "recipe_mode": "auto", "input_batches": 10, "output_slots": 1,
+		"ports": [
+			{"cell": [0, 1], "side": "s", "dir": "in"},
+			{"cell": [0, 0], "side": "n", "dir": "out"}
+		]
+	},
+	"assembler": {
+		"name": "Assembler", "kind": "crafter", "size": [3, 3], "power_kw": 8, "cost": {"frame": 2, "gear": 4, "circuit": 3},
+		"crafts": ["assembling"], "recipe_mode": "pick", "input_batches": 2, "output_slots": 1
+	},
+	"crate": {
+		"name": "Crate", "kind": "storage", "size": [1, 1], "cost": {"iron_plate": 4},
+		"slots": 20,
+		"ports": [
+			{"cell": [0, 0], "side": "s", "dir": "in"},
+			{"cell": [0, 0], "side": "n", "dir": "out"}
+		]
+	},
+	"belt": {
+		"name": "Belt", "kind": "belt", "size": [1, 1], "cost": {"iron_plate": 1},
+		"slots": 2, "cells_per_second": 2
+	},
+	"inserter": {
+		"name": "Inserter", "kind": "inserter", "size": [1, 1], "power_kw": 0.5, "cost": {"iron_plate": 1, "gear": 1, "wire": 1},
+		"per_second": 1
+	},
+	"splitter": {
+		"name": "Splitter", "kind": "splitter", "size": [1, 1], "cost": {"gear": 2, "circuit": 2},
+		"slots": 2, "cells_per_second": 2
+	},
+	"lab": {
+		"name": "Lab", "kind": "lab", "size": [3, 3], "power_kw": 10, "cost": {"frame": 2, "circuit": 6},
+		"seconds": 3, "accepts": ["survey_pack", "atmosphere_pack"], "input_limit": 50
+	},
+	"regolith_oven": {
+		"name": "Regolith oven", "kind": "terraformer", "size": [3, 3], "power_kw": 12, "cost": {"frame": 2, "iron_plate": 6, "wire": 4},
+		"input": "carbonate", "seconds": 4, "input_limit": 50, "effect": "pressure", "per_unit": 0.007,
+		"ports": [{"cell": [1, 2], "side": "s", "dir": "in"}]
+	},
+	"dust_spreader": {
+		"name": "Dust spreader", "kind": "terraformer", "size": [2, 2], "power_kw": 3, "cost": {"frame": 1, "gear": 4},
+		"input": "dark_dust", "seconds": 2, "input_limit": 50, "effect": "forcing", "per_unit": 0.006,
+		"ports": [{"cell": [0, 1], "side": "s", "dir": "in"}]
+	},
+	"air_sampler": {
+		"name": "Air sampler", "kind": "sampler", "size": [2, 2], "power_kw": 4, "cost": {"frame": 1, "circuit": 4},
+		"output": "air_sample", "seconds": 10, "base_kpa": 2, "min_seconds": 2.5, "output_slots": 1
+	},
+	"pipe": {
+		"name": "Pipe", "kind": "pipe", "size": [1, 1], "cost": {"iron_plate": 1},
+		"capacity": 10
+	},
+	"tank": {
+		"name": "Tank", "kind": "tank", "size": [2, 2], "cost": {"frame": 2, "iron_plate": 8},
+		"capacity": 1000
+	},
+	"chemical_plant": {
+		"name": "Chemical plant", "kind": "crafter", "size": [3, 3], "power_kw": 15, "cost": {"frame": 3, "circuit": 6, "iron_plate": 10},
+		"crafts": ["chemistry"], "recipe_mode": "pick", "input_batches": 2, "output_slots": 1, "fluid_capacity": 100,
+		"fluid_ports": [
+			{"cell": [0, 1], "side": "w", "dir": "in"},
+			{"cell": [2, 1], "side": "e", "dir": "out"}
+		]
+	},
+	"pfc_emitter": {
+		"name": "PFC emitter", "kind": "terraformer", "size": [2, 2], "power_kw": 5, "cost": {"frame": 2, "circuit": 4},
+		"input": "pfc_gas", "per_second": 5, "fluid_capacity": 100, "effect": "forcing", "per_unit": 0.0025,
+		"fluid_ports": [{"cell": [0, 1], "side": "w", "dir": "in"}]
+	},
+	"ice_vaporiser": {
+		"name": "Ice vaporiser", "kind": "terraformer", "size": [2, 2], "power_kw": 10, "cost": {"frame": 2, "copper_plate": 6, "circuit": 2},
+		"input": "ice", "seconds": 2, "input_limit": 50, "effect": "humidity", "per_unit": 0.05,
+		"ports": [{"cell": [0, 1], "side": "s", "dir": "in"}]
+	},
+	"water_extractor": {
+		"name": "Water extractor", "kind": "pump", "size": [2, 2], "power_kw": 2, "cost": {"iron_plate": 4, "gear": 2, "circuit": 1},
+		"output": "water", "per_second": 2, "fluid_capacity": 100,
+		"fluid_ports": [{"cell": [0, 0], "side": "n", "dir": "out"}]
+	},
+	"electrolyser": {
+		"name": "Electrolyser", "kind": "crafter", "size": [2, 2], "power_kw": 6, "cost": {"iron_plate": 4, "copper_plate": 4, "circuit": 2},
+		"crafts": ["electrolysis"], "recipe_mode": "fixed", "recipe": "oxygen", "input_batches": 2, "output_slots": 1, "fluid_capacity": 100,
+		"fluid_ports": [
+			{"cell": [0, 1], "side": "w", "dir": "in"},
+			{"cell": [1, 0], "side": "e", "dir": "out"}
+		]
+	},
+	"grow_box": {
+		"name": "Grow box", "kind": "crafter", "size": [2, 2], "power_kw": 2, "cost": {"iron_plate": 4, "copper_plate": 2, "circuit": 1},
+		"crafts": ["growing"], "recipe_mode": "fixed", "recipe": "ration", "input_batches": 2, "output_slots": 1, "fluid_capacity": 100,
+		"fluid_ports": [{"cell": [0, 1], "side": "w", "dir": "in"}]
+	},
+	"water_pump": {
+		"name": "Water pump", "kind": "pump", "size": [2, 2], "power_kw": 6, "cost": {"frame": 2, "gear": 4, "circuit": 4},
+		"area": "pond", "requires_stage": "first_rain", "output": "water", "per_second": 20, "fluid_capacity": 100,
+		"fluid_ports": [{"cell": [0, 0], "side": "n", "dir": "out"}]
+	}
+}

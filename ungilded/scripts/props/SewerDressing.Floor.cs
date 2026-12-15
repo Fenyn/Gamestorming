@@ -152,7 +152,7 @@ public partial class SewerDressing
         var board = pass.Board(t);
         var centre = new Vector3(board.X + 0.5f, pass.FloorY(t), board.Y + 0.5f);
         int turn = (int)(MapHash.Hash01(t.X, t.Y, pass.Layout.Seed + SaltTurn) * 4f);
-        FloorClutter.AddDecal(_props!, def, centre, turn, pass.FloorShade(t));
+        FloorClutter.AddDecal(_props!, def, centre, turn, pass.FloorShade(t), pass.Props.Painter);
         _ledger.Add(new DressPlacement(kind, board, board, new Vector2(centre.X, centre.Z), reason));
     }
 
@@ -166,8 +166,8 @@ public partial class SewerDressing
         var centre = new Vector3(board.X + 0.5f, pass.FloorY(t), board.Y + 0.5f)
             + new Vector3(side.X, 0f, side.Y) * Mathf.Min(WallLean, Slack(def));
         bool flip = MapHash.Hash01(t.X, t.Y, seed + SaltTurn) < 0.5f;
-        if (def.Flat) FloorClutter.AddDecal(_props!, def, centre, 0, pass.FloorShade(t));
-        else FloorClutter.AddStanding(_props!, def, centre, flip, pass.FloorShade(t));
+        if (def.Flat) FloorClutter.AddDecal(_props!, def, centre, 0, pass.FloorShade(t), pass.Props.Painter);
+        else FloorClutter.AddStanding(_props!, def, centre, flip, pass.FloorShade(t), pass.Props.Painter);
         _ledger.Add(new DressPlacement(DressKind.Rubble, board, board, new Vector2(centre.X, centre.Z), "wall foot"));
     }
 

@@ -1,15 +1,32 @@
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
+using Ungilded.Combat;
+using Ungilded.UI;
 
 namespace Ungilded.Freeplay;
 
-/// <summary>One hero on the expedition screen: name and class, an HP bar, the held light, spell
-/// resources for a caster, and a row the director fills with the hero's out-of-combat actions.</summary>
+/// <summary>One hero on the expedition screen: name and class, an HP bar, the hero's condition marks, the held light,
+/// spell resources for a caster, and a row the director fills with the hero's out-of-combat actions.</summary>
 public partial class RunHeroCard : PanelContainer
 {
+    [Export] public ConditionIconSet? Icons { get; set; }
+    [Export] public int MarkIconSize { get; set; } = 22;
+
+    /// <summary>Icons before "+N".</summary>
+    [Export] public int MaxMarks { get; set; } = 6;
+
     private Label _name = null!, _class = null!, _health = null!, _casting = null!, _light = null!;
     private ProgressBar _bar = null!;
+    private HBoxContainer _marks = null!;
 
     public HBoxContainer Actions { get; private set; } = null!;
+
+    /// <summary>The icon key of each mark drawn, in order. Spikes read them.</summary>
+    public IReadOnlyList<string> MarkKeys { get; private set; } = System.Array.Empty<string>();
+
+    /// <summary>The marks row's hover.</summary>
+    public string MarksHover => _marks.TooltipText;
 
     public override void _Ready()
     {
@@ -19,12 +36,16 @@ public partial class RunHeroCard : PanelContainer
         _casting = GetNode<Label>("%Casting");
         _light = GetNode<Label>("%Light");
         _bar = GetNode<ProgressBar>("%HealthBar");
+        _marks = GetNode<HBoxContainer>("%Marks");
         Actions = GetNode<HBoxContainer>("%Actions");
     }
 
     /// <summary>Fill the card. An empty <paramref name="casting"/> hides the spell line and an empty
-    /// <paramref name="light"/> hides the light line; <paramref name="lightTip"/> is its hover.</summary>
-    public void Present(string name, string heroClass, int hp, int maxHp, string casting, string light = "", string lightTip = "")
+    /// <paramref name="light"/> hides the light line; <paramref name="lightTip"/> is its hover. <paramref name="marks"/>
+    /// are the hero's conditions as the combat chips show them (<see cref="ConditionMarks.For(PF2e.Core.ICharacter)"/>),
+    /// with the chips' hover: each mark's label and description.</summary>
+    public void Present(string name, string heroClass, int hp, int maxHp, string casting, string light = "", string lightTip = "",
+        IReadOnlyList<ConditionMarkView>? marks = null)
     {
         _name.Text = name;
         _class.Text = heroClass;
@@ -36,5 +57,9 @@ public partial class RunHeroCard : PanelContainer
         _light.Text = light;
         _light.TooltipText = lightTip;
         _light.Visible = light.Length > 0;
+        marks ??= System.Array.Empty<ConditionMarkView>();
+        ConditionMarkRow.Fill(_marks, marks, Icons, MaxMarks, MarkIconSize);
+        _marks.TooltipText = string.Join("\n", marks.Select(m => $"{m.Label}: {m.Description}"));
+        MarkKeys = marks.Select(m => m.IconKey).ToArray();
     }
 }

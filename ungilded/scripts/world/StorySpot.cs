@@ -1,0 +1,86 @@
+using System;
+using Godot;
+
+namespace Ungilded.World;
+
+/// <summary>What sets off a story spot: entering the screen, stepping on the tile, examining it, or
+/// opening the chest that stands on it (examined like an Examine spot).</summary>
+public enum StorySpotKind
+{
+    Enter,
+    Cross,
+    Examine,
+    Chest,
+}
+
+/// <summary>
+/// A tile on a field screen that plays a story beat. The host sets <see cref="ScreenId"/> and
+/// <see cref="Leader"/>; only the leader's body counts. An Examine or Chest spot raises
+/// <see cref="Entered"/> on the interact action while the leader is inside, every other kind as the
+/// leader's body enters.
+/// </summary>
+public partial class StorySpot : Area3D
+{
+    private static readonly StringName InteractAction = Ungilded.UI.InputNames.Interact;
+
+    [Export] public string Id { get; set; } = "";
+
+    [Export] public StorySpotKind Kind { get; set; } = StorySpotKind.Enter;
+
+    [Export] public string BeatId { get; set; } = "";
+
+    /// <summary>Tiles the spot covers, east by south from its north-west tile. The node stands at the
+    /// centre of that area and its box is sized to it.</summary>
+    [Export] public Vector2I Size { get; set; } = Vector2I.One;
+
+    /// <summary>The screen this spot belongs to, set by the host.</summary>
+    public string ScreenId { get; set; } = "";
+
+    /// <summary>The body that sets the spot off. Null means none does.</summary>
+    public Node3D? Leader { get; set; }
+
+    /// <summary>Screen id, spot id, kind, beat id.</summary>
+    public event Action<string, string, StorySpotKind, string>? Entered;
+
+    /// <summary>The leader stepped onto (true) or off (false) an Examine spot, so a host can show
+    /// the key to press.</summary>
+    public event Action<Node3D, bool>? LeaderStanding;
+
+    private bool _leaderInside;
+
+    /// <summary>True while the leader's body is inside the spot.</summary>
+    public bool LeaderInside => _leaderInside;
+
+    public override void _Ready()
+    {
+        BodyEntered += OnBodyEntered;
+        BodyExited += OnBodyExited;
+        SetProcess(IsExamined);
+    }
+
+    /// <summary>True for a spot the interact action sets off (Examine, Chest) rather than contact.</summary>
+    public bool IsExamined => Kind is StorySpotKind.Examine or StorySpotKind.Chest;
+
+    public override void _Process(double delta)
+    {
+        if (!_leaderInside || !InputMap.HasAction(InteractAction)) return;
+        if (Input.IsActionJustPressed(InteractAction)) Raise();
+    }
+
+    private void OnBodyEntered(Node3D body)
+    {
+        if (Leader == null || body != Leader) return;
+        _leaderInside = true;
+        if (!IsExamined) Raise();
+        else LeaderStanding?.Invoke(this, true);
+    }
+
+    private void OnBodyExited(Node3D body)
+    {
+        if (Leader == null || body != Leader) return;
+        _leaderInside = false;
+        if (IsExamined) LeaderStanding?.Invoke(this, false);
+    }
+
+    private void Raise() => Entered?.Invoke(ScreenId, Id, Kind, BeatId);
+}

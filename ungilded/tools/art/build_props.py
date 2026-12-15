@@ -1,0 +1,598 @@
+"""Build chest.glb, ladder.glb and ladder_top.glb from scratch (Blender 4.x/5.x, headless).
+
+    blender -b --factory-startup --python tools/art/build_props.py [-- --blend out.blend]
+
+Measurements and atlas regions come from prop_layout.py, the same table draw_prop_textures.py
+paints from; run that first so props_atlas.png is current. Faces are written in Godot axes
+(+Y up, front -Z) and turned into Blender axes (+Z up) on the way in; the glTF exporter's
++Y-up conversion turns them back. Faces nobody can see (chest bottom, rail feet on the floor,
+band and clasp backs inside the chest, rung ends inside the rails) are not built.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).parent))
+import prop_layout as L  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "assets" / "models" / "props"
+ATLAS = OUT_DIR / "props_atlas.png"
+AW, AH = L.ATLAS_SIZE
+
+
+def to_blender(p):
+    x, y, z = p
+    return Vector((x, -z, y))
+
+
+class MeshBuilder:
+    """Collects faces as (Godot points, atlas pixel UVs, outward hint) and makes one mesh."""
+
+    def __init__(self, name):
+        self.name = name
+        self.faces = []
+
+    def face(self, pts, uvs, outward, mat=0):
+        pts = [Vector(p) for p in pts]
+        n = Vector((0, 0, 0))
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            n += a.cross(b)
+        if n.dot(Vector(outward)) < 0:
+            pts, uvs = pts[::-1], uvs[::-1]
+        self.faces.append((pts, uvs, mat))
+
+    def build(self, *materials):
+        mesh = bpy.data.meshes.new(self.name)
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new("UVMap")
+        used = sorted({m for _, _, m in self.faces})
+        for pts, uvs, mat in self.faces:
+            f = bm.faces.new([bm.verts.new(to_blender(p)) for p in pts])
+            f.material_index = used.index(mat)
+            for loop, (u, v) in zip(f.loops, uvs):
+                loop[uv].uv = (u / AW, 1.0 - v / AH)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+        bm.to_mesh(mesh)
+        bm.free()
+        for p in mesh.polygons:
+            p.use_smooth = False
+        for m in used:
+            mesh.materials.append(materials[m])
+        obj = bpy.data.objects.new(self.name, mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        return obj
+
+
+def region_uv(name, fu, fv):
+    """Pixel coords inside a region from fractions across (fu) and down (fv)."""
+    x, y, w, h = L.REGIONS[name]
+    return (x + fu * w, y + fv * h)
+
+
+def rect(b, name, corners, fus, fvs, outward):
+    b.face(corners, [region_uv(name, u, v) for u, v in zip(fus, fvs)], outward)
+
+
+def newell(pts):
+    n = Vector((0, 0, 0))
+    for a, c in zip(pts, pts[1:] + pts[:1]):
+        n += Vector(a).cross(Vector(c))
+    return n.normalized()
+
+
+def swatch(b, pts, name, outward, origin=None, mat=0):
+    """Map a planar face onto a region at 64 texels per metre, world aligned: texel rows run
+    down the face (toward +Z on a level face). Without an origin the face's own top-left corner
+    sits on the region's top-left corner. A face larger than its region is a build error."""
+    n = newell(pts)
+    if n.dot(Vector(outward)) < 0:
+        n = -n
+    down = Vector((0, -1, 0)) if abs(n.y) < 0.9 else Vector((0, 0, 1))
+    down = (down - n * down.dot(n)).normalized()
+    u = down.cross(n).normalized() if abs(n.y) < 0.9 else Vector((1, 0, 0))
+    proj = [(Vector(p).dot(u), Vector(p).dot(down)) for p in pts]
+    if origin is None:
+        a0, c0 = min(a for a, _ in proj), min(c for _, c in proj)
+    else:
+        a0, c0 = Vector(origin).dot(u), Vector(origin).dot(down)
+    x, y, w, h = L.REGIONS[name]
+    uvs = []
+    for a, c in proj:
+        pu, pv = (a - a0) * L.PPM, (c - c0) * L.PPM
+        if pu < -0.6 or pv < -0.6 or pu > w + 0.6 or pv > h + 0.6:
+            raise ValueError(f"{b.name}: face runs off region {name} ({pu:.1f}, {pv:.1f} of {w} x {h})")
+        uvs.append((x + min(max(pu, 0), w), y + min(max(pv, 0), h)))
+    b.face(pts, uvs, outward, mat)
+
+
+def box(b, lo, hi, name, skip=(), names=None, origins=None):
+    """Axis box; skip lists hidden faces by '-x', '+x', '-y', '+y', '-z', '+z'."""
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    faces = {
+        "-x": [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)],
+        "+x": [(x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)],
+        "-y": [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)],
+        "+y": [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)],
+        "-z": [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)],
+        "+z": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
+    }
+    axes = {"x": 0, "y": 1, "z": 2}
+    for key, pts in faces.items():
+        if key in skip:
+            continue
+        out = [0, 0, 0]
+        out[axes[key[1]]] = 1 if key[0] == "+" else -1
+        swatch(b, pts, (names or {}).get(key, name), out, (origins or {}).get(key))
+
+
+def oriented_box(b, centre_a, centre_b, side, up, half, name, skip_ends=(True, True)):
+    """A bar from centre_a to centre_b with a square section of half-width half; side and up
+    span the section. Ends listed in skip_ends are hidden inside what they join."""
+    a, c = Vector(centre_a), Vector(centre_b)
+    s, t = Vector(side).normalized() * half, Vector(up).normalized() * half
+    ring = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    pa = [a + s * i + t * j for i, j in ring]
+    pb = [c + s * i + t * j for i, j in ring]
+    for k in range(4):
+        q = [pa[k], pa[(k + 1) % 4], pb[(k + 1) % 4], pb[k]]
+        mid = (q[0] + q[1]) / 2 - a
+        swatch(b, [tuple(v) for v in q], name, tuple(mid))
+    axis = c - a
+    if not skip_ends[0]:
+        swatch(b, [tuple(v) for v in pa], name, tuple(-axis))
+    if not skip_ends[1]:
+        swatch(b, [tuple(v) for v in pb], name, tuple(axis))
+
+
+def loop_quads(b, loop_a, loop_b, name, outward_of, closed=True, mat=0):
+    """Quads between two point loops of equal length; outward_of(quad) gives each hint."""
+    n = len(loop_a)
+    for k in range(n if closed else n - 1):
+        q = [loop_a[k], loop_a[(k + 1) % n], loop_b[(k + 1) % n], loop_b[k]]
+        swatch(b, q, name, outward_of(q), mat=mat)
+
+
+def centre_of(pts):
+    return sum((Vector(p) for p in pts), Vector()) / len(pts)
+
+
+# --- chest -----------------------------------------------------------------------------
+
+def offset_path(path, d):
+    """Offset an open (z, y) polyline by d along its outward side (left of travel), mitred."""
+    def nrm(a, b):
+        dz, dy = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(dz, dy)
+        return (-dy / ln, dz / ln)
+    segs = list(zip(path, path[1:]))
+    norms = [nrm(a, b) for a, b in segs]
+    out = []
+    for i, p in enumerate(path):
+        if i == 0 or i == len(path) - 1:
+            n = norms[0] if i == 0 else norms[-1]
+            out.append((p[0] + n[0] * d, p[1] + n[1] * d))
+            continue
+        n1, n2 = norms[i - 1], norms[i]
+        m = (n1[0] + n2[0], n1[1] + n2[1])
+        ml = math.hypot(*m)
+        m = (m[0] / ml, m[1] / ml)
+        k = d / (m[0] * n1[0] + m[1] * n1[1])
+        out.append((p[0] + m[0] * k, p[1] + m[1] * k))
+    return out
+
+
+def build_chest(mat):
+    b = MeshBuilder("Chest")
+    bw, bd, bh = L.BODY_W / 2, L.BODY_D / 2, L.BODY_H
+    # Body: four sides; the top is under the lid and the bottom on the floor.
+    rect(b, "body_front", [(-bw, 0, -bd), (bw, 0, -bd), (bw, bh, -bd), (-bw, bh, -bd)],
+         [1, 0, 0, 1], [1, 1, 0, 0], (0, 0, -1))
+    rect(b, "body_front", [(-bw, 0, bd), (bw, 0, bd), (bw, bh, bd), (-bw, bh, bd)],
+         [0, 1, 1, 0], [1, 1, 0, 0], (0, 0, 1))
+    for sx in (-1, 1):
+        rect(b, "body_side", [(sx * bw, 0, -bd), (sx * bw, 0, bd), (sx * bw, bh, bd), (sx * bw, bh, -bd)],
+             [0, 1, 1, 0], [1, 1, 0, 0], (sx, 0, 0))
+
+    # Lid: five boards around the bevelled profile, iron end plates, and an underside.
+    lw = L.LID_W / 2
+    prof = L.lid_profile()
+    x, y, w, h = L.REGIONS["lid"]
+    for k, ((z0, y0), (z1, y1)) in enumerate(zip(prof, prof[1:])):
+        out = (0, z1 - z0, -(y1 - y0))  # left of travel in (z, y) is outward
+        b.face([(-lw, y0, z0), (lw, y0, z0), (lw, y1, z1), (-lw, y1, z1)],
+               [(x, y + L.LID_ROWS[k]), (x + w, y + L.LID_ROWS[k]),
+                (x + w, y + L.LID_ROWS[k + 1]), (x, y + L.LID_ROWS[k + 1])], out)
+    cx, cy, cw, ch = L.REGIONS["lid_cap"]
+    for sx in (-1, 1):
+        pts = [(sx * lw, py, pz) for pz, py in prof]
+        uvs = [(cx + (pz + L.LID_D / 2) / L.LID_D * cw, cy + (L.LID_TOP - py) / (L.LID_TOP - L.BODY_H) * ch)
+               for pz, py in prof]
+        b.face(pts, uvs, (sx, 0, 0))
+    ld = L.LID_D / 2
+    line = (x + 1, y + 0.5)
+    b.face([(-lw, bh, -ld), (lw, bh, -ld), (lw, bh, ld), (-lw, bh, ld)], [line] * 4, (0, -1, 0))
+
+    # Bands: the outer path up the front strap, over the lid and down the back, plus the two
+    # side walls down to an inner path BAND_T inside the chest.
+    outer = L.band_profile()
+    inner = offset_path(outer, -L.BAND_T)
+    rows = L.BAND_ROWS
+    bx, by, bwid, _ = L.REGIONS["band"]
+    sx_, sy_, swid, _ = L.REGIONS["band_side"]
+    hw = L.BAND_W / 2
+    for c in (-L.BAND_X, L.BAND_X):
+        for k in range(len(outer) - 1):
+            (z0, y0), (z1, y1) = outer[k], outer[k + 1]
+            (iz0, iy0), (iz1, iy1) = inner[k], inner[k + 1]
+            nz, ny = -(y1 - y0), (z1 - z0)  # left of travel in (z, y) is outward
+            b.face([(c - hw, y0, z0), (c + hw, y0, z0), (c + hw, y1, z1), (c - hw, y1, z1)],
+                   [(bx, by + rows[k]), (bx + bwid, by + rows[k]), (bx + bwid, by + rows[k + 1]), (bx, by + rows[k + 1])],
+                   (0, ny, nz))
+            for side in (-1, 1):
+                sxp = c + side * hw
+                b.face([(sxp, y0, z0), (sxp, y1, z1), (sxp, iy1, iz1), (sxp, iy0, iz0)],
+                       [(sx_, sy_ + rows[k]), (sx_, sy_ + rows[k + 1]), (sx_ + swid, sy_ + rows[k + 1]), (sx_ + swid, sy_ + rows[k])],
+                       (side, 0, 0))
+
+    # Clasp: a hasp plate over the lid seam; its back sits inside the body and lid.
+    cw2 = L.CLASP_W / 2
+    (y0, y1), (zf, zb) = L.CLASP_Y, L.CLASP_Z
+    rect(b, "clasp", [(-cw2, y0, zf), (cw2, y0, zf), (cw2, y1, zf), (-cw2, y1, zf)],
+         [1, 0, 0, 1], [1, 1, 0, 0], (0, 0, -1))
+    for sx in (-1, 1):
+        rect(b, "clasp_edge", [(sx * cw2, y0, zf), (sx * cw2, y0, zb), (sx * cw2, y1, zb), (sx * cw2, y1, zf)],
+             [0, 1, 1, 0], [1, 1, 0, 0], (sx, 0, 0))
+    for yy, sy in ((y0, -1), (y1, 1)):
+        rect(b, "clasp_edge", [(-cw2, yy, zf), (cw2, yy, zf), (cw2, yy, zb), (-cw2, yy, zb)],
+             [0, 0, 1, 1], [0, 1, 1, 0], (0, sy, 0))
+    return b.build(mat)
+
+
+# --- ladders ---------------------------------------------------------------------------
+
+def build_ladder(mat, name, height, lean_deg, rung_ys, back_at_top, rail_row0=0.0):
+    """Two rails and rungs. Rails lean lean_deg back toward -Z; the rails' back faces reach
+    z = back_at_top at the top end. Rail texture rows count from the top end of the long rail."""
+    b = MeshBuilder(name)
+    tan, cos = math.tan(math.radians(lean_deg)), math.cos(math.radians(lean_deg))
+    sin = math.sin(math.radians(lean_deg))
+    th = L.RAIL / cos
+
+    def zb(y):
+        return back_at_top + (height - y) * tan
+
+    def row(y):
+        return rail_row0 + (height - y) / cos * L.PPM
+
+    hw = L.LADDER_W / 2
+    for side in (-1, 1):
+        xo, xi = side * hw, side * (hw - L.RAIL)
+        x_lo, x_hi = min(xo, xi), max(xo, xi)
+        faces = {
+            "rail_front": ([(x_lo, 0, zb(0) + th), (x_hi, 0, zb(0) + th), (x_hi, height, zb(height) + th), (x_lo, height, zb(height) + th)],
+                           (0, sin, cos)),
+            "rail_back": ([(x_lo, 0, zb(0)), (x_hi, 0, zb(0)), (x_hi, height, zb(height)), (x_lo, height, zb(height))],
+                          (0, -sin, -cos)),
+            "rail_outer": ([(xo, 0, zb(0)), (xo, 0, zb(0) + th), (xo, height, zb(height) + th), (xo, height, zb(height))],
+                           (side, 0, 0)),
+            "rail_inner": ([(xi, 0, zb(0)), (xi, 0, zb(0) + th), (xi, height, zb(height) + th), (xi, height, zb(height))],
+                           (-side, 0, 0)),
+        }
+        for reg, (pts, out) in faces.items():
+            x, y, w, _ = L.REGIONS[reg]
+            uvs = [(x, y + row(0)), (x + w, y + row(0)), (x + w, y + row(height)), (x, y + row(height))]
+            b.face(pts, uvs, out)
+        rect(b, "rail_top", [(x_lo, height, zb(height)), (x_hi, height, zb(height)),
+                             (x_hi, height, zb(height) + th), (x_lo, height, zb(height) + th)],
+             [0, 1, 1, 0], [0, 0, 1, 1], (0, 1, 0))
+
+    # Rungs: section turned with the lean, centred on the rail centre line, ends in the rails.
+    ax, ay = (cos, -sin)          # along the rail, upward, in (y, z)
+    nx, ny = (sin, cos)           # across the rail, toward +Z, in (y, z)
+    rx = hw - L.RAIL + L.RUNG_EMBED
+    for yr in rung_ys:
+        cy, cz = yr, zb(yr) + th / 2
+        hh, ht = L.RUNG_H / 2, L.RUNG_T / 2
+
+        def corner(sa, sn):
+            return (cy + sa * hh * ax + sn * ht * nx, cz + sa * hh * ay + sn * ht * ny)
+        quads = {
+            "rung_top": ((corner(1, -1), corner(1, 1)), (ax, ay)),
+            "rung_front": ((corner(1, 1), corner(-1, 1)), (nx, ny)),
+            "rung_bottom": ((corner(-1, 1), corner(-1, -1)), (-ax, -ay)),
+            "rung_back": ((corner(-1, -1), corner(1, -1)), (-nx, -ny)),
+        }
+        for reg, (((y0, z0), (y1, z1)), (oy, oz)) in quads.items():
+            rect(b, reg, [(-rx, y0, z0), (rx, y0, z0), (rx, y1, z1), (-rx, y1, z1)],
+                 [0, 1, 1, 0], [0, 0, 1, 1], (0, oy, oz))
+    return b.build(mat)
+
+
+# --- batch 2: the wall face is z = 0, the room -Z ---------------------------------------
+
+def ngon(cx, cy, cz, r, sides, start_deg, plane="xz"):
+    pts = []
+    for k in range(sides):
+        a = math.radians(start_deg + k * 360.0 / sides)
+        if plane == "xz":
+            pts.append((cx + r * math.cos(a), cy, cz + r * math.sin(a)))
+        else:
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a), cz))
+    return pts
+
+
+def radial(axis_point, axis):
+    """Outward hint for quads around an axis through axis_point."""
+    p0, d = Vector(axis_point), Vector(axis).normalized()
+
+    def f(q):
+        v = centre_of(q) - p0
+        return tuple(v - d * v.dot(d))
+    return f
+
+
+def inward(axis_point, axis):
+    out = radial(axis_point, axis)
+    return lambda q: tuple(-Vector(out(q)))
+
+
+def build_torch_bracket(mat):
+    b = MeshBuilder("TorchBracket")
+    pw, ph, pt = L.BRACKET_PLATE[0] / 2, L.BRACKET_PLATE[1] / 2, L.BRACKET_PLATE[2]
+    box(b, (-pw, -ph, -pt), (pw, ph, 0), "sw_iron", skip=("+z",),
+        names={"-z": "bracket_plate"}, origins={"-z": (-pw, ph, -pt)})
+    ro, ri = L.BRACKET_RING_R
+    rz, rh = L.BRACKET_RING_Z, L.BRACKET_RING_H / 2
+    ha = L.BRACKET_ARM / 2
+    arm_end = rz + (ro + ri) / 2 * math.cos(math.radians(30))  # between the ring's two back flats
+    box(b, (-ha, -ha, arm_end), (ha, ha, -pt), "sw_iron", skip=("+z", "-z"))
+    lo_o, hi_o = ngon(0, -rh, rz, ro, 6, 0), ngon(0, rh, rz, ro, 6, 0)
+    lo_i, hi_i = ngon(0, -rh, rz, ri, 6, 0), ngon(0, rh, rz, ri, 6, 0)
+    axis = ((0, 0, rz), (0, 1, 0))
+    loop_quads(b, lo_o, hi_o, "sw_iron", radial(*axis))
+    loop_quads(b, lo_i, hi_i, "sw_iron_dark", inward(*axis))
+    loop_quads(b, hi_o, hi_i, "sw_iron", lambda q: (0, 1, 0))
+    loop_quads(b, lo_o, lo_i, "sw_iron", lambda q: (0, -1, 0))
+    # The torch itself: a wooden shaft through the ring with a pitch-wrapped head on top. The
+    # flame sprite stands on the head. The shaft top hides inside the head, the head bottom
+    # is seen from below.
+    hs, (s0, s1) = L.BRACKET_SHAFT / 2, L.BRACKET_SHAFT_Y
+    box(b, (-hs, s0, rz - hs), (hs, s1, rz + hs), "sw_wood", skip=("+y",))
+    hh, (h0, h1) = L.BRACKET_HEAD / 2, L.BRACKET_HEAD_Y
+    box(b, (-hh, h0, rz - hh), (hh, h1, rz + hh), "sw_coals")
+    return b.build(mat)
+
+
+def build_brazier(mat):
+    b = MeshBuilder("Brazier")
+    rim, base = L.BRAZIER_RIM_R, L.BRAZIER_BASE_R
+    y0, y1, wall = L.BRAZIER_BASE_Y, L.BRAZIER_RIM_Y, L.BRAZIER_WALL
+
+    def outer_r(y):
+        return base + (y - y0) / (y1 - y0) * (rim - base)
+    axis = ((0, 0, 0), (0, 1, 0))
+    bottom = ngon(0, y0, 0, base, 8, 0)
+    top_o = ngon(0, y1, 0, rim, 8, 0)
+    top_i = ngon(0, y1, 0, rim - wall, 8, 0)
+    floor_i = ngon(0, L.BRAZIER_COALS_Y, 0, outer_r(L.BRAZIER_COALS_Y) - wall, 8, 0)
+    loop_quads(b, bottom, top_o, "sw_iron", radial(*axis))
+    loop_quads(b, top_o, top_i, "sw_iron", lambda q: (0, 1, 0))
+    loop_quads(b, top_i, floor_i, "sw_iron_dark", inward(*axis))
+    swatch(b, bottom, "sw_iron_dark", (0, -1, 0))
+    mound = (0, L.BRAZIER_COALS_Y + 0.03, 0)
+    for k in range(8):
+        swatch(b, [floor_i[k], floor_i[(k + 1) % 8], mound], "sw_coals", (0, 1, 0))
+    # Three legs, one at the back (+Z) and two at the front, splayed at the foot. Each sits
+    # half into the bowl wall near the rim and stands above it.
+    hl = L.BRAZIER_LEG / 2
+    foot_r, top_r = L.BRAZIER_LEG_R
+    legs = []
+    for deg in (90, 210, 330):
+        d = Vector((math.cos(math.radians(deg)), 0, math.sin(math.radians(deg))))
+        tang = Vector((0, 1, 0)).cross(d)
+        foot, top = d * foot_r, d * top_r + Vector((0, L.BRAZIER_TOP, 0))
+        oriented_box(b, foot, top, tang, d, hl, "sw_iron", skip_ends=(True, False))
+        legs.append(d * (foot_r + (top_r - foot_r) * L.BRAZIER_RING_Y / L.BRAZIER_TOP) + Vector((0, L.BRAZIER_RING_Y, 0)))
+    for k in range(3):
+        a, c = legs[k], legs[(k + 1) % 3]
+        side = (c - a).cross(Vector((0, 1, 0)))
+        oriented_box(b, a, c, side, (0, 1, 0), 0.01, "sw_iron")
+    return b.build(mat)
+
+
+def build_pipe_outlet(mat, void):
+    b = MeshBuilder("PipeOutlet")
+    hw, t = L.OUTLET_W / 2, L.OUTLET_T
+    box(b, (-hw, 0, -t), (hw, L.OUTLET_W, 0), "sw_stone", skip=("+z", "-y"),
+        names={"-z": "outlet_face"}, origins={"-z": (-hw, L.OUTLET_W, -t)})
+    cy = L.OUTLET_PIPE_Y
+    sec = 1 / math.cos(math.radians(22.5))
+    a_out, a_in = L.OUTLET_PIPE
+    a_fl = a_out + 0.02
+    fl_z = -t - 0.025
+    axis = ((0, cy, 0), (0, 0, 1))
+
+    def ring(apothem, z):
+        return ngon(0, cy, z, apothem * sec, 8, 22.5 - 90, plane="xy")
+    flange_back, flange_front = ring(a_fl, -t), ring(a_fl, fl_z)
+    pipe_back, pipe_front = ring(a_out, fl_z + 0.01), ring(a_out, -L.OUTLET_OUT)
+    lip_in, cap = ring(a_in, -L.OUTLET_OUT), ring(a_in, L.OUTLET_CAP_Z)
+    loop_quads(b, flange_back, flange_front, "sw_iron", radial(*axis))
+    loop_quads(b, flange_front, ring(a_out, fl_z), "sw_iron", lambda q: (0, 0, -1))
+    loop_quads(b, pipe_back, pipe_front, "sw_iron", radial(*axis))
+    loop_quads(b, pipe_front, lip_in, "sw_iron", lambda q: (0, 0, -1))
+    loop_quads(b, lip_in, cap, "sw_iron_dark", inward(*axis))
+    b.face(cap, [(0, 0)] * len(cap), (0, 0, -1), mat=1)
+    return b.build(mat, void)
+
+
+def build_sluice_lever(mat):
+    b = MeshBuilder("SluiceLever")
+    pw, ph, pt = L.LEVER_PLATE[0] / 2, L.LEVER_PLATE[1], L.LEVER_PLATE[2]
+    box(b, (-pw, 0, -pt), (pw, ph, 0), "sw_iron", skip=("+z", "-y"),
+        names={"-z": "lever_plate"}, origins={"-z": (-pw, ph, -pt)})
+    hx, hy, hz = L.LEVER_HUB[0] / 2, L.LEVER_HUB[1] / 2, L.LEVER_HUB[2]
+    py = L.LEVER_PIVOT_Y
+    box(b, (-hx, py - hy, -pt - hz), (hx, py + hy, -pt), "sw_iron", skip=("+z",))
+    tilt = math.radians(L.LEVER_TILT_DEG)
+    d = Vector((-math.sin(tilt), math.cos(tilt), 0))
+    pivot = Vector((0, py, -L.LEVER_OFF))
+    tip = pivot + d * L.LEVER_LEN
+    oriented_box(b, pivot, tip, (0, 0, 1), d.cross(Vector((0, 0, 1))), L.LEVER_BAR / 2, "sw_iron",
+                 skip_ends=(False, True))
+    k = L.LEVER_KNOB / 2
+    box(b, (tip.x - k, tip.y - k, tip.z - k), (tip.x + k, tip.y + k, tip.z + k), "sw_brass")
+    return b.build(mat)
+
+
+def arch_inner(bottom_y):
+    """Opening outline in (x, y): up the left jamb, over the arch, down the right jamb."""
+    r, s = L.ARCH_OPEN_W / 2, L.ARCH_SPRING
+    pts = [(-r, bottom_y)]
+    for k in range(L.ARCH_SEGS + 1):
+        a = math.radians(180 - k * 180 / L.ARCH_SEGS)
+        pts.append((r * math.cos(a), s + r * math.sin(a)))
+    pts.append((r, bottom_y))
+    return pts
+
+
+def build_stair_mouth(mat, void):
+    b = MeshBuilder("StairMouth")
+    hw, H, s, fz = L.ARCH_W / 2, L.ARCH_H, L.ARCH_SPRING, L.ARCH_FACE_Z
+    ro = L.ARCH_OPEN_W / 2
+    face_origin = (-hw, H, fz)
+
+    # Facing: two jambs and one piece per arch segment, out to the frame's outer edge.
+    for sx in (-1, 1):
+        swatch(b, [(sx * hw, 0, fz), (sx * ro, 0, fz), (sx * ro, s, fz), (sx * hw, s, fz)],
+               "arch_face", (0, 0, -1), face_origin)
+    arc = arch_inner(0)[1:-1]
+
+    def hit(x, y):
+        dx, dy = x, y - s
+        t = min(hw / abs(dx) if abs(dx) > 1e-6 else 1e9, (H - s) / dy if dy > 1e-6 else 1e9)
+        return (dx * t, s + dy * t)
+    for k in range(len(arc) - 1):
+        (x0, y0), (x1, y1) = arc[k], arc[k + 1]
+        o0, o1 = hit(x0, y0), hit(x1, y1)
+        poly = [(x0, y0), (x1, y1), o1]
+        for cx in (-hw, hw):  # a frame corner between the two rays joins the piece
+            corner = (cx, H)
+            a0 = math.atan2(o0[1] - s, o0[0])
+            a1 = math.atan2(o1[1] - s, o1[0])
+            ac = math.atan2(H - s, cx)
+            if min(a0, a1) < ac < max(a0, a1):
+                poly.append(corner)
+        poly.append(o0)
+        swatch(b, [(x, y, fz) for x, y in poly], "arch_face", (0, 0, -1), face_origin)
+    for sx in (-1, 1):
+        swatch(b, [(sx * hw, 0, fz), (sx * hw, 0, 0), (sx * hw, H, 0), (sx * hw, H, fz)], "sw_stone", (sx, 0, 0))
+    for k in range(3):  # the top edge in three lengths, each inside the swatch
+        xa, xb = -hw + k * 2 * hw / 3, -hw + (k + 1) * 2 * hw / 3
+        swatch(b, [(xa, H, fz), (xb, H, fz), (xb, H, 0), (xa, H, 0)], "sw_stone", (0, 1, 0))
+
+    # Reveal: dressed stone through the frame, then the darker passage to the back.
+    def reveal(z0, z1, bottom, name):
+        outline = arch_inner(bottom)
+        near = [(x, y, z0) for x, y in outline]
+        far = [(x, y, z1) for x, y in outline]
+        for k in range(len(outline) - 1):
+            q = [near[k], near[k + 1], far[k + 1], far[k]]
+            mx = (outline[k][0] + outline[k + 1][0]) / 2
+            my = (outline[k][1] + outline[k + 1][1]) / 2
+            hint = (-mx, s - my, 0) if my > s + 1e-6 else (-mx, 0, 0)
+            swatch(b, q, name, hint)
+    reveal(fz, L.ARCH_FRAME_Z, 0, "sw_stone")
+    reveal(L.ARCH_FRAME_Z, L.STAIR_BACK_Z, -L.STAIR_DROP, "sw_stone_dark")
+    swatch(b, [(-ro, 0, fz), (ro, 0, fz), (ro, 0, L.ARCH_FRAME_Z), (-ro, 0, L.ARCH_FRAME_Z)], "tread_top", (0, 1, 0))
+
+    # Treads going down into the wall.
+    for k in range(L.TREADS):
+        z0 = L.ARCH_FRAME_Z + k * L.TREAD_D
+        ya, yb = -k * L.TREAD_RISE, -(k + 1) * L.TREAD_RISE
+        swatch(b, [(-ro, ya, z0), (ro, ya, z0), (ro, yb, z0), (-ro, yb, z0)], "tread_riser", (0, 0, -1), (-ro, ya, z0))
+        swatch(b, [(-ro, yb, z0), (ro, yb, z0), (ro, yb, z0 + L.TREAD_D), (-ro, yb, z0 + L.TREAD_D)],
+               "tread_top", (0, 1, 0), (-ro, yb, z0))
+    back = [(x, y, L.STAIR_BACK_Z) for x, y in arch_inner(-L.STAIR_DROP)]
+    b.face(back, [(0, 0)] * len(back), (0, 0, -1), mat=1)
+
+    # Plinths at the jamb feet, imposts at the springing, the keystone at the crown.
+    dz = L.ARCH_DETAIL_Z
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * hw, sx * ro))
+        box(b, (x0, 0, dz), (x1, 0.22, fz), "sw_stone", skip=("+z", "-y"))
+        box(b, (x0, s - 0.04, dz), (x1, s + 0.04, fz), "sw_stone", skip=("+z",))
+    box(b, (-0.08, H - 0.22, dz), (0.08, H, fz), "sw_stone", skip=("+z",))
+    return b.build(mat, void)
+
+
+# --- material and export ---------------------------------------------------------------
+
+def atlas_material():
+    mat = bpy.data.materials.new("props_atlas")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(ATLAS))
+    tex.interpolation = "Closest"
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.9
+    bsdf.inputs["Metallic"].default_value = 0.0
+    return mat
+
+
+def void_material():
+    """Black for the dark backs of openings. Godot maps it to props_void.tres (unshaded)."""
+    mat = bpy.data.materials.new("props_void")
+    mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (0.0103, 0.0070, 0.0052, 1.0)  # #1a1410, linear
+    bsdf.inputs["Roughness"].default_value = 1.0
+    return mat
+
+
+def export(obj, path):
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True,
+                              export_yup=True, export_apply=True, export_materials="EXPORT")
+
+
+def tri_count(obj):
+    return sum(len(p.vertices) - 2 for p in obj.data.polygons)
+
+
+def main():
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    mat = atlas_material()
+    chest = build_chest(mat)
+    ladder = build_ladder(mat, "Ladder", L.LADDER_H, L.LEAN_DEG, L.RUNG_YS, back_at_top=0.0)
+    top = build_ladder(mat, "LadderTop", L.TOP_H, 0.0, L.TOP_RUNG_YS, back_at_top=-L.RAIL / 2)
+    void = void_material()
+    models = [(chest, "chest.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"),
+              (build_torch_bracket(mat), "torch_bracket.glb"), (build_brazier(mat), "brazier.glb"),
+              (build_pipe_outlet(mat, void), "pipe_outlet.glb"), (build_sluice_lever(mat), "sluice_lever.glb"),
+              (build_stair_mouth(mat, void), "stair_mouth.glb")]
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for obj, file in models:
+        export(obj, OUT_DIR / file)
+        pts = [Vector((v.co.x, v.co.z, -v.co.y)) for v in obj.data.vertices]  # Godot axes
+        lo = Vector([min(p[i] for p in pts) for i in range(3)])
+        hi = Vector([max(p[i] for p in pts) for i in range(3)])
+        print(f"[build] {file}: tris {tri_count(obj)}, min ({lo.x:.3f}, {lo.y:.3f}, {lo.z:.3f}) "
+              f"size ({hi.x - lo.x:.3f}, {hi.y - lo.y:.3f}, {hi.z - lo.z:.3f})")
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--blend" in argv:
+        bpy.ops.wm.save_as_mainfile(filepath=argv[argv.index("--blend") + 1], copy=True)
+
+
+if __name__ == "__main__":
+    main()

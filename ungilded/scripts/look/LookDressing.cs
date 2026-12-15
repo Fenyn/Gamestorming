@@ -7,10 +7,82 @@ namespace Ungilded.Look;
 /// <summary>What a dressing needs from a finished terrain build. <see cref="Skirt"/> is the board
 /// plus its halo; <see cref="SkirtHeights"/> reads in skirt tile coordinates. <see cref="Cutaway"/>
 /// hides a wall prop while its wall is cut (track it by its skirt tile), or is null when the biome
-/// cuts nothing.</summary>
+/// cuts nothing. <see cref="Field"/> marks a walkable field segment, which has no opening camera
+/// view to favour. <see cref="Torches"/> are hand-placed torches; inside the board rects of
+/// <see cref="AuthoredRooms"/> (the rooms whose screens place torches by hand) the dressing's own
+/// torch rules are off.</summary>
 public sealed record DressingContext(
     MapLayout Board, SkirtResult Skirt, TerrainHeightMap SkirtHeights, float HeightScale,
-    TerrainCutaway? Cutaway = null);
+    TerrainCutaway? Cutaway = null, bool Field = false,
+    System.Collections.Generic.IReadOnlyList<AuthoredTorch>? Torches = null,
+    System.Collections.Generic.IReadOnlyList<Rect2I>? AuthoredRooms = null,
+    System.Collections.Generic.IReadOnlyList<ClimbSite>? Climbs = null,
+    System.Collections.Generic.IReadOnlyList<PropSite>? Props = null);
+
+/// <summary>An interactable a screen places by hand. The numbers are the text format's.</summary>
+public enum PropKind
+{
+    Skeleton = 0,
+    Sigil = 1,
+    Sluice = 2,
+    Grate = 3,
+    Chest = 4,
+
+    /// <summary>A fire bowl standing free on its tile, lighting the rules from that tile as a
+    /// torch does. Battle boards place it (<see cref="Ungilded.Combat.CombatSetup.Braziers"/>).</summary>
+    Brazier = 5,
+}
+
+/// <summary>An authored interactable: its floor <see cref="Tile"/> in board coordinates, its
+/// <see cref="Kind"/>, and the <see cref="Side"/> of the tile its wall is on (as
+/// <see cref="ClimbSite.WallSide"/>), or <see cref="ClimbSite.NoWall"/>.</summary>
+public readonly record struct PropSite(Vector2I Tile, PropKind Kind, int Side)
+{
+    /// <summary>The step from the floor tile to its wall, or zero when it has none.</summary>
+    public Vector2I ToWall => Side == ClimbSite.NoWall ? Vector2I.Zero : new AuthoredTorch(Tile, Side, 0f).Normal;
+}
+
+/// <summary>Which way a climb exit leads from its floor.</summary>
+public enum ClimbKind
+{
+    Up,
+    Down,
+
+    /// <summary>A screen built alone cannot tell which way its jump exits lead: a ladder or stair
+    /// mouth only, with no hole decal and no light shaft.</summary>
+    Unknown,
+}
+
+/// <summary>A climb exit the dressing marks: its floor <see cref="Tile"/> in board coordinates,
+/// <see cref="Kind"/>, and the <see cref="WallSide"/> its ladder or steps stand on (the side of the
+/// tile the wall is on: <see cref="AuthoredTorch.North"/> 0, East 1, South 2, West 3), or
+/// <see cref="NoWall"/>. <see cref="Stairs"/> is set where the exit line says <c>stairs</c>: stone
+/// steps in the wall instead of a ladder.</summary>
+public readonly record struct ClimbSite(Vector2I Tile, ClimbKind Kind, int WallSide, bool Stairs = false)
+{
+    public const int NoWall = -1;
+
+    /// <summary>The step from the floor tile to the wall it leans on, or zero for stairs.</summary>
+    public Vector2I ToWall => WallSide == NoWall ? Vector2I.Zero : new AuthoredTorch(Tile, WallSide, 0f).Normal;
+}
+
+/// <summary>A torch a screen places by hand: its wall <see cref="Tile"/> in board coordinates, the
+/// <see cref="Face"/> it hangs on (the side that looks onto floor: 0 north, 1 east, 2 south, 3 west;
+/// north is -y on the board, -z in the world) and its <see cref="Height"/> in metres above that
+/// floor, or 0 for the dressing's default.</summary>
+public readonly record struct AuthoredTorch(Vector2I Tile, int Face, float Height)
+{
+    public const int North = 0, East = 1, South = 2, West = 3;
+
+    /// <summary>The face's outward step on the board: from the wall tile to the floor it looks onto.</summary>
+    public Vector2I Normal => Face switch
+    {
+        North => new Vector2I(0, -1),
+        East => new Vector2I(1, 0),
+        South => new Vector2I(0, 1),
+        _ => new Vector2I(-1, 0),
+    };
+}
 
 /// <summary>
 /// Props and effects a look places on each board it lights (wall torches, drips, wall fixtures).
@@ -18,6 +90,7 @@ public sealed record DressingContext(
 /// it. <see cref="TerrainStage"/> calls <see cref="Dress"/> after every terrain build and
 /// <see cref="Clear"/> before the next.
 /// </summary>
+[Tool]
 public abstract partial class LookDressing : Node3D
 {
     /// <summary>Place this board's props. <paramref name="haloShade"/> is the look's brightness
@@ -30,6 +103,11 @@ public abstract partial class LookDressing : Node3D
     /// <summary>The lights the last <see cref="Dress"/> placed, each with the board tile it lights
     /// from. The combat rules take the board's light levels from these.</summary>
     public virtual System.Collections.Generic.IReadOnlyList<PlacedLight> PlacedLights => System.Array.Empty<PlacedLight>();
+
+    /// <summary>The flickering torch lights the last <see cref="Dress"/> placed, each with the board
+    /// tile in front of its wall. A field host dims those outside the active room.</summary>
+    public virtual System.Collections.Generic.IReadOnlyList<Ungilded.Props.PlacedTorch> TorchLights
+        => System.Array.Empty<Ungilded.Props.PlacedTorch>();
 }
 
 /// <summary>A light a dressing placed: the board tile (board coordinates; a halo tile may lie

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PF2e.Core;
+using PF2e.Data;
 using PF2e.RuleEvents.Reactions;
 using PF2e.Utilities;
 
@@ -19,7 +20,9 @@ internal static class ReactionPromptBuilder
         {
             switch (ctx.Trigger)
             {
-                case ReactionTrigger.Damage:
+                // Shield Block and Shield Warden show what the block stops; another damage reaction (Ferocity)
+                // shows its name alone.
+                case ReactionTrigger.Damage when ctx.PromptInfo.Style == ReactionPromptStyle.ShieldBlockPreview:
                     description = ShieldBlock(ctx, figures);
                     if (figures.Count > 0) accept = "Block";
                     break;
@@ -65,7 +68,10 @@ internal static class ReactionPromptBuilder
         string reactor = ctx.Reactor.Name;
         return ctx.Trigger switch
         {
-            ReactionTrigger.Damage => $"{source} hits {(ctx.ProtectedAlly ?? ctx.Reactor).Name} for {ctx.Damage?.TotalDamage ?? 0}.",
+            // Persistent damage, a fall or an affliction is no hit, so it gets no trigger line.
+            ReactionTrigger.Damage => ctx.Damage?.Cause is DamageCause.Persistent or DamageCause.Fall
+                    or DamageCause.Affliction or DamageCause.HpLoss ? ""
+                : $"{source} hits {(ctx.ProtectedAlly ?? ctx.Reactor).Name} for {ctx.Damage?.TotalDamage ?? 0}.",
             // PF2e: the move trigger is leaving a square within reach, not leaving reach.
             ReactionTrigger.Movement => $"{source} leaves a square in {reactor}'s reach.",
             ReactionTrigger.Action => $"{source} acts within {reactor}'s reach.",

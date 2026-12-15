@@ -1,0 +1,297 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Godot;
+using Ungilded.Content;
+using Ungilded.World;
+
+namespace Ungilded.Story;
+
+/// <summary>
+/// The Field beat: the walkable field between story beats (contract: <c>engineering/screens.md</c>,
+/// "Field beats"). The beats right after a Field beat that have a <see cref="PrologueBeat.Trigger"/>
+/// belong to it. When a story spot fires with beat id X, every unplayed beat of the run whose
+/// Trigger is X plays in list order with the party held: a dialogue over the live field, an
+/// encounter on the parked combat scene between <see cref="IFieldStage.SuspendAsync"/> and
+/// <see cref="IFieldStage.ResumeAsync"/>. A roamer the party touches (<see cref="IFieldStage.Fought"/>)
+/// runs the same way through the runner's field methods, with no beat. A story spot's pack steps out
+/// before the spot's first beat; both kinds of fight cut from the field through the shared lead-in
+/// (PrologueDirector.LeadIn.cs); a line's stage cues play on the field's actors
+/// (PrologueDirector.FieldCues.cs). Then the player has the party again. A beat with
+/// <see cref="PrologueBeat.EndsField"/> closes the field and the director goes on after the run;
+/// a way out of the field ends the Prologue.
+/// </summary>
+public partial class PrologueDirector
+{
+    /// <summary>The field a Field beat instances. Empty plays the triggered beats in list order
+    /// with <see cref="ScriptedFieldStage"/>, for headless runs.</summary>
+    [Export] public PackedScene? FieldScene { get; set; }
+
+    /// <summary>Fires as a Field beat opens its stage.</summary>
+    public event Action<IFieldStage>? FieldOpened;
+
+    /// <summary>The open field, or null.</summary>
+    public IFieldStage? LiveField { get; private set; }
+
+    /// <summary>The run's field state (played spots, used exits). <see cref="RunAsync"/> starts a new
+    /// one, and every field the run opens shares it.</summary>
+    public WorldState World { get; private set; } = new();
+
+    /// <summary>The sequence whose skipped stage cues were already logged.</summary>
+    private DialogueSequence? _cuesLogged;
+
+    /// <summary>The sequence playing over the field, or null.</summary>
+    private DialogueSequence? _fieldSequence;
+
+    /// <summary>The Field beat that owns beat <paramref name="index"/>, or -1.</summary>
+    private int FieldOwning(int index)
+    {
+        int i = index;
+        while (i > 0 && i < Beats.Count && Beats[i].Trigger.Length > 0) i--;
+        return i < index && i < Beats.Count && Beats[i].Kind == BeatKind.Field ? i : -1;
+    }
+
+    /// <summary>The first beat after the Field beat <paramref name="field"/>'s triggered run.</summary>
+    private int FieldRunEnd(int field)
+    {
+        int i = field + 1;
+        while (i < Beats.Count && Beats[i].Trigger.Length > 0) i++;
+        return i;
+    }
+
+    /// <summary>Play the Field beat <paramref name="field"/>. With <paramref name="from"/> past its
+    /// first triggered beat (a jump), the beats before <paramref name="from"/> count as played and
+    /// the rest of <paramref name="from"/>'s trigger plays at once. Returns the next beat to play:
+    /// the first after the run, or past the end when the party left the field.</summary>
+    private async Task<int> PlayField(int field, int from)
+    {
+        int end = FieldRunEnd(field);
+        var played = new HashSet<int>(Enumerable.Range(field + 1, Math.Max(0, from - field - 1)));
+        var (screen, exit) = FieldStart(field, from);
+
+        // The intro may have built this field behind its last page (PrologueDirector.Intro.cs).
+        var stage = await TakeIntroField(field, from);
+        if (stage == null)
+        {
+            await Fade.FadeIn(BlackoutSeconds);
+            FreeSet();
+            if (_prepared != 0) Runner.Release(_prepared);
+            _prepared = 0;
+            stage = OpenField(field, end, played, screen, exit);
+        }
+        var pending = new Queue<string>();
+        var fights = new Queue<FieldEncounter>();
+        bool left = false, refused = false;
+        string? gate = null;
+        stage.Triggered += pending.Enqueue;
+        stage.Fought += fights.Enqueue;
+        stage.GateRefused += (screen, exit) => gate ??= GateTrigger(screen, exit);
+        stage.Left += () => left = true;
+        var shut = Beats[field].ShutSequence;
+        stage.ShutExitsSpeak = shut != null;
+        stage.LeaveRefused += () => refused = shut != null;
+        // A start past the field's first beats: their spots, and the jumped-to one, do not fire again.
+        if (from > field + 1)
+            stage.MarkPlayed(Enumerable.Range(field + 1, Math.Min(from, end - 1) - field)
+                .Select(i => Beats[i].Trigger).ToHashSet());
+        LiveField = stage;
+        FieldOpened?.Invoke(stage);
+        _partyAfterFight = false;
+        ShowParty(stage, false);
+
+        bool closed = false;
+        try
+        {
+            stage.Hold();
+            await Fade.FadeOut(BoardRevealSeconds);
+            if (from > field + 1 && from < end)
+                closed = await PlayTrigger(stage, Beats[from].Trigger, field, end, played);
+            while (!closed)
+            {
+                if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
+                stage.HandBack();
+                ShowPartyAfterFight(stage);
+                while (pending.Count == 0 && fights.Count == 0 && gate == null && !left && !refused)
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                stage.Hold();
+                if (refused)
+                {
+                    refused = false;
+                    await PlayFieldLines(stage, shut!);
+                    continue;
+                }
+                if (gate != null)
+                {
+                    string trigger = gate;
+                    gate = null;
+                    await PlayGateLines(stage, trigger);
+                    continue;
+                }
+                if (pending.Count == 0 && fights.Count > 0)
+                {
+                    await PlayFieldFight(stage, fights.Dequeue());
+                    continue;
+                }
+                if (pending.Count == 0) break;
+                closed = await PlayTrigger(stage, pending.Dequeue(), field, end, played);
+            }
+        }
+        finally
+        {
+            stage.Hold();
+            if (IsInsideTree()) await Fade.FadeIn(BlackoutSeconds);
+            stage.Close();
+            LiveField = null;
+        }
+        return closed ? end : Beats.Count;
+    }
+
+    private IFieldStage OpenField(int field, int end, HashSet<int> played, string screen, string exit)
+    {
+        if (FieldScene != null) return FieldStage.Open(FieldScene, this, World, screen, exit);
+        var triggers = Enumerable.Range(field + 1, end - field - 1)
+            .Where(i => !played.Contains(i) && Beats[i].Kind != BeatKind.Gate)
+            .Select(i => Beats[i].Trigger)
+            .Distinct();
+        GD.Print("[Prologue] no FieldScene: the triggered beats play in list order.");
+        return new ScriptedFieldStage(triggers);
+    }
+
+    /// <summary>The start of the field for a run that begins at <paramref name="from"/>: the
+    /// nearest beat at or before it, back to the Field beat, that names a start screen.</summary>
+    private (string Screen, string Exit) FieldStart(int field, int from)
+    {
+        for (int i = Math.Min(from, Beats.Count - 1); i >= field; i--)
+            if (Beats[i].StartScreen.Length > 0) return (Beats[i].StartScreen, Beats[i].StartExit);
+        return ("", "");
+    }
+
+    /// <summary>Play every unplayed beat of the run whose trigger is <paramref name="trigger"/>.
+    /// True when one of them ends the field.</summary>
+    private async Task<bool> PlayTrigger(IFieldStage stage, string trigger, int field, int end, HashSet<int> played)
+    {
+        bool any = false;
+        for (int i = field + 1; i < end; i++)
+        {
+            var beat = Beats[i];
+            if (beat.Kind == BeatKind.Gate || beat.Trigger != trigger || !played.Add(i)) continue;
+            // The spot's story pack steps out before its first beat plays.
+            if (!any) await stage.StepOutAsync(trigger);
+            any = true;
+            BeatStarted?.Invoke(i, beat);
+            await PlayFieldBeat(stage, i, beat);
+            if (!beat.EndsField) continue;
+            stage.OpenLeave();
+            return true;
+        }
+        if (any) return false;
+        if (ChestLoots.TryGet(trigger, out var loot))
+        {
+            Runner.Grant(loot);
+            await PlayFieldLines(stage, FoundLines(loot));
+            return false;
+        }
+        GD.Print($"[Prologue] spot beat {trigger} plays no unplayed beat.");
+        return false;
+    }
+
+    /// <summary>The trigger of the Gate beat that answers a shut exit.</summary>
+    public static string GateTrigger(string screen, string exit) => $"gate:{screen}:{exit}";
+
+    /// <summary>Play the Gate beat for <paramref name="trigger"/> over the field. A shut exit with no
+    /// Gate beat says nothing.</summary>
+    private async Task PlayGateLines(IFieldStage stage, string trigger)
+    {
+        var beat = Beats.FirstOrDefault(b => b.Kind == BeatKind.Gate && b.Trigger == trigger);
+        if (beat?.Sequence == null)
+        {
+            GD.Print($"[Prologue] {trigger} has no Gate beat.");
+            return;
+        }
+        await PlayFieldLines(stage, beat.Sequence);
+    }
+
+    /// <summary>One narration line over the field for what a chest held.</summary>
+    private static DialogueSequence FoundLines(ChestLoot loot)
+    {
+        var sequence = new DialogueSequence { Id = $"found:{loot.Chest}", Backdrop = DialogueBackdrop.Field };
+        sequence.Lines.Add(new DialogueLine { Text = loot.FoundText, IsNarration = true });
+        return sequence;
+    }
+
+    private async Task PlayFieldBeat(IFieldStage stage, int index, PrologueBeat beat)
+    {
+        switch (beat.Kind)
+        {
+            case BeatKind.Dialogue when beat.Sequence != null:
+                await PlayFieldLines(stage, beat.Sequence, story: true, holdFrame: FightFollows(index));
+                break;
+            case BeatKind.Encounter:
+                await LeadIn(stage, stage.ContactAsync(beat.Trigger));
+                await stage.SuspendAsync();
+                await PlayEncounter(beat.Encounter);
+                stage.StoryFightWon(beat.Trigger);
+                if (beat.EndsField) break;
+                await stage.ResumeAsync();
+                ShowParty(stage, false);
+                _partyAfterFight = true;
+                break;
+            default:
+                await PlayBeat(index, beat);
+                break;
+        }
+    }
+
+    /// <summary>A roamer fight: park the field behind the black, run <paramref name="fight"/> on the
+    /// combat scene until it is won (a defeat prepares the same fight again), take the roamer off
+    /// the field and build the field again where the party stood.</summary>
+    private async Task PlayFieldFight(IFieldStage stage, FieldEncounter fight)
+    {
+        await LeadIn(stage, stage.ContactAsync(fight));
+        await stage.SuspendAsync();
+        if (_prepared != 0) Runner.Release(_prepared);
+        _prepared = 0;
+        while (true)
+        {
+            await Runner.PrepareField(fight);
+            var outcome = await RevealAndRun(() => Runner.RunField(fight));
+            await Fade.FadeIn(BlackoutSeconds);
+            Runner.ReleaseField(fight);
+            if (outcome == EncounterOutcome.Victory) break;
+        }
+        stage.Beaten(fight);
+        await stage.ResumeAsync();
+        ShowParty(stage, false);
+        _partyAfterFight = true;
+    }
+
+    /// <summary>Play <paramref name="sequence"/> in the dialogue box over the live field, with the
+    /// camera framed on the party and any story pack that stepped out. A <paramref name="story"/>
+    /// beat shows the letterbox from its first line to its last; chest, gate and shut-exit lines show
+    /// none. With <paramref name="holdFrame"/> the framing stays for the fight's lead-in.</summary>
+    private async Task PlayFieldLines(IFieldStage stage, DialogueSequence sequence, bool story = false, bool holdFrame = false)
+    {
+        if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
+        _fieldSequence = sequence;
+        stage.FrameDialogue();
+        if (story) Letterbox.ShowBars();
+        try { await Dialogue.Play(sequence); }
+        finally
+        {
+            FlushFieldCues();
+            _fieldSequence = null;
+            if (story) Letterbox.HideBars();
+            if (!holdFrame) stage.ReleaseDialogue();
+        }
+    }
+
+    /// <summary>True when the next beat of beat <paramref name="index"/>'s trigger is an encounter.</summary>
+    private bool FightFollows(int index)
+    {
+        string trigger = Beats[index].Trigger;
+        for (int i = index + 1; i < Beats.Count && Beats[i].Trigger.Length > 0; i++)
+            if (Beats[i].Trigger == trigger && Beats[i].Kind != BeatKind.Gate) return Beats[i].Kind == BeatKind.Encounter;
+        return false;
+    }
+}

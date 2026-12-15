@@ -1,11 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/freeplay/RunHeroCard.cs" id="1_card"]
+[ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="2_icons"]
 
 [node name="RunHeroCard" type="PanelContainer"]
 size_flags_horizontal = 3
 theme_type_variation = &"SquadGear"
 script = ExtResource("1_card")
+Icons = ExtResource("2_icons")
 
 [node name="Col" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -46,6 +48,14 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SquadHealth"
 show_percentage = false
+
+[node name="Marks" type="HBoxContainer" parent="Col"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 0
+theme_override_constants/separation = 4
 
 [node name="Light" type="Label" parent="Col"]
 unique_name_in_owner = true

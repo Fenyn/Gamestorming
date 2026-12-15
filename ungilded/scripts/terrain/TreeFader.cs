@@ -15,6 +15,7 @@ namespace Ungilded.Terrain;
 /// Owned per build by <see cref="TerrainStage"/>, which hands it the board box and every spawned
 /// tree. Does nothing until configured.
 /// </summary>
+[Tool]
 public partial class TreeFader : Node
 {
     /// <summary>World depth of battlefield the ray must still cross behind the tree before the tree

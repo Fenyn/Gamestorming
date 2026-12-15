@@ -50,6 +50,7 @@ public partial class CombatScene : Node3D
     private GridInput3D _input = null!;
     private OrbitCameraRig _cameraRig = null!;
     private CanvasLayer _hud = null!;
+    private CanvasLayer _introLayer = null!;
     private HudRoot _tacticalHud = null!;
 
     /// <summary>The ground under the fight: terrain view, backdrop and placeholder floor.</summary>
@@ -107,6 +108,7 @@ public partial class CombatScene : Node3D
         _cameraRig = GetNode<OrbitCameraRig>("%CameraRig");
         _terrain = GetNode<TerrainStage>("%TerrainStage");
         _hud = GetNode<CanvasLayer>("%HUD");
+        _introLayer = GetNode<CanvasLayer>("%IntroLayer");
         _tacticalHud = GetNode<HudRoot>("%HudRoot");
 
         _turnBar = GetNode<TurnOrderBar>("%TurnOrderBar");
@@ -161,6 +163,7 @@ public partial class CombatScene : Node3D
 
         // Board surface first: everything below is positioned against it.
         _terrain.Visible = borrowedHeights == null;
+        ApplyBoardTorches(setup);
         if (borrowedHeights == null)
             _terrain.Build(session.MapLayout, setup.BiomeId, setup.GridWidth, setup.GridHeight, setup.Halo);
         else
@@ -188,6 +191,7 @@ public partial class CombatScene : Node3D
         _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);
+        NoteIntroFoes();
         NoteEncountered();
 
         var logBridge = new CombatLogBridge(_log, session.Runtime!.Events, session.Knowledge, session.Team1, session.Team2);

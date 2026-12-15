@@ -1,28 +1,30 @@
 using System.Collections.Generic;
-using System.Linq;
+using PF2e.CharacterComponents;
 using PF2e.Conditions;
 using PF2e.Core;
 
 namespace Ungilded.Combat;
 
 /// <summary>
-/// The conditions the board has shown for each unit. The engine changes a condition while the action
-/// resolves, before its roll and hit play; the runner reports each change as a ConditionApplied,
-/// ConditionRemoved or ConditionValueChanged after the action's own events. The turn rows read this
-/// snapshot so a mark appears when its event plays. At a turn edge every queued change has played,
-/// so <see cref="Sync"/> copies the tracker there. The inspect card keeps reading the tracker.
+/// The conditions the board has shown for each unit, one entry per condition as it applies
+/// (<see cref="ConditionTracker.DistinctKey"/>): the applying application and its value. The engine changes a
+/// condition while the action resolves, before its roll and hit play; the runner reports each change in the
+/// applying value as a ConditionApplied, ConditionRemoved or ConditionValueChanged after the action's own
+/// events, and an application that does not apply plays nothing. The turn rows read this snapshot so a mark
+/// appears when its event plays. At a turn edge every queued change has played, so <see cref="Sync"/> copies
+/// the tracker there. The inspect card keeps reading the tracker.
 /// </summary>
 public sealed class ShownConditions
 {
-    private readonly Dictionary<ICharacter, Dictionary<ConditionInstance, int>> _shown = new();
+    private readonly Dictionary<ICharacter, Dictionary<object, (ConditionInstance Instance, int Value)>> _shown = new();
 
-    /// <summary>Copy the unit's tracker as it is now.</summary>
+    /// <summary>Copy the unit's conditions as they apply now.</summary>
     public void Sync(ICharacter unit)
     {
-        var shown = new Dictionary<ConditionInstance, int>();
+        var shown = new Dictionary<object, (ConditionInstance, int)>();
         if (unit.Conditions != null)
-            foreach (var instance in unit.Conditions.GetAllConditions())
-                shown[instance] = instance.Value;
+            foreach (var applying in unit.Conditions.GetDistinctConditions())
+                if (ConditionTracker.DistinctKey(applying) is { } key) shown[key] = (applying, applying.Value);
         _shown[unit] = shown;
     }
 
@@ -31,21 +33,22 @@ public sealed class ShownConditions
     {
         if (evt.Type is not (BattleEventType.ConditionApplied or BattleEventType.ConditionRemoved
             or BattleEventType.ConditionValueChanged) || evt.Target is not { } unit) return false;
-        if (evt.Get<ConditionInstance>(ConditionEventKeys.Instance) is not { } instance)
+        var instance = evt.Get<ConditionInstance>(ConditionEventKeys.Instance);
+        if (instance == null || (evt.Get<object>(ConditionEventKeys.Key) ?? ConditionTracker.DistinctKey(instance)) is not { } key)
         {
             Sync(unit);
             return true;
         }
-        if (!_shown.TryGetValue(unit, out var shown)) _shown[unit] = shown = new Dictionary<ConditionInstance, int>();
-        if (evt.Type == BattleEventType.ConditionRemoved) shown.Remove(instance);
-        else shown[instance] = evt.IntValue ?? instance.Value;
+        if (!_shown.TryGetValue(unit, out var shown)) _shown[unit] = shown = new Dictionary<object, (ConditionInstance, int)>();
+        if (evt.Type == BattleEventType.ConditionRemoved) shown.Remove(key);
+        else shown[key] = (instance, evt.IntValue ?? instance.Value);
         return true;
     }
 
     /// <summary>The unit's shown conditions as marks; the tracker's when nothing was recorded.</summary>
     public ConditionMarkView[] For(ICharacter unit)
         => _shown.TryGetValue(unit, out var shown)
-            ? ConditionMarks.For(shown.Select(s => (s.Key, s.Value)))
+            ? ConditionMarks.For(shown.Values)
             : ConditionMarks.For(unit);
 
     public void Clear() => _shown.Clear();

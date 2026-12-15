@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/deposits/parts/dry_ice_slab.tres" id="1_k5rjo"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/deposits/parts/dry_ice_slab.res" id="2_uqwdf"]
+
+[node name="DryIce" type="Node3D" unique_id=841017365]
+metadata/no_build_radius = 4.0
+
+[node name="Slab" type="MeshInstance3D" parent="." unique_id=185758683]
+material_override = ExtResource("1_k5rjo")
+mesh = ExtResource("2_uqwdf")
+
+[node name="vent_1" type="Marker3D" parent="." unique_id=1655148924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0604204, 0.12, 0.563431)
+
+[node name="vent_2" type="Marker3D" parent="." unique_id=318876566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5375572, 0.12, 1.6885417)
+
+[node name="vent_3" type="Marker3D" parent="." unique_id=212007044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6695331, 0.12, -0.6263474)
+
+[node name="vent_4" type="Marker3D" parent="." unique_id=192970069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54402333, 0.12, -0.6437777)

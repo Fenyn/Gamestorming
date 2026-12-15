@@ -25,6 +25,11 @@ public sealed record TerrainMeshOptions
     /// </summary>
     public Vector2 WorldOrigin { get; init; } = Vector2.Zero;
 
+    /// <summary>World XZ of the layout's tile (0,0) corner as the baked ground material sees it,
+    /// when the mesh's parent stands away from the world origin (a field segment's stage). Null
+    /// uses <see cref="WorldOrigin"/>, which is right for a parent at the origin.</summary>
+    public Vector2? BakeOrigin { get; init; }
+
     /// <summary>
     /// Tiles that get top-surface grid lines, or null for the whole layout. The lattice marks the
     /// PLAYABLE board, so a skirted build passes the board's rectangle inside the enlarged layout;
@@ -42,4 +47,9 @@ public sealed record TerrainMeshOptions
 
     /// <summary>World XZ metres per second the sludge ripple drifts at. Zero is a standing ripple.</summary>
     public Vector2 SludgeFlow { get; init; }
+
+    /// <summary>A walkable field build: wall tops take the theme's field mass shading
+    /// (<see cref="Ungilded.Data.MapThemeDefinition.FieldWallMassDarken"/>), deeper and fading to the
+    /// void colour, so the rock between rooms recedes. A battle board keeps the theme's own.</summary>
+    public bool Field { get; init; }
 }

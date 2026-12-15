@@ -7,6 +7,7 @@
 [node name="NarrationScreen" type="CanvasLayer"]
 layer = 21
 script = ExtResource("1_narration")
+RevealPadAnchor = 0.8
 
 [node name="Root" type="Control" parent="."]
 unique_name_in_owner = true
@@ -38,6 +39,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Center" type="CenterContainer" parent="Root"]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

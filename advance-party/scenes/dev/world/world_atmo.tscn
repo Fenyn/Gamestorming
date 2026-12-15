@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="1_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_basin"]
+
+[node name="WorldAtmo" type="Node3D"]
+
+[node name="Atmosphere" parent="." instance=ExtResource("1_atmo")]
+
+[node name="Basin" parent="." instance=ExtResource("2_basin")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 62.0
+far = 4000.0

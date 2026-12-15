@@ -22,7 +22,7 @@ internal static class CombatJournalRows
         {
             var first = group.First();
             var stats = first.CreatureStats!;
-            string? id = stats.CreatureId;
+            string? id = stats.KnowledgeId;
             var facts = CreatureFacts.Facts(stats.SourceDefinition, stats.Data,
                 field => BestiaryGate.IsFieldKnown(knowledge, id, field));
             string marks = string.Join(", ", group.Select(letters.LetterFor).Where(l => l.Length > 0));

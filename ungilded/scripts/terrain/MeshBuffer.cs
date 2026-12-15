@@ -69,12 +69,19 @@ public sealed class MeshBuffer
     /// </summary>
     public void AddTriangle(
         MeshBuffer? mirror, Vector3 a, Vector3 b, Vector3 c, Vector3 normal,
-        Vector2 uvA, Vector2 uvB, Vector2 uvC, bool reverse)
+        Vector2 uvA, Vector2 uvB, Vector2 uvC, bool reverse) =>
+        AddTriangle(mirror, a, b, c, normal, uvA, uvB, uvC, White, White, White, reverse);
+
+    /// <summary><see cref="AddTriangle(MeshBuffer?, Vector3, Vector3, Vector3, Vector3, Vector2, Vector2, Vector2, bool)"/>
+    /// with a colour per vertex. The mirror takes the geometry only.</summary>
+    public void AddTriangle(
+        MeshBuffer? mirror, Vector3 a, Vector3 b, Vector3 c, Vector3 normal,
+        Vector2 uvA, Vector2 uvB, Vector2 uvC, Color colorA, Color colorB, Color colorC, bool reverse)
     {
         int i = _verts.Count;
-        Add(a, normal, uvA);
-        Add(b, normal, uvB);
-        Add(c, normal, uvC);
+        Add(a, normal, uvA, colorA);
+        Add(b, normal, uvB, colorB);
+        Add(c, normal, uvC, colorC);
         if (reverse) AddIndices(i, i + 2, i + 1);
         else AddIndices(i, i + 1, i + 2);
 

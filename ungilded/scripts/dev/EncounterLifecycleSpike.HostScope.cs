@@ -174,22 +174,30 @@ public partial class EncounterLifecycleSpike
     {
         using var scope = CreateScope();
         using var foreign = new EncounterRuntime(53);
-        foreign.Cancel();
         var member = ArmedTarget(1);
         var stranger = ArmedTarget(1);
         scope.Registry.Register(member);
         var parry = new RosterFeatAction("spell-parry");
-        bool memberThrew = false, strangerRejected = false;
-        using (foreign.EnterForCleanup())
+        bool memberThrew = false, strangerRejected = false, cancelledStops = false;
+        using (foreign.Enter())
         {
             try { parry.Execute(member); }
             catch (Exception) { memberThrew = true; }
             try { parry.Execute(stranger); }
             catch (InvalidOperationException) { strangerRejected = true; }
         }
-        Check("a roster feat action tracks on its actor's encounter, not a cancelled entered runtime",
+        Check("a roster feat action tracks on its actor's encounter, not the entered runtime",
             !memberThrew && ReferenceEquals(parry.RuntimeFor(member), scope.Runtime));
         Check("a roster feat action outside every encounter throws instead of using the entered runtime", strangerRejected);
+        // Core's contract: gameplay under a cancelled entered runtime stops instead of borrowing the
+        // actor's encounter (BaseAction.RuntimeFor throws before it looks the actor up).
+        foreign.Cancel();
+        using (foreign.EnterForCleanup())
+        {
+            try { parry.Execute(member); }
+            catch (OperationCanceledException) { cancelledStops = true; }
+        }
+        Check("a roster feat action under a cancelled entered runtime is cancelled", cancelledStops);
     }
 
     private void CheckStandStillUsesManagerRuntime()

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+; One creature of a story pack: the creature's billboard spawned under it at run time. No collider:
+; it never touches the party; its story spot starts the fight. Look is the field creature look it
+; shares with the roamers.
+
+[ext_resource type="Script" path="res://scripts/world/FieldPack.cs" id="1_pack"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
+
+[node name="FieldPack" type="Node3D"]
+script = ExtResource("1_pack")
+ActorScene = ExtResource("2_actor")
+StepTiles = 2.0
+KeepMetres = 2.0
+StepSecondsPerTile = 0.35
+StepSpacing = 0.25
+AlertEmote = 0
+AlertEmoteHold = 1.2
+Look = ExtResource("3_look")

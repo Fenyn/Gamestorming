@@ -145,11 +145,15 @@ public partial class EncounterLifecycleSpike
         other.Planning.ProfileOverride = otherProfile;
         int modifierCallbacks = 0, endCallbacks = 0;
         bool callbacksOwned = true;
-        // A character in no registry acts in the entered runtime, so it shows which runtime a callback runs in.
+        // A character in no registry acts in the entered runtime, so it shows which runtime a callback
+        // runs in. Teardown runs under the cancelled owner's cleanup scope, where RuntimeOf throws by
+        // contract and CleanupRuntimeOf names the entered runtime.
         var stranger = MakeTarget();
         void ObserveOwnership()
         {
-            callbacksOwned &= ReferenceEquals(CharacterEncounter.RuntimeOf(stranger), owner) && owner.Cancellation.IsCancellationRequested;
+            callbacksOwned &= EncounterRuntime.IsCleanupContext
+                && ReferenceEquals(CharacterEncounter.CleanupRuntimeOf(stranger), owner)
+                && owner.Cancellation.IsCancellationRequested;
         }
         void ModifierRemoved(StatType _) { modifierCallbacks++; ObserveOwnership(); }
         void EncounterEnded() { endCallbacks++; ObserveOwnership(); }

@@ -30,8 +30,21 @@ public partial class TerrainStage
         }
         _look?.SetActive(true);
         _look?.FitBoard(width, height);
-        // Board tile (0, 0) sits on the world origin; the halo shading starts past the far edge.
-        RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal, new Vector4(0f, 0f, width, height));
+        // Board tile (0, 0) sits on this stage's own origin; the halo shading starts past the far edge.
+        var at = WorldXZ;
+        RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal, new Vector4(at.X, at.Y, at.X + width, at.Y + height));
+    }
+
+    /// <summary>World XZ of this stage's origin. The terrain shaders read world positions, while the
+    /// board is built in stage space, so every world-space value the build hands a shader adds this.
+    /// Zero for a stage at the world origin (combat, cutscenes).</summary>
+    private Vector2 WorldXZ
+    {
+        get
+        {
+            var at = IsInsideTree() ? GlobalPosition : Position;
+            return new Vector2(at.X, at.Z);
+        }
     }
 
     private TreeFader AddFader()
@@ -51,8 +64,8 @@ public partial class TerrainStage
             AddChild(_cutaway);
         }
         _cutaway.Configure(map, origin, theme.HeightScale,
-            MapMaterials.StoneTrim(theme, "cutaway_cap", backdrop.CutawayCapShade, always: false),
-            MapMaterials.Build(backdrop.GroundPlaneColor, "cutaway_void"),
+            MapMaterials.CutawayCap(theme, backdrop.CutawayCapShade, FieldDressing),
+            MapMaterials.CutawayFloor(theme, backdrop.GroundPlaneColor, FieldDressing),
             MapMaterials.Wall(theme, backdrop.Skirt.WallSurface));
     }
 

@@ -5,7 +5,7 @@ namespace Ungilded.Story;
 
 /// <summary>
 /// The tutorial dim: a full-screen rect whose spotlight shader cuts out the focus quads and draws a
-/// pulsing outline round them. It swallows every click, except inside the cutout while
+/// pulsing outline round them. It swallows every click but the camera's drag and wheel, except inside the cutout while
 /// <see cref="PassThrough"/> is on, so the HUD and the board under the cutout take their own clicks,
 /// and anywhere while <see cref="PassAll"/> is on.
 /// </summary>
@@ -93,6 +93,14 @@ public partial class SpotlightDim : ColorRect
     public bool TakesClick(Vector2 point) => !(PassAll || PassThrough && CutoutContains(point));
 
     public override bool _HasPoint(Vector2 point) => TakesClick(point);
+
+    /// <summary>The dim has mouse filter Pass and accepts everything but the camera's mouse input
+    /// (<see cref="StoryInput.IsCameraMouse"/>), so the board stays blocked while the combat camera
+    /// under the dim still orbits and zooms.</summary>
+    public override void _GuiInput(InputEvent @event)
+    {
+        if (!StoryInput.IsCameraMouse(@event)) AcceptEvent();
+    }
 
     /// <summary>Inside a convex quad with positive shoelace area: on the inner side of every edge.</summary>
     private static bool Inside(Vector2[] quad, Vector2 p)

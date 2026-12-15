@@ -105,7 +105,8 @@ internal sealed class BombActions
 
     /// <summary>Living foes within the bomb's range.</summary>
     internal static List<ICharacter> GetTargets(ICharacter actor, ThrowBombAction action)
-        => CombatantQuery.ScanCombatants(CombatantQuery.RegistryOf(actor), actor, enemies: true, t => action.IsInRange(actor, t)).ToList();
+        => CombatantQuery.ScanCombatants(CombatantQuery.RegistryOf(actor), actor, enemies: true,
+            t => action.IsInRange(actor, t) && action.CanPerform(actor, t)).ToList();
 
     /// <summary>The tiles of every creature a bomb landing on <paramref name="primary"/> would splash.</summary>
     internal static HashSet<PF2eVec> SplashTiles(ICharacter primary)

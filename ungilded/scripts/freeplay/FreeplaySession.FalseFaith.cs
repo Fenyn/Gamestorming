@@ -12,7 +12,7 @@ public sealed partial class FreeplaySession
     {
         var actor = Heroes.FirstOrDefault(h => h.Id == heroId);
         var alternate = FreeplaySymbols.Deities.FirstOrDefault(d => d.DefinitionId == deityId);
-        return CanConfigureFaith() && actor != null && FalseFaithPrayer.CanBegin(actor, alternate!);
+        return CanConfigureFaith() && actor != null && CanAct(actor) && FalseFaithPrayer.CanBegin(actor, alternate!);
     }
     public bool UseFalseFaith(string heroId, string deityId)
     {
@@ -20,8 +20,10 @@ public sealed partial class FreeplaySession
         var actor = Heroes.Single(h => h.Id == heroId); var alternate = FreeplaySymbols.Deities.Single(d => d.DefinitionId == deityId);
         using var prayer = FalseFaithPrayer.Begin(Exploration, actor, alternate);
         if (prayer == null) return false;
+        var resting = BeginIdleRest(actor);
         AdvanceClock(FalseFaithPrayer.RequiredTime); AdvanceEquipmentTime(FalseFaithPrayer.RequiredTime);
         prayer.Advance(FalseFaithPrayer.RequiredTime);
+        EndIdleRest(resting, FalseFaithPrayer.RequiredTime);
         if (prayer.Completed)
         {
             actor.BuildChoices.DivinePrayerDeityId = deityId;

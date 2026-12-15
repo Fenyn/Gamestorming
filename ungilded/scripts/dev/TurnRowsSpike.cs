@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Ungilded.Autoload;
 using Ungilded.Combat;
 using Godot;
+using PF2e.CharacterComponents;
 using PF2e.Conditions;
 using PF2e.Core;
 
@@ -61,6 +62,7 @@ public partial class TurnRowsSpike : SpikeBase
 
         await MeasureIdle(scene);
         await MeasureActive(scene);
+        await CheckApplyingCondition(scene);
         CheckShownHp(scene);
         CheckDeathRemoval(scene);
         await CheckDelayedTurn(scene);
@@ -129,8 +131,47 @@ public partial class TurnRowsSpike : SpikeBase
             Target = target,
         };
         evt.Set(ConditionEventKeys.Instance, instance);
+        evt.Set(ConditionEventKeys.Key, ConditionTracker.DistinctKey(instance));
         return evt;
     }
+
+    /// <summary>Two frightened applications from the engine's own events: the row shows the one that
+    /// applies, the lower value once the higher one ends, and nothing once the last one ends.</summary>
+    private async Task CheckApplyingCondition(CombatScene scene)
+    {
+        var session = scene.Session!;
+        var hero = session.CurrentActor!;
+        var foes = session.Team2.Where(foe => foe.Health.IsAlive).ToList();
+        Check("two foes to frighten the hero", foes.Count >= 2);
+        if (foes.Count < 2) return;
+        var frightened = ConditionDatabase.Instance.Frightened;
+        string Mark() => scene.TimelineRows.First(r => r.Id == hero.UniqueId).Conditions
+            .FirstOrDefault(m => m.IconKey == nameof(Condition.Frightened))?.Label ?? "none";
+
+        ConditionInstance high, low;
+        using (session.Runtime!.Enter())
+        {
+            high = hero.Conditions.AddCondition(frightened, 2, source: foes[0]);
+            low = hero.Conditions.AddCondition(frightened, 1, source: foes[1]);
+        }
+        Check("the two applications stay apart", !ReferenceEquals(high, low)
+            && hero.Conditions.GetAllConditions().Count(c => c.Definition == frightened) == 2);
+        await PlayQueuedConditions(session, hero);
+        Check($"both applied: the row shows Frightened 2 ({Mark()})", Mark() == "Frightened 2");
+
+        using (session.Runtime.Enter()) hero.Conditions.RemoveConditionInstance(high.InstanceId);
+        await PlayQueuedConditions(session, hero);
+        Check($"the higher one ended: the row shows Frightened 1 ({Mark()})", Mark() == "Frightened 1");
+
+        using (session.Runtime.Enter()) hero.Conditions.RemoveConditionInstance(low.InstanceId);
+        await PlayQueuedConditions(session, hero);
+        Check($"the last one ended: no Frightened mark ({Mark()})", Mark() == "none");
+    }
+
+    /// <summary>Every player command flushes the runner afterwards, a refused one too, so the condition
+    /// changes it holds play through the scene. End Take Cover is refused while the hero has not taken cover.</summary>
+    private static Task PlayQueuedConditions(CombatSession session, ICharacter hero)
+        => session.PlayerActions.ExecuteSelfSkill(hero, "end-take-cover");
 
     /// <summary>A row follows the HP the bar shows, not the engine's live HP.</summary>
     private void CheckShownHp(CombatScene scene)

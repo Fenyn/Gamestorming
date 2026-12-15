@@ -11,13 +11,16 @@ public sealed partial class FreeplaySession
     {
         var healer = Heroes.FirstOrDefault(hero => hero.Id == healerId); var patient = Heroes.FirstOrDefault(hero => hero.Id == patientId);
         if (healer == null || patient == null || Run.Defeated || Run.Drafts.Count > 0 || Run.Current != null && !Run.CurrentResolved
-            || !TreatWoundsActivity.CanTreat(healer, patient, HealersToolkit.Carries(healer))
+            || !CanAct(healer) || !TreatWoundsActivity.CanTreat(healer, patient, HealersToolkit.Carries(healer))
             || !TreatWoundsResolver.GetAvailableDCs(SkillCalculator.GetProficiency(healer, Skill.Medicine)).Contains(dc)) return false;
         long started = Run.Hours * 60L + Run.PreparationMinutes;
         var time = TreatWoundsActivity.Duration; int before = patient.Health.CurrentHP;
+        var resting = BeginIdleRest(healer);
         AdvanceClock(time); AdvanceEquipmentTime(time);
         var result = TreatWoundsActivity.Complete(Exploration, healer, patient, dc, time, started, HealersToolkit.Carries(healer), magicHands);
-        if (Heroes.All(hero => hero.Health.CurrentHP <= 0)) Run.Defeated = true;
+        EndIdleRest(resting, time);
+        // A critical failure's damage can drop the patient, the healer included when treating itself.
+        using (Exploration.Enter()) RecoverDownedHeroes();
         int change = patient.Health.CurrentHP - before;
         Notice = result.Refused ? "Treatment interrupted" : $"{healer.Name} treated {patient.Name} · {change:+0;-0;0} HP";
         Capture(); return !result.Refused;

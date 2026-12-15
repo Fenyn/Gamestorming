@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/command_prompt.tscn" id="command_prompt"]
 [ext_resource type="PackedScene" path="res://scenes/combat/spell_zone_mesh.tscn" id="spell_zones"]
 [ext_resource type="PackedScene" path="res://scenes/combat/ground_items.tscn" id="ground_items"]
+[ext_resource type="PackedScene" path="res://scenes/ui/intro_foe.tscn" id="intro_foe"]
 [ext_resource type="Script" path="res://scripts/combat/EncounterOwner.cs" id="c_owner"]
 [ext_resource type="Script" uid="uid://cm2octxnqdqti" path="res://scripts/combat/CombatBoard.cs" id="c_board"]
 [ext_resource type="Script" uid="uid://dj36qbvogunkt" path="res://scripts/combat/HudSelection.cs" id="c_selection"]
@@ -92,6 +93,12 @@ process_priority = 1
 script = ExtResource("1_scene")
 SpellEffects = ExtResource("spell_effects")
 RemovedTurnBeatSeconds = 0.5
+IntroFoeScene = ExtResource("intro_foe")
+HudSlideSeconds = 0.25
+HudSlidePixels = 24.0
+LobMinApexMetres = 1.4
+LobMinFlightSeconds = 0.6
+LobHandForwardMetres = 0.3
 JournalButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/JournalButton")
 ControlButton = NodePath("HUD/HudRoot/RightRail/CombatLog/Col/Shell/Content/Heading/ControlButton")
 _encounter = NodePath("EncounterOwner")
@@ -186,57 +193,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("13_hudroot")
 LogPath = NodePath("RightRail/CombatLog")
-
-[node name="EncounterIntro" type="Control" parent="HUD/HudRoot"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 0
-
-[node name="TopMatte" type="ColorRect" parent="HUD/HudRoot/EncounterIntro"]
-layout_mode = 1
-anchor_right = 1.0
-offset_bottom = 42.0
-mouse_filter = 2
-color = Color(0.025, 0.025, 0.035, 0.9)
-
-[node name="BottomMatte" type="ColorRect" parent="HUD/HudRoot/EncounterIntro"]
-layout_mode = 1
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -42.0
-mouse_filter = 2
-color = Color(0.025, 0.025, 0.035, 0.9)
-
-[node name="Title" type="Label" parent="HUD/HudRoot/EncounterIntro"]
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -320.0
-offset_top = 78.0
-offset_right = 320.0
-offset_bottom = 134.0
-mouse_filter = 2
-theme_type_variation = &"IntroTitle"
-text = "ENCOUNTER"
-horizontal_alignment = 1
-
-[node name="EncounterSubtitle" type="Label" parent="HUD/HudRoot/EncounterIntro"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -320.0
-offset_top = 136.0
-offset_right = 320.0
-offset_bottom = 170.0
-mouse_filter = 2
-theme_type_variation = &"IntroSubtitle"
-horizontal_alignment = 1
 
 [node name="TurnOrderBar" parent="HUD/HudRoot" unique_id=1094648664 instance=ExtResource("5_turn")]
 unique_name_in_owner = true
@@ -359,6 +315,48 @@ layout_mode = 1
 [node name="VictoryBanner" parent="HUD/HudRoot" unique_id=1152030874 instance=ExtResource("8_vb")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[node name="IntroLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="EncounterIntro" type="Control" parent="IntroLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="TopMatte" type="ColorRect" parent="IntroLayer/EncounterIntro"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.025, 0.025, 0.035, 0.9)
+
+[node name="BottomMatte" type="ColorRect" parent="IntroLayer/EncounterIntro"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+mouse_filter = 2
+color = Color(0.025, 0.025, 0.035, 0.9)
+
+[node name="FoeTitle" type="HFlowContainer" parent="IntroLayer/EncounterIntro"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 64.0
+offset_top = 190.0
+offset_right = -64.0
+offset_bottom = 246.0
+mouse_filter = 2
+theme_override_constants/h_separation = 14
+alignment = 1
 
 [node name="DestinationPreview" parent="." instance=ExtResource("destination")]
 unique_name_in_owner = true

@@ -70,20 +70,24 @@ internal sealed class SpellActions
                 foreach (var t in AnyInRange(caster, spell, variant))
                     if (execution.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
                 break;
+            // A creature the cast would refuse is not offered (a fascinated caster's spell at a creature that is not the subject).
             case TargetingKind.MultiAny:
+                var multi = Judge(spell, variant);
                 foreach (var t in AnyInRange(caster, spell, variant).Where(t => SpellLineOfEffect.Reaches(caster, spell, t)))
-                    plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (multi.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
                 break;
             case TargetingKind.SingleEnemy:
             case TargetingKind.MultiEnemy:
+                var hostile = Judge(spell, variant);
                 foreach (var t in Reachable(caster, spell, variant, enemies: true))
-                    plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (hostile.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
                 break;
 
             case TargetingKind.SingleAlly:
             case TargetingKind.MultiAlly:
+                var friendly = Judge(spell, variant);
                 foreach (var t in Reachable(caster, spell, variant, enemies: false))
-                    plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (friendly.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
                 break;
 
             case TargetingKind.AreaAim:
@@ -459,6 +463,10 @@ internal sealed class SpellActions
     }
 
     /// <summary>Creatures of one side within the spell's range that it has line of effect to.</summary>
+    /// <summary>The spell as it would be cast with <paramref name="variant"/>, to judge one target.</summary>
+    private static SpellCastAction Judge(SpellCastAction spell, SpellCostVariant? variant)
+        => spell.SupportsIsolatedExecution ? spell.CreateExecution(variant) : spell;
+
     private static IEnumerable<ICharacter> Reachable(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant, bool enemies)
         => CombatantQuery.TargetsInRange(CombatantQuery.RegistryOf(caster), caster, RangeTiles(caster, spell, variant), enemies)
             .Where(t => SpellLineOfEffect.Reaches(caster, spell, t));

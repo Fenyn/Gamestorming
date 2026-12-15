@@ -140,7 +140,8 @@ public partial class HudProjector : Node
     /// elevation step is 5 ft) and its surface name.</summary>
     public void RefreshTileReadout(PF2e.Vector2Int? tile)
     {
-        if (tile is not { } p || Session?.MapLayout is not { } layout || !layout.IsInBounds(p.x, p.y))
+        if (tile is not { } p || Session?.MapLayout is not { } layout || !layout.IsInBounds(p.x, p.y)
+            || Selection.IntroPlaying || Selection.Finished)
         {
             TileReadout.Render(null, "");
             return;
@@ -196,13 +197,27 @@ public partial class HudProjector : Node
         Hud.IntroPlaying = playing;
         if (playing) JournalPanel.Visible = false;
         RefreshBarVisibility();
+        RefreshBoardMarkers();
     }
 
-    /// <summary>The result shows: the menu closes and the plates go.</summary>
+    /// <summary>The result shows: the menu closes, the plates go, and the board markers hide through
+    /// the banner and whatever follows it (Treat Wounds).</summary>
     public void Finish()
     {
         Selection.Finished = true;
         Targeting.ClearStagedOrder();
+        RefreshBoardMarkers();
+    }
+
+    /// <summary>Through the intro and after the result the board shows no turn crystal, no hover
+    /// frame and no tile readout.</summary>
+    private void RefreshBoardMarkers()
+    {
+        bool held = Selection.IntroPlaying || Selection.Finished;
+        foreach (var unit in Board.Units.Values)
+            if (IsInstanceValid(unit)) unit.HoldTurnMarker(held);
+        Targeting.RefreshHoverFrame();
+        if (held) TileReadout.Render(null, "");
     }
 
     /// <summary>After the result banner: the bar locks and hides, the plates drop.</summary>
@@ -220,5 +235,6 @@ public partial class HudProjector : Node
         Strip.Reset();
         Selection.Reset();
         Cards.ClearBand();
+        RefreshBoardMarkers();
     }
 }

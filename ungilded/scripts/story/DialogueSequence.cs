@@ -3,13 +3,16 @@ using Godot.Collections;
 
 namespace Ungilded.Story;
 
-/// <summary>What sits behind a dialogue sequence: the black overlay, the encounter board, or a
-/// cutscene set.</summary>
+/// <summary>What sits behind a dialogue sequence: the black overlay, the encounter board, a
+/// cutscene set, or the live field with the party standing in it.</summary>
 public enum DialogueBackdrop
 {
     Black,
     Board,
     Set,
+    /// <summary>The live field of the running Field beat. No set is built and no board prepared;
+    /// the speakers' bodies are the party sprites already standing there.</summary>
+    Field,
 }
 
 /// <summary>An ordered run of lines played in one dialogue box or narration screen.</summary>

@@ -1,0 +1,14 @@
+[gd_resource type="NoiseTexture2D" format=3]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rl8dc"]
+noise_type = 0
+seed = 104
+frequency = 0.025
+fractal_octaves = 4
+cellular_jitter = 0.9
+
+[resource]
+noise = SubResource("FastNoiseLite_rl8dc")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0

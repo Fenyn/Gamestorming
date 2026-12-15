@@ -83,7 +83,11 @@ public partial class PrologueDirector
     /// <summary>Start the line's stage cues on the live set, then hop its speaker.</summary>
     private Task PlayCues(DialogueLine line)
     {
-        if (_set == null) return Task.CompletedTask;
+        if (_set == null)
+        {
+            PlayFieldCues(line);
+            return Task.CompletedTask;
+        }
         var cues = line.StageCues.Count > 0 ? _set.Play(line.StageCues) : Task.CompletedTask;
         _set.HopSpeaker(line);
         return cues;

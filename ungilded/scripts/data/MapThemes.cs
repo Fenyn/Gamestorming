@@ -103,6 +103,36 @@ public sealed record MapThemeDefinition
     public MapColor FallbackTop { get; init; } = new(0.55f, 0.55f, 0.57f);
     public MapColor FallbackWall { get; init; } = new(0.35f, 0.35f, 0.38f);
 
+    /// <summary>Unshaded colour of the floor drawn under an Empty tile, so no light reaches it.
+    /// Null draws that floor as lit stone, the canyon floor of an open-air biome.</summary>
+    public MapColor? VoidColor { get; init; }
+
+    /// <summary>How far the top of solid masonry darkens with distance from open floor, 0..1: none
+    /// at the floor's edge, all of it <see cref="WallMassTiles"/> tiles in. 0 leaves wall tops as
+    /// lit as the floor.</summary>
+    public float WallMassDarken { get; init; }
+
+    /// <summary>Unshaded colour of the floor a field's cutaway shows where it drops masonry whole:
+    /// about the darkened fill top as it renders, so a cut trench reads as the same rock. Null uses
+    /// <see cref="VoidColor"/> there.</summary>
+    public MapColor? CutFloorColor { get; init; }
+
+    /// <summary>Tiles from open floor at which <see cref="WallMassDarken"/> is reached.</summary>
+    public float WallMassTiles { get; init; } = 2f;
+
+    /// <summary>On a walkable field: how far wall tops darken, the tiles from open floor at which
+    /// that is reached, and the tiles past which they fade to <see cref="VoidColor"/> over
+    /// <see cref="FieldMassVoidSpan"/> more. A field with no void colour keeps the battle values.</summary>
+    public float FieldWallMassDarken { get; init; }
+    public float FieldWallMassTiles { get; init; } = 2f;
+    public float FieldMassVoidFrom { get; init; } = 2f;
+    public float FieldMassVoidSpan { get; init; } = 1f;
+
+    /// <summary>On a walkable field: how much lighter a cut wall top's edge is, and its width in
+    /// metres. 0 keeps the cap shader's own rim.</summary>
+    public float FieldCapRimLift { get; init; }
+    public float FieldCapRimWidth { get; init; }
+
     // ── Overlays. Defaults are Unity's shipped MapTheme values: all three on, same widths, same
     //    near-black translucent colours. Unity built the overlay materials inside its palette rather
     //    than on the theme, so the colours were map-wide; they live here instead because a theme is
@@ -225,6 +255,19 @@ public static class MapThemes
         CliffBandColor = new(0f, 0f, 0f, 0.2f),
         FallbackTop = new(0.40f, 0.41f, 0.43f),
         FallbackWall = new(0.24f, 0.25f, 0.27f),
+        // The sewer look's background colour: the gap between rooms reads as solid dark.
+        VoidColor = new(0.012f, 0.016f, 0.016f),
+        // The fill between rooms reads as a dark mass, not as more floor.
+        WallMassDarken = 0.65f,
+        // On the field the rock between rooms goes near black, so torch light cannot lift it.
+        FieldWallMassDarken = 0.9f,
+        FieldWallMassTiles = 1.5f,
+        FieldMassVoidFrom = 2f,
+        FieldMassVoidSpan = 1f,
+        FieldCapRimLift = 1.03f,
+        FieldCapRimWidth = 0.025f,
+        // Cut floors lie two or more tiles into the rock, where the field mass is near the void.
+        CutFloorColor = new(0.025f, 0.03f, 0.03f),
         Surfaces = new Dictionary<SurfaceType, MapSurfaceStyle>
         {
             [SurfaceType.Grass] = Style(new(0.28f, 0.38f, 0.24f), new(0.17f, 0.24f, 0.15f)),

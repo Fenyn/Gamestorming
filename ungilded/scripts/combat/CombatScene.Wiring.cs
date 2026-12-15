@@ -143,12 +143,13 @@ public partial class CombatScene
     {
         // Only a Team1 win is a victory; everything else (loss OR draw) is scored as a defeat downstream
         // — penalty + day advance — so the banner reads "Defeat" for a draw too rather than lying "Draw".
-        string text = result == PF2e.Core.BattleResult.Team1Wins ? "Victory!" : "Defeat";
+        string text = result == PF2e.Core.BattleResult.Team1Wins ? VictoryText : DefeatText;
         Color color = result == PF2e.Core.BattleResult.Team1Wins
             ? UiColors.Victory
             : UiColors.Defeat;
         _projector.Finish();
-        if (ResultBannerEnabled && (result == PF2e.Core.BattleResult.Team1Wins || DefeatBannerEnabled))
+        bool won = result == PF2e.Core.BattleResult.Team1Wins;
+        if (ResultBannerEnabled && (won ? VictoryBannerEnabled : DefeatBannerEnabled))
             _victoryBanner.ShowResult(text, color, new CombatResultsView
             {
                 Summary = new FigureView[]
@@ -157,7 +158,7 @@ public partial class CombatScene
                     new("Foes defeated", _session.Team2.Count(foe => foe.Health.CurrentHP <= 0 || foe.Health.IsDead).ToString())
                         { Max = _session.Team2.Count.ToString() }
                 }
-            });
+            }, defeat: !won);
         _projector.AfterFinish();
 
         EncounterFinished?.Invoke(result);

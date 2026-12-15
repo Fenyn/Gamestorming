@@ -1,0 +1,31 @@
+{
+	"start": {"pressure_kpa": 0.6, "forcing_k": 0, "humidity": 0, "dry_ice_kpa": 1.5, "day_seconds": 0},
+	"heat": {"base_k": 210, "k_per_doubling": 11, "reference_kpa": 0.6},
+	"dry_ice": {"min_heat_k": 240, "kpa_per_minute": 0.5},
+	"leak": {"floor_kpa": 0.6, "fraction_per_minute": 0.01},
+	"liquid_water": {"min_heat_k": 273, "above_kpa": 0.61},
+	"humidity_max": 100,
+	"day": {"seconds": 720, "light_seconds": 480, "ramp_seconds": 30},
+	"readings": [
+		{"id": "heat", "name": "Heat", "unit": "K", "target": 288},
+		{"id": "pressure", "name": "Pressure", "unit": "kPa", "target": 60},
+		{"id": "humidity", "name": "Water", "unit": "%", "target": 100},
+		{"id": "shield", "name": "Shield", "unit": "%", "target": 100, "locked": true},
+		{"id": "soil", "name": "Soil", "unit": "%", "target": 100, "locked": true},
+		{"id": "life", "name": "Life", "unit": "", "target": 100, "locked": true},
+		{"id": "oxygen", "name": "Oxygen", "unit": "kPa", "target": 16, "locked": true}
+	],
+	"stages": [
+		{"id": "blue_sky", "name": "Blue sky", "when": [{"reading": "pressure", "at_least": 2}], "daylight_moment": true},
+		{"id": "clouds", "name": "Clouds", "when": [{"reading": "heat", "at_least": 240}],
+			"effects": [{"key": "solar_factor", "op": "mul", "value": 0.8}], "daylight_moment": true},
+		{"id": "soft_suit", "name": "Soft suit", "when": [{"reading": "pressure", "at_least": 6.3}],
+			"effects": [{"key": "air_seconds", "op": "set", "value": 360}]},
+		{"id": "thaw", "name": "Thaw", "when": [{"reading": "heat", "at_least": 273}, {"reading": "pressure", "above": 0.61}],
+			"effects": [{"key": "humidity_factor", "op": "mul", "value": 2}, {"key": "ground_melt_per_minute", "op": "add", "value": 2}],
+			"daylight_moment": true},
+		{"id": "first_rain", "name": "First rain",
+			"when": [{"reading": "heat", "at_least": 273}, {"reading": "humidity", "at_least": 100}, {"reading": "pressure", "above": 0.61}],
+			"daylight_moment": true}
+	]
+}

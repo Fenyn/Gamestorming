@@ -46,7 +46,11 @@ internal static class CliffPass
         foreach (var dir in LayoutQueries.Cardinals)
         {
             bool cliff = TryEdgeDrop(ctx, x, y, dir, corners, out var drop);
-            hasCliff[(int)dir] = cliff && !drop.NeighborIsWater;
+            // In a theme with an unlit void, only a drop onto open ground gets a lip strip. A drop
+            // into the void or onto lower masonry reads against the dark already, and a pale line
+            // there outlines the whole halo and every step of the fill between rooms.
+            hasCliff[(int)dir] = cliff && !drop.NeighborIsWater
+                && (theme.VoidColor == null || !drop.NeighborIsVoid && !NeighborIsWall(ctx, x, y, dir));
             if (cliff)
                 AddEdgeWall(ctx, x, y, dir, corners, drop, wallBuffer, bandBuffer, theme.CliffBandThickness);
         }
@@ -69,6 +73,12 @@ internal static class CliffPass
         if (s) AddEdgeStrip(ctx, x, y, CardinalDirection.South, vSW, vSE, vNE, vNW, width, stripBuffer, false, false);
         if (e) AddEdgeStrip(ctx, x, y, CardinalDirection.East, vSW, vSE, vNE, vNW, width, stripBuffer, n, s);
         if (w) AddEdgeStrip(ctx, x, y, CardinalDirection.West, vSW, vSE, vNE, vNW, width, stripBuffer, s, n);
+    }
+
+    private static bool NeighborIsWall(TerrainBuildContext ctx, int x, int y, CardinalDirection dir)
+    {
+        (int nx, int ny) = LayoutQueries.Step(x, y, dir);
+        return ctx.Layout.IsInBounds(nx, ny) && ctx.Layout.GetTile(nx, ny) == TileRole.Wall;
     }
 
     /// <summary>

@@ -1,0 +1,78 @@
+{
+	"id": "fencer",
+	"name": "Fencer",
+	"hp": 60,
+	"affinity": ["red", "yellow"],
+	"pattern": {"kind": "row"},
+	"passive": {
+		"trigger": "surge",
+		"text": "Surge: Extra turn.",
+		"steps": [
+			{"verb": "extra_turn", "target": "self"}
+		]
+	},
+	"skills": [
+		{
+			"id": "edge",
+			"name": "Edge",
+			"slot": "engine",
+			"text": "Convert red gems in Pattern to Skull. Cooldown 2.",
+			"cost": {"red": 6, "green": 3},
+			"cooldown": 2,
+			"anchor": "own_cell",
+			"steps": [
+				{"verb": "convert", "board": "own", "area": {"kind": "pattern", "colour": "red"}, "to": "skull"}
+			]
+		},
+		{
+			"id": "lunge",
+			"name": "Lunge",
+			"slot": "payoff",
+			"text": "Strike 4. Per 8 red held: +1. Hold 15 yellow: Extra turn.",
+			"cost": {"red": 5, "yellow": 4},
+			"cooldown": 0,
+			"anchor": "none",
+			"steps": [
+				{
+					"verb": "strike",
+					"target": "enemy",
+					"amount": 4,
+					"riders": [
+						{"kind": "per_held", "colour": "red", "per": 8, "adds": "amount", "amount": 1}
+					]
+				},
+				{
+					"verb": "extra_turn",
+					"target": "self",
+					"riders": [
+						{"kind": "hold", "colour": "yellow", "amount": 15}
+					]
+				}
+			]
+		},
+		{
+			"id": "riposte",
+			"name": "Riposte",
+			"slot": "defence",
+			"text": "Riposte. Lasts 3.",
+			"cost": {"yellow": 5, "blue": 4},
+			"cooldown": 0,
+			"anchor": "none",
+			"steps": [
+				{"verb": "riposte", "target": "self", "turns": 3}
+			]
+		},
+		{
+			"id": "feint",
+			"name": "Feint",
+			"slot": "flex",
+			"text": "Daze. Cooldown 3.",
+			"cost": {"yellow": 6, "green": 4},
+			"cooldown": 3,
+			"anchor": "none",
+			"steps": [
+				{"verb": "daze", "target": "enemy"}
+			]
+		}
+	]
+}

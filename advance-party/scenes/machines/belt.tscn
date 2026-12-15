@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/belt_body.res" id="1_xme2n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/belt_surface.res" id="2_2ys82"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nse15"]
+size = Vector3(1, 0.30001003, 1)
+
+[node name="belt" type="Node3D" unique_id=1392131778]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1789763068]
+mesh = ExtResource("1_xme2n")
+
+[node name="Surface" type="MeshInstance3D" parent="." unique_id=1393232106]
+mesh = ExtResource("2_2ys82")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=463393527]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=361947062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15000501, 0)
+shape = SubResource("BoxShape3D_nse15")
+
+[node name="belt_in" type="Marker3D" parent="." unique_id=64784676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="belt_out" type="Marker3D" parent="." unique_id=61800475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

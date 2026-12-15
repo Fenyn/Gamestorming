@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ScreenScene.cs" id="1_r2a01"]
+[ext_resource type="MeshLibrary" path="res://assets/world/screen_palette.tres" id="2_tvwbi"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="3_a8ood"]
+[ext_resource type="Script" path="res://scripts/world/ScreenExit.cs" id="4_7nijp"]
+[ext_resource type="Script" path="res://scripts/world/StorySpot.cs" id="5_dfglw"]
+[ext_resource type="Script" path="res://scripts/world/TorchMark.cs" id="6_wmk3c"]
+[ext_resource type="Script" path="res://scripts/world/RoamerMark.cs" id="7_38cx7"]
+[ext_resource type="Script" path="res://scripts/world/PackMark.cs" id="8_s0cf6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vceks"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5u0n"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_46t77"]
+
+[node name="s2_ribbed_tunnel" type="Node3D" unique_id=1046695008]
+script = ExtResource("1_r2a01")
+ScreenId = "s2_ribbed_tunnel"
+Seed = 61012
+StartExit = "A"
+StartYaw = 0.0
+
+[node name="Cells" type="GridMap" parent="." unique_id=53684517]
+unique_name_in_owner = true
+mesh_library = ExtResource("2_tvwbi")
+cell_size = Vector3(1, 0.25, 1)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(262144, 0, 1, 262145, 0, 1, 262146, 0, 1, 262147, 0, 1, 262148, 0, 1, 262149, 0, 1, 262150, 0, 1, 262151, 0, 1, 262152, 0, 1, 262153, 0, 1, 262154, 0, 1, 262155, 0, 1, 262156, 0, 1, 262157, 0, 1, 262158, 0, 1, 262159, 0, 1, 262160, 0, 1, 262161, 0, 1, 262162, 0, 1, 262163, 0, 1, 262164, 0, 1, 262165, 0, 1, 262166, 0, 1, 262167, 0, 1, 262168, 0, 1, 262169, 0, 1, 262144, 1, 1, 262145, 1, 1, 262146, 1, 1, 262147, 1, 1, 262148, 1, 1, 262149, 1, 1, 262150, 1, 1, 262151, 1, 1, 262152, 1, 1, 262153, 1, 1, 262154, 1, 1, 262155, 1, 1, 262156, 1, 1, 262157, 1, 1, 262158, 1, 1, 262159, 1, 1, 262160, 1, 1, 262161, 1, 1, 262162, 1, 1, 262163, 1, 1, 262164, 1, 1, 262165, 1, 1, 262166, 1, 1, 262167, 1, 1, 262168, 1, 1, 262169, 1, 1, 262144, 2, 1, 262145, 2, 1, 262146, 2, 0, 262147, 2, 0, 262148, 2, 1, 262149, 2, 0, 262150, 2, 0, 262151, 2, 1, 262152, 2, 0, 262153, 2, 0, 262154, 2, 1, 262155, 2, 0, 262156, 2, 0, 262157, 2, 1, 262158, 2, 0, 262159, 2, 0, 262160, 2, 1, 262161, 2, 0, 262162, 2, 0, 262163, 2, 1, 262164, 2, 0, 262165, 2, 0, 262166, 2, 1, 262167, 2, 1, 262168, 2, 1, 262169, 2, 1, 262144, 3, 1, 262145, 3, 0, 262146, 3, 0, 262147, 3, 0, 262148, 3, 0, 262149, 3, 0, 262150, 3, 0, 262151, 3, 0, 262152, 3, 0, 262153, 3, 0, 262154, 3, 0, 262155, 3, 0, 262156, 3, 0, 262157, 3, 0, 262158, 3, 0, 262159, 3, 0, 262160, 3, 0, 262161, 3, 0, 262162, 3, 0, 262163, 3, 0, 262164, 3, 0, 262165, 3, 0, 262166, 3, 0, 262167, 3, 0, 262168, 3, 0, 262169, 3, 1, 262144, 4, 0, 262145, 4, 0, 262146, 4, 0, 262147, 4, 0, 262148, 4, 0, 262149, 4, 0, 262150, 4, 0, 262151, 4, 0, 262152, 4, 0, 262153, 4, 0, 262154, 4, 0, 262155, 4, 0, 262156, 4, 0, 262157, 4, 0, 262158, 4, 0, 262159, 4, 0, 262160, 4, 0, 262161, 4, 0, 262162, 4, 0, 262163, 4, 0, 262164, 4, 0, 262165, 4, 0, 262166, 4, 0, 262167, 4, 0, 262168, 4, 0, 262169, 4, 1, 262144, 5, 1, 262145, 5, 0, 262146, 5, 0, 262147, 5, 0, 262148, 5, 0, 262149, 5, 0, 262150, 5, 0, 262151, 5, 0, 262152, 5, 0, 262153, 5, 0, 262154, 5, 0, 262155, 5, 0, 262156, 5, 0, 262157, 5, 0, 262158, 5, 0, 262159, 5, 0, 262160, 5, 0, 262161, 5, 0, 262162, 5, 0, 262163, 5, 0, 262164, 5, 0, 262165, 5, 0, 262166, 5, 0, 262167, 5, 0, 262168, 5, 0, 262169, 5, 1, 262144, 6, 3, 262145, 6, 3, 262146, 6, 3, 262147, 6, 3, 262148, 6, 3, 262149, 6, 3, 262150, 6, 3, 262151, 6, 3, 262152, 6, 3, 262153, 6, 3, 262154, 6, 5, 262155, 6, 3, 262156, 6, 3, 262157, 6, 3, 262158, 6, 3, 262159, 6, 3, 262160, 6, 3, 262161, 6, 3, 262162, 6, 3, 262163, 6, 3, 262164, 6, 3, 262165, 6, 3, 262166, 6, 3, 262167, 6, 3, 262168, 6, 3, 262169, 6, 3, 262144, 7, 1, 262145, 7, 3, 262146, 7, 0, 262147, 7, 0, 262148, 7, 0, 262149, 7, 0, 262150, 7, 0, 262151, 7, 0, 262152, 7, 0, 262153, 7, 0, 262154, 7, 0, 262155, 7, 0, 262156, 7, 0, 262157, 7, 0, 262158, 7, 0, 262159, 7, 0, 262160, 7, 0, 262161, 7, 0, 262162, 7, 0, 262163, 7, 0, 262164, 7, 0, 262165, 7, 0, 262166, 7, 0, 262167, 7, 0, 262168, 7, 1, 262169, 7, 1, 262144, 8, 1, 262145, 8, 3, 262146, 8, 0, 262147, 8, 0, 262148, 8, 1, 262149, 8, 1, 262150, 8, 1, 262151, 8, 1, 262152, 8, 1, 262153, 8, 1, 262154, 8, 1, 262155, 8, 1, 262156, 8, 1, 262157, 8, 1, 262158, 8, 1, 262159, 8, 1, 262160, 8, 1, 262161, 8, 1, 262162, 8, 1, 262163, 8, 0, 262164, 8, 0, 262165, 8, 0, 262166, 8, 1, 262167, 8, 1, 262168, 8, 1, 262169, 8, 1, 262144, 9, 1, 262145, 9, 3, 262146, 9, 0, 262147, 9, 0, 262148, 9, 1, 262149, 9, 1, 262150, 9, 1, 262151, 9, 1, 262152, 9, 1, 262153, 9, 1, 262154, 9, 1, 262155, 9, 1, 262156, 9, 1, 262157, 9, 1, 262158, 9, 1, 262159, 9, 1, 262160, 9, 1, 262161, 9, 1, 262162, 9, 1, 262163, 9, 0, 262164, 9, 0, 262165, 9, 0, 262166, 9, 1, 262167, 9, 1, 262168, 9, 1, 262169, 9, 1, 262144, 10, 1, 262145, 10, 3, 262146, 10, 0, 262147, 10, 0, 262148, 10, 1, 262149, 10, 1, 262150, 10, 1, 262151, 10, 1, 262152, 10, 1, 262153, 10, 1, 262154, 10, 1, 262155, 10, 1, 262156, 10, 1, 262157, 10, 1, 262158, 10, 1, 262159, 10, 1, 262160, 10, 1, 262161, 10, 1, 262162, 10, 1, 262163, 10, 1, 262164, 10, 1, 262165, 10, 1, 262166, 10, 1, 262167, 10, 1, 262168, 10, 1, 262169, 10, 1, 262144, 11, 1, 262145, 11, 3, 262146, 11, 0, 262147, 11, 0, 262148, 11, 1, 262149, 11, 1, 262150, 11, 1, 262151, 11, 1, 262152, 11, 1, 262153, 11, 1, 262154, 11, 1, 262155, 11, 1, 262156, 11, 1, 262157, 11, 1, 262158, 11, 1, 262159, 11, 1, 262160, 11, 1, 262161, 11, 1, 262162, 11, 1, 262163, 11, 1, 262164, 11, 1, 262165, 11, 1, 262166, 11, 1, 262167, 11, 1, 262168, 11, 1, 262169, 11, 1)
+}
+
+[node name="Stage" parent="." unique_id=509084853 instance=ExtResource("3_a8ood")]
+unique_name_in_owner = true
+
+[node name="Exits" type="Node3D" parent="." unique_id=487038146]
+unique_name_in_owner = true
+
+[node name="A" type="Area3D" parent="Exits" unique_id=1214731687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, 11.5)
+script = ExtResource("4_7nijp")
+Id = "A"
+TargetScreen = "s1_drop_tunnel"
+TargetExit = "B"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=408875517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_vceks")
+
+[node name="B" type="Area3D" parent="Exits" unique_id=97065552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 4.5)
+script = ExtResource("4_7nijp")
+Id = "B"
+TargetScreen = "s4_junction"
+TargetExit = "A"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/B" unique_id=616699084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_vceks")
+
+[node name="C" type="Area3D" parent="Exits" unique_id=1402048208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1, 9.5)
+script = ExtResource("4_7nijp")
+Id = "C"
+TargetScreen = "s3_lower_walkway"
+TargetExit = "A"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/C" unique_id=1627344976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_vceks")
+
+[node name="Spots" type="Node3D" parent="." unique_id=2002273980]
+unique_name_in_owner = true
+
+[node name="1" type="Area3D" parent="Spots" unique_id=1257803756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 7.5)
+script = ExtResource("5_dfglw")
+Id = "1"
+Kind = 1
+BeatId = "scene2_rat_encounter"
+Size = Vector2i(2, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/1" unique_id=33146651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_r5u0n")
+
+[node name="2" type="Area3D" parent="Spots" unique_id=23929600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 1, 3.5)
+script = ExtResource("5_dfglw")
+Id = "2"
+Kind = 3
+BeatId = "chest_s2_east"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/2" unique_id=980858098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_46t77")
+
+[node name="Torches" type="Node3D" parent="." unique_id=972258475]
+unique_name_in_owner = true
+
+[node name="T1" type="Marker3D" parent="Torches" unique_id=599720237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 2.5)
+script = ExtResource("6_wmk3c")
+Face = 2
+Height = 1.6
+
+[node name="T2" type="Marker3D" parent="Torches" unique_id=1118784765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1, 2.5)
+script = ExtResource("6_wmk3c")
+Face = 2
+Height = 1.6
+
+[node name="T3" type="Marker3D" parent="Torches" unique_id=121592826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 1, 2.5)
+script = ExtResource("6_wmk3c")
+Face = 2
+Height = 1.6
+
+[node name="T4" type="Marker3D" parent="Torches" unique_id=774491908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 3.5)
+script = ExtResource("6_wmk3c")
+Face = 1
+Height = 1.6
+
+[node name="T5" type="Marker3D" parent="Torches" unique_id=2068962843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 1, 9.5)
+script = ExtResource("6_wmk3c")
+Face = 3
+Height = 1.6
+
+[node name="Roamers" type="Node3D" parent="." unique_id=1820410616]
+unique_name_in_owner = true
+
+[node name="R1" type="Marker3D" parent="Roamers" unique_id=450675942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 4.5)
+script = ExtResource("7_38cx7")
+Table = 2
+Range = 1
+
+[node name="R2" type="Marker3D" parent="Roamers" unique_id=1248123557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 1, 4.5)
+script = ExtResource("7_38cx7")
+Table = 2
+Range = 2
+
+[node name="Packs" type="Node3D" parent="." unique_id=1956179250]
+unique_name_in_owner = true
+
+[node name="K1" type="Marker3D" parent="Packs" unique_id=862436301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 7.5)
+script = ExtResource("8_s0cf6")
+Creature = "sewer_rat"
+Spot = "1"

@@ -1,0 +1,18 @@
+.godot/
+build/
+reports/
+tools/shots/
+
+# Pack art and audio stay local, as in the repo's other projects. They are rebuilt from the
+# packs under F:\UnityNVME\Art by tools/art/import_art.py and tools/art/import_audio.py.
+# The Old Kingdom music licence forbids redistributing the tracks. Raven, Captainskeleto,
+# 2D Medieval Backgrounds, Echoes and Alagard have no licence file in their pack folders.
+# Kenney (CC0) and Pixeloid (OFL) files are not ignored.
+assets/audio/
+assets/gems/
+assets/marks/
+assets/icons/
+assets/portraits/
+assets/backdrops/
+assets/fonts/alagard.ttf
+assets/fonts/alagard.ttf.import

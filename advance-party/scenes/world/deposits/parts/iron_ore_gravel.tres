@@ -1,0 +1,49 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/rock_scatter.gdshader" id="1_awqjo"]
+[ext_resource type="Texture2D" path="res://shaders/terrain_noise_cell.tres" id="2_ct512"]
+[ext_resource type="Texture2D" path="res://shaders/terrain_noise_crack.tres" id="3_fo02a"]
+[ext_resource type="Texture2D" path="res://shaders/terrain_noise_fbm.tres" id="4_uo0p5"]
+[ext_resource type="Texture2D" path="res://shaders/terrain_noise_normal.tres" id="5_daqt2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_awqjo")
+shader_parameter/noise_fbm = ExtResource("4_uo0p5")
+shader_parameter/noise_cell = ExtResource("2_ct512")
+shader_parameter/noise_crack = ExtResource("3_fo02a")
+shader_parameter/noise_nrm = ExtResource("5_daqt2")
+shader_parameter/col_rust = Color(0.5, 0.29, 0.18, 1)
+shader_parameter/col_ochre = Color(0.63, 0.45, 0.3, 1)
+shader_parameter/col_rust_dark = Color(0.31, 0.19, 0.13, 1)
+shader_parameter/col_dust = Color(0.77, 0.63, 0.49, 1)
+shader_parameter/col_basalt = Color(0.16, 0.12, 0.12, 1)
+shader_parameter/col_strata_a = Color(0.52, 0.33, 0.22, 1)
+shader_parameter/col_strata_b = Color(0.66, 0.5, 0.37, 1)
+shader_parameter/col_strata_c = Color(0.33, 0.21, 0.16, 1)
+shader_parameter/col_frost = Color(0.9, 0.93, 0.97, 1)
+shader_parameter/col_frost_blue = Color(0.7, 0.79, 0.9, 1)
+shader_parameter/col_ice = Color(0.8, 0.89, 0.95, 1)
+shader_parameter/col_ice_deep = Color(0.3, 0.52, 0.68, 1)
+shader_parameter/col_mud = Color(0.2, 0.11, 0.07, 1)
+shader_parameter/col_moss = Color(0.2, 0.3, 0.11, 1)
+shader_parameter/frost_cold_dir = Vector3(0, 0, -1)
+shader_parameter/thaw_origin = Vector2(0, 0)
+shader_parameter/thaw_reach = 740.0
+shader_parameter/thaw_band = 60.0
+shader_parameter/thaw_warp = 60.0
+shader_parameter/thaw_curve = 1.0
+shader_parameter/thaw_fade_start = 0.85
+shader_parameter/thaw_breakup = 5.0
+shader_parameter/thaw_edge = 1.2
+shader_parameter/damp_share = 0.55
+shader_parameter/tint = Color(0.3372549, 0.3372549, 0.3764706, 1)
+shader_parameter/use_instance_tint = true
+shader_parameter/strata_amount = 0.0
+shader_parameter/dust_amount = 0.35
+shader_parameter/metal = 0.5
+shader_parameter/rough_base = 0.86
+shader_parameter/detail_scale = 1.0
+shader_parameter/frost_amount = 1.0
+shader_parameter/porosity = 0.55
+shader_parameter/scale_detail_by_instance = true

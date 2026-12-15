@@ -1,0 +1,142 @@
+{
+	"seed": 7101,
+	"grid_step": 2.0,
+	"chunk_cells": 64,
+	"bounds": {"x_min": -256.0, "x_max": 768.0, "z_min": -512.0, "z_max": 512.0},
+	"walk_max_slope_deg": 35.0,
+	"flat_margin": 3.0,
+
+	"floor": {"centre": [0.0, 0.0], "radius": 90.0, "height": 0.0},
+	"lander": {"cell_min": [-2, -2], "cell_max": [2, 2], "clear_radius": 14.0},
+	"player_spawn": {"position": [-4.5, 0.0, 9.0], "yaw_deg": -68.0},
+	"solid_above": 0.3,
+
+	"deposits": [
+		{"id": "iron_ore", "centre": [-40.0, -20.0], "cells": [12, 12], "height": 0.0},
+		{"id": "copper_ore", "centre": [-30.0, 35.0], "cells": [12, 12], "height": 0.0},
+		{"id": "carbonate", "centre": [35.0, -35.0], "cells": [14, 14], "height": 0.0},
+		{"id": "basalt", "centre": [45.0, 30.0], "cells": [12, 12], "height": 0.0},
+		{"id": "fluorite", "centre": [200.0, 0.0], "cells": [10, 10], "height": 6.0},
+		{"id": "ice", "centre": [420.0, -160.0], "cells": [20, 20], "height": 10.0}
+	],
+	"deposit_box_height": 1.0,
+	"deposit_patch_top": 0.28,
+	"deposit_edge_walk": 1.0,
+
+	"pond": {"centre": [-5.0, 62.0], "radius": 18.0, "depth": 0.3, "full_height": 0.0, "colour_depth": 2.0,
+		"shore_wobble": 0.9, "shore_ripple": 0.3, "shore_pinned": 0.4, "wet_margin": 0.06, "dry_margin": 0.4, "edge_soft": 0.04},
+
+	"dry_ice": [
+		{"centre": [10.0, 30.0], "diameter": 8.0},
+		{"centre": [-60.0, 10.0], "diameter": 8.0},
+		{"centre": [20.0, -60.0], "diameter": 8.0}
+	],
+	"dry_ice_vents": 4,
+
+	"rim": {
+		"crest_radius": 120.0,
+		"crest_height": 25.0,
+		"crest_variation": 4.0,
+		"crest_radius_variation": 4.0,
+		"wall_start": 93.0,
+		"wall_start_variation": 5.0,
+		"talus_height": 2.2,
+		"talus_share": 0.2,
+		"bench_low": 0.46,
+		"bench_high": 0.56,
+		"bench_share": 0.45,
+		"gully_depth": 8.0,
+		"gully_frequency": 0.05,
+		"fan_height": 1.6,
+		"fan_share": 0.3,
+		"flank_power": 2.4,
+		"flank_ray_amp": 1.6,
+		"gap_width": 30.0,
+		"gap_bearing_deg": 0.0
+	},
+
+	"fluorite_pad": {"centre": [200.0, 0.0], "radius": 20.0, "height": 6.0, "skirt": 22.0},
+	"ice_shelf": {"centre": [420.0, -160.0], "radius": 45.0, "height": 10.0, "skirt": 26.0, "ice_reach": 16.0},
+
+	"route": [
+		{"x": 60.0, "z": 0.0, "h": 0.0, "half_width": 10.0, "edge": 6.0},
+		{"x": 92.0, "z": 0.0, "h": 0.0, "half_width": 14.0, "edge": 5.0},
+		{"x": 120.0, "z": 0.0, "h": 1.2, "half_width": 15.0, "edge": 6.0},
+		{"x": 150.0, "z": 0.0, "h": 3.6, "half_width": 14.0, "edge": 14.0},
+		{"x": 178.0, "z": 0.0, "h": 6.0, "half_width": 14.0, "edge": 20.0},
+		{"x": 222.0, "z": -6.0, "h": 6.0, "half_width": 12.0, "edge": 24.0},
+		{"x": 262.0, "z": -34.0, "h": 6.6, "half_width": 12.0, "edge": 24.0},
+		{"x": 302.0, "z": -66.0, "h": 7.6, "half_width": 12.0, "edge": 24.0},
+		{"x": 342.0, "z": -98.0, "h": 8.8, "half_width": 12.0, "edge": 24.0},
+		{"x": 384.0, "z": -132.0, "h": 10.0, "half_width": 14.0, "edge": 24.0}
+	],
+
+	"plain": {
+		"height": 6.0,
+		"low_amp": 5.0, "low_frequency": 0.0035,
+		"mid_amp": 1.6, "mid_frequency": 0.02,
+		"fine_amp": 0.3, "fine_frequency": 0.11
+	},
+
+	"mesas": [
+		{"name": "polar_escarpment", "centre": [585.0, -350.0], "radius": 160.0, "height": 70.0, "cliff": 20.0, "talus": 34.0, "warp": 34.0, "icy": true},
+		{"name": "east_mesa", "centre": [700.0, 110.0], "radius": 85.0, "height": 52.0, "cliff": 16.0, "talus": 30.0, "warp": 26.0, "icy": false},
+		{"name": "southeast_mesa", "centre": [430.0, 340.0], "radius": 105.0, "height": 44.0, "cliff": 14.0, "talus": 30.0, "warp": 30.0, "icy": false},
+		{"name": "north_mesa", "centre": [150.0, -440.0], "radius": 115.0, "height": 40.0, "cliff": 14.0, "talus": 28.0, "warp": 30.0, "icy": false},
+		{"name": "south_mesa", "centre": [-70.0, 450.0], "radius": 130.0, "height": 36.0, "cliff": 13.0, "talus": 26.0, "warp": 30.0, "icy": false},
+		{"name": "west_mesa", "centre": [-235.0, -265.0], "radius": 95.0, "height": 48.0, "cliff": 15.0, "talus": 28.0, "warp": 26.0, "icy": false},
+		{"name": "pad_butte", "centre": [252.0, 74.0], "radius": 20.0, "height": 26.0, "cliff": 7.0, "talus": 14.0, "warp": 8.0, "icy": false},
+		{"name": "route_butte", "centre": [318.0, -170.0], "radius": 26.0, "height": 22.0, "cliff": 8.0, "talus": 14.0, "warp": 10.0, "icy": false}
+	],
+
+	"edge_wall": {"width": 80.0, "height": 62.0, "noise_amp": 30.0, "noise_frequency": 0.012},
+
+	"craters": {
+		"count": 38,
+		"radius_min": 5.0,
+		"radius_max": 30.0,
+		"depth_ratio": 0.2,
+		"rim_ratio": 0.07,
+		"keep_out_main": 250.0,
+		"keep_out_route": 26.0,
+		"keep_out_pad": 30.0,
+		"attempts": 3000
+	},
+
+	"spires": [
+		{"name": "gate_north", "base": [124.0, -27.0], "height": 50.0, "radius": 7.5, "lean": [-0.06, -0.04], "cap": 1.25, "seed": 11},
+		{"name": "gate_south", "base": [127.0, 28.0], "height": 41.0, "radius": 8.5, "lean": [-0.03, 0.05], "cap": 1.15, "seed": 12},
+		{"name": "needle", "base": [472.0, -218.0], "height": 150.0, "radius": 11.0, "lean": [0.04, -0.03], "cap": 1.0, "seed": 13},
+		{"name": "pad_hoodoo_a", "base": [176.0, -46.0], "height": 17.0, "radius": 3.4, "lean": [0.02, 0.0], "cap": 1.5, "seed": 14},
+		{"name": "pad_hoodoo_b", "base": [232.0, -44.0], "height": 13.0, "radius": 2.8, "lean": [-0.03, 0.02], "cap": 1.6, "seed": 15},
+		{"name": "west_spire", "base": [-178.0, 150.0], "height": 34.0, "radius": 6.0, "lean": [0.03, 0.0], "cap": 1.2, "seed": 16},
+		{"name": "north_spire", "base": [60.0, -300.0], "height": 30.0, "radius": 5.5, "lean": [0.0, 0.04], "cap": 1.3, "seed": 17},
+		{"name": "south_spire", "base": [300.0, 250.0], "height": 44.0, "radius": 7.0, "lean": [-0.02, -0.03], "cap": 1.2, "seed": 18}
+	],
+
+	"arch": {"leg_a": [315.0, -50.0], "leg_b": [289.0, -82.0], "height": 30.0, "leg_radius": 6.0, "top_radius": 3.4, "seed": 21},
+
+	"scatter": {
+		"boulder_count": 1100,
+		"boulder_scale": [1.4, 4.6],
+		"bed_depth": 0.03,
+		"follow": {"boulder": 0.5, "rock": 0.7, "pebble": 0.9},
+		"sink": {"boulder": 0.25, "rock": 0.3, "pebble": 0.35},
+		"max_buried": {"boulder": 0.85, "rock": 0.85, "pebble": 0.5},
+		"rock_count": 6000,
+		"rock_scale": [0.3, 1.1],
+		"pebble_count": 2600,
+		"pebble_scale": [0.08, 0.24],
+		"pebble_radius": 88.0,
+		"route_clear": 3.0,
+		"region_size": 256.0,
+		"rock_visibility": 220.0,
+		"pebble_visibility": 70.0
+	},
+
+	"far": {"extent": 2600.0, "step": 24.0, "overlap": 64.0, "sink": 3.0, "height": 190.0, "ramp": 420.0, "frequency": 0.0024, "terrace_step": 18.0},
+
+	"masks": {"hollow_radius_small": 3, "hollow_radius_large": 10, "hollow_scale_small": 0.8, "hollow_scale_large": 3.0},
+
+	"thaw": {"origin": [0.0, 0.0], "reach": 740.0, "band": 60.0, "warp": 60.0, "curve": 1.0, "fade_start": 0.85}
+}

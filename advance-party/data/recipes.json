@@ -1,0 +1,15 @@
+{
+	"iron_plate": {"name": "Iron plate", "category": "smelting", "seconds": 2, "inputs": {"iron_ore": 1}, "outputs": {"iron_plate": 1}},
+	"copper_plate": {"name": "Copper plate", "category": "smelting", "seconds": 2, "inputs": {"copper_ore": 1}, "outputs": {"copper_plate": 1}},
+	"gear": {"name": "Gear", "category": "assembling", "seconds": 0.5, "inputs": {"iron_plate": 2}, "outputs": {"gear": 1}, "hand": true},
+	"wire": {"name": "Wire", "category": "assembling", "seconds": 0.5, "inputs": {"copper_plate": 1}, "outputs": {"wire": 2}, "hand": true},
+	"circuit": {"name": "Circuit", "category": "assembling", "seconds": 2, "inputs": {"iron_plate": 1, "wire": 3}, "outputs": {"circuit": 1}, "hand": true},
+	"frame": {"name": "Frame", "category": "assembling", "seconds": 3, "inputs": {"iron_plate": 4, "gear": 2}, "outputs": {"frame": 1}, "hand": true},
+	"dark_dust": {"name": "Dark dust", "category": "assembling", "seconds": 2, "inputs": {"basalt": 1}, "outputs": {"dark_dust": 2}, "hand": true},
+	"survey_pack": {"name": "Survey pack", "category": "assembling", "seconds": 5, "inputs": {"gear": 1, "wire": 1}, "outputs": {"survey_pack": 1}, "hand": true},
+	"atmosphere_pack": {"name": "Atmosphere pack", "category": "assembling", "seconds": 6, "inputs": {"air_sample": 1, "circuit": 1}, "outputs": {"atmosphere_pack": 1}, "hand": true},
+	"melt_ice": {"name": "Melt ice", "category": "chemistry", "seconds": 2, "inputs": {"ice": 1}, "outputs": {"water": 10}},
+	"pfc_gas": {"name": "PFC gas", "category": "chemistry", "seconds": 4, "inputs": {"fluorite": 1}, "outputs": {"pfc_gas": 20}},
+	"oxygen": {"name": "Oxygen", "category": "electrolysis", "seconds": 2, "inputs": {"water": 10}, "outputs": {"oxygen": 25}},
+	"ration": {"name": "Ration", "category": "growing", "seconds": 400, "inputs": {"water": 50}, "outputs": {"ration": 1}}
+}

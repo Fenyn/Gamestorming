@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/ozea/baked/battery_body.res" id="1_ghlle"]
+[ext_resource type="Script" path="res://scenes/fx/machines/machine_fx.gd" id="2_ojn5y"]
+[ext_resource type="PackedScene" path="res://scenes/fx/machines/build_sparks_2.tscn" id="3_a2821"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leamc"]
+size = Vector3(1.8393092, 0.75, 1.9399999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tldvo"]
+size = Vector3(0.1891489, 0.06797367, 1.9396546)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yweld"]
+size = Vector3(1.5369934, 0.125, 1.9396546)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4157p"]
+size = Vector3(0.18914515, 0.06797373, 1.9396546)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73t56"]
+size = Vector3(1.4801437, 0.054804146, 0.0820114)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bnldv"]
+size = Vector3(0.28050599, 0.072472334, 1.5821818)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_opuag"]
+size = Vector3(0.28050599, 0.072472274, 1.582295)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yicc6"]
+size = Vector3(0.9662323, 0.054804146, 0.5388031)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ot7v"]
+size = Vector3(0.96623224, 0.054804146, 0.081789315)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pff4v"]
+size = Vector3(1.0396864, 0.14989138, 0.53897643)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12aoi"]
+size = Vector3(1.0396864, 0.14989138, 0.5389765)
+
+[node name="battery" type="Node3D" unique_id=1915397792]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=716614581]
+mesh = ExtResource("1_ghlle")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=665519789]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=607112819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_leamc")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collider" unique_id=894306487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82508016, 0.7839868, 0)
+shape = SubResource("BoxShape3D_tldvo")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collider" unique_id=973648902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.8125, 0)
+shape = SubResource("BoxShape3D_yweld")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collider" unique_id=1043036902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82508206, 0.78398687, 0)
+shape = SubResource("BoxShape3D_4157p")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collider" unique_id=561737031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.90240204, -0.771382)
+shape = SubResource("BoxShape3D_73t56")
+
+[node name="Shape6" type="CollisionShape3D" parent="Collider" unique_id=1081431592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6219621, 0.91123617, 0.0212968)
+shape = SubResource("BoxShape3D_bnldv")
+
+[node name="Shape7" type="CollisionShape3D" parent="Collider" unique_id=1973405407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62196195, 0.91123617, 0.021240234)
+shape = SubResource("BoxShape3D_opuag")
+
+[node name="Shape8" type="CollisionShape3D" parent="Collider" unique_id=1529358044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.90240204, 0)
+shape = SubResource("BoxShape3D_yicc6")
+
+[node name="Shape9" type="CollisionShape3D" parent="Collider" unique_id=1386239372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.940697e-08, 0.90240204, 0.7714931)
+shape = SubResource("BoxShape3D_0ot7v")
+
+[node name="Shape10" type="CollisionShape3D" parent="Collider" unique_id=191280493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.9499457, -0.5)
+shape = SubResource("BoxShape3D_pff4v")
+
+[node name="Shape11" type="CollisionShape3D" parent="Collider" unique_id=1626865082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.9499457, 0.5)
+shape = SubResource("BoxShape3D_12aoi")
+
+[node name="glow" type="Marker3D" parent="." unique_id=1428065369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.95)
+
+[node name="Fx" type="Node3D" parent="." unique_id=1706822571]
+visible = false
+script = ExtResource("2_ojn5y")
+metadata/fx = true
+
+[node name="BuildSparks2" type="Node3D" parent="Fx" unique_id=811075928 instance=ExtResource("3_a2821")]

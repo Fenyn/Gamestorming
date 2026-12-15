@@ -11,6 +11,10 @@ namespace Ungilded.Props;
 /// niches and the inside corners of the chamber. Each spot takes one cluster of a few pieces.</summary>
 public partial class SewerDressing
 {
+    /// <summary>Bones gather only around the skeleton and in one-tile wall niches
+    /// (<see cref="SewerSites.IsNiche"/>), never in open corners or corridor ends.</summary>
+    [Export] public bool BonesInNichesOnly { get; set; }
+
     private void PlaceBones(Pass pass, List<Vector2I> tiles, Func<DressKind, Vector2I, bool> fits)
     {
         if (BonePieces.Length == 0 || BoneClusters <= 0) return;
@@ -24,6 +28,7 @@ public partial class SewerDressing
 
         string? Reason(Vector2I t) =>
             skeletons.Any(s => SewerSites.Chebyshev(s, t) <= BoneSkeletonRings) ? "skeleton"
+            : BonesInNichesOnly ? (SewerSites.IsNiche(layout, t) ? "niche" : null)
             : SewerSites.IsDeadEnd(layout, t) ? "dead end"
             : recesses.Contains(t) ? "niche"
             : SewerSites.IsInsideCorner(layout, t) ? "corner"
@@ -82,8 +87,8 @@ public partial class SewerDressing
             float slack = Slack(piece);
             var spot = centre + new Vector3(Mathf.Clamp(offset.X, -slack, slack), 0f, Mathf.Clamp(offset.Y, -slack, slack));
             int turn = (int)(MapHash.Hash01(k, t.X + t.Y, seed + SaltTurn) * 4f);
-            if (piece.Flat) FloorClutter.AddDecal(_props!, piece, spot, turn, pass.FloorShade(t));
-            else FloorClutter.AddStanding(_props!, piece, spot, turn % 2 == 1, pass.FloorShade(t));
+            if (piece.Flat) FloorClutter.AddDecal(_props!, piece, spot, turn, pass.FloorShade(t), pass.Props.Painter);
+            else FloorClutter.AddStanding(_props!, piece, spot, turn % 2 == 1, pass.FloorShade(t), pass.Props.Painter);
         }
         _ledger.Add(new DressPlacement(DressKind.Bones, board, board, new Vector2(centre.X, centre.Z), reason));
         return true;

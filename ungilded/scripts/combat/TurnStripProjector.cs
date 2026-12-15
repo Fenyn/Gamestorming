@@ -185,6 +185,14 @@ public partial class TurnStripProjector : Node
         }
     }
 
+    /// <summary>Show every unit's conditions as its tracker holds them now and redraw the rows.</summary>
+    public void SyncConditions()
+    {
+        SyncShownConditions();
+        _conditionsDirty = true;
+        Refresh();
+    }
+
     private void SyncShownConditions()
     {
         if (Session is not { } session) return;

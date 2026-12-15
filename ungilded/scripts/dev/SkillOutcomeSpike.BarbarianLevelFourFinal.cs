@@ -98,7 +98,7 @@ public partial class SkillOutcomeSpike
             arena.Target.Modifiers.AddModifier(new ConditionModifier { TargetStat = StatType.Stealth, Type = ModifierType.Untyped, Value = extra, Source = "Spike Stealth" });
             arena.Runtime.Random.EnqueueD20(10); arena.Runtime.Random.EnqueueD20(20);
             Check("Spiritual Guides rerolls a hosted Seek before applying detection", await arena.Executor.ExecuteSkillAction(hero, "seek", arena.Target.GridPosition) == ActionExecutionResult.Completed
-                && !arena.Target.Conditions.HasCondition(Condition.Hidden) && !hero.Actions.ReactionAvailable
+                && DetectionRules.StateOf(hero, arena.Target) == DetectionState.Observed && !hero.Actions.ReactionAvailable
                 && hero.CooldownTracker.GetDailyUsesConsumed("spiritual-guides") == 1);
         }
         var fury = Build("oversized-throw");

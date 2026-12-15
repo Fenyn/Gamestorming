@@ -1,0 +1,149 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Godot;
+using Ungilded.Content;
+using Ungilded.Data;
+using PF2eVec = PF2e.Vector2Int;
+
+namespace Ungilded.World;
+
+/// <summary>
+/// The story packs of a <see cref="FieldSegment"/>: one <see cref="FieldPack"/> per <c>pack:</c> mark
+/// of the built floor's screens, less the packs the party has beaten this run
+/// (<see cref="WorldState.BeatenPacks"/>). A pack belongs to a story spot of its screen and shows the
+/// creatures of that spot's fight. It waits still on its tiles; when the host plays the spot's beat
+/// it steps toward the party (<see cref="StepOutPacks"/>), and once the fight is won the host clears
+/// it (<see cref="ClearPacks"/>), so it never stands again. Only the lit room's packs show; a pack
+/// in another room would show through a cut stub ahead of its spot. During the intro's flight every
+/// pack shows, dimmed outside the lit room like the roamers. Packs are freed with the floor.
+/// FieldSegment.Roamers.cs calls the wiring.
+/// </summary>
+public partial class FieldSegment
+{
+    [Export] public PackedScene? PackScene { get; set; }
+
+    private Node3D PackLayer => GetNode<Node3D>("%Packs");
+
+    /// <summary>The built floor's pack creatures that still stand.</summary>
+    public IReadOnlyList<FieldPack> Packs => _packs;
+
+    /// <summary>The pack creatures the last <see cref="StepOutPacks"/> moved, while they stand.</summary>
+    public IReadOnlyList<FieldPack> SteppedOutPacks => _steppedOut.Where(IsInstanceValid).ToList();
+
+    private readonly List<FieldPack> _packs = new();
+    private readonly List<FieldPack> _steppedOut = new();
+
+    private void WirePacks()
+    {
+        if (PackScene == null) return;
+        foreach (var (id, def) in Plan.Screens)
+        {
+            string screen = id;
+            foreach (var mark in def.Packs)
+            {
+                if (State.BeatenPacks.Contains((id, mark.Spot))) continue;
+                var pack = PackScene.Instantiate<FieldPack>();
+                pack.Name = $"{id}_{mark.Id}";
+                pack.ScreenId = id;
+                pack.Spot = mark.Spot;
+                pack.Creature = mark.Creature;
+                pack.Home = Plan.Global(id, mark.Tile);
+                pack.Ground = Ground;
+                pack.IsOpen = tile => OpenFor(screen, tile);
+                PackLayer.AddChild(pack);
+                var (sprite, width) = PackSprite(mark.Creature);
+                pack.Spawn(TileCentre(id, mark.Tile), PackFacing(def, mark), sprite, width);
+                _packs.Add(pack);
+            }
+        }
+        ShadePacks();
+    }
+
+    /// <summary>The authored facing, or the way to the centre of the pack's spot.</summary>
+    private static Vector2 PackFacing(ScreenDefinition def, ScreenPackData mark)
+    {
+        if (mark.Facing.x != 0 || mark.Facing.y != 0) return new Vector2(mark.Facing.x, mark.Facing.y);
+        var spot = def.Spots.First(s => s.Id == mark.Spot);
+        var centre = new Vector2(spot.Tile.x + spot.Size.x * 0.5f, spot.Tile.y + spot.Size.y * 0.5f);
+        return centre - new Vector2(mark.Tile.x + 0.5f, mark.Tile.y + 0.5f);
+    }
+
+    private static (EnemySpriteDefinition? Sprite, int Width) PackSprite(string creatureId)
+    {
+        var creature = PrologueBestiary.Find(creatureId);
+        if (creature == null) return (null, 1);
+        var size = creature.StatBlock.CreatureSize;
+        return (EnemySpriteMap.Definition(EnemySpriteMap.FolderForCreature(creature.CreatureName, size)),
+            PF2e.Utilities.CreatureSizeHelper.GetTileWidth(size));
+    }
+
+    /// <summary>The standing pack creatures of every spot of this floor whose beat is <paramref name="beat"/>.</summary>
+    public List<FieldPack> PacksFor(string beat) =>
+        _packs.Where(p => IsInstanceValid(p) && SpotBeat(p.ScreenId, p.Spot) == beat).ToList();
+
+    private string? SpotBeat(string screen, string spot) =>
+        Plan.Screens.TryGetValue(screen, out var def) ? def.Spots.FirstOrDefault(s => s.Id == spot).BeatId : null;
+
+    /// <summary>Every pack of <paramref name="beat"/>'s spots turns to the leader, shows its emote and
+    /// steps toward it. The task ends when all of them stand again.</summary>
+    public Task StepOutPacks(string beat)
+    {
+        var packs = PacksFor(beat);
+        if (packs.Count == 0 || _leader == null) return Task.CompletedTask;
+        _steppedOut.Clear();
+        _steppedOut.AddRange(packs);
+        _castCreatures.Clear();
+        var leader = _leader.GlobalPosition;
+        GD.Print($"[FieldSegment] pack of {beat} steps out ({packs.Count})");
+        return Task.WhenAll(packs.Select(p => p.StepOut(leader)));
+    }
+
+    /// <summary>The packs of every spot whose beat is <paramref name="beat"/>, on any floor, are
+    /// beaten for the run; those standing go now.</summary>
+    public void ClearPacks(string beat)
+    {
+        foreach (var def in _definitions)
+            foreach (var spot in def.Spots)
+                if (spot.BeatId == beat && def.Packs.Any(p => p.Spot == spot.Id))
+                    State.BeatenPacks.Add((def.Layout.Name, spot.Id));
+        for (int i = _packs.Count - 1; i >= 0; i--)
+        {
+            var pack = _packs[i];
+            if (!State.BeatenPacks.Contains((pack.ScreenId, pack.Spot))) continue;
+            _packs.RemoveAt(i);
+            _steppedOut.Remove(pack);
+            pack.GetParent()?.RemoveChild(pack);
+            pack.QueueFree();
+        }
+    }
+
+    private void FreePacks()
+    {
+        foreach (var pack in _packs)
+        {
+            pack.GetParent()?.RemoveChild(pack);
+            pack.QueueFree();
+        }
+        _packs.Clear();
+        _steppedOut.Clear();
+        _castCreatures.Clear();
+    }
+
+    /// <summary>Where the lit room's pack creatures stand. The cutaway keeps them in view as it keeps
+    /// the party, so a pack waiting behind a wall block still shows.</summary>
+    private IEnumerable<Vector3> PackFigures() =>
+        _packs.Where(p => IsInstanceValid(p) && p.ScreenId == ActiveScreen).Select(p => p.Standing);
+
+    /// <summary>Full brightness in the lit room, <see cref="RoamerDimShade"/> elsewhere; outside the
+    /// lit room hidden unless the intro's flight is on.</summary>
+    private void ShadePacks()
+    {
+        foreach (var pack in _packs)
+        {
+            bool lit = pack.ScreenId == ActiveScreen;
+            pack.Visible = lit || Camera.Flying;
+            pack.SetShade(lit ? 1f : RoamerDimShade);
+        }
+    }
+}

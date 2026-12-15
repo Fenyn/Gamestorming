@@ -165,6 +165,9 @@ public partial class MoveBandOverlay3D : Node3D
         _guideFill.AlbedoColor = _guideColor with { A = Mathf.Lerp(GuideAlphaLow, _guideColor.A, t) };
     }
 
+    /// <summary>True while the hovered tile's frame shows.</summary>
+    public bool HoverShown => _cursor[0].Visible;
+
     /// <summary>Frame the hovered tile; null hides the frame.</summary>
     public void SetHoverTile(PF2eVec? tile)
     {

@@ -8,6 +8,7 @@ Projects developed with assistance of Claude.
 
 | Game | Description | Play |
 |---|---|---|
+| [advance-party](advance-party/) | First-person factory and terraforming game. One pioneer on a cold planet builds machines that raise Pressure, Heat and Water. Demo ends at First rain. Art and sound are not in git. | — |
 | [autobattler](autobattler/) | TFT-style Pathfinder 2e autobattler with a full-fidelity PF2e Remaster rules engine. C#. | — |
 | [coinshot](coinshot/) | First-person Mistborn traversal. Steel-push and iron-pull on metal anchors to fly through a city. | [Play in browser](https://fenyn.github.io/Gamestorming/coinshot/) |
 | [combat-proto](combat-proto/) | 3D melee combat prototype. For Honor directional stance meets Sekiro posture/deflection. Greybox. | — |

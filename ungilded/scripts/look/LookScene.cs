@@ -11,6 +11,7 @@ namespace Ungilded.Look;
 /// A world has one active environment. A host that hands the stage to another scene's look (a
 /// dungeon-hosted fight) turns its own look off with <see cref="SetActive"/>.
 /// </summary>
+[Tool]
 public partial class LookScene : Node3D
 {
     [Export] public WorldEnvironment Environment { get; set; } = null!;
@@ -25,6 +26,13 @@ public partial class LookScene : Node3D
 
     /// <summary>Floor on that thinning. Past it the board reads as unfogged and loses the depth cue.</summary>
     [Export] public float FogScaleMin { get; set; } = 0.8f;
+
+    /// <summary>Volumetric fog on the environment, so lights show a haze in the air. Off by default:
+    /// its cost is not yet measured.</summary>
+    [Export] public bool VolumetricFog { get; set; }
+
+    /// <summary>Volumetric fog density while <see cref="VolumetricFog"/> is on.</summary>
+    [Export(PropertyHint.Range, "0,0.1,0.001")] public float VolumetricFogDensity { get; set; } = 0.008f;
 
     /// <summary>How far terrain outside the board loses its colour, 0..1.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float HaloDesaturate { get; set; }
@@ -84,7 +92,13 @@ public partial class LookScene : Node3D
         _authored = Environment.Environment;
         _authoredAttributes = Environment.CameraAttributes;
         _authoredFogDensity = _authored?.FogDensity ?? 0f;
-        if (Visible) ApplyHalo(true);
+        if (_authored != null && VolumetricFog && !Ungilded.Terrain.EditorAuthoring.IsAuthored(this))
+        {
+            _authored.VolumetricFogEnabled = true;
+            _authored.VolumetricFogDensity = VolumetricFogDensity;
+        }
+        // A look opened or placed in the editor stays inert; a terrain preview's look runs.
+        if (Visible && !Ungilded.Terrain.EditorAuthoring.IsAuthored(this)) ApplyHalo(true);
     }
 
     /// <summary>Show or hide the whole setup. Off, the environment slots are empty so another

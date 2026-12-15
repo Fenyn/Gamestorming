@@ -1,0 +1,28 @@
+{
+	"keywords": [
+		{"id": "stone", "name": "Stone", "match": "\\bStone\\b", "rule": "Can't be swapped or matched. A match next to it cracks it into a gem. Thaws after 3 of its owner's turns.", "icon": "res://assets/marks/stone.png"},
+		{"id": "lock", "name": "Lock", "match": "\\bLock\\b", "rule": "Can't be swapped, but still matches. Lasts 2 of its owner's turns.", "icon": "res://assets/marks/lock.png"},
+		{"id": "fuse", "name": "Fuse", "match": "\\bFuse\\b", "rule": "Counts down 1 at the end of each of its owner's turns. Match it to defuse it. At 0 it deals 6 damage and Shatters the gems beside it.", "icon": "res://assets/marks/fuse.png"},
+		{"id": "fog", "name": "Fog", "match": "\\bFog\\b", "rule": "Hides gem colours in its area and the next-gem row. Lasts 2 of its owner's turns.", "icon": "res://assets/marks/fog.png"},
+		{"id": "convert", "name": "Convert", "match": "\\bConvert\\b", "rule": "Gems in the area become X: Skull, Stone, Lock or Fuse.", "icon": "res://assets/icons/keywords/convert.png"},
+		{"id": "harvest", "name": "Harvest", "match": "\\bHarvest\\b", "rule": "Destroys gems on your board. You gain their mana and skull damage.", "icon": "res://assets/icons/keywords/harvest.png"},
+		{"id": "shatter", "name": "Shatter", "match": "\\bShatter\\b", "rule": "Destroys gems on the enemy board. Nobody gains anything.", "icon": "res://assets/icons/keywords/shatter.png"},
+		{"id": "strike", "name": "Strike", "match": "\\bStrike\\b", "rule": "Deals N damage. Guard takes it first.", "icon": "res://assets/icons/keywords/strike.png"},
+		{"id": "mend", "name": "Mend", "match": "\\bMend\\b", "rule": "Restores N HP.", "icon": ""},
+		{"id": "guard", "name": "Guard", "match": "\\bGuard\\b", "rule": "Absorbs the next N damage.", "icon": "res://assets/icons/skills/bulwark.png"},
+		{"id": "gain_steal", "name": "Gain / Steal", "match": "\\b(Gain|Steal)\\b", "rule": "You get mana, or take it from the enemy.", "icon": ""},
+		{"id": "daze", "name": "Daze", "match": "\\bDaze\\b", "rule": "The enemy can't cast skills on their next turn. They can still swap.", "icon": "res://assets/icons/ui/daze.png"},
+		{"id": "extra_turn", "name": "Extra turn", "match": "\\bExtra turn\\b", "rule": "You take another turn.", "icon": "res://assets/icons/keywords/extra_turn.png"},
+		{"id": "ward", "name": "Ward", "match": "\\bWard\\b", "rule": "Blocks the next enemy skill cast at you or your board.", "icon": "res://assets/icons/ui/ward.png"},
+		{"id": "riposte", "name": "Riposte", "match": "\\bRiposte\\b", "rule": "The next enemy skill cast at you or your board hits them instead.", "icon": "res://assets/icons/skills/riposte.png"},
+		{"id": "hex", "name": "Hex", "match": "\\bHex\\b", "rule": "The enemy gains no mana from that colour, and you gain it instead. Lasts 2 turns.", "icon": "res://assets/marks/hex.png"},
+		{"id": "cleanse", "name": "Cleanse", "match": "\\bCleanse\\b", "rule": "Removes Stone, Lock, Fuse and Fog from your board in the area.", "icon": ""},
+		{"id": "hold", "name": "Hold", "match": "\\bHold \\d+ \\w+:", "rule": "Applies if you still have N of that colour after paying.", "icon": "res://assets/icons/keywords/hold.png"},
+		{"id": "per_held", "name": "Per held", "match": "\\bPer \\d+ \\w+ held\\b", "rule": "+1 for every N of that colour you have after paying.", "icon": "res://assets/icons/keywords/per_held.png"},
+		{"id": "per_thing", "name": "Per [thing]", "match": "\\bPer (?!\\d)", "rule": "Scales with marks or gems on a board.", "icon": ""},
+		{"id": "lasts", "name": "Lasts", "match": "\\bLasts\\b", "rule": "N of the target owner's turns.", "icon": "res://assets/icons/keywords/lasts.png"},
+		{"id": "cooldown", "name": "Cooldown", "match": "\\bCooldown\\b", "rule": "You can't cast it again for N of your turns.", "icon": "res://assets/icons/ui/hourglass.png"},
+		{"id": "surge", "name": "Surge", "match": "\\bSurge\\b", "rule": "a 5-match, or a turn whose cascade reaches 3 waves. Passives marked \"Surge:\" fire once per turn.", "icon": "res://assets/icons/keywords/surge.png"},
+		{"id": "pattern", "name": "Pattern", "match": "\\bPattern\\b", "rule": "the class shape, placed on a cell you pick. Other areas: one gem, a row, a column, every gem of a colour.", "icon": "", "diagram": true}
+	]
+}

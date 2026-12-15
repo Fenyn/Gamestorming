@@ -1,7 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 # Green Bean — Barista Simulator
 
 A first-person, low-poly 3D **barista simulator** with online multiplayer, built in Godot 4.6. Players take orders at the register, print tickets with cup codes, and assemble drinks by hand at the bar. Every task is a tactile mouse-driven mini-game. Read this whole file before making non-trivial changes.
@@ -15,22 +11,14 @@ A first-person, low-poly 3D **barista simulator** with online multiplayer, built
 - **Current phase:** Phase 1a grey-box prototype. Solo espresso stand, untextured primitives, no multiplayer yet.
 - Scene files (`.tscn`) may be hand-written — if Godot fails to parse on import, check `ext_resource` IDs and `parent=` paths.
 - This project lives inside a monorepo (`Gamestorming/`) alongside `life-magic/` and `coinshot/`. Each is a standalone Godot project with its own `project.godot`.
+- **Low-poly 3D** art style. Warm coffee shop palette.
+- UI spec: `docs/ui.md`. Art pass and mini-game feedback: `docs/art_pass.md`.
 
 ---
 
 ## Vision
 
 Build a cozy, chaotic coffee shop game that mixes co-op kitchen rush and shop management, but first-person and with authentic barista mechanics drawn from real coffee-shop experience. The cup-code system (abbreviations on printed tickets) is the core differentiator. The game should feel hands-on: players physically grind beans, press shot presses, steam milk, and pour drinks with tactile mouse and keyboard interactions. Everything is diegetic — no abstract menus, just you, the shop, and the coffee.
-
----
-
-## Tech Stack
-
-- **Godot 4.6 stable**, Forward Plus renderer (3D).
-- **GDScript** throughout. No C# / GDExtension.
-- **Online multiplayer** via Godot's built-in `MultiplayerAPI`, `MultiplayerSpawner`, and `MultiplayerSynchronizer`.
-- **Low-poly 3D** art style. Warm coffee shop palette.
-- Each player has a **first-person camera** and a visible character body (other players see you).
 
 ---
 
@@ -381,84 +369,6 @@ Starts when the order is confirmed at the register and ticks down while the cust
 
 ---
 
-## Planned Project Layout
-
-```
-project.godot
-CLAUDE.md
-icon.svg
-
-scenes/
-  main.tscn                 Root scene — lobby/menu entry point
-  game.tscn                 Active game session (loads a shop scene)
-  player/
-    player.tscn              CharacterBody3D + Camera3D + interaction system
-    player_body.tscn         Visible body mesh (seen by other players)
-  shops/
-    espresso_stand.tscn      Solo — roadside walk-up window
-    coffee_bar.tscn          Duo — small storefront with counter seating
-    cafe.tscn                Group (3-4) — full cafe with lobby
-  stations/
-    register.tscn            POS counter with in-world screen + ticket printer
-    pour_over_station.tscn   Pour-over dripper + gooseneck kettle
-    shot_press_station.tscn  Shot Press setup
-    steam_station.tscn       Milk steaming wand + pitcher
-    grinder.tscn             Coffee grinder
-    hot_water.tscn           Hot water dispenser (for americanos)
-    hand_off.tscn            Customer pickup counter
-  items/
-    cup.tscn                 Carriable cup with ticket slot
-    ticket.tscn              Physical printed ticket
-    pitcher.tscn             Milk steaming pitcher
-  ui/
-    lobby_menu.tscn          Host/join menu
-    end_of_day.tscn          Score screen (letter grade + XP)
-    register_screen.tscn     POS screen content (SubViewport for in-world display)
-
-scripts/
-  autoload/
-    game_manager.gd          Game state, day timer, scoring, grade calculation
-    network_manager.gd       P2P hosting, lobby, ENet connections
-    event_bus.gd             Signal bus for decoupled events
-    drink_database.gd        Drink recipes and ticket code definitions
-  player/
-    player.gd                FPS controller, mouse look
-    interaction.gd           Raycast-based interact system (E to use)
-    hand.gd                  Held item management (cup, pitcher, etc.)
-  stations/
-    register.gd              POS order entry logic, in-world screen via SubViewport
-    ticket_printer.gd        Generates physical ticket from order data
-    grinder.gd               Grinder station — grind level selection + hand-crank or auto
-    pour_over.gd             Pour-over station — saturation-based pour
-    shot_press.gd            Shot Press station — pressure control
-    steam_wand.gd            Steam station — wand depth control
-    hot_water.gd             Hot water dispenser — fill-to-line pour
-    hand_off.gd              Drink delivery + quality scoring
-  mini_games/
-    base_mini_game.gd        Shared interface for all mini-games
-    pour_mini_game.gd        Mouse-guided pouring (gooseneck saturation + simple fill)
-    press_mini_game.gd       Active pressure control (shot press plunger)
-    grind_mini_game.gd       Hand-crank grinding (circular mouse/key input) + grind level
-    stir_mini_game.gd        Circular mouse stirring (shot press slurry)
-    steam_mini_game.gd       Wand depth control (mouse Y) + audio/visual feedback
-  data/
-    drink_data.gd            Resource class for drink definitions
-    order_data.gd            Resource class for customer orders
-    shop_data.gd             Resource class for shop layout configs
-    day_schedule.gd          Customer spawn schedule per shop size
-  customers/
-    customer.gd              Customer AI — walk up, order, wait, pick up, leave
-    customer_spawner.gd      Spawns customers per day_schedule
-
-resources/
-  drinks/                    .tres files for each drink recipe
-  materials/                 Shared materials
-  models/                    Low-poly meshes
-  shop_configs/              .tres files for shop size configs (customer rate, point totals, etc.)
-```
-
----
-
 ## Ticket / Cup Code System
 
 Tickets use coffee-shop shorthand. Current codes:
@@ -605,38 +515,6 @@ Higher tiers free up player time for other tasks. Tier 3 equipment is expensive 
 
 ### Phase 1a — Grey-Box Prototype (COMPLETE)
 All geometry is grey-boxed (untextured primitives). Solo espresso stand only. Core mechanics proven.
-- First-person player controller with mouse look, WASD movement, jump
-- Hand-built espresso stand shop scene with editor-placed prefab stations
-- Item carry system (one item, floats in front of the viewport)
-- Camera-lock mini-game system with frame guards and input cooldown
-- Carriable items: Cup, ShotPress, Dripper, Pitcher, Kettle, MilkJug
-- 6 drink types: Pour Over, Americano, Latte, Cappuccino, Red Eye, Macchiato
-- 4 cup sizes: Small, Medium, Large, Extra Large
-- In-world register with SubViewport POS screen (3 tabs: SIZE, DRINK, MODS), keyboard + crosshair click input
-- Syrup modifier system: vanilla syrup station with hold-to-pump mini-game, $0.60 upcharge, per-size pump targets
-- Cash transaction flow: charge → collect from customer → cash drawer change-making mini-game
-- Grinder mini-game (hand crank, grind setting ring, grounds filling a glass catch jar)
-- Shot Press flow: grounds → water pour to the FILL line (kettle animation) → stir (paddle breaks up the grounds crust) → steep (brew timer on the mat) → press (bubble level on the plunger, press leans, liquid fill)
-- Pour-over flow: bloom pour (aimed stream wets the grounds bed) → bloom wait (passive, bed domes) → main pour → draw-down (brew scale shows time and grams) → coffee ready
-- Milk steaming with drink-specific foam targets (stretch: raise and lower the pitcher to keep the tip just under the rising surface → texturing phase passive, keeps heating to scald → finish). Latte=35% foam, Cappuccino=75% foam
-- Milk jug from fridge → pour into pitcher → steam → pour into cup
-- Hot water station with kettle fill (timed, camera-locked) and americano cup fill
-- Counter pad with 4 snap slots for temporary item storage
-- Lid dispenser: hold cup + E to add lid (required for all drinks before handoff)
-- Kettle with tracked water level (depletes per use, refillable)
-- Unattended failure states: shot over-extraction/death, milk scald
-- Star review system: 0-5 stars in half-star increments on handoff, quality popup, color-coded display
-- Tip system: 5-star drinks earn 20% tip on top of base price
-- Customer AI: walk to register, speech bubble, dual patience meters, paying state, walk to pickup, star review on leave
-- Customer spawner with day-progress intensity curve, randomized drink types + optional syrup modifier
-- Cash drawer with denomination trays, right-click to put back
-- Money earned at register (full price on order submission), tips earned on 5-star handoff
-- Day timer + star-based grading (S=4.5+, A=4.0+, B=3.0+) + end-of-day panel with revenue/tips/profit breakdown
-- HUD: clock and till chip, crosshair prompt with key caps, cup ticket with step tracker (see docs/ui.md)
-- Recipe-based drink data system (step arrays per drink, step-driven cup completion, foam targets per drink)
-- StationUtils autoload (shared item collision, placement, pickup, label creation, pour animation, frame guards)
-- World label visibility system (hidden during camera lock, shown in free mode)
-- Station item guards: reject already-processed items, E-pickup fallback in all completion states
 
 ### Phase 1a.5 — Prefab Conversion (COMPLETE)
 All stations converted to `.tscn` prefab scenes, hand-placed in the editor.
@@ -716,46 +594,3 @@ Once prefabs exist, swapping a grey box for a real model:
 - Daily challenges: morning rush, happy hour, secret menu
 - Shop expansion: espresso stand → coffee bar → full cafe
 - Revenue management: pricing, costs, profit margins
-
----
-
-## What's Built vs. What's Deferred
-
-**Done (Phase 1a):**
-- Full FPS controller with mouse look, movement, jump
-- Interaction system: RayCast3D, E to interact, crosshair click targeting
-- Item carry system: one item, held in front of the view, click to pick up/place
-- Grey-box espresso stand with all stations procedurally placed
-- 6 carriable item types: Cup, ShotPress, Dripper, Pitcher, Kettle, MilkJug
-- 11 station types: Register, CashDrawer, CupStack, Grinder, Shot Press, PourOver, HotWater, Steam, Fridge, HandOff, CounterPad
-- 5 mini-games: Grind (hand crank), Press (bubble level), Pour (aimed saturation), Steam (pitcher height against a fixed wand), Stir (circular mouse)
-- Register with SubViewport POS, cash transaction flow, cash drawer change-making
-- Kettle water level system with per-use depletion
-- Milk jug → pitcher → steam → pour-into-cup physical flow
-- Bloom → bloom wait → main pour → draw-down pour-over flow
-- Passive phases: shot press steep, milk texturing, bloom wait, draw-down
-- Failure states: shot death, milk scald, coffee cooling
-- Visual feedback on the props themselves (see docs/art_pass.md "Mini-game feedback"); a HUD controls strip and an optional F1 numbers readout are the only screen aids
-- Customer AI with full state machine, dual patience, payment flow
-- Day timer, money tracking, letter grade, end-of-day panel
-- HUD: clock and till chip, crosshair prompt with key caps, cup ticket with step tracker, controls strip (see docs/ui.md)
-- Recipe-based DrinkData with Step enum arrays
-- StationUtils autoload for shared patterns
-- World label visibility toggle during camera lock
-- Input cooldown after mini-game exit
-- Frame guards on all E-key interactions
-
-**Deferred:**
-- Phase 1b (art, audio, particles, tutorial)
-- Phase 1c (multiplayer, bigger shops)
-- Phase 2 (syrups, sauces, modifiers, new drinks)
-- Phase 3 (inventory, backstock, ordering)
-- Phase 4 (shop management, upgrades, progression)
-
----
-
-## Running
-
-1. Install Godot 4.6.
-2. Open `project.godot` from this directory.
-3. F5 to play.

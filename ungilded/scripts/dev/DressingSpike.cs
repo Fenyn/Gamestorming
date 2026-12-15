@@ -71,8 +71,12 @@ public partial class DressingSpike : SpikeBase
         foreach (var note in dressing.TorchNotes) GD.Print($"    {note}");
         var band = !dressing.TorchesEnabled ? Vector2I.Zero : n - 1 < TorchBands.Count ? TorchBands[n - 1] : new Vector2I(1, int.MaxValue);
         Check($"E{n} has {band.X} to {band.Y} torches ({torches.Count})", torches.Count >= band.X && torches.Count <= band.Y);
-        float nearest = Pairs(torches).Select(p => p.A.At.DistanceTo(p.B.At)).DefaultIfEmpty(float.MaxValue).Min();
-        Check($"E{n} no two torches closer than {dressing.TorchMinGap} m (nearest {nearest:0.0})", nearest >= dressing.TorchMinGap);
+        // An authored torch (a halo mark) keeps no gap and needs no rule reason; the board's author placed it.
+        var ruled = torches.Where(t => t.Reason != AuthoredReason).ToList();
+        float nearest = Pairs(ruled).Select(p => p.A.At.DistanceTo(p.B.At))
+            .Concat(ruled.SelectMany(r => torches.Where(t => t.Reason == AuthoredReason).Select(t => r.At.DistanceTo(t.At))))
+            .DefaultIfEmpty(float.MaxValue).Min();
+        Check($"E{n} no rule-placed torch closer than {dressing.TorchMinGap} m to another (nearest {nearest:0.0})", nearest >= dressing.TorchMinGap);
 
         int closeGrates = Pairs(grates).Count(p => SewerSites.Chebyshev(SewerDressing.GrateCell(p.A), SewerDressing.GrateCell(p.B)) < dressing.GrateMinGap);
         Check($"E{n} no grate within {dressing.GrateMinGap} tiles of another ({closeGrates} pairs)", closeGrates == 0);
@@ -88,8 +92,8 @@ public partial class DressingSpike : SpikeBase
         var dry = puddles.Where(p => !PuddleHasSource(p, skirt, battle, dressing)).Select(p => $"{p.Tile} {p.Reason}").ToList();
         Check($"E{n} every puddle has a source{List(dry)}", dry.Count == 0);
 
-        var stray = torches.Where(t => !TorchHasReason(t, skirt, dressing)).Select(t => $"{t.Wall} {t.Reason}").ToList();
-        Check($"E{n} every torch flanks a passage mouth, a culvert or a deep recess, or hangs on a wall of {dressing.TorchMinRun}+ tiles{List(stray)}", stray.Count == 0);
+        var stray = ruled.Where(t => !TorchHasReason(t, skirt, dressing)).Select(t => $"{t.Wall} {t.Reason}").ToList();
+        Check($"E{n} every rule-placed torch flanks a passage mouth, a culvert or a deep recess, or hangs on a wall of {dressing.TorchMinRun}+ tiles{List(stray)}", stray.Count == 0);
 
         Check($"E{n} at most {dressing.BoneClusters} bone clusters ({bones.Count})", bones.Count <= dressing.BoneClusters);
         var crowdedBones = bones.SelectMany(b => placed.Where(SewerDressing.KeepsFromBones)
@@ -186,6 +190,9 @@ public partial class DressingSpike : SpikeBase
             .Where(parts => parts.Length == 3).Select(parts => new Vector2I(int.Parse(parts[1]), int.Parse(parts[2])));
         return pipes.Any(w => SewerSites.Cardinals.Any(d => w == tile + d));
     }
+
+    /// <summary>The ledger reason of a torch hung at a halo torch mark.</summary>
+    private const string AuthoredReason = "mark";
 
     /// <summary>The torch hangs beside a passage mouth's flank, or on a wall run long enough.</summary>
     private static bool TorchHasReason(DressPlacement torch, SkirtResult skirt, SewerDressing dressing)

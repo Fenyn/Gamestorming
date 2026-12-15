@@ -25,4 +25,12 @@ public partial class FaceCue : StageCue
         }
         return Task.CompletedTask;
     }
+
+    /// <summary>On the field only a turn toward another actor plays: <see cref="Facing"/> is a
+    /// direction on the set's board, which says nothing about a field room.</summary>
+    public override bool PlayOnField(IFieldCast cast)
+    {
+        if (Toward.IsEmpty || cast.PositionOf(Actor) is not { } from || cast.PositionOf(Toward) is not { } to) return false;
+        return cast.Face(Actor, new Vector2(to.X - from.X, to.Z - from.Z));
+    }
 }

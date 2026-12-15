@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/visor/strain_capture.gd" id="1_capture"]
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2_world"]
+
+[node name="StrainCapture" type="Node"]
+script = ExtResource("1_capture")
+
+[node name="World" parent="." instance=ExtResource("2_world")]

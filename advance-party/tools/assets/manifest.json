@@ -1,0 +1,728 @@
+[
+  {
+    "id": "lander",
+    "kind": "machine",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\lander_A.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\lander_B.gltf",
+      "format": "gltf"
+    },
+    "note": "Legged white and orange lander with a turret on top. lander_B has a gold dome instead."
+  },
+  {
+    "id": "solar_panel",
+    "kind": "machine",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\solarpanel.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Solar Panel Ground.glb",
+      "format": "glb"
+    },
+    "note": "Plain tilted blue panel. Ozea SM_SolarPanel_T1 (B_003) is a panel on a white base if a plinth is wanted."
+  },
+  {
+    "id": "wind_turbine",
+    "kind": "machine",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\windturbine_tall.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\windturbine_low.gltf",
+      "format": "gltf"
+    },
+    "note": "Pole with a three-blade rotor."
+  },
+  {
+    "id": "power_pole",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\structure-tall.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\lights.gltf",
+      "format": "gltf"
+    },
+    "note": "Two poles with a crossbar, reads as an H-frame pole. Ozea SM_Pylonne (HS_001) is a heavier grey pylon."
+  },
+  {
+    "id": "drill",
+    "kind": "machine",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\drill_structure.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\crane.glb",
+      "format": "glb"
+    },
+    "note": "Tripod rig with a central drum. Not a drill bit; a bit could be added from Kenney Space Kit cone-like parts. Both picks are tall."
+  },
+  {
+    "id": "smelter",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\machine-connection-hole.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\machine-fortified.glb",
+      "format": "glb"
+    },
+    "note": "Blue housing with an open top."
+  },
+  {
+    "id": "assembler",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\machine-window.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\machine-window-bar.glb",
+      "format": "glb"
+    },
+    "note": "Blue housing with a side window."
+  },
+  {
+    "id": "storage_crate",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\box-large.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\cargo_B.gltf",
+      "format": "gltf"
+    },
+    "note": "Orange box with a strap."
+  },
+  {
+    "id": "conveyor_straight",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-stripe-sides.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-bars-stripe.glb",
+      "format": "glb"
+    },
+    "note": "Belt with side rails. Runner-up is a roller bed."
+  },
+  {
+    "id": "conveyor_corner",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-stripe-corner.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-corner.glb",
+      "format": "glb"
+    },
+    "note": "Curved tray with an orange band."
+  },
+  {
+    "id": "splitter",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-stripe-junction-t.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\conveyor-stripe-sides-junction-t.glb",
+      "format": "glb"
+    },
+    "note": "T-junction plate."
+  },
+  {
+    "id": "inserter",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\robot-arm-a.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\crane-magnet.glb",
+      "format": "glb"
+    },
+    "note": "No true inserter exists. robot-arm-a is an upright segmented arm on a round base. crane-magnet is a base with one joint. Neither bends over a belt; a grey-box arm may read better."
+  },
+  {
+    "id": "research_lab",
+    "kind": "machine",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\basemodule_D.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\basemodule_E.gltf",
+      "format": "gltf"
+    },
+    "note": "Octagonal module with a radar on the roof. Ozea SM_BioChem_T1 (B_004) is a lab bench look."
+  },
+  {
+    "id": "regolith_oven",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\machine-connection-pipe.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea B_004",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_004_V1.0\\02_EXPORT\\FBX\\SM_Thermal_T3.fbx",
+      "format": "fbx"
+    },
+    "note": "Blue housing with a stack on top. Ozea SM_Thermal_T3 is taller with orange vents. A Kenney Space Kit chimney on a machine-fortified would also work."
+  },
+  {
+    "id": "dust_spreader",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\turret_single.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tourelle.fbx",
+      "format": "fbx"
+    },
+    "note": "A cannon on a swivel. No blower exists in the packs."
+  },
+  {
+    "id": "air_sampler",
+    "kind": "machine",
+    "pick": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Roof Antenna.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\satelliteDish_detailed.glb",
+      "format": "glb"
+    },
+    "note": "Thin mast on a round base. Runner-up is a dish."
+  },
+  {
+    "id": "pipe_straight",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-long.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tuyau_Droit.fbx",
+      "format": "fbx"
+    },
+    "note": "Dark blue straight pipe with flanges."
+  },
+  {
+    "id": "pipe_elbow",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-curve.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tuyau_Coude.fbx",
+      "format": "fbx"
+    },
+    "note": "pipe-large-bend is a tighter elbow in the same set."
+  },
+  {
+    "id": "pipe_tee",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-side.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tuyau_Tes.fbx",
+      "format": "fbx"
+    },
+    "note": "Straight pipe with one side branch."
+  },
+  {
+    "id": "pipe_cross",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-cross.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tuyau_Croix.fbx",
+      "format": "fbx"
+    },
+    "note": "Four-way pipe."
+  },
+  {
+    "id": "tank",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\piston-round.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Ozea HS_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_HS_001_V2.0\\02_EXPORT\\FBX\\SM_Tonneau_Carburant.fbx",
+      "format": "fbx"
+    },
+    "note": "Blue cylinder with a cap. Ozea Tonneau_Carburant is a grey fuel drum."
+  },
+  {
+    "id": "chemical_plant",
+    "kind": "machine",
+    "pick": {
+      "pack": "Ozea B_004",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_004_V1.0\\02_EXPORT\\FBX\\SM_BioChem_T3.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Ozea B_004",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_004_V1.0\\02_EXPORT\\FBX\\SM_BioChem_T2.fbx",
+      "format": "fbx"
+    },
+    "note": "White base with tanks and a column. Ozea style (black, white, cyan) differs from the Kenney and KayKit pieces."
+  },
+  {
+    "id": "emitter_stack",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\chimney_detailed.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\chimney.glb",
+      "format": "glb"
+    },
+    "note": "Tall white stack with a banded top. Used for the greenhouse-gas emitter."
+  },
+  {
+    "id": "ice_vaporiser",
+    "kind": "machine",
+    "pick": {
+      "pack": "Ozea B_004",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_004_V1.0\\02_EXPORT\\FBX\\SM_Thermal_T1.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\hopper-round.glb",
+      "format": "glb"
+    },
+    "note": "Boxy heater with orange vents. No exact match; a grey box with a hopper on top is the fallback."
+  },
+  {
+    "id": "electrolyser",
+    "kind": "machine",
+    "pick": {
+      "pack": "Ozea B_004",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_004_V1.0\\02_EXPORT\\FBX\\SM_Fusion_T1.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\piston-thin-round.glb",
+      "format": "glb"
+    },
+    "note": "White base with violet tubes, reads as a cell stack."
+  },
+  {
+    "id": "greenhouse",
+    "kind": "machine",
+    "pick": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Geodesic Dome.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\hangar_roundGlass.glb",
+      "format": "glb"
+    },
+    "note": "Dome frame. The Quaternius dome has no glass, so a transparent material may need adding."
+  },
+  {
+    "id": "grow_box",
+    "kind": "machine",
+    "pick": {
+      "pack": "Ozea G_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_G_001_V2.0\\02_EXPORT\\FBX\\SM_Rectangular_Floor_Planter.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Ozea G_003",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_G_003_V2.0\\02_EXPORT\\FBX\\SM_Modular_PlanterLarge.fbx",
+      "format": "fbx"
+    },
+    "note": "Low planter with plants. Plants are part of the mesh."
+  },
+  {
+    "id": "water_pump",
+    "kind": "machine",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-bump.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\pipe-large-valve.glb",
+      "format": "glb"
+    },
+    "note": "Pipe section with a bulge."
+  },
+  {
+    "id": "rock",
+    "kind": "world",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\rock_A.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\rock_B.gltf",
+      "format": "gltf"
+    },
+    "note": "Orange Mars rock."
+  },
+  {
+    "id": "boulder",
+    "kind": "world",
+    "pick": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\rocks_B.gltf",
+      "format": "gltf"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\rock_largeA.glb",
+      "format": "glb"
+    },
+    "note": "Orange rock cluster. Kenney Space Kit rock is salmon pink."
+  },
+  {
+    "id": "crater",
+    "kind": "world",
+    "pick": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\crater.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\craterLarge.glb",
+      "format": "glb"
+    },
+    "note": "Flat salmon disc. KayKit terrain_mining is a terrain block with a pit."
+  },
+  {
+    "id": "ore_iron",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Iron_Ore\\Iron_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": null,
+    "note": "Grey rock with rust crystals. Textured FBX, needs its BaseColor PNGs."
+  },
+  {
+    "id": "ore_copper",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Copper_Ore\\Copper_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": null,
+    "note": "Grey rock with copper crystals."
+  },
+  {
+    "id": "ore_carbonate",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Quartz_Ore\\Quartz_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Titanium_Ore\\Titanium_Ore.fbx",
+      "format": "fbx"
+    },
+    "note": "Pale crystals on grey rock. No limestone piece exists; Quartz_Ore is the nearest pale rock."
+  },
+  {
+    "id": "ore_basalt",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Coal_Ore\\Coal_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "KayKit Space Base Bits",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\KayKit\\KayKit-Space-Base-Bits-1.0\\KayKit-Space-Base-Bits-1.0-main\\addons\\kaykit_space_base_bits\\Assets\\gltf\\rock_A.gltf",
+      "format": "gltf"
+    },
+    "note": "Black rock, used as basalt."
+  },
+  {
+    "id": "ore_fluorite",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Crystalite_Ore\\Cristalite_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\rock_crystalsLargeA.glb",
+      "format": "glb"
+    },
+    "note": "Violet spikes on grey rock, fits fluorite."
+  },
+  {
+    "id": "ice_chunk",
+    "kind": "world",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Thorium_Ore\\Thorium_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Titanium_Ore\\Titanium_Ore.fbx",
+      "format": "fbx"
+    },
+    "note": "Cyan translucent-looking rock. No ice piece exists; retint or swap material."
+  },
+  {
+    "id": "astronaut",
+    "kind": "world",
+    "pick": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Astronaut.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\astronautA.glb",
+      "format": "glb"
+    },
+    "note": "Full body in a T pose, rigged. No first-person suit arms exist in any pack."
+  },
+  {
+    "id": "item_iron_ore",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Iron_Ore\\Iron_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\rocks_smallA.glb",
+      "format": "glb"
+    },
+    "note": "Same mesh as the deposit, scaled down."
+  },
+  {
+    "id": "item_copper_ore",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea I_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_001_V1.0\\02_EXPORT\\Copper_Ore\\Copper_Ore.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\rocks_smallB.glb",
+      "format": "glb"
+    },
+    "note": "Same mesh as the deposit, scaled down."
+  },
+  {
+    "id": "item_iron_plate",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea I_003",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_003_V1.0\\02_EXPORT\\FBX\\SM_Iron_Plate.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\top.glb",
+      "format": "glb"
+    },
+    "note": "Flat white plate."
+  },
+  {
+    "id": "item_copper_plate",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea I_003",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_I_003_V1.0\\02_EXPORT\\FBX\\SM_Copper_Bar.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\top.glb",
+      "format": "glb"
+    },
+    "note": "Orange bar, not a plate. kf top tinted copper is the fallback."
+  },
+  {
+    "id": "item_gear",
+    "kind": "item",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\cog-c.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\cog-a.glb",
+      "format": "glb"
+    },
+    "note": "Flat cog."
+  },
+  {
+    "id": "item_wire_coil",
+    "kind": "item",
+    "pick": null,
+    "runner_up": null,
+    "note": "none: grey box. Combine Kenney Space Kit pipe_ring scaled down, or a torus in Godot."
+  },
+  {
+    "id": "item_circuit",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea B_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_001_V1.0\\02_EXPORT\\FBX\\SM_Card.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Pickup Key Card.glb",
+      "format": "glb"
+    },
+    "note": "Flat tile with a cyan chip."
+  },
+  {
+    "id": "item_frame",
+    "kind": "item",
+    "pick": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\supports_low.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\structure-yellow-short.glb",
+      "format": "glb"
+    },
+    "note": "Small open cage. Scale down."
+  },
+  {
+    "id": "item_dust_bag",
+    "kind": "item",
+    "pick": null,
+    "runner_up": null,
+    "note": "none: grey box. Combine Kenney Factory box-small squashed flat."
+  },
+  {
+    "id": "item_sample_canister",
+    "kind": "item",
+    "pick": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Pickup Jar.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Kenney Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_space-kit\\Models\\GLTF format\\barrel.glb",
+      "format": "glb"
+    },
+    "note": "Grey canister with an orange label."
+  },
+  {
+    "id": "item_science_pack",
+    "kind": "item",
+    "pick": {
+      "pack": "Ozea B_001",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Ozea_Studio_Ultimate_SciFi_Asset_Library\\Pack_SciFi_B_001_V1.0\\02_EXPORT\\FBX\\SM_Cell.fbx",
+      "format": "fbx"
+    },
+    "runner_up": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\box-small.glb",
+      "format": "glb"
+    },
+    "note": "Canister with a cap. Two colours need a material override; the pack has one colour per mesh."
+  },
+  {
+    "id": "item_ration",
+    "kind": "item",
+    "pick": {
+      "pack": "Kenney Factory Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Kenney\\kenney_factory-kit\\Models\\GLB format\\box-small.glb",
+      "format": "glb"
+    },
+    "runner_up": {
+      "pack": "Quaternius Ultimate Space Kit",
+      "source_path": "F:\\UnityNVME\\Art\\Models\\Quaternion\\UltimateSpaceKit\\Pickup Crate.glb",
+      "format": "glb"
+    },
+    "note": "Small orange box."
+  }
+]

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/ui/ui_shots.gd" id="1_shots"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_basin"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmo"]
+
+[node name="UiShots" type="Node3D"]
+script = ExtResource("1_shots")
+
+[node name="Basin" parent="." instance=ExtResource("2_basin")]
+
+[node name="Atmosphere" parent="." instance=ExtResource("3_atmo")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0.5, 1.7, 8)
+current = true
+fov = 75.0

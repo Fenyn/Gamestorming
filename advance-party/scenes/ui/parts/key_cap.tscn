@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[node name="KeyCap" type="PanelContainer"]
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"KeyCap"
+
+[node name="Key" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+horizontal_alignment = 1

@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_menu"]
+
+[node name="PauseMenu" type="PanelContainer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenPanel"
+script = ExtResource("1_menu")
+
+[node name="Box" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Sep" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Settings" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Controls" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Save" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Load" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="NewGame" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Quit" type="Button" parent="Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Confirm" type="VBoxContainer" parent="Box"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Sep" type="HSeparator" parent="Box/Confirm"]
+layout_mode = 2
+
+[node name="Question" type="Label" parent="Box/Confirm"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Box/Confirm"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Yes" type="Button" parent="Box/Confirm/Row"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+focus_mode = 0
+
+[node name="No" type="Button" parent="Box/Confirm/Row"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+focus_mode = 0

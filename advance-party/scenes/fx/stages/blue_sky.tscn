@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fx/stages/blue_sky.gd" id="1_vrole"]
+
+[node name="BlueSky" type="Node" unique_id=2039671074]
+script = ExtResource("1_vrole")
+sting_time = 0.5

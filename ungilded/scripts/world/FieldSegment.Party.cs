@@ -1,0 +1,91 @@
+using Godot;
+using PF2e.MapGen;
+using PF2eVec = PF2e.Vector2Int;
+
+namespace Ungilded.World;
+
+/// <summary>The party spawn of a <see cref="FieldSegment"/>, where the party lands at an exit, and
+/// the camera yaw each room starts with.</summary>
+public partial class FieldSegment
+{
+    /// <summary>Seconds the camera takes to turn to a newly entered room's start yaw.</summary>
+    [Export] public float RoomTurnSeconds { get; set; } = 0.8f;
+
+    /// <summary>The spawned leader, or null when <see cref="WalkerScene"/> is not set.</summary>
+    public PartyWalker? Walker { get; private set; }
+
+    /// <summary>The spawned follower, or null when <see cref="FollowerScene"/> is not set.</summary>
+    public Follower? Companion { get; private set; }
+
+    /// <summary>The floor of the whole segment, in world coordinates.</summary>
+    public FieldGround Ground { get; private set; } = null!;
+
+
+    /// <summary>The yaw the segment last turned the camera to. While the camera still holds it the
+    /// player has not orbited, and entering a room turns the camera to that room's start yaw.</summary>
+    private float _yawSet;
+
+    /// <summary>Put the walker and follower one tile in from the start exit, the walker leading and
+    /// the camera on it at the start screen's yaw. Standing on an interact exit at the start would
+    /// let one key press use it.</summary>
+    private void SpawnParty()
+    {
+        if (WalkerScene == null) return;
+        var (at, inward) = Arrival(StartScreen, StartExit);
+
+        var walker = WalkerScene.Instantiate<PartyWalker>();
+        walker.Ground = Ground;
+        Party.AddChild(walker);
+        walker.Teleport(at);
+        Walker = walker;
+        Leader = walker;
+
+        if (FollowerScene != null)
+        {
+            var follower = FollowerScene.Instantiate<Follower>();
+            follower.Target = walker;
+            follower.Ground = Ground;
+            Party.AddChild(follower);
+            follower.PlaceBehind(at, inward);
+            Companion = follower;
+        }
+        Camera.Follow(walker, Plan.Screens[StartScreen].StartYaw);
+        _yawSet = Camera.Yaw;
+    }
+
+    /// <summary>The world point the party lands on for an exit, and the inward direction (x along
+    /// world X, y along world Z): the centre of the floor tile beside the exit on the side away from
+    /// the wall or screen edge, or the exit tile itself when no such floor exists.</summary>
+    public (Vector3 At, Vector2 Inward) Arrival(string screenId, string exitId)
+    {
+        var (tile, inward) = Plan.ArrivalTile(screenId, exitId);
+        return (WorldCentre(tile), new Vector2(inward.x, inward.y));
+    }
+
+    private Vector3 WorldCentre(PF2eVec global) =>
+        Terrain.GridSpace.GridToWorld(Plan.Merged(global), Stage.HeightMap) + Stage.Position;
+
+    /// <summary>Turn to a newly entered room's start yaw, unless the player has orbited since the
+    /// segment last set the yaw.</summary>
+    private void TurnForRoom(string screenId)
+    {
+        if (Walker == null || !Camera.Following || !SameYaw(Camera.Yaw, _yawSet)) return;
+        float yaw = Plan.Screens[screenId].StartYaw;
+        if (SameYaw(yaw, _yawSet)) return;
+        Camera.TurnTo(yaw, RoomTurnSeconds);
+        _yawSet = yaw;
+    }
+
+    /// <summary>Turn to <paramref name="yaw"/> at once, as after a climb.</summary>
+    private void TurnCamera(float yaw)
+    {
+        if (Walker == null || !Camera.Following) return;
+        Camera.TurnTo(yaw, 0);
+        _yawSet = yaw;
+    }
+
+    private static bool SameYaw(float a, float b) => Mathf.Abs(Mathf.Wrap(a - b, -180f, 180f)) < YawTolerance;
+
+    /// <summary>Degrees within which two yaws count as the same.</summary>
+    private const float YawTolerance = 0.01f;
+}

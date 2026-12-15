@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bvp83iimbxlnu"]
+
+[ext_resource type="Script" uid="uid://clqli0yovay1" path="res://scripts/world/FieldSegment.cs" id="1_segment"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s1_drop_tunnel.tscn" id="2_s1"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s2_ribbed_tunnel.tscn" id="3_s2"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s3_lower_walkway.tscn" id="4_s3"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="5_stage"]
+[ext_resource type="Script" uid="uid://bf0pbjwkiohre" path="res://scripts/combat/OrbitCameraRig.cs" id="6_camera"]
+[ext_resource type="Script" uid="uid://ccorx5jxe5ukt" path="res://scripts/combat/ShakePivot.cs" id="7_shake"]
+[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="8_fade"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="9_walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="10_follower"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="11_cue"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s4_junction.tscn" id="12_s4"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s5_collector_walk.tscn" id="13_s5"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s6_antechamber.tscn" id="14_s6"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s7_cistern.tscn" id="15_s7"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s8_approach.tscn" id="16_s8"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s9_hall.tscn" id="17_s9"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_roamer.tscn" id="18_roamer"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_gate.tscn" id="19_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_pack.tscn" id="20_pack"]
+[ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="21_cut"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="22_hp"]
+
+[node name="Field" type="Node3D" unique_id=362695314]
+script = ExtResource("1_segment")
+Screens = [ExtResource("2_s1"), ExtResource("3_s2"), ExtResource("4_s3"), ExtResource("12_s4"), ExtResource("13_s5"), ExtResource("14_s6"), ExtResource("15_s7"), ExtResource("16_s8"), ExtResource("17_s9")]
+Offsets = Array[Vector2i]([Vector2i(30, 32), Vector2i(30, 20), Vector2i(48, 28), Vector2i(16, 18), Vector2i(19, 28), Vector2i(9, 28), Vector2i(17, 40), Vector2i(3, 44), Vector2i(-12, 42)])
+StartScreen = "s1_drop_tunnel"
+StartExit = "A"
+PartyLayers = 2
+WalkerScene = ExtResource("9_walker")
+FollowerScene = ExtResource("10_follower")
+CueScene = ExtResource("11_cue")
+GateScene = ExtResource("19_gate")
+RoamerScene = ExtResource("18_roamer")
+PackScene = ExtResource("20_pack")
+Speakers = Dictionary[String, StringName]({
+"The Friend": &"friend",
+"The Player": &"player"
+})
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+RoomDarken = 0.65
+
+[node name="Stage" parent="." unique_id=1627449041 instance=ExtResource("5_stage")]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node3D" parent="." unique_id=17428988]
+unique_name_in_owner = true
+
+[node name="Party" type="Node3D" parent="." unique_id=158425085]
+unique_name_in_owner = true
+
+[node name="Roamers" type="Node3D" parent="." unique_id=1368850042]
+unique_name_in_owner = true
+
+[node name="Packs" type="Node3D" parent="." unique_id=1368850043]
+unique_name_in_owner = true
+
+[node name="Camera" type="Node3D" parent="." unique_id=1616444]
+unique_name_in_owner = true
+script = ExtResource("6_camera")
+PitchMinDegrees = 28.0
+PitchMaxDegrees = 50.0
+ZoomMin = 12.0
+ZoomMax = 32.0
+InitialPitchDegrees = 35.0
+ZoomSlot = 1
+FramingDistancePerTile = 2.4
+GroupDistancePerMetre = 3.0
+GroupDropPerMetre = 0.038
+
+[node name="ShakePivot" type="Node3D" parent="Camera" unique_id=801084822]
+unique_name_in_owner = true
+script = ExtResource("7_shake")
+
+[node name="Camera3D" type="Camera3D" parent="Camera/ShakePivot" unique_id=99203528]
+fov = 22.0
+
+[node name="Fade" parent="." unique_id=1500655266 instance=ExtResource("8_fade")]
+unique_name_in_owner = true
+StartOpaque = false
+
+[node name="BattleCut" parent="." unique_id=1500655267 instance=ExtResource("21_cut")]
+unique_name_in_owner = true
+
+[node name="PartyHp" parent="." node_paths=PackedStringArray("Roamers") unique_id=1500655268 instance=ExtResource("22_hp")]
+unique_name_in_owner = true
+Roamers = NodePath("../Roamers")

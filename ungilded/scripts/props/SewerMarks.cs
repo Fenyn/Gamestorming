@@ -43,7 +43,7 @@ public static class SewerMarks
             {
                 var wall = faces.Where(f => f.Open == tile).OrderByDescending(f => f.Normal.X + f.Normal.Y).FirstOrDefault();
                 if (wall != default && art.Skeleton != null)
-                    skeleton = Lean(parent, art.Skeleton, wall, margin, art.SkeletonLean, props.Inset, haloShade(wall.OpenRing));
+                    skeleton = Lean(parent, art.Skeleton, wall, margin, art.SkeletonLean, props, haloShade(wall.OpenRing));
                 continue;
             }
             if (mark.Kind == SewerBoard.FloorGrateMark)
@@ -51,7 +51,7 @@ public static class SewerMarks
                 if (art.FloorGrate == null) continue;
                 var centre = new Vector3(mark.X + 0.5f, context.SkirtHeights.CenterY(tile), mark.Y + 0.5f);
                 int ring = WallFaces.Ring(tile.x, tile.y, margin, context.Board.Width, context.Board.Height);
-                FloorClutter.AddDecal(parent, art.FloorGrate, centre, 0, haloShade(Math.Max(0f, ring - 0.5f)));
+                FloorClutter.AddDecal(parent, art.FloorGrate, centre, 0, haloShade(Math.Max(0f, ring - 0.5f)), props.Painter);
                 taken.Add(centre);
                 var at = new Vector2I(mark.X, mark.Y);
                 ledger.Add(new DressPlacement(DressKind.FloorGrate, at, at, new Vector2(centre.X, centre.Z), "mark"));
@@ -70,7 +70,7 @@ public static class SewerMarks
                 if (art.Puddle != null)
                 {
                     var spot = foot + WallProps.Out(face) * PuddleOut;
-                    FloorClutter.AddDecal(parent, art.Puddle, spot, 0, shade);
+                    FloorClutter.AddDecal(parent, art.Puddle, spot, 0, shade, props.Painter);
                     ledger.Add(new DressPlacement(DressKind.Puddle, open, open, new Vector2(spot.X, spot.Z), SewerDressing.OutfallReason));
                 }
                 taken.Add(foot);
@@ -90,21 +90,22 @@ public static class SewerMarks
         => props.AddSprite("WallGrate", grate, face, margin, GrateLift, 0f, shade, onWall: true);
 
     /// <summary>A flat pixel quad leaned back <paramref name="lean"/> degrees against the face: its
-    /// bottom edge on the floor, its top edge <paramref name="inset"/> off the wall.
+    /// bottom edge on the floor, its top edge the props' inset off the wall.
     /// <see cref="DecorSprite.Size"/> is its width.</summary>
-    private static Sprite3D? Lean(Node3D parent, DecorSprite def, WallFace face, int margin, float lean, float inset, float shade)
+    public static Sprite3D? Lean(Node3D parent, DecorSprite def, WallFace face, int margin, float lean, WallProps props, float shade)
     {
         if (def.Texture == null) return null;
+        float inset = props.Inset;
         var sprite = new Sprite3D
         {
             Name = $"SlumpedSkeleton_{face.Wall.x}_{face.Wall.y}",
             Texture = def.Texture,
             PixelSize = def.Size / def.Texture.GetWidth(),
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            Modulate = new Color(shade, shade, shade),
         };
         PixelSprite.Configure(sprite);
         sprite.Shaded = true;
+        DecorPainter.Paint(props.Painter, sprite, def, shade);
         float tilt = Mathf.DegToRad(lean);
         float half = def.Size * def.Texture.GetHeight() / def.Texture.GetWidth() * 0.5f;
         // Turning about local X by -tilt tips the top toward the wall (local -Z).

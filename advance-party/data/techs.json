@@ -1,0 +1,20 @@
+{
+	"start": {
+		"machines": ["solar_panel", "power_pole", "drill", "smelter", "crate", "lab", "regolith_oven"],
+		"recipes": ["iron_plate", "copper_plate", "gear", "wire", "circuit", "frame", "survey_pack"]
+	},
+	"techs": {
+		"automation": {"name": "Automation", "cost": {"survey_pack": 10}, "machines": ["assembler"]},
+		"logistics": {"name": "Logistics", "cost": {"survey_pack": 15}, "machines": ["belt", "inserter"]},
+		"sorting": {"name": "Sorting", "cost": {"survey_pack": 20}, "needs": ["logistics"], "machines": ["splitter"]},
+		"power_storage": {"name": "Power storage", "cost": {"survey_pack": 15}, "needs": ["automation"], "machines": ["battery"]},
+		"albedo": {"name": "Albedo", "cost": {"survey_pack": 20}, "needs": ["automation"], "machines": ["dust_spreader"], "recipes": ["dark_dust"]},
+		"air_sampling": {"name": "Air sampling", "cost": {"survey_pack": 25}, "needs": ["automation"], "machines": ["air_sampler"], "recipes": ["atmosphere_pack"]},
+		"wind_power": {"name": "Wind power", "cost": {"survey_pack": 15, "atmosphere_pack": 10}, "needs": ["air_sampling"], "machines": ["wind_turbine"]},
+		"fluid_handling": {"name": "Fluid handling", "cost": {"survey_pack": 20, "atmosphere_pack": 20}, "needs": ["air_sampling", "life_support"], "machines": ["tank", "chemical_plant"], "recipes": ["melt_ice"]},
+		"greenhouse_gas": {"name": "Greenhouse gas", "cost": {"survey_pack": 30, "atmosphere_pack": 30}, "needs": ["fluid_handling"], "machines": ["pfc_emitter"], "recipes": ["pfc_gas"]},
+		"ice_processing": {"name": "Ice processing", "cost": {"survey_pack": 20, "atmosphere_pack": 20}, "needs": ["fluid_handling"], "machines": ["ice_vaporiser"]},
+		"life_support": {"name": "Life support", "cost": {"survey_pack": 5}, "machines": ["water_extractor", "pipe", "electrolyser", "grow_box"], "recipes": ["oxygen", "ration"]},
+		"hydrology": {"name": "Hydrology", "cost": {"survey_pack": 40, "atmosphere_pack": 40}, "needs": ["ice_processing"], "machines": ["water_pump"]}
+	}
+}

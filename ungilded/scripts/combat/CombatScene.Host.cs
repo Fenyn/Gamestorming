@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Ungilded.Terrain;
 using Ungilded.UI;
 using Godot;
 using PF2e.Core;
@@ -13,6 +14,25 @@ public partial class CombatScene
 {
     /// <summary>False skips the Victory and Defeat banners; the host shows its own beat.</summary>
     [Export] public bool ResultBannerEnabled { get; set; } = true;
+
+    /// <summary>False skips the Victory banner alone; the Defeat banner follows <see cref="DefeatBannerEnabled"/>.</summary>
+    [Export] public bool VictoryBannerEnabled { get; set; } = true;
+
+    /// <summary>True while the result banner waits for Continue. The short Victory banner does not wait.</summary>
+    public bool ResultShowing => _victoryBanner.Visible && !_victoryBanner.Flashing;
+
+    /// <summary>The Defeat banner's button text. Empty keeps the banner's own text.</summary>
+    public string DefeatButtonText
+    {
+        get => _victoryBanner.DefeatButtonText;
+        set => _victoryBanner.DefeatButtonText = value;
+    }
+
+    /// <summary>Dev use: the result banner's button text as shown.</summary>
+    public string ResultButtonText => _victoryBanner.ContinueText;
+
+    /// <summary>Dev use: press the result banner's Continue, or end the short Victory banner.</summary>
+    public void ContinueResult() => _victoryBanner.PressContinue();
 
     private Func<ICharacter, bool>? _targetFilter;
     private bool _autoEndTurn = true;
@@ -38,6 +58,7 @@ public partial class CombatScene
     {
         Visible = visible;
         _hud.Visible = visible;
+        _introLayer.Visible = visible;
     }
 
     /// <summary>
@@ -128,8 +149,31 @@ public partial class CombatScene
     public void AppendLog(string message, bool isDetail = false)
         => _log.AppendEntry(message, (int)CombatLogSeverity.Info, isDetail);
 
-    /// <summary>One combat log row the dice panel reads as a check ("Medicine: 14 + 4 = 18 vs DC 15 → Success").</summary>
-    public void AppendCheckLog(string message) => _log.AppendEntry(message, (int)CombatLogSeverity.Info, true);
+    /// <summary>One combat log row the dice panel reads as a check ("Medicine: 14 + 4 = 18 vs DC 15 → Success").
+    /// With <paramref name="plate"/> false the row goes in the log and the dice panel does not play it.</summary>
+    public void AppendCheckLog(string message, bool plate = true)
+        => _log.AppendEntry(message, (int)CombatLogSeverity.Info, true, showRoll: plate);
+
+    /// <summary>Raised as the dice panel takes a plate from <see cref="ShowCheckPlate"/>.</summary>
+    public event Action<CombatRoll>? CheckPlateShown;
+
+    /// <summary>One dice plate for a check made several times: the last roll, with every total
+    /// listed. <paramref name="checkLine"/> is the last roll's check row; <paramref name="context"/>
+    /// the action it belongs to.</summary>
+    public void ShowCheckPlate(string checkLine, System.Collections.Generic.IReadOnlyList<int> totals, string context)
+    {
+        if (CombatRoll.Parse(checkLine) is not { } roll) return;
+        roll = roll with { Totals = totals };
+        CheckPlateShown?.Invoke(roll);
+        _dice.ShowRoll(roll, context);
+    }
+
+    /// <summary>Wait until every plate shown so far has reached its outcome.</summary>
+    public Task WaitForRollPlates() => _dice.WaitForResultsAsync();
+
+    /// <summary>The turn rows show every unit's conditions as the trackers hold them now, for a host
+    /// that changed conditions after the fight's last event played.</summary>
+    public void SyncConditionMarks() => _strip.SyncConditions();
 
     /// <summary>The Treat Wounds wrap, the +N floater and the HP bar for healing applied outside an
     /// action. The session's journal recorded the heal; claiming it keeps a later flush from playing
@@ -147,6 +191,17 @@ public partial class CombatScene
         _session?.ClaimPresented(heal);
         return InEncounter(() => _presenter.Present(heal));
     }
+
+    /// <summary>Frame two units as an attack frames its attacker and target. The next HP change or
+    /// <see cref="UnframeUnits"/> brings the planning view back.</summary>
+    public void FrameUnits(ICharacter from, ICharacter to)
+    {
+        var heights = _board.Heights;
+        _cameraRig.FrameAction(GridSpace.CreatureToWorld(from.GridPosition, from.TileWidth, heights),
+            GridSpace.CreatureToWorld(to.GridPosition, to.TileWidth, heights));
+    }
+
+    public void UnframeUnits() => _cameraRig.RestorePlanningView();
 
     /// <summary>Dev use: true while the reaction prompt waits for a choice.</summary>
     public bool ReactionPromptOpen => _selection.PromptOpen;

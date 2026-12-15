@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3]
+
+; The camera rig carries combat.tscn's tunables, so follow mode is checked on the rig combat uses.
+; Routes as painted in assets/world/screens/:
+; s1: run west from exit A and walk back, push into the north wall, stop at the west channel, walk
+; down the two ramps to the landing and back up, then walk south through a snap. The corner push
+; goes north-east at the corner of wall tile (5, 15).
+; s2: place the party north of the plank (and below pillar (10, 2), where the spot behind is the
+; pillar), stop at the channel, cross the plank at column 10, run east along row 7 for the lead.
+
+[ext_resource type="Script" path="res://scripts/dev/PartyWalkSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s1_drop_tunnel.tscn" id="2_s1"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="3_walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="4_follower"]
+[ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="5_rig"]
+[ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="6_shake"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s2_ribbed_tunnel.tscn" id="7_s2"]
+
+[node name="PartyWalkSpike" type="Node"]
+script = ExtResource("1_spike")
+Screen = ExtResource("2_s1")
+SecondScreen = ExtResource("7_s2")
+WalkerScene = ExtResource("3_walker")
+FollowerScene = ExtResource("4_follower")
+StartExit = "A"
+StartYaw = 90.0
+SecondStartYaw = 0.0
+ShotDirectory = "res://dev_shots"
+PaceDirection = Vector3(-1, 0, 0)
+PaceSeconds = 1.0
+WallDirection = Vector3(0, 0, -1)
+WallApproachSeconds = 0.5
+WallPushSeconds = 1.0
+ChannelApproach = Vector2(3.5, 17.5)
+ChannelDirection = Vector3(-1, 0, 0)
+ChannelEdge = Vector2(2, 17.5)
+RampApproach = Array[Vector2]([Vector2(3.5, 2.5)])
+RampHigh = Vector2(3.5, 9.5)
+RampRise = 1.0
+SecondChannelApproach = Vector2(5.5, 4.5)
+SecondChannelDirection = Vector3(0, 0, 1)
+SecondChannelEdge = Vector2(5.5, 6)
+PlankRoute = Array[Vector2]([Vector2(10.5, 5.5), Vector2(10.5, 7.5)])
+PoseDistance = 18.0
+PosePitch = 42.0
+PoseFov = 22.0
+LatchDirection = Vector3(0, 0, 1)
+PlaceAt = Vector2(10.5, 5.5)
+BlockedPlaceAt = Vector2(10.5, 4.5)
+BlockedPlaceFacing = Vector2(0, 1)
+BlockedPlaceExpected = Vector2(8.9, 4.5)
+FollowerReach = 2.0
+FollowerMinGap = 1.2
+LeadDirection = Vector3(1, 0, 0)
+LeadRunSeconds = 2.0
+LeadRestSeconds = 2.0
+FollowerCornerAt = Vector2(20.5, 7.5)
+FollowerCornerTo = Vector2(20.5, 9.5)
+FollowerCornerReturn = Array[Vector2]([Vector2(20.5, 7.5), Vector2(17.5, 7.5)])
+CornerWall = Vector2i(5, 15)
+CornerStart = Vector2(4.4, 16.6)
+CornerDirection = Vector3(1, 0, -1)
+
+[node name="CameraRig" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_rig")
+PitchMinDegrees = 28.0
+PitchMaxDegrees = 50.0
+ZoomMin = 12.0
+ZoomMax = 32.0
+InitialPitchDegrees = 35.0
+FramingDistancePerTile = 2.4
+PlanningDistanceCap = 24.0
+TacticalBlendSeconds = 0.3
+
+[node name="ShakePivot" type="Node3D" parent="CameraRig"]
+unique_name_in_owner = true
+script = ExtResource("6_shake")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/ShakePivot"]
+fov = 22.0

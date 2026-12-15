@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+; Sludge pipe drawn as a model: the stone-set outlet (pipe_outlet.glb, turned to stand out of the
+; wall, set 0.9 m up) and the sludge pour hanging from its lip. As wall_pipe_water_model.tscn.
+
+[ext_resource type="PackedScene" uid="uid://c84xlx15cwd2e" path="res://assets/models/props/pipe_outlet.glb" id="1_outlet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_sludge_0.png" id="2_p0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_sludge_1.png" id="3_p1"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("2_p0")}, {"duration": 1.0, "texture": ExtResource("3_p1")}],
+"loop": true,
+"name": &"pour",
+"speed": 5.0
+}]
+
+[node name="WallPipeSludge" type="Node3D"]
+
+[node name="Outlet" parent="." instance=ExtResource("1_outlet")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.9, -0.03)
+
+[node name="Pour" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.22)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"

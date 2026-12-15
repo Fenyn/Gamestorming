@@ -1,0 +1,80 @@
+using System;
+using Godot;
+using Ungilded.UI;
+
+namespace Ungilded.World;
+
+/// <summary>How an exit is used: on contact (a seam walked across) or on the interact action while
+/// the leader stands on it (a ladder, a way out).</summary>
+public enum ExitTrigger
+{
+    Automatic,
+    Interact,
+}
+
+/// <summary>A way off a field screen, and the tile the party arrives on when it enters through this
+/// exit from elsewhere. A <see cref="TargetScreen"/> of <see cref="LeaveTarget"/> leaves the field;
+/// an empty one is an error the reader reports. The host sets <see cref="Leader"/> and
+/// <see cref="Trigger"/>; only the leader's body uses the exit.</summary>
+public partial class ScreenExit : Area3D
+{
+    public const string LeaveTarget = ScreenExitData.LeaveTarget;
+
+    [Export] public string Id { get; set; } = "";
+
+    [Export] public string TargetScreen { get; set; } = "";
+
+    [Export] public string TargetExit { get; set; } = "";
+
+    /// <summary>True for a climb by stairs (stone steps); false for a ladder.</summary>
+    [Export] public bool Stairs { get; set; }
+
+    /// <summary>The story spot that opens this exit: a spot id of this screen, or "screen:spot".
+    /// Empty for an exit that is always open. Written from the exit line's <c>gate</c> word.</summary>
+    [Export] public string Gate { get; set; } = "";
+
+    /// <summary>True when this exit leaves the field instead of leading to a screen.</summary>
+    public bool LeavesField => TargetScreen == LeaveTarget;
+
+    /// <summary>The body that uses the exit. Null means none does.</summary>
+    public Node3D? Leader { get; set; }
+
+    public ExitTrigger Trigger { get; set; } = ExitTrigger.Interact;
+
+    /// <summary>The leader used the exit: walked onto an automatic one, or pressed interact on an
+    /// interact one.</summary>
+    public event Action<ScreenExit>? Used;
+
+    /// <summary>The leader stepped onto (true) or off (false) an interact exit, so a host can show
+    /// the key to press.</summary>
+    public event Action<Node3D, bool>? LeaderStanding;
+
+    private bool _leaderInside;
+
+    public override void _Ready()
+    {
+        BodyEntered += OnBodyEntered;
+        BodyExited += OnBodyExited;
+    }
+
+    private void OnBodyExited(Node3D body)
+    {
+        if (Leader == null || body != Leader) return;
+        _leaderInside = false;
+        if (Trigger == ExitTrigger.Interact) LeaderStanding?.Invoke(this, false);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (Trigger != ExitTrigger.Interact || !_leaderInside || !InputMap.HasAction(InputNames.Interact)) return;
+        if (Input.IsActionJustPressed(InputNames.Interact)) Used?.Invoke(this);
+    }
+
+    private void OnBodyEntered(Node3D body)
+    {
+        if (Leader == null || body != Leader) return;
+        _leaderInside = true;
+        if (Trigger == ExitTrigger.Automatic) Used?.Invoke(this);
+        else LeaderStanding?.Invoke(this, true);
+    }
+}

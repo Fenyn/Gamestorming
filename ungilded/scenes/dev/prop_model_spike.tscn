@@ -1,0 +1,172 @@
+[gd_scene load_steps=19 format=3]
+
+; Prop model check (PropModelSpike): the eight prop glb models on a dark floor against a wall
+; whose face is at z = 0, the Player beside them and one wall torch. The room is +Z. The chest and
+; the wall props face -Z in their own space, so their spots turn them 180 degrees to face the room.
+; The wall has a hole behind the stair mouth, and the floor stops at the wall face, so its treads
+; show. Detail views move the Player beside each batch-2 prop.
+
+[ext_resource type="Script" path="res://scripts/dev/PropModelSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest.glb" id="2_chest"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ladder.glb" id="3_ladder"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ladder_top.glb" id="4_top"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="5_actor"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_torch.tscn" id="6_torch"]
+[ext_resource type="PackedScene" path="res://assets/models/props/torch_bracket.glb" id="7_bracket"]
+[ext_resource type="PackedScene" path="res://assets/models/props/brazier.glb" id="8_brazier"]
+[ext_resource type="PackedScene" path="res://assets/models/props/pipe_outlet.glb" id="9_pipe"]
+[ext_resource type="PackedScene" path="res://assets/models/props/sluice_lever.glb" id="10_lever"]
+[ext_resource type="PackedScene" path="res://assets/models/props/stair_mouth.glb" id="11_stair"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.6, 0.75, 1)
+ambient_light_energy = 0.15
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(10, 5)
+
+[sub_resource type="StandardMaterial3D" id="StoneMaterial"]
+albedo_color = Color(0.22, 0.21, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="WallLeftMesh"]
+size = Vector3(6, 3, 0.4)
+
+[sub_resource type="BoxMesh" id="WallRightMesh"]
+size = Vector3(0.8, 3, 0.4)
+
+[sub_resource type="BoxMesh" id="WallTopMesh"]
+size = Vector3(1.2, 1.1, 0.4)
+
+[node name="PropModelSpike" type="Node" node_paths=PackedStringArray("Spots", "ActorSpot", "Camera", "Pivot", "DetailTargets", "DetailActorSpots", "DetailTorchSpots", "Torch")]
+script = ExtResource("1_spike")
+Models = [ExtResource("2_chest"), ExtResource("3_ladder"), ExtResource("4_top"), ExtResource("7_bracket"), ExtResource("8_brazier"), ExtResource("9_pipe"), ExtResource("10_lever"), ExtResource("11_stair")]
+Spots = [NodePath("Stage/ChestSpot"), NodePath("Stage/LadderSpot"), NodePath("Stage/TopSpot"), NodePath("Stage/BracketSpot"), NodePath("Stage/BrazierSpot"), NodePath("Stage/PipeSpot"), NodePath("Stage/LeverSpot"), NodePath("Stage/StairSpot")]
+BoundsPositions = PackedVector3Array(-0.4, 0, -0.25, -0.3, 0, 0, -0.3, 0, -0.03, -0.06, -0.1, -0.195, -0.25, 0, -0.25, -0.25, 0, -0.25, -0.255, 0, -0.1, -0.6, -0.5, -0.05)
+BoundsSizes = PackedVector3Array(0.8, 0.55, 0.5, 0.6, 2.2, 0.37, 0.6, 0.6, 0.06, 0.12, 0.32, 0.195, 0.5, 0.6, 0.518, 0.5, 0.5, 0.25, 0.355, 0.54, 0.1, 1.2, 2.4, 1.0)
+TriangleBudgets = PackedVector2Array(60, 120, 60, 200, 20, 80, 60, 100, 80, 140, 60, 100, 40, 80, 120, 200)
+ActorScene = ExtResource("5_actor")
+ActorSpot = NodePath("Stage/ActorSpot")
+Camera = NodePath("Stage/Camera")
+Pivot = NodePath("Stage/Pivot")
+ShotPath = "res://dev_shots/prop_models.png"
+CloseShotPath = "res://dev_shots/prop_models_close.png"
+DetailTargets = [NodePath("Stage/Views/Bracket"), NodePath("Stage/Views/Lever"), NodePath("Stage/Views/Pipe"), NodePath("Stage/Views/Stair"), NodePath("Stage/Views/Brazier")]
+DetailActorSpots = [NodePath("Stage/Views/BracketPlayer"), NodePath("Stage/Views/LeverPlayer"), NodePath("Stage/Views/PipePlayer"), NodePath("Stage/Views/StairPlayer"), NodePath("Stage/Views/BrazierPlayer")]
+DetailTorchSpots = [NodePath("Stage/Views/BracketTorch"), NodePath("Stage/Views/LeverTorch"), NodePath("Stage/Views/PipeTorch"), NodePath("Stage/Views/StairTorch"), NodePath("Stage/Views/BrazierTorch")]
+DetailDistances = PackedFloat32Array(3, 3, 3, 5, 3)
+Torch = NodePath("Stage/WallTorch")
+DetailShotDirectory = "res://dev_shots"
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Environment" type="WorldEnvironment" parent="Stage"]
+environment = SubResource("Env")
+
+[node name="Floor" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+mesh = SubResource("FloorMesh")
+surface_material_override/0 = SubResource("StoneMaterial")
+
+[node name="WallLeft" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, -0.2)
+mesh = SubResource("WallLeftMesh")
+surface_material_override/0 = SubResource("StoneMaterial")
+
+[node name="WallRight" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.5, -0.2)
+mesh = SubResource("WallRightMesh")
+surface_material_override/0 = SubResource("StoneMaterial")
+
+[node name="WallTop" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.45, -0.2)
+mesh = SubResource("WallTopMesh")
+surface_material_override/0 = SubResource("StoneMaterial")
+
+[node name="ChestSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.1, 0, 0.9)
+
+[node name="LadderSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="TopSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 1.5)
+
+[node name="BracketSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.1, 1.5, 0)
+
+[node name="BrazierSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.2, 0, 1.2)
+
+[node name="PipeSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.4, 0.3, 0)
+
+[node name="LeverSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.4, 0.5, 0)
+
+[node name="StairSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 0, 0)
+
+[node name="ActorSpot" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 1.7)
+
+[node name="WallTorch" parent="Stage" instance=ExtResource("6_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.7, 0.05)
+
+[node name="Pivot" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.7, 0.8)
+
+[node name="Views" type="Node3D" parent="Stage"]
+
+[node name="Bracket" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.25, 0.25)
+
+[node name="BracketPlayer" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, 0.4)
+
+[node name="BracketTorch" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.9, 0.05)
+
+[node name="Lever" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.75, 0.2)
+
+[node name="LeverPlayer" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0.35)
+
+[node name="LeverTorch" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.6, 0.05)
+
+[node name="Pipe" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.7, 0.25)
+
+[node name="PipePlayer" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, 0.55)
+
+[node name="PipeTorch" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.6, 0.05)
+
+[node name="Stair" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.0, 0.3)
+
+[node name="StairPlayer" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 0.4)
+
+[node name="StairTorch" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.7, 0.05)
+
+[node name="Brazier" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.8, 1.3)
+
+[node name="BrazierPlayer" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, 1.4)
+
+[node name="BrazierTorch" type="Node3D" parent="Stage/Views"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 0.05)
+
+[node name="Camera" type="Camera3D" parent="Stage"]
+fov = 22.0
+near = 0.1
+far = 100.0

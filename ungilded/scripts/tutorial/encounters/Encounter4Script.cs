@@ -15,9 +15,8 @@ namespace Ungilded.Tutorial.Encounters;
 /// <summary>
 /// Encounter 4, "The Capstone" (spec section 3): the difficult terrain tip on the sludge, a Recall
 /// Knowledge forced to a critical success that reveals the Tyrant's AC and acid weakness, the
-/// Friend's Acid Flask forced to hit, then a live fight. The half-HP lines fire at 50% of the
-/// Tyrant's HP; the quarter lines at 25% or when the last Dire Rat falls, whichever comes first. A
-/// win plays the victory lines and the closing narration. A wipe shows the post-mortem popup; the
+/// Friend's Acid Flask forced to hit, then a live fight with the Tyrant's threshold lines
+/// (<see cref="TyrantBarks"/>). A win plays the victory lines and the closing narration. A wipe shows the post-mortem popup; the
 /// retry skips the opening steps and starts live.
 /// </summary>
 internal sealed class Encounter4Script : EncounterScript
@@ -37,22 +36,20 @@ internal sealed class Encounter4Script : EncounterScript
     private const string RecallKnowledge = "recall-knowledge";
 
     private ICharacter _tyrant = null!;
-    private ICharacter[] _direRats = System.Array.Empty<ICharacter>();
-    private bool _halfFired, _quarterFired;
 
     protected override void OnArm()
     {
         _tyrant = S.Enemy(PrologueMaps.TyrantAnchor);
-        _direRats = new[] { S.Enemy(PrologueMaps.DireRatNorthAnchor), S.Enemy(PrologueMaps.DireRatSouthAnchor) };
-        S.Hooks.OnHpBelow(_tyrant, 0.5f, () => { Half(); return Task.CompletedTask; });
-        S.Hooks.OnHpBelow(_tyrant, 0.25f, () => { Quarter(); return Task.CompletedTask; });
-        S.Hooks.OnDamageTaken((unit, _) =>
+        TyrantBarks.Arm(S);
+        S.Hooks.OnPartyWiped(() =>
         {
-            if (System.Array.IndexOf(_direRats, unit) >= 0 && System.Array.TrueForAll(_direRats, IsDown)) Quarter();
-            return Task.CompletedTask;
+            S.SkipDefeatBanner();
+            return S.ShowValues("e4_post_mortem", PostMortem);
         });
-        S.Hooks.OnPartyWiped(() => S.ShowValues("e4_post_mortem", PostMortem));
     }
+
+    /// <summary>The safety net's Treat Wounds plays after the closing lines.</summary>
+    protected override bool TreatsWoundsItself => true;
 
     public override async Task<EncounterOutcome> Play()
     {
@@ -68,6 +65,7 @@ internal sealed class Encounter4Script : EncounterScript
         await S.Delay(1);
         await S.Say(S.Lines.Victory);
         await S.Say(S.Lines.Closing);
+        await TreatWoundsBeat.AfterWin(S);
         return outcome;
     }
 
@@ -132,23 +130,4 @@ internal sealed class Encounter4Script : EncounterScript
     }
 
     private static bool Near(ICharacter hero, int y) => System.Math.Abs(hero.GridPosition.y - y) <= SludgeTipReach;
-
-    /// <summary>The half-HP line and log row. Combat keeps going while the box shows.</summary>
-    private void Half()
-    {
-        if (_halfFired) return;
-        _halfFired = true;
-        S.Scene.AppendLog(HalfLog);
-        if (S.Lines.HalfHp != null) _ = S.Dialogue.Play(S.Lines.HalfHp);
-    }
-
-    private void Quarter()
-    {
-        if (_quarterFired) return;
-        _quarterFired = true;
-        S.Scene.AppendLog(QuarterLog);
-        if (S.Lines.QuarterHp != null) _ = S.Dialogue.Play(S.Lines.QuarterHp);
-    }
-
-    private static bool IsDown(ICharacter c) => c.Health == null || c.Health.IsDead || c.Health.CurrentHP <= 0;
 }

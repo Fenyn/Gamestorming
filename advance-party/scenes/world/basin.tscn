@@ -1,0 +1,1379 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://shaders/terrain_material.tres" id="1_ayoj6"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_0.res" id="2_74cwr"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_0.res" id="3_8828i"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_0.res" id="4_uv0lp"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_0.res" id="5_angej"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_0.res" id="6_q33xc"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_0.res" id="7_rujw3"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_0.res" id="8_680iu"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_0.res" id="9_qupg1"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_0.res" id="10_4a36l"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_0.res" id="11_2vx8c"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_0.res" id="12_h1jf2"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_0.res" id="13_myvag"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_0.res" id="14_xv6v8"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_0.res" id="15_h7m8r"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_0.res" id="16_a61f5"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_0.res" id="17_jlcwm"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_1.res" id="18_e5ckr"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_1.res" id="19_or1gr"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_1.res" id="20_nbuyi"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_1.res" id="21_pyout"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_1.res" id="22_rkrwp"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_1.res" id="23_0vqad"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_1.res" id="24_extmk"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_1.res" id="25_idxum"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_1.res" id="26_b0p1t"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_1.res" id="27_awjhd"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_1.res" id="28_wy03f"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_1.res" id="29_1bl6k"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_1.res" id="30_4aoc4"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_1.res" id="31_sh7ja"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_1.res" id="32_54udn"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_1.res" id="33_hy73s"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_2.res" id="34_1klh5"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_2.res" id="35_u5pv4"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_2.res" id="36_2msup"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_2.res" id="37_yeq8i"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_2.res" id="38_ff53i"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_2.res" id="39_cqkc1"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_2.res" id="40_fn53f"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_2.res" id="41_ocwi4"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_2.res" id="42_hik36"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_2.res" id="43_5cpnc"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_2.res" id="44_epyo7"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_2.res" id="45_novix"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_2.res" id="46_puhfu"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_2.res" id="47_m78e8"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_2.res" id="48_g2d8i"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_2.res" id="49_0j876"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_3.res" id="50_3s1sl"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_3.res" id="51_ha48t"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_3.res" id="52_pove1"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_3.res" id="53_8caue"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_3.res" id="54_4usg3"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_3.res" id="55_rgjww"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_3.res" id="56_g7713"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_3.res" id="57_qsqk2"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_3.res" id="58_mq330"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_3.res" id="59_6olax"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_3.res" id="60_4tnni"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_3.res" id="61_h4y11"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_3.res" id="62_kdgho"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_3.res" id="63_qvr1n"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_3.res" id="64_bv3rt"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_3.res" id="65_pfs34"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_4.res" id="66_g2v8l"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_4.res" id="67_m5vsi"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_4.res" id="68_gxrrk"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_4.res" id="69_cvgu1"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_4.res" id="70_mthxn"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_4.res" id="71_1sshx"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_4.res" id="72_tsgtv"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_4.res" id="73_oddaq"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_4.res" id="74_6un73"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_4.res" id="75_phwvh"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_4.res" id="76_cem0m"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_4.res" id="77_aafnq"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_4.res" id="78_35a2n"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_4.res" id="79_cwegm"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_4.res" id="80_l40jg"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_4.res" id="81_cd230"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_5.res" id="82_ddxlu"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_5.res" id="83_pg55c"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_5.res" id="84_3pnp6"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_5.res" id="85_mbisr"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_5.res" id="86_qpjr3"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_5.res" id="87_548gc"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_5.res" id="88_pfmrl"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_5.res" id="89_34wjl"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_5.res" id="90_k3ff4"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_5.res" id="91_ablqs"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_5.res" id="92_6qio7"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_5.res" id="93_ilowe"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_5.res" id="94_1hlji"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_5.res" id="95_16qle"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_5.res" id="96_s35dn"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_5.res" id="97_ctdfg"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_6.res" id="98_h3spy"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_6.res" id="99_2f8ml"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_6.res" id="100_ndney"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_6.res" id="101_faddo"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_6.res" id="102_w21pg"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_6.res" id="103_7h4qi"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_6.res" id="104_g4smb"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_6.res" id="105_bt88e"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_6.res" id="106_wyeed"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_6.res" id="107_r4cox"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_6.res" id="108_x65yt"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_6.res" id="109_qhfbm"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_6.res" id="110_qq4p3"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_6.res" id="111_enads"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_6.res" id="112_nkc2p"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_6.res" id="113_nqgn0"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_0_7.res" id="114_2rgr5"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_0_7.res" id="115_t80b0"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_1_7.res" id="116_t2owg"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_1_7.res" id="117_5k78l"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_2_7.res" id="118_vr48a"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_2_7.res" id="119_ib0v8"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_3_7.res" id="120_fxejx"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_3_7.res" id="121_nbc8t"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_4_7.res" id="122_cigqs"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_4_7.res" id="123_1oh3t"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_5_7.res" id="124_lq838"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_5_7.res" id="125_e6wgl"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_6_7.res" id="126_r45gd"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_6_7.res" id="127_1ts5q"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/chunk_7_7.res" id="128_e01sb"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/shape_7_7.res" id="129_64tli"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/far.res" id="130_8o7fm"]
+[ext_resource type="Material" path="res://shaders/rock_landmark_material.tres" id="131_mc278"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_gate_north.res" id="132_que8x"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_gate_north_shape.res" id="133_ffooe"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_gate_south.res" id="134_us70x"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_gate_south_shape.res" id="135_2fqma"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_needle.res" id="136_5tk56"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_needle_shape.res" id="137_ad4gl"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_pad_hoodoo_a.res" id="138_6fvf8"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_pad_hoodoo_a_shape.res" id="139_rqwye"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_pad_hoodoo_b.res" id="140_mnb2h"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_pad_hoodoo_b_shape.res" id="141_mmtbd"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_west_spire.res" id="142_iwcji"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_west_spire_shape.res" id="143_qb0s2"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_north_spire.res" id="144_a6v6a"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_north_spire_shape.res" id="145_7p0oj"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/spire_south_spire.res" id="146_h555y"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/spire_south_spire_shape.res" id="147_c1dpv"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/terrain/arch.res" id="148_sn8by"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/arch_shape_1.res" id="149_4ubml"]
+[ext_resource type="Shape3D" path="res://scenes/world/terrain/arch_shape_2.res" id="150_our2i"]
+[ext_resource type="Material" path="res://shaders/rock_scatter_material.tres" id="151_b7yl1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_0_0_0.res" id="152_uqasb"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_0_0_1.res" id="153_smcjb"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_0_1_0.res" id="154_7acik"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_0_1_1.res" id="155_khwcj"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_1_0_0.res" id="156_4bt7m"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_1_0_1.res" id="157_drgmq"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_1_1_0.res" id="158_4pkn3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/boulder_1_1_1.res" id="159_fusit"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_2_7.res" id="160_ne666"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_2_8.res" id="161_usp2g"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_3_6.res" id="162_7rqp6"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_3_7.res" id="163_t6a6t"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_3_8.res" id="164_w36fg"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_3_9.res" id="165_rsvmh"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_4_6.res" id="166_gvrpu"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_4_7.res" id="167_dcbr2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_4_8.res" id="168_cf4pe"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_4_9.res" id="169_q1eb5"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_5_7.res" id="170_uc1x2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/pebble_0_5_8.res" id="171_hwf1o"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_0_0.res" id="172_qgd8g"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_0_1.res" id="173_bn7ww"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_0_2.res" id="174_jnybr"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_0_3.res" id="175_iff04"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_1_0.res" id="176_n2w3e"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_1_1.res" id="177_jrw6k"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_1_2.res" id="178_5ww81"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_1_3.res" id="179_efj80"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_2_0.res" id="180_gxfft"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_2_1.res" id="181_xifo8"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_2_2.res" id="182_jh6q6"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_2_3.res" id="183_o6p3x"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_3_0.res" id="184_iyfj8"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_3_1.res" id="185_jxqe1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_3_2.res" id="186_jtfwp"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_0_3_3.res" id="187_vq1yv"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_0_0.res" id="188_pve2g"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_0_1.res" id="189_nmnbl"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_0_2.res" id="190_hmtge"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_0_3.res" id="191_vaawp"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_1_0.res" id="192_xygmh"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_1_1.res" id="193_gqhre"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_1_2.res" id="194_qwxf5"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_1_3.res" id="195_v8jgk"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_2_0.res" id="196_4bvgx"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_2_1.res" id="197_hf2pk"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_2_2.res" id="198_m6rx5"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_2_3.res" id="199_mfubi"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_3_0.res" id="200_0ivme"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_3_1.res" id="201_2r6gi"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_3_2.res" id="202_fxpbq"]
+[ext_resource type="MultiMesh" path="res://scenes/world/terrain/scatter/rock_1_3_3.res" id="203_sbpa3"]
+[ext_resource type="PackedScene" path="res://scenes/world/terrain/scatter/bodies.scn" id="204_m2b1g"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/iron_ore.tscn" id="205_7uwue"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/copper_ore.tscn" id="206_cgn8a"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/carbonate.tscn" id="207_vfi5c"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/basalt.tscn" id="208_tkyoq"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/fluorite.tscn" id="209_giwf5"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/ice.tscn" id="210_rv6jv"]
+[ext_resource type="Script" path="res://scripts/world/deposit_dressing.gd" id="211_nn2xt"]
+[ext_resource type="PackedScene" path="res://scenes/world/deposits/dry_ice.tscn" id="212_02f2r"]
+
+[node name="Basin" type="Node3D" unique_id=368784178]
+
+[node name="Terrain" type="StaticBody3D" parent="." unique_id=895103289]
+collision_mask = 0
+
+[node name="Chunk_0_0" type="MeshInstance3D" parent="Terrain" unique_id=905755613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("2_74cwr")
+
+[node name="Shape_0_0" type="CollisionShape3D" parent="Terrain" unique_id=137530829]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, -448)
+shape = ExtResource("3_8828i")
+
+[node name="Chunk_1_0" type="MeshInstance3D" parent="Terrain" unique_id=1583482510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("4_uv0lp")
+
+[node name="Shape_1_0" type="CollisionShape3D" parent="Terrain" unique_id=227632289]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, -448)
+shape = ExtResource("5_angej")
+
+[node name="Chunk_2_0" type="MeshInstance3D" parent="Terrain" unique_id=790845119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("6_q33xc")
+
+[node name="Shape_2_0" type="CollisionShape3D" parent="Terrain" unique_id=999989247]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, -448)
+shape = ExtResource("7_rujw3")
+
+[node name="Chunk_3_0" type="MeshInstance3D" parent="Terrain" unique_id=1025477995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("8_680iu")
+
+[node name="Shape_3_0" type="CollisionShape3D" parent="Terrain" unique_id=1034540365]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, -448)
+shape = ExtResource("9_qupg1")
+
+[node name="Chunk_4_0" type="MeshInstance3D" parent="Terrain" unique_id=325255930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("10_4a36l")
+
+[node name="Shape_4_0" type="CollisionShape3D" parent="Terrain" unique_id=636628596]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, -448)
+shape = ExtResource("11_2vx8c")
+
+[node name="Chunk_5_0" type="MeshInstance3D" parent="Terrain" unique_id=866538353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("12_h1jf2")
+
+[node name="Shape_5_0" type="CollisionShape3D" parent="Terrain" unique_id=436341131]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, -448)
+shape = ExtResource("13_myvag")
+
+[node name="Chunk_6_0" type="MeshInstance3D" parent="Terrain" unique_id=809977082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("14_xv6v8")
+
+[node name="Shape_6_0" type="CollisionShape3D" parent="Terrain" unique_id=1283209568]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, -448)
+shape = ExtResource("15_h7m8r")
+
+[node name="Chunk_7_0" type="MeshInstance3D" parent="Terrain" unique_id=1582154373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, -448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("16_a61f5")
+
+[node name="Shape_7_0" type="CollisionShape3D" parent="Terrain" unique_id=1387466732]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, -448)
+shape = ExtResource("17_jlcwm")
+
+[node name="Chunk_0_1" type="MeshInstance3D" parent="Terrain" unique_id=666531726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("18_e5ckr")
+
+[node name="Shape_0_1" type="CollisionShape3D" parent="Terrain" unique_id=1816449161]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, -320)
+shape = ExtResource("19_or1gr")
+
+[node name="Chunk_1_1" type="MeshInstance3D" parent="Terrain" unique_id=1022123889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("20_nbuyi")
+
+[node name="Shape_1_1" type="CollisionShape3D" parent="Terrain" unique_id=2125843568]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, -320)
+shape = ExtResource("21_pyout")
+
+[node name="Chunk_2_1" type="MeshInstance3D" parent="Terrain" unique_id=222665937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("22_rkrwp")
+
+[node name="Shape_2_1" type="CollisionShape3D" parent="Terrain" unique_id=277305414]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, -320)
+shape = ExtResource("23_0vqad")
+
+[node name="Chunk_3_1" type="MeshInstance3D" parent="Terrain" unique_id=1957133698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("24_extmk")
+
+[node name="Shape_3_1" type="CollisionShape3D" parent="Terrain" unique_id=697353910]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, -320)
+shape = ExtResource("25_idxum")
+
+[node name="Chunk_4_1" type="MeshInstance3D" parent="Terrain" unique_id=1384459885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("26_b0p1t")
+
+[node name="Shape_4_1" type="CollisionShape3D" parent="Terrain" unique_id=1616651401]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, -320)
+shape = ExtResource("27_awjhd")
+
+[node name="Chunk_5_1" type="MeshInstance3D" parent="Terrain" unique_id=1194487579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("28_wy03f")
+
+[node name="Shape_5_1" type="CollisionShape3D" parent="Terrain" unique_id=2061298280]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, -320)
+shape = ExtResource("29_1bl6k")
+
+[node name="Chunk_6_1" type="MeshInstance3D" parent="Terrain" unique_id=1810200901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("30_4aoc4")
+
+[node name="Shape_6_1" type="CollisionShape3D" parent="Terrain" unique_id=628408183]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, -320)
+shape = ExtResource("31_sh7ja")
+
+[node name="Chunk_7_1" type="MeshInstance3D" parent="Terrain" unique_id=544799899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, -320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("32_54udn")
+
+[node name="Shape_7_1" type="CollisionShape3D" parent="Terrain" unique_id=1321031366]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, -320)
+shape = ExtResource("33_hy73s")
+
+[node name="Chunk_0_2" type="MeshInstance3D" parent="Terrain" unique_id=1041874287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("34_1klh5")
+
+[node name="Shape_0_2" type="CollisionShape3D" parent="Terrain" unique_id=2060108246]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, -192)
+shape = ExtResource("35_u5pv4")
+
+[node name="Chunk_1_2" type="MeshInstance3D" parent="Terrain" unique_id=679351893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("36_2msup")
+
+[node name="Shape_1_2" type="CollisionShape3D" parent="Terrain" unique_id=1318830460]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, -192)
+shape = ExtResource("37_yeq8i")
+
+[node name="Chunk_2_2" type="MeshInstance3D" parent="Terrain" unique_id=1306394233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("38_ff53i")
+
+[node name="Shape_2_2" type="CollisionShape3D" parent="Terrain" unique_id=1368851118]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, -192)
+shape = ExtResource("39_cqkc1")
+
+[node name="Chunk_3_2" type="MeshInstance3D" parent="Terrain" unique_id=12813809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("40_fn53f")
+
+[node name="Shape_3_2" type="CollisionShape3D" parent="Terrain" unique_id=1887133143]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, -192)
+shape = ExtResource("41_ocwi4")
+
+[node name="Chunk_4_2" type="MeshInstance3D" parent="Terrain" unique_id=1756634464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("42_hik36")
+
+[node name="Shape_4_2" type="CollisionShape3D" parent="Terrain" unique_id=650222282]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, -192)
+shape = ExtResource("43_5cpnc")
+
+[node name="Chunk_5_2" type="MeshInstance3D" parent="Terrain" unique_id=892276586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("44_epyo7")
+
+[node name="Shape_5_2" type="CollisionShape3D" parent="Terrain" unique_id=17691490]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, -192)
+shape = ExtResource("45_novix")
+
+[node name="Chunk_6_2" type="MeshInstance3D" parent="Terrain" unique_id=847864255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("46_puhfu")
+
+[node name="Shape_6_2" type="CollisionShape3D" parent="Terrain" unique_id=1999493898]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, -192)
+shape = ExtResource("47_m78e8")
+
+[node name="Chunk_7_2" type="MeshInstance3D" parent="Terrain" unique_id=1961199473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, -192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("48_g2d8i")
+
+[node name="Shape_7_2" type="CollisionShape3D" parent="Terrain" unique_id=173491998]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, -192)
+shape = ExtResource("49_0j876")
+
+[node name="Chunk_0_3" type="MeshInstance3D" parent="Terrain" unique_id=250679933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("50_3s1sl")
+
+[node name="Shape_0_3" type="CollisionShape3D" parent="Terrain" unique_id=1106254107]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, -64)
+shape = ExtResource("51_ha48t")
+
+[node name="Chunk_1_3" type="MeshInstance3D" parent="Terrain" unique_id=913077896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("52_pove1")
+
+[node name="Shape_1_3" type="CollisionShape3D" parent="Terrain" unique_id=1974416228]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, -64)
+shape = ExtResource("53_8caue")
+
+[node name="Chunk_2_3" type="MeshInstance3D" parent="Terrain" unique_id=877804932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("54_4usg3")
+
+[node name="Shape_2_3" type="CollisionShape3D" parent="Terrain" unique_id=252672623]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, -64)
+shape = ExtResource("55_rgjww")
+
+[node name="Chunk_3_3" type="MeshInstance3D" parent="Terrain" unique_id=1362153143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("56_g7713")
+
+[node name="Shape_3_3" type="CollisionShape3D" parent="Terrain" unique_id=139969891]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, -64)
+shape = ExtResource("57_qsqk2")
+
+[node name="Chunk_4_3" type="MeshInstance3D" parent="Terrain" unique_id=571061156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("58_mq330")
+
+[node name="Shape_4_3" type="CollisionShape3D" parent="Terrain" unique_id=800238903]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, -64)
+shape = ExtResource("59_6olax")
+
+[node name="Chunk_5_3" type="MeshInstance3D" parent="Terrain" unique_id=1093551258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("60_4tnni")
+
+[node name="Shape_5_3" type="CollisionShape3D" parent="Terrain" unique_id=223050561]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, -64)
+shape = ExtResource("61_h4y11")
+
+[node name="Chunk_6_3" type="MeshInstance3D" parent="Terrain" unique_id=1190053120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("62_kdgho")
+
+[node name="Shape_6_3" type="CollisionShape3D" parent="Terrain" unique_id=1757518004]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, -64)
+shape = ExtResource("63_qvr1n")
+
+[node name="Chunk_7_3" type="MeshInstance3D" parent="Terrain" unique_id=2038127855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, -64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("64_bv3rt")
+
+[node name="Shape_7_3" type="CollisionShape3D" parent="Terrain" unique_id=1403293784]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, -64)
+shape = ExtResource("65_pfs34")
+
+[node name="Chunk_0_4" type="MeshInstance3D" parent="Terrain" unique_id=722641974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("66_g2v8l")
+
+[node name="Shape_0_4" type="CollisionShape3D" parent="Terrain" unique_id=93952560]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, 64)
+shape = ExtResource("67_m5vsi")
+
+[node name="Chunk_1_4" type="MeshInstance3D" parent="Terrain" unique_id=563916719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("68_gxrrk")
+
+[node name="Shape_1_4" type="CollisionShape3D" parent="Terrain" unique_id=1487911045]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, 64)
+shape = ExtResource("69_cvgu1")
+
+[node name="Chunk_2_4" type="MeshInstance3D" parent="Terrain" unique_id=1405699240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("70_mthxn")
+
+[node name="Shape_2_4" type="CollisionShape3D" parent="Terrain" unique_id=1485016500]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, 64)
+shape = ExtResource("71_1sshx")
+
+[node name="Chunk_3_4" type="MeshInstance3D" parent="Terrain" unique_id=524260980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("72_tsgtv")
+
+[node name="Shape_3_4" type="CollisionShape3D" parent="Terrain" unique_id=1264624681]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 64)
+shape = ExtResource("73_oddaq")
+
+[node name="Chunk_4_4" type="MeshInstance3D" parent="Terrain" unique_id=1836591353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("74_6un73")
+
+[node name="Shape_4_4" type="CollisionShape3D" parent="Terrain" unique_id=359567138]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, 64)
+shape = ExtResource("75_phwvh")
+
+[node name="Chunk_5_4" type="MeshInstance3D" parent="Terrain" unique_id=1200625050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("76_cem0m")
+
+[node name="Shape_5_4" type="CollisionShape3D" parent="Terrain" unique_id=2047887023]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, 64)
+shape = ExtResource("77_aafnq")
+
+[node name="Chunk_6_4" type="MeshInstance3D" parent="Terrain" unique_id=528803157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("78_35a2n")
+
+[node name="Shape_6_4" type="CollisionShape3D" parent="Terrain" unique_id=101763243]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, 64)
+shape = ExtResource("79_cwegm")
+
+[node name="Chunk_7_4" type="MeshInstance3D" parent="Terrain" unique_id=1241967348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, 64)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("80_l40jg")
+
+[node name="Shape_7_4" type="CollisionShape3D" parent="Terrain" unique_id=2077430632]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, 64)
+shape = ExtResource("81_cd230")
+
+[node name="Chunk_0_5" type="MeshInstance3D" parent="Terrain" unique_id=441374163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("82_ddxlu")
+
+[node name="Shape_0_5" type="CollisionShape3D" parent="Terrain" unique_id=1188364151]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, 192)
+shape = ExtResource("83_pg55c")
+
+[node name="Chunk_1_5" type="MeshInstance3D" parent="Terrain" unique_id=1126589849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("84_3pnp6")
+
+[node name="Shape_1_5" type="CollisionShape3D" parent="Terrain" unique_id=1377374479]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, 192)
+shape = ExtResource("85_mbisr")
+
+[node name="Chunk_2_5" type="MeshInstance3D" parent="Terrain" unique_id=1315178787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("86_qpjr3")
+
+[node name="Shape_2_5" type="CollisionShape3D" parent="Terrain" unique_id=1860453325]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, 192)
+shape = ExtResource("87_548gc")
+
+[node name="Chunk_3_5" type="MeshInstance3D" parent="Terrain" unique_id=135388152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("88_pfmrl")
+
+[node name="Shape_3_5" type="CollisionShape3D" parent="Terrain" unique_id=1865428923]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 192)
+shape = ExtResource("89_34wjl")
+
+[node name="Chunk_4_5" type="MeshInstance3D" parent="Terrain" unique_id=841426301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("90_k3ff4")
+
+[node name="Shape_4_5" type="CollisionShape3D" parent="Terrain" unique_id=5699744]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, 192)
+shape = ExtResource("91_ablqs")
+
+[node name="Chunk_5_5" type="MeshInstance3D" parent="Terrain" unique_id=2053240100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("92_6qio7")
+
+[node name="Shape_5_5" type="CollisionShape3D" parent="Terrain" unique_id=1963827211]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, 192)
+shape = ExtResource("93_ilowe")
+
+[node name="Chunk_6_5" type="MeshInstance3D" parent="Terrain" unique_id=1146071767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("94_1hlji")
+
+[node name="Shape_6_5" type="CollisionShape3D" parent="Terrain" unique_id=2009061876]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, 192)
+shape = ExtResource("95_16qle")
+
+[node name="Chunk_7_5" type="MeshInstance3D" parent="Terrain" unique_id=1125665032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, 192)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("96_s35dn")
+
+[node name="Shape_7_5" type="CollisionShape3D" parent="Terrain" unique_id=794194626]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, 192)
+shape = ExtResource("97_ctdfg")
+
+[node name="Chunk_0_6" type="MeshInstance3D" parent="Terrain" unique_id=7721071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("98_h3spy")
+
+[node name="Shape_0_6" type="CollisionShape3D" parent="Terrain" unique_id=1629618457]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, 320)
+shape = ExtResource("99_2f8ml")
+
+[node name="Chunk_1_6" type="MeshInstance3D" parent="Terrain" unique_id=279793230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("100_ndney")
+
+[node name="Shape_1_6" type="CollisionShape3D" parent="Terrain" unique_id=424603207]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, 320)
+shape = ExtResource("101_faddo")
+
+[node name="Chunk_2_6" type="MeshInstance3D" parent="Terrain" unique_id=437538667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("102_w21pg")
+
+[node name="Shape_2_6" type="CollisionShape3D" parent="Terrain" unique_id=1471224073]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, 320)
+shape = ExtResource("103_7h4qi")
+
+[node name="Chunk_3_6" type="MeshInstance3D" parent="Terrain" unique_id=2062158403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("104_g4smb")
+
+[node name="Shape_3_6" type="CollisionShape3D" parent="Terrain" unique_id=1498731064]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 320)
+shape = ExtResource("105_bt88e")
+
+[node name="Chunk_4_6" type="MeshInstance3D" parent="Terrain" unique_id=1046949443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("106_wyeed")
+
+[node name="Shape_4_6" type="CollisionShape3D" parent="Terrain" unique_id=866547300]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, 320)
+shape = ExtResource("107_r4cox")
+
+[node name="Chunk_5_6" type="MeshInstance3D" parent="Terrain" unique_id=1044647023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("108_x65yt")
+
+[node name="Shape_5_6" type="CollisionShape3D" parent="Terrain" unique_id=707328081]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, 320)
+shape = ExtResource("109_qhfbm")
+
+[node name="Chunk_6_6" type="MeshInstance3D" parent="Terrain" unique_id=1529168370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("110_qq4p3")
+
+[node name="Shape_6_6" type="CollisionShape3D" parent="Terrain" unique_id=1548774929]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, 320)
+shape = ExtResource("111_enads")
+
+[node name="Chunk_7_6" type="MeshInstance3D" parent="Terrain" unique_id=1839084187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, 320)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("112_nkc2p")
+
+[node name="Shape_7_6" type="CollisionShape3D" parent="Terrain" unique_id=493306642]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, 320)
+shape = ExtResource("113_nqgn0")
+
+[node name="Chunk_0_7" type="MeshInstance3D" parent="Terrain" unique_id=926818395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("114_2rgr5")
+
+[node name="Shape_0_7" type="CollisionShape3D" parent="Terrain" unique_id=219665530]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -192, 0, 448)
+shape = ExtResource("115_t80b0")
+
+[node name="Chunk_1_7" type="MeshInstance3D" parent="Terrain" unique_id=1389221304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("116_t2owg")
+
+[node name="Shape_1_7" type="CollisionShape3D" parent="Terrain" unique_id=693036799]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -64, 0, 448)
+shape = ExtResource("117_5k78l")
+
+[node name="Chunk_2_7" type="MeshInstance3D" parent="Terrain" unique_id=1275992209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("118_vr48a")
+
+[node name="Shape_2_7" type="CollisionShape3D" parent="Terrain" unique_id=876689578]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, 448)
+shape = ExtResource("119_ib0v8")
+
+[node name="Chunk_3_7" type="MeshInstance3D" parent="Terrain" unique_id=654591841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("120_fxejx")
+
+[node name="Shape_3_7" type="CollisionShape3D" parent="Terrain" unique_id=1979318460]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 448)
+shape = ExtResource("121_nbc8t")
+
+[node name="Chunk_4_7" type="MeshInstance3D" parent="Terrain" unique_id=381386226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("122_cigqs")
+
+[node name="Shape_4_7" type="CollisionShape3D" parent="Terrain" unique_id=1340895913]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 320, 0, 448)
+shape = ExtResource("123_1oh3t")
+
+[node name="Chunk_5_7" type="MeshInstance3D" parent="Terrain" unique_id=940670338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("124_lq838")
+
+[node name="Shape_5_7" type="CollisionShape3D" parent="Terrain" unique_id=890461405]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 448, 0, 448)
+shape = ExtResource("125_e6wgl")
+
+[node name="Chunk_6_7" type="MeshInstance3D" parent="Terrain" unique_id=211412318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 576, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("126_r45gd")
+
+[node name="Shape_6_7" type="CollisionShape3D" parent="Terrain" unique_id=113166026]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 576, 0, 448)
+shape = ExtResource("127_1ts5q")
+
+[node name="Chunk_7_7" type="MeshInstance3D" parent="Terrain" unique_id=123648831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 704, 0, 448)
+material_override = ExtResource("1_ayoj6")
+mesh = ExtResource("128_e01sb")
+
+[node name="Shape_7_7" type="CollisionShape3D" parent="Terrain" unique_id=16409751]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 704, 0, 448)
+shape = ExtResource("129_64tli")
+
+[node name="FarTerrain" type="MeshInstance3D" parent="." unique_id=152258672]
+material_override = ExtResource("1_ayoj6")
+cast_shadow = 0
+mesh = ExtResource("130_8o7fm")
+
+[node name="Landmarks" type="Node3D" parent="." unique_id=435148651]
+
+[node name="gate_north" type="StaticBody3D" parent="Landmarks" unique_id=277662041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 23.404387, -27)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/gate_north" unique_id=1554098313]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("132_que8x")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/gate_north" unique_id=1542079724]
+shape = ExtResource("133_ffooe")
+
+[node name="gate_south" type="StaticBody3D" parent="Landmarks" unique_id=1525258821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 21.88638, 28)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/gate_south" unique_id=153754009]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("134_us70x")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/gate_south" unique_id=1499351515]
+shape = ExtResource("135_2fqma")
+
+[node name="needle" type="StaticBody3D" parent="Landmarks" unique_id=1007919996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 472, 11.753508, -218)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/needle" unique_id=1385042214]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("136_5tk56")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/needle" unique_id=507527880]
+shape = ExtResource("137_ad4gl")
+
+[node name="pad_hoodoo_a" type="StaticBody3D" parent="Landmarks" unique_id=2009828196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 15.234385, -46)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/pad_hoodoo_a" unique_id=1556969789]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("138_6fvf8")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/pad_hoodoo_a" unique_id=1026595495]
+shape = ExtResource("139_rqwye")
+
+[node name="pad_hoodoo_b" type="StaticBody3D" parent="Landmarks" unique_id=1048868840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 9.642975, -44)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/pad_hoodoo_b" unique_id=244076521]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("140_mnb2h")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/pad_hoodoo_b" unique_id=922865676]
+shape = ExtResource("141_mmtbd")
+
+[node name="west_spire" type="StaticBody3D" parent="Landmarks" unique_id=1382469498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 10.469978, 150)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/west_spire" unique_id=2077542321]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("142_iwcji")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/west_spire" unique_id=1927306022]
+shape = ExtResource("143_qb0s2")
+
+[node name="north_spire" type="StaticBody3D" parent="Landmarks" unique_id=200249455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 7.647132, -300)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/north_spire" unique_id=1387835578]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("144_a6v6a")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/north_spire" unique_id=1776141545]
+shape = ExtResource("145_7p0oj")
+
+[node name="south_spire" type="StaticBody3D" parent="Landmarks" unique_id=1739467624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 7.033818, 250)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/south_spire" unique_id=216858934]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("146_h555y")
+
+[node name="Shape" type="CollisionShape3D" parent="Landmarks/south_spire" unique_id=1994331469]
+shape = ExtResource("147_c1dpv")
+
+[node name="arch" type="StaticBody3D" parent="Landmarks" unique_id=48288245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302, 0, -66)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/arch" unique_id=88566080]
+material_override = ExtResource("131_mc278")
+mesh = ExtResource("148_sn8by")
+
+[node name="Leg1" type="CollisionShape3D" parent="Landmarks/arch" unique_id=1863874851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 7.576612, 16)
+shape = ExtResource("149_4ubml")
+
+[node name="Leg2" type="CollisionShape3D" parent="Landmarks/arch" unique_id=1416240084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7.9326515, -16)
+shape = ExtResource("150_our2i")
+
+[node name="Scatter" type="Node3D" parent="." unique_id=781878943]
+
+[node name="boulder_0_0_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=995032052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("152_uqasb")
+
+[node name="boulder_0_0_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1169387425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("153_smcjb")
+
+[node name="boulder_0_1_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=1977358724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, -256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("154_7acik")
+
+[node name="boulder_0_1_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1545078959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, 256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("155_khwcj")
+
+[node name="boulder_1_0_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=43682289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("156_4bt7m")
+
+[node name="boulder_1_0_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=872408057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("157_drgmq")
+
+[node name="boulder_1_1_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=1016350043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, -256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("158_4pkn3")
+
+[node name="boulder_1_1_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=690055254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, 256)
+material_override = ExtResource("151_b7yl1")
+multimesh = ExtResource("159_fusit")
+
+[node name="pebble_0_2_7" type="MultiMeshInstance3D" parent="Scatter" unique_id=55282262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 0, -32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("160_ne666")
+
+[node name="pebble_0_2_8" type="MultiMeshInstance3D" parent="Scatter" unique_id=244036365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 0, 32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("161_usp2g")
+
+[node name="pebble_0_3_6" type="MultiMeshInstance3D" parent="Scatter" unique_id=1530543663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -96)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("162_7rqp6")
+
+[node name="pebble_0_3_7" type="MultiMeshInstance3D" parent="Scatter" unique_id=1891538731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("163_t6a6t")
+
+[node name="pebble_0_3_8" type="MultiMeshInstance3D" parent="Scatter" unique_id=984261515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("164_w36fg")
+
+[node name="pebble_0_3_9" type="MultiMeshInstance3D" parent="Scatter" unique_id=1837441344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 96)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("165_rsvmh")
+
+[node name="pebble_0_4_6" type="MultiMeshInstance3D" parent="Scatter" unique_id=1043153815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -96)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("166_gvrpu")
+
+[node name="pebble_0_4_7" type="MultiMeshInstance3D" parent="Scatter" unique_id=1310208063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("167_dcbr2")
+
+[node name="pebble_0_4_8" type="MultiMeshInstance3D" parent="Scatter" unique_id=1759140290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("168_cf4pe")
+
+[node name="pebble_0_4_9" type="MultiMeshInstance3D" parent="Scatter" unique_id=17358417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 96)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("169_q1eb5")
+
+[node name="pebble_0_5_7" type="MultiMeshInstance3D" parent="Scatter" unique_id=239816295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, -32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("170_uc1x2")
+
+[node name="pebble_0_5_8" type="MultiMeshInstance3D" parent="Scatter" unique_id=2007851134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 32)
+material_override = ExtResource("151_b7yl1")
+cast_shadow = 0
+visibility_range_end = 70.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("171_hwf1o")
+
+[node name="rock_0_0_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=141750939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("172_qgd8g")
+
+[node name="rock_0_0_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1826066280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("173_bn7ww")
+
+[node name="rock_0_0_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=456331536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("174_jnybr")
+
+[node name="rock_0_0_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=903873234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("175_iff04")
+
+[node name="rock_0_1_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=51234426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("176_n2w3e")
+
+[node name="rock_0_1_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1161199818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("177_jrw6k")
+
+[node name="rock_0_1_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=612498057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("178_5ww81")
+
+[node name="rock_0_1_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=1743396870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("179_efj80")
+
+[node name="rock_0_2_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=1591230591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("180_gxfft")
+
+[node name="rock_0_2_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1183408935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("181_xifo8")
+
+[node name="rock_0_2_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=372750830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("182_jh6q6")
+
+[node name="rock_0_2_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=784704900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("183_o6p3x")
+
+[node name="rock_0_3_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=1667594233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("184_iyfj8")
+
+[node name="rock_0_3_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1943815585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("185_jxqe1")
+
+[node name="rock_0_3_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=446655270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("186_jtfwp")
+
+[node name="rock_0_3_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=1521526433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("187_vq1yv")
+
+[node name="rock_1_0_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=454777744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("188_pve2g")
+
+[node name="rock_1_0_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1342350561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("189_nmnbl")
+
+[node name="rock_1_0_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=400293754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("190_hmtge")
+
+[node name="rock_1_0_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=852962685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("191_vaawp")
+
+[node name="rock_1_1_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=334727054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("192_xygmh")
+
+[node name="rock_1_1_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=1648370054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("193_gqhre")
+
+[node name="rock_1_1_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=792729058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("194_qwxf5")
+
+[node name="rock_1_1_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=384365501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("195_v8jgk")
+
+[node name="rock_1_2_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=525967157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("196_4bvgx")
+
+[node name="rock_1_2_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=402528755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("197_hf2pk")
+
+[node name="rock_1_2_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=556587364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("198_m6rx5")
+
+[node name="rock_1_2_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=1981602298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("199_mfubi")
+
+[node name="rock_1_3_0" type="MultiMeshInstance3D" parent="Scatter" unique_id=1709969258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, -384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("200_0ivme")
+
+[node name="rock_1_3_1" type="MultiMeshInstance3D" parent="Scatter" unique_id=92661867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, -128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("201_2r6gi")
+
+[node name="rock_1_3_2" type="MultiMeshInstance3D" parent="Scatter" unique_id=183210946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, 128)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("202_fxpbq")
+
+[node name="rock_1_3_3" type="MultiMeshInstance3D" parent="Scatter" unique_id=289614232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 640, 0, 384)
+material_override = ExtResource("151_b7yl1")
+visibility_range_end = 220.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+multimesh = ExtResource("203_sbpa3")
+
+[node name="BoulderBodies" type="StaticBody3D" parent="Scatter" unique_id=739559033 instance=ExtResource("204_m2b1g")]
+collision_mask = 0
+
+[node name="Deposits" type="Node3D" parent="." unique_id=1283721974]
+
+[node name="IronOre" type="StaticBody3D" parent="Deposits" unique_id=894406184 instance=ExtResource("205_7uwue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -20)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"iron_ore"
+
+[node name="CopperOre" type="StaticBody3D" parent="Deposits" unique_id=490419129 instance=ExtResource("206_cgn8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 35)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"copper_ore"
+
+[node name="Carbonate" type="StaticBody3D" parent="Deposits" unique_id=1452750833 instance=ExtResource("207_vfi5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -35)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"carbonate"
+
+[node name="Basalt" type="StaticBody3D" parent="Deposits" unique_id=566602969 instance=ExtResource("208_tkyoq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 30)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"basalt"
+
+[node name="Fluorite" type="StaticBody3D" parent="Deposits" unique_id=506035589 instance=ExtResource("209_giwf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 6, 0)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"fluorite"
+
+[node name="Ice" type="StaticBody3D" parent="Deposits" unique_id=1903561721 instance=ExtResource("210_rv6jv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420, 10, -160)
+collision_layer = 8
+collision_mask = 0
+metadata/item_id = &"ice"
+
+[node name="Dressing" type="Node" parent="." unique_id=321135629]
+script = ExtResource("211_nn2xt")
+
+[node name="DryIcePatches" type="Node3D" parent="." unique_id=1648609898]
+
+[node name="DryIce1" type="Node3D" parent="DryIcePatches" unique_id=841017365 instance=ExtResource("212_02f2r")]
+transform = Transform3D(-0.50484604, 0, 0.8632094, 0, 1, 0, -0.8632094, 0, -0.50484604, 10, 0, 30)
+metadata/no_build_radius = 4.0
+
+[node name="DryIce2" type="Node3D" parent="DryIcePatches" unique_id=2059497544 instance=ExtResource("212_02f2r")]
+transform = Transform3D(-0.490261, 0, -0.87157565, 0, 1, 0, 0.87157565, 0, -0.490261, -60, 0, 10)
+metadata/no_build_radius = 4.0
+
+[node name="DryIce3" type="Node3D" parent="DryIcePatches" unique_id=404568202 instance=ExtResource("212_02f2r")]
+transform = Transform3D(0.9998586, 0, 0.01681409, 0, 1, 0, -0.01681409, 0, 0.9998586, 20, 0, -60)
+metadata/no_build_radius = 4.0
+
+[node name="player_spawn" type="Marker3D" parent="." unique_id=1347961958]
+transform = Transform3D(0.37460664, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, 0.37460664, -4.5, 0, 9)
+
+[node name="fluorite_pad" type="Marker3D" parent="." unique_id=2138494435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 6, 0)
+
+[node name="ice_shelf" type="Marker3D" parent="." unique_id=1601400041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420, 10, -160)

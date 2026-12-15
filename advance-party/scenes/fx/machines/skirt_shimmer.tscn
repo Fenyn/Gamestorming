@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_shimmer.gdshader" id="1_1xcw2"]
+
+[sub_resource type="Gradient" id="Gradient_npwc2"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x7ta0"]
+gradient = SubResource("Gradient_npwc2")
+
+[sub_resource type="Curve" id="Curve_pd1i3"]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jvqmj"]
+curve = SubResource("Curve_pd1i3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wfup0"]
+lifetime_randomness = 0.25
+emission_shape_scale = Vector3(0.95, 1, 0.85)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.04
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.92
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.45
+scale_max = 0.6
+scale_curve = SubResource("CurveTexture_jvqmj")
+color_ramp = SubResource("GradientTexture1D_x7ta0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_03x4f"]
+render_priority = 0
+shader = ExtResource("1_1xcw2")
+shader_parameter/tint = Color(1, 0.7, 0.45, 1)
+shader_parameter/tint_mix = 0.15
+shader_parameter/bend = 0.012
+shader_parameter/night_glow = 0.0
+shader_parameter/air_lo = null
+shader_parameter/air_hi = null
+shader_parameter/thick_spread = 0.0
+shader_parameter/far_from = null
+shader_parameter/far_to = null
+shader_parameter/far_grow = null
+shader_parameter/far_tint_mix = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_4cw1t"]
+material = SubResource("ShaderMaterial_03x4f")
+
+[node name="SkirtShimmer" type="Node3D" unique_id=878208520]
+
+[node name="Shimmer" type="GPUParticles3D" parent="." unique_id=30044118]
+cast_shadow = 0
+visibility_range_end = 30.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 14
+lifetime = 1.4
+visibility_aabb = AABB(-2, -1, -2, 4, 3, 4)
+process_material = SubResource("ParticleProcessMaterial_wfup0")
+draw_pass_1 = SubResource("QuadMesh_4cw1t")
+metadata/fx_role = "work"

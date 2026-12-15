@@ -1,0 +1,94 @@
+{
+	"id": "mason",
+	"name": "Mason",
+	"hp": 70,
+	"affinity": ["green", "yellow"],
+	"pattern": {"kind": "column_from_bottom", "length": 3},
+	"passive": {
+		"trigger": "surge",
+		"text": "Surge: every enemy Stone's thaw count resets.",
+		"steps": [
+			{"verb": "reset_thaw", "board": "enemy"}
+		]
+	},
+	"skills": [
+		{
+			"id": "wall",
+			"name": "Wall",
+			"slot": "engine",
+			"text": "Convert Pattern to Stone. Per 10 green held: +1 Stone.",
+			"cost": {"green": 6, "red": 4},
+			"cooldown": 0,
+			"anchor": "enemy_cell",
+			"steps": [
+				{
+					"verb": "convert",
+					"board": "enemy",
+					"area": {"kind": "pattern"},
+					"to": "stone",
+					"riders": [
+						{"kind": "per_held", "colour": "green", "per": 10, "adds": "cells", "amount": 1}
+					]
+				}
+			]
+		},
+		{
+			"id": "rubble",
+			"name": "Rubble",
+			"slot": "payoff",
+			"text": "Shatter every enemy Stone. Strike 3 each.",
+			"cost": {"yellow": 8, "blue": 4},
+			"cooldown": 0,
+			"anchor": "none",
+			"steps": [
+				{"verb": "shatter", "board": "enemy", "area": {"kind": "mark", "mark": "stone"}},
+				{
+					"verb": "strike",
+					"target": "enemy",
+					"amount": 0,
+					"riders": [
+						{"kind": "each", "adds": "amount", "amount": 3}
+					]
+				}
+			]
+		},
+		{
+			"id": "bulwark",
+			"name": "Bulwark",
+			"slot": "defence",
+			"text": "Guard 8. Per 5 yellow held: +1.",
+			"cost": {"yellow": 5, "green": 3},
+			"cooldown": 0,
+			"anchor": "none",
+			"steps": [
+				{
+					"verb": "guard",
+					"target": "self",
+					"amount": 8,
+					"riders": [
+						{"kind": "per_held", "colour": "yellow", "per": 5, "adds": "amount", "amount": 1}
+					]
+				}
+			]
+		},
+		{
+			"id": "quarry",
+			"name": "Quarry",
+			"slot": "flex",
+			"text": "Harvest every green gem. Hold 15 green: Extra turn. Cooldown 2.",
+			"cost": {"green": 4, "blue": 4},
+			"cooldown": 2,
+			"anchor": "none",
+			"steps": [
+				{"verb": "harvest", "board": "own", "area": {"kind": "colour", "colour": "green"}},
+				{
+					"verb": "extra_turn",
+					"target": "self",
+					"riders": [
+						{"kind": "hold", "colour": "green", "amount": 15}
+					]
+				}
+			]
+		}
+	]
+}

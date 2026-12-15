@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/ScreenShotSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s1_drop_tunnel.tscn" id="2_s1"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s2_ribbed_tunnel.tscn" id="3_s2"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s3_lower_walkway.tscn" id="4_s3"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s4_junction.tscn" id="5_s4"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s5_collector_walk.tscn" id="6_s5"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s6_antechamber.tscn" id="7_s6"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s7_cistern.tscn" id="8_s7"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s8_approach.tscn" id="9_s8"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/s9_hall.tscn" id="10_s9"]
+
+[node name="ScreenShotSpike" type="Node"]
+script = ExtResource("1_spike")
+Screens = [ExtResource("2_s1"), ExtResource("3_s2"), ExtResource("4_s3"), ExtResource("5_s4"), ExtResource("6_s5"), ExtResource("7_s6"), ExtResource("8_s7"), ExtResource("9_s8"), ExtResource("10_s9")]
+ShotDirectory = "res://dev_shots"
+ClimbScreens = PackedStringArray("s2_ribbed_tunnel", "s3_lower_walkway", "s4_junction", "s5_collector_walk", "s8_approach", "s9_hall")

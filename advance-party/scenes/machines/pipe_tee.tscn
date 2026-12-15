@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/pipe_tee_body.res" id="1_j8l43"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ixhyr"]
+size = Vector3(1, 0.375, 0.48999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7n53e"]
+size = Vector3(0.44, 0.375, 0.26999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2d5yk"]
+size = Vector3(1, 0.02000001, 0.21936044)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ot6fd"]
+size = Vector3(0.21936047, 0.02000001, 0.08000001)
+
+[node name="pipe_tee" type="Node3D" unique_id=2055857152]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1828914467]
+mesh = ExtResource("1_j8l43")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=1729270450]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=1364614372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, 0.024999991)
+shape = SubResource("BoxShape3D_ixhyr")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collider" unique_id=1877047040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, 0.365)
+shape = SubResource("BoxShape3D_7n53e")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collider" unique_id=611820359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, -1.4901161e-08)
+shape = SubResource("BoxShape3D_2d5yk")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collider" unique_id=1406163074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0.45999998)
+shape = SubResource("BoxShape3D_ot6fd")
+
+[node name="pipe_port_1" type="Marker3D" parent="." unique_id=1430128751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.5)
+
+[node name="pipe_port_2" type="Marker3D" parent="." unique_id=167031243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.2, 0)
+
+[node name="pipe_port_3" type="Marker3D" parent="." unique_id=269005112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, 0)

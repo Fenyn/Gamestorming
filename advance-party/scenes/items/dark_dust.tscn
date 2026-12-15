@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_dark_dust.res" id="1_h15qt"]
+
+[node name="dark_dust" type="MeshInstance3D" unique_id=1685412864]
+mesh = ExtResource("1_h15qt")

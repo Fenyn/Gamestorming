@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/planet_view/planet_view_check.gd" id="1_check"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_basin"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/world/planet_view.tscn" id="4_view"]
+
+[node name="PlanetViewCheck" type="Node3D"]
+script = ExtResource("1_check")
+
+[node name="Basin" parent="." instance=ExtResource("2_basin")]
+
+[node name="Atmosphere" parent="." instance=ExtResource("3_atmo")]
+
+[node name="PlanetView" parent="." instance=ExtResource("4_view")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0.5, 1.7, 8)
+current = true
+fov = 75.0

@@ -140,6 +140,7 @@ public sealed partial class CombatSession
             await PlayQueuedStrikes(new BattleEvent { Type = BattleEventType.ActionUsed });
         ReleaseReveals(null);
         CompleteReadiedTurnRequest();
+        HandOffIfEnginePlays();
     }
 
     private void QueueReveal(ICharacter actor, ICharacter target, DegreeOfSuccess degree)

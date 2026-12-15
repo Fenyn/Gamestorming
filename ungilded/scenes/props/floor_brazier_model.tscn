@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+; The floor brazier drawn as a model: the bowl (brazier.glb, origin at its foot) and only the
+; flame rows of the pack's fire-bowl frames standing on its coals at 0.45 m. The light sits at the
+; flame's top and reaches 5 m. As floor_brazier.tscn otherwise.
+
+[ext_resource type="PackedScene" uid="uid://bpijx6885yh0o" path="res://assets/models/props/brazier.glb" id="1_bowl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_0.png" id="2_b0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_1.png" id="3_b1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_2.png" id="4_b2"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="5_flicker"]
+[ext_resource type="Script" path="res://scripts/props/RuleLight.cs" id="6_rule"]
+
+[sub_resource type="AtlasTexture" id="flame_0"]
+atlas = ExtResource("2_b0")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="flame_1"]
+atlas = ExtResource("3_b1")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="flame_2"]
+atlas = ExtResource("4_b2")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("flame_0")}, {"duration": 1.0, "texture": SubResource("flame_1")}, {"duration": 1.0, "texture": SubResource("flame_2")}],
+"loop": true,
+"name": &"burn",
+"speed": 7.0
+}]
+
+[node name="FloorBrazier" type="Node3D"]
+
+[node name="Bowl" parent="." instance=ExtResource("1_bowl")]
+
+[node name="Flame" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
+cast_shadow = 0
+pixel_size = 0.012
+billboard = 2
+texture_filter = 0
+alpha_cut = 1
+sprite_frames = SubResource("frames")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 3.0
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 5.0
+omni_attenuation = 1.4
+script = ExtResource("5_flicker")
+
+[node name="RuleLight" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_rule")
+LightName = "Torch"
+BrightFeet = 20
+DimFeet = 40

@@ -6,11 +6,14 @@ using Ungilded.Autoload;
 namespace Ungilded.Story;
 
 /// <summary>
-/// Full-screen narration: one line of a sequence per page, in centred lines of balanced width on a
-/// centred on screen. Behind it is the line's <see cref="DialogueLine.Scenery"/>, or black, or the
-/// cutscene set when the line has <see cref="DialogueLine.RevealsSet"/>.
+/// Full-screen narration: one line of a sequence per page, in centred lines of balanced width,
+/// centred on screen, or <see cref="RevealPadAnchor"/> of the way down on a page that shows what the
+/// director built. Behind it is the line's <see cref="DialogueLine.Scenery"/>, or black, or, when
+/// the line has <see cref="DialogueLine.RevealsSet"/>, what the director built behind the narration
+/// (a cutscene set or the field).
 /// Each page fades in, waits for a click, Enter or Space, and fades out. Advancing during the
-/// fade-in shows the page at once. A new scenery crossfades over the old one. The task from
+/// fade-in shows the page at once. A page the caller holds waits for the caller's task instead, and
+/// an advance only tells the caller. A new scenery crossfades over the old one. The task from
 /// <see cref="Play"/> completes after the last page and its scenery fade out.
 /// </summary>
 public partial class NarrationScreen : CanvasLayer
@@ -24,6 +27,10 @@ public partial class NarrationScreen : CanvasLayer
 
     /// <summary>Widest line of page text, in screen pixels.</summary>
     [Export] public float WrapWidth { get; set; } = 1200f;
+
+    /// <summary>Where the text's middle sits on a page that shows the set or field, as a share of
+    /// the screen's height from the top. Other pages centre it.</summary>
+    [Export(PropertyHint.Range, "0.5,1,0.01")] public float RevealPadAnchor { get; set; } = 0.8f;
 
     /// <summary>Fires as each page starts to fade in.</summary>
     public event Action<DialogueLine>? PageStarted;
@@ -42,13 +49,14 @@ public partial class NarrationScreen : CanvasLayer
     /// <summary>The scenery scene behind the current page, or null over black.</summary>
     public PackedScene? CurrentScenery => _sceneryScene;
 
-    /// <summary>True while the black behind the page is down and the cutscene set shows through.</summary>
+    /// <summary>True while the black behind the page is down and what the director built shows through.</summary>
     public bool ShowsSet => _background.Modulate.A < 1f;
 
     private Control _root = null!;
     private Control _background = null!;
     private Tween? _backgroundFade;
     private Control _sceneryHolder = null!;
+    private Control _centre = null!;
     private Control _pad = null!;
     private Label _page = null!;
     private Control _advanceMark = null!;
@@ -64,6 +72,7 @@ public partial class NarrationScreen : CanvasLayer
         _root = GetNode<Control>("%Root");
         _background = GetNode<Control>("%Background");
         _sceneryHolder = GetNode<Control>("%Scenery");
+        _centre = GetNode<Control>("%Center");
         _pad = GetNode<Control>("%Pad");
         _page = GetNode<Label>("%Page");
         _advanceMark = GetNode<Control>("%AdvanceMark");
@@ -71,8 +80,11 @@ public partial class NarrationScreen : CanvasLayer
         _root.GuiInput += OnRootInput;
     }
 
-    /// <summary>Show every line of <paramref name="sequence"/> as its own page.</summary>
-    public async Task Play(DialogueSequence sequence)
+    /// <summary>Show every line of <paramref name="sequence"/> as its own page. <paramref name="hold"/>
+    /// is called as each page starts, with a task that completes when the player advances that page.
+    /// A task it returns holds the page in place of that advance: the page fades out when the
+    /// returned task completes.</summary>
+    public async Task Play(DialogueSequence sequence, Func<DialogueLine, Task, Task?>? hold = null)
     {
         IsShowing = true;
         _root.Visible = true;
@@ -87,11 +99,15 @@ public partial class NarrationScreen : CanvasLayer
                 var waiting = new TaskCompletionSource();
                 _pageDone = waiting;
                 ShowBackground(!line.RevealsSet);
+                PlacePad(line.RevealsSet ? RevealPadAnchor : 0.5f);
                 _ = ShowScenery(line.Scenery);
                 PageStarted?.Invoke(line);
+                var held = hold?.Invoke(line, waiting.Task);
                 await FadePage(1f);
                 _advanceMark.Visible = true;
-                await waiting.Task;
+                await (held ?? waiting.Task);
+                // The page is done either way, so an advance during its fade-out does not cut it.
+                waiting.TrySetResult();
                 _advanceMark.Visible = false;
                 await FadePage(0f);
             }
@@ -134,6 +150,20 @@ public partial class NarrationScreen : CanvasLayer
         if (!StoryInput.IsAdvanceClick(@event)) return;
         Advance();
         _root.AcceptEvent();
+    }
+
+    /// <summary>The text's middle on screen, as a share of the height from the top.</summary>
+    public float PadAnchor => (_centre.AnchorTop + _centre.AnchorBottom) / 2f;
+
+    /// <summary>Centre the pad <paramref name="anchor"/> of the way down the screen: the centring box
+    /// spans the same distance above and below that line.</summary>
+    private void PlacePad(float anchor)
+    {
+        float half = Mathf.Min(anchor, 1f - anchor);
+        _centre.AnchorTop = anchor - half;
+        _centre.AnchorBottom = anchor + half;
+        _centre.OffsetTop = 0f;
+        _centre.OffsetBottom = 0f;
     }
 
     /// <summary>Bring the black behind the page up, or take it down to show the cutscene set. A

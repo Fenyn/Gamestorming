@@ -82,12 +82,14 @@ public partial class PrologueRunSpike : SpikeBase
         GetTree().Root.AddChild(title);
         GetTree().CurrentScene = title;
         await WaitSeconds(PollSeconds);
-        title.StartPrologue();
+        title.StartTutorial();
 
         if (!await WaitForDirector()) return;
         WatchStory();
         WatchFx();
         WatchFlaskThrows();
+        WatchSafety();
+        WatchOpening();
         await PlayThrough();
         CheckBeats();
     }
@@ -108,6 +110,8 @@ public partial class PrologueRunSpike : SpikeBase
         _director.BoardRevealSeconds = QuickFadeSeconds;
         _director.BlackoutSeconds = QuickFadeSeconds;
         _director.Narration.FadeSeconds = QuickFadeSeconds;
+        // The bot plays fights, not the field: the scripted field fires each spot's beats in order.
+        _director.FieldScene = null;
         _runner = (_director.Runner as PrologueEncounterRunner)!;
         Check("the Prologue runs the encounters through PrologueEncounterRunner", _runner != null);
         return _runner != null;
@@ -126,7 +130,7 @@ public partial class PrologueRunSpike : SpikeBase
                 if (_runner.Scene?.HudVisible != false) _fightLinesOverHud++;
                 return;
             }
-            if (current?.Sequence?.Backdrop != DialogueBackdrop.Board) return;
+            if (current?.Backdrop != DialogueBackdrop.Board) return;
             _boardLines++;
             if (_runner.Scene?.HudVisible != false) _boardLinesOverHud++;
         };
@@ -187,6 +191,7 @@ public partial class PrologueRunSpike : SpikeBase
             WatchTyrantTick();
         }
         WatchLateHeals(index);
+        HurtAtFinalWin(index, attempt);
         WatchAcidTicks();
     }
 
@@ -226,8 +231,9 @@ public partial class PrologueRunSpike : SpikeBase
         Check($"each encounter was prepared (E4 twice) ({Prepares()})",
             _prepares.GetValueOrDefault(1) == 1 && _prepares.GetValueOrDefault(2) == 1
             && _prepares.GetValueOrDefault(3) == 1 && _prepares.GetValueOrDefault(4) == 2);
+        // The lead-ins play on the field since the Field beat, so a run may show no board lines.
         Check($"the HUD was hidden behind the board lead-in lines ({_boardLines} lines, {_boardLinesOverHud} over the HUD)",
-            _boardLines > 0 && _boardLinesOverHud == 0);
+            _boardLinesOverHud == 0);
         Check($"the HUD hid behind mid-fight lines ({_fightLines} lines, {_fightLinesOverHud} over the HUD)",
             _fightLines > 0 && _fightLinesOverHud == 0);
         Check("a rule tip held the HUD modal", _modalChecked && _modalHeldDuringPopup);
@@ -245,6 +251,8 @@ public partial class PrologueRunSpike : SpikeBase
         CheckTreatWounds();
         CheckDeathDust();
         CheckKit();
+        CheckSafety();
+        CheckOpening();
     }
 
     /// <summary>Every focused tip cut out something on screen and kept its box on screen and off the

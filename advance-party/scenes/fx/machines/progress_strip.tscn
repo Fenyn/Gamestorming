@@ -1,0 +1,33 @@
+[gd_scene format=4]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_lit.gdshader" id="1_escn8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_826i0"]
+render_priority = 0
+shader = ExtResource("1_escn8")
+shader_parameter/albedo = Color(0.12, 0.11, 0.1, 1)
+shader_parameter/glow = Color(1, 0.5, 0.12, 1)
+shader_parameter/energy = 4.0
+shader_parameter/mode = 1
+shader_parameter/sweep_speed = null
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_m3dfm"]
+_surfaces = [{
+"aabb": AABB(-0.8, -0.05, 0, 1.6, 0.1, 1e-05),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAAAAAACAPwAAgD8AAAAAAAAAAAAAAAA="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAQADAAIA"),
+"material": SubResource("ShaderMaterial_826i0"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("zcxMP83MTL0AAAAAzcxMv83MTL0AAAAAzcxMP83MTD0AAAAAzcxMv83MTD0AAAAA/3//f////7//f/9/////v/9//3////+//3//f////78=")
+}]
+
+[node name="ProgressStrip" type="Node3D" unique_id=2067794370]
+
+[node name="Strip" type="MeshInstance3D" parent="." unique_id=1505266970]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = SubResource("ArrayMesh_m3dfm")
+metadata/fx_role = "strip"

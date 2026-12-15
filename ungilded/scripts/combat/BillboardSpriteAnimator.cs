@@ -68,6 +68,10 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// screen stays. An owner sets it to hold a final pose, for example a corpse.</summary>
     public bool Frozen { get; set; }
 
+    /// <summary>Rate of the walk and idle clips: 1 plays them as authored. A walker sets it from its
+    /// speed so the feet keep pace with the ground.</summary>
+    public float AnimationSpeed { get; set; } = 1f;
+
     /// <summary>World height (m) of a configured ENEMY body, from its texture. 0 until
     /// <see cref="ConfigureEnemy"/> runs; heroes size against their own constant instead.
     /// UnitVisual3D floats the HP bar and name off this, so a tall placeholder reads tall.</summary>
@@ -259,7 +263,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             if (_enemyDefinition == null) return;
             var previous = _enemyAnimation.Texture;
-            _enemyAnimation.Tick(delta);
+            _enemyAnimation.Tick(delta * AnimationSpeed);
             if (_enemyAttacking && !_enemyAnimation.Playing)
             {
                 _enemyAttacking = false;
@@ -294,7 +298,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
 
         // Animation clock: heroes only animate while walking; enemies idle-cycle continuously.
         float frameTime = ManaSeedSheet.WalkFrameTime;
-        _animTimer += (float)delta;
+        _animTimer += (float)delta * AnimationSpeed;
         if (_animTimer >= frameTime)
         {
             _animTimer -= frameTime;

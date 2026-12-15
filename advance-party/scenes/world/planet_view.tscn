@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/planet_view.gd" id="1_view"]
+[ext_resource type="PackedScene" path="res://scenes/fx/stages/blue_sky.tscn" id="2_blue"]
+[ext_resource type="PackedScene" path="res://scenes/fx/stages/clouds.tscn" id="3_clouds"]
+[ext_resource type="PackedScene" path="res://scenes/fx/stages/thaw.tscn" id="4_thaw"]
+[ext_resource type="PackedScene" path="res://scenes/fx/stages/first_rain.tscn" id="5_rain"]
+
+[node name="PlanetView" type="Node"]
+script = ExtResource("1_view")
+
+[node name="BlueSky" parent="." instance=ExtResource("2_blue")]
+
+[node name="Clouds" parent="." instance=ExtResource("3_clouds")]
+
+[node name="Thaw" parent="." instance=ExtResource("4_thaw")]
+
+[node name="FirstRain" parent="." instance=ExtResource("5_rain")]

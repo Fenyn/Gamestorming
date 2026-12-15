@@ -17,8 +17,9 @@ namespace Ungilded.Dev;
 /// </summary>
 public partial class StoryFlowSpike
 {
-    /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4.</summary>
-    [Export] public int[] JumpBeats { get; set; } = { 3, 12 };
+    /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4, both inside the
+    /// Field beat.</summary>
+    [Export] public int[] JumpBeats { get; set; } = { 4, 13 };
 
     /// <summary>Who has the spectacles as each beat starts in the full director run.</summary>
     private readonly Dictionary<int, (AccessoryState Friend, AccessoryState Player)> _wardrobeAtBeat = new();
@@ -45,6 +46,7 @@ public partial class StoryFlowSpike
         director.TitleScenePath = "";
         director.BoardRevealSeconds = QuickFadeSeconds;
         director.BlackoutSeconds = QuickFadeSeconds;
+        director.FieldScene = null;
         AddChild(director);
         director.Narration.FadeSeconds = QuickFadeSeconds;
         return director;
@@ -53,6 +55,14 @@ public partial class StoryFlowSpike
     /// <summary>The runner calls before beat <paramref name="beat"/>'s own: one skip per earlier encounter.</summary>
     private static IEnumerable<string> SkipsBefore(PrologueDirector director, int beat) =>
         director.Beats.Take(beat).Where(b => b.Kind == BeatKind.Encounter).Select(b => $"skip {b.Encounter}");
+
+    /// <summary>The Field beat whose triggered run holds <paramref name="beat"/>, or -1.</summary>
+    private static int FieldBefore(PrologueDirector director, int beat)
+    {
+        int i = beat;
+        while (i > 0 && director.Beats[i].Trigger.Length > 0) i--;
+        return i < beat && director.Beats[i].Kind == BeatKind.Field ? i : -1;
+    }
 
     private async Task CheckStubStart(int beat)
     {
@@ -75,8 +85,11 @@ public partial class StoryFlowSpike
         }
         var skips = SkipsBefore(director, beat).ToList();
         int encounter = director.Beats[beat].Encounter;
-        Check($"start at beat {beat}: plays beats {beat} to {director.Beats.Count - 1} only",
-            run.IsCompletedSuccessfully && started.SequenceEqual(Enumerable.Range(beat, director.Beats.Count - beat)));
+        int field = FieldBefore(director, beat);
+        var expected = (field >= 0 ? new[] { field } : System.Array.Empty<int>())
+            .Concat(Enumerable.Range(beat, director.Beats.Count - beat)).ToList();
+        Check($"start at beat {beat}: opens the field at beat {field}, then plays beats {beat} to {director.Beats.Count - 1} only",
+            run.IsCompletedSuccessfully && started.SequenceEqual(expected));
         Check($"start at beat {beat}: skips {skips.Count} encounters, then prepares Encounter {encounter}",
             stub.Calls.Take(skips.Count + 1).SequenceEqual(skips.Append($"prepare {encounter}")));
         bool known = _wardrobeAtBeat.TryGetValue(beat, out var full);
@@ -120,10 +133,11 @@ public partial class StoryFlowSpike
         Check($"start at beat {beat}: Sewer Rat {(afterE2 ? "Strikes and AC known" : "nothing known")}",
             journal.IsFieldRevealed(rat, CreatureKnowledgeField.Strikes) == afterE2
             && journal.IsFieldRevealed(rat, CreatureKnowledgeField.AC) == afterE2);
-        Check($"start at beat {beat}: the species of earlier encounters are listed in the journal",
-            encounter == 1 || journal.IsEncountered(rat) && journal.IsEncountered(PrologueBestiary.ViciousSewerRatId) == encounter > 3);
+        Check($"start at beat {beat}: the species of earlier encounters are listed in the journal, the Vicious Sewer Rat under the Sewer Rat",
+            encounter == 1 || journal.IsEncountered(rat) && !journal.IsEncountered(PrologueBestiary.ViciousSewerRatId));
         var hp = runner.Player!.Health;
         Check($"start at beat {beat}: the Player has {hp.CurrentHP}/{hp.MaxHP} HP (full)", hp.CurrentHP == hp.MaxHP);
+        if (encounter == 1) await CheckCameraInFight(director, runner);
 
         director.QueueFree();
         await NextFrame();

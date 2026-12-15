@@ -1,0 +1,23 @@
+{
+	"board_cols": 8,
+	"board_rows": 8,
+	"match_line": 3,
+	"mana_per_gem": 1,
+	"affinity_bonus": 1,
+	"mana_cap": 20,
+	"affinity_cap": 30,
+	"skull_damage": 1,
+	"stone_turns": 3,
+	"lock_turns": 2,
+	"fog_turns": 2,
+	"hex_turns": 2,
+	"daze_turns": 1,
+	"fuse_blast_damage": 6,
+	"extra_turn_line": 4,
+	"surge_line": 5,
+	"surge_waves": 3,
+	"second_player_mana": 4,
+	"turn_limit": 300,
+	"long_duel_turns": 80,
+	"gem_weights": {"red": 22, "blue": 22, "green": 22, "yellow": 22, "skull": 12}
+}

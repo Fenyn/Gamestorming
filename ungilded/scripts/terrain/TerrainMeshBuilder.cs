@@ -52,6 +52,12 @@ public static class TerrainMeshBuilder
     /// </summary>
     public const int VoidFloorCornerHeight = -40;
 
+    /// <summary>terrain_ground.gdshader uniform: how far wall tops darken by their vertex colour.</summary>
+    private const string MassDarkenUniform = "mass_darken";
+
+    /// <summary>terrain_ground.gdshader uniform: the colour deep wall tops fade to.</summary>
+    private const string MassVoidUniform = "mass_void";
+
     /// <summary>
     /// Extra depth (corner units) walls extend below the surface of a water or over-water bridge
     /// neighbour, so wave displacement reveals wall instead of sky. Must exceed the water shader's
@@ -104,6 +110,7 @@ public static class TerrainMeshBuilder
 
         int w = layout.Width;
         int h = layout.Height;
+        var mass = MassShading.For(theme, options?.Field == true);
 
         var ctx = new TerrainBuildContext
         {
@@ -117,6 +124,10 @@ public static class TerrainMeshBuilder
             Collision = new MeshBuffer(),
             Debug = debug,
             GridLines = options?.GridLineRect ?? new TileRect(0, 0, w, h),
+            CornerMass = mass.Darken > 0f ? WallMass.Corners(layout) : null,
+            MassTiles = mass.Tiles,
+            MassVoidFrom = mass.VoidFrom,
+            MassVoidSpan = mass.VoidSpan,
         };
 
         // The pass order below is load-bearing: the palette numbers its surfaces in first-touch order,
@@ -160,7 +171,13 @@ public static class TerrainMeshBuilder
         // textured surfaces) keeps the per-surface flat-colour path.
         bool collisionOnly = options?.CollisionOnly == true;
         var bakedGround = collisionOnly ? null : GroundTextureBaker.Bake(
-            layout, theme, ctx.EffectiveSurfaces, options?.WorldOrigin ?? Vector2.Zero, options?.SludgeFlow ?? Vector2.Zero);
+            layout, theme, ctx.EffectiveSurfaces, options?.BakeOrigin ?? options?.WorldOrigin ?? Vector2.Zero,
+            options?.SludgeFlow ?? Vector2.Zero);
+        if (bakedGround is ShaderMaterial ground)
+        {
+            ground.SetShaderParameter(MassDarkenUniform, mass.Darken);
+            ground.SetShaderParameter(MassVoidUniform, MapMaterials.ToGodot(mass.Void));
+        }
 
         return Assemble(ctx, bakedGround, collisionOnly, options?.WaterFlow ?? Vector2.Zero);
     }
@@ -206,6 +223,8 @@ public static class TerrainMeshBuilder
         FaceKind.Top when key.Surface != SurfaceType.Water && bakedGround != null => bakedGround,
         FaceKind.Top => MapMaterials.Top(theme, key.Surface, waterFlow),
         FaceKind.Wall => MapMaterials.Wall(theme, key.Surface),
+        FaceKind.Void when theme.VoidColor is { } dark => MapMaterials.Void(dark),
+        FaceKind.Void => bakedGround ?? MapMaterials.Top(theme, SurfaceType.Stone),
         FaceKind.TopGridLine => MapMaterials.TerrainOverlay(theme.TopGridLineColor, "terrain_grid_line"),
         FaceKind.EdgeStrip => MapMaterials.TerrainOverlay(theme.EdgeStripColor, "terrain_edge_strip"),
         _ => MapMaterials.TerrainOverlay(theme.CliffBandColor, "terrain_cliff_band"),

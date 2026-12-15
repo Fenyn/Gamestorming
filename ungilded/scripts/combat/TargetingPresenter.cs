@@ -60,7 +60,7 @@ public partial class TargetingPresenter : Node
             MoveBands.SetBands(bands);
             Overlay.SetPathBands(bands);
         };
-        controller.HoverTileChanged += tile => MoveBands.SetHoverTile(tile);
+        controller.HoverTileChanged += tile => MoveBands.SetHoverTile(MarkersHeld ? null : tile);
         controller.MoveHoverChanged += hover =>
         {
             ActionBar.SetMoveHint(hover);
@@ -94,6 +94,15 @@ public partial class TargetingPresenter : Node
             ShowHeldPreview(controller);
         };
         controller.ModeChanged += _ => ShowHeldPreview(controller);
+    }
+
+    /// <summary>True through the intro and after the result: the board draws no hover frame.</summary>
+    private bool MarkersHeld => Selection.IntroPlaying || Selection.Finished;
+
+    /// <summary>Drop the hover frame now if the intro or the result holds the markers.</summary>
+    public void RefreshHoverFrame()
+    {
+        if (MarkersHeld) MoveBands.SetHoverTile(null);
     }
 
     /// <summary>Forward a hover to the controller unless a staged order holds the preview.</summary>

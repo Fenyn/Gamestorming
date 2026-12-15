@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_shimmer.gdshader" id="1_ilav5"]
+
+[sub_resource type="Gradient" id="Gradient_ntio2"]
+offsets = PackedFloat32Array(0, 0.08, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qwmaf"]
+gradient = SubResource("Gradient_ntio2")
+
+[sub_resource type="Curve" id="Curve_vwuam"]
+_limits = [0.0, 4.5, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_l3tgb"]
+curve = SubResource("Curve_vwuam")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_howmb"]
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 0.3
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 3.0
+initial_velocity_min = 3.0
+initial_velocity_max = 3.4
+gravity = Vector3(0, 0, 0)
+damping_min = 0.03
+damping_max = 0.06
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_l3tgb")
+color_ramp = SubResource("GradientTexture1D_qwmaf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8h8sf"]
+render_priority = 0
+shader = ExtResource("1_ilav5")
+shader_parameter/tint = Color(0.78, 0.62, 1, 1)
+shader_parameter/tint_mix = 0.14
+shader_parameter/bend = 0.014
+shader_parameter/night_glow = 0.18
+shader_parameter/air_lo = null
+shader_parameter/air_hi = null
+shader_parameter/thick_spread = null
+shader_parameter/far_from = 50.0
+shader_parameter/far_to = null
+shader_parameter/far_grow = 2.2
+shader_parameter/far_tint_mix = 0.85
+
+[sub_resource type="QuadMesh" id="QuadMesh_mmewt"]
+material = SubResource("ShaderMaterial_8h8sf")
+
+[node name="PfcShimmer" type="Node3D" unique_id=1678493281]
+
+[node name="Column" type="GPUParticles3D" parent="." unique_id=706563997]
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 10.0
+visibility_aabb = AABB(-10, -1, -10, 20, 40, 20)
+process_material = SubResource("ParticleProcessMaterial_howmb")
+draw_pass_1 = SubResource("QuadMesh_mmewt")
+metadata/fx_role = "work"

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/splitter_body.res" id="1_5je42"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lxw20"]
+size = Vector3(1, 0.30001003, 1)
+
+[node name="splitter" type="Node3D" unique_id=189290158]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1634832786]
+mesh = ExtResource("1_5je42")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=650998211]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=1999363942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15000501, 0)
+shape = SubResource("BoxShape3D_lxw20")
+
+[node name="belt_in" type="Marker3D" parent="." unique_id=132617883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="belt_out" type="Marker3D" parent="." unique_id=1391120235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="belt_out_2" type="Marker3D" parent="." unique_id=1628455654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="belt_out_3" type="Marker3D" parent="." unique_id=1093143311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)

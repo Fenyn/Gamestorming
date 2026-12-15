@@ -156,6 +156,49 @@ public static class MapMaterials
         return material;
     }
 
+    /// <summary>Unshaded opaque colour for the floor under Empty tiles: no light, fog or halo
+    /// changes it.</summary>
+    public static StandardMaterial3D Void(MapColor color)
+    {
+        var key = new MaterialKey("void", "terrain_void", color);
+        if (Cache.TryGetValue(key, out var shared)) return (StandardMaterial3D)shared;
+
+        var material = new StandardMaterial3D
+        {
+            ResourceName = "terrain_void",
+            AlbedoColor = ToGodot(color),
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            DisableFog = true,
+        };
+        Cache[key] = material;
+        return material;
+    }
+
+    /// <summary>The cut wall top: <see cref="StoneTrim"/> drawn only while cut, rimmed. On a field its
+    /// rim is the theme's fainter field rim (<see cref="MapThemeDefinition.FieldCapRimLift"/>), so
+    /// cut caps do not draw a pale outline round every pier.</summary>
+    public static Material? CutawayCap(MapThemeDefinition theme, float shade, bool field)
+    {
+        if (!field || theme.FieldCapRimLift <= 0f) return StoneTrim(theme, "cutaway_cap", shade, always: false);
+        if (StoneTrim(theme, "cutaway_cap_field", shade, always: false) is not ShaderMaterial cap) return null;
+        cap.SetShaderParameter(RimLiftUniform, theme.FieldCapRimLift);
+        cap.SetShaderParameter(RimWidthUniform, theme.FieldCapRimWidth);
+        return cap;
+    }
+
+    private const string RimLiftUniform = "rim_lift";
+    private const string RimWidthUniform = "rim_width";
+
+    /// <summary>The floor the cutaway draws where it drops masonry to its foot. On a field, the
+    /// theme's unshaded <see cref="MapThemeDefinition.CutFloorColor"/> when it has one, so a cut
+    /// trench reads as the same rock as the fill behind it and no torch draws rings on it. Otherwise the theme's <see cref="Void"/> when it has one, so no light
+    /// shows there, else a lit ground colour.</summary>
+    public static Material CutawayFloor(MapThemeDefinition theme, MapColor ground, bool field)
+    {
+        if (field && theme.CutFloorColor is { } rock) return Void(rock);
+        return theme.VoidColor is { } dark ? Void(dark) : Build(ground, "cutaway_void");
+    }
+
     /// <summary>The terrain overlay shader: <see cref="Overlay"/>'s look, plus the cutaway.</summary>
     public const string OverlayShaderPath = "res://assets/shaders/terrain_overlay.gdshader";
 

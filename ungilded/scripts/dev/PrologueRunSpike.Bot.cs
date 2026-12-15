@@ -94,6 +94,12 @@ public partial class PrologueRunSpike
             _director.Dialogue.Advance();
             return;
         }
+        if (scene?.ResultShowing == true)
+        {
+            _defeatBanners++;
+            scene.ContinueResult();
+            return;
+        }
         if (scene?.Session == null) return;
         var actor = scene.Session.CurrentActor;
         if (scene.CommandBar.Visible && (actor is not { TeamId: 1 } || actor.Health?.IsAlive != true

@@ -96,7 +96,7 @@ internal sealed partial class GrantedActions
                 var plan = new TargetingPlan { Kind = TargetingKind.SingleAny };
                 foreach (var creature in Encounter(actor)?.World.Registry?.All ?? (IReadOnlyList<ICharacter>)Array.Empty<ICharacter>())
                     if (creature.Health?.IsDead == false && offer.TargetOk(creature)
-                        && CompulsionRules.Restriction(actor, offer.Action, creature) == null)
+                        && CompulsionRules.Restriction(actor, offer.Action, creature) == null && offer.Action.CanPerform(actor, creature))
                         plan.Tiles.UnionWith(CreatureTargetTiles.For(creature));
                 return plan;
             case Targeting.Area:

@@ -13,7 +13,8 @@ internal static class GroundPass
     /// <summary>Lift of top-surface grid lines above the face they sit on. Z-fight margin, world units.</summary>
     private const float GridLineYOffset = 0.004f;
 
-    /// <summary>Stone floor quad under one Empty tile. Neighbouring solids drop their walls to the same height.</summary>
+    /// <summary>Floor quad under one Empty tile. Neighbouring solids drop their walls to the same
+    /// height. Its material is the theme's void (see <see cref="TerrainMeshBuilder"/>).</summary>
     internal static void RenderVoidTile(TerrainBuildContext ctx, int x, int y)
     {
         float floorY = TerrainMeshBuilder.VoidFloorCornerHeight * ctx.HeightScale;
@@ -21,7 +22,7 @@ internal static class GroundPass
         var fSE = new Vector3(x + 1, floorY, y);
         var fNW = new Vector3(x, floorY, y + 1);
         var fNE = new Vector3(x + 1, floorY, y + 1);
-        TerrainGeometry.AddQuad(ctx.Palette.Top(SurfaceType.Stone), ctx.Collision, fSW, fSE, fNE, fNW);
+        TerrainGeometry.AddQuad(ctx.Palette.Void(), ctx.Collision, fSW, fSE, fNE, fNW);
     }
 
     /// <summary>The tile top and, where the theme asks for them, the grid lines that mark it.</summary>
@@ -29,7 +30,12 @@ internal static class GroundPass
         TerrainBuildContext ctx, int x, int y, TileRole role, SurfaceType surface,
         Vector3 vSW, Vector3 vSE, Vector3 vNE, Vector3 vNW)
     {
-        TerrainGeometry.AddQuad(ctx.Palette.Top(surface), ctx.Collision, vSW, vSE, vNE, vNW);
+        // A wall top carries its depth in the masonry as vertex colour; the ground shader darkens by it.
+        if (role == TileRole.Wall && ctx.CornerMass != null)
+            TerrainGeometry.AddQuad(ctx.Palette.Top(surface), ctx.Collision, vSW, vSE, vNE, vNW,
+                ctx.MassColor(x, y), ctx.MassColor(x + 1, y), ctx.MassColor(x + 1, y + 1), ctx.MassColor(x, y + 1));
+        else
+            TerrainGeometry.AddQuad(ctx.Palette.Top(surface), ctx.Collision, vSW, vSE, vNE, vNW);
 
         // Grid lines skip water (its own surface animates) and walls (a wall's "top" is at wall
         // height, so a lattice there would float above the playfield rather than mark it), and any

@@ -16,7 +16,8 @@ namespace Ungilded.Tutorial.Encounters;
 /// The Prologue's <see cref="IEncounterRunner"/>: one <see cref="CombatScene"/> for all four
 /// encounters, the two heroes kept across them, one creature journal, and an
 /// <see cref="EncounterScript"/> per encounter. <see cref="Prepare"/> builds the board with the HUD
-/// hidden and holds the first turn; <see cref="Run"/> shows the HUD and plays the script;
+/// hidden, holds the first turn and parks the camera for the intro; <see cref="Run"/> plays the intro,
+/// slides the HUD in and plays the script (PrologueEncounterRunner.Opening.cs);
 /// <see cref="Release"/> tears the fight down. HP, Wounded and the Friend's consumables carry from
 /// fight to fight (PrologueEncounterRunner.Heroes.cs). Each script sets whether a hero's turn ends at 0 actions. While the story box
 /// or a rule tip shows, the HUD takes no input; a step tip leaves it live. Each Prepare and each
@@ -25,6 +26,12 @@ namespace Ungilded.Tutorial.Encounters;
 public partial class PrologueEncounterRunner : Node, IEncounterRunner
 {
     [Export] public PackedScene? CombatScene { get; set; }
+
+    /// <summary>True plays the four encounters by their tutorial scripts (forced dice, popups, held
+    /// turns). False plays them as <see cref="FreeFightScript"/>: the same boards and packs, the
+    /// player in command, initiative rolled. Roamer fights are free either way.</summary>
+    [Export] public bool Scripted { get; set; } = true;
+
     [Export] public DialogueSequence? FriendStrikeLines { get; set; }
     [Export] public DialogueSequence? HalfHpLines { get; set; }
     [Export] public DialogueSequence? QuarterHpLines { get; set; }
@@ -56,7 +63,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     private DialogueBox _dialogue = null!;
     private EncounterStage? _stage;
     private EncounterScript? _script;
-    private readonly Dictionary<int, int> _attempts = new();
+    private readonly Dictionary<string, int> _attempts = new();
     private bool _refusalShowing;
 
     /// <summary>True between Run and Release, when the fight's HUD is meant to show.</summary>
@@ -80,12 +87,21 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     public async Task Prepare(int index)
     {
         var scene = EnsureScene();
-        int attempt = _attempts[index] = _attempts.GetValueOrDefault(index) + 1;
-        PrepareHeroes(index, attempt);
+        string key = $"encounter {index}";
+        int attempt = NextAttempt(key);
+        PrepareHeroes(key, attempt, index > 1 ? MinutesBetweenEncounters : 0);
+        await StartStage(index, attempt, scene, PrologueMaps.Encounter(index), CreateScript(index));
+    }
 
-        var battle = PrologueMaps.Encounter(index);
+    /// <summary>One more attempt at <paramref name="key"/>; the count so far plus one.</summary>
+    private int NextAttempt(string key) => _attempts[key] = _attempts.GetValueOrDefault(key) + 1;
+
+    /// <summary>Start <paramref name="battle"/> on <paramref name="scene"/> under <paramref name="script"/>
+    /// with the HUD hidden, and wait for its first held turn.</summary>
+    private async Task StartStage(int index, int attempt, CombatScene scene, PrologueBattle battle, EncounterScript script)
+    {
         var enemies = battle.CreateEnemies();
-        _script = CreateScript(index);
+        _script = script;
         var setup = _script.Configure(battle.ToSetup(Player!, Friend!, enemies));
 
         ResetHooks();
@@ -104,16 +120,21 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             Lines = new PrologueLines(FriendStrikeLines, HalfHpLines, QuarterHpLines, VictoryLines, ClosingLines),
             PopupLog = PopupLog,
             Clock = Clock,
+            Net = Safety,
+            VictoryBanner = VictoryBanner,
         };
         var stage = _stage;
         Hooks.OnTurnStarted(stage.OnTurnStarted);
         Hooks.OnEncounterFinished(result => { stage.NoteResult(result); return Task.CompletedTask; });
         _script.Arm(stage);
+        ArmRescue(stage);
 
         scene.Tutorial = Hooks;
         scene.Journal = Journal;
         scene.TargetFilter = null;
         scene.AutoEndTurn = _script.AutoEndTurn;
+        ShowResultBanners(scene);
+        HangTorches(scene, battle);
         scene.SetPresentationVisible(true);
         scene.StartEncounter(setup);
         scene.SetHudVisible(false);
@@ -127,7 +148,9 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             }
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
+        ParkOpening(scene);
         ShowWardrobe();
+        ShowDyingHover(scene);
         Prepared?.Invoke(index);
     }
 
@@ -136,12 +159,12 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         if (_stage == null || _script == null || _stage.Index != index)
             throw new InvalidOperationException($"[PrologueRunner] encounter {index} was not prepared.");
         var stage = _stage;
-        Scene!.SetHudVisible(true);
-        _fightHudShown = true;
-        SyncStoryModal();
         try
         {
-            return await _script.Play();
+            await PlayOpening();
+            var outcome = await _script.Play();
+            if (outcome == EncounterOutcome.Defeat) await HoldDefeatBanner(stage);
+            return outcome;
         }
         catch (OperationCanceledException)
         {
@@ -151,6 +174,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         {
             // A script fault must not strand the player: open the fight and let it finish.
             GD.PushError($"[PrologueRunner] encounter {index} script failed: {e}");
+            ShowFightHud();
             stage.Unlock();
             stage.LetTurnsRun();
             await stage.WaitResult();
@@ -171,6 +195,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         }
         _stage = null;
         _script = null;
+        _rescue = null;
     }
 
     // ---------------------------------------------------------------- Setup
@@ -181,13 +206,12 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         if (CombatScene == null) throw new InvalidOperationException("[PrologueRunner] CombatScene is not assigned.");
         Scene = CombatScene.Instantiate<CombatScene>();
         Scene.EncounterIntroEnabled = false;
-        Scene.ResultBannerEnabled = false;
         Scene.BeforePlayerCommand = order => _stage?.OnCommit(order);
         AddChild(Scene);
         return Scene;
     }
 
-    private static EncounterScript CreateScript(int index) => index switch
+    private EncounterScript CreateScript(int index) => !Scripted ? new FreeFightScript() : index switch
     {
         1 => new Encounter1Script(),
         2 => new Encounter2Script(),

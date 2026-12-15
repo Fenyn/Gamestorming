@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+; The Tutorial: prologue.tscn with the four encounters played by their teaching scripts (forced
+; dice, popups, held turns). Beats, sequences and the field are the Prologue's; only the runner's
+; Scripted flag differs. The spikes that check the taught fights run this scene.
+
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="1_prologue"]
+
+[node name="Prologue" instance=ExtResource("1_prologue")]
+
+[node name="Runner" parent="." index="0"]
+Scripted = true

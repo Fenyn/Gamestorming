@@ -139,7 +139,7 @@ public partial class TutorialBridge : Node
     public IReadOnlyList<CreatureKnowledgeField> RevealFor(CombatSession session,
         ICharacter target, DegreeOfSuccess degree, MonsterJournal journal, string speciesName)
     {
-        string id = target.CreatureStats!.CreatureId;
+        string id = target.CreatureStats!.KnowledgeId;
         var hooks = session.Tutorial;
         var forced = hooks?.TakeForcedReveals(id, KnowledgeRevealOrder.RevealCount(degree));
         var fields = journal.Reveal(id, degree, speciesName, forced);

@@ -27,7 +27,7 @@ namespace Ungilded.Combat;
 /// <see cref="SetPresenter"/> and the turn events.
 ///
 /// Turn loop: while the encounter is active, the current combatant either runs engine AI
-/// (team 2, or an ally toggled to AI) or hands control to the player (awaiting an End-Turn / AI
+/// (team 2, an ally toggled to AI, or a confused or fleeing hero) or hands control to the player (awaiting an End-Turn / AI
 /// hand-off signal). After each turn <c>EncounterOutcome.Evaluate</c> decides whether to end.
 /// </summary>
 public sealed partial class CombatSession
@@ -86,6 +86,9 @@ public sealed partial class CombatSession
 
     /// <summary>From <see cref="CombatSetup.FixedInitiative"/>.</summary>
     private bool _fixedInitiative;
+
+    /// <summary>From <see cref="CombatSetup.PlayOutDownedRounds"/>.</summary>
+    private bool _playOutDownedRounds;
 
     private TaskCompletionSource<PlayerTurnResolution>? _playerTurnTcs;
     private bool _finished;
@@ -188,6 +191,10 @@ public sealed partial class CombatSession
             ? PF2e.MapGen.MapLayoutGridBuilder.Build(setup.Layout)
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
         foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
+        // A brazier fills its square for movement. Its tile stays flat floor with no cover flag, so
+        // lines of sight and effect pass over it (GridSpatialRules, AreaLineOfEffect).
+        foreach (var at in setup.Braziers)
+            if (Grid.GetTile(at) is { } tile) tile.Inaccessible = true;
 
         // The scope owns this encounter's runtime: turn manager, registry, grid and spatial delegates,
         // the reaction manager and its two policies, forced movement and Step validation. Player-team members (not toggled to
@@ -206,7 +213,7 @@ public sealed partial class CombatSession
         _runtime.Events.StrikeResolved += OnStrikeResolved;
 
         _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = () => _runtime.Cancellation.IsCancellationRequested
-            || _pendingResult != BattleResult.InProgress || _turnManager.EndTurnRequested };
+            || _pendingResult != BattleResult.InProgress || _turnManager.EndTurnRequested || EngineTurnEnded() };
         PlayerActions = new PlayerActionExecutor(_runner, Grid, PresetSpells.Get);
         SubscribeChoices(_runtime.Choices);
         PlayerActions.ActionStarting = OnPlayerActionStarting;
@@ -214,6 +221,7 @@ public sealed partial class CombatSession
         PlayerActions.HasRecallAttempted = HasRecallAttempted;
         _recallAfterSuccess = setup.RecallAfterSuccess;
         _fixedInitiative = setup.FixedInitiative;
+        _playOutDownedRounds = setup.PlayOutDownedRounds;
         WireRecallKnowledge();
 
         foreach (var (unit, pos) in setup.Party)
@@ -257,6 +265,8 @@ public sealed partial class CombatSession
         StartTutorialWatch();
 
         _turnManager.OnTurnStart += HandleTurnStart;
+        // Regaining actions is the last step of starting a turn: the turn shows once it is done.
+        _turnManager.OnActionsRegained += HandleActionsRegained;
         // A delayer coming back resumes rather than starts, so the engine raises this instead.
         _turnManager.OnTurnResumed += HandleTurnResumed;
 
@@ -292,7 +302,7 @@ public sealed partial class CombatSession
         if (actor == null || (!_team1.Contains(actor) && !_team2.Contains(actor)))
             return;
 
-        string? creatureId = target?.CreatureStats?.CreatureId;
+        string? creatureId = target?.CreatureStats?.KnowledgeId;
         if (string.IsNullOrEmpty(creatureId))
             return;
 
@@ -316,9 +326,10 @@ public sealed partial class CombatSession
     internal BattleResult EvaluateEncounter()
     {
         var everyone = _team1.Concat(_team2).ToList();
-        return PF2e.Core.EncounterOutcome.Evaluate(
+        var result = PF2e.Core.EncounterOutcome.Evaluate(
             everyone.Where(c => c.TeamId == 1), everyone.Where(c => c.TeamId != 1),
-            c => _team1.Contains(c) && !_allies.Contains(c), c => _removed.Contains(c));
+            IsPartyMember, IsRemovedCombatant);
+        return _playOutDownedRounds ? PlayOutDowned(result, everyone) : result;
     }
 
     // ---------------------------------------------------------------- Turn loop
@@ -397,7 +408,8 @@ public sealed partial class CombatSession
                 // A dying character's recovery check ran at StartTurn (DyingSystem.OnTurnStart) and called
                 // TurnManager.RequestEndTurn — dying creatures can't act. Skip the turn body (mirrors
                 // BattleSimulator.RunEncounter). StartTurn clears the flag for the next character.
-                if (_turnManager.EndTurnRequested)
+                // With PlayOutDownedRounds an unconscious creature's turn passes the same way, with no input.
+                if (_turnManager.EndTurnRequested || PassesUnconsciousTurn(current))
                 {
                     await RemovedTurnPause();
                     await _runner.Emit(BattleEventType.TurnEnded, source: current);
@@ -412,18 +424,14 @@ public sealed partial class CombatSession
                 {
                     NarrationLogged?.Invoke(current, passLine);
                 }
-                else if (IsPlayerControlled(current))
+                else if (CommandedByPlayer(current))
                 {
-                    var resolution = await RunPlayerTurn(current, cancellationToken);
+                    var resolution = await RunHeroTurn(current, cancellationToken);
                     // A Delay hands the order to the engine, which starts the next turn itself.
                     if (resolution == PlayerTurnResolution.Delay
                         && _pendingResult == BattleResult.InProgress
                         && await TryDelay(current))
                         continue;
-                    // A mid-turn death may have already decided the encounter; don't start an AI plan.
-                    if (resolution == PlayerTurnResolution.HandOffToAi
-                        && _pendingResult == BattleResult.InProgress)
-                        await RunAiTurn(current);
                 }
                 else if (Tutorial?.ScriptFor(current, RoundNumber) is { } script)
                 {
@@ -525,8 +533,10 @@ public sealed partial class CombatSession
 
     // ---------------------------------------------------------------- Player intents
 
+    /// <summary>True while the player chooses this creature's actions: a party member left to the player that
+    /// is neither confused nor fleeing (<see cref="RunHeroTurn"/>).</summary>
     public bool IsPlayerControlled(ICharacter character)
-        => character.TeamId == 1 && !_aiControlled.Contains(character);
+        => CommandedByPlayer(character) && !EnginePlays(character);
 
     public bool IsAiToggled(ICharacter character) => _aiControlled.Contains(character);
 
@@ -564,12 +574,14 @@ public sealed partial class CombatSession
     }
 
     public const string ResumedTurnReason = "A resumed turn cannot Delay again";
+    public const string ActedThisTurnReason = "Delay must be the first thing you do this turn";
 
     /// <summary>Why the current actor cannot Delay right now, or null when they can.</summary>
     public string? DelayBlockedReason(ICharacter character)
     {
         if (_turnManager == null) return "Not this combatant's turn";
         if (ReferenceEquals(character, _resumedActor)) return ResumedTurnReason;
+        if (ReferenceEquals(character, _aiActedTurn)) return ActedThisTurnReason;
         return _turnManager.CanDelay(character, out string reason) ? null : reason;
     }
 
@@ -608,7 +620,8 @@ public sealed partial class CombatSession
 
     private async Task RunAiTurn(ICharacter actor)
     {
-        await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions));
+        // The engine's Confused and Fleeing plans keep to the actions those conditions allow; the class and feat scripts do not.
+        if (!EnginePlays(actor)) await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions));
         _runtime?.Lifetime.ThrowIfCancellationRequested();
         if (actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0 && !_turnManager.EndTurnRequested) await _ai.ExecuteTurn(actor);
     }
@@ -622,9 +635,11 @@ public sealed partial class CombatSession
     {
         if (_readiedTurnEndOwner != character) _readiedTurnEndOwner = null;
         _resumedActor = null;
+        _aiActedTurn = null;
         ReconcileOccupancy();
-        TurnChanged?.Invoke();
     }
+
+    private void HandleActionsRegained(ICharacter character) => TurnChanged?.Invoke();
 
     private void HandleTurnResumed(ICharacter character)
     {

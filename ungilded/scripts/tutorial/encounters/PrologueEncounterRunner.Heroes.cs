@@ -17,8 +17,10 @@ namespace Ungilded.Tutorial.Encounters;
 /// Medicine immunities clear. Each new encounter passes <see cref="MinutesBetweenEncounters"/> on
 /// the clock, in which the Friend regains versatile vials. Conditions clear between fights except
 /// Wounded, which only a Treat Wounds success or full HP removes; persistent damage ends. Shields
-/// are repaired and lowered and reactions come back. A retry of an encounter restores the Friend's
-/// consumables to what she carried at its first start.
+/// are repaired and lowered and reactions come back. A retry of an encounter restores both heroes
+/// to full HP and the Friend's consumables to what she carried at its first start. A hero still at
+/// 0 HP at any other start wakes at 1 HP (<see cref="ZeroHpWake"/>). The <see cref="SafetyNet"/>
+/// caps each hero's dying value for the fight.
 /// </summary>
 public partial class PrologueEncounterRunner
 {
@@ -27,7 +29,7 @@ public partial class PrologueEncounterRunner
 
     public PrologueClock Clock { get; } = new();
 
-    private readonly Dictionary<int, List<(string Id, ConsumableLifetime Lifetime, int Count)>> _kitAtStart = new();
+    private readonly Dictionary<string, List<(string Id, ConsumableLifetime Lifetime, int Count)>> _kitAtStart = new();
 
     /// <summary>Build the heroes and run the daily preparations, once per Prologue.</summary>
     [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(Player), nameof(Friend))]
@@ -42,30 +44,38 @@ public partial class PrologueEncounterRunner
         BattleMedicineAction.ResetImmunities();
     }
 
-    private void PrepareHeroes(int index, int attempt)
+    /// <summary>Ready the heroes for the fight <paramref name="key"/> names ("encounter 2", "field
+    /// s5_collector_walk:R1"). Its first attempt passes <paramref name="minutes"/> on the clock.</summary>
+    private void PrepareHeroes(string key, int attempt, int minutes)
     {
         EnsureHeroes();
         var friend = Friend!;
         if (attempt == 1)
         {
-            if (index > 1) PassTime(MinutesBetweenEncounters);
-            _kitAtStart[index] = Kit(friend.Equipment.Consumables);
+            if (minutes > 0) PassTime(minutes);
+            _kitAtStart[key] = Kit(friend.Equipment.Consumables);
         }
-        else if (_kitAtStart.TryGetValue(index, out var kit)) RestoreKit(friend.Equipment.Consumables, kit);
+        else if (_kitAtStart.TryGetValue(key, out var kit)) RestoreKit(friend.Equipment.Consumables, kit);
 
-        bool fallen = Player!.Health.CurrentHP <= 0 && friend.Health.CurrentHP <= 0;
-        foreach (var hero in new ICharacter[] { Player, friend })
+        // A restart follows a defeat: both heroes start it at full HP (house rule). Otherwise a hero
+        // still at 0 HP, with no Treat Wounds after the win, wakes at 1 HP by the unconscious rule.
+        bool fallen = attempt > 1 || (Player!.Health.CurrentHP <= 0 && friend.Health.CurrentHP <= 0);
+        foreach (var hero in new ICharacter[] { Player!, friend })
         {
             hero.Health.ClearPermanentDeath();
-            int wounded = hero.Conditions?.GetConditionValue(Condition.Wounded) ?? 0;
+            int woundedBefore = hero.Conditions?.GetConditionValue(Condition.Wounded) ?? 0;
+            // HP first: removing Dying while the hero is still at 0 would grant Wounded again.
+            if (fallen) hero.Health.RestoreToFull();
+            else ZeroHpWake.Wake(hero);
+            int wounded = fallen ? woundedBefore : hero.Conditions?.GetConditionValue(Condition.Wounded) ?? 0;
             hero.Conditions?.RemoveAllConditions();
-            if (fallen || hero.Health.CurrentHP <= 0) hero.Health.RestoreToFull();
             if (wounded > 0 && hero.Health.CurrentHP < hero.Health.MaxHP && ConditionDatabase.Instance?.Wounded is { } def)
                 hero.Conditions?.AddCondition(def, wounded);
+            CapDying(hero);
             ResetShield(hero);
             hero.Actions?.RestoreReaction();
         }
-        GD.Print($"[PrologueRunner] encounter {index} attempt {attempt}: {FriendKitText()}");
+        GD.Print($"[PrologueRunner] {key} attempt {attempt}: {FriendKitText()}");
     }
 
     private void PassTime(int minutes)

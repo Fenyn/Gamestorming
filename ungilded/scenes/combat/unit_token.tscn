@@ -170,6 +170,11 @@ font = ExtResource("9_bold")
 font_size = 18
 outline_size = 6
 
+[node name="DyingHover" type="Control" parent="Lift/Dying"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+
 [node name="HiddenTag" type="Label3D" parent="."]
 unique_name_in_owner = true
 visible = false

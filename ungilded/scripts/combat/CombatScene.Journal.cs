@@ -37,13 +37,14 @@ public partial class CombatScene
     private static string SpeciesName(ICharacter creature)
         => creature.CreatureStats?.SourceDefinition?.CreatureName ?? creature.Name;
 
-    /// <summary>Every species in the fight is encountered from its first turn on the board.</summary>
+    /// <summary>Every species in the fight is encountered from its first turn on the board, listed
+    /// under its knowledge id, so a variant and its base creature are one entry.</summary>
     private void NoteEncountered()
     {
         if (Journal != null)
             foreach (var enemy in _session.Team2)
                 if (enemy.CreatureStats is { } stats)
-                    Journal.MarkEncountered(stats.CreatureId, SpeciesName(enemy));
+                    Journal.MarkEncountered(stats.KnowledgeId, SpeciesName(enemy));
         RefreshJournal();
     }
 

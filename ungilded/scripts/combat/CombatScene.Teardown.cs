@@ -86,6 +86,7 @@ public partial class CombatScene
         _board.Borrow(null);
 
         _victoryBanner.HideResult();
+        EndHudSlide();
         _journalPanel.Hide();
         _tutorial.ResetPresentation();
         _focus.ReleaseHolds();

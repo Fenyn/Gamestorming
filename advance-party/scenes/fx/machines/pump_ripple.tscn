@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_ring.gdshader" id="1_n1cjl"]
+
+[sub_resource type="Gradient" id="Gradient_rj01i"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_t7f3d"]
+gradient = SubResource("Gradient_rj01i")
+
+[sub_resource type="Curve" id="Curve_cp670"]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_q8f1u"]
+curve = SubResource("Curve_cp670")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_60prt"]
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.7
+scale_max = 1.8
+scale_curve = SubResource("CurveTexture_q8f1u")
+color_ramp = SubResource("GradientTexture1D_t7f3d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mu4nv"]
+render_priority = 0
+shader = ExtResource("1_n1cjl")
+shader_parameter/color = Color(0.55, 0.8, 1, 1)
+shader_parameter/energy = 1.2
+shader_parameter/width = 0.05
+shader_parameter/band = null
+shader_parameter/night_boost = 0.6
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_t7lhu"]
+material = SubResource("ShaderMaterial_mu4nv")
+
+[node name="PumpRipple" type="Node3D" unique_id=1783035345]
+metadata/on_water = true
+
+[node name="Rings" type="GPUParticles3D" parent="." unique_id=459531510]
+cast_shadow = 0
+visibility_range_end = 60.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 3
+lifetime = 2.4
+visibility_aabb = AABB(-3, -1, -3, 6, 2, 6)
+process_material = SubResource("ParticleProcessMaterial_60prt")
+draw_pass_1 = SubResource("PlaneMesh_t7lhu")
+metadata/fx_role = "work"

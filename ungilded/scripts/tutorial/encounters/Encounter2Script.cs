@@ -31,6 +31,8 @@ internal sealed class Encounter2Script : EncounterScript
 	public override CombatSetup Configure(CombatSetup setup)
 		=> base.Configure(setup) with { RecallAfterSuccess = true };
 
+	protected override bool TreatsWoundsItself => true;
+
 	protected override void OnArm()
 	{
 		_rat1 = S.Enemy(PrologueMaps.RatAnchorN(1));

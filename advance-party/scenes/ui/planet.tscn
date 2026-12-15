@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/planet_screen.gd" id="1_screen"]
+
+[node name="Planet" type="PanelContainer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenPanel"
+script = ExtResource("1_screen")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Sep" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Readings" type="VBoxContainer" parent="Box/Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Box/Body/Readings"]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="Box/Body/Readings"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Key" type="Control" parent="Box/Body/Readings/Head"]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Control" parent="Box/Body/Readings/Head"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Box/Body/Readings/Head"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+horizontal_alignment = 2
+
+[node name="Change" type="Label" parent="Box/Body/Readings/Head"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+horizontal_alignment = 2
+
+[node name="Target" type="Label" parent="Box/Body/Readings/Head"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+horizontal_alignment = 2
+
+[node name="Rows" type="VBoxContainer" parent="Box/Body/Readings"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RuleSep" type="HSeparator" parent="Box/Body/Readings"]
+layout_mode = 2
+
+[node name="Rule" type="VBoxContainer" parent="Box/Body/Readings"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Box/Body/Readings/Rule"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Box/Body/Readings/Rule"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="VSep" type="VSeparator" parent="Box/Body"]
+layout_mode = 2
+
+[node name="Stages" type="VBoxContainer" parent="Box/Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Box/Body/Stages"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Box/Body/Stages"]
+layout_mode = 2
+theme_override_constants/separation = 6

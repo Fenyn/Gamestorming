@@ -8,8 +8,10 @@ using PF2e.Events;
 namespace Ungilded.Rules;
 
 /// <summary>
-/// Interact (1 action, manipulate): pick up the items this creature dropped when it fell
-/// unconscious and take them back in hand. Items whose hand is now taken stay on the ground.
+/// Interact (1 action, manipulate): pick up one item this creature dropped when it fell
+/// unconscious and take it back in hand: the main hand first, then a shield, then the off hand
+/// (<see cref="EncounterDroppedItemsRecovery.RecoverDroppedItem"/>). Each item is its own Interact,
+/// so a sword and a shield cost 1 action each. An item whose hand is now taken stays on the ground.
 /// </summary>
 public sealed class PickUpAction : BaseAction
 {
@@ -17,7 +19,7 @@ public sealed class PickUpAction : BaseAction
     {
         ActionName = "Pick Up";
         ActionCostCount = 1;
-        Description = "Interact: take back the items you dropped.";
+        Description = "Interact: take back an item you dropped.";
         Traits = new TraitCollection(new[]
         {
             new TraitDefinition { TraitId = TraitIds.Manipulate, DisplayName = "Manipulate", Category = TraitCategory.ActionType },
@@ -45,8 +47,9 @@ public sealed class PickUpAction : BaseAction
         if (commitment == ActionCommitResult.Rejected) return ActionExecutionResult.Rejected;
         if (commitment == ActionCommitResult.Disrupted) return ActionExecutionResult.Disrupted;
         if (!await CheckManipulateReactionAsync(actor)) return ActionExecutionResult.Disrupted;
-        int recovered = owner.RecoverDroppedItems(actor);
-        owner.Events.Log($"{actor.Name} picks up {recovered} item{(recovered == 1 ? "" : "s")}", CombatLogSeverity.ActionHeader);
+        var item = owner.RecoverDroppedItem(actor);
+        owner.Events.Log(item == null ? $"{actor.Name} picks up 0 items" : $"{actor.Name} picks up {item.ItemName}",
+            CombatLogSeverity.ActionHeader);
         return ActionExecutionResult.Completed;
     }
 }

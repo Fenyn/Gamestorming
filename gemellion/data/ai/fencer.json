@@ -1,0 +1,7 @@
+{
+	"extra_turn": 30,
+	"surge": 20,
+	"own_potential": 0.7,
+	"own_skulls": 3,
+	"statuses_on_own": {"riposte": 8}
+}

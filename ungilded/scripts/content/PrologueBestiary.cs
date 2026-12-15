@@ -56,16 +56,17 @@ public static class PrologueBestiary
             SkillOverrides = Skills((Skill.Acrobatics, 5), (Skill.Athletics, 2), (Skill.Stealth, 5)),
         });
 
-    /// <summary>The Sewer Rat block plus Vicious Bite (1d4 persistent bleed on a Jaws hit). It
-    /// shares the Sewer Rat's name, so the board shows no difference (spec section 3, Encounter 3
-    /// Rat 4).</summary>
     /// <summary>The persistent bleed a Vicious Sewer Rat's Jaws hit deals.</summary>
     public static DiceFormula ViciousBleed => new(1, 4, 0);
 
+    /// <summary>The Sewer Rat block plus Vicious Bite (1d4 persistent bleed on a Jaws hit). It
+    /// shares the Sewer Rat's name and creature knowledge, so neither the board nor the journal
+    /// shows a difference (spec section 3, Encounter 3 Rat 4).</summary>
     public static EnemyDefinition ViciousSewerRat()
     {
         var def = SewerRat();
         def.CreatureId = ViciousSewerRatId;
+        def.KnowledgeId = SewerRatId;
         def.Description = "A particularly aggressive sewer rat with a bite that causes persistent bleeding.";
         def.CreatureFeatures = new CharacterFeature[]
         {

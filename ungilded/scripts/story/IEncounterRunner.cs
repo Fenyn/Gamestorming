@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Ungilded.Content;
 
 namespace Ungilded.Story;
 
@@ -14,7 +15,10 @@ public enum EncounterOutcome
 /// The combat side of the Prologue. <see cref="PrologueDirector"/> calls it in this order for each
 /// encounter: <see cref="Prepare"/> while the screen is black (or before a lead-in over the board),
 /// then <see cref="Run"/> once the board shows, then <see cref="Release"/> after the screen is black
-/// again. The director knows nothing else about combat.
+/// again. A roamer the party touches on the field runs the same way through
+/// <see cref="PrepareField"/>, <see cref="RunField"/> and <see cref="ReleaseField"/>, with the
+/// field parked in between; a runner that does not fight them wins them at once. The director knows
+/// nothing else about combat.
 /// </summary>
 public interface IEncounterRunner
 {
@@ -32,4 +36,16 @@ public interface IEncounterRunner
     /// <summary>Leave the state a won encounter <paramref name="index"/> leaves, without playing it.
     /// The director calls this for each encounter before its start beat, in order.</summary>
     void Skip(int index) { }
+
+    /// <summary>Build the board for a roamer fight and stop before the first turn. The screen is black.</summary>
+    Task PrepareField(FieldEncounter encounter) => Task.CompletedTask;
+
+    /// <summary>Play the prepared roamer fight until it ends.</summary>
+    Task<EncounterOutcome> RunField(FieldEncounter encounter) => Task.FromResult(EncounterOutcome.Victory);
+
+    /// <summary>Free everything the roamer fight made. The screen is black.</summary>
+    void ReleaseField(FieldEncounter encounter) { }
+
+    /// <summary>Put what a field chest held into its holder's hands, to carry into the fights.</summary>
+    void Grant(ChestLoot loot) { }
 }

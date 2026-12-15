@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_basin"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/world/planet_view.tscn" id="4_planet"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="Script" path="res://scripts/views/views.gd" id="6_views"]
+[ext_resource type="Script" path="res://scripts/views/belt_items.gd" id="7_items"]
+[ext_resource type="Script" path="res://scripts/build/build_mode.gd" id="8_build"]
+[ext_resource type="PackedScene" path="res://scenes/ui/visor.tscn" id="9_visor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://scenes/audio/sound_director.tscn" id="11_sound"]
+[ext_resource type="Script" path="res://scripts/world/survival_view.gd" id="12_survival"]
+[ext_resource type="PackedScene" path="res://scenes/world/dropped_pack.tscn" id="13_pack"]
+
+[node name="World" type="Node3D" node_paths=PackedStringArray("player", "spawn", "atmosphere")]
+script = ExtResource("1_world")
+player = NodePath("Player")
+spawn = NodePath("Basin/player_spawn")
+atmosphere = NodePath("Atmosphere")
+
+[node name="Basin" parent="." instance=ExtResource("2_basin")]
+
+[node name="player_spawn" parent="Basin"]
+transform = Transform3D(0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, 0.374607, -4.5, 0, 9)
+
+[node name="Atmosphere" parent="." instance=ExtResource("3_atmo")]
+
+[node name="PlanetView" parent="." instance=ExtResource("4_planet")]
+
+[node name="Views" type="Node3D" parent="."]
+script = ExtResource("6_views")
+
+[node name="BeltItems" type="Node3D" parent="Views"]
+script = ExtResource("7_items")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+capture_mouse_when_enabled = false
+
+[node name="BuildMode" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("8_build")
+player = NodePath("../Player")
+reach = 8.0
+look_reach = 12.0
+remove_hold_seconds = 0.35
+
+[node name="SurvivalView" type="Node3D" parent="." node_paths=PackedStringArray("world", "player", "visor", "terrain")]
+script = ExtResource("12_survival")
+world = NodePath("..")
+player = NodePath("../Player")
+visor = NodePath("../UI/Visor")
+pack_scene = ExtResource("13_pack")
+terrain = NodePath("../Basin/Terrain")
+close_seconds = 1.6
+hold_seconds = 1.2
+open_seconds = 2.0
+drop_search = 200.0
+pack_clear_radius = 1.5
+pack_search_step = 0.1
+
+[node name="SoundDirector" parent="." instance=ExtResource("11_sound")]
+player_path = NodePath("../Player")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Visor" parent="UI" instance=ExtResource("9_visor")]
+
+[node name="Hud" parent="UI" instance=ExtResource("10_hud")]
+manage_mouse = false

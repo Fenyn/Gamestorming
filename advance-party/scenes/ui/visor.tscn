@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/visor.gd" id="1_visor"]
+[ext_resource type="Shader" path="res://shaders/visor.gdshader" id="2_shader"]
+[ext_resource type="Image" path="res://assets/ui/visor/visor_glass.res" id="3_map"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_glass"]
+image = ExtResource("3_map")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glass"]
+shader = ExtResource("2_shader")
+shader_parameter/glass_map = SubResource("ImageTexture_glass")
+
+[node name="Visor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_visor")
+
+[node name="Glass" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_glass")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

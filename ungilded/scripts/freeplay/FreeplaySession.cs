@@ -70,8 +70,9 @@ public sealed partial class FreeplaySession
         PrepareBuilds(); Progress.Run = FreeplayRun.Start(Progress, seed); Rebuild(); Capture();
         Notice = "";
     }
+    private readonly HashSet<string> _unsavedLogged = new(StringComparer.Ordinal);
     public void Capture()
-    { foreach (var h in Heroes) Run.Resources[h.Id] = FreeplayResources.Capture(h); }
+    { foreach (var h in Heroes) Run.Resources[h.Id] = FreeplayResources.Capture(h, _unsavedLogged); }
     public void Rebuild()
     {
         Heroes.Clear();
@@ -81,7 +82,9 @@ public sealed partial class FreeplaySession
         foreach (var build in Run.Party)
         {
             var hero = PresetCharacters.BuildFreeplay(build, Run.Level);
-            if (Run.Resources.TryGetValue(hero.Id, out var state)) state.Restore(hero, decks, batches, false);
+            if (Run.Resources.TryGetValue(hero.Id, out var state))
+                state.Restore(hero, decks, batches, false,
+                    identity => Heroes.FirstOrDefault(member => PF2e.Utilities.CharacterIdentity.Get(member) == identity));
             Heroes.Add(hero);
             if (Run.Exploration.TryGetValue(hero.Id, out var activity)) PF2e.Utilities.ExplorationActivityRules.Set(hero, activity);
         }
@@ -114,13 +117,15 @@ public sealed partial class FreeplaySession
         if (Run.Current == null || Run.CurrentResolved) return;
         var reward = PreviewCombatReward(won);
         Run.CurrentResolved = true;
-        if (!won) { Run.Defeated = true; Capture(); return; }
-        foreach (var hero in Heroes)
+        if (!won) { LoseFight(); Capture(); return; }
+        using (Exploration.Enter())
         {
-            // Surviving party members recover downed allies after victory.
-            hero.Conditions.RemoveAllConditions();
-            if (hero.Health.CurrentHP <= 0) hero.Health.RestoreToFull();
+            // Core's RAW end of a fight: encounter-scoped applications and holds whose holder is gone end; the rest
+            // (frightened, persistent damage, prone, wounded, drained and the like) runs on as time passes.
+            foreach (var hero in Heroes.Where(hero => !hero.Health.IsDead)) hero.Conditions.EndEncounterConditions();
+            RecoverDownedHeroes();
         }
+        if (Run.Defeated) { Capture(); return; }
         bool boss = Run.Current.Kind == FreeplayNodeKind.Boss;
         Run.Wins++;
         var earned = FreeplayAchievements.RecordVictory(Progress, boss ? Run.Current.Boss : null);
@@ -221,6 +226,7 @@ public sealed partial class FreeplaySession
         if (Run.Defeated) { Capture(); Notice = "Party defeated"; return true; }
         DeliverDreams();
         RestorePartyResources(TimeSpan.FromHours(campsite ? Rules.CampRestHours : Rules.TravelRestHours));
+        using (Exploration.Enter()) WakeSleepers(byNightsRest: true);
         Capture(); Notice = "Rest complete"; return true;
     }
     private void RestorePartyResources(TimeSpan restDuration)
@@ -231,7 +237,10 @@ public sealed partial class FreeplaySession
             PF2e.Spellcasting.Zones.Light.SpellLights.OnDailyPreparations(hero);
             PF2e.Utilities.RageExhaustionRules.Rest(hero, restDuration);
             PF2e.Utilities.SuperstitionRules.Recenter(hero, restDuration);
-            hero.Conditions.RemoveAllConditions(); hero.Health.RestoreToFull();
+            // A full night's rest ends what RAW's daily rest ends (fatigued, drained and doomed down by 1, wounded at
+            // full HP); freeplay's rest also restores full HP (house rule).
+            using (Exploration.Enter())
+                PF2e.Utilities.RestResolver.ApplyDailyRest(hero, new PF2e.Utilities.RestOptions { FullHeal = true });
             hero.Equipment.Shield?.SetCurrentShieldHP(hero.Equipment.MaxShieldHP);
             foreach (var item in PF2e.Utilities.ItemRules.Owned(hero)) if (item.Durability is { } durability) durability.Repair(durability.Structure.MaxHP);
             PF2e.Utilities.DailyPreparationRules.Prepare(hero);
@@ -248,7 +257,7 @@ public sealed partial class FreeplaySession
     public bool Drink(string heroId)
     {
         var hero = Heroes.FirstOrDefault(h => h.Id == heroId);
-        if (Run.Defeated || Run.Potions <= 0 || hero == null || hero.Health.IsFullHealth
+        if (Run.Defeated || Run.Potions <= 0 || hero == null || hero.Health.IsFullHealth || !CanAct(hero)
             || Run.Current != null && !Run.CurrentResolved) return false;
         Run.Potions--; hero.Health.Heal(new Random(FreeplayRun.Mix(Run.Seed, Run.Step, Run.Potions + hero.UniqueId)).Next(1, 9));
         Capture(); return true;

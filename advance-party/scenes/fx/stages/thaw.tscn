@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fx/stages/thaw.gd" id="1_ghssf"]
+[ext_resource type="Material" path="res://shaders/terrain_material.tres" id="2_7nf15"]
+[ext_resource type="Shader" path="res://scenes/fx/weather/thaw_mist.gdshader" id="3_s6xep"]
+[ext_resource type="Shader" path="res://scenes/fx/weather/vapour.gdshader" id="4_04kh7"]
+[ext_resource type="Texture2D" path="res://scenes/fx/weather/vapour_noise.tres" id="5_xxn5t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3sdk6"]
+shader = ExtResource("3_s6xep")
+shader_parameter/col_rust = null
+shader_parameter/col_ochre = null
+shader_parameter/col_rust_dark = null
+shader_parameter/col_dust = null
+shader_parameter/col_basalt = null
+shader_parameter/col_strata_a = null
+shader_parameter/col_strata_b = null
+shader_parameter/col_strata_c = null
+shader_parameter/col_frost = null
+shader_parameter/col_frost_blue = null
+shader_parameter/col_ice = null
+shader_parameter/col_ice_deep = null
+shader_parameter/col_mud = null
+shader_parameter/col_moss = null
+shader_parameter/frost_cold_dir = null
+shader_parameter/thaw_origin = null
+shader_parameter/thaw_reach = null
+shader_parameter/thaw_band = null
+shader_parameter/thaw_warp = null
+shader_parameter/thaw_curve = null
+shader_parameter/thaw_fade_start = null
+shader_parameter/thaw_breakup = null
+shader_parameter/thaw_edge = null
+shader_parameter/damp_share = null
+shader_parameter/front_metres = null
+shader_parameter/search_half_width = null
+shader_parameter/ground_height = null
+shader_parameter/band_behind = 4.0
+shader_parameter/band_ahead = 0.5
+shader_parameter/size_min = 2.4
+shader_parameter/size_max = 4.6
+shader_parameter/grow = 1.6
+shader_parameter/rise_min = 0.25
+shader_parameter/rise_max = 0.9
+shader_parameter/wind = Vector3(0.35999998, 0, 0.27)
+shader_parameter/tint = Color(1, 0.97, 0.93, 1)
+shader_parameter/fade_in = 0.18
+shader_parameter/fade_out_from = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xwa5c"]
+render_priority = 0
+shader = ExtResource("4_04kh7")
+shader_parameter/albedo = Color(1, 0.97, 0.93, 1)
+shader_parameter/shape_noise = ExtResource("5_xxn5t")
+shader_parameter/noise_scale = 0.25
+shader_parameter/noise_cut = 0.8
+shader_parameter/edge_soft = 0.6
+shader_parameter/opacity = 0.3
+shader_parameter/roundness = 0.7
+shader_parameter/backlight = 0.45
+shader_parameter/soft_distance = 1.5
+shader_parameter/near_fade_start = 1.5
+shader_parameter/near_fade_end = 6.0
+shader_parameter/churn_speed = 0.02
+
+[sub_resource type="QuadMesh" id="QuadMesh_fvd0e"]
+material = SubResource("ShaderMaterial_xwa5c")
+size = Vector2(1, 0.45)
+
+[node name="Thaw" type="Node" unique_id=1719262980]
+script = ExtResource("1_ghssf")
+terrain_material = ExtResource("2_7nf15")
+duration = 18.0
+sting_time = 0.125
+
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=1326726958]
+cast_shadow = 0
+emitting = false
+amount = 2000
+lifetime = 4.5
+visibility_aabb = AABB(-450, -20, -450, 900, 60, 900)
+draw_order = 3
+transform_align = 1
+process_material = SubResource("ShaderMaterial_3sdk6")
+draw_pass_1 = SubResource("QuadMesh_fvd0e")

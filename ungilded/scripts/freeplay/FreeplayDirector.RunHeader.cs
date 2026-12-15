@@ -83,7 +83,13 @@ public partial class FreeplayDirector
         _partyStrip.Visible = false;
         _rightColumn.Visible = true;
         foreach (var child in _partyStrip.GetChildren()) { _partyStrip.RemoveChild(child); child.QueueFree(); }
+        _heroCards.Clear();
     }
+
+    private readonly System.Collections.Generic.List<RunHeroCard> _heroCards = new();
+
+    /// <summary>The hero cards along the bottom, in party order, as the last refresh drew them. Spikes read them.</summary>
+    public System.Collections.Generic.IReadOnlyList<RunHeroCard> HeroCards => _heroCards;
 
     private void PresentRunStats(FreeplayRun run)
     {
@@ -104,6 +110,7 @@ public partial class FreeplayDirector
     {
         var card = HeroCardScene.Instantiate<RunHeroCard>();
         _partyStrip.AddChild(card);
+        _heroCards.Add(card);
         _partyStrip.Visible = true;
         return card;
     }

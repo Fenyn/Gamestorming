@@ -29,7 +29,7 @@ public sealed partial class FreeplaySession
     public IReadOnlyList<ExplorationOption> ExplorationOptions(string heroId)
     {
         var hero = Heroes.FirstOrDefault(h => h.Id == heroId);
-        if (hero == null || !CanCastExploration || hero.Health.IsDead) return Array.Empty<ExplorationOption>();
+        if (hero == null || !CanCastExploration || !CanAct(hero)) return Array.Empty<ExplorationOption>();
         return ExplorationSpells.CastableNow(hero)
             .Where(option => !option.TargetsObjects || ExplorationSpells.Profile(option.SpellId)?.ObjectOptional == true)
             .ToArray();
@@ -49,10 +49,12 @@ public sealed partial class FreeplaySession
             var target = Heroes.FirstOrDefault(h => h.Id == targetId) ?? hero;
             request.Creatures.Add(target);
         }
+        var resting = BeginIdleRest(hero);
         var result = await ExplorationSpells.CastAsync(Exploration, hero, option.Spell, request);
         if (result.Outcome != PF2e.Actions.ActionExecutionResult.Completed) { Capture(); return result; }
         AdvanceClock(result.TimeSpent);
         AdvanceEquipmentTime(result.TimeSpent);
+        EndIdleRest(resting, result.TimeSpent);
         Notice = $"{hero.Name} cast {option.Name}";
         if (result.Detection is { } detection)
             Notice += detection.Any ? $" · Magic within {detection.Request?.RadiusFeet ?? 30} ft" : " · No magic";

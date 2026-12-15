@@ -29,6 +29,22 @@ public sealed class StubEncounterRunner : IEncounterRunner
 
     public void Skip(int index) => Record($"skip {index}");
 
+    public Task PrepareField(Ungilded.Content.FieldEncounter encounter)
+    {
+        Record($"prepare field {encounter.Id}");
+        return Task.CompletedTask;
+    }
+
+    public Task<EncounterOutcome> RunField(Ungilded.Content.FieldEncounter encounter)
+    {
+        Record($"run field {encounter.Id}");
+        return Task.FromResult(EncounterOutcome.Victory);
+    }
+
+    public void ReleaseField(Ungilded.Content.FieldEncounter encounter) => Record($"release field {encounter.Id}");
+
+    public void Grant(Ungilded.Content.ChestLoot loot) => Record($"grant {loot.Chest}");
+
     private void Record(string call)
     {
         Calls.Add(call);

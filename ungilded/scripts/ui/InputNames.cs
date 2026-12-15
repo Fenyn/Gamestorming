@@ -33,6 +33,18 @@ public static class InputNames
     public const string MenuPrev = "menu_prev";
     public const string MenuNext = "menu_next";
 
+    /// <summary>Field screens: walk the party, camera-relative on the ground plane.</summary>
+    public const string WalkLeft = "walk_left";
+    public const string WalkRight = "walk_right";
+    public const string WalkUp = "walk_up";
+    public const string WalkDown = "walk_down";
+
+    /// <summary>Field screens: hold to walk at run speed.</summary>
+    public const string Run = "run";
+
+    /// <summary>Field screens: examine the spot the leader stands in.</summary>
+    public const string Interact = "interact";
+
     /// <summary>Debug builds: open or close the dev jump menu.</summary>
     public const string DevJump = "dev_jump_menu";
 

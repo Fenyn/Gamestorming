@@ -59,4 +59,9 @@ public sealed partial class CombatSession
     /// <summary>Mark the HP change an event shows as presented, for an event the scene plays outside
     /// the runner, so the next flush does not play it again.</summary>
     public void ClaimPresented(BattleEvent evt) => _runner?.Claim(evt);
+
+    /// <summary>Play the HP changes the engine recorded for <paramref name="target"/> now, one runner
+    /// event each, for a host that changed HP at a pause point. Its conditions play at the next flush.</summary>
+    public Task PresentPendingHealth(ICharacter target, ICharacter? source = null)
+        => _runner == null ? Task.CompletedTask : AwaitEncounter(() => _runner.EmitPendingAsync(target, source));
 }

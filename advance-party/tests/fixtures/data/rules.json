@@ -1,0 +1,20 @@
+{
+	"backpack_slots": 24,
+	"hand_mine_seconds": 1,
+	"lander": "lander",
+	"start_kit": {"solar_panel": 2, "power_pole": 6, "drill": 2, "smelter": 1, "regolith_oven": 1, "lab": 1, "iron_plate": 20, "copper_plate": 10, "ration": 2},
+	"lander_stock": {"oxygen": 2400, "water": 400},
+	"idle_power_share": 1.0,
+	"survival": {
+		"air_seconds": 180,
+		"water_seconds": 600,
+		"food_seconds": 900,
+		"oxygen_per_air_second": 1,
+		"water_per_full_meter": 100,
+		"ration": "ration",
+		"food_per_ration_seconds": 900,
+		"blackout_seconds": 10,
+		"slow_factor": 0.6
+	},
+	"player": {"walk_speed": 5, "sprint_speed": 8, "gravity": 6}
+}

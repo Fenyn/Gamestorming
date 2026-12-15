@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/moments/moments_capture.gd" id="1_8nfur"]
+
+[node name="MomentsCapture" type="Node" unique_id=32142708]
+script = ExtResource("1_8nfur")

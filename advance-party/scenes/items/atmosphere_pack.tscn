@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_atmosphere_pack.res" id="1_x8gda"]
+
+[node name="atmosphere_pack" type="MeshInstance3D" unique_id=2011413993]
+mesh = ExtResource("1_x8gda")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; F6 here to play the field with its fights. The Prologue starts at the first beat after
+; AfterEncounter (3: the field opens on s7 with the floor -1 roamers; 0: the Field beat, on the
+; street ladder). field.tscn on its own has no host, so its roamers only log a touch.
+
+[ext_resource type="Script" path="res://scripts/dev/FieldPlay.cs" id="1_play"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="2_prologue"]
+
+[node name="FieldPlay" type="Node"]
+script = ExtResource("1_play")
+PrologueScene = ExtResource("2_prologue")
+AfterEncounter = 3

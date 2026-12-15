@@ -8,6 +8,7 @@ namespace Ungilded.Props;
 /// It sits beside the light the player sees (a wall torch, a hand lantern) so the board's light
 /// levels come from the same sources as its look.
 /// </summary>
+[Tool]
 public partial class RuleLight : Node
 {
     [Export] public string LightName { get; set; } = "Torch";

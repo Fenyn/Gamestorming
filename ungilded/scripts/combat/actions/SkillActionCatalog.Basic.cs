@@ -80,6 +80,19 @@ internal static partial class SkillActionCatalog
             Factory = () => new EscapeAction { Description = "Break free of a grab or restraint." },
             ShowWhen = actor => actor.Conditions?.HasCondition(Condition.Grabbed) == true
                 || actor.Conditions?.HasCondition(Condition.Restrained) == true || WebBindingRules.Escapable(actor) != null,
+            // escape.json: "Choose one creature, object, spell effect, hazard, or other impediment imposing any of
+            // those conditions on you." With two or more creatures holding the hero, the player picks one on the board.
+            PickTargetWhen = actor => EscapeHolders(actor).Count > 1,
+            RangeTiles = _ => AnyRange, TargetsAny = true,
+            TargetFilter = (_, actor) => { var holders = EscapeHolders(actor); return holders.Contains; },
+            NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
+            Id = "end-take-cover",
+            Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
+            Factory = () => new EndTakeCoverAction(),
+            ShowWhen = TakeCoverAction.HasTakenCover,
             NoTargetReason = _ => "",
         },
         new SkillActionDefinition
@@ -132,6 +145,16 @@ internal static partial class SkillActionCatalog
             Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
             Factory = () => new PickUpAction(),
             ShowWhen = PickUpAction.HasDroppedItems,
+            NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
+            // unconscious.json: "Someone shakes you awake with an Interact action."
+            Id = WakeAction.Id, SignaturePriority = 4,
+            Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile, TargetsEnemies = false, TargetsAny = true,
+            Factory = () => new WakeAction(), RangeTiles = _ => 1,
+            ShowWhen = actor => Sleepers(actor).Any(),
+            TargetFilter = (_, actor) => target => new WakeAction().CanPerform(actor, target),
             NoTargetReason = _ => "",
         },
         new SkillActionDefinition
@@ -200,7 +223,7 @@ internal static partial class SkillActionCatalog
             TargetFilter = (skills, actor) => t =>
             {
                 if (!RecallKnowledgeAction.IsPerceivedBy(actor, t)) return false;
-                string? creatureId = t.CreatureStats?.CreatureId;
+                string? creatureId = t.CreatureStats?.KnowledgeId;
                 return string.IsNullOrEmpty(creatureId)
                     || skills.HasRecallAttempted?.Invoke(actor.UniqueId, creatureId!) != true;
             },
@@ -238,11 +261,9 @@ internal static partial class SkillActionCatalog
             Kind = TargetingKind.SingleEnemy,
             Mode = SkillExecutionMode.Tile,
             Factory = () => new SeekAction(),
-            // Locate a Hidden/Undetected foe. In the current prototype nothing makes enemies
-            // Hidden/Undetected, so this is normally empty (chip disabled) — wired for correctness.
             RangeTiles = _ => 12,
-            TargetFilter = (_, actor) => t => t.Conditions?.HasCondition(Condition.Hidden) == true
-                || t.Conditions?.HasCondition(Condition.Undetected) == true
+            // Detection is per observer: a foe one hero found can still be hidden from another.
+            TargetFilter = (_, actor) => t => DetectionRules.StateOf(actor, t) > DetectionState.Observed
                 || PF2e.Utilities.DisguiseRules.Current(t) != null && PF2e.Utilities.ObservationRules.CanSee(actor, t),
             NoTargetReason = _ => "No hidden, undetected, or disguised foes in range",
         },
@@ -263,6 +284,20 @@ internal static partial class SkillActionCatalog
             NoTargetReason = _ => "No valid targets in range",
         },
     };
+
+    /// <summary>The creatures beside <paramref name="actor"/>, of either side, that it can shake awake now.</summary>
+    internal static IEnumerable<ICharacter> Sleepers(ICharacter actor)
+    {
+        var registry = CombatantQuery.RegistryOf(actor);
+        var wake = new WakeAction();
+        return CombatantQuery.TargetsInRange(registry, actor, 1, enemies: false)
+            .Concat(CombatantQuery.TargetsInRange(registry, actor, 1, enemies: true))
+            .Where(creature => wake.CanPerform(actor, creature));
+    }
+
+    /// <summary>The creatures whose grab or restraint holds <paramref name="actor"/>, each once.</summary>
+    internal static HashSet<ICharacter> EscapeHolders(ICharacter actor)
+        => EscapeAction.Impediments(actor).Select(impediment => impediment.Creature).OfType<ICharacter>().ToHashSet();
 
     /// <summary>Hide's tooltip facts: the actor's Stealth bonus, then each observer it rolls against
     /// and why (cover adds its circumstance bonus to the check). An observer's Perception DC joins

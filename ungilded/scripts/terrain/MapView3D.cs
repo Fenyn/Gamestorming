@@ -17,6 +17,7 @@ namespace Ungilded.Terrain;
 /// gameplay queries go to the BattleGrid and picking goes through the single trimesh.
 /// Standalone-safe: with no layout it builds nothing.
 /// </summary>
+[Tool]
 public partial class MapView3D : Node3D
 {
     /// <summary>Physics layer the terrain body is placed on — <c>3d_physics/layer_1="Terrain"</c>

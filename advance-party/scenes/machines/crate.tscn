@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/crate_body.res" id="1_yqioi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/fitting_belt_in.res" id="2_tyn0b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/fitting_belt_out.res" id="3_ay2h6"]
+[ext_resource type="Script" path="res://scenes/fx/machines/machine_fx.gd" id="4_ejdu8"]
+[ext_resource type="PackedScene" path="res://scenes/fx/machines/build_sparks_1.tscn" id="5_gukg2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ex4d"]
+size = Vector3(1, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6vsx"]
+size = Vector3(0.04, 0.25, 0.040000007)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnylq"]
+size = Vector3(0.2615385, 0.375, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qe6hl"]
+size = Vector3(0.5392, 0.01999998, 0.05461541)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_616tr"]
+size = Vector3(0.26999998, 0.375, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vggv"]
+size = Vector3(0.5379309, 0.375, 0.539053)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iemwk"]
+size = Vector3(0.28959316, 0.125, 0.26999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bketw"]
+size = Vector3(0.28959998, 0.01999998, 0.05461538)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpjee"]
+size = Vector3(1, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pfuwy"]
+size = Vector3(1, 0.07000005, 0.6333094)
+
+[node name="crate" type="Node3D" unique_id=1328070650]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=919789298]
+mesh = ExtResource("1_yqioi")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=1203319475]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collider" unique_id=854021340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("BoxShape3D_6ex4d")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collider" unique_id=591925492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.876886e-06, 0.375, 0.25)
+shape = SubResource("BoxShape3D_x6vsx")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collider" unique_id=1126035978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36923075, 0.4375, 0)
+shape = SubResource("BoxShape3D_hnylq")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collider" unique_id=1851119784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615, -0.4726923)
+shape = SubResource("BoxShape3D_qe6hl")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collider" unique_id=877801159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.365, 0.4375, 0)
+shape = SubResource("BoxShape3D_616tr")
+
+[node name="Shape6" type="CollisionShape3D" parent="Collider" unique_id=83682293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010345578, 0.4375, -0.0004734993)
+shape = SubResource("BoxShape3D_8vggv")
+
+[node name="Shape7" type="CollisionShape3D" parent="Collider" unique_id=100902538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12480345, 0.5625, 0.365)
+shape = SubResource("BoxShape3D_iemwk")
+
+[node name="Shape8" type="CollisionShape3D" parent="Collider" unique_id=1795884603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1248, 0.615, 0.4726923)
+shape = SubResource("BoxShape3D_bketw")
+
+[node name="Shape9" type="CollisionShape3D" parent="Collider" unique_id=1127269839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_rpjee")
+
+[node name="Shape10" type="CollisionShape3D" parent="Collider" unique_id=1110085296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 2.9802322e-08)
+shape = SubResource("BoxShape3D_pfuwy")
+
+[node name="Ports" type="Node3D" parent="." unique_id=481433228]
+
+[node name="BeltIn" type="MeshInstance3D" parent="Ports" unique_id=1189704607]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0.5)
+mesh = ExtResource("2_tyn0b")
+metadata/port_kind = &"belt"
+metadata/port_dir = &"in"
+
+[node name="BeltOut" type="MeshInstance3D" parent="Ports" unique_id=1360575998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = ExtResource("3_ay2h6")
+metadata/port_kind = &"belt"
+metadata/port_dir = &"out"
+
+[node name="belt_in" type="Marker3D" parent="." unique_id=549465594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="belt_out" type="Marker3D" parent="." unique_id=674472338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="Fx" type="Node3D" parent="." unique_id=2142500954]
+visible = false
+script = ExtResource("4_ejdu8")
+metadata/fx = true
+
+[node name="BuildSparks1" type="Node3D" parent="Fx" unique_id=1965450268 instance=ExtResource("5_gukg2")]

@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/audit/audit.gd" id="1_audit"]
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2_world"]
+
+[node name="Audit" type="Node"]
+script = ExtResource("1_audit")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Shot" type="SubViewport" parent="."]
+msaa_3d = 2
+screen_space_aa = 1
+size = Vector2i(1200, 800)
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Shot"]
+fov = 50.0
+near = 0.05
+far = 1500.0
+
+[node name="Caption" type="Label" parent="Shot"]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 1180.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sound_director.gd" id="1_director"]
+
+[node name="SoundDirector" type="Node"]
+script = ExtResource("1_director")
+
+[node name="Beds" type="Node" parent="."]
+
+[node name="WindThin" type="AudioStreamPlayer" parent="Beds"]
+
+[node name="WindFull" type="AudioStreamPlayer" parent="Beds"]
+
+[node name="Rain" type="AudioStreamPlayer" parent="Beds"]
+
+[node name="RainHelmet" type="AudioStreamPlayer" parent="Beds"]
+
+[node name="SuitHum" type="AudioStreamPlayer" parent="Beds"]
+
+[node name="Breath" type="AudioStreamPlayer" parent="Beds"]

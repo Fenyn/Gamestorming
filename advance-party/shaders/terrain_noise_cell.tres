@@ -1,0 +1,13 @@
+[gd_resource type="NoiseTexture2D" format=3]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_itf2x"]
+noise_type = 2
+seed = 102
+frequency = 0.03125
+fractal_type = 0
+fractal_octaves = 1
+cellular_jitter = 0.9
+
+[resource]
+noise = SubResource("FastNoiseLite_itf2x")
+seamless = true

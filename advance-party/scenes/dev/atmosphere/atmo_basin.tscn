@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="1_rkfr5"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_v4ami"]
+
+[node name="AtmoBasin" type="Node3D" unique_id=21102199]
+
+[node name="Atmosphere" parent="." unique_id=1945316223 instance=ExtResource("1_rkfr5")]
+
+[node name="Basin" parent="." unique_id=770227691 instance=ExtResource("2_v4ami")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=165203052]
+current = true
+fov = 70.0

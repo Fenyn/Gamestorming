@@ -98,6 +98,9 @@ public partial class FreeplayDirector
         bool busy = run.Defeated || run.Drafts.Count > 0 || run.Current != null && !run.CurrentResolved;
         foreach (var h in Session.Heroes)
         {
+            // unconscious.json "You can't act": a hero who can't act shows its actions as unavailable.
+            bool acts = FreeplaySession.CanAct(h);
+            bool idle = busy || !acts;
             var card = AddHeroCard();
             string casting = h.Spellcasting is { } spells
                 ? $"Focus {spells.CurrentFocusPoints} / {spells.MaxFocusPoints}     Spell slots "
@@ -105,29 +108,29 @@ public partial class FreeplayDirector
                         ? spells.LeveledSpells.Count(s => !s.Spell.IsFocusSpell && s.Spell.SpellLevel == r) : spells.GetCurrentSlots(r)))
                 : "";
             card.Present(h.Name, FreeplayRoster.Find(h.Id).Class, h.Health.CurrentHP, h.Health.MaxHP, casting,
-                FreeplayLights.Label(h), FreeplayLights.Tooltip(h));
+                FreeplayLights.Label(h), FreeplayLights.Tooltip(h), Ungilded.Combat.ConditionMarks.For(h));
             if (h.Spellcasting != null)
                 Button(card.Actions, "Spells", () => ShowExplorationSpells(h.Id),
                     "Cast spells outside combat. Only on the map, before choosing the next node.",
                     !Session.CanCastExploration || Session.ExplorationOptions(h.Id).Count == 0);
             if (FreeplayPreparation.Applies(h))
                 Button(card.Actions, "Prepare", () => ShowPreparation(h.Id),
-                    "Fill spell slots from the spellbook. Slots change after a rest.", run.Defeated || run.Drafts.Count > 0);
+                    "Fill spell slots from the spellbook. Slots change after a rest.", run.Defeated || run.Drafts.Count > 0 || !acts);
             Button(card.Actions, "Drink potion", () => { Session.Drink(h.Id); Save(); ShowRun(); },
-                "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated);
+                "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated || !acts);
             if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(h, "scoundrels-surprise"))
                 Button(card.Actions, "Disguise · 10 min", () => { Session.PrepareDisguise(h.Id); Save(); ShowRun(); },
                     "Use a disguise kit to prepare a disguise. Creatures check it when combat begins.",
-                    busy || !PF2e.Utilities.DisguiseRules.HasKit(h));
+                    idle || !PF2e.Utilities.DisguiseRules.HasKit(h));
             if (FreeplayEmblazon.HasFeat(h))
-                Button(card.Actions, "Emblazon", () => ShowEmblazon(h.Id), "Mark a weapon or shield with your deity's symbol. Takes 10 minutes.", busy);
+                Button(card.Actions, "Emblazon", () => ShowEmblazon(h.Id), "Mark a weapon or shield with your deity's symbol. Takes 10 minutes.", idle);
             if (FalseFaithRules.HasFeature(h))
-                Button(card.Actions, "False Faith", () => ShowFalseFaith(h.Id), "Pray to Droskar for 1 hour to use another deity's symbol and prayers.", busy);
+                Button(card.Actions, "False Faith", () => ShowFalseFaith(h.Id), "Pray to Droskar for 1 hour to use another deity's symbol and prayers.", idle);
             if (PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
-                Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", busy);
+                Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", idle);
             if (h.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.SacredGroundFeature>().Any())
                 Button(card.Actions, "Sacred Ground", () => ShowSacredGround(h.Id), "Pray for 1 minute, then remain in the area for 10 minutes to regain HP equal to the caster's level.",
-                    busy || !Session.CanUseSacredGround(h.Id));
+                    idle || !Session.CanUseSacredGround(h.Id));
             if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(h, "anticipate-ambush"))
             {
                 bool watching = PF2e.Utilities.AnticipateAmbushRules.Active(h);

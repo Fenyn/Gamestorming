@@ -12,9 +12,14 @@ namespace Ungilded.Story;
 /// black out over <see cref="BoardRevealSeconds"/>. A set-backdrop dialogue builds its cutscene set
 /// behind the black the same way, plays each line's stage cues on it, and frees it after the beat
 /// unless the next beat uses the same set. A narration beat with a page that reveals the set builds
-/// the next beat's set first, so the page shows it behind the text. An Encounter beat runs through the
-/// <see cref="IEncounterRunner"/>, then the black comes back over <see cref="BlackoutSeconds"/> and
-/// the runner releases the board. A Defeat prepares and runs the same encounter again. After the
+/// the next beat's set first, so the page shows it behind the text; when the next beat is a Field
+/// beat it builds the field behind an earlier page instead and flies the camera over it
+/// (PrologueDirector.Intro.cs). An
+/// Encounter beat runs through the <see cref="IEncounterRunner"/> as the black goes over
+/// <see cref="FightRevealSeconds"/>, then the black comes back over <see cref="BlackoutSeconds"/> and
+/// the runner releases the board. A Defeat prepares and runs the same encounter again. A Field beat
+/// opens the walkable field and plays its triggered beats as the party sets off their spots
+/// (PrologueDirector.Field.cs); a Field-backdrop sequence outside a field plays over black. After the
 /// last beat the director loads <see cref="TitleScenePath"/>.
 /// </summary>
 public partial class PrologueDirector : Node
@@ -33,7 +38,8 @@ public partial class PrologueDirector : Node
     /// <summary>The beat the auto start begins at. The beats before it are fast-forwarded, not played.</summary>
     [Export] public int StartBeat { get; set; }
 
-    /// <summary>Black to board, before a board lead-in or a fight.</summary>
+    /// <summary>Black to board before a board lead-in, to a cutscene set, and back to the field.
+    /// A fight's board uses <see cref="FightRevealSeconds"/>.</summary>
     [Export] public float BoardRevealSeconds { get; set; } = 1.5f;
 
     /// <summary>Board to black, after a fight or before a black-backdrop beat.</summary>
@@ -93,15 +99,24 @@ public partial class PrologueDirector : Node
         IsRunning = true;
         Fade.SetOpaque(true);
         _prepared = 0;
+        World = new();
         startBeat = Math.Clamp(startBeat, 0, Beats.Count);
         FastForward(startBeat);
         try
         {
-            for (int i = startBeat; i < Beats.Count; i++)
+            // A start inside a Field beat's triggered run opens that field and plays from there.
+            int field = FieldOwning(startBeat);
+            for (int i = field >= 0 ? field : startBeat; i < Beats.Count;)
             {
                 var beat = Beats[i];
                 BeatStarted?.Invoke(i, beat);
+                if (beat.Kind == BeatKind.Field)
+                {
+                    i = await PlayField(i, i == field ? startBeat : i + 1);
+                    continue;
+                }
                 await PlayBeat(i, beat);
+                i++;
             }
         }
         finally
@@ -131,8 +146,10 @@ public partial class PrologueDirector : Node
                 await Fade.FadeIn(BlackoutSeconds);
                 var revealed = beat.Sequence.Lines.Any(l => l.RevealsSet) ? SetAt(index + 1) : null;
                 if (revealed != null) await EnsureSet(revealed);
-                var pages = Narration.Play(beat.Sequence);
-                // The narration's own black covers the set until a page reveals it.
+                PlanIntroField(index, beat.Sequence);
+                var pages = Narration.Play(beat.Sequence, HoldIntroPage);
+                // The narration's own black covers the set until a page reveals it. The intro field
+                // takes the overlay's black down itself once it is built.
                 if (revealed != null) Fade.SetOpaque(false);
                 await pages;
                 break;
@@ -166,8 +183,7 @@ public partial class PrologueDirector : Node
         while (true)
         {
             await PrepareEncounter(encounter);
-            await Fade.FadeOut(BoardRevealSeconds);
-            var outcome = await Runner.Run(encounter);
+            var outcome = await RevealAndRun(() => Runner.Run(encounter));
             await Fade.FadeIn(BlackoutSeconds);
             Runner.Release(encounter);
             _prepared = 0;

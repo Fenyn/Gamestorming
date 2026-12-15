@@ -24,6 +24,7 @@ namespace Ungilded.Terrain;
 /// Build. The biome's lighting setup (<see cref="LookScene"/>) is instanced here too, because the
 /// biome id that picks it arrives with the build.
 /// </summary>
+[Tool]
 public partial class TerrainStage : Node3D
 {
     [Export] public Shader? OutskirtsMistShader { get; set; }
@@ -96,6 +97,38 @@ public partial class TerrainStage : Node3D
     /// <summary>The wall cutaway (a biome with <see cref="BackdropThemeDefinition.Cutaway"/>).
     /// Created on first use, reconfigured per build, switched off by <see cref="Clear"/>.</summary>
     private TerrainCutaway? _cutaway;
+
+    /// <summary>True when the next builds dress a walkable field segment rather than a battle board
+    /// (<see cref="DressingContext.Field"/>). Set by the host before <see cref="Build"/>.</summary>
+    public bool FieldDressing { get; set; }
+
+    /// <summary>Authored torches in board tiles for the next builds, or null to leave torches to the
+    /// dressing (<see cref="DressingContext.Torches"/>).</summary>
+    public IReadOnlyList<AuthoredTorch>? FieldTorches { get; set; }
+
+    /// <summary>Board rects of the rooms that place their torches by hand
+    /// (<see cref="DressingContext.AuthoredRooms"/>), or null.</summary>
+    public IReadOnlyList<Rect2I>? FieldAuthoredRooms { get; set; }
+
+    /// <summary>On a field build, open floor in a bay shallower than this many tiles (a niche behind
+    /// a pier, a chest alcove) does not cut the wall in front of it (<see cref="CutawayMap.Build"/>).
+    /// The party drops that wall while it stands behind it.</summary>
+    [Export] public int FieldMinRevealDepth { get; set; } = 2;
+
+    /// <summary>On a field build, the widest bay, tiles along its mouth, whose walls stand. 2 covers
+    /// the chest alcoves; a wider recess is a room and its walls cut as usual.</summary>
+    [Export] public int FieldBayWidth { get; set; } = 2;
+
+    /// <summary>On a field build, tiles of masonry in front of a wall cut for facing floor that are
+    /// cut with it; beyond, a wall stands (<see cref="CutawayMap.Build"/>). Enough to clear a 2 m wall
+    /// from the camera's 42 degree pitch.</summary>
+    [Export] public int FieldCutFrontDepth { get; set; } = 3;
+
+    /// <summary>Ladders and stairs in board tiles (<see cref="DressingContext.Climbs"/>), or null.</summary>
+    public IReadOnlyList<ClimbSite>? FieldClimbs { get; set; }
+
+    /// <summary>Authored interactables and chests in board tiles (<see cref="DressingContext.Props"/>), or null.</summary>
+    public IReadOnlyList<PropSite>? FieldProps { get; set; }
 
     /// <summary>The wall cutaway of the current build, or null when the biome has none.</summary>
     public TerrainCutaway? Cutaway => _cutaway?.Map != null ? _cutaway : null;
@@ -177,7 +210,12 @@ public partial class TerrainStage : Node3D
 
             var origin = new Vector2(-skirt.Margin, -skirt.Margin);
             var boardRect = new TileRect(skirt.Margin, skirt.Margin, layout.Width, layout.Height);
-            var cutaway = backdrop.Cutaway ? CutawayMap.Build(skirt.Layout, wallHeight, boardRect) : null;
+            var cutaway = backdrop.Cutaway
+                ? CutawayMap.Build(skirt.Layout, wallHeight, boardRect, stubOnly: FieldMass(skirt),
+                    minRevealDepth: FieldDressing ? FieldMinRevealDepth : 1,
+                    maxFrontDepth: FieldDressing ? FieldCutFrontDepth : int.MaxValue,
+                    maxBayWidth: FieldDressing ? FieldBayWidth : 1)
+                : null;
 
             // Board y runs along world z.
             var (fx, fy) = halo?.Flow ?? default;
@@ -188,9 +226,11 @@ public partial class TerrainStage : Node3D
             _mapView.Build(skirt.Layout, theme, new TerrainMeshOptions
             {
                 WorldOrigin = origin,
+                BakeOrigin = origin + WorldXZ,
                 GridLineRect = boardRect,
                 WaterFlow = flow * (_look?.WaterFlowSpeed ?? 0f),
                 SludgeFlow = flow * (_look?.SludgeFlowSpeed ?? 0f),
+                Field = FieldDressing,
             }, cutaway?.PickLayout(skirt.Layout));
             if (cutaway != null) ApplyCutaway(cutaway, origin, theme, backdrop);
 
@@ -209,13 +249,29 @@ public partial class TerrainStage : Node3D
             if (_trees != null) AddChild(_trees);
 
             _look?.Dress(new DressingContext(layout, skirt, _skirtHeights, theme.HeightScale,
-                cutaway != null ? _cutaway : null));
+                cutaway != null ? _cutaway : null, FieldDressing, FieldTorches, FieldAuthoredRooms,
+                FieldClimbs, FieldProps));
         }
 
         ApplyBackdrop(layout != null ? id : null, width, height);
         ApplyFloor(width, height);
     }
 
+
+    /// <summary>On a field build, the masonry the cut takes only down to its stub, never away, in skirt
+    /// tiles: every wall, painted, filled between rooms or in the halo. Near the camera thick blocks
+    /// read as low rock shelves and never hide the party; away from it they stand. Null on a battle
+    /// board, whose deep masonry drops away.</summary>
+    private HashSet<(int X, int Y)>? FieldMass(SkirtResult skirt)
+    {
+        if (!FieldDressing) return null;
+        var mass = new HashSet<(int X, int Y)>();
+        var layout = skirt.Layout;
+        for (int y = 0; y < layout.Height; y++)
+            for (int x = 0; x < layout.Width; x++)
+                if (layout.GetTile(x, y) == TileRole.Wall) mass.Add((x, y));
+        return mass;
+    }
 
     /// <summary>
     /// Drop the built terrain and go back to the flat placeholder board. Idempotent and safe before

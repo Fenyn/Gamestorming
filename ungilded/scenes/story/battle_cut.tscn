@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3]
+
+; The cut into a fight (layer 18): under the letterbox (19), the black backdrop (20) and the dialogue
+; box (22), over the field's HP rows (17). At the contact the screen's light pulses brighter and blurs toward
+; the contact point while the vignette closes on it; the black comes up over it.
+
+[ext_resource type="Script" path="res://scripts/story/BattleCut.cs" id="1_cut"]
+[ext_resource type="Shader" path="res://assets/shaders/battle_cut.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="cut_material"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/blur_strength = 0.0
+shader_parameter/blur_samples = 12
+shader_parameter/vignette_radius = 1.0
+shader_parameter/vignette_feather = 0.5
+shader_parameter/flash = 0.0
+shader_parameter/flash_gain = 6.0
+
+[node name="BattleCut" type="CanvasLayer"]
+layer = 18
+script = ExtResource("1_cut")
+BlurStrength = 0.08
+VignetteFrom = 1.0
+VignetteTo = 0.35
+VignetteFeather = 0.5
+CutTransition = 1
+CutEase = 0
+
+[node name="Rect" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("cut_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -465,30 +465,6 @@ public sealed partial class GodotPresenter3D
         SpawnFx(splash, on, on.Position);
     }
 
-    /// <summary>Lob a <see cref="FlaskThrow"/> from the thrower's hand to the target's impact point, the
-    /// height the splash lands at, and hold for its flight at the effect's own speed. A missed throw
-    /// flies to the target too.</summary>
-    private async Task ThrowFlask(UnitVisual3D thrower, ICharacter? target)
-    {
-        if (!TryGet(target, out var struck) || !GodotObject.IsInstanceValid(struck)) return;
-        var flask = FxLibrary.FlaskThrowScene.Instantiate<FlaskThrow>();
-        flask.Aim(thrower.Position, struck.Position, thrower.GlowBodyHeight * HandHeightFraction,
-            struck.HpBarHeight * ImpactHeightFraction);
-        flask.BodyPixelSize = thrower.SpritePixelSize;
-        flask.SurfaceHeight = SurfaceY;
-        float flight = flask.FlightSeconds;
-        SpawnFx(flask, thrower, thrower.Position);
-        await Delay(flight, paced: false);
-    }
-
-    /// <summary>Height of the drawn board surface at a board-space point: the terrain triangle there,
-    /// or the top of the masonry where the wall cut takes it down this frame.</summary>
-    private float SurfaceY(Vector3 at)
-    {
-        var tile = GridSpace.WorldToGrid(at);
-        return Cutaway?.CutTopY(tile.x, tile.y) ?? _height.SampleY(tile, at.X - tile.x, at.Z - tile.y);
-    }
-
     /// <summary>Spawn a <see cref="TreatWounds"/> at the healed unit's feet: the wrap on the sprite's own
     /// pixel grid, the low set for a rat-sized unit, the light moved toward the healer.</summary>
     private void SpawnTreatWounds(UnitVisual3D on, ICharacter? healer)
@@ -567,6 +543,8 @@ public sealed partial class GodotPresenter3D
         // the old constant 1.9 left its numbers floating a metre over its head.
         popup.Position = on.Position + new Vector3(0f, on.LiftMetres + on.HpBarHeight + PopupClearance, 0f);
         if (spellEffect) popup.Position += Vector3.Up * SpellPopupClearance;
+        if (on.GetViewport()?.GetCamera3D() is { } camera)
+            PopupPlacement.LiftClear(popup, _popupLayer, PopupPlacement.OtherPlates(_units.Values, on, camera), camera);
         popup.Pace = Pace;
         _popupLayer.AddChild(popup);
     }

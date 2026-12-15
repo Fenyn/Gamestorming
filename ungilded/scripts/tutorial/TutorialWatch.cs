@@ -83,14 +83,16 @@ internal sealed class TutorialWatch
                 if (_pendingStrike != null) await Guard(FlushStrike);
                 _pendingStrike = StrikeFrom(evt);
                 // The engine applied the damage already; it reports after its DamageDealt plays.
-                return;
+                break;
             case BattleEventType.SpellCast:
-                return;
-            case BattleEventType.MovementStarted when evt.Path == null && evt.Source is { TeamId: not 1 }:
-                _strideStarting = evt.Source;
+                break;
+            default:
+                if (evt.Type == BattleEventType.MovementStarted && evt.Path == null && evt.Source is { TeamId: not 1 })
+                    _strideStarting = evt.Source;
+                await Guard(Compare);
                 break;
         }
-        await Guard(Compare);
+        await Guard(() => _hooks.RaiseEventPresented(evt));
     }
 
     /// <summary>The end of a player action or of the encounter: forced dice the action left unused

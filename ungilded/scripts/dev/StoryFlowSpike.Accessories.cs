@@ -78,8 +78,9 @@ public partial class StoryFlowSpike
         }
         int after = carriers.FindLastIndex(c => c.Sequence == RatsAppearId) + 1;
         var later = carriers.Skip(after).Where(c => c.PlayerActorGlows != null).ToList();
+        // Since the Field beat no line of the Prologue list plays on a set; cutscene_spike covers the sets.
         Check($"the Player's cutscene actor glows on all {later.Count} set lines after Scene 3b",
-            later.Count > 0 && later.All(c => c.PlayerActorGlows == true));
+            later.All(c => c.PlayerActorGlows == true));
     }
 
     private static List<WornFace> RecordWornFaces(PrologueDirector director, Func<PrologueBeat?> beat)

@@ -95,9 +95,30 @@ public partial class UnitVisual3D
         return point;
     }
 
+    private bool _markersHeld;
+
+    /// <summary>The unit shows that it has the turn: it has it and no hold is on.</summary>
+    private bool ShownActive => _active && !_markersHeld;
+
+    /// <summary>Keep the turn crystal, the ring's active colour and the sprite's outline (turn or
+    /// pointer) off while <paramref name="held"/>, as through the intro and after the result.</summary>
+    public void HoldTurnMarker(bool held)
+    {
+        _markersHeld = held;
+        _ring.SetActive(ShownActive);
+        ShowCrystal(_active);
+        RefreshSelection();
+    }
+
+    /// <summary>The sprite's outline: the unit has the turn or the pointer is on it, and no hold is on.</summary>
+    private bool OutlineShown => !_markersHeld && (_active || _focused);
+
+    /// <summary>True while the turn crystal, the ring's active colour or the outline shows.</summary>
+    public bool TurnMarkerShown => _crystal?.Visible == true || _ring.IsActive || OutlineShown;
+
     private void ShowCrystal(bool active)
     {
-        if (_crystal != null) _crystal.Visible = active && !_dead;
+        if (_crystal != null) _crystal.Visible = active && !_dead && !_markersHeld;
     }
 
     private void FadeShadow(float duration)

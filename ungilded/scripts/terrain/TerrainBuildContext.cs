@@ -43,6 +43,30 @@ internal sealed class TerrainBuildContext
     /// so the passes never carry a null case.</summary>
     internal required TileRect GridLines { get; init; }
 
+    /// <summary>Per tile corner, (Width + 1) × (Height + 1) row by row: tiles from open floor
+    /// (<see cref="WallMass"/>). Written as the vertex colour of wall tops, which the ground shader
+    /// darkens by. Null when the theme darkens no mass.</summary>
+    internal float[]? CornerMass { get; init; }
+
+    /// <summary>Tiles in at which the darkening is full.</summary>
+    internal float MassTiles { get; init; } = 1f;
+
+    /// <summary>Tiles in past which wall tops fade to the void colour, and over how many tiles; a
+    /// start of <see cref="float.PositiveInfinity"/> never fades.</summary>
+    internal float MassVoidFrom { get; init; } = float.PositiveInfinity;
+    internal float MassVoidSpan { get; init; } = 1f;
+
+    /// <summary>Vertex colour for a wall top corner at corner (<paramref name="cx"/>, <paramref name="cy"/>):
+    /// red 1 at the floor's edge falling to 0 at <see cref="MassTiles"/>, green 1 falling to 0 over
+    /// the void fade.</summary>
+    internal Color MassColor(int cx, int cy)
+    {
+        float depth = CornerMass![cy * (Width + 1) + cx];
+        float mass = 1f - Mathf.Clamp(depth / Mathf.Max(MassTiles, 0.01f), 0f, 1f);
+        float keep = 1f - Mathf.Clamp((depth - MassVoidFrom) / Mathf.Max(MassVoidSpan, 0.01f), 0f, 1f);
+        return new Color(mass, keep, 1f, 1f);
+    }
+
     /// <summary>Effective surface of one tile.</summary>
     internal SurfaceType SurfaceAt(int x, int y) => EffectiveSurfaces[y * Width + x];
 

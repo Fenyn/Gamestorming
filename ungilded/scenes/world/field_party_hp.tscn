@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+; The party's HP on the field (layer 17): under the battle cut (18), the letterbox (19), the black
+; backdrop (20) and the dialogue box (22). One row per hero, bottom left where the combat hero card
+; sits. FieldPartyHp shows it when a roamer alerts and after a fight, and hides it HoldSeconds later.
+
+[ext_resource type="Script" path="res://scripts/world/FieldPartyHp.cs" id="1_hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_hp_row.tscn" id="2_row"]
+
+[node name="FieldPartyHp" type="CanvasLayer"]
+layer = 17
+script = ExtResource("1_hp")
+RowScene = ExtResource("2_row")
+HoldSeconds = 3.0
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 336.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8

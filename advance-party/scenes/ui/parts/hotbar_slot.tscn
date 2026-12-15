@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hotbar_slot.gd" id="1_slot"]
+
+[node name="HotbarSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(76, 76)
+mouse_filter = 2
+theme_type_variation = &"SlotIdle"
+script = ExtResource("1_slot")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Initials" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"InitialsLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_type_variation = &"CountLabel"
+
+[node name="Facing" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2

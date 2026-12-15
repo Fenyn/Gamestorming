@@ -14,7 +14,8 @@ namespace Ungilded.Story;
 /// transparent. Narration lines show no portrait or name and use <see cref="NarrationVariation"/>.
 /// A line with blank-line paragraph breaks shows one paragraph per page. A click, Enter or Space
 /// first completes the reveal, then advances. Calls made while a sequence plays queue behind it.
-/// While open it holds a <see cref="ModalStack"/> entry and swallows clicks to the board.
+/// While open it holds a <see cref="ModalStack"/> entry and swallows left clicks to the board; the
+/// camera's mouse input (<see cref="StoryInput.IsCameraMouse"/>) passes through.
 /// </summary>
 public partial class DialogueBox : CanvasLayer
 {
@@ -159,10 +160,13 @@ public partial class DialogueBox : CanvasLayer
         GetViewport().SetInputAsHandled();
     }
 
+    /// <summary>The root has mouse filter Pass, so the camera's drag, wheel and right click stay
+    /// unaccepted and reach the combat camera under the box. Every other mouse event stops here,
+    /// and an advance click advances.</summary>
     private void OnRootInput(InputEvent @event)
     {
-        if (!StoryInput.IsAdvanceClick(@event)) return;
-        Advance();
+        if (StoryInput.IsCameraMouse(@event)) return;
+        if (StoryInput.IsAdvanceClick(@event)) Advance();
         _root.AcceptEvent();
     }
 

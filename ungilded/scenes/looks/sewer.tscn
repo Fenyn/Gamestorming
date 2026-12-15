@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/sewer_drips.tscn" id="drips"]
 [ext_resource type="Script" uid="uid://dsm01ur7q3ndp" path="res://scripts/look/LookScene.cs" id="look"]
 [ext_resource type="Script" uid="uid://cfnuc3sqlpqs8" path="res://scripts/look/ScreenOverlay.cs" id="overlay"]
-[ext_resource type="PackedScene" path="res://scenes/props/wall_pipe_sludge.tscn" id="pipe_sludge"]
-[ext_resource type="PackedScene" path="res://scenes/props/wall_pipe_water.tscn" id="pipe_water"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_pipe_sludge_model.tscn" id="pipe_sludge"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_pipe_water_model.tscn" id="pipe_water"]
 [ext_resource type="Shader" uid="uid://bv1nwqju63tys" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
 [ext_resource type="PackedScene" path="res://scenes/props/sewer_sigil.tscn" id="sigil"]
 [ext_resource type="Texture2D" uid="uid://banmuomp4vb8g" path="res://assets/sprites/decor/sewer/block.png" id="tex_block"]
@@ -24,6 +24,24 @@
 [ext_resource type="Texture2D" uid="uid://m5018nk3sui2" path="res://assets/sprites/decor/sewer/slime.png" id="tex_slime"]
 [ext_resource type="Texture2D" uid="uid://bgbthfrnuis8c" path="res://assets/sprites/decor/sewer/stones.png" id="tex_stones"]
 [ext_resource type="PackedScene" path="res://scenes/props/wall_torch.tscn" id="torch"]
+[ext_resource type="Shader" path="res://assets/shaders/decor_sprite.gdshader" id="decor_shader"]
+[ext_resource type="Shader" path="res://assets/shaders/decor_sprite_blend.gdshader" id="decor_blend_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/ladder.png" id="tex_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/ladder_top.png" id="tex_ladder_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/stair_mouth.png" id="tex_stair_mouth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/floor_hole.png" id="tex_floor_hole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/chest.png" id="tex_chest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/sluice_lever.png" id="tex_sluice_lever"]
+[ext_resource type="PackedScene" path="res://scenes/props/climb_shaft.tscn" id="climb_shaft"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_brazier_model.tscn" id="brazier"]
+[ext_resource type="PackedScene" uid="uid://coqku0a0jcgjp" path="res://assets/models/props/torch_bracket.glb" id="bracket_model"]
+[ext_resource type="PackedScene" uid="uid://snqef7f6jbt7" path="res://assets/models/props/sluice_lever.glb" id="lever_model"]
+[ext_resource type="PackedScene" uid="uid://cwo2xiivbr6gm" path="res://assets/models/props/stair_mouth.glb" id="stair_model"]
+[ext_resource type="Shader" path="res://assets/shaders/arch_opening.gdshader" id="arch_opening_shader"]
+[ext_resource type="PackedScene" uid="uid://b6q1wtajp15y8" path="res://assets/models/props/chest.glb" id="chest_model"]
+[ext_resource type="PackedScene" uid="uid://b2hse1kk2bno4" path="res://assets/models/props/ladder.glb" id="ladder_model"]
+[ext_resource type="PackedScene" uid="uid://cynhiaknxqbpf" path="res://assets/models/props/ladder_top.glb" id="ladder_top_model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="prop_mesh_shader"]
 
 [sub_resource type="Gradient" id="ambient_gradient"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -88,6 +106,7 @@ shader_parameter/grain_fps = 8.0
 [sub_resource type="Resource" id="pipe_puddle"]
 script = ExtResource("decor")
 Texture = ExtResource("tex_puddle_large")
+Tint = Color(0.55, 0.6, 0.4, 0.7)
 Size = 0.8
 Flat = true
 Wet = true
@@ -100,6 +119,7 @@ Size = 0.8
 [sub_resource type="Resource" id="board_slime"]
 script = ExtResource("decor")
 Texture = ExtResource("tex_slime")
+Tint = Color(0.55, 0.6, 0.4, 0.7)
 Size = 0.75
 Weight = 1.5
 Flat = true
@@ -168,6 +188,37 @@ script = ExtResource("decor")
 Texture = ExtResource("tex_grate")
 Size = 0.62
 
+[sub_resource type="Resource" id="ladder"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_ladder")
+Size = 0.84
+
+[sub_resource type="Resource" id="ladder_top"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_ladder_top")
+Size = 0.66
+
+[sub_resource type="Resource" id="stair_mouth"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_stair_mouth")
+Size = 2.0
+
+[sub_resource type="Resource" id="climb_hole"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_floor_hole")
+Size = 1.0
+Flat = true
+
+[sub_resource type="Resource" id="chest"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_chest")
+Size = 0.8
+
+[sub_resource type="Resource" id="sluice_lever"]
+script = ExtResource("decor")
+Texture = ExtResource("tex_sluice_lever")
+Size = 0.9
+
 [sub_resource type="Resource" id="board_grate"]
 script = ExtResource("decor")
 Texture = ExtResource("tex_grate")
@@ -223,3 +274,21 @@ BonePieces = [SubResource("board_skull"), SubResource("board_ribs"), SubResource
 RubblePieces = [SubResource("walk_rubble"), SubResource("walk_stones"), SubResource("walk_block"), SubResource("walk_block_small")]
 WallGrate = SubResource("wall_grate")
 FloorGrate = SubResource("board_grate")
+DecorShader = ExtResource("decor_shader")
+DecorBlendShader = ExtResource("decor_blend_shader")
+Ladder = SubResource("ladder")
+LadderTop = SubResource("ladder_top")
+StairMouth = SubResource("stair_mouth")
+ClimbHole = SubResource("climb_hole")
+Chest = SubResource("chest")
+SluiceLever = SubResource("sluice_lever")
+ClimbShaftScene = ExtResource("climb_shaft")
+BrazierScene = ExtResource("brazier")
+TorchBracketModel = ExtResource("bracket_model")
+SluiceLeverModel = ExtResource("lever_model")
+StairMouthModel = ExtResource("stair_model")
+ArchOpeningShader = ExtResource("arch_opening_shader")
+ChestModel = ExtResource("chest_model")
+LadderModel = ExtResource("ladder_model")
+LadderTopModel = ExtResource("ladder_top_model")
+DecorMeshShader = ExtResource("prop_mesh_shader")

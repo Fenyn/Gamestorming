@@ -22,6 +22,12 @@ public sealed partial class FreeplaySession
     public bool CanStudy => Progress.Run != null && !Run.Defeated && Run.Drafts.Count == 0
         && (Run.Current == null || Run.CurrentResolved);
 
+    /// <summary>The hero exists and can act (<see cref="CanAct"/>): unconscious.json "You can't act".</summary>
+    public bool HeroCanAct(string heroId) => Heroes.FirstOrDefault(h => h.Id == heroId) is { } hero && CanAct(hero);
+
+    /// <summary><see cref="PreparationOpen"/> for a hero who can act.</summary>
+    public bool PreparationOpenFor(string heroId) => PreparationOpen && HeroCanAct(heroId);
+
     /// <summary>Learn a Spell needs a merchant to sell the written spell.</summary>
     public bool CanLearnSpells => CanStudy && AtShop;
 
@@ -57,7 +63,7 @@ public sealed partial class FreeplaySession
     /// <summary>Prepare a spellbook spell in one slot while daily preparations are open. The hero is re-prepared at once.</summary>
     public bool PrepareSpell(string heroId, int rank, int slot, string spellId)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build)) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build)) return false;
         if (!FreeplaySpellbook.Assign(build, hero, rank, slot, spellId)) return false;
         Reprepare(hero, build);
         Notice = $"{hero.Name} prepared {FreeplayPreparation.Resolve(spellId)?.ActionName ?? spellId}";
@@ -67,7 +73,7 @@ public sealed partial class FreeplaySession
     /// <summary>Replace the Spell Blending trades while daily preparations are open.</summary>
     public bool SetSpellBlends(string heroId, IReadOnlyList<FreeplayBlend> blends)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build) || !hero.Spellcasting.HasSpellBlending) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build) || !hero.Spellcasting.HasSpellBlending) return false;
         var trades = blends.Select(b => new SpellBlendTrade { SacrificeRank = b.SacrificeRank, BonusRank = b.BonusRank }).ToList();
         if (!hero.Spellcasting.ValidateBlendTrades(trades)) return false;
         build.WizardBook!.Blends = blends.ToList();
@@ -78,7 +84,7 @@ public sealed partial class FreeplaySession
     /// <summary>Staff Nexus: the rank of the prepared spell expended for staff charges; 0 expends none.</summary>
     public bool SetStaffCharge(string heroId, int rank)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build) || rank < 0 || rank > hero.Spellcasting.HighestSlotRank) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build) || rank < 0 || rank > hero.Spellcasting.HighestSlotRank) return false;
         var choice = FreeplayWizardChassis.Choice(build);
         if (FreeplayWizardChassis.Thesis(choice) != ArcaneThesis.StaffNexus) return false;
         choice.StaffChargeRank = rank; build.Wizard = choice;
@@ -89,7 +95,7 @@ public sealed partial class FreeplaySession
     /// <summary>Arcane bond: designate a held, worn or carried item as today's bonded item.</summary>
     public bool SetBondedItem(string heroId, string itemId)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build)) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build)) return false;
         if (FreeplayWizardChassis.BondCandidates(hero).All(item => item.ItemId != itemId)) return false;
         var choice = FreeplayWizardChassis.Choice(build);
         choice.BondedItem = itemId; build.Wizard = choice;
@@ -100,7 +106,7 @@ public sealed partial class FreeplaySession
     /// <summary>Experimental Spellshaping: today's spellshape wizard feat. The hero is rebuilt to grant it.</summary>
     public bool SetDailySpellshape(string heroId, string optionId)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build)) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build)) return false;
         var choice = FreeplayWizardChassis.Choice(build);
         if (FreeplayWizardChassis.Thesis(choice) != ArcaneThesis.ExperimentalSpellshaping
             || FreeplayWizardChassis.DailySpellshapeOptions(hero.Stats.Level, build).All(o => o.Id != optionId)) return false;
@@ -111,7 +117,7 @@ public sealed partial class FreeplaySession
     /// <summary>Split Slot: prepare a second spell in one slot, or clear the split with a null id.</summary>
     public bool SetSplitSlot(string heroId, int rank, int slot, string? spellId)
     {
-        if (!PreparationOpen || Wizard(heroId) is not ({ } hero, { } build)) return false;
+        if (!PreparationOpenFor(heroId) || Wizard(heroId) is not ({ } hero, { } build)) return false;
         var feature = hero.Features.FindFeatureAs<PF2e.RuleEvents.Features.SplitSlotFeature>();
         if (feature == null) return false;
         var book = build.WizardBook!;
@@ -136,7 +142,7 @@ public sealed partial class FreeplaySession
     /// <summary>Spell Substitution: 10 minutes to swap one unspent prepared spell for a spellbook spell at that slot's rank.</summary>
     public bool SubstituteSpell(string heroId, string preparedId, string spellId)
     {
-        if (!CanStudy || Wizard(heroId) is not ({ } hero, _)) return false;
+        if (!CanStudy || !HeroCanAct(heroId) || Wizard(heroId) is not ({ } hero, _)) return false;
         var casting = hero.Spellcasting;
         var prepared = casting.LeveledSpells.FirstOrDefault(s => !s.Spell.IsFocusSpell && s.SpellId == preparedId);
         var source = FreeplayPreparation.Resolve(FreeplayPreparation.BaseId(spellId));
@@ -147,7 +153,9 @@ public sealed partial class FreeplaySession
         if (casting.SchoolSlotSchool is { } school && PreparedSpellbook.IsCurriculum(school, source) && !school.IsCurriculumSpell(replacement))
             school.CurriculumSpells.Add(new LeveledSpellGrant { SpellRank = rank, Spell = replacement });
         if (!SpellSubstitutionRules.Substitute(hero, prepared, replacement)) return false;
+        var resting = BeginIdleRest(hero);
         AdvanceClock(SpellSubstitutionRules.Duration); AdvanceEquipmentTime(SpellSubstitutionRules.Duration);
+        EndIdleRest(resting, SpellSubstitutionRules.Duration);
         Notice = $"{hero.Name} swapped {prepared.ActionName} for {replacement.ActionName}";
         Capture(); return true;
     }
@@ -173,7 +181,7 @@ public sealed partial class FreeplaySession
     /// <summary>Add a spell with one of the book's free picks (gained at 1st level and two per level after).</summary>
     public bool AddToSpellbook(string heroId, string spellId)
     {
-        if (!CanStudy || Wizard(heroId) is not ({ } hero, { } build)) return false;
+        if (!CanStudy || !HeroCanAct(heroId) || Wizard(heroId) is not ({ } hero, { } build)) return false;
         var spell = GrantableSpells(heroId).FirstOrDefault(s => s.SpellId == spellId);
         if (spell == null) return false;
         if (spell.Spell.IsCantrip) build.WizardBook!.Cantrips.Add(spell.SpellId);
@@ -243,7 +251,9 @@ public sealed partial class FreeplaySession
         var book = build.WizardBook!;
         if (result.Learned) book.Learned.Add(spell.SpellId);
         else { book.Failed.RemoveAll(f => f.SpellId == spell.SpellId); book.Failed.Add(new(spell.SpellId, Run.Level)); }
+        var resting = BeginIdleRest(hero);
         AdvanceClock(result.Time); AdvanceEquipmentTime(result.Time);
+        EndIdleRest(resting, result.Time);
         Notice = $"{hero.Name} {(result.Learned ? "learned" : "failed to learn")} {spell.ActionName} · {result.Degree} · {result.Cost} gold";
         Capture(); Rebuild(); Capture();
         return result;

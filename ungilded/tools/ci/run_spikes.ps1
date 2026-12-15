@@ -5,7 +5,8 @@ param(
     [string[]]$Spikes = @(
         'action_catalog', 'action_execution', 'skill_outcome', 'spell_outcome', 'class_bomb_results',
         'spell_isolation', 'character_construction', 'charge_query', 'encounter_lifecycle',
-        'turn_rows', 'combat_events', 'combat_components', 'spatial_rules', 'spell_coverage'),
+        'turn_rows', 'combat_events', 'combat_components', 'spatial_rules', 'spell_coverage',
+        'screen_reader', 'screen_plan', 'party_walk', 'field_segment', 'field_story', 'field_roam', 'prop_model'),
     [int]$TimeoutSeconds = 300,
     [string]$LogDir = (Join-Path ([IO.Path]::GetTempPath()) 'ungilded-spikes')
 )

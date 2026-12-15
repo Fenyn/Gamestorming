@@ -21,6 +21,10 @@ public partial class OrbitCameraRig
     private Tween? _snapTween;
     private float _snapTarget;
 
+    /// <summary>True while a snap or a <see cref="TurnTo(float)"/> eases the yaw. A drag orbit,
+    /// <see cref="CompleteSnap"/> and an instant <see cref="TurnTo(float, double)"/> do not set it.</summary>
+    public bool Turning => _snapTween?.IsValid() == true;
+
     /// <summary>Land a snap still in flight at once, so a camera move that starts now composes
     /// from the final yaw instead of fighting the tween.</summary>
     private void CompleteSnap()
@@ -42,6 +46,7 @@ public partial class OrbitCameraRig
         _snapTween?.Kill();
         RestorePlanningView(true);
         _snapTarget = target;
+        TurnSerial++;
         _snapTween = CreateTween();
         _snapTween.TweenMethod(Callable.From<float>(yaw => { _yaw = yaw; UpdateCameraPose(); }),
             _yaw, target, SnapSeconds).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);

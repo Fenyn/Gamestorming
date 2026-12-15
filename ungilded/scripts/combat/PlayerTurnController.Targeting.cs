@@ -66,7 +66,8 @@ public sealed partial class PlayerTurnController
     }
 
     /// <summary>
-    /// Begin a skill / maneuver / feat action. Self-actions (Parry, Reload) fire immediately;
+    /// Begin a skill / maneuver / feat action. Self-actions (Parry, Reload) fire immediately, except an
+    /// Escape from two or more holders, which first asks for the holder;
     /// move chips (Shielded Stride, Tap into Blood's Step) enter a destination selection; everything
     /// else enters target-a-creature selection (Trip, Demoralize, Battle Medicine, Shove, Tumble
     /// Through, Seek, Lunge, Sudden Charge). Spell-granted commands follow their own plan: at once,
@@ -98,7 +99,7 @@ public sealed partial class PlayerTurnController
             return;
         }
 
-        if (PlayerActionExecutor.IsSelfSkill(actionId))
+        if (PlayerActionExecutor.IsSelfSkill(actionId) && !_exec.SelfSkillPicksTarget(_current!, actionId))
         {
             RunAction(() => _exec.ExecuteSelfSkill(_current!, actionId));
             return;

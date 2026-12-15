@@ -1,6 +1,4 @@
 using Godot;
-using System.Threading;
-using System.Threading.Tasks;
 
 using Ungilded.Settings;
 namespace Ungilded.Combat;
@@ -20,67 +18,6 @@ namespace Ungilded.Combat;
 /// </summary>
 public partial class OrbitCameraRig : Node3D, ICameraFocus
 {
-    private Tween? _introTween;
-    public bool IntroPlaying => _introTween != null;
-    [Export] public double IntroRevealSeconds { get; set; } = 0.65;
-    [Export] public double IntroHoldSeconds { get; set; } = 0.25;
-    [Export] public double IntroSettleSeconds { get; set; } = 0.65;
-
-    public void CancelIntro()
-    {
-        _introTween?.Kill();
-        _introTween = null;
-    }
-
-    /// <summary>Run the intro to its end now: the camera lands on the tactical pose and
-    /// <see cref="PlayIntro"/> returns. The step covers the whole intro twice over, so rounding
-    /// cannot leave the last tweener short.</summary>
-    public void SkipIntro()
-    {
-        if (_introTween?.IsValid() == true)
-            _introTween.CustomStep(2 * (IntroRevealSeconds + IntroHoldSeconds + IntroSettleSeconds));
-    }
-
-    /// <summary>Blend from the outgoing view through a lower reveal, then restore the tactical pose.</summary>
-    public async Task PlayIntro(Transform3D from, float fromFov, CancellationToken token)
-    {
-        token.ThrowIfCancellationRequested();
-        CancelIntro();
-        CompleteSnap();
-        KillFocus();
-        var tactical = _camera.GlobalTransform;
-        float tacticalFov = _camera.Fov;
-        float yaw = _yaw, pitch = _pitch;
-        SetOrbit(yaw - 12f, Mathf.Max(PitchMinDegrees, pitch - 12f));
-        var reveal = _camera.GlobalTransform;
-        SetOrbit(yaw, pitch);
-        _camera.GlobalTransform = from;
-        _camera.Fov = fromFov;
-        _middleDragging = false;
-        _rightHeld = false;
-        var done = new TaskCompletionSource();
-        var tween = CreateTween();
-        _introTween = tween;
-        tween.TweenMethod(Callable.From<float>(t =>
-        {
-            _camera.GlobalTransform = from.InterpolateWith(reveal, t);
-            _camera.Fov = Mathf.Lerp(fromFov, tacticalFov, t);
-        }), 0f, 1f, IntroRevealSeconds).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-        tween.TweenInterval(IntroHoldSeconds);
-        tween.TweenMethod(Callable.From<float>(t => _camera.GlobalTransform = reveal.InterpolateWith(tactical, t)),
-            0f, 1f, IntroSettleSeconds).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-        tween.TweenCallback(Callable.From(() => done.TrySetResult()));
-        try { await done.Task.WaitAsync(token); }
-        finally
-        {
-            if (ReferenceEquals(_introTween, tween))
-            {
-                CancelIntro();
-                _camera.GlobalTransform = tactical;
-                _camera.Fov = tacticalFov;
-            }
-        }
-    }
     [Export] public float PitchMinDegrees { get; set; } = 15f;
     [Export] public float PitchMaxDegrees { get; set; } = 75f;
     [Export] public float ZoomMin { get; set; } = 6f;
@@ -94,8 +31,6 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
 
     /// <summary>Right-button travel (pixels) below which the gesture counts as a click, not a drag.</summary>
     [Export] public float DragThresholdPixels { get; set; } = DefaultDragThresholdPixels;
-    /// <summary>WASD pan speed in meters/second at the ground plane.</summary>
-    [Export] public float PanSpeed { get; set; } = 10f;
 
     [Export] public float InitialYawDegrees { get; set; } = 45f;
     [Export] public float InitialPitchDegrees { get; set; } = 50f;
@@ -135,6 +70,14 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
     private bool _hasBoard;
 
     public Camera3D Camera => _camera;
+
+    /// <summary>Counts the drag motions that have orbited the view. A reader that stores the last
+    /// value it saw learns of a drag that began and ended between two of its own ticks.</summary>
+    public int OrbitSerial { get; private set; }
+
+    /// <summary>Counts the tweened turns (snaps and <see cref="TurnTo(float)"/>) that have started.
+    /// A turn that replaces one in flight counts, though <see cref="Turning"/> never goes false.</summary>
+    public int TurnSerial { get; private set; }
 
     /// <summary>
     /// The trauma-shake node the camera hangs off (rig &gt; ShakePivot &gt; Camera3D) — exposed so the
@@ -235,15 +178,6 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
         if (_turnTarget is { } target) FocusOn(target, FocusSeconds, turnStart: true);
     }
 
-    private Vector3 ClampToBoard(Vector3 target)
-    {
-        if (!_hasBoard) return target;
-        return new Vector3(
-            Mathf.Clamp(target.X, _boardMin.X, _boardMax.X),
-            target.Y,
-            Mathf.Clamp(target.Z, _boardMin.Z, _boardMax.Z));
-    }
-
     private void KillFocus()
     {
         _focusTween?.Kill();
@@ -253,35 +187,17 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
     public override void _Process(double delta)
     {
         UpdateDof(delta);
-        if (IntroPlaying) return;
-        // WASD pans the pivot across the ground plane, camera-relative (W = screen-up).
-        var pan = Vector2.Zero;
-        if (Input.IsKeyPressed(Key.W)) pan.Y -= 1f;
-        if (Input.IsKeyPressed(Key.S)) pan.Y += 1f;
-        if (Input.IsKeyPressed(Key.A)) pan.X -= 1f;
-        if (Input.IsKeyPressed(Key.D)) pan.X += 1f;
-        if (pan == Vector2.Zero) return;
-
-        Pan(pan.Normalized() * PanSpeed * (float)delta);
+        if (IntroPlaying || FlyStep(delta) || HoldStep(delta) || FollowStep(delta)) return;
+        PanStep(delta);
     }
 
-    /// <summary>Manual pan by a screen-relative ground offset (X right, Y down). Takes framing away
-    /// from the presenter's follow until the next turn start.</summary>
-    public void Pan(Vector2 pan)
-    {
-        RestorePlanningView(true);
-        KillFocus();
-        _userPanned = true;
-        float yawRad = Mathf.DegToRad(_yaw);
-        // Camera looks toward -offset; screen-up on the ground plane is the yaw-forward direction.
-        var forward = new Vector3(-Mathf.Sin(yawRad), 0f, -Mathf.Cos(yawRad));
-        var right = new Vector3(-forward.Z, 0f, forward.X);
-        GlobalPosition += forward * -pan.Y + right * pan.X;
-    }
-
+    /// <summary>Only the rig whose camera is current reads input. A parked field rig stays in the tree
+    /// during a fight, after the combat scene, so it would see unhandled input first and consume it.</summary>
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (IntroPlaying) return;
+        if (!_camera.Current) return;
+        UnparkOnInput(@event);
+        if (IntroPlaying || DialogueFramed || Flying) return;
         if (HandleSnapInput(@event))
         {
             GetViewport().SetInputAsHandled();
@@ -336,6 +252,7 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
     {
         _snapTween?.Kill();
         RestorePlanningView(true);
+        OrbitSerial++;
         _yaw -= relative.X * OrbitSensitivity;
         _pitch = Mathf.Clamp(_pitch + relative.Y * OrbitSensitivity, PitchMinDegrees, PitchMaxDegrees);
         UpdateCameraPose();

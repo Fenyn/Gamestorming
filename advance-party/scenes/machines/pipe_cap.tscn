@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/pipe_cap.res" id="1_eq7q5"]
+
+[node name="PipeCap" type="Node3D" unique_id=325335776]
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=1930294153]
+mesh = ExtResource("1_eq7q5")

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_smoke.gdshader" id="1_wrcae"]
+
+[sub_resource type="Gradient" id="Gradient_mspmd"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8lggp"]
+gradient = SubResource("Gradient_mspmd")
+
+[sub_resource type="Curve" id="Curve_i2i3b"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xjgh8"]
+curve = SubResource("Curve_i2i3b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wut87"]
+lifetime_randomness = 0.3
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.02, 0.08)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.4
+initial_velocity_max = 0.7
+gravity = Vector3(0, 0, 0)
+damping_min = 0.1
+damping_max = 0.2
+scale_min = 0.3
+scale_max = 0.45
+scale_curve = SubResource("CurveTexture_xjgh8")
+color_ramp = SubResource("GradientTexture1D_8lggp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kpk73"]
+render_priority = 0
+shader = ExtResource("1_wrcae")
+shader_parameter/tint = Color(0.94, 0.97, 1, 1)
+shader_parameter/opacity = 0.85
+shader_parameter/base_glow = null
+shader_parameter/base_glow_energy = null
+shader_parameter/base_glow_fade = null
+shader_parameter/night_glow = 0.12
+shader_parameter/noise_scale = null
+shader_parameter/softness = null
+shader_parameter/air_lo = null
+shader_parameter/air_hi = null
+shader_parameter/thin_fade = 1.0
+shader_parameter/thick_spread = 0.5
+shader_parameter/drift = null
+shader_parameter/far_from = null
+shader_parameter/far_to = null
+shader_parameter/far_grow = null
+shader_parameter/far_hold = null
+shader_parameter/far_alpha = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_0q574"]
+material = SubResource("ShaderMaterial_kpk73")
+
+[node name="CondenserSteam" type="Node3D" unique_id=1752264686]
+
+[node name="Steam" type="GPUParticles3D" parent="." unique_id=1956340419]
+cast_shadow = 0
+visibility_range_end = 60.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 14
+lifetime = 1.8
+visibility_aabb = AABB(-2, -1, -2, 4, 4, 4)
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_wut87")
+draw_pass_1 = SubResource("QuadMesh_0q574")
+metadata/fx_role = "work"

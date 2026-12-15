@@ -111,6 +111,9 @@ public sealed partial class PlayerActionExecutor
         {
             _runtime.Lifetime.ThrowIfCancellationRequested();
             var result = await action();
+            // A synchronous rule inside the action (a Jump's fall) leaves its damage prompt (Ferocity) as pending
+            // work; the damage lands once the player answers, and plays with this action.
+            await _runtime.Lifetime.DrainAsync();
             await _runner.FlushAsync();
             return result;
         }
@@ -356,7 +359,12 @@ public sealed partial class PlayerActionExecutor
 
     /// <summary>Self-actions (no target) that execute immediately when their chip is pressed.</summary>
     public static bool IsSelfSkill(string id)
-        => SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.Self;
+        => ElixirActions.IsElixirId(id) || SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.Self;
+
+    /// <summary>True when the self chip <paramref name="id"/> asks <paramref name="actor"/> to pick a creature
+    /// first: Escape while two or more creatures hold the actor.</summary>
+    public bool SelfSkillPicksTarget(ICharacter actor, string id)
+        => Query(() => SkillActionCatalog.Get(id)?.PickTargetWhen?.Invoke(actor) == true);
 
     /// <summary>Move-mode chips (enter tile selection, not a target-a-creature flow).</summary>
     public static bool IsMoveSkill(string id)
@@ -369,6 +377,7 @@ public sealed partial class PlayerActionExecutor
         var entries = _skills.GetSkillEntries(character);
         entries.AddRange(_strikes.GetWeaponEntries(character));
         entries.AddRange(_bombs.GetEntries(character));
+        entries.AddRange(ElixirActions.GetEntries(character));
         entries.AddRange(_granted.GetEntries(character));
         return entries;
     });
@@ -435,10 +444,13 @@ public sealed partial class PlayerActionExecutor
         => GrantedActions.IsGranted(actionId) ? ExecuteGrantedAction(actor, actionId, tile)
             : Flushed(() => _skills.ExecuteSkillAction(actor, actionId, tile));
 
-    /// <summary>Execute a self-targeted action that fires immediately (Parry, Reload).</summary>
+    /// <summary>Execute a self-targeted action that fires immediately (Parry, Reload, drinking a carried elixir).</summary>
     public Task<ActionExecutionResult> ExecuteSelfSkill(ICharacter actor, string actionId)
         => GrantedActions.IsGranted(actionId) ? ExecuteGrantedAction(actor, actionId, null)
-            : Flushed(() => _skills.ExecuteSelfSkill(actor, actionId));
+            : ElixirActions.IsElixirId(actionId)
+                ? Query(() => ElixirActions.Resolve(actor, actionId)) is { } elixir
+                    ? Flushed(() => _skills.ExecuteSelfExecution(actor, elixir)) : RejectedTask
+                : Flushed(() => _skills.ExecuteSelfSkill(actor, actionId));
 
     /// <summary>Shielded Stride (feat move token, reaction-free, half-Speed cap).</summary>
     public Task<ActionExecutionResult> ExecuteShieldedStride(ICharacter actor, PF2eVec dest, MovementMode? mode = null)

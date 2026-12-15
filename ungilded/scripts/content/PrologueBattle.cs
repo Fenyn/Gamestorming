@@ -12,6 +12,20 @@ namespace Ungilded.Content;
 /// optional max HP that replaces the stat block's.</summary>
 public sealed record PrologueSpawn(string Anchor, string CreatureId, int? MaxHp = null);
 
+/// <summary>A torch hung by hand on a battle board: its <see cref="Wall"/> tile and the
+/// <see cref="Face"/> that looks onto floor (0 north, 1 east, 2 south, 3 west; north is -y).</summary>
+public readonly record struct BoardTorch(PF2eVec Wall, int Face)
+{
+    /// <summary>The floor tile in front of the face, where the torch's light falls from.</summary>
+    public PF2eVec Floor => Face switch
+    {
+        0 => new PF2eVec(Wall.x, Wall.y - 1),
+        1 => new PF2eVec(Wall.x + 1, Wall.y),
+        2 => new PF2eVec(Wall.x, Wall.y + 1),
+        _ => new PF2eVec(Wall.x - 1, Wall.y),
+    };
+}
+
 /// <summary>
 /// One authored Prologue battle map: the layout, every named tile (party anchors, enemy anchors,
 /// script marks such as flank tiles) and the enemy list. <see cref="ToSetup"/> turns it into a
@@ -31,6 +45,12 @@ public sealed record PrologueBattle
     public string BiomeId { get; init; } = SewerBoard.BiomeId;
     public required IReadOnlyDictionary<string, PF2eVec> Anchors { get; init; }
     public required IReadOnlyList<PrologueSpawn> Enemies { get; init; }
+
+    /// <summary>Torches hung by hand on top of the ones the board's dressing places.</summary>
+    public IReadOnlyList<BoardTorch> Torches { get; init; } = Array.Empty<BoardTorch>();
+
+    /// <summary>Floor tiles a fire bowl stands free on (<see cref="CombatSetup.Braziers"/>).</summary>
+    public IReadOnlyList<PF2eVec> Braziers { get; init; } = Array.Empty<PF2eVec>();
 
     public int Width => Layout.Width;
     public int Height => Layout.Height;
@@ -54,7 +74,7 @@ public sealed record PrologueBattle
         if (enemies.Count != Enemies.Count)
             throw new ArgumentException($"[PrologueBattle] {Id} expects {Enemies.Count} enemies, got {enemies.Count}.");
         var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, RngSeed = rngSeed,
-            MapKey = $"prologue/{Id}" };
+            MapKey = $"prologue/{Id}", Braziers = Braziers };
         setup.Party.Add((player, Anchor(PlayerAnchor)));
         setup.Party.Add((friend, Anchor(FriendAnchor)));
         for (int i = 0; i < enemies.Count; i++)

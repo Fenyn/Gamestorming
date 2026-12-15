@@ -11,14 +11,14 @@ namespace Ungilded.Combat;
 /// Persistent damage in the log, which the engine applies and ticks with no log line or battle
 /// event of its own. Three rows of labels and values:
 ///   gained  (CONDITION)  "The Friend  Persistent bleed 1d4"
-///   tick                 "The Friend  Bleed 2  HP 15 → 13"
+///   tick                 "The Friend  Bleed 2  HP 15 → 13" (<see cref="PersistentTickRow"/>)
 ///   ended   (RECOVERED)  "The Friend  Recovery 16 vs 15  Bleed ends"
 /// The gain sits under the action that caused it; the tick and the recovery come at the creature's
 /// turn end, on rows of their own.
 /// </summary>
 internal sealed partial class CombatLogBridge
 {
-    private const string Gap = "  ";
+    private const string Gap = PersistentTickRow.Gap;
     private const string PersistentLabelPrefix = "Persistent ";
 
     private readonly List<Action> _persistentUnsubscribers = new();
@@ -33,7 +33,14 @@ internal sealed partial class CombatLogBridge
             Action<DamageEvent> damaged = e => OnDamageTaken(unit, e);
             health.OnHealthChanged += changed;
             health.OnDamageTaken += damaged;
-            _persistentUnsubscribers.Add(() => { health.OnHealthChanged -= changed; health.OnDamageTaken -= damaged; });
+            // A tick that temporary HP takes whole raises OnDamageAbsorbed instead.
+            health.OnDamageAbsorbed += damaged;
+            _persistentUnsubscribers.Add(() =>
+            {
+                health.OnHealthChanged -= changed;
+                health.OnDamageTaken -= damaged;
+                health.OnDamageAbsorbed -= damaged;
+            });
         }
         if (unit.Conditions is { } conditions)
         {
@@ -71,8 +78,7 @@ internal sealed partial class CombatLogBridge
         if (_disposed || damage.Result.DamageLabel?.StartsWith(PersistentLabelPrefix, StringComparison.Ordinal) != true) return;
         int after = unit.Health.CurrentHP;
         int before = _shownHp.TryGetValue(unit, out int hp) ? hp : after + damage.Result.TotalDamage;
-        _panel.AppendEntry($"{unit.Name}{Gap}{Title(damage.Result.DamageType)} {damage.Result.TotalDamage}{Gap}HP {before} → {after}",
-            (int)CombatLogSeverity.Info, false);
+        _panel.AppendEntry(PersistentTickRow.Format(unit.Name, damage.Result, before, after), (int)CombatLogSeverity.Info, false);
     }
 
     private void OnRecovery(ICharacter unit, PersistentDamageRecoveryEvent recovery)

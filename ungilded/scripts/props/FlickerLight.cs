@@ -7,6 +7,7 @@ namespace Ungilded.Props;
 /// summed sines, and now and then the flame gutters in a short eased dip. Phase and gutter timing
 /// come from the light's position, so neighbouring torches never breathe together.
 /// </summary>
+[Tool]
 public partial class FlickerLight : OmniLight3D
 {
     /// <summary>Largest energy swing, as a fraction of the authored energy.</summary>
@@ -39,6 +40,28 @@ public partial class FlickerLight : OmniLight3D
     /// <summary>Share of the light that burns, 0 to 1; an owner fades the flame out with it.</summary>
     public float Level { get; set; } = 1f;
 
+    /// <summary>Share of the energy and glow left while the torch's room is not the lit one.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float UnlitShare { get; set; } = 0.3f;
+
+    /// <summary>Seconds the light takes to dim or come back when its room changes.</summary>
+    [Export] public float RoomFadeSeconds { get; set; } = 0.6f;
+
+    private float _room = 1f;
+    private bool _shadows;
+    private Tween? _roomTween;
+
+    /// <summary>Dim the light to <see cref="UnlitShare"/> with its shadow off while its room is not
+    /// the lit one, or bring it back to its authored energy and shadow.</summary>
+    public void SetRoomLit(bool lit)
+    {
+        _roomTween?.Kill();
+        float target = lit ? 1f : UnlitShare;
+        if (lit) ShadowEnabled = _shadows;
+        _roomTween = CreateTween();
+        _roomTween.TweenMethod(Callable.From<float>(v => _room = v), _room, target, RoomFadeSeconds);
+        if (!lit) _roomTween.TweenCallback(Callable.From(() => ShadowEnabled = false));
+    }
+
     private readonly RandomNumberGenerator _rng = new();
     private float _energy;
     private float _range;
@@ -53,6 +76,7 @@ public partial class FlickerLight : OmniLight3D
     {
         _energy = LightEnergy;
         _range = OmniRange;
+        _shadows = ShadowEnabled;
         _rng.Seed = (uint)GD.Hash(GlobalPosition);
         _phase = _rng.RandfRange(0f, Mathf.Tau);
         _driftPhase = _rng.RandfRange(0f, Mathf.Tau);
@@ -62,6 +86,8 @@ public partial class FlickerLight : OmniLight3D
 
     public override void _Process(double delta)
     {
+        // The editor would save the drifting energy and range into the scene.
+        if (Ungilded.Terrain.EditorAuthoring.IsAuthored(this)) return;
         _time += (float)delta;
         float t = _time * Rate * Mathf.Tau;
         float wave = (1f - DriftShare) * Mathf.Sin(t + _phase) + DriftShare * Mathf.Sin(t * DriftRatio + _driftPhase);
@@ -72,7 +98,7 @@ public partial class FlickerLight : OmniLight3D
         }
         float u = (_time - _gutterStart) / GutterSeconds;
         float gutter = u is >= 0f and < 1f ? Mathf.Pow(Mathf.Sin(Mathf.Pi * u), 2f) : 0f;
-        float level = (1f + EnergySwing * wave - GutterDepth * gutter) * Level;
+        float level = (1f + EnergySwing * wave - GutterDepth * gutter) * Level * _room;
         LightEnergy = _energy * level;
         OmniRange = _range * (1f + RangeSwing * wave);
         if (Glow != null) Glow.Modulate = _glow with { A = _glow.A * level };

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; The sewer look for walkable field segments. The halo here dims the rooms the party is not in,
+; so it is lighter than a battle board's halo and the next room still reads. A cool key light
+; keeps unlit floor blue-grey. The dressing hangs torches higher and closer, keeps grates one per
+; 6 tiles, puts bones only in wall niches and lights a channel wall only beside a plank or bend.
+
+[ext_resource type="PackedScene" uid="uid://ptdj5tbryd7c" path="res://scenes/looks/sewer.tscn" id="1_sewer"]
+
+[node name="SewerFieldLook" instance=ExtResource("1_sewer")]
+HaloDesaturate = 0.65
+HaloDarken = 0.65
+HaloFalloffMetres = 3.0
+
+[node name="KeyLight" parent="." index="2"]
+light_energy = 0.2
+
+[node name="Dressing" parent="." index="3"]
+TorchHeight = 1.6
+TorchSpacing = 5
+GrateMinGap = 6
+BonesInNichesOnly = true
+ChannelTorchesAtCrossings = true

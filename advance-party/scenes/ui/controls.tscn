@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/controls_screen.gd" id="1_screen"]
+
+[node name="Controls" type="PanelContainer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenPanelPlain"
+script = ExtResource("1_screen")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Sep" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Rows" type="GridContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="MoveName" type="Label" parent="Box/Rows"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Move" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LookName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Look" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="JumpName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Jump" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SprintName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Sprint" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PrimaryName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Primary" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SecondaryName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Secondary" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InteractName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Interact" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BuildMenuName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="BuildMenu" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RotateName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Rotate" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LampName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Lamp" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InventoryName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Inventory" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ResearchName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Research" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlanetName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Planet" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HotbarName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Hotbar" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MenuName" type="Label" parent="Box/Rows"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Menu" type="HBoxContainer" parent="Box/Rows"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Sep2" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Box"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0

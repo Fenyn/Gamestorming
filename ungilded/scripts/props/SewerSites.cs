@@ -70,6 +70,18 @@ public static class SewerSites
     /// <summary>Walled on three sides.</summary>
     public static bool IsDeadEnd(MapLayout layout, Vector2I t) => WallSides(layout, t).Count >= 3;
 
+    /// <summary>A one-tile alcove in a wall run: walled on three sides, and the floor in front of
+    /// it runs on to both sides, so the alcove is not the end of a corridor.</summary>
+    public static bool IsNiche(MapLayout layout, Vector2I t)
+    {
+        if (!IsOpen(layout, t)) return false;
+        var sides = WallSides(layout, t);
+        if (sides.Count != 3) return false;
+        var front = t + Cardinals.First(d => !sides.Contains(d));
+        var across = new Vector2I(front.Y - t.Y, front.X - t.X);
+        return IsOpen(layout, front + across) && IsOpen(layout, front - across);
+    }
+
     /// <summary>Walled on two sides that meet.</summary>
     public static bool IsInsideCorner(MapLayout layout, Vector2I t)
     {

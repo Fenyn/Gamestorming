@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_smoke.gdshader" id="1_7kf44"]
+
+[sub_resource type="Gradient" id="Gradient_ueisr"]
+offsets = PackedFloat32Array(0, 0.08, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7m466"]
+gradient = SubResource("Gradient_ueisr")
+
+[sub_resource type="Curve" id="Curve_pejbu"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_k8480"]
+curve = SubResource("Curve_pejbu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_huqr4"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 0.15
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.6
+gravity = Vector3(0, 0, 0)
+damping_min = 0.8
+damping_max = 1.2
+scale_min = 0.22
+scale_max = 0.35
+scale_curve = SubResource("CurveTexture_k8480")
+color_ramp = SubResource("GradientTexture1D_7m466")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jb2q"]
+render_priority = 0
+shader = ExtResource("1_7kf44")
+shader_parameter/tint = Color(0.85, 0.93, 1, 1)
+shader_parameter/opacity = 0.8
+shader_parameter/base_glow = null
+shader_parameter/base_glow_energy = null
+shader_parameter/base_glow_fade = null
+shader_parameter/night_glow = 0.12
+shader_parameter/noise_scale = null
+shader_parameter/softness = null
+shader_parameter/air_lo = null
+shader_parameter/air_hi = null
+shader_parameter/thin_fade = null
+shader_parameter/thick_spread = null
+shader_parameter/drift = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_tn3t0"]
+material = SubResource("ShaderMaterial_0jb2q")
+
+[node name="VentPuffSmall" type="Node3D" unique_id=1720130987]
+
+[node name="Puff" type="GPUParticles3D" parent="." unique_id=1078501859]
+cast_shadow = 0
+visibility_range_end = 60.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 7
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.85
+visibility_aabb = AABB(-3, -1, -3, 6, 7, 6)
+process_material = SubResource("ParticleProcessMaterial_huqr4")
+draw_pass_1 = SubResource("QuadMesh_tn3t0")
+metadata/fx_role = "cycle"

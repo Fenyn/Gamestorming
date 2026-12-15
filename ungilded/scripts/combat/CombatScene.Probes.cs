@@ -151,4 +151,7 @@ public partial class CombatScene
 
     /// <summary>Dev use: the combat log as plain text, one line per row.</summary>
     public string LogText => _log.HistoryText;
+
+    /// <summary>Dev use: the roll the dice panel shows, or null.</summary>
+    public Ungilded.UI.CombatRoll? RollShowing => _dice.Showing;
 }

@@ -13,6 +13,7 @@ namespace Ungilded.Props;
 /// The node's origin is the trunk's foot: place it on the ground and the tree stands on it. All
 /// pixel-art draw rules come from <see cref="PixelSprite"/>, the same as unit tokens and tile decor.
 /// </summary>
+[Tool]
 public partial class TreeProp : Node3D
 {
     /// <summary>This kind's texture pool, wired in the scene file.</summary>
@@ -56,6 +57,8 @@ public partial class TreeProp : Node3D
     public override void _Ready()
     {
         var sprite = _sprite = GetNode<Sprite3D>("%Sprite");
+        // The editor would save the rolled sprite settings into the scene.
+        if (EditorAuthoring.IsAuthored(this)) return;
         if (Variants.Length == 0)
         {
             GD.PushError($"[TreeProp] {Name} has no variant textures; nothing to show.");

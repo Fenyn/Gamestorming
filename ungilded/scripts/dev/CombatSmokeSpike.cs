@@ -87,6 +87,7 @@ public partial class CombatSmokeSpike : SpikeBase
         PrepareTorch(setup);
         var scene = CombatScene.Instantiate<CombatScene>();
         AddChild(scene);
+        WatchIntro(scene, shotPath.Length > 0 ? shotPath.GetBaseDir() : "");
         PrepareBestiary(scene);
         scene.StartEncounter(setup);
         var session = scene.Session;
@@ -113,6 +114,7 @@ public partial class CombatSmokeSpike : SpikeBase
         {
             await WaitSeconds(SettleSeconds);
             Check("the board capture saved", SaveViewportCapture(shotPath, ShotSize) == Error.Ok);
+            CheckIntroZoom(scene);
             foreach (var unit in session.Team1.Concat(session.Team2))
                 GD.Print($"[CombatSmoke] {unit.Name} at ({unit.GridPosition.x},{unit.GridPosition.y}): {scene.UnitVisual(unit)?.Presence}");
             string areaShot = OS.GetEnvironment("UNGILDED_AREA_COLOR_SHOT");

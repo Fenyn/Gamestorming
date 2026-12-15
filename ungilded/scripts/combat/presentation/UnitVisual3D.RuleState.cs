@@ -115,7 +115,7 @@ public partial class UnitVisual3D
         _ring.SetTeamColor(team);
         var board = IsInsideTree() ? GlobalTransform * Transform.AffineInverse() : Transform3D.Identity;
         _ring.SetSurface(_character.GridPosition, _character.TileWidth, height, board);
-        _ring.SetActive(_active);
+        _ring.SetActive(ShownActive);
         _sprite.SetSilhouetteColor(team with { A = SilhouetteAlpha });
         _hpBar.SetTeam(team);
     }

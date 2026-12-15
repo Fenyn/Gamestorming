@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_wire.res" id="1_lvdcu"]
+
+[node name="wire" type="MeshInstance3D" unique_id=1104374379]
+mesh = ExtResource("1_lvdcu")

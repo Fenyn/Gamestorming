@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PF2e.Core;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -75,6 +76,10 @@ public sealed record CombatSetup
         init { _gridHeight = value; _sizeAuthored = true; }
     }
 
+    /// <summary>Floor tiles a fire bowl stands free on. Each lights the rules from its own tile, as
+    /// a torch does, and blocks movement into it; sight and effect pass over it.</summary>
+    public IReadOnlyList<PF2eVec> Braziers { get; init; } = Array.Empty<PF2eVec>();
+
     /// <summary>The rules light level where no placed or carried light reaches. Null takes the
     /// biome look's level (sewer darkness, forest daylight), or darkness without a look.</summary>
     public PF2e.Data.LightLevel? AmbientLight { get; init; }
@@ -93,6 +98,11 @@ public sealed record CombatSetup
     /// <summary>A successful Recall Knowledge does not use up the actor's attempt on that species,
     /// so the actor can study it again for the next fact. A failed check still does.</summary>
     public bool RecallAfterSuccess { get; init; }
+
+    /// <summary>When every party member and every foe is down, the rounds go on while a party member is dying or has
+    /// persistent damage (<c>EncounterOutcome.DownedRoundsGoOn</c>); then the fight is a loss if every party member is
+    /// dead and a win if one survived. An unconscious creature's turn passes with no input. Freeplay turns it on.</summary>
+    public bool PlayOutDownedRounds { get; init; }
 
     /// <summary>XP this fight awards on victory: the encounter's total, relative to the party's
     /// level at build time (PF2e RAW - the budget IS the award). 0 for spikes that never award.</summary>
@@ -153,7 +163,7 @@ public sealed record CombatSetup
     }
 
     /// <summary>In-bounds tiles are all standable on a flat board; a layout also has to call it walkable.</summary>
-    private bool IsStandable(PF2eVec p) => Layout == null || Layout.IsWalkable(p.x, p.y);
+    private bool IsStandable(PF2eVec p) => (Layout == null || Layout.IsWalkable(p.x, p.y)) && !Braziers.Contains(p);
 
     private string? FootprintProblem(PF2eVec anchor, int width, HashSet<PF2eVec> occupied)
     {

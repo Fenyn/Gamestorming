@@ -34,7 +34,12 @@ public partial class SkillOutcomeSpike
             arena.Actor.Features.GrantFeature(RogueFeatCatalog.Create("twist-the-knife"));
             arena.Actor.Equipment.MainHandWeapon.WeaponDef.Traits.AddTrait(new TraitDefinition { TraitId = "finesse" });
             arena.Grid.PlaceCreature(arena.Target, new(2, 1)); arena.Target.Health.GrantTempHP(1000);
-            arena.Target.Conditions.AddCondition(ConditionDatabase.Instance.OffGuard); arena.Runtime.Random.EnqueueD20(20);
+            arena.Target.Conditions.AddCondition(ConditionDatabase.Instance.OffGuard);
+            // A plain hit: a critical hit with Sneak Attack can deal twice the target's maximum HP, and massive damage
+            // kills through temporary HP, so the Strike's target would be dead before Twist the Knife.
+            var hit = Ungilded.Tutorial.TutorialHooks.D20For(arena.Actor, arena.Target, DegreeOfSuccess.Success);
+            Check("Twist the Knife: a d20 gives a plain hit", hit != null);
+            arena.Runtime.Random.EnqueueD20(hit ?? 20);
             await arena.Executor.ExecuteStrike(arena.Actor, arena.Target);
             Check("Twist the Knife follows the host's committed Strike", await arena.Executor.ExecuteSkillAction(arena.Actor, "twist-the-knife", arena.Target.GridPosition) == ActionExecutionResult.Completed);
             Check("Twist the Knife applies flat persistent bleed", arena.Target.Conditions.FindPersistentDamage(DamageType.Bleed)?.PersistentDamage.DamageDice.GetAverage()

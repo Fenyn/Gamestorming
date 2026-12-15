@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_spark.gdshader" id="1_6ew5c"]
+
+[sub_resource type="Gradient" id="Gradient_v5pkw"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sooqk"]
+gradient = SubResource("Gradient_v5pkw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1i2b4"]
+lifetime_randomness = 0.3
+emission_shape_offset = Vector3(0, 0, -0.2)
+emission_shape = 1
+emission_sphere_radius = 0.55
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.05
+radial_velocity_min = -0.55
+radial_velocity_max = -0.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.03
+scale_max = 0.05
+color_ramp = SubResource("GradientTexture1D_sooqk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdalp"]
+render_priority = 0
+shader = ExtResource("1_6ew5c")
+shader_parameter/color = Color(0.95, 0.88, 0.75, 1)
+shader_parameter/energy = 1.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_l41c4"]
+material = SubResource("ShaderMaterial_gdalp")
+
+[node name="IntakeSwirl" type="Node3D" unique_id=792708110]
+
+[node name="Motes" type="GPUParticles3D" parent="." unique_id=1888983863]
+cast_shadow = 0
+visibility_range_end = 60.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 18
+lifetime = 1.2
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("ParticleProcessMaterial_1i2b4")
+draw_pass_1 = SubResource("QuadMesh_l41c4")
+metadata/fx_role = "work"

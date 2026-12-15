@@ -1,0 +1,462 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/theme/hud_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/readings_strip.gd" id="3_readings"]
+[ext_resource type="Script" path="res://scripts/ui/day_dial.gd" id="4_dial"]
+[ext_resource type="Script" path="res://scripts/ui/power_readout.gd" id="5_power"]
+[ext_resource type="Script" path="res://scripts/ui/meters_panel.gd" id="6_meters"]
+[ext_resource type="PackedScene" path="res://scenes/ui/parts/meter_bar.tscn" id="7_meter"]
+[ext_resource type="Script" path="res://scripts/ui/hotbar.gd" id="8_hotbar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/parts/hotbar_slot.tscn" id="9_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney_scifi/Extra/crosshair_d.png" id="10_cross"]
+[ext_resource type="Script" path="res://scripts/ui/look_prompt.gd" id="11_prompt"]
+[ext_resource type="Script" path="res://scripts/ui/toast.gd" id="12_toast"]
+[ext_resource type="Script" path="res://scripts/ui/stage_banner.gd" id="13_banner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/build_menu.tscn" id="14_build"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory.tscn" id="15_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/machine_panel.tscn" id="16_machine"]
+[ext_resource type="Script" path="res://scripts/ui/pack_markers.gd" id="17_markers"]
+[ext_resource type="PackedScene" path="res://scenes/ui/research.tscn" id="18_research"]
+[ext_resource type="PackedScene" path="res://scenes/ui/planet.tscn" id="19_planet"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="21_pause"]
+[ext_resource type="Script" path="res://scripts/ui/hover_box.gd" id="22_hover"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tracker.tscn" id="23_tracker"]
+[ext_resource type="Script" path="res://scripts/ui/goal_marker.gd" id="24_goal_marker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/controls.tscn" id="25_controls"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_hud")
+
+[node name="Readings" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 324.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+script = ExtResource("3_readings")
+metadata/hover_beside = true
+
+[node name="Box" type="VBoxContainer" parent="Readings"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Rows" type="VBoxContainer" parent="Readings/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Sep" type="HSeparator" parent="Readings/Box"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Stage" type="VBoxContainer" parent="Readings/Box"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 4
+
+[node name="Caption" type="Label" parent="Readings/Box/Stage"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Name" type="Label" parent="Readings/Box/Stage"]
+layout_mode = 2
+
+[node name="Bar" type="ProgressBar" parent="Readings/Box/Stage"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="TopRight" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Clock" type="PanelContainer" parent="TopRight"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 1
+theme_type_variation = &"HudPanel"
+
+[node name="Row" type="HBoxContainer" parent="TopRight/Clock"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Day" type="Label" parent="TopRight/Clock/Row"]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Dial" type="Control" parent="TopRight/Clock/Row"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_dial")
+
+[node name="Power" type="PanelContainer" parent="TopRight"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 1
+theme_type_variation = &"HudPanel"
+script = ExtResource("5_power")
+
+[node name="Box" type="VBoxContainer" parent="TopRight/Power"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Caption" type="Label" parent="TopRight/Power/Box"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Supply" type="HBoxContainer" parent="TopRight/Power/Box"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="TopRight/Power/Box/Supply"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="TopRight/Power/Box/Supply"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="Demand" type="HBoxContainer" parent="TopRight/Power/Box"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="TopRight/Power/Box/Demand"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="TopRight/Power/Box/Demand"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="None" type="Label" parent="TopRight/Power/Box"]
+layout_mode = 2
+
+[node name="Tracker" parent="TopRight" instance=ExtResource("23_tracker")]
+layout_mode = 2
+
+[node name="Meters" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+script = ExtResource("6_meters")
+
+[node name="Box" type="VBoxContainer" parent="Meters"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Air" parent="Meters/Box" instance=ExtResource("7_meter")]
+layout_mode = 2
+
+[node name="Water" parent="Meters/Box" instance=ExtResource("7_meter")]
+layout_mode = 2
+
+[node name="Food" parent="Meters/Box" instance=ExtResource("7_meter")]
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("8_hotbar")
+
+[node name="Slot1" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot3" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot4" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot5" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot6" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot7" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Slot8" parent="Hotbar" instance=ExtResource("9_slot")]
+layout_mode = 2
+
+[node name="Crosshair" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_cross")
+
+[node name="Prompt" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 36.0
+offset_top = -22.0
+offset_right = 36.0
+offset_bottom = -22.0
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+theme_type_variation = &"PromptPanel"
+script = ExtResource("11_prompt")
+
+[node name="Box" type="VBoxContainer" parent="Prompt"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Name" type="Label" parent="Prompt/Box"]
+layout_mode = 2
+
+[node name="Power" type="Label" parent="Prompt/Box"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="Keys" type="HBoxContainer" parent="Prompt/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Parts" type="VBoxContainer" parent="Prompt/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Blocked" type="Label" parent="Prompt/Box"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="PackMarkers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_markers")
+
+[node name="GoalMarker" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("24_goal_marker")
+
+[node name="Banner" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_top = 0.24
+anchor_right = 1.0
+anchor_bottom = 0.24
+offset_top = -70.0
+offset_bottom = 70.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"BannerLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("13_banner")
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.03, 0.42)
+
+[node name="BuildMenu" parent="." instance=ExtResource("14_build")]
+visible = false
+layout_mode = 1
+
+[node name="Inventory" parent="." instance=ExtResource("15_inv")]
+visible = false
+layout_mode = 1
+
+[node name="MachinePanel" parent="." instance=ExtResource("16_machine")]
+visible = false
+layout_mode = 1
+
+[node name="Research" parent="." instance=ExtResource("18_research")]
+visible = false
+layout_mode = 1
+
+[node name="Planet" parent="." instance=ExtResource("19_planet")]
+visible = false
+layout_mode = 1
+
+[node name="Settings" parent="." instance=ExtResource("20_settings")]
+visible = false
+layout_mode = 1
+
+[node name="Controls" parent="." instance=ExtResource("25_controls")]
+visible = false
+layout_mode = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("21_pause")]
+visible = false
+layout_mode = 1
+
+[node name="Toast" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 56.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 1
+mouse_filter = 2
+theme_type_variation = &"ToastPanel"
+script = ExtResource("12_toast")
+
+[node name="Box" type="VBoxContainer" parent="Toast"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Toast/Box"]
+layout_mode = 2
+theme_type_variation = &"ToastLabel"
+horizontal_alignment = 1
+
+[node name="Hide" type="Timer" parent="Toast"]
+wait_time = 2.0
+one_shot = true
+
+[node name="Notice" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"NoticePanel"
+script = ExtResource("12_toast")
+
+[node name="Box" type="VBoxContainer" parent="Notice"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Notice/Box"]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Notice/Box"]
+layout_mode = 2
+theme_type_variation = &"NoticeLabel"
+horizontal_alignment = 1
+
+[node name="Icons" type="HBoxContainer" parent="Notice/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Hide" type="Timer" parent="Notice"]
+wait_time = 4.0
+one_shot = true
+
+[node name="HoverBox" type="PanelContainer" parent="."]
+visible = false
+top_level = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_type_variation = &"HoverPanel"
+script = ExtResource("22_hover")
+
+[node name="Text" type="Label" parent="HoverBox"]
+layout_mode = 2
+theme_type_variation = &"HoverLabel"
+autowrap_mode = 3

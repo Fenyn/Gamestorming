@@ -1,0 +1,371 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Godot;
+using Ungilded.Settings;
+using Ungilded.Story;
+using Ungilded.World;
+
+namespace Ungilded.Dev;
+
+/// <summary>
+/// The intro's hand-off into the field (design/onboarding/sewer_polish.md, H), from beat 0 on the real
+/// field. The field is built once, behind the narration; the page that reveals it shows the live field
+/// behind its text with no black, while the camera flies the director's
+/// <see cref="PrologueDirector.IntroFlyby"/> in its authored time and lands on the follow pose at the
+/// start screen's yaw as the page fades out; the Field beat starts on the same field, and the party is
+/// held until the camera lands. A second run advances the revealing page early and checks the camera
+/// lands within the path's settle time. A third starts at the Field beat as the F9 menu does and checks
+/// the field opens with no narration and no flight, with the camera where the intro lands it. A fourth
+/// drops the field scene after the run starts and checks the intro builds nothing. Rendered, the first run saves <c>intro_flyby_sheet.png</c> (frames at even times from the end of
+/// the scenery crossfade to the landing), <c>intro_flyby_start.png</c> and <c>intro_flyby_land.png</c>.
+/// UNGILDED_FIELD_STORY=intro runs only these checks.
+/// </summary>
+public partial class FieldStorySpike
+{
+    [Export] public int SheetFrames { get; set; } = 8;
+
+    [Export] public int SheetColumns { get; set; } = 4;
+
+    /// <summary>Size of one frame on the sheet, pixels.</summary>
+    [Export] public Vector2I SheetCell { get; set; } = new(456, 256);
+
+    [Export] public int SheetLabelHeight { get; set; } = 28;
+
+    [Export] public int SheetGap { get; set; } = 8;
+
+    /// <summary>Seconds into the revealing page the second run advances it.</summary>
+    [Export] public float EarlyAdvanceSeconds { get; set; } = 2.5f;
+
+    /// <summary>Seconds a measured flight, settle or page fade may differ from its authored time: a
+    /// frame or two, and the stall of a capture.</summary>
+    [Export] public float FlightToleranceSeconds { get; set; } = 0.25f;
+
+    /// <summary>Longest wait for one intro run, from the first page to the party being free.</summary>
+    [Export] public float IntroTimeoutSeconds { get; set; } = 90f;
+
+    private const float PoseToleranceMetres = 0.05f;
+    private const float PoseToleranceDegrees = 0.5f;
+
+    private static bool IntroOnly => OS.GetEnvironment("UNGILDED_FIELD_STORY") == "intro";
+
+    /// <summary>What one intro run saw. Times are seconds since the revealing page started.</summary>
+    private sealed class IntroTrace
+    {
+        public FieldSegment? Field;
+        public ScreenScene? Room;
+        public Vector4 LitAtReveal;
+        public int Segments;
+        public bool FadeRose, BlackBehind, FreeWhileFlying;
+        public double? AdvancedAt, LandedAt, ClosedAt, FreeAt;
+        public float? PadMiddle;
+        public bool PackHiddenInFlight;
+        public readonly List<(double Clock, float Yaw, float Height)> Flight = new();
+    }
+
+    /// <summary>Luminance (0 to 255) under which a flyby pixel counts as void, and the most of a frame
+    /// that may be void.</summary>
+    [Export] public float VoidLuminance { get; set; } = 10f;
+    [Export] public float MaxVoidShare { get; set; } = 0.32f;
+
+    /// <summary>Least turn, degrees, and drop, metres, of the spiral down onto the party.</summary>
+    private const float SpiralTurnDegrees = 45f, SpiralDropMetres = 8f;
+
+    /// <summary>The spiral runs from this many keys before the end (the transit key, then the drain)
+    /// to the landing.</summary>
+    [Export] public int SpiralKeys { get; set; } = 2;
+
+    private async Task CheckIntro()
+    {
+        var landed = await CheckIntroRun(early: false);
+        await CheckIntroRun(early: true);
+        await CheckFieldJump(landed);
+        await CheckIntroWithoutField();
+    }
+
+    /// <summary>A host that drops the field scene after the run starts, as prologue_run does: the intro
+    /// builds no field and flies nothing, the revealing page shows over black, and the Field beat opens
+    /// the scripted field.</summary>
+    private async Task CheckIntroWithoutField()
+    {
+        var director = PrologueScene!.Instantiate<PrologueDirector>();
+        director.AutoStart = false;
+        director.TitleScenePath = "";
+        director.BoardRevealSeconds = QuickFadeSeconds;
+        director.BlackoutSeconds = QuickFadeSeconds;
+        int segments = 0;
+        void CountSegments(Node node)
+        {
+            if (node is FieldSegment) segments++;
+        }
+        GetTree().NodeAdded += CountSegments;
+        AddChild(director);
+        director.Narration.FadeSeconds = QuickFadeSeconds;
+        DialogueLine? page = null;
+        director.Narration.PageStarted += line => page = line;
+        _ = director.RunAsync();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        director.FieldScene = null;
+        bool revealed = false, overBlack = true;
+        for (float waited = 0; waited < IntroTimeoutSeconds && director.LiveField == null; waited += (float)GetProcessDeltaTime())
+        {
+            if (page is { RevealsSet: true } && director.Narration.IsShowing)
+            {
+                revealed = true;
+                overBlack &= director.Fade.IsOpaque;
+            }
+            if (director.Narration.IsWaiting) director.Narration.Advance();
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        GetTree().NodeAdded -= CountSegments;
+        Check($"field scene dropped after the start: no field is built ({segments}), the revealing page shows over black, and the Field beat opens the scripted field",
+            segments == 0 && revealed && overBlack && director.LiveField is ScriptedFieldStage);
+        director.QueueFree();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    /// <summary>Play the intro from beat 0 to the party being free. Returns the camera's transform
+    /// once the Field beat has started.</summary>
+    private async Task<Transform3D?> CheckIntroRun(bool early)
+    {
+        string tag = early ? "intro, advanced early" : "intro";
+        var director = PrologueScene!.Instantiate<PrologueDirector>();
+        director.AutoStart = false;
+        director.TitleScenePath = "";
+        var trace = new IntroTrace();
+        void CountSegments(Node node)
+        {
+            if (node is FieldSegment) trace.Segments++;
+        }
+        GetTree().NodeAdded += CountSegments;
+        AddChild(director);
+        var path = director.IntroFlyby;
+        Check($"{tag}: the Prologue has an intro flight ({path?.Keys.Count ?? 0} keys, {path?.Seconds ?? 0:0.0} s)",
+            path is { Keys.Count: > 0 });
+        if (path == null)
+        {
+            GetTree().NodeAdded -= CountSegments;
+            director.QueueFree();
+            return null;
+        }
+
+        DialogueLine? page = null;
+        director.Narration.PageStarted += line => page = line;
+        _ = director.RunAsync();
+        bool capture = !early && !Headless;
+        var frames = new List<(double Seconds, Image Frame)>();
+        double clock = 0, firstFrame = director.Narration.SceneryFadeSeconds;
+        for (float waited = 0; waited < IntroTimeoutSeconds && trace.FreeAt == null; waited += (float)GetProcessDeltaTime())
+        {
+            if (page is not { RevealsSet: true })
+            {
+                if (director.Narration.IsWaiting) director.Narration.Advance();
+            }
+            else
+            {
+                if (trace.Field == null) StartTrace(director, trace);
+                else clock += GetProcessDeltaTime();
+                WatchIntro(director, trace, clock);
+                if (trace.PadMiddle == null && clock >= director.Narration.FadeSeconds && director.Narration.IsShowing)
+                    trace.PadMiddle = director.Narration.GetNode<Control>("%Pad").GetGlobalRect().GetCenter().Y
+                        / GetViewport().GetVisibleRect().Size.Y;
+                if (early && trace.AdvancedAt == null && clock >= EarlyAdvanceSeconds && director.Narration.IsWaiting)
+                {
+                    director.Narration.Advance();
+                    trace.AdvancedAt = clock;
+                }
+                if (capture && trace.Field != null && frames.Count < SheetFrames)
+                {
+                    double next = firstFrame + frames.Count * (path.Seconds - firstFrame) / Math.Max(1, SheetFrames - 1);
+                    bool last = frames.Count == SheetFrames - 1;
+                    if (last ? trace.LandedAt != null : clock >= next) frames.Add((clock, Grab()));
+                }
+            }
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        GetTree().NodeAdded -= CountSegments;
+
+        Transform3D? pose = null;
+        if (trace.Field is { } field && IsInstanceValid(field))
+        {
+            CheckIntroTrace(tag, director, path, trace, early);
+            await WaitSeconds(field.RoomFadeSeconds);
+            CheckLitRoom($"{tag}: after the landing", field);
+            var shown = field.Packs.Where(p => p.Visible).Select(p => p.ScreenId).Distinct().ToList();
+            Check($"{tag}: every story pack shows in flight ({!trace.PackHiddenInFlight}); after the landing only the lit room's show ({string.Join(", ", shown)} of {field.Packs.Count} pack creatures' rooms)",
+                field.Packs.Count > 0 && !trace.PackHiddenInFlight && shown.All(s => s == field.ActiveScreen)
+                && field.Packs.Where(p => p.ScreenId == field.ActiveScreen).All(p => p.Visible));
+            pose = field.Camera.Camera.GlobalTransform;
+            if (capture)
+            {
+                if (frames.Count > 0) SaveImage(frames[0].Frame, ShotDirectory, "intro_flyby_start.png");
+                SaveViewportCapture(ShotDirectory.PathJoin("intro_flyby_land.png"));
+                await SaveSheet(frames.Select(f => ($"{f.Seconds:0.0} s", f.Frame)).ToList(), ShotDirectory,
+                    "intro_flyby_sheet.png", SheetColumns, SheetCell, SheetLabelHeight, SheetGap);
+                var voids = frames.Select(f => (f.Seconds, Share: ShareBelow(f.Frame, VoidLuminance))).ToList();
+                Check($"{tag}: every flyby frame shows architecture, no more than {MaxVoidShare:0.00} near-black ({string.Join(", ", voids.Select(v => $"{v.Seconds:0.0} s {v.Share:0.00}"))})",
+                    voids.Count > 0 && voids.All(v => v.Share <= MaxVoidShare));
+            }
+        }
+        else Check($"{tag}: the intro builds the field behind the narration", false);
+        director.QueueFree();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        return pose;
+    }
+
+    private static void StartTrace(PrologueDirector director, IntroTrace trace)
+    {
+        trace.Field = director.IntroField;
+        if (trace.Field == null) return;
+        trace.Room = trace.Field.ScreenNodes.GetValueOrDefault(trace.Field.StartScreen);
+        trace.LitAtReveal = trace.Field.LitRect;
+    }
+
+    private static void WatchIntro(PrologueDirector director, IntroTrace trace, double clock)
+    {
+        if (trace.Field is not { } field || !IsInstanceValid(field)) return;
+        trace.FadeRose |= !director.Fade.IsClear;
+        trace.BlackBehind |= director.Narration.IsShowing && !director.Narration.ShowsSet;
+        bool free = field.Walker is { Frozen: false };
+        if (field.Camera.Flying && free) trace.FreeWhileFlying = true;
+        if (field.Camera.Flying && field.Camera.FlybySeconds > 0)
+        {
+            trace.Flight.Add((field.Camera.FlybyClock, field.Camera.Yaw, field.Camera.Camera.GlobalPosition.Y));
+            trace.PackHiddenInFlight |= field.Packs.Any(p => !p.Visible);
+        }
+        if (trace.LandedAt == null && !field.Camera.Flying) trace.LandedAt = clock;
+        if (trace.ClosedAt == null && !director.Narration.IsShowing) trace.ClosedAt = clock;
+        if (trace.FreeAt == null && free && director.LiveField is FieldStage) trace.FreeAt = clock;
+    }
+
+    private void CheckIntroTrace(string tag, PrologueDirector director, FlybyPath path, IntroTrace trace, bool early)
+    {
+        var field = trace.Field!;
+        var rig = field.Camera;
+        double landed = trace.LandedAt ?? double.NaN, closed = trace.ClosedAt ?? double.NaN, free = trace.FreeAt ?? double.NaN;
+        Check($"{tag}: the field is built once, before the revealing page ({trace.Segments} built)",
+            trace.Segments == 1 && trace.Room != null);
+        Check($"{tag}: every room is lit as the flight starts",
+            field.Rooms.Values.All(r => trace.LitAtReveal.X <= r.Position.X && trace.LitAtReveal.Y <= r.Position.Y
+                && trace.LitAtReveal.Z >= r.End.X && trace.LitAtReveal.W >= r.End.Y));
+        Check($"{tag}: the revealing page shows the live field, and no black comes up until the party is free",
+            !trace.FadeRose && !trace.BlackBehind);
+        if (early)
+        {
+            double settle = landed - (trace.AdvancedAt ?? double.NaN);
+            Check($"{tag}: the camera lands {settle:0.00} s after the advance (settle {path.SettleSeconds:0.00} s)",
+                Math.Abs(settle - path.SettleSeconds) <= FlightToleranceSeconds);
+        }
+        else
+        {
+            Check($"{tag}: the camera flies the path in {landed:0.00} s (authored {path.Seconds:0.00} s)",
+                Math.Abs(landed - path.Seconds) <= FlightToleranceSeconds);
+            CheckSpiral(tag, path, trace);
+        }
+        float anchor = director.Narration.RevealPadAnchor;
+        Check($"{tag}: the revealing page's text sits low ({trace.PadMiddle:0.00} of the height, anchor {anchor:0.00})",
+            trace.PadMiddle is { } middle && Mathf.Abs(middle - anchor) <= 0.02f);
+        Check($"{tag}: the page is gone as the camera lands (gone at {closed:0.00} s, landed at {landed:0.00} s)",
+            Math.Abs(closed - landed) <= FlightToleranceSeconds);
+        Check($"{tag}: the party is held while the camera flies, and free {free - landed:0.00} s after it lands",
+            !trace.FreeWhileFlying && free - landed <= FlightToleranceSeconds);
+        Check($"{tag}: the Field beat starts on the same field and rooms, with no rebuild",
+            director.LiveField is FieldStage { Segment: var live } && live == field
+            && field.ScreenNodes.GetValueOrDefault(field.StartScreen) == trace.Room);
+
+        float startYaw = field.Plan.Screens[field.StartScreen].StartYaw;
+        float distance = ViewPreferences.TryGetCameraDistance(CameraZoomSlot.Exploration, out float stored)
+            ? stored : rig.FollowDistance;
+        distance = Mathf.Clamp(distance, rig.ZoomMin, rig.ZoomMax);
+        Check($"{tag}: the camera lands on the follow pose (yaw {rig.Yaw:0.0} for {startYaw:0}, pitch {rig.Pitch:0.0}, distance {rig.Distance:0.0})",
+            rig.Following && !rig.Flying && SameYaw(rig.Yaw, startYaw)
+            && Mathf.Abs(rig.Pitch - rig.FollowPitchDegrees) < PoseToleranceDegrees
+            && Mathf.Abs(rig.Distance - distance) < PoseToleranceMetres
+            && rig.GlobalPosition.DistanceTo(rig.FollowPoint) < PoseToleranceMetres);
+    }
+
+    /// <summary>From the <see cref="SpiralKeys"/>-th key from the end to the landing the camera turns
+    /// one way round and only comes down: a spiral onto the party, not a turn then a drop.</summary>
+    private void CheckSpiral(string tag, FlybyPath path, IntroTrace trace)
+    {
+        double lastKey = path.Seconds - path.LandSeconds - path.Keys.Skip(1).TakeLast(SpiralKeys - 1).Sum(k => k.Seconds);
+        var leg = trace.Flight.Where(s => s.Clock >= lastKey).ToList();
+        if (leg.Count < 2)
+        {
+            Check($"{tag}: the last leg was sampled ({leg.Count} frames)", false);
+            return;
+        }
+        float turn = Mathf.Wrap(leg[^1].Yaw - leg[0].Yaw, -180f, 180f);
+        float drop = leg[0].Height - leg[^1].Height;
+        var steps = leg.Zip(leg.Skip(1)).ToList();
+        bool oneWay = steps.All(p => Mathf.Wrap(p.Second.Yaw - p.First.Yaw, -180f, 180f) * Mathf.Sign(turn) >= -0.01f);
+        bool down = steps.All(p => p.Second.Height <= p.First.Height + 0.01f);
+        Check($"{tag}: the last {SpiralKeys} legs spiral down onto the party: {Mathf.Abs(turn):0} degrees of turn over {drop:0.0} m of drop, one way round ({oneWay}) and always down ({down})",
+            Mathf.Abs(turn) >= SpiralTurnDegrees && drop >= SpiralDropMetres && oneWay && down);
+    }
+
+    /// <summary>The lit rect is the start screen's room alone.</summary>
+    private void CheckLitRoom(string tag, FieldSegment field)
+    {
+        var lit = field.LitRect;
+        bool onRoom = field.Rooms.TryGetValue(field.StartScreen, out var rect)
+            && lit.IsEqualApprox(new Vector4(rect.Position.X, rect.Position.Y, rect.End.X, rect.End.Y));
+        Check($"{tag} only {field.StartScreen} is lit ({lit})", onRoom && field.ActiveScreen == field.StartScreen);
+    }
+
+    /// <summary>A start at the Field beat, as the F9 menu makes one: the director starts itself there
+    /// as it enters the tree. The field opens with no narration and no flight, and the camera stands
+    /// where the intro landed it.</summary>
+    private async Task CheckFieldJump(Transform3D? landed)
+    {
+        var director = PrologueScene!.Instantiate<PrologueDirector>();
+        int fieldBeat = director.Beats.ToList().FindIndex(b => b.Kind == BeatKind.Field);
+        director.StartBeat = fieldBeat;
+        director.TitleScenePath = "";
+        if (Headless)
+        {
+            director.BoardRevealSeconds = QuickFadeSeconds;
+            director.BlackoutSeconds = QuickFadeSeconds;
+        }
+        int segments = 0;
+        void CountSegments(Node node)
+        {
+            if (node is FieldSegment) segments++;
+        }
+        GetTree().NodeAdded += CountSegments;
+        AddChild(director);
+        bool paged = false;
+        director.Narration.PageStarted += _ => paged = true;
+        bool flew = false;
+        for (float waited = 0; waited < IntroTimeoutSeconds
+            && !(director.LiveField is FieldStage { Segment.Walker.Frozen: false } && director.Fade.IsClear); waited += (float)GetProcessDeltaTime())
+        {
+            flew |= director.LiveField is FieldStage { Segment.Camera.Flying: true };
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        GetTree().NodeAdded -= CountSegments;
+
+        string tag = $"F9 start at the Field beat (beat {fieldBeat})";
+        if (director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { Frozen: false })
+        {
+            Check($"{tag}: the field opens with the party free", false);
+            director.QueueFree();
+            return;
+        }
+        Check($"{tag}: the field opens once with the party free, with no narration and no flight ({segments} built)",
+            segments == 1 && !paged && !flew && !field.Camera.Flying && director.IntroField == null);
+        var camera = field.Camera.Camera.GlobalTransform;
+        float metres = landed is { } at ? at.Origin.DistanceTo(camera.Origin) : float.NaN;
+        float degrees = landed is { } turn
+            ? Mathf.RadToDeg(turn.Basis.GetRotationQuaternion().AngleTo(camera.Basis.GetRotationQuaternion()))
+            : float.NaN;
+        Check($"{tag}: the camera stands where the intro lands it ({metres:0.000} m, {degrees:0.00} degrees apart)",
+            metres < PoseToleranceMetres && degrees < PoseToleranceDegrees);
+        CheckLitRoom($"{tag}:", field);
+        director.QueueFree();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    private static bool SameYaw(float a, float b) => Mathf.Abs(Mathf.Wrap(a - b, -180f, 180f)) < PoseToleranceDegrees;
+}

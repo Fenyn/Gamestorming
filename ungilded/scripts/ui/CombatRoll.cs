@@ -49,6 +49,14 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
 
     public string DcText => DcMasked ? "?" : DC.ToString();
 
+    /// <summary>Every total of a check made again and again (Treat Wounds after a win), oldest first,
+    /// when the roll stands for all of them; empty for a single roll.</summary>
+    public IReadOnlyList<int> Totals { get; init; } = System.Array.Empty<int>();
+
+    /// <summary>A repeated check as values: the check, every total and the last outcome
+    /// ("Medicine 12, 19, success").</summary>
+    public string TriesText => $"{Prefix.Trim().TrimEnd(':')} {string.Join(", ", Totals)}, {Outcome.ToLowerInvariant()}";
+
     /// <summary>The named modifiers that applied, from the engine's modifier stacks. Its roll side is
     /// already inside <see cref="Modifiers"/>' leading bonus unless <see cref="WithBreakdown"/> split it out.</summary>
     public Ungilded.Combat.RollBreakdown Breakdown { get; init; } = Ungilded.Combat.RollBreakdown.None;

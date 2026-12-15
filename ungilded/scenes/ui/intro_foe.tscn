@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+; One kind in the encounter intro's foe list: the name with its count in the display face, the New
+; tag as gold text after it, the comma.
+
+[ext_resource type="Script" path="res://scripts/ui/IntroFoeView.cs" id="1_view"]
+
+[node name="IntroFoe" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_view")
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IntroTitle"
+
+[node name="New" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 2
+
+[node name="NewText" type="Label" parent="New"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IntroTag"
+text = "New"
+vertical_alignment = 1
+
+[node name="Comma" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"IntroTitle"
+text = ","

@@ -4,6 +4,7 @@ using Godot;
 namespace Ungilded.Terrain;
 
 /// <summary>The node <see cref="TileDecor"/> builds: its sprites, kept so a room can recolour them.</summary>
+[Tool]
 public partial class DecorScatter : Node3D
 {
     public List<Sprite3D> Sprites { get; } = new();

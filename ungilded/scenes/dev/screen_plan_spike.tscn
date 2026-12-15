@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/ScreenPlanSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/field.tscn" id="2_field"]
+
+[node name="ScreenPlanSpike" type="Node"]
+script = ExtResource("1_spike")
+PlanDocument = "res://design/world/sewer.md"
+ScreensDirectory = "res://scenes/world/screens"
+FieldScene = ExtResource("2_field")
+RoamerTablesByScreen = Dictionary[String, String]({
+"s1_drop_tunnel": "",
+"s2_ribbed_tunnel": "first",
+"s3_lower_walkway": "first",
+"s4_junction": "rats",
+"s5_collector_walk": "rats",
+"s6_antechamber": "rats",
+"s7_cistern": "deep",
+"s8_approach": "deep",
+"s9_hall": ""
+})
+MaxRoamersPerScreen = 2
+ViciousTable = "deep"
+ViciousDebutSpot = "scene5_flanking"

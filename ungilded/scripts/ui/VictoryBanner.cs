@@ -17,6 +17,15 @@ public partial class VictoryBanner : Control
     [Export] public float ScreenMargin { get; set; } = 32;
     [Export] public float TwoColumnWidth { get; set; } = 560;
 
+    /// <summary>The Continue button's text on a defeat. Empty keeps the button's own text.</summary>
+    [Export] public string DefeatButtonText { get; set; } = "";
+
+    /// <summary>The Continue button's text as the scene authors it.</summary>
+    private string _continueText = "";
+
+    /// <summary>The Continue button's text as shown.</summary>
+    public string ContinueText => _continueButton.Text;
+
     private Label _resultLabel = null!;
     private Button _restartButton = null!;
     private Button _continueButton = null!;
@@ -37,6 +46,7 @@ public partial class VictoryBanner : Control
         _resultLabel = GetNode<Label>("%ResultLabel");
         _restartButton = GetNode<Button>("%RestartButton");
         _continueButton = GetNode<Button>("%ContinueButton");
+        _continueText = _continueButton.Text;
         _figures = GetNode<GridContainer>("%Figures");
         _levelChanges = GetNode<VBoxContainer>("%LevelChanges");
         _summary = GetNode<HFlowContainer>("%Summary");
@@ -55,7 +65,15 @@ public partial class VictoryBanner : Control
 
     public override void _Input(InputEvent @event)
     {
-        if (!IsVisibleInTree() || !_continueButton.Visible || _continueButton.Disabled) return;
+        if (!IsVisibleInTree()) return;
+        if (Flashing)
+        {
+            if (@event is not (InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } or InputEventScreenTouch { Pressed: true })) return;
+            GetViewport().SetInputAsHandled();
+            HideResult();
+            return;
+        }
+        if (!_continueButton.Visible || _continueButton.Disabled) return;
         Vector2 position;
         if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } mouse)
             position = mouse.Position;
@@ -65,6 +83,13 @@ public partial class VictoryBanner : Control
         if (_restartButton.IsVisibleInTree() && _restartButton.GetGlobalRect().HasPoint(position)) return;
         GetViewport().SetInputAsHandled();
         Continue();
+    }
+
+    /// <summary>Continue as the button does, or end the short form.</summary>
+    public void PressContinue()
+    {
+        if (Flashing) HideResult();
+        else Continue();
     }
 
     private void Continue()
@@ -98,16 +123,28 @@ public partial class VictoryBanner : Control
     {
         _reveal?.Kill();
         Visible = false;
+        EndFlash();
         if (!_modalHeld) return;
         _modalHeld = false;
         _hud?.PopModal();
     }
 
-    /// <summary>Display the headline, combat summary and Continue button.</summary>
-    public void ShowResult(string text, Color color, CombatResultsView? view = null)
+    /// <summary>Push the HUD's modal state once while the banner shows.</summary>
+    private void HoldModal()
+    {
+        if (_modalHeld) return;
+        _modalHeld = true;
+        _hud?.PushModal();
+    }
+
+    /// <summary>Display the headline, combat summary and Continue button; a <paramref name="defeat"/>
+    /// labels the button with <see cref="DefeatButtonText"/> when it has one.</summary>
+    public void ShowResult(string text, Color color, CombatResultsView? view = null, bool defeat = false)
     {
         _reveal?.Kill();
+        EndFlash();
         GetNode<Control>("%Frame").Modulate = Colors.White;
+        _continueButton.Text = defeat && DefeatButtonText.Length > 0 ? DefeatButtonText : _continueText;
         _continueButton.Visible = true;
         _continueButton.Disabled = false;
         FitFrame();
@@ -116,11 +153,7 @@ public partial class VictoryBanner : Control
         _resultLabel.AddThemeColorOverride("font_color", color);
         Visible = true;
         _continueButton.GrabFocus();
-        if (!_modalHeld)
-        {
-            _modalHeld = true;
-            _hud?.PushModal();
-        }
+        HoldModal();
     }
 
     public void ShowRewards(CombatResultsView view)

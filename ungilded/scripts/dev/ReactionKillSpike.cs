@@ -23,7 +23,8 @@ namespace Ungilded.Dev;
 /// TurnStarted, that no turn is skipped or repeated, and that the command menu shows only during
 /// a started player turn. Rendered, it saves the round 1 kill: the prompt, the kill, the beat and
 /// the hero's next turn. A second fight kills its only rat with a persistent acid tick at its turn
-/// end (ReactionKillSpike.TickKill.cs).
+/// end (ReactionKillSpike.TickKill.cs). A third has a Shield Block prompt for a Flurry of Blows hit, and a
+/// fourth a Shield Block prompt then an Orc Ferocity prompt on one blow (ReactionKillSpike.Ferocity.cs).
 /// </summary>
 public partial class ReactionKillSpike : SpikeBase
 {
@@ -110,6 +111,7 @@ public partial class ReactionKillSpike : SpikeBase
         GD.Print($"[ReactionKill] timeline: {string.Join(" | ", _timeline)}");
         await RunTickKill(setup, ratDef);
         await RunFlurryShieldBlock(setup);
+        await RunShieldBlockThenFerocity(setup);
         _scene.EndHostedEncounter();
     }
 

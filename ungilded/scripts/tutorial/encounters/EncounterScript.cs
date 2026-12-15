@@ -29,13 +29,22 @@ internal abstract class EncounterScript
 
     public abstract Task<EncounterOutcome> Play();
 
-    /// <summary>Wait for the result once the scripted steps are done.</summary>
+    /// <summary>True when the script plays its own Treat Wounds beat after a win, or the safety
+    /// net's at a later point, so <see cref="Outcome"/> does not run it.</summary>
+    protected virtual bool TreatsWoundsItself => false;
+
+    /// <summary>Wait for the result once the scripted steps are done. A win shows the short Victory
+    /// banner once the death dust is gone, then plays the safety net's Treat Wounds on the board,
+    /// before anything the script plays after it.</summary>
     protected async Task<EncounterOutcome> Outcome()
     {
         S.Unlock();
         S.LetTurnsRun();
         await S.WaitResult();
-        return S.Won ? EncounterOutcome.Victory : EncounterOutcome.Defeat;
+        if (!S.Won) return EncounterOutcome.Defeat;
+        await S.CelebrateWin();
+        if (!TreatsWoundsItself) await TreatWoundsBeat.AfterWin(S);
+        return EncounterOutcome.Victory;
     }
 
     /// <summary>Hand every turn left to <paramref name="turn"/> until the encounter ends. The handler

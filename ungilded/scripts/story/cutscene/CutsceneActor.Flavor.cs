@@ -5,8 +5,9 @@ using Ungilded.Look;
 
 namespace Ungilded.Story.Cutscene;
 
-/// <summary>What an emote bubble showed: the emote and the bubble's foot above the actor's feet.</summary>
-public readonly record struct EmoteRecord(Emote Emote, float Height);
+/// <summary>What an emote bubble showed: the emote, the bubble's foot above the actor's feet, and
+/// metres it sat along the screen's right from the sprite's centre line (toward the head on the field).</summary>
+public readonly record struct EmoteRecord(Emote Emote, float Height, float Lead = 0f);
 
 /// <summary>The actor's small reactions: the speaker hop, the emote bubble, the glow it carries and
 /// its shade in the dark past the lit area.</summary>
@@ -86,7 +87,9 @@ public partial class CutsceneActor
         bubble.Position = Vector3.Up * height;
         _body.AddChild(bubble);
         bubble.Play(emote, Pixel, hold);
-        Emotes.Add(new EmoteRecord(emote, height));
+        float lead = EmoteLeadPixels();
+        bubble.Offset += new Vector2(lead, 0f);
+        Emotes.Add(new EmoteRecord(emote, height, lead * Pixel));
     }
 
     /// <summary>Light or put out the glow, <paramref name="height"/> metres above the feet.</summary>

@@ -1,0 +1,4 @@
+{
+	"mason": {"idle": 1, "hurt": 7, "cast": 9, "win": 4, "lose": 6},
+	"fencer": {"idle": 1, "hurt": 9, "cast": 8, "win": 11, "lose": 4}
+}

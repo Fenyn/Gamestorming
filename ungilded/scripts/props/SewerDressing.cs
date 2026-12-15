@@ -27,6 +27,7 @@ namespace Ungilded.Props;
 /// it. While the camera cuts a wall down (<see cref="TerrainCutaway"/>), the props on it hide.
 /// The placed sigil and the tiles under wet decals stay readable for cutscene staging.
 /// </summary>
+[Tool]
 public partial class SewerDressing : LookDressing
 {
     [Export] public PackedScene? TorchScene { get; set; }
@@ -105,8 +106,19 @@ public partial class SewerDressing : LookDressing
     /// shallower one is a niche, a bay or an apse.</summary>
     [Export] public int PassageDepth { get; set; } = 3;
 
+    /// <summary>decor_sprite.gdshader: decals, wall sprites and bones take the look's halo per pixel,
+    /// so they dim with the floor when the lit rect moves. Null bakes the halo shade in at dress time.</summary>
+    [Export] public Shader? DecorShader { get; set; }
+
+    /// <summary>decor_sprite_blend.gdshader: the same for a decor sprite whose tint is see-through.</summary>
+    [Export] public Shader? DecorBlendShader { get; set; }
+
+    /// <summary>prop_mesh.gdshader: the same for the meshes of a prop model (chest, ladder).</summary>
+    [Export] public Shader? DecorMeshShader { get; set; }
+
     private const int SaltPipe = 0x51A5;
 
+    private DecorPainter? _painter;
     private Node3D? _props;
     private readonly DressLedger _ledger = new();
     private readonly HashSet<Vector2I> _wet = new();
@@ -153,8 +165,11 @@ public partial class SewerDressing : LookDressing
         _wet.Clear();
         _torches.Clear();
         _lights.Clear();
+        _torchLights.Clear();
         _torchNotes.Clear();
         _ledger.Clear();
+        _interactables.Clear();
+        InteractablesGiven = 0;
         Openings = Array.Empty<SewerOpening>();
         WallRuns = Array.Empty<WallRun>();
         if (_props == null) return;
@@ -180,15 +195,19 @@ public partial class SewerDressing : LookDressing
                     reserved.Add(new PF2eVec(mark.X + margin + dx, mark.Y + margin + dy));
         var faces = WallFaces.Chamber(skirt, context.SkirtHeights, FaceRings, MinFaceHeight);
         if (faces.Count == 0) return;
-        var pass = new Pass(context, faces, new WallProps(_props, context.Cutaway, WallInset), new List<Vector3>(), reserved, haloShade);
+        _painter ??= new DecorPainter(DecorShader, DecorBlendShader, DecorMeshShader);
+        var pass = new Pass(context, faces, new WallProps(_props, context.Cutaway, WallInset, _painter), new List<Vector3>(), reserved, haloShade);
         var culverts = CulvertSpans.Find(context).ToList();
         Openings = SewerSites.Openings(skirt, PassageDepth);
         WallRuns = SewerWalls.Runs(faces.Where(f => f.OpenRing <= TorchRings));
 
         var sigil = PlaceSigil(pass, anchors);
+        PlaceAuthoredTorches(pass, sigil);
         Skeleton = SewerMarks.Place(pass.Props, _props, context, faces,
             new SewerMarkArt(WaterPipeScene, PipePuddle, WallGrate, SlumpedSkeleton, FloorGrate, PipeStain, SkeletonLean),
             pass.Taken, haloShade, _ledger);
+        PlaceClimbs(pass);
+        PlaceAuthoredProps(pass);
         CulvertArches.Place(_props, context, new ArchShape(ArchSpring, ArchCrown, ArchDepth, ArchSegmentsPerTile));
         if (FlowScene != null) CulvertFlows.Place(_props, context, FlowScene, WaterFlowColor, SludgeFlowColor, FlowLift);
         if (ChannelMistScene != null) ChannelMist.Place(_props, context, ChannelMistScene, WaterMistColor, SludgeMistColor);
@@ -218,78 +237,5 @@ public partial class SewerDressing : LookDressing
         Sigil = pass.Props.AddScene(SigilScene, face, at, pass.Shade(face.OpenRing)) as SewerSigil;
         pass.Taken.Add(at);
         return face;
-    }
-
-    private void PlacePipes(Pass pass)
-    {
-        int margin = pass.Margin;
-        var layout = pass.Layout;
-        var faces = pass.Faces;
-
-        // One sludge pipe at the middle of each stretch of wall the sludge runs along.
-        if (SludgePipeScene != null)
-        {
-            foreach (var run in StraightRuns(faces.Where(f => layout.GetTile(f.Open.x, f.Open.y) == TileRole.DifficultTerrain)))
-            {
-                var face = run[run.Count / 2];
-                var at = face.Foot(margin) + WallProps.Out(face) * WallInset;
-                if (Crowded(at, pass.Taken)) continue;
-                pass.Props.AddScene(SludgePipeScene, face, at, pass.Shade(face.OpenRing));
-                pass.Props.AddStain(PipeStain, face, margin, pass.Shade(face.OpenRing));
-                pass.Taken.Add(at);
-            }
-        }
-
-        // One water pipe on each long far wall (the two the opening camera faces), over board floor.
-        if (WaterPipeScene == null) return;
-        foreach (var normal in new[] { new Vector2I(1, 0), new Vector2I(0, 1) })
-        {
-            var wall = faces.Where(f => f.Normal == normal && f.OpenRing == 0).OrderBy(SewerWalls.Along).ToList();
-            if (wall.Count < WaterPipeMinWall) continue;
-            var candidates = wall.Skip(2).Take(wall.Count - 4)
-                .Where(f => layout.GetTile(f.Open.x, f.Open.y) == TileRole.Ground && !pass.Reserved.Contains(f.Open))
-                .ToList();
-            if (candidates.Count == 0) continue;
-            int pick = (int)(MapHash.Hash01(normal.X, normal.Y, layout.Seed + SaltPipe) * candidates.Count) % candidates.Count;
-            var face = candidates[pick];
-            var at = face.Foot(margin) + WallProps.Out(face) * WallInset;
-            if (Crowded(at, pass.Taken)) continue;
-            pass.Props.AddScene(WaterPipeScene, face, at, pass.Shade(face.OpenRing));
-            pass.Props.AddStain(PipeStain, face, margin, pass.Shade(face.OpenRing));
-            pass.Taken.Add(at);
-            if (PipePuddle != null)
-            {
-                var spot = face.Foot(margin) + WallProps.Out(face) * SewerMarks.PuddleOut;
-                FloorClutter.AddDecal(_props!, PipePuddle, spot, 0, pass.Shade(face.OpenRing));
-                var tile = pass.Board(face.Open);
-                _ledger.Add(new DressPlacement(DressKind.Puddle, tile, tile, new Vector2(spot.X, spot.Z), OutfallReason));
-            }
-            pass.Reserved.Add(face.Open);
-        }
-    }
-
-    private bool Crowded(Vector3 at, List<Vector3> taken)
-        => taken.Any(t => new Vector2(t.X - at.X, t.Z - at.Z).Length() < WallPropGap);
-
-    /// <summary>Faces split into straight runs: same normal, same wall line, consecutive tiles.</summary>
-    private static List<List<WallFace>> StraightRuns(IEnumerable<WallFace> faces)
-    {
-        var runs = new List<List<WallFace>>();
-        foreach (var group in faces.GroupBy(f => (f.Normal, SewerWalls.Line(f))))
-        {
-            List<WallFace>? run = null;
-            int last = int.MinValue;
-            foreach (var face in group.OrderBy(SewerWalls.Along))
-            {
-                if (run == null || SewerWalls.Along(face) != last + 1)
-                {
-                    run = new List<WallFace>();
-                    runs.Add(run);
-                }
-                run.Add(face);
-                last = SewerWalls.Along(face);
-            }
-        }
-        return runs;
     }
 }

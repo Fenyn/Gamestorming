@@ -1,0 +1,400 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/seat_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mana_bar.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/icons/ui/heart.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/icons/skills/bulwark.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/icons/ui/ward.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/icons/skills/riposte.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/icons/ui/daze.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/marks/hex.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/gems/red.png" id="10"]
+
+[sub_resource type="StyleBoxFlat" id="ChipBox"]
+content_margin_left = 3.0
+content_margin_top = 0.0
+content_margin_right = 3.0
+content_margin_bottom = 0.0
+bg_color = Color(0.19607843, 0.2, 0.3254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6078431, 0.67058825, 0.69803923, 1)
+
+[node name="SeatPanel" type="Control"]
+custom_minimum_size = Vector2(204, 108)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 204.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Shadow" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 206.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(0.09411765, 0.07843138, 0.14509805, 1)
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 204.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_type_variation = &"SeatPanel"
+
+[node name="Side" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_right = 78.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="PortraitFrame" type="Panel" parent="Side"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_type_variation = &"PortraitFrame"
+
+[node name="Portrait" type="TextureRect" parent="Side"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 10.0
+offset_right = 68.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Chips" type="HBoxContainer" parent="Side"]
+layout_mode = 0
+offset_top = 82.0
+offset_right = 72.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Ward" type="HBoxContainer" parent="Side/Chips"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Icon" type="TextureRect" parent="Side/Chips/Ward"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Riposte" type="HBoxContainer" parent="Side/Chips"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Icon" type="TextureRect" parent="Side/Chips/Riposte"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Side/Chips/Riposte"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "2"
+
+[node name="Daze" type="HBoxContainer" parent="Side/Chips"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Icon" type="TextureRect" parent="Side/Chips/Daze"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Side/Chips/Daze"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "1"
+
+[node name="Hex" type="HBoxContainer" parent="Side/Chips"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Icon" type="TextureRect" parent="Side/Chips/Hex"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Side/Chips/Hex"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "1"
+
+[node name="Info" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 84.0
+offset_right = 204.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Info"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 78.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_type_variation = &"TitleLabel"
+text = "Mason"
+
+[node name="GuardRow" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 5.0
+offset_right = 116.0
+offset_bottom = 21.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/GuardRow"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Info/GuardRow"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 3.0
+offset_right = 36.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "4"
+
+[node name="GuardFloatAnchor" type="Control" parent="Info"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 6.0
+offset_right = 63.0
+offset_bottom = 7.0
+mouse_filter = 2
+
+[node name="HpRow" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 26.0
+offset_right = 120.0
+offset_bottom = 42.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/HpRow"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Bar" parent="Info/HpRow" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 11.0
+
+[node name="Value" type="Label" parent="Info/HpRow"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 2.0
+offset_right = 120.0
+offset_bottom = 13.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "62/70"
+
+[node name="FloatAnchor" type="Control" parent="Info/HpRow"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = -8.0
+offset_right = 53.0
+offset_bottom = -7.0
+mouse_filter = 2
+
+[node name="Mana0" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 46.0
+offset_right = 120.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/Mana0"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Bar" parent="Info/Mana0" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 11.0
+kind = 1
+
+[node name="Value" type="Label" parent="Info/Mana0"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 3.0
+offset_right = 120.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "0/30"
+
+[node name="Mana1" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 61.0
+offset_right = 120.0
+offset_bottom = 77.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/Mana1"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Bar" parent="Info/Mana1" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 11.0
+kind = 1
+
+[node name="Value" type="Label" parent="Info/Mana1"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 3.0
+offset_right = 120.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "0/30"
+
+[node name="Mana2" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 76.0
+offset_right = 120.0
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/Mana2"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Bar" parent="Info/Mana2" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 11.0
+kind = 1
+
+[node name="Value" type="Label" parent="Info/Mana2"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 3.0
+offset_right = 120.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "0/30"
+
+[node name="Mana3" type="Control" parent="Info"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 91.0
+offset_right = 120.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Info/Mana3"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Bar" parent="Info/Mana3" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 11.0
+kind = 1
+
+[node name="Value" type="Label" parent="Info/Mana3"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 3.0
+offset_right = 120.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+text = "0/30"
+
+[node name="Fx" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 204.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="Chip" type="Label" parent="Info"]
+visible = false
+layout_mode = 0
+offset_left = 46.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_type_variation = &"BoldLabel"
+theme_override_styles/normal = SubResource("ChipBox")
+text = "Extra turn"

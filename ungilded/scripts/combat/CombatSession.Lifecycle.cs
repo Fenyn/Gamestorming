@@ -49,6 +49,7 @@ public sealed partial class CombatSession
         if (_turnManager != null)
         {
             _turnManager.OnTurnStart -= HandleTurnStart;
+            _turnManager.OnActionsRegained -= HandleActionsRegained;
             _turnManager.OnTurnResumed -= HandleTurnResumed;
             foreach (var c in _team1.ToArray()) clean(() => UnsubscribeCharacter(c, clean));
             foreach (var c in _team2.ToArray()) clean(() => UnsubscribeCharacter(c, clean));

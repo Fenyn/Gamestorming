@@ -11,10 +11,12 @@ namespace Ungilded.Dev;
 /// <summary>
 /// Story layer check. Headless it loads every dialogue sequence and checks empty text, speaker names
 /// and narration flags; checks both portrait sets; runs the
-/// Prologue director through every beat with <see cref="StubEncounterRunner"/> and checks the beat
-/// order, the runner calls and the backdrop behind each line; checks who carries or wears the
+/// Prologue director through every beat with <see cref="StubEncounterRunner"/> and
+/// <see cref="ScriptedFieldStage"/> and checks the beat order, the field and runner calls and the
+/// backdrop behind each line; checks who carries or wears the
 /// spectacles on each line; prepares Encounter 2 with the real runner and checks the glow on the
-/// hero tokens through Scene 3b; and checks the tutorial popup queue.
+/// hero tokens through Scene 3b; checks the combat camera turns under the tips and the dialogue box
+/// in Encounter 1 (StoryFlowSpike.Camera.cs); and checks the tutorial popup queue.
 /// Rendered, it also saves the title, narration, dialogue, token glow and popup captures.
 /// </summary>
 public partial class StoryFlowSpike : SpikeBase
@@ -40,23 +42,34 @@ public partial class StoryFlowSpike : SpikeBase
 
     private static readonly string[] Speakers = { "The Player", "The Friend" };
 
-    /// <summary>Beat starts and runner calls in the order spec section 1 plays them.</summary>
+    /// <summary>Beat starts, field calls and runner calls in the order spec section 1 plays them, with
+    /// the scripted field firing each spot's trigger in list order.</summary>
     private static readonly string[] ExpectedTrace =
     {
         "narration:tutorial_narrative_intro",
-        "dialogue:tutorial_scene1_sewer_banter:set",
-        "dialogue:tutorial_scene2_rat_encounter:board", "prepare 1",
-        "encounter:1", "run 1", "release 1",
-        "dialogue:tutorial_scene3_post_enc1:set",
-        "dialogue:tutorial_scene3_rats_appear:board", "prepare 2",
-        "encounter:2", "run 2", "release 2",
-        "dialogue:tutorial_scene4_dead_truthseeker:set",
-        "dialogue:tutorial_scene5_flanking:set",
-        "encounter:3", "prepare 3", "run 3", "release 3",
-        "dialogue:tutorial_scene6_post_enc3:set",
-        "dialogue:tutorial_scene7_boss_chamber:set",
-        "encounter:4", "prepare 4", "run 4", "release 4",
+        "field:s1_drop_tunnel", "field open",
+        "dialogue:tutorial_scene1_sewer_banter:field",
+        "dialogue:tutorial_scene2_rat_encounter:field",
+        "encounter:1", "field suspend", "prepare 1", "run 1", "release 1", "field resume",
+        "dialogue:tutorial_scene3_post_enc1:field",
+        "dialogue:tutorial_scene3_rats_appear:field",
+        "encounter:2", "field suspend", "prepare 2", "run 2", "release 2", "field resume",
+        "dialogue:tutorial_scene4_dead_truthseeker:field",
+        "dialogue:tutorial_scene5_flanking:field",
+        "encounter:3", "field suspend", "prepare 3", "run 3", "release 3", "field resume",
+        "dialogue:tutorial_scene6_post_enc3:field",
+        "dialogue:tutorial_scene7_boss_chamber:field",
+        "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field close",
     };
+
+    /// <summary>Record the scripted field's calls into <paramref name="trace"/>.</summary>
+    private static void TraceField(PrologueDirector director, List<string> trace) =>
+        director.FieldOpened += stage =>
+        {
+            if (stage is not ScriptedFieldStage scripted) return;
+            trace.AddRange(scripted.Calls);
+            scripted.Called += trace.Add;
+        };
 
     protected override string Banner => "==================== STORY FLOW SPIKE ====================";
 
@@ -112,18 +125,26 @@ public partial class StoryFlowSpike : SpikeBase
         }
     }
 
-    /// <summary>The title opens the Prologue, the Prologue returns to the title, and the title is the main scene.</summary>
+    /// <summary>The title's Tutorial button opens this scripted scene and its Prologue button the
+    /// same beats with the scripts off; the Prologue returns to the title; the title is the main scene.</summary>
     private void CheckSceneLinks()
     {
         var title = TitleScene!.Instantiate<TitleScreen>();
         var director = PrologueScene!.Instantiate<PrologueDirector>();
-        Check($"the title's Prologue button loads {title.PrologueScenePath}",
-            title.PrologueScenePath == PrologueScene.ResourcePath);
+        Check($"the title's Tutorial button loads {title.TutorialScenePath}",
+            title.TutorialScenePath == PrologueScene.ResourcePath);
+        Check("the Tutorial's runner plays the scripted fights",
+            director.GetChildren().OfType<Tutorial.Encounters.PrologueEncounterRunner>().FirstOrDefault() is { Scripted: true });
+        var free = ResourceLoader.Load<PackedScene>(title.PrologueScenePath)?.Instantiate() as PrologueDirector;
+        Check($"the title's Prologue button loads {title.PrologueScenePath}: the same beats with the scripts off",
+            free != null && free.Beats.Count == director.Beats.Count && free.FieldScene == director.FieldScene
+            && free.GetChildren().OfType<Tutorial.Encounters.PrologueEncounterRunner>().FirstOrDefault() is { Scripted: false });
         Check($"the Prologue ends on {director.TitleScenePath}", director.TitleScenePath == TitleScene.ResourcePath);
         Check("the title is the main scene",
             ProjectSettings.GetSetting("application/run/main_scene").AsString() == TitleScene.ResourcePath);
         title.Free();
         director.Free();
+        free?.Free();
     }
 
     private async Task CheckDirectorRun()
@@ -133,6 +154,7 @@ public partial class StoryFlowSpike : SpikeBase
         director.TitleScenePath = "";
         director.BoardRevealSeconds = QuickFadeSeconds;
         director.BlackoutSeconds = QuickFadeSeconds;
+        director.FieldScene = null;
         AddChild(director);
         director.Narration.FadeSeconds = QuickFadeSeconds;
 
@@ -144,11 +166,12 @@ public partial class StoryFlowSpike : SpikeBase
         bool backdropsRight = true;
         director.BeatStarted += (_, b) => { beat = b; trace.Add(b.Describe()); };
         stub.Called += trace.Add;
+        TraceField(director, trace);
         director.Narration.PageStarted += _ => Count(linesShown, beat);
         director.Dialogue.LineStarted += _ =>
         {
             Count(linesShown, beat);
-            bool board = beat?.Sequence?.Backdrop is DialogueBackdrop.Board or DialogueBackdrop.Set;
+            bool board = beat?.Backdrop is DialogueBackdrop.Board or DialogueBackdrop.Set or DialogueBackdrop.Field;
             if (board ? !director.Fade.IsClear : !director.Fade.IsOpaque)
             {
                 backdropsRight = false;
@@ -172,7 +195,7 @@ public partial class StoryFlowSpike : SpikeBase
         Check("the director ran every beat", run.IsCompletedSuccessfully && finished);
         Check($"beat order and runner calls match the spec ({trace.Count} entries)", trace.SequenceEqual(ExpectedTrace));
         if (!trace.SequenceEqual(ExpectedTrace)) GD.Print("  trace: " + string.Join(" | ", trace));
-        Check("each line showed over its backdrop (black or board)", backdropsRight);
+        Check("each line showed over its backdrop (black, or clear over the board, set or field)", backdropsRight);
         foreach (var b in director.Beats.Where(b => b.Sequence != null))
         {
             linesShown.TryGetValue(b.Sequence!.Id, out int shown);

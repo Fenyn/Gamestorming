@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using PF2e.MapGen;
 using Ungilded.Content;
 using Ungilded.Look;
 using Ungilded.Terrain;
@@ -10,7 +11,8 @@ namespace Ungilded.Props;
 
 /// <summary>Torches mark the way: one beside each passage mouth and each culvert, and one every
 /// <see cref="TorchSpacing"/> tiles along a long unbroken chamber wall. An authored halo with
-/// torch marks (<see cref="SewerBoard.TorchMark"/>) gets its marked torches and no others.</summary>
+/// torch marks (<see cref="SewerBoard.TorchMark"/>) gets its marked torches and no others, and so
+/// does a field screen with authored torches (<see cref="DressingContext.Torches"/>).</summary>
 public partial class SewerDressing
 {
     /// <summary>Hang torches at all. Off leaves the boards to the key light and the lantern.</summary>
@@ -21,6 +23,38 @@ public partial class SewerDressing
 
     /// <summary>Height of a torch standing on a cut wall's stub, metres above the stub top.</summary>
     [Export] public float StubTorchLift { get; set; } = 0.3f;
+
+    /// <summary>Fire bowl standing on the floor in place of an authored torch whose wall every view
+    /// that shows it cuts, and how far out from the wall's foot it stands, metres. Null puts the
+    /// torch on the stub.</summary>
+    [Export] public PackedScene? BrazierScene { get; set; }
+    [Export] public float BrazierOut { get; set; } = 0.35f;
+
+    /// <summary>The wall bracket model under a torch's flame (torch_bracket.glb: back plate on the
+    /// wall face at its origin, front toward −Z, a wooden shaft with a pitch head standing in its
+    /// ring), the ring's centre in the model's own space, and how far below the flame sprite's
+    /// centre that ring sits, metres. The drop puts the fire's foot inside the head. Null keeps the
+    /// flame sprite alone.</summary>
+    [Export] public PackedScene? TorchBracketModel { get; set; }
+    [Export] public Vector3 TorchBracketRing { get; set; } = new(0f, 0f, -0.16f);
+    [Export] public float TorchBracketDrop { get; set; } = 0.3f;
+
+    /// <summary>Put the bracket model under the torch's flame and bring the flame out to its ring.
+    /// It casts no shadow: lit by its own flame from a hand's width away, it threw a long smear
+    /// down the wall.</summary>
+    private void AddBracket(Node3D torch)
+    {
+        if (TorchBracketModel?.Instantiate() is not Node3D bracket || torch.GetNodeOrNull<Node3D>("%Flame") is not { } flame) return;
+        // The torch's +Z points out of the wall and its origin stands WallInset in front of it; the
+        // model, turned half round, puts its ring TorchBracketRing.Z out from its plate.
+        flame.Position = new Vector3(0f, flame.Position.Y, -TorchBracketRing.Z - WallInset);
+        bracket.Transform = new Transform3D(new Basis(Vector3.Up, Mathf.Pi),
+            new Vector3(0f, -TorchBracketDrop - TorchBracketRing.Y, TorchBracketRing.Z));
+        flame.AddChild(bracket);
+        foreach (var mesh in bracket.FindChildren("*", nameof(MeshInstance3D), true, false).OfType<MeshInstance3D>())
+            mesh.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        _painter?.PaintModel(bracket);
+    }
 
     /// <summary>Torches hang on faces looking onto floor at most this many rings out.</summary>
     [Export] public int TorchRings { get; set; } = 1;
@@ -38,18 +72,33 @@ public partial class SewerDressing
     /// +x, +z side). A wall torch prefers a face this view shows.</summary>
     [Export(PropertyHint.Range, "0,3,1")] public int OpeningQuadrant { get; set; }
 
+
     private readonly List<string> _torchNotes = new();
     private readonly List<PlacedLight> _lights = new();
+    private readonly List<PlacedTorch> _torchLights = new();
 
     /// <summary>Each torch's rule light and the board tile it looks onto.</summary>
     public override IReadOnlyList<PlacedLight> PlacedLights => _lights;
 
+    /// <summary>Each torch's flickering light and the board tile it looks onto. A field host dims
+    /// the torches of the rooms the party is not in through <see cref="FlickerLight.SetRoomLit"/>.</summary>
+    public override IReadOnlyList<PlacedTorch> TorchLights => _torchLights;
+
     /// <summary>Per mouth, where its torch went or why every jamb was refused.</summary>
     public IReadOnlyList<string> TorchNotes => _torchNotes;
+
+    /// <summary>A screen's hand-placed torches. They go up before the pipes, grates and marks, so
+    /// those keep their gap from a torch instead of taking its wall; only the sigil's wall refuses one.</summary>
+    private void PlaceAuthoredTorches(Pass pass, WallFace? sigil)
+    {
+        if (!TorchesEnabled || TorchScene == null || pass.Context.Torches is not { Count: > 0 } authored) return;
+        foreach (var torch in authored) LightAuthored(pass, torch, sigil);
+    }
 
     private void PlaceTorches(Pass pass, WallFace? sigil)
     {
         if (!TorchesEnabled || TorchScene == null) return;
+        if (pass.Context.Torches is { Count: > 0 } && pass.Context.AuthoredRooms == null) return;
         var marks = pass.Context.Skirt.Plan?.Marks.Where(m => m.Kind == SewerBoard.TorchMark).ToList();
         if (marks is { Count: > 0 })
         {
@@ -73,7 +122,7 @@ public partial class SewerDressing
                 // A face the opening view shows first; then a pier front before the back of a bay.
                 var piers = run.Piers.ToHashSet();
                 var order = piers.Concat(run.Bays)
-                    .OrderBy(f => ShownFrom(pass, f, OpeningQuadrant) ? 0 : 1)
+                    .OrderBy(f => Favoured(pass, f, OpeningQuadrant))
                     .ThenBy(f => piers.Contains(f) ? 0 : 1)
                     .ThenBy(f => Mathf.Abs(SewerWalls.Along(f) - target)).ThenBy(SewerWalls.Along);
                 var refused = new SortedSet<string>();
@@ -100,7 +149,7 @@ public partial class SewerDressing
         var tile = new PF2e.Vector2Int(mark.X + pass.Margin, mark.Y + pass.Margin);
         var refused = new List<string>();
         foreach (var face in pass.Faces.Where(f => f.Open == tile)
-                     .OrderBy(f => ShownFrom(pass, f, OpeningQuadrant) ? 0 : 1).ThenBy(f => f.Normal.X).ThenBy(f => f.Normal.Y))
+                     .OrderBy(f => Favoured(pass, f, OpeningQuadrant)).ThenBy(f => f.Normal.X).ThenBy(f => f.Normal.Y))
         {
             string? why = TryHang(pass, face, sigil, "mark", authored: true);
             if (why == null)
@@ -146,9 +195,32 @@ public partial class SewerDressing
             };
             // At one end, a face the opening view shows comes first.
             foreach (var face in options.Where(f => f != default && f.OpenRing == 0)
-                         .OrderBy(f => ShownFrom(pass, f, opening) ? 0 : 1))
+                         .OrderBy(f => Favoured(pass, f, opening)))
                 yield return face;
         }
+    }
+
+    /// <summary>0 for a face the combat opening view shows, 1 otherwise. A field has no opening
+    /// view, so every face ranks 0 there.</summary>
+    private static int Favoured(Pass pass, WallFace face, int quadrant)
+        => pass.Context.Field || ShownFrom(pass, face, quadrant) ? 0 : 1;
+
+    /// <summary>A screen's hand-placed torch on the given face of its wall tile.</summary>
+    private void LightAuthored(Pass pass, AuthoredTorch torch, WallFace? sigil)
+    {
+        var wall = new PF2e.Vector2Int(torch.Tile.X + pass.Margin, torch.Tile.Y + pass.Margin);
+        var normal = torch.Normal;
+        var face = pass.Faces.FirstOrDefault(f => f.Wall == wall && f.Normal == normal);
+        string where = $"authored torch at ({torch.Tile.X}, {torch.Tile.Y}) face {torch.Face}";
+        string? why = face == default ? "no wall face there"
+            : TryHang(pass, face, sigil, "authored", authored: true, height: torch.Height > 0f ? torch.Height : TorchHeight);
+        if (why == null)
+        {
+            _torchNotes.Add($"{where}: torch");
+            return;
+        }
+        _torchNotes.Add($"{where}: no torch, {why}");
+        GD.PushWarning($"[SewerDressing] {where}: no torch, {why}");
     }
 
     /// <summary>A camera in <paramref name="quadrant"/> looks at the face and the cutaway leaves its
@@ -164,33 +236,48 @@ public partial class SewerDressing
     /// <summary>Hangs a torch on the face, or returns why not: the sigil's wall, a face every camera
     /// that sees it cuts away (a buttress with floor on three sides), another wall prop or grate
     /// within <see cref="WallPropGap"/>, another torch within <see cref="TorchMinGap"/>. An
-    /// <paramref name="authored"/> torch keeps no gap from other torches. A procedural torch on a
-    /// wall every view cuts stands on the wall's stub instead (<see cref="StubTorchLift"/>), so a
-    /// board walled only by thin cut walls still gets its lights.</summary>
-    private string? TryHang(Pass pass, WallFace face, WallFace? sigil, string reason, bool authored = false)
+    /// <paramref name="authored"/> torch keeps no gap from other torches or wall props. A procedural
+    /// torch refuses a wall every view that shows it cuts, so the next wall is tried; an authored one
+    /// becomes a brazier on the floor in front of it (<see cref="BrazierScene"/>). A torch keeps its
+    /// height and its light while a view cuts its wall.</summary>
+    private string? TryHang(Pass pass, WallFace face, WallFace? sigil, string reason, bool authored = false, float height = 0f)
     {
         if (sigil is { } s && face.Normal == s.Normal && SewerWalls.Line(face) == SewerWalls.Line(s)) return "sigil wall";
+        if (!authored && InAuthoredRoom(pass, face)) return "room with authored torches";
+        if (!authored && ChannelSideWithoutCrossing(pass, face)) return "channel wall with no plank, bend or seam";
         bool shown = Enumerable.Range(0, 4).Any(q => ShownFrom(pass, face, q));
         var map = pass.Context.Cutaway?.Map;
-        if (!shown && (authored || map == null)) return "always cut away";
+        if (!shown && map == null) return "never seen";
+        if (!shown && !authored) return "cut from every side that shows it";
         var foot = face.Foot(pass.Margin);
-        float lift = shown ? TorchHeight
-            : Mathf.Max(0f, map!.StubTop(face.Wall.x, face.Wall.y) * pass.Context.HeightScale - face.FloorY) + StubTorchLift;
-        var at = foot + Vector3.Up * lift + WallProps.Out(face) * WallInset;
-        if (Crowded(at, pass.Taken)) return "beside a pipe, grate or the sigil";
+        float stubLift = map == null ? 0f
+            : Mathf.Max(0f, map.StubTop(face.Wall.x, face.Wall.y) * pass.Context.HeightScale - face.FloorY) + StubTorchLift;
+        // The author chose this wall, but every view that shows it cuts it: a brazier stands on the
+        // floor in front of it instead, so no flame sits on a cut ledge.
+        bool brazier = !shown && BrazierScene != null;
+        if (!shown)
+            GD.Print($"[SewerDressing] torch on wall {pass.Board(face.Wall)}: every view that shows the face cuts the wall, "
+                + (brazier ? "a brazier stands in front of it" : "it stands on the stub"));
+        float lift = shown ? (height > 0f ? height : TorchHeight) : stubLift;
+        var at = brazier ? foot + WallProps.Out(face) * BrazierOut : foot + Vector3.Up * lift + WallProps.Out(face) * WallInset;
+        if (!authored && Crowded(at, pass.Taken)) return "beside a pipe, grate or the sigil";
         var spot = new Vector2(foot.X, foot.Z);
         if (!authored && _ledger.OfKind(DressKind.Torch).Any(t => t.At.DistanceTo(spot) < TorchMinGap)) return "near another torch";
-        if (pass.Props.AddScene(TorchScene!, face, at, 1f, keepLights: true, track: shown) is { } torch)
+        if (pass.Props.AddScene(brazier ? BrazierScene! : TorchScene!, face, at, 1f, track: false) is { } torch)
         {
+            if (!brazier) AddBracket(torch);
             _torches.Add(torch);
+            var open = pass.Board(face.Open);
             if (torch.GetNodeOrNull<RuleLight>("%RuleLight") is { } rule)
-            {
-                var open = pass.Board(face.Open);
                 _lights.Add(new PlacedLight(new PF2e.Vector2Int(open.X, open.Y), rule));
-            }
+            if (torch.GetNodeOrNull<FlickerLight>("%Light") is { } flicker)
+                _torchLights.Add(new PlacedTorch(open, flicker));
         }
         pass.Taken.Add(at);
         _ledger.Add(new DressPlacement(DressKind.Torch, pass.Board(face.Open), pass.Board(face.Wall), spot, reason));
         return null;
     }
 }
+
+/// <summary>A torch's flickering light and the board tile in front of its wall.</summary>
+public readonly record struct PlacedTorch(Vector2I Tile, FlickerLight Light);

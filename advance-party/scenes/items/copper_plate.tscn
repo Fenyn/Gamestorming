@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_copper_plate.res" id="1_3a4ss"]
+
+[node name="copper_plate" type="MeshInstance3D" unique_id=1873035651]
+mesh = ExtResource("1_3a4ss")

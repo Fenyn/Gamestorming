@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3]
+
+; The party leader on a field screen. Floating motion: the script sets Y from the height map, so
+; the body never falls or lands. The capsule's foot rides 0.3 m up, over a ramp's rise and under a
+; cut wall's 0.375 m stub. The lantern lights the floor and walls around the party in the torches'
+; colour. Its cull mask leaves out render layer 2 (unit sprites), so it does not lift the
+; sprites' own palette, as in cutscene_glow.tscn. CreatureLantern is the same light for field
+; creatures only: it lights render layer 4, which every roamer and pack creature joins through its
+; FieldCreatureLook, and reaches 4 m. Behind or beside a creature it lights the creature's rim.
+
+[ext_resource type="Script" path="res://scripts/world/PartyWalker.cs" id="1_walker"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.2
+
+[node name="PartyWalker" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_walker")
+HeroId = &"player"
+RunSpeed = 3.6
+WalkSpeed = 1.6
+HoldToWalk = true
+ClipSpeed = 2.0
+MaxStepHeight = 0.2
+ActorScene = ExtResource("2_actor")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Lantern" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.0
+light_cull_mask = 4294967293
+shadow_enabled = false
+omni_range = 3.5
+
+[node name="CreatureLantern" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.0
+light_cull_mask = 8
+shadow_enabled = false
+omni_range = 4.0

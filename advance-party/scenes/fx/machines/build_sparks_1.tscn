@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_spark.gdshader" id="1_sq36q"]
+
+[sub_resource type="Gradient" id="Gradient_cy15s"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.7, 0.9, 1, 1, 0.35, 0.6, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jqtb7"]
+gradient = SubResource("Gradient_cy15s")
+
+[sub_resource type="Curve" id="Curve_3tcpw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_l1c1b"]
+curve = SubResource("Curve_3tcpw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r56ih"]
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.02, 0.45)
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 1.2
+initial_velocity_max = 3.0
+gravity = Vector3(0, -7, 0)
+scale_min = 0.035
+scale_max = 0.07
+scale_curve = SubResource("CurveTexture_l1c1b")
+color_ramp = SubResource("GradientTexture1D_jqtb7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1j1ke"]
+render_priority = 0
+shader = ExtResource("1_sq36q")
+shader_parameter/color = Color(0.67, 0.88, 1, 1)
+shader_parameter/energy = 6.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_67syq"]
+material = SubResource("ShaderMaterial_1j1ke")
+
+[node name="BuildSparks1" type="Node3D" unique_id=1965450268]
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=2052093986]
+cast_shadow = 0
+visibility_range_end = 60.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 20
+lifetime = 0.6
+visibility_aabb = AABB(-2.5, -2, -2.5, 5, 4, 5)
+process_material = SubResource("ParticleProcessMaterial_r56ih")
+draw_pass_1 = SubResource("QuadMesh_67syq")
+metadata/fx_role = "build"

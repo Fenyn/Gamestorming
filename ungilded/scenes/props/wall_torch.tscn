@@ -1,12 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-; Wall torch: the flame sprite (unshaded), an additive glow over the flame that blooms past the
-; look's glow threshold, and the warm light. FlickerLight breathes the light and the glow together.
-; The light reaches 8.5 m so the rule light's dim band (20 to 40 ft, 4 to 8 tiles) still shows a glow.
+; Wall torch: the fire alone as a sprite (unshaded; the shaft, head and bracket are the
+; torch_bracket model the dressing adds under it), an additive glow over the flame that blooms
+; past the look's glow threshold, and the warm light. FlickerLight breathes the light and the glow
+; together.
+; The light reaches 6.5 m and falls off steeply, so it stops short of the floor drawn under Empty
+; tiles 5 m down. The rule light's dim band does not depend on the render light's reach.
+; The torch keeps its height and its light while the camera cuts its wall.
 
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_0.png" id="1_t0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_1.png" id="2_t1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_2.png" id="3_t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_flame_0.png" id="1_t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_flame_1.png" id="2_t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_flame_2.png" id="3_t2"]
 [ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="4_flicker"]
 [ext_resource type="Script" path="res://scripts/props/RuleLight.cs" id="5_rule"]
 
@@ -41,17 +45,20 @@ billboard_mode = 1
 
 [node name="WallTorch" type="Node3D"]
 
-[node name="Sprite" type="AnimatedSprite3D" parent="."]
+[node name="Flame" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Sprite" type="AnimatedSprite3D" parent="Flame"]
 cast_shadow = 0
-pixel_size = 0.0208
+pixel_size = 0.016
 texture_filter = 0
 alpha_cut = 1
 sprite_frames = SubResource("frames")
 animation = &"burn"
 autoplay = "burn"
 
-[node name="Glow" type="Sprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.02)
+[node name="Glow" type="Sprite3D" parent="Flame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
 material_override = SubResource("glow_material")
 cast_shadow = 0
 modulate = Color(1, 1, 1, 0.35)
@@ -59,15 +66,16 @@ pixel_size = 0.008
 texture = SubResource("glow_texture")
 
 [node name="Light" type="OmniLight3D" parent="." node_paths=PackedStringArray("Glow")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.3)
 light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 3.5
 shadow_enabled = true
 shadow_blur = 2.0
-omni_range = 8.5
-omni_attenuation = 0.8
+omni_range = 6.5
+omni_attenuation = 1.4
 script = ExtResource("4_flicker")
-Glow = NodePath("../Glow")
+Glow = NodePath("../Flame/Glow")
 
 [node name="RuleLight" type="Node" parent="."]
 unique_name_in_owner = true

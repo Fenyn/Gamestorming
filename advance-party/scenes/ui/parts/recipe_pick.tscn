@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="RecipePick" type="Button"]
+custom_minimum_size = Vector2(0, 50)
+focus_mode = 0
+toggle_mode = true
+expand_icon = true

@@ -1,0 +1,87 @@
+{
+	"goals": [
+		{"id": "unpack", "name": "Unpack the Lander", "steps": [
+			{"id": "kit", "type": "kit_taken", "marker": {"kind": "lander"}}
+		]},
+		{"id": "power", "name": "Power", "steps": [
+			{"id": "solar", "type": "built", "def": "solar_panel", "count": 2},
+			{"id": "pole", "type": "built", "def": "power_pole", "count": 1}
+		]},
+		{"id": "iron", "name": "Iron", "steps": [
+			{"id": "drill", "type": "built", "def": "drill", "count": 1, "marker": {"kind": "deposit", "item": "iron_ore"}},
+			{"id": "smelter", "type": "built", "def": "smelter", "count": 1},
+			{"id": "smelting", "type": "working", "def": "smelter", "marker": {"kind": "machine", "def": "smelter"}}
+		]},
+		{"id": "air", "name": "Thicker air", "steps": [
+			{"id": "oven", "type": "built", "def": "regolith_oven", "count": 1},
+			{"id": "baking", "type": "working", "def": "regolith_oven", "marker": {"kind": "deposit", "item": "carbonate"}}
+		]},
+		{"id": "research", "name": "Research", "steps": [
+			{"id": "lab", "type": "built", "def": "lab", "count": 1},
+			{"id": "pack", "type": "have", "item": "survey_pack", "count": 1},
+			{"id": "lab_working", "type": "working", "def": "lab", "marker": {"kind": "machine", "def": "lab"}}
+		]},
+		{"id": "life_support", "name": "Life support", "steps": [
+			{"id": "tech", "type": "researched", "tech": "life_support"},
+			{"id": "extractor", "type": "built", "def": "water_extractor", "count": 1},
+			{"id": "electrolyser", "type": "built", "def": "electrolyser", "count": 1},
+			{"id": "grow_box", "type": "built", "def": "grow_box", "count": 1}
+		]},
+		{"id": "supply", "name": "Lander supply", "steps": [
+			{"id": "water", "type": "lander_piped", "fluid": "water", "marker": {"kind": "lander_port", "fluid": "water"}},
+			{"id": "oxygen", "type": "lander_piped", "fluid": "oxygen", "marker": {"kind": "lander_port", "fluid": "oxygen"}},
+			{"id": "growing", "type": "working", "def": "grow_box", "marker": {"kind": "machine", "def": "grow_box"}}
+		]},
+		{"id": "belts", "name": "Belts", "steps": [
+			{"id": "tech", "type": "researched", "tech": "logistics"},
+			{"id": "belt", "type": "built", "def": "belt", "count": 10},
+			{"id": "inserter", "type": "built", "def": "inserter", "count": 2}
+		]},
+		{"id": "automation", "name": "Automation", "steps": [
+			{"id": "tech", "type": "researched", "tech": "automation"},
+			{"id": "assembler", "type": "built", "def": "assembler", "count": 1},
+			{"id": "assembling", "type": "working", "def": "assembler", "marker": {"kind": "machine", "def": "assembler"}}
+		]},
+		{"id": "night", "name": "Night power", "steps": [
+			{"id": "tech", "type": "researched", "tech": "power_storage"},
+			{"id": "battery", "type": "built", "def": "battery", "count": 1}
+		]},
+		{"id": "blue_sky", "name": "Blue sky", "steps": [
+			{"id": "ovens", "type": "built", "def": "regolith_oven", "count": 2},
+			{"id": "stage", "type": "stage", "stage": "blue_sky"}
+		]},
+		{"id": "samples", "name": "Air samples", "steps": [
+			{"id": "tech", "type": "researched", "tech": "air_sampling"},
+			{"id": "sampler", "type": "built", "def": "air_sampler", "count": 1},
+			{"id": "sampling", "type": "working", "def": "air_sampler", "marker": {"kind": "machine", "def": "air_sampler"}}
+		]},
+		{"id": "warmth", "name": "Warmth", "steps": [
+			{"id": "tech", "type": "researched", "tech": "albedo"},
+			{"id": "spreader", "type": "built", "def": "dust_spreader", "count": 2, "marker": {"kind": "deposit", "item": "basalt"}},
+			{"id": "stage", "type": "stage", "stage": "clouds"}
+		]},
+		{"id": "soft_suit", "name": "Soft suit", "steps": [
+			{"id": "tech", "type": "researched", "tech": "wind_power"},
+			{"id": "turbine", "type": "built", "def": "wind_turbine", "count": 1},
+			{"id": "stage", "type": "stage", "stage": "soft_suit"}
+		]},
+		{"id": "greenhouse", "name": "Greenhouse gas", "steps": [
+			{"id": "fluids", "type": "researched", "tech": "fluid_handling"},
+			{"id": "tech", "type": "researched", "tech": "greenhouse_gas"},
+			{"id": "plant", "type": "built", "def": "chemical_plant", "count": 1, "marker": {"kind": "deposit", "item": "fluorite"}},
+			{"id": "emitting", "type": "working", "def": "pfc_emitter", "marker": {"kind": "machine", "def": "pfc_emitter"}}
+		]},
+		{"id": "ice", "name": "Ice", "steps": [
+			{"id": "tech", "type": "researched", "tech": "ice_processing"},
+			{"id": "vaporising", "type": "working", "def": "ice_vaporiser", "marker": {"kind": "deposit", "item": "ice"}}
+		]},
+		{"id": "rain", "name": "First rain", "steps": [
+			{"id": "thaw", "type": "stage", "stage": "thaw"},
+			{"id": "rain", "type": "stage", "stage": "first_rain"}
+		]},
+		{"id": "pump", "name": "Water pump", "steps": [
+			{"id": "tech", "type": "researched", "tech": "hydrology"},
+			{"id": "pump", "type": "built", "def": "water_pump", "count": 1}
+		]}
+	]
+}

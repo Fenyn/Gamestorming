@@ -50,14 +50,17 @@ public partial class SkillOutcomeSpike
             var participants = new List<ICharacter> { ally, arena.Target, arena.Actor };
             try { choices = await ScoutWarningRules.ChooseAsync(participants); }
             finally { arena.Runtime.Choices.OptionRequested -= Gesture; }
+            // deafened.json: "You take a –2 status penalty to Perception checks for initiative".
+            const int deafenedInitiative = -2;
+            int perception = StatsCalculator.CalculatePerception(ally) + deafenedInitiative;
             arena.Runtime.Random.EnqueueD20(10, 10, 10);
             var order = InitiativeTracker.GenerateTurnOrder(participants, null, choices);
-            Check("Scout's Warning shares circumstance stacking with Incredible Initiative", order.Single(entry => entry.Character == ally).Initiative
-                == 12 + StatsCalculator.CalculatePerception(ally));
+            int rolled = order.Single(entry => entry.Character == ally).Initiative;
+            Check($"Scout's Warning shares circumstance stacking with Incredible Initiative ({rolled})", rolled == 12 + perception);
             foreach (var feature in ally.Features.ActiveFeatures.OfType<IncredibleInitiativeFeature>().ToArray()) ally.Features.RevokeFeature(feature);
             arena.Runtime.Random.EnqueueD20(10, 10, 10); order = InitiativeTracker.GenerateTurnOrder(participants, null, choices);
-            Check("Native Scout's Warning gives a visual bonus to a deafened ally rolled first", order.Single(entry => entry.Character == ally).Initiative
-                == 11 + StatsCalculator.CalculatePerception(ally));
+            rolled = order.Single(entry => entry.Character == ally).Initiative;
+            Check($"Native Scout's Warning gives a visual bonus to a deafened ally rolled first ({rolled})", rolled == 11 + perception);
             Check("Scout's Warning unlock is shared by rogue and ranger", FreeplayOptions.Find("scouts-warning").Heroes.Contains("elara")
                 && FreeplayOptions.Find("scouts-warning").Heroes.Contains("thistle")
                 && FreeplayOptions.Find("scouts-warning").Factory() is ScoutsWarningFeature);

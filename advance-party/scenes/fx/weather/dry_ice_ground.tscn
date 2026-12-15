@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fx/weather/vapour_vent.gd" id="1_n4c47"]
+[ext_resource type="Shader" path="res://scenes/fx/weather/vapour.gdshader" id="2_xw7rm"]
+[ext_resource type="Texture2D" path="res://scenes/fx/weather/vapour_noise.tres" id="3_scwd6"]
+
+[sub_resource type="Gradient" id="Gradient_u3g1w"]
+offsets = PackedFloat32Array(0, 0.12, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 0.97, 0.98, 1, 0.6, 0.95, 0.96, 0.98, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vg01d"]
+gradient = SubResource("Gradient_u3g1w")
+width = 128
+
+[sub_resource type="Curve" id="Curve_n1jj3"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 2.0, 1, 1, Vector2(0.3, 1), 2.0, 2.0000002, 1, 1, Vector2(1, 2.4), 2.0000002, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ggi8o"]
+width = 128
+curve = SubResource("Curve_n1jj3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ae384"]
+lifetime_randomness = 0.3
+emission_shape_offset = Vector3(0, 0.5, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.2
+emission_ring_radius = 4.0
+emission_ring_inner_radius = 0.8
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.2
+angular_velocity_min = -6.0
+angular_velocity_max = 6.0
+gravity = Vector3(0.28, 0, 0.21000001)
+radial_accel_min = 0.3
+radial_accel_max = 0.55
+damping_min = 0.15
+damping_max = 0.2
+scale_min = 3.0
+scale_max = 4.8
+scale_curve = SubResource("CurveTexture_ggi8o")
+color_ramp = SubResource("GradientTexture1D_vg01d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gtd1p"]
+render_priority = 0
+shader = ExtResource("2_xw7rm")
+shader_parameter/albedo = Color(0.86, 0.9, 0.96, 1)
+shader_parameter/shape_noise = ExtResource("3_scwd6")
+shader_parameter/noise_scale = 0.3
+shader_parameter/noise_cut = 0.5
+shader_parameter/edge_soft = 0.35
+shader_parameter/opacity = 0.8
+shader_parameter/roundness = 0.7
+shader_parameter/backlight = 0.25
+shader_parameter/soft_distance = 0.8
+shader_parameter/near_fade_start = 0.4
+shader_parameter/near_fade_end = 2.5
+shader_parameter/churn_speed = 0.02
+
+[sub_resource type="QuadMesh" id="QuadMesh_tsa44"]
+material = SubResource("ShaderMaterial_gtd1p")
+size = Vector2(1, 0.55)
+
+[node name="DryIceGround" type="Node3D" unique_id=1002807912]
+script = ExtResource("1_n4c47")
+
+[node name="Spread" type="GPUParticles3D" parent="." unique_id=1550983380]
+cast_shadow = 0
+emitting = false
+amount = 70
+lifetime = 7.0
+visibility_aabb = AABB(-30, -2, -30, 60, 12, 60)
+draw_order = 3
+transform_align = 1
+process_material = SubResource("ParticleProcessMaterial_ae384")
+draw_pass_1 = SubResource("QuadMesh_tsa44")
+metadata/force_range = Vector2(0.05, 0.5)

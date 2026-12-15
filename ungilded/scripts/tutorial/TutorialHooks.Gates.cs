@@ -24,6 +24,7 @@ public sealed partial class TutorialHooks
     private readonly List<Func<ICharacter, CreatureKnowledgeField, Task>> _knowledgeRevealed = new();
     private readonly List<Func<BattleResult, Task>> _encounterFinished = new();
     private readonly List<Func<Task>> _partyWiped = new();
+    private readonly List<Func<BattleEvent, Task>> _eventPresented = new();
     private readonly List<HpThreshold> _thresholds = new();
 
     private sealed class HpThreshold
@@ -61,6 +62,10 @@ public sealed partial class TutorialHooks
     /// then stops; restart the fight after this returns, not inside it.</summary>
     public IDisposable OnPartyWiped(Func<Task> callback) => Add(_partyWiped, callback);
 
+    /// <summary>A battle event has played on the board, after the damage and condition callbacks it
+    /// raised. Combat holds until the callback returns, so the next action has not resolved yet.</summary>
+    public IDisposable AfterEventPresented(Func<BattleEvent, Task> callback) => Add(_eventPresented, callback);
+
     /// <summary>Fires once, the first time the character's HP drops to or below
     /// floor(MaxHP x <paramref name="fraction"/>).</summary>
     public IDisposable OnHpBelow(ICharacter character, float fraction, Func<Task> callback)
@@ -87,6 +92,7 @@ public sealed partial class TutorialHooks
         _knowledgeRevealed.Clear();
         _encounterFinished.Clear();
         _partyWiped.Clear();
+        _eventPresented.Clear();
         _thresholds.Clear();
     }
 
@@ -99,6 +105,7 @@ public sealed partial class TutorialHooks
     internal Task RaiseKnowledge(ICharacter creature, CreatureKnowledgeField field) => Run(_knowledgeRevealed, c => c(creature, field));
     internal Task RaiseFinished(BattleResult result) => Run(_encounterFinished, c => c(result));
     internal Task RaisePartyWiped() => Run(_partyWiped, c => c());
+    internal Task RaiseEventPresented(BattleEvent evt) => Run(_eventPresented, c => c(evt));
 
     /// <summary>Damage callbacks, then any HP threshold the new HP crossed for the first time. A
     /// blow that drops the unit to 0 HP or kills it marks its thresholds fired without running them:

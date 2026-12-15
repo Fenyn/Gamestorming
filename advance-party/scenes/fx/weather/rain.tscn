@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fx/weather/rain.gd" id="1_rk6sb"]
+[ext_resource type="Shader" path="res://scenes/fx/weather/rain_streak.gdshader" id="2_o2arb"]
+[ext_resource type="Shader" path="res://scenes/fx/weather/rain_drop.gdshader" id="3_syyk4"]
+
+[sub_resource type="Gradient" id="Gradient_u8mnx"]
+offsets = PackedFloat32Array(0, 0.04, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hrs0f"]
+gradient = SubResource("Gradient_u8mnx")
+width = 128
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vmjlb"]
+emission_shape_offset = Vector3(-1.4361293, 12, -1.077097)
+emission_shape = 3
+emission_box_extents = Vector3(18, 0.5, 18)
+direction = Vector3(0.1935375, -0.97029567, 0.14515314)
+spread = 1.5
+initial_velocity_min = 10.5
+initial_velocity_max = 12.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.25
+color_ramp = SubResource("GradientTexture1D_hrs0f")
+collision_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jfx1"]
+render_priority = 0
+shader = ExtResource("2_o2arb")
+shader_parameter/albedo = Color(0.74, 0.79, 0.86, 1)
+shader_parameter/opacity = 0.4
+shader_parameter/glow = 0.05
+shader_parameter/backlight = 0.6
+shader_parameter/roughness = 0.25
+shader_parameter/near_fade_start = 0.8
+shader_parameter/near_fade_end = 2.6
+shader_parameter/far_fade_start = 14.0
+shader_parameter/far_fade_end = 19.0
+shader_parameter/taper = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_tx0fi"]
+material = SubResource("ShaderMaterial_2jfx1")
+size = Vector2(0.022, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xhyx2"]
+shader = ExtResource("3_syyk4")
+shader_parameter/box_extents = Vector3(9, 0.4, 9)
+shader_parameter/box_offset = Vector3(-0.71806467, 6, -0.5385485)
+shader_parameter/fall_dir = Vector3(0.1935375, -0.97029567, 0.14515314)
+shader_parameter/speed_min = null
+shader_parameter/speed_max = null
+shader_parameter/scale_min = null
+shader_parameter/scale_max = null
+shader_parameter/fade_in = null
+shader_parameter/splash_count = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfwnr"]
+render_priority = 0
+shader = ExtResource("2_o2arb")
+shader_parameter/albedo = Color(0.74, 0.79, 0.86, 1)
+shader_parameter/opacity = 0.42
+shader_parameter/glow = 0.08
+shader_parameter/backlight = 0.6
+shader_parameter/roughness = 0.25
+shader_parameter/near_fade_start = 0.9
+shader_parameter/near_fade_end = 2.4
+shader_parameter/far_fade_start = 7.0
+shader_parameter/far_fade_end = 10.0
+shader_parameter/taper = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_bf7jv"]
+material = SubResource("ShaderMaterial_kfwnr")
+size = Vector2(0.018, 1.1)
+
+[sub_resource type="Gradient" id="Gradient_1hlke"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rrgtu"]
+gradient = SubResource("Gradient_1hlke")
+width = 128
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a41xu"]
+lifetime_randomness = 0.4
+direction = Vector3(0, 1, 0)
+spread = 40.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.8
+gravity = Vector3(0, -9, 0)
+scale_min = 0.7
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_rrgtu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vdfhe"]
+render_priority = 0
+shader = ExtResource("2_o2arb")
+shader_parameter/albedo = Color(0.74, 0.79, 0.86, 1)
+shader_parameter/opacity = 0.6
+shader_parameter/glow = 0.08
+shader_parameter/backlight = 0.6
+shader_parameter/roughness = 0.25
+shader_parameter/near_fade_start = 0.5
+shader_parameter/near_fade_end = 1.2
+shader_parameter/far_fade_start = 5.0
+shader_parameter/far_fade_end = 12.0
+shader_parameter/taper = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_4ero0"]
+material = SubResource("ShaderMaterial_vdfhe")
+size = Vector2(0.018, 0.08)
+
+[node name="Rain" type="Node3D" unique_id=955320870]
+script = ExtResource("1_rk6sb")
+
+[node name="Drops" type="GPUParticles3D" parent="." unique_id=621492108]
+cast_shadow = 0
+emitting = false
+amount = 8000
+lifetime = 1.7
+collision_base_size = 0.02
+visibility_aabb = AABB(-26, -24, -26, 52, 44, 52)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_vmjlb")
+draw_pass_1 = SubResource("QuadMesh_tx0fi")
+metadata/rain_layer = true
+
+[node name="NearDrops" type="GPUParticles3D" parent="." unique_id=406205768]
+cast_shadow = 0
+emitting = false
+amount = 3600
+sub_emitter = NodePath("../Splashes")
+lifetime = 0.9
+collision_base_size = 0.02
+visibility_aabb = AABB(-26, -24, -26, 52, 44, 52)
+transform_align = 3
+process_material = SubResource("ShaderMaterial_xhyx2")
+draw_pass_1 = SubResource("QuadMesh_bf7jv")
+metadata/rain_layer = true
+
+[node name="Splashes" type="GPUParticles3D" parent="." unique_id=577609902]
+cast_shadow = 0
+amount = 6000
+lifetime = 0.26
+visibility_aabb = AABB(-26, -24, -26, 52, 44, 52)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_a41xu")
+draw_pass_1 = SubResource("QuadMesh_4ero0")
+
+[node name="Ground" type="GPUParticlesCollisionHeightField3D" parent="." unique_id=333904467]
+visible = false
+size = Vector3(40, 36, 40)
+resolution = 1
+follow_camera_enabled = true

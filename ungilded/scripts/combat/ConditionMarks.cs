@@ -16,10 +16,9 @@ public static class ConditionMarks
         Condition.Grabbed, Condition.Immobilized, Condition.Stunned, Condition.Prone,
     };
 
+    /// <summary>One mark per condition as it applies (<see cref="PF2e.CharacterComponents.ConditionTracker.DistinctKey"/>).</summary>
     public static ConditionMarkView[] For(ICharacter character)
-        => character.Conditions?.GetAllConditions()
-            .GroupBy(c => (c.Definition.Condition, c.PersistentDamage?.DamageType))
-            .Select(g => g.OrderByDescending(c => c.Value).First())
+        => character.Conditions?.GetDistinctConditions()
             .OrderBy(c => Rank(c.Definition.Condition))
             .ThenBy(c => Name(c.Definition))
             .Select(c => new ConditionMarkView(IconKey(c), Label(character, c),
@@ -27,12 +26,12 @@ public static class ConditionMarks
             .ToArray() ?? Array.Empty<ConditionMarkView>();
 
     /// <summary>Marks for conditions at the values given, not the tracker's current ones: the
-    /// conditions the board has shown so far (<see cref="ShownConditions"/>).</summary>
+    /// conditions the board has shown so far (<see cref="ShownConditions"/>), one entry per condition as it
+    /// applies. A valued condition at 0 has ended and gets no mark.</summary>
     public static ConditionMarkView[] For(IEnumerable<(ConditionInstance Instance, int Value)> shown)
         => shown
             .Where(s => s.Instance?.Definition != null)
-            .GroupBy(s => (s.Instance.Definition.Condition, s.Instance.PersistentDamage?.DamageType))
-            .Select(g => g.OrderByDescending(s => s.Value).First())
+            .Where(s => s.Instance.PersistentDamage != null || !s.Instance.Definition.HasValue || s.Value > 0)
             .OrderBy(s => Rank(s.Instance.Definition.Condition))
             .ThenBy(s => Name(s.Instance.Definition))
             .Select(s => new ConditionMarkView(IconKey(s.Instance), Label(s.Instance, s.Value),

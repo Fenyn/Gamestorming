@@ -47,6 +47,10 @@ internal sealed record SkillActionDefinition
     /// </summary>
     internal Func<ICharacter, bool>? ShowWhen { get; init; }
 
+    /// <summary>Self chips: while this holds, the chip asks for a creature from <see cref="RangeTiles"/> and
+    /// <see cref="TargetFilter"/> before it fires (Escape from one of several holders). Null always fires at once.</summary>
+    internal Func<ICharacter, bool>? PickTargetWhen { get; init; }
+
     /// <summary>Actor-dependent rule facts the chip tooltip adds under the action's description
     /// (Hide's Stealth bonus and the observers it rolls against). Null adds nothing.</summary>
     internal Func<ICharacter, string>? HoverFacts { get; init; }

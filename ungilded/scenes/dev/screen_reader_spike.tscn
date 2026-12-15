@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/ScreenReaderSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="2_stage"]
+
+[node name="ScreenReaderSpike" type="Node"]
+script = ExtResource("1_spike")
+StageScene = ExtResource("2_stage")

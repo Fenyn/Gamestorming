@@ -1,0 +1,26 @@
+{
+	"goals": [
+		{"id": "unpack", "name": "Unpack", "steps": [
+			{"id": "kit", "type": "kit_taken", "marker": {"kind": "lander"}}
+		]},
+		{"id": "power", "name": "Power", "steps": [
+			{"id": "solar", "type": "built", "def": "solar_panel"},
+			{"id": "poles", "type": "built", "def": "power_pole", "count": 2}
+		]},
+		{"id": "iron", "name": "Iron", "steps": [
+			{"id": "smelting", "type": "working", "def": "smelter", "marker": {"kind": "machine", "def": "smelter"}},
+			{"id": "gears", "type": "have", "item": "gear", "count": 3, "marker": {"kind": "deposit", "item": "iron_ore"}}
+		]},
+		{"id": "research", "name": "Research", "steps": [
+			{"id": "lab", "type": "built", "def": "lab"},
+			{"id": "lab_working", "type": "working", "def": "lab", "marker": {"kind": "machine", "def": "lab"}},
+			{"id": "tech", "type": "researched", "tech": "automation"}
+		]},
+		{"id": "supply", "name": "Supply", "steps": [
+			{"id": "water", "type": "lander_piped", "fluid": "water", "marker": {"kind": "lander_port", "fluid": "water"}}
+		]},
+		{"id": "sky", "name": "Blue sky", "steps": [
+			{"id": "stage", "type": "stage", "stage": "blue_sky"}
+		]}
+	]
+}

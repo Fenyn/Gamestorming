@@ -19,4 +19,8 @@ public partial class StageCue : Resource
 
     /// <summary>Start the cue on <paramref name="set"/>. The task ends when the cue does.</summary>
     public virtual Task Play(CutsceneSet set) => Task.CompletedTask;
+
+    /// <summary>Play the cue on the walkable field's actors. False for a cue the field does not
+    /// stage (walks, shots, props), which is skipped there.</summary>
+    public virtual bool PlayOnField(IFieldCast cast) => false;
 }

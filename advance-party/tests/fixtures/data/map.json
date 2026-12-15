@@ -1,0 +1,17 @@
+{
+	"lander": {"cell": [-2, -2], "rotation": 0},
+	"build": [
+		{"centre": [0, 0], "radius": 90, "height": 0},
+		{"centre": [200, 0], "radius": 20, "height": 6}
+	],
+	"pond": [{"centre": [-5, 62], "radius": 18, "height": -2}],
+	"no_build": [{"centre": [-40, -40], "radius": 4}],
+	"deposits": [
+		{"item": "iron_ore", "centre": [12, 2], "size": [4, 4]},
+		{"item": "copper_ore", "centre": [12, 12], "size": [4, 4]},
+		{"item": "carbonate", "centre": [12, 22], "size": [4, 4]},
+		{"item": "basalt", "centre": [12, 32], "size": [4, 4]},
+		{"item": "fluorite", "centre": [-18, 12], "size": [4, 4]},
+		{"item": "ice", "centre": [-18, 22], "size": [4, 4]}
+	]
+}

@@ -28,28 +28,36 @@ public static class TerrainGeometry
     /// </summary>
     internal static void AddQuad(
         MeshBuffer buffer, MeshBuffer? collision,
-        Vector3 sw, Vector3 se, Vector3 ne, Vector3 nw, bool faceDown = false)
+        Vector3 sw, Vector3 se, Vector3 ne, Vector3 nw, bool faceDown = false) =>
+        AddQuad(buffer, collision, sw, se, ne, nw, VertexWhite, VertexWhite, VertexWhite, VertexWhite, faceDown);
+
+    /// <summary>The tile top above with a vertex colour at each corner (a wall top's mass shade).</summary>
+    internal static void AddQuad(
+        MeshBuffer buffer, MeshBuffer? collision,
+        Vector3 sw, Vector3 se, Vector3 ne, Vector3 nw,
+        Color cSW, Color cSE, Color cNE, Color cNW, bool faceDown = false)
     {
         Vector2 uvSW = new(0, 0);
         Vector2 uvSE = new(1, 0);
         Vector2 uvNE = new(1, 1);
         Vector2 uvNW = new(0, 1);
+        bool reverse = !faceDown;
 
         if (ShouldSplitAlternate(sw, se, ne, nw))
         {
             // SW-NE diagonal.
-            AddTriangle(buffer, collision, sw, ne, se, Face(ComputeUpNormal(sw, ne, se), faceDown),
-                uvSW, uvNE, uvSE, faceDown);
-            AddTriangle(buffer, collision, sw, nw, ne, Face(ComputeUpNormal(sw, nw, ne), faceDown),
-                uvSW, uvNW, uvNE, faceDown);
+            buffer.AddTriangle(collision, sw, ne, se, Face(ComputeUpNormal(sw, ne, se), faceDown),
+                uvSW, uvNE, uvSE, cSW, cNE, cSE, reverse);
+            buffer.AddTriangle(collision, sw, nw, ne, Face(ComputeUpNormal(sw, nw, ne), faceDown),
+                uvSW, uvNW, uvNE, cSW, cNW, cNE, reverse);
         }
         else
         {
             // SE-NW diagonal.
-            AddTriangle(buffer, collision, sw, nw, se, Face(ComputeUpNormal(sw, nw, se), faceDown),
-                uvSW, uvNW, uvSE, faceDown);
-            AddTriangle(buffer, collision, se, nw, ne, Face(ComputeUpNormal(se, nw, ne), faceDown),
-                uvSE, uvNW, uvNE, faceDown);
+            buffer.AddTriangle(collision, sw, nw, se, Face(ComputeUpNormal(sw, nw, se), faceDown),
+                uvSW, uvNW, uvSE, cSW, cNW, cSE, reverse);
+            buffer.AddTriangle(collision, se, nw, ne, Face(ComputeUpNormal(se, nw, ne), faceDown),
+                uvSE, uvNW, uvNE, cSE, cNW, cNE, reverse);
         }
     }
 

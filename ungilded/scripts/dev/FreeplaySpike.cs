@@ -211,6 +211,7 @@ public partial class FreeplaySpike : SpikeBase
             screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
         await CheckBestiaryAsync(data);
+        await CheckHeroCardMarksAsync();
     }
     private void CheckCastingResources()
     {

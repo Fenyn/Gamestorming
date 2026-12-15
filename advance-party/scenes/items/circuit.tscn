@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/baked/item_circuit.res" id="1_gxf0p"]
+
+[node name="circuit" type="MeshInstance3D" unique_id=2093440874]
+mesh = ExtResource("1_gxf0p")

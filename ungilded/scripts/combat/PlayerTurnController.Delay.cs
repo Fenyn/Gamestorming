@@ -49,7 +49,7 @@ public sealed partial class PlayerTurnController
     private string? DelayReason()
     {
         if (_current == null) return "No active turn";
-        if (_actedThisTurn) return "Delay must be the first thing you do this turn";
+        if (_actedThisTurn) return CombatSession.ActedThisTurnReason;
         if (CompulsionRules.Active(_current) is { } compulsion) return $"{compulsion.Name ?? compulsion.Kind.ToString()}: compelled this turn";
         return DelayBlockedReason?.Invoke(_current);
     }

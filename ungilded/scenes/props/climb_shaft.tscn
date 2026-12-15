@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; Cool light falling down a shaft above a climb that leads up: a narrow spot straight down, no
+; shadow. The dressing stands it a few metres over the climb tile; ClimbShaft fades it in.
+
+[ext_resource type="Script" path="res://scripts/props/ClimbShaft.cs" id="1_shaft"]
+
+[node name="ClimbShaft" type="Node3D" node_paths=PackedStringArray("Light")]
+script = ExtResource("1_shaft")
+Light = NodePath("Light")
+
+[node name="Light" type="SpotLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_color = Color(0.7, 0.8, 0.9, 1)
+light_energy = 2.5
+light_volumetric_fog_energy = 2.0
+spot_range = 5.0
+spot_attenuation = 0.8
+spot_angle = 15.0
+spot_angle_attenuation = 1.6

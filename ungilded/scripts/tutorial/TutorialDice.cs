@@ -74,9 +74,13 @@ internal static class TutorialDice
                     return c.Definition.DisplayName;
         }
         var theirs = target.Conditions;
-        if (theirs != null)
-            foreach (var condition in new[] { Condition.Concealed, Condition.Hidden, Condition.Undetected, Condition.Invisible })
-                if (theirs.HasCondition(condition)) return condition.ToString().ToLowerInvariant();
+        if (theirs?.HasCondition(Condition.Concealed) == true) return "concealed";
+        switch (DetectionRules.StateOf(attacker, target))
+        {
+            case DetectionState.Hidden: return "hidden";
+            case >= DetectionState.Undetected: return "undetected";
+        }
+        if (theirs?.HasCondition(Condition.Invisible) == true) return "invisible";
         if (TileEffectRules.GetZoneConcealmentDC(target.GridPosition) > 0) return "zone concealment";
         if (VisionRules.Evaluate(attacker, target).Reason is { } light) return light;
         return null;

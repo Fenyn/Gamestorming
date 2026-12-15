@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/visor/night_frost_check.gd" id="1_check"]
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2_world"]
+
+[node name="NightFrostCheck" type="Node"]
+script = ExtResource("1_check")
+
+[node name="World" parent="." instance=ExtResource("2_world")]

@@ -17,6 +17,9 @@ public sealed partial class FreeplaySession : IDisposable
     /// <summary>The map-phase runtime, from session start to <see cref="Dispose"/>.</summary>
     public EncounterRuntime Exploration { get; } = NewExploration();
 
+    /// <summary>A Seek on the map, like one in a fight, updates only the seeker's detection record.</summary>
+    private readonly IDisposable _detection = Ungilded.Combat.PerObserverDetection.Claim();
+
     private static EncounterRuntime NewExploration()
     {
         var runtime = new EncounterRuntime();
@@ -35,5 +38,9 @@ public sealed partial class FreeplaySession : IDisposable
     /// <summary>The party leaves the map before a fight registers it in the fight's runtime.</summary>
     public void ReleasePartyForCombat() => Exploration.World.Registry.Clear();
 
-    public void Dispose() => Exploration.Dispose();
+    public void Dispose()
+    {
+        try { Exploration.Dispose(); }
+        finally { _detection.Dispose(); }
+    }
 }

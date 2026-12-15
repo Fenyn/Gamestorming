@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="1_efanw"]
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="2_ydn5f"]
+
+[node name="MomentsBasin" type="Node3D" unique_id=148173475]
+
+[node name="Atmosphere" parent="." unique_id=1945316223 instance=ExtResource("1_efanw")]
+
+[node name="Basin" parent="." unique_id=770227691 instance=ExtResource("2_ydn5f")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=515215159]
+current = true
+fov = 70.0
+
+[node name="Lamp" type="SpotLight3D" parent="Camera3D" unique_id=39359888]
+visible = false
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 6.0
+shadow_enabled = true
+spot_range = 40.0
+spot_attenuation = 1.2
+spot_angle = 35.0
+spot_angle_attenuation = 2.0
+
+[node name="Moments" type="Node" parent="." unique_id=1637627928]

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; The interact key over an exit or an Examine spot the leader stands on. Font and colours are the
+; UI theme's hint keycap: Pixeloid Sans Bold, light cap colour with the dark keycap text colour as
+; the outline.
+
+[ext_resource type="Script" path="res://scripts/world/InteractCue.cs" id="1_cue"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="2_bold"]
+
+[node name="InteractCue" type="Label3D"]
+script = ExtResource("1_cue")
+pixel_size = 0.008
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+render_priority = 10
+outline_render_priority = 9
+modulate = Color(0.901961, 0.894118, 0.866667, 1)
+outline_modulate = Color(0.098039, 0.109804, 0.12549, 1)
+text = "E"
+font = ExtResource("2_bold")
+font_size = 32
+outline_size = 10

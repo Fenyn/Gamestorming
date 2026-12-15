@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using Godot;
+
+namespace Ungilded.World;
+
+/// <summary>The exits and story spots of a <see cref="FieldSegment"/>. Both do nothing while the
+/// party is held or moving (<see cref="Blocked"/>); a spot walked into then plays once the party is
+/// free again, if the leader still stands on it.</summary>
+public partial class FieldSegment
+{
+    private readonly Dictionary<ScreenExit, string> _exitScreen = new();
+    private readonly Dictionary<(string Screen, string Exit), ScreenExit> _exitNodes = new();
+    private readonly Dictionary<(string Screen, string Exit), SegmentLink> _links = new();
+
+    /// <summary>Contact spots entered while the party was held or moving, to play once it is free.</summary>
+    private readonly List<StorySpot> _deferredSpots = new();
+
+    private FloorTransition _transition = null!;
+
+    /// <summary>The run's field state: played spots and used exits. The host hands in the run's
+    /// instance before the segment enters the tree; on its own the segment keeps its own.</summary>
+    public WorldState State { get; set; } = new();
+
+    /// <summary>True once the host lets the party leave the field. Until then a way-out exit shows
+    /// no cue and does nothing.</summary>
+    public bool LeaveOpen { get; set; }
+
+    /// <summary>True while the host wants the key cue over a shut way-out exit, so E there can be
+    /// answered (<see cref="LeaveRefused"/>) instead of looking dead.</summary>
+    public bool ShutExitsSpeak { get; set; }
+
+    /// <summary>Screen id and exit id of a shut way-out exit the leader pressed E on.</summary>
+    public event System.Action<string, string>? LeaveRefused;
+
+    /// <summary>Seconds the last climb took to free one floor and build the next.</summary>
+    public double LastFloorBuildSeconds => _transition.LastBuildSeconds;
+
+    /// <summary>Exits used this run, as screen and exit id.</summary>
+    public IEnumerable<(string Screen, string Exit)> UsedExits => State.UsedExits;
+
+    /// <summary>Spots that have played this run, as screen and spot id.</summary>
+    public IEnumerable<(string Screen, string Spot)> PlayedSpots => State.PlayedSpots;
+
+    /// <summary>Seams are walked across; ways out, jumps and climbs wait for the interact action.</summary>
+    private void WireExits()
+    {
+        foreach (var link in Plan.Links) _links[(link.FromScreen, link.FromExit)] = link;
+        foreach (var (id, screen) in _screens)
+            foreach (var child in screen.Exits.GetChildren())
+            {
+                if (child is not ScreenExit exit) continue;
+                exit.CollisionMask = PartyLayers;
+                exit.Trigger = _links.TryGetValue((id, exit.Id), out var link) && link.Kind == SegmentLinkKind.Seam
+                    ? ExitTrigger.Automatic
+                    : ExitTrigger.Interact;
+                exit.Used += OnExitUsed;
+                exit.LeaderStanding += OnStanding;
+                SnapToFloor(exit);
+                _exitScreen[exit] = id;
+                _exitNodes[(id, exit.Id)] = exit;
+            }
+    }
+
+    private void WireSpots()
+    {
+        foreach (var (id, screen) in _screens)
+            foreach (var child in screen.Spots.GetChildren())
+            {
+                if (child is not StorySpot spot) continue;
+                spot.ScreenId = id;
+                spot.CollisionMask = PartyLayers;
+                spot.Entered += (s, i, k, b) => OnSpotEntered(spot, k, b);
+                spot.LeaderStanding += OnStanding;
+                SnapToFloor(spot);
+                _spots.Add(spot);
+            }
+    }
+
+    /// <summary>Stand an area on the floor at its own XZ, so its box covers a raised floor.</summary>
+    private void SnapToFloor(Node3D area) =>
+        area.GlobalPosition = area.GlobalPosition with { Y = Ground.HeightAt(area.GlobalPosition) };
+
+    private void OnSpotEntered(StorySpot spot, StorySpotKind kind, string beat)
+    {
+        if (State.PlayedSpots.Contains((spot.ScreenId, spot.Id))) return;
+        if (Blocked)
+        {
+            // An examine press while blocked is dropped; a spot walked onto plays once the party is free.
+            if (!spot.IsExamined && !_deferredSpots.Contains(spot)) _deferredSpots.Add(spot);
+            return;
+        }
+        MarkPlayed(spot.ScreenId, spot.Id);
+        if (_cueOver == spot) FlashCue(beat);
+        GD.Print($"[FieldSegment] spot {spot.ScreenId}:{spot.Id} {kind} -> {beat}");
+        SpotTriggered?.Invoke(spot.ScreenId, spot.Id, kind, beat);
+    }
+
+    /// <summary>Play the contact spots entered while the party was blocked, if the leader still
+    /// stands on them.</summary>
+    private void PlayDeferredSpots()
+    {
+        var waiting = _deferredSpots.ToArray();
+        _deferredSpots.Clear();
+        foreach (var spot in waiting)
+            if (IsInstanceValid(spot) && spot.LeaderInside) OnSpotEntered(spot, spot.Kind, spot.BeatId);
+    }
+
+    private void OnExitUsed(ScreenExit exit)
+    {
+        if (Blocked) return;
+        string screen = _exitScreen[exit];
+        if (!_links.TryGetValue((screen, exit.Id), out var link))
+        {
+            GD.Print($"[FieldSegment] exit {screen}:{exit.Id} leads to {exit.TargetScreen}, which is not in the segment.");
+            return;
+        }
+        if (link.Kind == SegmentLinkKind.Leave && !LeaveOpen)
+        {
+            LeaveRefused?.Invoke(screen, exit.Id);
+            return;
+        }
+        if (IsGated(screen, exit.Id))
+        {
+            GD.Print($"[FieldSegment] exit {screen}:{exit.Id} is shut");
+            GateRefused?.Invoke(screen, exit.Id);
+            return;
+        }
+        if (link.Kind != SegmentLinkKind.Seam) State.UsedExits.Add((screen, exit.Id));
+        switch (link.Kind)
+        {
+            case SegmentLinkKind.Leave:
+                SegmentLeft?.Invoke($"{screen}:{exit.Id}");
+                break;
+            case SegmentLinkKind.Jump:
+                RunMove(() => JumpAsync(link.ToScreen, link.ToExit));
+                break;
+            case SegmentLinkKind.Climb:
+                RunMove(() => _transition.ClimbAsync(link.ToScreen, link.ToExit));
+                break;
+        }
+    }
+
+    /// <summary>True for an exit that leaves the field while the host keeps it shut.</summary>
+    private bool LeaveShut(ScreenExit exit) =>
+        !LeaveOpen && _links.TryGetValue((_exitScreen[exit], exit.Id), out var link) && link.Kind == SegmentLinkKind.Leave;
+}

@@ -1,0 +1,706 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/greybox/duel_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/greybox/board_view.gd" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixeloidSans.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+bg_color = Color(0.094118, 0.078431, 0.145098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.282353, 0.290196, 0.466667, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.196078, 0.2, 0.32549, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.498039, 0.439216, 0.541176, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.282353, 0.290196, 0.466667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.780392, 0.862745, 0.815686, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_pressed"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.282353, 0.290196, 0.466667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_disabled"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.14902, 0.168627, 0.266667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.243137, 0.207843, 0.27451, 1)
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxFlat" id="sb_edit"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.14902, 0.168627, 0.266667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.498039, 0.439216, 0.541176, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_edit_focus"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.14902, 0.168627, 0.266667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_popup_hover"]
+bg_color = Color(0.282353, 0.290196, 0.466667, 1)
+
+[sub_resource type="Theme" id="Theme_main"]
+default_font = ExtResource("3")
+default_font_size = 9
+Button/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+Button/colors/font_disabled_color = Color(0.498039, 0.439216, 0.541176, 1)
+Button/colors/font_focus_color = Color(0.780392, 0.862745, 0.815686, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_empty")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+Label/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+LineEdit/colors/caret_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+LineEdit/colors/selection_color = Color(0.282353, 0.290196, 0.466667, 1)
+LineEdit/styles/focus = SubResource("sb_edit_focus")
+LineEdit/styles/normal = SubResource("sb_edit")
+OptionButton/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+OptionButton/colors/font_disabled_color = Color(0.498039, 0.439216, 0.541176, 1)
+OptionButton/colors/font_focus_color = Color(0.780392, 0.862745, 0.815686, 1)
+OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+OptionButton/styles/disabled = SubResource("sb_btn_disabled")
+OptionButton/styles/focus = SubResource("sb_empty")
+OptionButton/styles/hover = SubResource("sb_btn_hover")
+OptionButton/styles/normal = SubResource("sb_btn")
+OptionButton/styles/pressed = SubResource("sb_btn_pressed")
+Panel/styles/panel = SubResource("sb_panel")
+PopupMenu/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/styles/hover = SubResource("sb_popup_hover")
+PopupMenu/styles/panel = SubResource("sb_panel")
+RichTextLabel/colors/default_color = Color(0.780392, 0.862745, 0.815686, 1)
+RichTextLabel/font_sizes/normal_font_size = 9
+RichTextLabel/fonts/normal_font = ExtResource("3")
+TooltipLabel/colors/font_color = Color(0.780392, 0.862745, 0.815686, 1)
+TooltipPanel/styles/panel = SubResource("sb_panel")
+
+[node name="DuelGreybox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_main")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.094118, 0.078431, 0.145098, 1)
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 18.0
+
+[node name="NewDuelButton" type="Button" parent="TopBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 16.0
+text = "New duel"
+
+[node name="SeedLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 2.0
+offset_right = 88.0
+offset_bottom = 16.0
+text = "Seed"
+vertical_alignment = 1
+
+[node name="SeedEdit" type="LineEdit" parent="TopBar"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 2.0
+offset_right = 136.0
+offset_bottom = 16.0
+text = "1"
+
+[node name="ModeOption" type="OptionButton" parent="TopBar"]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 2.0
+offset_right = 280.0
+offset_bottom = 16.0
+selected = 1
+item_count = 3
+popup/item_0/text = "Two humans"
+popup/item_0/id = 0
+popup/item_1/text = "Human vs computer"
+popup/item_1/id = 1
+popup/item_2/text = "Computer vs computer"
+popup/item_2/id = 2
+
+[node name="Seat0Option" type="OptionButton" parent="TopBar"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 2.0
+offset_right = 376.0
+offset_bottom = 16.0
+selected = 0
+item_count = 2
+popup/item_0/text = "Left: AI"
+popup/item_0/id = 0
+popup/item_1/text = "Left: Random"
+popup/item_1/id = 1
+
+[node name="Seat1Option" type="OptionButton" parent="TopBar"]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 2.0
+offset_right = 478.0
+offset_bottom = 16.0
+selected = 0
+item_count = 2
+popup/item_0/text = "Right: AI"
+popup/item_0/id = 0
+popup/item_1/text = "Right: Random"
+popup/item_1/id = 1
+
+[node name="Panel0" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 204.0
+offset_bottom = 60.0
+
+[node name="Name" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 92.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("4")
+text = "Mason"
+vertical_alignment = 1
+
+[node name="Hp" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 2.0
+offset_right = 142.0
+offset_bottom = 14.0
+text = "70/70"
+vertical_alignment = 1
+
+[node name="Guard" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 2.0
+offset_right = 196.0
+offset_bottom = 14.0
+vertical_alignment = 1
+
+[node name="ManaC0" type="ColorRect" parent="Panel0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 17.0
+offset_right = 12.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.909804, 0.231373, 0.231373, 1)
+
+[node name="Mana0" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC1" type="ColorRect" parent="Panel0"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 17.0
+offset_right = 60.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.301961, 0.607843, 0.901961, 1)
+
+[node name="Mana1" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 14.0
+offset_right = 98.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC2" type="ColorRect" parent="Panel0"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 17.0
+offset_right = 108.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.117647, 0.737255, 0.45098, 1)
+
+[node name="Mana2" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 14.0
+offset_right = 146.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC3" type="ColorRect" parent="Panel0"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 17.0
+offset_right = 156.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.976471, 0.760784, 0.168627, 1)
+
+[node name="Mana3" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 14.0
+offset_right = 194.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Panel0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 27.0
+offset_right = 196.0
+offset_bottom = 39.0
+mouse_filter = 0
+vertical_alignment = 1
+
+[node name="Panel1" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 20.0
+offset_right = 636.0
+offset_bottom = 60.0
+
+[node name="Name" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 92.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("4")
+text = "Fencer"
+vertical_alignment = 1
+
+[node name="Hp" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 2.0
+offset_right = 142.0
+offset_bottom = 14.0
+text = "60/60"
+vertical_alignment = 1
+
+[node name="Guard" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 2.0
+offset_right = 196.0
+offset_bottom = 14.0
+vertical_alignment = 1
+
+[node name="ManaC0" type="ColorRect" parent="Panel1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 17.0
+offset_right = 12.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.909804, 0.231373, 0.231373, 1)
+
+[node name="Mana0" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC1" type="ColorRect" parent="Panel1"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 17.0
+offset_right = 60.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.301961, 0.607843, 0.901961, 1)
+
+[node name="Mana1" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 14.0
+offset_right = 98.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC2" type="ColorRect" parent="Panel1"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 17.0
+offset_right = 108.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.117647, 0.737255, 0.45098, 1)
+
+[node name="Mana2" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 14.0
+offset_right = 146.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="ManaC3" type="ColorRect" parent="Panel1"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 17.0
+offset_right = 156.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.976471, 0.760784, 0.168627, 1)
+
+[node name="Mana3" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 14.0
+offset_right = 194.0
+offset_bottom = 26.0
+text = "0/20"
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Panel1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 27.0
+offset_right = 196.0
+offset_bottom = 39.0
+mouse_filter = 0
+vertical_alignment = 1
+
+[node name="BoardPanel0" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 62.0
+offset_right = 204.0
+offset_bottom = 274.0
+
+[node name="Board0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 200.0
+offset_bottom = 270.0
+script = ExtResource("2")
+
+[node name="BoardPanel1" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 62.0
+offset_right = 636.0
+offset_bottom = 274.0
+
+[node name="Board1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 64.0
+offset_right = 632.0
+offset_bottom = 270.0
+script = ExtResource("2")
+board_index = 1
+
+[node name="TurnLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 20.0
+offset_right = 432.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("4")
+text = "Turn 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KitHeadActive" type="Label" parent="."]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 38.0
+offset_right = 428.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("4")
+vertical_alignment = 1
+
+[node name="KitActive" type="Control" parent="."]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 52.0
+offset_right = 428.0
+offset_bottom = 124.0
+
+[node name="Skill0" type="Button" parent="KitActive"]
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 16.0
+
+[node name="Text" type="RichTextLabel" parent="KitActive/Skill0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill1" type="Button" parent="KitActive"]
+layout_mode = 0
+offset_top = 18.0
+offset_right = 216.0
+offset_bottom = 34.0
+
+[node name="Text" type="RichTextLabel" parent="KitActive/Skill1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill2" type="Button" parent="KitActive"]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 216.0
+offset_bottom = 52.0
+
+[node name="Text" type="RichTextLabel" parent="KitActive/Skill2"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill3" type="Button" parent="KitActive"]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 216.0
+offset_bottom = 70.0
+
+[node name="Text" type="RichTextLabel" parent="KitActive/Skill3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="KitHeadOther" type="Label" parent="."]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 128.0
+offset_right = 428.0
+offset_bottom = 140.0
+theme_override_fonts/font = ExtResource("4")
+vertical_alignment = 1
+
+[node name="KitOther" type="Control" parent="."]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 142.0
+offset_right = 428.0
+offset_bottom = 214.0
+
+[node name="Skill0" type="Button" parent="KitOther"]
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 16.0
+disabled = true
+
+[node name="Text" type="RichTextLabel" parent="KitOther/Skill0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill1" type="Button" parent="KitOther"]
+layout_mode = 0
+offset_top = 18.0
+offset_right = 216.0
+offset_bottom = 34.0
+disabled = true
+
+[node name="Text" type="RichTextLabel" parent="KitOther/Skill1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill2" type="Button" parent="KitOther"]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 216.0
+offset_bottom = 52.0
+disabled = true
+
+[node name="Text" type="RichTextLabel" parent="KitOther/Skill2"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Skill3" type="Button" parent="KitOther"]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 216.0
+offset_bottom = 70.0
+disabled = true
+
+[node name="Text" type="RichTextLabel" parent="KitOther/Skill3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 212.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+scroll_active = false
+
+[node name="PassButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 212.0
+offset_top = 218.0
+offset_right = 428.0
+offset_bottom = 234.0
+text = "Pass"
+
+[node name="EndPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 212.0
+offset_top = 218.0
+offset_right = 428.0
+offset_bottom = 244.0
+
+[node name="WinnerLabel" type="Label" parent="EndPanel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 108.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+vertical_alignment = 1
+
+[node name="EndNewDuel" type="Button" parent="EndPanel"]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 5.0
+offset_right = 210.0
+offset_bottom = 21.0
+text = "New duel"
+
+[node name="Log" type="Label" parent="."]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 252.0
+offset_right = 428.0
+offset_bottom = 352.0
+clip_text = true
+
+[node name="ComputerTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true

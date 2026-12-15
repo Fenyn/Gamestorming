@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+; A fire bowl standing on the floor: what an authored torch becomes when every view that shows its
+; wall cuts that wall, so no flame sits on a cut ledge. The sprite turns about Y to the camera; the
+; warm light sits at the bowl's top and reaches 5 m. FlickerLight breathes it as it does a torch.
+
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_0.png" id="1_b0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_1.png" id="2_b1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_2.png" id="3_b2"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="4_flicker"]
+[ext_resource type="Script" path="res://scripts/props/RuleLight.cs" id="5_rule"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_b0")}, {"duration": 1.0, "texture": ExtResource("2_b1")}, {"duration": 1.0, "texture": ExtResource("3_b2")}],
+"loop": true,
+"name": &"burn",
+"speed": 7.0
+}]
+
+[node name="FloorBrazier" type="Node3D"]
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+pixel_size = 0.015
+billboard = 2
+texture_filter = 0
+alpha_cut = 1
+sprite_frames = SubResource("frames")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 3.0
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 5.0
+omni_attenuation = 1.4
+script = ExtResource("4_flicker")
+
+[node name="RuleLight" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_rule")
+LightName = "Torch"
+BrightFeet = 20
+DimFeet = 40

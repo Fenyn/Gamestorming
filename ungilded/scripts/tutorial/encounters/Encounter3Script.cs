@@ -49,6 +49,8 @@ internal sealed partial class Encounter3Script : EncounterScript
         => $"An Acid Flask is a thrown attack. Its {flask.SplashDamage} acid splash also hits everything next to the "
            + "target. Throw it at the far rat.";
 
+    protected override bool TreatsWoundsItself => true;
+
     protected override void OnArm()
     {
         _rat1 = S.Enemy(PrologueMaps.RatAnchorN(1));

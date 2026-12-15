@@ -6,6 +6,7 @@ namespace Ungilded.Props;
 /// The Encounter 4 sigil. Its Pulse animation breathes the glow; <see cref="Awaken"/> stops the
 /// breathing and brightens the glow and the light toward their awake values, for a cutscene.
 /// </summary>
+[Tool]
 public partial class SewerSigil : Node3D
 {
     [Export] public float AwakeGlowAlpha { get; set; } = 0.95f;

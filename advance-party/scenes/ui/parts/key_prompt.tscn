@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="KeyPrompt" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Cap" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"KeyCap"
+
+[node name="Key" type="Label" parent="Cap"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"WorldLabel"
+vertical_alignment = 1

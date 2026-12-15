@@ -12,12 +12,16 @@ public sealed class WallProps
     private readonly Node3D _parent;
     private readonly TerrainCutaway? _cutaway;
 
-    public WallProps(Node3D parent, TerrainCutaway? cutaway, float inset)
+    public WallProps(Node3D parent, TerrainCutaway? cutaway, float inset, DecorPainter? painter = null)
     {
         _parent = parent;
         _cutaway = cutaway;
         Inset = inset;
+        Painter = painter;
     }
+
+    /// <summary>Shades the pixel sprites this places; null bakes the shade into their modulate.</summary>
+    public DecorPainter? Painter { get; }
 
     /// <summary>Gap between a prop and its wall, metres, so it never z-fights the bricks.</summary>
     public float Inset { get; }
@@ -35,6 +39,8 @@ public sealed class WallProps
         prop.Transform = new Transform3D(face.Facing, at);
         _parent.AddChild(prop);
         if (shade < 1f) Shade(prop, shade);
+        // A scene that carries prop models (a pipe outlet, a brazier bowl) shades them by the room.
+        Painter?.PaintModel(prop);
         if (track) _cutaway?.Track(prop, face.Wall.x, face.Wall.y, keepLights);
         return prop;
     }
@@ -62,10 +68,10 @@ public sealed class WallProps
             Texture = def.Texture,
             PixelSize = def.Size / def.Texture.GetWidth(),
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            Modulate = new Color(shade, shade, shade),
         };
         PixelSprite.Configure(sprite);
         sprite.Shaded = true;
+        DecorPainter.Paint(Painter, sprite, def, shade);
         float half = def.Size * def.Texture.GetHeight() / def.Texture.GetWidth() * 0.5f;
         sprite.Transform = new Transform3D(face.Facing,
             face.Foot(margin) + Vector3.Up * (lift + half) + Out(face) * (standOff > 0f ? standOff : Inset));

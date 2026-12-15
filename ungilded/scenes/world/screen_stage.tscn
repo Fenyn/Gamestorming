@@ -1,0 +1,25 @@
+[gd_scene load_steps=10 format=3]
+
+; The ground of a field screen. The TerrainStage exports match the Stage in
+; scenes/story/cutscene/cutscene_set.tscn, except two: the sewer uses its field look
+; (sewer_field.tscn), and no outskirts mist is drawn, since a field's surround is the dark between rooms.
+
+[ext_resource type="Script" path="res://scripts/terrain/TerrainStage.cs" id="1_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
+[ext_resource type="PackedScene" path="res://scenes/looks/sewer_field.tscn" id="look_sewer"]
+[ext_resource type="PackedScene" path="res://scenes/looks/default.tscn" id="look_default"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="tree_canopy"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_conifer.tscn" id="tree_conifer"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="tree_bush"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_dead.tscn" id="tree_dead"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_giant.tscn" id="tree_giant"]
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("1_terrain")
+Looks = Dictionary[String, PackedScene]({
+"forest": ExtResource("look_forest"),
+"sewer": ExtResource("look_sewer")
+})
+DefaultLook = ExtResource("look_default")
+HaloTreeScenes = [ExtResource("tree_canopy"), ExtResource("tree_conifer"), ExtResource("tree_bush"), ExtResource("tree_dead"), ExtResource("tree_giant")]
+BoardTreeScenes = [ExtResource("tree_canopy"), ExtResource("tree_conifer")]

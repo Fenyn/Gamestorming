@@ -119,6 +119,14 @@ public partial class TutorialPopup : CanvasLayer
         _pointer.Fill = _root.GetThemeColor(BorderColor, StoryPaletteType);
         _root.Visible = false;
         _continue.Pressed += Dismiss;
+        _panel.GuiInput += OnPanelInput;
+    }
+
+    /// <summary>A shown panel has mouse filter Pass: it stops every mouse event but the combat
+    /// camera's drag and wheel, which reach the camera under the tip.</summary>
+    private void OnPanelInput(InputEvent @event)
+    {
+        if (!StoryInput.IsCameraMouse(@event)) _panel.AcceptEvent();
     }
 
     /// <summary>A centred rule tip of <paramref name="bbcode"/>, after any queued one. Completes on dismiss.</summary>
@@ -207,7 +215,7 @@ public partial class TutorialPopup : CanvasLayer
         // An undimmed step tip leaves the screen live, so neither the dim nor the box takes a click.
         _live = tip.Step && !tip.Request.Dimmed;
         _dim.PassAll = _live;
-        _panel.MouseFilter = _live ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Stop;
+        _panel.MouseFilter = _live ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Pass;
         _arrows.SetMarks(System.Array.Empty<Vector2>());
         _placed = false;
         if (tip.Request.Resolve == null && tip.Request.Panels == null) Centre();

@@ -17,6 +17,7 @@ namespace Ungilded.Terrain;
 /// language as <see cref="MapMaterials"/>. <see cref="Apply"/> is idempotent:
 /// it clears its own scenery first, so restarting an encounter never stacks backdrops.
 /// </summary>
+[Tool]
 public partial class Backdrop : Node3D
 {
     // ── Placement geometry (theme-independent structure) ──

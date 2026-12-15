@@ -37,7 +37,7 @@ public partial class DiceRollPanel
         _applied.Text = $"[font_size={SumDetailFontSize}]{FormatApplied(roll, Icons, AppliedIconSize)}[/font_size]";
         if (_applied.GetContentWidth() > AppliedRoom())
             _applied.Text = $"[font_size={SumDetailFontSize}]{FormatApplied(roll, Icons, AppliedIconSize, compact: true)}[/font_size]";
-        _applied.Visible = !roll.Breakdown.IsEmpty;
+        _applied.Visible = !roll.Breakdown.IsEmpty || roll.Totals.Count > 1;
         RollTone.Paint(_outcome, RollTone.For(roll));
         _rowTrack.Visible = !roll.DcMasked;
         _rowTrack.Configure(roll.DC, roll.IsAttack, roll.EnemyRoll);
@@ -98,9 +98,12 @@ public partial class DiceRollPanel
 
     /// <summary>The named modifiers in the forecast's order: the roller's ("Prone -2"), then the
     /// defence's ("AC -1"). A condition's icon names a defence entry; any other source keeps its label.
-    /// The compact form, for a row with no room, lets the icon name the roller's entries too.</summary>
+    /// The compact form, for a row with no room, lets the icon name the roller's entries too. A roll
+    /// that stands for a repeated check lists every total there instead ("Medicine 12, 19, success").</summary>
     internal static string FormatApplied(CombatRoll roll, ConditionIconSet? icons, int iconSize, bool compact = false)
     {
+        if (roll.Totals.Count > 1)
+            return $"[color=#{UiColors.TextDim.ToHtml()}]{CombatLogFormat.Escape(roll.TriesText)}[/color]";
         string defense = roll.IsAttack ? "AC" : "DC";
         var parts = roll.Breakdown.Roll.Select(m => Entry(m, compact && m.IconKey.Length > 0 ? "" : m.Label, icons, iconSize))
             .Concat(roll.Breakdown.Defense.Select(m => Entry(m, m.IconKey.Length > 0 ? defense : $"{m.Label} {defense}", icons, iconSize)));

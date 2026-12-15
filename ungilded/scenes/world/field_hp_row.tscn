@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+; One hero's row in the field's party HP: the name in the card face, then HP x/y, on the combat
+; hero card's slate panel (UnitCard).
+
+[node name="FieldHpRow" type="PanelContainer"]
+custom_minimum_size = Vector2(320, 0)
+mouse_filter = 2
+theme_type_variation = &"UnitCard"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Name" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"CardName"
+theme_override_font_sizes/font_size = 24
+text_overrun_behavior = 3
+
+[node name="Hp" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+horizontal_alignment = 2

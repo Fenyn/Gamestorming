@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/machines/fx_ring.gdshader" id="1_g4o5r"]
+
+[sub_resource type="Gradient" id="Gradient_2ejh6"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gttrv"]
+gradient = SubResource("Gradient_2ejh6")
+
+[sub_resource type="Curve" id="Curve_r74ac"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_vf62x"]
+_data = [Vector2(0, 0.12), 0.0, 0.0, 0, 0, Vector2(1, 0.12), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_hdfso"]
+curve_x = SubResource("Curve_r74ac")
+curve_y = SubResource("Curve_vf62x")
+curve_z = SubResource("Curve_r74ac")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ln5dr"]
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+scale_curve = SubResource("CurveXYZTexture_hdfso")
+color_ramp = SubResource("GradientTexture1D_gttrv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dvdw8"]
+render_priority = 0
+shader = ExtResource("1_g4o5r")
+shader_parameter/color = Color(0.5, 0.9, 1, 1)
+shader_parameter/energy = 3.0
+shader_parameter/width = null
+shader_parameter/band = true
+shader_parameter/night_boost = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pa5o2"]
+material = SubResource("ShaderMaterial_dvdw8")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 48
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="LabPulse" type="Node3D" unique_id=1896565154]
+
+[node name="Ring" type="GPUParticles3D" parent="." unique_id=1870596952]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 4.0
+emitting = false
+amount = 1
+lifetime = 1.3
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-8, -2, -8, 16, 4, 16)
+process_material = SubResource("ParticleProcessMaterial_ln5dr")
+draw_pass_1 = SubResource("CylinderMesh_pa5o2")
+metadata/fx_role = "pulse"
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=78816104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(0.55, 0.9, 1, 1)
+light_energy = 4.0
+omni_range = 9.0
+metadata/fx_role = "pulse"

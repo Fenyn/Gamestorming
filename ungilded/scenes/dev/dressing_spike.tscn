@@ -7,7 +7,7 @@
 [node name="DressingSpike" type="Node" node_paths=PackedStringArray("Stage")]
 script = ExtResource("1_spike")
 Stage = NodePath("TerrainStage")
-TorchBands = Array[Vector2i]([Vector2i(2, 2), Vector2i(3, 4), Vector2i(4, 6), Vector2i(2, 4)])
+TorchBands = Array[Vector2i]([Vector2i(2, 2), Vector2i(2, 2), Vector2i(4, 4), Vector2i(6, 6)])
 
 [node name="TerrainStage" type="Node3D" parent="."]
 script = ExtResource("2_stage")

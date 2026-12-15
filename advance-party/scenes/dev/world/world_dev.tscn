@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/basin.tscn" id="1_basin"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
+sky_top_color = Color(0.55, 0.42, 0.3, 1)
+sky_horizon_color = Color(0.84, 0.66, 0.48, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.3, 0.19, 0.13, 1)
+ground_horizon_color = Color(0.84, 0.66, 0.48, 1)
+sun_angle_max = 8.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ProceduralSkyMaterial_day")
+
+[sub_resource type="Environment" id="Environment_dev"]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.02
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.78, 0.6, 0.44, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.25
+fog_density = 0.0011
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.15
+
+[node name="WorldDev" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dev")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 50, 0)
+rotation = Vector3(-0.6109, 0.7854, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 400.0
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 50, 0)
+rotation = Vector3(-0.6, 2.4, 0)
+visible = false
+light_color = Color(0.62, 0.72, 0.9, 1)
+light_energy = 0.14
+shadow_enabled = true
+directional_shadow_max_distance = 200.0
+
+[node name="Basin" parent="." instance=ExtResource("1_basin")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0.5, 1.7, 8)
+fov = 70.0
+far = 4000.0

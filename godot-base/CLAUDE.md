@@ -30,6 +30,8 @@ This is a Godot addon at `addons/godot_base/`. Every module is standalone — ze
 | `utils/` | `WeightedTable`, `TickEmitter`, `StyleFactory` | RefCounted, Node, static | Weighted RNG, fixed-interval ticks, StyleBoxFlat builder |
 | `templates/` | — | Template files | Copy-and-customize autoload scaffolds (EventBus, InputManager) |
 
+`addons/bug_reporter/` is a second, separate addon: the dev-only F1 bug reporter (`BugReporter` autoload, `BugReportPanel`, `BugSketch`). It talks to `tools/bug-channel/server.mjs`. Setup and use are in `.claude/skills/bug-inbox/SKILL.md`.
+
 ### Integration
 
 Projects include this addon by symlinking or copying `addons/godot_base/` into their `addons/` directory, then enabling "Godot Base" in Project > Project Settings > Plugins.

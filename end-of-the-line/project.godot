@@ -22,6 +22,7 @@ GameState="*res://scripts/autoload/game_state.gd"
 NetworkManager="*res://scripts/autoload/network_manager.gd"
 TrainManager="*res://scripts/autoload/train_manager.gd"
 BuilderManager="*res://scripts/autoload/builder_manager.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -32,6 +33,10 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="End of the Line"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
 
 [rendering]
 

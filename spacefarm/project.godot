@@ -23,6 +23,7 @@ GameState="*res://scripts/autoload/game_state.gd"
 TimeManager="*res://scripts/autoload/time_manager.gd"
 Database="*res://scripts/autoload/database.gd"
 CrewManager="*res://scripts/autoload/crew_manager.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -36,7 +37,7 @@ project/assembly_name="Spacefarm"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [input]
 

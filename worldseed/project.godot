@@ -31,6 +31,7 @@ BuildManager="*res://scripts/autoload/build_manager.gd"
 WorldProgressor="*res://scripts/autoload/world_progressor.gd"
 SoundManager="*res://scripts/autoload/sound_manager.gd"
 StationUtils="*res://scripts/autoload/station_utils.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -44,7 +45,7 @@ project/assembly_name="Worldseed"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [input]
 

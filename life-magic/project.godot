@@ -29,6 +29,7 @@ SurgeManager="*res://scripts/autoload/surge_manager.gd"
 MilestoneManager="*res://scripts/autoload/milestone_manager.gd"
 TutorialManager="*res://scripts/autoload/tutorial_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -44,7 +45,7 @@ project/assembly_name="Life Magic"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [input_devices]
 

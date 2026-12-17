@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 Data="*res://scripts/autoload/data.gd"
 Progress="*res://scripts/autoload/progress.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -34,7 +35,7 @@ theme/custom="res://assets/ui/theme.tres"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [rendering]
 

@@ -52,6 +52,7 @@ __pycache__/
 # heirloom: third-party addons stay local, godot_base stays tracked.
 /heirloom/addons/*
 !/heirloom/addons/godot_base
+!/heirloom/addons/bug_reporter
 
 # --- delve ---
 /delve/assets/models/village

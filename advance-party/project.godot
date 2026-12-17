@@ -20,6 +20,7 @@ EventBus="*res://scripts/autoload/event_bus.gd"
 InputManager="*res://scripts/autoload/input_manager.gd"
 Settings="*res://scripts/autoload/settings.gd"
 Game="*res://scripts/autoload/game.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -30,7 +31,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [input]
 

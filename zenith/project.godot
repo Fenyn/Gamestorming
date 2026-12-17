@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 Session="*res://scripts/autoload/session.gd"
 Net="*res://scripts/autoload/net.gd"
 Feedback="*res://scenes/ui/feedback_overlay.tscn"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -32,6 +33,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Zenith"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
 
 [gui]
 

@@ -14,9 +14,13 @@ config/name="Godot Base"
 config/description="Shared base systems addon for Gamestorming prototypes."
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
+
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [rendering]
 

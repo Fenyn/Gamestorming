@@ -75,7 +75,11 @@ Report folders are ignored by git (`.bug-inbox/` in `.gitignore`). Delete old on
 
 ## 3. Adding the reporter to a prototype
 
-1. Copy `godot-base/addons/bug_reporter/` into the project's `addons/` folder.
+Every prototype in the repo has it. These steps are for a new one.
+
+1. Copy `godot-base/addons/bug_reporter/` into the project's `addons/` folder. Where a project links
+   `addons/godot_base` with a junction instead of a copy (advance-party), link `addons/bug_reporter`
+   the same way. After a change to the addon in godot-base, copy it again into each project.
 2. Enable "Bug Reporter" in Project > Project Settings > Plugins. That adds the `BugReporter`
    autoload (`res://addons/bug_reporter/bug_reporter.tscn`).
 3. If the game already uses F1, set `bug_reporter/hotkey` in project.godot to another key code.

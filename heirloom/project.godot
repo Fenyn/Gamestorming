@@ -24,6 +24,7 @@ TimeManager="*res://scripts/autoload/time_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 Economy="*res://scripts/autoload/economy.gd"
 HomesteadManager="*res://scripts/autoload/homestead_manager.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -37,7 +38,7 @@ project/assembly_name="Heirloom"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [input]
 

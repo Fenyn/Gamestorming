@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 [autoload]
 
 DataManager="*res://scripts/autoload/DataManager.cs"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -26,3 +27,7 @@ window/size/viewport_height=720
 [dotnet]
 
 project/assembly_name="Autobattler"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")

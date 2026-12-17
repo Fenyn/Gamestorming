@@ -20,6 +20,7 @@ config/icon="res://icon.png"
 [autoload]
 
 Session="*res://scripts/autoload/session.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -33,6 +34,10 @@ window/stretch/scale_mode="integer"
 [dotnet]
 
 project/assembly_name="Gemellion"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
 
 [gui]
 

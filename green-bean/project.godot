@@ -25,6 +25,11 @@ StationUtils="*res://scripts/autoload/station_utils.gd"
 SoundManager="*res://scripts/autoload/sound_manager.gd"
 Fx="*res://scripts/autoload/fx.gd"
 GameSettings="*res://scripts/autoload/game_settings.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
+
+[bug_reporter]
+
+hotkey=4194333
 
 [display]
 
@@ -38,7 +43,7 @@ project/assembly_name="Green Bean"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [global_group]
 

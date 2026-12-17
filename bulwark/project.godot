@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 DataManager="*res://scripts/autoload/DataManager.cs"
 GameState="*res://scripts/autoload/GameState.cs"
 SceneRouter="*res://scripts/autoload/SceneRouter.cs"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -31,6 +32,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Bulwark"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
 
 [input]
 

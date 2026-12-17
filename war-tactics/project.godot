@@ -22,6 +22,7 @@ RunState="*res://scripts/autoload/run_state.gd"
 MetaState="*res://scripts/autoload/meta_state.gd"
 Database="*res://scripts/autoload/database.gd"
 Grid="*res://scripts/autoload/grid.gd"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [display]
 
@@ -35,7 +36,7 @@ project/assembly_name="War Tactics"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_base/plugin.cfg", "res://addons/bug_reporter/plugin.cfg")
 
 [rendering]
 

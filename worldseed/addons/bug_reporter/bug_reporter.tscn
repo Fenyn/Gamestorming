@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/bug_reporter/bug_reporter.gd" id="1_reporter"]
+[ext_resource type="PackedScene" path="res://addons/bug_reporter/bug_panel.tscn" id="2_panel"]
+
+[node name="BugReporter" type="Node"]
+process_mode = 3
+script = ExtResource("1_reporter")
+
+[node name="Panel" parent="." instance=ExtResource("2_panel")]
+unique_name_in_owner = true
+
+[node name="SendRequest" type="HTTPRequest" parent="."]
+unique_name_in_owner = true
+timeout = 3.0
+
+[node name="PollRequest" type="HTTPRequest" parent="."]
+unique_name_in_owner = true
+timeout = 2.0
+
+[node name="PollTimer" type="Timer" parent="."]
+unique_name_in_owner = true

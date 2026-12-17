@@ -1,0 +1,140 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/bug_reporter/bug_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://addons/bug_reporter/bug_sketch.gd" id="2_sketch"]
+
+[node name="Panel" type="CanvasLayer"]
+layer = 128
+script = ExtResource("1_panel")
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Shot" type="TextureRect" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sketch" type="Control" parent="Root/Shot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 3
+script = ExtResource("2_sketch")
+
+[node name="Bar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -176.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/Bar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Root/Bar/Margin"]
+layout_mode = 2
+
+[node name="Replies" type="RichTextLabel" parent="Root/Bar/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+scroll_following = true
+
+[node name="Note" type="TextEdit" parent="Root/Bar/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "What's wrong?"
+wrap_mode = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Bar/Margin/VBox"]
+layout_mode = 2
+
+[node name="SendButton" type="Button" parent="Root/Bar/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Ctrl+Enter"
+text = "Send"
+
+[node name="HoldButton" type="Button" parent="Root/Bar/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Saves this report. Held reports go out together with Send held."
+text = "Hold"
+
+[node name="BatchButton" type="Button" parent="Root/Bar/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Send held (0)"
+
+[node name="ClearButton" type="Button" parent="Root/Bar/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Drag on the picture to mark the problem."
+text = "Clear marks"
+
+[node name="Spacer" type="Control" parent="Root/Bar/Margin/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="Root/Bar/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Esc"
+text = "Close"
+
+[node name="Toast" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -432.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 40.0
+grow_horizontal = 0
+horizontal_alignment = 2
+autowrap_mode = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+
+[node name="ToastTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

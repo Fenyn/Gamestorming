@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 DataManager="*res://scripts/autoload/DataManager.cs"
 ModalStack="*res://scripts/autoload/ModalStack.cs"
 PauseMenu="*res://scenes/ui/pause_menu.tscn"
+BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
 
 [delve]
 
@@ -35,6 +36,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Delve"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
 
 [gui]
 

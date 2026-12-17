@@ -51,6 +51,14 @@ We use Aseprite, and it can be scripted to build sprites and to inspect the resu
 - Claude also has the `aseprite` MCP server (`.mcp.json`, source in `G:\aseprite-mcp`). `run_lua_script`, `get_color_stats`, `export_sprite` and `get_pixels_rect` cover the same steps.
 - Existing Lua helpers and kit parts live in `F:\UnityNVME\Art\_Zenith\Kit\` and `F:\UnityNVME\Art\_Zenith\Tests\_scripts\`.
 
+## In-game bug reports (every Godot prototype)
+
+Prototypes can carry a dev-only bug reporter: F1 grabs the frame, Anthony marks the problem and types a note, and the report arrives in the Claude session as a `<channel source="bug-channel">` event. Reports also wait in the project's `.bug-inbox/` folder.
+
+- When a bug-channel event arrives, or on `/bug-inbox`, follow `.claude/skills/bug-inbox/SKILL.md`. Read the screenshot first, fix the code, then answer with the `reply` tool so the game shows it.
+- The addon lives in `godot-base/addons/bug_reporter/`. It must stay debug-only: never remove its `OS.is_debug_build()` check.
+- Do not commit fixes made from a report. Name the changed files in the reply.
+
 ## Codex / Astra access
 
 The `codex@openai-codex` Claude plugin is enabled for this repo. Codex uses

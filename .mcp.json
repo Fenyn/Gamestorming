@@ -11,6 +11,10 @@
     "aseprite": {
       "command": "uv",
       "args": ["--directory", "G:/aseprite-mcp", "run", "-m", "aseprite_mcp"]
+    },
+    "bug-channel": {
+      "command": "node",
+      "args": ["tools/bug-channel/server.mjs"]
     }
   }
 }

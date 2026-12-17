@@ -100,3 +100,6 @@ __pycache__/
 # Preview renders made while picking pack models.
 /advance-party/tools/assets/previews/
 /advance-party/tools/assets/picks_sheet_*.png
+
+# In-game bug reports (godot-base/addons/bug_reporter)
+.bug-inbox/

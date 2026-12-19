@@ -8,6 +8,8 @@ Other title ideas: Homunculus, The Second Distillation, Opus.
 
 An alchemist dies, and the homunculus he built is left alone in his workshop. The homunculus is an alchemical construct: a brass and glass frame driven by a core, a sealed glass heart that holds its mind. It wants to become human. You play the homunculus in first person, walking a 3D lab that you build out on a grid: furnaces, alembics, crucibles and vats, joined by belts and glass pipes that show the coloured fluids running through them. You grow herbs, draw water, buy ore from a supplier, sell bottled goods for coin, and research new processes.
 
+The town does not know the alchemist is dead. Orders go out by letter, deliveries come to a hatch in the alley, and buyers pay through a turning hatch in the wall, so nobody ever sees who works inside. Behind that, the homunculus passes as the master and carries on his work.
+
 When you choose to, you **Transfer**: the lab is broken down to cast a better frame at the cradle, and the core moves into it. What the last frame made becomes Quintessence, which buys upgrades that the new frame is built with. Most of those upgrades are automation, so each frame does less by hand than the last. Across many frames the homunculus works toward its humanity, one Great Work at a time.
 
 ## 2. Pillars
@@ -20,6 +22,8 @@ When you choose to, you **Transfer**: the lab is broken down to cast a better fr
 ## 3. Story frame
 
 - The master, an alchemist, dies before the game starts. His notes, the grimoire, are the recipe book and the research tree.
+- **Nobody in town knows he died.** He was a recluse who dealt with the town through letters and hatches, and the homunculus keeps it that way. Every trade in the game happens without a face: order slips in the post box, crates left at the alley hatch, coin and goods swapped in the turning hatch, commissions pushed under the door. Letters to the master are how townsfolk speak in the game.
+- Being found out is the one thing the homunculus fears. In the prototype this is lore only. A suspicion mechanic is open question 7.
 - The homunculus wakes on the cradle, the master's casting bench, in a small first frame. It has the master's notes and none of his knowledge.
 - **Humanity** is the long goal. It is split into four Great Works, one per Magnum Opus stage (section 12). Each Great Work gives the homunculus one human trait: Breath, Blood, Heartbeat, then a Name.
 - **A frame** is one run. Transfer ends it. The core, the cradle, the grimoire, Quintessence, finished Great Works and opened rooms carry over.
@@ -29,10 +33,10 @@ Tone is cozy and a little sad. There is no combat and no death screen. Transfer 
 
 ## 4. The loop
 
-1. Gather: pick herbs in the garden, draw water at the well, and order ore and charcoal from the supplier.
-2. Process: grind by hand at the mortar, then feed machines by hand, then build belts and pipes between them.
-3. Sell: bottle products at the bottler and sell them at the hatch for coin.
-4. Spend coin on supplier orders, machines, rooms and research.
+1. Gather: pick herbs in the walled garden, draw water at the well, and order wood, charcoal and ore by letter.
+2. Process: grind by hand at the mortar, then feed machines by hand, then build belts and pipes between them. Keep each heated machine's fire in its temperature band.
+3. Sell: bottle products and sell them through the turning hatch for coin, or fill commission letters for coin and gold.
+4. Spend coin on orders, machines, rooms and research. Spend gold on town unlocks: new catalogue pages and ingredients.
 5. Research opens new machines and recipes for this frame.
 6. Build toward the current Great Work, or Transfer early when the Quintessence on offer is worth it.
 7. Spend Quintessence on modules, move the core into the new frame, and start again with more automation.
@@ -92,10 +96,11 @@ Solids move in hands, crates and on belts. Fluids move in flasks, tanks and pipe
 |---|---|---|---|
 | Herb | solid | | garden, free |
 | Water | fluid | 🜄 | well, free |
+| Wood | solid | | supplier |
 | Charcoal | solid | | supplier |
 | Rock salt | solid | 🜔 | supplier |
 | Lead ore | solid | ♄ | supplier |
-| Cinnabar | solid | 🜓 | supplier |
+| Cinnabar | solid | 🜓 | supplier, Minerals page |
 | Crushed herb | solid | | mortar or mill |
 | Plant ash | solid | | calcinator |
 | Brine | fluid | | dissolver |
@@ -113,22 +118,24 @@ Symbols come from the Unicode Alchemical Symbols block and need a font check in 
 
 ### 7.2 Recipes
 
-| Machine | In | Out | Heat | Time |
-|---|---|---|---|---|
-| Mortar (hand) | 1 Herb | 1 Crushed herb | none | 2 s hold |
-| Calcinator | 2 Herb | 1 Plant ash | 1 | 4 s |
-| Calcinator | 1 Lead ore | 1 Calx of lead | 2 | 6 s |
-| Calcinator | 1 Cinnabar | 1 Sulphur, 1 Mercury vapour | 2 | 6 s |
-| Condenser | 1 Mercury vapour | 1 Mercury | none | 3 s |
-| Dissolver | 1 Rock salt, 2 Water | 2 Brine | none | 4 s |
-| Alembic | 2 Brine | 1 Salt, 1 Water | 1 | 5 s |
-| Fermenter | 2 Crushed herb, 2 Water | 2 Must | none | 20 s |
-| Alembic | 2 Must | 1 Spirit of wine | 1 | 5 s |
-| Bottler | 1 Spirit of wine, 1 Salt | 1 Tonic | none | 3 s |
-| Crucible | 1 Salt, 1 Sulphur, 1 Mercury | 1 Rebis | 3 | 10 s |
-| Crucible | 1 Rebis, 4 Calx of lead | 2 Gold | 3 | 15 s |
+Temperatures are in °C. A heated recipe runs only while the vessel is inside its band. The bands follow the real chemistry where there is one: spirit of wine boils off at 78 °C and water at 100 °C, mercury boils at 357 °C, and gold melts at 1064 °C.
 
-Tonic is the first money product. Gold is the big one. Rebis is the input to the first Great Work.
+| Machine | In | Out | Band °C | Time |
+|---|---|---|---|---|
+| Mortar (hand) | 1 Herb | 1 Crushed herb | | 2 s hold |
+| Calcinator | 2 Herb | 1 Plant ash | 400 to 700 | 4 s |
+| Calcinator | 1 Lead ore | 1 Calx of lead | 600 to 850 | 6 s |
+| Calcinator | 1 Cinnabar | 1 Sulphur, 1 Mercury vapour | 450 to 700 | 6 s |
+| Condenser | 1 Mercury vapour | 1 Mercury | needs cooling water | 3 s |
+| Dissolver | 1 Rock salt, 2 Water | 2 Brine | | 4 s |
+| Alembic | 2 Brine | 1 Salt, 1 Water | 100 to 130 | 5 s |
+| Fermenter | 2 Crushed herb, 2 Water | 2 Must | 18 to 35 | 20 s |
+| Alembic | 2 Must | 1 Spirit of wine | 78 to 95 | 5 s |
+| Bottler | 1 Spirit of wine, 1 Salt | 1 Tonic | | 3 s |
+| Crucible | 1 Salt, 1 Sulphur, 1 Mercury | 1 Rebis | 800 to 1000 | 10 s |
+| Crucible | 1 Rebis, 4 Calx of lead | 2 Gold | 1065 to 1250 | 15 s |
+
+Tonic is the first money product. Gold is the big one, and it is also the currency for town unlocks. Rebis is the input to the first Great Work.
 
 ## 8. Machines
 
@@ -141,53 +148,106 @@ Each machine does one alchemical process. A machine holds one recipe at a time, 
 | Calcinator | calcination | 2x2x2 | belt in, belt out, pipe out |
 | Dissolver | dissolution | 2x2x2 | belt in, pipe in, pipe out |
 | Fermenter | fermentation | 2x2x3 | belt in, pipe in, pipe out |
-| Alembic | distillation | 2x3x3 | pipe in, pipe out, belt out |
-| Condenser | condensation | 1x2x2 | pipe in, pipe out |
+| Alembic | distillation | 2x3x3 | pipe in, pipe out, belt out, cooling in and out |
+| Condenser | condensation | 1x2x2 | pipe in, pipe out, cooling in and out |
 | Crucible | conjunction | 2x2x2 | belt in x2, pipe in, belt out |
 | Bottler | bottling | 2x2x2 | pipe in, belt in, belt out |
-| Athanor | heat | 2x2x3 | belt in (fuel) |
 | Research desk | research | 2x1x2 | belt in, pipe in |
 
-Machine states, shown by a small lamp and in the inspect panel: Working, Needs input, Output full, Too cold, Blocked pipe. A machine with a full output stops and waits.
+Heat sources (firebox, spirit lamp, water bath, athanor, bellows) are in section 9.
+
+Machine states, shown by a small lamp and in the inspect panel: Working, Needs input, Output full, Too cold, Too hot, No cooling, Blocked pipe. A machine with a full output stops and waits.
 
 ## 9. Heat
 
-Heat follows the alchemists' four degrees of fire.
+Every heated vessel has its own temperature, and the player keeps it in the recipe's band by choosing a heat source, a fuel and a damper setting. The model is simple physics: a fire pushes the vessel toward a target temperature, and the vessel gets there slowly because of its own mass.
 
-- An **Athanor** burns fuel and heats every grid cell within 4 cells of it. Charcoal gives degree 2. Sulphur gives degree 3. A fourth degree exists in data and is used from Albedo on.
-- Heat falls by one degree at 3 cells and at 4 cells from the athanor, then stops.
-- A machine needs its recipe's degree to run. Above the needed degree it runs 25% faster per extra degree.
-- One charcoal burns for 30 seconds. The athanor has a 20-item fuel slot and a belt input.
-- **Flues** carry heat further: a flue is a free-placed pipe from an athanor that heats cells within 2 of its far end at one degree less. Flues are the Albedo stretch goal and are listed here so the heat system is built to allow them.
+### 9.1 The model
 
-Heat is shown in the world: the athanor glows by degree, and machines in range show a coloured ring at their base.
+- Each heated vessel stores a temperature T. It starts at the room's air temperature.
+- Each tick, T moves toward a target: `T += (target - T) x dt / lag`. Lag is the vessel's thermal mass in seconds: alembic 20, calcinator 30, crucible 45. A bigger lag warms slower and holds steadier.
+- With no fire the target is the room temperature, so a vessel left alone cools down.
+- With a fire, `target = room + (fuel max - room) x damper`. The damper is set by hand from 0 to 100%. Fuel burns in proportion to the damper.
+- Inside the band the recipe runs at full speed. Below it the machine shows Too cold and waits. Above it the machine shows Too hot and waits. Nothing is ruined, in keeping with the stall rule in section 15.
+- Rooms have their own temperature: Workshop 18 °C, Cellar 10 °C, Tower 15 °C. A fermenter in the cellar needs gentle heat.
+
+### 9.2 Heat sources
+
+| Source | Placed | Fuel | Max °C | Notes |
+|---|---|---|---|---|
+| Firebox | the cell under a vessel | Wood, by hand or belt | 700 | 20 s per wood. Start piece. |
+| Firebox | the cell under a vessel | Charcoal | 950 | 40 s per charcoal |
+| Bellows | beside a firebox | none | +30% of max | Hand pumped: hold interact, each pump adds 10 s of boost. Gold needs it. |
+| Spirit lamp | the cell under a vessel | Spirit of wine, by pipe | 150 | 0.05 flask a second at full damper. Clean, easy to hold steady, and it burns a product you could sell. |
+| Water bath | between a heat source and a vessel | Water, by pipe | caps the vessel at 100 | Doubles lag. The alchemists' bain-marie, the safe way to distil spirit without boiling water over. |
+| Athanor | a 2x2x4 tower | Charcoal, from a 100-slot hopper | 950 | Feeds itself. Up to 4 vessels sit in its side sockets. Lag x3, half the fuel per degree held. Research unlock. |
+
+Fuel max is the target at 100% damper. The bellows raises it while it is working. The hopper and belt inputs mean every heat source can be automated, and the bellows can be later through a water wheel (Albedo content).
+
+### 9.3 Cooling
+
+- Distillation and condensation need cooling water: 0.5 flask a second of Water in through the cooling port. Without it the machine shows No cooling.
+- Warm water comes out of the cooling outlet. It can be piped to a drain, a tank or a dissolver.
+- A **Drain** is a floor piece that destroys any fluid piped into it, at 2 flasks a second. It is the release valve for every pipe network.
+
+### 9.4 What the player sees
+
+- Each heated vessel has a dial thermometer modelled on it, with the recipe band marked. The inspect panel shows the number.
+- Fire size and glow follow the burn rate. Vessels above 600 °C glow dull red, above 900 orange.
+- Steam and vapour puffs show when a distillation is running.
 
 ## 10. The economy
 
+All trade goes through hatches and letters, so the homunculus is never seen. The street side of the house has a post box, a turning hatch and a letter slot. The alley side has the delivery hatch.
+
 ### 10.1 Free inputs
 
-- **Herb garden.** Six planter beds in the courtyard. A bed regrows 3 herbs every 40 seconds. Harvest by hand.
+- **Herb garden.** Six planter beds in the walled courtyard. A bed regrows 3 herbs every 40 seconds. Harvest by hand.
 - **Well.** Crank by hand for one flask of water every 3 seconds. A pump unlock (legacy) turns it into a pipe source of 1 flask a second.
 
-### 10.2 The supplier
+### 10.2 Ordering
 
-- An order board by the front door lists goods and prices: Charcoal 2 coin, Rock salt 3, Lead ore 5, Cinnabar 8, plus machine kits when a machine needs parts.
-- An order arrives at the delivery hatch after 20 seconds, as crates.
+- At the order desk the homunculus writes an order slip from the supplier's catalogue and drops it in the post box. The cost comes out of coin at once, as coin left in the hatch tray.
+- The carter leaves the order as crates at the alley delivery hatch after 20 seconds.
+- The catalogue starts with one page, General goods: Wood 1 coin, Charcoal 3, Rock salt 3, Lead ore 5. Other pages are town unlocks (10.5).
 - The Signal branch adds standing orders: the supplier repeats an order every N seconds while coin lasts. This is how raw inputs get automated.
 
 ### 10.3 Selling
 
-- The sale hatch takes items by hand or by belt and pays the listed price.
+- The turning hatch is a revolving box in the street wall. Goods go in by hand or by belt, the box turns, and coin comes back.
 - Starting prices: Tonic 12, Salt 4, Spirit of wine 6, Sulphur 5, Gold 80.
-- Each item sold of one type drops its price by 0.5%, and prices recover 1% a second toward base. This pushes the player to sell a mix and keeps one product from carrying a whole run. It is one rule, so it can be tuned or switched off.
+- Each item sold of one type drops its price by 0.5%, and prices recover 1% a second toward base. This pushes the player to sell a mix. It is one rule, so it can be tuned or switched off.
+
+### 10.4 Commissions
+
+- Letters to the master come through the letter slot. Each asks for a set of goods, such as "12 Tonic for the apothecary, before the fair". They are the townsfolk's voices in the game.
+- Up to 3 are open at once, and a new one arrives every 3 minutes. There is no deadline in the prototype.
+- The player fills a commission by loading its goods into the turning hatch with the letter pinned to it. It pays coin and gold.
+- Commissions are the first source of gold. Projection is the second, and it arrives at tier 3 of research.
+
+### 10.5 Town unlocks
+
+Gold buys standing arrangements with the town. They survive Transfer because they are agreements with people outside the lab. Gold left unspent at Transfer adds to Quintessence (section 11.1).
+
+| Unlock | Gold | Gives |
+|---|---|---|
+| Minerals page | 3 | Cinnabar 8 coin, Vitriol (content stub) |
+| Metals page | 5 | Copper 6 coin (for copper pipe), Tin |
+| Bulk crates | 4 | orders of 20 at 15% off |
+| Night carter | 6 | deliveries in 8 seconds |
+| Coal from the mines | 10 | Coal fuel: firebox max 1300 °C |
+| Apothecary contract | 8 | a crate by the turning hatch sells its contents at 80% price, 1 item every 2 seconds |
+| Silver ore | 12 | a new ingredient for Albedo content |
+
+The prototype needs Minerals page, Bulk crates and Apothecary contract to work. The others prove that the same mechanic covers fuel, delivery speed and new ingredients.
 
 ## 11. Frames, Transfer and the legacy tree
 
 ### 11.1 Transfer
 
 - The cradle sits in the workshop. Use it and confirm to Transfer.
-- The cradle shows the Quintessence you would get now: `floor(sqrt(coin earned this frame / 50))`, plus any bonus from Great Works finished this frame.
-- Transfer breaks down all machines, belts, pipes, items and coin to cast the new frame, and the frame's research is lost. Opened rooms stay. A 5 second scene shows the new frame cast on the cradle and the core lifted into it.
+- The cradle shows the Quintessence you would get now: `floor(sqrt((coin earned this frame + 50 x gold unspent) / 50))`, plus any bonus from Great Works finished this frame.
+- Transfer breaks down all machines, belts, pipes, items, coin and gold to cast the new frame, and the frame's research is lost. Opened rooms and town unlocks stay. A 5 second scene shows the new frame cast on the cradle and the core lifted into it.
 
 ### 11.2 The legacy tree
 
@@ -215,13 +275,13 @@ The long goal is a chain of four Great Works. Each Great Work is a large order o
 | Stage | Great Work | Delivers | Trait | Opens | Stage rule |
 |---|---|---|---|---|---|
 | Nigredo | Breath | 20 Rebis | Breath | Cellar | none |
-| Albedo | Blood | data stub | Blood | Tower | fourth degree of fire; white-stage substances |
+| Albedo | Blood | data stub | Blood | Tower | white-stage substances; water-wheel bellows |
 | Citrinitas | Heartbeat | data stub | Heartbeat | Observatory | data stub |
 | Rubedo | Name | Philosopher's Stone | a Name, ending | none | data stub |
 
 The prototype plays Nigredo fully and the first few minutes of Albedo, so the stage switch, the new room and a stage rule are all proven. Later stages are content.
 
-A **stage rule** is a modifier that applies from that stage on. Examples for later: some fluids go bad if left in a tank, the supplier closes for part of each day, heat spreads one cell further.
+A **stage rule** is a modifier that applies from that stage on. Examples for later: some fluids go bad if left in a tank, the carter comes only at night, winter drops every room's temperature by 8 °C.
 
 ## 13. Research
 
@@ -233,19 +293,22 @@ A **stage rule** is a modifier that applies from that stage on. Examples for lat
 
 | Tier | Node | Cost | Opens |
 |---|---|---|---|
-| 0 | (start) | | Mortar, Calcinator, Athanor, Crate, Wooden belt |
-| 1 | Dissolution | 10 Plant ash | Dissolver, Copper pipe, Tank |
+| 0 | (start) | | Mortar, Calcinator, Firebox, Crate, Wooden belt |
+| 1 | Dissolution | 10 Plant ash | Dissolver, Copper pipe, Tank, Drain |
 | 1 | Distillation | 10 Brine | Alembic, Glass pipe, Valve |
+| 1 | Bellows | 15 Plant ash | Bellows |
 | 2 | Fermentation | 10 Salt | Fermenter, Bottler |
+| 2 | Gentle fire | 5 Spirit of wine | Spirit lamp, Water bath |
 | 2 | Grinding | 20 Crushed herb | Grinding mill, Belt splitter and merger |
-| 2 | Roasting | 10 Calx of lead | Cinnabar recipe, Condenser |
+| 2 | Roasting | 10 Calx of lead | Cinnabar recipe, Condenser. Cinnabar also needs the Minerals page. |
+| 3 | Athanor | 20 Charcoal, 10 Salt | Athanor |
 | 3 | Conjunction | 10 Sulphur, 10 Mercury | Crucible, Rebis |
 | 3 | Projection | 5 Rebis | Gold recipe |
 
 ## 14. Rooms
 
-- **Workshop.** Start room, about 16x12 cells, one floor. Holds the cradle, the order board, the sale hatch and the research desk.
-- **Courtyard.** Open sky, the garden and the well. Open from the start.
+- **Workshop.** Start room, about 16x12 cells, one floor. Holds the cradle, the order desk, the turning hatch, the letter slot and the research desk. The delivery hatch opens on the alley behind it.
+- **Courtyard.** Walled, open sky, the garden and the well. Open from the start.
 - **Cellar.** Below the workshop, 16x16, reached by stairs. Opened by Breath.
 - **Store room.** 8x12, beside the workshop. Bought with 300 coin per frame, or permanently through a legacy node.
 - **Tower.** Three floors, 8x8. Opened by Blood. The prototype ships the room empty to prove vertical building.
@@ -262,13 +325,14 @@ The other option is cozy mess: a blocked machine boils over after 30 seconds and
 
 Per the repo rule, screens show labels, values and buttons. Rules the player cannot see go in hovers.
 
-- HUD: coin, the two hand slots, the hotbar, a crosshair, and the inspect panel when looking at something.
+- HUD: coin, gold, the two hand slots, the hotbar, a crosshair, and the inspect panel when looking at something.
 - Build menu: tabs for Machines, Logistics, Storage, Rooms. Each piece shows its cost.
-- Machine panel: recipe picker, inputs, outputs, heat needed and heat here, state.
+- Machine panel: recipe picker, inputs, outputs, temperature with the band marked, state. Heat source panel: fuel, damper slider, burn time left.
 - Grimoire: the research tree, and a recipe list with symbols.
-- Order board, sale hatch: lists with prices.
+- Order desk: the catalogue, one tab per page, and the order slip. Turning hatch: prices. Commission letters: read in the world, pinned on a board by the letter slot, with the goods asked for and the pay.
+- Town unlocks: a ledger at the order desk, listing gold costs.
 - Cradle: Quintessence on offer and the Transfer button. Between frames: the legacy tree.
-- Hovers carry the hidden rules: heat falloff, the price drop rule, the Quintessence formula.
+- Hovers carry the hidden rules: how the damper sets the target, the price drop rule, the Quintessence formula.
 
 ## 17. Look
 
@@ -301,20 +365,20 @@ The KayKit and Kenney packs are low poly. To reach "relatively high definition" 
 
 - New project `vessel/`, copied from `godot-base`, GDScript, Godot 4.6. The F1 bug reporter addon comes with it.
 - **Data first.** Substances, recipes, machines, research nodes, legacy nodes, Great Works, rooms and stage rules are each a Resource type in `vessel/data/`. Adding content means adding a `.tres` file.
-- **Sim apart from view.** The factory runs on a fixed 10 Hz tick in plain objects with no nodes. Machines, belts, pipes and heat read and write sim state. Scenes only display it. This lets tests and a scripted balance run work headless.
+- **Sim apart from view.** The factory runs on a fixed 10 Hz tick in plain objects with no nodes. Machines, belts, pipes and vessel temperatures read and write sim state. Scenes only display it. This lets tests and a scripted balance run work headless.
 - Belts carry items in slots along their length. Pipes are segments with a fluid id and an amount, and flow moves fluid toward lower fill.
 - Save and load cover the lab, the legacy state and the Opus stage. One save slot.
-- Tests: a headless test runner as in other prototypes. Each mechanic gets a test that runs it with data, such as "a calcinator fed 2 Herb at heat 1 makes 1 Plant ash in 4 s".
+- Tests: a headless test runner as in other prototypes. Each mechanic gets a test that runs it with data, such as "a calcinator at 500 °C fed 2 Herb makes 1 Plant ash in 4 s" and "an alembic on a water bath never passes 100 °C".
 
 ## 20. Milestones
 
 | # | Playable result |
 |---|---|
 | 0 | This doc signed off. Asset packs downloaded and checked for licence and scale. |
-| 1 | Walk the workshop with collision. Place and remove machines on the grid. Grind at the mortar, feed a calcinator by hand from an athanor, take out ash. |
-| 2 | Belts and pipes placed freely between anchors, with collision. Glass pipe shader showing flow. Dissolver, alembic, tanks, valves. Stall states. |
-| 3 | Garden, well, order board, delivery hatch, sale hatch, coin, price drop. Fermenter and bottler. A full Tonic line from garden to coin. |
-| 4 | Research desk and the prototype tree. Calcinator roasting, condenser, crucible, Rebis and Gold. |
+| 1 | Walk the workshop with collision. Place and remove machines on the grid. Grind at the mortar. Put a firebox under a calcinator, feed wood, set the damper, watch the thermometer climb, and take out ash. |
+| 2 | Belts and pipes placed freely between anchors, with collision. Glass pipe shader showing flow. Dissolver, alembic with cooling water, tanks, valves, drain. Stall states. |
+| 3 | Garden, well, order desk, alley hatch, turning hatch, coin, price drop, commissions, gold, town unlocks. Fermenter, bottler, spirit lamp, water bath, bellows. A full Tonic line from garden to coin. |
+| 4 | Research desk and the prototype tree. Calcinator roasting, condenser, athanor, crucible, Rebis and Gold. |
 | 5 | Transfer, Quintessence, the legacy tree, Blueprint memory, helper constructs, standing orders, well pump. |
 | 6 | Breath delivered, Albedo stage starts, Cellar and Tower open. Save and load. Scripted headless run from a new game to Breath. |
 
@@ -325,6 +389,8 @@ The KayKit and Kenney packs are low poly. To reach "relatively high definition" 
 - The low-poly CC0 packs may not reach the high-definition look Anthony wants.
 - Helper constructs need pathfinding through a lab that the player keeps rebuilding. Navmesh rebakes may be slow.
 - Alchemical Unicode symbols may be missing from Godot's default font. A symbol font (such as Noto Sans Symbols) may be needed, or symbols drawn as icons.
+- Holding temperature bands could turn into damper babysitting. The water bath and athanor are there to make steady heat easy, and band widths are the tuning knob.
+- Some commissions or unlocks could be unreachable if gold is too scarce before Projection. The scripted run checks gold income per frame.
 - The GDScript sim may slow with many belts. Milestone 2 measures tick cost at 300 belt slots and 100 pipe segments.
 
 ## 22. Open questions
@@ -335,3 +401,5 @@ The KayKit and Kenney packs are low poly. To reach "relatively high definition" 
 4. Should the lab keep producing while the game is closed?
 5. Is there a frame lifespan that forces Transfer, or is Transfer always the player's choice (this doc says always)?
 6. Are paid packs (Synty, Fab) fine if they stay out of git?
+7. Should anonymity be a mechanic? For example a suspicion meter that rises when the house smokes all night or sells too much at once, and pauses commissions when it is high.
+8. Should town unlocks survive Transfer (this doc says yes), or reset with the frame?

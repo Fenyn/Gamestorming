@@ -50,7 +50,8 @@ public partial class CombatLogPanel : Control
         _latest = GetNode<Button>("%Latest");
         _count = GetNode<Label>("%EntryCount");
         _format.RollFontSize = GetThemeConstant("roll_font_size", "CombatLogText");
-        GetNode<Label>("%LogKey").Text = InputNames.KeyLabelFor(InputNames.LogToggle);
+        var key = GetNode<Label>("%LogKey");
+        Settings.KeyBindings.Watch(this, () => key.Text = InputNames.KeyLabelFor(InputNames.LogToggle));
         _toggle.Pressed += ToggleExpanded;
         _latest.Pressed += JumpToLatest;
         _scroll.GetVScrollBar().ValueChanged += _ =>

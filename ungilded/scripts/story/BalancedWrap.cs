@@ -11,7 +11,7 @@ namespace Ungilded.Story;
 /// </summary>
 public static class BalancedWrap
 {
-    private const string ParagraphBreak = "\n\n";
+    public const string ParagraphBreak = "\n\n";
 
     public static string Wrap(string text, Font font, int fontSize, float maxWidth)
     {

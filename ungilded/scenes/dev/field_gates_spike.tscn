@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+
+[ext_resource type="Script" path="res://scripts/dev/FieldGatesSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/field.tscn" id="2_field"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="3_prologue"]
+
+[node name="FieldGatesSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+PrologueScene = ExtResource("3_prologue")
+ShotDirectory = "res://dev_shots"

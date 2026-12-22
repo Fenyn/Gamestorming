@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_action_detail.tscn" id="card"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="pips"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
+[ext_resource type="Script" path="res://scripts/ui/ActionGlyph.cs" id="glyph"]
 
 [node name="SpellbookPreview" type="VBoxContainer"]
 size_flags_horizontal = 3
@@ -43,7 +44,8 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-PipSize = Vector2(10, 10)
+PipSize = Vector2(13, 13)
+Diamonds = true
 
 [node name="ActionReaction" type="Control" parent="Header/Identity/Use"]
 unique_name_in_owner = true
@@ -52,16 +54,14 @@ layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="Reaction" type="Panel" parent="Header/Identity/Use/ActionReaction"]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 14.0
-offset_bottom = 14.0
-rotation = 0.785398
-pivot_offset = Vector2(6, 6)
+[node name="Reaction" type="Control" parent="Header/Identity/Use/ActionReaction"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-theme_type_variation = &"ReactionReady"
+script = ExtResource("glyph")
+Shape = 1
 
 [node name="ActionUse" type="Label" parent="Header/Identity/Use"]
 unique_name_in_owner = true

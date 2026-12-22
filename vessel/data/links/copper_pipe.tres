@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LinkDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/link_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"copper_pipe"
+display_name = "Copper pipe"
+kind = 1
+glass = false
+rate = 2.0
+flasks_per_m = 0.5
+price_per_m = 2
+max_slope = 90.0
+min_radius = 0.3
+max_length = 30.0

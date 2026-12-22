@@ -38,35 +38,17 @@ public static class GridSpace
             anchor.y + tileWidth * 0.5f);
     }
 
-    /// <summary>Presentation-only foot position. Favor the centroid of the lowest occupied tiles.
-    /// If that centroid lies over a raised island, choose the nearest low tile instead. Does not
-    /// change the creature's grid anchor, occupied cells, facing or reach.</summary>
+    /// <summary>Presentation-only foot position: the middle of the footprint, standing on the highest
+    /// surface that meets there. Uneven ground raises the body and never moves it off center.</summary>
     public static Vector3 CreatureBodyToWorld(PF2eVec anchor, int tileWidth, TerrainHeightMap height)
     {
         var center = CreatureToWorld(anchor, tileWidth, height);
-        Vector3 sum = Vector3.Zero;
-        int count = 0;
-        for (int y = 0; y < tileWidth; y++)
-            for (int x = 0; x < tileWidth; x++)
-            {
-                var p = GridToWorld(new PF2eVec(anchor.x + x, anchor.y + y), height);
-                if (!Mathf.IsEqualApprox(p.Y, center.Y)) continue;
-                sum += p;
-                count++;
-            }
-        var target = sum / count;
-        if (Mathf.IsEqualApprox(height.CenterY(WorldToGrid(target)), center.Y)) return target;
-        Vector3 best = center;
-        float distance = float.PositiveInfinity;
-        for (int y = 0; y < tileWidth; y++)
-            for (int x = 0; x < tileWidth; x++)
-            {
-                var p = GridToWorld(new PF2eVec(anchor.x + x, anchor.y + y), height);
-                if (!Mathf.IsEqualApprox(p.Y, center.Y) || p.DistanceSquaredTo(target) >= distance) continue;
-                best = p;
-                distance = p.DistanceSquaredTo(target);
-            }
-        return best;
+        int half = tileWidth / 2;
+        var middle = new PF2eVec(anchor.x + half, anchor.y + half);
+        center.Y = tileWidth % 2 == 1 ? height.CenterY(middle) : Mathf.Max(
+            Mathf.Max(height.SampleY(middle, 0f, 0f), height.SampleY(new PF2eVec(middle.x - 1, middle.y), 1f, 0f)),
+            Mathf.Max(height.SampleY(new PF2eVec(middle.x, middle.y - 1), 0f, 1f), height.SampleY(new PF2eVec(middle.x - 1, middle.y - 1), 1f, 1f)));
+        return center;
     }
 
     /// <summary>Board center in world space, for the orbit camera pivot.</summary>

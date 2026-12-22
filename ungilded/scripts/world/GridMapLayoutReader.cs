@@ -136,7 +136,7 @@ public static class GridMapLayoutReader
                     throw new InvalidOperationException(
                         $"Screen '{scene.ScreenId}': exit '{exit.Id}' has no target; write '{ScreenExit.LeaveTarget}' to leave the field.");
                 exits.Add(new ScreenExitData(exit.Id, TileOf(scene, exit, layout, origin), exit.TargetScreen, exit.TargetExit,
-                    exit.Stairs, GateOf(scene, exit, spots)));
+                    exit.Stairs, GateOf(scene, exit, spots), exit.Keyed));
             }
         return exits;
     }

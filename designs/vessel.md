@@ -49,7 +49,7 @@ Targets for a new player: first Transfer at 25 to 35 minutes, the first Great Wo
 - **Hands.** The first frame has two hands, and each holds one stack (10 solids, or one flask of fluid). The hotbar holds building pieces only.
 - **Interact.** Pick up, put into a machine, take out, harvest, crank the well, open the order board.
 - **Inspect.** Looking at a machine, belt or pipe shows its contents and state in a small panel. Rates and throughput are shown only after the first Lenses module.
-- **Hand work.** The mortar takes a hold of the interact key for 2 seconds per item. The well crank takes 3 seconds per flask.
+- **Hand work.** Working a machine by hand locks the view on the part being worked, as Green Bean's stations do, and the mouse moves the part. At the mortar the player circles the mouse to sweep the pestle round the bowl, 4 turns per herb. A firebox's damper is a plate the player slides sideways. At the well the player circles the mouse to turn the crank, 3 turns per flask. At a garden bed the player pulls the mouse up to lift a herb out. At the bellows the player pushes the mouse down to close the boards, one pump per stroke.
 
 ## 6. Building
 
@@ -122,7 +122,7 @@ Temperatures are in °C. A heated recipe runs only while the vessel is inside it
 
 | Machine | In | Out | Band °C | Time |
 |---|---|---|---|---|
-| Mortar (hand) | 1 Herb | 1 Crushed herb | | 2 s hold |
+| Mortar (hand) | 1 Herb | 1 Crushed herb | | 4 pestle turns |
 | Calcinator | 2 Herb | 1 Plant ash | 400 to 700 | 4 s |
 | Calcinator | 1 Lead ore | 1 Calx of lead | 600 to 850 | 6 s |
 | Calcinator | 1 Cinnabar | 1 Sulphur, 1 Mercury vapour | 450 to 700 | 6 s |
@@ -130,7 +130,7 @@ Temperatures are in °C. A heated recipe runs only while the vessel is inside it
 | Dissolver | 1 Rock salt, 2 Water | 2 Brine | | 4 s |
 | Alembic | 2 Brine | 1 Salt, 1 Water | 100 to 130 | 5 s |
 | Fermenter | 2 Crushed herb, 2 Water | 2 Must | 18 to 35 | 20 s |
-| Alembic | 2 Must | 1 Spirit of wine | 78 to 95 | 5 s |
+| Alembic | 2 Must | 1 Spirit of wine | 78 to 100 | 5 s |
 | Bottler | 1 Spirit of wine, 1 Salt | 1 Tonic | | 3 s |
 | Crucible | 1 Salt, 1 Sulphur, 1 Mercury | 1 Rebis | 800 to 1000 | 10 s |
 | Crucible | 1 Rebis, 4 Calx of lead | 2 Gold | 1065 to 1250 | 15 s |
@@ -179,7 +179,7 @@ Every heated vessel has its own temperature, and the player keeps it in the reci
 | Firebox | the cell under a vessel | Charcoal | 950 | 40 s per charcoal |
 | Bellows | beside a firebox | none | +30% of max | Hand pumped: hold interact, each pump adds 10 s of boost. Gold needs it. |
 | Spirit lamp | the cell under a vessel | Spirit of wine, by pipe | 150 | 0.05 flask a second at full damper. Clean, easy to hold steady, and it burns a product you could sell. |
-| Water bath | between a heat source and a vessel | Water, by pipe | caps the vessel at 100 | Doubles lag. The alchemists' bain-marie, the safe way to distil spirit without boiling water over. |
+| Water bath | between a heat source and a vessel | Water, by pipe | caps the vessel at 100 | Doubles lag. The alchemists' bain-marie, the safe way to distil spirit without boiling water over. The spirit band runs 78 to 100, so a full bath holds spirit distillation with no damper work. |
 | Athanor | a 2x2x4 tower | Charcoal, from a 100-slot hopper | 950 | Feeds itself. Up to 4 vessels sit in its side sockets. Lag x3, half the fuel per degree held. Research unlock. |
 
 Fuel max is the target at 100% damper. The bellows raises it while it is working. The hopper and belt inputs mean every heat source can be automated, and the bellows can be later through a water wheel (Albedo content).
@@ -203,7 +203,7 @@ All trade goes through hatches and letters, so the homunculus is never seen. The
 ### 10.1 Free inputs
 
 - **Herb garden.** Six planter beds in the walled courtyard. A bed regrows 3 herbs every 40 seconds. Harvest by hand.
-- **Well.** Crank by hand for one flask of water every 3 seconds. A pump unlock (legacy) turns it into a pipe source of 1 flask a second.
+- **Well.** Crank by hand for one flask of water every 3 turns. The flasks go to the hand or, through the well's pipe outlet, into a pipe. A pump unlock (legacy) turns it into a pipe source of 1 flask a second. Cranking gives about 0.33 flask a second, less than an alembic's 0.5 flask a second of cooling, so the prototype's cooling water loops round a tank and back instead of coming fresh from the well.
 
 ### 10.2 Ordering
 
@@ -307,7 +307,9 @@ A **stage rule** is a modifier that applies from that stage on. Examples for lat
 
 ## 14. Rooms
 
-- **Workshop.** Start room, about 16x12 cells, one floor. Holds the cradle, the order desk, the turning hatch, the letter slot and the research desk. The delivery hatch opens on the alley behind it.
+- **Workshop.** Start room, about 16x12 cells, one floor, 3 cells high. Holds the cradle, the order desk, the turning hatch, the letter slot and the research desk. The delivery hatch opens on the alley behind it.
+- **High ceiling.** An upgrade in the build menu's Rooms tab (placeholder 80 coin) that raises the workshop to 4 cells. The alembic is 3 high and stands on a firebox, so it needs it. A machine that needs an upgrade stays locked in the build menu until the upgrade is bought, and goals never ask for that machine before a goal has the player buy the upgrade.
+- **Vaulted ceiling.** A second room upgrade after the High ceiling (placeholder 150 coin) that raises the workshop to 5 cells. An alembic on a water bath on a firebox is 5 cells tall, so it needs it.
 - **Courtyard.** Walled, open sky, the garden and the well. Open from the start.
 - **Cellar.** Below the workshop, 16x16, reached by stairs. Opened by Breath.
 - **Store room.** 8x12, beside the workshop. Bought with 300 coin per frame, or permanently through a legacy node.
@@ -333,6 +335,7 @@ Per the repo rule, screens show labels, values and buttons. Rules the player can
 - Town unlocks: a ledger at the order desk, listing gold costs.
 - Cradle: Quintessence on offer and the Transfer button. Between frames: the legacy tree.
 - Hovers carry the hidden rules: how the damper sets the target, the price drop rule, the Quintessence formula.
+- Goals: a list top left under the coin. Each goal is a title with checkable steps and a count where there is one ("Grind 2 herbs 0/2"). The first frame opens with a chain of tutorial goals, one at a time, that runs from the mortar to a piped salt line in about 15 minutes. After that, three larger goals are open at once and new ones replace them as they finish. Steps check against results, not the way the player got there, and stay checked. A finished goal pays coin and shows a short notice. A step's one-sentence rule shows beside the machine it is about while the player looks at that machine, and as a hover on the step. Small markers show what the next step is about: a diamond over each machine to use, a ring on each port to join. The tutorial has no skip; it is the opening of normal play. G folds the list.
 
 ## 17. Look
 

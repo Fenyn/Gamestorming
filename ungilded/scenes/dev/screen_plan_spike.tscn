@@ -14,7 +14,7 @@ RoamerTablesByScreen = Dictionary[String, String]({
 "s3_lower_walkway": "first",
 "s4_junction": "rats",
 "s5_collector_walk": "rats",
-"s6_antechamber": "rats",
+"s6_antechamber": "",
 "s7_cistern": "deep",
 "s8_approach": "deep",
 "s9_hall": ""

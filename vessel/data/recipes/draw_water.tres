@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/recipe_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"draw_water"
+machine = &"well"
+outputs = {
+&"water": 1
+}
+turns = 3.0

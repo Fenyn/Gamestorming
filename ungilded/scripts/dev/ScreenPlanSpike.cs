@@ -80,6 +80,7 @@ public partial class ScreenPlanSpike : SpikeBase
             if (_fieldStart is var (startScreen, startExit) && world.FloorOf.ContainsKey(startScreen))
             {
                 CheckRouteCuts(world, startScreen, startExit);
+                CheckGatesOpen(world, startScreen, startExit);
                 CheckViciousAfterDebut(world, startScreen, startExit);
             }
             else Check("the field scene's start screen is on the plan", false);

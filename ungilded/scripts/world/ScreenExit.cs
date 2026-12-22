@@ -33,6 +33,11 @@ public partial class ScreenExit : Area3D
     /// Empty for an exit that is always open. Written from the exit line's <c>gate</c> word.</summary>
     [Export] public string Gate { get; set; } = "";
 
+    /// <summary>True when <see cref="Gate"/> names the spot that holds the gate's key: the gate opens
+    /// when the party reaches it with the key, not when the spot plays. Written from the exit line's
+    /// <c>key</c> word.</summary>
+    [Export] public bool Keyed { get; set; }
+
     /// <summary>True when this exit leaves the field instead of leading to a screen.</summary>
     public bool LeavesField => TargetScreen == LeaveTarget;
 

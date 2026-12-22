@@ -21,8 +21,8 @@ public partial class HandLantern : Sprite3D
     [Export] public string[] Carriers { get; set; } = { "friend" };
 
     /// <summary>Body frame pixel (from the top left, facing right) the light hangs from or is gripped at,
-    /// for a body not in <see cref="HandPixels"/>. The hand does not move in the rest clip, so one point
-    /// serves every frame.</summary>
+    /// for a body not in <see cref="HandPixels"/> whose art does not place the hand in the drawn frame
+    /// (<see cref="BillboardSpriteAnimator.HandPixel"/>).</summary>
     [Export] public Vector2I HookPixel { get; set; } = new(29, 45);
 
     /// <summary>The free hand's pixel per body id, where it differs from <see cref="HookPixel"/>.</summary>
@@ -45,6 +45,14 @@ public partial class HandLantern : Sprite3D
 
     /// <summary>The glow's distance toward the camera from the flame, metres.</summary>
     [Export] public float GlowLead { get; set; } = 0.05f;
+
+    /// <summary>The same for a light behind the body: between the lantern and the figure.</summary>
+    [Export] public float GlowLeadBehind { get; set; } = -0.02f;
+
+    /// <summary>Materials that draw the lantern and the torch behind the figure, while the art holds the
+    /// light in the far hand (<see cref="BillboardSpriteAnimator.HandBehind"/>).</summary>
+    [Export] public Material BehindMaterial { get; set; } = null!;
+    [Export] public Material TorchBehindMaterial { get; set; } = null!;
 
     /// <summary>Lantern pixel rows from its top edge to the flame's middle.</summary>
     [Export] public int FlameRow { get; set; } = 6;
@@ -83,6 +91,9 @@ public partial class HandLantern : Sprite3D
     private Func<bool>? _burning;
     private Func<ItemInstance?>? _heldLight;
     private Texture2D? _lanternTexture;
+    private Material? _frontMaterial;
+    private Material? _torchFrontMaterial;
+    private bool _behind;
     private Vector2I _hand;
     private bool _scripted;
     private Held _shown;
@@ -101,6 +112,8 @@ public partial class HandLantern : Sprite3D
         _burning = burning;
         _heldLight = heldLight;
         _lanternTexture ??= Texture;
+        _frontMaterial ??= MaterialOverride;
+        _torchFrontMaterial ??= Torch.MaterialOverride;
         _hand = HandPixels.TryGetValue(carrierId, out var hand) ? hand : HookPixel;
         _scripted = Carriers.Contains(carrierId) && heldLight?.Invoke() == null;
         _lastPosition = GlobalPosition;
@@ -127,8 +140,10 @@ public partial class HandLantern : Sprite3D
 
         if (_body.Texture is not { } sheet) return;
         int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
-        int column = _body.FlipH ? bodyWidth - 1 - _hand.X : _hand.X;
-        float hookUp = bodyHeight * 0.5f - _hand.Y + _body.Offset.Y;
+        PlaceBehind((_body as BillboardSpriteAnimator)?.HandBehind == true);
+        var hand = (_body as BillboardSpriteAnimator)?.HandPixel ?? _hand;
+        int column = _body.FlipH ? bodyWidth - 1 - hand.X : hand.X;
+        float hookUp = bodyHeight * 0.5f - hand.Y + _body.Offset.Y;
         float hookX = column + 0.5f - bodyWidth * 0.5f + _body.Offset.X;
 
         if (_shown == Held.Torch)
@@ -149,6 +164,14 @@ public partial class HandLantern : Sprite3D
         float swing = Mathf.Round(SwayPixels * _sway * Mathf.Sin(_phase));
         Offset = new Vector2(hookX + swing, hookUp - Texture.GetHeight() * 0.5f);
         PlaceLights(this, Texture.GetHeight() * 0.5f - FlameRow);
+    }
+
+    private void PlaceBehind(bool behind)
+    {
+        if (behind == _behind) return;
+        _behind = behind;
+        MaterialOverride = behind ? BehindMaterial : _frontMaterial;
+        Torch.MaterialOverride = behind ? TorchBehindMaterial : _torchFrontMaterial;
     }
 
     private Held Current()
@@ -177,7 +200,7 @@ public partial class HandLantern : Sprite3D
         if (camera == null) return;
         var basis = camera.GlobalBasis;
         var flame = GlobalPosition + (basis.X * sprite.Offset.X + basis.Y * (sprite.Offset.Y + offsetToFlame)) * sprite.PixelSize;
-        Glow.GlobalPosition = flame + basis.Z * GlowLead;
+        Glow.GlobalPosition = flame + basis.Z * (_behind ? GlowLeadBehind : GlowLead);
         Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * LightLead.Y;
     }
 }

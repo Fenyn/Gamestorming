@@ -74,7 +74,6 @@ public partial class CombatScene
     private void WireActionBar()
     {
         _actionBar.ConfirmTargetsPressed += () => _controller.ConfirmSpellTargets();
-        _actionBar.SpendPreviewed += actions => _inspectPanel.PreviewSpend(actions);
         _actionBar.ConfirmOrderPressed += ConfirmStagedOrder;
         _actionBar.MovePressed += () => _controller.BeginMove();
         _actionBar.StrikePressed += () => _controller.BeginStrike();

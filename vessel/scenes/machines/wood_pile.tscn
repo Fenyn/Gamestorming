@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_bark"]
+albedo_color = Color(0.42, 0.29, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_log"]
+material = SubResource("mat_bark")
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.9
+radial_segments = 10
+
+[node name="WoodPile" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Log1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.11, -0.25)
+mesh = SubResource("mesh_log")
+
+[node name="Log2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("mesh_log")
+
+[node name="Log3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.11, 0.25)
+mesh = SubResource("mesh_log")
+
+[node name="Log4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.31, -0.125)
+mesh = SubResource("mesh_log")
+
+[node name="Log5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.31, 0.125)
+mesh = SubResource("mesh_log")
+
+[node name="Log6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_log")

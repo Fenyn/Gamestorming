@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer3.png" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer4.png" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer5.png" id="t5"]
-[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer6.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer6_wide.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer7.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg2/layer8.png" id="t8"]
 

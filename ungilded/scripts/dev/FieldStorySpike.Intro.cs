@@ -59,7 +59,7 @@ public partial class FieldStorySpike
         public int Segments;
         public bool FadeRose, BlackBehind, FreeWhileFlying;
         public double? AdvancedAt, LandedAt, ClosedAt, FreeAt;
-        public float? PadMiddle;
+        public bool? TextInBar;
         public bool PackHiddenInFlight;
         public readonly List<(double Clock, float Yaw, float Height)> Flight = new();
     }
@@ -154,7 +154,7 @@ public partial class FieldStorySpike
         director.Narration.PageStarted += line => page = line;
         _ = director.RunAsync();
         bool capture = !early && !Headless;
-        var frames = new List<(double Seconds, Image Frame)>();
+        var frames = new List<(double Seconds, Image Frame, Image Picture)>();
         double clock = 0, firstFrame = director.Narration.SceneryFadeSeconds;
         for (float waited = 0; waited < IntroTimeoutSeconds && trace.FreeAt == null; waited += (float)GetProcessDeltaTime())
         {
@@ -167,9 +167,8 @@ public partial class FieldStorySpike
                 if (trace.Field == null) StartTrace(director, trace);
                 else clock += GetProcessDeltaTime();
                 WatchIntro(director, trace, clock);
-                if (trace.PadMiddle == null && clock >= director.Narration.FadeSeconds && director.Narration.IsShowing)
-                    trace.PadMiddle = director.Narration.GetNode<Control>("%Pad").GetGlobalRect().GetCenter().Y
-                        / GetViewport().GetVisibleRect().Size.Y;
+                if (trace.TextInBar == null && clock >= director.Narration.FadeSeconds && director.Narration.IsShowing)
+                    trace.TextInBar = director.Narration.BottomBarRect.Encloses(director.Narration.PageRect);
                 if (early && trace.AdvancedAt == null && clock >= EarlyAdvanceSeconds && director.Narration.IsWaiting)
                 {
                     director.Narration.Advance();
@@ -179,7 +178,11 @@ public partial class FieldStorySpike
                 {
                     double next = firstFrame + frames.Count * (path.Seconds - firstFrame) / Math.Max(1, SheetFrames - 1);
                     bool last = frames.Count == SheetFrames - 1;
-                    if (last ? trace.LandedAt != null : clock >= next) frames.Add((clock, Grab()));
+                    if (last ? trace.LandedAt != null : clock >= next)
+                    {
+                        var frame = Grab();
+                        frames.Add((clock, frame, PictureOf(director.Narration, frame)));
+                    }
                 }
             }
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -203,7 +206,7 @@ public partial class FieldStorySpike
                 SaveViewportCapture(ShotDirectory.PathJoin("intro_flyby_land.png"));
                 await SaveSheet(frames.Select(f => ($"{f.Seconds:0.0} s", f.Frame)).ToList(), ShotDirectory,
                     "intro_flyby_sheet.png", SheetColumns, SheetCell, SheetLabelHeight, SheetGap);
-                var voids = frames.Select(f => (f.Seconds, Share: ShareBelow(f.Frame, VoidLuminance))).ToList();
+                var voids = frames.Select(f => (f.Seconds, Share: ShareBelow(f.Picture, VoidLuminance))).ToList();
                 Check($"{tag}: every flyby frame shows architecture, no more than {MaxVoidShare:0.00} near-black ({string.Join(", ", voids.Select(v => $"{v.Seconds:0.0} s {v.Share:0.00}"))})",
                     voids.Count > 0 && voids.All(v => v.Share <= MaxVoidShare));
             }
@@ -212,6 +215,17 @@ public partial class FieldStorySpike
         director.QueueFree();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         return pose;
+    }
+
+    /// <summary>The part of <paramref name="frame"/> between the narration's bars, or all of it once
+    /// the narration is gone.</summary>
+    private Image PictureOf(NarrationScreen narration, Image frame)
+    {
+        if (!narration.IsShowing) return frame;
+        float scale = frame.GetHeight() / GetViewport().GetVisibleRect().Size.Y;
+        var picture = narration.PictureRect;
+        return frame.GetRegion(new Rect2I(0, Mathf.CeilToInt(picture.Position.Y * scale), frame.GetWidth(),
+            Mathf.FloorToInt(picture.Size.Y * scale)));
     }
 
     private static void StartTrace(PrologueDirector director, IntroTrace trace)
@@ -263,9 +277,8 @@ public partial class FieldStorySpike
                 Math.Abs(landed - path.Seconds) <= FlightToleranceSeconds);
             CheckSpiral(tag, path, trace);
         }
-        float anchor = director.Narration.RevealPadAnchor;
-        Check($"{tag}: the revealing page's text sits low ({trace.PadMiddle:0.00} of the height, anchor {anchor:0.00})",
-            trace.PadMiddle is { } middle && Mathf.Abs(middle - anchor) <= 0.02f);
+        Check($"{tag}: the revealing page's text sits inside the lower bar", trace.TextInBar == true);
+        Check($"{tag}: the bars are off the screen once the page is gone", director.Narration.BarReveal == 0f);
         Check($"{tag}: the page is gone as the camera lands (gone at {closed:0.00} s, landed at {landed:0.00} s)",
             Math.Abs(closed - landed) <= FlightToleranceSeconds);
         Check($"{tag}: the party is held while the camera flies, and free {free - landed:0.00} s after it lands",

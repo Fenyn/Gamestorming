@@ -10,7 +10,8 @@ namespace Ungilded.World;
 /// <summary>
 /// The lit room of a <see cref="FieldSegment"/>. The room that holds the leader's tile is lit:
 /// <see cref="LookScene.BoardRectGlobal"/> tweens to its rect, the look's halo darkens and
-/// desaturates everything outside it, and the torches of the other rooms dim.
+/// desaturates everything outside it, the torches of the other rooms dim, and the cutaway takes down
+/// only the walls in front of the lit room (FieldSegment.Cutaway.cs).
 /// </summary>
 public partial class FieldSegment
 {
@@ -61,6 +62,7 @@ public partial class FieldSegment
         }
         LightTorches();
         ShadeRoamers();
+        CutForRoom(screenId);
         if (from == "" || from == screenId) return;
         TurnForRoom(screenId);
         ActiveRoomChanged?.Invoke(from, screenId);
@@ -78,6 +80,7 @@ public partial class FieldSegment
             all = first ? rect : all.Merge(rect);
             first = false;
         }
+        CutForEveryRoom();
         ApplyLitRect(new Vector4(all.Position.X, all.Position.Y, all.End.X, all.End.Y));
     }
 

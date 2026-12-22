@@ -90,7 +90,17 @@ public partial class FieldSegment
             return;
         }
         MarkPlayed(spot.ScreenId, spot.Id);
-        if (_cueOver == spot) FlashCue(beat);
+        bool lever = WorksGate(spot);
+        if (lever)
+        {
+            PullLever(spot, LeverPullSeconds);
+            OpenSluice(spot, FillSeconds);
+        }
+        if (_cueOver == spot)
+        {
+            if (lever) ShowLabel(LeverText);
+            else FlashCue(beat);
+        }
         GD.Print($"[FieldSegment] spot {spot.ScreenId}:{spot.Id} {kind} -> {beat}");
         SpotTriggered?.Invoke(spot.ScreenId, spot.Id, kind, beat);
     }
@@ -119,10 +129,9 @@ public partial class FieldSegment
             LeaveRefused?.Invoke(screen, exit.Id);
             return;
         }
-        if (IsGated(screen, exit.Id))
+        if (IsGated(screen, exit.Id) && !Unlock(screen, exit.Id))
         {
-            GD.Print($"[FieldSegment] exit {screen}:{exit.Id} is shut");
-            GateRefused?.Invoke(screen, exit.Id);
+            RefuseGate(screen, exit.Id, exit.GlobalPosition);
             return;
         }
         if (link.Kind != SegmentLinkKind.Seam) State.UsedExits.Add((screen, exit.Id));
@@ -135,6 +144,7 @@ public partial class FieldSegment
                 RunMove(() => JumpAsync(link.ToScreen, link.ToExit));
                 break;
             case SegmentLinkKind.Climb:
+                PassThrough(link.ToScreen, link.ToExit);
                 RunMove(() => _transition.ClimbAsync(link.ToScreen, link.ToExit));
                 break;
         }

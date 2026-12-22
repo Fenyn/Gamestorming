@@ -32,9 +32,10 @@ public static class FieldSites
     }
 
     /// <summary>A ladder or stairs on the board tile of a climb exit: down when it leads to a lower
-    /// floor, up when to a higher one, leaning on the first wall beside it.</summary>
-    public static ClimbSite Climb(MapLayout board, PF2eVec tile, int floor, int targetFloor, bool stairs) =>
-        new(Board(tile), targetFloor < floor ? ClimbKind.Down : ClimbKind.Up, WallSide(board, tile), stairs);
+    /// floor, up when to a higher one, leaning on the first wall beside it, or
+    /// turned to <paramref name="yaw"/> with none.</summary>
+    public static ClimbSite Climb(MapLayout board, PF2eVec tile, int floor, int targetFloor, bool stairs, float yaw) =>
+        new(Board(tile), targetFloor < floor ? ClimbKind.Down : ClimbKind.Up, WallSide(board, tile), stairs, yaw);
 
     /// <summary>A screen built alone: a ladder or stairs of unknown direction on every exit that is
     /// not on a screen edge (a jump), in the screen's own layout tiles.</summary>
@@ -42,7 +43,7 @@ public static class FieldSites
     {
         foreach (var exit in screen.Exits)
             if (!exit.LeavesField && SegmentLayout.EdgeStep(screen, exit.Tile) == null)
-                yield return new ClimbSite(Board(exit.Tile), ClimbKind.Unknown, WallSide(screen.Layout, exit.Tile), exit.Stairs);
+                yield return new ClimbSite(Board(exit.Tile), ClimbKind.Unknown, WallSide(screen.Layout, exit.Tile), exit.Stairs, screen.StartYaw);
     }
 
     /// <summary>The side of <paramref name="tile"/> with a wall beside it, north first, or

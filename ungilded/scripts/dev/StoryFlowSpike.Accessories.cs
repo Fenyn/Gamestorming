@@ -9,7 +9,7 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// Accessory checks: during the director run the Player wears the spectacles on every line after
-/// the scene 3b cue and the Friend only between his two cues; on a worn portrait the overlay shows
+/// the spectacles scene's cue and the Friend only between his two cues; on a worn portrait the overlay shows
 /// the face's frame and flip on every sampled frame.
 /// </summary>
 public partial class StoryFlowSpike
@@ -17,7 +17,7 @@ public partial class StoryFlowSpike
     /// <summary>Seconds the frame check samples a worn portrait while it talks and then rests.</summary>
     [Export] public float AccessorySampleSeconds { get; set; } = 3f;
 
-    private const string RatsAppearId = "tutorial_scene3_rats_appear";
+    private const string RatsAppearId = "s4_spectacles";
     private const string AfterRatsAppearId = "tutorial_scene4_dead_truthseeker";
     private const string Player = "The Player";
     private const string Friend = "The Friend";
@@ -28,15 +28,14 @@ public partial class StoryFlowSpike
 
     private sealed record WornFace(string Sequence, DialogueLine Line, bool Shown);
 
-    private const string PostEncounter1Id = "tutorial_scene3_post_enc1";
-
     /// <summary>The spectacles' carrier as each line of a sequence starts: (line, Friend, Player).</summary>
     private sealed record Carrier(string Sequence, int Line, AccessoryState Friend, AccessoryState Player, bool? PlayerActorGlows);
 
-    /// <summary>Scene 3b, lines 1 to 9: the Friend puts them on, takes them off, hands them over, and
-    /// the Player puts them on.</summary>
+    /// <summary>The spectacles scene, lines 1 to 10: they glow in the Friend's satchel, he puts them on,
+    /// takes them off, hands them over, and the Player puts them on.</summary>
     private static readonly (AccessoryState Friend, AccessoryState Player)[] RatsAppearCarriers =
     {
+        (AccessoryState.Carried, AccessoryState.Hidden),
         (AccessoryState.Worn, AccessoryState.Hidden),
         (AccessoryState.Worn, AccessoryState.Hidden),
         (AccessoryState.Carried, AccessoryState.Hidden),
@@ -64,10 +63,9 @@ public partial class StoryFlowSpike
 
     private void CheckCarriers(List<Carrier> carriers)
     {
-        var scene3a = carriers.Where(c => c.Sequence == PostEncounter1Id).ToList();
-        Check($"Scene 3a: the Friend carries the spectacles from its last line ({scene3a.Count} lines)",
-            scene3a.Count > 0 && scene3a.All(c => c.Player == AccessoryState.Hidden
-                && c.Friend == (c.Line == scene3a.Max(l => l.Line) ? AccessoryState.Carried : AccessoryState.Hidden)));
+        var before = carriers.TakeWhile(c => c.Sequence != RatsAppearId).ToList();
+        Check($"no one carries the spectacles in view before the spectacles scene ({before.Count} lines)",
+            before.Count > 0 && before.All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Hidden));
         var scene3b = carriers.Where(c => c.Sequence == RatsAppearId).ToList();
         Check($"Scene 3b: {scene3b.Count} lines of {RatsAppearCarriers.Length}", scene3b.Count == RatsAppearCarriers.Length);
         foreach (var c in scene3b)

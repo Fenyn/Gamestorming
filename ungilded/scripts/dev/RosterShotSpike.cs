@@ -7,6 +7,7 @@ using PF2e.MapGen;
 using Ungilded.Autoload;
 using Ungilded.Combat;
 using Ungilded.Data;
+using Ungilded.Terrain;
 
 namespace Ungilded.Dev;
 
@@ -54,6 +55,31 @@ public partial class RosterShotSpike : SpikeBase
 
     protected override string Banner => "==================== ROSTER SHOT SPIKE ====================";
 
+    /// <summary>On every tile of the map, a body of each width stands over the middle of its footprint and
+    /// never below the ground there.</summary>
+    private void CheckBodiesCentered(CombatSetup setup)
+    {
+        var layout = setup.Layout!;
+        var height = new TerrainHeightMap(layout, MapThemes.DefaultHeightScale);
+        int uneven = 0, off = 0, sunk = 0;
+        for (int width = 1; width <= 3; width++)
+            for (int y = 0; y + width <= layout.Height; y++)
+                for (int x = 0; x + width <= layout.Width; x++)
+                {
+                    var anchor = new PF2e.Vector2Int(x, y);
+                    var body = GridSpace.CreatureBodyToWorld(anchor, width, height);
+                    float middle = width * 0.5f;
+                    if (!Mathf.IsEqualApprox(body.X, x + middle) || !Mathf.IsEqualApprox(body.Z, y + middle)) off++;
+                    if (body.Y < height.FootprintCenterY(anchor, width) - 0.001f && width % 2 == 1) sunk++;
+                    var tile = GridSpace.WorldToGrid(body);
+                    if (width == 2 && body.Y < height.SampleY(tile, 0f, 0f) - 0.001f) sunk++;
+                    for (int dx = 0; dx < width; dx++)
+                        if (!Mathf.IsEqualApprox(height.CenterY(anchor), height.CenterY(new PF2e.Vector2Int(x + dx, y + width - 1)))) { uneven++; break; }
+                }
+        Check($"every body stands over the middle of its footprint ({uneven} uneven footprints, {off} off center)", off == 0 && uneven > 0);
+        Check("no body sinks below the ground under its middle", sunk == 0);
+    }
+
     protected override async Task RunSpikeAsync(DataManager data)
     {
         if (CombatScene == null) { AbortFail("[RosterShot] CombatScene not assigned."); return; }
@@ -72,6 +98,7 @@ public partial class RosterShotSpike : SpikeBase
         var corrections = setup.Normalize();
         foreach (string line in corrections) GD.Print($"[roster] moved: {line}");
         Check("every unit stands on its own open tiles", corrections.Count == 0);
+        CheckBodiesCentered(setup);
         PrintMap(setup);
         if (Headless) return;
 

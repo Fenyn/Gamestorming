@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 1
+label = "Set an alembic on a Firebox 2x3"
+keys = "B"
+hint = "The alembic is 2x3."
+anchor = &"build"
+marks = PackedStringArray("firebox_2x3")
+ids = Array[StringName]([&"alembic"])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 6
+label = "Hold 10 water in a tank"
+keys = "B  3"
+hint = "A junction splits one pipe into several."
+tip = "Pour flasks in by hand, or pipe from the well"
+anchor = &"tank"
+marks = PackedStringArray("tank", "well")
+ids = Array[StringName]([&"water"])
+count = 10.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2_step")
+kind = 5
+label = "Pipe the tank to cooling in"
+keys = "B  2"
+hint = "The alembic stops unless water flows in at cooling in and out at cooling out."
+tip = "Tank, then the alembic's cooling in"
+anchor = &"alembic"
+marks = PackedStringArray("tank", "alembic:3")
+ids = Array[StringName]([&"alembic"])
+link_kind = 1
+port_kind = 5
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2_step")
+kind = 5
+label = "Pipe cooling out back to the tank"
+keys = "B  2"
+hint = "The water comes out unchanged and can go round the same tank again. A drain destroys it."
+tip = "Cooling out, then the tank"
+anchor = &"alembic"
+marks = PackedStringArray("alembic:4", "tank")
+ids = Array[StringName]([&"alembic"])
+link_kind = 1
+port_kind = 6
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("2_step")
+kind = 2
+label = "Distil 1 salt"
+hint = "2 brine make 1 salt and 1 water between 100 and 130 °C. A low damper holds it there."
+anchor = &"alembic"
+marks = PackedStringArray("firebox_2x3", "alembic")
+ids = Array[StringName]([&"salt"])
+
+[resource]
+script = ExtResource("1_def")
+id = &"t7_salt"
+title = "Salt"
+order = 7
+tutorial = true
+requires = Array[StringName]([&"t6_ceiling"])
+steps = Array[ExtResource("2_step")]([SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])
+reward_coin = 40

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 12
+label = "Sell 5 salt"
+hint = "Each sale drops that good's price by 0.5%. Prices climb back 1% of base a second."
+tip = "Salt in hand, then Q or E on the hatch"
+anchor = &"turning_hatch"
+marks = PackedStringArray("turning_hatch")
+ids = Array[StringName]([&"salt"])
+count = 5.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"t8_market"
+title = "The hatch"
+order = 8
+tutorial = true
+requires = Array[StringName]([&"t7_salt"])
+steps = Array[ExtResource("2_step")]([SubResource("s1")])
+reward_coin = 20

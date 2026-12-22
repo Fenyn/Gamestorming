@@ -6,11 +6,11 @@ using Ungilded.Autoload;
 namespace Ungilded.Story;
 
 /// <summary>
-/// Full-screen narration: one line of a sequence per page, in centred lines of balanced width,
-/// centred on screen, or <see cref="RevealPadAnchor"/> of the way down on a page that shows what the
-/// director built. Behind it is the line's <see cref="DialogueLine.Scenery"/>, or black, or, when
-/// the line has <see cref="DialogueLine.RevealsSet"/>, what the director built behind the narration
-/// (a cutscene set or the field).
+/// Full-screen narration between two black bars. The words sit in the lower bar, one paragraph of a
+/// line per page, in centred lines of balanced width. Between the bars is the line's
+/// <see cref="DialogueLine.Scenery"/>, or black, or, when the line has
+/// <see cref="DialogueLine.RevealsSet"/>, what the director built behind the narration (a cutscene
+/// set or the field). When the last line reveals the set, the bars slide out as its last page fades.
 /// Each page fades in, waits for a click, Enter or Space, and fades out. Advancing during the
 /// fade-in shows the page at once. A page the caller holds waits for the caller's task instead, and
 /// an advance only tells the caller. A new scenery crossfades over the old one. The task from
@@ -28,11 +28,13 @@ public partial class NarrationScreen : CanvasLayer
     /// <summary>Widest line of page text, in screen pixels.</summary>
     [Export] public float WrapWidth { get; set; } = 1200f;
 
-    /// <summary>Where the text's middle sits on a page that shows the set or field, as a share of
-    /// the screen's height from the top. Other pages centre it.</summary>
-    [Export(PropertyHint.Range, "0.5,1,0.01")] public float RevealPadAnchor { get; set; } = 0.8f;
+    /// <summary>Height of the crawl art, in art pixels. The space between the bars is a multiple of it.</summary>
+    [Export] public float PictureStep { get; set; } = 180f;
 
-    /// <summary>Fires as each page starts to fade in.</summary>
+    /// <summary>The scenery on screen, or null over black or over what the director built.</summary>
+    public CrawlScenery? Scenery => _scenery;
+
+    /// <summary>Fires as the first page of each line starts to fade in.</summary>
     public event Action<DialogueLine>? PageStarted;
 
     public bool IsShowing { get; private set; }
@@ -56,7 +58,15 @@ public partial class NarrationScreen : CanvasLayer
     private Control _background = null!;
     private Tween? _backgroundFade;
     private Control _sceneryHolder = null!;
+    private Control _topBar = null!;
+    private Control _bottomBar = null!;
     private Control _centre = null!;
+    private float _topBarAuthored;
+    private float _bottomBarAuthored;
+    private float _topBarHeight;
+    private float _bottomBarHeight;
+    private float _barReveal = 1f;
+    private Tween? _barSlide;
     private Control _pad = null!;
     private Label _page = null!;
     private Control _advanceMark = null!;
@@ -72,7 +82,13 @@ public partial class NarrationScreen : CanvasLayer
         _root = GetNode<Control>("%Root");
         _background = GetNode<Control>("%Background");
         _sceneryHolder = GetNode<Control>("%Scenery");
+        _topBar = GetNode<Control>("%TopBar");
+        _bottomBar = GetNode<Control>("%BottomBar");
         _centre = GetNode<Control>("%Center");
+        _topBarAuthored = _topBar.OffsetBottom;
+        _bottomBarAuthored = -_bottomBar.OffsetTop;
+        FitBars();
+        _root.Resized += FitBars;
         _pad = GetNode<Control>("%Pad");
         _page = GetNode<Label>("%Page");
         _advanceMark = GetNode<Control>("%AdvanceMark");
@@ -80,36 +96,74 @@ public partial class NarrationScreen : CanvasLayer
         _root.GuiInput += OnRootInput;
     }
 
-    /// <summary>Show every line of <paramref name="sequence"/> as its own page. <paramref name="hold"/>
-    /// is called as each page starts, with a task that completes when the player advances that page.
-    /// A task it returns holds the page in place of that advance: the page fades out when the
-    /// returned task completes.</summary>
+    /// <summary>The words' rectangle on screen.</summary>
+    public Rect2 PageRect => _page.GetGlobalRect();
+
+    /// <summary>The lower bar's rectangle on screen.</summary>
+    public Rect2 BottomBarRect => _bottomBar.GetGlobalRect();
+
+    /// <summary>The space between the bars on screen, where the picture or the set shows.</summary>
+    public Rect2 PictureRect
+    {
+        get
+        {
+            var top = _topBar.GetGlobalRect();
+            return new Rect2(top.Position.X, top.End.Y, top.Size.X, _bottomBar.GetGlobalRect().Position.Y - top.End.Y);
+        }
+    }
+
+    /// <summary>1 with both bars fully in, 0 with both off the screen.</summary>
+    public float BarReveal
+    {
+        get => _barReveal;
+        private set
+        {
+            _barReveal = value;
+            _topBar.OffsetBottom = _topBarHeight * value;
+            _bottomBar.OffsetTop = -_bottomBarHeight * value;
+        }
+    }
+
+    /// <summary>Show every paragraph of every line of <paramref name="sequence"/> as its own page.
+    /// <paramref name="hold"/> is called as each line starts, with a task that completes when the
+    /// player advances the line's last page. A task it returns holds that page in place of the
+    /// advance: the page fades out when the returned task completes.</summary>
     public async Task Play(DialogueSequence sequence, Func<DialogueLine, Task, Task?>? hold = null)
     {
         IsShowing = true;
         _root.Visible = true;
+        _barSlide?.Kill();
+        BarReveal = 1f;
         ModalStack.Instance?.Push(this);
         try
         {
             foreach (var line in sequence.Lines)
             {
-                _page.Text = BalancedWrap.Wrap(line.Text, _page.GetThemeFont(FontItem),
-                    _page.GetThemeFontSize(FontSizeItem), WrapWidth);
-                _pad.Modulate = _pad.Modulate with { A = 0f };
-                var waiting = new TaskCompletionSource();
-                _pageDone = waiting;
-                ShowBackground(!line.RevealsSet);
-                PlacePad(line.RevealsSet ? RevealPadAnchor : 0.5f);
-                _ = ShowScenery(line.Scenery);
-                PageStarted?.Invoke(line);
-                var held = hold?.Invoke(line, waiting.Task);
-                await FadePage(1f);
-                _advanceMark.Visible = true;
-                await (held ?? waiting.Task);
-                // The page is done either way, so an advance during its fade-out does not cut it.
-                waiting.TrySetResult();
-                _advanceMark.Visible = false;
-                await FadePage(0f);
+                var paragraphs = line.Text.Split(BalancedWrap.ParagraphBreak);
+                var lineDone = new TaskCompletionSource();
+                Task? held = null;
+                for (int i = 0; i < paragraphs.Length; i++)
+                {
+                    bool last = i == paragraphs.Length - 1;
+                    var waiting = last ? lineDone : new TaskCompletionSource();
+                    SetPage(paragraphs[i]);
+                    _pageDone = waiting;
+                    if (i == 0)
+                    {
+                        ShowBackground(!line.RevealsSet);
+                        _ = ShowScenery(line.Scenery);
+                        PageStarted?.Invoke(line);
+                        held = hold?.Invoke(line, lineDone.Task);
+                    }
+                    await FadePage(1f);
+                    _advanceMark.Visible = true;
+                    await (last && held != null ? held : waiting.Task);
+                    // The page is done either way, so an advance during its fade-out does not cut it.
+                    waiting.TrySetResult();
+                    _advanceMark.Visible = false;
+                    if (last && line.RevealsSet && line == sequence.Lines[^1]) SlideBarsOut();
+                    await FadePage(0f);
+                }
             }
             await ShowScenery(null);
         }
@@ -152,18 +206,23 @@ public partial class NarrationScreen : CanvasLayer
         _root.AcceptEvent();
     }
 
-    /// <summary>The text's middle on screen, as a share of the height from the top.</summary>
-    public float PadAnchor => (_centre.AnchorTop + _centre.AnchorBottom) / 2f;
-
-    /// <summary>Centre the pad <paramref name="anchor"/> of the way down the screen: the centring box
-    /// spans the same distance above and below that line.</summary>
-    private void PlacePad(float anchor)
+    private void SetPage(string paragraph)
     {
-        float half = Mathf.Min(anchor, 1f - anchor);
-        _centre.AnchorTop = anchor - half;
-        _centre.AnchorBottom = anchor + half;
-        _centre.OffsetTop = 0f;
-        _centre.OffsetBottom = 0f;
+        _page.Text = BalancedWrap.Wrap(paragraph, _page.GetThemeFont(FontItem),
+            _page.GetThemeFontSize(FontSizeItem), WrapWidth);
+        _pad.Modulate = _pad.Modulate with { A = 0f };
+    }
+
+    /// <summary>Slide both bars off the screen in the time a page takes to fade.</summary>
+    private void SlideBarsOut()
+    {
+        if (FadeSeconds <= 0f)
+        {
+            BarReveal = 0f;
+            return;
+        }
+        _barSlide = CreateTween().SetIgnoreTimeScale().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        _barSlide.TweenMethod(Callable.From<float>(reveal => BarReveal = reveal), 1f, 0f, FadeSeconds);
     }
 
     /// <summary>Bring the black behind the page up, or take it down to show the cutscene set. A
@@ -216,6 +275,21 @@ public partial class NarrationScreen : CanvasLayer
             done.TrySetResult();
         }));
         return done.Task;
+    }
+
+    /// <summary>Grow the bars from their authored heights until the space between them is a whole
+    /// number of <see cref="PictureStep"/>s, so the art shows whole at a whole scale.</summary>
+    private void FitBars()
+    {
+        float spare = _root.Size.Y - _topBarAuthored - _bottomBarAuthored;
+        float extra = spare > PictureStep ? spare % PictureStep : 0f;
+        float above = Mathf.Floor(extra / 2f);
+        _topBarHeight = _topBarAuthored + above;
+        _bottomBarHeight = _bottomBarAuthored + extra - above;
+        _sceneryHolder.OffsetTop = _topBarHeight;
+        _sceneryHolder.OffsetBottom = -_bottomBarHeight;
+        _centre.OffsetTop = -_bottomBarHeight;
+        BarReveal = _barReveal;
     }
 
     private Task FadePage(float alpha)

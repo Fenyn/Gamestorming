@@ -108,7 +108,7 @@ internal sealed partial class GrantedActions
             : action.EffectiveRequiresTarget ? Targeting.Creature : Targeting.Self;
         return new Offer(id, action.ActionName, action, aim)
         {
-            Group = compelled ? ActionMenuGroups.For(action.ActionId ?? "", action) : ActionMenuGroup.Spells,
+            Group = compelled ? ActionMenuGroups.For(action.ActionId ?? "", action, owned: true) : ActionMenuGroup.Spells,
             Pinned = compelled,
             Description = action.Description ?? "",
             TargetOk = target => action.CanPerform(actor, target),

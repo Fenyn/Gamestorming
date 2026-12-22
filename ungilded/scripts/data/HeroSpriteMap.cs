@@ -23,9 +23,10 @@ public static class HeroSpriteMap
     private static readonly Dictionary<string, string> ByCharacterId = new()
     {
         // The Prologue pair (PrologueCast.PlayerId is the same "player" id), drawn for the Prologue
-        // in the enemies' style: source masters in design/hero-sprites.
-        [PresetCharacters.PlayerId] = Root + "player",
-        [PrologueCast.FriendId] = Root + "friend",
+        // in the enemies' style: source in design/hero-sprites-v2. The first versions stay in
+        // player and friend.
+        [PresetCharacters.PlayerId] = Root + "player_v2",
+        [PrologueCast.FriendId] = Root + "friend_v2",
         [PresetCharacters.RecruitId] = Root + "recruit",
         [PresetCharacters.TharrId] = Root + "tharr",
         [PresetCharacters.FenwickId] = Root + "fenwick",

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SubstanceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/defs/substance_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"herb"
+display_name = "Herb"
+stack_size = 10
+color = Color(0.36, 0.6, 0.28, 1)

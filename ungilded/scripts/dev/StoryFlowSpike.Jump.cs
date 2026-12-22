@@ -19,7 +19,7 @@ public partial class StoryFlowSpike
 {
     /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4, both inside the
     /// Field beat.</summary>
-    [Export] public int[] JumpBeats { get; set; } = { 4, 13 };
+    [Export] public int[] JumpBeats { get; set; } = { 4, 14 };
 
     /// <summary>Who has the spectacles as each beat starts in the full director run.</summary>
     private readonly Dictionary<int, (AccessoryState Friend, AccessoryState Player)> _wardrobeAtBeat = new();
@@ -87,8 +87,8 @@ public partial class StoryFlowSpike
         int encounter = director.Beats[beat].Encounter;
         int field = FieldBefore(director, beat);
         var expected = (field >= 0 ? new[] { field } : System.Array.Empty<int>())
-            .Concat(Enumerable.Range(beat, director.Beats.Count - beat)).ToList();
-        Check($"start at beat {beat}: opens the field at beat {field}, then plays beats {beat} to {director.Beats.Count - 1} only",
+            .Concat(Enumerable.Range(beat, director.Beats.Count - beat).Where(i => director.Beats[i].Kind != BeatKind.Gate)).ToList();
+        Check($"start at beat {beat}: opens the field at beat {field}, then plays beats {beat} to {expected[^1]} only",
             run.IsCompletedSuccessfully && started.SequenceEqual(expected));
         Check($"start at beat {beat}: skips {skips.Count} encounters, then prepares Encounter {encounter}",
             stub.Calls.Take(skips.Count + 1).SequenceEqual(skips.Append($"prepare {encounter}")));

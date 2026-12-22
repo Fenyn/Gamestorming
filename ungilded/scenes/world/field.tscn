@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/field_pack.tscn" id="20_pack"]
 [ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="21_cut"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="22_hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_flood.tscn" id="23_flood"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_sluice.tscn" id="24_sluice"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_spill.tscn" id="25_spill"]
 
 [node name="Field" type="Node3D" unique_id=362695314]
 script = ExtResource("1_segment")
@@ -34,6 +37,9 @@ WalkerScene = ExtResource("9_walker")
 FollowerScene = ExtResource("10_follower")
 CueScene = ExtResource("11_cue")
 GateScene = ExtResource("19_gate")
+FloodScene = ExtResource("23_flood")
+SluiceScene = ExtResource("24_sluice")
+SpillScene = ExtResource("25_spill")
 RoamerScene = ExtResource("18_roamer")
 PackScene = ExtResource("20_pack")
 Speakers = Dictionary[String, StringName]({

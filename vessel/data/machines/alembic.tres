@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/alembic.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="pipe_in"]
+script = ExtResource("3_port")
+kind = 2
+pos = Vector3(-1, 1.4, 0.8)
+dir = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="pipe_out"]
+script = ExtResource("3_port")
+kind = 3
+pos = Vector3(1, 0.45, -1.0)
+dir = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="belt_out"]
+script = ExtResource("3_port")
+kind = 1
+pos = Vector3(1, 0.35, 0.8)
+dir = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="cool_in"]
+script = ExtResource("3_port")
+kind = 5
+pos = Vector3(-1, 0.8, -1.0)
+dir = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="cool_out"]
+script = ExtResource("3_port")
+kind = 6
+pos = Vector3(-1, 1.95, -1.0)
+dir = Vector3(-1, 0, 0)
+
+[resource]
+script = ExtResource("1_def")
+id = &"alembic"
+display_name = "Alembic"
+kind = 1
+footprint = Vector3i(2, 3, 3)
+placeable = true
+requires_upgrade = &"high_ceiling"
+price = 40
+lag = 20.0
+slot_capacity = 10
+cooling = 0.5
+cooling_fluid = &"water"
+ports = Array[ExtResource("3_port")]([SubResource("pipe_in"), SubResource("pipe_out"), SubResource("belt_out"), SubResource("cool_in"), SubResource("cool_out")])
+scene = ExtResource("2_scene")

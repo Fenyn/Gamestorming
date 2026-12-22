@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/work/valve_work.gd" id="2_valve"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(0.5, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.25, 0.23, 0.22, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_red"]
+albedo_color = Color(0.6, 0.12, 0.08, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh_pipe"]
+material = SubResource("mat_copper")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.88
+
+[sub_resource type="SphereMesh" id="mesh_body"]
+material = SubResource("mat_brass")
+radius = 0.14
+height = 0.26
+
+[sub_resource type="CylinderMesh" id="mesh_stem"]
+material = SubResource("mat_brass")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.25
+
+[sub_resource type="TorusMesh" id="mesh_wheel"]
+material = SubResource("mat_red")
+inner_radius = 0.13
+outer_radius = 0.16
+
+[sub_resource type="BoxMesh" id="mesh_spoke"]
+material = SubResource("mat_red")
+size = Vector3(0.28, 0.02, 0.025)
+
+[sub_resource type="CylinderMesh" id="mesh_knob"]
+material = SubResource("mat_brass")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.07
+
+[sub_resource type="BoxMesh" id="mesh_stand"]
+material = SubResource("mat_iron")
+size = Vector3(0.08, 0.38, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_foot"]
+material = SubResource("mat_iron")
+size = Vector3(0.3, 0.03, 0.3)
+
+[node name="Valve" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("shape_body")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("mesh_foot")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("mesh_stand")
+
+[node name="Pipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+mesh = SubResource("mesh_pipe")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_body")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("mesh_stem")
+
+[node name="Turn" type="Node3D" parent="." node_paths=PackedStringArray("wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+script = ExtResource("2_valve")
+wheel = NodePath("Wheel")
+verb = "Turn"
+zone = AABB(-0.25, 0.6, -0.5, 0.5, 0.4, 1)
+fov = 50.0
+
+[node name="CameraPoint" type="Marker3D" parent="Turn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.5)
+
+[node name="Wheel" type="Node3D" parent="Turn"]
+
+[node name="Rim" type="MeshInstance3D" parent="Turn/Wheel"]
+mesh = SubResource("mesh_wheel")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Turn/Wheel"]
+mesh = SubResource("mesh_spoke")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Turn/Wheel"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_spoke")
+
+[node name="Knob" type="MeshInstance3D" parent="Turn/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.145, 0.04, 0)
+mesh = SubResource("mesh_knob")

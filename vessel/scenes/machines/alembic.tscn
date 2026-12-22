@@ -1,0 +1,250 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Shader" path="res://shaders/fluid_glass.gdshader" id="2_glass"]
+[ext_resource type="Shader" path="res://shaders/status_lamp.gdshader" id="3_lamp"]
+[ext_resource type="Shader" path="res://shaders/dial.gdshader" id="4_dial"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(2, 3, 3)
+
+[sub_resource type="StandardMaterial3D" id="mat_brick"]
+albedo_color = Color(0.55, 0.36, 0.27, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+resource_local_to_scene = true
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.55, 0.08, 0.03, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="mat_pipe"]
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.5, 0.35, 0.21, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_salt"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_clear"]
+transparency = 1
+albedo_color = Color(0.75, 0.88, 0.92, 0.25)
+roughness = 0.05
+
+[sub_resource type="ShaderMaterial" id="mat_glass"]
+render_priority = 0
+shader = ExtResource("2_glass")
+shader_parameter/level_from_y = true
+shader_parameter/y_min = -0.5
+shader_parameter/y_max = 0.5
+shader_parameter/band_per_m = 2.0
+shader_parameter/bubble_density = 0.35
+
+[sub_resource type="ShaderMaterial" id="mat_lamp"]
+render_priority = 0
+shader = ExtResource("3_lamp")
+
+[sub_resource type="ShaderMaterial" id="mat_dial"]
+render_priority = 0
+shader = ExtResource("4_dial")
+
+[sub_resource type="BoxMesh" id="mesh_plinth"]
+material = SubResource("mat_brick")
+size = Vector3(1.9, 0.3, 2.9)
+
+[sub_resource type="CylinderMesh" id="mesh_stand"]
+material = SubResource("mat_brick")
+top_radius = 0.42
+bottom_radius = 0.5
+height = 0.6
+
+[sub_resource type="SphereMesh" id="mesh_pot"]
+material = SubResource("mat_glass")
+radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="CylinderMesh" id="mesh_collar"]
+material = SubResource("mat_copper")
+top_radius = 0.2
+bottom_radius = 0.26
+height = 0.12
+
+[sub_resource type="SphereMesh" id="mesh_head"]
+material = SubResource("mat_copper")
+radius = 0.28
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="mesh_arm"]
+material = SubResource("mat_pipe")
+top_radius = 0.05
+bottom_radius = 0.07
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_drum"]
+material = SubResource("mat_pipe")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 1.65
+
+[sub_resource type="CylinderMesh" id="mesh_hoop"]
+material = SubResource("mat_brass")
+top_radius = 0.315
+bottom_radius = 0.315
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="mesh_link"]
+material = SubResource("mat_pipe")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.0
+
+[sub_resource type="SphereMesh" id="mesh_receiver"]
+material = SubResource("mat_clear")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="BoxMesh" id="mesh_chute"]
+material = SubResource("mat_wood")
+size = Vector3(0.6, 0.04, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_salt"]
+material = SubResource("mat_salt")
+size = Vector3(0.3, 0.05, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_post"]
+material = SubResource("mat_brass")
+size = Vector3(0.06, 0.7, 0.06)
+
+[sub_resource type="CylinderMesh" id="mesh_bezel"]
+material = SubResource("mat_brass")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.04
+
+[sub_resource type="QuadMesh" id="mesh_dial"]
+material = SubResource("mat_dial")
+size = Vector2(0.36, 0.36)
+
+[sub_resource type="SphereMesh" id="mesh_lamp"]
+material = SubResource("mat_lamp")
+radius = 0.05
+height = 0.1
+
+[node name="Alembic" type="StaticBody3D" node_paths=PackedStringArray("glow", "out_fill", "dial", "lamp", "glass")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+glow = NodePath("Head")
+out_fill = NodePath("SaltOut")
+output_zone = AABB(0.45, 0.3, -1.5, 0.55, 0.6, 2.5)
+dial = NodePath("Dial")
+dial_max = 200.0
+lamp = NodePath("Lamp")
+glass = NodePath("Pot")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("shape_body")
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh_plinth")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.6)
+mesh = SubResource("mesh_stand")
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
+cast_shadow = 0
+mesh = SubResource("mesh_pot")
+
+[node name="Collar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0.6)
+mesh = SubResource("mesh_collar")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 0.6)
+mesh = SubResource("mesh_head")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1.45, 0, 0, 2.2, -0.13)
+mesh = SubResource("mesh_arm")
+
+[node name="Drum" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, -0.85)
+mesh = SubResource("mesh_drum")
+
+[node name="DrumHoopLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.85)
+mesh = SubResource("mesh_hoop")
+
+[node name="DrumHoopHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -0.85)
+mesh = SubResource("mesh_hoop")
+
+[node name="CoolIn" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.74, 0, 1, 0, 0, 0, 0, 1, -0.63, 0.8, -1.0)
+mesh = SubResource("mesh_link")
+
+[node name="CoolOut" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.74, 0, 1, 0, 0, 0, 0, 1, -0.63, 1.95, -1.0)
+mesh = SubResource("mesh_link")
+
+[node name="FeedIn" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.6, 0, 1, 0, 0, 0, 0, 1, -0.7, 1.4, 0.8)
+mesh = SubResource("mesh_link")
+
+[node name="Drip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.55, 0, 1, 0, 0, 0, 0, 1, 0.27, 0.68, -1.0)
+mesh = SubResource("mesh_link")
+
+[node name="Receiver" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.52, -1.0)
+cast_shadow = 0
+mesh = SubResource("mesh_receiver")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.25, 0, 1, 0, 0, 0, 0, 1, 0.88, 0.45, -1.0)
+mesh = SubResource("mesh_link")
+
+[node name="Chute" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.37, 0.8)
+mesh = SubResource("mesh_chute")
+
+[node name="SaltOut" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.41, 0.8)
+mesh = SubResource("mesh_salt")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.65, -1.38)
+mesh = SubResource("mesh_post")
+
+[node name="Bezel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.75, 1.1, -1.42)
+mesh = SubResource("mesh_bezel")
+
+[node name="Dial" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.75, 1.1, -1.445)
+cast_shadow = 0
+mesh = SubResource("mesh_dial")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, -1.42)
+cast_shadow = 0
+mesh = SubResource("mesh_lamp")

@@ -54,6 +54,16 @@ public partial class FieldSegment
         _cue.Flash(text, _cueOver.GlobalPosition + Vector3.Up * CueHeight, CueFlashSeconds);
     }
 
+    /// <summary>Show a short state label ("Locked") over the area the cue stands on, for
+    /// <see cref="CueFlashSeconds"/>.</summary>
+    private void ShowLabel(string text)
+    {
+        if (_cueOver != null) ShowLabel(text, _cueOver.GlobalPosition);
+    }
+
+    private void ShowLabel(string text, Vector3 floor) =>
+        _cue?.Flash(text, floor + Vector3.Up * CueHeight, CueFlashSeconds);
+
     private void HideCue() => _cue?.Dismiss();
 
     /// <summary>Hide the cue and forget the area it stood over, before that area is freed.</summary>

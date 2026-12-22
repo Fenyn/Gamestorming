@@ -8,15 +8,15 @@ using Ungilded.Tutorial.Encounters;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Token glow check: Scene 3a's last line, then Encounter 2 prepared with the real runner, then
-/// Scene 3b over its board. The Friend's token glows at satchel height when the board shows, at his
-/// eyes on line 1 and back at the satchel on line 3; line 5 moves it to the Player at satchel height
-/// and line 9 to his eyes. Rendered, it saves lines 1, 5 and 9 over the board.
+/// Token glow check: Encounter 2 prepared with the real runner, where no token glows, then the
+/// spectacles scene over its board. The Friend's token glows at satchel height on line 1, at his eyes
+/// on line 2 and back at the satchel on line 4; line 6 moves it to the Player at satchel height and
+/// line 10 to his eyes. Rendered, it saves lines 2, 6 and 10 over the board.
 /// </summary>
 public partial class StoryFlowSpike
 {
-    /// <summary>Scene 3b lines captured over the board when rendered.</summary>
-    [Export] public int[] GlowCaptureLines { get; set; } = { 1, 5, 9 };
+    /// <summary>Spectacles scene lines captured over the board when rendered.</summary>
+    [Export] public int[] GlowCaptureLines { get; set; } = { 2, 6, 10 };
 
     /// <summary>Metres above the feet a worn glow may sit at: the heroes' eyes.</summary>
     [Export] public Vector2 EyeHeightRange { get; set; } = new(0.9f, 1.15f);
@@ -37,7 +37,6 @@ public partial class StoryFlowSpike
             return;
         }
         var box = director.Dialogue;
-        await PlayThrough(box, SequenceOf(PostEncounter1Id));
         await runner.Prepare(2);
         director.Fade.SetOpaque(false);
 
@@ -50,8 +49,7 @@ public partial class StoryFlowSpike
             director.QueueFree();
             return;
         }
-        Check($"Scene 3b opens with the Friend's token glow at satchel height ({friend.GlowHeight:0.00} m)",
-            friend.GlowLit && IsCarried(friend) && !player.GlowLit);
+        Check("no hero token glows in Encounter 2, before the spectacles scene", !friend.GlowLit && !player.GlowLit);
 
         var sequence = SequenceOf(RatsAppearId);
         var play = box.Play(sequence);
@@ -89,16 +87,20 @@ public partial class StoryFlowSpike
         switch (line)
         {
             case 1:
-                Check($"3b line 1: the Friend's glow rises to his eyes ({friend.GlowHeight:0.00} m)", friend.GlowLit && IsWorn(friend));
+                Check($"3b line 1: the Friend's glow lights at satchel height ({friend.GlowHeight:0.00} m)",
+                    friend.GlowLit && IsCarried(friend) && !player.GlowLit);
                 break;
-            case 3:
-                Check($"3b line 3: the Friend's glow drops to satchel height ({friend.GlowHeight:0.00} m)", friend.GlowLit && IsCarried(friend));
+            case 2:
+                Check($"3b line 2: the Friend's glow rises to his eyes ({friend.GlowHeight:0.00} m)", friend.GlowLit && IsWorn(friend));
                 break;
-            case 5:
-                Check("3b line 5: the glow moves to the Player at satchel height", !friend.GlowLit && player.GlowLit && IsCarried(player));
+            case 4:
+                Check($"3b line 4: the Friend's glow drops to satchel height ({friend.GlowHeight:0.00} m)", friend.GlowLit && IsCarried(friend));
                 break;
-            case 9:
-                Check($"3b line 9: the Player's glow rises to his eyes ({player.GlowHeight:0.00} m)", player.GlowLit && IsWorn(player));
+            case 6:
+                Check("3b line 6: the glow moves to the Player at satchel height", !friend.GlowLit && player.GlowLit && IsCarried(player));
+                break;
+            case 10:
+                Check($"3b line 10: the Player's glow rises to his eyes ({player.GlowHeight:0.00} m)", player.GlowLit && IsWorn(player));
                 break;
         }
     }

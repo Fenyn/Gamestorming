@@ -1,6 +1,6 @@
 """Build chest.glb, ladder.glb and ladder_top.glb from scratch (Blender 4.x/5.x, headless).
 
-    blender -b --factory-startup --python tools/art/build_props.py [-- --blend out.blend]
+    blender -b --factory-startup --python tools/art/build_props.py [-- --blend out.blend] [--only a.glb,b.glb]
 
 Measurements and atlas regions come from prop_layout.py, the same table draw_prop_textures.py
 paints from; run that first so props_atlas.png is current. Faces are written in Godot axes
@@ -450,6 +450,72 @@ def build_sluice_lever(mat):
     return b.build(mat)
 
 
+def build_gate_bars(mat):
+    """One tile of an iron gate, in the plane z = 0, the same on both faces."""
+    b = MeshBuilder("GateBars")
+    h = L.GATE_BAR / 2
+    y0, y1 = L.GATE_Y
+    parts = math.ceil((y1 - y0) / 0.6)  # the iron swatch is 0.625 m long
+    step = (y1 - y0) / parts
+    for x in L.GATE_BAR_XS:
+        for k in range(parts):
+            skip = ("-y",) if k == parts - 1 else ("-y", "+y")
+            box(b, (x - h, y0 + k * step, -h), (x + h, y0 + (k + 1) * step, h), "sw_iron", skip=skip)
+    rh, rd = L.GATE_RAIL[0] / 2, L.GATE_RAIL[1] / 2
+    for y in L.GATE_RAIL_YS:
+        for x0, x1 in ((-L.GATE_W / 2, 0), (0, L.GATE_W / 2)):
+            box(b, (x0, y - rh, -rd), (x1, y + rh, rd), "sw_iron", skip=("-x", "+x"))
+    return b.build(mat)
+
+
+def build_gate_lock(mat):
+    b = MeshBuilder("GateLock")
+    w, h, d = (v / 2 for v in L.GATE_LOCK)
+    box(b, (-w, -h, -d), (w, h, d), "sw_iron")
+    pw, ph = (v / 2 for v in L.GATE_LOCK_PLATE)
+    kw, kh = (v / 2 for v in L.GATE_KEYHOLE)
+    for s, back in ((-1, "+z"), (1, "-z")):
+        z0, z1 = sorted((s * d, s * (d + 0.01)))
+        box(b, (-pw, -ph, z0), (pw, ph, z1), "sw_brass", skip=(back,))
+        z0, z1 = sorted((s * (d + 0.01), s * (d + 0.015)))
+        box(b, (-kw, -kh, z0), (kw, kh, z1), "sw_iron_dark", skip=(back,))
+    return b.build(mat)
+
+
+def build_sluice_board(mat):
+    """Upright planks with two iron straps across, in the plane z = 0."""
+    b = MeshBuilder("SluiceBoard")
+    w, d = (v / 2 for v in L.SLUICE_BOARD)
+    y0, y1 = L.SLUICE_Y
+    step = 2 * w / L.SLUICE_PLANKS
+    parts = math.ceil((y1 - y0) / 0.36)  # the wood swatch is 24 texels long
+    tall = (y1 - y0) / parts
+    for k in range(L.SLUICE_PLANKS):
+        inset = 0.012 if k % 2 else 0.0
+        for p in range(parts):
+            box(b, (-w + k * step, y0 + p * tall, -d + inset), (-w + (k + 1) * step, y0 + (p + 1) * tall, d - inset), "sw_wood")
+    sh, sd = (v / 2 for v in L.SLUICE_STRAP)
+    for y in L.SLUICE_STRAP_YS:
+        for x0, x1 in ((-w, 0), (0, w)):
+            box(b, (x0, y - sh, -sd), (x1, y + sh, sd), "sw_iron")
+    return b.build(mat)
+
+
+def build_sluice_frame(mat):
+    """Half posts on both tile edges, so neighbours make whole ones, and the beam between them."""
+    b = MeshBuilder("SluiceFrame")
+    p = L.SLUICE_POST / 2
+    y0, y1 = L.SLUICE_POST_Y
+    parts = math.ceil((y1 - y0) / 0.6)
+    step = (y1 - y0) / parts
+    for x0, x1 in ((-0.5, -0.5 + p), (0.5 - p, 0.5)):
+        for k in range(parts):
+            box(b, (x0, y0 + k * step, -p), (x1, y0 + (k + 1) * step, p), "sw_iron", skip=("-y",))
+    for x0, x1 in ((-0.5, 0), (0, 0.5)):
+        box(b, (x0, y1 - 2 * p, -p), (x1, y1, p), "sw_iron")
+    return b.build(mat)
+
+
 def arch_inner(bottom_y):
     """Opening outline in (x, y): up the left jamb, over the arch, down the right jamb."""
     r, s = L.ARCH_OPEN_W / 2, L.ARCH_SPRING
@@ -580,7 +646,13 @@ def main():
     models = [(chest, "chest.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"),
               (build_torch_bracket(mat), "torch_bracket.glb"), (build_brazier(mat), "brazier.glb"),
               (build_pipe_outlet(mat, void), "pipe_outlet.glb"), (build_sluice_lever(mat), "sluice_lever.glb"),
-              (build_stair_mouth(mat, void), "stair_mouth.glb")]
+              (build_stair_mouth(mat, void), "stair_mouth.glb"),
+              (build_gate_bars(mat), "gate_bars.glb"), (build_gate_lock(mat), "gate_lock.glb"),
+              (build_sluice_board(mat), "sluice_board.glb"), (build_sluice_frame(mat), "sluice_frame.glb")]
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--only" in argv:  # comma-separated file names
+        only = argv[argv.index("--only") + 1].split(",")
+        models = [m for m in models if m[1] in only]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for obj, file in models:
         export(obj, OUT_DIR / file)
@@ -589,7 +661,6 @@ def main():
         hi = Vector([max(p[i] for p in pts) for i in range(3)])
         print(f"[build] {file}: tris {tri_count(obj)}, min ({lo.x:.3f}, {lo.y:.3f}, {lo.z:.3f}) "
               f"size ({hi.x - lo.x:.3f}, {hi.y - lo.y:.3f}, {hi.z - lo.z:.3f})")
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--blend" in argv:
         bpy.ops.wm.save_as_mainfile(filepath=argv[argv.index("--blend") + 1], copy=True)
 

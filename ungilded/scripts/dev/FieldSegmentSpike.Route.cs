@@ -35,6 +35,10 @@ public partial class FieldSegmentSpike
         PrintFloor(field);
         if (!Headless) await CheckRealInputClimb(field, walker);
 
+        // This walk is about the rooms and floors; field_gates_spike checks the gates themselves.
+        foreach (var exit in field.Definitions.SelectMany(d => d.Exits))
+            if (exit.GateSpot is { } gate) field.MarkPlayed(gate.Screen, gate.Spot);
+
         await WalkToExit(field, walker, S4, "B", new[] { (S2, S4) });
         await ClimbParty(field, walker, S4, "B", S5, "A");
         await CheckThickWalls(field, walker);

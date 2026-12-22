@@ -11,7 +11,8 @@ namespace Ungilded.Story.Cutscene;
 public readonly record struct ActorStep(Vector2I Tile, Vector3 World);
 
 /// <summary>
-/// A hero or creature standing on a <see cref="CutsceneSet"/>: the billboard sprite and a ground shadow. The set
+/// A hero or creature standing on a <see cref="CutsceneSet"/>: the billboard sprite and a ground shadow. It
+/// stands and walks at ease (<see cref="BillboardSpriteAnimator.AtEase"/>), never in the combat stance. The set
 /// places it and walks it tile by tile; this node moves, never the sprite, whose own position is the
 /// foot lift <see cref="BillboardSpriteAnimator.ConfigureEnemy(EnemySpriteDefinition)"/> writes. The
 /// sprite sits under a Body node that only the hop moves. Hidden until placed.
@@ -82,6 +83,7 @@ public partial class CutsceneActor : Node3D
         _sprite = GetNode<BillboardSpriteAnimator>("%Sprite");
         _body = GetNode<Node3D>("%Body");
         _glow = GetNode<CutsceneGlow>("%Glow");
+        _sprite.AtEase = true;
         _sprite.ConfigureEnemy(_definition);
         if (_definition?.GlowScene is { } glowScene)
         {

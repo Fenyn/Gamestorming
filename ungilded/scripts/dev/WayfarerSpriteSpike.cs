@@ -33,7 +33,7 @@ public partial class WayfarerSpriteSpike : SpikeBase
         if (spec == null) return;
         string folder = HeroSpriteMap.FolderFor(id);
         Check($"{spec.Name} resolves dedicated authored art", folder.GetFile() == SpriteFolderName && HeroSpriteMap.IsAuthored(folder));
-        Check("Aldric the starter keeps his own art", HeroSpriteMap.FolderFor("player").GetFile() == "player");
+        Check("Aldric the starter keeps his own art", HeroSpriteMap.FolderFor("player").GetFile() == "player_v2");
         Check($"{spec.Name} remains an unlockable {ExpectedClass}", FreeplayRoster.Find(id).Name == spec.Name
             && spec.IntendedClass == ExpectedClass && !new FreeplayProgress().Heroes.Contains(id));
         var art = EnemySpriteMap.Definition(folder);

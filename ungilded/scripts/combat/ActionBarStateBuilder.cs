@@ -13,7 +13,7 @@ internal static class ActionBarStateBuilder
 {
     /// <param name="delayBlockedReason">Why Delay is closed (the controller's acted-this-turn rule
     /// or the session's turn-order reason), null when it is open.</param>
-    internal static ActionBarState Build(PlayerActionExecutor exec, ICharacter current, string? delayBlockedReason = null)
+    internal static ActionBarState Build(PlayerActionExecutor exec, ICharacter current, TurnActionsView? turn = null, string? delayBlockedReason = null)
     {
         int actions = current.Actions?.TotalActionsRemaining ?? 0;
 
@@ -36,11 +36,12 @@ internal static class ActionBarStateBuilder
             ResourcePips = Ungilded.Rules.ClassStatus.ResourcePips(current)
                 .Select(r => new ResourcePipView(r.Name, r.Current, r.Max)).ToArray(),
             ActionsRemaining = actions,
-            MaxActions = current.Actions?.MaxBaseActions ?? 3,
+            Turn = turn ?? new(),
             CanStrike = canStrike,
             CanRaiseShield = canRaiseShield,
             HasShield = current.Equipment?.EquippedShield != null,
             CanDelay = canDelay,
+            ClassName = inspect?.ClassName ?? "",
             Hp = inspect?.Hp ?? 0,
             MaxHp = inspect?.MaxHp ?? 0,
             Ac = inspect?.Ac ?? 0,

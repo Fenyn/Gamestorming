@@ -51,6 +51,7 @@ public static class CutawaySight
         int margin = skirt.Margin;
         var direction = (camera - from).Normalized();
         var flat = new Vector2(direction.X, direction.Z).Length();
+        int view = CutawayMap.View(quadrant, CutawayMap.Slant(Mathf.RadToDeg(Mathf.Atan2(Mathf.Abs(direction.X), Mathf.Abs(direction.Z)))));
         for (float t = Step; t * flat < Reach; t += Step)
         {
             var p = from + direction * t;
@@ -58,7 +59,7 @@ public static class CutawaySight
             if (!layout.IsInBounds(sx, sy)) return null;
             if (sx - margin == own.x && sy - margin == own.y) continue;
             if (layout.GetTile(sx, sy) != TileRole.Wall) continue;
-            bool cut = map.IsCut(sx, sy, quadrant) || openPillars.Contains((sx, sy));
+            bool cut = map.IsCutFrom(sx, sy, view) || openPillars.Contains((sx, sy));
             int top = cut ? map.StubTop(sx, sy) : layout.GetCornerHeights(sx, sy).MaxHeight;
             if (p.Y >= top * heightScale) continue;
             return map.IsLowWall(sx, sy);

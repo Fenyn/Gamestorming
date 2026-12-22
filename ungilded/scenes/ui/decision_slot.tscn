@@ -35,7 +35,8 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 4
-PipSize = Vector2(10, 10)
+PipSize = Vector2(13, 13)
+Diamonds = true
 
 [node name="ConfirmTargets" parent="HintRow" instance=ExtResource("4_cap")]
 unique_name_in_owner = true

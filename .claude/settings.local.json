@@ -57,6 +57,7 @@
   "enabledMcpjsonServers": [
     "picocad2",
     "blender",
-    "aseprite"
+    "aseprite",
+    "bug-channel"
   ]
 }

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/story/CrawlScenery.cs" id="1_scenery"]
 [ext_resource type="PackedScene" path="res://scenes/story/crawl/crawl_layer.tscn" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg8/layer1.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg8/layer2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg8/layer1_wide.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/story/crawl/mbg8/layer2_wide.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/story/crawl/mbg8/layer3.png" id="t3"]
 
 [node name="Glory" type="Control" node_paths=PackedStringArray("Layers")]

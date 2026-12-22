@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.48, 0.33, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_band"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_water"]
+albedo_color = Color(0.2, 0.42, 0.75, 1)
+roughness = 0.05
+emission_enabled = true
+emission = Color(0.1, 0.25, 0.45, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="CylinderMesh" id="mesh_barrel"]
+material = SubResource("mat_wood")
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.86
+
+[sub_resource type="CylinderMesh" id="mesh_band"]
+material = SubResource("mat_band")
+top_radius = 0.395
+bottom_radius = 0.395
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="mesh_water"]
+material = SubResource("mat_water")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.02
+
+[node name="WaterBarrel" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Barrel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+mesh = SubResource("mesh_barrel")
+
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh_band")
+
+[node name="BandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_band")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("mesh_water")

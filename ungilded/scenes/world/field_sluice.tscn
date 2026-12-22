@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+; One tile of a sluice across a channel. y = 0 is the surface of the water it holds back; the low
+; side is -Z. The fall covers the gap between the two levels under the crossing.
+
+[ext_resource type="Script" path="res://scripts/world/FieldSluice.cs" id="1_sluice"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" path="res://assets/models/props/sluice_board.glb" id="3_board"]
+[ext_resource type="PackedScene" path="res://assets/models/props/sluice_frame.glb" id="4_frame"]
+
+[sub_resource type="QuadMesh" id="fall"]
+size = Vector2(1, 0.9)
+
+[sub_resource type="ParticleProcessMaterial" id="spray"]
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.02, 0.1)
+direction = Vector3(0, 1, -0.6)
+spread = 25.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+gravity = Vector3(0, -5, 0)
+
+[sub_resource type="StandardMaterial3D" id="drop"]
+transparency = 1
+albedo_color = Color(0.72, 0.9, 0.86, 0.75)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="drop_mesh"]
+material = SubResource("drop")
+size = Vector2(0.05, 0.05)
+
+[node name="FieldSluice" type="Node3D"]
+script = ExtResource("1_sluice")
+MeshShader = ExtResource("2_shader")
+
+[node name="Fall" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.45, 0.02)
+cast_shadow = 0
+mesh = SubResource("fall")
+
+[node name="Frame" parent="." instance=ExtResource("4_frame")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+
+[node name="Board" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Model" parent="Board" instance=ExtResource("3_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+
+[node name="Spray" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.25)
+emitting = false
+amount = 14
+lifetime = 0.6
+process_material = SubResource("spray")
+draw_pass_1 = SubResource("drop_mesh")

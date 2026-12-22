@@ -7,13 +7,19 @@ namespace Ungilded.Story;
 /// covers the scenery's height. A tiling layer repeats across the width with a spare tile each side
 /// so the drift never uncovers an edge. A landmark layer (<see cref="Tiles"/> off) is drawn once,
 /// centred, and its outermost columns are stretched outward to fill the rest of the width. The
-/// scenery sets position from <see cref="Rest"/> plus <see cref="Drift"/> as its page plays.
+/// scenery sets position from <see cref="Rest"/> plus <see cref="Travel"/> as its page plays.
 /// </summary>
 [GlobalClass]
 public partial class DriftLayer : TextureRect
 {
-    /// <summary>Screen pixels the layer travels over the scenery's drift time.</summary>
+    /// <summary>The art scale <see cref="Drift"/> is authored at: the art filling a 1080 px screen.</summary>
+    private const float DriftScale = 6f;
+
+    /// <summary>Screen pixels the layer travels over the scenery's drift time, at <see cref="DriftScale"/>.</summary>
     [Export] public Vector2 Drift { get; set; }
+
+    /// <summary>Screen pixels the layer travels at the scale it is drawn, set by <see cref="Fit"/>.</summary>
+    public Vector2 Travel { get; private set; }
 
     /// <summary>Repeat the texture across the width. Off for a single landmark such as a sun or a castle.</summary>
     [Export] public bool Tiles { get; set; } = true;
@@ -37,9 +43,10 @@ public partial class DriftLayer : TextureRect
         var tex = Texture.GetSize();
         int scale = Mathf.Max(1, Mathf.CeilToInt(area.Y / tex.Y));
         Scale = Vector2.One * scale;
+        Travel = Drift * (scale / DriftScale);
         float tileWidth = tex.X * scale;
         float y = Mathf.Floor((area.Y - tex.Y * scale) / 2f);
-        float reach = area.X + Mathf.Abs(Drift.X);
+        float reach = area.X + Mathf.Abs(Travel.X);
         if (Tiles)
         {
             StretchMode = StretchModeEnum.Tile;

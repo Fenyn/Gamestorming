@@ -16,10 +16,6 @@ public partial class ActionBar
     /// <summary>Where the binds are saved.</summary>
     [Export] public string HotkeyFile { get; set; } = "user://hotkeys.cfg";
 
-    /// <summary>Keys the camera reads directly rather than through the input map, so a bind can
-    /// never take them.</summary>
-    [Export] public Godot.Collections.Array<Key> UnbindableKeys { get; set; } = new() { Key.W, Key.A, Key.S, Key.D };
-
     /// <summary>Input actions with this prefix belong to the paged screens, not to combat, so their
     /// keys stay free to bind.</summary>
     [Export] public string ScreenActionPrefix { get; set; } = "menu_";
@@ -50,7 +46,9 @@ public partial class ActionBar
             .GroupBy(e => e.SpellBase.Length > 0 ? SpellGroupPrefix + e.SpellBase : e.Chip.Id)
             .OrderBy(g => g.Min(e => e.Priority)).ThenBy(g => g.Key, System.StringComparer.Ordinal);
         foreach (var group in signatures)
-            ids.Add(group.Count() > 1 ? group.Key : group.First().Chip.Id);
+            ids.Add(group.Count() == 1 ? group.First().Chip.Id
+                : group.Select(e => e.SpellId).Distinct().Count() == 1 && group.First().SpellId.Length > 0
+                    ? SpellGroupPrefix + group.First().SpellId : group.Key);
         var binds = new Dictionary<Key, string>();
         for (int i = 0; i < ids.Count && i < DefaultKeys.Length; i++) binds[DefaultKeys[i]] = ids[i];
         return binds;
@@ -61,7 +59,7 @@ public partial class ActionBar
     private string KeyFor(string entryId)
     {
         foreach (var (key, id) in _binds)
-            if (id == entryId) return OS.GetKeycodeString(key);
+            if (id == entryId && !ReservedKeys().Contains(key)) return OS.GetKeycodeString(key);
         return "";
     }
 
@@ -92,7 +90,7 @@ public partial class ActionBar
     /// be used now.</summary>
     private bool TryFireHotkey(Key key)
     {
-        if (!_binds.TryGetValue(key, out var id)) return false;
+        if (!_binds.TryGetValue(key, out var id) || ReservedKeys().Contains(key)) return false;
         if (id == StrikeId) return Activate(_strikeBtn, () => StrikePressed?.Invoke());
         if (id.StartsWith(SpellGroupPrefix))
         {
@@ -115,7 +113,7 @@ public partial class ActionBar
     private HashSet<Key> ReservedKeys()
     {
         if (_reservedKeys != null) return _reservedKeys;
-        _reservedKeys = new HashSet<Key>(UnbindableKeys);
+        _reservedKeys = new HashSet<Key>();
         foreach (var action in InputMap.GetActions())
         {
             if (action.ToString().StartsWith(ScreenActionPrefix)) continue;

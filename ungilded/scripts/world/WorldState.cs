@@ -16,6 +16,12 @@ public sealed class WorldState
 
     public HashSet<(string Screen, string Exit)> UsedExits { get; } = new();
 
+    /// <summary>Climbs whose flood has fallen, by screen and exit.</summary>
+    public HashSet<(string Screen, string Exit)> DrainedExits { get; } = new();
+
+    /// <summary>Gates the party has opened or passed from the far side, by the screen and exit that name them.</summary>
+    public HashSet<(string Screen, string Exit)> UnlockedExits { get; } = new();
+
     /// <summary>Roamers whose fight the party won. They do not come back this run.</summary>
     public HashSet<(string Screen, string Roamer)> BeatenRoamers { get; } = new();
 

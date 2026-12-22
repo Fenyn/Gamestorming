@@ -22,8 +22,13 @@ public partial class CommandPromptView : Control
     /// <summary>What each shown hint does ("Move", "Cancel"), in order; empty while hidden.</summary>
     public IReadOnlyList<string> HintLabels => _hintLabels;
 
+    private CommandPrompt? _shown;
+
+    public override void _Ready() => Settings.KeyBindings.Watch(this, () => Render(_shown));
+
     public void Render(CommandPrompt? prompt)
     {
+        _shown = prompt;
         Visible = prompt != null;
         _hintLabels.Clear();
         if (prompt == null) return;

@@ -125,6 +125,12 @@ public partial class UnitVisual3D : Node3D
     /// <summary>See <see cref="BillboardSpriteAnimator.PlaySwing"/>.</summary>
     public bool PlaySwing() => _sprite.PlaySwing();
     public bool PlayAttack(out float impactDelay) => _sprite.PlayAttack(out impactDelay);
+
+    /// <summary>The authored throw, or the attack for art without one.</summary>
+    public bool PlayThrow(out float releaseDelay) => _sprite.PlayThrow(out releaseDelay) || _sprite.PlayAttack(out releaseDelay);
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.ThrowReleasePoint"/>.</summary>
+    public Vector3? ThrowReleasePoint => _sprite.ThrowReleasePoint;
     public PackedScene? AttackEffect => _sprite.AttackEffect;
 
     // ------------------------------------------------------------------ Spawn and configure

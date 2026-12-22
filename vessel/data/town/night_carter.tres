@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TownDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/town_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"night_carter"
+display_name = "Night carter"
+gold = 6
+hover = "Orders reach the delivery hatch 8 s after posting instead of 20 s."
+order = 3
+delivery_seconds = 8.0

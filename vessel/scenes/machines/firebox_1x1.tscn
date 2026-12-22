@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/work/damper_work.gd" id="2_work"]
+[ext_resource type="Script" path="res://scripts/work/stoke_work.gd" id="3_stoke"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.3, 0.28, 0.27, 1)
+metallic = 0.3
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_mouth"]
+resource_local_to_scene = true
+albedo_color = Color(0.05, 0.03, 0.02, 1)
+emission_enabled = true
+emission = Color(0.9, 0.25, 0.05, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="BoxMesh" id="mesh_body"]
+material = SubResource("mat_iron")
+size = Vector3(0.9, 0.96, 0.9)
+
+[sub_resource type="BoxMesh" id="mesh_mouth"]
+material = SubResource("mat_mouth")
+size = Vector3(0.5, 0.32, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="mesh_slot"]
+material = SubResource("mat_mouth")
+size = Vector3(0.26, 0.08, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_plate"]
+albedo_color = Color(0.5, 0.48, 0.45, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="mesh_plate"]
+material = SubResource("mat_plate")
+size = Vector3(0.26, 0.1, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_knob"]
+material = SubResource("mat_brass")
+size = Vector3(0.035, 0.035, 0.015)
+
+[sub_resource type="BoxMesh" id="mesh_bar"]
+material = SubResource("mat_plate")
+size = Vector3(0.5, 0.045, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_stile"]
+material = SubResource("mat_plate")
+size = Vector3(0.035, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_door_handle"]
+material = SubResource("mat_brass")
+size = Vector3(0.025, 0.08, 0.01)
+
+[node name="Firebox" type="StaticBody3D" node_paths=PackedStringArray("glow", "light")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+glow = NodePath("Mouth")
+light = NodePath("Light")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("mesh_body")
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.455)
+mesh = SubResource("mesh_mouth")
+
+[node name="Stoke" type="Node3D" parent="." node_paths=PackedStringArray("hinge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.475)
+script = ExtResource("3_stoke")
+hinge = NodePath("Hinge")
+log_target = Vector3(0, -0.05, 0.25)
+verb = "Stoke"
+zone = AABB(-0.35, 0.05, -0.7, 0.7, 0.5, 0.35)
+fov = 50.0
+look_at_point = Vector3(0, 0, 0.1)
+
+[node name="CameraPoint" type="Marker3D" parent="Stoke"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.7)
+
+[node name="Hinge" type="Node3D" parent="Stoke"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+
+[node name="Bar1" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.137, 0)
+mesh = SubResource("mesh_bar")
+
+[node name="Bar2" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.045, 0)
+mesh = SubResource("mesh_bar")
+
+[node name="Bar3" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.045, 0)
+mesh = SubResource("mesh_bar")
+
+[node name="Bar4" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.137, 0)
+mesh = SubResource("mesh_bar")
+
+[node name="StileHinge" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0175, 0, 0)
+mesh = SubResource("mesh_stile")
+
+[node name="StileFree" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4825, 0, 0)
+mesh = SubResource("mesh_stile")
+
+[node name="Handle" type="MeshInstance3D" parent="Stoke/Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0, -0.012)
+mesh = SubResource("mesh_door_handle")
+
+[node name="Damper" type="Node3D" parent="." node_paths=PackedStringArray("plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.46)
+script = ExtResource("2_work")
+plate = NodePath("Plate")
+span = 0.26
+verb = "Damper"
+zone = AABB(-0.45, 0.6, -0.6, 0.9, 0.25, 0.25)
+fov = 45.0
+
+[node name="CameraPoint" type="Marker3D" parent="Damper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.6)
+
+[node name="Slot" type="MeshInstance3D" parent="Damper"]
+mesh = SubResource("mesh_slot")
+
+[node name="Plate" type="MeshInstance3D" parent="Damper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.015)
+mesh = SubResource("mesh_plate")
+
+[node name="Knob" type="MeshInstance3D" parent="Damper/Plate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0125)
+mesh = SubResource("mesh_knob")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.75)
+visible = false
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.0
+omni_range = 4.0

@@ -30,6 +30,9 @@ public partial class SewerDressing
     /// −Z: the sluice lever (and its height above the floor, metres) and the stair mouth facing.</summary>
     [Export] public PackedScene? SluiceLeverModel { get; set; }
     [Export] public float SluiceLeverLift { get; set; } = 0.5f;
+
+    /// <summary>Size of the lever against its model, so it reads from the field camera.</summary>
+    [Export] public float SluiceLeverScale { get; set; } = 1.8f;
     [Export] public PackedScene? StairMouthModel { get; set; }
 
     /// <summary>arch_opening.gdshader and the stair mouth's opening: width and top (metres), the
@@ -88,7 +91,7 @@ public partial class SewerDressing
             else if (what == "ladder" && face is { } spriteWall && Ladder != null)
                 props.AddSprite("Ladder", Ladder, spriteWall, pass.Margin, 0f, 0f, pass.Shade(spriteWall.OpenRing), onWall: false);
             else if (what == "hatch" && LadderTopModel != null)
-                AddModel(holder, LadderTopModel, new Transform3D(Basis.Identity, centre));
+                AddModel(holder, LadderTopModel, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(climb.Yaw)), centre));
             else if (what == "hatch" && LadderTop != null)
                 FloorClutter.AddStanding(holder, LadderTop, centre, false, pass.FloorShade(Skirt(pass, climb.Tile)), _painter);
             else if (what == "stairs" && (StairMouthModel != null || StairMouth != null) && (face ?? NearestFace(pass, climb.Tile)) is { } stairWall)
@@ -146,7 +149,7 @@ public partial class SewerDressing
                     if (props.AddScene(SigilScene, wall, at, pass.Shade(wall.OpenRing), track: false) is SewerSigil sigil) Sigil ??= sigil;
                     break;
                 case PropKind.Sluice when (SluiceLeverModel != null || SluiceLever != null) && (face ?? NearestFace(pass, prop.Tile)) is { } wall:
-                    if (SluiceLeverModel != null) AddModel(holder, SluiceLeverModel, OnWall(wall, pass.Margin, SluiceLeverLift));
+                    if (SluiceLeverModel != null) AddModel(holder, SluiceLeverModel, OnWall(wall, pass.Margin, SluiceLeverLift).ScaledLocal(Vector3.One * SluiceLeverScale));
                     else props.AddSprite("SluiceLever", SluiceLever!, wall, pass.Margin, 0f, 0f, pass.Shade(wall.OpenRing), onWall: false);
                     break;
                 case PropKind.Grate when FloorGrate != null:
@@ -167,6 +170,32 @@ public partial class SewerDressing
         holder.AddChild(model);
         _painter?.PaintModel(model, clipBehindWall);
     }
+
+    /// <summary>Height on the lever model its bar turns about, metres (LEVER_PIVOT_Y in
+    /// tools/art/prop_layout.py), and how far it turns when pulled, degrees.</summary>
+    [Export] public float LeverPivotHeight { get; set; } = 0.12f;
+    [Export] public float LeverPullDegrees { get; set; } = 180f;
+
+    /// <summary>The model's bar and plate are one mesh, so the whole lever turns about its hub.</summary>
+    public override void PullLever(Vector2I tile, float seconds)
+    {
+        foreach (var site in _interactables)
+        {
+            // A prop line names the lever's wall tile; the party stands on the floor tile before it.
+            if (SewerSites.Chebyshev(site.Tile, tile) > 1 || site.What != SluiceWhat || site.Node.GetChildCount() == 0) continue;
+            if (site.Node.GetChild(0) is not Node3D lever) continue;
+            var rest = lever.Transform;
+            var pivot = Vector3.Up * LeverPivotHeight;
+            void Turn(float degrees) => lever.Transform = rest * new Transform3D(Basis.Identity, pivot)
+                * new Transform3D(new Basis(Vector3.Back, Mathf.DegToRad(degrees)), Vector3.Zero)
+                * new Transform3D(Basis.Identity, -pivot);
+            if (seconds <= 0f) Turn(LeverPullDegrees);
+            else lever.CreateTween().SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out)
+                .TweenMethod(Callable.From<float>(Turn), 0f, LeverPullDegrees, seconds);
+        }
+    }
+
+    private static readonly string SluiceWhat = PropKind.Sluice.ToString().ToLowerInvariant();
 
     private ShaderMaterial? _archOpening;
 

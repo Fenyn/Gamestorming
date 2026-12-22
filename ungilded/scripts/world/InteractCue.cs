@@ -1,4 +1,5 @@
 using Godot;
+using Ungilded.Settings;
 using Ungilded.UI;
 
 namespace Ungilded.World;
@@ -14,9 +15,16 @@ public partial class InteractCue : Label3D
 
     public override void _Ready()
     {
-        if (InputMap.HasAction(InputNames.Interact)) Text = InputNames.KeyLabelFor(InputNames.Interact);
         _key = Text;
+        if (InputMap.HasAction(InputNames.Interact)) KeyBindings.Watch(this, ReadKey);
         Visible = false;
+    }
+
+    private void ReadKey()
+    {
+        string shown = _key;
+        _key = InputNames.KeyLabelFor(InputNames.Interact);
+        if (Text == shown) Text = _key;
     }
 
     /// <summary>Show the key over <paramref name="at"/>.</summary>

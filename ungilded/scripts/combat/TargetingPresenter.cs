@@ -64,7 +64,7 @@ public partial class TargetingPresenter : Node
         controller.MoveHoverChanged += hover =>
         {
             ActionBar.SetMoveHint(hover);
-            HeroCard.PreviewSpend(hover?.Actions ?? 0);
+            ActionBar.PreviewMove(hover?.Actions ?? 0);
         };
         controller.PathPreviewChanged += path => { Overlay.SetPathPreview(path); PreviewDestination(path); };
         controller.AreaPreviewChanged += tiles => Overlay.SetAreaPreview(tiles);
@@ -74,7 +74,7 @@ public partial class TargetingPresenter : Node
             Forecasts.Show(preview);
             TargetPreviewed?.Invoke(preview != null);
             // A Strike costs one action; other aimed actions carry their cost on their own chip.
-            if (controller.Mode == PlayerTurnMode.SelectingStrike) HeroCard.PreviewSpend(preview != null ? 1 : 0);
+            if (controller.Mode == PlayerTurnMode.SelectingStrike) ActionBar.PreviewStrike(preview != null ? 1 : 0);
         };
         controller.SpellTargetsChanged += ActionBar.SetSpellTargetSelection;
         controller.SquaresChanged += ActionBar.SetSquareSelection;
@@ -82,7 +82,7 @@ public partial class TargetingPresenter : Node
         {
             ClearStagedOrder();
             ModeChanging?.Invoke();
-            HeroCard.PreviewSpend(0);
+            ActionBar.PreviewAbility(0);
             ActionBar.SetTargetingHint(mode is not (PlayerTurnMode.Idle or PlayerTurnMode.Moving),
                 mode == PlayerTurnMode.SelectingDelaySlot);
         };

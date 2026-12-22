@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(0.4, 0.7, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.25, 0.23, 0.22, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh_hub"]
+material = SubResource("mat_copper")
+radius = 0.14
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh_arm"]
+material = SubResource("mat_copper")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.88
+
+[sub_resource type="BoxMesh" id="mesh_stand"]
+material = SubResource("mat_iron")
+size = Vector3(0.08, 0.38, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_foot"]
+material = SubResource("mat_iron")
+size = Vector3(0.3, 0.03, 0.3)
+
+[node name="Junction" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_body")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("mesh_foot")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("mesh_stand")
+
+[node name="Hub" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_hub")
+
+[node name="ArmX" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_arm")
+
+[node name="ArmZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+mesh = SubResource("mesh_arm")

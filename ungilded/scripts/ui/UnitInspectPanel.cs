@@ -21,7 +21,7 @@ public partial class UnitInspectPanel : PanelContainer
     private Label _classLabel = null!;
     private PipRow _actionPips = null!;
     private Control _reactionSlot = null!;
-    private Panel _reaction = null!;
+    private ActionGlyph _reaction = null!;
     private ColorRect _accent = null!;
     private Control _badge = null!;
     private Label _badgeLabel = null!;
@@ -51,16 +51,16 @@ public partial class UnitInspectPanel : PanelContainer
     public bool CalloutShown => _callout.Visible;
     public string CalloutText => _callout.Text;
 
-    /// <summary>The action squares, or null while the card does not draw them.</summary>
+    /// <summary>The action diamonds, or null while the card does not draw them.</summary>
     public Control? ActionPipsPart => Drawn(_actionPips);
 
-    /// <summary>The reaction diamond, or null while the card does not draw it.</summary>
+    /// <summary>The reaction arrow, or null while the card does not draw it.</summary>
     public Control? ReactionPart => Drawn(_reactionSlot);
 
-    /// <summary>The reaction diamond's hover. The diamond's colour shows whether it is spent.</summary>
+    /// <summary>The reaction arrow's hover. The arrow's colour shows whether it is spent.</summary>
     public const string ReactionTooltip = "1 reaction per round. It comes back at the start of your turn.";
 
-    /// <summary>The reaction diamond's hover text as set, for the spikes.</summary>
+    /// <summary>The reaction arrow's hover text as set, for the spikes.</summary>
     public string ReactionHover => _reactionSlot.TooltipText;
 
     /// <summary>The name row (letter badge and name), or null while the card is hidden.</summary>
@@ -106,7 +106,7 @@ public partial class UnitInspectPanel : PanelContainer
         _classLabel = GetNode<Label>("%ClassLabel");
         _actionPips = GetNode<PipRow>("%ActionPips");
         _reactionSlot = GetNode<Control>("%ReactionSlot");
-        _reaction = GetNode<Panel>("%Reaction");
+        _reaction = GetNode<ActionGlyph>("%Reaction");
         _accent = GetNode<ColorRect>("%Accent");
         _badge = GetNode<Control>("%Badge");
         _badgeLabel = GetNode<Label>("%BadgeLabel");
@@ -136,22 +136,6 @@ public partial class UnitInspectPanel : PanelContainer
 
     public void ClearHpChange() => _hpGhost.Clear();
 
-    private int _remaining, _max, _previewSpend;
-
-    /// <summary>Hollow out the actions a hovered move or action would spend (0 clears). It holds
-    /// across re-renders until the hover changes, since a hover also refreshes the card.</summary>
-    public void PreviewSpend(int actions)
-    {
-        _previewSpend = actions;
-        RenderPips();
-    }
-
-    public int PreviewedSpend => _max > 0 ? System.Math.Min(_previewSpend, _remaining) : 0;
-
-    private void RenderPips()
-    {
-        if (_max > 0) _actionPips.SetActionEconomy(_remaining, _max, System.Math.Min(_previewSpend, _remaining));
-    }
 
     /// <summary>Render the unit, or hide when null.</summary>
     public void Render(UnitInspectView? view)
@@ -184,11 +168,9 @@ public partial class UnitInspectPanel : PanelContainer
         _levelLabel.Text = view.Level > 0 ? $"Lv {view.Level}" : "";
         _classLabel.Text = view.ClassName;
         _actionPips.Visible = view.MaxActions > 0;
-        _remaining = view.ActionsRemaining;
-        _max = view.MaxActions;
-        RenderPips();
+        if (view.MaxActions > 0) _actionPips.SetActionEconomy(view.ActionsRemaining, view.MaxActions);
         _reactionSlot.Visible = view.Reaction != ReactionMark.None;
-        _reaction.ThemeTypeVariation = view.Reaction == ReactionMark.Ready ? ThemeNames.ReactionReady : ThemeNames.ReactionSpent;
+        _reaction.State = view.Reaction == ReactionMark.Ready ? ActionGlyphState.Ready : ActionGlyphState.Spent;
         _reactionSlot.TooltipText = ReactionTooltip;
 
         int maxHp = System.Math.Max(1, view.MaxHp);

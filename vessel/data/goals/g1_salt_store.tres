@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 6
+label = "Store 10 salt in crates"
+hint = "The alembic sends salt out of its belt port. A crate takes a belt at its side port."
+anchor = &"alembic"
+marks = PackedStringArray("alembic:2")
+ids = Array[StringName]([&"salt"])
+count = 10.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"g1_salt_store"
+title = "Salt store"
+order = 12
+steps = Array[ExtResource("2_step")]([SubResource("s1")])
+reward_coin = 40

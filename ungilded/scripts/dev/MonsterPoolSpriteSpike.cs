@@ -15,7 +15,7 @@ public partial class MonsterPoolSpriteSpike : SpikeBase
 {
     private static readonly (CreatureRef Creature, string Idle, int Clips)[] Expected =
     {
-        (EncounterTables.GuardDog, "rest", 1),
+        (EncounterTables.GuardDog, "rest", 2),
         (EncounterTables.SkeletonGuard, "scimitar", 6),
         (EncounterTables.SkeletalChampion, "sword_shield", 6),
         (EncounterTables.Mitflit, "shortsword", 3),

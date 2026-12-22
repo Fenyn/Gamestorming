@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_wicker"]
+albedo_color = Color(0.62, 0.48, 0.28, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_herb"]
+albedo_color = Color(0.33, 0.56, 0.24, 1)
+
+[sub_resource type="CylinderMesh" id="mesh_basket"]
+material = SubResource("mat_wicker")
+top_radius = 0.42
+bottom_radius = 0.32
+height = 0.5
+
+[sub_resource type="SphereMesh" id="mesh_herbs"]
+material = SubResource("mat_herb")
+radius = 0.38
+height = 0.3
+
+[node name="HerbBasket" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Basket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("mesh_basket")
+
+[node name="Herbs" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("mesh_herbs")

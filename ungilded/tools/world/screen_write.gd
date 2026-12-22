@@ -20,7 +20,7 @@ static func write(data: Dictionary) -> String:
 		if e.get("stairs", false):
 			target += " stairs"
 		if e.get("gate", "") != "":
-			target += " gate " + e.gate
+			target += (" key " if e.get("keyed", false) else " gate ") + e.gate
 		out.append("exit: %s -> %s" % [e.id, target])
 	for s in data.spots:
 		var size: Vector2i = s.get("size", Vector2i.ONE)

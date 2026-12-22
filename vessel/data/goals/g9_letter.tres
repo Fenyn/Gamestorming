@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 13
+label = "Fill a letter"
+hint = "Goods for the pinned letter go to it at the turning hatch before anything is sold. Letters pay coin and gold."
+tip = "Q or E to read, then Pin"
+anchor = &"letter_board"
+marks = PackedStringArray("letter_board")
+
+[resource]
+script = ExtResource("1_def")
+id = &"g9_letter"
+title = "Letters"
+order = 11
+steps = Array[ExtResource("2_step")]([SubResource("s1")])
+reward_coin = 30

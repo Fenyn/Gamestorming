@@ -36,7 +36,7 @@ public partial class ActionCatalogSpike
         hero.Conditions.AddCondition(ConditionDatabase.Instance.GetCondition(Condition.Concealed));
         var hide = skills.GetSkillEntries(hero).FirstOrDefault(e => e.ActionId == "hide");
         Check("Hide is offered under Defend while concealed from an observer",
-            hide != null && hide.Group == ActionMenuGroup.Defend && hide.Castable && hide.ActionCost == 1);
+            hide != null && hide.Group == ActionMenuGroup.Abilities && hide.Castable && hide.ActionCost == 1);
         Check("Hide's hover names the Stealth bonus and the observer",
             hide != null && hide.Description.Contains("Stealth +") && hide.Description.Contains($"{foe.Name}: concealed"));
 

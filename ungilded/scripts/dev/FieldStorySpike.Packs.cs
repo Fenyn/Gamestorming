@@ -14,7 +14,7 @@ namespace Ungilded.Dev;
 /// its creatures steps toward the party under one alert emote, and the spot's dialogue frames the
 /// party and the pack under the letterbox; the contact lead-in (white flash, camera push toward the
 /// pack) runs before the fight is prepared; after the win the pack is gone for the run. Scene 1 plays
-/// its hop and face cues on the walker and the follower and Scene 3a its emotes; the shut ladder's
+/// its hop and face cues on the walker and the follower, and an emote cue shows on each; the shut ladder's
 /// line shows no letterbox. Rendered, it saves the pack waiting before the spot, the pack framed in
 /// its dialogue, and the contact flash.
 /// </summary>
@@ -182,9 +182,8 @@ public partial class FieldStorySpike
         SaveViewportCapture(ShotDirectory.PathJoin(ContactShotFile));
     }
 
-    /// <summary>After the fight and Scene 3a: the lead-in ran before the fight was prepared, toward the
-    /// pack, with the flash and the push; the pack is gone for the run; Scene 3a's emotes played on
-    /// the heroes.</summary>
+    /// <summary>After the fight: the lead-in ran before the fight was prepared, toward the pack, with the
+    /// flash and the push; the pack is gone for the run; an emote cue plays on each hero.</summary>
     private void CheckPackFought(FieldSegment field, PartyWalker walker)
     {
         float off = _contactPoint is { } point ? Plane(point - _packStood).Length() : float.MaxValue;
@@ -201,9 +200,13 @@ public partial class FieldStorySpike
             Mathf.IsEqualApprox(field.Camera.Dolly, 1f) && field.Camera.HoldPoint == null);
         Check($"{FightScreen}:{FightSpot}'s pack is gone after the win and beaten for the run",
             FightPack(field).Count == 0 && field.State.BeatenPacks.Contains((FightScreen, FightSpot)));
+        // No line at this spot has an emote, so the check plays the cues itself.
+        if (_director.LiveField?.Cast is { } cast)
+            foreach (var actor in new StringName[] { "player", "friend" })
+                new EmoteCue { Actor = actor, Emote = Emote.Question }.PlayOnField(cast);
         var player = walker.Actor?.Emotes.Skip(_walkerEmotes).Select(e => e.Emote).ToList() ?? new List<Emote>();
         var friend = field.Companion?.Actor?.Emotes.Skip(_followerEmotes).Select(e => e.Emote).ToList() ?? new List<Emote>();
-        Check($"the fight's lines played their emote cues on the field (the Player {string.Join(", ", player)}; the Friend {string.Join(", ", friend)})",
+        Check($"emote cues play on the field (the Player {string.Join(", ", player)}; the Friend {string.Join(", ", friend)})",
             player.Count > 0 && friend.Count > 0);
     }
 

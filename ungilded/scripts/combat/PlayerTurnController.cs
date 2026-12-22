@@ -68,6 +68,7 @@ public sealed partial class PlayerTurnController
     /// <summary>An action was executed this turn. Delay is a free action as the turn BEGINS, so
     /// this closes it.</summary>
     private bool _actedThisTurn;
+    private readonly TurnActionsTracker _turnActions = new();
 
     /// <summary>Chips offered while picking the Delay slot, by combatant id.</summary>
     private readonly Dictionary<int, ICharacter> _delayAnchors = new();
@@ -168,6 +169,7 @@ public sealed partial class PlayerTurnController
         ResetControl(character);
         SetBusy(false);
         _actedThisTurn = false;
+        _turnActions.Begin(character);
         SetMode(PlayerTurnMode.Idle);
         ClearTransient();
         PublishState();
@@ -313,6 +315,6 @@ public sealed partial class PlayerTurnController
     private void PublishState()
     {
         if (_current == null) return;
-        ButtonStateChanged?.Invoke(ActionBarStateBuilder.Build(_exec, _current, DelayReason()));
+        ButtonStateChanged?.Invoke(ActionBarStateBuilder.Build(_exec, _current, _turnActions.View(_current), DelayReason()));
     }
 }

@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.4, 0.38, 0.35, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_frame"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.5, 0.35, 0.21, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_dark"]
+albedo_color = Color(0.1, 0.08, 0.06, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_paper"]
+albedo_color = Color(0.93, 0.88, 0.75, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="mesh_plinth"]
+material = SubResource("mat_stone")
+size = Vector3(0.78, 0.6, 0.95)
+
+[sub_resource type="BoxMesh" id="mesh_lintel"]
+material = SubResource("mat_stone")
+size = Vector3(0.78, 0.8, 0.95)
+
+[sub_resource type="BoxMesh" id="mesh_sill"]
+material = SubResource("mat_frame")
+size = Vector3(0.96, 0.06, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_jamb"]
+material = SubResource("mat_frame")
+size = Vector3(0.1, 2.0, 0.95)
+
+[sub_resource type="BoxMesh" id="mesh_back"]
+material = SubResource("mat_dark")
+size = Vector3(0.78, 0.6, 0.08)
+
+[sub_resource type="CylinderMesh" id="mesh_drum"]
+material = SubResource("mat_wood")
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.58
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="mesh_drum_band"]
+material = SubResource("mat_iron")
+top_radius = 0.365
+bottom_radius = 0.365
+height = 0.03
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="mesh_opening"]
+material = SubResource("mat_dark")
+size = Vector3(0.3, 0.4, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_paper"]
+material = SubResource("mat_paper")
+size = Vector3(0.16, 0.21, 0.004)
+
+[sub_resource type="SphereMesh" id="mesh_pin"]
+material = SubResource("mat_brass")
+radius = 0.012
+height = 0.024
+
+[node name="TurningHatch" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape_body")
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.02)
+mesh = SubResource("mesh_plinth")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.02)
+mesh = SubResource("mesh_lintel")
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+mesh = SubResource("mesh_sill")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.23, 0)
+mesh = SubResource("mesh_sill")
+
+[node name="JambLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 1, 0.02)
+mesh = SubResource("mesh_jamb")
+
+[node name="JambRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 1, 0.02)
+mesh = SubResource("mesh_jamb")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.44)
+mesh = SubResource("mesh_back")
+
+[node name="Drum" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.02)
+
+[node name="Body" type="MeshInstance3D" parent="Drum"]
+mesh = SubResource("mesh_drum")
+
+[node name="BandLow" type="MeshInstance3D" parent="Drum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("mesh_drum_band")
+
+[node name="BandHigh" type="MeshInstance3D" parent="Drum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("mesh_drum_band")
+
+[node name="Opening" type="MeshInstance3D" parent="Drum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.335)
+mesh = SubResource("mesh_opening")
+
+[node name="Paper" type="Node3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.5, -0.457)
+
+[node name="Sheet" type="MeshInstance3D" parent="Paper"]
+transform = Transform3D(0.995, 0.1, 0, -0.1, 0.995, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh_paper")
+
+[node name="Pin" type="MeshInstance3D" parent="Paper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, -0.004)
+mesh = SubResource("mesh_pin")

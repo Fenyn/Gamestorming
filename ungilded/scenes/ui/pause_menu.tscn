@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/PauseMenu.cs" id="1_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/key_legend.tscn" id="2_legend"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="3_options"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -107,57 +108,9 @@ visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Heading" type="Label" parent="Center/Frame/Pages/OptionsPage"]
-layout_mode = 2
-text = "Options"
-horizontal_alignment = 1
-theme_type_variation = &"TitleLabel"
-
-[node name="Fullscreen" type="CheckButton" parent="Center/Frame/Pages/OptionsPage"]
+[node name="OptionsPanel" parent="Center/Frame/Pages/OptionsPage" instance=ExtResource("3_options")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Fullscreen"
-
-[node name="DiceReveal" type="CheckButton" parent="Center/Frame/Pages/OptionsPage"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "Dice reveal"
-
-[node name="CombatSpeedRow" type="HBoxContainer" parent="Center/Frame/Pages/OptionsPage"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="LabelInset" type="MarginContainer" parent="Center/Frame/Pages/OptionsPage/CombatSpeedRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 12
-
-[node name="CombatSpeedLabel" type="Label" parent="Center/Frame/Pages/OptionsPage/CombatSpeedRow/LabelInset"]
-layout_mode = 2
-size_flags_vertical = 4
-text = "Combat speed"
-
-[node name="CombatSpeed" type="OptionButton" parent="Center/Frame/Pages/OptionsPage/CombatSpeedRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 48)
-layout_mode = 2
-selected = 1
-item_count = 3
-popup/item_0/text = "Slow"
-popup/item_0/id = 0
-popup/item_1/text = "Normal"
-popup/item_1/id = 1
-popup/item_2/text = "Fast"
-popup/item_2/id = 2
-
-[node name="OptionsBack" type="Button" parent="Center/Frame/Pages/OptionsPage"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "Back"
 
 [node name="QuitPage" type="VBoxContainer" parent="Center/Frame/Pages"]
 unique_name_in_owner = true

@@ -5,37 +5,40 @@ using PF2e.Core;
 namespace Ungilded.Combat;
 
 /// <summary>The command menu's sub-menus. Strike, Move, Delay and End Turn sit on the menu itself.</summary>
-public enum ActionMenuGroup { Attack, Defend, Skills, Items, Spells }
+public enum ActionMenuGroup { Spells, Abilities, Skills, Items }
 
 /// <summary>Which sub-menu each skill, maneuver and feat action opens under. An action missing
-/// from the table goes under Attack when it has the attack trait, and under Skills otherwise.</summary>
+/// from the table goes under Abilities when the character's class or feats grant it or it has the attack
+/// trait, and under Skills otherwise.</summary>
 internal static class ActionMenuGroups
 {
     private static readonly Dictionary<string, ActionMenuGroup> Groups = new()
     {
-        ["double-slice"] = ActionMenuGroup.Attack, ["exacting-strike"] = ActionMenuGroup.Attack,
-        ["snagging-strike"] = ActionMenuGroup.Attack, ["vicious-swing"] = ActionMenuGroup.Attack,
-        ["lunge"] = ActionMenuGroup.Attack, ["sudden-charge"] = ActionMenuGroup.Attack,
-        ["shield-strike"] = ActionMenuGroup.Attack, ["throw-weapon"] = ActionMenuGroup.Attack,
-        ["parting-shot"] = ActionMenuGroup.Attack, ["revealing-stab"] = ActionMenuGroup.Attack,
-        ["combat-assessment"] = ActionMenuGroup.Attack, ["trip"] = ActionMenuGroup.Attack,
-        ["disarm"] = ActionMenuGroup.Attack, ["shove"] = ActionMenuGroup.Attack,
-        ["tumble-through"] = ActionMenuGroup.Attack, ["feint"] = ActionMenuGroup.Attack,
-        ["point-blank-stance"] = ActionMenuGroup.Attack, ["ricochet-stance"] = ActionMenuGroup.Attack,
+        ["double-slice"] = ActionMenuGroup.Abilities, ["exacting-strike"] = ActionMenuGroup.Abilities,
+        ["snagging-strike"] = ActionMenuGroup.Abilities, ["vicious-swing"] = ActionMenuGroup.Abilities,
+        ["lunge"] = ActionMenuGroup.Abilities, ["sudden-charge"] = ActionMenuGroup.Abilities,
+        ["shield-strike"] = ActionMenuGroup.Abilities, ["throw-weapon"] = ActionMenuGroup.Abilities,
+        ["parting-shot"] = ActionMenuGroup.Abilities, ["revealing-stab"] = ActionMenuGroup.Abilities,
+        ["combat-assessment"] = ActionMenuGroup.Abilities, ["trip"] = ActionMenuGroup.Abilities,
+        ["disarm"] = ActionMenuGroup.Abilities, ["shove"] = ActionMenuGroup.Abilities,
+        ["tumble-through"] = ActionMenuGroup.Abilities, ["feint"] = ActionMenuGroup.Abilities,
+        ["point-blank-stance"] = ActionMenuGroup.Abilities, ["ricochet-stance"] = ActionMenuGroup.Abilities,
 
-        ["parry"] = ActionMenuGroup.Defend, ["twin-parry"] = ActionMenuGroup.Defend,
-        ["dueling-parry"] = ActionMenuGroup.Defend, ["agile-shield-grip"] = ActionMenuGroup.Defend,
-        ["everstand-stance"] = ActionMenuGroup.Defend, ["disarming-stance"] = ActionMenuGroup.Defend,
-        ["inspiring-marshal-stance"] = ActionMenuGroup.Defend, ["devoted-guardian"] = ActionMenuGroup.Defend,
-        ["shielded-stride"] = ActionMenuGroup.Defend, ["renewed-vigor"] = ActionMenuGroup.Defend,
-        ["stand"] = ActionMenuGroup.Defend, ["escape"] = ActionMenuGroup.Defend,
-        ["hide"] = ActionMenuGroup.Defend, ["end-take-cover"] = ActionMenuGroup.Defend,
+        ["parry"] = ActionMenuGroup.Abilities, ["twin-parry"] = ActionMenuGroup.Abilities,
+        ["dueling-parry"] = ActionMenuGroup.Abilities, ["agile-shield-grip"] = ActionMenuGroup.Abilities,
+        ["everstand-stance"] = ActionMenuGroup.Abilities, ["disarming-stance"] = ActionMenuGroup.Abilities,
+        ["inspiring-marshal-stance"] = ActionMenuGroup.Abilities, ["devoted-guardian"] = ActionMenuGroup.Abilities,
+        ["shielded-stride"] = ActionMenuGroup.Abilities, ["renewed-vigor"] = ActionMenuGroup.Abilities,
+        ["stand"] = ActionMenuGroup.Abilities, ["escape"] = ActionMenuGroup.Abilities,
+        ["hide"] = ActionMenuGroup.Abilities, ["end-take-cover"] = ActionMenuGroup.Abilities,
 
         ["quick-vial"] = ActionMenuGroup.Items, ["reload"] = ActionMenuGroup.Items,
         ["pick-up"] = ActionMenuGroup.Items, ["interact-wake"] = ActionMenuGroup.Items, ["release-weapon"] = ActionMenuGroup.Items,
         ["release-shield-grip"] = ActionMenuGroup.Items, ["pick-up-released-weapon"] = ActionMenuGroup.Items,
         ["remove-lodged-weapon"] = ActionMenuGroup.Items, ["draw-carried-item"] = ActionMenuGroup.Items,
         ["stow-held-item"] = ActionMenuGroup.Items, ["steal"] = ActionMenuGroup.Items,
+
+        ["demoralize"] = ActionMenuGroup.Abilities,
 
         ["reach-spell"] = ActionMenuGroup.Spells,
         ["drain-bonded-item"] = ActionMenuGroup.Spells, ["drain-familiar"] = ActionMenuGroup.Spells,
@@ -46,9 +49,9 @@ internal static class ActionMenuGroups
     /// ally awake).</summary>
     private static readonly HashSet<string> Pinned = new() { "stand", "escape", "pick-up", "interact-wake" };
 
-    internal static ActionMenuGroup For(string id, BaseAction action)
+    internal static ActionMenuGroup For(string id, BaseAction action, bool owned = false)
         => Groups.TryGetValue(id, out var group) ? group
-            : action.Traits?.HasTraitById(TraitIds.Attack) == true ? ActionMenuGroup.Attack : ActionMenuGroup.Skills;
+            : owned || action.Traits?.HasTraitById(TraitIds.Attack) == true ? ActionMenuGroup.Abilities : ActionMenuGroup.Skills;
 
     internal static bool IsPinned(string id) => Pinned.Contains(id);
 }

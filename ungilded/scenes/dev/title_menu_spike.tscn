@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/TitleMenuSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/story/title.tscn" id="2_title"]
+
+[node name="TitleMenuSpike" type="Node"]
+script = ExtResource("1_spike")
+TitleScene = ExtResource("2_title")
+SettingsPath = "user://title_menu_spike.cfg"
+ShotDirectory = "res://dev_shots"

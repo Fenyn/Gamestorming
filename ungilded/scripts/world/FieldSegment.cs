@@ -112,6 +112,7 @@ public partial class FieldSegment : Node3D
 
         AddCue();
         _transition = new FloorTransition(this);
+        PassThrough(StartScreen, StartExit);
         BuildFloor(World.FloorOf[StartScreen]);
         SetActiveRoom(StartScreen, false);
         SpawnParty();
@@ -136,6 +137,7 @@ public partial class FieldSegment : Node3D
         var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
         if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
         ReportNearRoamer();
+        DrainSeenFloods();
     }
 
     /// <summary>Where the party stands, for the cutaway to keep in view: the leader, the walker and
@@ -197,7 +199,8 @@ public partial class FieldSegment : Node3D
             .ToList();
         Stage.FieldClimbs = Plan.Links.Where(l => l.Kind == SegmentLinkKind.Climb)
             .Select(l => FieldSites.Climb(layout, Plan.Merged(Plan.ExitTile(l.FromScreen, l.FromExit)), Plan.Floor,
-                World.FloorOf[l.ToScreen], Plan.Screens[l.FromScreen].Exits.First(e => e.Id == l.FromExit).Stairs))
+                World.FloorOf[l.ToScreen], Plan.Screens[l.FromScreen].Exits.First(e => e.Id == l.FromExit).Stairs,
+                Plan.Screens[l.FromScreen].StartYaw))
             .ToList();
         Stage.Build(render, Biome(), layout.Width, layout.Height, new HaloPlan());
         Ground = new FieldGround(Stage.HeightMap, layout, new Vector2I(Plan.Origin.x, Plan.Origin.y));
@@ -208,6 +211,8 @@ public partial class FieldSegment : Node3D
         WireGates();
         WireSpots();
         WireTorches();
+        SetPulledLevers();
+        WireSluices();
         WireRoamers();
         ApplyDim();
         Leader = _leader;

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/drain.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="inlet"]
+script = ExtResource("3_port")
+kind = 2
+pos = Vector3(0, 0.35, 0)
+dir = Vector3(0, 1, 0)
+
+[resource]
+script = ExtResource("1_def")
+id = &"drain"
+display_name = "Drain"
+kind = 8
+footprint = Vector3i(1, 1, 1)
+placeable = true
+price = 5
+fluid_capacity = 1.0
+drain_rate = 2.0
+ports = Array[ExtResource("3_port")]([SubResource("inlet")])
+scene = ExtResource("2_scene")

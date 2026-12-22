@@ -44,6 +44,7 @@ public partial class ActionBar
             : new Vector2(FallbackMargins.X, Size.Y - FallbackMargins.Y);
         // Whole pixels, so the pixel font lands on the screen grid and stays crisp.
         _stack.Position = new Vector2(bottomLeft.X, bottomLeft.Y - size.Y).Round();
+        PlaceAimPanel();
     }
 
     /// <summary>FFT style: the menu closes while the player picks a tile or a target, and opens
@@ -51,10 +52,14 @@ public partial class ActionBar
     public void SetMenuShown(bool shown)
     {
         _stack.Visible = shown;
+        _aimPanel.Visible = !shown;
         if (!shown) CloseFlyout();
     }
 
     public bool MenuShown => _stack.Visible;
+
+    /// <summary>Right edge of the menu column, sub-menu left out; 0 while the menu is closed.</summary>
+    public float MenuRight => _bar.IsVisibleInTree() ? _bar.GetGlobalRect().End.X : 0;
 
     /// <summary>The global rect covering the menu and its open sub-menu, for HUD parts that keep
     /// off it (tutorial tips, the reaction prompt). Empty while the menu is not shown.</summary>

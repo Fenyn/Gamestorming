@@ -44,6 +44,10 @@ public partial class PrologueContentSpike : SpikeBase
         if (!Headless) GetWindow().SetFlag(Window.Flags.NoFocus, true);
         CheckHeroes();
         CheckHeroSprites();
+        CheckLanternHand();
+        CheckHurtClip();
+        CheckAtEase();
+        await CheckThrowClip();
         CheckBestiary();
         for (int n = 1; n <= 4; n++) CheckMap(n);
         if (CombatScene == null) { Check("CombatScene is assigned", false); return; }
@@ -142,8 +146,11 @@ public partial class PrologueContentSpike : SpikeBase
             Check($"{id} sprite: attack clip plays once with its impact frame inside when present",
                 attack.IsEmpty || (frames.HasAnimation(attack) && !frames.GetAnimationLoop(attack)
                 && def.AttackImpactFrame >= 0 && def.AttackImpactFrame < frames.GetFrameCount(attack)));
+            var hurt = def.HurtAnimation;
+            Check($"{id} sprite: hurt clip plays once when present",
+                hurt.IsEmpty || (frames.HasAnimation(hurt) && !frames.GetAnimationLoop(hurt) && frames.GetFrameCount(hurt) > 0));
             var size = frames.GetFrameTexture(idle, 0).GetSize();
-            bool sameSize = new[] { idle, move, attack }.Where(frames.HasAnimation).All(clip => Enumerable.Range(0, frames.GetFrameCount(clip))
+            bool sameSize = new[] { idle, move, attack, hurt }.Where(frames.HasAnimation).All(clip => Enumerable.Range(0, frames.GetFrameCount(clip))
                 .All(i => frames.GetFrameTexture(clip, i).GetSize() == size));
             Check($"{id} sprite: every frame is {size.X}x{size.Y}", sameSize);
             Check($"{id} sprite: party portrait and face crops exist",

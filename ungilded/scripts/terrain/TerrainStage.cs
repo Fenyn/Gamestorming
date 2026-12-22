@@ -136,6 +136,10 @@ public partial class TerrainStage : Node3D
     /// <summary>Generated terrain for the current build. Null on a flat board.</summary>
     private MapView3D? _mapView;
 
+    /// <summary>Where the terrain mesh's own origin lies on the stage: north-west of tile (0, 0) by the
+    /// skirt. The water shader's wave runs on mesh coordinates.</summary>
+    public Vector3 MeshOrigin => _mapView?.Position ?? Vector3.Zero;
+
     /// <summary>Biome atmosphere + far scenery around the board. Created on the first
     /// <see cref="Build"/> and re-applied (never duplicated) on any later one.</summary>
     private Backdrop? _backdrop;

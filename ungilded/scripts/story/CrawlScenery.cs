@@ -24,7 +24,7 @@ public partial class CrawlScenery : Control
         {
             _progress = value;
             foreach (var layer in Layers)
-                layer.Position = layer.Rest + layer.Drift * _progress;
+                layer.Position = layer.Rest + layer.Travel * _progress;
         }
     }
 

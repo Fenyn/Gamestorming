@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/firebox_2x2.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="belt_in"]
+script = ExtResource("3_port")
+kind = 0
+pos = Vector3(-1, 0.5, 0.4)
+dir = Vector3(-1, 0, 0)
+
+[resource]
+script = ExtResource("1_def")
+id = &"firebox_2x2"
+display_name = "Firebox 2x2"
+kind = 2
+footprint = Vector3i(2, 1, 2)
+placeable = true
+price = 30
+manual = false
+lag = 30.0
+slot_capacity = 10
+supply = &""
+ports = Array[ExtResource("3_port")]([SubResource("belt_in")])
+scene = ExtResource("2_scene")

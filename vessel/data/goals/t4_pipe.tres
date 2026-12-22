@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 0
+label = "Place a dissolver"
+keys = "B"
+anchor = &"build"
+ids = Array[StringName]([&"dissolver"])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 2
+label = "Crank 3 flasks at the well"
+hint = "3 turns draw a flask. The well holds 10."
+anchor = &"well"
+marks = PackedStringArray("well")
+ids = Array[StringName]([&"water"])
+count = 3.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2_step")
+kind = 5
+label = "Pipe water into the dissolver"
+keys = "B  2"
+hint = "Clicks on the floor add bends."
+tip = "Logistics tab, a pipe: the well's spout, then the dissolver's teal port"
+anchor = &"build"
+marks = PackedStringArray("well:0", "dissolver:1")
+ids = Array[StringName]([&"dissolver"])
+link_kind = 1
+port_kind = 2
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2_step")
+kind = 2
+label = "Make 2 brine"
+hint = "1 rock salt and 2 water make 2 brine."
+tip = "Rock salt from the delivery hatch"
+anchor = &"dissolver"
+marks = PackedStringArray("delivery_hatch", "dissolver")
+ids = Array[StringName]([&"brine"])
+count = 2.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"t4_pipe"
+title = "Water by pipe"
+order = 4
+tutorial = true
+requires = Array[StringName]([&"t3_ash"])
+steps = Array[ExtResource("2_step")]([SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4")])
+reward_coin = 25

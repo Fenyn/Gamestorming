@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_dark"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_paper"]
+albedo_color = Color(0.93, 0.88, 0.75, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_cover"]
+albedo_color = Color(0.42, 0.14, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_ink"]
+albedo_color = Color(0.06, 0.06, 0.08, 1)
+roughness = 0.1
+metallic_specular = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_post"]
+albedo_color = Color(0.3, 0.12, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_slot"]
+albedo_color = Color(0.05, 0.04, 0.03, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_top"]
+material = SubResource("mat_wood")
+size = Vector3(1.9, 0.05, 0.9)
+
+[sub_resource type="BoxMesh" id="mesh_leg"]
+material = SubResource("mat_wood")
+size = Vector3(0.06, 0.75, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_drawers"]
+material = SubResource("mat_dark")
+size = Vector3(0.6, 0.14, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_knob"]
+material = SubResource("mat_brass")
+size = Vector3(0.08, 0.025, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_cover"]
+material = SubResource("mat_cover")
+size = Vector3(0.52, 0.012, 0.36)
+
+[sub_resource type="BoxMesh" id="mesh_pages"]
+material = SubResource("mat_paper")
+size = Vector3(0.24, 0.025, 0.33)
+
+[sub_resource type="CylinderMesh" id="mesh_inkwell"]
+material = SubResource("mat_ink")
+top_radius = 0.03
+bottom_radius = 0.045
+height = 0.07
+
+[sub_resource type="CylinderMesh" id="mesh_quill"]
+material = SubResource("mat_paper")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.17
+
+[sub_resource type="BoxMesh" id="mesh_vane"]
+material = SubResource("mat_paper")
+size = Vector3(0.035, 0.1, 0.004)
+
+[sub_resource type="BoxMesh" id="mesh_postbox"]
+material = SubResource("mat_post")
+size = Vector3(0.36, 0.18, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_post_lid"]
+material = SubResource("mat_brass")
+size = Vector3(0.38, 0.015, 0.32)
+
+[sub_resource type="BoxMesh" id="mesh_post_slot"]
+material = SubResource("mat_slot")
+size = Vector3(0.22, 0.004, 0.035)
+
+[node name="OrderDesk" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_body")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
+mesh = SubResource("mesh_top")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.375, -0.4)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.375, -0.4)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.375, 0.4)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.375, 0.4)
+mesh = SubResource("mesh_leg")
+
+[node name="Drawers" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.68, 0)
+mesh = SubResource("mesh_drawers")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.68, -0.41)
+mesh = SubResource("mesh_knob")
+
+[node name="LedgerCover" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.806, -0.08)
+mesh = SubResource("mesh_cover")
+
+[node name="PagesLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0.824, -0.08)
+mesh = SubResource("mesh_pages")
+
+[node name="PagesRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.824, -0.08)
+mesh = SubResource("mesh_pages")
+
+[node name="Inkwell" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.835, 0.15)
+mesh = SubResource("mesh_inkwell")
+
+[node name="Quill" type="Node3D" parent="."]
+position = Vector3(0.05, 0.84, 0.15)
+rotation = Vector3(0.25, 0, -0.35)
+
+[node name="Shaft" type="MeshInstance3D" parent="Quill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("mesh_quill")
+
+[node name="Vane" type="MeshInstance3D" parent="Quill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.11, 0)
+mesh = SubResource("mesh_vane")
+
+[node name="PostBox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.89, 0.2)
+mesh = SubResource("mesh_postbox")
+
+[node name="PostLid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.9875, 0.2)
+mesh = SubResource("mesh_post_lid")
+
+[node name="PostSlot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.997, 0.15)
+mesh = SubResource("mesh_post_slot")

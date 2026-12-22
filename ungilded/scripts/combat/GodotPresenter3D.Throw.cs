@@ -14,14 +14,14 @@ public readonly record struct LobShape(float MinApexMetres, float MinFlightSecon
 /// <summary>Thrown flasks: a bomb's flight, and a flask lobbed with no attack behind it.</summary>
 public sealed partial class GodotPresenter3D
 {
-    /// <summary>The thrower turns to the target and swings as for a bomb, then the flask flies on
+    /// <summary>The thrower turns to the target and throws as for a bomb, then the flask flies on
     /// <paramref name="shape"/>; the task ends as it lands.</summary>
     public async Task Lob(ICharacter thrower, ICharacter target, LobShape shape)
     {
         CancellationToken.ThrowIfCancellationRequested();
         if (!TryGet(thrower, out var unit) || !GodotObject.IsInstanceValid(unit)) return;
         FaceToward(unit, thrower, target);
-        if (unit.PlayAttack(out float release))
+        if (unit.PlayThrow(out float release))
         {
             unit.FlashAttack(HeroLungeDistance, release, HeroLungeRecovery);
             await Delay(release, paced: false);
@@ -31,8 +31,9 @@ public sealed partial class GodotPresenter3D
 
     /// <summary>Lob a <see cref="FlaskThrow"/> from the thrower's hand to the target's impact point, the
     /// height the splash lands at, and hold for its flight at the effect's own speed. A missed throw
-    /// flies to the target too. A <paramref name="shape"/> raises a short throw's arc and flight and
-    /// moves the hand out in front of the body.</summary>
+    /// flies to the target too. A <paramref name="shape"/> raises a short throw's arc and flight. The
+    /// flask leaves the hand the throw clip draws; without a clip it leaves a set height, which the
+    /// <paramref name="shape"/> moves out in front of the body.</summary>
     private async Task ThrowFlask(UnitVisual3D thrower, ICharacter? target, LobShape? shape = null)
     {
         if (!TryGet(target, out var struck) || !GodotObject.IsInstanceValid(struck)) return;
@@ -47,6 +48,8 @@ public sealed partial class GodotPresenter3D
             flask.ApexHeight = Mathf.Max(flask.ApexHeight, lob.MinApexMetres);
             flask.FlightSeconds = Mathf.Max(flask.FlightSeconds, lob.MinFlightSeconds);
         }
+        if (thrower.ThrowReleasePoint is { } hand && GodotObject.IsInstanceValid(_popupLayer) && _popupLayer.IsInsideTree())
+            flask.Start = _popupLayer.ToLocal(hand);
         flask.BodyPixelSize = thrower.SpritePixelSize;
         flask.SurfaceHeight = SurfaceY;
         float flight = flask.FlightSeconds;

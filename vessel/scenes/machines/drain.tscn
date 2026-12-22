@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_grate"]
+size = Vector3(1, 0.08, 1)
+
+[sub_resource type="BoxShape3D" id="shape_funnel"]
+size = Vector3(0.36, 0.36, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.22, 0.21, 0.2, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_hole"]
+albedo_color = Color(0.03, 0.03, 0.03, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="mesh_frame"]
+material = SubResource("mat_iron")
+size = Vector3(0.9, 0.04, 0.9)
+
+[sub_resource type="BoxMesh" id="mesh_hole"]
+material = SubResource("mat_hole")
+size = Vector3(0.6, 0.045, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_bar"]
+material = SubResource("mat_iron")
+size = Vector3(0.6, 0.05, 0.04)
+
+[sub_resource type="CylinderMesh" id="mesh_funnel"]
+material = SubResource("mat_copper")
+top_radius = 0.16
+bottom_radius = 0.06
+height = 0.3
+
+[node name="Drain" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("shape_grate")
+
+[node name="FunnelShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("shape_funnel")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("mesh_frame")
+
+[node name="Hole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
+mesh = SubResource("mesh_hole")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.2)
+mesh = SubResource("mesh_bar")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("mesh_bar")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.2)
+mesh = SubResource("mesh_bar")
+
+[node name="Funnel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("mesh_funnel")

@@ -92,7 +92,7 @@ internal sealed class StrikeActions
             {
                 ActionId = WeaponIdPrefix + i,
                 IsCharacterAbility = true,
-                Group = ActionMenuGroup.Attack,
+                Group = ActionMenuGroup.Abilities,
                 Name = $"Strike ({weapons[i].ItemName})",
                 ActionCost = 1,
                 CostText = "1a",

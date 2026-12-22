@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/delivery_hatch.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="belt_out"]
+script = ExtResource("3_port")
+kind = 1
+pos = Vector3(0.5, 0.5, -0.5)
+dir = Vector3(0, 0, -1)
+
+[resource]
+script = ExtResource("1_def")
+id = &"delivery_hatch"
+display_name = "Delivery hatch"
+kind = 4
+footprint = Vector3i(2, 1, 1)
+placeable = false
+slot_capacity = 60
+ports = Array[ExtResource("3_port")]([SubResource("belt_out")])
+scene = ExtResource("2_scene")

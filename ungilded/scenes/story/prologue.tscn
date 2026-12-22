@@ -25,13 +25,16 @@
 [ext_resource type="Resource" path="res://assets/story/narrative_intro.tres" id="s_intro"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter.tres" id="s_1"]
 [ext_resource type="Resource" path="res://assets/story/scene2_rat_encounter.tres" id="s_2"]
-[ext_resource type="Resource" path="res://assets/story/scene3a_post_encounter1.tres" id="s_3a"]
-[ext_resource type="Resource" path="res://assets/story/scene3b_rats_appear.tres" id="s_3b"]
+[ext_resource type="Resource" path="res://assets/story/s8_journal.tres" id="s_journal"]
+[ext_resource type="Resource" path="res://assets/story/s4_spectacles.tres" id="s_spectacles"]
 [ext_resource type="Resource" path="res://assets/story/scene4_dead_truthseeker.tres" id="s_4"]
 [ext_resource type="Resource" path="res://assets/story/scene5_flanking.tres" id="s_5"]
-[ext_resource type="Resource" path="res://assets/story/scene6_post_encounter3.tres" id="s_6"]
+[ext_resource type="Resource" path="res://assets/story/s7_dagger.tres" id="s_dagger"]
 [ext_resource type="Resource" path="res://assets/story/scene7_boss_chamber.tres" id="s_7"]
 [ext_resource type="Resource" path="res://assets/story/s1_ladder_shut.tres" id="s_shut"]
+[ext_resource type="Resource" path="res://assets/story/s3_sluice.tres" id="s_sluice"]
+[ext_resource type="Resource" path="res://assets/story/s4_hatch_flooded.tres" id="s_hatch"]
+[ext_resource type="Resource" path="res://assets/story/s5_gate_locked.tres" id="s_gate"]
 [ext_resource type="Script" path="res://scripts/tutorial/encounters/PrologueEncounterRunner.cs" id="7_runner"]
 [ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="8_combat"]
 [ext_resource type="Resource" path="res://assets/story/encounter1_friend_strike.tres" id="s_e1"]
@@ -89,24 +92,18 @@ Kind = 2
 Encounter = 1
 Trigger = "scene2_rat_encounter"
 
-[sub_resource type="Resource" id="b05"]
-script = ExtResource("2_beat")
-Kind = 1
-Sequence = ExtResource("s_3a")
-Trigger = "scene2_rat_encounter"
-
-[sub_resource type="Resource" id="b06"]
-script = ExtResource("2_beat")
-Kind = 1
-Sequence = ExtResource("s_3b")
-Trigger = "scene3b_rats_appear"
-StartScreen = "s4_junction"
-StartExit = "A"
-
 [sub_resource type="Resource" id="b07"]
 script = ExtResource("2_beat")
 Kind = 2
 Encounter = 2
+Trigger = "scene3b_rats_appear"
+StartScreen = "s4_junction"
+StartExit = "A"
+
+[sub_resource type="Resource" id="b_spectacles"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("s_spectacles")
 Trigger = "scene3b_rats_appear"
 
 [sub_resource type="Resource" id="b08"]
@@ -131,11 +128,19 @@ Kind = 2
 Encounter = 3
 Trigger = "scene5_flanking"
 
-[sub_resource type="Resource" id="b11"]
+[sub_resource type="Resource" id="b_dagger"]
 script = ExtResource("2_beat")
 Kind = 1
-Sequence = ExtResource("s_6")
+Sequence = ExtResource("s_dagger")
 Trigger = "scene5_flanking"
+
+[sub_resource type="Resource" id="b_journal"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("s_journal")
+Trigger = "s8_journal"
+StartScreen = "s8_approach"
+StartExit = "A"
 
 [sub_resource type="Resource" id="b12"]
 script = ExtResource("2_beat")
@@ -152,9 +157,29 @@ Encounter = 4
 Trigger = "scene7_boss_chamber"
 EndsField = true
 
+[sub_resource type="Resource" id="b_sluice"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("s_sluice")
+Trigger = "sluice_s3"
+StartScreen = "s3_lower_walkway"
+StartExit = "A"
+
+[sub_resource type="Resource" id="b_hatch"]
+script = ExtResource("2_beat")
+Kind = 4
+Sequence = ExtResource("s_hatch")
+Trigger = "gate:s4_junction:B"
+
+[sub_resource type="Resource" id="b_gate"]
+script = ExtResource("2_beat")
+Kind = 4
+Sequence = ExtResource("s_gate")
+Trigger = "gate:s5_collector_walk:B"
+
 [node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode")]
 script = ExtResource("1_director")
-Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b05"), SubResource("b06"), SubResource("b07"), SubResource("b08"), SubResource("b09"), SubResource("b10"), SubResource("b11"), SubResource("b12"), SubResource("b13")])
+Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_spectacles"), SubResource("b_sluice"), SubResource("b08"), SubResource("b09"), SubResource("b10"), SubResource("b_dagger"), SubResource("b_journal"), SubResource("b12"), SubResource("b13"), SubResource("b_hatch"), SubResource("b_gate")])
 EncounterRunnerNode = NodePath("Runner")
 PartyHealthNode = NodePath("PartyHealth")
 TitleScenePath = "res://scenes/story/title.tscn"

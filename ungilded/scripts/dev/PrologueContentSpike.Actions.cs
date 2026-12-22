@@ -164,6 +164,11 @@ public partial class PrologueContentSpike
         var quick = entries.FirstOrDefault(e => e.ActionId == QuickVial);
         Check("the Friend's Quick Alchemy chip is live", quick is { Castable: true });
 
+        // Administer First Aid on a bleeding hero, while the Friend can still pay for it.
+        friend.Conditions.ApplyPersistentDamage(new DiceFormula(1, 4, 0), DamageType.Bleed, player);
+        var aid = exec.GetSkillTargets(friend, FirstAid).Tiles;
+        Check($"Administer First Aid targets the bleeding Friend ({aid.Count} tiles)", aid.Contains(friend.GridPosition));
+
         int actions = friend.Actions!.TotalActionsRemaining;
         await exec.ExecuteSelfSkill(friend, QuickVial);
         var inventory = friend.Equipment.Consumables;
@@ -183,10 +188,9 @@ public partial class PrologueContentSpike
             dropped && listed && friend.Equipment.MainHandWeapon != null && friend.Actions.TotalActionsRemaining == actions - 1
             && exec.GetSkillEntries(friend).All(e => e.ActionId != PickUp));
 
-        // Administer First Aid on a bleeding hero.
-        friend.Conditions.ApplyPersistentDamage(new DiceFormula(1, 4, 0), DamageType.Bleed, player);
-        var aid = exec.GetSkillTargets(friend, FirstAid).Tiles;
-        Check($"Administer First Aid targets the bleeding Friend ({aid.Count} tiles)", aid.Contains(friend.GridPosition));
+        aid = exec.GetSkillTargets(friend, FirstAid).Tiles;
+        Check($"Administer First Aid costs 2 actions, so it has no target with {friend.Actions.TotalActionsRemaining} left ({aid.Count} tiles)",
+            friend.Actions.TotalActionsRemaining == 1 && aid.Count == 0);
 
         session.RequestEndPlayerTurn();
         await WaitFor(() => !ReferenceEquals(session.CurrentActor, friend));

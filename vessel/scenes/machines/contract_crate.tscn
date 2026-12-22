@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_crate"]
+albedo_color = Color(0.55, 0.4, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_band"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_cloth"]
+albedo_color = Color(0.2, 0.42, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_parcel"]
+albedo_color = Color(0.74, 0.64, 0.46, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_string"]
+albedo_color = Color(0.85, 0.8, 0.68, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_bottle"]
+albedo_color = Color(0.55, 0.3, 0.12, 1)
+roughness = 0.15
+metallic_specular = 0.8
+
+[sub_resource type="BoxMesh" id="mesh_crate"]
+material = SubResource("mat_crate")
+size = Vector3(0.94, 0.8, 0.94)
+
+[sub_resource type="BoxMesh" id="mesh_band"]
+material = SubResource("mat_band")
+size = Vector3(0.96, 0.06, 0.96)
+
+[sub_resource type="BoxMesh" id="mesh_cloth"]
+material = SubResource("mat_cloth")
+size = Vector3(0.18, 0.81, 0.955)
+
+[sub_resource type="BoxMesh" id="mesh_plate"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.09, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_parcel"]
+material = SubResource("mat_parcel")
+size = Vector3(0.36, 0.1, 0.28)
+
+[sub_resource type="BoxMesh" id="mesh_string"]
+material = SubResource("mat_string")
+size = Vector3(0.015, 0.105, 0.285)
+
+[sub_resource type="CylinderMesh" id="mesh_bottle"]
+material = SubResource("mat_bottle")
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="mesh_neck"]
+material = SubResource("mat_bottle")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.04
+
+[node name="ContractCrate" type="StaticBody3D" node_paths=PackedStringArray("fill")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+fill = NodePath("Goods")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Crate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("mesh_crate")
+
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh_band")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.405, 0)
+mesh = SubResource("mesh_cloth")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.28, -0.475)
+mesh = SubResource("mesh_plate")
+
+[node name="Goods" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Parcel" type="MeshInstance3D" parent="Goods"]
+transform = Transform3D(0.98, 0, 0.17, 0, 1, 0, -0.17, 0, 0.98, 0.12, 0.05, 0.08)
+mesh = SubResource("mesh_parcel")
+
+[node name="String" type="MeshInstance3D" parent="Goods/Parcel"]
+mesh = SubResource("mesh_string")
+
+[node name="Bottle1" type="MeshInstance3D" parent="Goods"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.06, -0.26)
+mesh = SubResource("mesh_bottle")
+
+[node name="Neck1" type="MeshInstance3D" parent="Goods"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.14, -0.26)
+mesh = SubResource("mesh_neck")
+
+[node name="Bottle2" type="MeshInstance3D" parent="Goods"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.06, -0.25)
+mesh = SubResource("mesh_bottle")
+
+[node name="Neck2" type="MeshInstance3D" parent="Goods"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.14, -0.25)
+mesh = SubResource("mesh_neck")

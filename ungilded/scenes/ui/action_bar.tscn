@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ActionBar.cs" id="1_ab"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="2_pr"]
@@ -9,6 +9,32 @@
 [ext_resource type="Resource" path="res://assets/ui/ability_icons.tres" id="7_icons"]
 [ext_resource type="PackedScene" path="res://scenes/ui/decision_slot.tscn" id="8_slot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/action_hover.tscn" id="9_hover"]
+[ext_resource type="PackedScene" path="res://scenes/ui/action_track.tscn" id="10_track"]
+
+[sub_resource type="StyleBoxFlat" id="cell"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.164706, 0.207843, 0.243137, 1)
+
+[sub_resource type="StyleBoxFlat" id="header"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 2.0
+bg_color = Color(0.101961, 0.133333, 0.172549, 1)
+border_width_bottom = 2
+border_color = Color(0.321569, 0.380392, 0.419608, 1)
+
+[sub_resource type="StyleBoxFlat" id="cell_hover"]
+bg_color = Color(0.160784, 0.227451, 0.27451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.980392, 0.921569, 1)
 
 [node name="ActionBar" type="Control"]
 layout_mode = 3
@@ -19,6 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ab")
+RowHeight = 34.0
 SpellIcons = ExtResource("6_icons")
 AbilityIcons = ExtResource("7_icons")
 ResourcePipScene = ExtResource("2_pr")
@@ -61,7 +88,7 @@ theme_override_constants/separation = 0
 
 [node name="Bar" type="PanelContainer" parent="Stack/MenuRow/BarBlock"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(208, 0)
+custom_minimum_size = Vector2(196, 0)
 layout_mode = 2
 theme_type_variation = &"CommandMenu"
 
@@ -69,12 +96,23 @@ theme_type_variation = &"CommandMenu"
 layout_mode = 2
 theme_override_constants/separation = 0
 
+[node name="MenuTrack" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("10_track")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TrackRule" type="ColorRect" parent="Stack/MenuRow/BarBlock/Bar/Row"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.321569, 0.380392, 0.419608, 1)
+
 [node name="Header" type="PanelContainer" parent="Stack/MenuRow/BarBlock/Bar/Row"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"CommandHeader"
+theme_override_styles/panel = SubResource("header")
 
 [node name="Resources" type="VBoxContainer" parent="Stack/MenuRow/BarBlock/Bar/Row/Header"]
 unique_name_in_owner = true
@@ -111,21 +149,21 @@ FillRow = true
 KeycapVariation = &"CommandKeycap"
 ActionText = "Strike"
 
-[node name="AttackButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
+[node name="SpellsButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CommandButton"
 toggle_mode = true
 FillRow = true
-ActionText = "Attack"
+ActionText = "Spells"
 
-[node name="DefendButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
+[node name="AbilitiesButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CommandButton"
 toggle_mode = true
 FillRow = true
-ActionText = "Defend"
+ActionText = "Abilities"
 
 [node name="SkillsButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
 unique_name_in_owner = true
@@ -142,14 +180,6 @@ theme_type_variation = &"CommandButton"
 toggle_mode = true
 FillRow = true
 ActionText = "Items"
-
-[node name="SpellsButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CommandButton"
-toggle_mode = true
-FillRow = true
-ActionText = "Spells"
 
 [node name="DelayButton" parent="Stack/MenuRow/BarBlock/Bar/Row" instance=ExtResource("3_cap")]
 unique_name_in_owner = true
@@ -172,7 +202,6 @@ InputAction = &"combat_end_turn"
 [node name="Flyout" parent="Stack/MenuRow" instance=ExtResource("5_fly")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_vertical = 8
 theme_type_variation = &"CommandMenu"
@@ -180,13 +209,26 @@ ChipScene = ExtResource("4_chip")
 TextVariation = &"CommandKey"
 DisabledVariation = &"CommandChipLabelDisabled"
 Rows = true
-RowIconSize = Vector2(16, 16)
+RowIconSize = Vector2(24, 24)
 MaxRows = 12
+CellStyle = SubResource("cell")
+CellHoverStyle = SubResource("cell_hover")
 
-[node name="ActionHover" parent="Stack/MenuRow" instance=ExtResource("9_hover")]
+[node name="AimPanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 0
+theme_type_variation = &"CommandMenu"
+
+[node name="AimTrack" parent="AimPanel" instance=ExtResource("10_track")]
+unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ActionHover" parent="." instance=ExtResource("9_hover")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
 
 [node name="HoverGrace" type="Timer" parent="."]
 unique_name_in_owner = true

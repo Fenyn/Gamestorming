@@ -68,7 +68,7 @@ public partial class ShakePivot : Node3D
         _trauma = Mathf.Max(0f, _trauma - DecayPerSecond * (float)delta);
         _phase += (float)delta * Frequency;
 
-        float shake = _trauma;
+        float shake = Settings.UserSettings.CameraShake ? _trauma : 0f;
         Position = new Vector3(
             Mathf.Sin(_phase * 47f) * MaxOffset * shake,
             Mathf.Sin(_phase * 39f + 1.3f) * MaxOffset * shake * 0.6f,

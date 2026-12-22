@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/support_post.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="joint"]
+script = ExtResource("3_port")
+kind = 7
+pos = Vector3(0, 0.9, 0)
+dir = Vector3(0, 0, 0)
+
+[resource]
+script = ExtResource("1_def")
+id = &"support_post"
+display_name = "Support post"
+kind = 9
+footprint = Vector3i(1, 1, 1)
+placeable = true
+price = 2
+ports = Array[ExtResource("3_port")]([SubResource("joint")])
+scene = ExtResource("2_scene")

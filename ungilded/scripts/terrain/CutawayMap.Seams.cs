@@ -51,7 +51,7 @@ public sealed partial class CutawayMap
     private int Foot(MapLayout layout, int x, int y, int wallHeightUnits)
     {
         int i = y * Width + x;
-        if (_masks[i] != 0) return _stubTops[i] - (_deep[i] ? 0 : StubUnits);
+        if (_masks[i] != 0 || _cuttable[i]) return _stubTops[i] - (_deep[i] ? 0 : StubUnits);
         return LowestOpenBeside(layout, x, y) ?? layout.GetCornerHeights(x, y).MaxHeight - wallHeightUnits;
     }
 

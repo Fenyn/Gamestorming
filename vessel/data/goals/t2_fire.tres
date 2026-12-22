@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 0
+label = "Place a Firebox 2x2"
+keys = "B"
+hint = "A vessel takes heat only from a firebox of its own width and depth, right under it."
+anchor = &"build"
+ids = Array[StringName]([&"firebox_2x2"])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 1
+label = "Set a calcinator on it"
+keys = "B"
+hint = "The calcinator is 2x2."
+anchor = &"build"
+marks = PackedStringArray("firebox_2x2")
+ids = Array[StringName]([&"calcinator"])
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2_step")
+kind = 4
+label = "Heat the calcinator to 400 °C"
+hint = "Wood burns up to 700 °C with the damper fully open."
+tip = "Wood from the delivery hatch, then empty hand on the door"
+anchor = &"firebox_2x2"
+marks = PackedStringArray("delivery_hatch", "firebox_2x2")
+ids = Array[StringName]([&"calcinator"])
+count = 400.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"t2_fire"
+title = "Fire"
+order = 2
+tutorial = true
+requires = Array[StringName]([&"t1_mortar"])
+steps = Array[ExtResource("2_step")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])
+reward_coin = 20

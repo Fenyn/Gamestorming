@@ -1,22 +1,19 @@
 using Godot;
+using Ungilded.UI;
 
 namespace Ungilded.Combat;
 
-/// <summary>The combat WASD pan and the board clamp on focus targets. Both are off while following.</summary>
+/// <summary>The combat pan on the walk keys and the board clamp on focus targets. Both are off while following.</summary>
 public partial class OrbitCameraRig
 {
-    /// <summary>WASD pan speed in meters/second at the ground plane.</summary>
+    /// <summary>Key pan speed in meters/second at the ground plane.</summary>
     [Export] public float PanSpeed { get; set; } = 10f;
 
-    /// <summary>WASD pans the pivot across the ground plane, camera-relative (W = screen-up).</summary>
+    /// <summary>The walk keys pan the pivot across the ground plane, camera-relative (up = screen-up).</summary>
     private void PanStep(double delta)
     {
         if (!_camera.Current) return;
-        var pan = Vector2.Zero;
-        if (Input.IsKeyPressed(Key.W)) pan.Y -= 1f;
-        if (Input.IsKeyPressed(Key.S)) pan.Y += 1f;
-        if (Input.IsKeyPressed(Key.A)) pan.X -= 1f;
-        if (Input.IsKeyPressed(Key.D)) pan.X += 1f;
+        var pan = Input.GetVector(InputNames.WalkLeft, InputNames.WalkRight, InputNames.WalkUp, InputNames.WalkDown);
         if (pan == Vector2.Zero) return;
 
         Pan(pan.Normalized() * PanSpeed * (float)delta);

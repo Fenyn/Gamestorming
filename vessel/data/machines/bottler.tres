@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/bottler.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="pipe_in"]
+script = ExtResource("3_port")
+kind = 2
+pos = Vector3(0, 1.6, 1)
+dir = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="belt_in"]
+script = ExtResource("3_port")
+kind = 0
+pos = Vector3(-1, 1, 0)
+dir = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="belt_out"]
+script = ExtResource("3_port")
+kind = 1
+pos = Vector3(1, 0.4, 0)
+dir = Vector3(1, 0, 0)
+
+[resource]
+script = ExtResource("1_def")
+id = &"bottler"
+display_name = "Bottler"
+kind = 0
+footprint = Vector3i(2, 2, 2)
+placeable = true
+price = 35
+slot_capacity = 10
+ports = Array[ExtResource("3_port")]([SubResource("pipe_in"), SubResource("belt_in"), SubResource("belt_out")])
+scene = ExtResource("2_scene")

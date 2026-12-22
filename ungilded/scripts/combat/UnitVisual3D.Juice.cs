@@ -86,11 +86,12 @@ public partial class UnitVisual3D
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
     }
 
-    /// <summary>Small lateral jitter on %Sprite for a landed hit, layered under
-    /// <see cref="FlashHit"/>. Skipped on a kill — <see cref="PlayDeath"/> owns that beat.</summary>
-    public void PlayHurtShake()
+    /// <summary>React to a landed hit, layered under <see cref="FlashHit"/>: the authored hurt clip, or a
+    /// small lateral jitter on %Sprite for art without one. Skipped on a kill, because
+    /// <see cref="PlayDeath"/> owns that beat.</summary>
+    public void PlayHurt()
     {
-        if (_dead) return;
+        if (_dead || _sprite.PlayHurt(_pace)) return;
         RestartSpriteMove();
         float amp = HurtShakeMetres, step = HurtShakeStepSeconds;
         _spriteMoveTween!.TweenProperty(_sprite, "position", _spriteRest + new Vector3(amp, 0f, 0f), step);

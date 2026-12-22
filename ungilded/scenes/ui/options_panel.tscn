@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/OptionsPanel.cs" id="1_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/option_row.tscn" id="2_row"]
+[ext_resource type="Script" path="res://scripts/ui/KeyBindList.cs" id="3_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/key_row.tscn" id="4_key"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney/rule_ornament.png" id="5_rule"]
+[ext_resource type="Theme" path="res://assets/ui/options_theme.tres" id="6_theme"]
+
+[node name="OptionsPanel" type="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+theme = ExtResource("6_theme")
+theme_override_constants/separation = 12
+script = ExtResource("1_panel")
+WindowSizes = Array[Vector2i]([Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160)])
+FrameLimits = PackedInt32Array(30, 60, 120, 144, 240, 0)
+RenderScales = PackedInt32Array(50, 75, 100)
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"OptionTitle"
+text = "Options"
+horizontal_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_rule")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PreviousKey" type="Label" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionHint"
+
+[node name="DisplayTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"OptionTab"
+toggle_mode = true
+text = "Display"
+
+[node name="GameplayTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"OptionTab"
+toggle_mode = true
+text = "Gameplay"
+
+[node name="ControlsTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"OptionTab"
+toggle_mode = true
+text = "Controls"
+
+[node name="NextKey" type="Label" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionHint"
+
+[node name="Pages" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 453)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DisplayPage" type="ScrollContainer" parent="Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Pages/DisplayPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Fullscreen" parent="Pages/DisplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Fullscreen"
+
+[node name="WindowSize" parent="Pages/DisplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+SettleSeconds = 0.8
+Caption = "Window size"
+
+[node name="RenderScale" parent="Pages/DisplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "3D resolution"
+Hint = "Below 100% the 3D view draws fewer pixels and runs faster. Text and menus stay sharp."
+
+[node name="VSync" parent="Pages/DisplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "V-Sync"
+Hint = "Draws each frame in step with the monitor, which stops tearing."
+
+[node name="FrameLimit" parent="Pages/DisplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Frame limit"
+
+[node name="GameplayPage" type="ScrollContainer" parent="Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Pages/GameplayPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextSpeed" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Choices = PackedStringArray("Slow", "Normal", "Fast", "Instant")
+Caption = "Text speed"
+
+[node name="CombatSpeed" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Choices = PackedStringArray("Slow", "Normal", "Fast")
+Caption = "Combat speed"
+
+[node name="DiceReveal" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Dice reveal"
+Hint = "Plays the d20 animation before each result."
+
+[node name="CameraShake" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Camera shake"
+Hint = "Jolts the camera on critical hits, deaths and quakes."
+
+[node name="KeysPage" type="ScrollContainer" parent="Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="KeyBinds" type="VBoxContainer" parent="Pages/KeysPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+script = ExtResource("3_keys")
+RowScene = ExtResource("4_key")
+HeadingVariation = &"OptionSection"
+HeadingHeight = 54.0
+Rows = PackedStringArray("Movement", "walk_up|Walk or pan up", "walk_left|Walk or pan left", "walk_down|Walk or pan down", "walk_right|Walk or pan right", "run|Run", "interact|Interact", "camera_rotate_left|Turn camera left", "camera_rotate_right|Turn camera right", "Combat", "combat_move|Move", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_focus|Centre on active unit", "combat_layer_up|Move higher", "combat_layer_down|Move lower", "forecast_details|Forecast details", "combat_journal|Creature journal", "combat_log_toggle|Combat log", "combat_help|Controls help")
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_type_variation = &"OptionHint"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="RestoreDefaults" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionAction"
+text = "Restore defaults"
+
+[node name="Back" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionAction"
+text = "Back"

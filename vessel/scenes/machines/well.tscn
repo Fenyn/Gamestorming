@@ -1,0 +1,302 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/work/crank_work.gd" id="2_work"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_inside"]
+albedo_color = Color(0.16, 0.15, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_water"]
+albedo_color = Color(0.08, 0.16, 0.24, 1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.5, 0.35, 0.21, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_roof"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72, 0.42, 0.26, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_rope"]
+albedo_color = Color(0.68, 0.58, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_flask"]
+albedo_color = Color(0.3, 0.55, 0.92, 1)
+roughness = 0.1
+metallic_specular = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_ring"]
+material = SubResource("mat_stone")
+top_radius = 0.7
+bottom_radius = 0.72
+height = 0.8
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_inner"]
+material = SubResource("mat_inside")
+flip_faces = true
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.78
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_water"]
+material = SubResource("mat_water")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.02
+
+[sub_resource type="TorusMesh" id="mesh_coping"]
+material = SubResource("mat_stone")
+inner_radius = 0.6
+outer_radius = 0.76
+
+[sub_resource type="BoxMesh" id="mesh_post"]
+material = SubResource("mat_wood")
+size = Vector3(0.1, 1.75, 0.1)
+
+[sub_resource type="CylinderMesh" id="mesh_axle"]
+material = SubResource("mat_wood")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.86
+
+[sub_resource type="CylinderMesh" id="mesh_drum"]
+material = SubResource("mat_rope")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.3
+
+[sub_resource type="PrismMesh" id="mesh_roof"]
+material = SubResource("mat_roof")
+size = Vector3(1.3, 0.3, 1.96)
+
+[sub_resource type="BoxMesh" id="mesh_arm"]
+material = SubResource("mat_iron")
+size = Vector3(0.03, 0.27, 0.05)
+
+[sub_resource type="CylinderMesh" id="mesh_grip"]
+material = SubResource("mat_wood")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="mesh_rope"]
+material = SubResource("mat_rope")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_bucket"]
+material = SubResource("mat_wood")
+top_radius = 0.14
+bottom_radius = 0.11
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="mesh_bucket_band"]
+material = SubResource("mat_iron")
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.03
+
+[sub_resource type="TorusMesh" id="mesh_bail"]
+material = SubResource("mat_iron")
+inner_radius = 0.12
+outer_radius = 0.135
+
+[sub_resource type="BoxMesh" id="mesh_ledge_block"]
+material = SubResource("mat_stone")
+size = Vector3(0.5, 0.8, 0.26)
+
+[sub_resource type="BoxMesh" id="mesh_ledge_top"]
+material = SubResource("mat_roof")
+size = Vector3(0.56, 0.05, 0.3)
+
+[sub_resource type="CylinderMesh" id="mesh_flask"]
+material = SubResource("mat_flask")
+top_radius = 0.035
+bottom_radius = 0.055
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="mesh_neck"]
+material = SubResource("mat_flask")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="mesh_cork"]
+material = SubResource("mat_roof")
+top_radius = 0.02
+bottom_radius = 0.016
+height = 0.025
+
+[sub_resource type="CylinderMesh" id="mesh_pipe"]
+material = SubResource("mat_copper")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.5
+
+[sub_resource type="BoxMesh" id="mesh_pump"]
+material = SubResource("mat_brass")
+size = Vector3(0.16, 0.16, 0.12)
+
+[node name="Well" type="StaticBody3D" node_paths=PackedStringArray("out_fill")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+out_fill = NodePath("Flasks")
+output_zone = AABB(-0.8, 0.6, -1.05, 0.65, 0.5, 0.45)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape_body")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("mesh_ring")
+
+[node name="Inner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("mesh_inner")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("mesh_water")
+
+[node name="Coping" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("mesh_coping")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.875, 0)
+mesh = SubResource("mesh_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.875, 0)
+mesh = SubResource("mesh_post")
+
+[node name="Axle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("mesh_axle")
+
+[node name="RopeDrum" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("mesh_drum")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.82, 0)
+rotation = Vector3(0, 1.5707964, 0)
+mesh = SubResource("mesh_roof")
+
+[node name="Rope" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, 0, 1.6, -0.08)
+
+[node name="Mesh" type="MeshInstance3D" parent="Rope"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("mesh_rope")
+
+[node name="Bucket" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.08)
+
+[node name="Body" type="MeshInstance3D" parent="Bucket"]
+mesh = SubResource("mesh_bucket")
+
+[node name="Band" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("mesh_bucket_band")
+
+[node name="Bail" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.1, 0)
+mesh = SubResource("mesh_bail")
+
+[node name="LedgeBlock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.4, -0.86)
+mesh = SubResource("mesh_ledge_block")
+
+[node name="LedgeTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.825, -0.86)
+mesh = SubResource("mesh_ledge_top")
+
+[node name="Flasks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.85, -0.86)
+
+[node name="Flask1" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.06, 0)
+mesh = SubResource("mesh_flask")
+
+[node name="Neck1" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.15, 0)
+mesh = SubResource("mesh_neck")
+
+[node name="Cork1" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.19, 0)
+mesh = SubResource("mesh_cork")
+
+[node name="Flask2" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.06, 0.02)
+mesh = SubResource("mesh_flask")
+
+[node name="Neck2" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.15, 0.02)
+mesh = SubResource("mesh_neck")
+
+[node name="Cork2" type="MeshInstance3D" parent="Flasks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.19, 0.02)
+mesh = SubResource("mesh_cork")
+
+[node name="Pipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.5, 0.3, -0.72)
+mesh = SubResource("mesh_pipe")
+
+[node name="PumpHead" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -0.56)
+mesh = SubResource("mesh_pump")
+
+[node name="Crank" type="Node3D" parent="." node_paths=PackedStringArray("crank", "bucket", "rope")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.6, 0)
+script = ExtResource("2_work")
+crank = NodePath("Arm")
+bucket = NodePath("../Bucket")
+rope = NodePath("../Rope")
+take_point = Vector3(-1.35, -0.65, -0.84)
+verb = "Crank"
+zone = AABB(0.55, 1.2, -0.5, 0.5, 0.75, 1)
+look_at_point = Vector3(0, -0.1, 0)
+
+[node name="CameraPoint" type="Marker3D" parent="Crank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.25, -0.7)
+
+[node name="Arm" type="Node3D" parent="Crank"]
+
+[node name="Bar" type="MeshInstance3D" parent="Crank/Arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("mesh_arm")
+
+[node name="Grip" type="MeshInstance3D" parent="Crank/Arm"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.075, -0.235, 0)
+mesh = SubResource("mesh_grip")

@@ -20,7 +20,7 @@ namespace Ungilded.Dev;
 /// beat's shut line plays and the field stays, walks the party to s1's spot and checks that Scene 1's first
 /// line opens over the field with the party held and the camera framed, advances the box with the
 /// story input and checks the party and camera are free again. Then walks to s2's cross spot,
-/// advances Scene 2 and Scene 3a, and checks the fight (field parked, walker collider off, one
+/// advances Scene 2, and checks the fight (field parked, walker collider off, one
 /// environment), then the resume (party on its parked tile, one environment and it is the field's,
 /// the field's sprite tint, the lit rect on the party's room, collider on). Last it starts a new
 /// director at Encounter 1 and checks the run's WorldState marks the earlier spots played and the

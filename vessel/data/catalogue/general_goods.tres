@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CatalogPageDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/catalog_page_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"general_goods"
+title = "General goods"
+order = 1
+items = {
+&"charcoal": 3,
+&"lead_ore": 5,
+&"rock_salt": 3,
+&"wood": 1
+}

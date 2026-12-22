@@ -43,6 +43,13 @@ public sealed record SpellEntryView
     public required string Name { get; init; }
     /// <summary>True for a cantrip (unlimited casts), false for a slot spell.</summary>
     public bool IsCantrip { get; init; }
+    public bool IsFocus { get; init; }
+    /// <summary>The spell's rank, for the menu's rank rows.</summary>
+    public int Rank { get; init; }
+    /// <summary>The spell's name without its cost variant.</summary>
+    public string SpellName { get; init; } = "";
+    /// <summary>The spell's detail card with no cost variant chosen.</summary>
+    public Ungilded.Data.ActionDetail? SpellCard { get; init; }
     /// <summary>Actions this entry costs, as a number. <see cref="CostText"/> is the same value drawn.</summary>
     public int ActionCost { get; init; }
     public string CostText { get; init; } = "";

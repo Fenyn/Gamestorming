@@ -213,9 +213,9 @@ public partial class FieldRoamSpike
         Check($"victory: the short Victory banner showed after each of the {wins} wins once the death dust was gone ({string.Join(", ", won.Select(w => $"{w.Fight}#{w.Attempt} {w.DustSpawned} dust"))})",
             wins >= 2 && won.Count == wins && won.All(w => w.DustSpawned > 0 && w.DustAtFlash == 0));
         string lobs = string.Join("; ", _lobShapes.Select(l => $"{l.Flight:0.00} s, apex {l.Apex:0.00} m, hand {l.Hand:0.00} m"));
-        Check($"rescue lob: each draught flies at least 0.6 s with an apex of at least 1.4 m and leaves 0.3 m in front of the Friend ({lobs})",
+        Check($"rescue lob: each draught flies at least 0.6 s with an apex of at least 1.4 m and leaves the Friend's hand in front of him, short of the hero a tile away ({lobs})",
             _lobShapes.Count > 0 && _lobShapes.All(l => l.Flight >= 0.6f - Tolerance && l.Apex >= 1.4f - Tolerance
-                && Mathf.Abs(l.Hand - 0.3f) <= Tolerance));
+                && l.Hand is >= 0.3f - Tolerance and < 1f));
     }
 
     private const float Tolerance = 0.01f;

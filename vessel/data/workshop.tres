@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="WorkshopDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/workshop_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+room_temp = 18.0
+size = Vector3i(16, 3, 18)
+roof_depth = 12
+blocked = Array[AABB]([AABB(0, 0, 12, 1, 16, 1), AABB(5, 0, 12, 1, 16, 1), AABB(10, 0, 12, 1, 16, 1), AABB(15, 0, 12, 1, 16, 1), AABB(0, 3, 12, 16, 13, 1)])
+start_coin = 400
+fixtures = [{
+"cell": Vector3i(0, 0, 4),
+"contents": {
+&"rock_salt": 3,
+&"wood": 10
+},
+"machine": &"delivery_hatch",
+"rot": 1
+}, {
+"cell": Vector3i(12, 0, 0),
+"machine": &"order_desk",
+"rot": 2
+}, {
+"cell": Vector3i(15, 0, 4),
+"machine": &"letter_board",
+"rot": 3
+}, {
+"cell": Vector3i(15, 0, 6),
+"machine": &"turning_hatch",
+"rot": 3
+}, {
+"cell": Vector3i(15, 0, 8),
+"machine": &"contract_crate",
+"rot": 3
+}, {
+"cell": Vector3i(7, 0, 14),
+"machine": &"well",
+"rot": 0
+}, {
+"cell": Vector3i(0, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}, {
+"cell": Vector3i(2, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}, {
+"cell": Vector3i(4, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}, {
+"cell": Vector3i(10, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}, {
+"cell": Vector3i(12, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}, {
+"cell": Vector3i(14, 0, 17),
+"machine": &"garden_bed",
+"rot": 0
+}]
+delivery_machine = &"delivery_hatch"
+delivery_seconds = 20.0
+price_drop = 0.005
+price_recover = 0.01
+letter_seconds = 180.0
+first_letter_seconds = 120.0
+max_letters = 3

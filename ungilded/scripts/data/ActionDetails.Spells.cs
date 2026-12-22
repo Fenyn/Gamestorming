@@ -83,6 +83,7 @@ public static partial class ActionDetails
             Id = action.SpellId ?? ActionId(action), Name = action.ActionName ?? "", Description = action.Description ?? "",
             Use = action.IsReaction ? ActionUseKind.Reaction : action.IsFreeAction ? ActionUseKind.FreeAction : ActionUseKind.Action,
             ActionCost = allVariants || action.IsReaction || action.IsFreeAction ? null : variant?.ActionCost ?? action.ActionCostCount,
+            CostRange = allVariants ? (spell.CostVariants.Min(v => v.ActionCost), spell.CostVariants.Max(v => v.ActionCost)) : null,
             Traits = traits, Fields = fields, RulesText = RulesTextCleaner.Clean(SourceRulesText(action), rank),
         };
     }

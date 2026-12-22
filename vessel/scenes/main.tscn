@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/sim_runner.gd" id="2_runner"]
+[ext_resource type="Script" path="res://scripts/views/machine_layer.gd" id="3_layer"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="Shader" path="res://shaders/floor_grid.gdshader" id="6_grid"]
+[ext_resource type="Script" path="res://scripts/views/link_layer.gd" id="7_links"]
+[ext_resource type="Script" path="res://scripts/views/guide_markers.gd" id="8_guides"]
+[ext_resource type="Script" path="res://scripts/views/workshop_view.gd" id="9_workshop"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03, 0.04, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.5, 0.45, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+
+[sub_resource type="ShaderMaterial" id="mat_floor"]
+render_priority = 0
+shader = ExtResource("6_grid")
+
+[sub_resource type="StandardMaterial3D" id="mat_wall"]
+albedo_color = Color(0.62, 0.57, 0.5, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_beam"]
+albedo_color = Color(0.3, 0.21, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_floor"]
+material = SubResource("mat_floor")
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="shape_floor"]
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="mesh_wall_long"]
+material = SubResource("mat_wall")
+size = Vector3(16.4, 3.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_wall_long"]
+size = Vector3(16.4, 3.6, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_wall_short"]
+material = SubResource("mat_wall")
+size = Vector3(0.2, 3.6, 12)
+
+[sub_resource type="BoxShape3D" id="shape_wall_short"]
+size = Vector3(0.2, 3.6, 12)
+
+[sub_resource type="BoxMesh" id="mesh_ceiling"]
+material = SubResource("mat_beam")
+size = Vector3(16.4, 0.2, 12.4)
+
+[sub_resource type="BoxShape3D" id="shape_ceiling"]
+size = Vector3(16.4, 0.2, 12.4)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Workshop" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9_workshop")
+
+[node name="Floor" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.1, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/Floor"]
+mesh = SubResource("mesh_floor")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/Floor"]
+shape = SubResource("shape_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.8, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/WallNorth"]
+mesh = SubResource("mesh_wall_long")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/WallNorth"]
+shape = SubResource("shape_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.8, 12.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/WallSouth"]
+mesh = SubResource("mesh_wall_long")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/WallSouth"]
+shape = SubResource("shape_wall_long")
+
+[node name="WallWest" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.8, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/WallWest"]
+mesh = SubResource("mesh_wall_short")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/WallWest"]
+shape = SubResource("shape_wall_short")
+
+[node name="WallEast" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1, 1.8, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/WallEast"]
+mesh = SubResource("mesh_wall_short")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/WallEast"]
+shape = SubResource("shape_wall_short")
+
+[node name="Ceiling" type="StaticBody3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.6, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Workshop/Ceiling"]
+mesh = SubResource("mesh_ceiling")
+
+[node name="Shape" type="CollisionShape3D" parent="Workshop/Ceiling"]
+shape = SubResource("shape_ceiling")
+
+[node name="LampWest" type="OmniLight3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.1, 6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="LampEast" type="OmniLight3D" parent="Workshop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 3.1, 6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Machines" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_layer")
+
+[node name="Links" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_links")
+
+[node name="Guides" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("8_guides")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.05, 8.5)
+
+[node name="Hud" parent="." instance=ExtResource("5_hud")]
+unique_name_in_owner = true
+
+[node name="SimRunner" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_runner")

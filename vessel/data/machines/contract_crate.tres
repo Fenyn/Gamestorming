@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/contract_crate.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://core/defs/port_def.gd" id="3_port"]
+
+[sub_resource type="Resource" id="belt_in"]
+script = ExtResource("3_port")
+kind = 0
+pos = Vector3(0, 0.5, -0.5)
+dir = Vector3(0, 0, -1)
+
+[resource]
+script = ExtResource("1_def")
+id = &"contract_crate"
+display_name = "Apothecary's crate"
+kind = 4
+placeable = false
+requires_town = &"apothecary_contract"
+slot_capacity = 50
+ports = Array[ExtResource("3_port")]([SubResource("belt_in")])
+sell_every = 2.0
+sell_factor = 0.8
+scene = ExtResource("2_scene")

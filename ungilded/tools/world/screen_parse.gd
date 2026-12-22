@@ -140,16 +140,18 @@ static func _parse_exit(h: Dictionary, value: String, line: String, line_no: int
 	var target: String = tail[0] if tail.size() > 0 else ""
 	var stairs := false
 	var gate := ""
+	var keyed := false
 	var ti := 1
 	while ti < tail.size():
 		if tail[ti] == "stairs":
 			stairs = true
 			ti += 1
-		elif tail[ti] == "gate" and ti + 1 < tail.size():
+		elif (tail[ti] == "gate" or tail[ti] == "key") and gate == "" and ti + 1 < tail.size():
+			keyed = tail[ti] == "key"
 			gate = tail[ti + 1]
 			ti += 2
 		else:
-			return ScreenText.fail(line_no, "expected 'exit: <letter> -> <screen>[:<letter>] [stairs] [gate <spot>]', got '%s'" % line)
+			return ScreenText.fail(line_no, "expected 'exit: <letter> -> <screen>[:<letter>] [stairs] [gate|key <spot>]', got '%s'" % line)
 	if gate != "":
 		var gc := gate.find(":")
 		var gate_spot := gate if gc < 0 else gate.substr(gc + 1)
@@ -173,7 +175,7 @@ static func _parse_exit(h: Dictionary, value: String, line: String, line_no: int
 			return ScreenText.fail(line_no, "target exit must be a letter A to Z, got '%s'" % target_exit)
 	if not ScreenText.is_id(target_screen):
 		return ScreenText.fail(line_no, "target screen must use a-z, 0-9 and _, got '%s'" % target_screen)
-	h.exits.append({"id": id, "target_screen": target_screen, "target_exit": target_exit, "stairs": stairs, "gate": gate})
+	h.exits.append({"id": id, "target_screen": target_screen, "target_exit": target_exit, "stairs": stairs, "gate": gate, "keyed": keyed})
 	return {}
 
 

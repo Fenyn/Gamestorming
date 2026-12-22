@@ -25,8 +25,8 @@ public partial class PauseMenu : CanvasLayer
     public System.Action? AbandonRun { get; set; }
 
     private Control _main = null!, _controls = null!, _options = null!, _quitConfirm = null!, _abandonConfirm = null!;
-    private Button _resume = null!, _fullscreen = null!, _dice = null!, _abandon = null!;
-    private OptionButton _combatSpeed = null!;
+    private Button _resume = null!, _abandon = null!;
+    private OptionsPanel _optionsPanel = null!;
 
     public bool IsOpen => Visible;
 
@@ -49,14 +49,17 @@ public partial class PauseMenu : CanvasLayer
         _abandonConfirm = GetNode<Control>("%AbandonPage");
         _abandon = GetNode<Button>("%AbandonRun");
         _resume = GetNode<Button>("%Resume");
-        _fullscreen = GetNode<Button>("%Fullscreen");
-        _dice = GetNode<Button>("%DiceReveal");
+        _optionsPanel = GetNode<OptionsPanel>("%OptionsPanel");
         _resume.Pressed += Close;
         GetNode<Button>("%Controls").Pressed += () => ShowPage(_controls, GetNode<Button>("%ControlsBack"));
-        GetNode<Button>("%Options").Pressed += () => ShowPage(_options, _fullscreen);
+        GetNode<Button>("%Options").Pressed += () =>
+        {
+            ShowPage(_options, null);
+            _optionsPanel.Open();
+        };
         GetNode<Button>("%Quit").Pressed += () => ShowPage(_quitConfirm, GetNode<Button>("%QuitCancel"));
         GetNode<Button>("%ControlsBack").Pressed += Back;
-        GetNode<Button>("%OptionsBack").Pressed += Back;
+        _optionsPanel.BackPressed += Back;
         GetNode<Button>("%QuitCancel").Pressed += Back;
         GetNode<Button>("%QuitConfirm").Pressed += () => GetTree().Quit();
         _abandon.Pressed += () => ShowPage(_abandonConfirm, GetNode<Button>("%AbandonCancel"));
@@ -67,28 +70,13 @@ public partial class PauseMenu : CanvasLayer
             Close();
             abandon?.Invoke();
         };
-        _fullscreen.Toggled += on => { UserSettings.Fullscreen = on; UserSettings.Save(); };
-        _dice.Toggled += on => { UserSettings.DiceReveal = on; UserSettings.Save(); };
-        _combatSpeed = GetNode<OptionButton>("%CombatSpeed");
-        // Item ids are the CombatSpeed values.
-        _combatSpeed.ItemSelected += index =>
-        {
-            UserSettings.CombatSpeed = (CombatSpeed)_combatSpeed.GetItemId((int)index);
-            UserSettings.Save();
-        };
-        UserSettings.Changed += ApplyWindowMode;
+        UserSettings.Changed += ApplyDisplay;
         if (SettingsPath.Length > 0) UserSettings.Load(SettingsPath);
-        ApplyWindowMode();
+        ApplyDisplay();
         Hide();
     }
 
-    private static void ApplyWindowMode()
-    {
-        if (DisplayServer.GetName() == "headless") return;
-        var want = UserSettings.Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;
-        bool full = DisplayServer.WindowGetMode() is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
-        if (full != UserSettings.Fullscreen) DisplayServer.WindowSetMode(want);
-    }
+    private void ApplyDisplay() => DisplayOptions.Apply(GetTree().Root);
 
     /// <summary>True when a pause host is showing and no other modal holds the screen.</summary>
     public bool CanOpen()
@@ -98,9 +86,6 @@ public partial class PauseMenu : CanvasLayer
     public void Open()
     {
         if (Visible) return;
-        _fullscreen.SetPressedNoSignal(UserSettings.Fullscreen);
-        _dice.SetPressedNoSignal(UserSettings.DiceReveal);
-        _combatSpeed.Select(_combatSpeed.GetItemIndex((int)UserSettings.CombatSpeed));
         _abandon.Visible = AbandonRun != null;
         ModalStack.Instance?.Push(this);
         GetTree().Paused = true;
@@ -116,7 +101,7 @@ public partial class PauseMenu : CanvasLayer
         ModalStack.Instance?.Pop(this);
     }
 
-    private void ShowPage(Control page, Control focus)
+    private void ShowPage(Control page, Control? focus)
     {
         foreach (var each in new[] { _main, _controls, _options, _quitConfirm, _abandonConfirm }) each.Visible = each == page;
         UiFocus.Grab(focus);

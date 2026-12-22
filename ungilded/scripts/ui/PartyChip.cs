@@ -21,7 +21,7 @@ public partial class PartyChip : Button
     private TextureRect _portrait = null!;
     private Label _name = null!;
     private Control _reactionSlot = null!;
-    private Panel _reaction = null!;
+    private ActionGlyph _reaction = null!;
     private ProgressBar _hpBar = null!;
     private Label _health = null!;
     private HBoxContainer _conditions = null!;
@@ -45,7 +45,7 @@ public partial class PartyChip : Button
         _portrait = GetNode<TextureRect>("%Portrait");
         _name = GetNode<Label>("%Name");
         _reactionSlot = GetNode<Control>("%ReactionSlot");
-        _reaction = GetNode<Panel>("%Reaction");
+        _reaction = GetNode<ActionGlyph>("%Reaction");
         _hpBar = GetNode<ProgressBar>("%HpBar");
         _health = GetNode<Label>("%Health");
         _conditions = GetNode<HBoxContainer>("%Conditions");
@@ -73,7 +73,7 @@ public partial class PartyChip : Button
         _promotion.Visible = member.PromotionPending;
         Reaction = member.Reaction;
         _reactionSlot.Visible = member.Reaction != ReactionMark.None;
-        _reaction.ThemeTypeVariation = member.Reaction == ReactionMark.Ready ? ThemeNames.ReactionReady : ThemeNames.ReactionSpent;
+        _reaction.State = member.Reaction == ReactionMark.Ready ? ActionGlyphState.Ready : ActionGlyphState.Spent;
 
         TooltipText = member.Tooltip + string.Concat(member.Conditions.Select(c => $"\n{c.Label}: {c.Description}"));
         RenderConditions(member);

@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/work/pump_work.gd" id="2_work"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.5, 0.35, 0.21, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_dark"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_leather"]
+albedo_color = Color(0.32, 0.2, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.7, 0.53, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_iron"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh_leg"]
+material = SubResource("mat_dark")
+size = Vector3(0.06, 0.3, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_rail"]
+material = SubResource("mat_dark")
+size = Vector3(0.06, 0.05, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_board"]
+material = SubResource("mat_wood")
+size = Vector3(0.6, 0.05, 0.75)
+
+[sub_resource type="BoxMesh" id="mesh_top_board"]
+material = SubResource("mat_wood")
+size = Vector3(0.6, 0.04, 0.75)
+
+[sub_resource type="PrismMesh" id="mesh_leather"]
+material = SubResource("mat_leather")
+left_to_right = 0.0
+size = Vector3(0.72, 0.26, 0.54)
+
+[sub_resource type="CylinderMesh" id="mesh_hinge"]
+material = SubResource("mat_iron")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.5
+
+[sub_resource type="BoxMesh" id="mesh_handle"]
+material = SubResource("mat_dark")
+size = Vector3(0.24, 0.04, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh_handle_post"]
+material = SubResource("mat_dark")
+size = Vector3(0.03, 0.06, 0.03)
+
+[sub_resource type="CylinderMesh" id="mesh_nozzle"]
+material = SubResource("mat_brass")
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.13
+
+[node name="Bellows" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.15, -0.3)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.15, -0.3)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.15, 0.3)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.15, 0.3)
+mesh = SubResource("mesh_leg")
+
+[node name="RailLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.275, 0)
+mesh = SubResource("mesh_rail")
+
+[node name="RailRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.275, 0)
+mesh = SubResource("mesh_rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+mesh = SubResource("mesh_board")
+
+[node name="Leather" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leather"]
+position = Vector3(0, 0.13, 0)
+rotation = Vector3(0, -1.5707964, 0)
+mesh = SubResource("mesh_leather")
+
+[node name="Hinge" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.37, 0.36)
+mesh = SubResource("mesh_hinge")
+
+[node name="Top" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.36)
+
+[node name="Board" type="MeshInstance3D" parent="Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.36)
+mesh = SubResource("mesh_top_board")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.07, -0.66)
+mesh = SubResource("mesh_handle_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.07, -0.66)
+mesh = SubResource("mesh_handle_post")
+
+[node name="Handle" type="MeshInstance3D" parent="Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.66)
+mesh = SubResource("mesh_handle")
+
+[node name="Nozzle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.33, -0.425)
+mesh = SubResource("mesh_nozzle")
+
+[node name="Pump" type="Node3D" parent="." node_paths=PackedStringArray("top", "leather")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, -0.49)
+script = ExtResource("2_work")
+top = NodePath("../Top")
+leather = NodePath("../Leather")
+verb = "Pump"
+zone = AABB(-0.5, 0, -0.5, 1, 1, 1)
+look_at_point = Vector3(0, 0.1, 0.45)
+
+[node name="CameraPoint" type="Marker3D" parent="Pump"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, -0.55)

@@ -7,7 +7,7 @@
 [node name="NarrationScreen" type="CanvasLayer"]
 layer = 21
 script = ExtResource("1_narration")
-RevealPadAnchor = 0.8
+WrapWidth = 1720.0
 
 [node name="Root" type="Control" parent="."]
 unique_name_in_owner = true
@@ -34,15 +34,40 @@ clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 80.0
+offset_bottom = -280.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Center" type="CenterContainer" parent="Root"]
+[node name="TopBar" type="ColorRect" parent="Root"]
 unique_name_in_owner = true
-anchors_preset = 15
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -280.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -280.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

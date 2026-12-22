@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 ; FFT-style unit card: a portrait tile framed in the team colour, then the name in the display
 ; face with level and class, and the HP and AC lines over a wide HP bar. Used for the hovered or
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="2_pips"]
 [ext_resource type="PackedScene" path="res://scenes/ui/journal_facts_grid.tscn" id="3_facts"]
 [ext_resource type="Script" path="res://scripts/ui/HpGhost.cs" id="4_ghost"]
+[ext_resource type="Script" path="res://scripts/ui/ActionGlyph.cs" id="glyph"]
 
 [node name="UnitInspectPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(520, 154)
@@ -108,7 +109,8 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 4
-PipSize = Vector2(14, 14)
+PipSize = Vector2(15, 15)
+Diamonds = true
 
 [node name="ReactionSlot" type="Control" parent="Row/Col/ClassRow"]
 unique_name_in_owner = true
@@ -119,17 +121,15 @@ size_flags_vertical = 4
 mouse_filter = 1
 tooltip_text = "Reaction"
 
-[node name="Reaction" type="Panel" parent="Row/Col/ClassRow/ReactionSlot"]
+[node name="Reaction" type="Control" parent="Row/Col/ClassRow/ReactionSlot"]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 14.0
-offset_bottom = 14.0
-rotation = 0.785398
-pivot_offset = Vector2(6, 6)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-theme_type_variation = &"ReactionReady"
+script = ExtResource("glyph")
+Shape = 1
 
 [node name="StatRow" type="HBoxContainer" parent="Row/Col"]
 layout_mode = 2

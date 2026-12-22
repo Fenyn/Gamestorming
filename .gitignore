@@ -102,5 +102,11 @@ __pycache__/
 /advance-party/tools/assets/previews/
 /advance-party/tools/assets/picks_sheet_*.png
 
+# --- vessel ---
+# Smoke-run screenshots (tools/probe.gd).
+/vessel/.shots/
+
 # In-game bug reports (godot-base/addons/bug_reporter)
 .bug-inbox/
+/ungilded/scripts/dev
+/ungilded/scripts/dev

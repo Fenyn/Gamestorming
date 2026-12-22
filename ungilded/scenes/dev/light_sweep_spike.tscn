@@ -25,8 +25,8 @@ script = ExtResource("1_spike")
 Sprite = NodePath("Stage/Body/Sprite")
 Light = NodePath("Stage/Light")
 Camera = NodePath("Stage/Camera")
-Folder = "res://assets/sprites/heroes/player"
-NormalFolders = PackedStringArray("res://assets/sprites/heroes/player", "res://assets/sprites/heroes/friend", "res://assets/sprites/enemies/rat_v1", "res://assets/sprites/enemies/rat_v2", "res://assets/sprites/enemies/rat_v3", "res://assets/sprites/decor/lantern.png")
+Folder = "res://assets/sprites/heroes/player_v2"
+NormalFolders = PackedStringArray("res://assets/sprites/heroes/player", "res://assets/sprites/heroes/friend", "res://assets/sprites/heroes/player_v2", "res://assets/sprites/heroes/friend_v2", "res://assets/sprites/enemies/rat_v1", "res://assets/sprites/enemies/rat_v2", "res://assets/sprites/enemies/rat_v3", "res://assets/sprites/decor/lantern.png")
 ShotPath = "res://dev_shots/light_sweep.png"
 
 [node name="Stage" type="Node3D" parent="."]

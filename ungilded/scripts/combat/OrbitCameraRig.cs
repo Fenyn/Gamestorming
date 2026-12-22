@@ -10,7 +10,7 @@ namespace Ungilded.Combat;
 /// <see cref="ICameraFocus"/>. A right *click* (released within <see cref="DragThresholdPixels"/> of
 /// travel) is deliberately left unconsumed so <see cref="GridInput3D"/> can treat it as
 /// cancel-targeting; only once the travel exceeds the threshold does the rig start orbiting and
-/// consuming the motion. Left clicks are never consumed here. WASD pans the pivot and marks the turn
+/// consuming the motion. Left clicks are never consumed here. The walk keys pan the pivot and marks the turn
 /// as manually framed, so following stops until the next actor. Thin input adapter: holds only
 /// camera tunables and pose, no game rules.
 /// The rig remembers its wheel zoom in <see cref="ViewPreferences"/> under its <see cref="ZoomSlot"/>,
@@ -164,7 +164,7 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus
         }
 
         // Moving the pivot moves the camera with it: the camera's local offset and look basis are
-        // fixed relative to the rig, so no pose update is needed (the WASD pan relies on the same).
+        // fixed relative to the rig, so no pose update is needed (the key pan relies on the same).
         _focusTween = CreateTween();
         _focusTween.TweenProperty(this, "global_position", to, seconds)
             .SetTrans(turnStart ? Tween.TransitionType.Sine : Tween.TransitionType.Linear)

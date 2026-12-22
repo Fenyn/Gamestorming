@@ -15,7 +15,7 @@ namespace Ungilded.Dev;
 /// <see cref="ScriptedFieldStage"/> and checks the beat order, the field and runner calls and the
 /// backdrop behind each line; checks who carries or wears the
 /// spectacles on each line; prepares Encounter 2 with the real runner and checks the glow on the
-/// hero tokens through Scene 3b; checks the combat camera turns under the tips and the dialogue box
+/// hero tokens through the spectacles scene; checks the combat camera turns under the tips and the dialogue box
 /// in Encounter 1 (StoryFlowSpike.Camera.cs); and checks the tutorial popup queue.
 /// Rendered, it also saves the title, narration, dialogue, token glow and popup captures.
 /// </summary>
@@ -42,7 +42,7 @@ public partial class StoryFlowSpike : SpikeBase
 
     private static readonly string[] Speakers = { "The Player", "The Friend" };
 
-    /// <summary>Beat starts, field calls and runner calls in the order spec section 1 plays them, with
+    /// <summary>Beat starts, field calls and runner calls in the order of the Prologue's beat list, with
     /// the scripted field firing each spot's trigger in list order.</summary>
     private static readonly string[] ExpectedTrace =
     {
@@ -51,13 +51,14 @@ public partial class StoryFlowSpike : SpikeBase
         "dialogue:tutorial_scene1_sewer_banter:field",
         "dialogue:tutorial_scene2_rat_encounter:field",
         "encounter:1", "field suspend", "prepare 1", "run 1", "release 1", "field resume",
-        "dialogue:tutorial_scene3_post_enc1:field",
-        "dialogue:tutorial_scene3_rats_appear:field",
         "encounter:2", "field suspend", "prepare 2", "run 2", "release 2", "field resume",
+        "dialogue:s4_spectacles:field",
+        "dialogue:s3_sluice:field",
         "dialogue:tutorial_scene4_dead_truthseeker:field",
         "dialogue:tutorial_scene5_flanking:field",
         "encounter:3", "field suspend", "prepare 3", "run 3", "release 3", "field resume",
-        "dialogue:tutorial_scene6_post_enc3:field",
+        "dialogue:s7_dagger:field",
+        "dialogue:s8_journal:field",
         "dialogue:tutorial_scene7_boss_chamber:field",
         "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field close",
     };
@@ -196,7 +197,7 @@ public partial class StoryFlowSpike : SpikeBase
         Check($"beat order and runner calls match the spec ({trace.Count} entries)", trace.SequenceEqual(ExpectedTrace));
         if (!trace.SequenceEqual(ExpectedTrace)) GD.Print("  trace: " + string.Join(" | ", trace));
         Check("each line showed over its backdrop (black, or clear over the board, set or field)", backdropsRight);
-        foreach (var b in director.Beats.Where(b => b.Sequence != null))
+        foreach (var b in director.Beats.Where(b => b.Sequence != null && b.Kind != BeatKind.Gate))
         {
             linesShown.TryGetValue(b.Sequence!.Id, out int shown);
             Check($"{b.Sequence.Id}: {shown} of {b.Sequence.Lines.Count} lines shown", shown == b.Sequence.Lines.Count);

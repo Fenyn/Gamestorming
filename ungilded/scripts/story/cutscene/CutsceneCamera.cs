@@ -93,7 +93,7 @@ public partial class CutsceneCamera : Camera3D
         if (_shakeLeft <= 0f) return;
         _shakeLeft = Mathf.Max(0f, _shakeLeft - (float)delta);
         float t = (_shakeSeconds - _shakeLeft) * ShakeHertz * Mathf.Tau;
-        float reach = _shakeAmplitude * _shakeLeft / _shakeSeconds;
+        float reach = Settings.UserSettings.CameraShake ? _shakeAmplitude * _shakeLeft / _shakeSeconds : 0f;
         HOffset = _shot.Shift.X + Mathf.Sin(t) * reach;
         VOffset = _shot.Shift.Y + Mathf.Sin(t * 1.37f + 1f) * reach;
     }

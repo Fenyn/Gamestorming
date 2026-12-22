@@ -57,8 +57,9 @@ public enum ClimbKind
 /// <see cref="Kind"/>, and the <see cref="WallSide"/> its ladder or steps stand on (the side of the
 /// tile the wall is on: <see cref="AuthoredTorch.North"/> 0, East 1, South 2, West 3), or
 /// <see cref="NoWall"/>. <see cref="Stairs"/> is set where the exit line says <c>stairs</c>: stone
-/// steps in the wall instead of a ladder.</summary>
-public readonly record struct ClimbSite(Vector2I Tile, ClimbKind Kind, int WallSide, bool Stairs = false)
+/// steps in the wall instead of a ladder. <see cref="Yaw"/> turns the ladder top of a hatch, degrees,
+/// so its rungs face the view the screen opens on.</summary>
+public readonly record struct ClimbSite(Vector2I Tile, ClimbKind Kind, int WallSide, bool Stairs = false, float Yaw = 0f)
 {
     public const int NoWall = -1;
 
@@ -108,6 +109,10 @@ public abstract partial class LookDressing : Node3D
     /// tile in front of its wall. A field host dims those outside the active room.</summary>
     public virtual System.Collections.Generic.IReadOnlyList<Ungilded.Props.PlacedTorch> TorchLights
         => System.Array.Empty<Ungilded.Props.PlacedTorch>();
+
+    /// <summary>Turn the lever on or beside board tile <paramref name="tile"/> to its pulled pose over
+    /// <paramref name="seconds"/>, or at once at 0. A tile with no lever does nothing.</summary>
+    public virtual void PullLever(Vector2I tile, float seconds) { }
 }
 
 /// <summary>A light a dressing placed: the board tile (board coordinates; a halo tile may lie

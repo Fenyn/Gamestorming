@@ -233,10 +233,11 @@ public sealed partial class GodotPresenter3D
                 // number exactly as the axe bites, instead of ahead of the animation that caused them.
                 float gate = AttackDuration;
                 bool clipGate = false;
+                bool thrown = evt.Get(BombEventKeys.Thrown, false);
                 if (TryGet(evt.Source, out var attacker))
                 {
                     FaceToward(attacker, evt.Source, evt.Target);
-                    if (attacker.PlayAttack(out float impactDelay))
+                    if (thrown ? attacker.PlayThrow(out float impactDelay) : attacker.PlayAttack(out impactDelay))
                     {
                         gate = impactDelay;
                         clipGate = true;
@@ -253,7 +254,7 @@ public sealed partial class GodotPresenter3D
                 // the miss reaction below and the DamageDealt splash both come as it lands.
                 if (TryGet(evt.Source, out var strikingUnit))
                 {
-                    if (evt.Get(BombEventKeys.Thrown, false)) await ThrowFlask(strikingUnit, evt.Target);
+                    if (thrown) await ThrowFlask(strikingUnit, evt.Target);
                     else PlayAttackAccent(strikingUnit, HorizontalDirection(evt.Source, evt.Target));
                 }
 
@@ -278,7 +279,7 @@ public sealed partial class GodotPresenter3D
                     hitUnit.FlashHit();
                     // A killing blow skips the flinch: the CreatureDied that follows immediately owns
                     // that beat, and a corpse jittering into its own death fade reads as a glitch.
-                    if (hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurtShake();
+                    if (hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurt();
                     var popup = DamagePopupFor(evt);
                     float drainAfter = popup.LandSeconds + popup.HitStopSeconds;
                     SpawnPopup(popup, hitUnit, spellEffect);

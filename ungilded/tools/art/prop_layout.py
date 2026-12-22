@@ -34,7 +34,7 @@ RUNG_H = 0.05              # rung section, along the rail
 RUNG_T = 0.04              # rung section, across the rail
 RUNG_EMBED = 0.005         # rung ends sit this far into the rails
 RUNG_YS = [0.3 * (i + 1) for i in range(7)]
-TOP_H = 0.60               # ladder_top: the top 0.6 m, standing vertical
+TOP_H = 1.10               # ladder_top: the top 1.1 m, standing vertical, over 0.5 m of flood
 TOP_RUNG_YS = [y - (LADDER_H - TOP_H) for y in RUNG_YS if y > LADDER_H - TOP_H]
 
 # --- batch 2: wall props. The wall face is z = 0, the room is -Z, the wall's inside +Z. -------
@@ -74,6 +74,25 @@ LEVER_OFF = 0.07                      # bar centre, out from the wall; the bar l
 LEVER_PIVOT_Y = 0.12
 LEVER_KNOB = 0.06
 LEVER_HUB = (0.07, 0.07, 0.035)
+
+GATE_W = 1.0                          # one floor tile; segments stand side by side
+GATE_Y = (-0.60, 1.50)                # bars run below the floor line into a sunk channel
+GATE_BAR = 0.05
+GATE_BAR_XS = [-0.4, -0.2, 0.0, 0.2, 0.4]
+GATE_RAIL_YS = [0.30, 1.20]
+GATE_RAIL = (0.07, 0.07)              # height, depth
+GATE_LOCK = (0.24, 0.30, 0.12)        # iron case: width, height, depth; centred on the origin
+GATE_LOCK_PLATE = (0.12, 0.12)        # brass plate on both faces
+GATE_KEYHOLE = (0.03, 0.06)
+
+# Sluice board and frame, one tile wide, y = 0 at the high water it holds back.
+SLUICE_Y = (-0.75, 0.55)               # board foot and top, when down
+SLUICE_PLANKS = 8
+SLUICE_BOARD = (0.90, 0.06)           # width, depth
+SLUICE_STRAP_YS = [-0.12, 0.42]
+SLUICE_STRAP = (0.07, 0.09)           # height, depth
+SLUICE_POST = 0.10
+SLUICE_POST_Y = (-0.90, 1.50)
 
 ARCH_W, ARCH_H = 1.20, 1.90
 ARCH_OPEN_W = 0.80

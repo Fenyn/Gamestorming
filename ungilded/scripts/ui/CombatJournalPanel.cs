@@ -27,7 +27,8 @@ public partial class CombatJournalPanel : PanelContainer
         _groups = GetNode<VBoxContainer>("%JournalGroups");
         _scroll = GetNode<ScrollContainer>("%JournalScroll");
         _empty = GetNode<Label>("%JournalEmpty");
-        GetNode<Label>("%JournalKey").Text = InputNames.KeyLabelFor(InputNames.Journal);
+        var key = GetNode<Label>("%JournalKey");
+        Settings.KeyBindings.Watch(this, () => key.Text = InputNames.KeyLabelFor(InputNames.Journal));
         Visible = false;
     }
 

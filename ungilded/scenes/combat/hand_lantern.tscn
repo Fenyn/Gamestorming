@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 ; Hand light on a hero body (HandLantern). It shows the light item the hero holds: the torch child
 ; gripped in the hand, or the lantern on the root. A scripted carrier with no item shows the lantern.
@@ -9,6 +9,7 @@
 ; unshadowed light that keeps its carrier and the tiles around readable in a dark passage. The light
 ; sits in front of the carrier's body, so a shadow from it would throw the carrier's whole
 ; silhouette onto the wall behind.
+; The Behind materials draw the light on the far side of the body, for clips whose far hand holds it.
 ; Art: assets/sprites/decor/lantern.png, drawn by tools/art/draw_lantern.py. Normal page
 ; lantern_n.png from tools/art/sprite_normals.py.
 
@@ -36,6 +37,23 @@ shader_parameter/has_normal_tex = true
 shader_parameter/bend = 0.0
 shader_parameter/body_half_width = 0.4
 shader_parameter/toward_camera = 0.04
+
+[sub_resource type="ShaderMaterial" id="TorchLitBehind"]
+shader = ExtResource("2_lit")
+shader_parameter/sprite_tex = ExtResource("7_torch")
+shader_parameter/has_normal_tex = false
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = -0.04
+
+[sub_resource type="ShaderMaterial" id="LitBehind"]
+shader = ExtResource("2_lit")
+shader_parameter/sprite_tex = ExtResource("3_tex")
+shader_parameter/normal_tex = ExtResource("5_normal")
+shader_parameter/has_normal_tex = true
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = -0.04
 
 [sub_resource type="Gradient" id="glow_gradient"]
 offsets = PackedFloat32Array(0, 0.18, 0.55, 1)
@@ -70,6 +88,8 @@ texture = ExtResource("3_tex")
 script = ExtResource("1_lantern")
 HookPixel = Vector2i(47, 46)
 LightLead = Vector2(0.05, 0.3)
+BehindMaterial = SubResource("LitBehind")
+TorchBehindMaterial = SubResource("TorchLitBehind")
 FlameRow = 8
 TorchScale = 0.7
 Light = NodePath("Light")

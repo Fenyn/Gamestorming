@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+[ext_resource type="Shader" path="res://shaders/status_lamp.gdshader" id="2_lamp"]
+[ext_resource type="Script" path="res://scripts/work/mortar_work.gd" id="3_work"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1, 0.78, 2)
+
+[sub_resource type="BoxShape3D" id="shape_bowl"]
+size = Vector3(0.46, 0.18, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.58, 0.57, 0.55, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_herb"]
+albedo_color = Color(0.4, 0.58, 0.27, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_crushed"]
+albedo_color = Color(0.31, 0.45, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_out"]
+material = SubResource("mat_crushed")
+size = Vector3(0.42, 0.04, 0.5)
+
+[sub_resource type="ShaderMaterial" id="mat_lamp"]
+render_priority = 0
+shader = ExtResource("2_lamp")
+
+[sub_resource type="BoxMesh" id="mesh_top"]
+material = SubResource("mat_wood")
+size = Vector3(0.92, 0.08, 1.86)
+
+[sub_resource type="BoxMesh" id="mesh_leg"]
+material = SubResource("mat_wood")
+size = Vector3(0.08, 0.66, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_board"]
+material = SubResource("mat_wood")
+size = Vector3(0.6, 0.04, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="mat_bowl"]
+cull_mode = 2
+albedo_color = Color(0.58, 0.57, 0.55, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh_bowl"]
+material = SubResource("mat_bowl")
+top_radius = 0.22
+bottom_radius = 0.14
+height = 0.18
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_pestle"]
+material = SubResource("mat_stone")
+top_radius = 0.035
+bottom_radius = 0.025
+height = 0.32
+
+[sub_resource type="CylinderMesh" id="mesh_fill"]
+material = SubResource("mat_herb")
+top_radius = 0.1
+bottom_radius = 0.13
+height = 0.05
+
+[sub_resource type="SphereMesh" id="mesh_lamp"]
+material = SubResource("mat_lamp")
+radius = 0.04
+height = 0.08
+
+[node name="MortarBench" type="StaticBody3D" node_paths=PackedStringArray("fill", "out_fill", "lamp")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+fill = NodePath("Fill")
+out_fill = NodePath("OutFill")
+output_zone = AABB(-0.5, 0, 0, 1, 1.05, 1)
+lamp = NodePath("Lamp")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("shape_body")
+
+[node name="BowlShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.4)
+shape = SubResource("shape_bowl")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("mesh_top")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.33, -0.84)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.33, -0.84)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.33, 0.84)
+mesh = SubResource("mesh_leg")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.33, 0.84)
+mesh = SubResource("mesh_leg")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.4)
+cast_shadow = 0
+mesh = SubResource("mesh_bowl")
+
+[node name="Fill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, -0.4)
+mesh = SubResource("mesh_fill")
+
+[node name="Work" type="Node3D" parent="." node_paths=PackedStringArray("pestle", "pile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.4)
+script = ExtResource("3_work")
+pestle = NodePath("Pestle")
+pile = NodePath("../Fill")
+drop_point = Vector3(0, -0.01, 0.85)
+verb = "Grind"
+zone = AABB(-0.3, 0.6, -0.7, 0.6, 0.45, 0.6)
+repeat_every = 0.15
+look_at_point = Vector3(0, -0.03, 0.12)
+
+[node name="CameraPoint" type="Marker3D" parent="Work"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.5)
+
+[node name="Pestle" type="MeshInstance3D" parent="Work"]
+mesh = SubResource("mesh_pestle")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.45)
+mesh = SubResource("mesh_board")
+
+[node name="OutFill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.45)
+mesh = SubResource("mesh_out")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.78, -0.88)
+cast_shadow = 0
+mesh = SubResource("mesh_lamp")

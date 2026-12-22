@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CommissionDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/commission_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"c4_soapmaker"
+order = 4
+from = "Hester, soap boiler, by the tannery"
+text = "Ten scoops of plant ash, the pale kind if you have it. My lye has gone weak and the tallow won't take."
+wants = {
+&"plant_ash": 10
+}
+coin = 40
+gold = 1

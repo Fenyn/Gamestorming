@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/mortar_bench.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"mortar_bench"
+display_name = "Mortar bench"
+kind = 0
+footprint = Vector3i(1, 1, 2)
+placeable = true
+price = 10
+manual = true
+lag = 30.0
+slot_capacity = 10
+supply = &""
+scene = ExtResource("2_scene")

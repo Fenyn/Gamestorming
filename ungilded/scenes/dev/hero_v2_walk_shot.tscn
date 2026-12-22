@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/hero_v2_shots.gd" id="1_play"]
+[ext_resource type="PackedScene" path="res://scenes/dev/party_walk_spike.tscn" id="2_next"]
+
+[node name="HeroV2Shots" type="Node"]
+script = ExtResource("1_play")
+next_scene = ExtResource("2_next")
+shot_directory = "res://dev_shots/hero_v2_walk"
+walk_captures = 24

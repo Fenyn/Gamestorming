@@ -26,12 +26,16 @@ public partial class UnitCardProjector : Node
     [Export] public float BandGap { get; set; } = 8;
 
     private float _rollRestBottom;
+    private float _rollWidth;
+
+    /// <summary>Narrowest the roll row gets between the menu and the target card.</summary>
+    [Export] public float MinRollWidth { get; set; } = 520f;
 
     /// <summary>The units the band's two cards show now, or null.</summary>
     public ICharacter? ActorCardUnit { get; private set; }
     public ICharacter? TargetCardUnit { get; private set; }
 
-    public override void _Ready() => _rollRestBottom = Dice.OffsetBottom;
+    public override void _Ready() => (_rollRestBottom, _rollWidth) = (Dice.OffsetBottom, Dice.CustomMinimumSize.X);
 
     private CombatSession? Session => Encounter.Session;
 
@@ -99,7 +103,8 @@ public partial class UnitCardProjector : Node
         return shown;
     }
 
-    /// <summary>Keep the roll row above the action bar, or above a docked reaction prompt.</summary>
+    /// <summary>Keep the roll row above the action bar, or above a docked reaction prompt, and right
+    /// of the open command menu, where it sits on the target card's bottom line, over the key hints.</summary>
     public void LayoutBand()
     {
         float height = Hud.Size.Y;
@@ -107,8 +112,21 @@ public partial class UnitCardProjector : Node
         if (ActionBar.Visible) bottom = ActionBar.DecisionTop - BandGap;
         // A prompt beside its trigger is up on the board; only a docked one takes the bottom centre.
         else if (ReactionPrompt.Visible && !ReactionPrompt.Pointing) bottom = ReactionPrompt.BoxRect.Position.Y - BandGap;
+        float width = _rollWidth, left = (Hud.Size.X - _rollWidth) / 2;
+        if (ActionBar.MenuRight + BandGap > left && ActionBar.MenuRight > 0)
+        {
+            left = ActionBar.MenuRight + BandGap;
+            if (TargetCard.IsVisibleInTree())
+                width = Mathf.Clamp(TargetCard.GetGlobalRect().Position.X - BandGap - left, MinRollWidth, _rollWidth);
+            bottom = Mathf.Min(bottom, height + TargetCard.OffsetBottom);
+        }
         float offset = bottom - height;
-        if (Mathf.IsEqualApprox(offset, Dice.OffsetBottom)) return;
+        left -= Hud.Size.X / 2;
+        if (Mathf.IsEqualApprox(offset, Dice.OffsetBottom) && Mathf.IsEqualApprox(left, Dice.OffsetLeft)
+            && Mathf.IsEqualApprox(width, Dice.CustomMinimumSize.X)) return;
+        Dice.CustomMinimumSize = Dice.CustomMinimumSize with { X = width };
+        Dice.OffsetLeft = left;
+        Dice.OffsetRight = left + width;
         Dice.OffsetBottom = offset;
         Dice.OffsetTop = offset;
     }
@@ -123,8 +141,10 @@ public partial class UnitCardProjector : Node
             BaseName = session.Letters.BaseNameFor(character),
             SpriteFolder = CombatBoard.EnemyFolderFor(session, character) ?? "",
         });
-        // The acting hero's card carries the action economy, as FFT's card carries CT and MP.
-        if (character == session.CurrentActor && character.CreatureStats == null)
+        // The command menu's top row shows the commanded hero's actions and reaction.
+        if (character == session.CurrentActor && ActionBar.Visible)
+            view = view with { Reaction = ReactionMark.None };
+        else if (character == session.CurrentActor && character.CreatureStats == null)
             view = view with
             {
                 ActionsRemaining = character.Actions?.TotalActionsRemaining ?? 0,

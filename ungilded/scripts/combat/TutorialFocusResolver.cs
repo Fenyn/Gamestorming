@@ -136,8 +136,14 @@ public partial class TutorialFocusResolver : Node
     {
         switch (target.Part)
         {
-            case FocusPart.ActionPips: AddCardPart(quads, clear, CardFor(target.Unit), c => c.ActionPipsPart); break;
-            case FocusPart.Reaction: AddCardPart(quads, clear, CardFor(target.Unit), c => c.ReactionPart); break;
+            case FocusPart.ActionPips:
+                if (!AddTrackPart(session, target.Unit, quads, clear, ActionBar.Track.SlotsPart))
+                    AddCardPart(quads, clear, CardFor(target.Unit), c => c.ActionPipsPart);
+                break;
+            case FocusPart.Reaction:
+                if (!AddTrackPart(session, target.Unit, quads, clear, ActionBar.Track.ReactionPart))
+                    AddCardPart(quads, clear, CardFor(target.Unit), c => c.ReactionPart);
+                break;
             case FocusPart.HpBar:
                 if (CardFor(target.Unit) is { } heroCard)
                 {
@@ -193,6 +199,15 @@ public partial class TutorialFocusResolver : Node
         return field == CreatureKnowledgeField.Name
             ? Cards.TargetCard.NamePart
             : Cards.TargetCard.KnowledgePart(UnitInspectFactory.CardLabel(field));
+    }
+
+    /// <summary>A part of the action row, when the row on screen is <paramref name="hero"/>'s.</summary>
+    private bool AddTrackPart(CombatSession session, ICharacter? hero, List<Vector2[]> quads, List<Rect2> clear, Control part)
+    {
+        if (!part.IsVisibleInTree() || hero != null && hero != session.CurrentActor) return false;
+        AddPart(quads, part, FocusCardPadding);
+        clear.Add(ActionBar.TrackPanel.GetGlobalRect());
+        return true;
     }
 
     private void AddCardPart(List<Vector2[]> quads, List<Rect2> clear, UnitInspectPanel? card,

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/views/machine_view.gd" id="1_view"]
+
+[sub_resource type="BoxShape3D" id="shape_cell"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_canvas"]
+albedo_color = Color(0.74, 0.66, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_salt"]
+albedo_color = Color(0.8, 0.62, 0.6, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_rope"]
+albedo_color = Color(0.45, 0.35, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_sack"]
+material = SubResource("mat_canvas")
+top_radius = 0.3
+bottom_radius = 0.4
+height = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh_lip"]
+material = SubResource("mat_rope")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.05
+
+[sub_resource type="SphereMesh" id="mesh_lump"]
+material = SubResource("mat_salt")
+radius = 0.09
+height = 0.13
+
+[node name="SaltSack" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_view")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cell")
+
+[node name="Sack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("mesh_sack")
+
+[node name="Lip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("mesh_lip")
+
+[node name="Lump1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.73, 0.04)
+mesh = SubResource("mesh_lump")
+
+[node name="Lump2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.1, 0.72, -0.06)
+mesh = SubResource("mesh_lump")
+
+[node name="Lump3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.02, 0.76, 0.12)
+mesh = SubResource("mesh_lump")

@@ -51,6 +51,9 @@ public static class InputNames
     /// <summary>Godot's built-in cancel action. Listed here so no script carries the literal.</summary>
     public const string UiCancel = "ui_cancel";
 
+    /// <summary>Godot's built-in accept action.</summary>
+    public const string UiAccept = "ui_accept";
+
     /// <summary>Godot's built-in list navigation, read by the menu screens.</summary>
     public const string UiUp = "ui_up";
     public const string UiDown = "ui_down";

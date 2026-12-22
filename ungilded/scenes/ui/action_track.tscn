@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ActionTrack.cs" id="1_at"]
+[ext_resource type="Script" path="res://scripts/ui/ActionGlyph.cs" id="2_ag"]
+
+[sub_resource type="StyleBoxEmpty" id="main"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="note"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 2.0
+bg_color = Color(0.101961, 0.133333, 0.172549, 1)
+border_width_top = 2
+border_color = Color(0.321569, 0.380392, 0.419608, 1)
+
+[node name="ActionTrack" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_at")
+
+[node name="Main" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("main")
+
+[node name="Row" type="HBoxContainer" parent="Main"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Slots" type="HBoxContainer" parent="Main/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Spacer" type="Control" parent="Main/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TrackReaction" type="Control" parent="Main/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("2_ag")
+Shape = 1
+Cell = 2
+
+[node name="NoteRow" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("note")
+
+[node name="Note" type="Label" parent="NoteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CommandKey"
+horizontal_alignment = 2

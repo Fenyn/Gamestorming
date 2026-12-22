@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/StoryWalkSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="2_prologue"]
+
+[node name="StoryWalkSpike" type="Node"]
+script = ExtResource("1_spike")
+PrologueScene = ExtResource("2_prologue")
+ShotDirectory = "res://dev_shots"
+Expected = Array[String](["tutorial_scene1_sewer_banter", "tutorial_scene2_rat_encounter", "run 1", "run 2", "s4_spectacles", "s4_hatch_flooded", "s3_sluice", "s5_gate_locked", "tutorial_scene4_dead_truthseeker", "tutorial_scene5_flanking", "run 3", "s7_dagger", "s8_journal", "tutorial_scene7_boss_chamber", "run 4"])

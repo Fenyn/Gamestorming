@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/recipe_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ferment_must"
+machine = &"fermenter"
+inputs = {
+&"crushed_herb": 2,
+&"water": 2
+}
+outputs = {
+&"must": 2
+}
+seconds = 20.0
+heated = true
+min_temp = 18.0
+max_temp = 35.0

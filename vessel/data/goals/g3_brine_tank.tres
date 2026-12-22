@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 0
+label = "Place a tank"
+keys = "B  3"
+anchor = &"build"
+ids = Array[StringName]([&"tank"])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 6
+label = "Hold 20 brine in tanks"
+hint = "A tank holds 50 flasks of one fluid."
+anchor = &"tank"
+ids = Array[StringName]([&"brine"])
+count = 20.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"g3_brine_tank"
+title = "Brine tank"
+order = 17
+steps = Array[ExtResource("2_step")]([SubResource("s1"), SubResource("s2")])
+reward_coin = 30

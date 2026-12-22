@@ -27,6 +27,19 @@ These apply to prose, dialogue, narration, card text, hovers and any other words
 
 A game's own rule names and keywords (Strike, Shield, Aspect) are labels, so rule 5 does not touch them. A character's voice can break rules 1 to 5 when the break is the voice, and rule 6 covers that.
 
+## Build art against references (every project)
+
+This applies to sprites, animation, 3D models, effects, screens and levels.
+
+1. Before you build, find references and save them in the work folder with their sources. Use two kinds. The first is the project's own approved art, which sets the style. The second is photos, manuals or professional game art, which sets the pose, framing, timing or structure.
+2. Gather a set, not one image. Look at 20 or more candidates on one numbered sheet, keep 5 to 8 that show the same thing from the build's own view, and note what most of them share. One reference can't show which parts matter. The `aseprite-sprite-studio` skill has the steps ("Gathering references") and `scripts/ref_sweep.py` makes the sheet.
+3. Write down what you take from each one. For a pose that means the feet, the weight, where each hand is, how it grips the item, and the angle of the item.
+4. After every round, put the build and its references on one sheet at the same scale. List the differences, fix the largest one and render again.
+5. When you revise existing art, put the current version on that sheet too. A change that loses its style fails, even when the pose is better.
+6. Show me the comparison sheet with the result.
+
+Reference images are for study. Do not copy their pixels into the game unless the licence allows it and I have agreed.
+
 ## Pixel art is drawn by code (every project)
 
 This applies when you draw a sprite from scratch, and when you write a prompt asking an agent to draw one.
@@ -62,16 +75,16 @@ Prototypes can carry a dev-only bug reporter: F1 grabs the frame, Anthony marks 
 ## Codex / Astra access
 
 The `codex@openai-codex` Claude plugin is enabled for this repo. Codex uses
-`gpt-6-astra` by default via `.codex/config.toml` and the existing Codex login.
+`gpt-6.3-astra` by default via `.codex/config.toml` and the existing Codex login.
 
-- From Claude, use `/codex:rescue --model gpt-6-astra <request>` to ask Astra for help.
+- From Claude, use `/codex:rescue --model gpt-6.3-astra <request>` to ask Astra for help.
 - Add `--resume` for a follow-up or `--fresh` for a separate task.
 - Use `/codex:review` for review, `/codex:status` for job status, and `/codex:setup` to check readiness.
 - Use `/codex:transfer` to transfer Claude conversation context to a resumable Codex thread.
-- From PowerShell, `codex -m gpt-6-astra` opens Astra directly in the current directory.
+- From PowerShell, `codex -m gpt-6.3-astra` opens Astra directly in the current directory.
 
 When I ask you to consult Astra, use the Codex plugin with the explicit model
-`gpt-6-astra`. Include relevant context and file paths because a rescue task does
+`gpt-6.3-astra`. Include relevant context and file paths because a rescue task does
 not automatically share the entire Claude conversation. Request investigation
 only unless I ask for changes. Avoid simultaneous edits to the same files.
 

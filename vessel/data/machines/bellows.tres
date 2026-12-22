@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/machine_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://scenes/machines/bellows.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bellows"
+display_name = "Bellows"
+kind = 15
+placeable = true
+price = 15
+boost_seconds = 10.0
+boost_max = 30.0
+boost = 0.3
+scene = ExtResource("2_scene")

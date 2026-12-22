@@ -101,7 +101,7 @@ internal sealed partial class SkillActions
         {
             ActionId = id,
             IsCharacterAbility = owned,
-            Group = ActionMenuGroups.For(id, action),
+            Group = ActionMenuGroups.For(id, action, owned),
             Pinned = ActionMenuGroups.IsPinned(id),
             SignaturePriority = owned ? def?.SignaturePriority ?? 0 : 0,
             BadgeText = AbilityBadges.For(character, id),

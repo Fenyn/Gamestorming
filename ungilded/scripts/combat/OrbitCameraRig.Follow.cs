@@ -10,7 +10,7 @@ namespace Ungilded.Combat;
 /// <see cref="TurnTo(float)"/> eases the yaw for a room change. The field pose (pitch,
 /// distance, field of view) replaces the combat pose; drag orbit still works and yaw snaps come
 /// only from the rotate actions, never from releasing a drag. The zoom reads and writes the
-/// <see cref="CameraZoomSlot.Exploration"/> slot. The WASD pan and the board clamp are off, since the
+/// <see cref="CameraZoomSlot.Exploration"/> slot. The key pan and the board clamp are off, since the
 /// walk actions share those keys. <see cref="Unfollow"/> puts back everything follow mode changed.
 /// </summary>
 public partial class OrbitCameraRig

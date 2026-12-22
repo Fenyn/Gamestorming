@@ -69,7 +69,7 @@ public partial class HudProjector : Node
         bool hero = current is { TeamId: 1 } && current.Health?.IsAlive == true && !session!.CurrentTurnRemoved;
         bool commanding = hero && session!.PlayerTurnActive;
         ActionBar.Visible = commanding && !Selection.PromptOpen && !Selection.Finished && !Selection.IntroPlaying;
-        Cards.RefreshBand();
+        Cards.Refresh();
         RefreshCommandPrompt();
     }
 

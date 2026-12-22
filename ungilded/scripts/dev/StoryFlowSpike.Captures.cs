@@ -25,13 +25,20 @@ public partial class StoryFlowSpike
 
         var intro = Sequences.First(s => s.Backdrop == DialogueBackdrop.Black && IsNarrationOnly(s));
         var narration = director.Narration.Play(intro);
-        for (int page = 1; page <= intro.Lines.Count; page++)
+        int pages = intro.Lines.Sum(l => l.Text.Split(BalancedWrap.ParagraphBreak).Length);
+        for (int page = 1; page <= pages; page++)
         {
             await WaitUntil(() => director.Narration.IsWaiting);
             await WaitSeconds(CaptureSettleSeconds);
             Check($"narration page {page}: the advance mark shows", director.Narration.ShowsAdvanceMark);
             Check($"narration page {page}: text ends {director.Narration.GapAboveMark} px above the mark",
                 director.Narration.GapAboveMark > 0f);
+            Check($"narration page {page}: the text sits inside the lower bar",
+                director.Narration.BottomBarRect.Encloses(director.Narration.PageRect));
+            if (director.Narration.Scenery is { } scenery)
+                Check($"narration page {page}: the whole height of the art shows between the bars",
+                    scenery.Layers.All(l => Mathf.IsEqualApprox(l.Size.Y * l.Scale.Y, director.Narration.PictureRect.Size.Y)
+                        && Mathf.IsZeroApprox(l.Rest.Y)));
             Capture($"narration_{page}.png");
             director.Narration.Advance();
             await WaitUntil(() => !director.Narration.IsWaiting);

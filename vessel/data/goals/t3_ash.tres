@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 2
+label = "Make 2 plant ash"
+hint = "2 herbs make 1 plant ash between 400 and 700 °C."
+anchor = &"calcinator"
+marks = PackedStringArray("garden_bed", "calcinator")
+ids = Array[StringName]([&"plant_ash"])
+count = 2.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 3
+label = "Take the ash"
+tip = "Ash drawer, lower front"
+anchor = &"calcinator"
+marks = PackedStringArray("calcinator")
+ids = Array[StringName]([&"plant_ash"])
+
+[resource]
+script = ExtResource("1_def")
+id = &"t3_ash"
+title = "Ash"
+order = 3
+tutorial = true
+requires = Array[StringName]([&"t2_fire"])
+steps = Array[ExtResource("2_step")]([SubResource("s1"), SubResource("s2")])
+reward_coin = 20

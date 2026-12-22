@@ -290,11 +290,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="ActionBar" parent="HUD/HudRoot" unique_id=1546362475 node_paths=PackedStringArray("DockCard") instance=ExtResource("7_ab")]
+[node name="ActionBar" parent="HUD/HudRoot" unique_id=1546362475 node_paths=PackedStringArray("DockCard", "KeyHints") instance=ExtResource("7_ab")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 DockCard = NodePath("../UnitInspect")
+KeyHints = NodePath("../CommandPrompt")
 
 [node name="ControlPanel" parent="HUD/HudRoot" instance=ExtResource("control_panel")]
 unique_name_in_owner = true

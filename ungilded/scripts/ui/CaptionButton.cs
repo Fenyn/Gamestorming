@@ -60,6 +60,9 @@ public partial class CaptionButton : Button
         if (_icon != null && ActionLabel != null) _icon.Modulate = ActionLabel.GetThemeColor("font_color");
     }
 
+    /// <summary>Exact width in pixels, content clipped to it. 0 sizes the button to its content.</summary>
+    [Export] public float FixedWidth { get; set; }
+
     private Control? _content;
     private float _authoredMinHeight;
 
@@ -79,7 +82,7 @@ public partial class CaptionButton : Button
         if (ActionLabel != null && !string.IsNullOrEmpty(ActionText))
             ActionLabel.Text = ActionText;
         if (KeyLabel != null && !InputAction.IsEmpty)
-            KeyLabel.Text = InputNames.KeyLabelFor(InputAction);
+            Settings.KeyBindings.Watch(this, () => KeyLabel.Text = InputNames.KeyLabelFor(InputAction));
         if (CaptionIcon != null && _content != null)
         {
             _icon = new TextureRect
@@ -139,6 +142,7 @@ public partial class CaptionButton : Button
     {
         if (_content == null) return;
         Vector2 size = _content.GetCombinedMinimumSize() + GetThemeStylebox("normal").GetMinimumSize();
-        CustomMinimumSize = new Vector2(size.X, Mathf.Max(size.Y, _authoredMinHeight));
+        if (FillRow) size.X = _content.GetCombinedMinimumSize().X + 2 * RowInset;
+        CustomMinimumSize = new Vector2(FixedWidth > 0 ? FixedWidth : size.X, Mathf.Max(size.Y, _authoredMinHeight));
     }
 }

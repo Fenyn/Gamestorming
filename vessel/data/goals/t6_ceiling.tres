@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 9
+label = "Buy the High ceiling"
+keys = "B  4"
+hint = "Raises the workshop one cell. An alembic on a firebox is 4 cells tall."
+tip = "Rooms tab, LMB to buy"
+anchor = &"build"
+ids = Array[StringName]([&"high_ceiling"])
+
+[resource]
+script = ExtResource("1_def")
+id = &"t6_ceiling"
+title = "Headroom"
+order = 6
+tutorial = true
+requires = Array[StringName]([&"t5_belt"])
+steps = Array[ExtResource("2_step")]([SubResource("s1")])
+reward_coin = 20

@@ -72,10 +72,39 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// speed so the feet keep pace with the ground.</summary>
     public float AnimationSpeed { get; set; } = 1f;
 
+    /// <summary>Stand and walk with the weapons put away, for art that has those clips. A strike, throw or
+    /// hurt clip in flight finishes first.</summary>
+    public bool AtEase
+    {
+        get => _atEase;
+        set
+        {
+            if (_atEase == value) return;
+            _atEase = value;
+            if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyActing)
+                PlayEnemyAnimation(StanceClip(_enemyDefinition));
+        }
+    }
+    private bool _atEase;
+
+    /// <summary>The clip the body stands or walks with right now.</summary>
+    private StringName StanceClip(EnemySpriteDefinition definition)
+    {
+        var ease = _moving ? definition.EaseMoveAnimation : definition.EaseIdleAnimation;
+        if (_atEase && definition.Frames?.HasAnimation(ease) == true) return ease;
+        return _moving ? definition.MoveAnimation : definition.IdleAnimation;
+    }
+
     /// <summary>World height (m) of a configured ENEMY body, from its texture. 0 until
     /// <see cref="ConfigureEnemy"/> runs; heroes size against their own constant instead.
     /// UnitVisual3D floats the HP bar and name off this, so a tall placeholder reads tall.</summary>
     public float BodyHeight { get; private set; }
+
+    /// <summary>The free hand's pixel in the drawn frame, or null when the art does not place it.</summary>
+    public Vector2I? HandPixel => _enemyDefinition?.HandPixel(_enemyAnimation.Animation, _enemyAnimation.FrameIndex);
+
+    /// <summary>True while the drawn clip holds the free hand on the far side of the body.</summary>
+    public bool HandBehind => _enemyDefinition?.HandBehindAnimations.Contains(_enemyAnimation.Animation) == true;
 
     /// <summary>Heroes play their walk cycle while true, else the static stand frame.</summary>
     public void SetMoving(bool moving)
@@ -84,8 +113,8 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _moving = moving;
         _animFrame = 0;
         _animTimer = 0f;
-        if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyAttacking)
-            PlayEnemyAnimation(moving ? _enemyDefinition.MoveAnimation : _enemyDefinition.IdleAnimation);
+        if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyActing)
+            PlayEnemyAnimation(StanceClip(_enemyDefinition));
     }
 
     public override void _Ready()
@@ -150,7 +179,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _enemyDefinition = null;
         BodyHeight = 0f;
         _enemyAnimation.Clear();
-        _enemyAttacking = false;
+        _enemyActing = false;
         _swing.Stop();
         FlipH = false;
         Offset = Vector2.Zero;
@@ -181,14 +210,14 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _swingSheet = null;
         _swing.Stop();
         _enemyAnimation.Clear();
-        _enemyAttacking = false;
+        _enemyActing = false;
         _enemyDefinition = definition;
         Texture = null;
         Hframes = Vframes = 1;
         Frame = 0;
         BodyHeight = 0;
         if (definition != null) PixelSize = definition.PixelSize;
-        if (definition == null || definition.PixelSize <= 0 || !PlayEnemyAnimation(definition.IdleAnimation))
+        if (definition == null || definition.PixelSize <= 0 || !PlayEnemyAnimation(StanceClip(definition)))
         {
             GD.PushError("Enemy sprite definition requires a valid idle animation and positive pixel size.");
             return;
@@ -209,7 +238,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// <summary>Play any authored clip. Missing movement clips fall back to the authored idle.</summary>
     public bool PlayEnemyAnimation(StringName name)
     {
-        if (_isHero || Frozen || _enemyDefinition == null || _enemyAttacking) return false;
+        if (_isHero || Frozen || _enemyDefinition == null || _enemyActing) return false;
         var definition = _enemyDefinition;
         if (definition.Frames == null) return false;
         if (!_glowEnabled && (name == definition.IdleAnimation || name == definition.MoveAnimation)
@@ -226,13 +255,13 @@ public partial class BillboardSpriteAnimator : Sprite3D
     }
 
     /// <summary>Select the authored unlit rest clip, if this creature has one. A running attack
-    /// finishes first; its recovery then selects the correct resting clip.</summary>
+    /// or hurt clip finishes first; its recovery then selects the correct resting clip.</summary>
     public void SetGlowEnabled(bool enabled)
     {
         if (_glowEnabled == enabled) return;
         _glowEnabled = enabled;
-        if (!_isHero && _enemyDefinition != null && !_enemyAttacking && !Frozen)
-            PlayEnemyAnimation(_moving ? _enemyDefinition.MoveAnimation : _enemyDefinition.IdleAnimation);
+        if (!_isHero && _enemyDefinition != null && !_enemyActing && !Frozen)
+            PlayEnemyAnimation(StanceClip(_enemyDefinition));
     }
 
     private void ApplyEnemyTexture()
@@ -263,11 +292,11 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             if (_enemyDefinition == null) return;
             var previous = _enemyAnimation.Texture;
-            _enemyAnimation.Tick(delta * AnimationSpeed);
-            if (_enemyAttacking && !_enemyAnimation.Playing)
+            _enemyAnimation.Tick(delta * (_enemyActing ? AnimationSpeed * _hurtSpeed : AnimationSpeed));
+            if (_enemyActing && !_enemyAnimation.Playing)
             {
-                _enemyAttacking = false;
-                PlayEnemyAnimation(_moving ? _enemyDefinition.MoveAnimation : _enemyDefinition.IdleAnimation);
+                _enemyActing = false;
+                PlayEnemyAnimation(StanceClip(_enemyDefinition));
             }
             if (_enemyAnimation.Texture != previous)
             {

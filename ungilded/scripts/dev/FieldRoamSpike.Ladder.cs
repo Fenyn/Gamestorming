@@ -26,6 +26,10 @@ public partial class FieldRoamSpike
     [Export] public string HatchExit { get; set; } = "B";
     [Export] public string LandingScreen { get; set; } = "s5_collector_walk";
 
+    /// <summary>The spot that dries the hatch.</summary>
+    [Export] public string LeverScreen { get; set; } = "s3_lower_walkway";
+    [Export] public string LeverSpot { get; set; } = "3";
+
     private async Task CheckFromLadder()
     {
         var director = PrologueScene!.Instantiate<PrologueDirector>();
@@ -114,6 +118,7 @@ public partial class FieldRoamSpike
             field.Roamers.All(r => field.World.FloorOf[r.ScreenId] == floor) && !field.Roamers.Any(r => r.ScreenId == LandingScreen)
             && floor != field.World.FloorOf[LandingScreen]);
 
+        field.MarkPlayed(LeverScreen, LeverSpot);
         // Onto the hatch, past s4's story spot if it lies on the way (its fight wins at once).
         var hatch = field.ExitCentre(HatchScreen, HatchExit);
         walker.Teleport(hatch);

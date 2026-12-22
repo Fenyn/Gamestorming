@@ -12,7 +12,7 @@ public sealed record ResourcePipView(string Name, int Current, int Max);
 public sealed record ActionBarState
 {
     public int ActionsRemaining { get; init; }
-    public int MaxActions { get; init; } = 3;
+    public TurnActionsView Turn { get; init; } = new();
     public bool CanStrike { get; init; }
     public bool CanRaiseShield { get; init; }
     public bool HasShield { get; init; }
@@ -23,6 +23,9 @@ public sealed record ActionBarState
 
     /// <summary>Hero sheet id for the bar portrait. Empty for a creature.</summary>
     public string ActorId { get; init; } = "";
+
+    /// <summary>The hero's class, heading its own abilities. Empty for a creature.</summary>
+    public string ClassName { get; init; } = "";
 
     public int Hp { get; init; }
     public int MaxHp { get; init; }

@@ -6,9 +6,9 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>
-/// The command menu for the active ally, a slate panel beside the hero card: class resource pips
-/// when the hero has any, then any pinned rows (Stand, Escape), Move,
-/// Strike, the Attack, Defend, Skills, Items and Spells sub-menus, Delay and End Turn. Every entry
+/// The command menu for the active ally, a slate panel beside the hero card: the turn's actions, class
+/// resource pips when the hero has any, then any pinned rows (Stand, Escape), Move,
+/// Strike, the Spells, Abilities, Skills and Items sub-menus, Delay and End Turn. Every entry
 /// can carry a player hotkey (<see cref="HotkeyBinds"/>). The <see cref="DecisionSlot"/> (forecast)
 /// sits apart at the bottom centre, between the unit cards.
 /// Renders from <see cref="ActionBarState"/> and raises intent events only. Hotkeys gate on
@@ -20,6 +20,9 @@ public partial class ActionBar : Control
     [Export] public PackedScene? ResourcePipScene { get; set; }
     [Export] public StringName ResourcePipFilled { get; set; } = "";
     [Export] public StringName ResourcePipSpent { get; set; } = "";
+
+    /// <summary>The button hints along the bottom edge. They hide while a sub-menu covers them.</summary>
+    [Export] public CommandPromptView? KeyHints { get; set; }
 
     /// <summary>Height of every menu and sub-menu row. 28 centres the 18 px font with 5 px each side.</summary>
     [Export] public float RowHeight { get; set; } = 28f;
@@ -37,10 +40,6 @@ public partial class ActionBar : Control
     public event Action<string, int, int>? SpellRankPressed;
     /// <summary>Raised with the skill action id when a skill chip is pressed.</summary>
     public event Action<string>? SkillChipPressed;
-
-    /// <summary>Raised with the action cost of the spell or ability row under the pointer (0 when
-    /// none), so the actor card can hollow the pips it would spend.</summary>
-    public event Action<int>? SpendPreviewed;
 
     private Control _stack = null!;
     private Control _header = null!;
@@ -96,17 +95,17 @@ public partial class ActionBar : Control
         _strikeBtn = GetNode<CaptionButton>("%StrikeButton");
         _delayBtn = GetNode<CaptionButton>("%DelayButton");
         _endBtn = GetNode<CaptionButton>("%EndButton");
-        _groupButtons[ActionMenuGroup.Attack] = GetNode<CaptionButton>("%AttackButton");
-        _groupButtons[ActionMenuGroup.Defend] = GetNode<CaptionButton>("%DefendButton");
+        _groupButtons[ActionMenuGroup.Spells] = GetNode<CaptionButton>("%SpellsButton");
+        _groupButtons[ActionMenuGroup.Abilities] = GetNode<CaptionButton>("%AbilitiesButton");
         _groupButtons[ActionMenuGroup.Skills] = GetNode<CaptionButton>("%SkillsButton");
         _groupButtons[ActionMenuGroup.Items] = GetNode<CaptionButton>("%ItemsButton");
-        _groupButtons[ActionMenuGroup.Spells] = GetNode<CaptionButton>("%SpellsButton");
         _bar = GetNode<Control>("%Bar");
         _flyout = GetNode<ChipFlyout>("%Flyout");
         _pinned = GetNode<ChipFlyout>("%PinnedActions");
         Decision = GetNode<DecisionSlot>("%DecisionSlot");
         _hud = HudRoot.Find(this);
         _hotkeys = new HotkeyBinds(HotkeyFile);
+        Settings.KeyBindings.Watch(this, () => _reservedKeys = null);
 
         var captions = new List<CaptionButton> { _moveBtn, _strikeBtn, _delayBtn, _endBtn };
         foreach (var (group, button) in _groupButtons)
@@ -135,6 +134,7 @@ public partial class ActionBar : Control
 
         if (_hud != null)
             _hud.ModalChanged += modal => { if (modal) CloseFlyout(); };
+        WireTracks();
         WireHover();
         WireDock();
     }
@@ -209,6 +209,7 @@ public partial class ActionBar : Control
     public void Render(ActionBarState state)
     {
         _state = state;
+        RenderTracks(state.Turn);
         RenderResources(state);
         Decision.SetMoveRestriction(state.MoveRestriction);
 
@@ -258,7 +259,6 @@ public partial class ActionBar : Control
             pips.SizeFlagsVertical = SizeFlags.ShrinkCenter;
             pips.SetActionEconomy(resource.Current, resource.Max);
         }
-        // The hero card shows the name and action pips; the header carries only class resources.
         _header.Visible = state.ResourcePips.Count > 0;
         _resources.TooltipText = state.Resources;
     }

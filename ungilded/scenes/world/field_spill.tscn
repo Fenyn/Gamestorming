@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+; Water falling over the lip between two channel tiles, one tile wide. y = 0 is the upper surface
+; and the lower side is -Z.
+
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_water_0.png" id="1_p0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_water_1.png" id="2_p1"]
+
+; The pour's lower rows with its splash: the part as tall as the drop.
+[sub_resource type="AtlasTexture" id="fall_0"]
+atlas = ExtResource("1_p0")
+region = Rect2(0, 20, 39, 26)
+
+[sub_resource type="AtlasTexture" id="fall_1"]
+atlas = ExtResource("2_p1")
+region = Rect2(0, 20, 39, 26)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("fall_0")}, {"duration": 1.0, "texture": SubResource("fall_1")}],
+"loop": true,
+"name": &"pour",
+"speed": 5.0
+}]
+
+[node name="FieldSpill" type="Node3D"]
+
+[node name="Pour0" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.42, -0.27, -0.060)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 0
+
+[node name="Pour1" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.28, -0.27, -0.072)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 1
+
+[node name="Pour2" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.14, -0.27, -0.060)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 0
+
+[node name="Pour3" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.00, -0.27, -0.072)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 1
+
+[node name="Pour4" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.14, -0.27, -0.060)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 0
+
+[node name="Pour5" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.28, -0.27, -0.072)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 1
+
+[node name="Pour6" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.42, -0.27, -0.060)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"
+frame = 0

@@ -17,6 +17,8 @@ public sealed record ActionDetail
     public bool IsGranted { get; init; }
     public ActionUseKind Use { get; init; }
     public int? ActionCost { get; init; }
+    /// <summary>The fewest and most actions, when the player picks how many to spend.</summary>
+    public (int Least, int Most)? CostRange { get; init; }
     public IReadOnlyList<string> Traits { get; init; } = Array.Empty<string>();
     public IReadOnlyList<ActionDetailField> Fields { get; init; } = Array.Empty<ActionDetailField>();
     public string Description { get; init; } = "";

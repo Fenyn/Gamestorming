@@ -13,7 +13,7 @@ public partial class KeyLegend : GridContainer
     /// token that is not an input action (mouse and camera bindings) renders as written.</summary>
     [Export] public string[] Rows { get; set; } = System.Array.Empty<string>();
 
-    public override void _Ready() => Build();
+    public override void _Ready() => Settings.KeyBindings.Watch(this, Build);
 
     private void Build()
     {

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="GoalDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/goal_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://core/defs/goal_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2_step")
+kind = 10
+label = "Pick 4 herbs"
+hint = "A picked bed grows its 3 herbs back in 40 s."
+anchor = &"garden_bed"
+marks = PackedStringArray("garden_bed")
+ids = Array[StringName]([&"herb"])
+count = 4.0
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_step")
+kind = 0
+label = "Place a mortar bench"
+keys = "B"
+hint = "B opens the build menu."
+tip = "Machines tab, Mortar bench"
+anchor = &"build"
+ids = Array[StringName]([&"mortar_bench"])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_step")
+kind = 2
+label = "Grind 2 herbs"
+hint = "4 turns of the pestle grind one herb."
+anchor = &"mortar_bench"
+marks = PackedStringArray("mortar_bench")
+ids = Array[StringName]([&"crushed_herb"])
+count = 2.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"t1_mortar"
+title = "Herbs"
+order = 1
+tutorial = true
+steps = Array[ExtResource("2_step")]([SubResource("s0"), SubResource("s1"), SubResource("s2")])
+reward_coin = 10

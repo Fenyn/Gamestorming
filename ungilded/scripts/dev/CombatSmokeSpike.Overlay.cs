@@ -30,7 +30,7 @@ public partial class CombatSmokeSpike
         bands.Visible = bandsVisible;
     }
 
-    /// <summary>Open one command sub-menu ("Attack"), save the board, and close it again.</summary>
+    /// <summary>Open one command sub-menu ("Abilities"), save the board, and close it again.</summary>
     private async Task CaptureMenuGroup(CombatScene scene, string group, string path)
     {
         if (scene.CommandBar.CommandParts(group).FirstOrDefault() is not Button row)
@@ -46,8 +46,8 @@ public partial class CombatSmokeSpike
             actor.Conditions.AddCondition(definition);
             concealed = actor.Conditions.GetCondition(definition);
             scene.Controller?.RefreshState();
-            Check("a concealed hero has Hide in the Defend sub-menu", scene.Session.PlayerActions.GetSkillEntries(actor)
-                .Any(e => e.ActionId == "hide" && e.Group == ActionMenuGroup.Defend && e.Castable));
+            Check("a concealed hero has Hide in the Abilities sub-menu", scene.Session.PlayerActions.GetSkillEntries(actor)
+                .Any(e => e.ActionId == "hide" && e.Group == ActionMenuGroup.Abilities && e.Castable));
         }
         row.ButtonPressed = true;
         await WaitSeconds(.3f);

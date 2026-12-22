@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 using Ungilded.Autoload;
+using Ungilded.Settings;
 
 namespace Ungilded.Story;
 
@@ -23,6 +24,10 @@ public partial class DialogueBox : CanvasLayer
     [Export] public Array<SpeakerPortraits> Portraits { get; set; } = new();
 
     [Export] public float CharactersPerSecond { get; set; } = 40f;
+
+    /// <summary>Multipliers on <see cref="CharactersPerSecond"/> for the Slow and Fast text speeds.</summary>
+    [Export] public float SlowTextRate { get; set; } = 0.5f;
+    [Export] public float FastTextRate { get; set; } = 2f;
 
     [Export] public StringName SpeechVariation { get; set; } = "";
 
@@ -150,7 +155,13 @@ public partial class DialogueBox : CanvasLayer
     public override void _Process(double delta)
     {
         if (!IsRevealing) return;
-        SetRevealed(_revealed + (float)delta * CharactersPerSecond);
+        SetRevealed(UserSettings.TextSpeed switch
+        {
+            TextSpeed.Instant => _length,
+            TextSpeed.Slow => _revealed + (float)delta * CharactersPerSecond * SlowTextRate,
+            TextSpeed.Fast => _revealed + (float)delta * CharactersPerSecond * FastTextRate,
+            _ => _revealed + (float)delta * CharactersPerSecond,
+        });
     }
 
     public override void _Input(InputEvent @event)

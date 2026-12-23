@@ -2,7 +2,14 @@
 
 ; One FFT-style timeline row: the turn number, then a portrait tile framed in the team colour
 ; with the HP strip under it. Condition marks sit beside the tile. The name is kept as a hidden
-; label: it feeds the tooltip and the spikes, and the unit card shows it on hover.
+; label: it feeds the tooltip and the spikes, and the unit card shows it on hover. AutoTag marks a
+; hero on autobattle and stops it when clicked.
+
+[sub_resource type="StyleBoxFlat" id="auto_tag"]
+bg_color = Color(0.070588, 0.094118, 0.129412, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="auto_tag_hover"]
+bg_color = Color(1, 0.980392, 0.921569, 1)
 
 [node name="TimelineTile" type="HBoxContainer"]
 mouse_filter = 2
@@ -59,6 +66,25 @@ layout_mode = 2
 theme_type_variation = &"LetterBadgeLabel"
 text = "A"
 horizontal_alignment = 1
+
+[node name="AutoTag" type="Button" parent="Frame/Column/Portrait"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+tooltip_text = "Autobattle is on. Click to stop it."
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+theme_override_colors/font_hover_color = Color(0.180392, 0.141176, 0.094118, 1)
+theme_override_colors/font_pressed_color = Color(0.180392, 0.141176, 0.094118, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("auto_tag")
+theme_override_styles/hover = SubResource("auto_tag_hover")
+theme_override_styles/pressed = SubResource("auto_tag_hover")
+text = "Auto"
 
 [node name="HpBar" type="ProgressBar" parent="Frame/Column"]
 unique_name_in_owner = true

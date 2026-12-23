@@ -106,6 +106,9 @@ public partial class TerrainStage : Node3D
     /// dressing (<see cref="DressingContext.Torches"/>).</summary>
     public IReadOnlyList<AuthoredTorch>? FieldTorches { get; set; }
 
+    /// <summary>Which fires the next builds burn (<see cref="DressingContext.TorchMode"/>).</summary>
+    public TorchMode TorchMode { get; set; }
+
     /// <summary>Board rects of the rooms that place their torches by hand
     /// (<see cref="DressingContext.AuthoredRooms"/>), or null.</summary>
     public IReadOnlyList<Rect2I>? FieldAuthoredRooms { get; set; }
@@ -126,6 +129,9 @@ public partial class TerrainStage : Node3D
 
     /// <summary>Ladders and stairs in board tiles (<see cref="DressingContext.Climbs"/>), or null.</summary>
     public IReadOnlyList<ClimbSite>? FieldClimbs { get; set; }
+
+    /// <summary>Tiles of basins a flood can fill, in board tiles (<see cref="DressingContext.Basins"/>), or null.</summary>
+    public IReadOnlySet<Vector2I>? FieldBasins { get; set; }
 
     /// <summary>Authored interactables and chests in board tiles (<see cref="DressingContext.Props"/>), or null.</summary>
     public IReadOnlyList<PropSite>? FieldProps { get; set; }
@@ -252,9 +258,10 @@ public partial class TerrainStage : Node3D
                 _look == null ? null : ring => _look.HaloShade(ring));
             if (_trees != null) AddChild(_trees);
 
+            _look?.LightForLantern(TorchMode == TorchMode.RulesOnly);
             _look?.Dress(new DressingContext(layout, skirt, _skirtHeights, theme.HeightScale,
                 cutaway != null ? _cutaway : null, FieldDressing, FieldTorches, FieldAuthoredRooms,
-                FieldClimbs, FieldProps));
+                FieldClimbs, FieldProps, FieldBasins, TorchMode));
         }
 
         ApplyBackdrop(layout != null ? id : null, width, height);

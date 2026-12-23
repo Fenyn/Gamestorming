@@ -48,6 +48,11 @@ public partial class SpellVfxRange : Node
         ResetButton.Pressed += () => { RepeatButton.ButtonPressed = false; Start(); };
         Start();
         SetupControls();
+        if (OS.GetCmdlineUserArgs().Contains("--hd-vfx-test"))
+        {
+            GetWindow().SetFlag(Window.Flags.NoFocus, true);
+            _ = RunHdChecks();
+        }
         if (OS.GetCmdlineUserArgs().Contains("--range-camera-test"))
         {
             GetWindow().SetFlag(Window.Flags.NoFocus, true);
@@ -77,6 +82,23 @@ public partial class SpellVfxRange : Node
             stage.DefaultLook = LitLook;
             stage.GetNode<MeshInstance3D>(stage.PlaceholderFloorPath).MaterialOverride = LitFloor;
         }
+        if (OS.GetCmdlineUserArgs().Contains("--day"))
+        {
+            var stage = _combat.GetNode<Ungilded.Terrain.TerrainStage>("%TerrainStage");
+            stage.DefaultLook = GD.Load<PackedScene>("res://scenes/looks/forest.tscn");
+            stage.GetNode<MeshInstance3D>(stage.PlaceholderFloorPath).MaterialOverride =
+                new StandardMaterial3D { AlbedoColor = new Color(0.78f, 0.74f, 0.62f), Roughness = 0.9f };
+        }
+        else if (Hd && !OS.GetCmdlineUserArgs().Contains("--lit"))
+        {
+            var stage = _combat.GetNode<Ungilded.Terrain.TerrainStage>("%TerrainStage");
+            stage.GetNode<MeshInstance3D>(stage.PlaceholderFloorPath).MaterialOverride = new StandardMaterial3D
+            {
+                AlbedoTexture = GD.Load<Texture2D>("res://assets/textures/terrain/sewer/floor_a.png"),
+                TextureFilter = BaseMaterial3D.TextureFilterEnum.Nearest,
+                Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 0.5f, Roughness = 0.85f,
+            };
+        }
         AddChild(_combat);
         _combat.StartEncounter(BuildSetup(DataManager.Instance!, first));
         if (AutoMode)
@@ -86,7 +108,7 @@ public partial class SpellVfxRange : Node
             _combat.GetNode<CanvasLayer>("%HUD").Hide();
             _combat.GetNode<GridInput3D>("%GridInput").ProcessMode = ProcessModeEnum.Disabled;
         }
-        if (OS.GetCmdlineUserArgs().Any(arg => arg is "--layered-vfx-test" or "--occlusion-vfx-test"))
+        if (OS.GetCmdlineUserArgs().Any(arg => arg is "--layered-vfx-test" or "--occlusion-vfx-test" or "--hd-vfx-test"))
             _combat.GetNode<GridInput3D>("%GridInput").ProcessMode = ProcessModeEnum.Disabled;
         Status.Text = $"{SpellVfxCatalog.SpellIds.Count()} spells / 4 traditions";
     }

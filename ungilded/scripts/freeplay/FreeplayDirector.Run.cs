@@ -96,6 +96,7 @@ public partial class FreeplayDirector
     private void ShowParty(FreeplayRun run)
     {
         bool busy = run.Defeated || run.Drafts.Count > 0 || run.Current != null && !run.CurrentResolved;
+        bool ill = Session.Heroes.Any(hero => !hero.Health.IsDead && TreatDiseaseActivity.Diseases(hero).Any());
         foreach (var h in Session.Heroes)
         {
             // unconscious.json "You can't act": a hero who can't act shows its actions as unavailable.
@@ -107,8 +108,11 @@ public partial class FreeplayDirector
                     + string.Join(" · ", Enumerable.Range(1, spells.HighestSlotRank).Select(r => spells.IsPreparedCaster
                         ? spells.LeveledSpells.Count(s => !s.Spell.IsFocusSpell && s.Spell.SpellLevel == r) : spells.GetCurrentSlots(r)))
                 : "";
+            var diseases = Ungilded.Combat.AfflictionLabels.Lasting(h);
             card.Present(h.Name, FreeplayRoster.Find(h.Id).Class, h.Health.CurrentHP, h.Health.MaxHP, casting,
-                FreeplayLights.Label(h), FreeplayLights.Tooltip(h), Ungilded.Combat.ConditionMarks.For(h));
+                FreeplayLights.Label(h), FreeplayLights.Tooltip(h), Ungilded.Combat.ConditionMarks.For(h),
+                string.Join("\n", diseases.Select(d => $"{Ungilded.Combat.AfflictionLabels.Name(d)} · {Ungilded.Combat.AfflictionLabels.NextSave(d)}")),
+                string.Join("\n", diseases.Select(d => $"{d.Definition.Name}: {Ungilded.Combat.AfflictionLabels.Hover(d)}")));
             if (h.Spellcasting != null)
                 Button(card.Actions, "Spells", () => ShowExplorationSpells(h.Id),
                     "Cast spells outside combat. Only on the map, before choosing the next node.",
@@ -117,7 +121,7 @@ public partial class FreeplayDirector
                 Button(card.Actions, "Prepare", () => ShowPreparation(h.Id),
                     "Fill spell slots from the spellbook. Slots change after a rest.", run.Defeated || run.Drafts.Count > 0 || !acts);
             Button(card.Actions, "Drink potion", () => { Session.Drink(h.Id); Save(); ShowRun(); },
-                "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated || !acts);
+                "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated || !FreeplaySession.CanDrink(h));
             if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(h, "scoundrels-surprise"))
                 Button(card.Actions, "Disguise · 10 min", () => { Session.PrepareDisguise(h.Id); Save(); ShowRun(); },
                     "Use a disguise kit to prepare a disguise. Creatures check it when combat begins.",
@@ -128,6 +132,8 @@ public partial class FreeplayDirector
                 Button(card.Actions, "False Faith", () => ShowFalseFaith(h.Id), "Pray to Droskar for 1 hour to use another deity's symbol and prayers.", idle);
             if (PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
                 Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", idle);
+            if (ill && PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
+                Button(card.NextActions, "Treat Disease", () => ShowTreatDisease(h.Id), $"Attempt a Medicine check to help one party member's next save. Takes {TreatDiseaseTime}.", idle);
             if (h.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.SacredGroundFeature>().Any())
                 Button(card.Actions, "Sacred Ground", () => ShowSacredGround(h.Id), "Pray for 1 minute, then remain in the area for 10 minutes to regain HP equal to the caster's level.",
                     idle || !Session.CanUseSacredGround(h.Id));

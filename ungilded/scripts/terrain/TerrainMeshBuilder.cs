@@ -179,12 +179,12 @@ public static class TerrainMeshBuilder
             ground.SetShaderParameter(MassVoidUniform, MapMaterials.ToGodot(mass.Void));
         }
 
-        return Assemble(ctx, bakedGround, collisionOnly, options?.WaterFlow ?? Vector2.Zero);
+        return Assemble(ctx, bakedGround, collisionOnly, options?.WaterFlow ?? Vector2.Zero, options?.Field == true);
     }
 
     // ────────────────────────────── Mesh assembly ──────────────────────────────
 
-    private static Result Assemble(TerrainBuildContext ctx, Material? bakedGround, bool collisionOnly, Vector2 waterFlow)
+    private static Result Assemble(TerrainBuildContext ctx, Material? bakedGround, bool collisionOnly, Vector2 waterFlow, bool field)
     {
         var layout = ctx.Layout;
         var visual = new ArrayMesh { ResourceName = $"terrain_{layout.Name ?? "map"}" };
@@ -199,7 +199,7 @@ public static class TerrainMeshBuilder
         {
             if (buffer.IsEmpty || collisionOnly) continue;
 
-            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, waterFlow));
+            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, waterFlow, field));
 
             vertexCount += buffer.VertexCount;
             triangleCount += buffer.TriangleCount;
@@ -218,10 +218,10 @@ public static class TerrainMeshBuilder
         };
     }
 
-    private static Material MaterialFor(MapThemeDefinition theme, PaletteKey key, Material? bakedGround, Vector2 waterFlow) => key.Kind switch
+    private static Material MaterialFor(MapThemeDefinition theme, PaletteKey key, Material? bakedGround, Vector2 waterFlow, bool field) => key.Kind switch
     {
         FaceKind.Top when key.Surface != SurfaceType.Water && bakedGround != null => bakedGround,
-        FaceKind.Top => MapMaterials.Top(theme, key.Surface, waterFlow),
+        FaceKind.Top => MapMaterials.Top(theme, key.Surface, waterFlow, field),
         FaceKind.Wall => MapMaterials.Wall(theme, key.Surface),
         FaceKind.Void when theme.VoidColor is { } dark => MapMaterials.Void(dark),
         FaceKind.Void => bakedGround ?? MapMaterials.Top(theme, SurfaceType.Stone),

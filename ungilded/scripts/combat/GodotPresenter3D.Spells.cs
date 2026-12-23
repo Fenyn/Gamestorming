@@ -13,10 +13,13 @@ namespace Ungilded.Combat;
 public sealed partial class GodotPresenter3D
 {
     private const float SpellPopupClearance = 1.0f;
+    private const float WallSceneMetres = 4f;
     private const float SpellContactClearance = 0.25f;
     private EncounterEvents? _spellEvents;
     private SpellVfxLibrary? _spellLibrary;
     private readonly HashSet<DamageResult> _spellDamage = new();
+    /// <summary>Damage whose creature already reacted as the effect landed.</summary>
+    private readonly HashSet<DamageResult> _spellStruck = new();
     private readonly HashSet<HealingOutcome> _spellHealing = new();
     private readonly List<HealingOutcome> _pendingSpellHealing = new();
     private readonly HashSet<(ActionOccurrence Action, int Target)> _spellRecipients = new();
@@ -33,6 +36,7 @@ public sealed partial class GodotPresenter3D
         {
             events.SpellResolved += OnSpellResolved;
             events.OnOutcome += OnSpellOutcome;
+            events.ActionCommitted += OnActionCommitted;
         }
     }
 
@@ -42,6 +46,8 @@ public sealed partial class GodotPresenter3D
         {
             _spellEvents.SpellResolved -= OnSpellResolved;
             _spellEvents.OnOutcome -= OnSpellOutcome;
+            _spellEvents.ActionCommitted -= OnActionCommitted;
+            _lastAction = _areaShown = null;
         }
         _spellEvents = null;
         _spellLibrary = null;
@@ -51,6 +57,7 @@ public sealed partial class GodotPresenter3D
     private void ClearSpellOutcomes()
     {
         _spellDamage.Clear();
+        _spellStruck.Clear();
         _spellHealing.Clear();
         _pendingSpellHealing.Clear();
         _spellRecipients.Clear();
@@ -79,6 +86,7 @@ public sealed partial class GodotPresenter3D
             if (!TryPlaySpellEffect(cue, completed.Caster, delay, out var effect)) continue;
             if (occurrence != null && cue.Target != null) _spellRecipients.Add((occurrence, cue.Target.UniqueId));
             foreach (var damage in cue.Damage) _spellDamage.Add(damage);
+            LandSpell(effect, cue, completed);
             foreach (var healed in _pendingSpellHealing.Where(healed => ReferenceEquals(healed.Target, cue.Target)
                 && InCast(healed)))
                 _spellHealing.Add(healed);
@@ -104,6 +112,18 @@ public sealed partial class GodotPresenter3D
             float width = cue.Tiles.Max(t => t.x) - cue.Tiles.Min(t => t.x) + 1;
             float depth = cue.Tiles.Max(t => t.y) - cue.Tiles.Min(t => t.y) + 1;
             scale = Mathf.Clamp(Mathf.Max(width, depth) * 0.5f, 0.6f, 2.5f);
+            if (cue.FootprintRadius > 0) scale = Mathf.Max(0.5f, Mathf.Max(width, depth) * 0.5f / cue.FootprintRadius);
+            if (cue.Burst is { } burst && cue.FootprintRadius > 0)
+            {
+                // Walls and the board edge trim the tiles, so the drawn burst keeps the rule's own circle.
+                position = new(burst.Corner.x, position.Y, burst.Corner.y);
+                scale = burst.RadiusTiles / cue.FootprintRadius;
+            }
+            if (cue.Stretch is { } piece)
+            {
+                position = new(piece.X, position.Y, piece.Z);
+                scale = piece.Length / WallSceneMetres;
+            }
         }
         else
         {
@@ -132,6 +152,7 @@ public sealed partial class GodotPresenter3D
             var direction = effect.GroundPosition - source.Position;
             effect.CastYaw = Mathf.Atan2(direction.X, direction.Z);
         }
+        if (cue.Stretch != null) effect.CastYaw = cue.Stretch.Yaw;
         _popupLayer.AddChild(effect);
         return true;
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Ungilded.Presets;
@@ -8,11 +9,11 @@ namespace Ungilded.Combat;
 
 internal static class FeatAi
 {
-    internal static async Task Act(ICharacter actor,PlayerActionExecutor executor)
+    internal static async Task Act(ICharacter actor,PlayerActionExecutor executor,Func<bool> stopped)
     {
         foreach(var id in new[]{"root-to-life","hunters-aim","deadly-aim","psi-strikes","renewed-vigor","spell-parry","reinforce-eidolon"})
         {
-            if (actor.Health?.IsAlive!=true) return;
+            if (actor.Health?.IsAlive!=true || stopped()) return;
             if (!RosterFeats.Has(actor,id)) continue;
             if (id == "renewed-vigor")
             {

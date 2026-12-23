@@ -159,6 +159,17 @@ internal static partial class SkillActionCatalog
         },
         new SkillActionDefinition
         {
+            // sewer-ooze.json: "A creature can spend an Interact action to clean someone off."
+            Id = CleanOffAction.Id, SignaturePriority = 5,
+            Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile, TargetsEnemies = false,
+            Factory = () => new CleanOffAction(), RangeTiles = _ => 1,
+            ShowWhen = actor => Soiled(actor).Any(),
+            TargetFilter = (_, actor) => target => new CleanOffAction().CanPerform(actor, target),
+            HoverFacts = SoiledFacts,
+            NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
             Id = "quick-vial", SignaturePriority = 15,
             Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
             Factory = () => new QuickAlchemyAction
@@ -294,6 +305,14 @@ internal static partial class SkillActionCatalog
             .Concat(CombatantQuery.TargetsInRange(registry, actor, 1, enemies: true))
             .Where(creature => wake.CanPerform(actor, creature));
     }
+
+    /// <summary><paramref name="actor"/> and the allies beside it with filth on them.</summary>
+    internal static IEnumerable<ICharacter> Soiled(ICharacter actor)
+        => CombatantQuery.TargetsInRange(CombatantQuery.RegistryOf(actor), actor, 1, enemies: false).Append(actor).Distinct()
+            .Where(creature => CleanOffRules.CanBeCleaned(creature));
+
+    internal static string SoiledFacts(ICharacter actor)
+        => string.Join("\n", Soiled(actor).Select(creature => $"{creature.Name}: -{CleanOffRules.PenaltyFeet(creature)} ft Speed."));
 
     /// <summary>The creatures whose grab or restraint holds <paramref name="actor"/>, each once.</summary>
     internal static HashSet<ICharacter> EscapeHolders(ICharacter actor)

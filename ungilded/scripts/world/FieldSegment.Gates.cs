@@ -72,6 +72,7 @@ public partial class FieldSegment
     {
         GD.Print($"[FieldSegment] exit {screen}:{exitId} is shut");
         ShowLabel(ExitData(screen, exitId).Keyed ? LockedText : FloodedText, at);
+        NoteDrowned(screen, exitId, at);
         GateRefused?.Invoke(screen, exitId);
     }
 
@@ -100,6 +101,7 @@ public partial class FieldSegment
                 if (exit.GateSpot == null || !_links.TryGetValue((id, exit.Id), out var link)) continue;
                 if (link.Kind == SegmentLinkKind.Seam && IsGated(id, exit.Id)) AddBars(id, def, exit);
                 if (link.Kind != SegmentLinkKind.Climb) continue;
+                AddTide(id, def, exit);
                 if (State.DrainedExits.Contains((id, exit.Id))) AddSpills(id, def, exit);
                 else AddFlood(id, def, exit);
             }

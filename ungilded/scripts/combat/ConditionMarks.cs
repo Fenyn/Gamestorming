@@ -22,7 +22,7 @@ public static class ConditionMarks
             .OrderBy(c => Rank(c.Definition.Condition))
             .ThenBy(c => Name(c.Definition))
             .Select(c => new ConditionMarkView(IconKey(c), Label(character, c),
-                c.Definition.HasValue ? c.Value : 0, c.Definition.Description ?? ""))
+                c.Definition.HasValue ? c.Value : 0, Description(c)))
             .ToArray() ?? Array.Empty<ConditionMarkView>();
 
     /// <summary>Marks for conditions at the values given, not the tracker's current ones: the
@@ -35,8 +35,12 @@ public static class ConditionMarks
             .OrderBy(s => Rank(s.Instance.Definition.Condition))
             .ThenBy(s => Name(s.Instance.Definition))
             .Select(s => new ConditionMarkView(IconKey(s.Instance), Label(s.Instance, s.Value),
-                s.Instance.Definition.HasValue ? s.Value : 0, s.Instance.Definition.Description ?? ""))
+                s.Instance.Definition.HasValue ? s.Value : 0, Description(s.Instance)))
             .ToArray();
+
+    /// <summary>What an affliction's stage does and its next save; for the rest, the condition's rules.</summary>
+    private static string Description(ConditionInstance instance)
+        => AfflictionLabels.Of(instance) is { } affliction ? AfflictionLabels.Hover(affliction) : instance.Definition.Description ?? "";
 
     private static string Label(ConditionInstance instance, int value)
     {

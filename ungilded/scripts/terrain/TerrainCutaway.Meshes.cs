@@ -39,13 +39,13 @@ public partial class TerrainCutaway
     }
 
     /// <summary>One flat quad per tile the camera or a reveal can take down, of one kind (stub or
-    /// dropped), at its stub top, its UV 0..1 across the tile. The stub caps show only while cut
+    /// dropped), at its stub top, its UV 0..1 across the tile. Returns how many. The stub caps show only while cut
     /// (their shader checks the texel); the dark floor needs no check, because a standing wall
     /// covers it.</summary>
-    private void AddLayer(string name, CutawayMap map, Vector2 origin, Material? material, bool deep,
+    private int AddLayer(string name, CutawayMap map, Vector2 origin, Material? material, bool deep,
         System.Func<int, float> height)
     {
-        if (material == null) return;
+        if (material == null) return 0;
         var buffer = new MeshBuffer(withUv: true, withColor: false);
         int tiles = 0;
         for (int y = 0; y < map.Height; y++)
@@ -58,8 +58,7 @@ public partial class TerrainCutaway
                     new Vector3(x + 1, top, y + 1), new Vector3(x, top, y + 1));
                 tiles++;
             }
-        if (!deep) CapTiles = tiles;
-        if (buffer.IsEmpty) return;
+        if (buffer.IsEmpty) return 0;
         var mesh = new MeshInstance3D
         {
             Name = name,
@@ -69,5 +68,6 @@ public partial class TerrainCutaway
         };
         AddChild(mesh);
         _meshes.Add(mesh);
+        return tiles;
     }
 }

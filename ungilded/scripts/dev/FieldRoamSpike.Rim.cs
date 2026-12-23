@@ -9,9 +9,9 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// The scene-lit rim side by side (sewer review round 4, item 1). With <c>--rim-options</c> after
-/// <c>--</c>, rendered, the spike holds the party and stands three roamers: one on the floor in front
-/// of a lit-room torch, so the torch is behind it as the camera sees it; one <see cref="RimFrontMetres"/>
-/// beyond the party, so the party's lantern lights it from the front; and one in a dark room. It
+/// <c>--</c>, rendered, the spike holds the party and stands three roamers: one <see cref="RimFrontMetres"/>
+/// before the party, so the lantern is behind it as the camera sees it; one as far beyond the party, so
+/// the lantern lights it from the front; and one in a dark room. It
 /// frames each in turn at the dialogue close-up's distance and saves the three crops as
 /// <see cref="RimSheetFile"/>, then the spike stops.
 /// </summary>
@@ -20,14 +20,8 @@ public partial class FieldRoamSpike
     [Export] public string RimSheetFile { get; set; } = "r4_rim_light.png";
     [Export] public Vector2I RimSheetCell { get; set; } = new(620, 349);
 
-    /// <summary>Metres from the torch's wall foot toward the camera the back-lit rat stands.</summary>
-    [Export] public float RimTorchMetres { get; set; } = 1.2f;
-
-    /// <summary>Metres beyond the party, away from the camera, the front-lit rat stands.</summary>
+    /// <summary>Metres from the party the back-lit and the front-lit rats stand.</summary>
     [Export] public float RimFrontMetres { get; set; } = 2f;
-
-    /// <summary>Least metres from the party to the back-lit rat, past the lantern's reach.</summary>
-    [Export] public float RimClearOfLanternMetres { get; set; } = 5f;
 
     /// <summary>Metres from the party to the dark-room rat, give or take one.</summary>
     [Export] public float RimDarkMetres { get; set; } = 8f;
@@ -50,7 +44,7 @@ public partial class FieldRoamSpike
         toward = toward.Normalized();
         if (Staging(field, rats[0], lit, toward) is not { } stage)
         {
-            Check($"rim light: a torch in {lit} with floor in front of it, a party tile and a dark-room tile", false);
+            Check($"rim light: a party tile in {lit} with floor before and beyond it, and a dark-room tile", false);
             return;
         }
         field.Held = true;
@@ -64,12 +58,12 @@ public partial class FieldRoamSpike
             rat.SetShade(i < 2 ? 1f : field.RoamerDimShade);
         }
         field.Camera.SnapToFollowTarget();
-        GD.Print($"[FieldRoam] rim light: party {stage.Party}, torch-behind rat {stage.Back}, front-lit rat {stage.Front} "
+        GD.Print($"[FieldRoam] rim light: party {stage.Party}, lantern-behind rat {stage.Back}, front-lit rat {stage.Front} "
             + $"({Plane(rats[1].GlobalPosition - walker.GlobalPosition).Length():0.0} m), dark rat {stage.Dark} "
-            + $"({Plane(rats[2].GlobalPosition - walker.GlobalPosition).Length():0.0} m), torch at {stage.Torch}");
+            + $"({Plane(rats[2].GlobalPosition - walker.GlobalPosition).Length():0.0} m)");
 
         var frames = new List<(string Label, Image Frame)>();
-        var labels = new[] { "torch behind", "lit from the front", "unlit room" };
+        var labels = new[] { "lantern behind", "lit from the front", "unlit room" };
         for (int i = 0; i < 3; i++)
         {
             var side = field.Camera.Camera.GlobalBasis.X * 0.5f;
@@ -80,28 +74,19 @@ public partial class FieldRoamSpike
         await SaveSheet(frames, ShotDirectory, RimSheetFile, 3, RimSheetCell);
     }
 
-    /// <summary>A lit-room torch with open floor <see cref="RimTorchMetres"/> in front of it toward the
-    /// camera; a party tile past the lantern's reach from there with open floor
-    /// <see cref="RimFrontMetres"/> beyond it; and a dark room's floor tile about
-    /// <see cref="RimDarkMetres"/> from the party.</summary>
-    private (PF2eVec Party, PF2eVec Back, PF2eVec Front, PF2eVec Dark, Vector3 Torch)? Staging(
+    /// <summary>A party tile with open floor <see cref="RimFrontMetres"/> toward the camera and as far
+    /// beyond, and a dark room's floor tile about <see cref="RimDarkMetres"/> from it.</summary>
+    private (PF2eVec Party, PF2eVec Back, PF2eVec Front, PF2eVec Dark)? Staging(
         FieldSegment field, FieldRoamer roamer, string lit, Vector3 toward)
     {
         var mine = Tiles(field, roamer, lit).ToHashSet();
-        foreach (var (light, room) in field.TorchRooms)
+        foreach (var party in mine.OrderBy(t => t.y).ThenBy(t => t.x))
         {
-            if (room != lit || !IsInstanceValid(light)) continue;
-            var torch = light.GlobalPosition;
-            var back = Tile(torch + toward * RimTorchMetres);
-            if (!mine.Contains(back)) continue;
-            foreach (var party in mine.OrderBy(t => t.y).ThenBy(t => t.x))
-            {
-                if (Distance(party, back) < RimClearOfLanternMetres) continue;
-                var front = Tile(new Vector3(party.x + 0.5f, 0f, party.y + 0.5f) - toward * RimFrontMetres);
-                if (!mine.Contains(front) || Distance(front, back) < RimClearOfLanternMetres) continue;
-                var dark = DarkTile(field, party, lit);
-                if (dark is { } d) return (party, back, front, d, torch);
-            }
+            var at = new Vector3(party.x + 0.5f, 0f, party.y + 0.5f);
+            var back = Tile(at + toward * RimFrontMetres);
+            var front = Tile(at - toward * RimFrontMetres);
+            if (!mine.Contains(back) || !mine.Contains(front)) continue;
+            if (DarkTile(field, party, lit) is { } dark) return (party, back, front, dark);
         }
         return null;
     }

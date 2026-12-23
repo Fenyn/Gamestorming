@@ -1,3 +1,4 @@
+using System.Linq;
 using Ungilded.UI;
 using Godot;
 using PF2e.Core;
@@ -140,6 +141,7 @@ public partial class UnitCardProjector : Node
             Letter = session.Letters.LetterFor(character),
             BaseName = session.Letters.BaseNameFor(character),
             SpriteFolder = CombatBoard.EnemyFolderFor(session, character) ?? "",
+            SharingText = session.Grid.SharingWith(character) is { Count: > 0 } others ? $"Same square: {string.Join(", ", others.Select(o => o.Name))}" : "",
         });
         // The command menu's top row shows the commanded hero's actions and reaction.
         if (character == session.CurrentActor && ActionBar.Visible)

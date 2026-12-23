@@ -1,0 +1,122 @@
+using Ungilded.UI;
+using Godot;
+using PF2e.Companions;
+
+namespace Ungilded.Combat;
+
+/// <summary>How much of a token the player's side may see.</summary>
+public enum TokenPresence
+{
+    /// <summary>Drawn whole.</summary>
+    Shown,
+    /// <summary>An invisible ally: drawn see-through.</summary>
+    Translucent,
+    /// <summary>A hidden foe: the body is gone and the board marks its square instead.</summary>
+    SquareOnly,
+    /// <summary>An undetected foe: nothing is drawn and it cannot be picked.</summary>
+    Hidden,
+}
+
+/// <summary>
+/// Rule state the token shows on top of its character: detection (<see cref="TokenPresence"/>), a
+/// polymorph form tint, a side change (Bind Undead) and the familiar's stand-in sprite. The board's
+/// rule views decide the state; the token only draws it.
+/// </summary>
+public partial class UnitVisual3D
+{
+    /// <summary>Sprite folder a familiar uses. Its own art does not exist yet.</summary>
+    [Export(PropertyHint.Dir)] public string FamiliarSpriteFolder { get; set; } = "";
+
+    /// <summary>Scale on the familiar's stand-in sprite, so it reads as Tiny beside a Small one.</summary>
+    [Export(PropertyHint.Range, "0.2,1,0.05")] public float FamiliarSpriteScale { get; set; } = 0.65f;
+
+    /// <summary>How see-through an invisible ally is drawn (GeometryInstance3D.transparency).</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float InvisibleTransparency { get; set; } = 0.55f;
+
+    /// <summary>Multiplied into the sprite's rest tint while the creature is in a polymorph form.</summary>
+    [Export] public Color FormTint { get; set; } = new(0.82f, 0.74f, 1f);
+
+    public TokenPresence Presence { get; private set; } = TokenPresence.Shown;
+
+    /// <summary>True while the form tint is applied.</summary>
+    public bool FormShown { get; private set; }
+
+    private Color _lookTint = Colors.White;
+    private int _shownTeam;
+
+    private bool IsFamiliar => FamiliarBond.OfCreature(_character) != null;
+
+    /// <summary>The familiar's sprite folder, or null when this is not a familiar or none is set.</summary>
+    private string? FamiliarFolder => !string.IsNullOrEmpty(FamiliarSpriteFolder) && IsFamiliar ? FamiliarSpriteFolder : null;
+
+    /// <summary>Shrink the stand-in sprite after the folder is configured.</summary>
+    private void ApplyFamiliarScale()
+    {
+        if (FamiliarFolder == null) return;
+        _sprite.Scale *= FamiliarSpriteScale;
+        _hpBarY *= FamiliarSpriteScale;
+    }
+
+    private HiddenTag3D? _hiddenTag;
+    private bool _hiddenHovered;
+
+    /// <summary>The tag the hidden square shows ("3A"), or empty while the square is not marked.</summary>
+    public string HiddenTagText => _hiddenTag is { Visible: true } tag ? tag.Text : "";
+
+    /// <summary>Brighten the hidden square's tag while the pointer is on the square.</summary>
+    public void SetHiddenHover(bool hovered)
+    {
+        if (_hiddenHovered == hovered) return;
+        _hiddenHovered = hovered;
+        RefreshHiddenTag();
+    }
+
+    /// <summary>The timeline number and letter, or the letter alone off the timeline.</summary>
+    private void RefreshHiddenTag()
+    {
+        _hiddenTag ??= GetNodeOrNull<HiddenTag3D>("%HiddenTag");
+        if (_hiddenTag == null) return;
+        if (Presence == TokenPresence.SquareOnly && !_dead)
+            _hiddenTag.ShowTag(TimelineNumberText.Length > 0 ? TimelineNumberText : _letter, _hiddenHovered);
+        else _hiddenTag.HideTag();
+    }
+
+    public void SetPresence(TokenPresence presence)
+    {
+        if (_character == null || presence == Presence) return;
+        Presence = presence;
+        RefreshHiddenTag();
+        bool body = presence is TokenPresence.Shown or TokenPresence.Translucent;
+        if (_lift != null) _lift.Visible = body;
+        if (_shadow != null) _shadow.Visible = body;
+        _ring.Visible = body && !_walking && !_ringHidden;
+        _sprite.Transparency = presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
+        if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence != TokenPresence.Hidden);
+    }
+
+    /// <summary>Tint the body while the creature holds a polymorph form.</summary>
+    public void ShowForm(bool inForm)
+    {
+        if (_character == null || inForm == FormShown) return;
+        FormShown = inForm;
+        _restTint = inForm ? _lookTint * FormTint : _lookTint;
+        if (_dead) return;
+        _modulateTween?.Kill();
+        _sprite.Modulate = _restTint;
+    }
+
+    /// <summary>Recolour the ring, the outline and the HP plate when the creature changes sides.
+    /// SetTeamColor replaces the ring's material, so the ring is laid on the board again.</summary>
+    public void RefreshTeam(Ungilded.Terrain.TerrainHeightMap height)
+    {
+        if (_character == null || _shownTeam == _character.TeamId) return;
+        _shownTeam = _character.TeamId;
+        var team = _character.TeamId == 1 ? UiColors.Ally : UiColors.Enemy;
+        _ring.SetTeamColor(team);
+        var board = IsInsideTree() ? GlobalTransform * Transform.AffineInverse() : Transform3D.Identity;
+        _ring.SetSurface(_character.GridPosition, _character.TileWidth, height, board);
+        _ring.SetActive(ShownActive);
+        _sprite.SetSilhouetteColor(team with { A = SilhouetteAlpha });
+        _hpBar.SetTeam(team);
+    }
+}

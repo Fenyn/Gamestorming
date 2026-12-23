@@ -27,7 +27,7 @@ public partial class TutorialFocusResolver : Node
 
     /// <summary>The Journal button in the log heading. An export, not a %-name: the button is added
     /// inside the instanced log scene, and a unique name there is not found in an exported build.</summary>
-    [Export] public Button JournalButton { get; set; } = null!;
+    [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
 
     [Export] public UnitCardProjector Cards { get; set; } = null!;
     [Export] public TargetingPresenter Targeting { get; set; } = null!;
@@ -176,7 +176,7 @@ public partial class TutorialFocusResolver : Node
                 clear.Add(TurnBar.ContentRect);
                 if (CardFor(target.Unit) is { } conditionCard) clear.Add(conditionCard.GetGlobalRect());
                 break;
-            case FocusPart.JournalButton: AddPart(quads, JournalButton.IsVisibleInTree() ? JournalButton : null); break;
+            case FocusPart.JournalButton: AddPart(quads, HeroFaces.Journal.IsVisibleInTree() ? HeroFaces.Journal : null); break;
             case FocusPart.MoveBand:
                 AddTiles(quads, Targeting.LastBands.Keys.Concat(session.Tutorial?.MoveTiles ?? TutorialBridge.NoTiles).Distinct().ToArray());
                 break;

@@ -16,7 +16,10 @@ namespace Ungilded.Dev;
 /// </summary>
 public static class CutawaySight
 {
-    public readonly record struct Blocked(string Unit, PF2eVec Tile, bool ByPillar);
+    public readonly record struct Blocked(string Unit, PF2eVec Tile, bool ByPillar, bool ByLedge);
+
+    /// <summary>Corner units (1 m) ground stands above a figure before its edge counts as a ledge.</summary>
+    private const int LedgeUnits = 8;
 
     private const float Step = 0.04f;
     private const float Reach = 16f;
@@ -37,14 +40,15 @@ public static class CutawaySight
         foreach (var (name, tile) in standing)
         {
             var from = new Vector3(tile.x + 0.5f, boardHeights.CenterY(tile) + pointHeight, tile.y + 0.5f);
-            if (Blocker(skirt, map, open, heightScale, from, camera, tile, quadrant, wallHeightUnits) is { } pillar)
-                hidden.Add(new Blocked(name, tile, pillar));
+            if (Blocker(skirt, map, open, heightScale, from, camera, tile, quadrant, wallHeightUnits) is { } by)
+                hidden.Add(new Blocked(name, tile, by.Pillar, by.Ledge));
         }
         return hidden;
     }
 
-    /// <summary>Null when the line is clear; else whether the first blocker is a low wall.</summary>
-    private static bool? Blocker(SkirtResult skirt, CutawayMap map, HashSet<(int X, int Y)> openPillars, float heightScale,
+    /// <summary>Null when the line is clear; else whether the first blocker is a low wall. A line only
+    /// cut stubs on a ledge block reports the ledge: the higher ground they stand on hides as much.</summary>
+    private static (bool Pillar, bool Ledge)? Blocker(SkirtResult skirt, CutawayMap map, HashSet<(int X, int Y)> openPillars, float heightScale,
         Vector3 from, Vector3 camera, PF2eVec own, int quadrant, int wallHeightUnits)
     {
         var layout = skirt.Layout;
@@ -52,18 +56,33 @@ public static class CutawaySight
         var direction = (camera - from).Normalized();
         var flat = new Vector2(direction.X, direction.Z).Length();
         int view = CutawayMap.View(quadrant, CutawayMap.Slant(Mathf.RadToDeg(Mathf.Atan2(Mathf.Abs(direction.X), Mathf.Abs(direction.Z)))));
+        int floor = layout.GetCornerHeights(own.x + margin, own.y + margin).MaxHeight;
+        (bool Pillar, bool Ledge)? found = null;
         for (float t = Step; t * flat < Reach; t += Step)
         {
             var p = from + direction * t;
             int sx = Mathf.FloorToInt(p.X) + margin, sy = Mathf.FloorToInt(p.Z) + margin;
-            if (!layout.IsInBounds(sx, sy)) return null;
+            if (!layout.IsInBounds(sx, sy)) return found;
             if (sx - margin == own.x && sy - margin == own.y) continue;
             if (layout.GetTile(sx, sy) != TileRole.Wall) continue;
             bool cut = map.IsCutFrom(sx, sy, view) || openPillars.Contains((sx, sy));
             int top = cut ? map.StubTop(sx, sy) : layout.GetCornerHeights(sx, sy).MaxHeight;
             if (p.Y >= top * heightScale) continue;
-            return map.IsLowWall(sx, sy);
+            if (!cut || !OnLedge(layout, sx, sy, top, floor)) return (map.IsPillar(sx, sy), false);
+            found = (false, true);
         }
-        return null;
+        return found;
+    }
+
+    /// <summary>Ground or water within <see cref="LedgeUnits"/> under the wall's stub, and <see cref="LedgeUnits"/>
+    /// or more above <paramref name="floor"/>, touches wall tile (x, y).</summary>
+    private static bool OnLedge(MapLayout layout, int x, int y, int stub, int floor)
+    {
+        for (int oy = -1; oy <= 1; oy++)
+            for (int ox = -1; ox <= 1; ox++)
+                if (layout.IsInBounds(x + ox, y + oy) && layout.GetTile(x + ox, y + oy) is not (TileRole.Wall or TileRole.Empty)
+                    && layout.GetCornerHeights(x + ox, y + oy).MaxHeight is var ground && stub - ground is >= 0 and <= LedgeUnits && ground - floor >= LedgeUnits)
+                    return true;
+        return false;
     }
 }

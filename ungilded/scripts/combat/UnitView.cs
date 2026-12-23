@@ -35,6 +35,9 @@ public sealed record UnitView
     public bool IsPickable { get; init; }
     public int Initiative { get; init; }
 
+    /// <summary>A hero on autobattle: the tile carries the "Auto" tag, which stops it.</summary>
+    public bool Autobattle { get; init; }
+
     /// <summary>Current/max HP for the chip's thin fill strip. Both 0 when unknown (Health-less).</summary>
     public int Hp { get; init; }
     public int MaxHp { get; init; }

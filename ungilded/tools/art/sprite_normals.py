@@ -26,6 +26,8 @@ PROLOGUE = [
     "assets/sprites/heroes/friend",
     "assets/sprites/heroes/player_v2",
     "assets/sprites/heroes/friend_v2",
+    "assets/sprites/heroes/player_v3",
+    "assets/sprites/heroes/friend_v3",
     "assets/sprites/enemies/rat_v1",
     "assets/sprites/enemies/rat_v2",
     "assets/sprites/enemies/rat_v3",

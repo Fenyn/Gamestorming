@@ -16,9 +16,10 @@ namespace Ungilded.Dev;
 /// <summary>
 /// Rendered only. Starts each Prologue board in the combat scene, waits for the first hero turn and
 /// saves the default view to <c>sewer_e1.png</c> .. <c>sewer_e4.png</c>, then the whole board from
-/// each of the four snapped camera yaws (<c>sewer_e1_yaw45.png</c> ..), then four close-ups: the
-/// Encounter 1 channel, the Encounter 4 sludge band, its south culvert and a torch-lit wall. Checks
-/// the dressing (torches, the Encounter 4 sigil, sludge pipes and culvert lintels, the marked
+/// each of the four snapped camera yaws (<c>sewer_e1_yaw45.png</c> ..), then three close-ups: the
+/// Encounter 1 channel, the Encounter 4 sludge band and its south culvert. The boards burn no torch, as
+/// in the Prologue (<see cref="Combat.CombatScene.LanternOnly"/>). Checks the lantern's room light and
+/// the dressing (the Encounter 4 sigil, sludge pipes and culvert lintels, the marked
 /// outfalls, grates and skeleton), the authored halo (passages and channels that reach the rim, the
 /// footbridge, the apse steps and the rising entry), and the cutaway: from every snapped yaw, at the
 /// default and the lowest pitch, no full-height wall stands between the camera and a unit. Low walls
@@ -39,7 +40,6 @@ public partial class SewerLookShotSpike : SpikeBase
     /// <summary>Camera for the close-ups: dolly factor, then yaw and pitch in degrees.</summary>
     [Export] public float CloseDolly { get; set; } = 0.45f;
     [Export] public Vector2 SludgeOrbit { get; set; } = new(60f, 38f);
-    [Export] public Vector2 WallOrbit { get; set; } = new(90f, 30f);
     [Export] public Vector2 ChannelOrbit { get; set; } = new(20f, 42f);
     [Export] public Vector2 CulvertOrbit { get; set; } = new(45f, 30f);
 
@@ -82,15 +82,10 @@ public partial class SewerLookShotSpike : SpikeBase
             if (scene == null) continue;
             var dressing = Dressing(scene);
             var stage = scene.GetNode<TerrainStage>("%TerrainStage");
-            bool torchesOn = dressing?.TorchesEnabled == true;
-            if (torchesOn) Check($"E{n} sewer dressing hung torches", Named(dressing, "WallTorch") > 0);
-            else GD.Print($"[torches] E{n}: torches off");
+            Check($"E{n} no torch burns on the board ({Named(dressing, "WallTorch")})", Named(dressing, "WallTorch") == 0);
             await WaitSeconds(SettleSeconds);
             Check($"E{n} capture saved", Save($"sewer_e{n}.png"));
-            int lit = dressing?.Torches.Count(t => stage.Cutaway?.IsShown(t) ?? true) ?? 0;
-            GD.Print($"[torches] E{n}: {lit} of {dressing?.Torches.Count ?? 0} stand in the opening view's cut, "
-                + $"{(TorchInView(dressing, stage.Cutaway) != null ? "one in frame" : "none in frame")}");
-            if (n == 4 && torchesOn) Check("E4 a torch stands in the opening view's cut", lit > 0);
+            Check($"E{n} the Friend's lantern lights the board with shadows", RoomLight(scene) is { ShadowEnabled: true });
             await PrintFrameTime(n);
             Check($"E{n} the Friend carries the one lantern", Lanterns(scene) == 1);
             CheckOpeningSight(n, scene, stage);
@@ -98,7 +93,7 @@ public partial class SewerLookShotSpike : SpikeBase
             if (n == 1)
             {
                 scene.SetHudVisible(false);
-                if (torchesOn) await CheckFlicker(dressing, stage.Cutaway);
+                await CheckFlicker(scene);
                 await FriendCloseUps(scene);
                 await LitShots(scene);
             }
@@ -125,13 +120,6 @@ public partial class SewerLookShotSpike : SpikeBase
                 Check("culvert close-up saved", Save("sewer_culvert.png"));
                 await FlowFrames(scene, "e4", new Vector3(6.5f, 0f, 0.5f), CulvertOrbit);
                 await FlowFrames(scene, "e4_north", new Vector3(6.5f, 0f, 11.5f), CulvertOrbit);
-                var torch = dressing?.FindChildren("*WallTorch*", "", true, false).OfType<Node3D>()
-                    .Where(t => stage.Cutaway?.IsShown(t) ?? true).OrderBy(t => t.GlobalPosition.X).FirstOrDefault();
-                if (torch != null)
-                {
-                    await CloseUp(scene, torch.GlobalPosition with { Y = 0f }, WallOrbit);
-                    Check("torch wall close-up saved", Save("sewer_torch.png"));
-                }
             }
             scene.EndHostedEncounter();
             scene.QueueFree();
@@ -139,9 +127,9 @@ public partial class SewerLookShotSpike : SpikeBase
         }
     }
 
-    // ─────────────────────────── torch flicker ───────────────────────────
+    // ─────────────────────────── lantern flicker ───────────────────────────
 
-    /// <summary>Seconds of torch light the flicker check samples.</summary>
+    /// <summary>Seconds of lantern light the flicker check samples.</summary>
     [Export] public float FlickerSampleSeconds { get; set; } = 3f;
 
     /// <summary>Fastest energy change, as a share of the light's mean energy per second.</summary>
@@ -150,34 +138,17 @@ public partial class SewerLookShotSpike : SpikeBase
     /// <summary>Most turns of the energy curve per second (a 1 Hz breath turns twice).</summary>
     [Export] public float FlickerMaxTurnsPerSecond { get; set; } = 2.5f;
 
-    /// <summary>Seconds between frames of the torch sequence UNGILDED_TORCH_FRAMES saves.</summary>
-    [Export] public float TorchFrameSeconds { get; set; } = 0.1f;
-
-    /// <summary>Samples the torch light for <see cref="FlickerSampleSeconds"/> and checks that it
-    /// breathes: a slow rate of change and few turns. With UNGILDED_TORCH_FRAMES set it
-    /// also saves the close-up every <see cref="TorchFrameSeconds"/> as <c>sewer_torch_seq_NN.png</c>.</summary>
-    private async Task CheckFlicker(Node? dressing, TerrainCutaway? cutaway)
+    /// <summary>Samples the lantern's room light for <see cref="FlickerSampleSeconds"/> and checks that it
+    /// breathes: a slow rate of change and few turns.</summary>
+    private async Task CheckFlicker(CombatScene scene)
     {
-        var torch = TorchInView(dressing, cutaway);
-        if (torch == null) { Check("a torch shows in the opening view", false); return; }
-        var light = torch.FindChildren("*", nameof(OmniLight3D), true, false).OfType<FlickerLight>().FirstOrDefault();
-        if (light == null) { Check("the torch has a flicker light", false); return; }
-        await FaceTorch(torch);
-        Check("torch flame close-up saved", Save("sewer_torch_flame.png"));
-        bool frames = !string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("UNGILDED_TORCH_FRAMES"));
+        if (RoomLight(scene) is not { } light) { Check("the lantern has a flicker light", false); return; }
         var samples = new List<(float Time, float Energy)>();
-        float nextFrame = 0f;
-        int frame = 0;
         // Time runs on the process delta, the clock the light advances on. The spike resumes before
         // the light processes the frame, so the next sample holds this frame's step.
         for (float t = 0f; t < FlickerSampleSeconds;)
         {
             samples.Add((t, light.LightEnergy));
-            if (frames && t >= nextFrame)
-            {
-                Save($"sewer_torch_seq_{frame++:00}.png");
-                nextFrame += TorchFrameSeconds;
-            }
             float step = (float)GetProcessDeltaTime();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             t += step;
@@ -190,35 +161,18 @@ public partial class SewerLookShotSpike : SpikeBase
             if ((samples[i - 1].Energy - samples[i - 2].Energy) * (samples[i].Energy - samples[i - 1].Energy) < 0f) turns++;
         float span = samples[^1].Time - samples[0].Time;
         GD.Print($"[flicker] {samples.Count} samples over {span:0.00} s, energy {samples.Min(s => s.Energy):0.000}..{samples.Max(s => s.Energy):0.000}, mean {mean:0.000}, fastest change {rate:P0}/s, {turns} turns");
-        Check($"the torch light changes at most {FlickerMaxRate:P0} a second ({rate:P0})", rate <= FlickerMaxRate);
-        Check($"the torch light turns at most {FlickerMaxTurnsPerSecond:0.#} times a second ({turns / span:0.0})",
+        Check($"the lantern light changes at most {FlickerMaxRate:P0} a second ({rate:P0})", rate <= FlickerMaxRate);
+        Check($"the lantern light turns at most {FlickerMaxTurnsPerSecond:0.#} times a second ({turns / span:0.0})",
             turns / span <= FlickerMaxTurnsPerSecond);
     }
 
     /// <summary>Dolly of the flame close-up.</summary>
     [Export] public float FlameDolly { get; set; } = 0.45f;
 
-    /// <summary>The torch nearest the middle of the screen in the current view, or null.</summary>
-    private Node3D? TorchInView(Node? dressing, TerrainCutaway? cutaway)
-    {
-        var camera = GetViewport().GetCamera3D();
-        var screen = GetViewport().GetVisibleRect();
-        bool OnScreen(Node3D t) => !camera.IsPositionBehind(t.GlobalPosition) && screen.HasPoint(camera.UnprojectPosition(t.GlobalPosition));
-        return dressing?.FindChildren("*WallTorch*", "", true, false).OfType<Node3D>()
-            .Where(t => (cutaway?.IsShown(t) ?? true) && OnScreen(t))
-            .OrderBy(t => camera.UnprojectPosition(t.GlobalPosition).DistanceTo(screen.GetCenter()))
-            .FirstOrDefault();
-    }
-
-    /// <summary>Close in on the torch from the current yaw and pitch.</summary>
-    private async Task FaceTorch(Node3D torch)
-    {
-        var rig = Rig();
-        if (rig == null) return;
-        rig.FocusForInspection(torch.GlobalPosition);
-        rig.SetDolly(FlameDolly);
-        await WaitSeconds(rig.FocusSeconds + SettleSeconds);
-    }
+    /// <summary>The room light of the carried lantern while it burns, or null.</summary>
+    private static FlickerLight? RoomLight(Node scene)
+        => scene.FindChildren("*", nameof(Sprite3D), true, false).OfType<HandLantern>()
+            .Select(l => l.RoomLight).FirstOrDefault(l => l.IsVisibleInTree());
 
     // ─────────────────────────── lantern and frame time ───────────────────────────
 
@@ -436,6 +390,7 @@ public partial class SewerLookShotSpike : SpikeBase
     {
         var scene = CombatScene!.Instantiate<CombatScene>();
         AddChild(scene);
+        scene.LanternOnly = true;
         scene.StartEncounter(battle.BuildSetup(CombatSeed));
         for (float waited = 0; !scene.IsPlayerTurn && waited < TurnWaitSeconds; waited += PollSeconds)
             await WaitSeconds(PollSeconds);

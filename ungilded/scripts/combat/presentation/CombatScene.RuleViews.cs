@@ -1,3 +1,4 @@
+using PF2e.Actions;
 using PF2e.Companions;
 using PF2e.Spellcasting.Summoning;
 using PF2e.Spellcasting.Sustain;
@@ -64,6 +65,7 @@ public partial class CombatScene
         var creature = companion.Creature;
         session.AdoptSummon(creature);
         if (_board.Units.For(creature) == null) AddUnitVisual(creature);
+        _presenter.PlaySummoning(spell.Action as SpellCastAction, spell.Caster, creature);
         _ruleViews?.MarkTokensDirty();
     }
 

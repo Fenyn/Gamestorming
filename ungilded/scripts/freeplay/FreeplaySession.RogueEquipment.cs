@@ -8,15 +8,18 @@ public sealed partial class FreeplaySession
 {
     private void AdvanceEquipmentTime(TimeSpan elapsed)
     {
+        var diseases = DiseaseStages();
         FreeplayPlayingCards.Advance(Heroes, elapsed); ItemRules.AdvanceTime(Heroes, elapsed);
         foreach (var hero in Heroes)
-        { WatchYourBackRules.AdvanceTime(hero, elapsed); hero.Combat.Rage.AdvanceTime(elapsed); TemporaryImmunityRules.AdvanceTimers(hero, elapsed); }
+        { WatchYourBackRules.AdvanceTime(hero, elapsed); hero.Combat.Rage.AdvanceTime(elapsed); }
         // Exploration has no reaction prompt owner. Saves and damage resolve synchronously here.
         foreach (var hero in Heroes) PoisonAfflictionRules.AdvanceAsync(Exploration, hero, elapsed).GetAwaiter().GetResult();
         // Conditions run on out of combat: frightened drops, timers run out, persistent damage ticks and rolls its flat
         // check. Its damage reactions take the AI's choice, as poison saves do here.
         using (Exploration.Enter()) PassConditionTime(elapsed);
         AdvanceExplorationTime(elapsed);
+        NoteTolls(); NoteCare();
+        NoteDiseases(diseases);
         LoseIfEveryHeroDead();
     }
     public bool PrepareDisguise(string heroId)

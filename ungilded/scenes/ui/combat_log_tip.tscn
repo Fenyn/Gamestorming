@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3]
+
+; The breakdown of a figure in the log. CombatLogTip fills Parts, one value and one label a row.
+
+[ext_resource type="Script" path="res://scripts/ui/CombatLogTip.cs" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="2_body"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="3_bold"]
+
+[sub_resource type="StyleBoxFlat" id="box"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.070588, 0.094118, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.321569, 0.380392, 0.419608, 1)
+
+[sub_resource type="LabelSettings" id="value"]
+font = ExtResource("3_bold")
+font_size = 27
+font_color = Color(0.909804, 0.92549, 0.913725, 1)
+
+[sub_resource type="LabelSettings" id="part"]
+font = ExtResource("2_body")
+font_size = 27
+font_color = Color(0.909804, 0.92549, 0.913725, 1)
+
+[node name="CombatLogTip" type="PanelContainer" node_paths=PackedStringArray("Parts", "SumValue", "SumLabel")]
+visible = false
+z_index = 5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("box")
+script = ExtResource("1")
+Parts = NodePath("Col/Parts")
+SumValue = NodePath("Col/Sum/Value")
+SumLabel = NodePath("Col/Sum/Label")
+ValueStyle = SubResource("value")
+PartStyle = SubResource("part")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Parts" type="GridContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Rule" type="PanelContainer" parent="Col"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"RuleLine"
+
+[node name="Sum" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Value" type="Label" parent="Col/Sum"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+label_settings = SubResource("value")
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="Col/Sum"]
+layout_mode = 2
+label_settings = SubResource("part")

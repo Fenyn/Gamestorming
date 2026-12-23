@@ -216,7 +216,10 @@ public static class GridMapLayoutReader
                     throw new InvalidOperationException(
                         $"Screen '{scene.ScreenId}': pack '{mark.Name}' belongs to spot '{mark.Spot}', which it does not have.");
                 var facing = mark.Facing >= 0 && mark.Facing < FaceSteps.Length ? FaceSteps[mark.Facing] : new PF2eVec(0, 0);
-                packs.Add(new ScreenPackData(mark.Name, tile, mark.Creature, mark.Spot, facing));
+                PF2eVec? grate = mark.GrateOffset == Vector2I.Zero ? null : new PF2eVec(tile.x + mark.GrateOffset.X, tile.y + mark.GrateOffset.Y);
+                if (grate is { } g && !layout.IsInBounds(g.x, g.y))
+                    throw new InvalidOperationException($"Screen '{scene.ScreenId}': pack '{mark.Name}' comes from {g}, off the screen.");
+                packs.Add(new ScreenPackData(mark.Name, tile, mark.Creature, mark.Spot, facing, grate));
             }
         return packs;
     }

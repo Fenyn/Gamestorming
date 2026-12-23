@@ -57,6 +57,21 @@ public sealed partial class GodotPresenter3D
         await Delay(flight, paced: false);
     }
 
+    /// <summary>Send a clip's own projectile from the body to the target and hold for its flight.</summary>
+    private async Task ThrowSprite(UnitVisual3D thrower, BattleEvent evt, PackedScene scene, Vector3 from)
+    {
+        if (!TryGet(evt.Target, out var struck) || !GodotObject.IsInstanceValid(struck)
+            || !GodotObject.IsInstanceValid(_popupLayer) || !_popupLayer.IsInsideTree()) return;
+        var shot = scene.Instantiate<SpriteThrow>();
+        shot.Start = _popupLayer.ToLocal(from);
+        shot.End = struck.Position + Vector3.Up * struck.HpBarHeight * ImpactHeightFraction;
+        shot.BodyPixelSize = thrower.SpritePixelSize;
+        shot.Hits = evt.Degree is not { } degree || degree >= PF2e.Data.DegreeOfSuccess.Success;
+        float flight = shot.FlightSeconds;
+        SpawnFx(shot, thrower, thrower.Position);
+        await Delay(flight, paced: false);
+    }
+
     /// <summary>Height of the drawn board surface at a board-space point: the terrain triangle there,
     /// or the top of the masonry where the wall cut takes it down this frame.</summary>
     private float SurfaceY(Vector3 at)

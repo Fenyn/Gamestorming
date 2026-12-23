@@ -223,7 +223,6 @@ public partial class Follower : Node3D
     {
         IsMoving = moving;
         if (_actor == null) return;
-        _actor.Sprite.SetMoving(moving);
-        _actor.Sprite.AnimationSpeed = moving && ClipSpeed > 0f ? speed / ClipSpeed : 1f;
+        _actor.Sprite.SetPace(moving, speed, ClipSpeed);
     }
 }

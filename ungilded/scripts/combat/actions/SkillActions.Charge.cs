@@ -27,7 +27,7 @@ internal sealed partial class SkillActions
     /// <summary>Sudden Charge against the foe occupying <paramref name="tile"/>.</summary>
     internal Task<ActionExecutionResult> ExecuteSuddenChargeTile(ICharacter actor, PF2eVec tile)
     {
-        var target = _grid.GetGroundOccupant(tile);
+        var target = Shared.At(tile, GetSkillTargets(actor, "sudden-charge").Creatures.Contains);
         if (target == null || target.Health == null || target.Health.IsDead)
             return Task.FromResult(ActionExecutionResult.Rejected);
         return ExecuteSuddenCharge(actor, target);

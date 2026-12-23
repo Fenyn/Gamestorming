@@ -1,50 +1,31 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
+
+; One action in the combat log. CombatLogEntryView writes the lines.
 
 [ext_resource type="Script" path="res://scripts/ui/CombatLogEntryView.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/d20_outline.svg" id="2_die"]
 
-[node name="CombatLogEntry" type="VBoxContainer"]
+[node name="CombatLogEntry" type="RichTextLabel"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+mouse_filter = 1
+theme_type_variation = &"CombatLogText"
+theme_override_constants/line_separation = 0
+theme_override_font_sizes/normal_font_size = 27
+theme_override_font_sizes/bold_font_size = 27
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 script = ExtResource("1")
-CompactRowHeight = 28.0
-
-[node name="Header" type="HBoxContainer" parent="."]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Disclosure" type="Button" parent="Header"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(28, 28)
-layout_mode = 2
-size_flags_vertical = 0
-theme_type_variation = &"LogDisclosure"
-text = "+"
-toggle_mode = true
-
-[node name="EntryHeader" type="RichTextLabel" parent="Header"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 0
-theme_type_variation = &"CombatLogText"
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-
-[node name="DetailsInset" type="MarginContainer" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 38
-
-[node name="EntryDetails" type="RichTextLabel" parent="DetailsInset"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-mouse_filter = 0
-theme_type_variation = &"CombatLogText"
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-selection_enabled = true
+WrapWidth = 504.0
+IndentSpaces = 3
+DieIcon = ExtResource("2_die")
+DieSize = 27
+DieTint = Color(1.7, 1.7, 1.7, 1)
+TextInk = Color(0.909804, 0.92549, 0.913725, 1)
+AllyInk = Color(0.662745, 0.811765, 0.603922, 1)
+EnemyInk = Color(0.898039, 0.603922, 0.556863, 1)
+CritInk = Color(0.901961, 0.768627, 0.372549, 1)
+HitInk = Color(0.909804, 0.92549, 0.913725, 1)
+MissInk = Color(0.603922, 0.65098, 0.67451, 1)
+HealInk = Color(0.560784, 0.811765, 0.478431, 1)

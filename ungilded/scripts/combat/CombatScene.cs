@@ -123,7 +123,7 @@ public partial class CombatScene : Node3D
         _reactionPrompt = GetNode<ReactionPromptPanel>("%ReactionPrompt");
         _inspectPanel = GetNode<UnitInspectPanel>("%UnitInspect");
         BuildJournal();
-        BuildControlPanel();
+        BuildHeroFaces();
         WireComponents();
         // Modal blocking needs no wiring here: the reaction prompt pushes HudRoot's modal state
         // and the action bar's hotkeys query it directly through their shared parent.
@@ -157,6 +157,7 @@ public partial class CombatScene : Node3D
         session.PlayerActions.ForcedMovementDestinationChooser = controller.RequestFeatDestination;
         session.PlayerActions.FighterFeatTargetChooser = controller.RequestFeatTarget;
         ApplyHostControls();
+        ApplyAutoReactions();
 
         // A restart reuses this scene, so the previous encounter's history must not bleed through.
         _log.ClearLog();
@@ -179,6 +180,7 @@ public partial class CombatScene : Node3D
         _presenter.Focus = _cameraRig;
         _presenter.Cutaway = borrowedHeights == null ? _terrain.Cutaway : null;
         _presenter.DamageRolled += _dice.ShowDamage;
+        _presenter.DamageRolled += _log.NoteDamage;
         _strip.Presenter = _presenter;
         _overlay.SetHeightMap(heights);
         _moveBands.SetHeightMap(heights);
@@ -194,7 +196,9 @@ public partial class CombatScene : Node3D
         NoteIntroFoes();
         NoteEncountered();
 
-        var logBridge = new CombatLogBridge(_log, session.Runtime!.Events, session.Knowledge, session.Team1, session.Team2);
+        var logBridge = new CombatLogBridge(_log, session.Runtime!.Events, session.Knowledge, session.Team1, session.Team2,
+            () => session.RoundNumber,
+            unit => UnitPortraits.For(unit.CreatureStats == null ? unit.Id : "", CombatBoard.EnemyFolderFor(session, unit) ?? ""));
         logBridge.AttackTargetNamed += _projector.NoteBoardTarget;
         _logBridge = logBridge;
         var presenter = _presenter;
@@ -273,6 +277,7 @@ public partial class CombatScene : Node3D
         _dice.Pace = pace;
         if (_presenter != null) _presenter.Pace = pace;
         foreach (var unit in _board.Units.Values) unit.ApplyPace(pace);
+        ApplyOrderSettings();
     }
 
     public override void _Process(double delta) => InEncounter(() =>
@@ -283,6 +288,7 @@ public partial class CombatScene : Node3D
                 .Where(u => u.Health is not { IsDead: true })
                 .SelectMany(u => PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(u.GridPosition, u.TileWidth))
                 .Select(t => (t.x, t.y)));
+        foreach (var unit in _board.Units.Values) unit.RefreshHold();
         _strip.Tick(delta);
         _cards.LayoutBand();
         if (_session != null) _plates.Layout();

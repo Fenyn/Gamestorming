@@ -1,4 +1,5 @@
 using Godot;
+using Ungilded.Data;
 
 namespace Ungilded.Combat;
 
@@ -7,7 +8,127 @@ public partial class BillboardSpriteAnimator
     /// <summary>A strike, throw or hurt clip is playing. It outranks the idle and move clips until it ends.</summary>
     private bool _enemyActing;
     private double _hurtSpeed = 1;
-    public PackedScene? AttackEffect => _enemyDefinition?.AttackEffect;
+    private EnemyActionClip? _actionClip;
+
+    /// <summary>The mark of the Strike that plays now.</summary>
+    public PackedScene? AttackEffect => _actionClip != null ? _actionClip.Effect : _enemyDefinition?.AttackEffect;
+
+    /// <summary>Start the art's own clip for a Strike and return the time to its contact frame.</summary>
+    /// <returns>False when the art has none, so the caller can play the attack.</returns>
+    public bool PlayStrikeClip(string strike, bool ranged, out float impactDelay, string ability = "")
+    {
+        if (ability != "" && PlayActionClip(out impactDelay, EnemyActionClip.StrikePrefix + ability)) return true;
+        string key = CreatureSlug.Normalize(strike);
+        // A Strike after a grab that took nobody comes from the open hand.
+        if (_gripShown && !_holding) _gripShown = false;
+        if (_gripShown && PlayActionClip(out impactDelay, EnemyActionClip.HeldPrefix + key)) return true;
+        return ranged ? PlayActionClip(out impactDelay, EnemyActionClip.RangedPrefix + key, key)
+            : PlayActionClip(out impactDelay, key);
+    }
+
+    /// <summary>Start the art's own clip for an ability and return the time to its contact frame.</summary>
+    /// <returns>False when the art has none.</returns>
+    public bool PlayAbilityClip(string abilityId, out float impactDelay)
+    {
+        // Grab on someone already held keeps the hold going: the grip tightens.
+        if (abilityId == GrabAbility && _gripShown && _holding && PlayActionClip(out impactDelay, SqueezeAbility)) return true;
+        bool played = PlayActionClip(out impactDelay, abilityId);
+        // The rule decides after the clip starts. The grip waits for it, then lets go when nobody is held.
+        if (played && abilityId == GrabAbility && HoldsArt) { _gripShown = true; _gripWait = GripWaitSeconds; }
+        return played;
+    }
+
+    private StringName _moveClip = "";
+    private double _landedFor;
+
+    /// <summary>How long the last pose of an ability's move waits for the Strike that ends it.</summary>
+    [Export] public double LandingSeconds { get; set; } = 0.25;
+
+    /// <summary>Move inside an ability, with the art's own clip when it has one. The wind-up gives way to it.</summary>
+    /// <returns>False when the art has none and the creature moves as usual.</returns>
+    public bool SetAbilityMoving(string ability)
+    {
+        if (_isHero || Frozen || _enemyDefinition?.ActionClip(EnemyActionClip.MovePrefix + ability) is not { } clip
+            || _enemyDefinition.Frames?.HasAnimation(clip.Animation) != true)
+        {
+            SetMoving(true, carries: _gripShown && _holding);
+            return false;
+        }
+        SetMoving(true);
+        _enemyActing = false;
+        _moveClip = clip.Animation;
+        PlayEnemyAnimation(_moveClip);
+        return true;
+    }
+
+    /// <summary>The clip of an ability's move is over: its last pose stays up until the Strike or for a moment.</summary>
+    private bool WaitForLanding(double delta)
+    {
+        if (_moveClip == "" || _moving) return false;
+        _landedFor += delta;
+        if (!_enemyActing && _landedFor < LandingSeconds) return true;
+        _moveClip = "";
+        if (!_enemyActing) PlayEnemyAnimation(StanceClip(_enemyDefinition!));
+        return false;
+    }
+
+    private const string GrabAbility = "grab", SqueezeAbility = "constrict";
+    private bool _holding, _gripShown;
+    private double _gripWait;
+
+    /// <summary>The longest a grab stays closed while the game shows its rolls.</summary>
+    [Export] public double GripWaitSeconds { get; set; } = 8;
+    /// <summary>How long it stays closed once the result is known, so the condition can appear first.</summary>
+    [Export] public double GripResultSeconds { get; set; } = 0.3;
+
+    /// <summary>The grab's result is on screen: a grip that took nobody opens soon.</summary>
+    public void GrabResolved() => _gripWait = System.Math.Min(_gripWait, GripResultSeconds);
+
+    /// <summary>Count down a closed grip that holds nobody yet, and open it when the time is up.</summary>
+    private void WaitForGrip(double delta)
+    {
+        if (!_gripShown || _holding || _enemyActing || _gripWait <= 0) return;
+        _gripWait -= delta;
+        if (_gripWait <= 0) LetGo();
+    }
+
+    /// <summary>True when the art has a pose for holding someone.</summary>
+    public bool HoldsArt => !_isHero && _enemyDefinition is { Frames: { } frames } definition && frames.HasAnimation(definition.HeldAnimation);
+
+    /// <summary>Keep the held pose in place of the idle while the creature holds someone, and let go when the
+    /// hold ends. A grab or squeeze in flight finishes first.</summary>
+    public void SetHolding(bool holding)
+    {
+        if (_holding == holding || !HoldsArt) return;
+        _holding = holding;
+        _gripWait = 0;
+        if (holding && !_gripShown && !_moving)
+        {
+            _gripShown = true;
+            if (Frozen) return;
+            // No grab played: the Strike that took hold goes into the pose, or the body grabs from rest.
+            if (!_enemyActing && PlayActionClip(out _, GrabAbility)) return;
+            _enemyActing = false;
+        }
+        if (!_enemyActing && !Frozen && !LetGo()) PlayEnemyAnimation(StanceClip(_enemyDefinition!));
+    }
+
+    /// <summary>Start the release when the grip is drawn and nobody is held any more.</summary>
+    private bool LetGo()
+    {
+        if (!_gripShown || _holding || _gripWait > 0) return false;
+        _gripShown = false;
+        return PlayStrike(_enemyDefinition!.ReleaseAnimation, 0, out _);
+    }
+
+    private bool PlayActionClip(out float impactDelay, params string[] keys)
+    {
+        impactDelay = 0;
+        if (_isHero || Frozen || _enemyDefinition?.ActionClip(keys) is not { } clip
+            || !PlayStrike(clip.Animation, clip.ImpactFrame, out impactDelay)) return false;
+        _actionClip = clip;
+        return true;
+    }
 
     /// <summary>Start the configured strike and return the time to its contact frame.</summary>
     public bool PlayAttack(out float impactDelay)
@@ -36,18 +157,21 @@ public partial class BillboardSpriteAnimator
     /// <summary>World point where the flask leaves the drawn hand, or null when the art has no throw or no
     /// camera draws it. The sprite is a full billboard, so the point lies in the camera's plane.</summary>
     public Vector3? ThrowReleasePoint
+        => !_isHero && _enemyDefinition is { Frames: { } frames } definition
+            && IsStrike(frames, definition.ThrowAnimation, definition.ThrowReleaseFrame) ? PixelPoint(definition.ThrowReleasePixel) : null;
+
+    /// <summary>What the playing clip throws, and the world point it leaves from.</summary>
+    public (PackedScene Scene, Vector3 From)? Projectile
+        => _actionClip is { Projectile: { } scene } clip && PixelPoint(clip.ReleasePixel) is { } from ? (scene, from) : null;
+
+    /// <summary>World point of a pixel of the drawn frame, or null when no camera draws it.</summary>
+    private Vector3? PixelPoint(Vector2I pixel)
     {
-        get
-        {
-            if (_isHero || _enemyDefinition is not { Frames: { } frames } definition || Texture == null
-                || !IsStrike(frames, definition.ThrowAnimation, definition.ThrowReleaseFrame)
-                || ResolveCamera() is not { } camera) return null;
-            var pixel = definition.ThrowReleasePixel;
-            int column = FlipH ? Texture.GetWidth() - 1 - pixel.X : pixel.X;
-            var basis = camera.GlobalBasis.Orthonormalized();
-            return GlobalPosition + PixelSize * (basis.X * (column + 0.5f - Texture.GetWidth() * 0.5f + Offset.X)
-                + basis.Y * (Texture.GetHeight() * 0.5f - pixel.Y - 0.5f + Offset.Y));
-        }
+        if (Texture == null || ResolveCamera() is not { } camera) return null;
+        int column = FlipH ? Texture.GetWidth() - 1 - pixel.X : pixel.X;
+        var basis = camera.GlobalBasis.Orthonormalized();
+        return GlobalPosition + PixelSize * (basis.X * (column + 0.5f - Texture.GetWidth() * 0.5f + Offset.X)
+            + basis.Y * (Texture.GetHeight() * 0.5f - pixel.Y - 0.5f + Offset.Y));
     }
 
     private static bool IsStrike(SpriteFrames frames, StringName name, int keyFrame)
@@ -62,10 +186,11 @@ public partial class BillboardSpriteAnimator
         double holds = 0;
         for (int i = 0; i < keyFrame; i++) holds += frames.GetFrameDuration(name, i);
         delay = (float)(holds / frames.GetAnimationSpeed(name));
+        _actionClip = null;
         // A new strike restarts its wind-up, even if the previous recovery is still playing.
         _hurtSpeed = 1;
         _enemyActing = _enemyAnimation.Play(frames, name);
-        Texture = _enemyAnimation.Texture;
+        ApplyEnemyTexture();
         return _enemyActing;
     }
 
@@ -74,13 +199,14 @@ public partial class BillboardSpriteAnimator
     /// <returns>False when the art has no hurt clip, so the caller can shake the sprite.</returns>
     public bool PlayHurt(float pace = 1f)
     {
-        if (_isHero || Frozen || pace <= 0 || _enemyDefinition is not { Frames: { } frames } definition) return false;
+        // A creature that holds someone shakes instead, so its grip stays closed.
+        if (_isHero || Frozen || _gripShown || pace <= 0 || _enemyDefinition is not { Frames: { } frames } definition) return false;
         var name = definition.HurtAnimation;
         if (!frames.HasAnimation(name) || frames.GetAnimationLoop(name) || frames.GetAnimationSpeed(name) <= 0
             || !_enemyAnimation.Play(frames, name)) return false;
         _hurtSpeed = 1 / pace;
         _enemyActing = true;
-        Texture = _enemyAnimation.Texture;
+        ApplyEnemyTexture();
         return true;
     }
 }

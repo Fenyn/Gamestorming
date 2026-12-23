@@ -30,8 +30,8 @@ public partial class FieldSegmentSpike
     [Export] public float PartySettleSeconds { get; set; } = 1f;
     [Export] public string SeamShotFile { get; set; } = "field_walk_seam.png";
 
-    /// <summary>Most a dimmed torch's energy may be, as a share of a lit one's.</summary>
-    [Export] public float TorchDimRatio { get; set; } = 0.5f;
+    /// <summary>Farthest the lantern's room light may stand from the Friend, metres.</summary>
+    [Export] public float LanternReachMetres { get; set; } = 2f;
 
     private static readonly PF2eVec[] Sides = FloorPlan.Sides;
 
@@ -103,7 +103,7 @@ public partial class FieldSegmentSpike
         float yaw = field.Plan.Screens[S2].StartYaw;
         Check($"entering {S2} turns the camera to its start yaw {yaw} (got {field.Camera.Yaw:0.0})",
             Mathf.Abs(Mathf.Wrap(field.Camera.Yaw - yaw, -180f, 180f)) < 0.5f);
-        CheckTorchDim(field);
+        CheckLanternLight(field, follower);
         if (!Headless) await Shot(SeamShotFile);
 
         await CheckVoid(field, walker);
@@ -133,15 +133,15 @@ public partial class FieldSegmentSpike
         Check("the route passes a wall", false);
     }
 
-    /// <summary>After the seam to s2, an s1 torch burns at a fraction of an s2 torch with its shadow off.</summary>
-    private void CheckTorchDim(FieldSegment field)
+    /// <summary>No torch burns on the floor, and after the seam the Friend's lantern lights the room the
+    /// party walked into, with shadows.</summary>
+    private void CheckLanternLight(FieldSegment field, Follower follower)
     {
-        var lit = field.TorchRooms.FirstOrDefault(t => t.Room == S2).Light;
-        var dim = field.TorchRooms.FirstOrDefault(t => t.Room == S1).Light;
-        Check($"torches hang in {S1} and {S2} ({field.TorchRooms.Count} torches)", lit != null && dim != null);
-        if (lit == null || dim == null) return;
-        Check($"an {S1} torch dims after the seam ({dim.LightEnergy:0.00} against {lit.LightEnergy:0.00} in {S2}, shadow {(dim.ShadowEnabled ? "on" : "off")})",
-            dim.LightEnergy < lit.LightEnergy * TorchDimRatio && !dim.ShadowEnabled);
+        Check($"no torch burns on the floor ({field.TorchRooms.Count})", field.TorchRooms.Count == 0);
+        var light = follower.Actor?.Lantern.RoomLight;
+        float away = light == null ? float.MaxValue : light.GlobalPosition.DistanceTo(follower.GlobalPosition);
+        Check($"the Friend's lantern lights the room with shadows, {away:0.0} m from the Friend after the seam (energy {light?.LightEnergy ?? 0f:0.0}, range {light?.OmniRange ?? 0f:0.0} m)",
+            light != null && light.IsVisibleInTree() && light.ShadowEnabled && light.LightEnergy > 0f && away <= LanternReachMetres);
     }
 
     /// <summary>The ground has no floor on an unpainted tile, and the walker stops at an edge exit

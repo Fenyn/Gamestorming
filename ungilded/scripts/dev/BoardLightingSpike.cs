@@ -40,7 +40,7 @@ public partial class BoardLightingSpike : SpikeBase
         for (int n = 1; n <= 4; n++)
         {
             var battle = PrologueMaps.Encounter(n);
-            var scene = await Start(battle.BuildSetup(CombatSeed), battle.Id);
+            var scene = await Start(battle.BuildSetup(CombatSeed), battle.Id, lanternOnly: true);
             if (scene?.Session is not { } session) continue;
             using var entered = session.Runtime!.Enter();
             Check($"{battle.Id} sets no ambient light of its own", battle.BuildSetup().AmbientLight == null);
@@ -81,10 +81,11 @@ public partial class BoardLightingSpike : SpikeBase
         }
     }
 
-    private async Task<CombatScene?> Start(CombatSetup setup, string label)
+    private async Task<CombatScene?> Start(CombatSetup setup, string label, bool lanternOnly = false)
     {
         var scene = CombatScene!.Instantiate<CombatScene>();
         AddChild(scene);
+        scene.LanternOnly = lanternOnly;
         scene.StartEncounter(setup);
         for (float waited = 0; !scene.IsPlayerTurn && waited < TurnWaitSeconds; waited += PollSeconds)
             await WaitSeconds(PollSeconds);

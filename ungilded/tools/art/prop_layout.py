@@ -35,6 +35,8 @@ RUNG_T = 0.04              # rung section, across the rail
 RUNG_EMBED = 0.005         # rung ends sit this far into the rails
 RUNG_YS = [0.3 * (i + 1) for i in range(7)]
 TOP_H = 1.10               # ladder_top: the top 1.1 m, standing vertical, over 0.5 m of flood
+SHAFT_H = 0.60              # ladder_shaft: one upright length, stacked up a tall face
+SHAFT_RUNG_YS = [0.15, 0.45]
 TOP_RUNG_YS = [y - (LADDER_H - TOP_H) for y in RUNG_YS if y > LADDER_H - TOP_H]
 
 # --- batch 2: wall props. The wall face is z = 0, the room is -Z, the wall's inside +Z. -------

@@ -26,7 +26,7 @@ internal static class ActionBarStateBuilder
         bool canDelay = actions > 0 && delayBlockedReason == null;
         bool canMove = actions > 0 && moveCompelled == null && exec.GetMovePlan(current).Options.Count > 0;
 
-        var inspect = exec.GetUnitInspect(current.GridPosition);
+        var inspect = exec.Query(() => UnitInspectFactory.BuildInspectView(current, exec.Knowledge));
 
         return new ActionBarState
         {

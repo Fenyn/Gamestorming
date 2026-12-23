@@ -45,11 +45,17 @@ public partial class FieldRoamSpike : SpikeBase
     /// <summary>Frames between story input presses.</summary>
     [Export] public int PressGapFrames { get; set; } = 2;
 
-    /// <summary>The screen the chase and startle checks run on; it needs two roamers.</summary>
-    [Export] public string RoamScreen { get; set; } = "s7_cistern";
+    /// <summary>The screen the field opens on. Its story pack fills it until Encounter 3, so it has no roamer.</summary>
+    [Export] public string OpeningScreen { get; set; } = "s7_cistern";
+
+    /// <summary>The screen whose roamer the alert and chase checks use.</summary>
+    [Export] public string RoamScreen { get; set; } = "s5_collector_walk";
+
+    /// <summary>The screen whose roamer the HP preview and startle checks use.</summary>
+    [Export] public string StartleScreen { get; set; } = "s3_lower_walkway";
 
     [Export] public string BoardShotFile { get; set; } = "field_roam_board.png";
-    [Export] public string FieldShotFile { get; set; } = "field_roam_s7.png";
+    [Export] public string FieldShotFile { get; set; } = "field_roam_s5.png";
 
     protected override string Banner => "==================== FIELD ROAM SPIKE ====================";
 
@@ -102,7 +108,7 @@ public partial class FieldRoamSpike : SpikeBase
         }
         await AdvanceLines();
         await Until(() => !walker.Frozen && _director.Fade.IsClear);
-        Check($"the party is free on {field.ActiveScreen} after the lines", !walker.Frozen && field.ActiveScreen == RoamScreen);
+        Check($"the party is free on {field.ActiveScreen} after the lines", !walker.Frozen && field.ActiveScreen == OpeningScreen);
         if (RimOptionsOnly)
         {
             await CaptureRimOptions(field, walker, follower);
@@ -110,6 +116,8 @@ public partial class FieldRoamSpike : SpikeBase
         }
 
         CheckSpawns(field);
+        Check($"{OpeningScreen} is empty once its story fight is won: no roamer, no pack", field.Roamers.All(r => r.ScreenId != OpeningScreen)
+            && field.Packs.All(p => p.ScreenId != OpeningScreen));
         await CheckWander(field);
         await CheckHeld(field);
         await CheckAlert(field, walker, follower);
@@ -274,8 +282,8 @@ public partial class FieldRoamSpike : SpikeBase
     /// <summary>A startled roamer under the party touches nothing until its startle runs out, then it does.</summary>
     private async Task CheckStartle(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == RoamScreen);
-        Check($"{RoamScreen} has a second roamer", roamer != null);
+        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == StartleScreen);
+        Check($"{StartleScreen} has a roamer", roamer != null);
         if (roamer == null) return;
         string id = $"{roamer.ScreenId}:{roamer.Id}";
         int callsBefore = _runner.Calls.Count;
@@ -290,13 +298,14 @@ public partial class FieldRoamSpike : SpikeBase
         await Until(() => _runner.Calls.Contains(release) && !field.Suspended && !walker.Frozen);
         Check($"once the startle ran out the roamer touched the party and its fight ran ({string.Join(", ", _runner.Calls.Skip(callsBefore))})",
             fought?.Id == id && _runner.Calls.Skip(callsBefore).SequenceEqual(new[] { $"prepare field {id}", $"run field {id}", release }));
-        Check($"{RoamScreen} has no roamer left; the other screens keep theirs ({field.Roamers.Count})",
-            !field.Roamers.Any(r => r.ScreenId == RoamScreen) && field.Roamers.Count >= 1);
+        Check($"{StartleScreen} has no roamer left; the other screens keep theirs ({field.Roamers.Count})",
+            !field.Roamers.Any(r => r.ScreenId == StartleScreen) && field.Roamers.Count >= 1);
     }
 
-    /// <summary>A tile about <paramref name="metres"/> from the roamer along a straight line of tiles
-    /// it may walk and see across (its own <see cref="FieldRoamer.IsOpen"/>, so no exit, landing or
-    /// spot), as a world point on the ground plane.</summary>
+    /// <summary>A tile about <paramref name="metres"/> from the roamer along a line of tiles it may walk
+    /// and see across (its own <see cref="FieldRoamer.IsOpen"/>, so no exit, landing or spot), as a world
+    /// point on the ground plane. Straight along the grid when it can, else the open tile nearest that
+    /// distance with a clear line, for a roamer standing where walls crowd it.</summary>
     private static Vector2? StandNear(FieldRoamer roamer, float metres)
     {
         var from = roamer.GlobalPosition;
@@ -312,7 +321,34 @@ public partial class FieldRoamSpike : SpikeBase
             }
             if (clear) return new Vector2(origin.x + dir.x * steps + 0.5f, origin.y + dir.y * steps + 0.5f);
         }
-        return null;
+        var at = new Vector2(from.X, from.Z);
+        Vector2? best = null;
+        for (int dy = -steps - 1; dy <= steps + 1; dy++)
+            for (int dx = -steps - 1; dx <= steps + 1; dx++)
+            {
+                var centre = new Vector2(Mathf.Floor(at.X) + dx + 0.5f, Mathf.Floor(at.Y) + dy + 0.5f);
+                float off = Mathf.Abs(centre.DistanceTo(at) - metres);
+                if (off > StandSlackMetres || best is { } b && off >= Mathf.Abs(b.DistanceTo(at) - metres)) continue;
+                if (ClearLine(roamer, at, centre)) best = centre;
+            }
+        return best;
+    }
+
+    /// <summary>How far from the asked distance <see cref="StandNear"/> may stand the party.</summary>
+    private const float StandSlackMetres = 1f;
+
+    private static bool ClearLine(FieldRoamer roamer, Vector2 from, Vector2 to)
+    {
+        const float step = 0.2f;
+        int count = Mathf.CeilToInt(from.DistanceTo(to) / step);
+        var home = GridSpace.WorldToGrid(new Vector3(from.X, 0f, from.Y));
+        for (int i = 1; i <= count; i++)
+        {
+            var p = from.Lerp(to, i / (float)count);
+            var tile = GridSpace.WorldToGrid(new Vector3(p.X, 0f, p.Y));
+            if (tile != home && roamer.IsOpen?.Invoke(tile) != true) return false;
+        }
+        return true;
     }
 
     private static void Stand(PartyWalker walker, Follower follower, Vector2 lead, Vector3 facingToward)

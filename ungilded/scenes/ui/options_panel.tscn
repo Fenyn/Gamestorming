@@ -146,6 +146,18 @@ layout_mode = 2
 Choices = PackedStringArray("Slow", "Normal", "Fast")
 Caption = "Combat speed"
 
+[node name="AutoReactions" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Automatic reactions"
+Hint = "Your heroes use their reactions without asking."
+
+[node name="PlanOrders" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Plan orders"
+Hint = "Moves and single-target actions wait for a second click."
+
 [node name="DiceReveal" parent="Pages/GameplayPage/Rows" instance=ExtResource("2_row")]
 unique_name_in_owner = true
 layout_mode = 2
@@ -178,7 +190,7 @@ script = ExtResource("3_keys")
 RowScene = ExtResource("4_key")
 HeadingVariation = &"OptionSection"
 HeadingHeight = 54.0
-Rows = PackedStringArray("Movement", "walk_up|Walk or pan up", "walk_left|Walk or pan left", "walk_down|Walk or pan down", "walk_right|Walk or pan right", "run|Run", "interact|Interact", "camera_rotate_left|Turn camera left", "camera_rotate_right|Turn camera right", "Combat", "combat_move|Move", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_focus|Centre on active unit", "combat_layer_up|Move higher", "combat_layer_down|Move lower", "forecast_details|Forecast details", "combat_journal|Creature journal", "combat_log_toggle|Combat log", "combat_help|Controls help")
+Rows = PackedStringArray("Movement", "walk_up|Walk or pan up", "walk_left|Walk or pan left", "walk_down|Walk or pan down", "walk_right|Walk or pan right", "run|Run", "interact|Interact", "camera_rotate_left|Turn camera left", "camera_rotate_right|Turn camera right", "Combat", "combat_move|Move", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_autobattle|Autobattle", "combat_focus|Centre on active unit", "camera_overview|Overview", "combat_layer_up|Move higher", "combat_layer_down|Move lower", "combat_switch_creature|Other creature in the square", "forecast_details|Forecast details", "combat_journal|Creature journal", "combat_log_toggle|Combat log", "combat_help|Controls help")
 
 [node name="Hint" type="Label" parent="."]
 unique_name_in_owner = true

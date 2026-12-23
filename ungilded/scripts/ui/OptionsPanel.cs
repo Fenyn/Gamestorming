@@ -27,7 +27,7 @@ public partial class OptionsPanel : VBoxContainer
     private Button[] _tabs = null!;
     private ScrollContainer[] _pages = null!;
     private OptionRow _fullscreen = null!, _windowSize = null!, _renderScale = null!, _vSync = null!, _frameLimit = null!;
-    private OptionRow _textSpeed = null!, _combatSpeed = null!, _dice = null!, _shake = null!;
+    private OptionRow _textSpeed = null!, _combatSpeed = null!, _dice = null!, _shake = null!, _autoReactions = null!, _planOrders = null!;
     private KeyBindList _keys = null!;
     private Label _hint = null!;
     private Vector2I[] _sizes = Array.Empty<Vector2I>();
@@ -48,6 +48,8 @@ public partial class OptionsPanel : VBoxContainer
         _vSync = Toggle("%VSync", on => UserSettings.VSync = on);
         _dice = Toggle("%DiceReveal", on => UserSettings.DiceReveal = on);
         _shake = Toggle("%CameraShake", on => UserSettings.CameraShake = on);
+        _autoReactions = Toggle("%AutoReactions", on => UserSettings.AutoReactions = on);
+        _planOrders = Toggle("%PlanOrders", on => UserSettings.PlanOrders = on);
         _windowSize = Row("%WindowSize", i => UserSettings.WindowSize = _sizes[i]);
         _frameLimit = Row("%FrameLimit", i => UserSettings.FrameLimit = FrameLimits[i]);
         _renderScale = Row("%RenderScale", i => UserSettings.RenderScale = RenderScales[i]);
@@ -133,6 +135,8 @@ public partial class OptionsPanel : VBoxContainer
         _vSync.Show(UserSettings.VSync ? 1 : 0);
         _dice.Show(UserSettings.DiceReveal ? 1 : 0);
         _shake.Show(UserSettings.CameraShake ? 1 : 0);
+        _autoReactions.Show(UserSettings.AutoReactions ? 1 : 0);
+        _planOrders.Show(UserSettings.PlanOrders ? 1 : 0);
         RefreshSizes();
         _frameLimit.Show(Array.IndexOf(FrameLimits, UserSettings.FrameLimit));
         _renderScale.Show(Array.IndexOf(RenderScales, UserSettings.RenderScale));

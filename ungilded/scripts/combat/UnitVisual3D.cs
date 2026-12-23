@@ -100,14 +100,22 @@ public partial class UnitVisual3D : Node3D
     }
 
     /// <summary>Heroes play their walk cycle while true, else the static stand frame.</summary>
-    public void SetMoving(bool moving)
+    /// <param name="ability">The ability the move belongs to, or empty for a Stride of its own.</param>
+    public void SetMoving(bool moving, string ability = "")
     {
         if (_sprite == null) return;
         _walking = moving;
-        _sprite.SetMoving(moving);
+        if (moving && ability != "") _sprite.SetAbilityMoving(ability);
+        else _sprite.SetMoving(moving);
         // A tile-conforming footprint belongs to discrete occupied squares, not the sliding pose.
         _ring.Visible = !moving && !_ringHidden && Presence is TokenPresence.Shown or TokenPresence.Translucent;
     }
+
+    /// <summary>True while the unit walks, or moves in an ability.</summary>
+    public bool Walking => _walking;
+
+    /// <summary>Slide without a walk: the sprite keeps its pose and its facing. SetMoving(false) ends it.</summary>
+    public void SetPushed() => _ring.Visible = false;
 
     /// <summary>Pop the ring and start its breath while this unit has the turn.</summary>
     private bool _active, _focused;
@@ -126,11 +134,40 @@ public partial class UnitVisual3D : Node3D
     public bool PlaySwing() => _sprite.PlaySwing();
     public bool PlayAttack(out float impactDelay) => _sprite.PlayAttack(out impactDelay);
 
+    /// <summary>The art's own clip for the named Strike, or the attack for art without one.</summary>
+    public bool PlayStrike(string strike, bool ranged, out float impactDelay, string ability = "")
+        => _sprite.PlayStrikeClip(strike, ranged, out impactDelay, ability) || _sprite.PlayAttack(out impactDelay);
+
+    private bool _holdPresented;
+    private bool Holds => _character.Health?.IsAlive == true && (_shownInside > 0 || PF2e.Utilities.MonsterGrabRules.Held(_character).Count > 0);
+
+    /// <summary>Show the hold from now on. The rules decide it before the Strike that starts it is on screen.</summary>
+    public void PresentHold()
+    {
+        if (_sprite.HoldsArt) _holdPresented = Holds;
+    }
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.SetHolding"/>.</summary>
+    public void RefreshHold()
+    {
+        if (!_sprite.HoldsArt) return;
+        _holdPresented &= Holds;
+        _sprite.SetHolding(_holdPresented);
+    }
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.GrabResolved"/>.</summary>
+    public void GrabResolved() => _sprite.GrabResolved();
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.PlayAbilityClip"/>.</summary>
+    public bool PlayAbility(string abilityId, out float impactDelay) => _sprite.PlayAbilityClip(abilityId, out impactDelay);
+
     /// <summary>The authored throw, or the attack for art without one.</summary>
     public bool PlayThrow(out float releaseDelay) => _sprite.PlayThrow(out releaseDelay) || _sprite.PlayAttack(out releaseDelay);
 
     /// <summary>See <see cref="BillboardSpriteAnimator.ThrowReleasePoint"/>.</summary>
     public Vector3? ThrowReleasePoint => _sprite.ThrowReleasePoint;
+    /// <summary>See <see cref="BillboardSpriteAnimator.Projectile"/>.</summary>
+    public (PackedScene Scene, Vector3 From)? Projectile => _sprite.Projectile;
     public PackedScene? AttackEffect => _sprite.AttackEffect;
 
     // ------------------------------------------------------------------ Spawn and configure
@@ -189,6 +226,7 @@ public partial class UnitVisual3D : Node3D
         _pick.Configure(_character.TileWidth, _hpBarY);
         _pick.Sprite = _sprite;
         _pick.GridTile = () => _character.GridPosition;
+        _pick.Creature = _character;
         _hpBar.RestPosition = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
         _plate.Configure(_character.Name, _letter, UiColors.Enemy, TeamRing.RadiusPerTile * _character.TileWidth);
         _plate.Position = new Vector3(0f, _hpBarY, 0f);

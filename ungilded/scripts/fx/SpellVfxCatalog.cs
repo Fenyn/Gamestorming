@@ -1,7 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PF2e.Actions;
+using PF2e.Core;
+using PF2e.Data;
+using PF2e.Spellcasting;
 using PF2e.Spellcasting.Catalog;
+using PF2e.Spellcasting.Summoning;
+using PF2e.Spellcasting.Sustain;
 
 namespace Ungilded.Fx;
 
@@ -11,9 +17,14 @@ public enum SpellVfxPlacement { Body, Ground, Area }
 public sealed record SpellVfxProfile(string Family, SpellVfxPlacement Placement = SpellVfxPlacement.Body,
     string? DamageFamily = null, float Power = 1.4f, string? LinkFamily = null,
     bool ChainLinks = false, float LinkStepSeconds = 0.08f, string? AreaLinkFamily = null,
-    bool AimFromCaster = false);
+    bool AimFromCaster = false, string? Cast = null, string? Bolt = null, float FootprintRadius = 0,
+    DamageType? AltType = null, SpellVfxProfile? Alt = null, string? Drain = null, bool Wall = false)
+{
+    /// <summary>The look for the damage type this cast deals, for spells whose element is the caster's choice.</summary>
+    public SpellVfxProfile For(DamageType? type) => Alt != null && type == AltType ? Alt : this;
+}
 
-public static class SpellVfxCatalog
+public static partial class SpellVfxCatalog
 {
     private static readonly Dictionary<string, SpellVfxProfile> Profiles = Build();
     public static IEnumerable<string> SpellIds => Profiles.Keys;
@@ -28,6 +39,55 @@ public static class SpellVfxCatalog
         source = SpellCatalog.Resolve(source) ?? source;
         return Profiles.GetValueOrDefault(source);
     }
+
+    /// <summary>The spell's own effect, or the default one: its shape comes from what the spell does and its
+    /// colour from the caster's tradition, or from the damage type when that has a colour.</summary>
+    public static SpellVfxProfile? For(SpellAction? spell, ICharacter? caster)
+        => spell?.Spell == null ? null : Find(spell.SpellId) ?? Default(spell, caster);
+
+    /// <summary>A summon plays where its creature arrives, not where the cast resolves.</summary>
+    public static bool Calls(SpellAction? spell) => spell is LastingSpellCastAction { Behavior: SummonSpellBehavior };
+
+    private static SpellVfxProfile Default(SpellAction spell, ICharacter? caster)
+    {
+        var definition = spell.Spell;
+        var traditions = definition.Traditions;
+        var own = caster?.Spellcasting?.PrimaryTradition;
+        // A focus spell lists no tradition; it takes its caster's.
+        var tradition = own is { } known && (traditions is not { Count: > 0 } || traditions.Contains(known)) ? known
+            : traditions is { Count: > 0 } ? traditions[0] : SpellcastingTradition.Arcane;
+        string colour = tradition.ToString().ToLowerInvariant();
+        bool strikes = definition.IsDamaging || definition.DefenseType == SpellDefenseType.SpellAttack;
+        if (spell.Area is { Type: not AreaType.None })
+            return new("hd-" + colour + "-circle", SpellVfxPlacement.Area, strikes ? "hd-" + StrikeColour(definition, colour) + "-strike" : null,
+                Cast: colour, Power: 1, FootprintRadius: 2);
+        if (strikes)
+        {
+            string hit = StrikeColour(definition, colour);
+            return new("hd-" + hit + "-strike", SpellVfxPlacement.Ground, Cast: hit, Bolt: hit == "force" ? "bolt" : hit, Power: 1);
+        }
+        return new("hd-" + colour + (definition.DefenseType == SpellDefenseType.None ? "-boon" : "-hex"),
+            SpellVfxPlacement.Ground, Cast: colour, Power: 1);
+    }
+
+    private static string StrikeColour(SpellDefinition spell, string tradition) => !spell.IsDamaging ? tradition : spell.DamageType switch
+    {
+        DamageType.Fire => "fire",
+        DamageType.Cold => "frost",
+        DamageType.Force => "force",
+        DamageType.Acid or DamageType.Poison => "acid",
+        DamageType.Void => "void",
+        DamageType.Bludgeoning => "earth",
+        _ => tradition,
+    };
+
+    /// <summary>Effects for abilities that are not spells, by action id.</summary>
+    public static string? AbilityFamily(string? actionId) => actionId switch
+    {
+        "rage" => "hd-rage",
+        "lay-on-hands" => "hd-lay-on-hands",
+        _ => null,
+    };
 
     private static Dictionary<string, SpellVfxProfile> Build()
     {
@@ -98,6 +158,17 @@ public static class SpellVfxCatalog
         Add("crashing-wave", "crashing-wave");
         result["crashing-wave"] = result["crashing-wave"] with { AimFromCaster = true };
         Add("sudden-blight", "sudden-blight", SpellVfxPlacement.Area);
+        result["fireball"] = new("hd-fireball", SpellVfxPlacement.Area, Cast: "fire", Bolt: "fire", Power: 1, FootprintRadius: 4);
+        result["frostbite"] = new("hd-frostbite", SpellVfxPlacement.Ground, Cast: "frost", Power: 1);
+        result["force-barrage"] = new("hd-force-shard", SpellVfxPlacement.Ground, Cast: "force", Bolt: "force", Power: 1);
+        result["heal"] = new("hd-heal", SpellVfxPlacement.Ground, "vitality", Cast: "vitality", Power: 1);
+        result["haste"] = new("hd-haste", SpellVfxPlacement.Ground, Cast: "time", Power: 1);
+        result["elemental-toss"] = new("hd-stone-hit", SpellVfxPlacement.Ground, Cast: "earth", Bolt: "stone", Power: 1,
+            AltType: DamageType.Fire, Alt: new("fire", Cast: "fire", Bolt: "fire"));
+        // Spells made from parts (tools/vfx/spells/hd/looks.txt).
+        foreach (var look in Looks)
+            result[look.Id == "deja-vu" ? "déjà-vu" : look.Id] = new("hd-" + look.Id, look.Area ? SpellVfxPlacement.Area : SpellVfxPlacement.Ground, Cast: look.Cast, Bolt: look.Bolt,
+                Power: 1, FootprintRadius: look.Radius, AimFromCaster: look.Aimed, Drain: look.Drain, Wall: look.Wall);
         return result;
     }
 }

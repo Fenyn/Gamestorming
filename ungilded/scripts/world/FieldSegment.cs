@@ -136,6 +136,7 @@ public partial class FieldSegment : Node3D
         Stage.Cutaway?.SetFigures(Figures().Concat(PackFigures()));
         var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
         if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
+        else if (!_everyRoom) CutForSight(arrive: false, delta);
         ReportNearRoamer();
         DrainSeenFloods();
     }
@@ -192,6 +193,7 @@ public partial class FieldSegment : Node3D
         Stage.Position = new Vector3(Plan.Origin.x, 0f, Plan.Origin.y);
         var render = SegmentVoidFill.Fill(layout);
         Stage.FieldDressing = true;
+        Stage.TorchMode = TorchMode.AuthoredOnly;
         Stage.FieldTorches = MergedTorches();
         Stage.FieldAuthoredRooms = AuthoredRooms();
         Stage.FieldProps = Plan.Screens
@@ -202,7 +204,11 @@ public partial class FieldSegment : Node3D
                 World.FloorOf[l.ToScreen], Plan.Screens[l.FromScreen].Exits.First(e => e.Id == l.FromExit).Stairs,
                 Plan.Screens[l.FromScreen].StartYaw))
             .ToList();
-        Stage.Build(render, Biome(), layout.Width, layout.Height, new HaloPlan());
+        Stage.FieldBasins = Plan.Screens.SelectMany(pair => pair.Value.Exits.Where(e => e.GateSpot != null)
+                .SelectMany(e => Basin(pair.Value.Layout, e.Tile)).Select(t => Plan.Merged(Plan.Global(pair.Key, t))))
+            .Select(t => new Vector2I(t.x, t.y)).ToHashSet();
+        Stage.Build(render, Biome(), layout.Width, layout.Height, new HaloPlan { GroundFromEdge = true });
+        FindRoomCuts();
         Ground = new FieldGround(Stage.HeightMap, layout, new Vector2I(Plan.Origin.x, Plan.Origin.y));
         if (Walker != null) Walker.Ground = Ground;
         if (Companion != null) Companion.Ground = Ground;

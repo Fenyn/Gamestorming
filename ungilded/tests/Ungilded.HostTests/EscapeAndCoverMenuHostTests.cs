@@ -88,7 +88,7 @@ public class EscapeAndCoverMenuHostTests
         var entry = board.Entry(EndTakeCoverId);
         Assert.That(entry, Is.Not.Null);
         Assert.That(entry!.Name, Is.EqualTo(new EndTakeCoverAction().ActionName), "the label is Core's action name");
-        Assert.That(entry.Group, Is.EqualTo(ActionMenuGroup.Defend));
+        Assert.That(entry.Group, Is.EqualTo(ActionMenuGroup.Abilities));
         Assert.That(entry.ActionCost, Is.Zero);
         Assert.That(entry.Castable, Is.True);
 

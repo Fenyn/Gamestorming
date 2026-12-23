@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/field_flood.tscn" id="23_flood"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_sluice.tscn" id="24_sluice"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_spill.tscn" id="25_spill"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_spill_fall.tscn" id="27_fall"]
+[ext_resource type="Material" path="res://assets/shaders/field_tide.tres" id="26_tide"]
 
 [node name="Field" type="Node3D" unique_id=362695314]
 script = ExtResource("1_segment")
@@ -40,6 +42,8 @@ GateScene = ExtResource("19_gate")
 FloodScene = ExtResource("23_flood")
 SluiceScene = ExtResource("24_sluice")
 SpillScene = ExtResource("25_spill")
+SpillFallScene = ExtResource("27_fall")
+TideMaterial = ExtResource("26_tide")
 RoamerScene = ExtResource("18_roamer")
 PackScene = ExtResource("20_pack")
 Speakers = Dictionary[String, StringName]({

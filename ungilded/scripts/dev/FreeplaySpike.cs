@@ -23,6 +23,7 @@ public partial class FreeplaySpike : SpikeBase
             CheckClericInfusionAccess(); await CheckClericExclusionPrompt(); CheckClericTreatment(); return;
         }
         if (OS.GetEnvironment("UNGILDED_WIZARD_PREP_ONLY") == "1") { await CheckWizardPreparationAsync(); return; }
+        if (OS.GetEnvironment("UNGILDED_DISEASES_ONLY") == "1") { await CheckDiseasesAsync(data); return; }
         await CheckWizardPreparationAsync();
         CheckWizardChassis();
         CheckMinorMagicRunChoices();
@@ -212,6 +213,7 @@ public partial class FreeplaySpike : SpikeBase
         }
         await CheckBestiaryAsync(data);
         await CheckHeroCardMarksAsync();
+        await CheckDiseasesAsync(data);
     }
     private void CheckCastingResources()
     {

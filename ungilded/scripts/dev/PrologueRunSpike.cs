@@ -357,7 +357,7 @@ public partial class PrologueRunSpike : SpikeBase
         var heal = Regex.Match(Log(2), @"The Player HP (\d+) → (\d+)");
         Check($"E2: Treat Wounds healed the Player ({heal.Value})",
             heal.Success && int.Parse(heal.Groups[2].Value) > int.Parse(heal.Groups[1].Value)
-            && Regex.IsMatch(Log(2), @"SUCCESS\s+Medicine: \d+\s*\+\s*\d+ = \d+ vs DC 15"));
+            && Regex.IsMatch(Log(2), @"Medicine: \d+ \+ \d+ = \d+ vs DC 15 → (Critical)?Success"));
         Check("E2: won", _results.GetValueOrDefault(2) == BattleResult.Team1Wins);
         GD.Print($"[PrologueRun] E2 log tail:\n{Tail(Log(2), 8)}");
     }

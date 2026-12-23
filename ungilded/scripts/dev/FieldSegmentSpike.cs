@@ -235,6 +235,8 @@ public partial class FieldSegmentSpike : SpikeBase
     /// <summary>Press and release the interact action, as the player would.</summary>
     private async Task Interact()
     {
+        // A capture before this leaves one slow frame, long enough to run a whole climb.
+        for (int i = 0; i < 2; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Input.ActionPress(InputNames.Interact);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

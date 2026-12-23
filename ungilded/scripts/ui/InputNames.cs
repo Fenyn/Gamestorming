@@ -12,6 +12,8 @@ public static class InputNames
     public const string Move = "combat_move";
     public const string EndTurn = "combat_end_turn";
     public const string Delay = "combat_delay";
+    /// <summary>Leave the acting hero to the AI, and take it back.</summary>
+    public const string Autobattle = "combat_autobattle";
     public const string Confirm = "combat_confirm";
     public const string Decline = "combat_decline";
     public const string Help = "combat_help";
@@ -22,8 +24,12 @@ public static class InputNames
     /// <summary>While moving: raise or lower the layer the move ends at (fly higher, land, burrow).</summary>
     public const string LayerUp = "combat_layer_up";
     public const string LayerDown = "combat_layer_down";
+    /// <summary>Choose the other creature of a square two share.</summary>
+    public const string SwitchCreature = "combat_switch_creature";
     /// <summary>Re-centre the combat camera on the active unit.</summary>
     public const string Focus = "combat_focus";
+    /// <summary>Look at the whole board from above, and go back.</summary>
+    public const string Overview = "camera_overview";
 
     /// <summary>Turn the camera a quarter turn around the pivot.</summary>
     public const string RotateLeft = "camera_rotate_left";

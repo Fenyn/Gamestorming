@@ -4,7 +4,7 @@
 ; walked.
 
 [ext_resource type="Script" path="res://scripts/world/Follower.cs" id="1_follower"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_hero_actor.tscn" id="2_actor"]
 
 [node name="Follower" type="Node3D"]
 script = ExtResource("1_follower")

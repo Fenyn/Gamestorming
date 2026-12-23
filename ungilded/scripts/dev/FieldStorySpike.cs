@@ -103,7 +103,7 @@ public partial class FieldStorySpike : SpikeBase
         if (fieldBeat < 0) return;
         var run = _director.RunAsync(fieldBeat);
 
-        await Until(() => _director.LiveField is FieldStage && _director.Fade.IsClear);
+        await Until(() => _director.LiveField is FieldStage { Segment.Walker.Frozen: false } && _director.Fade.IsClear);
         if (_director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { } walker)
         {
             Check("the Field beat opens the field with a walker", false);

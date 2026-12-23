@@ -24,6 +24,12 @@ public partial class SewerDressing
     /// faces −Z, origin at the bottom centre. When one is missing its sprite below stands in.</summary>
     [Export] public PackedScene? LadderModel { get; set; }
     [Export] public PackedScene? LadderTopModel { get; set; }
+
+    /// <summary>A length of upright ladder that stacks, for a face taller than <see cref="LadderModel"/>
+    /// reaches, and its height in metres.</summary>
+    [Export] public PackedScene? LadderShaftModel { get; set; }
+    [Export] public float LadderShaftMetres { get; set; } = 0.6f;
+    [Export] public float LadderReach { get; set; } = 2.5f;
     [Export] public PackedScene? ChestModel { get; set; }
 
     /// <summary>Wall prop models with their origin on the wall face, bottom centre, front toward
@@ -84,7 +90,10 @@ public partial class SewerDressing
             var holder = Holder(pass, climb.Tile, what);
             var props = new WallProps(holder, pass.Context.Cutaway, WallInset, _painter);
             var centre = TileCentre(pass, climb.Tile);
-            if (what == "ladder" && face is { } ladderWall && LadderModel != null)
+            if (what == "ladder" && face is { } shaft && shaft.TopY - shaft.FloorY > LadderReach && LadderShaftModel != null)
+                for (float y = 0f; y + LadderShaftMetres <= shaft.TopY - shaft.FloorY; y += LadderShaftMetres)
+                    AddModel(holder, LadderShaftModel, new Transform3D(shaft.Facing, shaft.Foot(pass.Margin) + Vector3.Up * y));
+            else if (what == "ladder" && face is { } ladderWall && LadderModel != null)
                 // The model's origin is on the wall plane and its feet stand out along +Z: the
                 // face's basis turns +Z out of the wall, so the lean points away from it.
                 AddModel(holder, LadderModel, new Transform3D(ladderWall.Facing, ladderWall.Foot(pass.Margin)));
@@ -115,10 +124,10 @@ public partial class SewerDressing
             }
             if ((down || what == "hatch") && ClimbHole != null)
                 FloorClutter.AddDecal(holder, ClimbHole, centre, 0, pass.FloorShade(Skirt(pass, climb.Tile)), _painter);
-            if (climb.Kind == ClimbKind.Up && ClimbShaftScene?.Instantiate() is Node3D shaft)
+            if (climb.Kind == ClimbKind.Up && ClimbShaftScene?.Instantiate() is Node3D light)
             {
-                shaft.Position = TileCentre(pass, climb.Tile) + Vector3.Up * ClimbShaftHeight;
-                holder.AddChild(shaft);
+                light.Position = TileCentre(pass, climb.Tile) + Vector3.Up * ClimbShaftHeight;
+                holder.AddChild(light);
             }
         }
     }
@@ -156,7 +165,7 @@ public partial class SewerDressing
                     FloorClutter.AddDecal(holder, FloorGrate, centre, 0, floorShade, _painter);
                     break;
                 case PropKind.Brazier when BrazierScene != null:
-                    PlaceBrazier(holder, prop.Tile, centre);
+                    PlaceBrazier(pass, holder, prop.Tile, centre);
                     break;
             }
         }

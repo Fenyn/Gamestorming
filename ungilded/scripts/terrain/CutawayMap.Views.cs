@@ -5,19 +5,20 @@ using PF2e.MapGen;
 namespace Ungilded.Terrain;
 
 /// <summary>
-/// The views of a <see cref="CutawayMap"/>: each camera quadrant splits into three slants, looking
-/// mostly along z, across the diagonal, or mostly along x. A field uses them for the masonry in front
+/// The views of a <see cref="CutawayMap"/>: each camera quadrant splits into five slants, from looking
+/// along z, across the diagonal, to looking along x. A field uses them for the masonry in front
 /// of its floor. A wall hides floor only in the directions the camera can look in a view, so a cut
 /// does not run along a wall past the floor it uncovers.
 /// </summary>
 public sealed partial class CutawayMap
 {
-    public const int Slants = 3;
+    public const int Slants = 5;
     public const int Views = 4 * Slants;
     private const int AllSlants = (1 << Slants) - 1;
 
-    /// <summary>Degrees off the z axis where one slant gives way to the next.</summary>
-    public const float FirstSlantEnd = 22.5f, SecondSlantEnd = 67.5f;
+    /// <summary>Degrees off the z axis where each slant starts, and the last one ends. In the first and
+    /// last the camera looks along the walls on one axis (<see cref="SideOn"/>).</summary>
+    private static readonly float[] SlantEnds = { 0f, 12f, 22.5f, 67.5f, 78f, 90f };
 
     /// <summary>Degrees past its ends a slant still serves, since the camera keeps its slant a little
     /// past the line (TerrainCutaway).</summary>
@@ -40,18 +41,40 @@ public sealed partial class CutawayMap
     public static int QuadrantOf(int view) => view / Slants;
 
     /// <summary>The slant of a camera <paramref name="degrees"/> off the z axis, 0 to 90.</summary>
-    public static int Slant(float degrees) => degrees < FirstSlantEnd ? 0 : degrees < SecondSlantEnd ? 1 : 2;
+    public static int Slant(float degrees) 
+    {
+        int slant = 0;
+        while (slant < Slants - 1 && degrees >= SlantEnds[slant + 1]) slant++;
+        return slant;
+    }
+
+    /// <summary>The camera of this slant looks along a wall that faces the x axis
+    /// (<paramref name="facesX"/>) or the z axis: the wall hides almost nothing, so it stands.</summary>
+    private static bool SideOn(int slant, bool facesX) => slant == (facesX ? 0 : Slants - 1);
 
     /// <summary>True when a sight line from the middle of some floor in view crosses wall tile (x, y)
-    /// within <see cref="_maxFrontDepth"/> tiles on its way to a camera of this view.
+    /// within <see cref="FrontDepth"/> tiles on its way to a camera of this view.
     /// A channel's mouth does not count, or it would notch the wall it runs through.</summary>
     private bool ReachesFloor(int x, int y, int sx, int sz, int slant)
     {
-        foreach (var (dx, dy) in _steps[slant])
+        int depth = FrontDepth(x, y);
+        foreach (var (dx, dy) in depth > _maxFrontDepth ? StepsFor(depth)[slant] : _steps[slant])
         {
             int fx = x - dx * sx, fy = y - dy * sz;
+            if (Math.Max(dx, dy) > _maxFrontDepth && !IsSunkFor(x, y, fx, fy)) continue;
             if (ShowsFloor(fx, fy) && !IsMouth(fx, fy)) return true;
         }
+        return false;
+    }
+
+    /// <summary>True when wall tile (x, y), in a slant that looks along it, also stands across the end of
+    /// floor straight behind it.</summary>
+    private bool EndsView(int x, int y, int sx, int sz, int slant, int view)
+    {
+        int dx = slant == 0 ? 0 : sx, dy = slant == 0 ? sz : 0;
+        if (!DownOrFloor(x - dx, y - dy, view)) return false;
+        for (int i = 1; i <= _maxFrontDepth; i++)
+            if (ShowsFloor(x - dx * i, y - dy * i) && !IsMouth(x - dx * i, y - dy * i)) return true;
         return false;
     }
 
@@ -79,18 +102,76 @@ public sealed partial class CutawayMap
             && HidesFloor(_layout, _board, wx, wy, dx, dy);
     }
 
+    /// <summary>Cut the single tiles the cut leaves standing on their own: at least two sides cut, at
+    /// most one side against a standing wall, and no open floor on the camera's side, where the tile
+    /// would be a wall the player looks at.</summary>
+    private void CutLeftovers()
+    {
+        var found = new List<int>();
+        var none = new HashSet<(int X, int Y)>();
+        for (int view = 0; view < Views; view++)
+        {
+            do
+            {
+                found.Clear();
+                for (int y = 0; y < Height; y++)
+                    for (int x = 0; x < Width; x++)
+                        if (IsLeftover(x, y, view, none) && !SheltersBay(x, y, SideX(view), SideZ(view), -1)) found.Add(y * Width + x);
+                foreach (int i in found) _masks[i] |= 1 << view;
+            }
+            while (found.Count > 0);
+        }
+    }
+
+    /// <summary>Add to <paramref name="down"/>, the tiles reveals take down in <paramref name="view"/>,
+    /// each single tile they would leave standing on its own
+    /// and the rest of each wall they would take in part.</summary>
+    public void AddLeftovers(HashSet<(int X, int Y)> down, int view)
+    {
+        if (!LimitedDepth || down.Count == 0) return;
+        AddWholeRuns(down, view);
+        var queue = new Queue<(int X, int Y)>(down);
+        while (queue.Count > 0)
+        {
+            var (x, y) = queue.Dequeue();
+            foreach (var (dx, dy) in Directions)
+            {
+                var side = (x + dx, y + dy);
+                if (_layout.IsInBounds(x + dx, y + dy) && !down.Contains(side) && IsLeftover(x + dx, y + dy, view, down) && down.Add(side))
+                    queue.Enqueue(side);
+            }
+        }
+    }
+
+    private static int SideX(int view) => (QuadrantOf(view) & 1) != 0 ? -1 : 1;
+    private static int SideZ(int view) => (QuadrantOf(view) & 2) != 0 ? -1 : 1;
+
+    private bool IsLeftover(int x, int y, int view, HashSet<(int X, int Y)> down)
+    {
+        int at = y * Width + x, slant = view % Slants;
+        if (!_cuttable[at] || (_masks[at] >> view & 1) != 0 || Pinned(x, y, 1 << QuadrantOf(view))) return false;
+        if ((slant < Slants - 1 && Open(_layout, x, y + SideZ(view))) || (slant > 0 && Open(_layout, x + SideX(view), y))) return false;
+        int cut = 0, clear = 0;
+        foreach (var (dx, dy) in Directions)
+        {
+            bool lowered = IsCutFrom(x + dx, y + dy, view) || down.Contains((x + dx, y + dy));
+            if (lowered) cut++;
+            if (lowered || (_layout.IsInBounds(x + dx, y + dy) && Open(_layout, x + dx, y + dy))) clear++;
+        }
+        return cut >= 2 && clear >= 3;
+    }
+
     private static (int X, int Y)[][] StepsFor(int reach)
     {
         lock (HiddenSteps)
         {
             if (HiddenSteps.TryGetValue(reach, out var known)) return known;
             var steps = new (int X, int Y)[Slants][];
-            float[] ends = { 0f, FirstSlantEnd, SecondSlantEnd, 90f };
             for (int slant = 0; slant < Slants; slant++)
             {
                 var tiles = new HashSet<(int X, int Y)>();
-                float to = Math.Min(90f, ends[slant + 1] + SlantOverlap);
-                for (float degrees = Math.Max(0f, ends[slant] - SlantOverlap); degrees <= to; degrees += RayDegrees)
+                float to = Math.Min(90f, SlantEnds[slant + 1] + SlantOverlap);
+                for (float degrees = Math.Max(0f, SlantEnds[slant] - SlantOverlap); degrees <= to; degrees += RayDegrees)
                 {
                     float angle = degrees * MathF.PI / 180f;
                     for (float t = 0f; t <= reach; t += RayStep)

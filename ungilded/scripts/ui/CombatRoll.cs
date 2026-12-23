@@ -111,12 +111,12 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
         _ => Defense == "AC" ? "MISS" : "FAILURE",
     };
 
-    /// <summary>The outcome word of a compact log row.</summary>
-    public string ShortOutcome => Degree switch {
-        "CriticalSuccess" => Defense == "AC" ? "CRIT" : "CRIT SUCCESS",
-        "Success" => Defense == "AC" ? "HIT" : "SUCCESS",
-        "CriticalFailure" => Defense == "AC" ? "CRIT MISS" : "CRIT FAIL",
-        _ => Defense == "AC" ? "MISS" : "FAILURE",
+    /// <summary>The outcome word after a total in the log: "28 Crit", "17 Success".</summary>
+    public string OutcomeWord => Degree switch {
+        "CriticalSuccess" => IsAttack ? "Crit" : "Crit success",
+        "Success" => IsAttack ? "Hit" : "Success",
+        "CriticalFailure" => IsAttack ? "Crit miss" : "Crit fail",
+        _ => IsAttack ? "Miss" : "Fail",
     };
 
     public static CombatRoll? Parse(string message)

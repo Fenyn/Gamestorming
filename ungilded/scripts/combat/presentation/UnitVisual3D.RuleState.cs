@@ -13,6 +13,8 @@ public enum TokenPresence
     Translucent,
     /// <summary>A hidden foe: the body is gone and the board marks its square instead.</summary>
     SquareOnly,
+    /// <summary>Inside a monster: the body is gone, and its HP bar and light stay.</summary>
+    Swallowed,
     /// <summary>An undetected foe: nothing is drawn and it cannot be picked.</summary>
     Hidden,
 }
@@ -87,11 +89,38 @@ public partial class UnitVisual3D
         Presence = presence;
         RefreshHiddenTag();
         bool body = presence is TokenPresence.Shown or TokenPresence.Translucent;
-        if (_lift != null) _lift.Visible = body;
+        if (_lift != null) _lift.Visible = body || presence == TokenPresence.Swallowed;
+        DrawBody(presence != TokenPresence.Swallowed);
         if (_shadow != null) _shadow.Visible = body;
         _ring.Visible = body && !_walking && !_ringHidden;
         _sprite.Transparency = presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
-        if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence != TokenPresence.Hidden);
+        if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence is not (TokenPresence.Hidden or TokenPresence.Swallowed));
+    }
+
+    /// <summary>True while the token is shown as inside a monster.</summary>
+    public bool Swallowed => _swallower != null;
+
+    private UnitVisual3D? _swallower;
+    private int _shownInside;
+
+    /// <summary>Hide the body inside a monster, or show it again for null. The monster keeps its held pose until then.</summary>
+    public void SetSwallowedBy(UnitVisual3D? monster)
+    {
+        if (_character == null || _swallower == monster) return;
+        if (GodotObject.IsInstanceValid(_swallower)) _swallower!._shownInside--;
+        _swallower = monster;
+        if (monster != null) monster._shownInside++;
+        SetPresence(Swallowed ? TokenPresence.Swallowed : TokenPresence.Shown);
+    }
+
+    private uint _bodyLayers;
+
+    /// <summary>Take the body off the cameras' layers. Its children keep their light.</summary>
+    private void DrawBody(bool drawn)
+    {
+        if (_bodyLayers == 0) _bodyLayers = _sprite.Layers;
+        _sprite.Layers = drawn ? _bodyLayers : 0;
+        GetNode<HandLantern>("%Lantern").DrawBody(drawn);
     }
 
     /// <summary>Tint the body while the creature holds a polymorph form.</summary>

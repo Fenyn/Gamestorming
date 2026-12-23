@@ -1,33 +1,54 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
+
+; The combat log under the hero faces. The shell's dark field starts left of the text and fades
+; in, so the log has no frame. Closed it holds the last actions; opened it fills the panel.
 
 [ext_resource type="Script" path="res://scripts/ui/CombatLogPanel.cs" id="1_log"]
-
 [ext_resource type="PackedScene" path="res://scenes/ui/combat_log_entry.tscn" id="2_entry"]
+[ext_resource type="PackedScene" path="res://scenes/ui/combat_log_turn.tscn" id="3_turn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/combat_log_round.tscn" id="4_round"]
+[ext_resource type="PackedScene" path="res://scenes/ui/combat_log_tip.tscn" id="5_tip"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.12, 1)
+colors = PackedColorArray(0.039216, 0.054902, 0.070588, 0, 0.039216, 0.054902, 0.070588, 0.9, 0.039216, 0.054902, 0.070588, 0.9)
+
+[sub_resource type="GradientTexture2D" id="fade_texture"]
+gradient = SubResource("fade")
+width = 256
+height = 4
+
+[sub_resource type="StyleBoxTexture" id="field"]
+content_margin_left = 48.0
+content_margin_top = 16.0
+content_margin_right = 8.0
+content_margin_bottom = 18.0
+texture = SubResource("fade_texture")
 
 [node name="CombatLogPanel" type="Control"]
+custom_minimum_size = Vector2(512, 0)
 layout_mode = 3
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -384.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = -104.0
-grow_horizontal = 0
-grow_vertical = 1
+anchors_preset = 0
+offset_right = 512.0
+offset_bottom = 600.0
 mouse_filter = 2
 script = ExtResource("1_log")
-CompactWidth = 368.0
-HistoryWidth = 480.0
-CompactActions = 3
-CompactMaxHeight = 340.0
 EntryScene = ExtResource("2_entry")
+TurnScene = ExtResource("3_turn")
+RoundScene = ExtResource("4_round")
+CompactActions = 3
+CompactMaxHeight = 420.0
+AgeOpacity = PackedFloat32Array(1, 0.78, 0.55)
+CompactGap = 16
+HistoryGap = 8
+TipGap = 60.0
 
 [node name="Col" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -48.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
@@ -36,67 +57,33 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 0
-theme_type_variation = &"CombatLogSurface"
+theme_override_styles/panel = SubResource("field")
 
-[node name="Content" type="VBoxContainer" parent="Col/Shell"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Heading" type="HBoxContainer" parent="Col/Shell/Content"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="ToggleLog" type="Button" parent="Col/Shell/Content/Heading"]
+[node name="LogScroll" type="ScrollContainer" parent="Col/Shell"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"CombatLogToggle"
-text = "Actions +"
-alignment = 0
-
-[node name="LogKeycap" type="PanelContainer" parent="Col/Shell/Content/Heading"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_type_variation = &"Keycap"
-
-[node name="LogKey" type="Label" parent="Col/Shell/Content/Heading/LogKeycap"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"HintLabel"
-text = "L"
-
-[node name="Rule" type="HSeparator" parent="Col/Shell/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-
-[node name="LogScroll" type="ScrollContainer" parent="Col/Shell/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
+mouse_filter = 1
 horizontal_scroll_mode = 0
 
-[node name="Entries" type="VBoxContainer" parent="Col/Shell/Content/LogScroll"]
+[node name="Entries" type="VBoxContainer" parent="Col/Shell/LogScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+mouse_filter = 2
+theme_override_constants/separation = 16
 
-[node name="Footer" type="HBoxContainer" parent="Col/Shell/Content"]
+[node name="Latest" type="Button" parent="Col/Shell"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+focus_mode = 0
+theme_type_variation = &"HudButton"
+theme_override_font_sizes/font_size = 27
+text = "Latest"
 
-[node name="EntryCount" type="Label" parent="Col/Shell/Content/Footer"]
+[node name="Tip" parent="." instance=ExtResource("5_tip")]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"CombatLogCaption"
-text = "No entries yet"
-
-[node name="Latest" type="Button" parent="Col/Shell/Content/Footer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CombatLogToggle"
-text = "Jump to latest"
+layout_mode = 0
+top_level = true

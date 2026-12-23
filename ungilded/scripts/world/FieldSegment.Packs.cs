@@ -14,10 +14,11 @@ namespace Ungilded.World;
 /// (<see cref="WorldState.BeatenPacks"/>). A pack belongs to a story spot of its screen and shows the
 /// creatures of that spot's fight. It waits still on its tiles; when the host plays the spot's beat
 /// it steps toward the party (<see cref="StepOutPacks"/>), and once the fight is won the host clears
-/// it (<see cref="ClearPacks"/>), so it never stands again. Only the lit room's packs show; a pack
-/// in another room would show through a cut stub ahead of its spot. During the intro's flight every
-/// pack shows, dimmed outside the lit room like the roamers. Packs are freed with the floor.
-/// FieldSegment.Roamers.cs calls the wiring.
+/// it (<see cref="ClearPacks"/>), so it never stands again. A pack with grates stays out of sight and
+/// climbs out of them when its spot plays, with the camera on the grates and the party. Only the lit
+/// room's packs show; a pack in another room would show through a cut stub ahead of its spot. During
+/// the intro's flight every pack shows, dimmed outside the lit room like the roamers. Packs are freed
+/// with the floor. FieldSegment.Roamers.cs calls the wiring.
 /// </summary>
 public partial class FieldSegment
 {
@@ -51,6 +52,7 @@ public partial class FieldSegment
                 pack.Home = Plan.Global(id, mark.Tile);
                 pack.Ground = Ground;
                 pack.IsOpen = tile => OpenFor(screen, tile);
+                if (mark.Grate is { } grate) pack.Grate = TileCentre(id, grate);
                 PackLayer.AddChild(pack);
                 var (sprite, width) = PackSprite(mark.Creature);
                 pack.Spawn(TileCentre(id, mark.Tile), PackFacing(def, mark), sprite, width);
@@ -96,7 +98,18 @@ public partial class FieldSegment
         _castCreatures.Clear();
         var leader = _leader.GlobalPosition;
         GD.Print($"[FieldSegment] pack of {beat} steps out ({packs.Count})");
-        return Task.WhenAll(packs.Select(p => p.StepOut(leader)));
+        var climbers = packs.Where(p => p.Hiding).ToList();
+        if (climbers.Count > 0)
+            Camera.FrameDialogue(Figures().Concat(climbers.Select(p => p.Grate!.Value)).Concat(climbers.Select(p => p.GlobalPosition)).ToList());
+        var stops = packs.ToDictionary(p => p, p => p.GlobalPosition);
+        var under = climbers.GroupBy(p => p.Grate!.Value).SelectMany(g => g.Select((p, i) => (p, i))).ToDictionary(c => c.p, c => c.i);
+        return Task.WhenAll(packs.Select(p => ComeOut(p, under.GetValueOrDefault(p, -1), leader, stops)));
+    }
+
+    private static async Task ComeOut(FieldPack pack, int order, Vector3 leader, Dictionary<FieldPack, Vector3> stops)
+    {
+        if (order >= 0) await pack.ClimbOut(order);
+        if (IsInstanceValid(pack) && pack.IsInsideTree()) await pack.StepOut(leader, stops);
     }
 
     /// <summary>The packs of every spot whose beat is <paramref name="beat"/>, on any floor, are
@@ -133,7 +146,7 @@ public partial class FieldSegment
     /// <summary>Where the lit room's pack creatures stand. The cutaway keeps them in view as it keeps
     /// the party, so a pack waiting behind a wall block still shows.</summary>
     private IEnumerable<Vector3> PackFigures() =>
-        _packs.Where(p => IsInstanceValid(p) && p.ScreenId == ActiveScreen).Select(p => p.Standing);
+        _packs.Where(p => IsInstanceValid(p) && !p.Hiding && p.ScreenId == ActiveScreen).Select(p => p.Standing);
 
     /// <summary>Full brightness in the lit room, <see cref="RoamerDimShade"/> elsewhere; outside the
     /// lit room hidden unless the intro's flight is on.</summary>

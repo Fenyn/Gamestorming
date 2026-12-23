@@ -66,8 +66,8 @@ public class FreeplayConditionsHostTests
         Assert.That(fenwick.Conditions.HasCondition(Condition.PersistentDamage), Is.True, "the bleed outlasts the fight");
         Hero(session, "player").Health.SetCurrentHP(1);
         int before = fenwick.Health.CurrentHP;
-        // Two rounds of Tharr's ten-minute Treat Wounds: the flat check fails on 1, ends the bleed on 20. Then the Medicine check.
-        session.Exploration.Random.EnqueueD20(1, 20, 5); session.Exploration.Random.EnqueueDie(3, 3);
+        // Two rounds: Tharr's first aid fails (2), the flat check fails (1), then first aid fails and the check ends the bleed (20). Then Treat Wounds.
+        session.Exploration.Random.EnqueueD20(2, 1, 2, 20, 5); session.Exploration.Random.EnqueueDie(3, 3);
         Assert.That(session.TreatWounds("tharr", "player", 15), Is.True);
         Assert.That(fenwick.Conditions.HasCondition(Condition.PersistentDamage), Is.False, "the flat check ended it");
         Assert.That(fenwick.Health.CurrentHP, Is.EqualTo(before - 2), "1 bleed in each of the two rounds");
@@ -235,6 +235,9 @@ public class FreeplayConditionsHostTests
         Assert.That(session.Run.Defeated, Is.True);
     }
 
+    /// <summary>The next attempt of the others to stop a bleed fails, so the bleed lands.</summary>
+    private static void FirstAidFails(FreeplaySession session) => session.Exploration.Random.EnqueueD20(2);
+
     [Test]
     public void AHeroWhoBleedsOutBetweenFightsIsRescuedAndTimeRunsOn()
     {
@@ -243,6 +246,7 @@ public class FreeplayConditionsHostTests
         var fenwick = Hero(session, "fenwick");
         Assert.That(Value(tharr, Db.Frightened), Is.GreaterThan(1), "frightened outlasts the fight");
 
+        FirstAidFails(session);
         TenMinutes(session);
 
         Assert.That(fenwick.Health.CurrentHP, Is.EqualTo(1), "rescued at 1 HP");
@@ -259,6 +263,7 @@ public class FreeplayConditionsHostTests
         using var session = Won((_, _, fenwick) => Bleed(fenwick, 2, 3));
         var fenwick = Hero(session, "fenwick");
 
+        FirstAidFails(session);
         Travel(session);
 
         Assert.That(fenwick.Health.CurrentHP, Is.EqualTo(1));
@@ -296,9 +301,11 @@ public class FreeplayConditionsHostTests
         {
             if (hp != 1 || fenwick.Health.IsDead) return;
             rescues++;
+            FirstAidFails(session);
             fenwick.Conditions.ApplyPersistentDamage(new PF2e.Data.DiceFormula(0, 0, 3), PF2e.Data.DamageType.Bleed);
         };
 
+        FirstAidFails(session);
         Travel(session);
 
         Assert.That(rescues, Is.EqualTo(3), "rescued at wounded 0, 1 and 2");
@@ -313,9 +320,9 @@ public class FreeplayConditionsHostTests
     public void EveryHeroDownDuringTravelPlaysOutTheRecoveryChecks()
     {
         using var session = Won((tharr, player, fenwick) => { Bleed(tharr, 1, 1); Bleed(player, 1, 1); Bleed(fenwick, 1, 1); });
-        // Round 1: each bleed drops its hero to dying 1, and each flat check (20) ends it. Then the party's rounds:
+        // Round 1: first aid fails (2) while a hero stands, each bleed drops its hero to dying 1, and each flat check (20) ends it. Then the party's rounds:
         // Tharr 20 (stable), the Player 1 (dying 3), Fenwick 20 (stable); next round the Player rolls 1 and dies.
-        session.Exploration.Random.EnqueueD20(20, 20, 20, 20, 1, 20, 1);
+        session.Exploration.Random.EnqueueD20(2, 20, 2, 20, 20, 20, 1, 20, 1);
 
         Travel(session);
 
@@ -334,7 +341,7 @@ public class FreeplayConditionsHostTests
     public void EveryHeroDyingDuringTravelLosesTheRun()
     {
         using var session = Won((tharr, player, fenwick) => { Bleed(tharr, 1, 1); Bleed(player, 1, 1); Bleed(fenwick, 1, 1); });
-        session.Exploration.Random.EnqueueD20(20, 20, 20, 1, 1, 1, 1, 1, 1);
+        session.Exploration.Random.EnqueueD20(2, 20, 2, 20, 20, 1, 1, 1, 1, 1, 1);
 
         Travel(session);
 
@@ -391,6 +398,7 @@ public class FreeplayConditionsHostTests
             tharr.Conditions.AddCondition(Db.Frightened, 3);
             Bleed(fenwick, 2, 2 * fenwick.Health.MaxHP);
         });
+        FirstAidFails(travel);
         TenMinutes(travel);
 
         foreach (var fenwick in new[] { Hero(fight, "fenwick"), Hero(travel, "fenwick") })

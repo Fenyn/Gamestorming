@@ -141,9 +141,11 @@ public sealed partial class PlayerTurnController
         if (!ReferenceEquals(_current, actor) || !_busy || targets.Count == 0
             || _featDestinationChoice != null || _featTargetChoice != null) return null!;
         _featTargets.Clear();
+        _aimed.Clear();
         var tiles = new List<PF2eVec>();
         foreach (var target in targets)
         {
+            _aimed.Add(target);
             for (int x = 0; x < target.TileWidth; x++)
             for (int y = 0; y < target.TileWidth; y++)
             {
@@ -165,6 +167,7 @@ public sealed partial class PlayerTurnController
             {
                 _featTargetChoice = null;
                 _featTargets.Clear();
+                _aimed.Clear();
                 HighlightsChanged?.Invoke(Array.Empty<PF2eVec>(), HighlightKind.None);
                 AttackPreviewChanged?.Invoke(null);
                 if (_mode == PlayerTurnMode.SelectingFeatTarget) SetMode(PlayerTurnMode.Idle);

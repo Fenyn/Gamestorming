@@ -20,6 +20,8 @@ internal static partial class ForecastBuilder
         // Heal and harm heal a creature their energy restores; only the creatures it damages roll.
         if (spell.Spell.VitalityVoid != VitalityVoidSpell.None && VitalityVoidRules.Heals(spell.Spell.VitalityVoid, target))
             return NoRollSpell(actor, target, spell, variant);
+        if (Immune(actor, target, spell) is { } immune)
+            return new Forecast(spell.ActionName, target.Name, Array.Empty<RollStep>(), immune, Array.Empty<Warning>()) { TargetId = target.UniqueId };
         if (spell.Spell.DefenseType == SpellDefenseType.SpellAttack)
             return Attack(actor, target, CombatPreviewCalculator.CalculateSpellAttackPreview(actor, target, spell), spell.ActionName);
         if (spell.Spell.DefenseType is SpellDefenseType.BasicSave or SpellDefenseType.Save)
@@ -61,7 +63,7 @@ internal static partial class ForecastBuilder
     private static ResultBlock? SaveResult(ICharacter caster, ICharacter target, SpellCastAction spell, SpellCostVariant? variant,
         SavePreviewData save, Bands? bands, out DamageRange? failure)
     {
-        var perDegree = PerDegree(spell.PreviewDegreeEffects(caster, target, variant));
+        var perDegree = PerDegree(spell.PreviewDegreeEffects(caster, target, variant, hidesOwnImmunities: !ImmunitiesKnown(caster, target)));
         bool damaging = !string.IsNullOrEmpty(save.DamageFormula);
         bool hasEffect = perDegree.Any(e => e != null);
         failure = null;

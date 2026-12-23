@@ -1,6 +1,7 @@
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Spellcasting.Catalog;
+using PF2e.Spellcasting.Walls;
 using Ungilded.Fx;
 using Ungilded.Presets;
 using Ungilded.Data;
@@ -21,6 +22,135 @@ public class SpellVfxPlanHostTests
             var spell = PresetSpells.Get(id) ?? (SpellCatalog.TryCreate(id, out var core) ? core : null);
             Assert.That(spell, Is.Not.Null, id);
             Assert.That(spell!.Spell.IsCantrip || spell.Spell.SpellLevel is >= 1 and <= 3, Is.True, id);
+        }
+    }
+
+    [TestCase("disguise-magic", "hd-arcane-boon", null, "arcane")]
+    [TestCase("mind-reading", "hd-arcane-hex", null, "arcane")]
+    [TestCase("alarm", "hd-arcane-circle", null, "arcane")]
+    [TestCase("fireball", "hd-fireball", "fire", "fire")]
+    public void ASpellWithoutItsOwnEffectTakesTheLookOfWhatItDoes(string id, string family, string? bolt, string cast)
+    {
+        var look = SpellVfxCatalog.For(SpellCatalog.Create(id), null)!;
+        Assert.That((look.Family, look.Bolt, look.Cast), Is.EqualTo((family, bolt, cast)));
+    }
+
+    [TestCase("chilling-darkness", "shadow", "shadow", null)]
+    [TestCase("barbed-spear", "blood", "spear", null)]
+    [TestCase("share-life", "vitality", null, "drain-vitality")]
+    [TestCase("mist", "wind", null, null)]
+    public void ASpellMadeFromPartsKeepsItsMaterialInFlight(string id, string cast, string? bolt, string? drain)
+    {
+        var look = SpellVfxCatalog.For(SpellCatalog.Create(id), null)!;
+        Assert.That((look.Family, look.Cast, look.Bolt, look.Drain), Is.EqualTo(("hd-" + id, cast, bolt, drain)));
+    }
+
+    [Test]
+    public void DejaVuFindsItsOwnEffectUnderItsAccentedId()
+        => Assert.That(SpellVfxCatalog.For(SpellCatalog.Create("déjà-vu"), null)!.Family, Is.EqualTo("hd-deja-vu"));
+
+    private static IReadOnlyList<SpellVfxCue> Placed(string id, SpellWallPlacement placement)
+    {
+        var context = Context(id);
+        context.Targets.Clear();
+        ((SpellWallCastAction)context.SourceAction).Placement = placement;
+        return SpellVfxPlan.From(context);
+    }
+
+    [Test]
+    public void AStraightWallIsCoveredEndToEndByEqualPieces()
+    {
+        // Twelve borders on the south side of row 3, from column 1: the wall runs from x 1 to 13 along z 4.
+        var cues = Placed("wall-of-shadow", SpellWallPlacement.EdgeLine(new(1, 3), new(0, 1), 12));
+        Assert.That(cues.Select(cue => cue.Stretch!.X), Is.EqualTo(new[] { 3f, 7f, 11f }).Within(0.001f));
+        Assert.That(cues.Select(cue => cue.Stretch!.Z), Is.All.EqualTo(4f).Within(0.001f));
+        Assert.That(cues.Select(cue => cue.Stretch!.Length), Is.All.EqualTo(4f).Within(0.001f));
+        Assert.That(cues.Count(cue => !cue.Echo), Is.EqualTo(1), "Only one piece shakes the camera.");
+    }
+
+    [Test]
+    public void AWallTurnsWithItsLine()
+    {
+        var piece = Placed("wall-of-thorns", SpellWallPlacement.TileLine(new(5, 2), new(5, 5))).Single().Stretch!;
+        Assert.That((piece.X, piece.Z, piece.Length), Is.EqualTo((5.5f, 4f, 4f)));
+        Assert.That(MathF.Abs(MathF.Cos(piece.Yaw)), Is.EqualTo(0f).Within(0.001f));
+        var one = Placed("wall-of-shadow", SpellWallPlacement.EdgeLine(new(2, 2), new(1, 0), 1)).Single().Stretch!;
+        Assert.That((one.X, one.Z), Is.EqualTo((3f, 2.5f)));
+        Assert.That(MathF.Abs(MathF.Cos(one.Yaw)), Is.EqualTo(0f).Within(0.001f), "A single border keeps its own direction.");
+    }
+
+    [Test]
+    public void ABentWallSplitsAtItsCornerAndCoversEverySquare()
+    {
+        var tiles = new PF2eVec[] { new(1, 1), new(2, 1), new(3, 1), new(4, 1), new(4, 2), new(4, 3), new(4, 4) };
+        var pieces = Placed("wall-of-wind", SpellWallPlacement.OfTiles(tiles)).Select(cue => cue.Stretch!).ToArray();
+        Assert.That(pieces.Sum(piece => piece.Length), Is.EqualTo(tiles.Length).Within(0.001f));
+        Assert.That(pieces, Has.Length.EqualTo(2));
+        Assert.That(MathF.Abs(MathF.Cos(pieces[0].Yaw - pieces[1].Yaw)), Is.EqualTo(0f).Within(0.001f));
+    }
+
+    [Test]
+    public void EachLargeStructureStandsOnItsOwnFourSquares()
+    {
+        var cues = Placed("steel-fortifications", SpellWallPlacement.OfTiles(new PF2eVec[] { new(2, 2), new(6, 2) }));
+        Assert.That(cues.Select(cue => cue.Tiles.Count), Is.EqualTo(new[] { 4, 4 }));
+        Assert.That(cues[1].Tiles, Does.Contain(new PF2eVec(7, 3)));
+    }
+
+    [Test]
+    public void AGateThatCallsNoCreatureStillOpens()
+    {
+        var context = Context("ghostly-carrier");
+        context.Targets.Clear();
+        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("hd-ghostly-carrier"));
+    }
+
+    [Test]
+    public void EveryAbilityLookNamesScenesInTheLibrary()
+    {
+        string root = TestContext.CurrentContext.TestDirectory;
+        while (!System.IO.File.Exists(System.IO.Path.Combine(root, "project.godot"))) root = System.IO.Path.GetDirectoryName(root)!;
+        string library = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "scenes/fx/spells/spell_effects.tres"));
+        Assert.That(SpellVfxCatalog.AbilityIds, Is.Not.Empty);
+        foreach (var id in SpellVfxCatalog.AbilityIds)
+        {
+            var look = SpellVfxCatalog.AbilityLook(id)!;
+            Assert.That(library, Does.Contain($"\"{look.Family}\""), id);
+            if (look.Moment == AbilityVfxMoment.Hit2) Assert.That(look.Second, Is.Not.Null, id);
+            if (look.Second != null) Assert.That(library, Does.Contain($"\"{look.Second}\""), id);
+        }
+    }
+
+    [Test]
+    public void EveryAbilityLookBelongsToAnActionTheGameHas()
+    {
+        var known = Ungilded.Combat.SkillActionCatalog.All.ToDictionary(action => action.Id, action => PF2e.Actions.ActionIdentity.Of(action.Factory()));
+        // The engine keeps its lists of monster abilities to itself.
+        var monsters = typeof(PF2e.Core.CreatureFactory).Assembly.GetTypes()
+            .Where(type => type.Namespace == "PF2e.Import" && type.Name.StartsWith("Monster") && type.Name.EndsWith("Catalog"))
+            .SelectMany(type => type.GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic))
+            .Select(field => field.GetValue(null)).OfType<System.Collections.IDictionary>()
+            .SelectMany(list => list.Keys.OfType<string>()).ToHashSet();
+        var unknown = SpellVfxCatalog.AbilityIds.Where(id => !known.ContainsKey(id) && !monsters.Contains(id)
+            && !(id.LastIndexOf('-') is > 0 and var kind && System.Enum.TryParse<PF2e.Data.DamageType>(id[(kind + 1)..], true, out _) && monsters.Contains(id[..kind]))
+            && id is not ("constrict" or "capturing-grab" or "knockdown" or "push" or "homunculus-poison")).ToList();
+        var renamed = SpellVfxCatalog.AbilityIds.Where(id => known.TryGetValue(id, out var name) && name != id).ToList();
+        Assert.That(unknown, Is.Empty);
+        Assert.That(renamed, Is.Empty, "the presenter would look these up under another id");
+    }
+
+    [Test]
+    public void EveryCatalogSpellHasALookWhoseScenesExist()
+    {
+        string root = TestContext.CurrentContext.TestDirectory;
+        while (!System.IO.File.Exists(System.IO.Path.Combine(root, "project.godot"))) root = System.IO.Path.GetDirectoryName(root)!;
+        string library = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "scenes/fx/spells/spell_effects.tres"));
+        foreach (string id in SpellCatalog.Ids)
+        {
+            var look = SpellVfxCatalog.For(SpellCatalog.Create(id), null)!;
+            foreach (string? key in new[] { look.Family, look.DamageFamily, look.Cast == null ? null : "hd-cast-" + look.Cast,
+                look.Cast == null ? null : "hd-hand-" + look.Cast, look.Drain == null ? null : "hd-bolt-" + look.Drain, look.Bolt == null ? null : "hd-bolt-" + look.Bolt })
+                if (key != null) Assert.That(library, Does.Contain($"\"{key}\": "), id);
         }
     }
 
@@ -71,6 +201,14 @@ public class SpellVfxPlanHostTests
         var caster = PresetCharacters.BuildFreeplay(new Ungilded.Freeplay.FreeplayBuild { HeroId = "fenwick" }, 1);
         var spell = SpellCatalog.Create(id);
         return new() { Caster = caster, SourceAction = spell, Spell = spell.Spell, Targets = new() { caster } };
+    }
+
+    [Test]
+    public void ASummonPlaysNothingOnItsCaster()
+    {
+        var context = Context("summon-undead");
+        context.Targets.Clear();
+        Assert.That(SpellVfxPlan.From(context), Is.Empty);
     }
 
     [Test]
@@ -201,7 +339,7 @@ public class SpellVfxPlanHostTests
         context.TargetResults = new() { new() { Target = context.Caster, DamageResult = new() { TotalDamage = 4 } } };
         Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("vitality"));
         context.TargetResults = new() { new() { Target = context.Caster, HealingApplied = 4 } };
-        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("healing"));
+        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("hd-heal"));
         Assert.That(SpellVfxPlan.From(context).Single().Healing, Is.EqualTo(4));
     }
 
@@ -213,6 +351,25 @@ public class SpellVfxPlanHostTests
         var cue = SpellVfxPlan.From(context).Single();
         Assert.That(cue.Placement, Is.EqualTo(SpellVfxPlacement.Area));
         Assert.That(cue.Tiles, Is.EqualTo(context.AreaResult.AffectedTiles));
+    }
+
+    [Test]
+    public void AnOrbThatHasCaughtNobodyStandsOnItsOwnSquares()
+    {
+        var context = Context("aqueous-orb");
+        context.AreaResult = new() { Origin = new(4, 6) };
+        context.Targets = new();
+        var cue = SpellVfxPlan.From(context).Single();
+        Assert.That(cue.Placement, Is.EqualTo(SpellVfxPlacement.Area));
+        Assert.That(cue.Burst!.Corner, Is.EqualTo(new PF2eVec(5, 7)));
+    }
+
+    [Test]
+    public void ADefendedSpellThatChoosesNobodyPlaysOnItsCaster()
+    {
+        var context = Context("lashing-rope");
+        context.Targets = new();
+        Assert.That(SpellVfxPlan.From(context).Single().Target, Is.SameAs(context.Caster));
     }
 
     [Test]

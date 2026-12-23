@@ -16,7 +16,7 @@ namespace Ungilded.Combat;
 /// The rig remembers its wheel zoom in <see cref="ViewPreferences"/> under its <see cref="ZoomSlot"/>,
 /// so the zoom survives a re-encounter within the session and the crawl keeps its own.
 /// </summary>
-public partial class OrbitCameraRig : Node3D, ICameraFocus
+public partial class OrbitCameraRig : Node3D, ICameraFocus, Terrain.ITurningCamera
 {
     [Export] public float PitchMinDegrees { get; set; } = 15f;
     [Export] public float PitchMaxDegrees { get; set; } = 75f;

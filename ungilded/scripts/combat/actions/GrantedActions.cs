@@ -97,7 +97,7 @@ internal sealed partial class GrantedActions
                 foreach (var creature in Encounter(actor)?.World.Registry?.All ?? (IReadOnlyList<ICharacter>)Array.Empty<ICharacter>())
                     if (creature.Health?.IsDead == false && offer.TargetOk(creature)
                         && CompulsionRules.Restriction(actor, offer.Action, creature) == null && offer.Action.CanPerform(actor, creature))
-                        plan.Tiles.UnionWith(CreatureTargetTiles.For(creature));
+                        plan.Add(creature);
                 return plan;
             case Targeting.Area:
                 var area = new TargetingPlan { Kind = TargetingKind.AreaAim };
@@ -150,8 +150,9 @@ internal sealed partial class GrantedActions
         AreaTargetResult? area = null;
         if (offer.Aim != Targeting.Self)
         {
-            if (tile is not { } aim || !PlanFor(actor, offer).Tiles.Contains(aim)) return ActionExecutionResult.Rejected;
-            if (offer.Aim == Targeting.Creature) target = _grid.GetGroundOccupant(aim);
+            var plan = PlanFor(actor, offer);
+            if (tile is not { } aim || !plan.Tiles.Contains(aim)) return ActionExecutionResult.Rejected;
+            if (offer.Aim == Targeting.Creature) target = Shared.At(aim, plan.Creatures.Contains);
             else if (offer.Aim == Targeting.Tile) area = TileAt(aim);
             else area = AreaAt(actor, offer.Action.Area!, aim);
             if (offer.Aim == Targeting.Creature && target == null) return ActionExecutionResult.Rejected;
@@ -164,20 +165,24 @@ internal sealed partial class GrantedActions
         if (result == ActionExecutionResult.Completed && !offer.Action.IsReaction && !offer.Quiet)
             await _events.Emit(new BattleEvent
             {
-                Type = BattleEventType.ActionUsed, Source = actor, Target = target,
+                Type = BattleEventType.ActionUsed, Source = actor, Target = target, Extra = SpellCastKeys.For(offer.Action),
                 Description = target != null && target != actor ? $"{actor.Name} uses {offer.Name} on {target.Name}" : $"{actor.Name} uses {offer.Name}",
             });
         await _events.EmitPositionSync(actor, from);
         return result;
     }
 
+    /// <summary>Which creature a shared square means.</summary>
+    internal SharedSquares Shared { get => _shared ??= new SharedSquares(_grid); init => _shared = value; }
+    private SharedSquares? _shared;
+
     private AreaTargetResult AreaAt(ICharacter actor, AreaDefinition definition, PF2eVec origin)
     {
         var tiles = AreaCalculator.GetAreaTiles(actor.GridPosition, origin, definition, actor.TileWidth);
         var result = new AreaTargetResult { Origin = origin, AffectedTiles = tiles, AreaType = definition.Type };
         var seen = new HashSet<ICharacter>();
-        foreach (var tile in tiles)
-            if (_grid.GetGroundOccupant(tile) is { Health.IsDead: false } occupant && seen.Add(occupant))
+        foreach (var occupant in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
+            if (occupant.Health?.IsDead == false && seen.Add(occupant))
                 result.AffectedCharacters.Add(occupant);
         return result;
     }
@@ -186,7 +191,7 @@ internal sealed partial class GrantedActions
     private AreaTargetResult TileAt(PF2eVec tile)
     {
         var result = new AreaTargetResult { Origin = tile, AffectedTiles = new List<PF2eVec> { tile } };
-        if (_grid.GetGroundOccupant(tile) is { Health.IsDead: false } occupant) result.AffectedCharacters.Add(occupant);
+        if (Shared.At(tile) is { Health.IsDead: false } occupant) result.AffectedCharacters.Add(occupant);
         return result;
     }
 

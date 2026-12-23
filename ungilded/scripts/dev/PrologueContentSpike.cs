@@ -46,6 +46,7 @@ public partial class PrologueContentSpike : SpikeBase
         CheckHeroSprites();
         CheckLanternHand();
         CheckHurtClip();
+        CheckActionClips();
         CheckAtEase();
         await CheckThrowClip();
         CheckBestiary();

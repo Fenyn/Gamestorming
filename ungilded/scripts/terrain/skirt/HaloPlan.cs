@@ -33,6 +33,10 @@ public sealed class HaloPlan
     /// along, or (0, 0) when the map authors none.</summary>
     public (int X, int Y) Flow { get; set; }
 
+    /// <summary>Stand the wall mass no open floor touches half a wall under the lowest wall foot on the board's
+    /// edge, for a board whose floors all lie well above 0. Off, that mass stands on 0.</summary>
+    public bool GroundFromEdge { get; init; }
+
     public void Set(int x, int y, HaloCell cell) => _cells[(x, y)] = cell;
 
     public void Mark(string kind, int x, int y) => _marks.Add(new HaloMark(kind, x, y));

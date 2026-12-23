@@ -25,14 +25,14 @@ public partial class StarterSpriteSpike : SpikeBase
                 .SequenceEqual(StarterIds.Order())
             && unlocked.Order().SequenceEqual(StarterIds.Order()));
         Check("Prologue Friend keeps her authored sprite",
-            HeroSpriteMap.FolderFor(PrologueCast.FriendId).GetFile() == "friend_v2");
+            HeroSpriteMap.FolderFor(PrologueCast.FriendId).GetFile() == "friend_v3");
 
         foreach (string id in StarterIds)
         {
             var hero = FreeplayRoster.Find(id);
             string folder = HeroSpriteMap.FolderFor(id);
             Check($"{hero.Name} uses a dedicated authored folder",
-                folder.GetFile() == (id == "player" ? "player_v2" : id) && HeroSpriteMap.IsAuthored(folder));
+                folder.GetFile() == (id == "player" ? "player_v3" : id) && HeroSpriteMap.IsAuthored(folder));
             var art = EnemySpriteMap.Definition(folder);
             Check($"{hero.Name} authored resource loads", art?.Frames != null);
             if (art?.Frames == null) continue;

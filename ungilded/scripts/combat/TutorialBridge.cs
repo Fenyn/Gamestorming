@@ -78,6 +78,7 @@ public partial class TutorialBridge : Node
         if (!IsInsideTree()) return;
         var hooks = Hooks;
         MoveBands.SetGuideTiles(hooks?.MoveTiles ?? NoTiles, hooks?.MoveTilesAreHint == true);
+        ActionBar.AutobattleOffered = hooks?.ControlLocked != true;
         ActionBar.RefreshCommandGate();
         Encounter.Controller?.RefreshState();
         Changed?.Invoke();

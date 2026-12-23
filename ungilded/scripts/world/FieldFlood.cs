@@ -32,7 +32,7 @@ public partial class FieldFlood : Node3D
     /// <summary>The leader walked into the water.</summary>
     public event Action<FieldFlood>? Bumped;
 
-    private static readonly StringName ColorUniform = "water_color";
+    private static readonly StringName FadeUniform = "fade";
 
     private MeshInstance3D Sheet => GetNode<MeshInstance3D>("%Sheet");
 
@@ -75,14 +75,13 @@ public partial class FieldFlood : Node3D
     /// starts on.</summary>
     public void Fill(float y, float seconds) => Fade(Move(y, seconds), 0f, 1f, seconds);
 
-    /// <summary>Fade the sheet between two shares of the water's own alpha, beside the last step of
+    /// <summary>Fade the sheet between two shares of the water's own opacity, beside the last step of
     /// <paramref name="tween"/>. It takes its own copy of the material the channels share.</summary>
     private MethodTweener Fade(Tween tween, float from, float to, float seconds)
     {
         var water = (ShaderMaterial)Sheet.MaterialOverride.Duplicate();
         Sheet.MaterialOverride = water;
-        var full = water.GetShaderParameter(ColorUniform).AsColor();
-        void Show(float share) => water.SetShaderParameter(ColorUniform, full with { A = full.A * share });
+        void Show(float share) => water.SetShaderParameter(FadeUniform, share);
         Show(from);
         return tween.Parallel().TweenMethod(Callable.From<float>(Show), from, to, seconds * FadeShare);
     }

@@ -642,8 +642,9 @@ def main():
     chest = build_chest(mat)
     ladder = build_ladder(mat, "Ladder", L.LADDER_H, L.LEAN_DEG, L.RUNG_YS, back_at_top=0.0)
     top = build_ladder(mat, "LadderTop", L.TOP_H, 0.0, L.TOP_RUNG_YS, back_at_top=-L.RAIL / 2)
+    shaft = build_ladder(mat, "LadderShaft", L.SHAFT_H, 0.0, L.SHAFT_RUNG_YS, back_at_top=0.04)
     void = void_material()
-    models = [(chest, "chest.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"),
+    models = [(chest, "chest.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"), (shaft, "ladder_shaft.glb"),
               (build_torch_bracket(mat), "torch_bracket.glb"), (build_brazier(mat), "brazier.glb"),
               (build_pipe_outlet(mat, void), "pipe_outlet.glb"), (build_sluice_lever(mat), "sluice_lever.glb"),
               (build_stair_mouth(mat, void), "stair_mouth.glb"),

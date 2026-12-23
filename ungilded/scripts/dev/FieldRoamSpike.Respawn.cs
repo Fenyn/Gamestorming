@@ -11,7 +11,7 @@ using Ungilded.World;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// No respawn (plan: design/onboarding/sewer_polish.md, B). On the main run, after the s7 fights:
+/// No respawn (plan: design/onboarding/sewer_polish.md, B). On the main run, after the s5 and s3 fights:
 /// a lost roamer fight restarts at once with the heroes at full HP and the Friend's kit as it was,
 /// and leaves its roamer standing and unbeaten until the win; a climb to another floor and back
 /// keeps <see cref="WorldState.BeatenRoamers"/> and builds no beaten roamer again; the boss spot's

@@ -134,6 +134,10 @@ public partial class CombatScene
     /// <summary>Dev use: the hero card, with the action squares and the reaction diamond.</summary>
     public Ungilded.UI.UnitInspectPanel InspectPanel => _inspectPanel;
 
+    /// <summary>Dev use: show one battle event with no rules behind it, such as a Strike the AI does not choose.</summary>
+    public System.Threading.Tasks.Task PresentProbe(PF2e.Core.BattleEvent evt) =>
+        InEncounter(() => _presenter!.Present(evt));
+
     /// <summary>Dev use: the forecast card's presenter, with the HP ghosts.</summary>
     public ForecastPresenter Forecasts => _targeting.Forecasts;
 

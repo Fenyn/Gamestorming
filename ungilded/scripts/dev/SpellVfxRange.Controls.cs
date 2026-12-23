@@ -28,7 +28,7 @@ public partial class SpellVfxRange
     private bool _leaving;
     private double _repeatRemaining;
     private bool AutoMode => !OS.GetCmdlineUserArgs().Any(arg => arg is "--spell-vfx-test"
-        or "--rank1-vfx-test" or "--layered-vfx-test" or "--occlusion-vfx-test");
+        or "--rank1-vfx-test" or "--layered-vfx-test" or "--occlusion-vfx-test" or "--hd-vfx-test");
 
     private void SetupControls()
     {

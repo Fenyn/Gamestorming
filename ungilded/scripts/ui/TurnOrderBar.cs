@@ -10,7 +10,7 @@ namespace Ungilded.UI;
 /// The FFT combat timeline down the left edge: one portrait tile per combatant, numbered from the
 /// current actor (1) onward, stacked bottom-up so the actor sits by the unit card. Each tile has a
 /// team-coloured frame, a thin HP strip and up to two condition icons then "+N"; a "Round N" divider
-/// marks where the order wraps. Rows past <see cref="MaxHeight"/> drop from the far end. Dead
+/// marks where the order wraps. Rows past <see cref="MaxHeight"/>, or that a tall unit card leaves no room for, drop from the far end. Dead
 /// combatants dim; a delayed combatant shows faded at the slot it returns to. The board plates carry
 /// the same numbers (<see cref="Numbers"/>). Passive: the one thing it takes back is a click on a
 /// tile offered as a Delay slot (<see cref="UnitView.IsPickable"/>), raised as <see cref="ChipPressed"/>.
@@ -22,6 +22,9 @@ public partial class TurnOrderBar : VBoxContainer
     /// <summary>A tile that is not a Delay pick was clicked: the combatant's id, to inspect it.</summary>
     public event Action<int>? UnitPressed;
 
+    /// <summary>The "Auto" tag on a hero's tile was clicked: the hero's id, to stop its autobattle.</summary>
+    public event Action<int>? AutoPressed;
+
     [Export] public PackedScene? ChipScene { get; set; }
     [Export] public ConditionIconSet? Icons { get; set; }
     [Export] public int MaxMarks { get; set; } = 2;
@@ -31,6 +34,20 @@ public partial class TurnOrderBar : VBoxContainer
 
     /// <summary>Stack the actor at the bottom and later turns above it, as FFT does.</summary>
     [Export] public bool BottomUp { get; set; } = true;
+
+    /// <summary>The unit cards in the corner under the timeline. The timeline ends above the tallest one shown.</summary>
+    [Export] public Control[] CardsBelow { get; set; } = [];
+
+    /// <summary>Pixels kept free under the timeline, so cards up to that height never move it.</summary>
+    [Export] public float RestBottom { get; set; } = 216;
+    [Export] public float CardGap { get; set; } = 8;
+
+    /// <summary>A card's height changed how many rows fit, so <see cref="Numbers"/> changed outside a render.</summary>
+    public event Action? RowsRefitted;
+
+    private IReadOnlyList<UnitView> _units = Array.Empty<UnitView>();
+    private int _wrapIndex = -1, _nextRound;
+    private float _fittedHeight;
 
     private readonly Dictionary<int, int> _numbers = new();
 
@@ -65,6 +82,34 @@ public partial class TurnOrderBar : VBoxContainer
         _title = GetNode<Control>("%Title");
         _title.TooltipText = TitleTooltip;
         Visible = false;
+        foreach (var card in CardsBelow)
+        {
+            card.Resized += FitAboveCards;
+            card.VisibilityChanged += FitAboveCards;
+        }
+        GetParentControl().Resized += FitAboveCards;
+        FitAboveCards();
+    }
+
+    /// <summary>Height the rows may take between the heading and the cards below.</summary>
+    private float RowsHeight => Math.Min(MaxHeight, GetParentAreaSize().Y + OffsetBottom - OffsetTop
+        - _title.GetCombinedMinimumSize().Y - GetThemeConstant("separation"));
+
+    private void FitAboveCards()
+    {
+        float bottom = RestBottom;
+        foreach (var card in CardsBelow)
+            if (card.IsVisibleInTree())
+                bottom = Math.Max(bottom, GetParentAreaSize().Y - card.Position.Y + CardGap);
+        OffsetBottom = -bottom;
+        if (_units.Count > 0 && !Mathf.IsEqualApprox(RowsHeight, _fittedHeight)) Callable.From(Refit).CallDeferred();
+    }
+
+    private void Refit()
+    {
+        if (!IsInsideTree() || Mathf.IsEqualApprox(RowsHeight, _fittedHeight)) return;
+        Render(_units, _wrapIndex, _nextRound);
+        RowsRefitted?.Invoke();
     }
 
     /// <summary>The heading's hover text, for the spikes.</summary>
@@ -85,6 +130,7 @@ public partial class TurnOrderBar : VBoxContainer
             return;
         }
 
+        (_units, _wrapIndex, _nextRound) = (units, wrapIndex, nextRound);
         _numbers.Clear();
         _hps.Clear();
         Visible = units.Count > 0;
@@ -110,6 +156,12 @@ public partial class TurnOrderBar : VBoxContainer
                 return marks;
         return null;
     }
+
+    /// <summary>The "Auto" tag on the combatant's tile, or null while the tile shows none.</summary>
+    public Button? AutoTagFor(int id)
+        => _row.GetChildren().OfType<Control>()
+            .Where(row => row.HasMeta(IdMeta) && row.GetMeta(IdMeta).AsInt32() == id)
+            .Select(row => row.GetNode<Button>("%AutoTag")).FirstOrDefault(tag => tag.Visible);
 
     /// <summary>The rows in turn order, nearest turn first, whichever way they stack.</summary>
     public IEnumerable<Control> RowsInTurnOrder()
@@ -146,6 +198,13 @@ public partial class TurnOrderBar : VBoxContainer
         hpBar.Value = Math.Clamp(unit.Hp, 0, maxHp);
 
         AddMarks(chip.GetNode<HBoxContainer>("%Marks"), unit.Conditions, ThemeNames.ChipLabel);
+
+        var auto = chip.GetNode<Button>("%AutoTag");
+        auto.Visible = unit.Autobattle;
+        // While the tile is a Delay pick, the whole tile takes the click.
+        if (unit.IsPickable) auto.MouseFilter = MouseFilterEnum.Ignore;
+        int heroId = unit.Id;
+        auto.Pressed += () => AutoPressed?.Invoke(heroId);
 
         if (unit.IsDead || unit.IsDelayed) chip.Modulate = Faded(unit.IsDead ? DeadAlpha : DelayedAlpha);
         chip.MouseFilter = MouseFilterEnum.Pass;
@@ -203,7 +262,8 @@ public partial class TurnOrderBar : VBoxContainer
     /// <summary>Drop the farthest turns until the list fits: the top rows when stacking bottom-up.</summary>
     private void Cap()
     {
-        while (_row.GetChildCount() > 1 && _row.GetCombinedMinimumSize().Y > MaxHeight)
+        _fittedHeight = RowsHeight;
+        while (_row.GetChildCount() > 1 && _row.GetCombinedMinimumSize().Y > _fittedHeight)
         {
             RemoveRow(BottomUp ? 0 : _row.GetChildCount() - 1);
         }

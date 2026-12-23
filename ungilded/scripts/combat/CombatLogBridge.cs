@@ -18,6 +18,8 @@ internal sealed partial class CombatLogBridge : IDisposable
     private readonly IReadOnlyList<ICharacter> _enemies;
     private readonly EncounterEvents _events;
     private readonly ICreatureKnowledgeProvider? _knowledge;
+    private readonly Func<int> _round;
+    private readonly Func<ICharacter, Texture2D?> _face;
     private bool _disposed;
 
     /// <summary>An attack title named its target, before the roll line arrives, so the board can
@@ -26,19 +28,22 @@ internal sealed partial class CombatLogBridge : IDisposable
 
     /// <param name="events">The session runtime's event channel.</param>
     /// <param name="knowledge">The session's journal, which masks unrevealed facts; null shows them all.</param>
+    /// <param name="round">The round being played.</param>
+    /// <param name="face">A fighter's portrait for the turn headings.</param>
     internal CombatLogBridge(CombatLogPanel panel, EncounterEvents events, ICreatureKnowledgeProvider? knowledge,
-        IReadOnlyList<ICharacter> allies, IReadOnlyList<ICharacter> enemies)
+        IReadOnlyList<ICharacter> allies, IReadOnlyList<ICharacter> enemies, Func<int> round, Func<ICharacter, Texture2D?> face)
     {
         ArgumentNullException.ThrowIfNull(events);
         _panel = panel;
         _events = events;
         _knowledge = knowledge;
         _enemies = enemies;
-        var actors = new List<(string, Color)>();
-        foreach (var unit in allies) { _units.Add(unit); actors.Add((unit.Name, UiColors.LogAlly)); }
-        foreach (var unit in enemies) { _units.Add(unit); actors.Add((unit.Name, UiColors.LogEnemy)); }
+        _round = round;
+        _face = face;
+        var actors = new List<(string, bool)>();
+        foreach (var unit in allies) { _units.Add(unit); actors.Add((unit.Name, false)); }
+        foreach (var unit in enemies) { _units.Add(unit); actors.Add((unit.Name, true)); }
         panel.SetActors(actors);
-        panel.SetEnemies(System.Linq.Enumerable.Select(enemies, unit => unit.Name));
         _events.LogEntry += OnEntry;
         _events.SpellResolved += OnSpell;
         foreach (var unit in _units) WatchPersistentDamage(unit);
@@ -47,6 +52,8 @@ internal sealed partial class CombatLogBridge : IDisposable
     private void OnEntry(CombatLogEntry entry)
     {
         if (_disposed || entry.Message is not { } line || EngineSplash.IsMatch(line)) return;
+        FlushFlatCheck();
+        if (FlatCheckMiss.IsMatch(line)) { _flatCheck = line; return; }
         string? message = line;
         RollBreakdown? breakdown = null;
         if (!entry.IsDetail)
@@ -64,6 +71,20 @@ internal sealed partial class CombatLogBridge : IDisposable
         }
         if (message != null) _panel.AppendEntry(message, (int)entry.Severity, entry.IsDetail, breakdown, EnemyRoller(line),
             entry.Roll?.BonusBeforeModifiers);
+    }
+
+    /// <summary>A failed targeting flat check waiting for the attack it stopped. The engine logs no
+    /// title for that attack; its AttackRolled event names it.</summary>
+    private string? _flatCheck;
+
+    private static readonly System.Text.RegularExpressions.Regex FlatCheckMiss = new(@"^Flat check DC \d+ \(.+\): miss$");
+    private static readonly System.Text.RegularExpressions.Regex AttackOutcome = new(@"(?:: | → ).*$");
+
+    private void FlushFlatCheck()
+    {
+        if (_flatCheck is not { } line) return;
+        _flatCheck = null;
+        _panel.AppendEntry(line, (int)CombatLogSeverity.Miss, true);
     }
 
     /// <summary>The roller's side from its team: the creature the roll line names, else the action's actor.</summary>
@@ -97,10 +118,13 @@ internal sealed partial class CombatLogBridge : IDisposable
     internal void Present(BattleEvent evt)
     {
         if (_disposed) return;
+        if (evt.Type == BattleEventType.AttackRolled && _flatCheck != null && evt.Description is { } attack)
+            _panel.AppendEntry(AttackOutcome.Replace(attack, ""), (int)CombatLogSeverity.ActionHeader, false);
+        if (evt.Type is BattleEventType.AttackRolled or BattleEventType.TurnStarted or BattleEventType.TurnEnded) FlushFlatCheck();
         switch (evt.Type)
         {
             case BattleEventType.TurnStarted when evt.Source != null:
-                _panel.BeginTurn(evt.Source.Name);
+                _panel.BeginTurn(evt.Source.Name, _round(), _face(evt.Source));
                 break;
             case BattleEventType.TurnDelayed when evt.Source != null && evt.Target != null:
                 _panel.AppendEntry($"{evt.Source.Name} delays until after {evt.Target.Name}.", 8, false);

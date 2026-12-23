@@ -39,6 +39,8 @@ public partial class ActionBar
         if (!MenuShown) return false;
         if (@event.IsActionPressed(InputNames.Delay))
             return Activate(_delayBtn, () => DelayPressed?.Invoke());
+        if (@event.IsActionPressed(InputNames.Autobattle))
+            return Activate(_autoBtn, () => AutobattlePressed?.Invoke());
         if (@event.IsActionPressed(InputNames.EndTurn))
             return Activate(_endBtn, () => EndTurnPressed?.Invoke());
         if (@event is not InputEventKey { Pressed: true, Echo: false } key

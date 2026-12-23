@@ -22,8 +22,8 @@ color = Color(0.55, 0.66, 0.6, 0.09)
 color_ramp = SubResource("fade_texture")
 
 [sub_resource type="Gradient" id="puff"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.25, 0.55, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.5, 1, 1, 1, 0.17, 1, 1, 1, 0.04, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="puff_texture"]
 gradient = SubResource("puff")
@@ -35,7 +35,8 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="StandardMaterial3D" id="puff_material"]
 transparency = 1
-shading_mode = 0
+shading_mode = 1
+specular_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = SubResource("puff_texture")
 billboard_mode = 3
@@ -46,7 +47,7 @@ disable_receive_shadows = true
 
 [sub_resource type="QuadMesh" id="puff_mesh"]
 material = SubResource("puff_material")
-size = Vector2(0.9, 0.6)
+size = Vector2(1.8, 0.8)
 
 [node name="ChannelMist" type="GPUParticles3D"]
 cast_shadow = 0

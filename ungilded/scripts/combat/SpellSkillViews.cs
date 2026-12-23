@@ -116,4 +116,13 @@ public sealed class TargetingPlan
     /// <summary><see cref="TargetingKind.SquaresAim"/> only: how many contiguous squares the cast takes.</summary>
     public int SquareCount { get; init; }
     public HashSet<PF2eVec> Tiles { get; init; } = new();
+
+    /// <summary>The creatures it may target; empty when it aims at squares.</summary>
+    public HashSet<PF2e.Core.ICharacter> Creatures { get; } = new();
+
+    internal void Add(PF2e.Core.ICharacter creature)
+    {
+        Creatures.Add(creature);
+        Tiles.UnionWith(CreatureTargetTiles.For(creature));
+    }
 }

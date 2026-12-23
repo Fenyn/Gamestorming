@@ -23,8 +23,11 @@ public partial class PrologueEncounterRunner
     [Export] public bool VictoryBanner { get; set; } = true;
 
     private static void HangTorches(CombatScene scene, PrologueBattle battle)
-        => scene.BoardTorches = battle.Torches
+    {
+        scene.LanternOnly = true;
+        scene.BoardTorches = battle.Torches
             .Select(t => new AuthoredTorch(new Vector2I(t.Wall.x, t.Wall.y), t.Face, 0f)).ToList();
+    }
 
     private void ParkOpening(CombatScene scene)
     {

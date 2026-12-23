@@ -16,11 +16,27 @@ public partial class RunHeroCard : PanelContainer
     /// <summary>Icons before "+N".</summary>
     [Export] public int MaxMarks { get; set; } = 6;
 
-    private Label _name = null!, _class = null!, _health = null!, _casting = null!, _light = null!;
+    /// <summary>Buttons before the second row; a fifth cuts the words on all of them.</summary>
+    [Export] public int ActionsPerRow { get; set; } = 4;
+
+    private Label _name = null!, _class = null!, _health = null!, _casting = null!, _light = null!, _diseases = null!;
     private ProgressBar _bar = null!;
     private HBoxContainer _marks = null!;
 
+    private HBoxContainer _more = null!;
+
     public HBoxContainer Actions { get; private set; } = null!;
+
+    /// <summary>The row the next action button goes in.</summary>
+    public HBoxContainer NextActions
+    {
+        get
+        {
+            if (Actions.GetChildCount() < ActionsPerRow) return Actions;
+            _more.Visible = true;
+            return _more;
+        }
+    }
 
     /// <summary>The icon key of each mark drawn, in order. Spikes read them.</summary>
     public IReadOnlyList<string> MarkKeys { get; private set; } = System.Array.Empty<string>();
@@ -35,17 +51,20 @@ public partial class RunHeroCard : PanelContainer
         _health = GetNode<Label>("%HealthText");
         _casting = GetNode<Label>("%Casting");
         _light = GetNode<Label>("%Light");
+        _diseases = GetNode<Label>("%Diseases");
         _bar = GetNode<ProgressBar>("%HealthBar");
         _marks = GetNode<HBoxContainer>("%Marks");
         Actions = GetNode<HBoxContainer>("%Actions");
+        _more = GetNode<HBoxContainer>("%MoreActions");
     }
 
     /// <summary>Fill the card. An empty <paramref name="casting"/> hides the spell line and an empty
     /// <paramref name="light"/> hides the light line; <paramref name="lightTip"/> is its hover. <paramref name="marks"/>
     /// are the hero's conditions as the combat chips show them (<see cref="ConditionMarks.For(PF2e.Core.ICharacter)"/>),
-    /// with the chips' hover: each mark's label and description.</summary>
+    /// with the chips' hover: each mark's label and description. <paramref name="diseases"/> has a line for each disease, and an
+    /// empty one hides it.</summary>
     public void Present(string name, string heroClass, int hp, int maxHp, string casting, string light = "", string lightTip = "",
-        IReadOnlyList<ConditionMarkView>? marks = null)
+        IReadOnlyList<ConditionMarkView>? marks = null, string diseases = "", string diseasesTip = "")
     {
         _name.Text = name;
         _class.Text = heroClass;
@@ -57,6 +76,9 @@ public partial class RunHeroCard : PanelContainer
         _light.Text = light;
         _light.TooltipText = lightTip;
         _light.Visible = light.Length > 0;
+        _diseases.Text = diseases;
+        _diseases.TooltipText = diseasesTip;
+        _diseases.Visible = diseases.Length > 0;
         marks ??= System.Array.Empty<ConditionMarkView>();
         ConditionMarkRow.Fill(_marks, marks, Icons, MaxMarks, MarkIconSize);
         _marks.TooltipText = string.Join("\n", marks.Select(m => $"{m.Label}: {m.Description}"));

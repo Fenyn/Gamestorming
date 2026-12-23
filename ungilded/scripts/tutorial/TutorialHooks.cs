@@ -49,10 +49,13 @@ public sealed partial class TutorialHooks
     /// <summary>The menu label of the Control flyout (AI toggle, automatic reactions, plans).</summary>
     public const string ControlCommand = "Control";
 
+    /// <summary>The menu row that leaves the acting hero to the AI.</summary>
+    public const string AutobattleCommand = "Autobattle";
+
     private bool _controlLocked;
 
-    /// <summary>True keeps the Control flyout closed whatever the restriction, so a scripted fight
-    /// cannot hand a hero to the AI or to automatic reactions.</summary>
+    /// <summary>True keeps the Control flyout closed and takes Autobattle off the menu whatever the
+    /// restriction, so a scripted fight cannot hand a hero to the AI or to automatic reactions.</summary>
     public bool ControlLocked
     {
         get => _controlLocked;
@@ -67,7 +70,8 @@ public sealed partial class TutorialHooks
     /// <summary>True when the menu label may be used under the current restriction.</summary>
     public bool IsCommandAllowed(string label)
     {
-        if (_controlLocked && string.Equals(label, ControlCommand, StringComparison.OrdinalIgnoreCase)) return false;
+        if (_controlLocked && (string.Equals(label, ControlCommand, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(label, AutobattleCommand, StringComparison.OrdinalIgnoreCase))) return false;
         if (_allowedCommands == null) return true;
         return _allowedCommands.Any(name => label.Contains(name, StringComparison.OrdinalIgnoreCase));
     }

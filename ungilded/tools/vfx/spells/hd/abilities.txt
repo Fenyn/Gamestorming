@@ -1,0 +1,270 @@
+# ability | material | main shape | second part | when it plays | area in squares | floor
+# When: hit (on the blow that lands), hit2 (blows take turns between two scenes), self, target, reach (the target, turned with the user), aim (from the user, toward the target).
+# A second line named <ability>+ is the other scene of hit2, or what the target of an aimed ability shows.
+vicious-swing steel cleave - hit - cracks
+double-slice steel crossed - hit -
+flurry-of-blows light pummel - hit2 -
+flurry-of-blows+ light pummel - hit2 -
+twin-parry steel guard - self -
+demoralize blood shout - aim -
+demoralize+ blood dread - aim -
+hunt-prey blood reticle - target -
+dragons-rage-breath fire dragonfire scorch aim cone6
+courageous-anthem light flock - self - ripples
+# Strikes with a weapon in the hand
+exacting-strike steel thrust - hit -
+snagging-strike steel yank - hit -
+combat-assessment steel thrust icon:eye hit -
+swipe steel sweep - hit -
+united-assault divine crossed - hit - rays
+everstand-strike metal smash icon:shield hit -
+haft-strike wood sweep - hit -
+knock-sense light daze - hit -
+slam-down earth smash - hit - cracks
+dual-handed-assault steel cleave - hit - rays
+advantageous-assault blood thrust - hit -
+quick-reversal wind sweep - hit - spiral
+dazing-blow light daze - hit - zigzag
+shatter-defenses force smash icon:shield hit - cracks
+revealing-stab light thrust icon:eye hit -
+intimidating-strike blood cleave icon:skull hit -
+brutish-shove wind charge - hit -
+combat-grab steel yank icon:hand hit -
+dragging-strike earth yank - hit - cracks
+sleek-reposition silk sweep - hit - spiral
+lunge wind thrust - hit -
+sudden-charge steel charge - hit - zigzag
+furious-finish fire cleave - hit - cracks
+furious-finish-throw fire shot - hit -
+brutal-crush blood smash - hit - cracks
+rip-and-tear blood rend - hit - stain
+mage-hunter arcane crossed - hit - heptagram
+form-strike primal rend - hit -
+shield-strike metal smash - hit -
+channel-smite divine cleave - hit - rays
+restorative-strike vitality charge icon:heart hit - petals
+spellstrike arcane cleave - hit - heptagram
+dimensional-assault arcane charge - hit - squares
+confident-finisher metal thrust - hit - rays
+eidolon-strike earth pummel - hit - cracks
+advanced-weaponry earth rend - hit - cracks
+twin-feint shadow crossed - hit -
+underhanded-assault shadow thrust - hit -
+quick-draw metal sweep - hit -
+head-stomp earth daze - hit - cracks
+mug metal thrust icon:coin hit -
+stellas-stab-and-snag silk thrust icon:hand hit -
+twist-the-knife blood thrust icon:drop hit - stain
+slice-and-swipe steel sweep icon:hand hit -
+skirmish-strike wind crossed - hit - spiral
+# Shots and throws
+assisting-shot light shot - hit -
+double-shot steel shot - hit -
+triple-shot metal shot - hit -
+parting-shot wind shot - hit -
+rebounding-toss steel shot - hit - circles
+hunters-aim blood shot icon:eye hit -
+deadly-aim fire shot icon:skull hit -
+throw-weapon steel shot - hit -
+quick-draw-throw metal shot - hit -
+skirmish-strike-throw wind shot - hit - spiral
+oversized-throw earth smash - hit - cracks
+bleed-out blood shot icon:drop hit - stain
+# Rage, forms and the body
+second-wind-rage vitality flames - self -
+shake-it-off wind burst - self -
+ghost-wrangler spirit imbue - self -
+inner-strength primal crest icon:heart self - hexes
+spirits-interference spirit swirl - self - spiral
+giants-stature earth pillar - self - cracks
+elemental-explosion fire blast - self emanation3 cracks
+moment-of-clarity mind stars icon:eye self -
+renewed-vigor vitality crest icon:heart self - petals
+# Grips, shoves and tricks
+trip earth yank - reach -
+disarm steel yank icon:sword reach -
+shove wind push - aim -
+reposition earth push - aim -
+shove-down earth yank icon:axe reach - cracks
+scare-to-death void shout - aim -
+scare-to-death+ shadow maw - aim -
+braggarts-boast light shout - aim -
+braggarts-boast+ mind dread - aim -
+watch-your-back shadow shout - aim -
+watch-your-back+ shadow study - aim -
+tap-into-blood-demoralize primal shout - aim -
+tap-into-blood-demoralize+ primal dread - aim -
+tap-into-blood-reposition divine push - aim -
+feint illusion feint - target -
+overextending-feint mind feint - target -
+sly-disarm silk filch icon:sword target -
+steal metal filch - target -
+plant-evidence shadow filch - target -
+sabotage metal shatter - target - squares
+tumble-through wind swirl - self -
+# A trained eye
+recall-knowledge light study - target -
+tap-into-blood-recall-knowledge blood study - target -
+seek light study - target -
+battle-assessment steel study - target -
+analyze-weakness blood study - target -
+exploit-vulnerability occult study - target -
+predictable mind study - target -
+seek-illusory-creature illusion study - target -
+seek-illusions illusion panes - self - squares
+# Guards and stances
+parry steel guard - self -
+dueling-parry metal guard - self -
+spell-parry arcane panes icon:hand self -
+point-blank-stance steel stance icon:arrow self -
+everstand-stance metal stance icon:shield self -
+haft-striker-stance wood stance icon:axe self -
+ricochet-stance wind stance icon:arrow self -
+disarming-stance silk stance icon:hand self -
+inspiring-marshal-stance light stance icon:sword self - rays
+fanes-fourberie illusion stance icon:mask self -
+masquerade-of-seasons-stance primal stance icon:mask self - petals
+arcane-cascade arcane stance icon:bolt self - squares
+devoted-guardian divine shell icon:shield target -
+weapon-trance divine imbue - self - rays
+# Charged weapons
+prayer-touched-weapon light imbue - self -
+bespell-strikes arcane imbue - self -
+psi-strikes force imbue - self -
+poison-weapon acid imbue - self -
+apply-poison acid imbue - self -
+# Faith
+raise-symbol divine shafts icon:shield self - rays
+command-undead void crest icon:skull self - heptagram
+cast-down divine crest icon:hand self - rays
+divine-infusion divine imbue - self - petals
+chalice vitality fountain icon:drop target -
+root-to-life wood grow icon:heart target - petals
+administer-first-aid light waves icon:heart target -
+anoint-ally blood script icon:drop target - heptagram
+# Song and mind
+lingering-composition sound anthem - self -
+unleash-psyche mind burst icon:eye self - rays
+# Shaping a spell
+reach-spell arcane script icon:arrow self -
+widen-spell arcane waves - self - circles
+split-shot force orbit icon:arrow self -
+detonating-spell fire orbit icon:bolt self -
+diverting-vortex arcane swirl - self - spiral
+energy-ward storm shell - self - hexes
+safeguard-spell divine panes icon:shield self -
+conceal-spell shadow curtains icon:mask self -
+nonlethal-spell silk script icon:hand self -
+energy-ablation frost panes icon:shield self - hexes
+explosive-arrival fire pillar - self - heptagram
+spell-protection-array arcane orbit icon:shield self - heptagram
+recharge-spellstrike arcane pull icon:sword self -
+call-wizardly-tools arcane gate icon:book self -
+drain-bonded-item arcane pull icon:book self - heptagram
+drain-familiar occult pull icon:heart self - heptagram
+# The eidolon
+manifest-eidolon earth pillar - self - heptagram
+evolution-surge earth crest icon:arrow self -
+boost-eidolon primal crest icon:sword self -
+reinforce-eidolon earth shell icon:shield self - hexes
+# Monster areas. They play on AbilityStarted. around: from the monster outward. line: from its edge along the line. burst: thrown at a corner.
+hellfire-breath fire dragonfire scorch aim cone3
+spray-acid acid spew - aim cone6
+splinter-spray wood splinters - aim cone3
+caustic-mucus acid mucus - burst burst2
+boulder-roll earth boulder - line line12
+tremor earth tremor - around emanation2 cracks
+filth-wave filth filth - around emanation4
+tag-team slime strand - line line6
+# Roars. The + row is what each creature that hears it shows.
+terrifying-croak primal roar - around emanation6 ripples
+terrifying-croak+ primal quail - around -
+regal-shriek divine roar - around emanation6 rays
+regal-shriek+ divine dread - around -
+roar water roar - around emanation6 spiral
+roar+ water dread - around -
+challenging-shriek blood roar icon:sword around emanation6 zigzag
+challenging-shriek+ blood quail icon:sword around -
+frightening-display earth drumming - around emanation6 cracks
+frightening-display+ earth quail - around -
+bloodcurdling-screech occult roar - around emanation6 zigzag
+bloodcurdling-screech+ occult dread - around -
+screeching-advance occult roar - around emanation6 rays
+screeching-advance+ occult dread - around -
+# trail: one stride of it at a time, and the + row on each creature run down.
+trample earth hooves - trail -
+trample+ hide smash - trail -
+light-flash light glare - around emanation2
+light-flash+ light daze - around -
+feather-fan-dustup sand dustup - burst burst1
+goblin-song acid jangle - around emanation6
+goblin-song+ acid earworm - around -
+hunted-fear hide stamp - around emanation6 cracks
+hunted-fear+ blood hunted - around -
+baleful-glow spirit jackfire - around emanation4
+baleful-glow+ spirit quail - around -
+disgusting-demise acid rupture - around emanation6
+disgusting-demise+ acid queasy - around -
+# Bites, grips and what follows them
+constrict scale coil - reach -
+wrap-in-coils scale coil - reach - spiral
+coil scale coil - self - spiral
+suck-blood blood drain - reach -
+blood-drain blood drain - reach - spiral
+drink-blood blood drain icon:heart reach - petals
+worry blood chomp - reach -
+swallow-whole blood maw pull reach -
+haul-away earth yank - reach - cracks
+capturing-grab primal yank icon:hand reach -
+drag earth yank - hit -
+wrestle hide smash - hit - cracks
+maul hide rend - hit - stain
+death-roll water roll - hit -
+gnaw blood chomp - hit -
+gnashing-grip acid chomp - hit -
+engulf jelly slick - trail -
+engulf+ jelly shell - trail -
+knockdown earth yank - reach - cracks
+push wind push - aim -
+shielded-charge metal dash - trail -
+tangle-prey silk net - reach -
+homunculus-poison acid orbit icon:drop self -
+# Answers
+avenging-bite blood chomp - hit -
+quick-capture primal chomp - hit -
+vengeful-throw blood shot - hit -
+wing-thrash wind sweep - hit - spiral
+sudden-shove earth push - aim -
+clawed-feet earth rend - hit - cracks
+tail-trip hide yank - hit -
+tail-lash hide sweep - hit -
+slink shadow burst - self -
+ghost-dodge spirit burst - self -
+cats-luck light stars icon:coin self -
+eat-fortune occult pull icon:coin target - heptagram
+death-frenzy blood rend - hit - cracks
+final-spite void cleave icon:skull hit - heptagram
+# On the move. jaunt+ is where it comes out.
+gallop earth dash - trail -
+speed-surge wind dash - trail -
+jet water dash - trail -
+jaunt illusion rift - self -
+jaunt+ illusion burst - self -
+# For itself and its own side
+battle-cry blood roar icon:sword around emanation6 rays
+battle-cry+ blood crest icon:sword around -
+bark-orders light roar icon:arrow around emanation6
+bark-orders+ light crest icon:arrow around -
+blood-frenzy blood flames - self -
+consume-flesh blood chomp icon:heart self - stain
+shift-form water swirl - self - spiral
+spirit-hunter spirit reticle - target -
+spirit-shot spirit shot - hit -
+# Thrown and laid. The grenade's scene goes by its damage.
+quick-grenadier fire burst - hit - cracks
+quick-grenadier-acid acid burst - hit - stain
+quick-grenadier-cold frost burst - hit - hexes
+graffiti-egg light paint - target -
+construct-trap metal snare - tile -
+belly-grease grease grease - around emanation1
+piteous-moan occult roar - around emanation6 ripples

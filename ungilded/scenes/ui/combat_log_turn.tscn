@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+; A turn in the opened log: the fighter's face and name.
+
+[ext_resource type="Script" path="res://scripts/ui/CombatLogHeading.cs" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="2_display"]
+
+[sub_resource type="StyleBoxEmpty" id="bare"]
+content_margin_top = 14.0
+
+[sub_resource type="Theme" id="sides"]
+CombatLogHeading/colors/ally = Color(0.662745, 0.811765, 0.603922, 1)
+CombatLogHeading/colors/enemy = Color(0.898039, 0.603922, 0.556863, 1)
+
+[node name="CombatLogTurn" type="PanelContainer" node_paths=PackedStringArray("Face", "Title")]
+layout_mode = 2
+mouse_filter = 2
+theme = SubResource("sides")
+theme_override_styles/panel = SubResource("bare")
+script = ExtResource("1")
+Face = NodePath("Row/Face")
+Title = NodePath("Row/Title")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Face" type="TextureRect" parent="Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_display")
+theme_override_font_sizes/font_size = 32

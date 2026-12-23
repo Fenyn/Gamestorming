@@ -15,6 +15,7 @@ namespace Ungilded.Combat;
 public partial class HudProjector : Node
 {
     [Export] public ActionBar ActionBar { get; set; } = null!;
+    [Export] public AutobattlePanel Autobattle { get; set; } = null!;
     [Export] public CommandPromptView CommandPrompt { get; set; } = null!;
     [Export] public TileReadout TileReadout { get; set; } = null!;
     [Export] public ReactionPromptPanel ReactionPrompt { get; set; } = null!;
@@ -61,14 +62,18 @@ public partial class HudProjector : Node
 
     /// <summary>The bar shows only while the player commands the current actor: never on enemy
     /// turns or AI hero turns, during a dead creature's closing beat, while the reaction prompt is
-    /// open, during the intro or after the result. AI turns are switched off on the Control panel.</summary>
+    /// open, during the intro or after the result. On a hero's autobattle turn the Stop Autobattle
+    /// button shows instead.</summary>
     public void RefreshBarVisibility()
     {
         var session = Session;
         var current = session?.CurrentActor;
         bool hero = current is { TeamId: 1 } && current.Health?.IsAlive == true && !session!.CurrentTurnRemoved;
         bool commanding = hero && session!.PlayerTurnActive;
-        ActionBar.Visible = commanding && !Selection.PromptOpen && !Selection.Finished && !Selection.IntroPlaying;
+        bool open = !Selection.PromptOpen && !Selection.Finished && !Selection.IntroPlaying;
+        ActionBar.Visible = commanding && open;
+        bool autobattle = hero && session!.AutobattleActor == current;
+        Autobattle.Render(autobattle && open, autobattle && session!.IsAutobattling(current!));
         Cards.Refresh();
         RefreshCommandPrompt();
     }
@@ -89,7 +94,7 @@ public partial class HudProjector : Node
         bool featChoice = controller?.Mode is PlayerTurnMode.SelectingFeatDestination or PlayerTurnMode.SelectingFeatTarget;
         bool show = !Selection.PromptOpen && !Selection.Finished && !Selection.IntroPlaying
             && (featChoice || ActionBar.Visible && controller is { Busy: false });
-        CommandPrompt.Render(show ? CommandPrompts.For(controller!.Mode, controller.MoveLayerFeet, controller.CanChangeMoveLayer) : null);
+        CommandPrompt.Render(show ? CommandPrompts.For(controller!.Mode, controller.MoveLayerFeet, controller.CanChangeMoveLayer, controller.CanSwitchCreature) : null);
     }
 
     public void NoteHover(int? id) => Selection.HoveredId = id;

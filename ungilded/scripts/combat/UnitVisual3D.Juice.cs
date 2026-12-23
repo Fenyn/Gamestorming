@@ -27,6 +27,7 @@ public partial class UnitVisual3D
     [Export] public float ShadowNudgeMetres { get; set; } = 0.0001f;
 
     private Tween? _erosionTween;
+    private Tween? _struckTween;
 
     private float _pace = 1f;
 
@@ -47,6 +48,52 @@ public partial class UnitVisual3D
     }
 
     public void FlashHit() => FlashModulate(Ungilded.UI.UiColors.BoardFlashHit, HitFlashSeconds.X, HitFlashSeconds.Y);
+
+    /// <summary>A spell's contact: its colour fills the sprite, the creature is thrown along
+    /// <paramref name="push"/> as the hold ends, then springs back. A killing blow only takes the colour.</summary>
+    public void TakeSpell(Color tint, float tintSeconds, Vector3 push, float hold, bool hurt)
+    {
+        if (_dead) return;
+        if (hurt) PlayHurt();
+        _struckTween?.Kill();
+        _sprite.SetStruck(tint);
+        _struckTween = CreateTween();
+        _struckTween.TweenInterval(tintSeconds + hold);
+        _struckTween.TweenMethod(Callable.From((float share) => _sprite.SetStruck(tint with { A = share })), tint.A, 0f, 0.22f);
+        if (!hurt || push.LengthSquared() < 0.0001f) return;
+        RestartSpriteMove();
+        push.Y = 0;
+        _spriteMoveTween!.TweenProperty(_sprite, "position", _spriteRest + push * 0.18f, 0.02f);
+        _spriteMoveTween.TweenInterval(hold);
+        _spriteMoveTween.TweenProperty(_sprite, "position", _spriteRest + push, 0.07f)
+            .SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.Out);
+        _spriteMoveTween.TweenProperty(_sprite, "position", _spriteRest, 0.26f)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+    }
+
+    /// <summary>A spell hides the body for a moment, then shows it again.</summary>
+    public void Vanish(float goneSeconds)
+    {
+        if (_dead) return;
+        _vanishTween?.Kill();
+        _vanishTween = CreateTween();
+        _vanishTween.TweenMethod(Callable.From<float>(_sprite.SetUnseen), 0f, 1f, 0.55f);
+        _vanishTween.TweenInterval(goneSeconds);
+        _vanishTween.TweenMethod(Callable.From<float>(_sprite.SetUnseen), 1f, 0f, 0.4f);
+    }
+
+    /// <summary>Keeps a new creature unseen until its summoning opens, then shows it.</summary>
+    public void Appear(float afterSeconds)
+    {
+        if (_dead) return;
+        _vanishTween?.Kill();
+        _sprite.SetUnseen(1f);
+        _vanishTween = CreateTween();
+        _vanishTween.TweenInterval(afterSeconds);
+        _vanishTween.TweenMethod(Callable.From<float>(_sprite.SetUnseen), 1f, 0f, 0.45f);
+    }
+
+    private Tween? _vanishTween;
 
     public void FlashShield() => FlashModulate(Ungilded.UI.UiColors.BoardFlashShield, ShieldFlashSeconds.X, ShieldFlashSeconds.Y);
 
@@ -186,6 +233,8 @@ public partial class UnitVisual3D
         _sprite.Frozen = true;
         // The death takes the modulate handle over from any flash still running (a killing blow
         // FlashHit is always in flight when this lands) and _dead locks out the next.
+        _struckTween?.Kill();
+        _sprite.SetStruck(Colors.Transparent);
         _modulateTween?.Kill();
         _modulateTween = null;
         _spriteMoveTween?.Kill();

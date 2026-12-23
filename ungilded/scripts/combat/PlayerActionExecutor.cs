@@ -59,19 +59,23 @@ public sealed partial class PlayerActionExecutor
         _grid = grid;
         _runner = runner;
         _runtime = runtime;
+        Shared = new SharedSquares(grid);
         var events = new BattleEventEmitter(runner);
         _movement = new MovementActions(grid, events);
         _layered = new LayeredMovementActions(grid, events);
         _planner = new MovementPlanner(grid, _movement, _layered);
         _strikes = new StrikeActions(events, runtime, runner);
-        _spells = new SpellActions(grid, events, resolveSpell);
-        _skills = new SkillActions(grid, events, _movement) { Runtime = runtime, Runner = runner };
+        _spells = new SpellActions(grid, events, resolveSpell) { Shared = Shared };
+        _skills = new SkillActions(grid, events, _movement) { Runtime = runtime, Runner = runner, Shared = Shared };
         _bombs = new BombActions(events);
-        _granted = new GrantedActions(grid, events) { ControlChanged = creature => CompanionControlChanged?.Invoke(creature) };
+        _granted = new GrantedActions(grid, events) { Shared = Shared, ControlChanged = creature => CompanionControlChanged?.Invoke(creature) };
     }
 
     /// <summary>A command handed the menu to a commanded creature, or back to the turn's owner (null).</summary>
     public event Action<ICharacter?>? CompanionControlChanged;
+
+    /// <summary>Which creature a square means when a swarm shares it.</summary>
+    public SharedSquares Shared { get; }
 
     /// <summary>The encounter this executor belongs to.</summary>
     public EncounterRuntime Runtime => _runtime;
@@ -161,8 +165,9 @@ public sealed partial class PlayerActionExecutor
 
     public Forecast? GetAbilityTargetPreview(ICharacter actor, string id, PF2eVec tile) => Query<Forecast?>(() =>
     {
-        if (!_skills.GetSkillTargets(actor, id).Tiles.Contains(tile)) return null;
-        var target = _grid.GetGroundOccupant(tile);
+        var plan = _skills.GetSkillTargets(actor, id);
+        if (!plan.Tiles.Contains(tile)) return null;
+        var target = Shared.At(tile, plan.Creatures.Contains);
         var action = SkillActions.ResolveOwnedAction(actor, id);
         return target == null || action == null ? null
             : ForecastBuilder.Ability(actor, target, action, _skills.StrikeOrigin(actor, action, target));
@@ -295,8 +300,9 @@ public sealed partial class PlayerActionExecutor
     public bool SpellAimsAtPoint(ICharacter caster, string spellId, int variantIndex = -1)
         => Query(() => _spells.AimsAtPoint(caster, spellId, variantIndex));
 
-    /// <summary>Cast a preset spell at the clicked tile, area origin, or nothing (SelfArea).</summary>
-    public ICharacter? GetSpellTargetAt(PF2eVec tile) => _grid.GetGroundOccupant(tile);
+    /// <summary>The creature a square means to an action that can target <paramref name="legal"/>.</summary>
+    public ICharacter? GetSpellTargetAt(PF2eVec tile, IReadOnlySet<ICharacter>? legal = null)
+        => Shared.At(tile, legal is { Count: > 0 } ? legal.Contains : null);
 
     /// <param name="slotRank">The spontaneous slot rank to spend; null spends the lowest free one.</param>
     public Task<ActionExecutionResult> ExecuteCastTargets(ICharacter caster, string spellId, int variantIndex,

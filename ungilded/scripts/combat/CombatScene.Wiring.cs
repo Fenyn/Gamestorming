@@ -60,6 +60,12 @@ public partial class CombatScene
     {
         _input.TileClicked += ClickTile;
         _input.TileHovered += OnTileHovered;
+        // A staged order keeps the creature it was staged on.
+        _input.CreaturePointed += (tile, creature) => { if (!_targeting.HasStagedOrder) _session?.PlayerActions.Shared.Point(tile, creature); };
+        _input.SwitchCreatureRequested += () => InEncounter(() =>
+        {
+            if (!_targeting.HasStagedOrder && _controller.SwitchCreature()) OnTileHovered(_controller.HoverTile);
+        });
         _input.CornerHovered += corner => InEncounter(() => _targeting.HoverCorner(corner));
         _input.PointHovered += point => InEncounter(() => _targeting.HoverPoint(point));
         _input.Cancelled += OnCancel;
@@ -69,6 +75,7 @@ public partial class CombatScene
         _input.LayerStepRequested += step => _controller?.ChangeMoveLayer(step);
         _turnBar.ChipPressed += id => _controller.DelayAnchorClicked(id);
         _turnBar.UnitPressed += FocusPartyMember;
+        _turnBar.AutoPressed += id => { if (!_tacticalHud.ModalActive) SetAutobattle(id, false); };
     }
 
     private void WireActionBar()
@@ -83,17 +90,19 @@ public partial class CombatScene
         _actionBar.SpellChipPressed += (spellId, variant) => _controller.BeginSpell(spellId, variant);
         _actionBar.SpellRankPressed += (spellId, variant, rank) => _controller.BeginSpell(spellId, variant, rank);
         _actionBar.SkillChipPressed += actionId => _controller.BeginSkill(actionId);
+        _actionBar.AutobattlePressed += () => SetActorAutobattle(true);
+        _projector.Autobattle.StopPressed += () => SetActorAutobattle(false);
     }
 
     private void WireSession()
     {
         var session = _session;
+        session.AutobattleChanged += () => { if (_encounter.IsCurrent(session)) OnAutobattleChanged(); };
         session.PlayerTurnStarted += character =>
         {
             if (!_encounter.IsCurrent(session)) return;
             _actionBar.SetInteractable(true);
             _controller.BeginTurn(character);
-            RefreshControlPanel();
             _projector.RefreshBarVisibility();
         };
         session.PlayerTurnEnded += () =>
@@ -121,7 +130,6 @@ public partial class CombatScene
     private void RefreshTurnOrder()
     {
         if (!_projector.RebuildTurnOrder()) return;
-        RefreshControlPanel();
         _projector.ProjectTurn();
     }
 
@@ -130,10 +138,11 @@ public partial class CombatScene
     /// view model, nothing more.</summary>
     private void OnTileHovered(PF2e.Vector2Int? pos) => InEncounter(() =>
     {
-        _projector.NoteHover(pos.HasValue ? _session.Grid.GetGroundOccupant(pos.Value)?.UniqueId : null);
+        _projector.NoteHover(pos.HasValue ? _controller.CreatureAt(pos.Value)?.UniqueId : null);
         _targeting.Hover(pos);
         _ruleViews?.SetHoverTile(pos);
         _projector.RefreshAfterHover(pos);
+        _projector.RefreshCommandPrompt();
     });
 
     private void OnCancel() => InEncounter(() => { _targeting.ClearStagedOrder(); _controller.Cancel(); });

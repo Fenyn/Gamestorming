@@ -19,7 +19,6 @@ public partial class TargetingPresenter : Node
     [Export] public GridOverlay3D Overlay { get; set; } = null!;
     [Export] public MoveBandOverlay3D MoveBands { get; set; } = null!;
     [Export] public ActionBar ActionBar { get; set; } = null!;
-    [Export] public ControlPanel ControlPanel { get; set; } = null!;
     [Export] public UnitInspectPanel HeroCard { get; set; } = null!;
     [Export] public DestinationPreview Destination { get; set; } = null!;
     [Export] public OrbitCameraRig CameraRig { get; set; } = null!;
@@ -139,7 +138,7 @@ public partial class TargetingPresenter : Node
             if (member != null) { PartyMemberPicked?.Invoke(member.Character.UniqueId); return; }
         }
         bool canStage = controller.CanStageOrder(tile);
-        if (ControlPanel.StageOrders && canStage)
+        if (Ungilded.Settings.UserSettings.PlanOrders && canStage)
         {
             if (_stagedTile is { } previous && previous.Equals(tile) && _stagedMode == mode) { ConfirmStagedOrder(); return; }
             _stagedTile = tile;

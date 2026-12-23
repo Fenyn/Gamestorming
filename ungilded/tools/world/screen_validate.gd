@@ -39,7 +39,7 @@ static func check_layout(rows: Array, rows_first_line: int, exits: Array, spots:
 	err = _check_roamers(rows, width, roamers)
 	if not err.is_empty():
 		return err
-	err = _check_packs(rows, width, packs, spots)
+	err = _check_packs(rows, width, packs, spots, props)
 	if not err.is_empty():
 		return err
 	for s in spots:
@@ -125,7 +125,7 @@ static func _check_roamers(rows: Array, width: int, roamers: Array) -> Dictionar
 	return {}
 
 
-static func _check_packs(rows: Array, width: int, packs: Array, spots: Array) -> Dictionary:
+static func _check_packs(rows: Array, width: int, packs: Array, spots: Array, props: Array) -> Dictionary:
 	var keys := {}
 	for p in packs:
 		var key := "%d,%d" % [p.x, p.y]
@@ -143,4 +143,10 @@ static func _check_packs(rows: Array, width: int, packs: Array, spots: Array) ->
 				known = true
 		if not known:
 			return ScreenText.fail(p.line, "pack belongs to spot %s, which has no 'spot:' header" % p.spot)
+		var from: Vector2i = p.get("from", Vector2i(-1, -1))
+		if from.x < 0:
+			continue
+		var grate := ScreenText.PROP_KINDS.find("grate")
+		if not props.any(func(prop): return prop.x == from.x and prop.y == from.y and prop.kind == grate):
+			return ScreenText.fail(p.line, "pack comes from %d,%d, which has no 'prop: %d %d grate' line" % [from.x, from.y, from.x, from.y])
 	return {}

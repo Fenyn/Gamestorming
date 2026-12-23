@@ -90,8 +90,11 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// <summary>The clip the body stands or walks with right now.</summary>
     private StringName StanceClip(EnemySpriteDefinition definition)
     {
+        if (ViewsActive) return ViewClip(definition);
         var ease = _moving ? definition.EaseMoveAnimation : definition.EaseIdleAnimation;
         if (_atEase && definition.Frames?.HasAnimation(ease) == true) return ease;
+        if (_moving && _moveClip != "") return _moveClip;
+        if (_gripShown) return definition.HeldAnimation;
         return _moving ? definition.MoveAnimation : definition.IdleAnimation;
     }
 
@@ -107,10 +110,21 @@ public partial class BillboardSpriteAnimator : Sprite3D
     public bool HandBehind => _enemyDefinition?.HandBehindAnimations.Contains(_enemyAnimation.Animation) == true;
 
     /// <summary>Heroes play their walk cycle while true, else the static stand frame.</summary>
-    public void SetMoving(bool moving)
+    public void SetMoving(bool moving) => SetMoving(moving, carries: false);
+
+    /// <param name="carries">The creature drags who it holds, so the grip stays closed on the way.</param>
+    private void SetMoving(bool moving, bool carries)
     {
         if (_moving == moving) return;
         _moving = moving;
+        _landedFor = 0;
+        if (moving) { _gripShown = carries; _moveClip = ""; }
+        else
+        {
+            // Someone still held after the move is still in the grip.
+            _gripShown |= _holding;
+            if (_moveClip != "") return;
+        }
         _animFrame = 0;
         _animTimer = 0f;
         if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyActing)
@@ -146,6 +160,12 @@ public partial class BillboardSpriteAnimator : Sprite3D
         TreeExiting += () => RenderingServer.FramePreDraw -= RefreshLighting;
         RefreshLighting();
     }
+
+    /// <summary>Fill the drawing with a colour for a spell's contact; alpha is the share, 0 for none.</summary>
+    public void SetStruck(Color colour) => _lit?.SetShaderParameter("struck", new Vector4(colour.R, colour.G, colour.B, colour.A));
+
+    /// <summary>Hide the drawing from the feet up; 0 shows all of it and 1 none.</summary>
+    public void SetUnseen(float share) => _lit?.SetShaderParameter("unseen", share);
 
     private void RefreshLighting()
     {
@@ -210,7 +230,8 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _swingSheet = null;
         _swing.Stop();
         _enemyAnimation.Clear();
-        _enemyActing = false;
+        _enemyActing = _gripShown = _holding = false;
+        _moveClip = "";
         _enemyDefinition = definition;
         Texture = null;
         Hframes = Vframes = 1;
@@ -250,7 +271,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         var previous = Texture;
         if (!_enemyAnimation.Play(definition.Frames, name)) return false;
         if (previous?.GetHeight() != _enemyAnimation.Texture?.GetHeight()) ApplyEnemyTexture();
-        else Texture = _enemyAnimation.Texture;
+        else { Texture = _enemyAnimation.Texture; ApplyGroundAnchor(); }
         return true;
     }
 
@@ -277,6 +298,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     private void ApplyGroundAnchor()
     {
         float anchor = _enemyDefinition?.GroundAnchorX ?? -1f;
+        if (anchor >= 0f && _enemyAnimation.Animation is { } clip) anchor += _enemyDefinition!.LeftPixels(clip);
         float offset = Texture != null && anchor >= 0f ? Texture.GetWidth() * 0.5f - anchor : 0f;
         // Sprite3D.Offset is in billboard pixel coordinates; FlipH flips UVs, not this offset.
         Offset = new Vector2(FlipH ? -offset : offset, 0f);
@@ -290,19 +312,20 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (Frozen) return;
         if (!_isHero)
         {
-            if (_enemyDefinition == null) return;
+            if (_enemyDefinition == null || WaitForLanding(delta)) return;
+            WaitForGrip(delta);
             var previous = _enemyAnimation.Texture;
             _enemyAnimation.Tick(delta * (_enemyActing ? AnimationSpeed * _hurtSpeed : AnimationSpeed));
             if (_enemyActing && !_enemyAnimation.Playing)
             {
                 _enemyActing = false;
-                PlayEnemyAnimation(StanceClip(_enemyDefinition));
+                if (!LetGo()) PlayEnemyAnimation(StanceClip(_enemyDefinition));
             }
             if (_enemyAnimation.Texture != previous)
             {
                 // Same-size frames must not cancel presenter position effects.
                 if (_enemyAnimation.Texture?.GetHeight() != previous?.GetHeight()) ApplyEnemyTexture();
-                else Texture = _enemyAnimation.Texture;
+                else { Texture = _enemyAnimation.Texture; ApplyGroundAnchor(); }
             }
             ApplyFacing();
             return;
@@ -361,6 +384,11 @@ public partial class BillboardSpriteAnimator : Sprite3D
         }
         else
         {
+            if (ViewsActive)
+            {
+                ApplyView();
+                return;
+            }
             // Enemy art faces screen-right by default; flip when logical facing points screen-left.
             float sx = ScreenFacing().X;
             bool facesRight = _enemyDefinition?.FacesRight ?? true;

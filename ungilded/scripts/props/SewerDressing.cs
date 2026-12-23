@@ -165,6 +165,8 @@ public partial class SewerDressing : LookDressing
         _wet.Clear();
         _torches.Clear();
         _lights.Clear();
+        foreach (var rule in _ruleOnly) rule.Free();
+        _ruleOnly.Clear();
         _torchLights.Clear();
         _torchNotes.Clear();
         _ledger.Clear();

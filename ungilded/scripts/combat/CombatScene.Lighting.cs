@@ -20,8 +20,11 @@ public partial class CombatScene
             .Select(light => (light.Tile, light.Light.ToSource()));
         var carried = new List<(ICharacter, LightSource)>();
         foreach (var unit in _session.Team1.Concat(_session.Team2))
-            if (UnitVisual(unit)?.GetNodeOrNull<HandLantern>("%Lantern") is { IsCarried: true, Rule: { } rule })
+            if (UnitVisual(unit)?.GetNodeOrNull<HandLantern>("%Lantern") is { IsCarried: true, Rule: { } rule } lantern)
+            {
                 carried.Add((unit, rule.ToSource()));
+                lantern.LightsRoom = LanternOnly;
+            }
         _session.InstallLighting(ambient, placed, carried);
     }
 }

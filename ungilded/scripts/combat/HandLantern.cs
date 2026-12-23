@@ -63,6 +63,37 @@ public partial class HandLantern : Sprite3D
     [Export] public FlickerLight Light { get; set; } = null!;
     [Export] public Node3D Glow { get; set; } = null!;
 
+    /// <summary>The light a party carries through dark rooms: far-reaching and shadowed. Off until
+    /// <see cref="LightsRoom"/>.</summary>
+    [Export] public FlickerLight RoomLight { get; set; } = null!;
+
+    /// <summary>The render layer of the hero sprites (billboard_sprite.tscn).</summary>
+    private const uint HeroLayer = 2;
+
+    /// <summary>The heroes' share of the room light, on their layer alone, for <see cref="SpareHeroes"/>.</summary>
+    [Export] public OmniLight3D HeroFill { get; set; } = null!;
+
+    /// <summary>Take the heroes out of <see cref="RoomLight"/>, which burns them out where they walk close
+    /// to its bearer, and light them with the weaker <see cref="HeroFill"/>.</summary>
+    public void SpareHeroes()
+    {
+        RoomLight.LightCullMask &= ~HeroLayer;
+        HeroFill.Visible = true;
+    }
+
+    /// <summary>The room light's height over the flame, metres, so it rakes the floor less.</summary>
+    [Export] public float RoomLightLift { get; set; } = 0.9f;
+
+    /// <summary>How fast the room light follows the flame, per second. A turn of the body moves the
+    /// flame across it at once; the room's shadows follow over a moment.</summary>
+    [Export] public float RoomLightEase { get; set; } = 6f;
+
+    /// <summary>Share of the room light left once its carrier is down, so the board still reads.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float RoomLightDownShare { get; set; } = 0.6f;
+
+    /// <summary>True where no other fire burns: the lantern lights the room.</summary>
+    public bool LightsRoom { get; set; }
+
     /// <summary>The scripted lantern's rule radii. The combat rules move this light with its carrier.</summary>
     [Export] public RuleLight? Rule { get; set; }
 
@@ -78,6 +109,21 @@ public partial class HandLantern : Sprite3D
 
     /// <summary>Torch texel size over the body's; the pack torch is drawn larger than the cast.</summary>
     [Export] public float TorchScale { get; set; } = 1f;
+
+    private uint _spriteLayers, _torchLayers, _glowLayers;
+    private bool _drawn = true;
+
+    /// <summary>Draw the lantern, the torch and the glow, or only shed their light.</summary>
+    public void DrawBody(bool drawn)
+    {
+        if (_drawn == drawn) return;
+        _drawn = drawn;
+        var glow = (VisualInstance3D)Glow;
+        if (!drawn) (_spriteLayers, _torchLayers, _glowLayers) = (Layers, Torch.Layers, glow.Layers);
+        Layers = drawn ? _spriteLayers : 0;
+        Torch.Layers = drawn ? _torchLayers : 0;
+        glow.Layers = drawn ? _glowLayers : 0;
+    }
 
     /// <summary>Bound to a body whose character carries the scripted lantern.</summary>
     public bool IsCarried => _body != null && _scripted;
@@ -102,6 +148,8 @@ public partial class HandLantern : Sprite3D
     private float _phase;
     private float _clock;
     private float _level = 1f;
+    private float _dt;
+    private bool _roomPlaced;
 
     /// <summary>Hang the light on <paramref name="body"/>. <paramref name="heldLight"/> returns the light item
     /// the character holds, or null. While <paramref name="burning"/> returns false (the carrier is dying or
@@ -126,17 +174,25 @@ public partial class HandLantern : Sprite3D
         float dt = Mathf.Max((float)delta, 0.0001f);
         var item = _heldLight?.Invoke();
         Show(item != null ? KindOf(item) : _scripted ? Held.Lantern : Held.None);
+        bool room = LightsRoom && _shown != Held.None && IsVisibleInTree();
+        if (RoomLight.Visible != room)
+        {
+            RoomLight.Visible = room;
+            _roomPlaced = false;
+        }
         if (_shown == Held.None) return;
 
         bool lit = item != null ? item.Light.Shedding : _burning?.Invoke() ?? true;
         _level = Mathf.MoveToward(_level, lit ? 1f : 0f, dt / Mathf.Max(FadeSeconds, 0.01f));
         Light.Level = _level;
+        RoomLight.Level = Mathf.Lerp(RoomLightDownShare, 1f, _level);
         var position = GlobalPosition;
         float speed = new Vector2(position.X - _lastPosition.X, position.Z - _lastPosition.Z).Length() / dt;
         _lastPosition = position;
         _sway = Mathf.Lerp(_sway, Mathf.Clamp(speed / FullSwaySpeed, 0f, 1f), 1f - Mathf.Exp(-SwayEase * dt));
         _phase += dt * SwayRate * Mathf.Tau * _sway;
         _clock += dt;
+        _dt = dt;
 
         if (_body.Texture is not { } sheet) return;
         int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
@@ -202,5 +258,10 @@ public partial class HandLantern : Sprite3D
         var flame = GlobalPosition + (basis.X * sprite.Offset.X + basis.Y * (sprite.Offset.Y + offsetToFlame)) * sprite.PixelSize;
         Glow.GlobalPosition = flame + basis.Z * (_behind ? GlowLeadBehind : GlowLead);
         Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * LightLead.Y;
+        if (!RoomLight.Visible) return;
+        var above = flame + Vector3.Up * RoomLightLift;
+        bool jump = !_roomPlaced || RoomLight.GlobalPosition.DistanceTo(above) > 3f;
+        RoomLight.GlobalPosition = jump ? above : RoomLight.GlobalPosition.Lerp(above, 1f - Mathf.Exp(-RoomLightEase * _dt));
+        _roomPlaced = true;
     }
 }

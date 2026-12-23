@@ -79,7 +79,7 @@ internal sealed class BattleEventEmitter
             Target = target,
             Degree = strike.Degree,
             Description = $"{attacker.Name} Strikes {target.Name} with {name}: {roll}"
-        });
+        }.WithStrike(strike));
 
         if (strike.Hit && strike.DamageResult != null)
         {

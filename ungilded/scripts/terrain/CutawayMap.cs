@@ -80,6 +80,9 @@ public sealed partial class CutawayMap
     /// <summary>Open floor in view, by tile.</summary>
     private bool[] _shown = Array.Empty<bool>();
     private (int X, int Y)[][] _steps = Array.Empty<(int X, int Y)[]>();
+
+    /// <summary>Height of the sunken floor each wall can hide, or <see cref="NotSunk"/> (CutawayMap.Sunken.cs).</summary>
+    private readonly int[] _sunkFloor;
     private int _minRevealDepth = 1;
     private int _maxFrontDepth = int.MaxValue;
     private int _maxBayWidth = 1;
@@ -99,6 +102,8 @@ public sealed partial class CutawayMap
         _lowWall = new int[width * height];
         _block = new bool[width * height];
         _bay = new int[width * height];
+        _sunkFloor = new int[width * height];
+        Array.Fill(_sunkFloor, NotSunk);
         Array.Fill(_lowWall, -1);
         Array.Fill(_bay, -1);
     }
@@ -119,6 +124,7 @@ public sealed partial class CutawayMap
         _block = other._block;
         _pillars = other._pillars;
         _bay = other._bay;
+        _sunkFloor = other._sunkFloor;
         _bayCount = other._bayCount;
         _seams = other._seams;
         _standing = other._standing;
@@ -126,6 +132,7 @@ public sealed partial class CutawayMap
         _minRevealDepth = other._minRevealDepth;
         _maxFrontDepth = other._maxFrontDepth;
         _maxBayWidth = other._maxBayWidth;
+        _flooded = other._flooded;
     }
 
     public int Width { get; }
@@ -161,6 +168,10 @@ public sealed partial class CutawayMap
     /// stub only while a unit stands right behind it (<see cref="PillarsInFront"/>).</summary>
     public bool IsLowWall(int x, int y) => _lowWall[y * Width + x] >= 0 && !_block[y * Width + x];
 
+    /// <summary>True for any tile of a pillar: a low wall, or a free-standing block of full height. Both
+    /// drop to their stubs while a unit stands right behind them (<see cref="PillarsInFront"/>).</summary>
+    public bool IsPillar(int x, int y) => _lowWall[y * Width + x] >= 0;
+
     /// <summary>Every low-wall tile of each pillar that stands on the camera side of a tile in
     /// <paramref name="occupied"/> (layout coordinates), touching it straight or diagonally. A
     /// pillar there is the only masonry that can hide a unit the static cut leaves standing.</summary>
@@ -179,7 +190,7 @@ public sealed partial class CutawayMap
     /// in the quadrants its bits name, so the masonry in front of it stands too unless its own
     /// faces cut it.</summary>
     public CutawayMap WithStanding(IReadOnlyDictionary<(int X, int Y), int> quadrantsByTile)
-        => Build(_layout, _wallHeightUnits, _board, quadrantsByTile, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView);
+        => Build(_layout, _wallHeightUnits, _board, quadrantsByTile, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView, _flooded);
 
     /// <summary>This map with its cuts found again so that only walls in front of
     /// <paramref name="tiles"/> (layout coordinates) are cut. Any other floor hides behind its walls.
@@ -246,14 +257,19 @@ public sealed partial class CutawayMap
 
     /// <summary>The section that drops when wall tile (x, y) hides a figure in
     /// <paramref name="view"/>: the bay whose opening cuts the tile, else the pillar it is part
-    /// of, else the tile on its own. Sections number bays first, then pillars, then tiles.</summary>
+    /// of, else the wall that drops whole (CutawayMap.SideWalls.cs), else the tile on its own.
+    /// Sections number bays first, then pillars, tiles and those walls.</summary>
     public int SectionOf(int x, int y, int view)
     {
         int i = y * Width + x;
         if (_bayOfCut[view][i] >= 0) return _bayOfCut[view][i];
         if (_lowWall[i] >= 0) return _bayCount + _lowWall[i];
+        if (SideWallOf(i, view) is >= 0 and var side) return _bayCount + _pillars.Count + Width * Height + side;
         return _bayCount + _pillars.Count + i;
     }
+
+    /// <summary>The first section number that means another wall in another view or another map of the floor.</summary>
+    public int FirstWholeWall => _bayCount + _pillars.Count + Width * Height;
 
     /// <summary>The tiles of a section in <paramref name="view"/>: what the static rule cuts
     /// for a bay once it counts as ordinary floor, every tile of a pillar, or a tile with the
@@ -263,6 +279,7 @@ public sealed partial class CutawayMap
         if (section < _bayCount) return _bayCuts[section][view];
         if (section < _bayCount + _pillars.Count) return _pillars[section - _bayCount];
         int i = section - _bayCount - _pillars.Count;
+        if (i >= Width * Height) return _sideWalls[view][i - Width * Height];
         return FrontChain(new[] { (i % Width, i / Width) }, QuadrantOf(view), -1);
     }
 
@@ -284,17 +301,18 @@ public sealed partial class CutawayMap
     /// one-tile niche only.</param>
     /// <param name="floorInView">The open floor walls are cut for, or null for all of it
     /// (<see cref="WithFloorInView"/>).</param>
+    /// <param name="flooded">Floor under standing water (<see cref="WithFlood"/>).</param>
     public static CutawayMap Build(MapLayout layout, int wallHeightUnits, TileRect board,
         IReadOnlyDictionary<(int X, int Y), int>? standing = null, IReadOnlySet<(int X, int Y)>? stubOnly = null,
         int minRevealDepth = 1, int maxFrontDepth = int.MaxValue, int maxBayWidth = 1,
-        IReadOnlySet<(int X, int Y)>? floorInView = null)
+        IReadOnlySet<(int X, int Y)>? floorInView = null, IReadOnlySet<(int X, int Y)>? flooded = null)
     {
         ArgumentNullException.ThrowIfNull(layout);
         int w = layout.Width, h = layout.Height;
         var map = new CutawayMap(layout, wallHeightUnits, board)
         {
             _standing = standing, _stubOnly = stubOnly, _minRevealDepth = minRevealDepth, _maxFrontDepth = maxFrontDepth,
-            _maxBayWidth = maxBayWidth, _floorInView = floorInView,
+            _maxBayWidth = maxBayWidth, _floorInView = floorInView, _flooded = flooded,
         };
         var outline = Outline(layout, board);
         map.FindLowWalls(layout, wallHeightUnits, outline);
@@ -312,6 +330,7 @@ public sealed partial class CutawayMap
                 if (stubOnly != null && stubOnly.Contains((x, y))) map._deep[i] = false;
                 map._stubTops[i] = top - wallHeightUnits + (map._deep[i] ? 0 : StubUnits);
             }
+        if (map.LimitedDepth) map.LowerStubs();
         map.FindCuts();
         map.FindSeams(layout, wallHeightUnits);
         return map;
@@ -325,6 +344,12 @@ public sealed partial class CutawayMap
                 _shown[y * Width + x] = Open(_layout, x, y) && (_floorInView == null || _floorInView.Contains((x, y)));
         if (LimitedDepth) _steps = StepsFor(_maxFrontDepth);
         CutMasks();
+        if (LimitedDepth)
+        {
+            CutLeftovers();
+            CutWholeRuns();
+        }
+        FindSideWalls();
         FindBayCuts();
     }
 
@@ -333,7 +358,7 @@ public sealed partial class CutawayMap
     {
         // Tiles from the nearest wall cut for facing floor, per quadrant, where the depth has no limit.
         var front = LimitedDepth ? Array.Empty<bool>() : new bool[Width * Height];
-        // Tiles from the long run straight behind, plus one, per axis; 0 for none within the depth.
+        // Tiles the cut still runs on toward the camera from the long run straight behind, per axis, this one counted; 0 for none.
         int[] alongX = new int[Width * Height], alongZ = new int[Width * Height];
         for (int q = 0; q < 4; q++)
         {
@@ -355,12 +380,17 @@ public sealed partial class CutawayMap
                     if (!facesX && !facesZ && !corner && SheltersBay(x, y, sx, sz, -1)) continue;
                     if (LimitedDepth)
                     {
-                        alongX[at] = facesX && LongFace(x, y, sx, 0) ? 1 : InFront(alongX, x - sx, y);
-                        alongZ[at] = facesZ && LongFace(x, y, 0, sz) ? 1 : InFront(alongZ, x, y - sz);
-                        bool run = corner || alongX[at] > 0 || alongZ[at] > 0;
+                        alongX[at] = facesX && LongFace(x, y, sx, 0) ? FrontDepth(x, y) + 1 : InFront(alongX, x - sx, y);
+                        alongZ[at] = facesZ && LongFace(x, y, 0, sz) ? FrontDepth(x, y) + 1 : InFront(alongZ, x, y - sz);
+                        bool alongEdgeX = facesX || alongX[at] > 0, alongEdgeZ = facesZ || alongZ[at] > 0;
                         for (int slant = 0; slant < Slants; slant++)
                         {
                             int view = View(q, slant);
+                            // A tile of a straight wall is at the diagonal of floor too; only an outer corner has nothing beside it.
+                            bool lengthwise = (alongEdgeX || alongEdgeZ)
+                                && (!alongEdgeX || SideOn(slant, facesX: true)) && (!alongEdgeZ || SideOn(slant, facesX: false));
+                            if (lengthwise && !EndsView(x, y, sx, sz, slant, view)) continue;
+                            bool run = corner || (alongX[at] > 0 && !SideOn(slant, facesX: true)) || (alongZ[at] > 0 && !SideOn(slant, facesX: false));
                             if (run || (ReachesFloor(x, y, sx, sz, slant) && (DownOrFloor(x - sx, y, view) || DownOrFloor(x, y - sz, view))))
                                 _masks[at] |= 1 << view;
                         }
@@ -375,10 +405,9 @@ public sealed partial class CutawayMap
         }
     }
 
-    /// <summary>The count of a tile in front of (x, y) in <paramref name="along"/>: one more, or 0 past
-    /// <see cref="_maxFrontDepth"/>.</summary>
+    /// <summary>What a tile in front of (x, y) has left in <paramref name="along"/>: one less.</summary>
     private int InFront(int[] along, int x, int y)
-        => _layout.IsInBounds(x, y) && along[y * Width + x] is > 0 and var count && count <= _maxFrontDepth ? count + 1 : 0;
+        => _layout.IsInBounds(x, y) && along[y * Width + x] is > 1 and var left ? left - 1 : 0;
 
     /// <summary>A field limits how far in front of its floor masonry is cut; a battle board does not.</summary>
     private bool LimitedDepth => _maxFrontDepth < Math.Max(Width, Height);
@@ -430,7 +459,7 @@ public sealed partial class CutawayMap
                 var chain = FrontChain(BayWalls(b, q), q, b);
                 for (int view = View(q, 0); view < View(q, 0) + Slants; view++)
                 {
-                    var cuts = _bayCuts[b][view] = chain.Where(t => (Mask(t.X, t.Y) >> view & 1) == 0).ToList();
+                    var cuts = _bayCuts[b][view] = WithSideWalls(chain, view).Where(t => (Mask(t.X, t.Y) >> view & 1) == 0).ToList();
                     foreach (var (x, y) in cuts)
                         if (_bayOfCut[view][y * Width + x] < 0) _bayOfCut[view][y * Width + x] = b;
                 }
@@ -473,7 +502,7 @@ public sealed partial class CutawayMap
         {
             var (cx, cy) = queue.Dequeue();
             int d = depth[(cx, cy)];
-            if (d >= _maxFrontDepth) continue;
+            if (d >= FrontDepth(cx, cy)) continue;
             foreach (var (nx, ny) in new[] { (cx + sx, cy), (cx, cy + sz), (cx + sx, cy + sz) })
             {
                 if (!_layout.IsInBounds(nx, ny) || depth.ContainsKey((nx, ny))) continue;
@@ -636,8 +665,9 @@ public sealed partial class CutawayMap
                 // sunken channel does not break into two steps.
                 foreach (var (px, py) in pillar)
                 {
-                    // A block stands beside a channel as often as beside floor, so its foot is its own.
-                    if (_block[py * w + px]) ground = Math.Max(ground, layout.GetCornerHeights(px, py).MaxHeight - wallHeightUnits);
+                    // A block stands beside a channel as often as beside floor, so its foot is the floor
+                    // beside it, or its own where it has none.
+                    if (_block[py * w + px]) ground = Math.Max(ground, HighestDryBeside(px, py) ?? layout.GetCornerHeights(px, py).MaxHeight - wallHeightUnits);
                 }
                 foreach (var (px, py) in pillar) _stubTops[py * w + px] = ground + StubUnits;
                 _pillars.Add(pillar);

@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/SpellBoltFx.cs" id="1_pg35q"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/glow.gdshader" id="2_vho65"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_ei88b"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/puff.gdshader" id="4_14vpx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_htebh"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_vho65")
+shader_parameter/noise = ExtResource("3_ei88b")
+shader_parameter/tint = Color(0.15, 0.55, 0.95, 1)
+shader_parameter/core = Color(0.15, 0.55, 0.95, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_ahyen"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_6vxig"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.03, 0.16, 0.5, 1, 0.15, 0.55, 0.95, 1, 0.85, 0.98, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bkjfq"]
+gradient = SubResource("Gradient_6vxig")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bocv5"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_14vpx")
+shader_parameter/noise = ExtResource("3_ei88b")
+shader_parameter/ramp = SubResource("GradientTexture1D_bkjfq")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_8meh6"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lglmc"]
+width = 64
+curve = SubResource("Curve_8meh6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b4pk7"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_lglmc")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ypr78"]
+
+[sub_resource type="Animation" id="Animation_rvjhk"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head0/Head0Core:material_override:shader_parameter/amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head0/Head0Clot:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_whh3d"]
+_data = {
+&"play": SubResource("Animation_rvjhk")
+}
+
+[node name="WaterBolt" type="Node3D" unique_id=204641445 node_paths=PackedStringArray("Animation")]
+script = ExtResource("1_pg35q")
+Heads = Array[NodePath]([NodePath("Effect/Head0")])
+Animation = NodePath("Effect/LayersAnim")
+
+[node name="Effect" type="Node3D" parent="." unique_id=1491087524]
+
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1110543122]
+
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=1796342790]
+material_override = SubResource("ShaderMaterial_htebh")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_ahyen")
+
+[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=900342824]
+material_override = SubResource("ShaderMaterial_bocv5")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_b4pk7")
+draw_pass_1 = SubResource("QuadMesh_ypr78")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1348343661]
+libraries/ = SubResource("AnimationLibrary_whh3d")

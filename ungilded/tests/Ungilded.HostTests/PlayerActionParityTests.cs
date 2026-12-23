@@ -34,7 +34,9 @@ public class PlayerActionParityTests
         Assert.That(result, Is.EqualTo(ActionExecutionResult.Completed));
         Assert.That(arena.Actor.Combat.ActionSequence, Is.EqualTo(sequence + 1));
         Assert.That(arena.Actor.Actions.TotalActionsRemaining, Is.EqualTo(2));
-        Assert.That(arena.Events.Count(e => e.Type == BattleEventType.AttackRolled), Is.EqualTo(1));
+        var roll = arena.Events.Single(e => e.Type == BattleEventType.AttackRolled);
+        Assert.That(roll.Get<string>(BattleEventKeys.Strike), Is.Not.Null.And.Not.Empty);
+        Assert.That(roll.Extra![BattleEventKeys.RangedStrike], Is.False);
     }
 
     [Test]

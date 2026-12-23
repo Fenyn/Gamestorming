@@ -7,7 +7,7 @@ using Ungilded.World;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// The field polish on roamers (design/onboarding/sewer_polish.md D7, D8, E11). The s7 roamer the
+/// The field polish on roamers (design/onboarding/sewer_polish.md D7, D8, E11). The s5 roamer the
 /// chase check uses draws the field creature look (rim and shadow) and the heroes do not; a party in
 /// its reach makes it stop for <see cref="FieldRoamer.AlertSeconds"/> turned to the leader under one
 /// alert emote over its head, then chase, and the party's HP rows show; a party that gets away ends
@@ -63,7 +63,9 @@ public partial class FieldRoamSpike
         var still = field.Roamers.Where(r => r.ScreenId == RoamScreen).ToList();
         foreach (var r in still) r.Frozen = true;
         float clear = (field.PartyHp?.PreviewMetres ?? 0f) + HpClearMarginMetres;
-        Stand(walker, follower, OpenTileClearOf(still, roamer, clear) ?? new Vector2(far.X, far.Z), roamer.GlobalPosition);
+        // A roamer mid-screen leaves no tile clear of it there, so the party waits in the opening screen, which has none.
+        var empty = field.Arrival(OpeningScreen, field.Plan.Screens[OpeningScreen].StartExit).At;
+        Stand(walker, follower, OpenTileClearOf(still, roamer, clear) ?? new Vector2(empty.X, empty.Z), roamer.GlobalPosition);
         float away = NearestRoamerMetres(field, walker);
         if (field.PartyHp is { } rows) await WaitSeconds(rows.HoldSeconds + HpHideMarginSeconds);
         CheckHpHidden(field, $"while no roamer has seen the party (nearest {away:0.0} m)");

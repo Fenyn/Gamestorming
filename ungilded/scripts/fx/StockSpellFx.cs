@@ -19,15 +19,55 @@ public partial class StockSpellFx : OneShotFx
     [Export] public Godot.Collections.Array<NodePath> Lights { get; set; } = new();
     [Export] public Godot.Collections.Array<NodePath> Decals { get; set; } = new();
 
+    [ExportGroup("Weight")]
+    /// <summary>Camera shakes as (seconds, trauma). The first belongs to the contact.</summary>
+    [Export] public Godot.Collections.Array<Vector2> Beats { get; set; } = new();
+    /// <summary>The effect almost stops for this long just after contact.</summary>
+    [Export] public float HoldSeconds { get; set; }
+    /// <summary>Metres the struck creature is pushed before it springs back. 0 for a boon.</summary>
+    [Export] public float Shove { get; set; }
+    /// <summary>Colour thrown on the creature. Transparent for none.</summary>
+    [Export] public Color Flash { get; set; } = Colors.Transparent;
+    [Export] public float FlashSeconds { get; set; } = 0.08f;
+    /// <summary>How far the board darkens around the cast.</summary>
+    [Export] public float Veil { get; set; }
+    /// <summary>Seconds the creature stays out of sight. 0 leaves it shown.</summary>
+    [Export] public float Vanish { get; set; }
+
+    /// <summary>Seconds after the effect starts that the hold begins, so the brightest frame is the one held.</summary>
+    [Export] public float HoldAt { get; set; } = 0.05f;
+    private const float HeldRate = 0.06f;
+    public event System.Action<float>? Shaken;
+
     public string SpellId { get; set; } = "";
     public float Power { get; set; } = 1f;
     public Vector3 GroundPosition { get; set; }
     public float CastYaw { get; set; }
+    /// <summary>How much longer than built a line runs. Nodes named Even keep their shape.</summary>
+    public float Stretch { get; set; } = 1f;
     private readonly List<GpuParticles3D> _loops = new();
 
     protected override void Build(Tween tween)
     {
+        foreach (var beat in Beats)
+        {
+            float trauma = beat.Y * Mathf.Min(1.4f, Mathf.Sqrt(Power));
+            float at = beat.X <= HoldAt ? beat.X : beat.X + HoldSeconds;
+            if (at <= 0) Callable.From(() => Shaken?.Invoke(trauma)).CallDeferred();
+            else tween.TweenCallback(Callable.From(() => Shaken?.Invoke(trauma))).SetDelay(at);
+        }
+        if (HoldSeconds > 0)
+        {
+            Lifetime += HoldSeconds;
+            tween.TweenCallback(Callable.From(() => SetRate(HeldRate))).SetDelay(HoldAt);
+            tween.TweenCallback(Callable.From(() => SetRate(1))).SetDelay(HoldAt + HoldSeconds);
+        }
         Effect.Scale *= SourceScale * FxScale;
+        if (Stretch != 1f)
+        {
+            Effect.Scale *= new Vector3(1, 1, Stretch);
+            foreach (var even in Effect.FindChildren("Even*", "Node3D", true, false)) ((Node3D)even).Scale = new Vector3(1, 1, 1 / Stretch);
+        }
         if (!FaceCamera) Effect.RotateY(CastYaw);
         if (FaceCamera && GetViewport().GetCamera3D() is { } camera)
             Effect.Quaternion = camera.GlobalBasis.GetRotationQuaternion();
@@ -61,6 +101,13 @@ public partial class StockSpellFx : OneShotFx
         }
         tween.TweenCallback(Callable.From(StopEmission)).SetDelay(Mathf.Min(EmissionSeconds, Lifetime));
         tween.TweenInterval(Lifetime);
+    }
+
+    private void SetRate(float rate)
+    {
+        foreach (var path in Animations) GetNode<AnimationPlayer>(path).SpeedScale = rate;
+        foreach (var path in Emitters) GetNode<GpuParticles3D>(path).SpeedScale = rate;
+        foreach (var path in TimelineEmitters) GetNode<GpuParticles3D>(path).SpeedScale = rate;
     }
 
     private void StopEmission()

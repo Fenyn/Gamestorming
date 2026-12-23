@@ -162,8 +162,7 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         IsMoving = moving;
         Speed = speed;
         if (_actor == null) return;
-        _actor.Sprite.SetMoving(moving);
-        _actor.Sprite.AnimationSpeed = moving && ClipSpeed > 0f ? speed / ClipSpeed : 1f;
+        _actor.Sprite.SetPace(moving, speed, ClipSpeed);
     }
 
     /// <summary>Unit move direction on the ground plane from the input, turned by the camera yaw.

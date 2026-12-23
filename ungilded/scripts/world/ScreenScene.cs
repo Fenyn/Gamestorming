@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using Ungilded.Look;
 using Ungilded.Content;
 using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
@@ -109,6 +110,7 @@ public partial class ScreenScene : Node3D
         // A screen alone is dressed as a field, as in a segment: its torch tiles are already board
         // tiles, and with any torch line the whole screen places its torches by hand.
         stage.FieldDressing = true;
+        stage.TorchMode = TorchMode.AuthoredOnly;
         stage.FieldTorches = def.Torches;
         stage.FieldAuthoredRooms = def.Torches.Count > 0
             ? new[] { new Rect2I(0, 0, def.Layout.Width, def.Layout.Height) }

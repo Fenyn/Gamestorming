@@ -17,7 +17,23 @@ public sealed record DressingContext(
     System.Collections.Generic.IReadOnlyList<AuthoredTorch>? Torches = null,
     System.Collections.Generic.IReadOnlyList<Rect2I>? AuthoredRooms = null,
     System.Collections.Generic.IReadOnlyList<ClimbSite>? Climbs = null,
-    System.Collections.Generic.IReadOnlyList<PropSite>? Props = null);
+    System.Collections.Generic.IReadOnlyList<PropSite>? Props = null,
+    System.Collections.Generic.IReadOnlySet<Vector2I>? Basins = null,
+    TorchMode TorchMode = TorchMode.All);
+
+/// <summary>Which fires a build burns.</summary>
+public enum TorchMode
+{
+    /// <summary>The hand-placed torches, and the dressing's own where none are.</summary>
+    All,
+
+    /// <summary>Only the hand-placed torches: the party's lantern lights the rest.</summary>
+    AuthoredOnly,
+
+    /// <summary>No fire burns, and the rules still take each torch's light from its tile. A brazier
+    /// stands as a cold bowl.</summary>
+    RulesOnly,
+}
 
 /// <summary>An interactable a screen places by hand. The numbers are the text format's.</summary>
 public enum PropKind

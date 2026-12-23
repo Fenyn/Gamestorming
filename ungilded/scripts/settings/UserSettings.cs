@@ -23,6 +23,8 @@ public static class UserSettings
     private static int _renderScale = 100;
     private static bool _diceReveal = true;
     private static bool _cameraShake = true;
+    private static bool _autoReactions;
+    private static bool _planOrders;
     private static CombatSpeed _combatSpeed = CombatSpeed.Normal;
     private static TextSpeed _textSpeed = TextSpeed.Normal;
 
@@ -50,6 +52,12 @@ public static class UserSettings
 
     /// <summary>The camera's jolt on critical hits, deaths and quakes.</summary>
     public static bool CameraShake { get => _cameraShake; set => Set(ref _cameraShake, value); }
+
+    /// <summary>Heroes' reactions fire without a prompt.</summary>
+    public static bool AutoReactions { get => _autoReactions; set => Set(ref _autoReactions, value); }
+
+    /// <summary>Moves and single-target actions wait for a second click before they resolve.</summary>
+    public static bool PlanOrders { get => _planOrders; set => Set(ref _planOrders, value); }
 
     /// <summary>The pace of combat's beats, dice and damage numbers. Walking keeps its speed.</summary>
     public static CombatSpeed CombatSpeed { get => _combatSpeed; set => Set(ref _combatSpeed, value); }
@@ -90,6 +98,8 @@ public static class UserSettings
         _renderScale = Mathf.Clamp(file.GetValue(Section, nameof(RenderScale), 100).AsInt32(), MinRenderScale, 100);
         _diceReveal = file.GetValue(Section, nameof(DiceReveal), true).AsBool();
         _cameraShake = file.GetValue(Section, nameof(CameraShake), true).AsBool();
+        _autoReactions = file.GetValue(Section, nameof(AutoReactions), false).AsBool();
+        _planOrders = file.GetValue(Section, nameof(PlanOrders), false).AsBool();
         _combatSpeed = ReadEnum(file, nameof(CombatSpeed), CombatSpeed.Normal);
         _textSpeed = ReadEnum(file, nameof(TextSpeed), TextSpeed.Normal);
     }
@@ -112,6 +122,8 @@ public static class UserSettings
         file.SetValue(Section, nameof(RenderScale), _renderScale);
         file.SetValue(Section, nameof(DiceReveal), _diceReveal);
         file.SetValue(Section, nameof(CameraShake), _cameraShake);
+        file.SetValue(Section, nameof(AutoReactions), _autoReactions);
+        file.SetValue(Section, nameof(PlanOrders), _planOrders);
         file.SetValue(Section, nameof(CombatSpeed), _combatSpeed.ToString());
         file.SetValue(Section, nameof(TextSpeed), _textSpeed.ToString());
         KeyBindings.Write(file);

@@ -68,26 +68,26 @@ internal sealed class SpellActions
             case TargetingKind.SingleAny:
                 var execution = spell.CreateExecution(variant);
                 foreach (var t in AnyInRange(caster, spell, variant))
-                    if (execution.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (execution.CanPerform(caster, t)) plan.Add(t);
                 break;
             // A creature the cast would refuse is not offered (a fascinated caster's spell at a creature that is not the subject).
             case TargetingKind.MultiAny:
                 var multi = Judge(spell, variant);
                 foreach (var t in AnyInRange(caster, spell, variant).Where(t => SpellLineOfEffect.Reaches(caster, spell, t)))
-                    if (multi.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (multi.CanPerform(caster, t)) plan.Add(t);
                 break;
             case TargetingKind.SingleEnemy:
             case TargetingKind.MultiEnemy:
                 var hostile = Judge(spell, variant);
                 foreach (var t in Reachable(caster, spell, variant, enemies: true))
-                    if (hostile.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (hostile.CanPerform(caster, t)) plan.Add(t);
                 break;
 
             case TargetingKind.SingleAlly:
             case TargetingKind.MultiAlly:
                 var friendly = Judge(spell, variant);
                 foreach (var t in Reachable(caster, spell, variant, enemies: false))
-                    if (friendly.CanPerform(caster, t)) plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                    if (friendly.CanPerform(caster, t)) plan.Add(t);
                 break;
 
             case TargetingKind.AreaAim:
@@ -138,8 +138,8 @@ internal sealed class SpellActions
         var tiles = squares.ToList();
         var result = new AreaTargetResult { Origin = tiles.Count > 0 ? tiles[0] : default, AffectedTiles = tiles, AreaType = AreaType.Squares };
         var seen = new HashSet<ICharacter>();
-        foreach (var tile in tiles)
-            if (_grid.GetGroundOccupant(tile) is { Health.IsDead: false } occ && seen.Add(occ))
+        foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
+            if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
         return result;
     }
@@ -243,17 +243,18 @@ internal sealed class SpellActions
     /// the count of the other creatures the cast affects.</summary>
     internal Forecast? GetTargetPreview(ICharacter caster, string spellId, int variantIndex, PF2eVec aim, PF2e.Vector2? point = null)
     {
-        if (!GetSpellTargets(caster, spellId, variantIndex).Tiles.Contains(aim)) return null;
+        var plan = GetSpellTargets(caster, spellId, variantIndex);
+        if (!plan.Tiles.Contains(aim)) return null;
         var spell = Find(caster, spellId);
         if (spell == null) return null;
         var targets = KindOf(spell, ResolveVariant(caster, spell, variantIndex)) == TargetingKind.AreaAim
             ? BuildAreaResult(caster, spell, ResolveVariant(caster, spell, variantIndex), aim, point).AffectedCharacters
             : new List<ICharacter>();
-        if (targets.Count == 0 && _grid.GetGroundOccupant(aim) is { } target
+        if (targets.Count == 0 && Shared.At(aim, plan.Creatures.Contains) is { } target
             && KindOf(spell, ResolveVariant(caster, spell, variantIndex)) != TargetingKind.AreaAim) targets.Add(target);
         var living = targets.Where(t => t.Health?.IsAlive == true).ToList();
         if (living.Count == 0) return null;
-        var shown = living.FirstOrDefault(t => t.GridPosition.Equals(aim) || _grid.GetGroundOccupant(aim) == t) ?? living[0];
+        var shown = living.FirstOrDefault(t => t.GridPosition.Equals(aim) || Shared.At(aim) == t) ?? living[0];
         return ForecastBuilder.WithOthers(ForecastBuilder.Spell(caster, shown, spell, ResolveVariant(caster, spell, variantIndex)),
             living.Count - 1);
     }
@@ -295,7 +296,7 @@ internal sealed class SpellActions
             // Every query and await uses this cast's execution, never the shared preparation.
             ICharacter? primary = aim.HasValue && (kind == TargetingKind.SingleEnemy
                 || kind == TargetingKind.SingleAlly || kind == TargetingKind.SingleAny || IsMulti(kind))
-                ? _grid.GetGroundOccupant(aim.Value)
+                ? Shared.At(aim.Value, t => GetExecutionTargets(caster, spell, variant).Creatures.Contains(t))
                 : null;
 
             List<ICharacter>? targets = null;
@@ -309,7 +310,7 @@ internal sealed class SpellActions
                 var seen = new HashSet<ICharacter>();
                 if (targets.Count == 0 || targets.Count > Math.Max(1, PlannedMaxTargets(caster, spell, variant))
                     || targets.Exists(t => !legal.Contains(t) || t.Health?.IsAlive != true
-                        || !ReferenceEquals(_grid.GetGroundOccupant(t.GridPosition), t) || !spell.EffectiveAllowDuplicateTargets && !seen.Add(t)))
+                        || !_grid.OccupantsAt(t.GridPosition).Contains(t) || !spell.EffectiveAllowDuplicateTargets && !seen.Add(t)))
                     return ActionExecutionResult.Rejected;
                 primary = targets[0];
             }
@@ -332,7 +333,8 @@ internal sealed class SpellActions
                 Type = BattleEventType.SpellCast,
                 Source = caster,
                 Target = primary,
-                Description = $"{caster.Name} casts {spell.ActionName}"
+                Description = $"{caster.Name} casts {spell.ActionName}",
+                Extra = SpellCastKeys.For(spell, targets, aim)
             });
 
             channel.SpellResolved += Capture;
@@ -372,6 +374,10 @@ internal sealed class SpellActions
         }
     }
 
+    /// <summary>Which creature a shared square means.</summary>
+    internal SharedSquares Shared { get => _shared ??= new SharedSquares(_grid); init => _shared = value; }
+    private SharedSquares? _shared;
+
     /// <summary>Picks a square for a staged cast. The executor forwards the board's tile pick.</summary>
     internal TileChooser? TileChooser { get; set; }
 
@@ -382,8 +388,8 @@ internal sealed class SpellActions
         var result = new AreaTargetResult { Origin = tiles[0], AffectedTiles = tiles };
         if (spell.Area != null) result.AreaType = spell.Area.Type;
         var seen = new HashSet<ICharacter>();
-        foreach (var tile in tiles)
-            if (_grid.GetGroundOccupant(tile) is { Health.IsDead: false } occ && seen.Add(occ))
+        foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
+            if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
         return result;
     }
@@ -399,12 +405,9 @@ internal sealed class SpellActions
         var tiles = area == null ? new List<PF2eVec>() : AreaTiles(caster, area, origin, point, out aim);
         var result = new AreaTargetResult { Origin = origin, AffectedTiles = tiles, AreaType = area?.Type ?? AreaType.None, Aim = aim };
         var seen = new HashSet<ICharacter>();
-        foreach (var tile in tiles)
-        {
-            var occ = _grid.GetGroundOccupant(tile);
-            if (occ != null && occ.Health != null && !occ.Health.IsDead && seen.Add(occ))
+        foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
+            if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
-        }
         return result;
     }
 

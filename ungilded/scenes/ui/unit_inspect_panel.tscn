@@ -183,8 +183,10 @@ script = ExtResource("4_ghost")
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 10
-columns = 3
+columns = 4
+FitWidth = 330.0
 
 [node name="KnowledgeWide" parent="Row/Col" instance=ExtResource("3_facts")]
 unique_name_in_owner = true
@@ -202,6 +204,16 @@ mouse_filter = 2
 text = ""
 autowrap_mode = 3
 theme_type_variation = &"TutorialCallout"
+
+[node name="SharingLabel" type="Label" parent="Row/Col"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+mouse_filter = 2
+text = ""
+autowrap_mode = 3
+theme_type_variation = &"ChipLabel"
 
 [node name="ConditionsLabel" type="Label" parent="Row/Col"]
 unique_name_in_owner = true

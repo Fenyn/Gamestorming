@@ -66,7 +66,7 @@ public sealed partial class CombatSession
             Target = ctx.Defender,
             Degree = ctx.Degree,
             Description = $"{ctx.Attacker.Name} uses {action} against {ctx.Defender.Name}"
-        });
+        }.WithStrike(ctx));
         if (!ctx.Hit || ctx.DamageResult == null || ctx.SuppressDamageDelivery) return;
 
         int damage = ctx.DamageResult.TotalDamage;
@@ -140,7 +140,7 @@ public sealed partial class CombatSession
             await PlayQueuedStrikes(new BattleEvent { Type = BattleEventType.ActionUsed });
         ReleaseReveals(null);
         CompleteReadiedTurnRequest();
-        HandOffIfEnginePlays();
+        HandOffToAiIfDue();
     }
 
     private void QueueReveal(ICharacter actor, ICharacter target, DegreeOfSuccess degree)

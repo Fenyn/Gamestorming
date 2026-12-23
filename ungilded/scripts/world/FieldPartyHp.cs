@@ -10,7 +10,8 @@ namespace Ungilded.World;
 /// rows show when a roamer under <see cref="Roamers"/> alerts, when the host shows them after a
 /// fight, and while a hero is below max HP and the host reports a roamer of the lit room within
 /// <see cref="PreviewMetres"/> of the leader (<see cref="SetNearRoamer"/>). They hide
-/// <see cref="HoldSeconds"/> after the last of these, or after the last chase ends.
+/// <see cref="HoldSeconds"/> after the last of these, or after the last chase ends. While lines play
+/// (<see cref="Quiet"/>) the layer is off and the time stands still.
 /// </summary>
 public partial class FieldPartyHp : CanvasLayer
 {
@@ -32,7 +33,14 @@ public partial class FieldPartyHp : CanvasLayer
     private readonly List<(Label Name, Label Hp)> _rowLabels = new();
 
     /// <summary>True while the rows show.</summary>
-    public bool Showing => _root.Visible;
+    public bool Showing => Visible && _root.Visible;
+
+    /// <summary>True while a dialogue plays over the field.</summary>
+    public bool Quiet
+    {
+        get => !Visible;
+        set => Visible = !value;
+    }
 
     /// <summary>Seconds until the rows hide.</summary>
     public float SecondsLeft => _left;
@@ -57,7 +65,7 @@ public partial class FieldPartyHp : CanvasLayer
 
     public override void _Process(double delta)
     {
-        if (_rowLabels.Count == 0) return;
+        if (Quiet || _rowLabels.Count == 0) return;
         if (Chasing() || _near && _hurt) ShowFor();
         if (!_root.Visible) return;
         _left -= (float)delta;

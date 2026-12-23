@@ -36,7 +36,7 @@ public sealed partial class CombatSession
     /// <summary>True while a condition gives the creature's actions to the engine: confused or fleeing.</summary>
     internal static bool EnginePlays(ICharacter character) => RuleOf(character) != EngineRule.None;
 
-    /// <summary>A team-1 party member the Control panel leaves to the player, whatever its conditions.</summary>
+    /// <summary>A team-1 party member the player commands, whatever its conditions.</summary>
     private bool CommandedByPlayer(ICharacter character)
         => character.TeamId == 1 && !_aiControlled.Contains(character);
 
@@ -44,6 +44,12 @@ public sealed partial class CombatSession
     {
         while (true)
         {
+            if (IsAutobattling(hero))
+            {
+                await RunAutobattle(hero);
+                if (!StillActing(hero)) return PlayerTurnResolution.EndTurn;
+                continue;
+            }
             if (EnginePlays(hero))
             {
                 await RunEngineTurns(hero);
@@ -52,9 +58,6 @@ public sealed partial class CombatSession
 
             var resolution = await RunPlayerTurn(hero, cancellationToken);
             if (resolution != PlayerTurnResolution.HandOffToAi || _pendingResult != BattleResult.InProgress) return resolution;
-            if (CommandedByPlayer(hero) && EnginePlays(hero)) continue;
-            await RunAiTurn(hero);
-            return PlayerTurnResolution.EndTurn;
         }
     }
 
@@ -87,10 +90,11 @@ public sealed partial class CombatSession
 
     private bool TakesControlBack(ICharacter hero) => StillActing(hero) && IsPlayerControlled(hero);
 
-    /// <summary>A hero that becomes confused or fleeing during its own turn hands the actions left to the AI.</summary>
-    private void HandOffIfEnginePlays()
+    /// <summary>A hero that becomes confused or fleeing, or joins autobattle, during its own turn hands the
+    /// actions left to the AI once no action is under way.</summary>
+    private void HandOffToAiIfDue()
     {
-        if (_playerActionDepth == 0 && PlayerTurnActive && CurrentActor is { } hero && EnginePlays(hero))
+        if (_playerActionDepth == 0 && PlayerTurnActive && CurrentActor is { } hero && (EnginePlays(hero) || IsAutobattling(hero)))
             _playerTurnTcs?.TrySetResult(PlayerTurnResolution.HandOffToAi);
     }
 }

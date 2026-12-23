@@ -24,6 +24,7 @@ public sealed partial class PlayerTurnController
         _pendingSpellId = spellId;
         _pendingVariant = variantIndex;
         _pendingSlotRank = slotRank;
+        _aimed.UnionWith(plan.Creatures);
 
         switch (plan.Kind)
         {
@@ -118,10 +119,11 @@ public sealed partial class PlayerTurnController
 
         var plan = _exec.GetSkillTargets(_current!, actionId);
         if (TargetFilter != null && plan.Kind != TargetingKind.AreaAim)
-            plan.Tiles.RemoveWhere(tile => _exec.GetSpellTargetAt(tile) is { } creature && !Targetable(creature));
+            plan.Tiles.RemoveWhere(tile => _exec.GetSpellTargetAt(tile, plan.Creatures) is { } creature && !Targetable(creature));
         if (plan.Tiles.Count == 0) { Cancel(); return; }
 
         _pendingSkillId = actionId;
+        _aimed.UnionWith(plan.Creatures);
         _skillTiles = plan.Tiles;
         _skillAreaAim = plan.Kind == TargetingKind.AreaAim;
         _cornerAim = _skillAreaAim && PlayerActionExecutor.IsGrantedAction(actionId) && _exec.GrantedAimsAtCorner(_current!, actionId);
@@ -140,6 +142,7 @@ public sealed partial class PlayerTurnController
             if (!Targetable(target)) continue;
             foreach (var tile in CreatureTargetTiles.For(target))
                 _bombTargets[tile] = target;
+            _aimed.Add(target);
         }
         if (_bombTargets.Count == 0) { Cancel(); return; }
         _pendingBombId = bombId;

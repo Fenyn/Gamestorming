@@ -30,6 +30,8 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
         IsFreeAction = spec.Cost == 0; RequiresTarget = spec.Range > 0;
         TargetMode = spec.Ally ? TargetMode.Allies : TargetMode.Enemies; CanTargetSelf = spec.Ally;
         Traits = new TraitCollection();
+        foreach (string trait in spec.Id switch { "braggarts-boast" => new[] { "emotion", "fear", "mental" }, "amped-daze" => new[] { "mental" }, _ => Array.Empty<string>() })
+            Traits.AddTrait(new TraitDefinition { TraitId = trait, DisplayName = char.ToUpperInvariant(trait[0]) + trait[1..] });
         if (spec.Id is "recharge-spellstrike" or "hunt-prey" or "exploit-vulnerability" or "manifest-eidolon")
             Traits.AddTrait(new TraitDefinition { TraitId = "concentrate", DisplayName = "Concentrate" });
         if (spec.Id == "manifest-eidolon")

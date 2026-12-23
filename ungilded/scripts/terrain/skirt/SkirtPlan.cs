@@ -43,12 +43,13 @@ internal static class SkirtPlan
             }
         }
 
+        int mass = plan.GroundFromEdge ? EdgeMass(board, wallHeightUnits) : 0;
         for (int sy = 0; sy < skirt.Height; sy++)
         for (int sx = 0; sx < skirt.Width; sx++)
         {
             if (SkirtLayout.TileRing(sx, sy, margin, board) == 0) continue;
             int i = sy * skirt.Width + sx;
-            int height = floor[i] ?? GroundBeside(skirt, floor, sx, sy) + wallHeightUnits;
+            int height = floor[i] ?? GroundBeside(skirt, floor, sx, sy, mass) + wallHeightUnits;
             var corners = TileCornerHeights.Flat(height);
             skirt.SetCornerHeights(sx, sy, corners);
             skirt.SetElevation(sx, sy, TileCornerHeights.ToElevationsFloor(corners.MinHeight));
@@ -56,17 +57,32 @@ internal static class SkirtPlan
         }
     }
 
-    /// <summary>Highest open floor among the eight neighbours, or 0 inside the wall mass.</summary>
-    private static int GroundBeside(MapLayout skirt, int?[] floor, int sx, int sy)
+    /// <summary>Highest open floor among the eight neighbours, or <paramref name="mass"/> inside the wall mass.</summary>
+    private static int GroundBeside(MapLayout skirt, int?[] floor, int sx, int sy, int mass)
     {
-        int ground = 0;
+        int? ground = null;
         for (int oy = -1; oy <= 1; oy++)
         for (int ox = -1; ox <= 1; ox++)
         {
             int nx = sx + ox, ny = sy + oy;
             if (!skirt.IsInBounds(nx, ny) || floor[ny * skirt.Width + nx] is not { } f) continue;
-            ground = Math.Max(ground, f);
+            ground = Math.Max(ground ?? 0, f);
         }
-        return ground;
+        return ground ?? mass;
+    }
+
+    /// <summary>Half a wall under the lowest wall foot on the board's edge, and never below 0.</summary>
+    private static int EdgeMass(MapLayout board, int wallHeightUnits)
+    {
+        int? lowest = null;
+        for (int y = 0; y < board.Height; y++)
+        for (int x = 0; x < board.Width; x++)
+        {
+            if (x != 0 && y != 0 && x != board.Width - 1 && y != board.Height - 1) continue;
+            if (board.GetTile(x, y) != TileRole.Wall) continue;
+            int foot = board.GetCornerHeights(x, y).MaxHeight - wallHeightUnits;
+            lowest = Math.Min(lowest ?? foot, foot);
+        }
+        return Math.Max((lowest ?? 0) - wallHeightUnits / 2, 0);
     }
 }

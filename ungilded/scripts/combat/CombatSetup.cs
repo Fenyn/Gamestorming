@@ -104,6 +104,10 @@ public sealed record CombatSetup
     /// dead and a win if one survived. An unconscious creature's turn passes with no input. Freeplay turns it on.</summary>
     public bool PlayOutDownedRounds { get; init; }
 
+    /// <summary>Diseases counted in hours and days (Putrid Plague, Ghoul Fever) can afflict the party. The mode has to pass
+    /// time for them after the fight and save them. Freeplay turns it on.</summary>
+    public bool DiseasesThatLastDays { get; init; }
+
     /// <summary>XP this fight awards on victory: the encounter's total, relative to the party's
     /// level at build time (PF2e RAW - the budget IS the award). 0 for spikes that never award.</summary>
     public int XpAward { get; init; }

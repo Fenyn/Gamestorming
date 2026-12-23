@@ -1,0 +1,34 @@
+using Godot;
+
+namespace Ungilded.Data;
+
+/// <summary>One creature clip for named Strikes or abilities.</summary>
+[GlobalClass]
+public partial class EnemyActionClip : Resource
+{
+    /// <summary>Starts the key of a clip only a ranged Strike plays, for a weapon that is also a melee Strike.</summary>
+    public const string RangedPrefix = "ranged/";
+
+    /// <summary>Starts the key of a Strike's clip while the creature holds someone, so the grip stays closed.</summary>
+    public const string HeldPrefix = "held/";
+
+    /// <summary>Starts the key of the clip that plays while an ability moves the creature. It may loop.</summary>
+    public const string MovePrefix = "move/";
+
+    /// <summary>Starts the key of a Strike's clip inside an ability, so a leap ends in its own hit.</summary>
+    public const string StrikePrefix = "strike/";
+
+    /// <summary>Strike names as slugs ("tail", "acid-spit", "ranged/spear", "held/jaws"), ability ids ("grab", "constrict")
+    /// and the parts of an ability ("move/pounce", "strike/pounce").</summary>
+    [Export] public Godot.Collections.Array<string> Keys { get; set; } = new();
+    [Export] public StringName Animation { get; set; } = "";
+    /// <summary>Zero-based contact frame.</summary>
+    [Export] public int ImpactFrame { get; set; }
+    [Export] public PackedScene? Effect { get; set; }
+    /// <summary>Columns this clip's pages have in front of the first column of the rest page, for a tail that reaches back.</summary>
+    [Export] public int LeftPixels { get; set; }
+    /// <summary>A <see cref="Ungilded.Fx.SpriteThrow"/> that leaves the body on the contact frame.</summary>
+    [Export] public PackedScene? Projectile { get; set; }
+    /// <summary>Where it leaves, in pixels of the contact frame.</summary>
+    [Export] public Vector2I ReleasePixel { get; set; }
+}

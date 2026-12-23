@@ -72,7 +72,8 @@ public static class CreatureFacts
             .Concat((def.ConditionImmunities ?? Array.Empty<PF2e.Conditions.ConditionDefinition>())
                 .Where(c => c != null).Select(c => c.DisplayName.ToLowerInvariant()))
             .Concat((def.AfflictionTagImmunities ?? Array.Empty<AfflictionTag>())
-                .Where(t => t != AfflictionTag.None).Select(t => t.ToString().ToLowerInvariant()));
+                .Where(t => t != AfflictionTag.None).Select(t => t.ToString().ToLowerInvariant()))
+            .Concat(def.TraitImmunities ?? Array.Empty<string>());
         return List(names.Distinct());
     }
 

@@ -41,6 +41,9 @@ public static class MapMaterials
     /// <summary>The wave shader applied to water top faces.</summary>
     public const string WaterShaderPath = "res://assets/shaders/terrain_water.gdshader";
 
+    /// <summary>The water of a walkable field: the same wave, tinted by the depth under it.</summary>
+    public const string DeepWaterShaderPath = "res://assets/shaders/terrain_water_deep.gdshader";
+
     private const string WaterColorUniform = "water_color";
 
     /// <summary>Depth (world metres) the surface art drapes down a cliff face: one elevation.</summary>
@@ -71,11 +74,11 @@ public static class MapMaterials
     /// so they displace together and never open a seam. Every other top face is a flat palette
     /// colour: a textured surface never reaches here, because <see cref="GroundTextureBaker"/> bakes
     /// all of them into one board-wide material. <paramref name="waterFlow"/> is the water's scroll
-    /// velocity (see <see cref="Water"/>).
+    /// velocity (see <see cref="Water"/>); <paramref name="field"/> picks the depth-tinted shader.
     /// </summary>
-    public static Material Top(MapThemeDefinition theme, SurfaceType surface, Vector2 waterFlow = default) =>
+    public static Material Top(MapThemeDefinition theme, SurfaceType surface, Vector2 waterFlow = default, bool field = false) =>
         surface == SurfaceType.Water
-            ? Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow)
+            ? Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field)
             : Build(theme.TopColor(surface), $"terrain_top_{surface}");
 
     /// <summary>The lip-anchored cliff shader (see terrain_wall.gdshader).</summary>
@@ -275,12 +278,12 @@ public static class MapMaterials
     /// missing, so a broken asset path costs the animation and not the map. <paramref name="flow"/>
     /// is the world XZ velocity the flow mask scrolls at; zero keeps the shader's default.
     /// </summary>
-    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default)
+    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false)
     {
-        var shader = LoadShader(WaterShaderPath);
+        var shader = LoadShader(field ? DeepWaterShaderPath : WaterShaderPath);
         if (shader == null) return Build(color, "terrain_top_Water");
 
-        var key = new MaterialKey("water", flowTexture ?? "terrain_water", color, flow);
+        var key = new MaterialKey(field ? "deep_water" : "water", flowTexture ?? "terrain_water", color, flow);
         if (Cache.TryGetValue(key, out var shared)) return shared;
 
         var material = new ShaderMaterial { ResourceName = "terrain_water", Shader = shader };

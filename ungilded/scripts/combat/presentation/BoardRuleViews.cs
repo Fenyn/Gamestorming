@@ -123,7 +123,7 @@ public partial class BoardRuleViews : Node3D
 
         var zones = _session!.SpellZones?.Registry;
         Auras.Draw(zones != null ? SpellAuras.In(zones) : System.Array.Empty<SpellAura>(), TokenFeet);
-        Walls.Tick(SpellWallRegistry.Find(runtime.Spatial));
+        Walls.Tick(SpellWallRegistry.Find(runtime.Spatial), delta);
         if (_illusionsDirty)
         {
             _illusionsDirty = false;
@@ -151,7 +151,7 @@ public partial class BoardRuleViews : Node3D
             unit.RefreshSize(_height);
             unit.RefreshTeam(_height);
             unit.ShowForm(PolymorphForms.IsPolymorphed(c));
-            var presence = PresenceOf(c, observers);
+            var presence = unit.Swallowed ? TokenPresence.Swallowed : PresenceOf(c, observers);
             unit.SetPresence(presence);
             bool hovered = presence == TokenPresence.SquareOnly && _hoverTile is { } tile
                 && PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(c.GridPosition, c.TileWidth).Contains(tile);

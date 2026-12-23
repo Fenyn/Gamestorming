@@ -124,3 +124,18 @@ keeps running without the game link.
 
 Permission prompts still appear in the terminal. If Claude stalls after a report, look at the
 terminal for an approval prompt.
+
+## 5. Ungilded: alerts to a project thread
+
+Remote Control and SDK sessions ignore the channel flag, so Ungilded uses
+`tools/bug-channel/listen.mjs` instead. The SessionStart and Stop hooks in
+`.claude/settings.local.json` start it with `asyncRewake`. When a report arrives it exits with code 2,
+which wakes the session and shows it the note and folder.
+
+- `ungilded/.bug-inbox/listener.json` names the one session that listens (`session_id`). To move the
+  alerts to another session, put that session's `CLAUDE_CODE_SESSION_ID` there.
+- `ungilded/project.godot` sets `bug_reporter/port` to 8791, which only the listener uses. The game
+  shows "Sent" only if the listener answers. While that session is busy or closed, the game shows
+  "Saved to inbox. Channel offline." and the report is delivered when the listener next starts.
+- `status.json` says `delivered` once the session has the report. Write `done` after the fix.
+- The `reply` tool does not reach the game on this port. Reply in the project thread.

@@ -72,7 +72,11 @@ public partial class CombatScene
 
         // Registrations first, nodes second: the map must never hand out a freed visual.
         _strip.Presenter = null;
-        if (_presenter != null) _presenter.DamageRolled -= _dice.ShowDamage;
+        if (_presenter != null)
+        {
+            _presenter.DamageRolled -= _dice.ShowDamage;
+            _presenter.DamageRolled -= _log.NoteDamage;
+        }
         _presenter?.ClearUnits();
         _presenter = null!;
 

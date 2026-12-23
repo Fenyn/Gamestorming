@@ -31,6 +31,7 @@ public partial class UnitInspectPanel : PanelContainer
     private Label _hpLabel = null!;
     private Label _shieldLabel = null!;
     private Label _conditionsLabel = null!;
+    private Label _sharingLabel = null!;
     private JournalFactsGrid _knowledge = null!;
     private Label _callout = null!;
 
@@ -50,6 +51,7 @@ public partial class UnitInspectPanel : PanelContainer
 
     public bool CalloutShown => _callout.Visible;
     public string CalloutText => _callout.Text;
+    public string SharingText => _sharingLabel.Visible ? _sharingLabel.Text : "";
 
     /// <summary>The action diamonds, or null while the card does not draw them.</summary>
     public Control? ActionPipsPart => Drawn(_actionPips);
@@ -117,6 +119,7 @@ public partial class UnitInspectPanel : PanelContainer
         _hpLabel = GetNode<Label>("%HpLabel");
         _shieldLabel = GetNode<Label>("%ShieldLabel");
         _conditionsLabel = GetNode<Label>("%ConditionsLabel");
+        _sharingLabel = GetNode<Label>("%SharingLabel");
         _knowledge = GetNode<JournalFactsGrid>("%KnowledgeGrid");
         _knowledgeWide = GetNode<JournalFactsGrid>("%KnowledgeWide");
         _callout = GetNode<Label>("%HiddenCallout");
@@ -187,6 +190,8 @@ public partial class UnitInspectPanel : PanelContainer
 
         _conditionsLabel.Visible = ShowConditions && view.Conditions.Count > 0;
         _conditionsLabel.Text = string.Join("   ", view.Conditions);
+        _sharingLabel.Visible = view.SharingText.Length > 0;
+        _sharingLabel.Text = view.SharingText;
         if (GrowVertical == GrowDirection.Begin) OffsetTop = OffsetBottom;
         else OffsetBottom = OffsetTop;
     }

@@ -112,7 +112,7 @@ public partial class FieldRoamSpike
     private async Task CheckHpPreview(FieldSegment field, PartyWalker walker, Follower follower)
     {
         var rows = field.PartyHp;
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == field.ActiveScreen);
+        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == StartleScreen);
         var stand = roamer == null ? null : OpenTileAround(roamer, HpPreviewStandMetres);
         if (rows == null || roamer == null || stand == null)
         {
@@ -126,7 +126,7 @@ public partial class FieldRoamSpike
         await WaitSeconds(0.2f);
         bool near = rows.Showing;
         if (near && !Headless) await Shot(FieldHpPreviewShotFile);
-        var far = field.Arrival(field.ActiveScreen, field.Plan.Screens[field.ActiveScreen].StartExit).At;
+        var far = field.Arrival(StartleScreen, field.Plan.Screens[StartleScreen].StartExit).At;
         Stand(walker, follower, new Vector2(far.X, far.Z), roamer.GlobalPosition);
         float away = NearestRoamerMetres(field, walker);
         await WaitSeconds(rows.HoldSeconds + HpHideMarginSeconds);

@@ -75,6 +75,9 @@ public sealed record UnitInspectView
     public IReadOnlyList<Ungilded.Knowledge.JournalFact> KnowledgeRows { get; init; }
         = System.Array.Empty<Ungilded.Knowledge.JournalFact>();
 
+    /// <summary>"Same square: Rat Swarm A"; empty when the unit has its square to itself.</summary>
+    public string SharingText { get; init; } = "";
+
     /// <summary>One line drawn beside the "???" rows; empty hides it.</summary>
     public string HiddenCallout { get; init; } = "";
 }

@@ -175,7 +175,7 @@ public sealed partial class CombatSession
             }
             aim.Targets = new();
             var candidates = runtime.World.Registry.All.Where(target => target.Health?.IsAlive == true
-                && CreatureTargetTiles.For(target).Any(plan.Tiles.Contains)).ToArray();
+                && plan.Creatures.Contains(target)).ToArray();
             int max = plan.Kind is TargetingKind.MultiAny or TargetingKind.MultiAlly or TargetingKind.MultiEnemy ? plan.MaxTargets : 1;
             while (aim.Targets.Count < max)
             {

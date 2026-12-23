@@ -13,6 +13,7 @@ public partial class ReactionPromptPlacement : Node
     [Export] public ReactionPromptPanel Prompt { get; set; } = null!;
     [Export] public HudRoot Hud { get; set; } = null!;
     [Export] public CombatLogPanel Log { get; set; } = null!;
+    [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
     [Export] public DiceRollPanel Dice { get; set; } = null!;
     [Export] public OrbitCameraRig CameraRig { get; set; } = null!;
     [Export] public HudGeometry Geometry { get; set; } = null!;
@@ -45,7 +46,8 @@ public partial class ReactionPromptPlacement : Node
             return;
         }
         Geometry.HudPanels(_panels);
-        if (Log.IsVisibleInTree()) _panels.Add(Log.GetGlobalRect());
+        if (Log.IsVisibleInTree()) _panels.Add(Log.ShownRect);
+        if (HeroFaces.IsVisibleInTree()) _panels.Add(HeroFaces.GetGlobalRect());
         if (Dice.IsVisibleInTree()) _panels.Add(Dice.GetGlobalRect());
         _keepOff.Clear();
         if (ReactorRect is { } reactorRect) _keepOff.Add(reactorRect);

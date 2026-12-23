@@ -97,7 +97,7 @@ public partial class SewerDressing
 
     private void PlaceTorches(Pass pass, WallFace? sigil)
     {
-        if (!TorchesEnabled || TorchScene == null) return;
+        if (!TorchesEnabled || TorchScene == null || pass.Context.TorchMode == TorchMode.AuthoredOnly) return;
         if (pass.Context.Torches is { Count: > 0 } && pass.Context.AuthoredRooms == null) return;
         var marks = pass.Context.Skirt.Plan?.Marks.Where(m => m.Kind == SewerBoard.TorchMark).ToList();
         if (marks is { Count: > 0 })
@@ -230,7 +230,7 @@ public partial class SewerDressing
         // Quadrant bit 0 is a camera on the -x side, bit 1 on the -z side.
         int sx = (quadrant & 1) != 0 ? -1 : 1, sz = (quadrant & 2) != 0 ? -1 : 1;
         if (face.Normal.X * sx + face.Normal.Y * sz <= 0) return false;
-        return pass.Context.Cutaway?.Map is not { } map || !map.IsCut(face.Wall.x, face.Wall.y, quadrant);
+        return pass.Context.Cutaway?.Map is not { } map || !map.IsCutForFloor(face.Wall.x, face.Wall.y, quadrant);
     }
 
     /// <summary>Hangs a torch on the face, or returns why not: the sigil's wall, a face every camera
@@ -263,15 +263,19 @@ public partial class SewerDressing
         if (!authored && Crowded(at, pass.Taken)) return "beside a pipe, grate or the sigil";
         var spot = new Vector2(foot.X, foot.Z);
         if (!authored && _ledger.OfKind(DressKind.Torch).Any(t => t.At.DistanceTo(spot) < TorchMinGap)) return "near another torch";
-        if (pass.Props.AddScene(brazier ? BrazierScene! : TorchScene!, face, at, 1f, track: false) is { } torch)
+        // A torch keeps its height over a stub at the foot of its wall, but over a wall cut down to
+        // sunken floor its flame would hang in the air: it goes with the wall, light and all.
+        var lit = pass.Board(face.Open);
+        if (pass.Context.TorchMode == TorchMode.RulesOnly) AddRuleLight(brazier ? BrazierScene! : TorchScene!, new PF2e.Vector2Int(lit.X, lit.Y));
+        else if (pass.Props.AddScene(brazier ? BrazierScene! : TorchScene!, face, at, 1f, track: false) is { } torch)
         {
+            if (!brazier && map?.IsSunk(face.Wall.x, face.Wall.y) == true) pass.Context.Cutaway!.TrackOverSunk(torch, face.Wall.x, face.Wall.y);
             if (!brazier) AddBracket(torch);
             _torches.Add(torch);
-            var open = pass.Board(face.Open);
             if (torch.GetNodeOrNull<RuleLight>("%RuleLight") is { } rule)
-                _lights.Add(new PlacedLight(new PF2e.Vector2Int(open.X, open.Y), rule));
+                _lights.Add(new PlacedLight(new PF2e.Vector2Int(lit.X, lit.Y), rule));
             if (torch.GetNodeOrNull<FlickerLight>("%Light") is { } flicker)
-                _torchLights.Add(new PlacedTorch(open, flicker));
+                _torchLights.Add(new PlacedTorch(lit, flicker));
         }
         pass.Taken.Add(at);
         _ledger.Add(new DressPlacement(DressKind.Torch, pass.Board(face.Open), pass.Board(face.Wall), spot, reason));

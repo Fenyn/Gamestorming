@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using PF2e.Spellcasting.Walls;
 using Ungilded.Fx;
@@ -10,7 +12,8 @@ namespace Ungilded.Combat;
 /// Spell walls and spell objects on the board. Each intact wall section is a box per square it fills
 /// and a slab per square edge it runs along; a section at its broken threshold or 0 HP drops to a
 /// jagged stub. A wall that deals damage to creatures passing through takes that damage type's
-/// colour and glows; any other wall is stone. Redraws when the registry or its version changes.
+/// colour and glows; a wall whose spell has its own material takes that; any other wall is stone.
+/// A new wall comes up as its cast effect fades. Redraws when the registry or its version changes.
 /// </summary>
 public partial class SpellWallView : Node3D
 {
@@ -26,6 +29,23 @@ public partial class SpellWallView : Node3D
     [Export(PropertyHint.Range, "0,1,0.05")] public float BrokenShade { get; set; } = 0.6f;
     [Export(PropertyHint.Range, "0,1,0.05")] public float EnergyAlpha { get; set; } = 0.6f;
     [Export] public float ObjectSize { get; set; } = 0.45f;
+    /// <summary>When a new wall starts to come up and when it stands, in seconds after it is made.</summary>
+    [Export] public Vector2 RiseSeconds { get; set; } = new(1.1f, 1.45f);
+    [Export] public float TrenchHeight { get; set; } = 0.03f;
+    [Export] public Color TrenchColor { get; set; } = new(0.05f, 0.035f, 0.03f);
+
+    /// <summary>What a spell's material leaves standing. Air, shadow and light can be seen through.</summary>
+    private static readonly Dictionary<string, Color> Materials = new()
+    {
+        ["wind"] = new(0.72f, 0.9f, 0.88f, 0.2f), ["shadow"] = new(0.1f, 0.08f, 0.2f, 0.6f),
+        ["wood"] = new(0.2f, 0.34f, 0.15f, 0.75f), ["earth"] = new(0.43f, 0.35f, 0.27f),
+        ["divine"] = new(1f, 0.87f, 0.5f, 0.25f), ["metal"] = new(0.42f, 0.46f, 0.53f),
+    };
+
+    private const int RiseSteps = 10;
+    private readonly Dictionary<SpellWall, double> _made = new();
+    private double _clock;
+    private bool _rising;
 
     private BoardBlocks _blocks = null!;
     private SpellWallRegistry? _drawn;
@@ -43,12 +63,15 @@ public partial class SpellWallView : Node3D
         _drawnVersion = -1;
     }
 
-    public void Tick(SpellWallRegistry? registry)
+    public void Tick(SpellWallRegistry? registry, double delta = 0)
     {
+        _clock += delta;
         int version = registry?.Version ?? -1;
-        if (ReferenceEquals(registry, _drawn) && version == _drawnVersion) return;
+        if (ReferenceEquals(registry, _drawn) && version == _drawnVersion && !_rising) return;
         _drawn = registry;
         _drawnVersion = version;
+        _rising = false;
+        foreach (var gone in _made.Keys.Where(wall => wall.Ended || registry == null).ToArray()) _made.Remove(gone);
         if (registry != null)
         {
             foreach (var wall in registry.Walls)
@@ -68,7 +91,16 @@ public partial class SpellWallView : Node3D
             ? Mathf.Min(definition.HeightFeet * MetresPerFoot, MaxHeightMetres)
             : DefaultHeightMetres;
         bool energy = definition.PassDamage != null;
-        var baseColor = energy ? (DamageColors.For(definition.PassDamageType) ?? StoneColor) with { A = EnergyAlpha } : StoneColor;
+        bool trench = wall.SpellId == "dividing-trench";
+        if (trench) height = TrenchHeight;
+        _made.TryAdd(wall, wall.CarriedOver ? double.NegativeInfinity : _clock);
+        float up = (float)Mathf.Clamp((_clock - _made[wall] - RiseSeconds.X) / (RiseSeconds.Y - RiseSeconds.X), 0, 1);
+        if (up < 1) _rising = true;
+        height *= Mathf.Max(0.01f, Mathf.Floor(up * RiseSteps) / RiseSteps);
+        Color? material = trench ? TrenchColor
+            : SpellVfxCatalog.Find(wall.SpellId ?? "")?.Cast is { } cast && Materials.TryGetValue(cast, out var own) ? own : null;
+        if (material != null) energy = false;
+        var baseColor = material ?? (energy ? (DamageColors.For(definition.PassDamageType) ?? StoneColor) with { A = EnergyAlpha } : StoneColor);
         foreach (var section in wall.Sections)
         {
             if (section.Removed) continue;

@@ -32,6 +32,7 @@ public static class CommandPrompts
         new KeyHint(Ungilded.UI.InputNames.Move, "Move"),
         Rotate, Zoom,
         new KeyHint(Ungilded.UI.InputNames.Focus, "Centre"),
+        new KeyHint(Ungilded.UI.InputNames.Overview, "Overview"),
         new KeyHint(Ungilded.UI.InputNames.Help, "Help"),
     });
 
@@ -56,6 +57,15 @@ public static class CommandPrompts
     public static CommandPrompt For(PlayerTurnMode mode) => Table.TryGetValue(mode, out var prompt) ? prompt : Idle;
 
     private static readonly KeyHint Layer = new($"{Ungilded.UI.InputNames.LayerUp}+{Ungilded.UI.InputNames.LayerDown}", "Height");
+
+    private static readonly KeyHint OtherCreature = new(Ungilded.UI.InputNames.SwitchCreature, "Other creature");
+
+    /// <param name="canSwitch">The pointer is on a square two creatures share, and either can be chosen.</param>
+    public static CommandPrompt For(PlayerTurnMode mode, int? layerFeet, bool canChangeLayer, bool canSwitch)
+    {
+        var prompt = For(mode, layerFeet, canChangeLayer);
+        return canSwitch ? prompt with { Hints = new List<KeyHint>(prompt.Hints) { OtherCreature } } : prompt;
+    }
 
     /// <summary>The Moving prompt for an actor with more than one move layer: the pill names the
     /// layer (walk, burrow, ground, or the altitude a Fly ends at) and a hint row adds the layer keys.</summary>

@@ -7,6 +7,7 @@ using Godot;
 using PF2e.Core;
 using PF2e.Data;
 using PF2e.Grid;
+using PF2e.Utilities;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -154,6 +155,12 @@ public sealed partial class GodotPresenter3D
         CancellationToken.ThrowIfCancellationRequested();
         foreach (var visual in _units.Values)
             if (GodotObject.IsInstanceValid(visual)) visual.RefreshSize(_height);
+        await PresentEvent(evt);
+        PresentSwallowed(evt);
+    }
+
+    private async Task PresentEvent(BattleEvent evt)
+    {
         switch (evt.Type)
         {
             case BattleEventType.TurnStarted:
@@ -176,7 +183,17 @@ public sealed partial class GodotPresenter3D
             }
 
             case BattleEventType.TurnEnded:
-                if (TryGet(evt.Source, out var endUnit)) endUnit.SetActive(false);
+                if (TryGet(evt.Source, out var endUnit))
+                {
+                    endUnit.SetActive(false);
+                    endUnit.PresentHold();
+                    // A free grab after a hit sends no ActionUsed.
+                    endUnit.GrabResolved();
+                }
+                break;
+
+            case BattleEventType.ConditionApplied:
+                if (TryGet(evt.Source, out var holder)) holder.PresentHold();
                 break;
 
             case BattleEventType.TurnDelayed:
@@ -193,10 +210,15 @@ public sealed partial class GodotPresenter3D
                 //    hop. Animate it immediately, exactly as before (SetMoving is bracketed inside).
                 if (TryGet(evt.Source, out var moveUnit))
                 {
+                    // Someone who gets out of a monster is seen on the way out.
+                    if (SwallowRules.SwallowerOf(evt.Source) == null) moveUnit.SetSwallowedBy(null);
+                    _broughtAlong = evt.Path is { Count: >= 2 } && evt.Get(BattleEventKeys.ForcedMove, false)
+                        && moveUnit.Position.IsEqualApprox(BodyPlace(evt.Source, evt.Path[^1]));
+                    if (_broughtAlong) break;
                     if (evt.Path is { Count: >= 2 })
-                        await AnimateMovement(moveUnit, evt.Path);
+                        await AnimateMovement(moveUnit, evt.Path, evt.Get(BattleEventKeys.ForcedMove, false));
                     else
-                        moveUnit.SetMoving(true);
+                        moveUnit.SetMoving(true, evt.Get(AbilityEventKeys.Id, ""));
                 }
                 break;
 
@@ -209,7 +231,16 @@ public sealed partial class GodotPresenter3D
                     // A Fly or Burrow step carries the altitude it ends at; the lift rides the segment.
                     if (evt.Extra?.ContainsKey(FlightRules.AltitudeEventKey) == true)
                         stepUnit.ShowAltitude(evt.Get(FlightRules.AltitudeEventKey, 0), MoveDuration);
-                    await AnimateSegment(stepUnit, evt.Path[0], evt.Path[1]);
+                    var moves = new List<Task> { AnimateSegment(stepUnit, evt.Path[0], evt.Path[1]) };
+                    // Who it holds goes along. Their own move events follow the step, already played.
+                    foreach (var held in MonsterGrabRules.Held(evt.Source))
+                        if (TryGet(held, out var heldUnit) && !heldUnit.Position.IsEqualApprox(BodyPlace(held, held.GridPosition)))
+                        {
+                            heldUnit.SetPushed();
+                            moves.Add(AnimateSegment(heldUnit, held.GridPosition, held.GridPosition, turns: false, follow: false));
+                        }
+                    await Task.WhenAll(moves);
+                    PlayStride(evt, stepUnit);
                 }
                 break;
 
@@ -223,7 +254,9 @@ public sealed partial class GodotPresenter3D
                     movedUnit.PlaceOnGround(evt.Source.GridPosition, _height);
                     movedUnit.ShowAltitude(evt.Source.AltitudeFeet);
                 }
-                await Delay(PauseDuration);
+                // The Strike that ends a pounce or a charge comes without a beat between.
+                if (evt.Get(AbilityEventKeys.Id, "") == "" && !_broughtAlong) await Delay(PauseDuration);
+                _broughtAlong = false;
                 break;
 
             case BattleEventType.AttackRolled:
@@ -233,11 +266,13 @@ public sealed partial class GodotPresenter3D
                 // number exactly as the axe bites, instead of ahead of the animation that caused them.
                 float gate = AttackDuration;
                 bool clipGate = false;
-                bool thrown = evt.Get(BombEventKeys.Thrown, false);
+                bool thrown = evt.Get(BombEventKeys.Thrown, false) || SpellVfxCatalog.Throws(evt.Get<string>(AbilityEventKeys.Id));
                 if (TryGet(evt.Source, out var attacker))
                 {
                     FaceToward(attacker, evt.Source, evt.Target);
-                    if (thrown ? attacker.PlayThrow(out float impactDelay) : attacker.PlayAttack(out impactDelay))
+                    if (thrown ? attacker.PlayThrow(out float impactDelay)
+                        : attacker.PlayStrike(evt.Get(BattleEventKeys.Strike, ""), evt.Get(BattleEventKeys.RangedStrike, false), out impactDelay,
+                            evt.Get(AbilityEventKeys.Id, "")))
                     {
                         gate = impactDelay;
                         clipGate = true;
@@ -255,6 +290,7 @@ public sealed partial class GodotPresenter3D
                 if (TryGet(evt.Source, out var strikingUnit))
                 {
                     if (thrown) await ThrowFlask(strikingUnit, evt.Target);
+                    else if (strikingUnit.Projectile is { } shot) await ThrowSprite(strikingUnit, evt, shot.Scene, shot.From);
                     else PlayAttackAccent(strikingUnit, HorizontalDirection(evt.Source, evt.Target));
                 }
 
@@ -276,10 +312,11 @@ public sealed partial class GodotPresenter3D
                 {
                     bool crit = evt.Degree == DegreeOfSuccess.CriticalSuccess;
                     bool spellEffect = SpawnHitEffect(hitUnit, evt, crit);
-                    hitUnit.FlashHit();
+                    bool reacted = evt.Damage != null && _spellStruck.Remove(evt.Damage);
+                    if (!reacted) hitUnit.FlashHit();
                     // A killing blow skips the flinch: the CreatureDied that follows immediately owns
                     // that beat, and a corpse jittering into its own death fade reads as a glitch.
-                    if (hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurt();
+                    if (!reacted && hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurt();
                     var popup = DamagePopupFor(evt);
                     float drainAfter = popup.LandSeconds + popup.HitStopSeconds;
                     SpawnPopup(popup, hitUnit, spellEffect);
@@ -294,7 +331,7 @@ public sealed partial class GodotPresenter3D
             case BattleEventType.Healed:
                 if (TryGet(evt.Target, out var healUnit))
                 {
-                    bool spellEffect = ConsumeSpellHealing(evt);
+                    bool spellEffect = ConsumeSpellHealing(evt) || HealedByShownAbility(evt);
                     if (!spellEffect) SpawnTreatWounds(healUnit, evt.Source);
                     healUnit.UpdateHealthBar();
                     SpawnPopup(DamagePopup3D.CreateHeal(evt.IntValue ?? 0), healUnit, spellEffect);
@@ -337,24 +374,59 @@ public sealed partial class GodotPresenter3D
                 break;
 
             case BattleEventType.SpellCast:
-            case BattleEventType.ActionUsed:
-                await Delay(PauseDuration);
+                if (!await PlayCasting(evt)) await Delay(PauseDuration);
                 break;
+
+            case BattleEventType.AbilityStarted:
+                await PlayAbilityClip(evt);
+                await PlayMonsterArea(evt);
+                break;
+
+            case BattleEventType.ActionUsed:
+                await Delay(PlayAbilityEffect(evt) ? AbilityEffectSeconds : PauseDuration);
+                if (TryGet(evt.Source, out var user)) user.GrabResolved();
+                break;
+        }
+    }
+
+    /// <summary>The move being shown was already played beside its carrier's step.</summary>
+    private bool _broughtAlong;
+
+    private Vector3 BodyPlace(ICharacter unit, PF2eVec tile) => GridSpace.CreatureBodyToWorld(tile, unit.TileWidth, _height);
+
+    /// <summary>Hide who is inside a monster and show who got out. The rules decide it before the move in or the
+    /// blow that frees them is on screen, so each waits for the event that shows it.</summary>
+    private void PresentSwallowed(BattleEvent evt)
+    {
+        bool turn = evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded;
+        bool frees = turn || evt.Type is BattleEventType.ConditionRemoved or BattleEventType.CreatureDied;
+        var taken = evt.Type switch
+        {
+            BattleEventType.MovementCompleted => evt.Source,
+            BattleEventType.DamageDealt => evt.Target,
+            _ => null,
+        };
+        foreach (var visual in _units.Values)
+        {
+            if (!GodotObject.IsInstanceValid(visual)) continue;
+            bool inside = TryGet(SwallowRules.SwallowerOf(visual.Character), out var monster);
+            if (inside ? turn || visual.Character == taken : frees) visual.SetSwallowedBy(inside ? monster : null);
         }
     }
 
     // A multi-tile slide (Step / forced-move / charge re-sync): brackets the walk state and animates
     // every segment back-to-back. Strides do NOT use this — they walk one AnimateSegment per
     // MovementStep so reactions resolve between tiles (walk state bracketed by Started/Completed).
-    private async Task AnimateMovement(UnitVisual3D unit, List<PF2eVec> path)
+    private async Task AnimateMovement(UnitVisual3D unit, List<PF2eVec> path, bool pushed)
     {
         CancellationToken.ThrowIfCancellationRequested();
         if (!GodotObject.IsInstanceValid(unit) || !unit.IsInsideTree()) return;
-        unit.SetMoving(true);
+        if (pushed) unit.SetPushed();
+        else unit.SetMoving(true);
         try
         {
             for (int i = 1; i < path.Count; i++)
-                await AnimateSegment(unit, path[i - 1], path[i]);
+                await AnimateSegment(unit, path[i - 1], path[i], turns: !pushed);
         }
         finally
         {
@@ -366,7 +438,7 @@ public sealed partial class GodotPresenter3D
     // Tween the unit across a single tile (from -> to), facing the direction of travel. Does NOT touch
     // the walk-animation state — callers bracket that (AnimateMovement for a slide; the presenter's
     // MovementStarted/MovementCompleted for a segment-by-segment stride).
-    private async Task AnimateSegment(UnitVisual3D unit, PF2eVec from, PF2eVec to)
+    private async Task AnimateSegment(UnitVisual3D unit, PF2eVec from, PF2eVec to, bool turns = true, bool follow = true)
     {
         // The unit (or the whole scene) can be freed mid-walk on scene exit; creating a tween on — or
         // setting a property of — a disposed node throws. Bail the instant it's gone.
@@ -374,15 +446,15 @@ public sealed partial class GodotPresenter3D
         if (!GodotObject.IsInstanceValid(unit) || !unit.IsInsideTree()) return;
 
         // A straight climb or dive stays on its tile and keeps its facing.
-        if (from != to) unit.Facing = new Vector2(to.x - from.x, to.y - from.y);
+        if (turns && from != to) unit.Facing = new Vector2(to.x - from.x, to.y - from.y);
 
         // Y is interpolated linearly with X/Z across the segment, so a step onto a ramp walks up it and
         // a hop off a ledge cuts the corner diagonally. Accepted for v1 — a two-stage tween (out, then
         // down) is the polish pass if cliff hops read badly in play.
-        var target = GridSpace.CreatureBodyToWorld(to, unit.Character.TileWidth, _height);
+        var target = BodyPlace(unit.Character, to);
         // The camera tracks the walker tile for tile at the same pace (strides, steps and slides all
         // pass through here), unless the player has taken the framing over this turn.
-        Focus?.FocusOn(unit.GlobalPosition - unit.Position + target, MoveDuration, turnStart: false);
+        if (follow) Focus?.FocusOn(unit.GlobalPosition - unit.Position + target, MoveDuration, turnStart: false);
         var tween = unit.CreateTween();
         tween.TweenProperty(unit, "position", target, MoveDuration);
 
@@ -445,7 +517,7 @@ public sealed partial class GodotPresenter3D
     /// alone and any other acid. Every other type gets a <see cref="HitSpark"/>.</summary>
     private bool SpawnHitEffect(UnitVisual3D on, BattleEvent evt, bool crit)
     {
-        if (ConsumeSpellDamage(evt)) return true;
+        if (ConsumeSpellDamage(evt) || PlayBlow(on, evt, crit)) return true;
         if (evt.DamageType == DamageType.Acid) SpawnAcidSplash(on, minor: !IsDirectBombHit(evt));
         else SpawnHitSpark(on, HorizontalDirection(evt.Source, evt.Target), evt.DamageType, crit);
         return false;

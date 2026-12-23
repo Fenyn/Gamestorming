@@ -39,7 +39,7 @@ public readonly record struct ScreenRoamerData(string Id, PF2eVec Tile, string T
 /// <summary>One creature of a story pack as read from a screen: its id (the mark's node name), its
 /// layout tile, the <see cref="Ungilded.Content.PrologueBestiary"/> creature it shows, the story spot
 /// whose fight it previews, and the way it faces (x along +X, y along +Z; zero faces the spot).</summary>
-public readonly record struct ScreenPackData(string Id, PF2eVec Tile, string Creature, string Spot, PF2eVec Facing);
+public readonly record struct ScreenPackData(string Id, PF2eVec Tile, string Creature, string Spot, PF2eVec Facing, PF2eVec? Grate = null);
 
 /// <summary>
 /// A field screen as <see cref="GridMapLayoutReader"/> reads it from its scene. Tiles are layout

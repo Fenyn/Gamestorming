@@ -28,6 +28,20 @@ public sealed class EnemyAnimationPlayer
         return true;
     }
 
+    /// <summary>Continue at the same moment of <paramref name="name"/>, the same motion drawn from
+    /// another side. A clip of another length starts from its first frame.</summary>
+    public bool Turn(StringName name)
+    {
+        int frame = FrameIndex;
+        double elapsed = _elapsed;
+        int count = _frames?.HasAnimation(Animation) == true ? _frames.GetFrameCount(Animation) : 0;
+        if (!Play(_frames, name)) return false;
+        if (_frames!.GetFrameCount(name) != count) return true;
+        FrameIndex = frame;
+        _elapsed = elapsed;
+        return true;
+    }
+
     public void Clear()
     {
         _frames = null;

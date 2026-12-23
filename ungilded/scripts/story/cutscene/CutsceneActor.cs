@@ -67,6 +67,9 @@ public partial class CutsceneActor : Node3D
 
     public BillboardSpriteAnimator Sprite => _sprite;
 
+    /// <summary>The light the actor holds. It shows on a carrier only.</summary>
+    public HandLantern Lantern => GetNode<HandLantern>("%Lantern");
+
     /// <summary>Instance <paramref name="scene"/> for an actor drawn by <paramref name="definition"/>
     /// on a <paramref name="width"/>-tile square space. The caller adds it to the tree.</summary>
     public static CutsceneActor Spawn(PackedScene scene, StringName id, EnemySpriteDefinition? definition, int width = 1)
@@ -93,7 +96,7 @@ public partial class CutsceneActor : Node3D
         }
         var shadow = GetNode<Decal>("%Shadow");
         shadow.Size = shadow.Size with { X = shadow.Size.X * Width, Z = shadow.Size.Z * Width };
-        GetNode<HandLantern>("%Lantern").Bind(_sprite, Name);
+        Lantern.Bind(_sprite, Name);
         _sprite.Modulate = LookScene.ActiveSpriteTint;
         Visible = false;
     }
@@ -167,13 +170,13 @@ public partial class CutsceneActor : Node3D
         Tile = steps[^1].Tile;
         Destination = steps[^1].World;
         Visible = true;
-        _sprite.SetMoving(true);
+        _sprite.SetPace(true, 1f / pace, 1f / pace);
         tween.Finished += () =>
         {
             if (_walk != tween) return;
             _walk = null;
             _walkDone = null;
-            _sprite.SetMoving(false);
+            _sprite.SetPace(false, 0f, 0f);
             Face(endFacing);
             done.TrySetResult();
         };
@@ -187,7 +190,7 @@ public partial class CutsceneActor : Node3D
         var done = _walkDone;
         _walkDone = null;
         if (done == null) return;
-        _sprite.SetMoving(false);
+        _sprite.SetPace(false, 0f, 0f);
         done.TrySetResult();
     }
 }

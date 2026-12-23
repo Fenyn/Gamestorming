@@ -114,8 +114,10 @@ public sealed class PackLoader
                     {
                         var def = CreatureImporter.Import(file);
                         if (def == null) continue;
+                        string slug = Path.GetFileNameWithoutExtension(file);
+                        CreatureDescriptions.MatchArt(def, slug);
                         _creatures.Add(def);
-                        _origins[def] = new CreatureOrigin(pack, Path.GetFileNameWithoutExtension(file));
+                        _origins[def] = new CreatureOrigin(pack, slug);
                     }
                     catch (Exception ex)
                     {
@@ -226,7 +228,9 @@ public sealed class PackLoader
     public EnemyDefinition LoadCreatureFile(string packSubfolder, string slug)
     {
         var path = Path.Combine(DataRoot, packSubfolder, slug + ".json");
-        return GameDataLoader.LoadCreature(path);
+        var creature = GameDataLoader.LoadCreature(path);
+        CreatureDescriptions.MatchArt(creature, slug);
+        return creature;
     }
 }
 

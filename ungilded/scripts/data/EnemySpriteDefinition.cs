@@ -15,6 +15,26 @@ public partial class EnemySpriteDefinition : Resource
     /// the idle and move clips.</summary>
     [Export] public StringName EaseIdleAnimation { get; set; } = "";
     [Export] public StringName EaseMoveAnimation { get; set; } = "";
+    /// <summary>Optional run with the weapons put away. Missing art plays the walk faster.</summary>
+    [Export] public StringName EaseRunAnimation { get; set; } = "";
+    /// <summary>True when each at-ease clip is drawn from five sides, as clip_front, clip_front34,
+    /// clip_side, clip_back34 and clip_back. The turned sides face screen right.</summary>
+    [Export] public bool EaseViews { get; set; }
+    /// <summary>Metres per second at which the walk and the run keep a planted foot in place.
+    /// Zero leaves the pace to the walker.</summary>
+    [Export] public float EaseMoveSpeed { get; set; }
+    [Export] public float EaseRunSpeed { get; set; }
+
+    private readonly System.Collections.Generic.Dictionary<(StringName, string), StringName> _viewClips = new();
+
+    /// <summary>The name of <paramref name="clip"/> drawn from the side <paramref name="suffix"/> names.</summary>
+    public StringName ViewClip(StringName clip, string suffix)
+    {
+        if (!_viewClips.TryGetValue((clip, suffix), out var name))
+            _viewClips[(clip, suffix)] = name = clip + suffix;
+        return name;
+    }
+
     /// <summary>Optional resting clip while the creature's own light is extinguished.</summary>
     [Export] public StringName UnlitAnimation { get; set; } = "";
     /// <summary>Optional light and emissive overlay attached to this creature's body.</summary>
@@ -24,6 +44,30 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Zero-based contact frame; delay derives from the clip's FPS and frame holds.</summary>
     [Export] public int AttackImpactFrame { get; set; }
     [Export] public PackedScene? AttackEffect { get; set; }
+    /// <summary>Clips for single Strikes and abilities. Anything without one plays the attack.</summary>
+    [Export] public Godot.Collections.Array<EnemyActionClip> ActionClips { get; set; } = new();
+
+    /// <summary>Optional looping pose while the creature grabs or restrains someone. It stands in for the idle.</summary>
+    [Export] public StringName HeldAnimation { get; set; } = "";
+    /// <summary>Optional non-looping clip from the held pose back to rest.</summary>
+    [Export] public StringName ReleaseAnimation { get; set; } = "";
+
+    /// <summary>See <see cref="EnemyActionClip.LeftPixels"/>.</summary>
+    public int LeftPixels(StringName animation)
+    {
+        foreach (var clip in ActionClips) if (clip.Animation == animation) return clip.LeftPixels;
+        return 0;
+    }
+
+    /// <summary>The clip of the first key the art has, or null.</summary>
+    public EnemyActionClip? ActionClip(params string[] keys)
+    {
+        foreach (string key in keys)
+            foreach (var clip in ActionClips)
+                if (clip.Keys.Contains(key)) return clip;
+        return null;
+    }
+
     /// <summary>Optional non-looping throw for a bomb or a lobbed flask. Missing art uses the attack.</summary>
     [Export] public StringName ThrowAnimation { get; set; } = "";
     /// <summary>Zero-based frame of the throw in which the flask leaves the hand.</summary>

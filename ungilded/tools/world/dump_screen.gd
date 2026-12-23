@@ -171,7 +171,9 @@ func _read(root: Node) -> Dictionary:
 				return _fail("pack %s has unknown Facing %d" % [child.name, facing])
 			if tile.y < 0 or tile.y >= depth or tile.x < 0 or tile.x >= width:
 				return _fail("pack %s is outside the painted cells" % child.name)
-			packs.append({"x": tile.x, "y": tile.y, "creature": creature, "spot": spot, "facing": facing})
+			var offset: Vector2i = _prop(child, "GrateOffset", Vector2i.ZERO)
+			var from := Vector2i(-1, -1) if offset == Vector2i.ZERO else tile + offset
+			packs.append({"x": tile.x, "y": tile.y, "creature": creature, "spot": spot, "facing": facing, "from": from})
 
 	var rows: Array = []
 	var heights: Array = []

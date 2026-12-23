@@ -1,0 +1,618 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/SpellBoltFx.cs" id="1_glof2"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/glow.gdshader" id="2_8yi51"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_c3mhi"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/puff.gdshader" id="4_dotdw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j18el"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_8yi51")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/tint = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/core = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_qkhom"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_y1k0m"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.08, 0.02, 0.14, 1, 0.42, 0.14, 0.6, 1, 0.86, 0.72, 0.95, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3ig1y"]
+gradient = SubResource("Gradient_y1k0m")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0v4p"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_dotdw")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/ramp = SubResource("GradientTexture1D_3ig1y")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_uuqwq"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ipgof"]
+width = 64
+curve = SubResource("Curve_uuqwq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rp3w3"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_ipgof")
+
+[sub_resource type="QuadMesh" id="QuadMesh_be8hp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gn0vj"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_8yi51")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/tint = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/core = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_wvoyb"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_f81k3"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.08, 0.02, 0.14, 1, 0.42, 0.14, 0.6, 1, 0.86, 0.72, 0.95, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kw3nj"]
+gradient = SubResource("Gradient_f81k3")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dehqf"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_dotdw")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/ramp = SubResource("GradientTexture1D_kw3nj")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_fxsiw"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1diew"]
+width = 64
+curve = SubResource("Curve_fxsiw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_okj5f"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_1diew")
+
+[sub_resource type="QuadMesh" id="QuadMesh_o2f52"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lowkk"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_8yi51")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/tint = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/core = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_uy6t8"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_bggku"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.08, 0.02, 0.14, 1, 0.42, 0.14, 0.6, 1, 0.86, 0.72, 0.95, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l4tn8"]
+gradient = SubResource("Gradient_bggku")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_osbo3"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_dotdw")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/ramp = SubResource("GradientTexture1D_l4tn8")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_r1yp7"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hn2o4"]
+width = 64
+curve = SubResource("Curve_r1yp7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0vg4u"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_hn2o4")
+
+[sub_resource type="QuadMesh" id="QuadMesh_h4e2l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6lxhc"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_8yi51")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/tint = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/core = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_mf5w8"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_e8heh"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.08, 0.02, 0.14, 1, 0.42, 0.14, 0.6, 1, 0.86, 0.72, 0.95, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6e33s"]
+gradient = SubResource("Gradient_e8heh")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fwun"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_dotdw")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/ramp = SubResource("GradientTexture1D_6e33s")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_8cwdv"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3xvul"]
+width = 64
+curve = SubResource("Curve_8cwdv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iyefe"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_3xvul")
+
+[sub_resource type="QuadMesh" id="QuadMesh_gcrk8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ba0h5"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_8yi51")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/tint = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/core = Color(0.42, 0.14, 0.6, 1)
+shader_parameter/energy = 0.36
+shader_parameter/amount = null
+shader_parameter/falloff = 1.9
+shader_parameter/core_size = null
+shader_parameter/ray_strength = 0.0
+shader_parameter/turn = null
+shader_parameter/face_camera = true
+shader_parameter/camera_pull = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_vptpe"]
+size = Vector2(0.26, 0.26)
+
+[sub_resource type="Gradient" id="Gradient_ug0mr"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.08, 0.02, 0.14, 1, 0.42, 0.14, 0.6, 1, 0.86, 0.72, 0.95, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_apog5"]
+gradient = SubResource("Gradient_ug0mr")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vi2mt"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_dotdw")
+shader_parameter/noise = ExtResource("3_c3mhi")
+shader_parameter/ramp = SubResource("GradientTexture1D_apog5")
+shader_parameter/energy = 1.1
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.8
+shader_parameter/roughness_amount = 2.2
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = null
+
+[sub_resource type="Curve" id="Curve_l4mob"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7qrqi"]
+width = 64
+curve = SubResource("Curve_l4mob")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oskmw"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -5, 0)
+scale_min = 0.07
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_7qrqi")
+
+[sub_resource type="QuadMesh" id="QuadMesh_lxmda"]
+
+[sub_resource type="Animation" id="Animation_5eoyr"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head0/Head0Core:material_override:shader_parameter/amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head0/Head0Clot:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head1/Head1Core:material_override:shader_parameter/amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head1/Head1Clot:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head2/Head2Core:material_override:shader_parameter/amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head2/Head2Clot:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Head3/Head3Core:material_override:shader_parameter/amount")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Head3/Head3Clot:emitting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Head4/Head4Core:material_override:shader_parameter/amount")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Head4/Head4Clot:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cfota"]
+_data = {
+&"play": SubResource("Animation_5eoyr")
+}
+
+[node name="DrainVoidBolt" type="Node3D" unique_id=768146484 node_paths=PackedStringArray("Animation")]
+script = ExtResource("1_glof2")
+Heads = Array[NodePath]([NodePath("Effect/Head0"), NodePath("Effect/Head1"), NodePath("Effect/Head2"), NodePath("Effect/Head3"), NodePath("Effect/Head4")])
+Animation = NodePath("Effect/LayersAnim")
+Straight = false
+MetresPerSecond = 8.0
+MinSeconds = 0.35
+MaxSeconds = 0.7
+
+[node name="Effect" type="Node3D" parent="." unique_id=610982963]
+
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1887706879]
+
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=481563994]
+material_override = SubResource("ShaderMaterial_j18el")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_qkhom")
+
+[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=1064252735]
+material_override = SubResource("ShaderMaterial_h0v4p")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_rp3w3")
+draw_pass_1 = SubResource("QuadMesh_be8hp")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="Head1" type="Node3D" parent="Effect" unique_id=202356719]
+
+[node name="Head1Core" type="MeshInstance3D" parent="Effect/Head1" unique_id=1646023300]
+material_override = SubResource("ShaderMaterial_gn0vj")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_wvoyb")
+
+[node name="Head1Clot" type="GPUParticles3D" parent="Effect/Head1" unique_id=989974031]
+material_override = SubResource("ShaderMaterial_dehqf")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_okj5f")
+draw_pass_1 = SubResource("QuadMesh_o2f52")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="Head2" type="Node3D" parent="Effect" unique_id=1834929556]
+
+[node name="Head2Core" type="MeshInstance3D" parent="Effect/Head2" unique_id=2034309832]
+material_override = SubResource("ShaderMaterial_lowkk")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_uy6t8")
+
+[node name="Head2Clot" type="GPUParticles3D" parent="Effect/Head2" unique_id=301667022]
+material_override = SubResource("ShaderMaterial_osbo3")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_0vg4u")
+draw_pass_1 = SubResource("QuadMesh_h4e2l")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="Head3" type="Node3D" parent="Effect" unique_id=1368557656]
+
+[node name="Head3Core" type="MeshInstance3D" parent="Effect/Head3" unique_id=1002150719]
+material_override = SubResource("ShaderMaterial_6lxhc")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_mf5w8")
+
+[node name="Head3Clot" type="GPUParticles3D" parent="Effect/Head3" unique_id=837080835]
+material_override = SubResource("ShaderMaterial_5fwun")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_iyefe")
+draw_pass_1 = SubResource("QuadMesh_gcrk8")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="Head4" type="Node3D" parent="Effect" unique_id=1440122131]
+
+[node name="Head4Core" type="MeshInstance3D" parent="Effect/Head4" unique_id=1304934287]
+material_override = SubResource("ShaderMaterial_ba0h5")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_vptpe")
+
+[node name="Head4Clot" type="GPUParticles3D" parent="Effect/Head4" unique_id=761156408]
+material_override = SubResource("ShaderMaterial_vi2mt")
+emitting = false
+amount = 36
+lifetime = 0.3
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_oskmw")
+draw_pass_1 = SubResource("QuadMesh_lxmda")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2022422635]
+libraries/ = SubResource("AnimationLibrary_cfota")

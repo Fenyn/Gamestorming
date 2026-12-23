@@ -11,6 +11,8 @@ public sealed partial class PlayerTurnController
     /// <summary>The tile under the pointer, so a picker that opens under a still pointer shows its forecast.</summary>
     private PF2eVec? _hoverTile;
 
+    public PF2eVec? HoverTile => _hoverTile;
+
     public void TileHovered(PF2eVec? pos) => _exec.Run(() => Hover(pos));
 
     private void Hover(PF2eVec? pos)
@@ -43,7 +45,7 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingStrike:
-                if (pos.HasValue && _strikeTargets.TryGetValue(pos.Value, out var target))
+                if (pos.HasValue && TargetAt(_strikeTargets, pos.Value, out var target))
                     AttackPreviewChanged?.Invoke(ForecastBuilder.Strike(_exec, _current, target, _strikeWeapon));
                 else
                     AttackPreviewChanged?.Invoke(null);
@@ -90,12 +92,12 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingFeatTarget:
-                AttackPreviewChanged?.Invoke(pos.HasValue && _featTargets.TryGetValue(pos.Value, out var foe)
+                AttackPreviewChanged?.Invoke(pos.HasValue && TargetAt(_featTargets, pos.Value, out var foe)
                     ? _exec.GetFeatChoicePreview(_current, null, foe) : null);
                 break;
 
             case PlayerTurnMode.SelectingBombTarget:
-                if (pos.HasValue && _bombTargets.TryGetValue(pos.Value, out var primary))
+                if (pos.HasValue && TargetAt(_bombTargets, pos.Value, out var primary))
                 {
                     AttackPreviewChanged?.Invoke(_exec.GetBombPreview(_current, _pendingBombId, primary));
                     AreaPreviewChanged?.Invoke(_exec.GetSplashTiles(primary));
@@ -112,7 +114,7 @@ public sealed partial class PlayerTurnController
     /// <summary>The Strike forecast against <paramref name="target"/> while Strike aims and it is a
     /// legal target, else null.</summary>
     public Forecast? StrikePreview(PF2e.Core.ICharacter target)
-        => _mode == PlayerTurnMode.SelectingStrike && _current is { } actor && _strikeTargets.ContainsValue(target)
+        => _mode == PlayerTurnMode.SelectingStrike && _current is { } actor && _aimed.Contains(target)
             ? _exec.GetStrikeForecast(actor, target, _strikeWeapon) : null;
 
     public void TileClicked(PF2eVec pos) => _exec.Run(() => Click(pos));
@@ -126,7 +128,7 @@ public sealed partial class PlayerTurnController
         }
         if (_busy && _mode == PlayerTurnMode.SelectingFeatTarget)
         {
-            if (_featTargets.TryGetValue(pos, out var target)) _featTargetChoice?.TrySetResult(target);
+            if (TargetAt(_featTargets, pos, out var target)) _featTargetChoice?.TrySetResult(target);
             return;
         }
         if (!Ready()) return;
@@ -161,7 +163,7 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingStrike:
-                if (_strikeTargets.TryGetValue(pos, out var target))
+                if (TargetAt(_strikeTargets, pos, out var target))
                 {
                     var weapon = _strikeWeapon;
                     RunAction(() => _exec.ExecuteStrike(_current!, target, weapon), new PlayerOrder(PlayerOrderKind.Strike, target));
@@ -169,7 +171,7 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingBombTarget:
-                if (_bombTargets.TryGetValue(pos, out var bombTarget))
+                if (TargetAt(_bombTargets, pos, out var bombTarget))
                 {
                     string bombId = _pendingBombId;
                     RunAction(() => _exec.ExecuteBombThrow(_current!, bombId, bombTarget),
@@ -178,7 +180,7 @@ public sealed partial class PlayerTurnController
                 break;
 
             case PlayerTurnMode.SelectingSpellTargets:
-                if (_spellTiles.Contains(pos) && _exec.GetSpellTargetAt(pos) is { } selected
+                if (_spellTiles.Contains(pos) && _exec.GetSpellTargetAt(pos, _aimed) is { } selected
                     && selected.Health?.IsAlive == true)
                 {
                     if (!_selectedSpellTargets.Remove(selected) && _selectedSpellTargets.Count < _spellTargetLimit)
@@ -221,7 +223,7 @@ public sealed partial class PlayerTurnController
                     // rolls cover the charge's Strike.
                     if (SkillActionCatalog.Get(aid)?.Mode == SkillExecutionMode.ChargeTile)
                         RunAction(() => _exec.ExecuteSuddenChargeTile(_current!, pos),
-                            new PlayerOrder(PlayerOrderKind.Strike, _exec.GetSpellTargetAt(pos)));
+                            new PlayerOrder(PlayerOrderKind.Strike, _exec.GetSpellTargetAt(pos, _aimed)));
                     else
                         RunAction(() => _exec.ExecuteSkillAction(_current!, aid, pos));
                 }

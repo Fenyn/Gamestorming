@@ -10,11 +10,16 @@ namespace Ungilded.Freeplay;
 public sealed partial class FreeplaySession
 {
     /// <summary>Call before the activity spends its time or heals anyone.</summary>
-    private IReadOnlyList<ICharacter> BeginIdleRest(ICharacter busy) => IdleRest.Begin(Heroes, busy);
+    private IReadOnlyList<ICharacter> BeginIdleRest(ICharacter busy)
+    {
+        _busy = busy;
+        return IdleRest.Begin(Heroes, busy);
+    }
 
     /// <summary>Call after the activity's time and healing.</summary>
     private void EndIdleRest(IReadOnlyList<ICharacter> resting, TimeSpan time)
     {
+        _busy = null;
         using var entered = Exploration.Enter();
         IdleRest.End(resting, (int)time.TotalMinutes);
     }

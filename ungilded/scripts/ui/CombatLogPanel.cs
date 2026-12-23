@@ -1,61 +1,85 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Godot;
+using Ungilded.Combat;
 
 namespace Ungilded.UI;
 
-/// <summary>Recent clickable actions, with optional history in a wider sidebar.</summary>
+/// <summary>The log in the corner: the last few actions as sentences, or the whole fight by round
+/// and turn once opened.</summary>
 public partial class CombatLogPanel : Control
 {
+    /// <summary>A roll line arrived, with the title of its action.</summary>
     public event System.Action<CombatRoll, string>? RollObserved;
-    private string _actionTitle = "";
-    [Export] public PackedScene EntryScene { get; set; } = null!;
-    [Export] public float CompactWidth { get; set; } = 440;
-    [Export] public float HistoryWidth { get; set; } = 560;
-    [Export] public float CompactMaxHeight { get; set; } = 360;
-    [Export] public int CompactActions { get; set; } = 3;
 
-    /// <summary>The heading stays up with no rows, because it also holds the Journal button.</summary>
-    [Export] public bool KeepHeading { get; set; }
-    private string _subject = "";
-    private readonly HashSet<string> _enemies = new(System.StringComparer.Ordinal);
+    [Export] public PackedScene EntryScene { get; set; } = null!;
+    [Export] public PackedScene TurnScene { get; set; } = null!;
+    [Export] public PackedScene RoundScene { get; set; } = null!;
+
+    /// <summary>Actions the closed log shows, and the height it stays within; older ones drop out first.</summary>
+    [Export] public int CompactActions { get; set; } = 3;
+    [Export] public float CompactMaxHeight { get; set; } = 420f;
+
+    /// <summary>Opacity of the shown actions in the closed log, newest first.</summary>
+    [Export] public float[] AgeOpacity { get; set; } = { 1f };
+
+    /// <summary>Pixels between actions in the closed and in the opened log.</summary>
+    [Export] public int CompactGap { get; set; } = 16;
+    [Export] public int HistoryGap { get; set; } = 8;
+
+    /// <summary>Pixels between the log's text and an open breakdown.</summary>
+    [Export] public float TipGap { get; set; } = 60f;
+
+    private static readonly Regex MoveLine = new(@"^.+ (strides|crawls|steps) (\d+ ft|to \(\d+, \d+\))$", RegexOptions.IgnoreCase);
+    private static readonly Regex DamageLine = new(@"^.+? takes (\d+)(?: ([a-z]+))? damage");
+
+    private readonly CombatLogFormat _format = new();
+    private readonly List<string> _history = new();
+    private readonly List<CombatLogEntryView> _rows = new();
+    private readonly List<CombatLogHeading> _headings = new();
+    private readonly List<DamageRoll> _dice = new();
     private PanelContainer _shell = null!;
-    private Button _toggle = null!;
     private ScrollContainer _scroll = null!;
     private VBoxContainer _entries = null!;
-    private Control _footer = null!;
-    private Control _rule = null!;
     private Button _latest = null!;
-    private Label _count = null!;
-    private readonly CombatLogFormat _format = new();
-    private readonly List<CombatLogEntryView> _rows = new();
+    private CombatLogTip _tip = null!;
     private CombatLogEntryView? _action;
+    private CombatLogEntryView? _tipOwner;
+    private string? _turnActor;
+    private int _round;
     private int _unread;
     private bool _follow = true;
     private int _settle;
-    private CombatLogEntryView? _revealRow;
+
     public bool Expanded { get; private set; }
-    public int EntryCount { get; private set; }
-    public string HistoryText => string.Join("\n", _rows.Select(r => r.PlainText));
+
+    /// <summary>Every engine line of the fight as it was logged.</summary>
+    public string HistoryText => string.Join("\n", _history);
+
+    /// <summary>The logged actions, oldest first.</summary>
     public IReadOnlyList<CombatLogEntryView> Rows => _rows;
+
+    /// <summary>The drawn log: from the first face down to its last line.</summary>
+    public Rect2 ShownRect => _shell.Visible ? _shell.GetGlobalRect() : new Rect2(GlobalPosition, Vector2.Zero);
 
     public override void _Ready()
     {
         _shell = GetNode<PanelContainer>("%Shell");
-        _toggle = GetNode<Button>("%ToggleLog");
         _scroll = GetNode<ScrollContainer>("%LogScroll");
         _entries = GetNode<VBoxContainer>("%Entries");
-        _footer = GetNode<Control>("%Footer");
-        _rule = GetNode<Control>("%Rule");
         _latest = GetNode<Button>("%Latest");
-        _count = GetNode<Label>("%EntryCount");
-        _format.RollFontSize = GetThemeConstant("roll_font_size", "CombatLogText");
-        var key = GetNode<Label>("%LogKey");
-        Settings.KeyBindings.Watch(this, () => key.Text = InputNames.KeyLabelFor(InputNames.LogToggle));
-        _toggle.Pressed += ToggleExpanded;
+        _tip = GetNode<CombatLogTip>("%Tip");
         _latest.Pressed += JumpToLatest;
+        _shell.GuiInput += input =>
+        {
+            if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }) return;
+            ToggleExpanded();
+            _shell.AcceptEvent();
+        };
         _scroll.GetVScrollBar().ValueChanged += _ =>
         {
+            HideTip();
             if (_settle > 0) return;
             _follow = AtBottom();
             RefreshFollowing();
@@ -63,115 +87,124 @@ public partial class CombatLogPanel : Control
         SetExpanded(false);
     }
 
-    public void SetActors(IEnumerable<(string Name, Color Color)> actors) => _format.SetActors(actors);
+    /// <summary>The fighters of the encounter, each with true for the enemy side.</summary>
+    public void SetActors(IEnumerable<(string Name, bool Enemy)> actors) => _format.SetActors(actors);
 
-    public void BeginTurn(string name)
+    /// <summary>Start a turn's block in the opened log, and a round's when <paramref name="round"/> is new.</summary>
+    public void BeginTurn(string name, int round = 0, Texture2D? face = null)
     {
-        string turn = _format.Turn(name);
-        AddRow(turn, new LogText(turn, turn), true);
+        if (round > _round) AddHeading(RoundScene).Render($"Round {round}");
+        _round = Mathf.Max(_round, round);
+        var heading = AddHeading(TurnScene);
+        _history.Add($"{name}'s turn");
+        _turnActor = name;
         _action = null;
+        _dice.Clear();
+        heading.Render(CombatLogFormat.ShortName(name), _format.IsEnemy(name) ? heading.GetThemeColor("enemy", "CombatLogHeading")
+            : heading.GetThemeColor("ally", "CombatLogHeading"), face);
         Record();
     }
 
-    private static readonly System.Text.RegularExpressions.Regex MoveLine =
-        new(@"^.+ (strides|crawls|steps) \d+ ft$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-
-    /// <param name="breakdown">The named modifiers behind a roll line, for the roll row.</param>
+    /// <param name="breakdown">The named modifiers behind a roll line.</param>
     /// <param name="enemyRoll">True when the roller is on the enemy side. The caller knows the roller's
-    /// team; without it the panel falls back to the enemy names.</param>
+    /// team; without it the panel falls back to the names.</param>
     /// <param name="bonusBeforeModifiers">The roll's bonus before the named modifiers, when the engine sent the
-    /// resolved roll's breakdown; the row then shows that bonus and every modifier by name.</param>
+    /// resolved roll's breakdown.</param>
     /// <param name="showRoll">False logs a roll line without handing it to the dice panel.</param>
-    public void AppendEntry(string message, int severity, bool isDetail, Ungilded.Combat.RollBreakdown? breakdown = null,
+    public void AppendEntry(string message, int severity, bool isDetail, RollBreakdown? breakdown = null,
         bool? enemyRoll = null, int? bonusBeforeModifiers = null, bool showRoll = true)
     {
-        if (!isDetail || _action == null)
+        _history.Add(message);
+        var roll = CombatRoll.Parse(message);
+        if (roll != null && breakdown != null)
+            roll = bonusBeforeModifiers is { } before ? roll.WithEngineBreakdown(before, breakdown) : roll.WithBreakdown(breakdown);
+        var line = new LogDetail(message, severity, roll, DiceFor(message));
+        if (isDetail && _action != null) _action.Details.Add(line);
+        else _action = AddRow(line);
+        _action.Render(_format, Expanded);
+        if (showRoll && roll != null)
         {
-            _actionTitle = message;
-            _subject = CombatLogFormat.StrikeTarget(message);
-            _action = AddRow(_format.Entry(message, severity, false), _format.CompactTitle(message),
-                move: MoveLine.IsMatch(message));
-        }
-        else
-            _action.AddDetail(_format.Entry(message, severity, true),
-                _format.Summary(message, severity, ref _subject, out bool lead), lead);
-        if (showRoll && CombatRoll.Parse(message) is { } roll)
-        {
-            string? roller = _format.LeadingActor(roll.Prefix) ?? _format.LeadingActor(_actionTitle);
-            var observed = breakdown == null ? roll
-                : bonusBeforeModifiers is { } before ? roll.WithEngineBreakdown(before, breakdown)
-                : roll.WithBreakdown(breakdown);
-            bool enemy = enemyRoll ?? (roller != null && _enemies.Contains(roller));
-            RollObserved?.Invoke(observed with { EnemyRoll = enemy }, _actionTitle);
+            string title = _action.Title.Message;
+            string? roller = _format.LeadingActor(roll.Prefix) ?? _format.LeadingActor(title);
+            RollObserved?.Invoke(roll with { EnemyRoll = enemyRoll ?? _format.IsEnemy(roller) }, title);
         }
         Record();
     }
 
-    /// <summary>Names of the enemy side, so a roll can be read from the party's point of view and the
-    /// compact rows can shorten them.</summary>
-    public void SetEnemies(IEnumerable<string> names)
+    /// <summary>The dice of damage the engine just applied. Its log line comes when the hit plays.</summary>
+    public void NoteDamage(DamageRoll dice) => _dice.Add(dice);
+
+    /// <summary>The noted dice a damage line belongs to. Temporary HP can make the line's amount smaller.</summary>
+    private DamageRoll? DiceFor(string message)
     {
-        _enemies.Clear();
-        _enemies.UnionWith(names);
-        _format.SetShortNames(_enemies);
+        if (DamageLine.Match(message) is not { Success: true } line) return null;
+        int amount = int.Parse(line.Groups[1].Value);
+        string type = line.Groups[2].Value;
+        bool Fits(DamageRoll d) => type.Length == 0 || d.Type.ToString().Equals(type, System.StringComparison.OrdinalIgnoreCase);
+        int index = _dice.FindIndex(d => Fits(d) && d.Total == amount);
+        if (index < 0) index = _dice.FindIndex(d => Fits(d) && d.Total > amount);
+        if (index < 0) return null;
+        var dice = _dice[index];
+        _dice.RemoveAt(index);
+        return dice;
     }
 
-    private CombatLogEntryView AddRow(string title, LogText compactTitle, bool turn = false, bool move = false)
+    private CombatLogEntryView AddRow(LogDetail title)
     {
         var row = EntryScene.Instantiate<CombatLogEntryView>();
         _entries.AddChild(row);
-        row.Configure(title, compactTitle, turn, move);
-        row.SetCompact(!Expanded);
-        row.DisclosureChanged += () =>
-        {
-            // An opened entry stays visible as new actions arrive, until the reader collapses it.
-            _follow = false;
-            _revealRow = row.DetailsExpanded ? row : null;
-            RefreshRows();
-            _settle = 4;
-        };
+        row.Configure(title, _turnActor, MoveLine.IsMatch(title.Message));
+        row.TipChanged += ShowTip;
         _rows.Add(row);
         return row;
     }
 
+    private CombatLogHeading AddHeading(PackedScene scene)
+    {
+        var heading = scene.Instantiate<CombatLogHeading>();
+        heading.Visible = Expanded;
+        _entries.AddChild(heading);
+        _headings.Add(heading);
+        return heading;
+    }
+
     private void Record()
     {
-        EntryCount++;
         if (!_follow) _unread++;
-        _count.Text = $"{EntryCount} entries";
-        _shell.Visible = true;
         RefreshRows();
-        _settle = 4;
+        _settle = 3;
         RefreshFollowing();
     }
 
     private void RefreshRows()
     {
-        int actions = 0;
+        int shown = 0;
+        float height = 0, gap = _entries.GetThemeConstant("separation");
+        bool full = false;
         for (int i = _rows.Count - 1; i >= 0; i--)
         {
             var row = _rows[i];
-            // Initiative already identifies the actor, and the board shows the move. Turn headings
-            // and strides belong to history.
-            bool recent = !row.IsTurn && !row.IsMove && ++actions <= CompactActions;
-            row.Visible = Expanded || recent || row.DetailsExpanded;
+            // The board shows a move, so only the opened log lists it.
+            bool recent = !full && (!row.IsMove || row.Details.Count > 0);
+            if (!Expanded && recent)
+            {
+                height += row.DrawnHeight + (shown > 0 ? gap : 0);
+                full = shown == CompactActions || (shown > 0 && height > CompactMaxHeight);
+                recent = !full;
+            }
+            row.Visible = Expanded || recent;
+            row.Modulate = Colors.White with { A = Expanded || !recent || AgeOpacity.Length == 0 ? 1f : AgeOpacity[Mathf.Min(shown, AgeOpacity.Length - 1)] };
+            if (recent) shown++;
         }
-        bool any = _rows.Any(r => r.Visible);
-        _scroll.Visible = Expanded || any;
-        _shell.Visible = Expanded || any || KeepHeading;
+        _shell.Visible = shown > 0 || (Expanded && _headings.Count > 0);
+        if (_tipOwner is { Visible: false }) HideTip();
     }
 
     public override void _Process(double delta)
     {
         if (_settle <= 0) return;
-        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0
-            : Mathf.Min(_entries.GetCombinedMinimumSize().Y, Mathf.Min(CompactMaxHeight, Mathf.Max(80, Size.Y - 100))));
+        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0 : Mathf.Min(_entries.GetCombinedMinimumSize().Y, CompactMaxHeight));
         if (_follow) _scroll.ScrollVertical = (int)_scroll.GetVScrollBar().MaxValue;
-        if (_settle == 1 && _revealRow != null)
-        {
-            _scroll.EnsureControlVisible(_revealRow);
-            _revealRow = null;
-        }
         _settle--;
         RefreshFollowing();
     }
@@ -185,45 +218,40 @@ public partial class CombatLogPanel : Control
     private void RefreshFollowing()
     {
         if (_follow) _unread = 0;
-        _latest.Text = _unread > 0 ? $"Latest ({_unread} new)" : "Jump to latest";
-        _latest.Disabled = _follow && AtBottom();
+        _latest.Visible = Expanded && !_follow;
+        _latest.Text = _unread > 0 ? $"Latest ({_unread} new)" : "Latest";
     }
 
     public void JumpToLatest()
     {
         _follow = true;
-        _unread = 0;
-        _settle = 4;
+        _settle = 3;
+        RefreshFollowing();
     }
 
     public void ClearLog()
     {
-        foreach (var row in _rows) { _entries.RemoveChild(row); row.QueueFree(); }
+        foreach (var child in _entries.GetChildren()) { _entries.RemoveChild(child); child.QueueFree(); }
         _rows.Clear();
+        _headings.Clear();
+        _history.Clear();
+        _dice.Clear();
         _action = null;
-        _revealRow = null;
-        EntryCount = 0;
-        _count.Text = "No entries yet";
-        _format.SetActors(System.Array.Empty<(string, Color)>());
-        SetEnemies(System.Array.Empty<string>());
-        _follow = true;
-        _unread = 0;
+        _turnActor = null;
+        _round = 0;
+        _format.SetActors(System.Array.Empty<(string, bool)>());
         SetExpanded(false);
     }
 
     public void SetExpanded(bool expanded)
     {
         Expanded = expanded;
-        float width = expanded ? HistoryWidth : CompactWidth;
-        CustomMinimumSize = new Vector2(width, CustomMinimumSize.Y);
-        OffsetLeft = OffsetRight - width;
-        _shell.SizeFlagsVertical = expanded ? SizeFlags.ExpandFill : SizeFlags.ShrinkBegin;
-        _scroll.SizeFlagsVertical = expanded ? SizeFlags.ExpandFill : SizeFlags.ShrinkBegin;
-        _footer.Visible = expanded;
-        _rule.Visible = expanded;
-        foreach (var row in _rows) row.SetCompact(!expanded);
-        _toggle.Text = expanded ? "History −" : "Actions +";
-        _shell.Visible = expanded || EntryCount > 0;
+        HideTip();
+        _shell.SizeFlagsVertical = _scroll.SizeFlagsVertical = expanded ? SizeFlags.ExpandFill : SizeFlags.ShrinkBegin;
+        _scroll.VerticalScrollMode = expanded ? ScrollContainer.ScrollMode.Auto : ScrollContainer.ScrollMode.ShowNever;
+        _entries.AddThemeConstantOverride("separation", expanded ? HistoryGap : CompactGap);
+        foreach (var heading in _headings) heading.Visible = expanded;
+        foreach (var row in _rows) row.Render(_format, expanded);
         RefreshRows();
         JumpToLatest();
     }
@@ -231,5 +259,18 @@ public partial class CombatLogPanel : Control
     public void ToggleExpanded()
     {
         if (HudRoot.Find(this)?.ModalActive != true) SetExpanded(!Expanded);
+    }
+
+    private void ShowTip(CombatLogEntryView row, LogTip? tip)
+    {
+        if (tip == null) { if (_tipOwner == row) HideTip(); return; }
+        _tipOwner = row;
+        _tip.Open(tip, row.ColorOf(tip.Ink), new Vector2(GlobalPosition.X - TipGap, row.GetGlobalRect().End.Y));
+    }
+
+    private void HideTip()
+    {
+        _tipOwner = null;
+        _tip.Visible = false;
     }
 }

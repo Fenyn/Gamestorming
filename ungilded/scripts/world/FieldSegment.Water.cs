@@ -26,6 +26,15 @@ public partial class FieldSegment
     /// <summary>Water falling over the lip where a drained channel meets one that stayed high.</summary>
     [Export] public PackedScene? SpillScene { get; set; }
 
+    /// <summary>Material of the stain on a basin's walls (<see cref="FieldTide"/>).</summary>
+    [Export] public Material? TideMaterial { get; set; }
+
+    /// <summary>A length of the same water with no splash, stacked down to the last spill of a long fall.</summary>
+    [Export] public PackedScene? SpillFallScene { get; set; }
+
+    /// <summary>Metres one length covers.</summary>
+    [Export] public float SpillMetres { get; set; } = 0.5f;
+
     [Export] public float DrainSeconds { get; set; } = 2.2f;
     [Export] public float FillSeconds { get; set; } = 1.8f;
 
@@ -67,8 +76,7 @@ public partial class FieldSegment
         from y in Enumerable.Range(0, layout.Height) from x in Enumerable.Range(0, layout.Width) select new PF2eVec(x, y);
 
     /// <summary>The basin of a gated climb: the open tiles joined to it that lie below the screen's
-    /// high water, and any bridge that low channel passes under. Empty when the climb stands on dry
-    /// level floor.</summary>
+    /// high water. Empty when the climb stands on dry level floor.</summary>
     public static HashSet<PF2eVec> Basin(MapLayout layout, PF2eVec climb)
     {
         var basin = new HashSet<PF2eVec>();
@@ -81,21 +89,11 @@ public partial class FieldSegment
             foreach (var step in FloorPlan.Sides)
             {
                 var next = new PF2eVec(at.x + step.x, at.y + step.y);
-                if (layout.IsInBounds(next.x, next.y) && IsOpen(layout, next)
-                    && (Low(layout, next) < high || UnderBridge(layout, at, next, high)) && basin.Add(next))
+                if (layout.IsInBounds(next.x, next.y) && IsOpen(layout, next) && Low(layout, next) < high && basin.Add(next))
                     queue.Enqueue(next);
             }
         }
         return basin;
-    }
-
-    /// <summary>True when low channel runs from <paramref name="at"/> under the bridge tile
-    /// <paramref name="next"/>: water on this side, and lower water on its far side.</summary>
-    private static bool UnderBridge(MapLayout layout, PF2eVec at, PF2eVec next, int high)
-    {
-        if (layout.GetTile(next.x, next.y) != TileRole.Bridge || layout.GetTile(at.x, at.y) != TileRole.Water) return false;
-        var far = new PF2eVec(next.x * 2 - at.x, next.y * 2 - at.y);
-        return layout.GetTile(far.x, far.y) == TileRole.Water && Low(layout, far) < high;
     }
 
     private float WaterY(int corner) => corner * Stage.HeightMap.HeightScale + Stage.Position.Y;
@@ -103,7 +101,10 @@ public partial class FieldSegment
     private Material WaterMaterial()
     {
         MapThemes.TryGet(Biome(), out var theme);
-        return MapMaterials.Water(theme.TopColor(SurfaceType.Water), theme.Style(SurfaceType.Water)?.FlowTexture);
+        var water = (Material)MapMaterials.Water(theme.TopColor(SurfaceType.Water), theme.Style(SurfaceType.Water)?.FlowTexture, field: true).Duplicate();
+        // Over the stains, slime and grid lines of the floor it covers, which blend as it does.
+        water.RenderPriority = 2;
+        return water;
     }
 
     private FieldFlood? AddSheet(string id, IEnumerable<PF2eVec> tiles, IEnumerable<PF2eVec> blocked, float y)
@@ -130,14 +131,34 @@ public partial class FieldSegment
             {
                 var next = new PF2eVec(tile.x + step.x, tile.y + step.y);
                 if (!def.Layout.IsInBounds(next.x, next.y) || def.Layout.GetTile(next.x, next.y) != TileRole.Water
-                    || Low(def.Layout, next) < high || SpillScene?.Instantiate() is not Node3D spill) continue;
+                    || Low(def.Layout, next) < high || SpillScene == null) continue;
+                var spill = new Node3D { Name = "Spill" };
                 RoomLayer.AddChild(spill);
                 _waterNodes.Add(spill);
                 _spills.Add(spill);
                 var at = TileCentre(id, tile) with { Y = WaterY(high) };
                 spill.GlobalPosition = at + new Vector3(step.x, 0f, step.y) * 0.5f;
                 spill.LookAt(at, Vector3.Up);
+                float drop = WaterY(high) - WaterY(Low(def.Layout, tile));
+                for (float down = 0f; down < drop - SpillMetres * 0.5f; down += SpillMetres)
+                {
+                    var part = (down + SpillMetres * 1.5f < drop ? SpillFallScene ?? SpillScene : SpillScene).Instantiate<Node3D>();
+                    part.Position = Vector3.Down * down;
+                    spill.AddChild(part);
+                }
             }
+    }
+
+    /// <summary>Stain the walls of a basin up to the water it held.</summary>
+    private void AddTide(string id, ScreenDefinition def, ScreenExitData exit)
+    {
+        var basin = Basin(def.Layout, exit.Tile);
+        if (basin.Count == 0 || FieldTide.Build(def.Layout, basin, HighWater(def.Layout)!.Value, Stage.HeightMap.HeightScale) is not { } mesh) return;
+        var stain = new MeshInstance3D { Name = "Tide", Mesh = mesh, MaterialOverride = TideMaterial, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        RoomLayer.AddChild(stain);
+        _waterNodes.Add(stain);
+        var corner = TileCentre(id, new PF2eVec(0, 0));
+        stain.GlobalPosition = new Vector3(corner.X - 0.5f, Stage.Position.Y, corner.Z - 0.5f);
     }
 
     private void AddFlood(string id, ScreenDefinition def, ScreenExitData exit)
@@ -148,7 +169,7 @@ public partial class FieldSegment
             GD.PushError($"[FieldSegment] {id}:{exit.Id} is shut by water but does not stand below its screen's channel.");
             return;
         }
-        var flood = AddSheet(id, basin, basin.Where(t => def.Layout.GetTile(t.x, t.y) is not (TileRole.Water or TileRole.Bridge)),
+        var flood = AddSheet(id, basin, basin.Where(t => def.Layout.GetTile(t.x, t.y) != TileRole.Water),
             WaterY(HighWater(def.Layout)!.Value) - SheetGap);
         if (flood == null) return;
         flood.Leader = _leader;
@@ -174,6 +195,7 @@ public partial class FieldSegment
             _floods.Remove(at);
             State.DrainedExits.Add(at);
             AddSpills(at.Screen, Plan.Screens[at.Screen], Plan.Screens[at.Screen].Exits.First(e => e.Id == at.Exit));
+            CutWhenDry();
         }
     }
 

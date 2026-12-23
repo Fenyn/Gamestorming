@@ -212,8 +212,7 @@ public sealed partial class CombatSession
         _turnManager = _scope.Turns;
         _runtime.Events.StrikeResolved += OnStrikeResolved;
 
-        _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = () => _runtime.Cancellation.IsCancellationRequested
-            || _pendingResult != BattleResult.InProgress || _turnManager.EndTurnRequested || EngineTurnEnded() };
+        _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = AiPlanStopped };
         PlayerActions = new PlayerActionExecutor(_runner, Grid, PresetSpells.Get);
         SubscribeChoices(_runtime.Choices);
         PlayerActions.ActionStarting = OnPlayerActionStarting;
@@ -222,6 +221,7 @@ public sealed partial class CombatSession
         _recallAfterSuccess = setup.RecallAfterSuccess;
         _fixedInitiative = setup.FixedInitiative;
         _playOutDownedRounds = setup.PlayOutDownedRounds;
+        _runtime.DiseasesThatLastDays = setup.DiseasesThatLastDays;
         WireRecallKnowledge();
 
         foreach (var (unit, pos) in setup.Party)
@@ -437,6 +437,10 @@ public sealed partial class CombatSession
                 {
                     await RunScriptedTurn(current, script, cancellationToken);
                 }
+                else if (IsAutobattling(current))
+                {
+                    await RunHeroTurn(current, cancellationToken);
+                }
                 else
                 {
                     await RunAiTurn(current);
@@ -555,9 +559,9 @@ public sealed partial class CombatSession
         if (aiControlled) _aiControlled.Add(character);
         else _aiControlled.Remove(character);
 
-        // Hand off immediately if the toggled character's player turn is in progress.
-        if (aiControlled && character == CurrentActor)
-            _playerTurnTcs?.TrySetResult(PlayerTurnResolution.HandOffToAi);
+        // The hero's own turn hands off now, or when the action under way ends.
+        HandOffToAiIfDue();
+        AutobattleChanged?.Invoke();
     }
 
     public void RequestEndPlayerTurn()
@@ -621,9 +625,9 @@ public sealed partial class CombatSession
     private async Task RunAiTurn(ICharacter actor)
     {
         // The engine's Confused and Fleeing plans keep to the actions those conditions allow; the class and feat scripts do not.
-        if (!EnginePlays(actor)) await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions));
+        if (!EnginePlays(actor)) await AwaitEncounter(() => ClassAi.Act(actor,PlayerActions,AiPlanStopped));
         _runtime?.Lifetime.ThrowIfCancellationRequested();
-        if (actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0 && !_turnManager.EndTurnRequested) await _ai.ExecuteTurn(actor);
+        if (!AiPlanStopped() && actor.Health.IsAlive && actor.Actions.TotalActionsRemaining>0 && !_turnManager.EndTurnRequested) await _ai.ExecuteTurn(actor);
     }
 
     // ---------------------------------------------------------------- Helpers

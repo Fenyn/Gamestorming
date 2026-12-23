@@ -15,4 +15,8 @@ public partial class PackMark : Marker3D
 
     /// <summary>The way it faces while it waits; Spot faces its story spot.</summary>
     [Export(PropertyHint.Enum, "N:0,E:1,S:2,W:3,Spot:-1")] public int Facing { get; set; } = -1;
+
+    /// <summary>Tiles from this mark to the floor grate the creature climbs out of when its spot plays.
+    /// Zero stands it in view from the start.</summary>
+    [Export] public Vector2I GrateOffset { get; set; }
 }

@@ -62,10 +62,12 @@ public partial class CutsceneSet : Node3D
     /// no wall comes down or back up while the camera swings past an axis.</summary>
     private void HoldCut(CameraShot shot) => Stage.Cutaway?.Hold(shot.Toward);
 
-    /// <summary>Build the board and take the view.</summary>
+    /// <summary>Build the board with no torch burning, as the field it stands for has none, and take the
+    /// view. The lantern an actor carries lights it.</summary>
     public void Build()
     {
         var battle = PrologueMaps.Encounter(Encounter);
+        Stage.TorchMode = TorchMode.RulesOnly;
         Stage.Build(battle.Layout, battle.BiomeId, battle.Width, battle.Height, battle.Halo);
         if (LitArea.HasArea())
             RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal,
@@ -76,7 +78,6 @@ public partial class CutsceneSet : Node3D
             _skirtHeights = new TerrainHeightMap(skirt.Layout, Stage.HeightMap.HeightScale);
         }
         ShadeSkeleton();
-        DressAir();
         Camera.Current = true;
     }
 
@@ -131,6 +132,7 @@ public partial class CutsceneSet : Node3D
         actor = CutsceneActor.Spawn(ActorScene, id, EnemySpriteMap.Definition(SpriteFolder(id)), WidthOf(id));
         actor.ShadeInDark = Creatures.ContainsKey(id);
         _actorLayer.AddChild(actor);
+        if (actor.Lantern.IsCarried) LightFrom(actor.Lantern);
         _actors[id] = actor;
         return actor;
     }

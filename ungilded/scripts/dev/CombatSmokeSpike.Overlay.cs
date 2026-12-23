@@ -59,16 +59,4 @@ public partial class CombatSmokeSpike
             scene.Controller?.RefreshState();
         }
     }
-
-    /// <summary>Open the Control panel, check it lists both heroes, save the board, and close it.</summary>
-    private async Task CaptureControlPanel(CombatScene scene, string path)
-    {
-        scene.ControlButton.ButtonPressed = true;
-        await WaitSeconds(.3f);
-        var panel = scene.GetNode<Ungilded.UI.ControlPanel>("%ControlPanel");
-        Check("the Control panel opens from its button", panel.IsVisibleInTree());
-        Check("the sub-menu capture of the Control panel saved", SaveViewportCapture(path, ShotSize) == Error.Ok);
-        scene.ControlButton.ButtonPressed = false;
-        Check("the Control panel closes from its button", !panel.Visible);
-    }
 }

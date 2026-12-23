@@ -170,12 +170,16 @@ internal sealed partial class SkillActions
         foreach (var t in candidates)
         {
             if ((acceptsTarget == null || acceptsTarget(t)) && action?.CanPerform(actor, t) != false)
-                plan.Tiles.UnionWith(CreatureTargetTiles.For(t));
+                plan.Add(t);
         }
         return plan;
     }
 
     internal BattleGrid Grid => _grid;
+
+    /// <summary>Which creature a shared square means.</summary>
+    internal SharedSquares Shared { get => _shared ??= new SharedSquares(_grid); init => _shared = value; }
+    private SharedSquares? _shared;
     internal BattleEventEmitter Events => _events;
 
     /// <summary>Squares a move chip (Shielded Stride, Tap into Blood's Step) can take the actor to.</summary>
@@ -228,8 +232,7 @@ internal sealed partial class SkillActions
         var exit = target.GridPosition + unit * target.TileWidth;
         var tile = _grid.GetTile(exit);
         if (tile == null || tile.IsBlocked) return false;
-        var occ = _grid.GetGroundOccupant(exit);
-        return occ == null || (occ.Health != null && occ.Health.IsDead);
+        return _grid.OccupantsAt(exit).All(occ => occ.Health?.IsDead == true);
     }
 
     // ---------------------------------------------------------------- Commands
@@ -244,9 +247,10 @@ internal sealed partial class SkillActions
     {
         var action = ResolveOwnedAction(actor, actionId);
         if (action == null) return ActionExecutionResult.Rejected;
-        if (!GetSkillTargets(actor, actionId).Tiles.Contains(tile)) return ActionExecutionResult.Rejected;
+        var plan = GetSkillTargets(actor, actionId);
+        if (!plan.Tiles.Contains(tile)) return ActionExecutionResult.Rejected;
 
-        var target = _grid.GetGroundOccupant(tile);
+        var target = Shared.At(tile, plan.Creatures.Contains);
         if (target == null || target.Health == null || target.Health.IsDead) return ActionExecutionResult.Rejected;
         return await ExecuteSkillExecution(actor, action, target);
     }
@@ -315,6 +319,7 @@ internal sealed partial class SkillActions
         if (result == ActionExecutionResult.Completed) await _events.Emit(new BattleEvent
         {
             Type = BattleEventType.ActionUsed,
+            Extra = SpellCastKeys.For(action),
             Source = actor,
             Target = target,
             Description = action is BattleAssessmentAction { LastOutcome: { } assessment }
@@ -367,6 +372,7 @@ internal sealed partial class SkillActions
         if (result == ActionExecutionResult.Completed) await _events.Emit(new BattleEvent
         {
             Type = BattleEventType.ActionUsed,
+            Extra = SpellCastKeys.For(action),
             Source = actor,
             Description = $"{actor.Name} uses {action.ActionName}"
         });

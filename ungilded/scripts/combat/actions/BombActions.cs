@@ -143,6 +143,8 @@ internal sealed class BombActions
             Description = $"{actor.Name} throws {action.Bomb.Name} at {target.Name} → {result.Degree}",
         };
         thrown.Set(BombEventKeys.Thrown, true);
+        thrown.Set(BattleEventKeys.Strike, action.Bomb.Name);
+        thrown.Set(BattleEventKeys.RangedStrike, true);
         await _events.Emit(thrown);
 
         await EmitDamage(actor, target, result, result.PrimaryDamage,

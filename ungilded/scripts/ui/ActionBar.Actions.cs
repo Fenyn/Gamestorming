@@ -55,8 +55,7 @@ public partial class ActionBar
         _aimPanel.Size = size;
         if (DockCard is { } card && card.IsVisibleInTree())
         {
-            var rect = card.GetGlobalRect();
-            _aimPanel.Position = (new Vector2(rect.End.X - size.X, rect.Position.Y - SideGap - size.Y) - GetGlobalRect().Position).Round();
+            _aimPanel.GlobalPosition = CardDock.Above(card, size, SideGap);
             return;
         }
         _aimPanel.Position = new Vector2(FallbackMargins.X, Size.Y - FallbackMargins.Y - size.Y).Round();

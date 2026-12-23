@@ -5,121 +5,174 @@ using Godot;
 
 namespace Ungilded.UI;
 
-/// <summary>One action and its optional details. The row owns its disclosure state.</summary>
-public partial class CombatLogEntryView : VBoxContainer
+/// <summary>One action in the log, drawn from its <see cref="LogLine"/>s. The view breaks the lines
+/// itself, because a roll or a name stays whole and a broken line hangs under its first word.</summary>
+public partial class CombatLogEntryView : RichTextLabel
 {
-    public event Action? DisclosureChanged;
-    public bool DetailsExpanded => _toggle.ButtonPressed;
-    public bool IsTurn { get; private set; }
+    /// <summary>The figure under the pointer, or null when the pointer leaves it.</summary>
+    public event Action<CombatLogEntryView, LogTip?>? TipChanged;
 
-    /// <summary>A movement line. The compact panel leaves it to history.</summary>
+    /// <summary>Widest line, in pixels.</summary>
+    [Export] public float WrapWidth { get; set; } = 504f;
+
+    /// <summary>Non-breaking spaces before a broken line and before an effect.</summary>
+    [Export] public int IndentSpaces { get; set; } = 3;
+    [Export] public Texture2D DieIcon { get; set; } = null!;
+    [Export] public int DieSize { get; set; } = 27;
+    [Export] public Color DieTint { get; set; } = Colors.White;
+
+    [ExportGroup("Inks")]
+    [Export] public Color TextInk { get; set; } = Colors.White;
+    [Export] public Color AllyInk { get; set; } = Colors.White;
+    [Export] public Color EnemyInk { get; set; } = Colors.White;
+    [Export] public Color CritInk { get; set; } = Colors.White;
+    [Export] public Color HitInk { get; set; } = Colors.White;
+    [Export] public Color MissInk { get; set; } = Colors.White;
+    [Export] public Color HealInk { get; set; } = Colors.White;
+
+    private const char HardSpace = '\u00a0';
+    private readonly List<(Rect2 Area, LogTip Tip)> _figures = new();
+    private LogTip? _hovered;
+    private IReadOnlyList<LogLine> _lines = Array.Empty<LogLine>();
+    private Font _regular = null!, _bold = null!;
+    private int _size;
+
+    public LogDetail Title { get; private set; } = null!;
+    public List<LogDetail> Details { get; } = new();
+
+    /// <summary>A movement line. The closed log leaves it to the history.</summary>
     public bool IsMove { get; private set; }
 
-    public string PlainText => (Plain(_title) + "\n" + string.Join("  ", _summaries.Select(s => Plain(s.Text.Full)))
-        + "\n" + _details.GetParsedText()).Replace(CombatLogFormat.Tie, ' ');
+    /// <summary>The fighter whose turn it was.</summary>
+    public string? TurnActor { get; private set; }
 
-    /// <summary>The header as printed, with its figure groups untied.</summary>
-    public string HeaderText => _header.GetParsedText().Replace(CombatLogFormat.Tie, ' ');
+    /// <summary>The underlined figures in reading order: where each is drawn, and its breakdown.</summary>
+    public IReadOnlyList<(Rect2 Area, LogTip Tip)> Figures => _figures;
 
-    private static string Plain(string bbcode)
-        => System.Text.RegularExpressions.Regex.Replace(bbcode, @"\[(?!lb\])/?[^\]]*\]", "").Replace("[lb]", "[");
-    private Button _toggle = null!;
-    private RichTextLabel _header = null!;
-    private RichTextLabel _details = null!;
-    private Control _detailsInset = null!;
-    private string _title = "";
-    private LogText _compactTitle;
-    private int _detailCount;
-    private readonly List<(LogText Text, bool Lead)> _summaries = new();
-    private bool _compact;
+    /// <summary>The entry as printed, one string for each drawn line.</summary>
+    public IReadOnlyList<string> PrintedLines { get; private set; } = Array.Empty<string>();
 
-    /// <summary>Minimum height of a row in the compact panel.</summary>
-    [Export] public float CompactRowHeight { get; set; } = 28;
+    public float DrawnHeight => PrintedLines.Count * LineHeight;
 
-    /// <summary>Lines a collapsed compact row shows. A longer row hides whole lines, never part of a
-    /// word, and its hover carries the rest.</summary>
-    [Export] public int CompactMaxLines { get; set; } = 2;
-
-    public void SetCompact(bool compact)
-    {
-        _compact = compact;
-        Refresh();
-    }
+    private float LineHeight => _regular.GetHeight(_size) + GetThemeConstant("line_separation");
 
     public override void _Ready()
     {
-        _toggle = GetNode<Button>("%Disclosure");
-        _header = GetNode<RichTextLabel>("%EntryHeader");
-        _details = GetNode<RichTextLabel>("%EntryDetails");
-        _detailsInset = GetNode<Control>("%DetailsInset");
-        _header.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _header.FitContent = true;
-        _header.Resized += () => { if (Clamped || _compact) Callable.From(ClampLines).CallDeferred(); };
-        _toggle.Toggled += _ => { Refresh(); DisclosureChanged?.Invoke(); };
-        _header.GuiInput += input =>
+        _regular = GetThemeFont("normal_font");
+        _bold = GetThemeFont("bold_font");
+        _size = GetThemeFontSize("normal_font_size");
+        GuiInput += input =>
         {
-            if (input is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }
-                && !_toggle.Disabled && HudRoot.Find(this)?.ModalActive != true)
-            {
-                _toggle.ButtonPressed = !_toggle.ButtonPressed;
-                _header.AcceptEvent();
-            }
+            if (input is InputEventMouseMotion motion) Hover(_figures.FirstOrDefault(f => f.Area.HasPoint(motion.Position)).Tip);
         };
+        MouseExited += () => Hover(null);
     }
 
-    public void Configure(string title, LogText compactTitle, bool turn = false, bool move = false)
+    public void Configure(LogDetail title, string? turnActor, bool move)
     {
-        _title = title;
-        _compactTitle = compactTitle;
-        IsTurn = turn;
+        Title = title;
+        TurnActor = turnActor;
         IsMove = move;
-        _toggle.Disabled = true;
-        Refresh();
     }
 
-    public void AddDetail(string fullText, LogText summary, bool lead)
+    private void Hover(LogTip? tip)
     {
-        _details.AppendText((_detailCount++ > 0 ? "\n\n" : "") + fullText);
-        if (summary.Full.Length > 0) _summaries.Add((summary, lead));
-        _toggle.Disabled = false;
-        Refresh();
+        if (ReferenceEquals(tip, _hovered)) return;
+        _hovered = tip;
+        TipChanged?.Invoke(this, tip);
     }
 
-    /// <summary>Rolls first, then the title, then the other figures: "CRIT 29 vs 17  Aldric → Spider A  18 slashing".</summary>
-    private string OneLine(bool shortNames)
+    public Color ColorOf(LogInk ink) => ink switch
     {
-        var parts = _summaries.Where(s => s.Lead).Select(s => s.Text.For(shortNames))
-            .Append(_compactTitle.For(shortNames))
-            .Concat(_summaries.Where(s => !s.Lead).Select(s => s.Text.For(shortNames)));
-        return string.Join("  ", parts);
+        LogInk.Ally => AllyInk,
+        LogInk.Enemy => EnemyInk,
+        LogInk.Crit => CritInk,
+        LogInk.Hit => HitInk,
+        LogInk.Miss => MissInk,
+        LogInk.Heal => HealInk,
+        _ => TextInk,
+    };
+
+    /// <summary>Write the entry again. Under a turn heading the sentence leaves out the heading's fighter.</summary>
+    public void Render(CombatLogFormat format, bool underHeading)
+    {
+        _lines = CombatLogSentence.Write(format, Title, Details);
+        if (underHeading && TurnActor != null && _lines[0].Units is { Count: > 1 } units
+            && units[0].Text == CombatLogFormat.ShortName(TurnActor))
+            _lines = _lines.Skip(1).Prepend(_lines[0] with { Units = units.Skip(2).Prepend(Capital(units[1])).ToList() }).ToList();
+        Print();
     }
 
-    /// <summary>A collapsed compact row stops after <see cref="CompactMaxLines"/> whole lines.</summary>
-    private void ClampLines()
+    private static LogUnit Capital(LogUnit unit)
     {
-        if (!IsInstanceValid(_header)) return;
-        bool clamp = _compact && !DetailsExpanded && !IsTurn && _header.GetLineCount() > CompactMaxLines;
-        Clamped = clamp;
-        _header.FitContent = !clamp;
-        _header.CustomMinimumSize = new Vector2(0, clamp ? _header.GetLineOffset(CompactMaxLines) : _compact ? CompactRowHeight : 0);
+        var first = unit.Spans[0];
+        if (first.Text.Length == 0) return unit;
+        return new LogUnit(unit.Spans.Skip(1).Prepend(first with { Text = char.ToUpperInvariant(first.Text[0]) + first.Text[1..] }).ToArray());
     }
 
-    /// <summary>True while the row hides lines past <see cref="CompactMaxLines"/>.</summary>
-    public bool Clamped { get; private set; }
-
-    private void Refresh()
+    private void Print()
     {
-        _toggle.Text = DetailsExpanded ? "-" : "+";
-        string hint = _toggle.Disabled ? "" : DetailsExpanded ? "Collapse details" : "Expand details";
-        _toggle.TooltipText = hint;
-        _header.Text = IsTurn ? _title : OneLine(_compact);
-        _details.Visible = DetailsExpanded;
-        _detailsInset.Visible = DetailsExpanded;
-        _toggle.Visible = !IsTurn && !(_compact && !DetailsExpanded);
-        _header.CustomMinimumSize = new Vector2(0, _compact ? CompactRowHeight : 0);
-        _header.FitContent = true;
-        Callable.From(ClampLines).CallDeferred();
-        _header.TooltipText = IsTurn ? ""
-            : $"{Plain(_title)}\n{Plain(OneLine(false)).Replace(CombatLogFormat.Tie, ' ')}\n{hint}";
+        Hover(null);
+        _figures.Clear();
+        Clear();
+        var printed = new List<string>();
+        float space = Width(" ", false), indent = Width(new string(HardSpace, IndentSpaces), false);
+        foreach (var line in _lines)
+        {
+            int depth = line.Effect ? 1 : 0;
+            float x = depth * indent;
+            StartLine(depth);
+            bool first = true;
+            foreach (var unit in line.Units)
+            {
+                float width = unit.Spans.Sum(Width);
+                if (!first && x + space + width > WrapWidth)
+                {
+                    x = (depth + 1) * indent;
+                    StartLine(depth + 1);
+                    first = true;
+                }
+                if (!first) { AddText(" "); printed[^1] += " "; x += space; }
+                foreach (var span in unit.Spans)
+                {
+                    AddSpan(span);
+                    if (span.Tip != null)
+                        _figures.Add((new Rect2(x, (printed.Count - 1) * LineHeight, Width(span), LineHeight), span.Tip));
+                    x += Width(span);
+                }
+                printed[^1] += unit.Text.Replace(HardSpace, ' ');
+                first = false;
+            }
+        }
+        PrintedLines = printed;
+
+        void StartLine(int depth)
+        {
+            if (printed.Count > 0) Newline();
+            printed.Add("");
+            if (depth > 0) AddText(new string(HardSpace, depth * IndentSpaces));
+        }
+    }
+
+    private float Width(LogSpan span) => span.Die ? DieSize + Width(HardSpace.ToString(), false) : Width(span.Text, span.Bold);
+
+    private float Width(string text, bool bold)
+        => (bold ? _bold : _regular).GetStringSize(text, HorizontalAlignment.Left, -1, _size).X;
+
+    private void AddSpan(LogSpan span)
+    {
+        if (span.Die)
+        {
+            AddImage(DieIcon, DieSize, DieSize, DieTint, InlineAlignment.Center);
+            AddText(HardSpace.ToString());
+            return;
+        }
+        PushColor(ColorOf(span.Ink));
+        if (span.Bold) PushBold();
+        if (span.Tip != null) PushUnderline();
+        AddText(span.Text);
+        if (span.Tip != null) Pop();
+        if (span.Bold) Pop();
+        Pop();
     }
 }

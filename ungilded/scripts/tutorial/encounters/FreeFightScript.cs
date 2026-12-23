@@ -25,6 +25,8 @@ internal sealed class FreeFightScript : EncounterScript
 
     public override CombatSetup Configure(CombatSetup setup) => setup;
 
+    public override bool LocksControl => false;
+
     /// <summary>After the last encounter the safety net's Treat Wounds plays after the closing lines.</summary>
     protected override bool TreatsWoundsItself => S.Index == LastEncounter;
 

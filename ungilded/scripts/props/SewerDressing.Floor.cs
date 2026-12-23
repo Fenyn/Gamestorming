@@ -36,6 +36,9 @@ public partial class SewerDressing
     /// <summary>Chance a floor tile beside a channel gets a puddle.</summary>
     [Export(PropertyHint.Range, "0,1,0.01")] public float ChannelEdgeChance { get; set; } = 0.25f;
 
+    /// <summary>Chance a floor tile of a basin a flood can fill gets slime.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01")] public float BasinSlimeChance { get; set; } = 0.3f;
+
     /// <summary>Chance a floor tile beside the sludge gets slime.</summary>
     [Export(PropertyHint.Range, "0,1,0.01")] public float SludgeSlimeChance { get; set; } = 0.3f;
 
@@ -99,6 +102,7 @@ public partial class SewerDressing
         bool Fits(DressKind kind, Vector2I t)
         {
             var at = pass.Board(t);
+            if (kind == DressKind.Puddle && NearBasin(pass, at)) return false;
             return open.Contains(t) && _ledger.IsFree(at) && !_ledger.Near(kind, at, 1) && Room(t);
         }
         IEnumerable<Vector2I> Rolled(IEnumerable<Vector2I> from, float chance, int salt) => from
@@ -124,6 +128,10 @@ public partial class SewerDressing
         foreach (var t in Rolled(tiles.Where(t => Beside(t, TileRole.Water)), ChannelEdgeChance, SaltRoll))
             if (Fits(DressKind.Puddle, t)) Puddle(pass, t, "channel edge");
 
+        if (FloorSlime != null && pass.Context.Basins is { Count: > 0 } basins)
+            foreach (var t in Rolled(tiles.Where(t => basins.Contains(pass.Board(t))), BasinSlimeChance, SaltRoll))
+                if (Fits(DressKind.Slime, t)) Decal(pass, FloorSlime, t, DressKind.Slime, "old flood");
+
         if (FloorSlime != null)
             foreach (var t in Rolled(tiles.Where(t => Beside(t, TileRole.DifficultTerrain)), SludgeSlimeChance, SaltRoll))
                 if (Fits(DressKind.Slime, t)) Decal(pass, FloorSlime, t, DressKind.Slime, "sludge edge");
@@ -140,6 +148,10 @@ public partial class SewerDressing
         var (before, after) = span.Flanks();
         return layout.GetTile(before.X, before.Y) == TileRole.Wall && layout.GetTile(after.X, after.Y) == TileRole.Wall;
     }
+
+    /// <summary>In a basin or within two tiles of one: a puddle there looks like the same water.</summary>
+    private static bool NearBasin(Pass pass, Vector2I board) =>
+        pass.Context.Basins is { Count: > 0 } basins && basins.Any(b => SewerSites.Chebyshev(b, board) <= 2);
 
     private void Puddle(Pass pass, Vector2I t, string reason)
     {

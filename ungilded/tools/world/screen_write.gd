@@ -35,7 +35,9 @@ static func write(data: Dictionary) -> String:
 		out.append("roam: %d %d %s %d" % [r.x, r.y, ScreenText.ROAM_TABLES[r.table], r.range])
 	for p in data.get("packs", []):
 		var facing_text: String = "" if p.facing < 0 else " " + ScreenText.FACES[p.facing]
-		out.append("pack: %d %d %s %s%s" % [p.x, p.y, p.creature, p.spot, facing_text])
+		var from: Vector2i = p.get("from", Vector2i(-1, -1))
+		var from_text := "" if from.x < 0 else " from %d %d" % [from.x, from.y]
+		out.append("pack: %d %d %s %s%s%s" % [p.x, p.y, p.creature, p.spot, facing_text, from_text])
 	out.append("")
 	out.append_array(data.rows)
 	var heights: Array = data.get("heights", [])

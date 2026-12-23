@@ -25,6 +25,8 @@ public partial class OrbitCameraRig
     /// <see cref="CompleteSnap"/> and an instant <see cref="TurnTo(float, double)"/> do not set it.</summary>
     public bool Turning => _snapTween?.IsValid() == true;
 
+    public float TurnLeft => Turning ? Mathf.DegToRad(_snapTarget - _yaw) : 0f;
+
     /// <summary>Land a snap still in flight at once, so a camera move that starts now composes
     /// from the final yaw instead of fighting the tween.</summary>
     private void CompleteSnap()

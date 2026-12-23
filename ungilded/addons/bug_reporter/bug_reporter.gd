@@ -91,6 +91,10 @@ func is_open() -> bool:
 func open() -> void:
 	# Grab the frame first so the panel is not in the shot.
 	_shot = get_viewport().get_texture().get_image()
+	# With hdr_2d the frame is linear. Store the sRGB picture the screen showed.
+	if get_viewport().use_hdr_2d:
+		_shot.convert(Image.FORMAT_RGBA8)
+		_shot.linear_to_srgb()
 	_was_paused = get_tree().paused
 	get_tree().paused = true
 	_prev_mouse_mode = Input.mouse_mode

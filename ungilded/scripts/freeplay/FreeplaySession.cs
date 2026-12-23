@@ -31,7 +31,6 @@ public sealed partial class FreeplaySession
     public FreeplayRules Rules { get; }
     public FreeplayRun Run => Progress.Run ?? throw new InvalidOperationException("No active run.");
     public List<PF2eCharacter> Heroes { get; } = new();
-    public string Notice { get; private set; } = "";
     /// <summary>The monster manual the freeplay fights read and teach. Every change is copied into
     /// <see cref="FreeplayProgress.Bestiary"/>, so the next save keeps it.</summary>
     public Knowledge.MonsterJournal Journal { get; }
@@ -257,7 +256,7 @@ public sealed partial class FreeplaySession
     public bool Drink(string heroId)
     {
         var hero = Heroes.FirstOrDefault(h => h.Id == heroId);
-        if (Run.Defeated || Run.Potions <= 0 || hero == null || hero.Health.IsFullHealth || !CanAct(hero)
+        if (Run.Defeated || Run.Potions <= 0 || hero == null || hero.Health.IsFullHealth || !CanDrink(hero)
             || Run.Current != null && !Run.CurrentResolved) return false;
         Run.Potions--; hero.Health.Heal(new Random(FreeplayRun.Mix(Run.Seed, Run.Step, Run.Potions + hero.UniqueId)).Next(1, 9));
         Capture(); return true;

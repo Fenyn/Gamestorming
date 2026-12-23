@@ -1,0 +1,107 @@
+[gd_scene load_steps=8 format=3]
+
+; One hero in the corner strip: the portrait, an HP bar along the bottom edge, and a badge while
+; the AI plays the hero. The pressed style is the lit frame.
+
+[ext_resource type="Script" path="res://scripts/ui/HeroFace.cs" id="1_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icons/fast_forward.png" id="2_auto"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.078431, 0.101961, 0.121569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.435294, 0.658824, 0.360784, 1)
+
+[sub_resource type="StyleBoxFlat" id="frame_hover"]
+bg_color = Color(0.141176, 0.180392, 0.235294, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.623529, 0.788235, 0.839216, 1)
+
+[sub_resource type="StyleBoxFlat" id="frame_on"]
+bg_color = Color(0.078431, 0.101961, 0.121569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.980392, 0.921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+bg_color = Color(1, 0.980392, 0.921569, 1)
+
+[sub_resource type="StyleBoxEmpty" id="none"]
+
+[node name="HeroFace" type="Button" node_paths=PackedStringArray("Portrait", "HpBar", "Badge")]
+custom_minimum_size = Vector2(106, 106)
+focus_mode = 0
+toggle_mode = true
+theme_override_styles/normal = SubResource("frame")
+theme_override_styles/hover = SubResource("frame_hover")
+theme_override_styles/pressed = SubResource("frame_on")
+theme_override_styles/hover_pressed = SubResource("frame_on")
+theme_override_styles/disabled = SubResource("frame")
+theme_override_styles/focus = SubResource("none")
+script = ExtResource("1_face")
+Portrait = NodePath("Portrait")
+HpBar = NodePath("HpBar")
+Badge = NodePath("Badge")
+
+[node name="Portrait" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HpBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -11.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HpBarAlly"
+show_percentage = false
+
+[node name="Badge" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 32.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("badge")
+
+[node name="Glyph" type="TextureRect" parent="Badge"]
+modulate = Color(0.054902, 0.070588, 0.082353, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_auto")
+expand_mode = 1
+stretch_mode = 5

@@ -51,7 +51,7 @@ public sealed partial class FreeplaySession
         }
         var resting = BeginIdleRest(hero);
         var result = await ExplorationSpells.CastAsync(Exploration, hero, option.Spell, request);
-        if (result.Outcome != PF2e.Actions.ActionExecutionResult.Completed) { Capture(); return result; }
+        if (result.Outcome != PF2e.Actions.ActionExecutionResult.Completed) { _busy = null; Capture(); return result; }
         AdvanceClock(result.TimeSpent);
         AdvanceEquipmentTime(result.TimeSpent);
         EndIdleRest(resting, result.TimeSpent);

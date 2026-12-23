@@ -25,6 +25,13 @@ public partial class GridInput3D : Node3D
     /// <summary>The hovered tile changed. Null means the cursor left the board.</summary>
     public event Action<PF2eVec?>? TileHovered;
 
+    /// <summary>The pointer moved onto another square or another creature's sprite; the creature is null over the ground.
+    /// Raised before the tile hover and before a click.</summary>
+    public event Action<PF2eVec?, PF2e.Core.ICharacter?>? CreaturePointed;
+
+    /// <summary>The key that chooses the other creature of a shared square.</summary>
+    public event Action? SwitchCreatureRequested;
+
     /// <summary>The grid intersection nearest the cursor's ground point changed (a burst's aim point). Raised
     /// before the tile hover and before a click. Null means the cursor left the board.</summary>
     public event Action<PF2eVec?>? CornerHovered;
@@ -41,6 +48,9 @@ public partial class GridInput3D : Node3D
 
     /// <summary>The focus hotkey asked to re-centre the camera on the active unit.</summary>
     public event Action? FocusRequested;
+
+    /// <summary>Raised by the key that shows the whole board from above.</summary>
+    public event Action? OverviewRequested;
 
     /// <summary>The layer hotkeys asked to raise (+1) or lower (-1) the move layer.</summary>
     public event Action<int>? LayerStepRequested;
@@ -73,6 +83,7 @@ public partial class GridInput3D : Node3D
     private int _gridHeight;
 
     private PF2eVec? _lastHover;
+    private PF2e.Core.ICharacter? _lastCreature;
     private PF2eVec? _lastCorner;
     private Vector2? _lastPoint;
     private Vector2 _rightPressPos;
@@ -93,6 +104,7 @@ public partial class GridInput3D : Node3D
         _terrain = heightMap.HasTerrain;
         _clicks.Clear();
         _lastHover = null;
+        _lastCreature = null;
         _lastCorner = null;
         _lastPoint = null;
         _pointer = GetViewport().GetMousePosition();
@@ -107,19 +119,25 @@ public partial class GridInput3D : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        PF2eVec? cell = PickTile(_pointer, out var ground);
+        PF2eVec? cell = PickTile(_pointer, out var ground, out var creature);
         ReportGround(ground);
-        if (!Equals(cell, _lastHover))
-        {
-            _lastHover = cell;
-            TileHovered?.Invoke(cell);
-        }
+        ReportHover(cell, creature);
         while (_clicks.TryDequeue(out var click))
         {
-            var clicked = PickTile(click, out var clickGround);
+            var clicked = PickTile(click, out var clickGround, out var clickCreature);
             ReportGround(clickGround);
+            CreaturePointed?.Invoke(clicked, clickCreature);
             if (clicked.HasValue) TileClicked?.Invoke(clicked.Value);
         }
+    }
+
+    private void ReportHover(PF2eVec? cell, PF2e.Core.ICharacter? creature)
+    {
+        if (Equals(cell, _lastHover) && ReferenceEquals(creature, _lastCreature)) return;
+        _lastHover = cell;
+        _lastCreature = creature;
+        CreaturePointed?.Invoke(cell, creature);
+        TileHovered?.Invoke(cell);
     }
 
     /// <summary>Raise <see cref="PointHovered"/> and <see cref="CornerHovered"/> for a new ground point.</summary>
@@ -159,6 +177,20 @@ public partial class GridInput3D : Node3D
             return;
         }
 
+        if (@event.IsActionPressed(Ungilded.UI.InputNames.Overview))
+        {
+            OverviewRequested?.Invoke();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        if (@event.IsActionPressed(Ungilded.UI.InputNames.SwitchCreature))
+        {
+            SwitchCreatureRequested?.Invoke();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
         int layerStep = @event.IsActionPressed(Ungilded.UI.InputNames.LayerUp) ? 1
             : @event.IsActionPressed(Ungilded.UI.InputNames.LayerDown) ? -1 : 0;
         if (layerStep != 0)
@@ -192,9 +224,10 @@ public partial class GridInput3D : Node3D
     /// board or lands off it. <paramref name="ground"/> is the ground point the ray strikes, ignoring units, in grid
     /// units (x along X, y along Z), or null off the board. Must only be called from the physics step.
     /// </summary>
-    private PF2eVec? PickTile(Vector2 screen, out Vector2? ground)
+    private PF2eVec? PickTile(Vector2 screen, out Vector2? ground, out PF2e.Core.ICharacter? creature)
     {
         ground = null;
+        creature = null;
         var world = GetWorld3D();
         if (world == null) return null;
 
@@ -221,6 +254,7 @@ public partial class GridInput3D : Node3D
             distance = depth;
             picked = candidate;
         }
+        creature = picked?.Creature;
         if (picked != null) return OnBoard(picked.Tile);
         // An empty dictionary is the miss result — indexing it would throw, so bail before reading.
         if (hit.Count > 0)

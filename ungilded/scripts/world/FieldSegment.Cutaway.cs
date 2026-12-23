@@ -1,6 +1,10 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Godot;
 using PF2e.MapGen;
+using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.World;
@@ -15,9 +19,93 @@ public partial class FieldSegment
     /// <summary>Walking steps past a seam of the lit room that stay in view.</summary>
     [Export] public int SeamViewTiles { get; set; } = 2;
 
-    private void CutForRoom(string screenId) => Stage.Cutaway?.ShowFloor(FloorInView(screenId));
+    /// <summary>The cut of each room on the built floor, found once so a room change costs no frame.</summary>
+    private readonly Dictionary<string, CutawayMap> _roomCuts = new();
 
-    private void CutForEveryRoom() => Stage.Cutaway?.ShowFloor(null);
+    /// <summary>Counts the cuts found, so one finished late for a floor since left is dropped.</summary>
+    private int _cutBuild;
+
+    private void FindRoomCuts()
+    {
+        _roomCuts.Clear();
+        _cutBuild++;
+        if (Stage.Cutaway?.Map is not { } map) return;
+        var flooded = FloodedTiles();
+        bool redraw = flooded.Count > 0;
+        TakeCuts(FindCuts(map, redraw ? flooded : null, RoomFloors()), redraw);
+    }
+
+    private Dictionary<string, HashSet<(int X, int Y)>> RoomFloors() => Plan.Screens.Keys.ToDictionary(id => id, FloorInView);
+
+    /// <summary>The cut of the floor, rebuilt when <paramref name="flooded"/> is given, and of each room.
+    /// Touches no node, so it may run off the main thread.</summary>
+    private static (CutawayMap Floor, ConcurrentDictionary<string, CutawayMap> Rooms) FindCuts(CutawayMap map,
+        HashSet<(int X, int Y)>? flooded, Dictionary<string, HashSet<(int X, int Y)>> floors)
+    {
+        if (flooded != null) map = map.WithFlood(flooded);
+        var rooms = new ConcurrentDictionary<string, CutawayMap>();
+        Parallel.ForEach(floors, room => rooms[room.Key] = map.WithFloorInView(room.Value));
+        return (map, rooms);
+    }
+
+    private void TakeCuts((CutawayMap Floor, ConcurrentDictionary<string, CutawayMap> Rooms) cuts, bool redraw)
+    {
+        _roomCuts.Clear();
+        foreach (var (id, cut) in cuts.Rooms) _roomCuts[id] = cut;
+        if (redraw) Stage.Cutaway?.Redraw(cuts.Floor);
+        FindSights();
+    }
+
+    /// <summary>The floor under every basin still flooded, in the tiles of the stage's skirt layout.</summary>
+    private HashSet<(int X, int Y)> FloodedTiles()
+    {
+        int margin = Stage.Skirt?.Margin ?? 0;
+        var tiles = new HashSet<(int X, int Y)>();
+        foreach (var (id, def) in Plan.Screens)
+            foreach (var exit in def.Exits)
+            {
+                if (exit.GateSpot == null || State.DrainedExits.Contains((id, exit.Id))) continue;
+                foreach (var tile in Basin(def.Layout, exit.Tile))
+                {
+                    var at = Plan.Merged(Plan.Global(id, tile));
+                    tiles.Add((at.x + margin, at.y + margin));
+                }
+            }
+        return tiles;
+    }
+
+    /// <summary>Cut the walls round a drained basin down to its floor once its water has gone. The new
+    /// cut is found while the water falls, so the change costs no long frame.</summary>
+    private void CutWhenDry()
+    {
+        if (Stage.Cutaway?.Map is not { } map) return;
+        int build = ++_cutBuild;
+        var flooded = FloodedTiles();
+        var floors = RoomFloors();
+        var cuts = Task.Run(() => FindCuts(map, flooded, floors));
+        CreateTween().TweenCallback(Callable.From(() =>
+        {
+            if (build != _cutBuild) return;
+            TakeCuts(cuts.GetAwaiter().GetResult(), redraw: true);
+            CutForRoom(ActiveScreen);
+        })).SetDelay(DrainSeconds);
+    }
+
+    private void CutForRoom(string screenId)
+    {
+        _everyRoom = false;
+        if (_roomCuts.TryGetValue(screenId, out var map)) Stage.Cutaway?.Show(map);
+        CutForSight(arrive: true);
+    }
+
+    /// <summary>Every room is lit and cut for, as the flyby shows it.</summary>
+    private bool _everyRoom;
+
+    private void CutForEveryRoom()
+    {
+        _everyRoom = true;
+        if (Stage.Cutaway is { Map: { } map } cutaway) cutaway.Show(map.WithFloorInView(null));
+    }
 
     /// <summary>The open tiles of <paramref name="screenId"/> and the floor within
     /// <see cref="SeamViewTiles"/> steps of it, in the tiles of the stage's skirt layout.</summary>

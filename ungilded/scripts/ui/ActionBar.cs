@@ -94,6 +94,7 @@ public partial class ActionBar : Control
         _moveBtn = GetNode<CaptionButton>("%MoveButton");
         _strikeBtn = GetNode<CaptionButton>("%StrikeButton");
         _delayBtn = GetNode<CaptionButton>("%DelayButton");
+        _autoBtn = GetNode<CaptionButton>("%AutobattleButton");
         _endBtn = GetNode<CaptionButton>("%EndButton");
         _groupButtons[ActionMenuGroup.Spells] = GetNode<CaptionButton>("%SpellsButton");
         _groupButtons[ActionMenuGroup.Abilities] = GetNode<CaptionButton>("%AbilitiesButton");
@@ -107,7 +108,7 @@ public partial class ActionBar : Control
         _hotkeys = new HotkeyBinds(HotkeyFile);
         Settings.KeyBindings.Watch(this, () => _reservedKeys = null);
 
-        var captions = new List<CaptionButton> { _moveBtn, _strikeBtn, _delayBtn, _endBtn };
+        var captions = new List<CaptionButton> { _moveBtn, _strikeBtn, _delayBtn, _autoBtn, _endBtn };
         foreach (var (group, button) in _groupButtons)
         {
             captions.Add(button);
@@ -134,6 +135,7 @@ public partial class ActionBar : Control
 
         if (_hud != null)
             _hud.ModalChanged += modal => { if (modal) CloseFlyout(); };
+        WireAutobattle();
         WireTracks();
         WireHover();
         WireDock();
@@ -166,6 +168,7 @@ public partial class ActionBar : Control
     public void RefreshCommandGate()
     {
         _endBtn.Disabled = !_interactable || !Allowed(_endBtn);
+        RefreshAutobattle();
         RebuildEntries();
         RefreshCaptionColors();
     }

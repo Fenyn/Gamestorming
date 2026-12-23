@@ -1,5 +1,7 @@
 using System.Threading.Tasks;
 using Godot;
+using Ungilded.Content;
+using Ungilded.Data;
 
 namespace Ungilded.Dev;
 
@@ -68,7 +70,10 @@ public partial class PartyWalkSpike
         float advance = (_walker.GlobalPosition - start).Dot(direction.Normalized());
         float expected = speed * PaceSeconds;
         Check($"{label}: {PaceSeconds} s covers {expected:0.0} m ({advance:0.00})", Mathf.Abs(advance - expected) <= PaceTolerance);
-        float clip = speed / _walker.ClipSpeed;
+        var art = EnemySpriteMap.Definition(HeroSpriteMap.FolderFor(PrologueCast.PlayerId))!;
+        // Art that times its own clips plays them at the ground speed they are drawn for.
+        float own = speed > (art.EaseMoveSpeed + art.EaseRunSpeed) * 0.5f ? art.EaseRunSpeed : art.EaseMoveSpeed;
+        float clip = speed / (own > 0f ? own : _walker.ClipSpeed);
         Check($"{label}: walk clip plays at {clip:0.00}x ({rate:0.00})", Mathf.Abs(rate - clip) <= ClipRateTolerance);
     }
 

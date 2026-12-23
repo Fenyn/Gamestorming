@@ -1,77 +1,79 @@
 using System.Linq;
+using Ungilded.Settings;
 using Ungilded.Tutorial;
 using Ungilded.UI;
 using Godot;
 
 namespace Ungilded.Combat;
 
-/// <summary>The Control button in the log heading and its panel: AI turns and automatic reactions
-/// per hero, Plan orders and Overview.</summary>
+/// <summary>The hero faces in the corner, autobattle for one hero or all, and the options that
+/// change how orders and reactions resolve.</summary>
 public partial class CombatScene
 {
-    /// <summary>The Control button in the log heading. An export, not a %-name, for the same reason
-    /// as <see cref="JournalButton"/>.</summary>
-    [Export] public CaptionButton ControlButton { get; set; } = null!;
+    /// <summary>The corner strip: hero faces, autobattle for all, Journal.</summary>
+    [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
 
-    private ControlPanel _controlPanel = null!;
+    private bool _autoReactions;
+    private bool _planOrders;
 
-    /// <summary>The button hides while a modal holds the HUD, like the Journal button.</summary>
-    private void BuildControlPanel()
+    private void BuildHeroFaces()
     {
-        _controlPanel = GetNode<ControlPanel>("%ControlPanel");
         var hud = GetNode<HudRoot>("%HudRoot");
-        ControlButton.SetKeyText("");
-        ControlButton.Toggled += on =>
-        {
-            if (on) _controlPanel.Open(ControlButton.GetGlobalRect());
-            else _controlPanel.Close();
-        };
-        hud.ModalChanged += modal =>
-        {
-            ControlButton.Visible = !modal;
-            if (modal) CloseControlPanel();
-        };
-        _controlPanel.AiToggled += (id, on) => InEncounter(() =>
-        {
-            if (CommandableHero(id) is not { } hero) return;
-            _session.SetAiToggle(hero, on);
-            RefreshControlPanel();
-            RefreshBarVisibility();
-        });
-        _controlPanel.AutoReactToggled += (id, on) =>
-        {
-            if (CommandableHero(id) is not { } hero) return;
-            _session.SetAutoReactions(hero, on);
-            RefreshControlPanel();
-        };
-        _controlPanel.StagingChanged += () => ClearStagedOrder();
-        _controlPanel.OverviewPressed += () => { if (!_tacticalHud.ModalActive && !_tacticalFinished) _cameraRig.ToggleOverview(); };
+        HeroFaces.AutobattleToggled += SetAutobattle;
+        HeroFaces.AllToggled += SetAllPlayerAi;
+        hud.ModalChanged += _ => RefreshControlLock();
+        _input.OverviewRequested += () => { if (!_tacticalHud.ModalActive && !_tacticalFinished) _cameraRig.ToggleOverview(); };
+    }
+
+    /// <summary>Leave one hero to the AI, or take it back. The session's AutobattleChanged refreshes the HUD.</summary>
+    private void SetAutobattle(int heroId, bool on) => InEncounter(() =>
+    {
+        if (CommandableHero(heroId) is { } hero) _session.SetAiToggle(hero, on);
+    });
+
+    private void SetActorAutobattle(bool on)
+    {
+        if (_session?.CurrentActor is { } actor) SetAutobattle(actor.UniqueId, on);
+    }
+
+    private void OnAutobattleChanged()
+    {
+        _strip.Rebuild();
+        RefreshBarVisibility();
     }
 
     private PF2e.Core.ICharacter? CommandableHero(int id)
         => _session?.Team1.FirstOrDefault(h => h.UniqueId == id && _session.CanCommand(h));
 
-    /// <summary>One row per hero the player may command.</summary>
-    private void RefreshControlPanel()
-    {
-        if (_session == null) return;
-        _controlPanel.Render(_session.Team1.Where(_session.CanCommand)
-            .Select(h => new ControlRowView(h.UniqueId, h.Name, _session.IsAiToggled(h), _session.IsAutoReactions(h)))
-            .ToList());
-    }
-
     /// <summary>A tutorial restriction that does not name Control, or <see cref="TutorialHooks.ControlLocked"/>,
-    /// disables the button and closes the panel.</summary>
+    /// locks the faces; a modal locks the Journal button too.</summary>
     private void RefreshControlLock()
     {
-        bool locked = _session?.Tutorial is { } hooks && !hooks.IsCommandAllowed(TutorialHooks.ControlCommand);
-        ControlButton.Disabled = locked;
-        if (locked) CloseControlPanel();
+        bool modal = _tacticalHud.ModalActive;
+        HeroFaces.Journal.Disabled = modal;
+        HeroFaces.Locked = modal || (_session?.Tutorial is { } hooks && !hooks.IsCommandAllowed(TutorialHooks.ControlCommand));
     }
 
-    private void CloseControlPanel()
+    /// <summary>Automatic reactions at the start of a fight: the player's option for each hero the
+    /// player commands. Off leaves what the host set.</summary>
+    private void ApplyAutoReactions()
     {
-        ControlButton.SetPressedNoSignal(false);
-        _controlPanel.Close();
+        _autoReactions = UserSettings.AutoReactions;
+        if (_autoReactions) SetAutoReactions(true);
+    }
+
+    private void SetAutoReactions(bool on)
+    {
+        if (_session == null) return;
+        foreach (var hero in _session.Team1.Where(_session.CanCommand)) _session.SetAutoReactions(hero, on);
+    }
+
+    /// <summary>An option changed: apply what it changes in the running fight.</summary>
+    private void ApplyOrderSettings()
+    {
+        if (_autoReactions != UserSettings.AutoReactions) SetAutoReactions(_autoReactions = UserSettings.AutoReactions);
+        if (_planOrders == UserSettings.PlanOrders) return;
+        _planOrders = UserSettings.PlanOrders;
+        if (_session != null) ClearStagedOrder();
     }
 }

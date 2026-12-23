@@ -8,10 +8,11 @@ namespace Ungilded.Combat;
 
 internal static class ClassAi
 {
-    internal static async Task Act(ICharacter actor,PlayerActionExecutor executor)
+    /// <param name="stopped">Asked before each action; true leaves the rest of the turn alone.</param>
+    internal static async Task Act(ICharacter actor,PlayerActionExecutor executor,Func<bool> stopped)
     {
         var feature=WayfarerFeature.Find(actor);
-        if (feature==null) { await FeatAi.Act(actor,executor); return; }
+        if (feature==null) { await FeatAi.Act(actor,executor,stopped); return; }
         var state=WayfarerFeature.State(actor);
         string[] sequence=feature.Class switch
         {
@@ -24,7 +25,7 @@ internal static class ClassAi
         };
         foreach (string id in sequence)
         {
-            if (actor.Health?.IsAlive!=true) return;
+            if (actor.Health?.IsAlive!=true || stopped()) return;
             var action=new ClassAction(ClassActions.All.Single(a=>a.Id==id));
             if (action.Spec.Range==0)
             {
@@ -32,11 +33,11 @@ internal static class ClassAi
                 continue;
             }
             var targets=CombatantQuery.TargetsInRange(executor.Runtime?.World.Registry,actor,action.Spec.Range,!action.Spec.Ally)
-                .Where(t=>action.CanPerform(actor,t));
+                .Where(t=>action.CanPerform(actor,t) && !PF2e.Utilities.EmotionSaveRules.IsImmune(t,action));
             if (action.Spec.Ally) targets=targets.Where(t=>t.Health.CurrentHP<t.Health.MaxHP/2);
             var target=targets.OrderBy(t=>action.Spec.Ally?t.Health.HealthPercentage:PF2e.Utilities.AreaCalculator.GetPF2eDistance(actor.GridPosition,actor.TileWidth,t.GridPosition,t.TileWidth)).FirstOrDefault();
             if (target!=null) await executor.ExecuteSkillAction(actor,id,target.GridPosition);
         }
-        await FeatAi.Act(actor,executor);
+        await FeatAi.Act(actor,executor,stopped);
     }
 }

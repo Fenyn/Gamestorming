@@ -107,6 +107,7 @@ public partial class CombatSmokeSpike : SpikeBase
         if (!scene.IsPlayerTurn) return;
         var actor = session.CurrentActor!;
 
+        foreach (var unit in new[] { session.Team1[0], session.Team2[0] }) await CheckPushed(scene, unit);
         if (BestiaryRun)
             await CheckBestiary(scene, Headless || shotPath.Length == 0 ? "" : shotPath.GetBaseDir().PathJoin("combat_smoke_bestiary.png"));
         if (TorchRun) await CheckTorch(scene, Headless || shotPath.Length == 0 ? "" : shotPath.GetBaseDir().PathJoin("combat_smoke_torch.png"));
@@ -121,8 +122,6 @@ public partial class CombatSmokeSpike : SpikeBase
             if (areaShot.Length > 0) await CaptureAreaColors(scene, shotPath.GetBaseDir().PathJoin(areaShot));
             string menuGroup = OS.GetEnvironment("UNGILDED_SMOKE_MENU_GROUP");
             if (menuGroup.Length > 0) await CaptureMenuGroup(scene, menuGroup, shotPath.GetBaseDir().PathJoin("combat_smoke_menu.png"));
-            if (OS.GetEnvironment("UNGILDED_SMOKE_CONTROL").Length > 0)
-                await CaptureControlPanel(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_control.png"));
             if (OS.GetEnvironment("UNGILDED_SMOKE_LAYERS").Length > 0)
                 await CaptureLayers(scene, shotPath.GetBaseDir().PathJoin("combat_smoke_layers.png"));
             if (OS.GetEnvironment("UNGILDED_SMOKE_GREASE").Length > 0)

@@ -39,9 +39,8 @@ public partial class CutsceneSpike
 
     private void WatchFlavor(CutsceneSet set)
     {
-        if ((set.Stage.Look?.Dressing as SewerDressing)?.TorchesEnabled == true)
-            Check($"{_case}: the set's torches carry motes ({set.MoteTorches})", set.MoteTorches > 0);
-        else GD.Print($"[{_case}] torches off, no mote check");
+        int torches = (set.Stage.Look?.Dressing as SewerDressing)?.Torches.Count ?? 0;
+        Check($"{_case}: no torch burns on the set ({torches})", torches == 0);
         set.SpeakerHopped += actor =>
         {
             _hops.Add(actor);

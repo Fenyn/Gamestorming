@@ -11,6 +11,7 @@ namespace Ungilded.Combat;
 public partial class TurnStripProjector : Node
 {
     [Export] public TurnOrderBar TurnBar { get; set; } = null!;
+    [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
     [Export] public EncounterOwner Encounter { get; set; } = null!;
     [Export] public CombatBoard Board { get; set; } = null!;
 
@@ -91,10 +92,25 @@ public partial class TurnStripProjector : Node
         _round = session.RoundNumber + 1;
         _conditionsDirty = false;
         TurnBar.Render(views, _wrap, _round);
+        NumberPlates();
+        _rows = views;
+        RenderFaces(session);
+        return true;
+    }
+
+    /// <summary>The heroes the player commands, in party order, with the HP the board has shown.</summary>
+    private void RenderFaces(CombatSession session) => HeroFaces.Render(session.Team1.Where(session.CanCommand)
+        .Select(hero => new HeroFaceView(hero.UniqueId, hero.Name, UnitPortraits.For(hero.Id, ""),
+            RowUnit(hero.UniqueId)?.ShownHp ?? hero.Health?.CurrentHP ?? 0, hero.Health?.MaxHP ?? 0,
+            session.IsAiToggled(hero), hero.Health?.IsDead == true))
+        .ToList());
+
+    public override void _Ready() => TurnBar.RowsRefitted += NumberPlates;
+
+    private void NumberPlates()
+    {
         foreach (var (id, visual) in Board.Units)
             visual.SetTimelineNumber(TurnBar.Numbers.TryGetValue(id, out int number) ? number : 0);
-        _rows = views;
-        return true;
     }
 
     private UnitView ViewFor(CombatSession session, PF2e.TurnManagement.TurnEntry entry, ICharacter? current, bool delayed = false)
@@ -113,6 +129,7 @@ public partial class TurnStripProjector : Node
             IsDead = c.Health != null && c.Health.IsDead,
             IsDelayed = delayed,
             IsPickable = _pickIds.Contains(c.UniqueId),
+            Autobattle = session.IsAutobattling(c),
             Initiative = entry.Initiative,
             Hp = Board.Units.ShownHp(c) ?? c.Health?.CurrentHP ?? 0,
             MaxHp = c.Health?.MaxHP ?? 0,
@@ -146,6 +163,7 @@ public partial class TurnStripProjector : Node
         _rows = next;
         RenderCount++;
         TurnBar.Render(next, _wrap, _round);
+        if (Session is { } session) RenderFaces(session);
     }
 
     private static bool SameMarks(IReadOnlyList<ConditionMarkView> a, IReadOnlyList<ConditionMarkView> b)

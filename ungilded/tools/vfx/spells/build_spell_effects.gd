@@ -5,6 +5,7 @@ const SOURCE: String = "res://PolyBlocks/EffectBlocks/assets/"
 const Accents = preload("res://tools/vfx/spells/spell_accents.gd")
 const Bursts = preload("res://tools/vfx/spells/spell_bursts.gd")
 const Layers = preload("res://tools/vfx/spells/spell_layers.gd")
+const Hd = preload("res://tools/vfx/spells/hd/build.gd")
 const FAMILIES: Dictionary = {
 	"fire": ["explosions/explosion_light", 1.2, 1.6, 0.12],
 	"fire-burst": ["fire/fire_heavy", 0.75, 1.8, 0.35],
@@ -171,10 +172,13 @@ func _initialize() -> void:
 		build_link(family)
 		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '_link.tscn" id="' + family + '_link"]')
 		link_entries.append('"' + family + '": ExtResource("' + family + '_link")')
+	var hd_effects: Array[String] = []
+	Hd.register(lines, hd_effects, link_entries)
 	lines.append('\n[resource]\nscript = ExtResource("library")\nLinks = Dictionary[String, PackedScene]({' + ", ".join(link_entries) + '})\nEffects = Dictionary[String, PackedScene]({')
 	var entries: Array[String] = []
 	for family: String in FAMILIES:
 		entries.append('"' + family + '": ExtResource("' + family + '")')
+	entries.append_array(hd_effects)
 	lines.append(",\n".join(entries))
 	lines.append("})\n")
 	var file: FileAccess = FileAccess.open(OUTPUT + "spell_effects.tres", FileAccess.WRITE)

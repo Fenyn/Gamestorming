@@ -59,7 +59,7 @@ public partial class SewerOozeSpriteSpike : SpikeBase
         Check("Sewer Ooze combat token spawns", visual != null);
         if (visual == null) return;
         var body = visual.GetNode<BillboardSpriteAnimator>("%Sprite");
-        Check("Sewer Ooze draws its own frame", body.Texture?.ResourcePath.EndsWith("/sewer_ooze/base.png") == true);
+        Check("Sewer Ooze draws its own frame", body.Texture?.ResourcePath.Contains("/sewer_ooze/idle_") == true);
         await WaitSeconds(SettleSeconds);
 
         if (!Headless)

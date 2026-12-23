@@ -19,6 +19,10 @@ internal abstract class EncounterScript
     /// <summary>True ends a hero's turn at 0 actions. Encounter 1 keeps it open to teach End Turn.</summary>
     public virtual bool AutoEndTurn => true;
 
+    /// <summary>True keeps the heroes off autobattle and automatic reactions
+    /// (<see cref="TutorialHooks.ControlLocked"/>): the taught steps wait for the player's own orders.</summary>
+    public virtual bool LocksControl => true;
+
     public void Arm(EncounterStage stage)
     {
         S = stage;

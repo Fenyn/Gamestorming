@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3]
+
+; The top of the combat corner: hero faces, then autobattle for the whole party over the Journal
+; button. HeroFaceStrip fills Faces.
+
+[ext_resource type="Script" path="res://scripts/ui/HeroFaceStrip.cs" id="1_strip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hero_face.tscn" id="2_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icons/fast_forward.png" id="3_auto"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icons/book_open.png" id="4_book"]
+
+[sub_resource type="StyleBoxFlat" id="lit"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.901961, 0.862745, 0.776471, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.980392, 0.921569, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HeroFaceStrip" type="HBoxContainer" node_paths=PackedStringArray("Faces", "AutobattleAll", "Journal")]
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+script = ExtResource("1_strip")
+FaceScene = ExtResource("2_face")
+Faces = NodePath("Faces")
+AutobattleAll = NodePath("Buttons/AutobattleAll")
+Journal = NodePath("Buttons/Journal")
+
+[node name="Faces" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="AutobattleAll" type="Button" parent="Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(56, 49)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"HudButton"
+theme_override_colors/icon_pressed_color = Color(0.054902, 0.070588, 0.082353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.054902, 0.070588, 0.082353, 1)
+theme_override_constants/icon_max_width = 32
+theme_override_styles/pressed = SubResource("lit")
+theme_override_styles/hover_pressed = SubResource("lit")
+toggle_mode = true
+icon = ExtResource("3_auto")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Journal" type="Button" parent="Buttons"]
+texture_filter = 1
+custom_minimum_size = Vector2(56, 49)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"HudButton"
+theme_override_constants/icon_max_width = 32
+icon = ExtResource("4_book")
+icon_alignment = 1
+expand_icon = true

@@ -15,6 +15,10 @@ public partial class JournalFactsGrid : GridContainer
     /// <summary>How many times a pulse swings to the focus colour and back.</summary>
     [Export] public int PulseRepeats { get; set; } = 2;
 
+    /// <summary>Above 0, the facts keep to one line each and stand in one row when that fits this
+    /// width, else in two columns. 0 leaves the columns as authored.</summary>
+    [Export] public float FitWidth { get; set; }
+
     private const string FontColor = "font_color";
     private const string FontColorOverride = "theme_override_colors/font_color";
 
@@ -30,7 +34,7 @@ public partial class JournalFactsGrid : GridContainer
             foreach (var _ in facts)
                 AddChild(new Label
                 {
-                    AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                    AutowrapMode = FitWidth > 0 ? TextServer.AutowrapMode.Off : TextServer.AutowrapMode.WordSmart,
                     SizeFlagsHorizontal = SizeFlags.ExpandFill,
                     MouseFilter = MouseFilterEnum.Ignore,
                 });
@@ -41,6 +45,14 @@ public partial class JournalFactsGrid : GridContainer
             label.Text = facts[i].Text;
             label.ThemeTypeVariation = facts[i].Known ? "" : ThemeNames.HintLabel;
         }
+        if (FitWidth > 0) FitColumns();
+    }
+
+    private void FitColumns()
+    {
+        float width = GetThemeConstant("h_separation") * (GetChildCount() - 1);
+        foreach (var child in GetChildren()) width += ((Control)child).GetCombinedMinimumSize().X;
+        Columns = width <= FitWidth ? Mathf.Max(1, GetChildCount()) : 2;
     }
 
     /// <summary>Swing the text colour of fact <paramref name="index"/> to the focus colour and back.

@@ -42,6 +42,19 @@ internal static partial class ForecastBuilder
             && BestiaryGate.Known(knowledge, target, CreatureKnowledgeField.Immunities);
     }
 
+    /// <summary>The result against a creature immune to one of the action's traits. An immunity of its stat block counts once the
+    /// bestiary knows it; until then the forecast reads as it does for any other creature.</summary>
+    private static ResultBlock? Immune(ICharacter actor, ICharacter target, BaseAction action)
+        => ImmuneTo(actor, target, action) is { } trait
+            ? new ResultBlock(null, null, new[] { new ResultPart(ImmuneLabel, trait) }, null, ImmuneLabel, action.ActionName, EffectCaption, LabelStrip: false)
+            : null;
+
+    private static string? ImmuneTo(ICharacter actor, ICharacter target, BaseAction action)
+        => target.DefenseProfile?.BlockingTrait(action.Traits, grantedOnly: !ImmunitiesKnown(actor, target));
+
+    private static bool ImmunitiesKnown(ICharacter actor, ICharacter target)
+        => target.TeamId == actor.TeamId || BestiaryGate.Known(BestiaryGate.KnowledgeOf(actor), target, CreatureKnowledgeField.Immunities);
+
     /// <summary>The target's HP loss for the HP bars; null while its HP is masked or nothing is dealt.</summary>
     private static HpChange? HpLoss(ICharacter actor, ICharacter target, DamageRange range)
         => HpChangeOf(actor, target, range, healing: false);
@@ -57,7 +70,7 @@ internal static partial class ForecastBuilder
     /// <summary>What each degree of the skill check does, from Core. The rest value is the success effect.</summary>
     private static ResultBlock? SkillResult(ICharacter actor, ICharacter target, SkillActionBase skill)
     {
-        var perDegree = PerDegree(skill.PreviewDegreeEffects(actor, target));
+        var perDegree = PerDegree(skill.PreviewDegreeEffects(actor, target, hidesOwnImmunities: !ImmunitiesKnown(actor, target)));
         if (perDegree.All(e => e == null)) return null;
         string? rest = perDegree[(int)DegreeOfSuccess.Success]?.Full ?? perDegree[(int)DegreeOfSuccess.CriticalSuccess]?.Full;
         return new ResultBlock(null, null, Array.Empty<ResultPart>(), perDegree, rest, skill.ActionName, EffectCaption, LabelStrip: true);
@@ -102,6 +115,7 @@ internal static partial class ForecastBuilder
 
     private static string MapHover(int value) => $"The multiple attack penalty for this attack is {value}.";
 
+    private const string ImmuneLabel = "Immune";
     private const string RangeLabel = "Range";
     private const string CritLabel = "Crit";
     private const string MoreMark = "+";

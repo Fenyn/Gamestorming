@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/SpriteThrow.cs" id="1_throw"]
+[ext_resource type="Texture2D" path="res://assets/fx/spider_net/net.png" id="2_net"]
+
+[node name="SpiderNet" type="Node3D"]
+script = ExtResource("1_throw")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+billboard = 1
+render_priority = 1
+texture = ExtResource("2_net")
+hframes = 6

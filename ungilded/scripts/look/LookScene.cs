@@ -58,6 +58,35 @@ public partial class LookScene : Node3D
     /// the look declares otherwise: an open-air look in daylight declares bright light.</summary>
     [Export] public PF2e.Data.LightLevel AmbientLight { get; set; } = PF2e.Data.LightLevel.Darkness;
 
+    /// <summary>The cool light that keeps unlit stone readable.</summary>
+    [Export] public DirectionalLight3D? KeyLight { get; set; }
+
+    /// <summary>The key light's energy on a battle board no torch lights (<see cref="TorchMode.RulesOnly"/>).</summary>
+    [Export] public float LanternKeyEnergy { get; set; } = 0.3f;
+
+    /// <summary>Raise the key light for a board only the party's lantern lights, or put it back.</summary>
+    public void LightForLantern(bool lanternOnly)
+    {
+        if (KeyLight == null) return;
+        _authoredKey ??= KeyLight.LightEnergy;
+        _boardKey = lanternOnly ? LanternKeyEnergy : _authoredKey.Value;
+        KeyLight.LightEnergy = _boardKey;
+    }
+
+    /// <summary>The key light's energy while a camera flight crosses a floor no torch lights.</summary>
+    [Export] public float FlightKeyEnergy { get; set; } = 0.6f;
+
+    /// <summary>Blend the key light from the board's own energy (0) to <see cref="FlightKeyEnergy"/> (1).</summary>
+    public void LightForFlight(float share)
+    {
+        if (KeyLight == null) return;
+        if (_authoredKey == null) LightForLantern(false);
+        KeyLight.LightEnergy = Mathf.Lerp(_boardKey, FlightKeyEnergy, share);
+    }
+
+    private float? _authoredKey;
+    private float _boardKey;
+
     /// <summary>Dress a freshly built board with this look's props.</summary>
     public void Dress(DressingContext context) => Dressing?.Dress(context, HaloShade);
 

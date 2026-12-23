@@ -48,6 +48,11 @@ public partial class FieldSegment
             Party.AddChild(follower);
             follower.PlaceBehind(at, inward);
             Companion = follower;
+            if (follower.Actor is { } bearer)
+            {
+                bearer.Lantern.LightsRoom = true;
+                bearer.Lantern.SpareHeroes();
+            }
         }
         Camera.Follow(walker, Plan.Screens[StartScreen].StartYaw);
         _yawSet = Camera.Yaw;

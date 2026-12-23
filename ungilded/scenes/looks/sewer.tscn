@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://b6q1wtajp15y8" path="res://assets/models/props/chest.glb" id="chest_model"]
 [ext_resource type="PackedScene" uid="uid://b2hse1kk2bno4" path="res://assets/models/props/ladder.glb" id="ladder_model"]
 [ext_resource type="PackedScene" uid="uid://cynhiaknxqbpf" path="res://assets/models/props/ladder_top.glb" id="ladder_top_model"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ladder_shaft.glb" id="ladder_shaft_model"]
 [ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="prop_mesh_shader"]
 
 [sub_resource type="Gradient" id="ambient_gradient"]
@@ -128,6 +129,7 @@ Wet = true
 [sub_resource type="Resource" id="board_puddle"]
 script = ExtResource("decor")
 Texture = ExtResource("tex_puddle_small")
+Tint = Color(0.34, 0.45, 0.4, 0.75)
 Size = 0.55
 Weight = 3.0
 Flat = true
@@ -136,6 +138,7 @@ Wet = true
 [sub_resource type="Resource" id="walk_puddle_large"]
 script = ExtResource("decor")
 Texture = ExtResource("tex_puddle_large")
+Tint = Color(0.34, 0.45, 0.4, 0.75)
 Size = 0.9
 Weight = 1.2
 Flat = true
@@ -226,10 +229,11 @@ Size = 0.7
 Weight = 2.0
 Flat = true
 
-[node name="SewerLook" type="Node3D" unique_id=1017514640 node_paths=PackedStringArray("Environment", "Post", "Dressing")]
+[node name="SewerLook" type="Node3D" unique_id=1017514640 node_paths=PackedStringArray("Environment", "Post", "Dressing", "KeyLight")]
 script = ExtResource("look")
 Environment = NodePath("WorldEnvironment")
 Post = NodePath("Post")
+KeyLight = NodePath("KeyLight")
 HaloDesaturate = 0.4
 HaloDarken = 0.9
 HaloFalloffMetres = 4.0
@@ -291,4 +295,5 @@ ArchOpeningShader = ExtResource("arch_opening_shader")
 ChestModel = ExtResource("chest_model")
 LadderModel = ExtResource("ladder_model")
 LadderTopModel = ExtResource("ladder_top_model")
+LadderShaftModel = ExtResource("ladder_shaft_model")
 DecorMeshShader = ExtResource("prop_mesh_shader")

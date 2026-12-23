@@ -105,6 +105,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         var setup = _script.Configure(battle.ToSetup(Player!, Friend!, enemies));
 
         ResetHooks();
+        Hooks.ControlLocked = _script.LocksControl;
         _stage = new EncounterStage(this)
         {
             Index = index,
@@ -228,8 +229,6 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         Hooks.ShowHiddenFieldsCallout(false);
         Hooks.ClearForcedDice();
         Hooks.ClearForcedReveals();
-        // The Prologue's fights are scripted: no hero goes to the AI or to automatic reactions.
-        Hooks.ControlLocked = true;
         if (Player != null) Hooks.ClearAutoPass(Player);
         if (Friend != null) Hooks.ClearAutoPass(Friend);
     }

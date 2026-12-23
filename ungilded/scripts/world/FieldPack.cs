@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using Ungilded.Data;
@@ -13,6 +14,7 @@ namespace Ungilded.World;
 /// One creature of a story pack on the field: it stands on its authored tile, still, until its
 /// story spot plays. Then it turns to the leader, shows <see cref="AlertEmote"/> and walks up to
 /// <see cref="StepTiles"/> tiles toward it along open floor, stopping <see cref="KeepMetres"/> short.
+/// One with a <see cref="Grate"/> stays out of sight until then and climbs out of it first.
 /// It never wanders, chases or touches; the spot's own fight is the encounter it previews. The host
 /// (<see cref="FieldSegment"/>) wires <see cref="ScreenId"/>, <see cref="Spot"/>,
 /// <see cref="Creature"/>, <see cref="Ground"/> and <see cref="IsOpen"/>.
@@ -27,6 +29,9 @@ public partial class FieldPack : Node3D
     /// <summary>Metres from the leader it stops at, so it never steps into the party.</summary>
     [Export] public float KeepMetres { get; set; } = 2f;
 
+    /// <summary>Metres it keeps from where the rest of its pack stops.</summary>
+    [Export] public float KeepApartMetres { get; set; } = 0.9f;
+
     [Export] public float StepSecondsPerTile { get; set; } = 0.35f;
 
     /// <summary>Spacing, metres, of the steps and of the floor samples along them.</summary>
@@ -36,6 +41,20 @@ public partial class FieldPack : Node3D
 
     /// <summary>Seconds the emote holds after it pops in.</summary>
     [Export] public float AlertEmoteHold { get; set; } = 1.2f;
+
+    /// <summary>Seconds after the spot plays before the first creature shows, while the camera turns to the grates.</summary>
+    [Export] public float ClimbLeadSeconds { get; set; } = 0.5f;
+
+    /// <summary>Seconds between two creatures out of one grate, so the first is clear before the next shows.</summary>
+    [Export] public float ClimbStaggerSeconds { get; set; } = 0.4f;
+
+    [Export] public float ClimbSeconds { get; set; } = 0.25f;
+
+    /// <summary>Metres under the floor it climbs from: its body's height, so none of it shows.</summary>
+    [Export] public float ClimbDepth { get; set; } = 1f;
+
+    /// <summary>Seconds per tile of the run from the grate to its tile.</summary>
+    [Export] public float ScurrySecondsPerTile { get; set; } = 0.18f;
 
     /// <summary>Rim and shadow that make it read on dark stone. Null draws the plain actor.</summary>
     [Export] public FieldCreatureLook? Look { get; set; }
@@ -54,6 +73,12 @@ public partial class FieldPack : Node3D
 
     /// <summary>True once it has stepped out for its spot.</summary>
     public bool SteppedOut { get; private set; }
+
+    /// <summary>Where the creature climbs out, a floor grate's centre, or null when it waits in view.</summary>
+    public Vector3? Grate { get; set; }
+
+    /// <summary>True while it is still under its grate, out of sight.</summary>
+    public bool Hiding => Grate != null && !SteppedOut;
 
     /// <summary>The creature's billboard, or null before <see cref="Spawn"/>.</summary>
     public CutsceneActor? Actor => _actor;
@@ -74,6 +99,7 @@ public partial class FieldPack : Node3D
         AddChild(_actor);
         _actor.Place(Vector2I.Zero, Vector3.Zero, facing);
         Look?.Apply(_actor);
+        if (Hiding) _actor.Visible = false;
     }
 
     /// <summary>Draw the sprite at <paramref name="shade"/> of the look's tint (1 in the lit room).</summary>
@@ -88,16 +114,22 @@ public partial class FieldPack : Node3D
     public void Face(Vector2 facing) => _actor?.Face(facing);
 
     /// <summary>Turn to <paramref name="leader"/>, show the emote and step toward it. The task ends
-    /// when it stands again.</summary>
-    public Task StepOut(Vector3 leader)
+    /// when it stands again. <paramref name="stops"/> holds where each of the
+    /// pack stops: its tile until it steps.</summary>
+    public Task StepOut(Vector3 leader, Dictionary<FieldPack, Vector3> stops)
     {
         SteppedOut = true;
         if (_actor == null) return Task.CompletedTask;
         var toward = new Vector2(leader.X - GlobalPosition.X, leader.Z - GlobalPosition.Z);
         _actor.Face(toward);
         _actor.ShowEmote(AlertEmote, AlertEmoteHold);
-        return _actor.Walk(Steps(leader), toward, StepSecondsPerTile);
+        var steps = Steps(leader);
+        while (steps.Count > 0 && stops.Any(s => s.Key != this && Apart(s.Value, GlobalPosition + steps[^1].World) < KeepApartMetres)) steps.RemoveAt(steps.Count - 1);
+        stops[this] = steps.Count > 0 ? GlobalPosition + steps[^1].World : GlobalPosition;
+        return _actor.Walk(steps, toward, StepSecondsPerTile);
     }
+
+    private static float Apart(Vector3 a, Vector3 b) => new Vector2(a.X - b.X, a.Z - b.Z).Length();
 
     /// <summary>Points every <see cref="StepSpacing"/> along the line to the leader, on the floor
     /// there, in the actor's local space: as far as <see cref="StepTiles"/>, short of
@@ -120,6 +152,28 @@ public partial class FieldPack : Node3D
             steps.Add(new ActorStep(new Vector2I(tile.x, tile.y), point - here));
         }
         return steps;
+    }
+
+    /// <summary>Climb out of the grate as number <paramref name="order"/> of those it hides and run to its tile.</summary>
+    public async Task ClimbOut(int order)
+    {
+        SteppedOut = true;
+        if (_actor is not { } actor || Grate is not { } grate) return;
+        var from = grate - GlobalPosition;
+        actor.Position = from + Vector3.Down * ClimbDepth;
+        actor.Face(new Vector2(-from.X, -from.Z));
+        var tween = CreateTween();
+        tween.TweenInterval(ClimbLeadSeconds + order * ClimbStaggerSeconds);
+        tween.TweenProperty(actor, "visible", true, 0.0);
+        tween.TweenProperty(actor, "position", from, ClimbSeconds).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+        var climbed = new TaskCompletionSource();
+        tween.Finished += () => climbed.TrySetResult();
+        void Left() => climbed.TrySetResult();
+        TreeExiting += Left;
+        await climbed.Task;
+        TreeExiting -= Left;
+        if (!IsInsideTree()) return;
+        await actor.Walk(new[] { new ActorStep(new Vector2I(Home.x, Home.y), Vector3.Zero) }, new Vector2(-from.X, -from.Z), ScurrySecondsPerTile);
     }
 
     /// <summary>Hold still on the frame it shows, as a fight starts.</summary>

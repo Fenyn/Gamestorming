@@ -26,6 +26,7 @@ public partial class ScreenPlanSpike
             var def = world.PlanOf(screen).Screens[screen];
             var from = def.Exits.First(e => e.Id == entry).Tile;
             var to = def.Exits.First(e => e.Id == next).Tile;
+            Check($"{screen}: floor joins {entry} to {next}", Reaches(def.Layout, from, to, default));
             foreach (var spot in def.Spots.Where(s => s.Kind is StorySpotKind.Cross or StorySpotKind.Enter))
             {
                 bool bypass = Reaches(def.Layout, from, to, spot);
@@ -66,7 +67,7 @@ public partial class ScreenPlanSpike
     }
 
     /// <summary>True when walkable floor joins <paramref name="from"/> to <paramref name="to"/>
-    /// without crossing <paramref name="spot"/>'s tiles.</summary>
+    /// without crossing <paramref name="spot"/>'s tiles or a drop.</summary>
     private static bool Reaches(MapLayout layout, PF2eVec from, PF2eVec to, ScreenSpotData spot)
     {
         bool InSpot(PF2eVec t) => t.x >= spot.Tile.x && t.y >= spot.Tile.y
@@ -84,7 +85,7 @@ public partial class ScreenPlanSpike
             foreach (var step in FloorPlan.Sides)
             {
                 var next = new PF2eVec(at.x + step.x, at.y + step.y);
-                if (InSpot(next) || !Walkable(next) || !seen.Add(next)) continue;
+                if (InSpot(next) || !Walkable(next) || FieldTide.EdgeDrop(layout, at, step) > 1 || !seen.Add(next)) continue;
                 queue.Enqueue(next);
             }
         }

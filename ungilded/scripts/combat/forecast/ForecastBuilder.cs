@@ -68,7 +68,7 @@ internal static partial class ForecastBuilder
         var warnings = new List<Warning>();
         var field = BestiaryGate.DefenceField(skill);
         var step = CheckStep(actor, target, check, check.SkillName, Short(check.DefenseLabel), field, 0, warnings, flagMap: true);
-        return new Forecast(skill.ActionName, target.Name, new[] { step }, SkillResult(actor, target, skill), warnings)
+        return new Forecast(skill.ActionName, target.Name, new[] { step }, Immune(actor, target, skill) ?? SkillResult(actor, target, skill), warnings)
         {
             TargetId = target.UniqueId,
         };
@@ -77,8 +77,8 @@ internal static partial class ForecastBuilder
     /// <summary>An action that rolls nothing: its primary effect when it names one, its description as the hover.</summary>
     private static Forecast NoRoll(ICharacter actor, ICharacter target, BaseAction action)
     {
-        ResultBlock? result = null;
-        if (action.PrimaryEffect is { } condition
+        var result = Immune(actor, target, action);
+        if (result == null && action.PrimaryEffect is { } condition
             && PF2e.Conditions.ConditionDatabase.Instance?.GetCondition(condition) is { } def)
             result = new ResultBlock(null, null, Array.Empty<ResultPart>(), null, def.DisplayName, action.ActionName, EffectCaption, false);
         return new Forecast(action.ActionName, target.Name, Array.Empty<RollStep>(), result, Array.Empty<Warning>())

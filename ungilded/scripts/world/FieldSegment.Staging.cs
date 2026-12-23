@@ -37,9 +37,12 @@ public partial class FieldSegment
     /// <summary>Fires with the contact point as a contact starts.</summary>
     public event Action<Vector3>? ContactStarted;
 
-    /// <summary>Frame a dialogue on the party and on the pack that stepped out last, if it still stands.</summary>
+    /// <summary>Frame a dialogue on the party and on the pack that stepped out last, if it still stands.
+    /// The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
     public void FrameDialogue()
     {
+        if (PartyHp is { } rows) rows.Quiet = true;
+        if (FrameDrowned()) return;
         var pack = SteppedOutPacks;
         if (pack.Count == 0)
         {
@@ -52,6 +55,7 @@ public partial class FieldSegment
     /// <summary>Give the camera back to the player after a dialogue or a contact, and clear the cut.</summary>
     public void ReleaseDialogue()
     {
+        if (PartyHp is { } rows) rows.Quiet = false;
         Camera.ReleaseHold();
         Camera.ReleaseDialogue();
         ContactCut.Clear();

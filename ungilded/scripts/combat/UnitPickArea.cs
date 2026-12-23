@@ -18,6 +18,9 @@ public partial class UnitPickArea : Area3D
     public const string PickGroup = "unit_sprite_picking";
     public System.Func<PF2eVec>? GridTile { get; set; }
     public Sprite3D? Sprite { get; set; }
+
+    /// <summary>The creature the sprite shows.</summary>
+    public PF2e.Core.ICharacter? Creature { get; set; }
     private readonly Dictionary<Texture2D, Bitmap> _images = new();
     private CollisionShape3D _shape = null!;
 

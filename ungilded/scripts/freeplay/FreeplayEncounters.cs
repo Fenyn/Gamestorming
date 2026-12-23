@@ -12,6 +12,10 @@ namespace Ungilded.Freeplay;
 
 public static class FreeplayEncounters
 {
+    /// <summary>Creatures a boss fight never picks at one threat level. A coordinator's choice of 2026-12-23
+    /// that Anthony has not confirmed: the Stonecaster left the party at 33% health there. Delete a row to undo it.</summary>
+    private static readonly (string Slug, int Threat)[] BarredBosses = { ("dwarf-stonecaster", 3) };
+
     public static CombatSetup Build(DataManager data, FreeplayRun run, IReadOnlyList<PF2eCharacter> party)
     {
         var node = run.Current ?? throw new InvalidOperationException("No encounter selected.");
@@ -21,7 +25,7 @@ public static class FreeplayEncounters
         var layout = MapGenerator.GenerateValidated(node.Biome, seed)
             ?? throw new InvalidOperationException("Could not generate the encounter map.");
         var setup = new CombatSetup { Layout = layout, BiomeId = node.Biome, RngSeed = seed, MapKey = run.MapKey(node),
-            PlayOutDownedRounds = true };
+            PlayOutDownedRounds = true, DiseasesThatLastDays = true };
         var allies = DeploymentPlanner.GetAnchors(layout, 0, party.Count);
         for (int i = 0; i < party.Count; i++) setup.Party.Add((party[i], allies[Math.Min(i, allies.Count - 1)]));
         foreach (var anchor in allies.Distinct())
@@ -34,6 +38,7 @@ public static class FreeplayEncounters
             string[] traits = node.Boss == "iron" ? new[] { "humanoid", "construct" } : new[] { "animal", "beast" };
             var themed = pool.Where(e => traits.Any(t => e.CreatureTraits?.HasTraitById(t) == true)).ToArray();
             if (themed.Length > 0) pool = themed;
+            pool = WithoutBarredBosses(pool, run.Threat);
         }
         if (pool.Length == 0) throw new InvalidOperationException("No supported encounter creatures are loaded.");
         int count = (boss ? 1 : 3) + Math.Clamp((run.Threat - 20) / 2, 0, 7);
@@ -49,6 +54,12 @@ public static class FreeplayEncounters
             setup.Enemies.Add((enemy, positions[Math.Min(i, positions.Count - 1)]));
         }
         return setup;
+    }
+
+    private static EnemyDefinition[] WithoutBarredBosses(EnemyDefinition[] pool, int threat)
+    {
+        var kept = pool.Where(e => !BarredBosses.Any(b => b.Threat == threat && b.Slug == CreatureSlug.Normalize(e.CreatureName))).ToArray();
+        return kept.Length > 0 ? kept : pool;
     }
 
     /// <summary>Imported creatures the current freeplay AI can field. Mitflit's printed innate

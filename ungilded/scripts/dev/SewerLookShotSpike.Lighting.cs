@@ -9,7 +9,7 @@ namespace Ungilded.Dev;
 
 public partial class SewerLookShotSpike
 {
-    /// <summary>Dolly of the two-hero shot, wide enough to take in the torch behind them.</summary>
+    /// <summary>Dolly of the two-hero shot, wide enough to take in the wall behind them.</summary>
     [Export] public float LitDolly { get; set; } = 0.7f;
 
     /// <summary>Heights above the Friend's feet, metres, where <c>[light]</c> samples his sprite.</summary>
@@ -39,16 +39,17 @@ public partial class SewerLookShotSpike
         PrintSamples("all", friend);
 
         var lights = GetTree().Root.FindChildren("*", nameof(Light3D), true, false).OfType<Light3D>().Where(l => l.Visible).ToList();
-        var lantern = friend.FindChildren("*", nameof(Sprite3D), true, false).OfType<HandLantern>().FirstOrDefault()?.Light;
-        var torches = lights.OfType<OmniLight3D>().Where(l => l.IsVisibleInTree() && l != lantern).ToList();
+        var lantern = friend.FindChildren("*", nameof(Sprite3D), true, false).OfType<HandLantern>().FirstOrDefault();
+        bool FromLantern(Light3D l) => lantern != null && (l == lantern.Light || l == lantern.RoomLight);
+        var torches = lights.OfType<OmniLight3D>().Where(l => l.IsVisibleInTree() && !FromLantern(l)).ToList();
         PrintTorchEnergy(torches, friend.GlobalPosition);
         if (!string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("UNGILDED_LIGHT_TERMS")))
-            await LightTerms(friend, lights, lantern);
+            await LightTerms(friend, lights, FromLantern);
         if (torches.Count > 0) await PoolShot(player, rig, torches);
         else GD.Print("[torch] none on the board, no pool shot");
     }
 
-    private async Task LightTerms(Node3D friend, List<Light3D> lights, Light3D? lantern)
+    private async Task LightTerms(Node3D friend, List<Light3D> lights, System.Func<Light3D, bool> fromLantern)
     {
         var environment = GetTree().Root.FindChildren("*", nameof(WorldEnvironment), true, false).OfType<WorldEnvironment>().First().Environment;
         float ambientEnergy = environment.AmbientLightEnergy;
@@ -57,8 +58,8 @@ public partial class SewerLookShotSpike
         {
             ["ambient"] = _ => false,
             ["key"] = l => l is DirectionalLight3D,
-            ["torch"] = l => l is OmniLight3D && l != lantern,
-            ["lantern"] = l => l == lantern,
+            ["torch"] = l => l is OmniLight3D && !fromLantern(l),
+            ["lantern"] = fromLantern,
         };
         foreach (var (term, keep) in terms)
         {

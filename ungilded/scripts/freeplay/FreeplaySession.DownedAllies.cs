@@ -39,6 +39,9 @@ public sealed partial class FreeplaySession
 
     private static readonly ConditionTimeOptions DownedRounds = new() { RecoveryChecks = true };
 
+    /// <summary>Between fights the heroes who can act help one with persistent damage.</summary>
+    private static readonly ConditionTimeOptions Helped = new() { AlliesHelp = true, HasHealersToolkit = Ungilded.Rules.HealersToolkit.Carries };
+
     private static bool Downed(PF2eCharacter hero)
         => !hero.Health.IsDead && (hero.Health.CurrentHP <= 0 || hero.Conditions.HasCondition(Condition.Dying));
 
@@ -123,13 +126,31 @@ public sealed partial class FreeplaySession
     /// goes down, or before the first round while one is dying; the rescue follows and the rest of the span passes. A
     /// rescued hero with persistent damage can go down again, and each time raises its wounded, so by RAW it dies at dying
     /// 4. The loop ends when the time is used up, the run is lost, or a pass and its rescue leave a hero down. Then a down
-    /// the span left (a poison stage at its very end) is rescued too. Call inside <see cref="Exploration"/>.</summary>
+    /// the span left (a poison stage at its very end) is rescued too. While a hero has a disease that hurts by the hour the
+    /// span passes ten minutes at a time, so another hero can treat the wounds. Call inside <see cref="Exploration"/>.</summary>
     private void PassConditionTime(TimeSpan elapsed)
     {
-        int left = (int)(elapsed.TotalMinutes * ConditionTime.RoundsPerMinute);
+        long end = Run.Hours * 60L + Run.PreparationMinutes;
+        var hpAtStart = Heroes.ToDictionary(hero => hero, hero => hero.Health.CurrentHP);
+        while (elapsed > TimeSpan.Zero)
+        {
+            bool slice = elapsed >= TreatWoundsActivity.Duration && Heroes.Any(hero => HasHourlyDamage(hero, now: false));
+            var part = slice ? TreatWoundsActivity.Duration : elapsed;
+            var care = slice ? DiseaseWoundCare(hpAtStart) : [];
+            foreach (var hero in Heroes) TemporaryImmunityRules.AdvanceTimers(hero, part);
+            PassConditionRounds((int)(part.TotalMinutes * ConditionTime.RoundsPerMinute));
+            if (!Run.Defeated) FinishDiseaseWoundCare(care, end - (long)elapsed.TotalMinutes);
+            elapsed -= part;
+        }
+        RecoverDownedHeroes();
+    }
+
+    private void PassConditionRounds(int left)
+    {
         while (left > 0 && !Run.Defeated)
         {
-            var passed = ConditionTime.PassRounds(Heroes, left);
+            var passed = ConditionTime.PassRounds(Heroes, left, Helped);
+            NotePersistentDamage(passed.PersistentDamage);
             left -= passed.RoundsPassed;
             if (passed.Down.Count == 0) break;
             // The party's rounds may run past the span's end; the run clock counts whole hours and stays as it is.

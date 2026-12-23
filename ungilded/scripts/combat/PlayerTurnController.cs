@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using PF2e.Conditions;
@@ -77,6 +78,26 @@ public sealed partial class PlayerTurnController
     private MovePlan? _plan;
     private HashSet<PF2eVec> _moveTiles = new();
     private readonly Dictionary<PF2eVec, ICharacter> _strikeTargets = new();
+
+    /// <summary>The creatures the aiming action can target; empty while it aims at squares or nothing aims.</summary>
+    private readonly HashSet<ICharacter> _aimed = new();
+
+    /// <summary>The creature <paramref name="tile"/> means in a map of legal targets.</summary>
+    private bool TargetAt(Dictionary<PF2eVec, ICharacter> targets, PF2eVec tile, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out ICharacter? target)
+    {
+        if (targets.TryGetValue(tile, out target) && _exec.Shared.On(tile).Count > 0) target = _exec.Shared.At(tile, targets.ContainsValue);
+        return target != null;
+    }
+
+    /// <summary>The creature under the pointer at <paramref name="tile"/>, for the card and the plates.</summary>
+    public ICharacter? CreatureAt(PF2eVec tile) => _exec.Query(() => _exec.GetSpellTargetAt(tile, _aimed));
+
+    /// <summary>Choose the other creature of the shared square under the pointer. False when there is none to choose.</summary>
+    public bool SwitchCreature() => _exec.Query(() => _exec.Shared.Switch(_aimed.Count > 0 ? _aimed.Contains : null));
+
+    /// <summary>True while the switch key would choose another creature under the pointer.</summary>
+    public bool CanSwitchCreature => _hoverTile is { } tile
+        && _exec.Shared.On(tile).Count(c => _aimed.Count == 0 || _aimed.Contains(c)) > 1;
 
     /// <summary>The held weapon the pending Strike uses; null for the equipped one.</summary>
     private PF2e.Equipment.WeaponInstance? _strikeWeapon;
@@ -219,6 +240,7 @@ public sealed partial class PlayerTurnController
             if (!Targetable(t)) continue;
             foreach (var tile in CreatureTargetTiles.For(t))
                 _strikeTargets[tile] = t;
+            _aimed.Add(t);
         }
         if (_strikeTargets.Count == 0) { Cancel(); return; }
         SetMode(PlayerTurnMode.SelectingStrike);
@@ -284,6 +306,7 @@ public sealed partial class PlayerTurnController
         _featTargetChoice = null;
         _featDestinationTiles.Clear();
         _featTargets.Clear();
+        _aimed.Clear();
         _plan = null;
         _moveTiles = new();
         _strikeTargets.Clear();

@@ -115,11 +115,12 @@ public partial class CombatSmokeSpike
             Caster = hero, Registry = bridge.Registry, Rank = 1, DC = 15, UseSpellDuration = false, SaveOnStart = false,
         });
         await WaitSeconds(SettleSeconds);
-        int rings = scene.RuleViews?.Auras.RingCount ?? 0;
-        Check($"the board draws the aura ring ({rings})", rings == 1);
+        int fields = scene.RuleViews?.Auras?.FieldCount ?? 0;
+        Check($"the board draws the aura ({fields})", fields == 1);
+        Check("a 10-foot aura covers no square further than that", scene.RuleViews!.Auras!.TilesOf("helpful").Count is > 1 and <= 21);
         Check("the aura capture saved", SaveViewportCapture(path, ShotSize) == Error.Ok);
         aura.End();
         await WaitSeconds(SettleSeconds);
-        Check("the ring goes when the aura ends", (scene.RuleViews?.Auras.RingCount ?? 0) == 0);
+        Check("the aura goes when it ends", (scene.RuleViews?.Auras?.FieldCount ?? 0) == 0);
     }
 }

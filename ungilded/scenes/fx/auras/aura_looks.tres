@@ -1,0 +1,241 @@
+[gd_resource type="Resource" script_class="AuraLooks" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/AuraLooks.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/fx/AuraLook.cs" id="2"]
+
+[sub_resource type="Resource" id="stench"]
+script = ExtResource("2")
+Tint = Color(0.4, 0.46, 0.12, 1)
+Rim = Color(0.68, 0.74, 0.26, 1)
+Motion = 0
+Fill = 0.34
+RimStrength = 0.45
+Speed = 0.3
+MotesPerSquare = 0.28
+MoteSize = 0.15
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="fetid_fumes"]
+script = ExtResource("2")
+Tint = Color(0.17, 0.16, 0.15, 1)
+Rim = Color(0.62, 0.55, 0.47, 1)
+Motion = 0
+Fill = 0.55
+RimStrength = 0.55
+Speed = 0.25
+MotesPerSquare = 0.9
+MoteSize = 0.26
+MoteRise = 0.35
+
+[sub_resource type="Resource" id="piteous_moan"]
+script = ExtResource("2")
+Tint = Color(0.36, 0.22, 0.52, 1)
+Rim = Color(0.66, 0.5, 0.86, 1)
+Motion = 1
+Fill = 0.3
+RimStrength = 0.5
+Speed = 0.8
+MotesPerSquare = 0.12
+MoteSize = 0.1
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="scarecrows_leer"]
+script = ExtResource("2")
+Tint = Color(0.55, 0.22, 0.07, 1)
+Rim = Color(0.92, 0.52, 0.18, 1)
+Motion = 1
+Fill = 0.26
+RimStrength = 0.5
+Speed = -0.5
+MotesPerSquare = 0.1
+MoteSize = 0.1
+MoteRise = 0.35
+
+[sub_resource type="Resource" id="frightful_presence"]
+script = ExtResource("2")
+Tint = Color(0.42, 0.05, 0.1, 1)
+Rim = Color(0.78, 0.16, 0.2, 1)
+Motion = 1
+Fill = 0.26
+RimStrength = 0.5
+Speed = 0.7
+MotesPerSquare = 0.08
+MoteSize = 0.12
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="luminescent_aura"]
+script = ExtResource("2")
+Tint = Color(0.95, 0.8, 0.42, 1)
+Rim = Color(1, 0.92, 0.62, 1)
+Motion = 2
+Fill = 0.12
+RimStrength = 0.35
+Speed = 0.2
+MotesPerSquare = 0.25
+MoteSize = 0.07
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="marshal_aura_fear"]
+script = ExtResource("2")
+Tint = Color(0.8, 0.6, 0.2, 1)
+Rim = Color(0.98, 0.82, 0.42, 1)
+Motion = 2
+Fill = 0.10
+RimStrength = 0.42
+Speed = 0.2
+MotesPerSquare = 0.12
+MoteSize = 0.07
+MoteRise = 0.35
+
+[sub_resource type="Resource" id="undying_conviction"]
+script = ExtResource("2")
+Tint = Color(0.2, 0.42, 0.36, 1)
+Rim = Color(0.45, 0.78, 0.66, 1)
+Motion = 2
+Fill = 0.12
+RimStrength = 0.42
+Speed = 0.2
+MotesPerSquare = 0.15
+MoteSize = 0.08
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="bless"]
+script = ExtResource("2")
+Tint = Color(0.95, 0.8, 0.42, 1)
+Rim = Color(1, 0.92, 0.62, 1)
+Motion = 2
+Fill = 0.12
+RimStrength = 0.45
+Speed = 0.2
+MotesPerSquare = 0.3
+MoteSize = 0.07
+MoteRise = 0.45
+
+[sub_resource type="Resource" id="bane"]
+script = ExtResource("2")
+Tint = Color(0.42, 0.08, 0.22, 1)
+Rim = Color(0.78, 0.24, 0.42, 1)
+Motion = 0
+Fill = 0.26
+RimStrength = 0.45
+Speed = 0.25
+MotesPerSquare = 0.2
+MoteSize = 0.09
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="angelic_halo"]
+script = ExtResource("2")
+Tint = Color(0.95, 0.9, 0.7, 1)
+Rim = Color(1, 0.98, 0.86, 1)
+Motion = 2
+Fill = 0.11
+RimStrength = 0.42
+Speed = 0.2
+MotesPerSquare = 0.3
+MoteSize = 0.07
+MoteRise = 0.45
+
+[sub_resource type="Resource" id="tempest_cloak"]
+script = ExtResource("2")
+Tint = Color(0.55, 0.72, 0.72, 1)
+Rim = Color(0.8, 0.95, 0.94, 1)
+Motion = 0
+Fill = 0.24
+RimStrength = 0.4
+Speed = 1.1
+MotesPerSquare = 0.8
+MoteSize = 0.08
+MoteRise = 0.2
+
+[sub_resource type="Resource" id="focusing_hum"]
+script = ExtResource("2")
+Tint = Color(0.25, 0.42, 0.7, 1)
+Rim = Color(0.5, 0.7, 0.95, 1)
+Motion = 1
+Fill = 0.24
+RimStrength = 0.45
+Speed = 0.9
+MotesPerSquare = 0.15
+MoteSize = 0.07
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="reapers_lantern"]
+script = ExtResource("2")
+Tint = Color(0.14, 0.24, 0.2, 1)
+Rim = Color(0.38, 0.66, 0.52, 1)
+Motion = 0
+Fill = 0.4
+RimStrength = 0.45
+Speed = 0.25
+MotesPerSquare = 0.6
+MoteSize = 0.11
+MoteRise = 0.4
+
+[sub_resource type="Resource" id="helpful"]
+script = ExtResource("2")
+Tint = Color(0.26, 0.48, 0.66, 1)
+Rim = Color(0.5, 0.76, 0.92, 1)
+Motion = 2
+Fill = 0.12
+RimStrength = 0.45
+Speed = 0.2
+MotesPerSquare = 0.2
+MoteSize = 0.07
+MoteRise = 0.35
+
+[sub_resource type="Resource" id="harmful"]
+script = ExtResource("2")
+Tint = Color(0.52, 0.22, 0.12, 1)
+Rim = Color(0.84, 0.44, 0.26, 1)
+Motion = 0
+Fill = 0.26
+RimStrength = 0.45
+Speed = 0.25
+MotesPerSquare = 0.2
+MoteSize = 0.09
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="other"]
+script = ExtResource("2")
+Tint = Color(0.42, 0.4, 0.5, 1)
+Rim = Color(0.7, 0.66, 0.8, 1)
+Motion = 2
+Fill = 0.12
+RimStrength = 0.42
+Speed = 0.2
+MotesPerSquare = 0.15
+MoteSize = 0.08
+MoteRise = 0.25
+
+[resource]
+script = ExtResource("1")
+Named = Dictionary[String, ExtResource("2")]({
+"stench": SubResource("stench"),
+"fetid-fumes": SubResource("fetid_fumes"),
+"piteous-moan": SubResource("piteous_moan"),
+"scarecrows-leer": SubResource("scarecrows_leer"),
+"frightful-presence": SubResource("frightful_presence"),
+"luminescent-aura": SubResource("luminescent_aura"),
+"marshal_aura_fear": SubResource("marshal_aura_fear"),
+"bless": SubResource("bless"),
+"bane": SubResource("bane"),
+"angelic-halo": SubResource("angelic_halo"),
+"tempest-cloak": SubResource("tempest_cloak"),
+"focusing-hum": SubResource("focusing_hum"),
+"reapers-lantern": SubResource("reapers_lantern"),
+"helpful": SubResource("helpful"),
+"harmful": SubResource("harmful"),
+"other": SubResource("other"),
+"inspiring_marshal_attack": SubResource("marshal_aura_fear"),
+"inspiring_marshal_save_mental": SubResource("marshal_aura_fear"),
+"air_of_authority": SubResource("marshal_aura_fear"),
+"undying-conviction": SubResource("undying_conviction"),
+"benediction": SubResource("bless"),
+"malediction": SubResource("bane"),
+"anointed-ground": SubResource("bless"),
+"trait:fear": SubResource("frightful_presence"),
+"trait:olfactory": SubResource("stench"),
+"trait:auditory": SubResource("piteous_moan"),
+"trait:light": SubResource("luminescent_aura"),
+"trait:divine": SubResource("bless")
+})

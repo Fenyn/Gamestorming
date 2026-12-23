@@ -19,7 +19,7 @@ public sealed record DestinationTactics(IReadOnlyList<ICharacter> Targets, strin
         bool terrain = GridSpatialRules.HasSpatialFeatures(grid);
         var weapon = WeaponAttackCalculator.ResolveWeapon(actor);
         var targets = enemies.Where(e => e.Health?.IsAlive == true
-            && FlankingCalculator.IsWithinReach(tile, actor.TileWidth, e.GridPosition, e.TileWidth, weapon.GetRangeInTiles())
+            && ReachRules.IsWithinReach(tile, actor.TileWidth, e.GridPosition, e.TileWidth, weapon.GetRangeInTiles())
             && (!terrain || spatial.HasLineOfSightFrom(tile, actor, e))).ToArray();
         var words = new List<string>();
         if (!weapon.IsRanged && targets.Any(e => FlankingRules.WouldFlankFrom(e, actor, tile, actor.TileWidth))) words.Add("Flank");
@@ -38,6 +38,6 @@ public sealed record DestinationTactics(IReadOnlyList<ICharacter> Targets, strin
         if (enemy.Health?.IsAlive != true || !BestiaryGate.Complete(BestiaryGate.KnowledgeOf(actor), enemy)) return false;
         var reactions = enemy.Features?.ActiveFeatures.OfType<IMovementReaction>();
         return reactions != null && reactions.Any(reaction => path.Take(System.Math.Max(0, path.Count - 1)).Any(tile =>
-            FlankingCalculator.IsWithinReach(enemy.GridPosition, enemy.TileWidth, tile, actor.TileWidth, reaction.GetReachTiles(enemy))));
+            ReachRules.IsWithinReach(enemy.GridPosition, enemy.TileWidth, tile, actor.TileWidth, reaction.GetReachTiles(enemy))));
     }
 }

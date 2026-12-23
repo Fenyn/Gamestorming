@@ -1,0 +1,56 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/AuraField.cs" id="1"]
+[ext_resource type="Shader" path="res://scenes/fx/auras/aura_ground.gdshader" id="2"]
+[ext_resource type="Shader" path="res://scenes/fx/auras/aura_mote.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ground"]
+render_priority = 1
+shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="mote"]
+shader = ExtResource("3")
+
+[sub_resource type="Curve" id="size"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="size_texture"]
+curve = SubResource("size")
+
+[sub_resource type="Gradient" id="life"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="life_texture"]
+gradient = SubResource("life")
+
+[sub_resource type="ParticleProcessMaterial" id="rise"]
+emission_shape = 4
+direction = Vector3(0, 1, 0)
+spread = 25.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("size_texture")
+color_ramp = SubResource("life_texture")
+
+[sub_resource type="QuadMesh" id="quad"]
+
+[node name="AuraField" type="Node3D" node_paths=PackedStringArray("Ground", "Motes")]
+script = ExtResource("1")
+Ground = NodePath("Ground")
+Motes = NodePath("Motes")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+layers = 4
+material_override = SubResource("ground")
+cast_shadow = 0
+
+[node name="Motes" type="GPUParticles3D" parent="."]
+material_override = SubResource("mote")
+cast_shadow = 0
+amount = 64
+lifetime = 2.6
+preprocess = 1.0
+visibility_aabb = AABB(-10, -10, -10, 120, 30, 120)
+process_material = SubResource("rise")
+draw_pass_1 = SubResource("quad")

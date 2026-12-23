@@ -110,7 +110,7 @@ public sealed class EidolonLink : IDisposable
     }
 
     public bool CanStrike(ICharacter? target) => CanAct && (target==null ||
-        FlankingCalculator.IsWithinReach(Eidolon.GridPosition,1,target.GridPosition,target.TileWidth,1));
+        ReachRules.IsWithinReach(Eidolon,target,1));
     /// <summary>Act Together with an eidolon Strike as the eidolon's part: once per round, in reach.</summary>
     public bool CanActTogether(ICharacter? target) => Companion.CanActTogether && CanStrike(target);
     /// <summary>Spend this round's Act Together. The caller pays the cost (<see cref="ActTogetherAction.PairCost"/>).</summary>

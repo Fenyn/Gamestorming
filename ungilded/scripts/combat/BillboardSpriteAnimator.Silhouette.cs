@@ -11,13 +11,13 @@ public partial class BillboardSpriteAnimator
     public bool HoverHighlighted { get; private set; }
 
     /// <summary>Colour of the see-through outline drawn where something hides the body.</summary>
-    public void SetSilhouetteColor(Color color) => _silhouette?.SetShaderParameter("silhouette_color", color);
+    public void SetSilhouetteColor(Color color) => SetOutline("silhouette_color", color);
 
     public void SetHoverHighlight(bool highlighted, Color color)
     {
         HoverHighlighted = highlighted;
-        _silhouette?.SetShaderParameter("hovered", highlighted);
-        _silhouette?.SetShaderParameter("hover_color", color);
+        SetOutline("hovered", highlighted);
+        SetOutline("hover_color", color);
     }
 
     private void ConfigureSilhouette()
@@ -44,11 +44,12 @@ public partial class BillboardSpriteAnimator
         float alpha = Texture == null || Erosion != null ? 0 : Modulate.A;
         if (Mathf.IsEqualApprox(alpha, _silhouetteAlpha)) return;
         _silhouetteAlpha = alpha;
-        _silhouette.SetShaderParameter("body_alpha", alpha);
+        SetOutline("body_alpha", alpha);
     }
 
     public override void _ExitTree()
     {
+        ClearRows();
         if (!_silhouetteConnected) return;
         RenderingServer.FramePreDraw -= RefreshSilhouette;
         _silhouetteConnected = false;

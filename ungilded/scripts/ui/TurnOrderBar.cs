@@ -118,12 +118,6 @@ public partial class TurnOrderBar : VBoxContainer
     /// <param name="wrapIndex">Index in <paramref name="units"/> where the next round starts; -1 for none.</param>
     public void Render(IReadOnlyList<UnitView> units, int wrapIndex = -1, int nextRound = 0)
     {
-        foreach (var child in _row.GetChildren())
-        {
-            _row.RemoveChild(child);
-            child.QueueFree();
-        }
-
         if (ChipScene == null)
         {
             GD.PushError("[TurnOrderBar] ChipScene is not assigned.");
@@ -140,10 +134,10 @@ public partial class TurnOrderBar : VBoxContainer
             if (i == wrapIndex) rows.Add(Divider(nextRound));
             _numbers[units[i].Id] = i + 1;
             _hps[units[i].Id] = units[i].Hp;
-            rows.Add(Chip(units[i], i + 1));
+            rows.Add(ChipFor(units[i], i + 1));
         }
         if (BottomUp) rows.Reverse();
-        foreach (var row in rows) _row.AddChild(row);
+        Place(rows);
         Cap();
     }
 
@@ -168,6 +162,53 @@ public partial class TurnOrderBar : VBoxContainer
     {
         var rows = _row.GetChildren().OfType<Control>();
         return BottomUp ? rows.Reverse() : rows;
+    }
+
+    /// <summary>Every tile made and still in use, with what it shows, including those <see cref="Cap"/> took
+    /// off the timeline. Building one costs about 2 ms and a render changes one or two, so the rest stay.</summary>
+    private readonly Dictionary<Control, (UnitView Unit, int Number)> _chips = new();
+
+    /// <summary>The tile that already shows <paramref name="unit"/>, with its number and HP brought up to date, or a new one.</summary>
+    private Control ChipFor(UnitView unit, int number)
+    {
+        foreach (var (chip, shown) in _chips)
+        {
+            if (!SameTile(shown.Unit, unit)) continue;
+            if (shown.Number != number) chip.GetNode<Label>("%Number").Text = number.ToString();
+            if (shown.Unit.Hp != unit.Hp) chip.GetNode<ProgressBar>("%HpBar").Value = Math.Clamp(unit.Hp, 0, Math.Max(1, unit.MaxHp));
+            _chips[chip] = (unit, number);
+            return chip;
+        }
+        var made = Chip(unit, number);
+        _chips[made] = (unit, number);
+        return made;
+    }
+
+    private static bool SameTile(UnitView a, UnitView b)
+        => a.Id == b.Id && a with { Conditions = b.Conditions, Hp = b.Hp } == b && a.Conditions.SequenceEqual(b.Conditions);
+
+    /// <summary>Show <paramref name="rows"/> in this order and free every other row.</summary>
+    private void Place(List<Control> rows)
+    {
+        foreach (var old in _row.GetChildren().OfType<Control>().Union(_chips.Keys).Except(rows).ToList()) Drop(old);
+        for (int i = 0; i < rows.Count; i++)
+        {
+            if (rows[i].GetParent() == null) _row.AddChild(rows[i]);
+            if (rows[i].GetIndex() != i) _row.MoveChild(rows[i], i);
+        }
+    }
+
+    private void Drop(Control row)
+    {
+        _chips.Remove(row);
+        if (row.GetParent() == _row) _row.RemoveChild(row);
+        row.QueueFree();
+    }
+
+    /// <summary>Tiles off the timeline have no parent to free them.</summary>
+    public override void _ExitTree()
+    {
+        foreach (var chip in _chips.Keys.Where(chip => chip.GetParent() == null).ToList()) Drop(chip);
     }
 
     private Control Chip(UnitView unit, int number)
@@ -276,10 +317,10 @@ public partial class TurnOrderBar : VBoxContainer
 
     private void RemoveRow(int index)
     {
-        var row = _row.GetChild(index);
+        var row = _row.GetChild<Control>(index);
         if (row.HasMeta(IdMeta)) _numbers.Remove(row.GetMeta(IdMeta).AsInt32());
-        _row.RemoveChild(row);
-        row.QueueFree();
+        if (_chips.ContainsKey(row)) _row.RemoveChild(row);
+        else Drop(row);
     }
 
     private static Color Faded(float alpha) => new Color(1, 1, 1, alpha);

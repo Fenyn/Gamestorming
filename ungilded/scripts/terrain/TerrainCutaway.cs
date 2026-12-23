@@ -52,7 +52,7 @@ public partial class TerrainCutaway : Node3D
     /// <summary>Tracked nodes that hide only while their wall is cut to sunken floor.</summary>
     private readonly HashSet<Node3D> _overSunk = new();
     private readonly List<MeshInstance3D> _meshes = new();
-    private readonly HashSet<(int X, int Y)> _occupied = new();
+    private HashSet<(int X, int Y)> _occupied = new(), _nextOccupied = new();
     private readonly List<Vector3> _figures = new();
 
     /// <summary>Open sections (<see cref="CutawayMap.SectionOf"/>) by the time their hold runs out.</summary>
@@ -235,12 +235,11 @@ public partial class TerrainCutaway : Node3D
     /// stub until the unit moves on.</summary>
     public void SetOccupied(IEnumerable<(int X, int Y)> boardTiles)
     {
-        var next = new HashSet<(int X, int Y)>();
+        _nextOccupied.Clear();
         foreach (var (x, y) in boardTiles)
-            next.Add((x - Mathf.RoundToInt(_origin.X), y - Mathf.RoundToInt(_origin.Y)));
-        if (next.SetEquals(_occupied)) return;
-        _occupied.Clear();
-        _occupied.UnionWith(next);
+            _nextOccupied.Add((x - Mathf.RoundToInt(_origin.X), y - Mathf.RoundToInt(_origin.Y)));
+        if (_nextOccupied.SetEquals(_occupied)) return;
+        (_occupied, _nextOccupied) = (_nextOccupied, _occupied);
         _occupiedChanged = true;
     }
 

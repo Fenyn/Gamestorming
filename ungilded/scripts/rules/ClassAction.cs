@@ -52,7 +52,7 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
         if (target != null)
         {
             if (target.Health?.IsDead != false || (Spec.Ally != (target.TeamId == actor.TeamId))) return false;
-            if (actor != target && !FlankingCalculator.IsWithinReach(actor.GridPosition,actor.TileWidth,target.GridPosition,target.TileWidth,SpellReach.ClassRange(actor,Spec))) return false;
+            if (actor != target && !ReachRules.IsWithinReach(actor,target,SpellReach.ClassRange(actor,Spec))) return false;
         }
         var s = WayfarerFeature.State(actor);
         return Spec.Id switch

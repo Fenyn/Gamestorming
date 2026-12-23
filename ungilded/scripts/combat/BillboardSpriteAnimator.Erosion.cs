@@ -19,7 +19,7 @@ public partial class BillboardSpriteAnimator
         set
         {
             _erosionProgress = value;
-            _lit?.SetShaderParameter(SpriteErosion.ProgressParameter, value);
+            SetLit(SpriteErosion.ProgressParameter, value);
         }
     }
 
@@ -46,6 +46,7 @@ public partial class BillboardSpriteAnimator
             Tint = Modulate,
         };
         Erosion.Apply(_lit, origin);
+        foreach (var row in _rows) if (row.Lit != null) Erosion.Apply(row.Lit, origin);
         _erosionProgress = 0f;
         RefreshSilhouette();
         return Erosion;

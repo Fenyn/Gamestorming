@@ -34,7 +34,7 @@ public class FreeplayDiseaseHostTests
     /// <summary>The disease a hero has after foes of this kind bite it in a fight; null when it has none.</summary>
     private static AfflictionDefinition? CaughtInAFight(PackLoader loader, string slug, bool allowed)
     {
-        var hero = Ungilded.Presets.PresetCharacters.BuildRecruit(1, teamId: 1);
+        var hero = Ungilded.Presets.PresetCharacters.BuildRecruit(8, teamId: 1);
         var definition = loader.Creatures.First(c => CreatureSlug.Normalize(c.CreatureName) == slug);
         var foe = CreatureFactory.Create(definition, 2);
         var session = new CombatSession();
@@ -44,8 +44,8 @@ public class FreeplayDiseaseHostTests
             using var entered = session.Runtime!.Enter();
             session.SetPresenter(_ => Task.CompletedTask);
             session.Runtime.World.Turns.StartEncounterWithFixedOrder(new List<ICharacter> { foe, hero });
-            // A 10 hits without a critical that would drop the hero; the save against the disease is a 2.
-            session.Runtime.Random.EnqueueD20(slug == "larval-ofalth" ? 10 : 19); session.Runtime.Random.EnqueueD20(2);
+            // A 20 hits, this hero outlasts any damage roll, and a 1 fails the save.
+            session.Runtime.Random.EnqueueD20(20); session.Runtime.Random.EnqueueD20(1);
             var jaws = foe.CreatureStats.Data.Strikes.ToList().FindIndex(s => s.FollowUps is { Length: > 0 });
             new PF2e.Actions.StrikeAction { CreatureStrikeIndex = jaws }.ExecuteWithResultAsync(foe, hero).GetAwaiter().GetResult();
             return AfflictionRules.Active(hero).FirstOrDefault()?.Definition;

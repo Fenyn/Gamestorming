@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/presentation/AuraFieldView.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/fx/auras/aura_field.tscn" id="2"]
+[ext_resource type="Resource" path="res://scenes/fx/auras/aura_looks.tres" id="3"]
+
+[node name="AuraFields" type="Node3D"]
+script = ExtResource("1")
+FieldScene = ExtResource("2")
+Looks = ExtResource("3")

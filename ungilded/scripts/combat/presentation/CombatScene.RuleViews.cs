@@ -23,7 +23,7 @@ public partial class CombatScene
     {
         if (_ruleViews == null)
         {
-            _ruleViews = new BoardRuleViews { Name = "RuleViews" };
+            _ruleViews = new BoardRuleViews { Name = "RuleViews", Auras = GetNode<AuraFieldView>("%AuraFields") };
             AddChild(_ruleViews);
         }
         _ruleViews.Begin(session, _board.Units, heights);

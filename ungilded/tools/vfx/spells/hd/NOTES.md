@@ -112,9 +112,22 @@ The rows under "Monster tricks" in `abilities.txt`, with their shapes in `tricks
 - Jaunt has a `+` row for where the creature comes out. The rules send no movement event for it, so it plays on `ActionUsed`.
 - Reactions and free abilities send `AbilityStarted` but no `ActionUsed`.
 - No effect on purpose: Reactive Strike, Scratch, Goblin Scuttle, Swim Away, Swift Leap, Scamper, Elf Step, Tighten Coils (it shows through Constrict) and Swarming Bites.
-- Not drawn yet: lasting auras such as Stench, and the scarecrow's lasting light.
+- Not drawn yet: the scarecrow's lasting light.
 - `--probe` on the test board sends the ability's event without its rules, for one the monster will not choose. `--grab`, `--prone`, `--awake`, `--hurt` and `--ally=` set up the others.
 - References, for study, all on itch.io: blood-fx (jasontomlee) and Super Pixel Blood (untiedgames) for bites, kiddolink's fourth pack for the holds, pimen and cyberek water for Jet, dreamypixelart for poison, free-game-assets for the trap.
+
+## Lasting auras
+
+`AuraFieldView` (`scenes/fx/auras/aura_fields.tscn`, in `combat.tscn`) draws every aura that is on. It reads the creatures' active features (`ISaveAuraProvider`, `IAuraProvider`, `LuminescentAuraFeature`) and `SpellAuras`.
+
+- The squares are the ones `AuraSystem` tests: `AreaCalculator.GetPF2eDistance` from the source's square. The aura follows the token square by square while it walks.
+- Looks are in `aura_looks.tres`, keyed by aura or spell id, then `trait:fear` and so on, then `helpful`, `harmful` or `other`. `Motion` is 0 for haze, 1 for rings, 2 for light.
+- Auras with the same look are drawn as one field, so two ghouls make one patch.
+- A hidden or swallowed creature shows no aura. An aura wider than 300 feet, one that only touches its owner, and one that fits nobody on the board stay off.
+- `SpellZoneMesh3D` no longer fills the squares of a spell aura. It still draws other zones.
+- The shader reads the board behind it and dims the aura in dark places.
+- To film one: `spell_vfx_range.tscn -- --hd-vfx-test --monster=harpy --spell=name --aura=stench`, or `--cast=bless,15`. `--start` is for an aura the monster has to begin, `--map=sewer` for a generated map.
+- References, for study, on itch.io: sanctumpixel (aura rings), ashishlko11 (haze), fellor and cyberek (poison motes).
 
 ## Known gaps
 

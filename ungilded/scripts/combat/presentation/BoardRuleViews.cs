@@ -35,7 +35,7 @@ public partial class BoardRuleViews : Node3D
 
     private static readonly (int dx, int dy)[] Cardinals = { (1, 0), (-1, 0), (0, 1), (0, -1) };
 
-    public AuraRingView Auras { get; private set; } = null!;
+    public AuraFieldView? Auras { get; set; }
     public SpellWallView Walls { get; private set; } = null!;
     public IllusoryObjectView Illusions { get; private set; } = null!;
 
@@ -63,10 +63,8 @@ public partial class BoardRuleViews : Node3D
     public override void _Ready()
     {
         _squares = new HighlightMeshes(HiddenEdgeWidth);
-        Auras = new AuraRingView { Name = "AuraRings" };
         Walls = new SpellWallView { Name = "SpellWalls" };
         Illusions = new IllusoryObjectView { Name = "IllusoryObjects" };
-        AddChild(Auras);
         AddChild(Walls);
         AddChild(Illusions);
     }
@@ -92,7 +90,7 @@ public partial class BoardRuleViews : Node3D
         _units = units;
         _height = height;
         _squares.SetHeightMap(height);
-        Auras.SetHeightMap(height);
+        Auras?.SetHeightMap(height);
         Walls.SetHeightMap(height);
         Illusions.SetHeightMap(height);
         session.EventPresented += _ => _tokensDirty = true;
@@ -122,7 +120,7 @@ public partial class BoardRuleViews : Node3D
         var units = tokens.Values.Where(GodotObject.IsInstanceValid).ToList();
 
         var zones = _session!.SpellZones?.Registry;
-        Auras.Draw(zones != null ? SpellAuras.In(zones) : System.Array.Empty<SpellAura>(), TokenFeet);
+        Auras?.Draw(zones != null ? SpellAuras.In(zones) : System.Array.Empty<SpellAura>(), _session.Grid, TokenOf);
         Walls.Tick(SpellWallRegistry.Find(runtime.Spatial), delta);
         if (_illusionsDirty)
         {
@@ -137,8 +135,8 @@ public partial class BoardRuleViews : Node3D
         RefreshTokens(units);
     }
 
-    private Vector3? TokenFeet(ICharacter c)
-        => _units?.For(c) is { } unit && GodotObject.IsInstanceValid(unit) ? unit.Position : null;
+    private UnitVisual3D? TokenOf(ICharacter c)
+        => _units?.For(c) is { } unit && GodotObject.IsInstanceValid(unit) ? unit : null;
 
     private void RefreshTokens(List<UnitVisual3D> units)
     {
@@ -159,6 +157,7 @@ public partial class BoardRuleViews : Node3D
             if (hovered) hoveredHidden++;
             if (presence == TokenPresence.SquareOnly) MarkSquares(c, hovered);
         }
+        Auras?.Scan(units);
         HoveredHiddenSquares = hoveredHidden;
         HiddenSquareCount = _squaresUsed;
         for (int i = _squaresUsed; i < _squarePool.Count; i++) _squarePool[i].Visible = false;
@@ -230,7 +229,8 @@ public partial class BoardRuleViews : Node3D
     private void Clear()
     {
         _drawing = false;
-        Auras.Draw(System.Array.Empty<SpellAura>(), _ => null);
+        Auras?.Scan(System.Array.Empty<UnitVisual3D>());
+        Auras?.Draw(System.Array.Empty<SpellAura>(), null, _ => null);
         Walls.Tick(null);
         Illusions.Draw(System.Array.Empty<IllusoryObject>(), PlayerTeam, System.Array.Empty<ICharacter>());
         foreach (var mi in _squarePool) mi.Visible = false;

@@ -6,13 +6,35 @@ namespace Ungilded.Combat;
 /// <summary>
 /// The normal page drawn beside a sprite frame: <c>idle_3.png</c> has <c>idle_3_n.png</c> in the
 /// same folder (tools/art/sprite_normals.py writes them). Each page loads once and is held, as
-/// <see cref="Ungilded.Data.EnemySpriteMap.Definition"/> holds its definitions.
+/// <see cref="Ungilded.Data.EnemySpriteMap.Definition"/> holds its definitions. That call also asks for
+/// the definition's pages ahead (<see cref="Preload"/>), so a frame drawn for the first time opens no file.
 /// </summary>
 public static class SpriteNormalPages
 {
     public const string Suffix = "_n";
 
     private static readonly Dictionary<string, Texture2D?> Pages = new();
+
+    /// <summary>Frames whose page a worker thread was asked for and nothing has drawn yet.</summary>
+    private static readonly HashSet<string> Requested = new();
+
+    /// <summary>False without a display: the stand-in renderer of a headless run is not safe to load images on from threads.</summary>
+    public static bool LoadsOnThreads { get; } = DisplayServer.GetName() != "headless";
+
+    /// <summary>Load the normal page of every frame of <paramref name="frames"/> on worker threads.</summary>
+    public static void Preload(SpriteFrames? frames)
+    {
+        if (frames == null || !LoadsOnThreads) return;
+        foreach (string clip in frames.GetAnimationNames())
+            for (int i = 0; i < frames.GetFrameCount(clip); i++)
+            {
+                string source = frames.GetFrameTexture(clip, i)?.ResourcePath ?? "";
+                if (source.Length == 0 || Pages.ContainsKey(source) || Requested.Contains(source)) continue;
+                string path = PathFor(source);
+                if (!ResourceLoader.Exists(path)) Pages[source] = null;
+                else if (ResourceLoader.LoadThreadedRequest(path) == Error.Ok) Requested.Add(source);
+            }
+    }
 
     /// <summary>The normal page of <paramref name="colour"/>, or null when the frame has none.</summary>
     public static Texture2D? For(Texture2D? colour)
@@ -21,7 +43,8 @@ public static class SpriteNormalPages
         if (source.Length == 0) return null;
         if (Pages.TryGetValue(source, out var cached)) return cached;
         string path = PathFor(source);
-        var page = ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
+        var page = Requested.Remove(source) ? ResourceLoader.LoadThreadedGet(path) as Texture2D
+            : ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
         Pages[source] = page;
         return page;
     }

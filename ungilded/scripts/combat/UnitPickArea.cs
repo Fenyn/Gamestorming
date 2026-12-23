@@ -40,8 +40,20 @@ public partial class UnitPickArea : Area3D
     public bool HitSprite(Camera3D camera, Vector3 origin, Vector3 direction, out float distance)
     {
         distance = 0;
-        var sprite = Sprite;
-        if (_shape.Disabled || !IsVisibleInTree() || sprite?.Texture == null || !sprite.IsVisibleInTree()) return false;
+        if (_shape.Disabled || !IsVisibleInTree()) return false;
+        if (Sprite is not BillboardSpriteAnimator { Rows.Count: > 0 } body) return HitSprite(Sprite, camera, origin, direction, out distance);
+        float nearest = float.MaxValue;
+        foreach (var row in body.Rows)
+            if (HitSprite(row, camera, origin, direction, out float depth)) nearest = Mathf.Min(nearest, depth);
+        if (nearest == float.MaxValue) return false;
+        distance = nearest;
+        return true;
+    }
+
+    private bool HitSprite(Sprite3D? sprite, Camera3D camera, Vector3 origin, Vector3 direction, out float distance)
+    {
+        distance = 0;
+        if (sprite?.Texture == null || !sprite.IsVisibleInTree()) return false;
         var right = camera.GlobalBasis.X;
         var up = camera.GlobalBasis.Y;
         if (sprite.Billboard == BaseMaterial3D.BillboardModeEnum.FixedY)

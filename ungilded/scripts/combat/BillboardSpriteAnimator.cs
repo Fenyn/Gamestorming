@@ -162,10 +162,10 @@ public partial class BillboardSpriteAnimator : Sprite3D
     }
 
     /// <summary>Fill the drawing with a colour for a spell's contact; alpha is the share, 0 for none.</summary>
-    public void SetStruck(Color colour) => _lit?.SetShaderParameter("struck", new Vector4(colour.R, colour.G, colour.B, colour.A));
+    public void SetStruck(Color colour) => SetLit("struck", new Vector4(colour.R, colour.G, colour.B, colour.A));
 
     /// <summary>Hide the drawing from the feet up; 0 shows all of it and 1 none.</summary>
-    public void SetUnseen(float share) => _lit?.SetShaderParameter("unseen", share);
+    public void SetUnseen(float share) => SetLit("unseen", share);
 
     private void RefreshLighting()
     {
@@ -198,6 +198,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _isHero = true;
         _enemyDefinition = null;
         BodyHeight = 0f;
+        ClearRows();
         _enemyAnimation.Clear();
         _enemyActing = false;
         _swing.Stop();
@@ -237,6 +238,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         Hframes = Vframes = 1;
         Frame = 0;
         BodyHeight = 0;
+        ClearRows();
         if (definition != null) PixelSize = definition.PixelSize;
         if (definition == null || definition.PixelSize <= 0 || !PlayEnemyAnimation(StanceClip(definition)))
         {
@@ -254,6 +256,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
             BodyHeight = (Texture.GetHeight() - definition.FootMarginPixels - image.GetUsedRect().Position.Y)
                 * definition.PixelSize + definition.VisualElevationMetres;
         ApplyFacing();
+        BuildRows(definition);
     }
 
     /// <summary>Play any authored clip. Missing movement clips fall back to the authored idle.</summary>

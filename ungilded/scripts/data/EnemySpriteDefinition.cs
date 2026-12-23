@@ -47,6 +47,11 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Clips for single Strikes and abilities. Anything without one plays the attack.</summary>
     [Export] public Godot.Collections.Array<EnemyActionClip> ActionClips { get; set; } = new();
 
+    /// <summary>Optional rows for a body that spreads over its squares, such as a swarm. Each stands at its own
+    /// depth, so a creature in those squares stands among them. <see cref="Frames"/> holds all rows in one
+    /// picture, for portraits and sizes, and is not drawn on the board.</summary>
+    [Export] public Godot.Collections.Array<EnemySpriteRow> Rows { get; set; } = new();
+
     /// <summary>Optional looping pose while the creature grabs or restrains someone. It stands in for the idle.</summary>
     [Export] public StringName HeldAnimation { get; set; } = "";
     /// <summary>Optional non-looping clip from the held pose back to rest.</summary>

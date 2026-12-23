@@ -49,6 +49,7 @@ public partial class DataManager : Node
     public override void _Ready()
     {
         Instance = this;
+        CodeWarmup.Start();
         // Engine code resolves its services only through an entered encounter runtime. A rule read
         // outside one throws and names its facade instead of reaching shared unbound state.
         EncounterRuntime.StrictAmbient = true;

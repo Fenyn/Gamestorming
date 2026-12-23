@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Ungilded.Terrain;
@@ -191,6 +192,7 @@ public partial class CombatScene : Node3D
             setup.GridWidth, setup.GridHeight);
         SpawnUnits();
         _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
+        Ungilded.Fx.SpellVfxWarmup.Prepare(SpellEffects, session.Team1.Concat(session.Team2));
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);
         NoteIntroFoes();
@@ -284,16 +286,32 @@ public partial class CombatScene : Node3D
     {
         _session?.ReconcileOccupancy();
         if (_session != null && _terrain.Cutaway is { } cutaway)
-            cutaway.SetOccupied(_session.Team1.Concat(_session.Team2)
-                .Where(u => u.Health is not { IsDead: true })
-                .SelectMany(u => PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(u.GridPosition, u.TileWidth))
-                .Select(t => (t.x, t.y)));
+        {
+            _standing.Clear();
+            AddStanding(_session.Team1);
+            AddStanding(_session.Team2);
+            cutaway.SetOccupied(_standing);
+        }
         foreach (var unit in _board.Units.Values) unit.RefreshHold();
         _strip.Tick(delta);
         _cards.LayoutBand();
         if (_session != null) _plates.Layout();
         _placement.Layout();
     });
+
+    /// <summary>The tiles living creatures stand on, refilled every frame.</summary>
+    private readonly List<(int X, int Y)> _standing = new();
+
+    private void AddStanding(IEnumerable<ICharacter> team)
+    {
+        foreach (var unit in team)
+        {
+            if (unit.Health is { IsDead: true }) continue;
+            for (int x = 0; x < unit.TileWidth; x++)
+                for (int y = 0; y < unit.TileWidth; y++)
+                    _standing.Add((unit.GridPosition.x + x, unit.GridPosition.y + y));
+        }
+    }
 
     private void SpawnUnits()
     {

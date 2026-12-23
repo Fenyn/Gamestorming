@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/dev/PrologueContentSpike.cs" id="1_spike"]
 [ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2_combat"]
@@ -41,10 +41,18 @@
 [ext_resource type="Resource" path="res://assets/sprites/enemies/otyugh/sprite.tres" id="art_otyugh"]
 [ext_resource type="Resource" path="res://assets/sprites/enemies/ogre_glutton/sprite.tres" id="art_ogre_glutton"]
 [ext_resource type="Resource" path="res://assets/sprites/enemies/spider_base/sprite.tres" id="art_spider_base"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/dire_wolf_base/sprite.tres" id="art_dire_wolf_base"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/wolf_base/sprite.tres" id="art_wolf_base"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/hyena/sprite.tres" id="art_hyena"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/hyaenodon/sprite.tres" id="art_hyaenodon"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/sod_hound/sprite.tres" id="art_sod_hound"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/boggard_scout/sprite.tres" id="art_boggard_scout"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/boggard_warrior/sprite.tres" id="art_boggard_warrior"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/owlbear/sprite.tres" id="art_owlbear"]
 
 [node name="PrologueContentSpike" type="Node"]
 script = ExtResource("1_spike")
-SpecialArt = Array[ExtResource("art_script")]([ExtResource("art_giant_scorpion"), ExtResource("art_python"), ExtResource("art_crocodile"), ExtResource("art_ankhrav"), ExtResource("art_elf_ranger"), ExtResource("art_reefclaw"), ExtResource("art_snapping_flytrap"), ExtResource("art_giant_ant"), ExtResource("art_leopard"), ExtResource("art_boar_base"), ExtResource("art_pachycephalosaurus"), ExtResource("art_velociraptor"), ExtResource("art_pteranodon"), ExtResource("art_lion"), ExtResource("art_tiger"), ExtResource("art_alce"), ExtResource("art_chupacabra"), ExtResource("art_winged_chupacabra"), ExtResource("art_griffon"), ExtResource("art_daeodon"), ExtResource("art_rhinoceros"), ExtResource("art_deinonychus"), ExtResource("art_hippogriff"), ExtResource("art_giant_monitor_lizard_base"), ExtResource("art_minotaur_hunter"), ExtResource("art_skeletal_giant"), ExtResource("art_catfolk_pouncer"), ExtResource("art_grizzly_bear_base"), ExtResource("art_giant_eagle"), ExtResource("art_plague_zombie"), ExtResource("art_ghoul_soldier"), ExtResource("art_ghoul_stalker"), ExtResource("art_otyugh"), ExtResource("art_ogre_glutton"), ExtResource("art_spider_base")])
+SpecialArt = Array[ExtResource("art_script")]([ExtResource("art_giant_scorpion"), ExtResource("art_python"), ExtResource("art_crocodile"), ExtResource("art_ankhrav"), ExtResource("art_elf_ranger"), ExtResource("art_reefclaw"), ExtResource("art_snapping_flytrap"), ExtResource("art_giant_ant"), ExtResource("art_leopard"), ExtResource("art_boar_base"), ExtResource("art_pachycephalosaurus"), ExtResource("art_velociraptor"), ExtResource("art_pteranodon"), ExtResource("art_lion"), ExtResource("art_tiger"), ExtResource("art_alce"), ExtResource("art_chupacabra"), ExtResource("art_winged_chupacabra"), ExtResource("art_griffon"), ExtResource("art_daeodon"), ExtResource("art_rhinoceros"), ExtResource("art_deinonychus"), ExtResource("art_hippogriff"), ExtResource("art_giant_monitor_lizard_base"), ExtResource("art_minotaur_hunter"), ExtResource("art_skeletal_giant"), ExtResource("art_catfolk_pouncer"), ExtResource("art_grizzly_bear_base"), ExtResource("art_giant_eagle"), ExtResource("art_plague_zombie"), ExtResource("art_ghoul_soldier"), ExtResource("art_ghoul_stalker"), ExtResource("art_otyugh"), ExtResource("art_ogre_glutton"), ExtResource("art_spider_base"), ExtResource("art_dire_wolf_base"), ExtResource("art_wolf_base"), ExtResource("art_hyena"), ExtResource("art_hyaenodon"), ExtResource("art_sod_hound"), ExtResource("art_boggard_scout"), ExtResource("art_boggard_warrior"), ExtResource("art_owlbear")])
 CombatScene = ExtResource("2_combat")
 LanternScene = ExtResource("3_lantern")
 TokenScene = ExtResource("4_token")

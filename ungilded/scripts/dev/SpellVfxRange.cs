@@ -100,7 +100,7 @@ public partial class SpellVfxRange : Node
             };
         }
         AddChild(_combat);
-        _combat.StartEncounter(BuildSetup(DataManager.Instance!, first));
+        _combat.StartEncounter(GroundFrom(BuildSetup(DataManager.Instance!, first), DataManager.Instance!));
         if (AutoMode)
         {
             // Reclaim the viewport synchronously, before a rebuilt encounter can render its camera.

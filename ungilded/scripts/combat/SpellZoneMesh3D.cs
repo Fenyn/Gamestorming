@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Godot;
+using PF2e.RuleEvents.Features.Spells.Auras;
 using PF2e.Spellcasting.Zones;
 using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
@@ -66,7 +67,8 @@ public partial class SpellZoneMesh3D : Node3D
         _fillUsed = 0;
         _edgeUsed = 0;
         if (zones != null)
-            foreach (var zone in zones) Draw(zone);
+            // Auras have their own, fainter look (AuraFieldView).
+            foreach (var zone in zones) if (SpellAuras.For(zone) == null) Draw(zone);
         for (int i = _fillUsed; i < _fillPool.Count; i++) _fillPool[i].Visible = false;
         for (int i = _edgeUsed; i < _edgePool.Count; i++) _edgePool[i].Visible = false;
     }

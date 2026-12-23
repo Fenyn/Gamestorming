@@ -114,9 +114,7 @@ internal sealed class StrikeActions
         if (Ungilded.Rules.ClassAction.Restriction(character, strike) != null) return new();
         int reach = WeaponRangeRules.RangeTiles(character, WeaponAttackCalculator.ResolveWeapon(character, weapon));
         return new List<ICharacter>(Enemies(character, other =>
-            FlankingCalculator.IsWithinReach(
-                character.GridPosition, character.TileWidth,
-                other.GridPosition, other.TileWidth, reach)
+            ReachRules.IsWithinReach(character, other, reach)
             && strike.CanPerform(character, other)));
     }
 
@@ -147,13 +145,11 @@ internal sealed class StrikeActions
         if (CreatureStrikeIndex(character) is not { } index || character.CreatureStats!.GetStrike(index) is not { } strike)
             return InWeaponReach(character, target);
         int reach = strike.IsRanged ? strike.RangeFeet / MovementActions.FeetPerTile : strike.MeleeReachTiles;
-        return FlankingCalculator.IsWithinReach(character.GridPosition, character.TileWidth,
-            target.GridPosition, target.TileWidth, reach);
+        return ReachRules.IsWithinReach(character, target, reach);
     }
 
     private static bool InWeaponReach(ICharacter character, ICharacter target, WeaponInstance? weapon = null)
-        => FlankingCalculator.IsWithinReach(character.GridPosition, character.TileWidth,
-            target.GridPosition, target.TileWidth, WeaponRangeRules.RangeTiles(character, WeaponAttackCalculator.ResolveWeapon(character, weapon)));
+        => ReachRules.IsWithinReach(character, target, WeaponRangeRules.RangeTiles(character, WeaponAttackCalculator.ResolveWeapon(character, weapon)));
 
     // ---------------------------------------------------------------- Commands
 

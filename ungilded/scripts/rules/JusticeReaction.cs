@@ -22,7 +22,7 @@ public sealed class JusticeReaction : EncounterBoundFeature, IDamageReaction
     public int ReactionPriority => 5;
     public bool CanReact(ICharacter reactor,ICharacter source,DamageResult damage) =>
         reactor.Health.IsAlive && reactor.Actions.ReactionAvailable && reactor.Conditions?.AreReactionsBlocked()!=true &&
-        source!=null && source.TeamId!=reactor.TeamId && FlankingCalculator.IsWithinReach(reactor.GridPosition,reactor.TileWidth,source.GridPosition,source.TileWidth,3);
+        source!=null && source.TeamId!=reactor.TeamId && ReachRules.IsWithinReach(reactor,source,3);
     public bool ShouldAIUse(ICharacter reactor,ICharacter source,DamageResult damage) => true;
     public ReactionPromptInfo GetPromptInfo(ICharacter reactor,DamageResult damage) => new()
     { Title="Retributive Strike",Description=$"Prevent up to {2+reactor.StatProvider.Level} damage to your ally; retaliate if the attacker is in reach." };
@@ -37,7 +37,7 @@ public sealed class JusticeReaction : EncounterBoundFeature, IDamageReaction
             foreach (var key in new System.Collections.Generic.List<DamageType>(damage.TypedDamageBreakdown.Keys))
             { int amount=Math.Min(remaining,damage.TypedDamageBreakdown[key]); damage.TypedDamageBreakdown[key]-=amount; remaining-=amount; }
         }
-        if (FlankingCalculator.IsWithinReach(reactor.GridPosition,reactor.TileWidth,source.GridPosition,source.TileWidth,1))
+        if (ReachRules.IsWithinReach(reactor,source,1))
             Owner(reactor).Lifetime.Track(StrikeResolver.ExecuteStrike(reactor,source,new StrikeAction(),actionName:"Retributive Strike",mapOverride:0,suppressMapAccrual:true));
     }
 }

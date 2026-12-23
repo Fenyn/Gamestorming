@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using PF2e.Data;
+using Ungilded.Combat;
 
 namespace Ungilded.Data;
 
@@ -34,7 +35,15 @@ public static class EnemySpriteMap
     private static readonly Dictionary<string, string> BySlug = new()
     {
         ["giant-rat"] = Root + "rat_v1",
-        ["rat-swarm"] = Root + "rat_v2",
+        ["spider-swarm"] = Root + "spider_swarm",
+        ["vampire-bat-swarm"] = Root + "vampire_bat_swarm",
+        ["centipede-swarm"] = Root + "centipede_swarm",
+        ["tooth-fairy-swarm"] = Root + "tooth_fairy_swarm",
+        ["scorpion-swarm"] = Root + "scorpion_swarm",
+        ["wasp-swarm"] = Root + "wasp_swarm",
+        ["army-ant-swarm"] = Root + "army_ant_swarm",
+        ["vescavor-swarm"] = Root + "vescavor_swarm",
+        ["rat-swarm"] = Root + "rat_swarm",
         ["wererat"]   = Root + "wererat",
         // Prologue sewer creatures (Ungilded.Content.PrologueBestiary).
         ["sewer-rat"] = Root + "rat_v1",
@@ -279,6 +288,10 @@ public static class EnemySpriteMap
         ["clay-golem"] = Root + "clay_effigy",
         ["stone-golem"] = Root + "stone_bulwark",
         ["iron-golem"] = Root + "iron_warden",
+        ["flame-drake"] = Root + "flame_drake",
+        ["forest-troll"] = Root + "forest_troll",
+        ["witchwarg"] = Root + "witchwarg",
+        ["yeti"] = Root + "yeti",
     };
 
     private static readonly Dictionary<string, EnemySpriteDefinition?> Definitions = new();
@@ -293,10 +306,19 @@ public static class EnemySpriteMap
     {
         if (Definitions.TryGetValue(folder, out var cached)) return cached;
         string path = DefinitionPath(folder);
-        var definition = ResourceLoader.Exists(path) ? ResourceLoader.Load<EnemySpriteDefinition>(path) : null;
+        var definition = ResourceLoader.Exists(path) ? LoadOnThreads(path) : null;
+        if (definition is { Rows.Count: > 0 }) foreach (var row in definition.Rows) SpriteNormalPages.Preload(row.Frames);
+        else SpriteNormalPages.Preload(definition?.Frames);
         Definitions[folder] = definition;
         return definition;
     }
+
+    /// <summary>A definition names a hundred or more frame files. Worker threads open them side by side;
+    /// one after another they froze the game for a quarter second and more.</summary>
+    private static EnemySpriteDefinition? LoadOnThreads(string path) =>
+        SpriteNormalPages.LoadsOnThreads && ResourceLoader.LoadThreadedRequest(path, useSubThreads: true) == Error.Ok
+            ? ResourceLoader.LoadThreadedGet(path) as EnemySpriteDefinition
+            : ResourceLoader.Load<EnemySpriteDefinition>(path);
 
     /// <summary>Resolve the sprite folder for a creature by display name (slugified), else the
     /// missing-art placeholder for its size.</summary>

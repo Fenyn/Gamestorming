@@ -133,4 +133,33 @@ public class SharedSquareHostTests
         Assert.That(forecast, Is.Not.Null);
         Assert.That(forecast!.OtherTargets, Is.EqualTo(2), "the hero, the caster and the swarm are all in a 20-foot burst");
     }
+
+    [Test]
+    public void AHeroInTheSwarmsSpaceCanStrikeIt()
+    {
+        using var board = new Board();
+        board.Under.Actions!.RefillActions();
+        Assert.That(board.Executor.GetStrikeTargets(board.Under), Is.EqualTo(new[] { board.Swarm }));
+        board.Controller.BeginTurn(board.Under);
+        board.Controller.BeginStrike();
+        Assert.That(board.Controller.StrikePreview(board.Swarm), Is.Not.Null);
+    }
+
+    [Test]
+    public async Task ASwallowedHeroCanStrikeTheMonsterAroundThem()
+    {
+        using var board = new Board();
+        // The engine keeps the taking itself to its own monsters' actions.
+        var effect = Activator.CreateInstance(typeof(SwallowRules).Assembly.GetType("PF2e.Utilities.SwallowEffect")!, nonPublic: true)!;
+        effect.GetType().GetProperty("Name", Any)!.SetValue(effect, "Swallow Whole");
+        effect.GetType().GetProperty("Damage", Any)!.SetValue(effect, Array.Empty<(DiceFormula, DamageType)>());
+        await (Task<bool>)typeof(SwallowRules).GetMethod("TakeAsync", Any)!.Invoke(null, [board.Swarm, board.Beside, effect, null])!;
+        Assert.That(SwallowRules.SwallowerOf(board.Beside), Is.EqualTo(board.Swarm));
+        board.Beside.Actions!.RefillActions();
+        board.Beside.Equipment!.DropMainHand();
+        Assert.That(board.Executor.GetStrikeTargets(board.Beside), Is.EqualTo(new[] { board.Swarm }));
+    }
+
+    private const System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static
+        | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
 }

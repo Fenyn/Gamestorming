@@ -35,7 +35,7 @@ public sealed partial class FreeplaySession
             spent += SacredGroundActivity.GroundTime;
         }
         EndIdleRest(resting, spent);
-        LoseIfEveryHeroDead();
+        LoseIfNoHeroLeft();
         Notice = activity.Interrupted ? "Prayer interrupted" : $"Sacred Ground · {activity.Healing.Sum(result => result.Amount)} HP restored";
         Capture(); return activity.Completed;
     }

@@ -7,4 +7,4 @@
 script = ExtResource("1_spike")
 CombatScene = ExtResource("2_combat")
 Creatures = PackedStringArray("giant-scorpion", "python", "crocodile", "ankhrav", "elf-ranger")
-TwoTargets = PackedStringArray("hippogriff")
+TwoTargets = PackedStringArray("gorilla", "gigantopithecus", "hippogriff")

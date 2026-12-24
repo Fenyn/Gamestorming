@@ -1,7 +1,16 @@
-[gd_resource type="Resource" script_class="AuraLooks" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="AuraLooks" load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://scripts/fx/AuraLooks.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/fx/AuraLook.cs" id="2"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_spikes_0.res" id="spikes_0"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_spikes_1.res" id="spikes_1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_spikes_2.res" id="spikes_2"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_0.res" id="tangle_0"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_1.res" id="tangle_1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_2.res" id="tangle_2"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_0.res" id="marble_0"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_1.res" id="marble_1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_2.res" id="marble_2"]
 
 [sub_resource type="Resource" id="stench"]
 script = ExtResource("2")
@@ -74,6 +83,18 @@ Speed = 0.2
 MotesPerSquare = 0.25
 MoteSize = 0.07
 MoteRise = 0.25
+
+[sub_resource type="Resource" id="baleful_glow"]
+script = ExtResource("2")
+Tint = Color(0.32, 0.68, 0.74, 1)
+Rim = Color(0.66, 0.95, 0.98, 1)
+Motion = 2
+Fill = 0.14
+RimStrength = 0.42
+Speed = 0.35
+MotesPerSquare = 0.35
+MoteSize = 0.09
+MoteRise = 0.7
 
 [sub_resource type="Resource" id="marshal_aura_fear"]
 script = ExtResource("2")
@@ -207,6 +228,204 @@ MotesPerSquare = 0.15
 MoteSize = 0.08
 MoteRise = 0.25
 
+[sub_resource type="Resource" id="zone_ice"]
+script = ExtResource("2")
+Tint = Color(0.56, 0.8, 0.96, 1)
+Rim = Color(0.86, 0.97, 1, 1)
+Motion = 2
+Fill = 0.46
+RimStrength = 0.62
+Speed = 0.12
+MotesPerSquare = 0.3
+MoteSize = 0.08
+MoteRise = 0.05
+
+[sub_resource type="Resource" id="zone_sandstorm"]
+script = ExtResource("2")
+Tint = Color(0.7, 0.53, 0.3, 1)
+Rim = Color(0.95, 0.8, 0.52, 1)
+Motion = 0
+Fill = 0.52
+RimStrength = 0.55
+Speed = 1.5
+MotesPerSquare = 0.95
+MoteSize = 0.16
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="zone_gas"]
+script = ExtResource("2")
+Tint = Color(0.17, 0.4, 0.1, 1)
+Rim = Color(0.5, 0.82, 0.26, 1)
+Motion = 0
+Fill = 0.56
+RimStrength = 0.55
+Speed = 0.25
+MotesPerSquare = 0.9
+MoteSize = 0.24
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="zone_veil"]
+script = ExtResource("2")
+Tint = Color(0.66, 0.5, 0.3, 1)
+Rim = Color(0.92, 0.78, 0.5, 1)
+Motion = 0
+Fill = 0.34
+RimStrength = 0.5
+Speed = 1.1
+MotesPerSquare = 0.5
+MoteSize = 0.12
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="zone_cinders"]
+script = ExtResource("2")
+Tint = Color(0.2, 0.15, 0.15, 1)
+Rim = Color(1, 0.5, 0.16, 1)
+Motion = 0
+Fill = 0.6
+RimStrength = 0.6
+Speed = 0.35
+MotesPerSquare = 0.9
+MoteSize = 0.14
+MoteRise = 0.7
+
+[sub_resource type="Resource" id="petrifying_gaze"]
+script = ExtResource("2")
+Tint = Color(0.36, 0.42, 0.33, 1)
+Rim = Color(0.8, 0.88, 0.62, 1)
+Motion = 1
+Fill = 0.28
+RimStrength = 0.5
+Speed = -0.4
+MotesPerSquare = 0.12
+MoteSize = 0.08
+MoteRise = 0.12
+
+[sub_resource type="Resource" id="gibbering"]
+script = ExtResource("2")
+Tint = Color(0.44, 0.17, 0.36, 1)
+Rim = Color(0.92, 0.52, 0.74, 1)
+Motion = 1
+Fill = 0.26
+RimStrength = 0.5
+Speed = 1.4
+MotesPerSquare = 0.1
+MoteSize = 0.1
+MoteRise = 0.35
+
+[sub_resource type="Resource" id="mirage_spores"]
+script = ExtResource("2")
+Tint = Color(0.16, 0.36, 0.27, 1)
+Rim = Color(0.96, 0.82, 0.46, 1)
+Motion = 0
+Fill = 0.24
+RimStrength = 0.5
+Speed = 0.2
+MotesPerSquare = 0.45
+MoteSize = 0.1
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="revolting_aura"]
+script = ExtResource("2")
+Tint = Color(0.33, 0.25, 0.13, 1)
+Rim = Color(0.72, 0.63, 0.3, 1)
+Motion = 0
+Fill = 0.36
+RimStrength = 0.45
+Speed = 0.2
+MotesPerSquare = 0.3
+MoteSize = 0.2
+MoteRise = 0.18
+
+[sub_resource type="Resource" id="sacrilegious_aura"]
+script = ExtResource("2")
+Tint = Color(0.13, 0.05, 0.16, 1)
+Rim = Color(0.62, 0.24, 0.72, 1)
+Motion = 2
+Fill = 0.4
+RimStrength = 0.55
+Speed = 0.3
+MotesPerSquare = 0.18
+MoteSize = 0.1
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="undead_mastery"]
+script = ExtResource("2")
+Tint = Color(0.5, 0.38, 0.1, 1)
+Rim = Color(0.94, 0.8, 0.4, 1)
+Motion = 1
+Fill = 0.32
+RimStrength = 0.45
+Speed = 0.5
+MotesPerSquare = 0.08
+MoteSize = 0.08
+MoteRise = 0.3
+
+[sub_resource type="Resource" id="zone_spike_stones"]
+script = ExtResource("2")
+Tint = Color(0.2, 0.18, 0.18, 1)
+Rim = Color(0.72, 0.68, 0.62, 1)
+Motion = 2
+Fill = 0.3
+RimStrength = 0.4
+Speed = 0.05
+MotesPerSquare = 0.1
+MoteSize = 0.09
+MoteRise = 0.08
+Growth = Array[Mesh]([ExtResource("spikes_0"), ExtResource("spikes_1"), ExtResource("spikes_2")])
+GrowthPerSquare = 2.0
+
+[sub_resource type="Resource" id="zone_treacherous"]
+script = ExtResource("2")
+Tint = Color(0.17, 0.15, 0.07, 1)
+Rim = Color(0.55, 0.62, 0.26, 1)
+Motion = 2
+Fill = 0.3
+RimStrength = 0.42
+Speed = 0.08
+MotesPerSquare = 0.14
+MoteSize = 0.09
+MoteRise = 0.15
+Growth = Array[Mesh]([ExtResource("tangle_0"), ExtResource("tangle_1"), ExtResource("tangle_2")])
+GrowthPerSquare = 1.4
+
+[sub_resource type="Resource" id="zone_statuary"]
+script = ExtResource("2")
+Tint = Color(0.42, 0.45, 0.46, 1)
+Rim = Color(0.9, 0.88, 0.78, 1)
+Motion = 2
+Fill = 0.2
+RimStrength = 0.42
+Speed = 0.06
+MotesPerSquare = 0.08
+MoteSize = 0.08
+MoteRise = 0.1
+Growth = Array[Mesh]([ExtResource("marble_0"), ExtResource("marble_1"), ExtResource("marble_2")])
+GrowthPerSquare = 0.55
+
+[sub_resource type="Resource" id="hush"]
+script = ExtResource("2")
+Tint = Color(0.12, 0.3, 0.36, 1)
+Rim = Color(0.45, 0.78, 0.8, 1)
+Motion = 1
+Fill = 0.2
+RimStrength = 0.4
+Speed = -0.35
+MotesPerSquare = 0.12
+MoteSize = 0.07
+MoteRise = -0.12
+
+[sub_resource type="Resource" id="zone_mud"]
+script = ExtResource("2")
+Tint = Color(0.24, 0.13, 0.08, 1)
+Rim = Color(0.6, 0.4, 0.26, 1)
+Motion = 0
+Fill = 0.85
+RimStrength = 0.5
+Speed = 0.06
+MotesPerSquare = 1.6
+MoteSize = 0.16
+MoteRise = 0.12
+
 [resource]
 script = ExtResource("1")
 Named = Dictionary[String, ExtResource("2")]({
@@ -216,6 +435,7 @@ Named = Dictionary[String, ExtResource("2")]({
 "scarecrows-leer": SubResource("scarecrows_leer"),
 "frightful-presence": SubResource("frightful_presence"),
 "luminescent-aura": SubResource("luminescent_aura"),
+"baleful-glow": SubResource("baleful_glow"),
 "marshal_aura_fear": SubResource("marshal_aura_fear"),
 "bless": SubResource("bless"),
 "bane": SubResource("bane"),
@@ -237,5 +457,21 @@ Named = Dictionary[String, ExtResource("2")]({
 "trait:olfactory": SubResource("stench"),
 "trait:auditory": SubResource("piteous_moan"),
 "trait:light": SubResource("luminescent_aura"),
-"trait:divine": SubResource("bless")
+"trait:divine": SubResource("bless"),
+"zone:freezing-mist-breath": SubResource("zone_ice"),
+"zone:sandstorm-breath": SubResource("zone_sandstorm"),
+"zone:breath-poison": SubResource("zone_gas"),
+"zone:veil-of-sand": SubResource("zone_veil"),
+"zone:cinder-dispersal": SubResource("zone_cinders"),
+"petrifying-gaze": SubResource("petrifying_gaze"),
+"gibbering": SubResource("gibbering"),
+"mirage-spores": SubResource("mirage_spores"),
+"revolting-aura": SubResource("revolting_aura"),
+"sacrilegious-aura": SubResource("sacrilegious_aura"),
+"undead-mastery": SubResource("undead_mastery"),
+"hush-on": SubResource("hush"),
+"zone:ground-manipulation": SubResource("zone_mud"),
+"zone:spike-stones": SubResource("zone_spike_stones"),
+"zone:treacherous-aura": SubResource("zone_treacherous"),
+"zone:statuary-aura": SubResource("zone_statuary")
 })

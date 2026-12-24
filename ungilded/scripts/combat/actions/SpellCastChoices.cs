@@ -119,6 +119,7 @@ internal static class SpellCastChoices
         }
         var definition = SummonCreatures.Resolve(candidate);
         if (definition == null) return true;
+        SummonArt.Request(candidate);
         PF2eVec? square = null;
         if (chooseTile != null)
         {

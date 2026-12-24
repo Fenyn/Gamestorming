@@ -23,6 +23,9 @@ public partial class CombatScene
         });
     }
 
+    /// <summary>A creature that joins the fight stays unseen this long, then fades in.</summary>
+    private const float JoinUnseenSeconds = 0.35f;
+
     private void WireControllerToView()
     {
         var controller = _controller;
@@ -36,6 +39,13 @@ public partial class CombatScene
         _session.CombatantRestored += character =>
         {
             if (_board.Units.For(character) == null) AddUnitVisual(character);
+            _ruleViews?.MarkTokensDirty();
+            _projector.RefreshBarVisibility();
+        };
+        _session.CombatantJoined += character =>
+        {
+            if (_board.Units.For(character) == null) AddUnitVisual(character);
+            _presenter.ShowArrival(character, JoinUnseenSeconds);
             _ruleViews?.MarkTokensDirty();
             _projector.RefreshBarVisibility();
         };

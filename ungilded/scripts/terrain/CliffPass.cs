@@ -50,7 +50,8 @@ internal static class CliffPass
             // into the void or onto lower masonry reads against the dark already, and a pale line
             // there outlines the whole halo and every step of the fill between rooms.
             hasCliff[(int)dir] = cliff && !drop.NeighborIsWater
-                && (theme.VoidColor == null || !drop.NeighborIsVoid && !NeighborIsWall(ctx, x, y, dir));
+                && (theme.VoidColor == null || !drop.NeighborIsVoid && !NeighborIsWall(ctx, x, y, dir))
+                && !MeetsBridgeDeck(ctx, x, y, dir, corners);
             if (cliff)
                 AddEdgeWall(ctx, x, y, dir, corners, drop, wallBuffer, bandBuffer, theme.CliffBandThickness);
         }
@@ -79,6 +80,20 @@ internal static class CliffPass
     {
         (int nx, int ny) = LayoutQueries.Step(x, y, dir);
         return ctx.Layout.IsInBounds(nx, ny) && ctx.Layout.GetTile(nx, ny) == TileRole.Wall;
+    }
+
+    /// <summary>True when this edge runs onto a bridge deck at its own height or higher. The cliff
+    /// there is the bank under the deck, hidden from above, so the edge has no lip to mark.</summary>
+    private static bool MeetsBridgeDeck(
+        TerrainBuildContext ctx, int x, int y, CardinalDirection dir, TileCornerHeights corners)
+    {
+        (int nx, int ny) = LayoutQueries.Step(x, y, dir);
+        if (!ctx.Layout.IsInBounds(nx, ny) || ctx.Layout.GetTile(nx, ny) != TileRole.Bridge) return false;
+
+        // The neighbour's corners face the other way, so its pair reads right-to-left from here.
+        (int thisA, int thisB) = corners.EdgeCorners(dir);
+        (int deckB, int deckA) = ctx.Layout.GetCornerHeights(nx, ny).EdgeCorners(LayoutQueries.Opposite(dir));
+        return thisA <= deckA && thisB <= deckB;
     }
 
     /// <summary>

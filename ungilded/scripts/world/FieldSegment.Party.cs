@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using PF2e.MapGen;
+using Ungilded.Data;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.World;
@@ -28,21 +32,22 @@ public partial class FieldSegment
     /// <summary>Put the walker and follower one tile in from the start exit, the walker leading and
     /// the camera on it at the start screen's yaw. Standing on an interact exit at the start would
     /// let one key press use it.</summary>
-    private void SpawnParty()
+    private IEnumerable<Func<bool>?> SpawnParty()
     {
-        if (WalkerScene == null) return;
+        if (WalkerScene == null) yield break;
         var (at, inward) = Arrival(StartScreen, StartExit);
 
         var walker = WalkerScene.Instantiate<PartyWalker>();
+        var follower = FollowerScene?.Instantiate<Follower>();
+        yield return HeroReady(walker.HeroId);
         walker.Ground = Ground;
         Party.AddChild(walker);
         walker.Teleport(at);
         Walker = walker;
-        Leader = walker;
 
-        if (FollowerScene != null)
+        if (follower != null)
         {
-            var follower = FollowerScene.Instantiate<Follower>();
+            yield return HeroReady(follower.HeroId);
             follower.Target = walker;
             follower.Ground = Ground;
             Party.AddChild(follower);
@@ -54,8 +59,43 @@ public partial class FieldSegment
                 bearer.Lantern.SpareHeroes();
             }
         }
+        Leader = walker;
         Camera.Follow(walker, Plan.Screens[StartScreen].StartYaw);
         _yawSet = Camera.Yaw;
+    }
+
+    private static Func<bool> HeroReady(StringName hero)
+    {
+        string folder = HeroSpriteMap.FolderFor(hero);
+        EnemySpriteMap.Request(folder);
+        return () => EnemySpriteMap.IsReady(folder);
+    }
+
+    /// <summary>Stand the party where a walk from the start exit stops: on the nearest floor tile of the
+    /// start screen's spot whose beat is <paramref name="beat"/>. A spot that waits for a key press
+    /// leaves the party at the exit.</summary>
+    public void StandAt(string beat)
+    {
+        if (Walker == null) return;
+        var from = Walker.GlobalPosition;
+        var tiles = new List<Vector3>();
+        foreach (var spot in Plan.Screens[StartScreen].Spots)
+        {
+            if (spot.BeatId != beat || spot.Kind is not (StorySpotKind.Enter or StorySpotKind.Cross)) continue;
+            for (int x = 0; x < spot.Size.x; x++)
+                for (int y = 0; y < spot.Size.y; y++)
+                {
+                    var tile = new PF2eVec(spot.Tile.x + x, spot.Tile.y + y);
+                    if (OpenFor(StartScreen, Plan.Global(StartScreen, tile))) tiles.Add(TileCentre(StartScreen, tile));
+                }
+        }
+        if (tiles.Count == 0) return;
+        var at = tiles.MinBy(t => Flat(t - from).LengthSquared());
+        var way = Flat(at - from);
+        Walker.Teleport(at);
+        Walker.Face(way);
+        Companion?.PlaceBehind(at, way);
+        Camera.SnapToFollowTarget();
     }
 
     /// <summary>The world point the party lands on for an exit, and the inward direction (x along

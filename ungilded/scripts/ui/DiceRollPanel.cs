@@ -25,22 +25,19 @@ public partial class DiceRollPanel : PanelContainer
         public required string Context;
         public required TaskCompletionSource Result;
         public bool Reaction;
-        public DamageRoll? Damage;
+        public DamageRoll? Dice;
+        public RollDamage? Damage;
     }
 
     [Export] public DiceHeroView? Hero { get; set; }
     /// <summary>Space between the hero and the top of the roll row.</summary>
     [Export] public float HeroGap { get; set; } = 16;
 
-    private Label _die = null!;
-    private Control _face = null!;
-    private TextureRect _outline = null!;
-    private RichTextLabel _math = null!;
-    private RichTextLabel _detail = null!;
-    private RichTextLabel _applied = null!;
+    private RollFaceView _from = null!;
+    private RollFaceView _to = null!;
+    private Label _label = null!;
     private Label _outcome = null!;
     private Control _row = null!;
-    private DegreeTrack _rowTrack = null!;
     private Pending? _current;
     private Phase _phase;
     private Tween? _tween;
@@ -76,8 +73,6 @@ public partial class DiceRollPanel : PanelContainer
     /// <summary>True while the face is still tumbling (before it lands on the rolled value).</summary>
     public bool Tumbling { get; private set; }
 
-    public DegreeTrack RowTrack => _rowTrack;
-
     /// <summary>The roll on show, or null.</summary>
     public CombatRoll? Showing => _current?.Roll;
 
@@ -96,16 +91,14 @@ public partial class DiceRollPanel : PanelContainer
 
     public override void _Ready()
     {
-        _die = GetNode<Label>("%DieValue");
-        _face = _die.GetParent<Control>();
-        _outline = GetNode<TextureRect>("%Outline");
-        _math = GetNode<RichTextLabel>("%RollMath");
-        _detail = GetNode<RichTextLabel>("%RollDetail");
-        _applied = GetNode<RichTextLabel>("%RollApplied");
+        _from = GetNode<RollFaceView>("%From");
+        _to = GetNode<RollFaceView>("%To");
+        _label = GetNode<Label>("%RollLabel");
         _outcome = GetNode<Label>("%RollOutcome");
-        _damage = GetNode<RichTextLabel>("%RollDamage");
+        _damage = GetNode<Control>("%RollDamage");
+        _damageAmount = GetNode<Label>("%DamageAmount");
+        _damageTypes = GetNode<Label>("%DamageTypes");
         _row = GetNode<Control>("%Row");
-        _rowTrack = GetNode<DegreeTrack>("%RowTrack");
         ClearRoll();
     }
 
@@ -130,10 +123,13 @@ public partial class DiceRollPanel : PanelContainer
 
     public override void _ExitTree() => ClearRoll();
 
-    public void ShowRoll(CombatRoll roll, string context)
+    public void ShowRoll(CombatRoll roll, string context) => ShowRoll(roll, context, null);
+
+    /// <param name="damage">The damage the roll led to, when it is known already.</param>
+    public void ShowRoll(CombatRoll roll, string context, RollDamage? damage)
     {
         var result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var next = new Pending { Roll = roll, Context = context, Result = result };
+        var next = new Pending { Roll = roll, Context = context, Result = result, Damage = damage };
         if (!AnimationsEnabled)
         {
             // The settled row replaces whatever shows; combat never waits for it.
@@ -187,7 +183,7 @@ public partial class DiceRollPanel : PanelContainer
         switch (Beat.Pace)
         {
             // The full beat appends its hold when its second chain is built.
-            case RollPace.Full when Hero != null: BuildFull(next.Roll, Beat, next.Damage); break;
+            case RollPace.Full when Hero != null: BuildFull(next.Roll, Beat, next.Dice); break;
             case RollPace.Settled: ShowSettledRow(); Arrive(); AppendHoldAndFade(); break;
             default: BuildShort(); AppendHoldAndFade(); break;
         }

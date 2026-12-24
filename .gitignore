@@ -69,9 +69,24 @@ __pycache__/
 !/delve/design/sprite-style/reference-profile.json
 
 # --- ungilded ---
-/ungilded/assets
+# Art is closed by default. ungilded/assets/.gitignore lets our own and openly licensed files through.
+/ungilded/assets/*
 /ungilded/design
 /ungilded/dev_shots
+# Test scripts stay local, apart from those already tracked and the ones named here, which tracked scenes or code need.
+/ungilded/scripts/dev/*
+!/ungilded/scripts/dev/CombatSmokeSpike.Pushed.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.ActionClip.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.AtEase.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.HurtClip.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.LanternHand.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.Outfit.cs*
+!/ungilded/scripts/dev/PrologueContentSpike.ThrowClip.cs*
+!/ungilded/scripts/dev/ScreenPlanSpike.Gates.cs*
+!/ungilded/scripts/dev/SpellVfxRange.Auras.cs*
+!/ungilded/scripts/dev/SpellVfxRange.Hd.cs*
+!/ungilded/scripts/dev/SpellVfxRange.Monsters.cs*
+/ungilded/**/*.bak
 
 # --- zenith ---
 /zenith/assets/adventure_map
@@ -108,5 +123,5 @@ __pycache__/
 
 # In-game bug reports (godot-base/addons/bug_reporter)
 .bug-inbox/
-/ungilded/scripts/dev
-/ungilded/scripts/dev
+*.import
+*.uid

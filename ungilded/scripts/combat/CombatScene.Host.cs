@@ -163,7 +163,7 @@ public partial class CombatScene
     public void ShowCheckPlate(string checkLine, System.Collections.Generic.IReadOnlyList<int> totals, string context)
     {
         if (CombatRoll.Parse(checkLine) is not { } roll) return;
-        roll = roll with { Totals = totals };
+        roll = roll with { Totals = totals, Card = _log.Cards.Read(roll, context) };
         CheckPlateShown?.Invoke(roll);
         _dice.ShowRoll(roll, context);
     }

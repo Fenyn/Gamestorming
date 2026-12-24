@@ -284,7 +284,7 @@ _data = {
 &"play": SubResource("Animation_ceegn")
 }
 
-[node name="SpellCrashing Wave" type="Node3D" unique_id=2026368860 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellCrashing Wave" type="Node3D" unique_id=400201841 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_oevhy")
 Family = "crashing-wave"
 EmissionSeconds = 0.1
@@ -295,25 +295,25 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/Ground/WaveWash"), NodePath("Effect/Ground/AdvancingWaveFront"), NodePath("Effect/Ground/SweptWaveFoam")])
 Lifetime = 1.3
 
-[node name="Effect" type="Node3D" parent="." unique_id=1563127277]
+[node name="Effect" type="Node3D" parent="." unique_id=1633487595]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=620171412]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=270453461]
 
-[node name="WaveWash" type="MeshInstance3D" parent="Effect/Ground" unique_id=1463939721]
+[node name="WaveWash" type="MeshInstance3D" parent="Effect/Ground" unique_id=1642075007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.18)
 visible = false
 material_override = SubResource("ShaderMaterial_uwvxg")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_y7a4b")
 
-[node name="AdvancingWaveFront" type="MeshInstance3D" parent="Effect/Ground" unique_id=904933589]
+[node name="AdvancingWaveFront" type="MeshInstance3D" parent="Effect/Ground" unique_id=1017190417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.34)
 visible = false
 material_override = SubResource("ShaderMaterial_o86rp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rxapw")
 
-[node name="SweptWaveFoam" type="GPUParticles3D" parent="Effect/Ground" unique_id=1351329982]
+[node name="SweptWaveFoam" type="GPUParticles3D" parent="Effect/Ground" unique_id=1431965806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.4)
 material_override = SubResource("StandardMaterial3D_1661n")
 emitting = false
@@ -329,5 +329,5 @@ process_material = SubResource("ParticleProcessMaterial_7hom0")
 draw_pass_1 = SubResource("ArrayMesh_m58u5")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=625315418]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1978289860]
 libraries/ = SubResource("AnimationLibrary_a5w5l")

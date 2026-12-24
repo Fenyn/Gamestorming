@@ -51,7 +51,8 @@ public enum PropKind
 
 /// <summary>An authored interactable: its floor <see cref="Tile"/> in board coordinates, its
 /// <see cref="Kind"/>, and the <see cref="Side"/> of the tile its wall is on (as
-/// <see cref="ClimbSite.WallSide"/>), or <see cref="ClimbSite.NoWall"/>.</summary>
+/// <see cref="ClimbSite.WallSide"/>), or <see cref="ClimbSite.NoWall"/>. A sigil or sluice line names
+/// its wall tile and the side that looks onto the floor, as <see cref="AuthoredTorch"/> does.</summary>
 public readonly record struct PropSite(Vector2I Tile, PropKind Kind, int Side)
 {
     /// <summary>The step from the floor tile to its wall, or zero when it has none.</summary>
@@ -114,6 +115,14 @@ public abstract partial class LookDressing : Node3D
     /// for scenery a number of metres outside the board.</summary>
     public abstract void Dress(DressingContext context, System.Func<float, float> haloShade);
 
+    /// <summary><see cref="Dress"/> in steps (<see cref="Ungilded.Terrain.StagedWork"/>), for a dressing with enough
+    /// props to be worth spreading over frames.</summary>
+    public virtual System.Collections.Generic.IEnumerable<System.Func<bool>?> DressSteps(DressingContext context, System.Func<float, float> haloShade)
+    {
+        Dress(context, haloShade);
+        yield break;
+    }
+
     /// <summary>Remove every prop the last <see cref="Dress"/> placed.</summary>
     public abstract void Clear();
 
@@ -129,6 +138,22 @@ public abstract partial class LookDressing : Node3D
     /// <summary>Turn the lever on or beside board tile <paramref name="tile"/> to its pulled pose over
     /// <paramref name="seconds"/>, or at once at 0. A tile with no lever does nothing.</summary>
     public virtual void PullLever(Vector2I tile, float seconds) { }
+
+    /// <summary>Show the chest on board tile <paramref name="tile"/> open and empty. A tile with no
+    /// chest does nothing.</summary>
+    public virtual void OpenChest(Vector2I tile) { }
+
+    /// <summary>Where the authored dead body leans on its wall, facing the room, or null.</summary>
+    public virtual Transform3D? BodyAt => null;
+
+    /// <summary>The items still lying by a body.</summary>
+    public virtual System.Collections.Generic.IReadOnlyList<StringName> BodyItemIds => System.Array.Empty<StringName>();
+
+    /// <summary>Take the item <paramref name="id"/> lying by a body away. False when none lies there.</summary>
+    public virtual bool TakeBodyItem(StringName id) => false;
+
+    /// <summary>The lever or sigil on the wall beside board tile <paramref name="tile"/>, or null.</summary>
+    public virtual Node3D? WallPropBy(Vector2I tile) => null;
 }
 
 /// <summary>A light a dressing placed: the board tile (board coordinates; a halo tile may lie

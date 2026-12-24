@@ -15,6 +15,7 @@ public partial class UnitPickArea : Area3D
     private static readonly Dictionary<Vector3, BoxShape3D> Shapes = new();
 
     [Export] public bool PickThroughTerrain { get; set; }
+    [Export] public float SwarmGiveWayHeight { get; set; } = 0.5f;
     public const string PickGroup = "unit_sprite_picking";
     public System.Func<PF2eVec>? GridTile { get; set; }
     public Sprite3D? Sprite { get; set; }
@@ -48,6 +49,16 @@ public partial class UnitPickArea : Area3D
         if (nearest == float.MaxValue) return false;
         distance = nearest;
         return true;
+    }
+
+    /// <summary>How near a hit counts when sprites overlap. The part of a swarm above <see cref="SwarmGiveWayHeight"/>
+    /// counts as behind the swarm's own space, so a creature standing in that space wins.</summary>
+    public float PickDepth(Vector3 origin, Vector3 direction, float distance)
+    {
+        if (Sprite is not BillboardSpriteAnimator { Rows.Count: > 0 } || _shape.Shape is not BoxShape3D box) return distance;
+        if (origin.Y + direction.Y * distance - GlobalPosition.Y < SwarmGiveWayHeight) return distance;
+        float level = new Vector2(direction.X, direction.Z).Length();
+        return level < 0.1f ? distance : distance + box.Size.X / level;
     }
 
     private bool HitSprite(Sprite3D? sprite, Camera3D camera, Vector3 origin, Vector3 direction, out float distance)

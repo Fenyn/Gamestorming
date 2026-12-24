@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=42 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_7.png" id="run_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/run_8.png" id="run_8"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_1.png" id="dart_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_2.png" id="dart_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_3.png" id="dart_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_4.png" id="dart_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_5.png" id="dart_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_6.png" id="dart_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_7.png" id="dart_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_8.png" id="dart_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_9.png" id="dart_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_10.png" id="dart_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_11.png" id="dart_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/deinonychus/dart_12.png" id="dart_12"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8, "texture": ExtResource("attack_1")},
+{"duration": 1.3, "texture": ExtResource("attack_2")},
+{"duration": 1, "texture": ExtResource("attack_3")},
+{"duration": 1.2, "texture": ExtResource("attack_4")},
+{"duration": 1, "texture": ExtResource("attack_5")},
+{"duration": 0.6, "texture": ExtResource("attack_6")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5, "texture": ExtResource("idle_1")},
+{"duration": 3, "texture": ExtResource("idle_2")},
+{"duration": 1, "texture": ExtResource("idle_3")},
+{"duration": 3, "texture": ExtResource("idle_4")},
+{"duration": 5, "texture": ExtResource("idle_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1, "texture": ExtResource("run_1")},
+{"duration": 1, "texture": ExtResource("run_2")},
+{"duration": 1, "texture": ExtResource("run_3")},
+{"duration": 1, "texture": ExtResource("run_4")},
+{"duration": 1, "texture": ExtResource("run_5")},
+{"duration": 1, "texture": ExtResource("run_6")},
+{"duration": 1, "texture": ExtResource("run_7")},
+{"duration": 1, "texture": ExtResource("run_8")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 0.625, "texture": ExtResource("dart_1")},
+{"duration": 0.625, "texture": ExtResource("dart_2")},
+{"duration": 0.625, "texture": ExtResource("dart_3")},
+{"duration": 1.1, "texture": ExtResource("dart_4")},
+{"duration": 0.625, "texture": ExtResource("dart_5")},
+{"duration": 0.625, "texture": ExtResource("dart_6")},
+{"duration": 0.625, "texture": ExtResource("dart_7")},
+{"duration": 0.625, "texture": ExtResource("dart_8")},
+{"duration": 0.625, "texture": ExtResource("dart_9")},
+{"duration": 0.625, "texture": ExtResource("dart_10")},
+{"duration": 0.625, "texture": ExtResource("dart_11")},
+{"duration": 0.625, "texture": ExtResource("dart_12")}
+],
+"loop": false,
+"name": &"dart",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/darting-strike"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_dart"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/darting-strike"])
+Animation = &"dart"
+ImpactFrame = 3
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_dart")])
+IdleAnimation = &"rest"
+AttackAnimation = &"attack"
+AttackImpactFrame = 2
+AttackEffect = ExtResource("attack_effect")
+HurtAnimation = &"hurt"
+PixelSize = 0.02
+FootMarginPixels = 4.0
+GroundAnchorX = 47.0
+FacesRight = true

@@ -1362,7 +1362,7 @@ _data = {
 &"play": SubResource("Animation_vbad2")
 }
 
-[node name="SpellGrowth" type="Node3D" unique_id=1383107856 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellGrowth" type="Node3D" unique_id=1330901653 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_n7trd")
 Family = "growth"
 EmissionSeconds = 0.2
@@ -1373,116 +1373,116 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/Ground/TighteningCoil0/CoilingVine0"), NodePath("Effect/Ground/TighteningCoil0/VineRidge0"), NodePath("Effect/Ground/TighteningCoil0/VineLeaf0_0"), NodePath("Effect/Ground/TighteningCoil0/VineLeaf0_1"), NodePath("Effect/Ground/TighteningCoil0/VineLeaf0_2"), NodePath("Effect/Ground/TighteningCoil1/CoilingVine1"), NodePath("Effect/Ground/TighteningCoil1/VineRidge1"), NodePath("Effect/Ground/TighteningCoil1/VineLeaf1_0"), NodePath("Effect/Ground/TighteningCoil1/VineLeaf1_1"), NodePath("Effect/Ground/TighteningCoil1/VineLeaf1_2"), NodePath("Effect/Ground/TighteningCoil2/CoilingVine2"), NodePath("Effect/Ground/TighteningCoil2/VineRidge2"), NodePath("Effect/Ground/TighteningCoil2/VineLeaf2_0"), NodePath("Effect/Ground/TighteningCoil2/VineLeaf2_1"), NodePath("Effect/Ground/TighteningCoil2/VineLeaf2_2"), NodePath("Effect/PlantFragments")])
 Lifetime = 1.5
 
-[node name="Effect" type="Node3D" parent="." unique_id=668300294]
+[node name="Effect" type="Node3D" parent="." unique_id=543229639]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1400390298]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=122664056]
 
-[node name="TighteningCoil0" type="Node3D" parent="Effect/Ground" unique_id=978062584]
+[node name="TighteningCoil0" type="Node3D" parent="Effect/Ground" unique_id=90344396]
 
-[node name="CoilingVine0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1001847889]
+[node name="CoilingVine0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=749489564]
 visible = false
 material_override = SubResource("StandardMaterial3D_kofrj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kr3to")
 
-[node name="VineRidge0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1478762389]
+[node name="VineRidge0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=421505639]
 visible = false
 material_override = SubResource("StandardMaterial3D_w0buo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_7xtsq")
 
-[node name="VineLeaf0_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=634853876]
+[node name="VineLeaf0_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1575908625]
 transform = Transform3D(0.7756377, -0.53065556, 0.34174675, 0.6295392, 0.61141765, -0.47942555, 0.045459867, 0.58700347, 0.80830705, 0.11944155, 0.30857143, 0.5148995)
 visible = false
 material_override = SubResource("StandardMaterial3D_sno1q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_26l8l")
 
-[node name="VineLeaf0_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1498572617]
+[node name="VineLeaf0_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1655302188]
 transform = Transform3D(0.457332, 0.20723195, 0.8648135, 0.6295392, 0.61141765, -0.47942555, -0.6281145, 0.7636906, 0.1491602, -0.3127936, 0.61714286, 0.360313)
 visible = false
 material_override = SubResource("StandardMaterial3D_625mu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2lg51")
 
-[node name="VineLeaf0_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1262458457]
+[node name="VineLeaf0_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil0" unique_id=1253868396]
 transform = Transform3D(-0.2814427, 0.75459146, 0.5927747, 0.6295392, 0.61141765, -0.47942555, -0.72420335, 0.23824404, -0.64712393, -0.42410496, 0.9257143, -0.036981437)
 visible = false
 material_override = SubResource("StandardMaterial3D_8cd8t")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_fnp8t")
 
-[node name="TighteningCoil1" type="Node3D" parent="Effect/Ground" unique_id=1358562490]
+[node name="TighteningCoil1" type="Node3D" parent="Effect/Ground" unique_id=905765613]
 
-[node name="CoilingVine1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=135988910]
+[node name="CoilingVine1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1994324334]
 visible = false
 material_override = SubResource("StandardMaterial3D_77iod")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ss2l8")
 
-[node name="VineRidge1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1673289041]
+[node name="VineRidge1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=314151549]
 visible = false
 material_override = SubResource("StandardMaterial3D_kuuhs")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_f7ptx")
 
-[node name="VineLeaf1_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1814622342]
+[node name="VineLeaf1_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=2005846975]
 transform = Transform3D(-0.48288918, 0.7912947, 0.3750611, 0.6295392, 0.61141765, -0.47942555, -0.60868585, 0.004606247, -0.79339796, -0.46354425, 0.36, -0.253997)
 visible = false
 material_override = SubResource("StandardMaterial3D_sy5mv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2klvo")
 
-[node name="VineLeaf1_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=617388520]
+[node name="VineLeaf1_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1695470403]
 transform = Transform3D(-0.77309763, 0.43141434, -0.46497497, 0.6295392, 0.61141765, -0.47942555, 0.07746285, -0.66336274, -0.7442778, -0.06028041, 0.72, -0.47331974)
 visible = false
 material_override = SubResource("StandardMaterial3D_irs34")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_k7r1t")
 
-[node name="VineLeaf1_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1287264735]
+[node name="VineLeaf1_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil1" unique_id=1175933234]
 transform = Transform3D(-0.35252383, -0.3251061, -0.8775152, 0.6295392, 0.61141765, -0.47942555, 0.69239247, -0.7214391, -0.010872242, 0.3101482, 1.08, -0.29161745)
 visible = false
 material_override = SubResource("StandardMaterial3D_sqhsu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ux7el")
 
-[node name="TighteningCoil2" type="Node3D" parent="Effect/Ground" unique_id=2106993399]
+[node name="TighteningCoil2" type="Node3D" parent="Effect/Ground" unique_id=758226714]
 
-[node name="CoilingVine2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=1344651402]
+[node name="CoilingVine2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=316974550]
 visible = false
 material_override = SubResource("StandardMaterial3D_vsjdj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oikww")
 
-[node name="VineRidge2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=709914674]
+[node name="VineRidge2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=1678573656]
 visible = false
 material_override = SubResource("StandardMaterial3D_3u43b")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2tckc")
 
-[node name="VineLeaf2_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=519017835]
+[node name="VineLeaf2_0" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=823411864]
 transform = Transform3D(-0.13216275, -0.5237857, -0.8415352, 0.6295392, 0.61141765, -0.47942555, 0.76564574, -0.5931416, 0.248937, 0.4982553, 0.30857143, -0.17643526)
 visible = false
 material_override = SubResource("StandardMaterial3D_j6k7a")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ypjd2")
 
-[node name="VineLeaf2_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=280576876]
+[node name="VineLeaf2_1" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=376704052]
 transform = Transform3D(0.57286084, -0.7821141, -0.24521016, 0.6295392, 0.61141765, -0.47942555, 0.52489126, 0.12027469, 0.84262866, 0.39312038, 0.61714286, 0.27041018)
 visible = false
 material_override = SubResource("StandardMaterial3D_86rfu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_56n43")
 
-[node name="VineLeaf2_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=641293560]
+[node name="VineLeaf2_2" type="MeshInstance3D" parent="Effect/Ground/TighteningCoil2" unique_id=1944987626]
 transform = Transform3D(0.7511988, -0.32137036, 0.57655996, 0.6295392, 0.61141765, -0.47942555, -0.19844577, 0.72311103, 0.66161144, 0.010816324, 0.9257143, 0.42557687)
 visible = false
 material_override = SubResource("StandardMaterial3D_cg7w4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qihlw")
 
-[node name="PlantFragments" type="GPUParticles3D" parent="Effect" unique_id=1203092087]
+[node name="PlantFragments" type="GPUParticles3D" parent="Effect" unique_id=1112158327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 layers = 2
 material_override = SubResource("StandardMaterial3D_eqckx")
@@ -1499,5 +1499,5 @@ process_material = SubResource("ParticleProcessMaterial_wciyc")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=302465700]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=503329315]
 libraries/ = SubResource("AnimationLibrary_jfanc")

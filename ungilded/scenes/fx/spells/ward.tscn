@@ -710,7 +710,7 @@ _data = {
 &"play": SubResource("Animation_6qrat")
 }
 
-[node name="SpellWard" type="Node3D" unique_id=959859274 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellWard" type="Node3D" unique_id=511469404 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_ayuia")
 Family = "ward"
 EmissionSeconds = 0.2
@@ -722,57 +722,57 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundContact0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/WardLight")])
 Lifetime = 1.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=1484431930]
+[node name="Effect" type="Node3D" parent="." unique_id=565221656]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=937113395]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1822402995]
 
-[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1943112441]
+[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=506893882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_s5lr7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_dkj2g")
 
-[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1337550698]
+[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=51836493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_t04tr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_h0ee6")
 
-[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1562820616]
+[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1194183639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_armyq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4ksck")
 
-[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=932245104]
+[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=518141758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_4y0cj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qupcg")
 
-[node name="WardPanel0" type="MeshInstance3D" parent="Effect" unique_id=304685309]
+[node name="WardPanel0" type="MeshInstance3D" parent="Effect" unique_id=19184538]
 visible = false
 material_override = SubResource("ShaderMaterial_hshib")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qnhb1")
 
-[node name="WardPanel1" type="MeshInstance3D" parent="Effect" unique_id=1539492651]
+[node name="WardPanel1" type="MeshInstance3D" parent="Effect" unique_id=13346171]
 visible = false
 material_override = SubResource("ShaderMaterial_83jcl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yr1yg")
 
-[node name="WardPanel2" type="MeshInstance3D" parent="Effect" unique_id=1545437503]
+[node name="WardPanel2" type="MeshInstance3D" parent="Effect" unique_id=1961040610]
 visible = false
 material_override = SubResource("ShaderMaterial_obikk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sc32q")
 
-[node name="WardFragments" type="GPUParticles3D" parent="Effect" unique_id=1103366104]
+[node name="WardFragments" type="GPUParticles3D" parent="Effect" unique_id=1204834888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_ju5d8")
@@ -789,11 +789,11 @@ process_material = SubResource("ParticleProcessMaterial_a1coq")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="WardLight" type="OmniLight3D" parent="Effect" unique_id=1831271609]
+[node name="WardLight" type="OmniLight3D" parent="Effect" unique_id=1853508828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 light_color = Color(0.2, 0.62, 1, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1192629992]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1458835914]
 libraries/ = SubResource("AnimationLibrary_4dlfg")

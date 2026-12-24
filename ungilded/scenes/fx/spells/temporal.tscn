@@ -556,7 +556,7 @@ _data = {
 &"play": SubResource("Animation_s5jbv")
 }
 
-[node name="SpellTemporal" type="Node3D" unique_id=674323277 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellTemporal" type="Node3D" unique_id=1949261671 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_p82kf")
 Family = "temporal"
 EmissionSeconds = 0.1
@@ -568,46 +568,46 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundDrag0"), NodePath("Effect
 Lights = Array[NodePath]([NodePath("Effect/ArrestLight")])
 Lifetime = 1.3
 
-[node name="Effect" type="Node3D" parent="." unique_id=267802192]
+[node name="Effect" type="Node3D" parent="." unique_id=1353081488]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1914559704]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1600198425]
 
-[node name="GroundDrag0" type="MeshInstance3D" parent="Effect/Ground" unique_id=734699485]
+[node name="GroundDrag0" type="MeshInstance3D" parent="Effect/Ground" unique_id=798652392]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.028, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ihntc")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vagt8")
 
-[node name="GroundDrag1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1311533058]
+[node name="GroundDrag1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1686389130]
 transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0.028, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_7tyrf")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_uppdf")
 
-[node name="ArrestBand0" type="MeshInstance3D" parent="Effect" unique_id=1926718838]
+[node name="ArrestBand0" type="MeshInstance3D" parent="Effect" unique_id=65088460]
 transform = Transform3D(0.99280864, -0.119712204, 0, 0.045601357, 0.3781855, -0.92460597, 0.110686615, 0.91795677, 0.38092488, 0, -0.23, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_t2spq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3hqaj")
 
-[node name="ArrestBand1" type="MeshInstance3D" parent="Effect" unique_id=1008873821]
+[node name="ArrestBand1" type="MeshInstance3D" parent="Effect" unique_id=77723902]
 transform = Transform3D(-0.41614684, 0.89102787, 0.18135911, 0, 0.19944972, -0.97990805, -0.9092974, -0.40778565, -0.08300037, 0, 0, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_rwqxj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kgku2")
 
-[node name="ArrestBand2" type="MeshInstance3D" parent="Effect" unique_id=1751972602]
+[node name="ArrestBand2" type="MeshInstance3D" parent="Effect" unique_id=1223605698]
 transform = Transform3D(-0.5583498, -0.82956535, -0.008170572, -0.0012924338, 0.010718536, -0.9999417, 0.8296046, -0.5583067, -0.0070568505, 0, 0.23, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_w0wy1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hdcmm")
 
-[node name="ArrestMotes" type="GPUParticles3D" parent="Effect" unique_id=1027909003]
+[node name="ArrestMotes" type="GPUParticles3D" parent="Effect" unique_id=1080690378]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_hn6sw")
 emitting = false
@@ -622,11 +622,11 @@ process_material = SubResource("ParticleProcessMaterial_cwc62")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="ArrestLight" type="OmniLight3D" parent="Effect" unique_id=1560672611]
+[node name="ArrestLight" type="OmniLight3D" parent="Effect" unique_id=1998244517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 light_color = Color(0.52, 0.65, 0.72, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1627074386]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1750385960]
 libraries/ = SubResource("AnimationLibrary_jjpuq")

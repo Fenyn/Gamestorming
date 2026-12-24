@@ -68,6 +68,8 @@ internal sealed class BattleEventEmitter
     internal async Task EmitStrike(ICharacter attacker, ICharacter target, StrikeContext strike)
     {
         Channel.RecordStrikePresented(strike);
+        // A reaction can turn a Strike to another creature.
+        target = strike.Defender ?? target;
         string name = strike.StrikeName ?? strike.WeaponName;
         string roll = strike.ConcealmentMiss
             ? "concealment flat check failed → miss"

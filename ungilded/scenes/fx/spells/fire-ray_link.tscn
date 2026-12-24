@@ -246,30 +246,30 @@ _data = {
 &"play": SubResource("Animation_5qb8d")
 }
 
-[node name="FireRayLink" type="Node3D" unique_id=993416066 node_paths=PackedStringArray("Beam", "Animation")]
+[node name="FireRayLink" type="Node3D" unique_id=1332105269 node_paths=PackedStringArray("Beam", "Animation")]
 script = ExtResource("1_m3ruf")
 Beam = NodePath("Beam")
 Animation = NodePath("Beam/LayersAnim")
 
-[node name="Beam" type="Node3D" parent="." unique_id=1779782447]
+[node name="Beam" type="Node3D" parent="." unique_id=1873117921]
 
-[node name="FireRay0" type="MeshInstance3D" parent="Beam" unique_id=1710249441]
+[node name="FireRay0" type="MeshInstance3D" parent="Beam" unique_id=2009726609]
 visible = false
 material_override = SubResource("StandardMaterial3D_ejo8i")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_r1n5j")
 
-[node name="FireRay1" type="MeshInstance3D" parent="Beam" unique_id=1817893422]
+[node name="FireRay1" type="MeshInstance3D" parent="Beam" unique_id=273340669]
 visible = false
 material_override = SubResource("StandardMaterial3D_na1kn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_bojvh")
 
-[node name="FireRay2" type="MeshInstance3D" parent="Beam" unique_id=439532940]
+[node name="FireRay2" type="MeshInstance3D" parent="Beam" unique_id=857244084]
 visible = false
 material_override = SubResource("StandardMaterial3D_mgbpi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4h2h8")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Beam" unique_id=838010661]
+[node name="LayersAnim" type="AnimationPlayer" parent="Beam" unique_id=1208443889]
 libraries/ = SubResource("AnimationLibrary_j6rxi")

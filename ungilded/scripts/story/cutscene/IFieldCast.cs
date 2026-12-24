@@ -18,6 +18,20 @@ public interface IFieldCast
 
     bool ShowEmote(StringName id, Emote emote, float hold);
 
+    /// <summary>Take the item <paramref name="id"/> lying by a body on the field away.</summary>
+    bool TakeProp(StringName id);
+
+    /// <summary>Stand the actor for <paramref name="id"/> in its <paramref name="pose"/> clips, or as
+    /// usual when that is empty.</summary>
+    bool Hold(StringName id, StringName pose);
+
+    /// <summary>Walk the actor for <paramref name="id"/> up to the dead body in the room: <paramref name="offset"/>
+    /// is metres along its wall to the viewer's right, and out from the wall.</summary>
+    bool ApproachBody(StringName id, Vector2 offset);
+
     /// <summary>Hop the actor that speaks for <paramref name="speaker"/>.</summary>
     bool Hop(string speaker);
+
+    /// <summary>Light or put out the accessory glow on the actor that speaks for <paramref name="speaker"/>.</summary>
+    bool ShowAccessory(string speaker, AccessoryState state);
 }

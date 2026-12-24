@@ -1206,7 +1206,7 @@ _data = {
 &"play": SubResource("Animation_s8lsc")
 }
 
-[node name="SpellVitality" type="Node3D" unique_id=1841692813 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellVitality" type="Node3D" unique_id=79951816 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_j60kj")
 Family = "vitality"
 EmissionSeconds = 0.1
@@ -1218,93 +1218,93 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundContact0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/RadiantLight")])
 Lifetime = 1.3
 
-[node name="Effect" type="Node3D" parent="." unique_id=1641298957]
+[node name="Effect" type="Node3D" parent="." unique_id=1502994357]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1145682796]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1951489440]
 
-[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1643641625]
+[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=816221724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_m8btx")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_72hcj")
 
-[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=101896098]
+[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=930042130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_3bk5q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_amfw1")
 
-[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=317108297]
+[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=349229251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_gjgsu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8n42m")
 
-[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1068915935]
+[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=840592874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_rql7h")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ctpbi")
 
-[node name="RadiantContact" type="MeshInstance3D" parent="Effect" unique_id=2084485876]
+[node name="RadiantContact" type="MeshInstance3D" parent="Effect" unique_id=1239190958]
 visible = false
 material_override = SubResource("StandardMaterial3D_qfs3a")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_c6e0e")
 
-[node name="RadiantSpear0" type="MeshInstance3D" parent="Effect" unique_id=1472722307]
+[node name="RadiantSpear0" type="MeshInstance3D" parent="Effect" unique_id=1520594821]
 visible = false
 material_override = SubResource("StandardMaterial3D_7wotk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_dqtl6")
 
-[node name="RadiantSpear1" type="MeshInstance3D" parent="Effect" unique_id=1801438643]
+[node name="RadiantSpear1" type="MeshInstance3D" parent="Effect" unique_id=221322254]
 visible = false
 material_override = SubResource("StandardMaterial3D_a0i3j")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3ditd")
 
-[node name="RadiantSpear2" type="MeshInstance3D" parent="Effect" unique_id=1080688335]
+[node name="RadiantSpear2" type="MeshInstance3D" parent="Effect" unique_id=1167833166]
 visible = false
 material_override = SubResource("StandardMaterial3D_ss31l")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_7j6oi")
 
-[node name="RadiantShard0" type="MeshInstance3D" parent="Effect" unique_id=360973132]
+[node name="RadiantShard0" type="MeshInstance3D" parent="Effect" unique_id=1616027098]
 visible = false
 material_override = SubResource("ShaderMaterial_hjjym")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_u3q5b")
 
-[node name="RadiantShard1" type="MeshInstance3D" parent="Effect" unique_id=879135193]
+[node name="RadiantShard1" type="MeshInstance3D" parent="Effect" unique_id=399373159]
 visible = false
 material_override = SubResource("ShaderMaterial_kjo37")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vtc2f")
 
-[node name="RadiantShard2" type="MeshInstance3D" parent="Effect" unique_id=532240980]
+[node name="RadiantShard2" type="MeshInstance3D" parent="Effect" unique_id=648458333]
 visible = false
 material_override = SubResource("ShaderMaterial_6lbka")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_x7suj")
 
-[node name="RadiantShard3" type="MeshInstance3D" parent="Effect" unique_id=444161206]
+[node name="RadiantShard3" type="MeshInstance3D" parent="Effect" unique_id=1895352981]
 visible = false
 material_override = SubResource("ShaderMaterial_b7p6a")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_51odh")
 
-[node name="RadiantShard4" type="MeshInstance3D" parent="Effect" unique_id=1567847922]
+[node name="RadiantShard4" type="MeshInstance3D" parent="Effect" unique_id=84009364]
 visible = false
 material_override = SubResource("ShaderMaterial_w2xcw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6fnn1")
 
-[node name="RadiantDust" type="GPUParticles3D" parent="Effect" unique_id=1664459378]
+[node name="RadiantDust" type="GPUParticles3D" parent="Effect" unique_id=494153224]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_jfqk0")
 emitting = false
@@ -1320,10 +1320,10 @@ process_material = SubResource("ParticleProcessMaterial_dy5oa")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="RadiantLight" type="OmniLight3D" parent="Effect" unique_id=770679048]
+[node name="RadiantLight" type="OmniLight3D" parent="Effect" unique_id=1307388932]
 light_color = Color(1, 0.9, 0.66, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=750388830]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2113339430]
 libraries/ = SubResource("AnimationLibrary_b1urh")

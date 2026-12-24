@@ -61,8 +61,9 @@ public partial class CombatScene
     /// effect nodes, drops the presenter's unit registry (which would otherwise hold freed visuals),
     /// releases the controller, and clears the terrain back to the flat placeholder board. Called at
     /// the top of every StartEncounter, so the first call runs against an empty scene and does nothing.
+    /// A board <see cref="BuildBoardAhead"/> put up for <paramref name="next"/> stays.
     /// </summary>
-    private void ResetEncounter()
+    private void ResetEncounter(CombatSetup? next = null)
     {
         StopEncounter();
         _projector.Reset();
@@ -76,6 +77,7 @@ public partial class CombatScene
         {
             _presenter.DamageRolled -= _dice.ShowDamage;
             _presenter.DamageRolled -= _log.NoteDamage;
+            _presenter.DamageApplied -= ShowSaveDamage;
         }
         _presenter?.ClearUnits();
         _presenter = null!;
@@ -86,7 +88,11 @@ public partial class CombatScene
         // Terrain last, after the loop is released and the session is unwired: nothing may still be
         // resolving a position against the map when its meshes and collider go away. Clear also shows
         // the checker plane again, which a generated map hid.
-        _terrain.Clear();
+        if (next == null || !ReferenceEquals(_ahead?.Setup, next))
+        {
+            DropBoardAhead();
+            _terrain.Clear();
+        }
         _board.Borrow(null);
 
         _victoryBanner.HideResult();

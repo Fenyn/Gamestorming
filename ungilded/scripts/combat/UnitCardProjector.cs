@@ -36,7 +36,10 @@ public partial class UnitCardProjector : Node
     public ICharacter? ActorCardUnit { get; private set; }
     public ICharacter? TargetCardUnit { get; private set; }
 
-    public override void _Ready() => (_rollRestBottom, _rollWidth) = (Dice.OffsetBottom, Dice.CustomMinimumSize.X);
+    public override void _Ready()
+        => (_rollRestBottom, _rollWidth) = (Dice.OffsetBottom, Dice.CustomMinimumSize.X);
+
+    private static float CardRight(Control card) => card.IsVisibleInTree() ? card.GetGlobalRect().End.X : 0;
 
     private CombatSession? Session => Encounter.Session;
 
@@ -113,14 +116,16 @@ public partial class UnitCardProjector : Node
         if (ActionBar.Visible) bottom = ActionBar.DecisionTop - BandGap;
         // A prompt beside its trigger is up on the board; only a docked one takes the bottom centre.
         else if (ReactionPrompt.Visible && !ReactionPrompt.Pointing) bottom = ReactionPrompt.BoxRect.Position.Y - BandGap;
-        float width = _rollWidth, left = (Hud.Size.X - _rollWidth) / 2;
-        if (ActionBar.MenuRight + BandGap > left && ActionBar.MenuRight > 0)
-        {
-            left = ActionBar.MenuRight + BandGap;
-            if (TargetCard.IsVisibleInTree())
-                width = Mathf.Clamp(TargetCard.GetGlobalRect().Position.X - BandGap - left, MinRollWidth, _rollWidth);
-            bottom = Mathf.Min(bottom, height + TargetCard.OffsetBottom);
-        }
+        // Centred, and pushed right by the menu or the cards. A long roll widens it up to the free room.
+        float wanted = Mathf.Max(_rollWidth, Dice.ContentWidth);
+        bool beside = ActionBar.MenuRight + BandGap > (Hud.Size.X - wanted) / 2 && ActionBar.MenuRight > 0;
+        float free = Mathf.Max(beside ? ActionBar.MenuRight : 0, Mathf.Max(CardRight(HeroCard), CardRight(ActorCard))) + BandGap;
+        float right = (TargetCard.IsVisibleInTree() ? TargetCard.GetGlobalRect().Position.X : Hud.Size.X) - BandGap;
+        float room = Mathf.Max(MinRollWidth, right - free);
+        Dice.Room = room;
+        float width = Mathf.Min(room, wanted);
+        float left = Mathf.Max(free, Mathf.Min((Hud.Size.X - width) / 2, right - width));
+        if (beside) bottom = Mathf.Min(bottom, height + TargetCard.OffsetBottom);
         float offset = bottom - height;
         left -= Hud.Size.X / 2;
         if (Mathf.IsEqualApprox(offset, Dice.OffsetBottom) && Mathf.IsEqualApprox(left, Dice.OffsetLeft)

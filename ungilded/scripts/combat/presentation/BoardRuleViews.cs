@@ -3,10 +3,12 @@ using System.Linq;
 using Godot;
 using PF2e.Core;
 using PF2e.Data;
+using PF2e.RuleEvents.Features;
 using PF2e.RuleEvents.Features.Spells.Auras;
 using PF2e.Spellcasting.Forms;
 using PF2e.Spellcasting.Illusions;
 using PF2e.Spellcasting.Walls;
+using PF2e.Spellcasting.Zones;
 using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -36,6 +38,7 @@ public partial class BoardRuleViews : Node3D
     private static readonly (int dx, int dy)[] Cardinals = { (1, 0), (-1, 0), (0, 1), (0, -1) };
 
     public AuraFieldView? Auras { get; set; }
+    public BoardLightView? Lights { get; set; }
     public SpellWallView Walls { get; private set; } = null!;
     public IllusoryObjectView Illusions { get; private set; } = null!;
 
@@ -91,6 +94,7 @@ public partial class BoardRuleViews : Node3D
         _height = height;
         _squares.SetHeightMap(height);
         Auras?.SetHeightMap(height);
+        Lights?.SetHeightMap(height);
         Walls.SetHeightMap(height);
         Illusions.SetHeightMap(height);
         session.EventPresented += _ => _tokensDirty = true;
@@ -120,7 +124,8 @@ public partial class BoardRuleViews : Node3D
         var units = tokens.Values.Where(GodotObject.IsInstanceValid).ToList();
 
         var zones = _session!.SpellZones?.Registry;
-        Auras?.Draw(zones != null ? SpellAuras.In(zones) : System.Array.Empty<SpellAura>(), _session.Grid, TokenOf);
+        Auras?.Draw(zones != null ? SpellAuras.In(zones) : System.Array.Empty<SpellAura>(), zones?.Zones ?? System.Array.Empty<SpellZone>(), _session.Grid, TokenOf);
+        Lights?.Draw(_session.Lighting, zones, TokenOf, (float)delta);
         Walls.Tick(SpellWallRegistry.Find(runtime.Spatial), delta);
         if (_illusionsDirty)
         {
@@ -149,8 +154,12 @@ public partial class BoardRuleViews : Node3D
             unit.RefreshSize(_height);
             unit.RefreshTeam(_height);
             unit.ShowForm(PolymorphForms.IsPolymorphed(c));
-            var presence = unit.Swallowed ? TokenPresence.Swallowed : PresenceOf(c, observers);
+            if (!PF2e.Utilities.DispersalRules.IsDispersed(c)) unit.SetSeenToDisperse(false);
+            var presence = unit.Swallowed ? TokenPresence.Swallowed : unit.SeenToDisperse ? TokenPresence.Hidden : PresenceOf(c, observers);
             unit.SetPresence(presence);
+            // The death sweep puts out a dead creature's glow.
+            if (c.Health?.IsDead != true && unit.GlowComponent != null && c.Features?.ActiveFeatures.OfType<ShedLightFeature>().FirstOrDefault() is { } light)
+                unit.FollowLight(light.IsLit(c), presence is TokenPresence.Shown or TokenPresence.Translucent);
             bool hovered = presence == TokenPresence.SquareOnly && _hoverTile is { } tile
                 && PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(c.GridPosition, c.TileWidth).Contains(tile);
             unit.SetHiddenHover(hovered);
@@ -230,7 +239,8 @@ public partial class BoardRuleViews : Node3D
     {
         _drawing = false;
         Auras?.Scan(System.Array.Empty<UnitVisual3D>());
-        Auras?.Draw(System.Array.Empty<SpellAura>(), null, _ => null);
+        Auras?.Draw(System.Array.Empty<SpellAura>(), System.Array.Empty<SpellZone>(), null, _ => null);
+        Lights?.Draw(null, null, _ => null, 1f);
         Walls.Tick(null);
         Illusions.Draw(System.Array.Empty<IllusoryObject>(), PlayerTeam, System.Array.Empty<ICharacter>());
         foreach (var mi in _squarePool) mi.Visible = false;

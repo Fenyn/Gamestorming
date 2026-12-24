@@ -89,6 +89,15 @@ internal static partial class SkillActionCatalog
         },
         new SkillActionDefinition
         {
+            Id = "cut-free", SignaturePriority = 2,
+            Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile, TargetsAny = true,
+            Factory = () => new CutFreeAction(), RangeTiles = _ => AnyRange,
+            ShowWhen = actor => new CutFreeAction().CanPerform(actor),
+            HoverFacts = CutFreeFacts,
+            NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
             Id = "end-take-cover",
             Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
             Factory = () => new EndTakeCoverAction(),
@@ -167,6 +176,16 @@ internal static partial class SkillActionCatalog
             TargetFilter = (_, actor) => target => new CleanOffAction().CanPerform(actor, target),
             HoverFacts = SoiledFacts,
             NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
+            Id = ApplyAntiparalysisSalveAction.Id, SignaturePriority = 6,
+            Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile, TargetsEnemies = false,
+            Factory = () => new ApplyAntiparalysisSalveAction(), RangeTiles = _ => 1,
+            ShowWhen = actor => AntiparalysisSalve.Carried(actor) > 0,
+            TargetFilter = (_, _) => AntiparalysisSalve.CanHelp,
+            HoverFacts = actor => $"Carried: {AntiparalysisSalve.Carried(actor)}.",
+            NoTargetReason = _ => "No petrified or paralyzed ally within 5 ft",
         },
         new SkillActionDefinition
         {
@@ -313,6 +332,11 @@ internal static partial class SkillActionCatalog
 
     internal static string SoiledFacts(ICharacter actor)
         => string.Join("\n", Soiled(actor).Select(creature => $"{creature.Name}: -{CleanOffRules.PenaltyFeet(creature)} ft Speed."));
+
+    /// <summary>Each tongue or strand the actor can cut and the damage one hit has to deal.</summary>
+    internal static string CutFreeFacts(ICharacter actor)
+        => string.Join("\n", (CombatantQuery.RegistryOf(actor)?.All ?? Enumerable.Empty<ICharacter>()).Where(held => LimbRules.CanCutFree(actor, held))
+            .SelectMany(held => LimbRules.LimbsOn(held).Select(limb => $"{limb.Holder.Name}'s {limb.Limb} on {held.Name}: {limb.Damage} slashing damage.")).Distinct());
 
     /// <summary>The creatures whose grab or restraint holds <paramref name="actor"/>, each once.</summary>
     internal static HashSet<ICharacter> EscapeHolders(ICharacter actor)

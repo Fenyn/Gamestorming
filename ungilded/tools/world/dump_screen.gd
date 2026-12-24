@@ -172,8 +172,13 @@ func _read(root: Node) -> Dictionary:
 			if tile.y < 0 or tile.y >= depth or tile.x < 0 or tile.x >= width:
 				return _fail("pack %s is outside the painted cells" % child.name)
 			var offset: Vector2i = _prop(child, "GrateOffset", Vector2i.ZERO)
-			var from := Vector2i(-1, -1) if offset == Vector2i.ZERO else tile + offset
-			packs.append({"x": tile.x, "y": tile.y, "creature": creature, "spot": spot, "facing": facing, "from": from})
+			var from: Array[Vector2i] = []
+			if offset != Vector2i.ZERO:
+				from.append(tile + offset)
+				for more: Vector2i in _prop(child, "MoreGrates", []):
+					from.append(tile + more)
+			var mode := int(_prop(child, "Mode", 0))
+			packs.append({"x": tile.x, "y": tile.y, "creature": creature, "spot": spot, "facing": facing, "mode": mode, "from": from})
 
 	var rows: Array = []
 	var heights: Array = []

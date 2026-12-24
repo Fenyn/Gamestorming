@@ -929,7 +929,7 @@ _data = {
 &"play": SubResource("Animation_w0lwl")
 }
 
-[node name="SpellSudden Blight" type="Node3D" unique_id=388784216 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellSudden Blight" type="Node3D" unique_id=1369250361 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_6cl3c")
 Family = "sudden-blight"
 EmissionSeconds = 0.1
@@ -941,59 +941,59 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/BlightedFrond0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/BlightLight")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=1821856651]
+[node name="Effect" type="Node3D" parent="." unique_id=127536731]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1700731398]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=242011844]
 
-[node name="BlightedFrond0" type="MeshInstance3D" parent="Effect/Ground" unique_id=105862368]
+[node name="BlightedFrond0" type="MeshInstance3D" parent="Effect/Ground" unique_id=435936218]
 visible = false
 material_override = SubResource("ShaderMaterial_whf51")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6inxu")
 
-[node name="BlightedFrond1" type="MeshInstance3D" parent="Effect/Ground" unique_id=762320536]
+[node name="BlightedFrond1" type="MeshInstance3D" parent="Effect/Ground" unique_id=373959896]
 visible = false
 material_override = SubResource("ShaderMaterial_h86e1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yjrb7")
 
-[node name="BlightedFrond2" type="MeshInstance3D" parent="Effect/Ground" unique_id=54039471]
+[node name="BlightedFrond2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1644468195]
 visible = false
 material_override = SubResource("ShaderMaterial_lnal3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kgffi")
 
-[node name="BlightedFrond3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1988465927]
+[node name="BlightedFrond3" type="MeshInstance3D" parent="Effect/Ground" unique_id=415011198]
 visible = false
 material_override = SubResource("ShaderMaterial_rbrkw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tcbqp")
 
-[node name="BlightedFrond4" type="MeshInstance3D" parent="Effect/Ground" unique_id=1722491330]
+[node name="BlightedFrond4" type="MeshInstance3D" parent="Effect/Ground" unique_id=918719958]
 visible = false
 material_override = SubResource("ShaderMaterial_r2juh")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_a7oto")
 
-[node name="BlightedFrond5" type="MeshInstance3D" parent="Effect/Ground" unique_id=159793565]
+[node name="BlightedFrond5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1400331672]
 visible = false
 material_override = SubResource("ShaderMaterial_s5y8t")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_j15gj")
 
-[node name="BlightedFrond6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1928452294]
+[node name="BlightedFrond6" type="MeshInstance3D" parent="Effect/Ground" unique_id=516575825]
 visible = false
 material_override = SubResource("ShaderMaterial_yfajr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_elhsh")
 
-[node name="BlightedFrond7" type="MeshInstance3D" parent="Effect/Ground" unique_id=1172451604]
+[node name="BlightedFrond7" type="MeshInstance3D" parent="Effect/Ground" unique_id=1794558553]
 visible = false
 material_override = SubResource("ShaderMaterial_2iq33")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_knaaf")
 
-[node name="BlightAsh" type="GPUParticles3D" parent="Effect" unique_id=702018228]
+[node name="BlightAsh" type="GPUParticles3D" parent="Effect" unique_id=2008976843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_4tel6")
@@ -1010,11 +1010,11 @@ process_material = SubResource("ParticleProcessMaterial_qfcpm")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="BlightLight" type="OmniLight3D" parent="Effect" unique_id=353893160]
+[node name="BlightLight" type="OmniLight3D" parent="Effect" unique_id=1423856479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 light_color = Color(0.64, 0.69, 0.31, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1461797704]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=922043825]
 libraries/ = SubResource("AnimationLibrary_vesj3")

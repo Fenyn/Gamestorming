@@ -15,15 +15,23 @@ public partial class EnemyActionClip : Resource
     /// <summary>Starts the key of the clip that plays while an ability moves the creature. It may loop.</summary>
     public const string MovePrefix = "move/";
 
-    /// <summary>Starts the key of a Strike's clip inside an ability, so a leap ends in its own hit.</summary>
+    /// <summary>Starts the key of a Strike's clip inside an ability, so a leap ends in its own hit.
+    /// A number at the end names one Strike of a flurry: "strike/claw-frenzy/2".</summary>
     public const string StrikePrefix = "strike/";
 
+    /// <summary>Starts the key of the clip that ends an ability's move, back to rest.</summary>
+    public const string EndPrefix = "end/";
+
     /// <summary>Strike names as slugs ("tail", "acid-spit", "ranged/spear", "held/jaws"), ability ids ("grab", "constrict")
-    /// and the parts of an ability ("move/pounce", "strike/pounce").</summary>
+    /// and the parts of an ability ("move/pounce", "strike/pounce", "end/devour-all").</summary>
     [Export] public Godot.Collections.Array<string> Keys { get; set; } = new();
     [Export] public StringName Animation { get; set; } = "";
     /// <summary>Zero-based contact frame.</summary>
     [Export] public int ImpactFrame { get; set; }
+    /// <summary>For a move clip: seconds to cross one square, so a slow walk keeps its feet in place. 0 is the usual pace.</summary>
+    [Export] public float StepSeconds { get; set; }
+    /// <summary>One swing for all targets of the ability: only its first Strike plays the clip.</summary>
+    [Export] public bool OneSwing { get; set; }
     [Export] public PackedScene? Effect { get; set; }
     /// <summary>Columns this clip's pages have in front of the first column of the rest page, for a tail that reaches back.</summary>
     [Export] public int LeftPixels { get; set; }

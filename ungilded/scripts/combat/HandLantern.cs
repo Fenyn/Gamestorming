@@ -110,7 +110,6 @@ public partial class HandLantern : Sprite3D
     /// <summary>Torch texel size over the body's; the pack torch is drawn larger than the cast.</summary>
     [Export] public float TorchScale { get; set; } = 1f;
 
-    private uint _spriteLayers, _torchLayers, _glowLayers;
     private bool _drawn = true;
 
     /// <summary>Draw the lantern, the torch and the glow, or only shed their light.</summary>
@@ -118,11 +117,7 @@ public partial class HandLantern : Sprite3D
     {
         if (_drawn == drawn) return;
         _drawn = drawn;
-        var glow = (VisualInstance3D)Glow;
-        if (!drawn) (_spriteLayers, _torchLayers, _glowLayers) = (Layers, Torch.Layers, glow.Layers);
-        Layers = drawn ? _spriteLayers : 0;
-        Torch.Layers = drawn ? _torchLayers : 0;
-        glow.Layers = drawn ? _glowLayers : 0;
+        foreach (var part in new[] { this, Torch, (GeometryInstance3D)Glow }) UnitVisual3D.Draw(part, drawn);
     }
 
     /// <summary>Bound to a body whose character carries the scripted lantern.</summary>

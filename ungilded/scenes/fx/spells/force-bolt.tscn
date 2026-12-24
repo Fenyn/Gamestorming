@@ -673,7 +673,7 @@ _data = {
 &"play": SubResource("Animation_18txb")
 }
 
-[node name="SpellForce Bolt" type="Node3D" unique_id=540605380 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellForce Bolt" type="Node3D" unique_id=828987185 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_r1nx1")
 Family = "force-bolt"
 EmissionSeconds = 0.1
@@ -686,53 +686,53 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/BoltContact")])
 Lifetime = 1.1
 
-[node name="Effect" type="Node3D" parent="." unique_id=2080812845]
+[node name="Effect" type="Node3D" parent="." unique_id=1853981330]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1839610220]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=190211230]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=605219260]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1293275924]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_6jq0d")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_k7sq4")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=578868276]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1543098971]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_cseh4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6qibx")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=551880415]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=644598014]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ws73r")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_uun2b")
 
-[node name="SinglePressure" type="MeshInstance3D" parent="Effect" unique_id=736730904]
+[node name="SinglePressure" type="MeshInstance3D" parent="Effect" unique_id=513489507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 visible = false
 material_override = SubResource("ShaderMaterial_b4jjx")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_tkwnh")
 
-[node name="SingleRecoil0" type="MeshInstance3D" parent="Effect" unique_id=1715342224]
+[node name="SingleRecoil0" type="MeshInstance3D" parent="Effect" unique_id=1704813183]
 transform = Transform3D(0.87758255, -0.47942555, 0, 0.47942555, 0.87758255, 0, 0, 0, 1, 0, 0, 0.34)
 visible = false
 material_override = SubResource("ShaderMaterial_8o5gl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_c8mkr")
 
-[node name="SingleRecoil1" type="MeshInstance3D" parent="Effect" unique_id=2127241018]
+[node name="SingleRecoil1" type="MeshInstance3D" parent="Effect" unique_id=1272917132]
 transform = Transform3D(-0.8775825, 0.4794256, 0, -0.4794256, -0.8775825, 0, 0, 0, 1, 0, 0, 0.34)
 visible = false
 material_override = SubResource("ShaderMaterial_hmlni")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_26shb")
 
-[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=793882132]
+[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=691057917]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_cpmc8")
 emitting = false
@@ -747,10 +747,10 @@ process_material = SubResource("ParticleProcessMaterial_qs2bq")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="BoltContact" type="OmniLight3D" parent="Effect" unique_id=1137236628]
+[node name="BoltContact" type="OmniLight3D" parent="Effect" unique_id=992370036]
 light_color = Color(0.38, 0.42, 1, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=758669023]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=820342465]
 libraries/ = SubResource("AnimationLibrary_4dcju")

@@ -32,6 +32,11 @@ public sealed partial class CombatLogSentence
     private static CombatRoll CheckRoll(string prefix, int die, int bonus, string degree)
         => new(prefix, die, $"{bonus:+0;-0;+0}", die + bonus, "DC", 0, degree);
 
+    /// <summary>The roll in a creature's save line ("Aldric: Reflex save 8 + 9 vs DC 19: Failure"), or null.</summary>
+    internal static CombatRoll? ReadSave(string text) => SaveRoll.Match(text) is not { Success: true } save ? null
+        : CheckRoll($"{save.Groups["who"].Value}: {save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
+            int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value) with { IsSave = true, DcMasked = true };
+
     /// <summary>A creature's save against an ability: its roll, then the damage that follows on the same line.</summary>
     private bool RolledSave(string text)
     {

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://g2278gmd5s7g"]
+
+[ext_resource type="Script" uid="uid://dpdkpdby3p1u7" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" uid="uid://d3arg3g21sdai" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "You've struck deep. Finish it!"
+Emotion = 5
+
+[resource]
+script = ExtResource("1_seq")
+Id = "encounter1_friend_strike"
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Backdrop = 1

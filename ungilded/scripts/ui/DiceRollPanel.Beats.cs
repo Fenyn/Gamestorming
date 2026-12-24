@@ -39,11 +39,13 @@ public partial class DiceRollPanel
     [Export] public float DamageHoldSeconds { get; set; } = 0.20f;
     [Export] public float ShrinkSeconds { get; set; } = 0.2f;
     [Export] public float ShrinkScale { get; set; } = 0.35f;
-    /// <summary>Short beat: face, total and outcome each take one step.</summary>
+    /// <summary>Short beat: the label, then the outcome with the damage, take one step each.</summary>
     [Export] public float ShortStepSeconds { get; set; } = 0.1f;
     /// <summary>How long the settled row stays before fading.</summary>
     [Export] public float HoldSeconds { get; set; } = 1.1f;
     [Export] public float FadeSeconds { get; set; } = 0.2f;
+    /// <summary>How long a settled save stays while the next roll waits, so an area's saves follow each other quickly.</summary>
+    [Export] public float QueuedSaveSeconds { get; set; } = 0.6f;
 
     private int TumbleSteps(float seconds) => Mathf.Max(1, Mathf.RoundToInt(seconds / Mathf.Max(0.01f, TumbleStepSeconds)));
 
@@ -52,7 +54,7 @@ public partial class DiceRollPanel
     public float GateSeconds(RollBeat beat, int damageDice = 0)
     {
         if (beat.Pace == RollPace.Settled) return 0;
-        if (beat.Pace == RollPace.Short) return ShortStepSeconds * 3 * Pace;
+        if (beat.Pace == RollPace.Short) return ShortStepSeconds * 2 * Pace;
         bool centre = beat.Stage == RollStage.CentreStage;
         float seconds = TumbleSteps(centre ? CentreTumbleSeconds : TrackTumbleSeconds) * TumbleStepSeconds
             + (centre ? CentreLandSeconds : TrackLandSeconds) + LandRestSeconds + (centre ? CountSeconds : SlideSeconds)
@@ -163,13 +165,9 @@ public partial class DiceRollPanel
     {
         var tween = _tween!;
         SetRowAlpha(1, 1);
-        foreach (var node in new CanvasItem[] { _math, _detail, _applied, _outcome, _damage, _rowTrack })
+        foreach (var node in new CanvasItem[] { _label, _outcome, _damage })
             node.Modulate = node.Modulate with { A = 0 };
-        Pop(tween, _face, ShortStepSeconds);
-        tween.TweenProperty(_math, "modulate:a", 1f, ShortStepSeconds);
-        tween.Parallel().TweenProperty(_detail, "modulate:a", 1f, ShortStepSeconds);
-        tween.Parallel().TweenProperty(_applied, "modulate:a", 1f, ShortStepSeconds);
-        tween.Parallel().TweenProperty(_rowTrack, "modulate:a", 1f, ShortStepSeconds);
+        tween.TweenProperty(_label, "modulate:a", 1f, ShortStepSeconds);
         tween.TweenCallback(Callable.From(() =>
         {
             _outcome.PivotOffset = _outcome.Size * 0.5f;
@@ -201,10 +199,19 @@ public partial class DiceRollPanel
     private void AppendHoldAndFade()
     {
         var tween = _tween!;
-        tween.TweenInterval(HoldSeconds);
-        tween.TweenProperty(this, "modulate:a", 0f, FadeSeconds);
-        tween.TweenCallback(Callable.From(() =>
+        float queued = _current?.Roll.IsSave == true ? Mathf.Min(QueuedSaveSeconds, HoldSeconds) : HoldSeconds;
+        tween.TweenInterval(queued);
+        if (queued < HoldSeconds)
         {
+            tween.TweenCallback(Callable.From(() => { if (_pending.Count > 0 && _hold == HoldKind.None) Finish(); }));
+            tween.TweenInterval(HoldSeconds - queued);
+        }
+        tween.TweenProperty(this, "modulate:a", 0f, FadeSeconds);
+        tween.TweenCallback(Callable.From(Finish));
+
+        void Finish()
+        {
+            tween.Kill();
             if (_hold == HoldKind.Paused) _hold = HoldKind.Reshown;
             _current = null;
             _phase = Phase.Idle;
@@ -213,6 +220,6 @@ public partial class DiceRollPanel
             Visible = false;
             _tween = null;
             StartNextRoll();
-        }));
+        }
     }
 }

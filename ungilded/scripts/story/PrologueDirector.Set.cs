@@ -15,6 +15,8 @@ public partial class PrologueDirector
     /// <summary>The live cutscene set, or null.</summary>
     public CutsceneSet? LiveSet => _set;
 
+    private static readonly string[] FieldSpeakers = { "The Player", "The Friend" };
+
     private CutsceneSet? _set;
     private PackedScene? _setSource;
 
@@ -68,9 +70,12 @@ public partial class PrologueDirector
             ? sequence.CutsceneSet : null;
 
     /// <summary>Light the glow of each speaker's actor that carries or wears an accessory, and put
-    /// out the others. An actor with nothing to show is not spawned for it.</summary>
+    /// out the others, on the set or on the field's party. An actor with nothing to show is not
+    /// spawned for it.</summary>
     private void ShowWardrobe()
     {
+        if (LiveField?.Cast is { } cast)
+            foreach (string speaker in FieldSpeakers) cast.ShowAccessory(speaker, Wardrobe.ShownOn(speaker));
         if (_set == null) return;
         foreach (var (speaker, id) in _set.Speakers)
         {

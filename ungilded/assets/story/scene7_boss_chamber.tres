@@ -1,0 +1,206 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; grade_sigil tints the view #C7EBDB as the sigil wakes. grade_neutral takes it back to white
+; (#FFFFFF) when the Friend turns to the beasts.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_set_e4.tscn" id="3_set"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="5_shot"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PlaceCue.cs" id="6_place"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/WalkCue.cs" id="7_walk"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="9_emote"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/SigilCue.cs" id="11_sigil"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/QuakeCue.cs" id="12_quake"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/GradeCue.cs" id="13_grade"]
+
+[sub_resource type="Resource" id="sigil_wake"]
+script = ExtResource("11_sigil")
+Delay = 1.0
+Seconds = 4.0
+
+[sub_resource type="Resource" id="grade_sigil"]
+script = ExtResource("13_grade")
+Delay = 1.0
+Tint = Color(0.78, 0.92, 0.86, 1)
+Seconds = 4.0
+
+[sub_resource type="Resource" id="grade_neutral"]
+script = ExtResource("13_grade")
+Seconds = 2.5
+
+[sub_resource type="Resource" id="quake_tyrant"]
+script = ExtResource("12_quake")
+Delay = 3.2
+DustTile = Vector2(1.5, 5.5)
+
+[sub_resource type="Resource" id="emote_beasts"]
+script = ExtResource("9_emote")
+Actor = &"friend"
+Emote = 4
+
+[sub_resource type="Resource" id="place_player"]
+script = ExtResource("6_place")
+Actor = &"player"
+Tile = Vector2i(17, 5)
+
+[sub_resource type="Resource" id="place_friend"]
+script = ExtResource("6_place")
+Actor = &"friend"
+Tile = Vector2i(18, 6)
+
+[sub_resource type="Resource" id="place_tyrant"]
+script = ExtResource("6_place")
+Actor = &"tyrant"
+Tile = Vector2i(-2, 5)
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="place_dire_north"]
+script = ExtResource("6_place")
+Actor = &"dire_rat_north"
+Tile = Vector2i(6, -5)
+Facing = Vector2i(0, 1)
+
+[sub_resource type="Resource" id="place_dire_south"]
+script = ExtResource("6_place")
+Actor = &"dire_rat_south"
+Tile = Vector2i(6, 16)
+Facing = Vector2i(0, -1)
+
+[sub_resource type="Resource" id="shot_entry"]
+script = ExtResource("5_shot")
+Tile = Vector2(14, 5.5)
+Height = 0.6
+Yaw = 95.0
+Pitch = 16.0
+Distance = 8.0
+Fov = 26.0
+Shift = Vector2(0, -0.45)
+Seconds = 0.0
+
+[sub_resource type="Resource" id="walk_in_player"]
+script = ExtResource("7_walk")
+Actor = &"player"
+Path = Array[Vector2i]([Vector2i(16, 5), Vector2i(15, 5), Vector2i(14, 5), Vector2i(13, 5), Vector2i(12, 5), Vector2i(11, 5), Vector2i(10, 5)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.5
+
+[sub_resource type="Resource" id="walk_in_friend"]
+script = ExtResource("7_walk")
+Actor = &"friend"
+Path = Array[Vector2i]([Vector2i(17, 6), Vector2i(16, 6), Vector2i(15, 6), Vector2i(14, 6), Vector2i(13, 6), Vector2i(12, 6), Vector2i(11, 6), Vector2i(10, 6)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.47
+
+[sub_resource type="Resource" id="walk_tyrant"]
+script = ExtResource("7_walk")
+Delay = 2.6
+Actor = &"tyrant"
+Path = Array[Vector2i]([Vector2i(-1, 5), Vector2i(0, 5), Vector2i(1, 5)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.0
+
+[sub_resource type="Resource" id="walk_dire_north"]
+script = ExtResource("7_walk")
+Delay = 2.4
+Actor = &"dire_rat_north"
+Path = Array[Vector2i]([Vector2i(6, -4), Vector2i(6, -3), Vector2i(6, -2), Vector2i(6, -1), Vector2i(5, 0), Vector2i(5, 1), Vector2i(4, 2), Vector2i(4, 3)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.55
+
+[sub_resource type="Resource" id="walk_dire_south"]
+script = ExtResource("7_walk")
+Delay = 2.4
+Actor = &"dire_rat_south"
+Path = Array[Vector2i]([Vector2i(6, 15), Vector2i(6, 14), Vector2i(6, 13), Vector2i(6, 12), Vector2i(5, 11), Vector2i(5, 10), Vector2i(4, 9), Vector2i(4, 8)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.55
+
+[sub_resource type="Resource" id="shot_hall"]
+script = ExtResource("5_shot")
+Tile = Vector2(7.1, 5)
+Height = 0.35
+Yaw = 92.0
+Pitch = 11.0
+Distance = 13.0
+Fov = 26.0
+Shift = Vector2(0, 0)
+Seconds = 5.0
+
+[sub_resource type="Resource" id="shot_sigil"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player"])
+Height = 0.8
+Yaw = 120.0
+Pitch = 14.0
+Distance = 7.0
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 2.0
+
+[sub_resource type="Resource" id="face_friend_player"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="shot_friend"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"friend"])
+Height = 0.8
+Yaw = 70.0
+Pitch = 14.0
+Distance = 7.0
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="face_friend_ahead"]
+script = ExtResource("8_face")
+Actor = &"friend"
+
+[sub_resource type="Resource" id="shot_blades"]
+script = ExtResource("5_shot")
+Tile = Vector2(7, 5.5)
+Height = 0.6
+Yaw = 100.0
+Pitch = 16.0
+Distance = 10.0
+Fov = 26.0
+Shift = Vector2(0, -0.45)
+Seconds = 2.0
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "The passage opens into a vast, echoing chamber. A strange, ancient symbol is etched deeply into the far wall. As the boys approach the sigil, the shadows stir. Two enormous sewer-kin slink forward, flanked by a towering, grotesquely mutated rat."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("place_tyrant"), SubResource("place_dire_north"), SubResource("place_dire_south"), SubResource("shot_entry"), SubResource("walk_in_player"), SubResource("walk_in_friend"), SubResource("walk_tyrant"), SubResource("walk_dire_north"), SubResource("walk_dire_south"), SubResource("shot_hall"), SubResource("sigil_wake"), SubResource("grade_sigil"), SubResource("quake_tyrant")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "The stonework matches the cipher. The chamber is ahead."
+Emotion = 7
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_sigil")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "That is the beast from the letter."
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("shot_friend"), SubResource("emote_beasts"), SubResource("grade_neutral")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "They guard the path, and they shall answer for it. Blades ready. We avenge the fallen, and then we claim what they could not reach."
+Emotion = 5
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_ahead"), SubResource("shot_blades")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "tutorial_scene7_boss_chamber"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])
+Backdrop = 2
+CutsceneSet = ExtResource("3_set")

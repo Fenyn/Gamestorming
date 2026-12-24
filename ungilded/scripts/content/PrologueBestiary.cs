@@ -4,6 +4,7 @@ using PF2e.Core;
 using PF2e.Data;
 using PF2e.RuleEvents;
 using PF2e.RuleEvents.Features;
+using Ungilded.Data;
 
 namespace Ungilded.Content;
 
@@ -20,6 +21,10 @@ public static class PrologueBestiary
     public const string DireSewerRatId = "dire_sewer_rat";
     public const string SewerTyrantId = "sewer_tyrant";
 
+    /// <summary>The Monster Core Rat Swarm, by its pack slug, so its journal entry is the one freeplay uses.</summary>
+    public const string RatSwarmId = "rat-swarm";
+    private const string RatSwarmPack = "pathfinder-monster-core";
+
     public const int TyrantAcidWeakness = 7;
 
     /// <summary>The definition for a creature id above, or null for an unknown id.</summary>
@@ -29,6 +34,7 @@ public static class PrologueBestiary
         ViciousSewerRatId => ViciousSewerRat(),
         DireSewerRatId => DireSewerRat(),
         SewerTyrantId => SewerTyrant(),
+        RatSwarmId => RatSwarm(),
         _ => null,
     };
 
@@ -96,6 +102,15 @@ public static class PrologueBestiary
             Strikes = new[] { Jaws(8, 8, 2, agile: false, finesse: true) },
             SkillOverrides = Skills((Skill.Acrobatics, 6), (Skill.Stealth, 6)),
         });
+
+    /// <summary>The printed stat block, unchanged, read from the pack. Requires a finished <see cref="PackLoader.LoadAll"/>.</summary>
+    public static EnemyDefinition RatSwarm()
+    {
+        var packs = PackLoader.Loaded ?? throw new System.InvalidOperationException("[PrologueBestiary] The Rat Swarm needs the packs loaded.");
+        var def = packs.LoadCreatureFile(RatSwarmPack, RatSwarmId);
+        def.CreatureId = RatSwarmId;
+        return def;
+    }
 
     public static EnemyDefinition SewerTyrant()
     {

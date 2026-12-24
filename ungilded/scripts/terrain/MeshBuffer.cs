@@ -109,6 +109,15 @@ public sealed class MeshBuffer
         mirror?.AddQuad(null, v0, v1, v2, v3, normal, uv0, uv1, uv2, uv3, White, White, White, White);
     }
 
+    /// <summary>Three corners per triangle, in winding order: what a trimesh collider is made of.</summary>
+    public Vector3[] ToTriangles()
+    {
+        if (_indices.Count == 0) return _verts.ToArray();
+        var corners = new Vector3[_indices.Count];
+        for (int i = 0; i < corners.Length; i++) corners[i] = _verts[_indices[i]];
+        return corners;
+    }
+
     /// <summary>Pack into the surface-array layout. int32 indices, no tangents.</summary>
     public Godot.Collections.Array ToSurfaceArrays()
     {

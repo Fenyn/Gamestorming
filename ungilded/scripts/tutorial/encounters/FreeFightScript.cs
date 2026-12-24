@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using PF2e.Data;
 using Ungilded.Combat;
@@ -12,6 +13,7 @@ namespace Ungilded.Tutorial.Encounters;
 /// the runner is not <see cref="PrologueEncounterRunner.Scripted"/>. The story boards keep the lines
 /// the taught fights play mid-fight: Encounter 1's Friend line after the Player's first Strike that
 /// hits the rat and leaves it standing, and Encounter 4's threshold lines (<see cref="TyrantBarks"/>).
+/// Encounters 1 and 2 show the light tips of <see cref="FightTips"/>.
 /// Encounter 4 keeps its victory and closing lines, which are the story's end rather than teaching.</summary>
 internal sealed class FreeFightScript : EncounterScript
 {
@@ -21,7 +23,11 @@ internal sealed class FreeFightScript : EncounterScript
     /// <summary>The encounter whose win plays the victory and closing lines.</summary>
     private const int LastEncounter = 4;
 
+    private readonly Func<string, bool> _claimTip;
     private bool _strikeLinePlayed;
+
+    /// <param name="claimTip">True the first time a tip id is asked for in a run.</param>
+    public FreeFightScript(Func<string, bool> claimTip) => _claimTip = claimTip;
 
     public override CombatSetup Configure(CombatSetup setup) => setup;
 
@@ -34,6 +40,7 @@ internal sealed class FreeFightScript : EncounterScript
     {
         if (S.Index == FirstEncounter) S.Hooks.AfterStrikeResolved(StrikeLine);
         if (S.Index == LastEncounter) TyrantBarks.Arm(S);
+        FightTips.Arm(S, _claimTip);
     }
 
     public override async Task<EncounterOutcome> Play()

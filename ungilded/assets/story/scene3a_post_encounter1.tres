@@ -1,0 +1,328 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://b152wfdacvo0d"]
+
+[ext_resource type="Script" uid="uid://dpdkpdby3p1u7" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" uid="uid://d3arg3g21sdai" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_set_e1_west.tscn" id="3_set"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="5_shot"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PlaceCue.cs" id="6_place"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/WalkCue.cs" id="7_walk"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="9_emote"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/GlowCue.cs" id="10_glow"]
+[ext_resource type="Script" path="res://scripts/story/AccessoryCue.cs" id="accessory_cue"]
+
+[sub_resource type="Resource" id="emote_friend_sweat"]
+script = ExtResource("9_emote")
+Actor = &"friend"
+Emote = 4
+
+[sub_resource type="Resource" id="emote_player_exclaim"]
+script = ExtResource("9_emote")
+Delay = 0.8
+Actor = &"player"
+
+[sub_resource type="Resource" id="glow_satchel"]
+script = ExtResource("10_glow")
+Actor = &"friend"
+Height = 0.55
+
+[sub_resource type="Resource" id="place_player"]
+script = ExtResource("6_place")
+Actor = &"player"
+Tile = Vector2i(3, 2)
+
+[sub_resource type="Resource" id="place_friend"]
+script = ExtResource("6_place")
+Actor = &"friend"
+Tile = Vector2i(6, 2)
+
+[sub_resource type="Resource" id="shot_open"]
+script = ExtResource("5_shot")
+Tile = Vector2(4, 2.5)
+Height = 0.5
+Yaw = 35.0
+Pitch = 24.0
+Distance = 12.0
+Seconds = 0.0
+
+[sub_resource type="Resource" id="walk_on_player"]
+script = ExtResource("7_walk")
+Actor = &"player"
+Path = Array[Vector2i]([Vector2i(2, 2), Vector2i(1, 2), Vector2i(0, 2), Vector2i(-1, 2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.5
+
+[sub_resource type="Resource" id="walk_on_friend"]
+script = ExtResource("7_walk")
+Wait = true
+Actor = &"friend"
+Path = Array[Vector2i]([Vector2i(5, 3), Vector2i(4, 3), Vector2i(3, 3), Vector2i(2, 3), Vector2i(1, 3), Vector2i(0, 2)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.4
+
+[sub_resource type="Resource" id="shot_follow"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player", &"friend"])
+Height = 0.6
+Yaw = 30.0
+Pitch = 22.0
+Distance = 11.0
+Shift = Vector2(0, -0.4)
+Seconds = 2.6
+
+[sub_resource type="Resource" id="face_friend_player"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="face_player_friend"]
+script = ExtResource("8_face")
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="shot_two"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player", &"friend"])
+Height = 0.7
+Yaw = 15.0
+Pitch = 16.0
+Distance = 9.0
+Fov = 24.0
+Shift = Vector2(0, -0.5)
+Seconds = 1.5
+
+[sub_resource type="Resource" id="shot_player"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player"])
+Height = 0.8
+Yaw = -15.0
+Pitch = 14.0
+Distance = 7.5
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="shot_friend"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"friend"])
+Height = 0.8
+Yaw = 35.0
+Pitch = 14.0
+Distance = 7.5
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="shot_two_reverse"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player", &"friend"])
+Height = 0.7
+Yaw = 0.0
+Pitch = 16.0
+Distance = 9.0
+Fov = 24.0
+Shift = Vector2(0, -0.5)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="face_friend_back"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="shot_friend_back"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"friend"])
+Height = 0.8
+Yaw = 45.0
+Pitch = 14.0
+Distance = 7.0
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="place_rat_a"]
+script = ExtResource("6_place")
+Actor = &"rat_a"
+Tile = Vector2i(-8, 2)
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="place_rat_b"]
+script = ExtResource("6_place")
+Actor = &"rat_b"
+Tile = Vector2i(-8, 3)
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="walk_rat_a"]
+script = ExtResource("7_walk")
+Actor = &"rat_a"
+Path = Array[Vector2i]([Vector2i(-7, 2), Vector2i(-6, 2), Vector2i(-5, 2), Vector2i(-4, 2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.55
+
+[sub_resource type="Resource" id="walk_rat_b"]
+script = ExtResource("7_walk")
+Delay = 0.3
+Actor = &"rat_b"
+Path = Array[Vector2i]([Vector2i(-7, 3), Vector2i(-6, 3), Vector2i(-5, 3), Vector2i(-4, 3)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.5
+
+[sub_resource type="Resource" id="walk_friend_back"]
+script = ExtResource("7_walk")
+Delay = 1.2
+Actor = &"friend"
+Path = Array[Vector2i]([Vector2i(1, 2)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.6
+KeepFacing = true
+
+[sub_resource type="Resource" id="walk_player_forward"]
+script = ExtResource("7_walk")
+Actor = &"player"
+Path = Array[Vector2i]([Vector2i(-2, 2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.8
+
+[sub_resource type="Resource" id="creep_rat_b"]
+script = ExtResource("7_walk")
+Delay = 1.5
+Actor = &"rat_b"
+Path = Array[Vector2i]([Vector2i(-3, 3)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 2.5
+
+[sub_resource type="Resource" id="creep_rat_a"]
+script = ExtResource("7_walk")
+Delay = 0.6
+Actor = &"rat_a"
+Path = Array[Vector2i]([Vector2i(-3, 2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 2.5
+
+[sub_resource type="Resource" id="face_player_ahead"]
+script = ExtResource("8_face")
+Actor = &"player"
+
+[sub_resource type="Resource" id="face_friend_ahead"]
+script = ExtResource("8_face")
+Actor = &"friend"
+
+[sub_resource type="Resource" id="shot_rats"]
+script = ExtResource("5_shot")
+Tile = Vector2(-1.5, 2.3)
+Height = 0.5
+Yaw = 20.0
+Pitch = 20.0
+Distance = 11.0
+Fov = 26.0
+Shift = Vector2(0, -0.4)
+Seconds = 2.2
+
+[sub_resource type="Resource" id="shot_promise"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player"])
+Height = 0.8
+Yaw = -5.0
+Pitch = 14.0
+Distance = 7.0
+Fov = 24.0
+Shift = Vector2(0, -0.55)
+Seconds = 2.2
+
+[sub_resource type="Resource" id="shot_satchel"]
+script = ExtResource("5_shot")
+Actors = Array[StringName]([&"player", &"friend"])
+Height = 0.7
+Yaw = 15.0
+Pitch = 14.0
+Distance = 7.0
+Fov = 24.0
+Shift = Vector2(0, -0.5)
+Seconds = 1.8
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "The boys press onward through the dripping corridors."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("shot_open"), SubResource("walk_on_player"), SubResource("walk_on_friend"), SubResource("shot_follow")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "How many more of these vermin must we wade through before we find this chamber of yours?"
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("face_player_friend"), SubResource("shot_two")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "There is naught down here that my steel cannot answer."
+Emotion = 6
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_player")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "And what if we rouse the thousands of dead that are said to rot beneath these stones? They will not share your confidence."
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_friend")])
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "You place stock in such tales?"
+Emotion = 7
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Forgive me for heeding the warnings of the church, AND the guards, AND your *Father*."
+Emotion = 9
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_two_reverse")])
+
+[sub_resource type="Resource" id="l07"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "I trust what is placed before me, not what I am told."
+Emotion = 6
+
+[sub_resource type="Resource" id="l08"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "I would sooner retreat and live to greet the dawn than perish down here where the sun will never reach."
+Emotion = 9
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_back"), SubResource("shot_friend_back"), SubResource("emote_friend_sweat")])
+
+[sub_resource type="Resource" id="l09"]
+script = ExtResource("2_line")
+Text = "Two more rats emerge from the shadows ahead, blocking the passage."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("place_rat_a"), SubResource("place_rat_b"), SubResource("walk_rat_a"), SubResource("walk_rat_b"), SubResource("face_player_ahead"), SubResource("face_friend_ahead"), SubResource("walk_friend_back"), SubResource("shot_rats"), SubResource("emote_player_exclaim")])
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "We shall turn back if the danger proves too great. This I promise you."
+Emotion = 5
+StageCues = Array[ExtResource("4_cue")]([SubResource("walk_player_forward"), SubResource("shot_promise"), SubResource("creep_rat_b")])
+
+[sub_resource type="Resource" id="carry_friend"]
+script = ExtResource("accessory_cue")
+Speaker = "The Friend"
+Accessory = &"spectacles"
+State = 1
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2_line")
+Text = "As the boys raise their guard, a faint glow pulses from the Friend's satchel. The stolen spectacles tremble against the cloth, their lenses catching a light that has no source."
+AccessoryCues = Array[ExtResource("accessory_cue")]([SubResource("carry_friend")])
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_ahead"), SubResource("shot_satchel"), SubResource("glow_satchel"), SubResource("creep_rat_a")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "tutorial_scene3_post_enc1"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08"), SubResource("l09"), SubResource("l10"), SubResource("l11")])
+Backdrop = 2
+CutsceneSet = ExtResource("3_set")

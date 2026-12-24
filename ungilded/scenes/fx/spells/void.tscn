@@ -2199,7 +2199,7 @@ _data = {
 &"play": SubResource("Animation_lqjmx")
 }
 
-[node name="SpellVoid" type="Node3D" unique_id=995549674 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellVoid" type="Node3D" unique_id=1934032636 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_xk8sc")
 Family = "void"
 EmissionSeconds = 0.1
@@ -2212,176 +2212,176 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/Footprint0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/CompressionLight")])
 Lifetime = 1.5
 
-[node name="Effect" type="Node3D" parent="." unique_id=554644023]
+[node name="Effect" type="Node3D" parent="." unique_id=319944741]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=183668607]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1565627907]
 
-[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=990055051]
+[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=415936180]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_whdog")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_r1a2q")
 
-[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=2012598291]
+[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=826485785]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_hnptb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rcsmo")
 
-[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1915183229]
+[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1939005180]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_l6lkb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_a1pmi")
 
-[node name="DarkTear" type="MeshInstance3D" parent="Effect" unique_id=1055897395]
+[node name="DarkTear" type="MeshInstance3D" parent="Effect" unique_id=1758088315]
 visible = false
 material_override = SubResource("StandardMaterial3D_0cnb3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ij14v")
 
-[node name="ConvergingShard0" type="MeshInstance3D" parent="Effect" unique_id=1738209489]
+[node name="ConvergingShard0" type="MeshInstance3D" parent="Effect" unique_id=1241923231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0131671, 0.36994743, 0.17933902)
 visible = false
 material_override = SubResource("StandardMaterial3D_0dy3l")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sgodw")
 
-[node name="ConvergingShard1" type="MeshInstance3D" parent="Effect" unique_id=1689061715]
+[node name="ConvergingShard1" type="MeshInstance3D" parent="Effect" unique_id=1485833047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88125795, 0.56854856, -0.23973107)
 visible = false
 material_override = SubResource("StandardMaterial3D_x4r0d")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mwmlj")
 
-[node name="ConvergingShard2" type="MeshInstance3D" parent="Effect" unique_id=1734193210]
+[node name="ConvergingShard2" type="MeshInstance3D" parent="Effect" unique_id=734944270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12336778, -0.94400644, 0.05572248)
 visible = false
 material_override = SubResource("StandardMaterial3D_rr5l1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gvcng")
 
-[node name="Fold0" type="MeshInstance3D" parent="Effect" unique_id=2000039075]
+[node name="Fold0" type="MeshInstance3D" parent="Effect" unique_id=410715750]
 transform = Transform3D(0.65462613, -0.65253615, -0.3816559, 0.6313762, 0.7495963, -0.19866933, 0.41572675, -0.11091432, 0.9027011, 0, 0.04, 0.1)
 visible = false
 material_override = SubResource("ShaderMaterial_uqie4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_po7xq")
 
-[node name="Fold1" type="MeshInstance3D" parent="Effect" unique_id=1574587893]
+[node name="Fold1" type="MeshInstance3D" parent="Effect" unique_id=550765023]
 transform = Transform3D(-0.80459976, 0.57575047, 0.14536414, -0.5032309, -0.53115654, -0.6816388, -0.31524274, -0.6215981, 0.7171038, 0.05, 0.04, 0.1)
 visible = false
 material_override = SubResource("ShaderMaterial_fh8ko")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6xmwg")
 
-[node name="SuckedFragment0" type="MeshInstance3D" parent="Effect" unique_id=385658587]
+[node name="SuckedFragment0" type="MeshInstance3D" parent="Effect" unique_id=660404461]
 visible = false
 material_override = SubResource("StandardMaterial3D_7ew2q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_67pv8")
 
-[node name="SuckedFragment1" type="MeshInstance3D" parent="Effect" unique_id=757583273]
+[node name="SuckedFragment1" type="MeshInstance3D" parent="Effect" unique_id=1885554379]
 visible = false
 material_override = SubResource("StandardMaterial3D_3big2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tt4yi")
 
-[node name="SuckedFragment2" type="MeshInstance3D" parent="Effect" unique_id=1230468579]
+[node name="SuckedFragment2" type="MeshInstance3D" parent="Effect" unique_id=1959870531]
 visible = false
 material_override = SubResource("StandardMaterial3D_4rpm7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oxgbw")
 
-[node name="SuckedFragment3" type="MeshInstance3D" parent="Effect" unique_id=1825332823]
+[node name="SuckedFragment3" type="MeshInstance3D" parent="Effect" unique_id=1289633318]
 visible = false
 material_override = SubResource("StandardMaterial3D_37wpk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sbq6m")
 
-[node name="SuckedFragment4" type="MeshInstance3D" parent="Effect" unique_id=70877740]
+[node name="SuckedFragment4" type="MeshInstance3D" parent="Effect" unique_id=1466891847]
 visible = false
 material_override = SubResource("StandardMaterial3D_fpkkm")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_apacm")
 
-[node name="SuckedFragment5" type="MeshInstance3D" parent="Effect" unique_id=1113712215]
+[node name="SuckedFragment5" type="MeshInstance3D" parent="Effect" unique_id=539711432]
 visible = false
 material_override = SubResource("StandardMaterial3D_b3olw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_frhdm")
 
-[node name="SuckedFragment6" type="MeshInstance3D" parent="Effect" unique_id=334387885]
+[node name="SuckedFragment6" type="MeshInstance3D" parent="Effect" unique_id=1745884961]
 visible = false
 material_override = SubResource("StandardMaterial3D_nqwg7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oust3")
 
-[node name="SuckedFragment7" type="MeshInstance3D" parent="Effect" unique_id=1167011945]
+[node name="SuckedFragment7" type="MeshInstance3D" parent="Effect" unique_id=987757142]
 visible = false
 material_override = SubResource("StandardMaterial3D_auw30")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_06mt7")
 
-[node name="Compression" type="MeshInstance3D" parent="Effect" unique_id=1018213487]
+[node name="Compression" type="MeshInstance3D" parent="Effect" unique_id=839048053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.1)
 visible = false
 material_override = SubResource("StandardMaterial3D_nyxlb")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_66ugb")
 
-[node name="CompressionCut0" type="MeshInstance3D" parent="Effect" unique_id=575021876]
+[node name="CompressionCut0" type="MeshInstance3D" parent="Effect" unique_id=282326065]
 visible = false
 material_override = SubResource("StandardMaterial3D_buvpt")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ehqvg")
 
-[node name="CompressionCut1" type="MeshInstance3D" parent="Effect" unique_id=1772689074]
+[node name="CompressionCut1" type="MeshInstance3D" parent="Effect" unique_id=1002962477]
 visible = false
 material_override = SubResource("StandardMaterial3D_umd2l")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qu0oo")
 
-[node name="CompressionRay00" type="MeshInstance3D" parent="Effect" unique_id=2118477563]
+[node name="CompressionRay00" type="MeshInstance3D" parent="Effect" unique_id=1549375370]
 visible = false
 material_override = SubResource("StandardMaterial3D_tb2bi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_05bb8")
 
-[node name="CompressionRay01" type="MeshInstance3D" parent="Effect" unique_id=1990003501]
+[node name="CompressionRay01" type="MeshInstance3D" parent="Effect" unique_id=782849616]
 visible = false
 material_override = SubResource("StandardMaterial3D_qqc4q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ae38e")
 
-[node name="CompressionRay10" type="MeshInstance3D" parent="Effect" unique_id=492594644]
+[node name="CompressionRay10" type="MeshInstance3D" parent="Effect" unique_id=448156201]
 visible = false
 material_override = SubResource("StandardMaterial3D_12isj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_puhkg")
 
-[node name="CompressionRay11" type="MeshInstance3D" parent="Effect" unique_id=1601143084]
+[node name="CompressionRay11" type="MeshInstance3D" parent="Effect" unique_id=1340417544]
 visible = false
 material_override = SubResource("StandardMaterial3D_mc5df")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_jwqjd")
 
-[node name="CompressionRay20" type="MeshInstance3D" parent="Effect" unique_id=305835446]
+[node name="CompressionRay20" type="MeshInstance3D" parent="Effect" unique_id=1676583077]
 visible = false
 material_override = SubResource("StandardMaterial3D_bm7jn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oqfwi")
 
-[node name="CompressionRay21" type="MeshInstance3D" parent="Effect" unique_id=860061593]
+[node name="CompressionRay21" type="MeshInstance3D" parent="Effect" unique_id=724362908]
 visible = false
 material_override = SubResource("StandardMaterial3D_4eihp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_uw3uk")
 
-[node name="VoidAsh" type="GPUParticles3D" parent="Effect" unique_id=502362412]
+[node name="VoidAsh" type="GPUParticles3D" parent="Effect" unique_id=952760480]
 layers = 2
 material_override = SubResource("StandardMaterial3D_27dr3")
 emitting = false
@@ -2397,11 +2397,11 @@ process_material = SubResource("ParticleProcessMaterial_4rk46")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="CompressionLight" type="OmniLight3D" parent="Effect" unique_id=339351891]
+[node name="CompressionLight" type="OmniLight3D" parent="Effect" unique_id=675096680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.15)
 light_color = Color(0.35, 0.12, 0.7, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=112399019]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1060635476]
 libraries/ = SubResource("AnimationLibrary_5wv74")

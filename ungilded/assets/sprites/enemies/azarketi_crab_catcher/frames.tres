@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_dagger_cage.png" id="1_equipped"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_unarmed.png" id="2_unarmed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_4.png" id="hurt_4"]
+
+[resource]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("1_equipped")}],
+"loop": true,
+"name": &"dagger_cage",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2_unarmed")}],
+"loop": true,
+"name": &"unarmed",
+"speed": 1.0
+}]

@@ -1060,7 +1060,7 @@ _data = {
 &"play": SubResource("Animation_6hpxd")
 }
 
-[node name="SpellMental" type="Node3D" unique_id=574076989 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellMental" type="Node3D" unique_id=926778852 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_ud871")
 Family = "mental"
 EmissionSeconds = 0.5
@@ -1073,88 +1073,88 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/MindContact")])
 Lifetime = 1.3
 
-[node name="Effect" type="Node3D" parent="." unique_id=1227726653]
+[node name="Effect" type="Node3D" parent="." unique_id=632020376]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1515971854]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=462224130]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=880128380]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=696378239]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_qm6n1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gmuyv")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=399334528]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=852729134]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ckulv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0krie")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1928038504]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=360536343]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ievxt")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_eu3w1")
 
-[node name="MindLid0" type="MeshInstance3D" parent="Effect" unique_id=743700071]
+[node name="MindLid0" type="MeshInstance3D" parent="Effect" unique_id=416441588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.38)
 visible = false
 material_override = SubResource("ShaderMaterial_kog04")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oe0sd")
 
-[node name="MindLid1" type="MeshInstance3D" parent="Effect" unique_id=67738711]
+[node name="MindLid1" type="MeshInstance3D" parent="Effect" unique_id=457891570]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0.22, 0.38)
 visible = false
 material_override = SubResource("ShaderMaterial_ewc15")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_7s0dv")
 
-[node name="MindPupil0" type="MeshInstance3D" parent="Effect" unique_id=553730846]
+[node name="MindPupil0" type="MeshInstance3D" parent="Effect" unique_id=301721426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.4)
 visible = false
 material_override = SubResource("StandardMaterial3D_s8kmu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kw7it")
 
-[node name="MindPupil1" type="MeshInstance3D" parent="Effect" unique_id=352381816]
+[node name="MindPupil1" type="MeshInstance3D" parent="Effect" unique_id=1485006745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.46)
 visible = false
 material_override = SubResource("StandardMaterial3D_jtlt6")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2odcp")
 
-[node name="MindSplinter0" type="MeshInstance3D" parent="Effect" unique_id=2053232835]
+[node name="MindSplinter0" type="MeshInstance3D" parent="Effect" unique_id=1025808041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.4)
 visible = false
 material_override = SubResource("StandardMaterial3D_xm3oq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5p6ry")
 
-[node name="MindSplinter1" type="MeshInstance3D" parent="Effect" unique_id=1334141926]
+[node name="MindSplinter1" type="MeshInstance3D" parent="Effect" unique_id=1177181278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.4)
 visible = false
 material_override = SubResource("StandardMaterial3D_aqb0a")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0js0p")
 
-[node name="MindSplinter2" type="MeshInstance3D" parent="Effect" unique_id=1689904626]
+[node name="MindSplinter2" type="MeshInstance3D" parent="Effect" unique_id=746119403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.4)
 visible = false
 material_override = SubResource("StandardMaterial3D_05aee")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_pl2k4")
 
-[node name="MindSplinter3" type="MeshInstance3D" parent="Effect" unique_id=609541893]
+[node name="MindSplinter3" type="MeshInstance3D" parent="Effect" unique_id=1678718842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.4)
 visible = false
 material_override = SubResource("StandardMaterial3D_c3eok")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vyf0j")
 
-[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=1013733887]
+[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=1859873295]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_ac1e3")
 emitting = false
@@ -1169,11 +1169,11 @@ process_material = SubResource("ParticleProcessMaterial_nv3mu")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="MindContact" type="OmniLight3D" parent="Effect" unique_id=1548452941]
+[node name="MindContact" type="OmniLight3D" parent="Effect" unique_id=973703781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.1)
 light_color = Color(0.76, 0.3, 0.85, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=248394826]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1510524063]
 libraries/ = SubResource("AnimationLibrary_v3t30")

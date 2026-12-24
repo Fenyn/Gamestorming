@@ -292,6 +292,59 @@ public static class EnemySpriteMap
         ["forest-troll"] = Root + "forest_troll",
         ["witchwarg"] = Root + "witchwarg",
         ["yeti"] = Root + "yeti",
+        ["air-scamp"] = Root + "air_scamp",
+        ["arbiter"] = Root + "arbiter",
+        ["bottlenose-dolphin"] = Root + "bottlenose_dolphin",
+        ["cacodaemon"] = Root + "cacodaemon",
+        ["cassisian"] = Root + "cassisian",
+        ["draxie"] = Root + "draxie",
+        ["dryad"] = Root + "dryad",
+        ["earth-scamp"] = Root + "earth_scamp",
+        ["fire-scamp"] = Root + "fire_scamp",
+        ["fungus-leshy"] = Root + "fungus_leshy",
+        ["ghost-commoner"] = Root + "ghost_commoner",
+        ["ghostly-carrier"] = Root + "ghostly_carrier",
+        ["gourd-leshy"] = Root + "gourd_leshy",
+        ["great-white-shark"] = Root + "great_white_shark",
+        ["hadrosaurid"] = Root + "hadrosaurid",
+        ["illusory-creature"] = Root + "illusory_creature",
+        ["imp"] = Root + "imp",
+        ["jaathoom"] = Root + "jaathoom",
+        ["jann"] = Root + "jann",
+        ["jinkin"] = Root + "jinkin",
+        ["leaf-leshy"] = Root + "leaf_leshy",
+        ["living-whirlwind"] = Root + "living_whirlwind",
+        ["lyrakien"] = Root + "lyrakien",
+        ["marvelous-mount"] = Root + "marvelous_mount",
+        ["naiad"] = Root + "naiad",
+        ["nosoi"] = Root + "nosoi",
+        ["orca"] = Root + "orca",
+        ["phantasmal-minion"] = Root + "phantasmal_minion",
+        ["pixie"] = Root + "pixie",
+        ["poltergeist"] = Root + "poltergeist",
+        ["pugwampi"] = Root + "pugwampi",
+        ["pusk"] = Root + "pusk",
+        ["satyr"] = Root + "satyr",
+        ["shadow"] = Root + "shadow",
+        ["shadow-spawn"] = Root + "shadow",
+        ["soulbound-doll-brave"] = Root + "soulbound_doll_brave",
+        ["soulbound-doll-calm"] = Root + "soulbound_doll_calm",
+        ["soulbound-doll-careful"] = Root + "soulbound_doll_careful",
+        ["soulbound-doll-cruel"] = Root + "soulbound_doll_cruel",
+        ["soulbound-doll-gentle"] = Root + "soulbound_doll_gentle",
+        ["soulbound-doll-impish"] = Root + "soulbound_doll_impish",
+        ["soulbound-doll-jolly"] = Root + "soulbound_doll_jolly",
+        ["soulbound-doll-kind"] = Root + "soulbound_doll_kind",
+        ["soulbound-doll-rash"] = Root + "soulbound_doll_rash",
+        ["soulbound-doll-sassy"] = Root + "soulbound_doll_sassy",
+        ["soulbound-doll-timid"] = Root + "soulbound_doll_timid",
+        ["sprite"] = Root + "sprite",
+        ["tooth-fairy"] = Root + "tooth_fairy",
+        ["unicorn"] = Root + "unicorn",
+        ["voidworm"] = Root + "voidworm",
+        ["water-scamp"] = Root + "water_scamp",
+        ["zephyr-hawk"] = Root + "zephyr_hawk",
+        ["zoaem"] = Root + "zoaem",
     };
 
     private static readonly Dictionary<string, EnemySpriteDefinition?> Definitions = new();
@@ -306,12 +359,28 @@ public static class EnemySpriteMap
     {
         if (Definitions.TryGetValue(folder, out var cached)) return cached;
         string path = DefinitionPath(folder);
-        var definition = ResourceLoader.Exists(path) ? LoadOnThreads(path) : null;
+        var definition = Requested.Remove(folder) ? ResourceLoader.LoadThreadedGet(path) as EnemySpriteDefinition
+            : ResourceLoader.Exists(path) ? LoadOnThreads(path) : null;
         if (definition is { Rows.Count: > 0 }) foreach (var row in definition.Rows) SpriteNormalPages.Preload(row.Frames);
         else SpriteNormalPages.Preload(definition?.Frames);
         Definitions[folder] = definition;
         return definition;
     }
+
+    /// <summary>Folders whose definition a worker thread was asked for and nothing has taken yet.</summary>
+    private static readonly HashSet<string> Requested = new();
+
+    /// <summary>Start to load the folder's definition on worker threads, so <see cref="Definition"/> later finds it ready.</summary>
+    public static void Request(string folder)
+    {
+        string path = DefinitionPath(folder);
+        if (!SpriteNormalPages.LoadsOnThreads || Definitions.ContainsKey(folder) || Requested.Contains(folder) || !ResourceLoader.Exists(path)) return;
+        if (ResourceLoader.LoadThreadedRequest(path, useSubThreads: true) == Error.Ok) Requested.Add(folder);
+    }
+
+    /// <summary>False while a <see cref="Request"/> for the folder is still loading.</summary>
+    public static bool IsReady(string folder) => !Requested.Contains(folder)
+        || ResourceLoader.LoadThreadedGetStatus(DefinitionPath(folder)) != ResourceLoader.ThreadLoadStatus.InProgress;
 
     /// <summary>A definition names a hundred or more frame files. Worker threads open them side by side;
     /// one after another they froze the game for a quarter second and more.</summary>
@@ -324,6 +393,9 @@ public static class EnemySpriteMap
     /// missing-art placeholder for its size.</summary>
     public static string FolderForCreature(string displayName, CreatureSize size) =>
         BySlug.TryGetValue(CreatureSlug.Normalize(displayName), out var folder) ? folder : PlaceholderFolder(size);
+
+    /// <summary>True when a creature of this name has its own sprite.</summary>
+    public static bool HasArt(string displayName) => BySlug.ContainsKey(CreatureSlug.Normalize(displayName));
 
     /// <summary>The missing-art placeholder folder for a creature size. Size is baked into the
     /// texture height (BillboardSpriteAnimator derives world height from it), so a Large creature

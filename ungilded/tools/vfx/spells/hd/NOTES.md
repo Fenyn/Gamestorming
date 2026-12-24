@@ -95,7 +95,7 @@ The rows under "Monster areas" and "Roars" in `abilities.txt`, with their shapes
 - A burst at a corner of the creature's own space has no flying shot.
 - When the party has not found the creature, only the `+` rows play, so its place stays secret. Hunted Fear needs this.
 - Disgusting Demise starts in the middle of another creature's action. It must not mark that action as already shown.
-- Baleful Glow and Light Flash light the board for the length of the effect. The lasting light the rules give the scarecrow is not drawn.
+- Baleful Glow and Light Flash light the board for the length of the effect. The scarecrow's lasting light is a lamp (see Lamps).
 - A line is stretched to the squares it covers. Nodes named `Even...` keep their shape.
 - Roars reach 30 to 100 feet in the rules and all draw 30 feet.
 - `spell_effects.tres` needs `build_spell_effects.gd` again after a new row, or the effect does not play and nothing says so.
@@ -111,10 +111,25 @@ The rows under "Monster tricks" in `abilities.txt`, with their shapes in `tricks
 - `Throws` lists the abilities that fly a flask first. `Drinks` lists those whose blood flies back to the monster.
 - Jaunt has a `+` row for where the creature comes out. The rules send no movement event for it, so it plays on `ActionUsed`.
 - Reactions and free abilities send `AbilityStarted` but no `ActionUsed`.
-- No effect on purpose: Reactive Strike, Scratch, Goblin Scuttle, Swim Away, Swift Leap, Scamper, Elf Step, Tighten Coils (it shows through Constrict) and Swarming Bites.
-- Not drawn yet: the scarecrow's lasting light.
+- No effect on purpose: Reactive Strike, Scratch, Goblin Scuttle, Swim Away, Swift Leap, Scamper, Elf Step and Tighten Coils (it shows through Constrict).
+- `scenes/dev/monster_ability_vfx_spike.tscn` starts every monster ability that has a look and checks that its scene plays.
 - `--probe` on the test board sends the ability's event without its rules, for one the monster will not choose. `--grab`, `--prone`, `--awake`, `--hurt` and `--ally=` set up the others.
 - References, for study, all on itch.io: blood-fx (jasontomlee) and Super Pixel Blood (untiedgames) for bites, kiddolink's fourth pack for the holds, pimen and cyberek water for Jet, dreamypixelart for poison, free-game-assets for the trap.
+
+## Swarms
+
+The rows under "Swarms" in `abilities.txt`, with their shapes in `swarms.gd`.
+
+- `creature:ability` is one creature's own look for an ability it shares with others. `AbilityLook(id, by)` tries it first. The scene's name has a dash in place of the colon.
+- `space` is a moment and a footprint. The scene is built 2 m wide, and the game scales it to the swarm's space. The `+` row shows on each creature caught.
+- The animals are cells 48 to 63 of the glyph atlas: a leap and a bite for each, cut from the approved swarm sprites.
+- `pry` shows on the one creature it hits. `cling` is a reaction. `plaque-burst` plays when the swarm dies. `devour-all` plays with each stride.
+- To film one with the swarm on top of two heroes: `--monster=wasp-swarm --spell=swarming-stings --gap=-1`.
+- References and what each was used for: `design/vfx/swarm_refs/PICKS.md`.
+
+## Shouts across the board
+
+`shouts.gd` holds Baleful Shriek (60 feet) and Primordial Roar (100 feet). Both build on `Monsters.roar`. Their rings run the full distance. The rest stays within 5 m of the creature, which is about what the screen shows.
 
 ## Lasting auras
 
@@ -129,6 +144,100 @@ The rows under "Monster tricks" in `abilities.txt`, with their shapes in `tricks
 - To film one: `spell_vfx_range.tscn -- --hd-vfx-test --monster=harpy --spell=name --aura=stench`, or `--cast=bless,15`. `--start` is for an aura the monster has to begin, `--map=sewer` for a generated map.
 - References, for study, on itch.io: sanctumpixel (aura rings), ashishlko11 (haze), fellor and cyberek (poison motes).
 
+## Elemental Toss by element
+
+`elements.gd` holds the air, water, metal and wood versions: a thrown chunk (`BOLTS` gust, blob, spike, log) and what it does on contact (`hd-toss-*`). Weight, timing and length match the stone version.
+
+- The look follows the sorcerer's elemental choice (`SpellVfxProfile.For(caster)`), because earth, water and wood all deal bludgeoning damage.
+- To film one: `spell_vfx_range.tscn -- --hd-vfx-test --spell=elemental-toss --element=wood`.
+- References, for study, on itch.io: pimen (earth and wood), nyknck (wind), codemanu (hits), cyberek (water).
+
+The scarecrow's light uses the lasting auras: `BalefulGlowFeature.IsLit` turns it on, and the look is `baleful-glow` in `aura_looks.tres`. To film it add `--use=baleful-glow --rolled`.
+
+## Lamps
+
+`BoardLightView` (`scenes/combat/board_lights.tscn`) puts a lamp on the board for every light in the rules: `EncounterLighting.AllSources()` and the spell zones of bright or dim light. An effect scene should not carry its own lasting light.
+
+- The bright and dim radii come from the rules, so a new light needs no work here. Its colour comes from `Tints`, by the light's name in kebab case.
+- Wall torches and the scripted lantern bring their own lamps and get none here (`SetDrawnElsewhere`).
+- The two widest lamps cast shadows. One lamp costs about 0.4 ms a frame.
+- To film one: `spell_vfx_range.tscn -- --hd-vfx-test --spell=name --light=light --map=sewer --near --no-torch`. `--light` also takes `field`, `aura` and `monster` (with `--monster=flash-beetle`).
+- `board_lighting_spike.tscn` checks that a lamp comes and goes with its light.
+
+## Breaths, cries and the ground they leave
+
+- `breaths.gd` has the cones and the line, `clouds.gd` has what fills a place, `dins.gd` has cries, songs and threats.
+- The moment `arrive` in `abilities.txt` is for an area at the end of the monster's own Stride. It waits for the Stride.
+- A burst flies as the bolt of its material (`LOBBED` in `build.gd`). The rest fly as acid.
+- Squares that a breath leaves behind are drawn by `AuraFieldView` when `aura_looks.tres` has a look named `zone:` and the key of the zone. Other zones keep their plain squares.
+- `draw_wail.py` draws the wailing face into cell 39 of `spell_glyphs.png`. Run `build_glyphs.gd` after it.
+- References: `design/vfx/breath_refs/PICKS.md`.
+
+## Heavy blows, rushes and thrown things
+
+- `blows.gd` has what lands: axe and club swings, rocks, claws, quills, stingers, the boot. `rushes.gd` has lashes, the chain, dives, charges and strides.
+- A `+` row under a `hit` row is what the user shows before the blow: `around` as it starts, or `trail` on each stride.
+- `ability@strike` is the look of one Strike of an ability, for example `unstoppable-charge@jaws`. `creature:strike@name` is the look of a plain Strike, for example `roper:strike@strand`. A Strike that deals 0 damage can use it too.
+- The footprint `fly:rock` sends `hd-bolt-rock` to the target before the blow. The new bolts are rock, marble, adamant, boulder and quill.
+- The needler's bomb goes by its damage type: `generate-bomb-fire` and so on. The plain row is for poison and for the sickness, which deals no damage.
+- `draw_boot.py` draws the boot into cell 20 of `spell_glyphs.png`. Run `build_glyphs.gd` after it.
+- To film an ability whose conditions are hard to meet, let the creature's plain Strike wear its look: `--monster=krooth --spell=aquatic-ambush --as=jaws`. `--hp=30` sets the monster's Hit Points and `--before=50` keeps more frames from before the blow.
+- References: `design/vfx/strike_refs/PICKS.md`.
+
+## Extras on a hit
+
+- `riders.gd` has what a Strike leaves on the creature it hits: the mind lash, the slime slap, the shroud, the injection, the gravestone, the larvae, the burned eyes, the pheromones. `sever` is for Cut Free.
+- The monster's own clip already shows its limb or weapon. Draw only the mark it makes.
+- `creature:strike@name-acid` is the look of a hit that adds acid damage. The plain row is for a hit that adds none.
+- Cut Free plays its look only when a limb lets go.
+- Lines on the body are `cut`s. A `cord` is a mesh and the sprite hides it.
+- `draw_riders.py` draws the gravestone and the larvae into cells 21 to 23 of `spell_glyphs.png`. Run `build_glyphs.gd` after it.
+- `--as` lends a creature's look too: `--monster=noxious-needler --spell=strike@syringe-acid --as=syringe`. `--friend=goblin-warrior` puts a creature in place of the second hero.
+- References: `design/vfx/onhit_refs/PICKS.md`.
+
+## Ordinary hits
+
+- `hits.gd` has one look for each kind of damage: `slit` for slashing, `prick` for piercing, `thump` for bludgeoning, `weep` for bleed, and `singe` for the rest in the colours of the element.
+- The rows are `hit-<damage>` and `hit-<damage>-critical`. Bleed has no critical row. Acid keeps the `AcidSplash` scene. Precision and untyped damage use the bludgeoning look.
+- `SpellVfxCatalog.HitLook` picks the row. `ShowHit` in the presenter plays it in place of `HitSpark`.
+- They play on almost every attack, so each one ends in half a second and stays smaller than an ability.
+- To film one: `--spell=hit-fire-critical --probe --held`. `--back --gap=0` puts it on the monster.
+
+## Follow-ups on a creature just hit or still held
+
+- `holds.gd` has the tooth left in the wound (`lodged`), the second jaws (`gullet`) and the fangs through armour (`prise`). The other rows reuse shapes from the other libraries.
+- `--grab` starts a hero in the monster's hold. `--as=claws` lets a plain Strike wear a look that needs rare conditions, such as the chuul's mandibles.
+
+## Reactions
+
+- `answers.gd` has what a monster does on somebody else's turn. Each one is over in about a second. The Strikes among them reuse older shapes.
+- `ricochet` turns a blow. `wing` in `TUNED` sweeps a web up first, `rock` breaks a stone in the hand. `cover` with `struck` also turns the blow.
+- `founder` drops the body as rubble. `tone` in `TUNED` darkens the rocks for a material that is already pale.
+- The cloud that Cinder Dispersal leaves is the look `zone:cinder-dispersal` in `aura_looks.tres`.
+- The mummy pharaoh's and the chimera's extra Reactive Strikes have no row, because the weapon hits cover them.
+- References: `design/vfx/react_refs/PICKS.md`.
+
+## Auras that raise the floor, and gazes
+
+- `tools/vfx/auras/build_growths.gd` writes the spikes, roots and marble rocks (`growth_*.res`). `AuraLook.Growth` lists the pieces and `GrowthPerSquare` says how many stand in a square. Less than one leaves some squares empty.
+- `AuraGrowth.cs` raises the pieces when the aura reaches a square and sinks them when it leaves. The monster's own squares stay clear.
+- Many small pieces read as litter. Fewer and larger ones read as spikes.
+- `stare` in `answers.gd` opens an eye over the monster. `brief` in `TUNED` makes it shorter. `petrify` climbs the target as stone plates and drops off.
+- Statuary Aura starts at the bulwark's own first turn, so it needs that turn in a test.
+- References: `design/vfx/gaze_refs/PICKS.md`.
+
+## Help, answers and arrivals
+
+- `helps.gd` has what a monster does for itself or its side, three answers that are always on, and two creatures that join a fight.
+- `regrow` with `armor` in `TUNED` also throws off armour plates. `mire` is mud at the feet. The mud that stays is the look `zone:ground-manipulation`.
+- Hush stays as the look `hush-on`. The phade is invisible, so neither part shows until the party finds it.
+- `charger` and `bud` are drawn for a creature two squares wide. The presenter puts them in the middle of the squares the rules name.
+- `GodotPresenter3D.Arrivals.cs` keeps a newcomer out of sight until its effect opens. A split jelly joins before its effect plays, and a steed after.
+- Slime drawn with faceted chunks reads as rock. Round puffs with no glow read as slime.
+- Play an effect in the test fight with `--probe`. The ochre jelly splits only when a blade or lightning hurts it.
+- `build.gd` stops when an effect draws nothing. Run `build_spell_effects.gd -- --hd-only` to list new effects. Without that option it saves the older stock scenes again.
+- References: `design/vfx/help_refs/PICKS.md`.
+
 ## Known gaps
 
 
@@ -136,6 +245,6 @@ The rows under "Monster tricks" in `abilities.txt`, with their shapes in `tricks
 - A wall one square long plays a small effect, because the scene scales with the length.
 - Phantasmal Minion shows the missing-sprite block. It has no creature art.
 
-- Elemental Toss has stone and fire looks only.
+- The fire version of Elemental Toss still uses the older fire effect.
 - Not checked behind walls.
 - No sound.

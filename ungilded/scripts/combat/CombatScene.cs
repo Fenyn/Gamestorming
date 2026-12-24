@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Ungilded.Data;
 using Ungilded.Terrain;
 using Ungilded.UI;
 using Godot;
@@ -141,7 +142,7 @@ public partial class CombatScene : Node3D
         Transform3D? outgoingPose = outgoingCamera != _cameraRig.Camera || _session != null
             ? outgoingCamera?.GlobalTransform : null;
         float outgoingFov = outgoingCamera?.Fov ?? _cameraRig.Camera.Fov;
-        ResetEncounter();
+        ResetEncounter(setup);
         _board.Borrow(borrowedHeights);
         ProcessMode = ProcessModeEnum.Inherit;
         _cameraRig.Camera.Current = true;
@@ -154,6 +155,9 @@ public partial class CombatScene : Node3D
     private void PresentEncounter(CombatSession session, CombatSetup setup, TerrainHeightMap? borrowedHeights,
         Transform3D? outgoingPose, float outgoingFov)
     {
+        // The sprites load on worker threads while the board builds.
+        foreach (var unit in session.Team1.Concat(session.Team2))
+            EnemySpriteMap.Request(CombatBoard.EnemyFolderFor(session, unit) ?? HeroSpriteMap.FolderFor(unit.Id));
         var controller = _encounter.Controller!;
         session.PlayerActions.ForcedMovementDestinationChooser = controller.RequestFeatDestination;
         session.PlayerActions.FighterFeatTargetChooser = controller.RequestFeatTarget;
@@ -165,11 +169,8 @@ public partial class CombatScene : Node3D
 
         // Board surface first: everything below is positioned against it.
         _terrain.Visible = borrowedHeights == null;
-        ApplyBoardTorches(setup);
-        if (borrowedHeights == null)
-            _terrain.Build(session.MapLayout, setup.BiomeId, setup.GridWidth, setup.GridHeight, setup.Halo);
-        else
-            _terrain.SetLookActive(false);
+        if (borrowedHeights == null) BuildBoard(setup);
+        else _terrain.SetLookActive(false);
         var heights = _board.Heights;
 
         // The HD-2D effects load here, as the board builds, and not in the frame of the first hit.
@@ -182,6 +183,7 @@ public partial class CombatScene : Node3D
         _presenter.Cutaway = borrowedHeights == null ? _terrain.Cutaway : null;
         _presenter.DamageRolled += _dice.ShowDamage;
         _presenter.DamageRolled += _log.NoteDamage;
+        _presenter.DamageApplied += ShowSaveDamage;
         _strip.Presenter = _presenter;
         _overlay.SetHeightMap(heights);
         _moveBands.SetHeightMap(heights);
@@ -192,7 +194,7 @@ public partial class CombatScene : Node3D
             setup.GridWidth, setup.GridHeight);
         SpawnUnits();
         _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
-        Ungilded.Fx.SpellVfxWarmup.Prepare(SpellEffects, session.Team1.Concat(session.Team2));
+        _ = Ungilded.Fx.SpellVfxWarmup.PrepareOverFrames(this, SpellEffects, session.Team1.Concat(session.Team2));
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);
         NoteIntroFoes();
@@ -202,6 +204,7 @@ public partial class CombatScene : Node3D
             () => session.RoundNumber,
             unit => UnitPortraits.For(unit.CreatureStats == null ? unit.Id : "", CombatBoard.EnemyFolderFor(session, unit) ?? ""));
         logBridge.AttackTargetNamed += _projector.NoteBoardTarget;
+        logBridge.SpellSaved += _dice.ShowRoll;
         _logBridge = logBridge;
         var presenter = _presenter;
         var tree = GetTree();
@@ -245,12 +248,21 @@ public partial class CombatScene : Node3D
         _encounter.Run(token => RunIntroAndEncounter(session, setup, outgoingPose, outgoingFov, token));
     }
 
+    /// <summary>Damage dealt after a save against an ability goes on that save's roll panel.</summary>
+    private void ShowSaveDamage(PF2e.Events.DamageEvent e)
+    {
+        if (e.Result?.SavingThrowType != null && RollDamage.From(e.Result) is { } damage) _dice.ShowSaveDamage(e.Target.Name, damage);
+    }
+
     /// <summary>Pace, log, frame and play one battle event, then bring the HUD up to date.</summary>
     private async Task PresentAsync(BattleEvent evt, CombatSession session, GodotPresenter3D presenter,
         CombatLogBridge logBridge, SceneTree tree)
     {
         if (evt.Source != null)
+        {
+            SummonArt.RequestFor(evt, picked: session.IsPlayerControlled(evt.Source));
             await AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
+        }
         await _dice.WaitForResultsAsync(presenter.CancellationToken);
         logBridge.Present(evt);
         if (evt.Type is BattleEventType.AttackRolled or BattleEventType.SpellCast

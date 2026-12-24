@@ -3,6 +3,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using PF2e.Core;
+using PF2e.Data;
+using PF2e.Grid;
+using PF2e.Utilities;
 using Ungilded.Terrain;
 using Ungilded.Fx;
 using PF2eVec = PF2e.Vector2Int;
@@ -13,6 +16,9 @@ public partial class GodotPresenter3D
 {
     private const float AnswerDelaySeconds = 0.2f;
     private const float CriticalScale = 1.2f;
+    /// <summary>The Strike rolled last, by its name on the stat block.</summary>
+    private string? _strike;
+    private ICharacter? _strikeBy;
     private long _blowsOf;
     private int _blows;
 
@@ -23,7 +29,13 @@ public partial class GodotPresenter3D
     private void OnActionCommitted(ActionOccurrence occurrence)
     {
         if (occurrence is { IsReaction: false, Parent: null }) _lastAction = occurrence;
+        if (occurrence.ActionId == SpellVfxCatalog.CutFree) _limbsBefore = LimbsHolding;
     }
+
+    /// <summary>How many tongues and strands held someone when a Cut Free began. The rules say only in the log whether the cut worked.</summary>
+    private int _limbsBefore;
+
+    private int LimbsHolding => _units.Values.Sum(unit => LimbRules.LimbsOn(unit.Character).Count);
 
     /// <summary>The ability an ActionUsed is about. The engine's own turns do not name it, so it is the last action
     /// that creature paid for.</summary>
@@ -34,6 +46,13 @@ public partial class GodotPresenter3D
     /// <summary>Plays the look of an ability that is not a blow. False when it has none.</summary>
     private bool PlayAbilityLook(BattleEvent evt, AbilityVfxLook look)
     {
+        if (look == SpellVfxCatalog.AbilityLook(SpellVfxCatalog.CutFree) && LimbsHolding >= _limbsBefore) return true;
+        // It comes out of a jump somewhere else.
+        if (look is { Moment: AbilityVfxMoment.Self, Second: { } exit } && _spellLibrary?.For(exit) is { } arrival && TryGet(evt.Source, out var jumper))
+        {
+            Answer(arrival, jumper);
+            return true;
+        }
         if (look.Moment is AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2 || _areaShown != null && ReferenceEquals(_areaShown, _lastAction) || _spellLibrary?.For(look.Family) is not { } scene
             || !TryGet(look.Moment is AbilityVfxMoment.Target or AbilityVfxMoment.Reach ? evt.Target ?? evt.Source : evt.Source, out var on)) return false;
         var at = on.Position;
@@ -70,8 +89,9 @@ public partial class GodotPresenter3D
     /// <summary>A monster's breath, wave or roar over the squares it takes in, before anyone saves against it.</summary>
     private async Task PlayMonsterArea(BattleEvent evt)
     {
-        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || SpellVfxCatalog.AbilityLook(id) is not { } look
-            || look.Moment is not (AbilityVfxMoment.Aim or AbilityVfxMoment.Around or AbilityVfxMoment.Burst or AbilityVfxMoment.Line or AbilityVfxMoment.Trail)
+        _bombKind = evt.Extra?.GetValueOrDefault(AbilityEventKeys.Damage) as DamageType?;
+        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || SpellVfxCatalog.AbilityLook(id, evt.Source) is not { } look
+            || (look = look.Moment is AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2 ? look.Before : look) == null
             || _spellLibrary?.For(look.Family) is not { } scene || !TryGet(evt.Source, out var by) || !GodotObject.IsInstanceValid(_popupLayer)) return;
         // Something set off by another creature's action must not use up that action's own effect.
         if (_lastAction?.Actor == evt.Source) _areaShown = _lastAction;
@@ -80,19 +100,31 @@ public partial class GodotPresenter3D
             _inTheWay = evt.Get<List<ICharacter>>(AbilityEventKeys.Targets)?.ToList() ?? new();
             return;
         }
+        if (look.Moment is AbilityVfxMoment.Self or AbilityVfxMoment.Target or AbilityVfxMoment.Reach or AbilityVfxMoment.Tile)
+        {
+            PlayMonsterTrick(evt, id, look, scene, by);
+            await Delay(AbilityEffectSeconds);
+            return;
+        }
         int width = evt.Source!.TileWidth;
         var tiles = evt.Get<List<PF2eVec>>(AbilityEventKeys.Tiles) ?? new();
+        if (look.Moment == AbilityVfxMoment.Arrive && _onArrival != evt && tiles.Any(tile => AreaCalculator.GetPF2eDistance(evt.Source.GridPosition, width, tile, 1) > look.Ahead))
+        {
+            _onArrival = evt;
+            return;
+        }
         PF2eVec? aimed = evt.Extra?.GetValueOrDefault(AbilityEventKeys.Aim) is PF2eVec square ? square : null;
         var at = by.Position;
         float scale = 1, stretch = 1, yaw = 0;
-        if (look.Moment == AbilityVfxMoment.Around) scale = (look.Ahead + width * 0.5f) / (look.Ahead + 0.5f);
+        if (look.Moment is AbilityVfxMoment.Around or AbilityVfxMoment.Arrive) scale = (look.Ahead + width * 0.5f) / (look.Ahead + 0.5f);
+        else if (look.Moment == AbilityVfxMoment.Space) scale = width * 0.5f / look.Ahead;
         else if (look.Moment == AbilityVfxMoment.Burst)
         {
             // The rules aim a burst at the corner where four squares meet.
             if (aimed is not { } corner) return;
             at = new Vector3(corner.x, _height.CenterY(corner), corner.y);
             // Nothing flies to a corner of its own space.
-            if (HorizontalGap(by.Position, at) > width * 0.75f) await FlyMonsterBolt(by, at, "acid");
+            if (HorizontalGap(by.Position, at) > width * 0.75f) await FlyMonsterBolt(by, at, look.Bolt);
             if (!GodotObject.IsInstanceValid(by) || !GodotObject.IsInstanceValid(_popupLayer)) return;
         }
         else
@@ -120,11 +152,24 @@ public partial class GodotPresenter3D
             Weigh(played);
             SpellEffectPlayed?.Invoke(played);
         }
+        if (DispersalRules.IsDispersed(evt.Source)) by.SetSeenToDisperse(true);
         if (look.Second != null && _spellLibrary.For(look.Second) is { } answer)
             foreach (var caught in evt.Get<List<ICharacter>>(AbilityEventKeys.Targets) ?? new())
                 if (TryGetUnit(caught.UniqueId, out var struck))
                     by.GetTree().CreateTimer(AnswerDelaySeconds + struck.Position.DistanceTo(by.Position) / FearSpeedMetres).Timeout += () => Answer(answer, struck);
+        if (SpellVfxCatalog.Drinks(id))
+            foreach (var bitten in evt.Get<List<ICharacter>>(AbilityEventKeys.Targets) ?? new()) DrawOut(BloodDrain, bitten, evt.Source);
         await Delay(AbilityEffectSeconds);
+    }
+
+    /// <summary>An area announced before the Stride that takes its creature there.</summary>
+    private BattleEvent? _onArrival;
+
+    private async Task PlayOnArrival(BattleEvent moved)
+    {
+        if (_onArrival is not { } waiting || waiting.Source != moved.Source) return;
+        await PlayMonsterArea(waiting);
+        _onArrival = null;
     }
 
     /// <summary>Whom the present trample has still to reach.</summary>
@@ -133,7 +178,8 @@ public partial class GodotPresenter3D
     /// <summary>One stride of a creature that runs others down.</summary>
     private void PlayStride(BattleEvent evt, UnitVisual3D by)
     {
-        if (SpellVfxCatalog.AbilityLook(evt.Get<string>(AbilityEventKeys.Id)) is not { Moment: AbilityVfxMoment.Trail } look
+        var ability = SpellVfxCatalog.AbilityLook(evt.Get<string>(AbilityEventKeys.Id), evt.Source);
+        if ((ability?.Before ?? ability) is not { Moment: AbilityVfxMoment.Trail } look
             || by.Presence == TokenPresence.Hidden || _spellLibrary?.For(look.Family) is not { } scene || !GodotObject.IsInstanceValid(_popupLayer)) return;
         PF2eVec from = evt.Path![0], to = evt.Path[1];
         Weigh(PlayStock(scene, by, by.Position, yaw: Mathf.Atan2(to.x - from.x, to.y - from.y)));
@@ -172,15 +218,43 @@ public partial class GodotPresenter3D
         await Delay(shot.ArrivalSeconds, paced: false);
     }
 
+    /// <summary>What a creature throws crosses the board before the blow, hit or miss, unless its own clip already threw it.</summary>
+    private async Task ThrowAtTarget(UnitVisual3D by, BattleEvent evt)
+    {
+        string? id = evt.Get<string>(AbilityEventKeys.Id);
+        if (!TryGet(evt.Target, out var on)) return;
+        if (by.Projectile == null && SpellVfxCatalog.AbilityLook(id, evt.Source)?.Flies is { } thing)
+            await FlyMonsterBolt(by, on.Position + Vector3.Up * on.HpBarHeight * ImpactHeightFraction, thing);
+        if (id == SpellVfxCatalog.SicknessBomb && _bombKind == null && _spellLibrary?.For(SpellVfxCatalog.AbilityLook(id)!.Family) is { } reek
+            && GodotObject.IsInstanceValid(_popupLayer) && GodotObject.IsInstanceValid(on))
+        {
+            var broken = PlayStock(reek, on, on.Position);
+            Weigh(broken);
+            SpellEffectPlayed?.Invoke(broken);
+        }
+    }
+
+    /// <summary>The damage the bomb being thrown holds. None is the sickness.</summary>
+    private DamageType? _bombKind;
+
     /// <summary>The look of the ability whose blow dealt this damage, for heroes and engine turns alike.</summary>
     private bool PlayBlow(UnitVisual3D on, BattleEvent evt, bool crit)
     {
         if (evt.Damage == null) return false;
         var action = evt.Outcomes.OfType<DamageOutcome>().FirstOrDefault(outcome => ReferenceEquals(outcome.Damage, evt.Damage))?.Action;
         AbilityVfxLook? look = null;
+        ActionOccurrence? strike = null;
+        string? made = _strikeBy == evt.Source ? _strike : null;
         // A Strike made inside an ability belongs to it; a reaction does not belong to what set it off.
         for (; action != null; action = action.IsReaction ? null : action.Parent)
-            if ((look = SpellVfxCatalog.AbilityLook(action.ActionId)) != null) break;
+        {
+            strike = action;
+            if ((look = SpellVfxCatalog.BlowLook(action.ActionId, evt.Damage.DamageType, evt.Source, made)) != null) break;
+        }
+        // A Strike that only takes hold deals 0, and the rules keep no record of that.
+        if (action == null && evt.IntValue == 0 && SpellVfxCatalog.StrikeLook("strike", evt.Source, made) is { Moment: AbilityVfxMoment.Hit } hold)
+            return ShowBlow(on, evt, hold.Family, crit);
+        if (look == null && strike != null && (look = SpellVfxCatalog.StrikeLook("strike", evt.Source, made, AddedDamage(evt.Damage))) != null) action = strike;
         // An area ability already showed on everything it covers.
         if (look != null && look.Moment is not (AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2))
             return true;
@@ -189,6 +263,24 @@ public partial class GodotPresenter3D
         _blows = _blowsOf == action!.Id ? _blows + 1 : 0;
         _blowsOf = action.Id;
         string family = look.Moment == AbilityVfxMoment.Hit2 && _blows % 2 == 1 && look.Second != null ? look.Second : look.Family;
+        return ShowBlow(on, evt, family, crit);
+    }
+
+    /// <summary>The kind of damage a hit adds to the Strike's own.</summary>
+    private static DamageType? AddedDamage(DamageResult damage)
+        => damage.BonusDamageEntries?.Where(entry => entry.Total > 0 && entry.Type != damage.DamageType).Select(entry => (DamageType?)entry.Type).FirstOrDefault();
+
+    /// <summary>The look of an ordinary hit. The creature's own flinch and flash stay as they are.</summary>
+    private bool ShowHit(UnitVisual3D on, BattleEvent evt, bool crit)
+    {
+        if (!GodotObject.IsInstanceValid(_popupLayer) || SpellVfxCatalog.HitLook(evt.DamageType, crit) is not { } look || _spellLibrary?.For(look.Family) is not { } scene) return false;
+        var way = HorizontalDirection(evt.Source, evt.Target);
+        PlayStock(scene, on, on.Position, UnitSizeFactor(on), Mathf.Atan2(way.X, way.Z));
+        return true;
+    }
+
+    private bool ShowBlow(UnitVisual3D on, BattleEvent evt, string family, bool crit)
+    {
         if (_spellLibrary?.For(family) is not { } scene) return false;
         var way = HorizontalDirection(evt.Source, evt.Target);
         var played = PlayStock(scene, on, on.Position, UnitSizeFactor(on) * (crit ? CriticalScale : 1f), Mathf.Atan2(way.X, way.Z));
@@ -196,7 +288,7 @@ public partial class GodotPresenter3D
         Weigh(played);
         bool killed = on.Character.Health?.IsDead == true;
         on.TakeSpell(played.Flash, played.FlashSeconds, killed ? Vector3.Zero : way * played.Shove, played.HoldSeconds, hurt: !killed);
-        _spellStruck.Add(evt.Damage);
+        _spellStruck.Add(evt.Damage!);
         SpellEffectPlayed?.Invoke(played);
         return true;
     }

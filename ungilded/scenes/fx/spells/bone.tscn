@@ -1192,7 +1192,7 @@ _data = {
 &"play": SubResource("Animation_gy3e8")
 }
 
-[node name="SpellBone" type="Node3D" unique_id=208885888 node_paths=PackedStringArray("Effect")]
+[node name="SpellBone" type="Node3D" unique_id=902294161 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_o5es2")
 Family = "bone"
 EmissionSeconds = 0.1
@@ -1202,107 +1202,107 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/IvoryBarb0"), NodePath("Effect/IvoryBarb1"), NodePath("Effect/IvoryBarb2"), NodePath("Effect/IvoryBarb3"), NodePath("Effect/IvoryBarb4"), NodePath("Effect/IvoryBarb5"), NodePath("Effect/IvoryBarb6"), NodePath("Effect/IvoryBarb7"), NodePath("Effect/IvoryBarb8"), NodePath("Effect/IvoryBarbChip0"), NodePath("Effect/IvoryBarbChip1"), NodePath("Effect/IvoryBarbChip2"), NodePath("Effect/IvoryBarbChip3"), NodePath("Effect/IvoryBarbChip4"), NodePath("Effect/BoneDust")])
 Lifetime = 1.1
 
-[node name="Effect" type="Node3D" parent="." unique_id=425458635]
+[node name="Effect" type="Node3D" parent="." unique_id=2112977215]
 
-[node name="IvoryBarb0" type="MeshInstance3D" parent="Effect" unique_id=1999137323]
+[node name="IvoryBarb0" type="MeshInstance3D" parent="Effect" unique_id=336114333]
 transform = Transform3D(0.8661111, -0.3339639, 0.37191355, 0.3339639, -0.16698194, -0.92767733, 0.37191355, 0.92767733, -0.033093095, 0.027095437, -0.14645228, -0.85082066)
 visible = false
 material_override = SubResource("StandardMaterial3D_fhtbn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4vjyr")
 
-[node name="IvoryBarb1" type="MeshInstance3D" parent="Effect" unique_id=442268509]
+[node name="IvoryBarb1" type="MeshInstance3D" parent="Effect" unique_id=111721230]
 transform = Transform3D(1, 0, 0, 0, -0.17715287, -0.98418325, 0, 0.98418325, -0.17715287, 0, -0.13953595, -0.8892447)
 visible = false
 material_override = SubResource("StandardMaterial3D_jgt02")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hoyxg")
 
-[node name="IvoryBarb2" type="MeshInstance3D" parent="Effect" unique_id=61450107]
+[node name="IvoryBarb2" type="MeshInstance3D" parent="Effect" unique_id=994047272]
 transform = Transform3D(0.8661111, 0.3339639, -0.37191355, -0.3339639, -0.16698194, -0.92767733, -0.37191355, 0.92767733, -0.033093095, -0.027095437, -0.14645228, -0.85082066)
 visible = false
 material_override = SubResource("StandardMaterial3D_a2tqv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0v7ho")
 
-[node name="IvoryBarb3" type="MeshInstance3D" parent="Effect" unique_id=1994638132]
+[node name="IvoryBarb3" type="MeshInstance3D" parent="Effect" unique_id=465620889]
 transform = Transform3D(0.8852691, -0.3387195, 0.31869692, 0.3387195, 0, -0.9408874, 0.31869692, 0.9408874, 0.114730835, 0.030329257, -0.08, -0.85980344)
 visible = false
 material_override = SubResource("StandardMaterial3D_3tilb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ftqwk")
 
-[node name="IvoryBarb4" type="MeshInstance3D" parent="Effect" unique_id=980565515]
+[node name="IvoryBarb4" type="MeshInstance3D" parent="Effect" unique_id=1879205531]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.08, -0.9)
 visible = false
 material_override = SubResource("StandardMaterial3D_c8vpl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_dbh4x")
 
-[node name="IvoryBarb5" type="MeshInstance3D" parent="Effect" unique_id=698472986]
+[node name="IvoryBarb5" type="MeshInstance3D" parent="Effect" unique_id=622604448]
 transform = Transform3D(0.8852691, 0.3387195, -0.31869692, -0.3387195, 0, -0.9408874, -0.31869692, 0.9408874, 0.114730835, -0.030329257, -0.08, -0.85980344)
 visible = false
 material_override = SubResource("StandardMaterial3D_cgwmv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mmux3")
 
-[node name="IvoryBarb6" type="MeshInstance3D" parent="Effect" unique_id=1309270187]
+[node name="IvoryBarb6" type="MeshInstance3D" parent="Effect" unique_id=1121354337]
 transform = Transform3D(0.9044271, -0.33396384, 0.26548028, 0.33396384, 0.16698194, -0.92767733, 0.26548028, 0.92767733, 0.26255482, 0.027095437, -0.0135477185, -0.85082066)
 visible = false
 material_override = SubResource("StandardMaterial3D_neerp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kppjg")
 
-[node name="IvoryBarb7" type="MeshInstance3D" parent="Effect" unique_id=142367833]
+[node name="IvoryBarb7" type="MeshInstance3D" parent="Effect" unique_id=1224680175]
 transform = Transform3D(1, 0, 0, 0, 0.17715305, -0.9841833, 0, 0.9841833, 0.17715305, 0, -0.02046404, -0.8892447)
 visible = false
 material_override = SubResource("StandardMaterial3D_flvf3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ve6aq")
 
-[node name="IvoryBarb8" type="MeshInstance3D" parent="Effect" unique_id=339573536]
+[node name="IvoryBarb8" type="MeshInstance3D" parent="Effect" unique_id=2094362939]
 transform = Transform3D(0.9044271, 0.33396384, -0.26548028, -0.33396384, 0.16698194, -0.92767733, -0.26548028, 0.92767733, 0.26255482, -0.027095437, -0.0135477185, -0.85082066)
 visible = false
 material_override = SubResource("StandardMaterial3D_5bv1b")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_iexwi")
 
-[node name="IvoryBarbChip0" type="MeshInstance3D" parent="Effect" unique_id=1898440380]
+[node name="IvoryBarbChip0" type="MeshInstance3D" parent="Effect" unique_id=82333266]
 transform = Transform3D(0.9651232, -0.220512, 0.14110874, 0.20460255, 0.29906672, -0.9320391, 0.16332489, 0.92840374, 0.33375356, 0.036582723, 0, 0.11428781)
 visible = false
 material_override = SubResource("StandardMaterial3D_b03j8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v1n8j")
 
-[node name="IvoryBarbChip1" type="MeshInstance3D" parent="Effect" unique_id=188434599]
+[node name="IvoryBarbChip1" type="MeshInstance3D" parent="Effect" unique_id=835480219]
 transform = Transform3D(-0.37708575, -0.85782033, -0.34921417, -0.8733061, 0.20374535, 0.44252035, -0.3084522, 0.471839, -0.8259692, -0.097546116, 0, 0.069891036)
 visible = false
 material_override = SubResource("StandardMaterial3D_hb34g")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_t7a4f")
 
-[node name="IvoryBarbChip2" type="MeshInstance3D" parent="Effect" unique_id=353584462]
+[node name="IvoryBarbChip2" type="MeshInstance3D" parent="Effect" unique_id=214962455]
 transform = Transform3D(-0.92719865, -0.022259526, 0.3739079, 0.13549922, -0.95056134, 0.2794155, 0.34920278, 0.3097379, 0.8843754, 0.10736119, 0, 0.053605724)
 visible = false
 material_override = SubResource("StandardMaterial3D_p8sqh")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_bdctp")
 
-[node name="IvoryBarbChip3" type="MeshInstance3D" parent="Effect" unique_id=687171740]
+[node name="IvoryBarbChip3" type="MeshInstance3D" parent="Effect" unique_id=1945840474]
 transform = Transform3D(-0.7416177, 0.63961715, -0.20222038, 0.45259905, 0.2545868, -0.8545991, -0.49513364, -0.72531056, -0.4782962, -0.053010423, 0, 0.107656375)
 visible = false
 material_override = SubResource("StandardMaterial3D_ott56")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hpggw")
 
-[node name="IvoryBarbChip4" type="MeshInstance3D" parent="Effect" unique_id=1180878771]
+[node name="IvoryBarbChip4" type="MeshInstance3D" parent="Effect" unique_id=881865816]
 transform = Transform3D(0.87978274, 0.46931392, -0.075675555, 0.1501711, -0.12333971, 0.9809363, 0.45103323, -0.8743751, -0.17898953, -0.01948465, 0, 0.118407555)
 visible = false
 material_override = SubResource("StandardMaterial3D_ryqek")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_biksj")
 
-[node name="BoneDust" type="GPUParticles3D" parent="Effect" unique_id=1376152035]
+[node name="BoneDust" type="GPUParticles3D" parent="Effect" unique_id=223743172]
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_sh22e")
 emitting = false
@@ -1317,5 +1317,5 @@ process_material = SubResource("ParticleProcessMaterial_16puv")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2003422211]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=179010176]
 libraries/ = SubResource("AnimationLibrary_236yp")

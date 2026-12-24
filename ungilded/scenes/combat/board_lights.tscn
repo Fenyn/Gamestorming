@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/presentation/BoardLightView.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/combat/board_lamp.tscn" id="2"]
+
+[node name="BoardLights" type="Node3D"]
+script = ExtResource("1")
+LampScene = ExtResource("2")
+Tints = Dictionary[String, Color]({
+"baleful-glow": Color(0.55, 0.92, 1, 1),
+"luminescent-aura": Color(0.85, 1, 0.55, 1),
+"reapers-lantern": Color(0.6, 1, 0.8, 1),
+"radiant-field": Color(1, 0.95, 0.8, 1),
+"luminous-fire": Color(1, 0.8, 0.95, 1),
+"calming-bioluminescence": Color(0.5, 0.85, 1, 1),
+"angelic-wings": Color(1, 0.95, 0.78, 1),
+"torch": Color(1, 0.66, 0.36, 1),
+"lantern": Color(1, 0.66, 0.36, 1)
+})

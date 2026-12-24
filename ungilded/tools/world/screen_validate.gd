@@ -143,10 +143,9 @@ static func _check_packs(rows: Array, width: int, packs: Array, spots: Array, pr
 				known = true
 		if not known:
 			return ScreenText.fail(p.line, "pack belongs to spot %s, which has no 'spot:' header" % p.spot)
-		var from: Vector2i = p.get("from", Vector2i(-1, -1))
-		if from.x < 0:
-			continue
 		var grate := ScreenText.PROP_KINDS.find("grate")
-		if not props.any(func(prop): return prop.x == from.x and prop.y == from.y and prop.kind == grate):
+		for from: Vector2i in p.get("from", []):
+			if props.any(func(prop): return prop.x == from.x and prop.y == from.y and prop.kind == grate):
+				continue
 			return ScreenText.fail(p.line, "pack comes from %d,%d, which has no 'prop: %d %d grate' line" % [from.x, from.y, from.x, from.y])
 	return {}

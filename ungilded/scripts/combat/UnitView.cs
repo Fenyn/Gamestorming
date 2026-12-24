@@ -35,6 +35,9 @@ public sealed record UnitView
     public bool IsPickable { get; init; }
     public int Initiative { get; init; }
 
+    /// <summary>Which head of a two-headed creature takes this turn (1, 2). 0 for everyone else.</summary>
+    public int Head { get; init; }
+
     /// <summary>A hero on autobattle: the tile carries the "Auto" tag, which stops it.</summary>
     public bool Autobattle { get; init; }
 

@@ -38,11 +38,26 @@ public static class HeroSpriteMap
         [PresetCharacters.ThistleId] = Root + "thistle",
     };
 
+    /// <summary>The Player's homemade gear, before he owns any armour (design/player-tutorial-gear).</summary>
+    private const string PrologueOutfit = Root + "player_prologue";
+
+    private static object? _prologue;
+
+    /// <summary>Dress the Player for the Prologue until <paramref name="owner"/> calls <see cref="EndPrologueOutfit"/>.</summary>
+    public static void BeginPrologueOutfit(object owner) => _prologue = owner;
+
+    /// <summary>Give the Player his later look back. Does nothing once another Prologue has begun.</summary>
+    public static void EndPrologueOutfit(object owner)
+    {
+        if (ReferenceEquals(_prologue, owner)) _prologue = null;
+    }
+
     /// <summary>True when the folder holds a <c>sprite.tres</c> instead of a Mana Seed sheet.</summary>
     public static bool IsAuthored(string folder) => ResourceLoader.Exists(EnemySpriteMap.DefinitionPath(folder));
 
     /// <summary>Resolve the sprite folder for a hero id, falling back to the default.</summary>
     public static string FolderFor(string characterId) =>
-        ByCharacterId.TryGetValue(characterId, out var folder) ? folder
+        _prologue != null && characterId == PrologueCast.PlayerId ? PrologueOutfit
+            : ByCharacterId.TryGetValue(characterId, out var folder) ? folder
             : BulwarkWayfarers.Find(characterId) is { } spec ? Root + spec.Sprite : DefaultFolder;
 }

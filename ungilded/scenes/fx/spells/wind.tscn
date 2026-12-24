@@ -681,7 +681,7 @@ _data = {
 &"play": SubResource("Animation_dkqcm")
 }
 
-[node name="SpellWind" type="Node3D" unique_id=1756060681 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellWind" type="Node3D" unique_id=1631206796 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_7c5dc")
 Family = "wind"
 EmissionSeconds = 0.12
@@ -694,53 +694,53 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/WindContact")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=916404457]
+[node name="Effect" type="Node3D" parent="." unique_id=2015706954]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=86649356]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1154089823]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=990973076]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=613099677]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_io6pd")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rh4i0")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=342290878]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1931327233]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_xrdue")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qinsm")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=592066806]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=868252010]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_3x74n")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0yu5r")
 
-[node name="WindCut0" type="MeshInstance3D" parent="Effect" unique_id=799871929]
+[node name="WindCut0" type="MeshInstance3D" parent="Effect" unique_id=1709066430]
 transform = Transform3D(0.80108136, 0.54724383, -0.24247237, -0.59312296, 0.78021514, -0.19866933, 0.080460034, 0.30296624, 0.9495987, -0.55, -0.15, 0.16)
 visible = false
 material_override = SubResource("ShaderMaterial_royg8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8g3ww")
 
-[node name="WindCut1" type="MeshInstance3D" parent="Effect" unique_id=841424519]
+[node name="WindCut1" type="MeshInstance3D" parent="Effect" unique_id=1503932132]
 transform = Transform3D(0.92546344, 0.29917473, -0.23240453, -0.36580896, 0.86521953, -0.3428978, 0.098494604, 0.40235502, 0.9101699, -0.39, -0.01, 0.22)
 visible = false
 material_override = SubResource("ShaderMaterial_glmwe")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ny0tg")
 
-[node name="WindCut2" type="MeshInstance3D" parent="Effect" unique_id=1601980847]
+[node name="WindCut2" type="MeshInstance3D" parent="Effect" unique_id=1505129298]
 transform = Transform3D(0.9757577, 0.027512565, -0.2171174, -0.1311443, 0.86772823, -0.47942555, 0.17520867, 0.49627692, 0.8503006, -0.23, 0.13, 0.28)
 visible = false
 material_override = SubResource("ShaderMaterial_h88vn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wbng2")
 
-[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=717016647]
+[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=1349375794]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_ujqxu")
 emitting = false
@@ -756,10 +756,10 @@ process_material = SubResource("ParticleProcessMaterial_4qkip")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="WindContact" type="OmniLight3D" parent="Effect" unique_id=1183829707]
+[node name="WindContact" type="OmniLight3D" parent="Effect" unique_id=1102743592]
 light_color = Color(0.48, 0.85, 0.8, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=892862022]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2137387876]
 libraries/ = SubResource("AnimationLibrary_0sv7v")

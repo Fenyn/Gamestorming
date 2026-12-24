@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using Ungilded.Story;
 using Ungilded.Story.Cutscene;
 
 namespace Ungilded.World;
@@ -21,6 +22,7 @@ public partial class FieldSegment : IFieldCast
     public Vector3? PositionOf(StringName id) => ActorNode(id) switch
     {
         FieldPack pack => pack.Standing,
+        { } hero when _approaches.TryGetValue(hero, out var approach) => approach.End,
         { } node => node.GlobalPosition,
         null => null,
     };
@@ -29,8 +31,8 @@ public partial class FieldSegment : IFieldCast
     {
         switch (ActorNode(id))
         {
-            case PartyWalker walker: walker.Face(facing); return true;
-            case Follower follower: follower.Face(facing); return true;
+            case PartyWalker walker: FinishApproach(walker); walker.Face(facing); return true;
+            case Follower follower: FinishApproach(follower); follower.Face(facing); return true;
             case FieldPack pack: pack.Face(facing); return true;
             default: return false;
         }
@@ -50,19 +52,37 @@ public partial class FieldSegment : IFieldCast
         return true;
     }
 
+    public bool Hold(StringName id, StringName pose)
+    {
+        var hero = ActorNode(id);
+        if (ActorOf(hero) is not { } actor) return false;
+        FinishApproach(hero);
+        actor.Sprite.HeldPose = pose;
+        return true;
+    }
+
     public bool Hop(string speaker)
     {
-        if (!Speakers.TryGetValue(speaker, out var id)) return false;
-        var actor = ActorNode(id) switch
+        if (HeroOf(speaker) is not { Visible: true } actor) return false;
+        actor.Hop();
+        return true;
+    }
+
+    public bool ShowAccessory(string speaker, AccessoryState state)
+    {
+        if (HeroOf(speaker) is not { } actor) return false;
+        actor.ShowAccessory(state);
+        return true;
+    }
+
+    /// <summary>The hero actor that speaks <paramref name="speaker"/>'s lines, or null.</summary>
+    private CutsceneActor? HeroOf(string speaker) =>
+        !Speakers.TryGetValue(speaker, out var id) ? null : ActorNode(id) switch
         {
             PartyWalker walker => walker.Actor,
             Follower follower => follower.Actor,
             _ => null,
         };
-        if (actor is not { Visible: true }) return false;
-        actor.Hop();
-        return true;
-    }
 
     /// <summary>The field node that plays <paramref name="id"/>, or null.</summary>
     private Node3D? ActorNode(StringName id)

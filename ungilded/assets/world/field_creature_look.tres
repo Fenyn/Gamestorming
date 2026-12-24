@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FieldCreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/FieldCreatureLook.cs" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+RimLight = 2.0
+RimFloorMetres = 0.12
+LanternLayer = 4
+ShadowScale = 1.0
+ShadowAlpha = 0.7
+DepthPullMetres = 0.5
+EmoteLeadShare = 0.3

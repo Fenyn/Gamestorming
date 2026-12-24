@@ -35,6 +35,10 @@ public partial class CombatLogPanel : Control
     private static readonly Regex DamageLine = new(@"^.+? takes (\d+)(?: ([a-z]+))? damage");
 
     private readonly CombatLogFormat _format = new();
+    private RollCardReader? _cards;
+
+    /// <summary>Reads who a roll is between; the caller sets where its faces come from.</summary>
+    public RollCardReader Cards => _cards ??= new RollCardReader(_format);
     private readonly List<string> _history = new();
     private readonly List<CombatLogEntryView> _rows = new();
     private readonly List<CombatLogHeading> _headings = new();
@@ -122,11 +126,17 @@ public partial class CombatLogPanel : Control
         if (isDetail && _action != null) _action.Details.Add(line);
         else _action = AddRow(line);
         _action.Render(_format, Expanded);
-        if (showRoll && roll != null)
+        // The log words a save from its line, so only the dice panel reads it as a roll.
+        var shown = roll ?? CombatLogSentence.ReadSave(message);
+        if (showRoll && shown != null)
         {
             string title = _action.Title.Message;
-            string? roller = _format.LeadingActor(roll.Prefix) ?? _format.LeadingActor(title);
-            RollObserved?.Invoke(roll with { EnemyRoll = enemyRoll ?? _format.IsEnemy(roller) }, title);
+            string? roller = _format.LeadingActor(shown.Prefix) ?? _format.LeadingActor(title);
+            RollObserved?.Invoke(shown with
+            {
+                EnemyRoll = roll != null && enemyRoll is { } known ? known : _format.IsEnemy(roller),
+                Card = Cards.Read(shown, title),
+            }, title);
         }
         Record();
     }

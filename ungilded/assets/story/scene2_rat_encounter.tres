@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://d0lo2r64ldxny"]
+
+[ext_resource type="Script" uid="uid://dpdkpdby3p1u7" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" uid="uid://d3arg3g21sdai" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "A large rat steps from the shadows, hissing through bared teeth. It blocks the passage ahead."
+IsNarration = true
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Finally, something interesting! Shall we put your reagents to the test, or must my blade speak first?"
+Emotion = 5
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "The honor is entirely yours. My hands are meant for precise measures, not the crude butchery of sewer-kin."
+Emotion = 3
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Fair enough. I've a mind to warm the steel."
+Emotion = 5
+
+[resource]
+script = ExtResource("1_seq")
+Id = "tutorial_scene2_rat_encounter"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])
+Backdrop = 1

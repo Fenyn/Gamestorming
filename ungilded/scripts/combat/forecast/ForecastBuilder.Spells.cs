@@ -6,6 +6,7 @@ using PF2e.Core;
 using PF2e.Data;
 using PF2e.Spellcasting;
 using PF2e.Utilities;
+using PF2e.Spellcasting.Summoning.Extra;
 
 namespace Ungilded.Combat;
 
@@ -14,6 +15,12 @@ internal static partial class ForecastBuilder
     /// <summary>A spell against one creature: a spell attack, a save, or a spell with no roll (a heal, an
     /// automatic hit).</summary>
     public static Forecast Spell(ICharacter actor, ICharacter target, SpellCastAction spell, SpellCostVariant? variant = null)
+    {
+        var forecast = SpellByRoll(actor, target, spell, variant);
+        return CarrierDelivery.Carries(actor, spell, target, variant) ? forecast with { Action = $"{forecast.Action}, Ghostly Carrier" } : forecast;
+    }
+
+    private static Forecast SpellByRoll(ICharacter actor, ICharacter target, SpellCastAction spell, SpellCostVariant? variant)
     {
         if (SpellshapeRules.Preview(actor, spell, target, variant)?.ReplacesEffects == true)
             return Save(actor, target, spell, variant);

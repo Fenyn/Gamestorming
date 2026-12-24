@@ -92,13 +92,18 @@ public partial class PrologueDirector
         stage.ShutExitsSpeak = shut != null;
         stage.LeaveRefused += () => refused = shut != null;
         // A start past the field's first beats: their spots, and the jumped-to one, do not fire again.
-        if (from > field + 1)
-            stage.MarkPlayed(Enumerable.Range(field + 1, Math.Min(from, end - 1) - field)
-                .Select(i => Beats[i].Trigger).ToHashSet());
+        if (from > field + 1 && from < end)
+        {
+            string start = Beats[from].Trigger;
+            bool fightAhead = Enumerable.Range(from, end - from)
+                .Any(i => Beats[i].Trigger == start && Beats[i].Kind == BeatKind.Encounter);
+            stage.StartAt(start, played.Select(i => Beats[i].Trigger).ToHashSet(), fightAhead);
+        }
         LiveField = stage;
         FieldOpened?.Invoke(stage);
         _partyAfterFight = false;
         ShowParty(stage, false);
+        ShowWardrobe();
 
         bool closed = false;
         try
@@ -224,8 +229,8 @@ public partial class PrologueDirector
     {
         switch (beat.Kind)
         {
-            case BeatKind.Dialogue when beat.Sequence != null:
-                await PlayFieldLines(stage, beat.Sequence, story: true, holdFrame: FightFollows(index));
+            case BeatKind.Dialogue when beat.SequenceFor(Runner.Scripted) is { } sequence:
+                await PlayFieldLines(stage, sequence, story: true, holdFrame: FightFollows(index));
                 break;
             case BeatKind.Encounter:
                 await LeadIn(stage, stage.ContactAsync(beat.Trigger));
@@ -235,6 +240,7 @@ public partial class PrologueDirector
                 if (beat.EndsField) break;
                 await stage.ResumeAsync();
                 ShowParty(stage, false);
+                ShowWardrobe();
                 _partyAfterFight = true;
                 break;
             default:
@@ -263,6 +269,7 @@ public partial class PrologueDirector
         stage.Beaten(fight);
         await stage.ResumeAsync();
         ShowParty(stage, false);
+        ShowWardrobe();
         _partyAfterFight = true;
     }
 

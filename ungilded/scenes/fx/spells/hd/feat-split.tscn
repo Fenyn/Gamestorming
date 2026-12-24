@@ -1,0 +1,600 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/fx/StockSpellFx.cs" id="1_s1pew"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/glow.gdshader" id="2_7ynek"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_cfcfq"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/mark.gdshader" id="4_ghkn3"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/puff.gdshader" id="5_bmt3l"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/mote.gdshader" id="6_2vir5"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/band.gdshader" id="7_dp2p4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f72ri"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_7ynek")
+shader_parameter/noise = ExtResource("3_cfcfq")
+shader_parameter/tint = Color(1, 0.56, 0.12, 1)
+shader_parameter/core = Color(1, 0.56, 0.12, 1)
+shader_parameter/energy = 0.18700000000000003
+shader_parameter/amount = null
+shader_parameter/falloff = 1.7
+shader_parameter/core_size = 0.7
+shader_parameter/ray_strength = null
+shader_parameter/turn = null
+shader_parameter/face_camera = null
+shader_parameter/camera_pull = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_cjori"]
+size = Vector2(4, 4)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_phqbt"]
+resource_local_to_scene = true
+render_priority = 9
+shader = ExtResource("4_ghkn3")
+shader_parameter/noise = ExtResource("3_cfcfq")
+shader_parameter/stain = Color(0.22, 0.08, 0.03, 1)
+shader_parameter/vein = Color(0.74, 0.36, 0.08, 1)
+shader_parameter/energy = 0.6
+shader_parameter/amount = null
+shader_parameter/glow = null
+shader_parameter/cover = 0.9
+shader_parameter/radial = 0.0
+shader_parameter/cells = 104.0
+shader_parameter/grain = 0.3
+shader_parameter/grow = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_qwsac"]
+size = Vector2(4, 4)
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_wv2t7"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.592, 0.28800002, 0.064, 0.8, 0.7978, 0.54719996, 0.22659999, 0.92, 0.935, 0.71999997, 0.33499998, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ol4jd"]
+gradient = SubResource("Gradient_wv2t7")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbtss"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("5_bmt3l")
+shader_parameter/noise = ExtResource("3_cfcfq")
+shader_parameter/ramp = SubResource("GradientTexture1D_ol4jd")
+shader_parameter/energy = 0.95
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.26
+shader_parameter/roughness_amount = 0.7
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Curve" id="Curve_hw6dh"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_35d6r"]
+width = 64
+curve = SubResource("Curve_hw6dh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yvs10"]
+emission_shape_offset = Vector3(0, 1.7, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.3
+emission_ring_radius = 0.95
+emission_ring_inner_radius = 0.1
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 1.6
+initial_velocity_max = 2.4
+gravity = Vector3(0, -9, 0)
+scale_min = 0.32
+scale_max = 0.62
+scale_curve = SubResource("CurveTexture_35d6r")
+
+[sub_resource type="QuadMesh" id="QuadMesh_l4yqn"]
+
+[sub_resource type="Curve" id="Curve_o80p4"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_vehsn"]
+width = 64
+curve = SubResource("Curve_o80p4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w8iim"]
+emission_shape_offset = Vector3(0, 1.7, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.3
+emission_ring_radius = 0.95
+emission_ring_inner_radius = 0.1
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 1.6
+initial_velocity_max = 2.4
+gravity = Vector3(0, -9, 0)
+scale_min = 0.32
+scale_max = 0.62
+scale_curve = SubResource("CurveTexture_vehsn")
+
+[sub_resource type="QuadMesh" id="QuadMesh_m8yyo"]
+
+[sub_resource type="Curve" id="Curve_t7clc"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_xr0dr"]
+width = 64
+curve = SubResource("Curve_t7clc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5nxp8"]
+emission_shape_offset = Vector3(0, 1.7, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.3
+emission_ring_radius = 0.95
+emission_ring_inner_radius = 0.1
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 1.6
+initial_velocity_max = 2.4
+gravity = Vector3(0, -9, 0)
+scale_min = 0.32
+scale_max = 0.62
+scale_curve = SubResource("CurveTexture_xr0dr")
+
+[sub_resource type="QuadMesh" id="QuadMesh_8a78q"]
+
+[sub_resource type="Curve" id="Curve_llhmb"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.2, 1.15), 0.0, 0.0, 0, 0, Vector2(0.35, 0.9), 0.0, 0.0, 0, 0, Vector2(0.55, 1.1), 0.0, 0.0, 0, 0, Vector2(0.8, 0.95), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_0fo8o"]
+width = 64
+curve = SubResource("Curve_llhmb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_27k75"]
+emission_shape_offset = Vector3(0, 0.22, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.25
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+radial_velocity_min = -0.9
+radial_velocity_max = -0.3
+gravity = Vector3(0, 0, 0)
+scale_min = 0.45
+scale_max = 0.85
+scale_curve = SubResource("CurveTexture_0fo8o")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wkspa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nmdtc"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("6_2vir5")
+shader_parameter/shape = 0
+shader_parameter/face_camera = null
+shader_parameter/tint = Color(1, 0.56, 0.12, 1)
+shader_parameter/core = Color(1, 0.95, 0.66, 1)
+shader_parameter/energy = 1.2
+shader_parameter/twinkle = 0.0
+
+[sub_resource type="Curve" id="Curve_36csg"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gnvwu"]
+width = 64
+curve = SubResource("Curve_36csg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e0itt"]
+emission_shape_offset = Vector3(0, 0.15, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.3
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 48.0
+initial_velocity_min = 1.6
+initial_velocity_max = 3.8
+gravity = Vector3(0, -10, 0)
+scale_min = 0.1
+scale_max = 0.26
+scale_curve = SubResource("CurveTexture_gnvwu")
+
+[sub_resource type="QuadMesh" id="QuadMesh_21n0s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hp1j6"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("6_2vir5")
+shader_parameter/shape = 0
+shader_parameter/face_camera = null
+shader_parameter/tint = Color(1, 0.56, 0.12, 1)
+shader_parameter/core = Color(1, 0.95, 0.66, 1)
+shader_parameter/energy = 1.2
+shader_parameter/twinkle = 0.0
+
+[sub_resource type="Curve" id="Curve_cw6my"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rej28"]
+width = 64
+curve = SubResource("Curve_cw6my")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eyrkt"]
+emission_shape_offset = Vector3(0, 0.15, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.3
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 48.0
+initial_velocity_min = 1.6
+initial_velocity_max = 3.8
+gravity = Vector3(0, -10, 0)
+scale_min = 0.1
+scale_max = 0.26
+scale_curve = SubResource("CurveTexture_rej28")
+
+[sub_resource type="QuadMesh" id="QuadMesh_1khpy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a45e4"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("7_dp2p4")
+shader_parameter/noise = ExtResource("3_cfcfq")
+shader_parameter/tint = Color(1, 0.56, 0.12, 1)
+shader_parameter/core = Color(1, 0.95, 0.66, 1)
+shader_parameter/energy = 1.6
+shader_parameter/amount = null
+shader_parameter/head = null
+shader_parameter/tail = null
+shader_parameter/taper = null
+shader_parameter/breakup = 0.25
+shader_parameter/along_scale = null
+shader_parameter/flow = null
+shader_parameter/hard = 0.7
+shader_parameter/ticks = null
+shader_parameter/cover = 0.8
+shader_parameter/edge = 0.3
+shader_parameter/upright = null
+shader_parameter/tilt = null
+shader_parameter/camera_pull = null
+shader_parameter/through = null
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_30dlg"]
+_surfaces = [{
+"aabb": AABB(-1.1, 0, -1.1, 2.2, 1e-05, 2.2),
+"attribute_data": PackedByteArray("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"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 432,
+"vertex_data": PackedByteArray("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/38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="Animation" id="Animation_o42l2"]
+length = 1.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FloorLight:material_override:shader_parameter/amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.935, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.3, 0.7, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glow:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.85, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 2.4, 0.9, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Slick:material_override:shader_parameter/amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.3, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.9, 0.85, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Slick:material_override:shader_parameter/glow")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.8, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fall0:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fall1:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Fall2:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Heap:emitting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Splash0:emitting")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Splash1:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.46),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Close:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.85, 1.35),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5), Vector3(1.7, 1.7, 1.7)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Close:material_override:shader_parameter/amount")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.85, 0.88, 1.15, 1.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.1, 0.8, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ql2fx"]
+_data = {
+&"play": SubResource("Animation_o42l2")
+}
+
+[node name="FeatSplit" type="Node3D" unique_id=1632613164 node_paths=PackedStringArray("Effect")]
+script = ExtResource("1_s1pew")
+Family = "feat-split"
+Effect = NodePath("Effect")
+TimelineEmitters = Array[NodePath]([NodePath("Effect/Fall0"), NodePath("Effect/Fall1"), NodePath("Effect/Fall2"), NodePath("Effect/Heap"), NodePath("Effect/Splash0"), NodePath("Effect/Splash1")])
+Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
+Lights = Array[NodePath]([NodePath("Effect/Glow")])
+Beats = Array[Vector2]([Vector2(0.28, 0.16), Vector2(0.44, 0.16)])
+Veil = 0.2
+Lifetime = 1.95
+
+[node name="Effect" type="Node3D" parent="." unique_id=1175221351]
+
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=33647485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+material_override = SubResource("ShaderMaterial_f72ri")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_cjori")
+
+[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=208772235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
+light_color = Color(1, 0.638, 0.228, 1)
+light_energy = 0.0
+omni_range = 3.8
+omni_attenuation = 0.9
+
+[node name="Slick" type="MeshInstance3D" parent="Effect" unique_id=802286505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+material_override = SubResource("ShaderMaterial_phqbt")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_qwsac")
+
+[node name="Fall0" type="GPUParticles3D" parent="Effect" unique_id=378487257]
+material_override = SubResource("ShaderMaterial_nbtss")
+emitting = false
+amount = 9
+lifetime = 0.42
+one_shot = true
+explosiveness = 0.7
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yvs10")
+draw_pass_1 = SubResource("QuadMesh_l4yqn")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Fall1" type="GPUParticles3D" parent="Effect" unique_id=1965799402]
+material_override = SubResource("ShaderMaterial_nbtss")
+emitting = false
+amount = 9
+lifetime = 0.42
+one_shot = true
+explosiveness = 0.7
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_w8iim")
+draw_pass_1 = SubResource("QuadMesh_m8yyo")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Fall2" type="GPUParticles3D" parent="Effect" unique_id=1160294020]
+material_override = SubResource("ShaderMaterial_nbtss")
+emitting = false
+amount = 9
+lifetime = 0.42
+one_shot = true
+explosiveness = 0.7
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_5nxp8")
+draw_pass_1 = SubResource("QuadMesh_8a78q")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Heap" type="GPUParticles3D" parent="Effect" unique_id=1626985328]
+material_override = SubResource("ShaderMaterial_nbtss")
+emitting = false
+amount = 34
+lifetime = 1.05
+one_shot = true
+explosiveness = 0.6
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_27k75")
+draw_pass_1 = SubResource("QuadMesh_wkspa")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Splash0" type="GPUParticles3D" parent="Effect" unique_id=1262337578]
+material_override = SubResource("ShaderMaterial_nmdtc")
+emitting = false
+amount = 26
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_e0itt")
+draw_pass_1 = SubResource("QuadMesh_21n0s")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Splash1" type="GPUParticles3D" parent="Effect" unique_id=1164971152]
+material_override = SubResource("ShaderMaterial_hp1j6")
+emitting = false
+amount = 26
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_eyrkt")
+draw_pass_1 = SubResource("QuadMesh_1khpy")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="Close" type="MeshInstance3D" parent="Effect" unique_id=130312423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("ShaderMaterial_a45e4")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("ArrayMesh_30dlg")
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1175898452]
+libraries/ = SubResource("AnimationLibrary_ql2fx")

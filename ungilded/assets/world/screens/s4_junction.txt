@@ -1,0 +1,44 @@
+screen: s4_junction
+biome: sewer
+seed: 61014
+start: A
+yaw: 90
+exit: A -> s2_ribbed_tunnel:B
+exit: B -> s5_collector_walk:A gate s3_lower_walkway:3
+spot: 1 cross scene3b_rats_appear 1x3
+spot: 2 chest chest_s4_west
+prop: 3 1 grate
+prop: 6 12 grate
+roam: 2 3 rats 1
+pack: 6 6 sewer_rat 1
+pack: 5 7 sewer_rat 1
+
+##############
+#.2.##########
+#...##########
+#...##########
+#...##########
+#........1...#
+#............A
+#............#
+#.<<<<<.....~~
+#.<<<<<.....~#
+#...P.......~#
+#%.....PB...~#
+#%%%..~~~~~~~#
+##############
+
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cccccccccccccc
+cca8642222222c
+cca8642222222c
+c222c22222222c
+c222222c22222c
+c222222222222c
+cccccccccccccc

@@ -15,6 +15,8 @@ public sealed class QuickWinRunner : IEncounterRunner
 
     public QuickWinRunner(IEncounterRunner inner) => _inner = inner;
 
+    public bool Scripted => _inner.Scripted;
+
     /// <summary>Every call in order, as "prepare 1", "run 1", "release 1".</summary>
     public List<string> Calls { get; } = new();
 

@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_1.png" id="swing_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_2.png" id="swing_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_3.png" id="swing_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_4.png" id="swing_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_5.png" id="swing_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_6.png" id="swing_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_7.png" id="swing_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_8.png" id="swing_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_9.png" id="swing_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/swing_10.png" id="swing_10"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_1.png" id="vision_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_2.png" id="vision_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_3.png" id="vision_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_4.png" id="vision_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_5.png" id="vision_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_6.png" id="vision_6"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("attack_1")},
+{"duration": 0.7, "texture": ExtResource("attack_2")},
+{"duration": 1.3, "texture": ExtResource("attack_3")},
+{"duration": 0.5, "texture": ExtResource("attack_4")},
+{"duration": 0.9, "texture": ExtResource("attack_5")},
+{"duration": 1.2, "texture": ExtResource("attack_6")},
+{"duration": 0.8, "texture": ExtResource("attack_7")},
+{"duration": 0.5, "texture": ExtResource("attack_8")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5, "texture": ExtResource("idle_1")},
+{"duration": 3, "texture": ExtResource("idle_2")},
+{"duration": 1, "texture": ExtResource("idle_3")},
+{"duration": 3, "texture": ExtResource("idle_4")},
+{"duration": 5, "texture": ExtResource("idle_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("swing_1")},
+{"duration": 0.7, "texture": ExtResource("swing_2")},
+{"duration": 0.5, "texture": ExtResource("swing_3")},
+{"duration": 1.0, "texture": ExtResource("swing_4")},
+{"duration": 0.8, "texture": ExtResource("swing_5")},
+{"duration": 1.1, "texture": ExtResource("swing_6")},
+{"duration": 1.1, "texture": ExtResource("swing_7")},
+{"duration": 0.9, "texture": ExtResource("swing_8")},
+{"duration": 0.8, "texture": ExtResource("swing_9")},
+{"duration": 0.4, "texture": ExtResource("swing_10")}
+],
+"loop": false,
+"name": &"swing",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.9, "texture": ExtResource("vision_1")},
+{"duration": 0.9, "texture": ExtResource("vision_2")},
+{"duration": 2.4, "texture": ExtResource("vision_3")},
+{"duration": 0.6, "texture": ExtResource("vision_4")},
+{"duration": 1.5, "texture": ExtResource("vision_5")},
+{"duration": 0.4, "texture": ExtResource("vision_6")}
+],
+"loop": false,
+"name": &"vision",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_swing"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/swipe"])
+Animation = &"swing"
+ImpactFrame = 3
+OneSwing = true
+LeftPixels = 56
+
+[sub_resource type="Resource" id="Clip_vision"]
+script = ExtResource("clip_script")
+Keys = Array[String](["flash-of-insight"])
+Animation = &"vision"
+ImpactFrame = 2
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swing"), SubResource("Clip_vision")])
+IdleAnimation = &"rest"
+AttackAnimation = &"attack"
+AttackImpactFrame = 3
+
+HurtAnimation = &"hurt"
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 77.0
+FacesRight = true

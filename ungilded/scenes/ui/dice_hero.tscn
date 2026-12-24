@@ -134,18 +134,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BannerLabel"
 
-[node name="Versus" type="Label" parent="Content/Main/Centre/Numbers"]
-layout_mode = 2
-theme_type_variation = &"IntroSubtitle"
-vertical_alignment = 1
-text = "vs"
-
-[node name="Target" type="Label" parent="Content/Main/Centre/Numbers"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"BannerLabel"
-text = "?"
-
 [node name="CentreWord" type="Label" parent="Content/Main/Centre"]
 unique_name_in_owner = true
 layout_mode = 2

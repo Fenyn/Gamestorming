@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/story/DialogueBox.cs" id="1_box"]
 [ext_resource type="Script" path="res://scripts/story/SpeakerPortraits.cs" id="2_portraits"]
-[ext_resource type="Resource" path="res://assets/portraits/player_portraits.tres" id="3_player"]
+[ext_resource type="Resource" path="res://assets/portraits/player_prologue_portraits.tres" id="3_player"]
 [ext_resource type="Resource" path="res://assets/portraits/friend_portraits.tres" id="4_friend"]
 [ext_resource type="Theme" path="res://assets/story/story_theme.tres" id="5_theme"]
 [ext_resource type="PackedScene" path="res://scenes/story/advance_mark.tscn" id="6_mark"]

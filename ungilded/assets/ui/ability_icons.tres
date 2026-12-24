@@ -1,0 +1,219 @@
+[gd_resource type="Resource" script_class="ItemIconCatalog" load_steps=102 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ItemIconCatalog.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/double-slice.png" id="double-slice"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/inspiring-marshal-stance.png" id="inspiring-marshal-stance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/treat-condition.png" id="treat-condition"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/battle-medicine.png" id="battle-medicine"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/flurry-of-blows.png" id="flurry-of-blows"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/hunt-prey.png" id="hunt-prey"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/spellstrike.png" id="spellstrike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/recharge-spellstrike.png" id="recharge-spellstrike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/dimensional-assault.png" id="dimensional-assault"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/rage.png" id="rage"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/lay-on-hands.png" id="lay-on-hands"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/chalice.png" id="chalice"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/courageous-anthem.png" id="courageous-anthem"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/confident-finisher.png" id="confident-finisher"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/braggarts-boast.png" id="braggarts-boast"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/eidolon-strike.png" id="eidolon-strike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/eidolon-advance.png" id="eidolon-advance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/act-together.png" id="act-together"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/ability.png" id="ability"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/trip.png" id="trip"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/disarm.png" id="disarm"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/shove.png" id="shove"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/reposition.png" id="reposition"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/tumble-through.png" id="tumble-through"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/feint.png" id="feint"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/demoralize.png" id="demoralize"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/recall-knowledge.png" id="recall-knowledge"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/seek.png" id="seek"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/sneak.png" id="sneak"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/leap.png" id="leap"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/long-jump.png" id="long-jump"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/high-jump.png" id="high-jump"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/administer-first-aid.png" id="administer-first-aid"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/ready.png" id="ready"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/steal.png" id="steal"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/stow-held-item.png" id="stow-held-item"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/release-weapon.png" id="release-weapon"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/sudden-charge.png" id="sudden-charge"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/lunge.png" id="lunge"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/raise-shield.png" id="raise-shield"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/shield-strike.png" id="shield-strike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/shielded-stride.png" id="shielded-stride"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/vicious-swing.png" id="vicious-swing"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/combat-grab.png" id="combat-grab"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/slam-down.png" id="slam-down"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/dazing-blow.png" id="dazing-blow"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/advantageous-assault.png" id="advantageous-assault"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/revealing-stab.png" id="revealing-stab"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/drain-bonded-item.png" id="drain-bonded-item"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/spell-protection-array.png" id="spell-protection-array"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/explosive-arrival.png" id="explosive-arrival"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/bespell-strikes.png" id="bespell-strikes"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/command-minion.png" id="command-minion"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/widen-spell.png" id="widen-spell"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/prayer-touched-weapon.png" id="prayer-touched-weapon"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/cast-down.png" id="cast-down"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/detonating-spell.png" id="detonating-spell"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/douse-light.png" id="douse-light"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/drop-light.png" id="drop-light"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/reload.png" id="reload"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/parry.png" id="parry"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/throw-weapon.png" id="throw-weapon"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/tap-into-blood.png" id="tap-into-blood"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/diverting-vortex.png" id="diverting-vortex"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/energy-ward.png" id="energy-ward"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/strike-with.png" id="strike-with"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/stand.png" id="stand"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/escape.png" id="escape"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/end-take-cover.png" id="end-take-cover"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/pick-up.png" id="pick-up"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/pick-up-released-weapon.png" id="pick-up-released-weapon"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/agile-shield-grip.png" id="agile-shield-grip"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/release-shield-grip.png" id="release-shield-grip"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/combat-assessment.png" id="combat-assessment"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/command-undead.png" id="command-undead"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/devoted-guardian.png" id="devoted-guardian"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/disarming-stance.png" id="disarming-stance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/divine-infusion.png" id="divine-infusion"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/dueling-parry.png" id="dueling-parry"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/twin-parry.png" id="twin-parry"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/everstand-stance.png" id="everstand-stance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/exacting-strike.png" id="exacting-strike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/knock-sense.png" id="knock-sense"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/moment-of-clarity.png" id="moment-of-clarity"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/parting-shot.png" id="parting-shot"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/point-blank-stance.png" id="point-blank-stance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/raise-symbol.png" id="raise-symbol"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/reach-spell.png" id="reach-spell"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/remove-lodged-weapon.png" id="remove-lodged-weapon"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/renewed-vigor.png" id="renewed-vigor"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/ricochet-stance.png" id="ricochet-stance"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/scare-to-death.png" id="scare-to-death"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/snagging-strike.png" id="snagging-strike"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/sustain-swear-oath.png" id="sustain-swear-oath"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/interact-wake.png" id="interact-wake"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/interact-clean-off.png" id="interact-clean-off"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/sustain.png" id="sustain"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/dismiss.png" id="dismiss"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/sustain-light.png" id="sustain-light"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/quick-vial.png" id="quick-vial"]
+
+[resource]
+script = ExtResource("1")
+Icons = Dictionary[String, Texture2D]({
+"double-slice": ExtResource("double-slice"),
+"inspiring-marshal-stance": ExtResource("inspiring-marshal-stance"),
+"treat-condition": ExtResource("treat-condition"),
+"battle-medicine": ExtResource("battle-medicine"),
+"flurry-of-blows": ExtResource("flurry-of-blows"),
+"hunt-prey": ExtResource("hunt-prey"),
+"spellstrike": ExtResource("spellstrike"),
+"recharge-spellstrike": ExtResource("recharge-spellstrike"),
+"dimensional-assault": ExtResource("dimensional-assault"),
+"rage": ExtResource("rage"),
+"lay-on-hands": ExtResource("lay-on-hands"),
+"chalice": ExtResource("chalice"),
+"courageous-anthem": ExtResource("courageous-anthem"),
+"confident-finisher": ExtResource("confident-finisher"),
+"braggarts-boast": ExtResource("braggarts-boast"),
+"eidolon-strike": ExtResource("eidolon-strike"),
+"eidolon-advance": ExtResource("eidolon-advance"),
+"act-together": ExtResource("act-together"),
+"trip": ExtResource("trip"),
+"disarm": ExtResource("disarm"),
+"shove": ExtResource("shove"),
+"reposition": ExtResource("reposition"),
+"tumble-through": ExtResource("tumble-through"),
+"feint": ExtResource("feint"),
+"demoralize": ExtResource("demoralize"),
+"recall-knowledge": ExtResource("recall-knowledge"),
+"seek": ExtResource("seek"),
+"sneak": ExtResource("sneak"),
+"leap": ExtResource("leap"),
+"long-jump": ExtResource("long-jump"),
+"high-jump": ExtResource("high-jump"),
+"administer-first-aid": ExtResource("administer-first-aid"),
+"ready": ExtResource("ready"),
+"steal": ExtResource("steal"),
+"stow-held-item": ExtResource("stow-held-item"),
+"release-weapon": ExtResource("release-weapon"),
+"sudden-charge": ExtResource("sudden-charge"),
+"lunge": ExtResource("lunge"),
+"raise-shield": ExtResource("raise-shield"),
+"shield-strike": ExtResource("shield-strike"),
+"shielded-stride": ExtResource("shielded-stride"),
+"vicious-swing": ExtResource("vicious-swing"),
+"combat-grab": ExtResource("combat-grab"),
+"slam-down": ExtResource("slam-down"),
+"dazing-blow": ExtResource("dazing-blow"),
+"advantageous-assault": ExtResource("advantageous-assault"),
+"revealing-stab": ExtResource("revealing-stab"),
+"drain-bonded-item": ExtResource("drain-bonded-item"),
+"spell-protection-array": ExtResource("spell-protection-array"),
+"explosive-arrival": ExtResource("explosive-arrival"),
+"bespell-strikes": ExtResource("bespell-strikes"),
+"widen-spell": ExtResource("widen-spell"),
+"prayer-touched-weapon": ExtResource("prayer-touched-weapon"),
+"cast-down": ExtResource("cast-down"),
+"detonating-spell": ExtResource("detonating-spell"),
+"douse-light": ExtResource("douse-light"),
+"drop-light": ExtResource("drop-light"),
+"reload": ExtResource("reload"),
+"parry": ExtResource("parry"),
+"throw-weapon": ExtResource("throw-weapon"),
+"diverting-vortex": ExtResource("diverting-vortex"),
+"energy-ward": ExtResource("energy-ward"),
+"strike-with": ExtResource("strike-with"),
+"granted:command:command-minion": ExtResource("command-minion"),
+"hide": ExtResource("sneak"),
+"draw-carried-item": ExtResource("stow-held-item"),
+"sustain-spell-protection-array": ExtResource("spell-protection-array"),
+"tap-into-blood-recall-knowledge": ExtResource("tap-into-blood"),
+"tap-into-blood-step": ExtResource("tap-into-blood"),
+"tap-into-blood-reposition": ExtResource("tap-into-blood"),
+"tap-into-blood-demoralize": ExtResource("tap-into-blood"),
+"stand": ExtResource("stand"),
+"escape": ExtResource("escape"),
+"end-take-cover": ExtResource("end-take-cover"),
+"pick-up": ExtResource("pick-up"),
+"pick-up-released-weapon": ExtResource("pick-up-released-weapon"),
+"agile-shield-grip": ExtResource("agile-shield-grip"),
+"release-shield-grip": ExtResource("release-shield-grip"),
+"combat-assessment": ExtResource("combat-assessment"),
+"command-undead": ExtResource("command-undead"),
+"devoted-guardian": ExtResource("devoted-guardian"),
+"disarming-stance": ExtResource("disarming-stance"),
+"divine-infusion": ExtResource("divine-infusion"),
+"dueling-parry": ExtResource("dueling-parry"),
+"twin-parry": ExtResource("twin-parry"),
+"everstand-stance": ExtResource("everstand-stance"),
+"exacting-strike": ExtResource("exacting-strike"),
+"knock-sense": ExtResource("knock-sense"),
+"moment-of-clarity": ExtResource("moment-of-clarity"),
+"parting-shot": ExtResource("parting-shot"),
+"point-blank-stance": ExtResource("point-blank-stance"),
+"raise-symbol": ExtResource("raise-symbol"),
+"reach-spell": ExtResource("reach-spell"),
+"remove-lodged-weapon": ExtResource("remove-lodged-weapon"),
+"renewed-vigor": ExtResource("renewed-vigor"),
+"ricochet-stance": ExtResource("ricochet-stance"),
+"scare-to-death": ExtResource("scare-to-death"),
+"snagging-strike": ExtResource("snagging-strike"),
+"sustain-swear-oath": ExtResource("sustain-swear-oath"),
+"interact-wake": ExtResource("interact-wake"),
+"interact-clean-off": ExtResource("interact-clean-off"),
+"quick-vial": ExtResource("quick-vial"),
+"apply-antiparalysis-salve": ExtResource("quick-vial"),
+"granted:sustain": ExtResource("sustain"),
+"granted:dismiss-effect": ExtResource("dismiss"),
+"granted:dismiss-summon": ExtResource("dismiss"),
+"granted:sustain-light": ExtResource("sustain-light"),
+"granted:direct": ExtResource("command-minion"),
+"granted:release": ExtResource("command-minion"),
+"granted:command": ExtResource("command-minion")
+})
+Fallback = ExtResource("ability")

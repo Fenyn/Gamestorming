@@ -5,7 +5,6 @@ using Godot;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
-using PF2e.RuleEvents.Features;
 using Ungilded.Fx;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -28,7 +27,7 @@ public sealed partial class GodotPresenter3D
     {
         if (CastOf(evt) is not { } spell || SpellVfxCatalog.For(spell, evt.Source) is not { Cast: not null } found
             || !TryGet(evt.Source, out var caster) || !GodotObject.IsInstanceValid(_popupLayer)) return false;
-        var profile = found.For(found.Alt == null ? null : SorcererBloodlineFeature.Get(evt.Source)?.Choice?.DamageType);
+        var profile = found.For(evt.Source);
         if (_spellLibrary?.For("hd-cast-" + profile.Cast) is not { } gather) return false;
 
         FaceToward(caster, evt.Source, evt.Target);
@@ -96,13 +95,13 @@ public sealed partial class GodotPresenter3D
         if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || !TryGet(evt.Source, out var actor)) return;
         if (evt.Target != null && evt.Target != evt.Source) FaceToward(actor, evt.Source, evt.Target);
         if (actor.PlayAbility(id, out float impactDelay)) await Delay(impactDelay, paced: false);
-        else if (SpellVfxCatalog.AbilityLook(id) != null && evt.Source?.Health?.CurrentHP > 0) actor.FlashAttack(HeroLungeDistance * 0.6f, CastLeanSeconds, HeroLungeRecovery);
+        else if (SpellVfxCatalog.AbilityLook(id, evt.Source) != null && evt.Source?.Health?.CurrentHP > 0) actor.FlashAttack(HeroLungeDistance * 0.6f, CastLeanSeconds, HeroLungeRecovery);
     }
 
     private bool PlayAbilityEffect(BattleEvent evt)
     {
         if (AbilityOf(evt) is not { } id) return false;
-        if (SpellVfxCatalog.AbilityLook(id) is { } look) return PlayAbilityLook(evt, look);
+        if (SpellVfxCatalog.AbilityLook(id, evt.Source) is { } look) return PlayAbilityLook(evt, look);
         if (SpellVfxCatalog.AbilityFamily(id) is not { } family
             || _spellLibrary?.For(family) is not { } scene || !TryGet(evt.Target ?? evt.Source, out var on)) return false;
         var played = PlayStock(scene, on, on.Position);

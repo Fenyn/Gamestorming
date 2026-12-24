@@ -22,4 +22,7 @@ public partial class AuraLook : Resource
     [Export] public float MoteSize { get; set; } = 0.14f;
     /// <summary>How fast the motes rise, metres a second.</summary>
     [Export] public float MoteRise { get; set; } = 0.3f;
+    /// <summary>What rises from the floor of its squares, one of these at each place. None for most auras.</summary>
+    [Export] public Mesh[] Growth { get; set; } = System.Array.Empty<Mesh>();
+    [Export] public float GrowthPerSquare { get; set; } = 2;
 }

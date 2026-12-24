@@ -1386,7 +1386,7 @@ _data = {
 &"play": SubResource("Animation_4nhcx")
 }
 
-[node name="SpellFireball" type="Node3D" unique_id=382731429 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellFireball" type="Node3D" unique_id=137118068 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_qsdc8")
 Family = "fireball"
 EmissionSeconds = 0.1
@@ -1398,109 +1398,109 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorEmber0"), NodePath("Effect
 Lights = Array[NodePath]([NodePath("Effect/DetonationLight"), NodePath("Effect/EmberLight")])
 Lifetime = 1.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=2076612159]
+[node name="Effect" type="Node3D" parent="." unique_id=908976894]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=236021231]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=2022731725]
 
-[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=292004428]
+[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1706813054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_wdy3j")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sesyq")
 
-[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1369027935]
+[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1173698084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_a5ou1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_k1iy0")
 
-[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1033039796]
+[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=145010320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_61c1l")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rlhfk")
 
-[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=806729650]
+[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=342707313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_wp77h")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_cqyph")
 
-[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=1464617419]
+[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=1921640834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_jbwsn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tkla8")
 
-[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=2125278250]
+[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1585581132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_ii5c5")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3q06a")
 
-[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1440018067]
+[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=36211403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_lgrej")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mqde8")
 
-[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=1384151537]
+[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=1468593291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_e22mm")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vqc86")
 
-[node name="Detonation0" type="MeshInstance3D" parent="Effect" unique_id=312176479]
+[node name="Detonation0" type="MeshInstance3D" parent="Effect" unique_id=856827387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_kpub7")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_s0quc")
 
-[node name="Detonation1" type="MeshInstance3D" parent="Effect" unique_id=1430383231]
+[node name="Detonation1" type="MeshInstance3D" parent="Effect" unique_id=935145330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.55, 0.13)
 visible = false
 material_override = SubResource("ShaderMaterial_yv0ge")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ag66r")
 
-[node name="Detonation2" type="MeshInstance3D" parent="Effect" unique_id=1831370157]
+[node name="Detonation2" type="MeshInstance3D" parent="Effect" unique_id=59965398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.72, -0.08)
 visible = false
 material_override = SubResource("ShaderMaterial_pglwg")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_hiq52")
 
-[node name="BlastPressure0" type="MeshInstance3D" parent="Effect" unique_id=1177014750]
+[node name="BlastPressure0" type="MeshInstance3D" parent="Effect" unique_id=276737657]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.18, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_gwgxe")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kq2ao")
 
-[node name="BlastPressure1" type="MeshInstance3D" parent="Effect" unique_id=368912480]
+[node name="BlastPressure1" type="MeshInstance3D" parent="Effect" unique_id=924192411]
 transform = Transform3D(-0.50484604, 0.8632094, -3.7732082e-08, 0, -4.371139e-08, -1, -0.8632094, -0.50484604, 2.2067521e-08, 0, 0.18, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_qoxaj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_dlwq8")
 
-[node name="BlastPressure2" type="MeshInstance3D" parent="Effect" unique_id=1262102081]
+[node name="BlastPressure2" type="MeshInstance3D" parent="Effect" unique_id=1148440221]
 transform = Transform3D(-0.490261, -0.87157565, 3.809778e-08, 0, -4.371139e-08, -1, 0.87157565, -0.490261, 2.1429988e-08, 0, 0.18, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_21reu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4j8xe")
 
-[node name="BlastEmbers" type="GPUParticles3D" parent="Effect" unique_id=257886532]
+[node name="BlastEmbers" type="GPUParticles3D" parent="Effect" unique_id=487092161]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_fphmj")
 emitting = false
@@ -1516,7 +1516,7 @@ process_material = SubResource("ParticleProcessMaterial_ah3qd")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="BlastSmoke" type="GPUParticles3D" parent="Effect" unique_id=1179242390]
+[node name="BlastSmoke" type="GPUParticles3D" parent="Effect" unique_id=469618709]
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_21fa1")
 emitting = false
@@ -1530,17 +1530,17 @@ process_material = SubResource("ParticleProcessMaterial_8o00s")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="DetonationLight" type="OmniLight3D" parent="Effect" unique_id=1550094343]
+[node name="DetonationLight" type="OmniLight3D" parent="Effect" unique_id=2025865517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 light_color = Color(1, 0.38, 0.05, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="EmberLight" type="OmniLight3D" parent="Effect" unique_id=825085890]
+[node name="EmberLight" type="OmniLight3D" parent="Effect" unique_id=963008277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 light_color = Color(1, 0.13, 0.015, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1266036148]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=384321484]
 libraries/ = SubResource("AnimationLibrary_6tjji")

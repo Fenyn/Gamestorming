@@ -162,6 +162,7 @@ public partial class SewerDressing : LookDressing
     {
         Sigil = null;
         Skeleton = null;
+        _bodyItems.Clear();
         _wet.Clear();
         _torches.Clear();
         _lights.Clear();
@@ -180,7 +181,10 @@ public partial class SewerDressing : LookDressing
         _props = null;
     }
 
-    public override void Dress(DressingContext context, Func<float, float> haloShade)
+    public override void Dress(DressingContext context, Func<float, float> haloShade) =>
+        new StagedWork(DressSteps(context, haloShade)).Finish();
+
+    public override IEnumerable<Func<bool>?> DressSteps(DressingContext context, Func<float, float> haloShade)
     {
         Clear();
         var skirt = context.Skirt;
@@ -196,30 +200,41 @@ public partial class SewerDressing : LookDressing
                 for (int dx = -SkeletonClearance; dx <= SkeletonClearance; dx++)
                     reserved.Add(new PF2eVec(mark.X + margin + dx, mark.Y + margin + dy));
         var faces = WallFaces.Chamber(skirt, context.SkirtHeights, FaceRings, MinFaceHeight);
-        if (faces.Count == 0) return;
+        if (faces.Count == 0) yield break;
         _painter ??= new DecorPainter(DecorShader, DecorBlendShader, DecorMeshShader);
         var pass = new Pass(context, faces, new WallProps(_props, context.Cutaway, WallInset, _painter), new List<Vector3>(), reserved, haloShade);
         var culverts = CulvertSpans.Find(context).ToList();
         Openings = SewerSites.Openings(skirt, PassageDepth);
+        yield return null;
         WallRuns = SewerWalls.Runs(faces.Where(f => f.OpenRing <= TorchRings));
 
         var sigil = PlaceSigil(pass, anchors);
         PlaceAuthoredTorches(pass, sigil);
+        yield return null;
         Skeleton = SewerMarks.Place(pass.Props, _props, context, faces,
             new SewerMarkArt(WaterPipeScene, PipePuddle, WallGrate, SlumpedSkeleton, FloorGrate, PipeStain, SkeletonLean),
             pass.Taken, haloShade, _ledger);
-        PlaceClimbs(pass);
+        yield return null;
+        foreach (var step in PlaceClimbs(pass)) yield return step;
         PlaceAuthoredProps(pass);
+        yield return null;
         CulvertArches.Place(_props, context, new ArchShape(ArchSpring, ArchCrown, ArchDepth, ArchSegmentsPerTile));
+        yield return null;
         if (FlowScene != null) CulvertFlows.Place(_props, context, FlowScene, WaterFlowColor, SludgeFlowColor, FlowLift);
         if (ChannelMistScene != null) ChannelMist.Place(_props, context, ChannelMistScene, WaterMistColor, SludgeMistColor);
+        yield return null;
         ChannelKerbs.Place(_props, context, MapMaterials.StoneTrim(MapThemes.Sewer, "channel_kerb", KerbShade, always: true),
             new KerbShape(KerbWidth, KerbHeight), KerbRings);
-        PlacePipes(pass);
+        yield return null;
+        foreach (var step in PlacePipes(pass)) yield return step;
         PlaceGrates(pass);
+        yield return null;
         PlaceTorches(pass, sigil);
+        yield return null;
         PlaceChannelEndGrates(pass);
+        yield return null;
         PlaceFloor(pass, culverts);
+        yield return null;
         foreach (var p in _ledger.OfKind(DressKind.Puddle, DressKind.Slime)) _wet.Add(p.Tile);
         PlaceDrips(pass);
     }

@@ -20,6 +20,24 @@ public partial class BillboardSpriteAnimator
         SetOutline("hover_color", color);
     }
 
+    /// <summary>Metres in front of a body in a swarm that still count as the swarm and the others in it, so no outline
+    /// of this body is drawn over them.</summary>
+    private const float SwarmDepth = 2.5f;
+
+    private bool _inSwarm;
+
+    /// <summary>The body stands in a swarm's space.</summary>
+    public void SetInSwarm(bool inside)
+    {
+        if (_inSwarm == inside || _rows.Count > 0) return;
+        _inSwarm = inside;
+        SetOutline("hover_behind_hidden", inside);
+        SetOutline("depth_bias", inside ? SwarmDepth : OpenDepth);
+    }
+
+    /// <summary>The shader's own depth_bias.</summary>
+    private const float OpenDepth = 0.025f;
+
     private void ConfigureSilhouette()
     {
         if (MaterialOverlay is not ShaderMaterial authored) return;

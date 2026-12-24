@@ -86,7 +86,17 @@ public partial class PrologueContentSpike
             var rat = battle.Anchor(PrologueMaps.RatAnchor);
             Check("E1 rat stands 3 tiles from the Player", Math.Abs(rat.x - from.x) == 3 && rat.y == from.y);
         }
-        if (number == 3) CheckEncounter3Tiles(battle, grid);
+        if (number == 3)
+        {
+            var swarm = battle.Anchor(PrologueMaps.SwarmAnchor);
+            int width = PrologueBestiary.Create(PrologueBestiary.RatSwarmId).TileWidth;
+            var space = PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(swarm, width);
+            Check($"E3 the Rat Swarm's {width}x{width} space at ({swarm.x},{swarm.y}) is open floor, apart from the heroes",
+                width == 2 && battle.Enemies.Count == 1 && grid.CanCreatureFit(swarm, width)
+                && space.All(p => layout.GetTile(p.x, p.y) == TileRole.Ground && grid.GetTile(p) is { IsBlocked: false, Water: false })
+                && !space.Contains(from) && !space.Contains(battle.Anchor(PrologueBattle.FriendAnchor)));
+            CheckEncounter3Tiles(PrologueMaps.Encounter(3, tutorial: true), grid);
+        }
 
         var setup = battle.BuildSetup();
         var corrections = setup.Normalize();

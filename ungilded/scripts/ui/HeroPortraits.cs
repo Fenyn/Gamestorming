@@ -10,7 +10,7 @@ namespace Ungilded.UI;
 /// frame (<see cref="UnitPortraits"/>); a Mana Seed hero crops the south-facing stand frame
 /// (row <see cref="ManaSeedSheet.RowSouth"/>, column 0) of its movement page.
 ///
-/// One <see cref="AtlasTexture"/> per hero id, cached: the party strip and the roster card both ask
+/// One <see cref="AtlasTexture"/> per sprite folder, cached, so a hero who changes outfit changes face: the party strip and the roster card both ask
 /// for the same portrait, and neither should re-read the page.
 /// </summary>
 public static class HeroPortraits
@@ -22,9 +22,9 @@ public static class HeroPortraits
     /// cards; null when the sheet is missing.</summary>
     public static Texture2D? Face(string characterId)
     {
-        if (Faces.TryGetValue(characterId, out var cached)) return cached;
         string folder = HeroSpriteMap.FolderFor(characterId);
-        if (HeroSpriteMap.IsAuthored(folder)) return Faces[characterId] = UnitPortraits.SpriteFace(folder);
+        if (Faces.TryGetValue(folder, out var cached)) return cached;
+        if (HeroSpriteMap.IsAuthored(folder)) return Faces[folder] = UnitPortraits.SpriteFace(folder);
         string path = ManaSeedSheet.SheetPath(folder, ManaSeedSheet.WalkPage);
         var page = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
         Texture2D? face = page == null ? null : new AtlasTexture
@@ -35,17 +35,17 @@ public static class HeroPortraits
                 ManaSeedSheet.RowSouth * ManaSeedSheet.CellPx + ManaSeedSheet.FaceY,
                 ManaSeedSheet.FaceSize, ManaSeedSheet.FaceSize),
         };
-        Faces[characterId] = face;
+        Faces[folder] = face;
         return face;
     }
 
     /// <summary>Portrait for a hero id, or null when its sheet is missing.</summary>
     public static Texture2D? For(string characterId)
     {
-        if (Cache.TryGetValue(characterId, out var cached)) return cached;
-
         string folder = HeroSpriteMap.FolderFor(characterId);
-        if (HeroSpriteMap.IsAuthored(folder)) return Cache[characterId] = UnitPortraits.FigurePortrait(folder);
+        if (Cache.TryGetValue(folder, out var cached)) return cached;
+
+        if (HeroSpriteMap.IsAuthored(folder)) return Cache[folder] = UnitPortraits.FigurePortrait(folder);
         string path = ManaSeedSheet.SheetPath(folder, ManaSeedSheet.WalkPage);
         var page = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
         Texture2D? portrait = page == null ? null : new AtlasTexture
@@ -57,7 +57,7 @@ public static class HeroPortraits
                 ManaSeedSheet.PortraitWidth, ManaSeedSheet.PortraitHeight),
         };
 
-        Cache[characterId] = portrait;
+        Cache[folder] = portrait;
         return portrait;
     }
 }

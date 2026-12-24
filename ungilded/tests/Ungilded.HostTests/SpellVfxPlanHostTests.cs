@@ -5,6 +5,7 @@ using PF2e.Spellcasting.Walls;
 using Ungilded.Fx;
 using Ungilded.Presets;
 using Ungilded.Data;
+using Ungilded.Freeplay;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.HostTests;
@@ -43,6 +44,20 @@ public class SpellVfxPlanHostTests
     {
         var look = SpellVfxCatalog.For(SpellCatalog.Create(id), null)!;
         Assert.That((look.Family, look.Cast, look.Bolt, look.Drain), Is.EqualTo(("hd-" + id, cast, bolt, drain)));
+    }
+
+    // Earth, water and wood all deal bludgeoning damage, so the look can't come from the damage type.
+    [TestCase("earth", "hd-stone-hit", "stone")]
+    [TestCase("air", "hd-toss-air", "gust")]
+    [TestCase("water", "hd-toss-water", "blob")]
+    [TestCase("metal", "hd-toss-metal", "spike")]
+    [TestCase("wood", "hd-toss-wood", "log")]
+    [TestCase("fire", "fire", "fire")]
+    public void ElementalTossTakesTheLookOfTheSorcerersElement(string element, string family, string bolt)
+    {
+        var build = new FreeplayBuild { HeroId = "flick", Bloodline = "elemental", BloodlineChoice = FreeplayBloodlines.Choice("elemental", element) };
+        var look = SpellVfxCatalog.Find("elemental-toss")!.For(PresetCharacters.BuildFreeplay(build, 1));
+        Assert.That((look.Family, look.Bolt), Is.EqualTo((family, bolt)));
     }
 
     [Test]
@@ -98,11 +113,25 @@ public class SpellVfxPlanHostTests
     }
 
     [Test]
-    public void AGateThatCallsNoCreatureStillOpens()
+    public void ASpellThatChoosesNobodyPlaysOnItsCaster()
     {
-        var context = Context("ghostly-carrier");
+        var context = Context("see-the-unseen");
         context.Targets.Clear();
-        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("hd-ghostly-carrier"));
+        var cue = SpellVfxPlan.From(context).Single();
+        Assert.That(cue.Family, Is.EqualTo("hd-see-the-unseen"));
+        Assert.That(cue.Target, Is.SameAs(context.Caster));
+    }
+
+    // The presenter plays these at the creature's token, so a cue here would play them twice.
+    [TestCase("ghostly-carrier")]
+    [TestCase("illusory-creature")]
+    [TestCase("marvelous-mount")]
+    [TestCase("summon-undead")]
+    public void ASpellThatCallsACreatureLeavesItsEffectToTheCreature(string id)
+    {
+        var context = Context(id);
+        context.Targets.Clear();
+        Assert.That(SpellVfxPlan.From(context), Is.Empty);
     }
 
     [Test]
@@ -131,12 +160,33 @@ public class SpellVfxPlanHostTests
             .SelectMany(type => type.GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic))
             .Select(field => field.GetValue(null)).OfType<System.Collections.IDictionary>()
             .SelectMany(list => list.Keys.OfType<string>()).ToHashSet();
-        var unknown = SpellVfxCatalog.AbilityIds.Where(id => !known.ContainsKey(id) && !monsters.Contains(id)
+        // creature:ability is one creature's own look, and ability@strike the look of one of its Strikes. "strike" is a Strike on its own, and "hit-" an ordinary hit.
+        var ids = SpellVfxCatalog.AbilityIds.Select(id => id[(id.IndexOf(':') + 1)..].Split('@')[0]).Where(id => id != "strike" && !id.StartsWith("hit-")).ToList();
+        var unknown = ids.Where(id => !known.ContainsKey(id) && !monsters.Contains(id)
+            // Keeping a monster's area going has the id of the area with this in front.
+            && !(id.StartsWith("sustain-") && monsters.Contains(id["sustain-".Length..]))
+            // The Strides an order gives the allies have the id of the order with this behind.
+            && !(id.EndsWith("-stride") && monsters.Contains(id[..^"-stride".Length]))
             && !(id.LastIndexOf('-') is > 0 and var kind && System.Enum.TryParse<PF2e.Data.DamageType>(id[(kind + 1)..], true, out _) && monsters.Contains(id[..kind]))
             && id is not ("constrict" or "capturing-grab" or "knockdown" or "push" or "homunculus-poison")).ToList();
-        var renamed = SpellVfxCatalog.AbilityIds.Where(id => known.TryGetValue(id, out var name) && name != id).ToList();
+        var renamed = ids.Where(id => known.TryGetValue(id, out var name) && name != id).ToList();
         Assert.That(unknown, Is.Empty);
         Assert.That(renamed, Is.Empty, "the presenter would look these up under another id");
+    }
+
+    // Without a look of its own, damage falls back on the plain blunt hit. Acid splashes instead.
+    [Test]
+    public void EveryKindOfDamageShowsItsOwnHit([Values] bool critical)
+    {
+        var plain = new[] { PF2e.Data.DamageType.Bludgeoning, PF2e.Data.DamageType.Acid, PF2e.Data.DamageType.Precision };
+        // From Untyped on they are categories, never a kind of damage dealt.
+        foreach (var kind in System.Enum.GetValues<PF2e.Data.DamageType>().Where(kind => kind < PF2e.Data.DamageType.Untyped).Except(plain))
+        {
+            string family = SpellVfxCatalog.HitLook(kind, critical)!.Family;
+            Assert.That(family, Does.StartWith("hd-feat-hit-" + kind.ToString().ToLowerInvariant()));
+            Assert.That(family.EndsWith("-critical"), Is.EqualTo(critical && kind != PF2e.Data.DamageType.Bleed), family);
+        }
+        Assert.That(SpellVfxCatalog.HitLook(null, critical), Is.EqualTo(SpellVfxCatalog.HitLook(PF2e.Data.DamageType.Bludgeoning, critical)));
     }
 
     [Test]

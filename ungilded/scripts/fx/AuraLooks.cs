@@ -10,6 +10,8 @@ namespace Ungilded.Fx;
 public partial class AuraLooks : Resource
 {
     public const string Helpful = "helpful", Harmful = "harmful", Other = "other";
+    /// <summary>In front of the key of an area that an ability leaves on the ground.</summary>
+    public const string Zone = "zone:";
 
     [Export] public Godot.Collections.Dictionary<string, AuraLook> Named { get; set; } = new();
 

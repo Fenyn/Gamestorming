@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/swarm_gather.tscn" id="4_gather"]
+
 [node name="FieldPack" type="Node3D"]
 script = ExtResource("1_pack")
 ActorScene = ExtResource("2_actor")
@@ -18,3 +20,4 @@ StepSpacing = 0.25
 AlertEmote = 0
 AlertEmoteHold = 1.2
 Look = ExtResource("3_look")
+GatherScene = ExtResource("4_gather")

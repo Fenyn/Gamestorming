@@ -34,7 +34,10 @@ public static class ChannelMist
                 mist.Name = $"ChannelMist_{role}_{index++}";
                 mist.Position = new Vector3(rect.Position.X + rect.Size.X * 0.5f, floor + Lift, rect.Position.Y + rect.Size.Y * 0.5f);
                 mist.Amount = Mathf.Max(MinPuffs, Mathf.RoundToInt(rect.Area * PuffsPerTile));
-                if (mist.ProcessMaterial is ParticleProcessMaterial process)
+                // Disposed here: left to the finalizer thread, a particle material freed while the engine
+                // still has it queued for a shader update crashes the main thread.
+                using var process = mist.ProcessMaterial as ParticleProcessMaterial;
+                if (process != null)
                 {
                     process.EmissionBoxExtents = new Vector3(rect.Size.X * 0.5f, process.EmissionBoxExtents.Y, rect.Size.Y * 0.5f);
                     process.Color = role == TileRole.Water ? water : sludge;

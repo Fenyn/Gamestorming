@@ -3361,234 +3361,234 @@ _data = {
 &"play": SubResource("Animation_2acu5")
 }
 
-[node name="ElectricLink" type="Node3D" unique_id=189794956 node_paths=PackedStringArray("Beam", "Animation")]
+[node name="ElectricLink" type="Node3D" unique_id=1701493723 node_paths=PackedStringArray("Beam", "Animation")]
 script = ExtResource("1_y6yf7")
 Beam = NodePath("Beam")
 Animation = NodePath("Beam/LayersAnim")
 
-[node name="Beam" type="Node3D" parent="." unique_id=378376702]
+[node name="Beam" type="Node3D" parent="." unique_id=561041783]
 
-[node name="Path00" type="MeshInstance3D" parent="Beam" unique_id=1347418994]
+[node name="Path00" type="MeshInstance3D" parent="Beam" unique_id=679368990]
 visible = false
 material_override = SubResource("ShaderMaterial_tl8vt")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_q6mdw")
 
-[node name="Path01" type="MeshInstance3D" parent="Beam" unique_id=1208108471]
+[node name="Path01" type="MeshInstance3D" parent="Beam" unique_id=847535273]
 visible = false
 material_override = SubResource("ShaderMaterial_sntch")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3nrt6")
 
-[node name="Path02" type="MeshInstance3D" parent="Beam" unique_id=116830871]
+[node name="Path02" type="MeshInstance3D" parent="Beam" unique_id=142904068]
 visible = false
 material_override = SubResource("ShaderMaterial_ypdwn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yfqb1")
 
-[node name="Branch0_00" type="MeshInstance3D" parent="Beam" unique_id=1724218924]
+[node name="Branch0_00" type="MeshInstance3D" parent="Beam" unique_id=1003608408]
 visible = false
 material_override = SubResource("ShaderMaterial_me6hl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v3vwj")
 
-[node name="Branch0_01" type="MeshInstance3D" parent="Beam" unique_id=336122467]
+[node name="Branch0_01" type="MeshInstance3D" parent="Beam" unique_id=1029955054]
 visible = false
 material_override = SubResource("ShaderMaterial_72fw1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ah1pb")
 
-[node name="Branch0_02" type="MeshInstance3D" parent="Beam" unique_id=1538052401]
+[node name="Branch0_02" type="MeshInstance3D" parent="Beam" unique_id=170348253]
 visible = false
 material_override = SubResource("ShaderMaterial_hlvr4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_jpqly")
 
-[node name="Branch0_10" type="MeshInstance3D" parent="Beam" unique_id=1911620947]
+[node name="Branch0_10" type="MeshInstance3D" parent="Beam" unique_id=2102205562]
 visible = false
 material_override = SubResource("ShaderMaterial_b5ych")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_dlsk1")
 
-[node name="Branch0_11" type="MeshInstance3D" parent="Beam" unique_id=950091326]
+[node name="Branch0_11" type="MeshInstance3D" parent="Beam" unique_id=148440724]
 visible = false
 material_override = SubResource("ShaderMaterial_i1a5e")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_nu83m")
 
-[node name="Branch0_12" type="MeshInstance3D" parent="Beam" unique_id=1396411757]
+[node name="Branch0_12" type="MeshInstance3D" parent="Beam" unique_id=1012996549]
 visible = false
 material_override = SubResource("ShaderMaterial_5tgvb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_p3i5r")
 
-[node name="Path10" type="MeshInstance3D" parent="Beam" unique_id=298051012]
+[node name="Path10" type="MeshInstance3D" parent="Beam" unique_id=1059253780]
 visible = false
 material_override = SubResource("ShaderMaterial_0tcvi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_giogo")
 
-[node name="Path11" type="MeshInstance3D" parent="Beam" unique_id=367974703]
+[node name="Path11" type="MeshInstance3D" parent="Beam" unique_id=1946880091]
 visible = false
 material_override = SubResource("ShaderMaterial_j2kqw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2sjag")
 
-[node name="Path12" type="MeshInstance3D" parent="Beam" unique_id=1346797393]
+[node name="Path12" type="MeshInstance3D" parent="Beam" unique_id=73452615]
 visible = false
 material_override = SubResource("ShaderMaterial_xw8vk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_h0b6k")
 
-[node name="Branch1_00" type="MeshInstance3D" parent="Beam" unique_id=438966584]
+[node name="Branch1_00" type="MeshInstance3D" parent="Beam" unique_id=1013651224]
 visible = false
 material_override = SubResource("ShaderMaterial_gyayo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8g86l")
 
-[node name="Branch1_01" type="MeshInstance3D" parent="Beam" unique_id=412298512]
+[node name="Branch1_01" type="MeshInstance3D" parent="Beam" unique_id=565352657]
 visible = false
 material_override = SubResource("ShaderMaterial_e2nfu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hvfc8")
 
-[node name="Branch1_02" type="MeshInstance3D" parent="Beam" unique_id=838863844]
+[node name="Branch1_02" type="MeshInstance3D" parent="Beam" unique_id=627115332]
 visible = false
 material_override = SubResource("ShaderMaterial_waxhy")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_e10dy")
 
-[node name="Branch1_10" type="MeshInstance3D" parent="Beam" unique_id=83808912]
+[node name="Branch1_10" type="MeshInstance3D" parent="Beam" unique_id=552808592]
 visible = false
 material_override = SubResource("ShaderMaterial_6o2bg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3xh3u")
 
-[node name="Branch1_11" type="MeshInstance3D" parent="Beam" unique_id=1377219079]
+[node name="Branch1_11" type="MeshInstance3D" parent="Beam" unique_id=362440972]
 visible = false
 material_override = SubResource("ShaderMaterial_71uqq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_fwb05")
 
-[node name="Branch1_12" type="MeshInstance3D" parent="Beam" unique_id=2119430003]
+[node name="Branch1_12" type="MeshInstance3D" parent="Beam" unique_id=610219339]
 visible = false
 material_override = SubResource("ShaderMaterial_oob72")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_s3djm")
 
-[node name="Path20" type="MeshInstance3D" parent="Beam" unique_id=1526196157]
+[node name="Path20" type="MeshInstance3D" parent="Beam" unique_id=810510401]
 visible = false
 material_override = SubResource("ShaderMaterial_m8xkr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3r0ce")
 
-[node name="Path21" type="MeshInstance3D" parent="Beam" unique_id=1307108863]
+[node name="Path21" type="MeshInstance3D" parent="Beam" unique_id=1611595760]
 visible = false
 material_override = SubResource("ShaderMaterial_lnho1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_oj0s4")
 
-[node name="Path22" type="MeshInstance3D" parent="Beam" unique_id=1204262555]
+[node name="Path22" type="MeshInstance3D" parent="Beam" unique_id=778557628]
 visible = false
 material_override = SubResource("ShaderMaterial_f6e14")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_u1yft")
 
-[node name="Branch2_00" type="MeshInstance3D" parent="Beam" unique_id=160452653]
+[node name="Branch2_00" type="MeshInstance3D" parent="Beam" unique_id=1887562949]
 visible = false
 material_override = SubResource("ShaderMaterial_8p7ah")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hvch0")
 
-[node name="Branch2_01" type="MeshInstance3D" parent="Beam" unique_id=410180412]
+[node name="Branch2_01" type="MeshInstance3D" parent="Beam" unique_id=585989003]
 visible = false
 material_override = SubResource("ShaderMaterial_lrl15")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1136y")
 
-[node name="Branch2_02" type="MeshInstance3D" parent="Beam" unique_id=1018857838]
+[node name="Branch2_02" type="MeshInstance3D" parent="Beam" unique_id=1349074239]
 visible = false
 material_override = SubResource("ShaderMaterial_ug2co")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_r4i6u")
 
-[node name="Branch2_10" type="MeshInstance3D" parent="Beam" unique_id=918993169]
+[node name="Branch2_10" type="MeshInstance3D" parent="Beam" unique_id=1159911859]
 visible = false
 material_override = SubResource("ShaderMaterial_j4j8j")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5f7pg")
 
-[node name="Branch2_11" type="MeshInstance3D" parent="Beam" unique_id=2114116121]
+[node name="Branch2_11" type="MeshInstance3D" parent="Beam" unique_id=1732929631]
 visible = false
 material_override = SubResource("ShaderMaterial_1f3xc")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_bunwh")
 
-[node name="Branch2_12" type="MeshInstance3D" parent="Beam" unique_id=366788547]
+[node name="Branch2_12" type="MeshInstance3D" parent="Beam" unique_id=2059814183]
 visible = false
 material_override = SubResource("ShaderMaterial_ulvov")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_b0fo0")
 
-[node name="Path30" type="MeshInstance3D" parent="Beam" unique_id=1301966798]
+[node name="Path30" type="MeshInstance3D" parent="Beam" unique_id=1933773683]
 visible = false
 material_override = SubResource("ShaderMaterial_ibcah")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_pi1s2")
 
-[node name="Path31" type="MeshInstance3D" parent="Beam" unique_id=1730267275]
+[node name="Path31" type="MeshInstance3D" parent="Beam" unique_id=692389647]
 visible = false
 material_override = SubResource("ShaderMaterial_ue3l1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_h7b0t")
 
-[node name="Path32" type="MeshInstance3D" parent="Beam" unique_id=245504951]
+[node name="Path32" type="MeshInstance3D" parent="Beam" unique_id=2135404630]
 visible = false
 material_override = SubResource("ShaderMaterial_5uqsw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_g2vlp")
 
-[node name="Branch3_00" type="MeshInstance3D" parent="Beam" unique_id=114862357]
+[node name="Branch3_00" type="MeshInstance3D" parent="Beam" unique_id=599140246]
 visible = false
 material_override = SubResource("ShaderMaterial_3avxj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_q3pxg")
 
-[node name="Branch3_01" type="MeshInstance3D" parent="Beam" unique_id=776440222]
+[node name="Branch3_01" type="MeshInstance3D" parent="Beam" unique_id=325360416]
 visible = false
 material_override = SubResource("ShaderMaterial_jj2ye")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hnvg0")
 
-[node name="Branch3_02" type="MeshInstance3D" parent="Beam" unique_id=1049370971]
+[node name="Branch3_02" type="MeshInstance3D" parent="Beam" unique_id=791808518]
 visible = false
 material_override = SubResource("ShaderMaterial_4ijcu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_d1sgu")
 
-[node name="Branch3_10" type="MeshInstance3D" parent="Beam" unique_id=1318025595]
+[node name="Branch3_10" type="MeshInstance3D" parent="Beam" unique_id=2111468240]
 visible = false
 material_override = SubResource("ShaderMaterial_jhssw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8lgcu")
 
-[node name="Branch3_11" type="MeshInstance3D" parent="Beam" unique_id=152069166]
+[node name="Branch3_11" type="MeshInstance3D" parent="Beam" unique_id=2080595791]
 visible = false
 material_override = SubResource("ShaderMaterial_udhyk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_53bb2")
 
-[node name="Branch3_12" type="MeshInstance3D" parent="Beam" unique_id=1338076934]
+[node name="Branch3_12" type="MeshInstance3D" parent="Beam" unique_id=1360330905]
 visible = false
 material_override = SubResource("ShaderMaterial_rpl6i")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0gwa8")
 
-[node name="Release" type="MeshInstance3D" parent="Beam" unique_id=1351261695]
+[node name="Release" type="MeshInstance3D" parent="Beam" unique_id=738456882]
 visible = false
 material_override = SubResource("StandardMaterial3D_cpmhg")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_pv1gx")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Beam" unique_id=984876455]
+[node name="LayersAnim" type="AnimationPlayer" parent="Beam" unique_id=25954987]
 libraries/ = SubResource("AnimationLibrary_qb13q")

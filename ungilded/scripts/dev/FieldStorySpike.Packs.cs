@@ -67,7 +67,7 @@ public partial class FieldStorySpike
     private async Task CheckPackWaits(FieldSegment field, PartyWalker walker)
     {
         var pack = FightPack(field);
-        int authored = field.Plan.Screens[FightScreen].Packs.Count(p => p.Spot == FightSpot);
+        int authored = field.Plan.Screens[FightScreen].Packs.Count(p => p.Spot == FightSpot && p.StandsIn(field.State.Tutorial));
         Check($"{FightScreen}:{FightSpot} has {authored} pack lines and {pack.Count} pack creatures stand", authored > 0 && pack.Count == authored);
         _packHomes.Clear();
         foreach (var creature in pack)

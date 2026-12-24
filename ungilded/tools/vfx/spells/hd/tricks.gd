@@ -11,6 +11,9 @@ const Monsters = preload("res://tools/vfx/spells/hd/monsters.gd")
 const PAINTS: Array = [[Color(0.5, 0.0, 0.25), Color(1.0, 0.16, 0.55), Color(1.0, 0.75, 0.88)], [Color(0.0, 0.25, 0.45), Color(0.1, 0.72, 1.0), Color(0.75, 0.96, 1.0)],
 	[Color(0.5, 0.32, 0.0), Color(1.0, 0.82, 0.08), Color(1.0, 0.97, 0.7)], [Color(0.1, 0.35, 0.0), Color(0.45, 0.95, 0.15), Color(0.88, 1.0, 0.7)]]
 
+## Teeth in a jaw. The side turned away from the light still has to show against a dark floor.
+const ENAMEL: Array = [Color(0.52, 0.4, 0.29), Color(0.9, 0.8, 0.62), Color(1.0, 0.98, 0.9)]
+
 ## Teeth in a bow, points along +y, the open side toward the user.
 static func jaw(k: Kit, label: String, parent: Node3D, wide: float, tall: float, seed_value: int, hue: Array, gone: float) -> void:
 	var random: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -36,6 +39,7 @@ static func chomp(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	Shapes.floor_light(k, m, 1.3, gone + 0.4, 0.9)
 	var head: Node3D = Styles.pivot(k, "Head")
 	head.position = Vector3(0, 0.95, -0.15)
+	head.scale = Vector3.ONE * float(look.get("size", 1.0))
 	if shake > 0.0:
 		var sway: Array = [[0, Vector3.ZERO], [last + 0.06, Vector3.ZERO]]
 		for index: int in 5:
@@ -62,7 +66,7 @@ static func chomp(k: Kit, m: Dictionary, look: Dictionary) -> void:
 		hinge.add_child(row)
 		# Turned over about z, so both bows stay open toward the user.
 		row.rotation.z = turned
-		jaw(k, "Tooth" + str(side), row, 0.62, 0.42, 7 + side, Shapes.material("bone")["solid"], gone)
+		jaw(k, "Tooth" + str(side), row, 0.62, 0.42, 7 + side, ENAMEL, gone)
 		var gum: MeshInstance3D = k.band("Gum" + str(side), 0.62, 0.22, m["solid"][1], p[1], 0.9, {"breakup": 0.25, "hard": 0.9, "cover": 1.0}, PI, row)
 		k.param(gum, "amount", [[0, 0.0], [0.04, 1.0], [gone, 1.0], [gone + 0.3, 0.0]])
 	for snap: int in snaps:

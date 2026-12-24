@@ -142,7 +142,8 @@ public partial class DeathDust : OneShotFx
         var bytes = new byte[places.Length * sizeof(float)];
         Buffer.BlockCopy(places, 0, bytes, 0, bytes.Length);
 
-        var material = (ParticleProcessMaterial)band.ProcessMaterial.Duplicate();
+        // Disposed here for the reason given in ChannelMist.
+        using var material = (ParticleProcessMaterial)band.ProcessMaterial.Duplicate();
         material.EmissionPointTexture = ImageTexture.CreateFromImage(
             Image.CreateFromData(width, height, false, Image.Format.Rgbf, bytes));
         material.EmissionColorTexture = ImageTexture.CreateFromImage(colours);

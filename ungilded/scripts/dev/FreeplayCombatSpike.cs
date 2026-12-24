@@ -123,6 +123,22 @@ public partial class FreeplayCombatSpike : SpikeBase
         }
     }
 
+    /// <summary>Press the battle on the map: the map stays up without input while the board builds, then the fight opens on it.</summary>
+    private async Task OpenFromMap(FreeplayDirector director)
+    {
+        var frontier = director.Session.Run.Frontier;
+        var screen = director.GetNode<CanvasLayer>("%FreeplayUI");
+        director.GetNode<FreeplayMap>("%WorldMap").GetChild<Button>(frontier.IndexOf(frontier.First(n => n.Kind == FreeplayNodeKind.Battle)))
+            .EmitSignal(Button.SignalName.Pressed);
+        Check("a battle pressed on the map keeps the map up while its board builds", screen.Visible && GetViewport().GuiDisableInput);
+        var deadline = DateTime.UtcNow.AddSeconds(TimeoutSeconds);
+        while (screen.Visible && DateTime.UtcNow < deadline) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        var combat = director.ActiveCombat!;
+        Check("the fight then opens on that board and takes input", !screen.Visible && combat.Visible && combat.Session != null
+            && combat.GetNode<Terrain.TerrainStage>("%TerrainStage").Layout == combat.Session.MapLayout && !GetViewport().GuiDisableInput);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
     /// <summary>A fresh run on the seed whose first stop is a battle; abandon it from the Esc menu
     /// mid-fight through the menu's own buttons.</summary>
     private async Task CheckPauseAbandon(FreeplayDirector director)
@@ -131,8 +147,7 @@ public partial class FreeplayCombatSpike : SpikeBase
         if (session.Progress.Run != null) session.Abandon();
         session.Start(1701); director.Save(); director.ShowRun();
         int points = session.Progress.Points;
-        director.Travel(session.Run.Frontier.First(n => n.Kind == FreeplayNodeKind.Battle).Id);
-        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await OpenFromMap(director);
         var menu = PauseMenu.Instance!;
         Check("the pause menu offers Abandon run during a freeplay fight", menu.AbandonRun != null);
         menu.Open();

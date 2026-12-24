@@ -174,6 +174,7 @@ public partial class UnitVisual3D
     /// <summary>A hero's death: the body stays and darkens to the corpse tint.</summary>
     public void PlayDeath()
     {
+        RefreshLying();
         Retire();
         TintCorpse();
     }

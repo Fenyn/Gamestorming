@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/command_prompt.tscn" id="command_prompt"]
 [ext_resource type="PackedScene" path="res://scenes/combat/spell_zone_mesh.tscn" id="spell_zones"]
 [ext_resource type="PackedScene" path="res://scenes/fx/auras/aura_fields.tscn" id="aura_fields"]
+[ext_resource type="PackedScene" path="res://scenes/combat/board_lights.tscn" id="board_lights"]
 [ext_resource type="PackedScene" path="res://scenes/combat/ground_items.tscn" id="ground_items"]
 [ext_resource type="PackedScene" path="res://scenes/ui/intro_foe.tscn" id="intro_foe"]
 [ext_resource type="Script" path="res://scripts/combat/EncounterOwner.cs" id="c_owner"]
@@ -148,6 +149,9 @@ TileShader = ExtResource("tile_glow")
 unique_name_in_owner = true
 
 [node name="AuraFields" parent="." instance=ExtResource("aura_fields")]
+unique_name_in_owner = true
+
+[node name="BoardLights" parent="." instance=ExtResource("board_lights")]
 unique_name_in_owner = true
 
 [node name="GroundItems" parent="." instance=ExtResource("ground_items")]

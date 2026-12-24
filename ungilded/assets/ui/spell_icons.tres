@@ -1,0 +1,668 @@
+[gd_resource type="Resource" format=3 uid="uid://bsa3e5pjv7ov1"]
+
+[ext_resource type="Script" uid="uid://2yphmsclpa8d" path="res://scripts/ui/SpellIconCatalog.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://chitkxrnqg7q6" path="res://assets/icons/spells/raven_2.png" id="c2"]
+[ext_resource type="Texture2D" uid="uid://blyfbpk7rbso5" path="res://assets/icons/spells/raven_3.png" id="c3"]
+[ext_resource type="Texture2D" uid="uid://djp7a0lw0vxx5" path="res://assets/icons/spells/raven_12.png" id="c12"]
+[ext_resource type="Texture2D" uid="uid://c182j6swlbd34" path="res://assets/icons/spells/raven_25.png" id="c25"]
+[ext_resource type="Texture2D" uid="uid://b06dj1oiskukp" path="res://assets/icons/spells/raven_40.png" id="c40"]
+[ext_resource type="Texture2D" uid="uid://dyw726ipx8sa1" path="res://assets/icons/spells/raven_65.png" id="c65"]
+[ext_resource type="Texture2D" uid="uid://d32f5cacq0dhb" path="res://assets/icons/spells/raven_85.png" id="c85"]
+[ext_resource type="Texture2D" uid="uid://vd7de18njjge" path="res://assets/icons/spells/raven_86.png" id="c86"]
+[ext_resource type="Texture2D" uid="uid://cm34t1k3j58k2" path="res://assets/icons/spells/raven_100.png" id="c100"]
+[ext_resource type="Texture2D" uid="uid://dk10jp2jal4br" path="res://assets/icons/spells/raven_104.png" id="c104"]
+[ext_resource type="Texture2D" uid="uid://ck73m4wmn7r1" path="res://assets/icons/spells/raven_110.png" id="c110"]
+[ext_resource type="Texture2D" uid="uid://da12wrd77tnnk" path="res://assets/icons/spells/raven_145.png" id="c145"]
+[ext_resource type="Texture2D" uid="uid://clecgwhytpw6s" path="res://assets/icons/spells/raven_149.png" id="c149"]
+[ext_resource type="Texture2D" uid="uid://cu6kyi6pv4gft" path="res://assets/icons/spells/raven_152.png" id="c152"]
+[ext_resource type="Texture2D" uid="uid://cfl0s1ru8q4o1" path="res://assets/icons/spells/raven_156.png" id="c156"]
+[ext_resource type="Texture2D" uid="uid://8bhhpcj4uij" path="res://assets/icons/spells/raven_159.png" id="c159"]
+[ext_resource type="Texture2D" uid="uid://d2q1ald8avbq6" path="res://assets/icons/spells/raven_173.png" id="c173"]
+[ext_resource type="Texture2D" uid="uid://bexy18sosju8c" path="res://assets/icons/spells/raven_215.png" id="c215"]
+[ext_resource type="Texture2D" uid="uid://cuygtlkqm2t26" path="res://assets/icons/spells/raven_257.png" id="c257"]
+[ext_resource type="Texture2D" uid="uid://cc3vwctute8nq" path="res://assets/icons/spells/raven_259.png" id="c259"]
+[ext_resource type="Texture2D" uid="uid://biuw28q1sjp26" path="res://assets/icons/spells/raven_262.png" id="c262"]
+[ext_resource type="Texture2D" uid="uid://doh2xuw88ugd4" path="res://assets/icons/spells/raven_282.png" id="c282"]
+[ext_resource type="Texture2D" uid="uid://qj8ud62f2xiv" path="res://assets/icons/spells/raven_285.png" id="c285"]
+[ext_resource type="Texture2D" uid="uid://bvd76d7hmbctc" path="res://assets/icons/spells/raven_286.png" id="c286"]
+[ext_resource type="Texture2D" uid="uid://bjibh15t2qqfw" path="res://assets/icons/spells/raven_300.png" id="c300"]
+[ext_resource type="Texture2D" uid="uid://cts1ovmal1gkj" path="res://assets/icons/spells/raven_333.png" id="c333"]
+[ext_resource type="Texture2D" uid="uid://c2ctlvwexbgi2" path="res://assets/icons/spells/raven_334.png" id="c334"]
+[ext_resource type="Texture2D" uid="uid://ddkgw8i18t7as" path="res://assets/icons/spells/raven_338.png" id="c338"]
+[ext_resource type="Texture2D" uid="uid://26n8ksob0dqu" path="res://assets/icons/spells/raven_378.png" id="c378"]
+[ext_resource type="Texture2D" uid="uid://c0te2w861vd3m" path="res://assets/icons/spells/raven_499.png" id="c499"]
+[ext_resource type="Texture2D" uid="uid://c3unebe4fmb7r" path="res://assets/icons/spells/raven_529.png" id="c529"]
+[ext_resource type="Texture2D" uid="uid://del42h6lrjtru" path="res://assets/icons/spells/raven_537.png" id="c537"]
+[ext_resource type="Texture2D" uid="uid://b7csatswcbhwf" path="res://assets/icons/spells/raven_539.png" id="c539"]
+[ext_resource type="Texture2D" uid="uid://b0hhwyl7y3kdy" path="res://assets/icons/spells/raven_581.png" id="c581"]
+[ext_resource type="Texture2D" uid="uid://qu0cun1ubh0d" path="res://assets/icons/spells/raven_635.png" id="c635"]
+[ext_resource type="Texture2D" uid="uid://d3c42uyvnbn7r" path="res://assets/icons/spells/raven_993.png" id="c993"]
+[ext_resource type="Texture2D" uid="uid://mqbclndlg5m5" path="res://assets/icons/spells/raven_999.png" id="c999"]
+[ext_resource type="Texture2D" uid="uid://dxqidttpj7u5t" path="res://assets/icons/spells/raven_1004.png" id="c1004"]
+[ext_resource type="Texture2D" uid="uid://dfmmcjmx1n1u5" path="res://assets/icons/spells/raven_1007.png" id="c1007"]
+[ext_resource type="Texture2D" uid="uid://rwahbix6s8np" path="res://assets/icons/spells/raven_1010.png" id="c1010"]
+[ext_resource type="Texture2D" uid="uid://c08wjx4lum8jp" path="res://assets/icons/spells/raven_1020.png" id="c1020"]
+[ext_resource type="Texture2D" uid="uid://bcg7dkr47gv70" path="res://assets/icons/spells/raven_1253.png" id="c1253"]
+[ext_resource type="Texture2D" uid="uid://cbjexf4hw5xl5" path="res://assets/icons/spells/raven_1377.png" id="c1377"]
+[ext_resource type="Texture2D" uid="uid://cisynag42jmox" path="res://assets/icons/spells/raven_1429.png" id="c1429"]
+[ext_resource type="Texture2D" uid="uid://cbe3y35wmvloh" path="res://assets/icons/spells/raven_1431.png" id="c1431"]
+[ext_resource type="Texture2D" uid="uid://c7i8wmvu0w33i" path="res://assets/icons/spells/raven_1697.png" id="c1697"]
+[ext_resource type="Texture2D" uid="uid://dsfbai8wq2w40" path="res://assets/icons/spells/raven_1698.png" id="c1698"]
+[ext_resource type="Texture2D" uid="uid://d1yg4lbj6g5tm" path="res://assets/icons/spells/raven_1727.png" id="c1727"]
+[ext_resource type="Texture2D" uid="uid://u7r8dwwpjg81" path="res://assets/icons/spells/raven_1733.png" id="c1733"]
+[ext_resource type="Texture2D" uid="uid://x16ide4ydi2q" path="res://assets/icons/spells/raven_1735.png" id="c1735"]
+[ext_resource type="Texture2D" uid="uid://bil0nk4va7npj" path="res://assets/icons/spells/raven_1802.png" id="c1802"]
+[ext_resource type="Texture2D" uid="uid://dqv42dmpdx8n1" path="res://assets/icons/spells/raven_1979.png" id="c1979"]
+[ext_resource type="Texture2D" uid="uid://bxe220avrlrht" path="res://assets/icons/spells/raven_1983.png" id="c1983"]
+[ext_resource type="Texture2D" uid="uid://cu1fw5tsu5l8h" path="res://assets/icons/spells/raven_2180.png" id="c2180"]
+[ext_resource type="Texture2D" uid="uid://cui75g6pu68dk" path="res://assets/icons/spells/raven_2185.png" id="c2185"]
+[ext_resource type="Texture2D" uid="uid://c5e0ndjysd5o0" path="res://assets/icons/spells/raven_2598.png" id="c2598"]
+[ext_resource type="Texture2D" uid="uid://rrmu82avada2" path="res://assets/icons/spells/raven_2622.png" id="c2622"]
+[ext_resource type="Texture2D" uid="uid://b256mfpmqd5fu" path="res://assets/icons/spells/raven_2690.png" id="c2690"]
+[ext_resource type="Texture2D" uid="uid://dv01aqbbfwsut" path="res://assets/icons/spells/raven_2693.png" id="c2693"]
+[ext_resource type="Texture2D" uid="uid://bvhtk3yry1mcv" path="res://assets/icons/spells/raven_2703.png" id="c2703"]
+[ext_resource type="Texture2D" uid="uid://by04oofkbaq25" path="res://assets/icons/spells/raven_2720.png" id="c2720"]
+[ext_resource type="Texture2D" uid="uid://diau7getgrvoa" path="res://assets/icons/spells/raven_2756.png" id="c2756"]
+[ext_resource type="Texture2D" uid="uid://dsp0mhjhmax4p" path="res://assets/icons/spells/raven_2757.png" id="c2757"]
+[ext_resource type="Texture2D" uid="uid://bsiswf41vj551" path="res://assets/icons/spells/raven_2777.png" id="c2777"]
+[ext_resource type="Texture2D" uid="uid://dvxh3oajy1f5o" path="res://assets/icons/spells/raven_2807.png" id="c2807"]
+[ext_resource type="Texture2D" uid="uid://d2hc2nkgpx4sb" path="res://assets/icons/spells/raven_2811.png" id="c2811"]
+[ext_resource type="Texture2D" uid="uid://bw5thll4ixi03" path="res://assets/icons/spells/raven_2814.png" id="c2814"]
+[ext_resource type="Texture2D" uid="uid://drr0oy50c2sye" path="res://assets/icons/spells/raven_2817.png" id="c2817"]
+[ext_resource type="Texture2D" uid="uid://dy88p5m0wxo7t" path="res://assets/icons/spells/raven_2819.png" id="c2819"]
+[ext_resource type="Texture2D" uid="uid://cmj35bbb2uqt5" path="res://assets/icons/spells/raven_2844.png" id="c2844"]
+[ext_resource type="Texture2D" uid="uid://bsorg4fk6bj43" path="res://assets/icons/spells/raven_2847.png" id="c2847"]
+[ext_resource type="Texture2D" uid="uid://bof2fbbpwykfy" path="res://assets/icons/spells/raven_2848.png" id="c2848"]
+[ext_resource type="Texture2D" uid="uid://brmi12vdo7dit" path="res://assets/icons/spells/raven_2849.png" id="c2849"]
+[ext_resource type="Texture2D" uid="uid://kxo7o2tvkjh3" path="res://assets/icons/spells/raven_2850.png" id="c2850"]
+[ext_resource type="Texture2D" uid="uid://ddfksc2v5nya1" path="res://assets/icons/spells/raven_2854.png" id="c2854"]
+[ext_resource type="Texture2D" uid="uid://dfjy5dhyf33fk" path="res://assets/icons/spells/raven_2865.png" id="c2865"]
+[ext_resource type="Texture2D" uid="uid://qob1gp0gvtcn" path="res://assets/icons/spells/raven_2879.png" id="c2879"]
+[ext_resource type="Texture2D" uid="uid://b4djoo8oyl7wb" path="res://assets/icons/spells/raven_2881.png" id="c2881"]
+[ext_resource type="Texture2D" uid="uid://cfrbnpqn2vg5q" path="res://assets/icons/spells/raven_2882.png" id="c2882"]
+[ext_resource type="Texture2D" uid="uid://cumlgmco5yqb8" path="res://assets/icons/spells/raven_2884.png" id="c2884"]
+[ext_resource type="Texture2D" uid="uid://cj5rviiv4tjbm" path="res://assets/icons/spells/raven_2886.png" id="c2886"]
+[ext_resource type="Texture2D" uid="uid://c4nirstc01en1" path="res://assets/icons/spells/raven_2887.png" id="c2887"]
+[ext_resource type="Texture2D" uid="uid://dqv0j6ptjvkms" path="res://assets/icons/spells/raven_2888.png" id="c2888"]
+[ext_resource type="Texture2D" uid="uid://bh3kuynude1tr" path="res://assets/icons/spells/raven_2930.png" id="c2930"]
+[ext_resource type="Texture2D" uid="uid://c6qtpdpljmh58" path="res://assets/icons/spells/raven_2932.png" id="c2932"]
+[ext_resource type="Texture2D" uid="uid://bwn3but7itsu3" path="res://assets/icons/spells/raven_2933.png" id="c2933"]
+[ext_resource type="Texture2D" uid="uid://ct6ssd5r2dnoi" path="res://assets/icons/spells/raven_2936.png" id="c2936"]
+[ext_resource type="Texture2D" uid="uid://cpx2wfjegtyju" path="res://assets/icons/spells/raven_2937.png" id="c2937"]
+[ext_resource type="Texture2D" uid="uid://dey1m0s38rdwm" path="res://assets/icons/spells/raven_2938.png" id="c2938"]
+[ext_resource type="Texture2D" uid="uid://birqjftakdg8i" path="res://assets/icons/spells/raven_2940.png" id="c2940"]
+[ext_resource type="Texture2D" uid="uid://b24y22o6nauox" path="res://assets/icons/spells/raven_2950.png" id="c2950"]
+[ext_resource type="Texture2D" uid="uid://bnnktaqawp4ox" path="res://assets/icons/spells/raven_2958.png" id="c2958"]
+[ext_resource type="Texture2D" uid="uid://hxlje5ue5axu" path="res://assets/icons/spells/raven_2959.png" id="c2959"]
+[ext_resource type="Texture2D" uid="uid://sax7rq0pqeeb" path="res://assets/icons/spells/raven_2964.png" id="c2964"]
+[ext_resource type="Texture2D" uid="uid://bjr3cewtvbmh7" path="res://assets/icons/spells/raven_2975.png" id="c2975"]
+[ext_resource type="Texture2D" uid="uid://hsmevui0s5y8" path="res://assets/icons/spells/raven_2977.png" id="c2977"]
+[ext_resource type="Texture2D" uid="uid://dl1jex2a2pqwg" path="res://assets/icons/spells/raven_2981.png" id="c2981"]
+[ext_resource type="Texture2D" uid="uid://bvsd2tw7n2h8u" path="res://assets/icons/spells/raven_3008.png" id="c3008"]
+[ext_resource type="Texture2D" uid="uid://cvrw8qv5h42cv" path="res://assets/icons/spells/raven_3010.png" id="c3010"]
+[ext_resource type="Texture2D" uid="uid://dkw3w3kwlhyyp" path="res://assets/icons/spells/raven_3094.png" id="c3094"]
+[ext_resource type="Texture2D" uid="uid://du8b2qu5uxufi" path="res://assets/icons/spells/raven_3095.png" id="c3095"]
+[ext_resource type="Texture2D" uid="uid://lo3im2jftbia" path="res://assets/icons/spells/raven_3099.png" id="c3099"]
+[ext_resource type="Texture2D" uid="uid://cws7jfxuglma0" path="res://assets/icons/spells/raven_3105.png" id="c3105"]
+[ext_resource type="Texture2D" uid="uid://bp1t67cd3m3bu" path="res://assets/icons/spells/raven_3106.png" id="c3106"]
+[ext_resource type="Texture2D" uid="uid://dffevd6niqnj4" path="res://assets/icons/spells/raven_3109.png" id="c3109"]
+[ext_resource type="Texture2D" uid="uid://c2u4pku6id22r" path="res://assets/icons/spells/raven_3110.png" id="c3110"]
+[ext_resource type="Texture2D" uid="uid://dp3ehywqbsqyk" path="res://assets/icons/spells/raven_3114.png" id="c3114"]
+[ext_resource type="Texture2D" uid="uid://bauwoh5bs2hob" path="res://assets/icons/spells/raven_3116.png" id="c3116"]
+[ext_resource type="Texture2D" uid="uid://n7ufbq5wb2ds" path="res://assets/icons/spells/raven_3119.png" id="c3119"]
+[ext_resource type="Texture2D" uid="uid://5stmeec6d8ac" path="res://assets/icons/spells/raven_3124.png" id="c3124"]
+[ext_resource type="Texture2D" uid="uid://bwtwffwxc28wf" path="res://assets/icons/spells/raven_3125.png" id="c3125"]
+[ext_resource type="Texture2D" uid="uid://bs4inxiktnix1" path="res://assets/icons/spells/raven_3126.png" id="c3126"]
+[ext_resource type="Texture2D" uid="uid://bm5gl3wownm56" path="res://assets/icons/spells/raven_3127.png" id="c3127"]
+[ext_resource type="Texture2D" uid="uid://bv4oyhr7vylwu" path="res://assets/icons/spells/raven_3130.png" id="c3130"]
+[ext_resource type="Texture2D" uid="uid://dqwpr65arct7e" path="res://assets/icons/spells/raven_3133.png" id="c3133"]
+[ext_resource type="Texture2D" uid="uid://hqisp6v2xb2b" path="res://assets/icons/spells/raven_3135.png" id="c3135"]
+[ext_resource type="Texture2D" uid="uid://beix21jx42yef" path="res://assets/icons/spells/raven_3136.png" id="c3136"]
+[ext_resource type="Texture2D" uid="uid://mp4ix25oy7pv" path="res://assets/icons/spells/raven_3138.png" id="c3138"]
+[ext_resource type="Texture2D" uid="uid://bv6e1eh0i8ywo" path="res://assets/icons/spells/raven_3192.png" id="c3192"]
+[ext_resource type="Texture2D" uid="uid://hnhcei103xfl" path="res://assets/icons/spells/raven_3203.png" id="c3203"]
+[ext_resource type="Texture2D" uid="uid://dgmcfpq0ua18" path="res://assets/icons/spells/raven_3205.png" id="c3205"]
+[ext_resource type="Texture2D" uid="uid://cbnewo7ieyffu" path="res://assets/icons/spells/raven_3208.png" id="c3208"]
+[ext_resource type="Texture2D" uid="uid://dgfwh38wcm8po" path="res://assets/icons/spells/raven_3209.png" id="c3209"]
+[ext_resource type="Texture2D" uid="uid://ysid1pjuxdfj" path="res://assets/icons/spells/raven_3210.png" id="c3210"]
+[ext_resource type="Texture2D" uid="uid://bua7jjqcpon2j" path="res://assets/icons/spells/raven_3213.png" id="c3213"]
+[ext_resource type="Texture2D" uid="uid://jyjuuv7quyri" path="res://assets/icons/spells/raven_3214.png" id="c3214"]
+[ext_resource type="Texture2D" uid="uid://b08p864wua1cf" path="res://assets/icons/spells/raven_3221.png" id="c3221"]
+[ext_resource type="Texture2D" uid="uid://mfaj6pkg4hso" path="res://assets/icons/spells/raven_3224.png" id="c3224"]
+[ext_resource type="Texture2D" uid="uid://bed6i2j18n2y8" path="res://assets/icons/spells/raven_3243.png" id="c3243"]
+[ext_resource type="Texture2D" uid="uid://mmgg0y3v0h7g" path="res://assets/icons/spells/raven_3245.png" id="c3245"]
+[ext_resource type="Texture2D" uid="uid://tnxp5x30ppek" path="res://assets/icons/spells/raven_3246.png" id="c3246"]
+[ext_resource type="Texture2D" uid="uid://bvshw2oodhkeq" path="res://assets/icons/spells/raven_3265.png" id="c3265"]
+[ext_resource type="Texture2D" uid="uid://c6ja4nfn85m72" path="res://assets/icons/spells/raven_3268.png" id="c3268"]
+[ext_resource type="Texture2D" uid="uid://b2ui2pyxfxxsh" path="res://assets/icons/spells/raven_3274.png" id="c3274"]
+[ext_resource type="Texture2D" uid="uid://cs4e1wsmcu88c" path="res://assets/icons/spells/raven_3298.png" id="c3298"]
+[ext_resource type="Texture2D" uid="uid://dlk4x8ilvoyyf" path="res://assets/icons/spells/raven_3302.png" id="c3302"]
+[ext_resource type="Texture2D" uid="uid://bwvxcks1nqd0l" path="res://assets/icons/spells/raven_3307.png" id="c3307"]
+[ext_resource type="Texture2D" uid="uid://di5np4pl2hij4" path="res://assets/icons/spells/raven_3313.png" id="c3313"]
+[ext_resource type="Texture2D" uid="uid://nvjlfottomte" path="res://assets/icons/spells/raven_3327.png" id="c3327"]
+[ext_resource type="Texture2D" uid="uid://reb60ny20jpd" path="res://assets/icons/spells/raven_3329.png" id="c3329"]
+[ext_resource type="Texture2D" uid="uid://ds5glxhg12kcp" path="res://assets/icons/spells/raven_3330.png" id="c3330"]
+[ext_resource type="Texture2D" uid="uid://btmorfycq7ojo" path="res://assets/icons/spells/raven_3331.png" id="c3331"]
+[ext_resource type="Texture2D" uid="uid://qumgv132gg72" path="res://assets/icons/spells/raven_3332.png" id="c3332"]
+[ext_resource type="Texture2D" uid="uid://c2apikjipux1r" path="res://assets/icons/spells/raven_3334.png" id="c3334"]
+[ext_resource type="Texture2D" uid="uid://bmnga4fmkpu08" path="res://assets/icons/spells/raven_3341.png" id="c3341"]
+[ext_resource type="Texture2D" uid="uid://x3f0g6jleb7h" path="res://assets/icons/spells/raven_3342.png" id="c3342"]
+[ext_resource type="Texture2D" uid="uid://bo8gdvly8kjy5" path="res://assets/icons/spells/raven_3477.png" id="c3477"]
+[ext_resource type="Texture2D" uid="uid://bpwf2b3splmi4" path="res://assets/icons/spells/raven_3478.png" id="c3478"]
+[ext_resource type="Texture2D" uid="uid://dcby16ihyjcjx" path="res://assets/icons/spells/raven_3479.png" id="c3479"]
+[ext_resource type="Texture2D" uid="uid://cilpvxexuace4" path="res://assets/icons/spells/raven_3483.png" id="c3483"]
+[ext_resource type="Texture2D" uid="uid://dqojidhnynogj" path="res://assets/icons/spells/raven_3489.png" id="c3489"]
+[ext_resource type="Texture2D" uid="uid://coobklmeiiqlr" path="res://assets/icons/spells/raven_3491.png" id="c3491"]
+[ext_resource type="Texture2D" uid="uid://bpgh3p3gcl31n" path="res://assets/icons/spells/raven_3493.png" id="c3493"]
+[ext_resource type="Texture2D" uid="uid://bg3g4qbskbdyk" path="res://assets/icons/spells/raven_3494.png" id="c3494"]
+[ext_resource type="Texture2D" uid="uid://bjt4cmcko4srm" path="res://assets/icons/spells/raven_3496.png" id="c3496"]
+[ext_resource type="Texture2D" uid="uid://0j3gq6io1fid" path="res://assets/icons/spells/raven_3498.png" id="c3498"]
+[ext_resource type="Texture2D" uid="uid://c58flgolsx84b" path="res://assets/icons/spells/raven_3510.png" id="c3510"]
+[ext_resource type="Texture2D" uid="uid://cekmncu3ylbfu" path="res://assets/icons/spells/raven_3511.png" id="c3511"]
+[ext_resource type="Texture2D" uid="uid://epx8vlc5c6pj" path="res://assets/icons/spells/raven_3512.png" id="c3512"]
+[ext_resource type="Texture2D" uid="uid://br0l4yw2ed2c8" path="res://assets/icons/spells/raven_3514.png" id="c3514"]
+[ext_resource type="Texture2D" uid="uid://dmb7t7rkuum4h" path="res://assets/icons/spells/raven_3519.png" id="c3519"]
+[ext_resource type="Texture2D" uid="uid://c1i5vbce6jq0t" path="res://assets/icons/spells/raven_3521.png" id="c3521"]
+[ext_resource type="Texture2D" uid="uid://bj1ukitrxwhgv" path="res://assets/icons/spells/raven_3525.png" id="c3525"]
+[ext_resource type="Texture2D" uid="uid://dmrjukv6yutl7" path="res://assets/icons/spells/raven_3527.png" id="c3527"]
+[ext_resource type="Texture2D" uid="uid://c1mfvty0kbhj5" path="res://assets/icons/spells/raven_3534.png" id="c3534"]
+[ext_resource type="Texture2D" uid="uid://dy0v21p36k27k" path="res://assets/icons/spells/raven_3535.png" id="c3535"]
+[ext_resource type="Texture2D" uid="uid://dsjqku18y14hq" path="res://assets/icons/spells/raven_3537.png" id="c3537"]
+[ext_resource type="Texture2D" uid="uid://f0qy2w4qhly3" path="res://assets/icons/spells/raven_3539.png" id="c3539"]
+[ext_resource type="Texture2D" uid="uid://b8j3yawin538n" path="res://assets/icons/spells/raven_3541.png" id="c3541"]
+[ext_resource type="Texture2D" uid="uid://keq812tj2xk4" path="res://assets/icons/spells/raven_3676.png" id="c3676"]
+[ext_resource type="Texture2D" uid="uid://bgbm0cq3aj8y6" path="res://assets/icons/spells/raven_3677.png" id="c3677"]
+[ext_resource type="Texture2D" uid="uid://b6e75e0qmukcy" path="res://assets/icons/spells/raven_3681.png" id="c3681"]
+[ext_resource type="Texture2D" uid="uid://owh3fnao8gc8" path="res://assets/icons/spells/raven_3688.png" id="c3688"]
+[ext_resource type="Texture2D" uid="uid://l4b604rg2ri8" path="res://assets/icons/spells/raven_3957.png" id="c3957"]
+[ext_resource type="Texture2D" uid="uid://b8l0yjaomax3h" path="res://assets/icons/spells/raven_3959.png" id="c3959"]
+[ext_resource type="Texture2D" uid="uid://dtkdnymxk4s4t" path="res://assets/icons/spells/raven_3960.png" id="c3960"]
+[ext_resource type="Texture2D" uid="uid://dyd1xl2vwtgbk" path="res://assets/icons/spells/raven_3969.png" id="c3969"]
+[ext_resource type="Texture2D" uid="uid://c6t0yixlfnhgq" path="res://assets/icons/spells/raven_3978.png" id="c3978"]
+[ext_resource type="Texture2D" uid="uid://dpfsy2qvoefvc" path="res://assets/icons/spells/raven_3980.png" id="c3980"]
+[ext_resource type="Texture2D" uid="uid://bdxvvccep0e6r" path="res://assets/icons/spells/raven_3990.png" id="c3990"]
+[ext_resource type="Texture2D" uid="uid://h7w7rrdn5h87" path="res://assets/icons/spells/raven_3997.png" id="c3997"]
+[ext_resource type="Texture2D" uid="uid://b07wq4vdcaho4" path="res://assets/icons/spells/raven_4001.png" id="c4001"]
+[ext_resource type="Texture2D" uid="uid://nl6xt5iq2kla" path="res://assets/icons/spells/raven_4007.png" id="c4007"]
+[ext_resource type="Texture2D" uid="uid://d0d1i7ki4aix0" path="res://assets/icons/spells/raven_4079.png" id="c4079"]
+[ext_resource type="Texture2D" uid="uid://dm08vpouiasmi" path="res://assets/icons/spells/raven_4130.png" id="c4130"]
+[ext_resource type="Texture2D" uid="uid://cgtpnfg2cfhg0" path="res://assets/icons/spells/raven_4255.png" id="c4255"]
+[ext_resource type="Texture2D" uid="uid://buhlyudghi382" path="res://assets/icons/spells/raven_4256.png" id="c4256"]
+[ext_resource type="Texture2D" uid="uid://dewhmatt3ua8u" path="res://assets/icons/spells/raven_4267.png" id="c4267"]
+[ext_resource type="Texture2D" uid="uid://quaykkbv5t0r" path="res://assets/icons/spells/raven_4271.png" id="c4271"]
+[ext_resource type="Texture2D" uid="uid://d12qsidja4d0m" path="res://assets/icons/spells/raven_4275.png" id="c4275"]
+[ext_resource type="Texture2D" uid="uid://vh2ditgjj3of" path="res://assets/icons/spells/raven_4313.png" id="c4313"]
+[ext_resource type="Texture2D" uid="uid://bryag21p4h668" path="res://assets/icons/spells/raven_4320.png" id="c4320"]
+[ext_resource type="Texture2D" uid="uid://bskv22pwrit3y" path="res://assets/icons/spells/raven_4321.png" id="c4321"]
+[ext_resource type="Texture2D" uid="uid://bs4c2g331d7up" path="res://assets/icons/spells/raven_4323.png" id="c4323"]
+[ext_resource type="Texture2D" uid="uid://ckx0kv2t08ppo" path="res://assets/icons/spells/raven_4324.png" id="c4324"]
+[ext_resource type="Texture2D" uid="uid://dwvg4m5l56r86" path="res://assets/icons/spells/raven_4331.png" id="c4331"]
+[ext_resource type="Texture2D" uid="uid://dqwx0aw7b41hm" path="res://assets/icons/spells/raven_4379.png" id="c4379"]
+[ext_resource type="Texture2D" uid="uid://cy71i5m0tnxip" path="res://assets/icons/spells/raven_4380.png" id="c4380"]
+[ext_resource type="Texture2D" uid="uid://bt10lcxynqxlb" path="res://assets/icons/spells/raven_4383.png" id="c4383"]
+[ext_resource type="Texture2D" uid="uid://2o6685hi0vmb" path="res://assets/icons/spells/raven_4385.png" id="c4385"]
+[ext_resource type="Texture2D" uid="uid://coxwb51sjr6p2" path="res://assets/icons/spells/raven_4386.png" id="c4386"]
+[ext_resource type="Texture2D" uid="uid://b68tlkmamsqqp" path="res://assets/icons/spells/raven_4387.png" id="c4387"]
+[ext_resource type="Texture2D" uid="uid://2w3uvik5ily0" path="res://assets/icons/spells/raven_4388.png" id="c4388"]
+[ext_resource type="Texture2D" uid="uid://t4gxoy32qvhv" path="res://assets/icons/spells/raven_4389.png" id="c4389"]
+[ext_resource type="Texture2D" uid="uid://yqoajfpssln0" path="res://assets/icons/spells/raven_4390.png" id="c4390"]
+[ext_resource type="Texture2D" uid="uid://krhfx7jjiiih" path="res://assets/icons/spells/raven_4391.png" id="c4391"]
+[ext_resource type="Texture2D" uid="uid://cklyxn48qr8vq" path="res://assets/icons/spells/raven_4393.png" id="c4393"]
+[ext_resource type="Texture2D" uid="uid://h5stbmsrghhf" path="res://assets/icons/spells/raven_4395.png" id="c4395"]
+[ext_resource type="Texture2D" uid="uid://b313h2pop7cqc" path="res://assets/icons/spells/raven_4397.png" id="c4397"]
+[ext_resource type="Texture2D" uid="uid://bqis4qmhxxkte" path="res://assets/icons/spells/raven_4401.png" id="c4401"]
+[ext_resource type="Texture2D" uid="uid://c21stqcqpq5xv" path="res://assets/icons/spells/raven_4403.png" id="c4403"]
+[ext_resource type="Texture2D" uid="uid://dx5pi1pfpdfdg" path="res://assets/icons/spells/raven_4425.png" id="c4425"]
+[ext_resource type="Texture2D" uid="uid://dndlwfn5p5wge" path="res://assets/icons/spells/raven_4428.png" id="c4428"]
+[ext_resource type="Texture2D" uid="uid://mo6brl4tmu2m" path="res://assets/icons/spells/raven_4430.png" id="c4430"]
+[ext_resource type="Texture2D" uid="uid://dm43sep2gsbyp" path="res://assets/icons/spells/raven_4434.png" id="c4434"]
+[ext_resource type="Texture2D" uid="uid://dkxplmw2rdrq8" path="res://assets/icons/spells/raven_4435.png" id="c4435"]
+[ext_resource type="Texture2D" uid="uid://bdk7um3sywfc8" path="res://assets/icons/spells/raven_4436.png" id="c4436"]
+[ext_resource type="Texture2D" uid="uid://b8q2m3q4seip2" path="res://assets/icons/spells/raven_4695.png" id="c4695"]
+[ext_resource type="Texture2D" uid="uid://cbhk2bnrt3xp" path="res://assets/icons/spells/raven_6295.png" id="c6295"]
+
+[resource]
+script = ExtResource("1")
+Icons = Dictionary[String, Texture2D]({
+"aberrant-whispers": ExtResource("c4391"),
+"acid-grip": ExtResource("c4079"),
+"acidic-burst": ExtResource("c3539"),
+"act-together-arc": ExtResource("c3521"),
+"admonishing-ray": ExtResource("c3514"),
+"advanced-scurvy": ExtResource("c3537"),
+"agitate": ExtResource("c4383"),
+"agonizing-despair": ExtResource("c3969"),
+"air-bubble": ExtResource("c2881"),
+"alarm": ExtResource("c3334"),
+"albatross-curse": ExtResource("c3978"),
+"amped-daze": ExtResource("c4385"),
+"ancestral-memories": ExtResource("c1733"),
+"angelic-halo": ExtResource("c3135"),
+"angelic-wings": ExtResource("c3138"),
+"animal-form": ExtResource("c3960"),
+"animal-messenger": ExtResource("c3978"),
+"animal-vision": ExtResource("c3997"),
+"animated-assault": ExtResource("c2848"),
+"animus-mine": ExtResource("c4401"),
+"anointed-ground": ExtResource("c2807"),
+"ant-haul": ExtResource("c3221"),
+"anticipate-peril": ExtResource("c1735"),
+"antlion-trap": ExtResource("c3959"),
+"aqueous-orb": ExtResource("c2881"),
+"augmented-body": ExtResource("c4130"),
+"augury": ExtResource("c1727"),
+"bane": ExtResource("c3268"),
+"barbed-spear": ExtResource("c2817"),
+"befuddle": ExtResource("c4385"),
+"behold-the-weave": ExtResource("c4397"),
+"benediction": ExtResource("c2807"),
+"bind-undead": ExtResource("c4434"),
+"blastback": ExtResource("c3494"),
+"blazing-armory": ExtResource("c3192"),
+"blazing-bolt": ExtResource("c3491"),
+"bless": ExtResource("c3221"),
+"blindness": ExtResource("c4397"),
+"blister-bomb": ExtResource("c3010"),
+"blistering-invective": ExtResource("c3334"),
+"blood-vendetta": ExtResource("c2950"),
+"blur": ExtResource("c4395"),
+"bone-spray": ExtResource("c499"),
+"bracing-tendrils": ExtResource("c4271"),
+"bramble-bush": ExtResource("c2933"),
+"breathe-fire": ExtResource("c3496"),
+"brine-dragon-bile": ExtResource("c3537"),
+"briny-bolt": ExtResource("c2884"),
+"bullhorn": ExtResource("c2693"),
+"buoyant-bubbles": ExtResource("c2882"),
+"burrow-ward": ExtResource("c2850"),
+"calm": ExtResource("c3116"),
+"camel-spit": ExtResource("c3537"),
+"carryall": ExtResource("c262"),
+"caustic-blast": ExtResource("c3539"),
+"cauterize-wounds": ExtResource("c3127"),
+"cave-fangs": ExtResource("c2844"),
+"charitable-urge": ExtResource("c300"),
+"charm": ExtResource("c3116"),
+"charming-push": ExtResource("c3677"),
+"chilling-darkness": ExtResource("c2958"),
+"chilling-spray": ExtResource("c3512"),
+"clad-in-metal": ExtResource("c4130"),
+"clairaudience": ExtResource("c4391"),
+"claws-of-the-otter": ExtResource("c3960"),
+"cleanse-affliction": ExtResource("c3099"),
+"cleanse-air": ExtResource("c2938"),
+"cleanse-cuisine": ExtResource("c2185"),
+"clear-mind": ExtResource("c2720"),
+"clinging-ice": ExtResource("c3510"),
+"cloud-dragons-cloak": ExtResource("c2940"),
+"command": ExtResource("c3334"),
+"concordant-choir": ExtResource("c3331"),
+"conductive-weapon": ExtResource("c3534"),
+"coral-scourge": ExtResource("c2849"),
+"cozy-cabin": ExtResource("c65"),
+"crashing-wave": ExtResource("c2940"),
+"create-food": ExtResource("c2185"),
+"create-water": ExtResource("c2936"),
+"crisis-of-faith": ExtResource("c4435"),
+"croak-voice": ExtResource("c3334"),
+"cry-of-destruction": ExtResource("c3331"),
+"cup-of-dust": ExtResource("c378"),
+"curse-of-lost-time": ExtResource("c1735"),
+"curse-of-recoil": ExtResource("c4425"),
+"dancing-shield": ExtResource("c3208"),
+"darkness": ExtResource("c2959"),
+"darkvision": ExtResource("c3997"),
+"daze": ExtResource("c4385"),
+"dazzling-flash": ExtResource("c3125"),
+"deafness": ExtResource("c4391"),
+"debilitating-terror": ExtResource("c3969"),
+"deep-breath": ExtResource("c2881"),
+"dehydrate": ExtResource("c2950"),
+"deja-vu": ExtResource("c4425"),
+"detect-magic": ExtResource("c4397"),
+"detect-metal": ExtResource("c537"),
+"diabolic-edict": ExtResource("c3334"),
+"disguise-magic": ExtResource("c4425"),
+"dismantle": ExtResource("c3298"),
+"dispel-magic": ExtResource("c3214"),
+"dive-and-breach": ExtResource("c2940"),
+"dividing-trench": ExtResource("c2847"),
+"divine-lance": ExtResource("c3127"),
+"dizzying-colors": ExtResource("c2981"),
+"dragon-breath": ExtResource("c3494"),
+"drain-life": ExtResource("c4435"),
+"draw-moisture": ExtResource("c2936"),
+"dream-message": ExtResource("c4390"),
+"déjà-vu": ExtResource("c4425"),
+"earthbind": ExtResource("c3274"),
+"earthworks": ExtResource("c2850"),
+"eat-fire": ExtResource("c3489"),
+"echo-jump": ExtResource("c3246"),
+"electric-arc": ExtResource("c3521"),
+"elemental-absorption": ExtResource("c3209"),
+"elemental-annihilation-wave": ExtResource("c2975"),
+"elemental-counter": ExtResource("c3210"),
+"elemental-motion": ExtResource("c3243"),
+"elemental-toss": ExtResource("c3676"),
+"elemental-zone": ExtResource("c3126"),
+"embed-message": ExtResource("c1733"),
+"embrace-the-pit": ExtResource("c4435"),
+"empty-pack": ExtResource("c262"),
+"endure": ExtResource("c3105"),
+"enfeeble": ExtResource("c4389"),
+"enlarge": ExtResource("c3224"),
+"entangling-flora": ExtResource("c2933"),
+"enthrall": ExtResource("c3331"),
+"environmental-endurance": ExtResource("c3210"),
+"everlight": ExtResource("c3133"),
+"expeditious-excavation": ExtResource("c3302"),
+"exploding-earth": ExtResource("c2848"),
+"extend-blood-magic": ExtResource("c2950"),
+"faerie-dust": ExtResource("c3125"),
+"false-vitality": ExtResource("c3095"),
+"falsify-heat": ExtResource("c3489"),
+"familiars-face": ExtResource("c4397"),
+"fear": ExtResource("c3969"),
+"fear-the-sun": ExtResource("c3127"),
+"feast-of-ashes": ExtResource("c2847"),
+"feat-caustic-blast": ExtResource("c3539"),
+"feat-haunting-hymn": ExtResource("c3331"),
+"feat-timber": ExtResource("c635"),
+"feat-void-warp": ExtResource("c4428"),
+"feet-to-fins": ExtResource("c2940"),
+"fey-disappearance": ExtResource("c4380"),
+"figment": ExtResource("c3331"),
+"final-sacrifice": ExtResource("c2975"),
+"fire-ray": ExtResource("c3498"),
+"fireball": ExtResource("c3494"),
+"fireproof": ExtResource("c3205"),
+"fleet-step": ExtResource("c3243"),
+"floating-flame": ExtResource("c2964"),
+"flourishing-flora": ExtResource("c3130"),
+"flurry-of-claws": ExtResource("c3960"),
+"focusing-hum": ExtResource("c3331"),
+"fold-metal": ExtResource("c537"),
+"foraging-friends": ExtResource("c3978"),
+"forbidding-ward": ExtResource("c3209"),
+"force-barrage": ExtResource("c3676"),
+"force-bolt": ExtResource("c4393"),
+"forced-mercy": ExtResource("c2807"),
+"fortify-summoning": ExtResource("c4130"),
+"freeplay-acid-arrow": ExtResource("c2819"),
+"freeplay-enfeeble": ExtResource("c4389"),
+"freeplay-grim-tendrils": ExtResource("c4271"),
+"freeplay-harm": ExtResource("c4267"),
+"freeplay-inner-radiance-torrent": ExtResource("c3332"),
+"freeplay-lightning-bolt": ExtResource("c3525"),
+"freeplay-needle-darts": ExtResource("c499"),
+"freeplay-scorching-ray": ExtResource("c3491"),
+"freeplay-searing-light": ExtResource("c3127"),
+"freeplay-shocking-grasp": ExtResource("c3521"),
+"freeplay-slow": ExtResource("c3980"),
+"freeplay-sudden-bolt": ExtResource("c3535"),
+"freeplay-thunderstrike": ExtResource("c3521"),
+"friendly-push": ExtResource("c3677"),
+"frog-tongue": ExtResource("c4271"),
+"frostbite": ExtResource("c3510"),
+"fungal-hyphae": ExtResource("c1377"),
+"fungal-infestation": ExtResource("c1377"),
+"gale-blast": ExtResource("c2756"),
+"gecko-grip": ExtResource("c4271"),
+"gentle-breeze": ExtResource("c2757"),
+"gentle-landing": ExtResource("c1007"),
+"ghostly-carrier": ExtResource("c3478"),
+"ghostly-weapon": ExtResource("c3681"),
+"ghoulish-cravings": ExtResource("c4435"),
+"glamorize": ExtResource("c145"),
+"glass-shield": ExtResource("c3136"),
+"gluttons-jaws": ExtResource("c4435"),
+"goblin-pox": ExtResource("c3537"),
+"gouging-claw": ExtResource("c3681"),
+"grasping-vine": ExtResource("c3130"),
+"gravity-well": ExtResource("c2981"),
+"grease": ExtResource("c3539"),
+"grim-tendrils": ExtResource("c4271"),
+"guidance": ExtResource("c4001"),
+"gust-of-wind": ExtResource("c2756"),
+"halcyon-mists": ExtResource("c3116"),
+"hand-of-the-apprentice": ExtResource("c3681"),
+"harm": ExtResource("c4267"),
+"font-harm": ExtResource("c4267"),
+"font-heal": ExtResource("c3105"),
+"haste": ExtResource("c6295"),
+"haunting-hymn": ExtResource("c3331"),
+"heal": ExtResource("c3105"),
+"healers-blessing": ExtResource("c3099"),
+"helpful-reload": ExtResource("c2811"),
+"helpful-wood-spirits": ExtResource("c3130"),
+"heroism": ExtResource("c4001"),
+"hidebound": ExtResource("c3136"),
+"hippocampus-retreat": ExtResource("c85"),
+"holy-light": ExtResource("c3127"),
+"horrific-visage": ExtResource("c3969"),
+"humanoid-form": ExtResource("c145"),
+"hurtling-stone": ExtResource("c2850"),
+"hydraulic-push": ExtResource("c3511"),
+"hypercognition": ExtResource("c2720"),
+"hypnotize": ExtResource("c2703"),
+"ibexs-harvest": ExtResource("c3130"),
+"ignition": ExtResource("c3489"),
+"ill-omen": ExtResource("c3969"),
+"illuminate": ExtResource("c4001"),
+"illusory-creature": ExtResource("c156"),
+"illusory-disguise": ExtResource("c100"),
+"illusory-object": ExtResource("c25"),
+"imprint-message": ExtResource("c3331"),
+"infuse-vitality": ExtResource("c3105"),
+"insect-form": ExtResource("c2981"),
+"instant-armor": ExtResource("c4130"),
+"instant-pottery": ExtResource("c286"),
+"interposing-earth": ExtResource("c2844"),
+"invisibility": ExtResource("c3478"),
+"invisible-item": ExtResource("c257"),
+"item-facade": ExtResource("c25"),
+"jealous-hex": ExtResource("c4255"),
+"jump": ExtResource("c6295"),
+"kgalaserkes-axes": ExtResource("c4255"),
+"kinetic-ram": ExtResource("c3677"),
+"knock": ExtResource("c215"),
+"know-the-way": ExtResource("c1802"),
+"lashing-rope": ExtResource("c1979"),
+"laughing-fit": ExtResource("c4385"),
+"leaden-steps": ExtResource("c2850"),
+"levitate": ExtResource("c1007"),
+"liberating-command": ExtResource("c3334"),
+"light": ExtResource("c12"),
+"lightning-bolt": ExtResource("c3525"),
+"live-wire": ExtResource("c3521"),
+"locate": ExtResource("c1802"),
+"lock": ExtResource("c282"),
+"lock-item": ExtResource("c2598"),
+"loose-times-arrow": ExtResource("c3676"),
+"lotus-walk": ExtResource("c86"),
+"mad-monkeys": ExtResource("c149"),
+"magics-vessel": ExtResource("c4255"),
+"magnetic-acceleration": ExtResource("c3521"),
+"magnetic-attraction": ExtResource("c3521"),
+"magnetic-repulsion": ExtResource("c3527"),
+"malediction": ExtResource("c3969"),
+"marvelous-mount": ExtResource("c149"),
+"mending": ExtResource("c334"),
+"mental-map": ExtResource("c1802"),
+"message": ExtResource("c3334"),
+"message-rune": ExtResource("c40"),
+"mind-reading": ExtResource("c1004"),
+"mindlink": ExtResource("c2720"),
+"mist": ExtResource("c3511"),
+"moonlight-ray": ExtResource("c1010"),
+"moths-supper": ExtResource("c1007"),
+"mud-pit": ExtResource("c3539"),
+"mystic-armor": ExtResource("c4130"),
+"needle-darts": ExtResource("c499"),
+"noise-blast": ExtResource("c3332"),
+"noxious-metals": ExtResource("c529"),
+"noxious-vapors": ExtResource("c3541"),
+"oaken-resilience": ExtResource("c3203"),
+"object-reading": ExtResource("c3997"),
+"one-with-plants": ExtResource("c1431"),
+"one-with-stone": ExtResource("c2844"),
+"overwhelming-memory": ExtResource("c2720"),
+"paralyze": ExtResource("c4388"),
+"paranoia": ExtResource("c3969"),
+"pave-ground": ExtResource("c539"),
+"peaceful-rest": ExtResource("c338"),
+"penumbral-disguise": ExtResource("c3479"),
+"penumbral-shroud": ExtResource("c3477"),
+"pest-form": ExtResource("c999"),
+"pet-cache": ExtResource("c259"),
+"phantasmal-minion": ExtResource("c4387"),
+"phantasmal-treasure": ExtResource("c285"),
+"phantom-pain": ExtResource("c4436"),
+"phase-bolt": ExtResource("c3688"),
+"pillar-of-water": ExtResource("c3519"),
+"preset-breathe-fire": ExtResource("c3496"),
+"preset-daze": ExtResource("c4385"),
+"preset-electric-arc": ExtResource("c3521"),
+"preset-fear": ExtResource("c3969"),
+"preset-fireball": ExtResource("c3494"),
+"preset-force-barrage": ExtResource("c3676"),
+"preset-force-bolt": ExtResource("c4393"),
+"preset-frostbite": ExtResource("c3510"),
+"preset-heal": ExtResource("c3105"),
+"preset-ignition": ExtResource("c3489"),
+"preset-soothe": ExtResource("c3110"),
+"preset-telekinetic-projectile": ExtResource("c2865"),
+"prestidigitation": ExtResource("c4255"),
+"primal-chorus": ExtResource("c3329"),
+"propulsive-breeze": ExtResource("c2886"),
+"protection": ExtResource("c3209"),
+"protective-wards": ExtResource("c4321"),
+"protector-tree": ExtResource("c110"),
+"protectors-sacrifice": ExtResource("c3213"),
+"puff-of-poison": ExtResource("c3539"),
+"pummeling-rubble": ExtResource("c2847"),
+"radiant-field": ExtResource("c3126"),
+"read-aura": ExtResource("c4256"),
+"reapers-lantern": ExtResource("c4435"),
+"resist-energy": ExtResource("c3210"),
+"revealing-light": ExtResource("c3125"),
+"root-reading": ExtResource("c1429"),
+"rouse-skeletons": ExtResource("c993"),
+"rousing-splash": ExtResource("c2879"),
+"rubble-step": ExtResource("c2850"),
+"runic-body": ExtResource("c4387"),
+"runic-weapon": ExtResource("c2777"),
+"sacred-beasts": ExtResource("c3341"),
+"safe-passage": ExtResource("c3"),
+"sanctuary": ExtResource("c3136"),
+"sand-form": ExtResource("c2847"),
+"scatter-scree": ExtResource("c2854"),
+"schadenfreude": ExtResource("c4430"),
+"scholarly-recollection": ExtResource("c25"),
+"scramble-body": ExtResource("c3537"),
+"scrying-ripples": ExtResource("c2881"),
+"sea-of-thought": ExtResource("c4389"),
+"see-the-unseen": ExtResource("c4331"),
+"shadow-spy": ExtResource("c3957"),
+"shape-wood": ExtResource("c635"),
+"share-burden": ExtResource("c3116"),
+"share-life": ExtResource("c3106"),
+"share-lore": ExtResource("c1697"),
+"shared-invisibility": ExtResource("c4323"),
+"shatter": ExtResource("c3327"),
+"shattering-gem": ExtResource("c581"),
+"shield": ExtResource("c3208"),
+"shielded-arm": ExtResource("c4320"),
+"shifting-sand": ExtResource("c2850"),
+"shockwave": ExtResource("c2849"),
+"show-the-way": ExtResource("c1983"),
+"shrink": ExtResource("c3245"),
+"shrink-item": ExtResource("c3265"),
+"sigil": ExtResource("c2690"),
+"signal-skyrocket": ExtResource("c3493"),
+"silence": ExtResource("c4391"),
+"slashing-gust": ExtResource("c2887"),
+"sleep": ExtResource("c4324"),
+"slough-skin": ExtResource("c3105"),
+"slow": ExtResource("c3980"),
+"soothe": ExtResource("c3110"),
+"soothing-blossoms": ExtResource("c1253"),
+"sound-body": ExtResource("c3109"),
+"speak-with-animals": ExtResource("c3334"),
+"speak-with-plants": ExtResource("c3342"),
+"spider-sting": ExtResource("c1020"),
+"spirit-link": ExtResource("c3116"),
+"spirit-sense": ExtResource("c4397"),
+"spiritual-armament": ExtResource("c4695"),
+"splinter-volley": ExtResource("c2819"),
+"spout": ExtResource("c2940"),
+"stabilize": ExtResource("c3114"),
+"status": ExtResource("c4385"),
+"steel-fortifications": ExtResource("c152"),
+"sticky-fire": ExtResource("c3489"),
+"stupefy": ExtResource("c4385"),
+"sudden-blight": ExtResource("c3477"),
+"sudden-shift": ExtResource("c4379"),
+"summon-animal": ExtResource("c999"),
+"summon-construct": ExtResource("c2"),
+"summon-elemental": ExtResource("c3094"),
+"summon-fey": ExtResource("c3341"),
+"summon-instrument": ExtResource("c3330"),
+"summon-lesser-servitor": ExtResource("c4313"),
+"summon-plant-or-fungus": ExtResource("c1377"),
+"summon-undead": ExtResource("c993"),
+"sure-footing": ExtResource("c3313"),
+"sure-strike": ExtResource("c2814"),
+"swamp-of-sloth": ExtResource("c3990"),
+"swear-oath": ExtResource("c2622"),
+"tailwind": ExtResource("c2888"),
+"take-root": ExtResource("c1429"),
+"tangle-vine": ExtResource("c2930"),
+"telekinetic-hand": ExtResource("c4386"),
+"telekinetic-maneuver": ExtResource("c4275"),
+"telekinetic-projectile": ExtResource("c2865"),
+"tempest-cloak": ExtResource("c2937"),
+"temporary-tool": ExtResource("c333"),
+"tentacular-limbs": ExtResource("c4271"),
+"tether": ExtResource("c3008"),
+"thermal-remedy": ExtResource("c2180"),
+"thoughtful-gift": ExtResource("c300"),
+"threefold-aspect": ExtResource("c4389"),
+"thunderstrike": ExtResource("c3521"),
+"timber": ExtResource("c635"),
+"time-pocket": ExtResource("c1735"),
+"time-sense": ExtResource("c1735"),
+"touch-of-obedience": ExtResource("c4386"),
+"translate": ExtResource("c1697"),
+"tremor-signs": ExtResource("c2849"),
+"tremorsense": ExtResource("c2854"),
+"undeaths-blessing": ExtResource("c3119"),
+"unexpected-windfall": ExtResource("c173"),
+"vampiric-feast": ExtResource("c3095"),
+"vanishing-tracks": ExtResource("c3307"),
+"veil-of-privacy": ExtResource("c3479"),
+"ventriloquism": ExtResource("c3334"),
+"vitality-lash": ExtResource("c3124"),
+"voice-on-the-breeze": ExtResource("c3341"),
+"void-warp": ExtResource("c4428"),
+"vomit-swarm": ExtResource("c1020"),
+"wall-of-shadow": ExtResource("c3483"),
+"wall-of-shrubs": ExtResource("c104"),
+"wall-of-thorns": ExtResource("c2932"),
+"wall-of-wind": ExtResource("c2937"),
+"wanderers-guide": ExtResource("c1983"),
+"warp-step": ExtResource("c4379"),
+"warping-pull": ExtResource("c4403"),
+"water-breathing": ExtResource("c2879"),
+"water-walk": ExtResource("c2940"),
+"waterproof": ExtResource("c3208"),
+"weaken-earth": ExtResource("c2854"),
+"weave-wood": ExtResource("c159"),
+"web": ExtResource("c1020"),
+"whirling-scarves": ExtResource("c4271"),
+"wings-of-the-valkyrie": ExtResource("c3341"),
+"wooden-double": ExtResource("c3203"),
+"wooden-fists": ExtResource("c4007"),
+"word-of-truth": ExtResource("c1698")
+})
+Fallback = ExtResource("c2977")

@@ -48,6 +48,7 @@ public sealed partial class CombatSession
             await _turnManager.FinishTurnAsync();
             await _runner.FlushAsync();
         }
+        if (result == BattleResult.Team1Wins) RestoreWithFreshBlood();
         if (_turnManager.IsEncounterActive)
             _turnManager.EndEncounter();
         await _runner.Emit(BattleEventType.EncounterEnded, description: result.ToString());

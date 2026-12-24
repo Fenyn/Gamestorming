@@ -127,7 +127,7 @@ public static class SpellVfxPlan
         var profile = SpellVfxCatalog.For(context.SourceAction, context.Caster);
         // A summon plays where its creature arrives.
         if (profile == null || SpellVfxCatalog.Calls(context.SourceAction)) return Array.Empty<SpellVfxCue>();
-        profile = profile.For(context.Spell.DamageType);
+        profile = profile.For(context.Caster);
         float power = profile.Power;
         var results = context.TargetResults?.Where(result => !result.IsSecondaryDamage && result.Target != null).ToArray()
             ?? Array.Empty<SpellTargetResult>();

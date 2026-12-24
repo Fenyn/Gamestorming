@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Ungilded.Data;
 using Godot;
 using PF2e.Grid;
@@ -8,8 +9,9 @@ namespace Ungilded.Terrain;
 
 /// <summary>
 /// Turns a generated <see cref="MapLayout"/> into the two meshes a battle map needs: a multi-surface
-/// visual <see cref="ArrayMesh"/> with its materials baked on, and a single-surface collision
-/// <see cref="ArrayMesh"/> for the trimesh picker. Static and pure — no scene, no state, no RNG.
+/// visual <see cref="ArrayMesh"/> with its materials baked on, and the collision triangles for the
+/// trimesh picker. Static and pure — no scene, no state, no RNG. <see cref="Shape"/> does the vertex
+/// work on any thread; <see cref="AddSurfaces"/> makes the engine's mesh of it on the main thread.
 ///
 /// This class owns the tile loop only. It builds one <see cref="TerrainBuildContext"/> and calls the
 /// per-feature passes (<see cref="GroundPass"/>, <see cref="BridgePass"/>, <see cref="WaterPass"/>,
@@ -74,34 +76,16 @@ public static class TerrainMeshBuilder
     /// </summary>
     public const int WaterDepthCorners = 6;
 
-    /// <summary>The two meshes plus their surface, vertex and triangle totals.</summary>
-    public sealed record Result
-    {
-        /// <summary>Multi-surface render mesh; every surface already carries its material.</summary>
-        public required ArrayMesh Visual { get; init; }
-
-        /// <summary>Single-surface mesh for <c>CreateTrimeshShape()</c>: tops, cliff walls and void floors.</summary>
-        public required ArrayMesh Collision { get; init; }
-
-        /// <summary>Surfaces on <see cref="Visual"/> — equals the number of baked materials.</summary>
-        public required int SurfaceCount { get; init; }
-
-        /// <summary>Total vertices across all visual surfaces.</summary>
-        public required int VertexCount { get; init; }
-
-        /// <summary>Total triangles across all visual surfaces.</summary>
-        public required int TriangleCount { get; init; }
-    }
-
     /// <summary>
-    /// Build the terrain meshes for a layout under a theme. Deterministic: the same layout and theme
-    /// always produce byte-identical arrays in the same surface order.
+    /// The vertices of the terrain for a layout under a theme. Deterministic: the same layout and theme
+    /// always produce byte-identical arrays in the same surface order. Makes no engine object, so any
+    /// thread may run it.
     /// </summary>
     /// <param name="options">Where the layout sits in the world and which of its tiles get grid
     /// lines. Null = the layout IS the board, at the world origin, gridded end to end.</param>
     /// <param name="debug">Optional sink for the cliff faces the build emits — see
     /// <see cref="TerrainDebugFaces"/>. Null (the normal case) records nothing.</param>
-    public static Result Build(
+    internal static TerrainBuildContext Shape(
         MapLayout layout, MapThemeDefinition theme,
         TerrainMeshOptions? options = null, TerrainDebugFaces? debug = null)
     {
@@ -165,57 +149,41 @@ public static class TerrainMeshBuilder
             }
         }
 
-        // One autotiled ground texture spans the board; every non-water top face shares it. Baked
-        // here rather than inside Assemble so the build reads as its two steps: fill the buffers,
-        // then bake the ground texture and assemble the meshes around it. Null (a theme with no
-        // textured surfaces) keeps the per-surface flat-colour path.
-        bool collisionOnly = options?.CollisionOnly == true;
-        var bakedGround = collisionOnly ? null : GroundTextureBaker.Bake(
-            layout, theme, ctx.EffectiveSurfaces, options?.BakeOrigin ?? options?.WorldOrigin ?? Vector2.Zero,
-            options?.SludgeFlow ?? Vector2.Zero);
-        if (bakedGround is ShaderMaterial ground)
-        {
-            ground.SetShaderParameter(MassDarkenUniform, mass.Darken);
-            ground.SetShaderParameter(MassVoidUniform, MapMaterials.ToGodot(mass.Void));
-        }
-
-        return Assemble(ctx, bakedGround, collisionOnly, options?.WaterFlow ?? Vector2.Zero, options?.Field == true);
+        return ctx;
     }
 
     // ────────────────────────────── Mesh assembly ──────────────────────────────
 
-    private static Result Assemble(TerrainBuildContext ctx, Material? bakedGround, bool collisionOnly, Vector2 waterFlow, bool field)
+    /// <summary>
+    /// Add <paramref name="ctx"/>'s surfaces and their materials to <paramref name="visual"/>, yielding
+    /// after each one. One autotiled ground texture spans the board and every non-water top face shares
+    /// it: <paramref name="ground"/>, painted, or null for a theme with no textured surfaces, which keeps
+    /// the per-surface flat colours.
+    /// </summary>
+    internal static IEnumerable<int> AddSurfaces(ArrayMesh visual, TerrainBuildContext ctx, GroundSheet? ground, TerrainMeshOptions options)
     {
-        var layout = ctx.Layout;
-        var visual = new ArrayMesh { ResourceName = $"terrain_{layout.Name ?? "map"}" };
-        int vertexCount = 0;
-        int triangleCount = 0;
-        int surfaceIndex = 0;
+        Material? bakedGround = null;
+        if (ground != null)
+        {
+            bakedGround = GroundTextureBaker.Bake(ground, ctx.Layout, options.BakeOrigin ?? options.WorldOrigin, options.SludgeFlow);
+            if (bakedGround is ShaderMaterial shaded)
+            {
+                var mass = MassShading.For(ctx.Theme, options.Field);
+                shaded.SetShaderParameter(MassDarkenUniform, mass.Darken);
+                shaded.SetShaderParameter(MassVoidUniform, MapMaterials.ToGodot(mass.Void));
+            }
+            yield return 0;
+        }
 
         // Empty-surface compaction: Godot's AddSurfaceFromArrays rejects an empty vertex array, so a
         // palette slot that never received geometry (a biome with no water, say) is dropped and the
         // baked materials follow the surviving order.
         foreach (var (key, buffer) in ctx.Palette.Buffers)
         {
-            if (buffer.IsEmpty || collisionOnly) continue;
-
-            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, waterFlow, field));
-
-            vertexCount += buffer.VertexCount;
-            triangleCount += buffer.TriangleCount;
-            surfaceIndex++;
+            if (buffer.IsEmpty) continue;
+            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, options.WaterFlow, options.Field));
+            yield return visual.GetSurfaceCount();
         }
-
-        var collisionMesh = ctx.Collision.ToArrayMesh($"terrain_collision_{layout.Name ?? "map"}");
-
-        return new Result
-        {
-            Visual = visual,
-            Collision = collisionMesh,
-            SurfaceCount = surfaceIndex,
-            VertexCount = vertexCount,
-            TriangleCount = triangleCount,
-        };
     }
 
     private static Material MaterialFor(MapThemeDefinition theme, PaletteKey key, Material? bakedGround, Vector2 waterFlow, bool field) => key.Kind switch

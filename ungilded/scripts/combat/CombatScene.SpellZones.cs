@@ -10,7 +10,11 @@ public partial class CombatScene
     /// as the bands and the grid overlay.</summary>
     private void ShowSpellZones(CombatSession session, TerrainHeightMap heights)
     {
-        _spellZones ??= GetNode<SpellZoneMesh3D>("%SpellZones");
+        if (_spellZones == null)
+        {
+            _spellZones = GetNode<SpellZoneMesh3D>("%SpellZones");
+            _spellZones.DrawnElsewhere = GetNode<AuraFieldView>("%AuraFields").Shows;
+        }
         _spellZones.SetHeightMap(heights);
         _spellZones.Bridge = session.SpellZones;
     }

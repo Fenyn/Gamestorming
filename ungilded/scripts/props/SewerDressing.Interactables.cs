@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -77,7 +78,7 @@ public partial class SewerDressing
     /// <summary>Climbs and authored props the last <see cref="Dress"/> was given.</summary>
     public int InteractablesGiven { get; private set; }
 
-    private void PlaceClimbs(Pass pass)
+    private IEnumerable<Func<bool>?> PlaceClimbs(Pass pass)
     {
         InteractablesGiven = (pass.Context.Climbs?.Count ?? 0) + (pass.Context.Props?.Count ?? 0);
         foreach (var climb in pass.Context.Climbs ?? System.Array.Empty<ClimbSite>())
@@ -122,13 +123,16 @@ public partial class SewerDressing
                     OmniRange = StairLightRange,
                 });
             }
+            yield return null;
             if ((down || what == "hatch") && ClimbHole != null)
                 FloorClutter.AddDecal(holder, ClimbHole, centre, 0, pass.FloorShade(Skirt(pass, climb.Tile)), _painter);
+            yield return null;
             if (climb.Kind == ClimbKind.Up && ClimbShaftScene?.Instantiate() is Node3D light)
             {
                 light.Position = TileCentre(pass, climb.Tile) + Vector3.Up * ClimbShaftHeight;
                 holder.AddChild(light);
             }
+            yield return null;
         }
     }
 
@@ -149,15 +153,18 @@ public partial class SewerDressing
                     else FloorClutter.AddStanding(holder, Chest!, spot, false, floorShade, _painter);
                     break;
                 case PropKind.Skeleton when SlumpedSkeleton != null:
-                    if (face is { } bones)
+                    if ((face ?? NearestFace(pass, prop.Tile)) is { } bones)
+                    {
                         Skeleton ??= SewerMarks.Lean(holder, SlumpedSkeleton, bones, pass.Margin, SkeletonLean, props, pass.Shade(bones.OpenRing));
+                        LayBodyItems(holder, bones, pass, props);
+                    }
                     else FloorClutter.AddStanding(holder, SlumpedSkeleton, centre, false, floorShade, _painter);
                     break;
-                case PropKind.Sigil when SigilScene != null && (face ?? NearestFace(pass, prop.Tile)) is { } wall:
+                case PropKind.Sigil when SigilScene != null && (NamedFace(pass, prop) ?? face ?? NearestFace(pass, prop.Tile)) is { } wall:
                     var at = wall.Foot(pass.Margin) + Vector3.Up * SigilHeight + WallProps.Out(wall) * WallInset;
                     if (props.AddScene(SigilScene, wall, at, pass.Shade(wall.OpenRing), track: false) is SewerSigil sigil) Sigil ??= sigil;
                     break;
-                case PropKind.Sluice when (SluiceLeverModel != null || SluiceLever != null) && (face ?? NearestFace(pass, prop.Tile)) is { } wall:
+                case PropKind.Sluice when (SluiceLeverModel != null || SluiceLever != null) && (NamedFace(pass, prop) ?? face ?? NearestFace(pass, prop.Tile)) is { } wall:
                     if (SluiceLeverModel != null) AddModel(holder, SluiceLeverModel, OnWall(wall, pass.Margin, SluiceLeverLift).ScaledLocal(Vector3.One * SluiceLeverScale));
                     else props.AddSprite("SluiceLever", SluiceLever!, wall, pass.Margin, 0f, 0f, pass.Shade(wall.OpenRing), onWall: false);
                     break;
@@ -180,31 +187,22 @@ public partial class SewerDressing
         _painter?.PaintModel(model, clipBehindWall);
     }
 
-    /// <summary>Height on the lever model its bar turns about, metres (LEVER_PIVOT_Y in
-    /// tools/art/prop_layout.py), and how far it turns when pulled, degrees.</summary>
-    [Export] public float LeverPivotHeight { get; set; } = 0.12f;
-    [Export] public float LeverPullDegrees { get; set; } = 180f;
-
-    /// <summary>The model's bar and plate are one mesh, so the whole lever turns about its hub.</summary>
     public override void PullLever(Vector2I tile, float seconds)
     {
+        if (WallPropBy(tile) is SluiceLever lever) lever.Pull(seconds);
+    }
+
+    public override Node3D? WallPropBy(Vector2I tile)
+    {
+        // A prop line names the wall tile; the party stands on the floor tile before it.
         foreach (var site in _interactables)
-        {
-            // A prop line names the lever's wall tile; the party stands on the floor tile before it.
-            if (SewerSites.Chebyshev(site.Tile, tile) > 1 || site.What != SluiceWhat || site.Node.GetChildCount() == 0) continue;
-            if (site.Node.GetChild(0) is not Node3D lever) continue;
-            var rest = lever.Transform;
-            var pivot = Vector3.Up * LeverPivotHeight;
-            void Turn(float degrees) => lever.Transform = rest * new Transform3D(Basis.Identity, pivot)
-                * new Transform3D(new Basis(Vector3.Back, Mathf.DegToRad(degrees)), Vector3.Zero)
-                * new Transform3D(Basis.Identity, -pivot);
-            if (seconds <= 0f) Turn(LeverPullDegrees);
-            else lever.CreateTween().SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out)
-                .TweenMethod(Callable.From<float>(Turn), 0f, LeverPullDegrees, seconds);
-        }
+            if ((site.What == SluiceWhat || site.What == SigilWhat) && SewerSites.Chebyshev(site.Tile, tile) <= 1 && site.Node.GetChildCount() > 0)
+                return site.Node.GetChild(0) as Node3D;
+        return null;
     }
 
     private static readonly string SluiceWhat = PropKind.Sluice.ToString().ToLowerInvariant();
+    private static readonly string SigilWhat = PropKind.Sigil.ToString().ToLowerInvariant();
 
     private ShaderMaterial? _archOpening;
 
@@ -268,6 +266,15 @@ public partial class SewerDressing
         var open = Skirt(pass, tile);
         var wall = open + toWall;
         var face = pass.Faces.FirstOrDefault(f => f.Wall.x == wall.X && f.Wall.y == wall.Y && f.Open.x == open.X && f.Open.y == open.Y);
+        return face == default ? null : face;
+    }
+
+    /// <summary>The face a sigil or sluice line names: its wall tile and the side that looks onto
+    /// the floor, as a torch line does. Null when that tile has no such face.</summary>
+    private static WallFace? NamedFace(Pass pass, PropSite prop)
+    {
+        var wall = Skirt(pass, prop.Tile);
+        var face = pass.Faces.FirstOrDefault(f => f.Wall.x == wall.X && f.Wall.y == wall.Y && f.Normal == prop.ToWall);
         return face == default ? null : face;
     }
 

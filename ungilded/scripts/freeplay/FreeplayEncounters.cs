@@ -12,9 +12,19 @@ namespace Ungilded.Freeplay;
 
 public static class FreeplayEncounters
 {
-    /// <summary>Creatures a boss fight never picks at one threat level. A coordinator's choice of 2026-12-23
-    /// that Anthony has not confirmed: the Stonecaster left the party at 33% health there. Delete a row to undo it.</summary>
-    private static readonly (string Slug, int Threat)[] BarredBosses = { ("dwarf-stonecaster", 3) };
+    /// <summary>Swarms have no Strikes, so each one with approved art is named here. Add a row to let another one in.</summary>
+    private static readonly string[] Swarms =
+    {
+        "rat-swarm",
+        "spider-swarm",
+        "vampire-bat-swarm",
+        "centipede-swarm",
+        "tooth-fairy-swarm",
+        "scorpion-swarm",
+        "wasp-swarm",
+        "army-ant-swarm",
+        "vescavor-swarm",
+    };
 
     public static CombatSetup Build(DataManager data, FreeplayRun run, IReadOnlyList<PF2eCharacter> party)
     {
@@ -28,6 +38,7 @@ public static class FreeplayEncounters
             PlayOutDownedRounds = true, DiseasesThatLastDays = true };
         var allies = DeploymentPlanner.GetAnchors(layout, 0, party.Count);
         for (int i = 0; i < party.Count; i++) setup.Party.Add((party[i], allies[Math.Min(i, allies.Count - 1)]));
+        foreach (var hero in party) FreeplayLights.LightHeld(hero);
         foreach (var anchor in allies.Distinct())
             setup.ThrowableObjects.Add(new PF2e.Grid.ThrowableObject("Loose stone", anchor, CreatureSize.Medium, 4,
                 new PF2e.Equipment.ItemStructure { Hardness = 3, MaxHP = 16, BrokenThreshold = 8 }));
@@ -38,7 +49,6 @@ public static class FreeplayEncounters
             string[] traits = node.Boss == "iron" ? new[] { "humanoid", "construct" } : new[] { "animal", "beast" };
             var themed = pool.Where(e => traits.Any(t => e.CreatureTraits?.HasTraitById(t) == true)).ToArray();
             if (themed.Length > 0) pool = themed;
-            pool = WithoutBarredBosses(pool, run.Threat);
         }
         if (pool.Length == 0) throw new InvalidOperationException("No supported encounter creatures are loaded.");
         int count = (boss ? 1 : 3) + Math.Clamp((run.Threat - 20) / 2, 0, 7);
@@ -56,17 +66,13 @@ public static class FreeplayEncounters
         return setup;
     }
 
-    private static EnemyDefinition[] WithoutBarredBosses(EnemyDefinition[] pool, int threat)
-    {
-        var kept = pool.Where(e => !BarredBosses.Any(b => b.Threat == threat && b.Slug == CreatureSlug.Normalize(e.CreatureName))).ToArray();
-        return kept.Length > 0 ? kept : pool;
-    }
+    private static bool IsSwarm(EnemyDefinition creature) => Swarms.Contains(CreatureSlug.Normalize(creature.CreatureName));
 
     /// <summary>Imported creatures the current freeplay AI can field. Mitflit's printed innate
     /// spells stay on its definition; the existing creature factory gives it supported strikes and
     /// movement even when a printed spell has no registered action.</summary>
     public static EnemyDefinition[] EligibleCreatures(DataManager data) => data.Creatures
-        .Where(e => e.StatBlock.Strikes is { Length: > 0 }
+        .Where(e => (e.StatBlock.Strikes is { Length: > 0 } || IsSwarm(e))
             && e.StatBlock.MaxHP > 0 && e.StatBlock.SpeedInFeet > 0
             && e.StatBlock.CreatureSize <= CreatureSize.Large
             && (e.ImportedSpellcasting == null || CreatureSlug.Normalize(e.CreatureName) == "mitflit"))

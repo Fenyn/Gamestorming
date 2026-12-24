@@ -55,7 +55,12 @@ func _initialize() -> void:
 		return
 	var lines: Array[String] = ["[gd_resource type=\"Resource\" format=3]", "",
 		"[ext_resource type=\"Script\" path=\"res://scripts/fx/SpellVfxLibrary.cs\" id=\"library\"]"]
+	# With --hd-only the older scenes stay as they are, and only the list of effects is written again.
+	var hd_only: bool = OS.get_cmdline_user_args().has("--hd-only")
 	for family: String in FAMILIES:
+		if hd_only:
+			lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '.tscn" id="' + family + '"]')
+			continue
 		var config: Array = FAMILIES[family]
 		var source: PackedScene = load(SOURCE + String(config[0]) + ".tscn") as PackedScene
 		if source == null:
@@ -169,7 +174,8 @@ func _initialize() -> void:
 		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '.tscn" id="' + family + '"]')
 	var link_entries: Array[String] = []
 	for family: String in ["electric", "fire-ray"]:
-		build_link(family)
+		if not hd_only:
+			build_link(family)
 		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '_link.tscn" id="' + family + '_link"]')
 		link_entries.append('"' + family + '": ExtResource("' + family + '_link")')
 	var hd_effects: Array[String] = []

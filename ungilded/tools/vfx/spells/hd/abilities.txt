@@ -189,6 +189,11 @@ frightening-display earth drumming - around emanation6 cracks
 frightening-display+ earth quail - around -
 bloodcurdling-screech occult roar - around emanation6 zigzag
 bloodcurdling-screech+ occult dread - around -
+# These two reach further than the board: 60 and 100 feet.
+baleful-shriek spirit wail - around emanation12
+baleful-shriek+ spirit seized - around -
+primordial-roar primal bellow - around emanation20 cracks
+primordial-roar+ hide dread - around -
 screeching-advance occult roar - around emanation6 rays
 screeching-advance+ occult dread - around -
 # trail: one stride of it at a time, and the + row on each creature run down.
@@ -268,3 +273,266 @@ graffiti-egg light paint - target -
 construct-trap metal snare - tile -
 belly-grease grease grease - around emanation1
 piteous-moan occult roar - around emanation6 ripples
+# Swarms. creature:ability is that creature's own look. space fills the swarm's own space, and the + row shows on each creature caught in it.
+spider-swarm:swarming-bites silk skitter - space space
+spider-swarm:swarming-bites+ venom fangs - space -
+centipede-swarm:swarming-bites amber writhe - space space
+centipede-swarm:swarming-bites+ amber pincers - space -
+army-ant-swarm:swarming-bites ant columns - space space
+army-ant-swarm:swarming-bites+ ant jaws - space -
+rat-swarm:swarming-bites hide scurry - space space
+rat-swarm:swarming-bites+ blood chomp - space -
+scorpion-swarm:swarming-stings toxin tails - space space
+scorpion-swarm:swarming-stings+ toxin stings - space -
+wasp-swarm:swarming-stings wasp buzz - space space
+wasp-swarm:swarming-stings+ wasp needles - space -
+blood-feast blood flutter - space space
+blood-feast+ blood lap - space -
+pinch steel snippers - space space
+pinch+ steel nip - space -
+pry steel wrench - target -
+plaque-burst plaque plaque - around emanation3
+plaque-burst+ plaque coated - around -
+cling ant clinging - target -
+ravenous-bites blood gnash - space space
+ravenous-bites+ blood ravaged - space -
+maddening-gibbers occult gibber - space space
+maddening-gibbers+ occult addled - space -
+devour-all earth devour - trail -
+devour-all+ earth smash - trail - cracks
+# Bigger monsters: what they breathe and throw.
+adamantine-dragon-young:avalanche-breath earth avalanche - aim cone6
+black-dragon-young:breath-weapon acid jet - line line12
+white-dragon-young:breath-weapon frost blizzard - aim cone6
+white-dragon-young:ground-slam earth tremor frost around emanation2 cracks
+white-dragon-young:ground-slam+ earth smash - around -
+chill-breath frost rime - aim cone3
+winter-breath frost blizzard - aim cone3
+devastating-blast void ruin - aim cone6
+dragon-breath fire dragonfire scorch aim cone6
+fireball-breath fire fireball - burst burst4
+freezing-mist-breath frost mistburst - burst burst4
+sandstorm-breath sand sandburst - burst burst3
+sandstorm-wrath sand sandblast - aim cone12
+spit-venom venom mucus - burst burst2
+hair-barrage hide bristles - aim cone3
+painful-cry sound pierce - aim cone6
+painful-cry+ sound addled - aim -
+cast-out spirit expel - around emanation4 heptagram
+cast-out+ spirit unmoored - around -
+breath-poison venom gas - burst burst2
+explosion fire wildburst - around emanation2
+# On the square of the one that was struck.
+spreading-flames fire flareup - tile emanation1
+# What they sing, moan and threaten with. warbling-song reaches 120 feet and infrasonic-moan 30.
+warbling-song illusion warble - around emanation6 petals
+warbling-song+ illusion addled - around -
+staccato-strike illusion staccato - target - zigzag
+infrasonic-moan shadow undertone - around emanation6
+infrasonic-moan+ shadow dread - around -
+soul-scream toxin lament - around emanation2
+soul-scream+ toxin addled - around -
+sustain-soul-scream toxin lament - around emanation2
+sustain-soul-scream+ toxin addled - around -
+# arrive: like around, but where the monster's own Stride ends.
+intimidating-display coral frill - arrive emanation1 rays
+intimidating-display+ coral quail - arrive -
+hellish-revenge fire flames embers self -
+grizzly-arrival frost roar frost around emanation6 rays
+grizzly-arrival+ frost dread - around -
+rattling-spear bone rattle - around emanation6
+rattling-spear+ hide quail - around -
+# Bigger monsters: what they hit with and how they come on. A + row under a hit is what its user shows: trail, each stride before
+# the blow; around, as it starts. ability@strike is the look of one Strike of it. fly: is what crosses to the target first.
+cyclops:swipe amber swath - hit - cracks
+hill-giant:wide-swing hide swath - hit - cracks
+frost-giant:wide-swing frost swath - hit - cracks
+sweeping-axes blood swath - hit -
+sweeping-axes+ steel hewing - around emanation2
+big-swing rock clout - hit - cracks
+berserk-slam blood wallop - hit -
+berserk blood seethe - self -
+hill-giant:throw-rock earth crag - hit fly:rock
+stone-bulwark:throw-rock marble crag - hit fly:marble
+adamantine-dragon-young:throw-rock adamant crag - hit fly:adamant
+create-boulder rock crag - hit fly:boulder
+claw-frenzy earth rake - hit2 - cracks
+claw-frenzy+ earth rake - hit2 - cracks
+chase-prey primal rake - hit -
+chase-prey+ earth dash - trail -
+unstoppable-charge blood rake - hit - cracks
+unstoppable-charge+ earth hooves - trail -
+unstoppable-charge@jaws blood chomp - hit - cracks
+dual-stab steel thrust - hit2 -
+dual-stab+ steel thrust - hit2 -
+roper:strike@strand tendril lash - hit -
+storm-of-tentacles flesh lash - hit - stain
+vine-lash vine lash - hit -
+vine-lash+ vine thrash - around emanation2
+hateful-tide water riptide - hit - ripples
+punishing-momentum venom stinger - hit - stain
+powerful-dive bone swoop - hit - cracks
+shadow-chain void shackle - hit -
+spike-volley bone quills - hit fly:quill
+three-headed-strike blood chomp - hit -
+three-headed-strike@dragon-jaws fire chomp - hit - cracks
+three-headed-strike@goat-horns bone gore - hit -
+aquatic-ambush water breach - hit - ripples
+burrowing-pounce earth breach - hit -
+skittering-assault chitin skewer - hit -
+skittering-assault+ chitin dash - trail -
+stomp earth boot - hit -
+hungry-winds wind inhale - reach - spiral
+hungry-winds@jaws blood chomp - hit -
+flaming-stroke fire firebrand - line line3
+sliding-earth earth crag - hit -
+sliding-earth+ earth landslide - trail -
+heavy-stride clay tread - trail -
+heavy-stride+ clay smash - trail - cracks
+iron-warden:inexorable-march iron tread - trail -
+iron-warden:inexorable-march+ iron clout - trail - cracks
+stone-bulwark:inexorable-march marble tread - trail -
+stone-bulwark:inexorable-march+ marble clout - trail - cracks
+# What the needler's bomb holds goes by its damage. The plain row is for poison and for the sickness.
+generate-bomb venom reek - hit -
+generate-bomb-acid acid burst - hit - stain
+generate-bomb-cold frost burst - hit - hexes
+generate-bomb-electricity storm burst - hit - zigzag
+generate-bomb-fire fire burst - hit - cracks
+# What a hit brings with it, by the Strike.
+irnakurse:strike@tentacle mind mindlash - hit -
+globster:strike@tendril filth slap - hit - stain
+shadow-giant:strike@spiked-chain void shroud - hit -
+shadow-giant:strike@fist void shroud - hit -
+# What the needle held goes by the damage it adds. The plain row is the sickness.
+noxious-needler:strike@syringe filth inject - hit -
+noxious-needler:strike@syringe-poison venom inject - hit -
+noxious-needler:strike@syringe-acid acid inject - hit -
+noxious-needler:strike@syringe-cold frost inject - hit -
+noxious-needler:strike@syringe-electricity storm inject - hit -
+noxious-needler:strike@syringe-fire fire inject - hit -
+tomb-jelly:strike@pseudopod void graven - hit -
+chimera:strike@dragon-jaws fire chomp - hit - cracks
+zecui:strike@spit mucus mired - hit -
+gibbering-mouther:strike@spittle flesh scald - hit - rays
+bogwid:strike@larval-spit filth suckle - hit -
+vescavor-queen:strike@spit blood pheromone - hit -
+# Plays only when the cut takes the hold off.
+cut-free tendril sever - target -
+# An ordinary hit, by kind of damage. Acid has its own splash. The second row is the critical hit.
+hit-slashing steel slit - hit -
+hit-slashing-critical steel slit - hit -
+hit-piercing steel prick - hit -
+hit-piercing-critical steel prick - hit -
+hit-bludgeoning light thump - hit -
+hit-bludgeoning-critical light thump - hit -
+hit-bleed blood weep - hit -
+hit-fire fire singe - hit -
+hit-fire-critical fire singe - hit -
+hit-cold frost singe - hit -
+hit-cold-critical frost singe - hit -
+hit-electricity storm singe - hit -
+hit-electricity-critical storm singe - hit -
+hit-sonic sound singe - hit -
+hit-sonic-critical sound singe - hit -
+hit-force force singe - hit -
+hit-force-critical force singe - hit -
+hit-vitality vitality singe - hit -
+hit-vitality-critical vitality singe - hit -
+hit-void void singe - hit -
+hit-void-critical void singe - hit -
+hit-spirit spirit singe - hit -
+hit-spirit-critical spirit singe - hit -
+hit-mental mind singe - hit -
+hit-mental-critical mind singe - hit -
+hit-poison venom singe - hit -
+hit-poison-critical venom singe - hit -
+# What a monster does to a creature it has just hit or still holds
+choking-pain sand throttle - hit -
+poison-tooth venom lodged - target -
+rend blood rend - hit - stain
+yeti:rend frost rend - hit - hexes
+push-or-pull-10-feet water backwash - target -
+push-or-pull-5-feet water backwash - target -
+ochre-jelly:constrict acid coil - reach -
+salamander:constrict fire coil - reach - cracks
+tentacle-transfer toxin tethers - target -
+mandibles chitin chomp - hit -
+opportune-snack chitin chomp - hit - stain
+pharyngeal-jaws flesh gullet - hit -
+pierce-armor iron prise - hit - cracks
+pull-the-strands tendril haul - around -
+pull-the-strands+ tendril yank - around -
+envelop shadow shroud - target -
+predatory-grab scale grasp - target -
+# What a monster does on somebody else's turn
+reactive-gnaw flesh chomp - hit -
+retaliatory-strike frost wallop - hit -
+freezing-blood frost spurt - target -
+living-landslide:crumble earth founder - self -
+stone-mauler:crumble rock founder - self -
+furious-flailing blood rake - hit -
+furious-flailing+ fire fling - around -
+furious-roar fire fling - self -
+vigorous-shake acid fling - self -
+pus-burst mucus pus - target -
+biting-snakes venom snakebites - hit -
+reactive-lash tendril lash - hit -
+twisting-tail venom swath - hit -
+savage venom stinger - hit -
+skittering-reposition chitin dash - trail -
+sweeping-hook steel cleave - hit -
+ogre-boss:trip steel tumble - target -
+deadly-cleave blood swath - hit - stain
+wing-deflection sand ricochet - self -
+swat-projectile rock ricochet - self -
+catch-rock rock ricochet - self -
+hop-dodge wood sidestep - self -
+resilient-form adamant plating - self -
+flash-of-insight amber insight - self -
+chipping-scales scale shed - self -
+animal-shield water cover - self -
+speakers-privilege water cover - self -
+electric-reflexes storm jolt - target -
+trip-up illusion tumble - target -
+preserve-prey void undying - target -
+blighted-consumption filth queasy - target -
+ambush water breach - hit - ripples
+cinder-dispersal fire cinders - around emanation4
+# Gazes that turn to stone
+focus-gaze amber stare - around -
+focus-gaze+ rock petrify - around -
+basilisk:petrifying-gaze venom stare - around -
+basilisk:petrifying-gaze+ rock petrify - around -
+petrifying-glance venom stare - around -
+petrifying-glance+ rock petrify - around -
+# What a monster does for itself or its side
+armor-of-flames fire mantle - self -
+bellowing-command hide roar - around emanation2
+bellowing-command+ metal spur - around -
+blood-soak blood soak - self -
+bound-in-death jelly slather - target -
+chaotic-spawning chitin rattle - around emanation2
+chaotic-spawning+ chitin swell - around -
+feeding-time blood rattle - around emanation2
+feeding-time+ blood gnash - around -
+drench water douse - around emanation1
+tidal-master:drench water douse - around emanation2
+extend-strands tendril strands - self -
+forced-regeneration flesh regrow - self -
+shed-armor flesh regrow - self -
+generals-cry blood shout - aim -
+generals-cry+ blood dread - aim -
+generals-cry-stride metal dash - trail -
+ground-manipulation clay mire - self -
+harden-chitin iron plating - self -
+hush sound stillness - self -
+shadowcloak shadow cloak - self -
+swim-together water dash - trail ripples
+# Answers and frights that are always on
+alchemical-rupture acid glassburst - around emanation1
+sacred-wrappings divine bandage - target -
+divine-revulsion blood quail - self -
+# A new creature joins the fight
+summon-steed fire charger - tile -
+split amber bud - tile -

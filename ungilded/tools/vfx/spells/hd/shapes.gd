@@ -43,6 +43,22 @@ const MATERIALS: Dictionary = {
 	"scale": {"light": [Color(0.08, 0.16, 0.04), Color(0.42, 0.62, 0.18), Color(0.94, 1.0, 0.62)], "solid": [Color(0.05, 0.1, 0.04), Color(0.24, 0.4, 0.13), Color(0.72, 0.8, 0.38)], "mote": 2, "matter": "smoke", "accent": "motes", "hard": true},
 	"grease": {"light": [Color(0.3, 0.2, 0.05), Color(0.86, 0.66, 0.24), Color(1.0, 0.96, 0.74)], "solid": [Color(0.2, 0.14, 0.05), Color(0.62, 0.48, 0.2), Color(0.98, 0.9, 0.6)], "mote": 0, "matter": "liquid", "accent": "bubbles", "hard": false},
 	"filth": {"light": [Color(0.16, 0.14, 0.03), Color(0.6, 0.56, 0.16), Color(0.95, 0.94, 0.6)], "solid": [Color(0.1, 0.08, 0.03), Color(0.36, 0.33, 0.1), Color(0.8, 0.8, 0.42)], "mote": 0, "matter": "liquid", "accent": "bubbles", "hard": false},
+	"venom": {"light": [Color(0.04, 0.2, 0.12), Color(0.42, 0.86, 0.3), Color(0.94, 1.0, 0.76)], "solid": [Color(0.03, 0.12, 0.09), Color(0.24, 0.52, 0.2), Color(0.8, 0.96, 0.52)], "mote": 0, "matter": "liquid", "accent": "bubbles", "hard": false},
+	"toxin": {"light": [Color(0.2, 0.03, 0.3), Color(0.74, 0.3, 0.95), Color(0.98, 0.86, 1.0)], "solid": [Color(0.13, 0.03, 0.19), Color(0.5, 0.18, 0.66), Color(0.92, 0.7, 1.0)], "mote": 0, "matter": "liquid", "accent": "bubbles", "hard": false},
+	"amber": {"light": [Color(0.34, 0.12, 0.02), Color(1.0, 0.56, 0.12), Color(1.0, 0.95, 0.66)], "solid": [Color(0.22, 0.08, 0.03), Color(0.74, 0.36, 0.08), Color(1.0, 0.84, 0.42)], "mote": 0, "matter": "liquid", "accent": "drops", "hard": false},
+	"wasp": {"light": [Color(0.36, 0.2, 0.0), Color(1.0, 0.8, 0.12), Color(1.0, 1.0, 0.8)], "solid": [Color(0.2, 0.12, 0.02), Color(0.94, 0.7, 0.1), Color(1.0, 0.96, 0.6)], "mote": 3, "matter": "mist", "accent": "streaks", "hard": true},
+	"plaque": {"light": [Color(0.42, 0.38, 0.26), Color(0.9, 0.86, 0.66), Color(1.0, 1.0, 0.92)], "solid": [Color(0.5, 0.47, 0.36), Color(0.9, 0.87, 0.7), Color(1.0, 1.0, 0.94)], "mote": 2, "matter": "smoke", "accent": "bones", "hard": false},
+	"ant": {"light": [Color(0.3, 0.08, 0.03), Color(0.95, 0.42, 0.16), Color(1.0, 0.92, 0.7)], "solid": [Color(0.18, 0.07, 0.05), Color(0.6, 0.26, 0.12), Color(0.98, 0.76, 0.48)], "mote": 2, "matter": "smoke", "accent": "motes", "hard": true},
+	"rock": {"light": [Color(0.26, 0.24, 0.24), Color(0.72, 0.68, 0.64), Color(1, 0.98, 0.92)], "solid": [Color(0.12, 0.12, 0.14), Color(0.42, 0.42, 0.45), Color(0.82, 0.82, 0.82)], "mote": 2, "matter": "smoke", "accent": "rubble", "hard": true},
+	"marble": {"light": [Color(0.34, 0.34, 0.36), Color(0.84, 0.84, 0.8), Color(1, 1, 0.96)], "solid": [Color(0.3, 0.33, 0.36), Color(0.7, 0.72, 0.71), Color(1, 0.98, 0.92)], "mote": 2, "matter": "smoke", "accent": "rubble", "hard": true},
+	"adamant": {"light": [Color(0.1, 0.18, 0.24), Color(0.45, 0.68, 0.76), Color(0.95, 1, 1)], "solid": [Color(0.07, 0.09, 0.12), Color(0.25, 0.29, 0.35), Color(0.62, 0.72, 0.78)], "mote": 2, "matter": "smoke", "accent": "rubble", "hard": true},
+	"clay": {"light": [Color(0.36, 0.1, 0.05), Color(0.95, 0.46, 0.3), Color(1, 0.88, 0.74)], "solid": [Color(0.24, 0.08, 0.06), Color(0.62, 0.28, 0.2), Color(0.94, 0.6, 0.46)], "mote": 2, "matter": "smoke", "accent": "rubble", "hard": true},
+	"iron": {"light": [Color(0.14, 0.15, 0.36), Color(0.52, 0.56, 0.95), Color(1, 0.94, 0.74)], "solid": [Color(0.08, 0.08, 0.16), Color(0.27, 0.28, 0.45), Color(0.68, 0.72, 0.9)], "mote": 2, "matter": "smoke", "accent": "sparks", "hard": true},
+	"tendril": {"light": [Color(0.3, 0.2, 0.14), Color(0.86, 0.68, 0.52), Color(1, 0.95, 0.86)], "solid": [Color(0.2, 0.14, 0.12), Color(0.52, 0.4, 0.34), Color(0.9, 0.76, 0.68)], "mote": 0, "matter": "liquid", "accent": "drops", "hard": false},
+	"flesh": {"light": [Color(0.4, 0.1, 0.2), Color(1, 0.5, 0.6), Color(1, 0.92, 0.9)], "solid": [Color(0.3, 0.1, 0.17), Color(0.76, 0.42, 0.5), Color(1, 0.78, 0.78)], "mote": 0, "matter": "liquid", "accent": "drops", "hard": false},
+	"vine": {"light": [Color(0.12, 0.2, 0.04), Color(0.55, 0.74, 0.2), Color(0.98, 1, 0.7)], "solid": [Color(0.13, 0.09, 0.05), Color(0.36, 0.3, 0.12), Color(0.62, 0.68, 0.26)], "mote": 0, "matter": "smoke", "accent": "leaves", "hard": false},
+	"chitin": {"light": [Color(0.34, 0.08, 0.14), Color(0.94, 0.46, 0.52), Color(1, 0.92, 0.8)], "solid": [Color(0.2, 0.08, 0.12), Color(0.5, 0.26, 0.31), Color(0.96, 0.8, 0.66)], "mote": 2, "matter": "smoke", "accent": "rubble", "hard": true},
+	"mucus": {"light": [Color(0.3, 0.32, 0.14), Color(0.8, 0.84, 0.48), Color(1.0, 1.0, 0.88)], "solid": [Color(0.24, 0.24, 0.12), Color(0.66, 0.68, 0.4), Color(0.98, 1.0, 0.84)], "mote": 0, "matter": "liquid", "accent": "bubbles", "hard": false},
 	"silk": {"solid": [Color(0.3, 0.3, 0.36), Color(0.7, 0.72, 0.8), Color(1.0, 1.0, 1.0)], "mote": 0, "matter": "mist", "accent": "threads", "hard": false},
 }
 
@@ -60,11 +76,23 @@ static func compose(k: Kit, look: Dictionary) -> void:
 	var moves: Script = load("res://tools/vfx/spells/hd/moves.gd")
 	var monsters: Script = load("res://tools/vfx/spells/hd/monsters.gd")
 	var tricks: Script = load("res://tools/vfx/spells/hd/tricks.gd")
+	var swarms: Script = load("res://tools/vfx/spells/hd/swarms.gd")
+	var shouts: Script = load("res://tools/vfx/spells/hd/shouts.gd")
+	var breaths: Script = load("res://tools/vfx/spells/hd/breaths.gd")
+	var clouds: Script = load("res://tools/vfx/spells/hd/clouds.gd")
+	var dins: Script = load("res://tools/vfx/spells/hd/dins.gd")
+	var blows: Script = load("res://tools/vfx/spells/hd/blows.gd")
+	var rushes: Script = load("res://tools/vfx/spells/hd/rushes.gd")
+	var riders: Script = load("res://tools/vfx/spells/hd/riders.gd")
+	var hits: Script = load("res://tools/vfx/spells/hd/hits.gd")
+	var holds: Script = load("res://tools/vfx/spells/hd/holds.gd")
+	var answers: Script = load("res://tools/vfx/spells/hd/answers.gd")
+	var helps: Script = load("res://tools/vfx/spells/hd/helps.gd")
 	var parts: Script = load("res://tools/vfx/spells/hd/parts.gd")
 	var m: Dictionary = material(look["material"])
 	m["floor"] = look.get("floor", "round")
 	m["turn"] = look.get("turn", 0.0)
-	for library: Script in [here, forms, styles, feats, moves, monsters, tricks]:
+	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps]:
 		if owns(library, look["shape"]):
 			library.call(look["shape"], k, m, look)
 	for part: String in look.get("parts", []):

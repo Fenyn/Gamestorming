@@ -11,7 +11,7 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// Start-beat check: the director started at each of <see cref="JumpBeats"/> skips the earlier
-/// encounters in order and starts on that beat with the spectacles where the full director run had
+/// encounters in order and starts on that beat with the book where the full director run had
 /// them. With the real runner the start beat's encounter prepares, the hero tokens glow from that
 /// wardrobe, and the journal and the Player's HP match what the skipped encounters leave.
 /// </summary>
@@ -19,16 +19,16 @@ public partial class StoryFlowSpike
 {
     /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4, both inside the
     /// Field beat.</summary>
-    [Export] public int[] JumpBeats { get; set; } = { 4, 14 };
+    [Export] public int[] JumpBeats { get; set; } = { 4, 13 };
 
-    /// <summary>Who has the spectacles as each beat starts in the full director run.</summary>
+    /// <summary>Who has the book as each beat starts in the full director run.</summary>
     private readonly Dictionary<int, (AccessoryState Friend, AccessoryState Player)> _wardrobeAtBeat = new();
 
     private void RecordWardrobeAtBeats(PrologueDirector director) =>
-        director.BeatStarted += (index, _) => _wardrobeAtBeat[index] = SpectaclesOf(director.Wardrobe);
+        director.BeatStarted += (index, _) => _wardrobeAtBeat[index] = BookOf(director.Wardrobe);
 
-    private static (AccessoryState Friend, AccessoryState Player) SpectaclesOf(Wardrobe wardrobe) =>
-        (wardrobe.StateOf(Friend, Spectacles), wardrobe.StateOf(Player, Spectacles));
+    private static (AccessoryState Friend, AccessoryState Player) BookOf(Wardrobe wardrobe) =>
+        (wardrobe.StateOf(Friend, Book), wardrobe.StateOf(Player, Book));
 
     private async Task CheckStartBeats()
     {
@@ -74,7 +74,7 @@ public partial class StoryFlowSpike
         director.BeatStarted += (index, _) =>
         {
             started.Add(index);
-            atStart ??= SpectaclesOf(director.Wardrobe);
+            atStart ??= BookOf(director.Wardrobe);
         };
         var run = director.RunAsync(beat);
         for (float waited = 0; !run.IsCompleted && waited < RunTimeoutSeconds; waited += (float)GetProcessDeltaTime())
@@ -93,7 +93,7 @@ public partial class StoryFlowSpike
         Check($"start at beat {beat}: skips {skips.Count} encounters, then prepares Encounter {encounter}",
             stub.Calls.Take(skips.Count + 1).SequenceEqual(skips.Append($"prepare {encounter}")));
         bool known = _wardrobeAtBeat.TryGetValue(beat, out var full);
-        Check($"start at beat {beat}: spectacles {atStart} as in the full run ({(known ? full.ToString() : "not recorded")})",
+        Check($"start at beat {beat}: book {atStart} as in the full run ({(known ? full.ToString() : "not recorded")})",
             known && atStart.Equals(full));
         director.QueueFree();
         await NextFrame();
@@ -124,7 +124,7 @@ public partial class StoryFlowSpike
             Check($"start at beat {beat}: token glow follows the wardrobe (Friend {friend.GlowLit}, Player {player.GlowLit})",
                 friend.GlowLit == (full.Friend != AccessoryState.Hidden)
                 && player.GlowLit == (full.Player != AccessoryState.Hidden)
-                && (full.Player != AccessoryState.Worn || IsWorn(player)));
+                && (full.Player != AccessoryState.Carried || IsCarried(player)));
         else Check($"start at beat {beat}: both hero tokens exist", false);
 
         bool afterE2 = encounter > 2;

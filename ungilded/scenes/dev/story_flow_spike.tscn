@@ -12,7 +12,6 @@
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter.tres" id="s_1"]
 [ext_resource type="Resource" path="res://assets/story/scene2_rat_encounter.tres" id="s_2"]
 [ext_resource type="Resource" path="res://assets/story/s3_sluice.tres" id="s_sluice"]
-[ext_resource type="Resource" path="res://assets/story/s4_spectacles.tres" id="s_spectacles"]
 [ext_resource type="Resource" path="res://assets/story/scene4_dead_truthseeker.tres" id="s_4"]
 [ext_resource type="Resource" path="res://assets/story/scene5_flanking.tres" id="s_5"]
 [ext_resource type="Resource" path="res://assets/story/s7_dagger.tres" id="s_dagger"]
@@ -29,7 +28,7 @@
 
 [node name="StoryFlowSpike" type="Node"]
 script = ExtResource("1_spike")
-Sequences = Array[ExtResource("2_seq")]([ExtResource("s_intro"), ExtResource("s_1"), ExtResource("s_2"), ExtResource("s_sluice"), ExtResource("s_spectacles"), ExtResource("s_4"), ExtResource("s_5"), ExtResource("s_dagger"), ExtResource("s_journal"), ExtResource("s_hatch"), ExtResource("s_gate"), ExtResource("s_7"), ExtResource("s_e1"), ExtResource("s_e4_half"), ExtResource("s_e4_quarter"), ExtResource("s_e4_victory"), ExtResource("s_e4_closing"), ExtResource("s_shut")])
+Sequences = Array[ExtResource("2_seq")]([ExtResource("s_intro"), ExtResource("s_1"), ExtResource("s_2"), ExtResource("s_sluice"), ExtResource("s_4"), ExtResource("s_5"), ExtResource("s_dagger"), ExtResource("s_journal"), ExtResource("s_hatch"), ExtResource("s_gate"), ExtResource("s_7"), ExtResource("s_e1"), ExtResource("s_e4_half"), ExtResource("s_e4_quarter"), ExtResource("s_e4_victory"), ExtResource("s_e4_closing"), ExtResource("s_shut")])
 Portraits = Array[ExtResource("3_portraits")]([ExtResource("p_player"), ExtResource("p_friend")])
 PrologueScene = ExtResource("4_prologue")
 TitleScene = ExtResource("5_title")

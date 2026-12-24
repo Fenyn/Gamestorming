@@ -70,9 +70,12 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blood-vendetta.tscn" id="hd-blood-vendetta"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blur.tscn" id="hd-blur"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-acid.tscn" id="hd-bolt-acid"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-adamant.tscn" id="hd-bolt-adamant"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-arcane.tscn" id="hd-bolt-arcane"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-blob.tscn" id="hd-bolt-blob"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-blood.tscn" id="hd-bolt-blood"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-bolt.tscn" id="hd-bolt-bolt"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-boulder.tscn" id="hd-bolt-boulder"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-divine.tscn" id="hd-bolt-divine"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-drain-divine.tscn" id="hd-bolt-drain-divine"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-drain-fire.tscn" id="hd-bolt-drain-fire"]
@@ -85,11 +88,18 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-fire.tscn" id="hd-bolt-fire"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-force.tscn" id="hd-bolt-force"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-frost.tscn" id="hd-bolt-frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-gust.tscn" id="hd-bolt-gust"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-log.tscn" id="hd-bolt-log"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-marble.tscn" id="hd-bolt-marble"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-metal.tscn" id="hd-bolt-metal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-occult.tscn" id="hd-bolt-occult"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-primal.tscn" id="hd-bolt-primal"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-quill.tscn" id="hd-bolt-quill"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-rock.tscn" id="hd-bolt-rock"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-sand.tscn" id="hd-bolt-sand"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-shadow.tscn" id="hd-bolt-shadow"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-spear.tscn" id="hd-bolt-spear"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-spike.tscn" id="hd-bolt-spike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-spirit.tscn" id="hd-bolt-spirit"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-stone.tscn" id="hd-bolt-stone"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-void.tscn" id="hd-bolt-void"]
@@ -184,45 +194,90 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/false-vitality.tscn" id="hd-false-vitality"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/fear-the-sun.tscn" id="hd-fear-the-sun"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feast-of-ashes.tscn" id="hd-feast-of-ashes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-adamantine-dragon-young-avalanche-breath.tscn" id="hd-feat-adamantine-dragon-young-avalanche-breath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-adamantine-dragon-young-throw-rock.tscn" id="hd-feat-adamantine-dragon-young-throw-rock"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-administer-first-aid.tscn" id="hd-feat-administer-first-aid"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-advanced-weaponry.tscn" id="hd-feat-advanced-weaponry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-advantageous-assault.tscn" id="hd-feat-advantageous-assault"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-alchemical-rupture.tscn" id="hd-feat-alchemical-rupture"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ambush.tscn" id="hd-feat-ambush"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-analyze-weakness.tscn" id="hd-feat-analyze-weakness"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-animal-shield.tscn" id="hd-feat-animal-shield"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-anoint-ally.tscn" id="hd-feat-anoint-ally"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-apply-poison.tscn" id="hd-feat-apply-poison"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-aquatic-ambush.tscn" id="hd-feat-aquatic-ambush"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-arcane-cascade.tscn" id="hd-feat-arcane-cascade"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-armor-of-flames.tscn" id="hd-feat-armor-of-flames"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-army-ant-swarm-swarming-bites-2.tscn" id="hd-feat-army-ant-swarm-swarming-bites-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-army-ant-swarm-swarming-bites.tscn" id="hd-feat-army-ant-swarm-swarming-bites"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-assisting-shot.tscn" id="hd-feat-assisting-shot"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-avenging-bite.tscn" id="hd-feat-avenging-bite"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-baleful-glow-2.tscn" id="hd-feat-baleful-glow-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-baleful-glow.tscn" id="hd-feat-baleful-glow"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-baleful-shriek-2.tscn" id="hd-feat-baleful-shriek-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-baleful-shriek.tscn" id="hd-feat-baleful-shriek"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bark-orders-2.tscn" id="hd-feat-bark-orders-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bark-orders.tscn" id="hd-feat-bark-orders"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-basilisk-petrifying-gaze-2.tscn" id="hd-feat-basilisk-petrifying-gaze-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-basilisk-petrifying-gaze.tscn" id="hd-feat-basilisk-petrifying-gaze"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-battle-assessment.tscn" id="hd-feat-battle-assessment"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-battle-cry-2.tscn" id="hd-feat-battle-cry-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-battle-cry.tscn" id="hd-feat-battle-cry"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bellowing-command-2.tscn" id="hd-feat-bellowing-command-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bellowing-command.tscn" id="hd-feat-bellowing-command"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-belly-grease.tscn" id="hd-feat-belly-grease"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-berserk-slam.tscn" id="hd-feat-berserk-slam"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-berserk.tscn" id="hd-feat-berserk"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bespell-strikes.tscn" id="hd-feat-bespell-strikes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-big-swing.tscn" id="hd-feat-big-swing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-biting-snakes.tscn" id="hd-feat-biting-snakes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-black-dragon-young-breath-weapon.tscn" id="hd-feat-black-dragon-young-breath-weapon"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bleed-out.tscn" id="hd-feat-bleed-out"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blighted-consumption.tscn" id="hd-feat-blighted-consumption"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blood-drain.tscn" id="hd-feat-blood-drain"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blood-feast-2.tscn" id="hd-feat-blood-feast-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blood-feast.tscn" id="hd-feat-blood-feast"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blood-frenzy.tscn" id="hd-feat-blood-frenzy"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-blood-soak.tscn" id="hd-feat-blood-soak"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bloodcurdling-screech-2.tscn" id="hd-feat-bloodcurdling-screech-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bloodcurdling-screech.tscn" id="hd-feat-bloodcurdling-screech"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bogwid-strike-larval-spit.tscn" id="hd-feat-bogwid-strike-larval-spit"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-boost-eidolon.tscn" id="hd-feat-boost-eidolon"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-boulder-roll.tscn" id="hd-feat-boulder-roll"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-bound-in-death.tscn" id="hd-feat-bound-in-death"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-braggarts-boast-2.tscn" id="hd-feat-braggarts-boast-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-braggarts-boast.tscn" id="hd-feat-braggarts-boast"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-breath-poison.tscn" id="hd-feat-breath-poison"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-brutal-crush.tscn" id="hd-feat-brutal-crush"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-brutish-shove.tscn" id="hd-feat-brutish-shove"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-burrowing-pounce.tscn" id="hd-feat-burrowing-pounce"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-call-wizardly-tools.tscn" id="hd-feat-call-wizardly-tools"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-capturing-grab.tscn" id="hd-feat-capturing-grab"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cast-down.tscn" id="hd-feat-cast-down"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cast-out-2.tscn" id="hd-feat-cast-out-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cast-out.tscn" id="hd-feat-cast-out"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-catch-rock.tscn" id="hd-feat-catch-rock"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cats-luck.tscn" id="hd-feat-cats-luck"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-caustic-mucus.tscn" id="hd-feat-caustic-mucus"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-centipede-swarm-swarming-bites-2.tscn" id="hd-feat-centipede-swarm-swarming-bites-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-centipede-swarm-swarming-bites.tscn" id="hd-feat-centipede-swarm-swarming-bites"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chalice.tscn" id="hd-feat-chalice"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-challenging-shriek-2.tscn" id="hd-feat-challenging-shriek-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-challenging-shriek.tscn" id="hd-feat-challenging-shriek"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-channel-smite.tscn" id="hd-feat-channel-smite"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chaotic-spawning-2.tscn" id="hd-feat-chaotic-spawning-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chaotic-spawning.tscn" id="hd-feat-chaotic-spawning"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chase-prey-2.tscn" id="hd-feat-chase-prey-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chase-prey.tscn" id="hd-feat-chase-prey"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chill-breath.tscn" id="hd-feat-chill-breath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chimera-strike-dragon-jaws.tscn" id="hd-feat-chimera-strike-dragon-jaws"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-chipping-scales.tscn" id="hd-feat-chipping-scales"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-choking-pain.tscn" id="hd-feat-choking-pain"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cinder-dispersal.tscn" id="hd-feat-cinder-dispersal"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-claw-frenzy-2.tscn" id="hd-feat-claw-frenzy-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-claw-frenzy.tscn" id="hd-feat-claw-frenzy"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-clawed-feet.tscn" id="hd-feat-clawed-feet"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cling.tscn" id="hd-feat-cling"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-coil.tscn" id="hd-feat-coil"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-combat-assessment.tscn" id="hd-feat-combat-assessment"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-combat-grab.tscn" id="hd-feat-combat-grab"]
@@ -233,14 +288,21 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-construct-trap.tscn" id="hd-feat-construct-trap"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-consume-flesh.tscn" id="hd-feat-consume-flesh"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-courageous-anthem.tscn" id="hd-feat-courageous-anthem"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-create-boulder.tscn" id="hd-feat-create-boulder"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cut-free.tscn" id="hd-feat-cut-free"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-cyclops-swipe.tscn" id="hd-feat-cyclops-swipe"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dazing-blow.tscn" id="hd-feat-dazing-blow"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-deadly-aim.tscn" id="hd-feat-deadly-aim"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-deadly-cleave.tscn" id="hd-feat-deadly-cleave"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-death-frenzy.tscn" id="hd-feat-death-frenzy"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-death-roll.tscn" id="hd-feat-death-roll"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-demoralize-2.tscn" id="hd-feat-demoralize-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-demoralize.tscn" id="hd-feat-demoralize"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-detonating-spell.tscn" id="hd-feat-detonating-spell"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-devastating-blast.tscn" id="hd-feat-devastating-blast"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-devoted-guardian.tscn" id="hd-feat-devoted-guardian"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-devour-all-2.tscn" id="hd-feat-devour-all-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-devour-all.tscn" id="hd-feat-devour-all"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dimensional-assault.tscn" id="hd-feat-dimensional-assault"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-disarm.tscn" id="hd-feat-disarm"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-disarming-stance.tscn" id="hd-feat-disarming-stance"]
@@ -248,63 +310,145 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-disgusting-demise.tscn" id="hd-feat-disgusting-demise"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-diverting-vortex.tscn" id="hd-feat-diverting-vortex"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-divine-infusion.tscn" id="hd-feat-divine-infusion"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-divine-revulsion.tscn" id="hd-feat-divine-revulsion"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-double-shot.tscn" id="hd-feat-double-shot"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-double-slice.tscn" id="hd-feat-double-slice"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-drag.tscn" id="hd-feat-drag"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dragging-strike.tscn" id="hd-feat-dragging-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dragon-breath.tscn" id="hd-feat-dragon-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dragons-rage-breath.tscn" id="hd-feat-dragons-rage-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-drain-bonded-item.tscn" id="hd-feat-drain-bonded-item"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-drain-familiar.tscn" id="hd-feat-drain-familiar"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-drench.tscn" id="hd-feat-drench"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-drink-blood.tscn" id="hd-feat-drink-blood"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dual-handed-assault.tscn" id="hd-feat-dual-handed-assault"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dual-stab-2.tscn" id="hd-feat-dual-stab-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dual-stab.tscn" id="hd-feat-dual-stab"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-dueling-parry.tscn" id="hd-feat-dueling-parry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-eat-fortune.tscn" id="hd-feat-eat-fortune"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-eidolon-strike.tscn" id="hd-feat-eidolon-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-electric-reflexes.tscn" id="hd-feat-electric-reflexes"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-elemental-explosion.tscn" id="hd-feat-elemental-explosion"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-energy-ablation.tscn" id="hd-feat-energy-ablation"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-energy-ward.tscn" id="hd-feat-energy-ward"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-engulf-2.tscn" id="hd-feat-engulf-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-engulf.tscn" id="hd-feat-engulf"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-envelop.tscn" id="hd-feat-envelop"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-everstand-stance.tscn" id="hd-feat-everstand-stance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-everstand-strike.tscn" id="hd-feat-everstand-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-evolution-surge.tscn" id="hd-feat-evolution-surge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-exacting-strike.tscn" id="hd-feat-exacting-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-exploit-vulnerability.tscn" id="hd-feat-exploit-vulnerability"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-explosion.tscn" id="hd-feat-explosion"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-explosive-arrival.tscn" id="hd-feat-explosive-arrival"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-extend-strands.tscn" id="hd-feat-extend-strands"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-fanes-fourberie.tscn" id="hd-feat-fanes-fourberie"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-feather-fan-dustup.tscn" id="hd-feat-feather-fan-dustup"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-feeding-time-2.tscn" id="hd-feat-feeding-time-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-feeding-time.tscn" id="hd-feat-feeding-time"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-feint.tscn" id="hd-feat-feint"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-filth-wave.tscn" id="hd-feat-filth-wave"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-final-spite.tscn" id="hd-feat-final-spite"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-fireball-breath.tscn" id="hd-feat-fireball-breath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-flaming-stroke.tscn" id="hd-feat-flaming-stroke"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-flash-of-insight.tscn" id="hd-feat-flash-of-insight"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-flurry-of-blows-2.tscn" id="hd-feat-flurry-of-blows-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-flurry-of-blows.tscn" id="hd-feat-flurry-of-blows"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-focus-gaze-2.tscn" id="hd-feat-focus-gaze-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-focus-gaze.tscn" id="hd-feat-focus-gaze"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-forced-regeneration.tscn" id="hd-feat-forced-regeneration"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-form-strike.tscn" id="hd-feat-form-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-freezing-blood.tscn" id="hd-feat-freezing-blood"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-freezing-mist-breath.tscn" id="hd-feat-freezing-mist-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-frightening-display-2.tscn" id="hd-feat-frightening-display-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-frightening-display.tscn" id="hd-feat-frightening-display"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-frost-giant-wide-swing.tscn" id="hd-feat-frost-giant-wide-swing"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-furious-finish-throw.tscn" id="hd-feat-furious-finish-throw"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-furious-finish.tscn" id="hd-feat-furious-finish"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-furious-flailing-2.tscn" id="hd-feat-furious-flailing-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-furious-flailing.tscn" id="hd-feat-furious-flailing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-furious-roar.tscn" id="hd-feat-furious-roar"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-gallop.tscn" id="hd-feat-gallop"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generals-cry-2.tscn" id="hd-feat-generals-cry-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generals-cry-stride.tscn" id="hd-feat-generals-cry-stride"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generals-cry.tscn" id="hd-feat-generals-cry"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generate-bomb-acid.tscn" id="hd-feat-generate-bomb-acid"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generate-bomb-cold.tscn" id="hd-feat-generate-bomb-cold"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generate-bomb-electricity.tscn" id="hd-feat-generate-bomb-electricity"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generate-bomb-fire.tscn" id="hd-feat-generate-bomb-fire"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-generate-bomb.tscn" id="hd-feat-generate-bomb"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ghost-dodge.tscn" id="hd-feat-ghost-dodge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ghost-wrangler.tscn" id="hd-feat-ghost-wrangler"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-giants-stature.tscn" id="hd-feat-giants-stature"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-gibbering-mouther-strike-spittle.tscn" id="hd-feat-gibbering-mouther-strike-spittle"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-globster-strike-tendril.tscn" id="hd-feat-globster-strike-tendril"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-gnashing-grip.tscn" id="hd-feat-gnashing-grip"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-gnaw.tscn" id="hd-feat-gnaw"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-goblin-song-2.tscn" id="hd-feat-goblin-song-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-goblin-song.tscn" id="hd-feat-goblin-song"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-graffiti-egg.tscn" id="hd-feat-graffiti-egg"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-grizzly-arrival-2.tscn" id="hd-feat-grizzly-arrival-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-grizzly-arrival.tscn" id="hd-feat-grizzly-arrival"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ground-manipulation.tscn" id="hd-feat-ground-manipulation"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-haft-strike.tscn" id="hd-feat-haft-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-haft-striker-stance.tscn" id="hd-feat-haft-striker-stance"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hair-barrage.tscn" id="hd-feat-hair-barrage"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-harden-chitin.tscn" id="hd-feat-harden-chitin"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hateful-tide.tscn" id="hd-feat-hateful-tide"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-haul-away.tscn" id="hd-feat-haul-away"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-head-stomp.tscn" id="hd-feat-head-stomp"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-heavy-stride-2.tscn" id="hd-feat-heavy-stride-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-heavy-stride.tscn" id="hd-feat-heavy-stride"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hellfire-breath.tscn" id="hd-feat-hellfire-breath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hellish-revenge.tscn" id="hd-feat-hellish-revenge"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hill-giant-throw-rock.tscn" id="hd-feat-hill-giant-throw-rock"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hill-giant-wide-swing.tscn" id="hd-feat-hill-giant-wide-swing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-bleed.tscn" id="hd-feat-hit-bleed"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-bludgeoning-critical.tscn" id="hd-feat-hit-bludgeoning-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-bludgeoning.tscn" id="hd-feat-hit-bludgeoning"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-cold-critical.tscn" id="hd-feat-hit-cold-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-cold.tscn" id="hd-feat-hit-cold"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-electricity-critical.tscn" id="hd-feat-hit-electricity-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-electricity.tscn" id="hd-feat-hit-electricity"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-fire-critical.tscn" id="hd-feat-hit-fire-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-fire.tscn" id="hd-feat-hit-fire"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-force-critical.tscn" id="hd-feat-hit-force-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-force.tscn" id="hd-feat-hit-force"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-mental-critical.tscn" id="hd-feat-hit-mental-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-mental.tscn" id="hd-feat-hit-mental"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-piercing-critical.tscn" id="hd-feat-hit-piercing-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-piercing.tscn" id="hd-feat-hit-piercing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-poison-critical.tscn" id="hd-feat-hit-poison-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-poison.tscn" id="hd-feat-hit-poison"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-slashing-critical.tscn" id="hd-feat-hit-slashing-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-slashing.tscn" id="hd-feat-hit-slashing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-sonic-critical.tscn" id="hd-feat-hit-sonic-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-sonic.tscn" id="hd-feat-hit-sonic"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-spirit-critical.tscn" id="hd-feat-hit-spirit-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-spirit.tscn" id="hd-feat-hit-spirit"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-vitality-critical.tscn" id="hd-feat-hit-vitality-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-vitality.tscn" id="hd-feat-hit-vitality"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-void-critical.tscn" id="hd-feat-hit-void-critical"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-void.tscn" id="hd-feat-hit-void"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-homunculus-poison.tscn" id="hd-feat-homunculus-poison"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hop-dodge.tscn" id="hd-feat-hop-dodge"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hungry-winds-jaws.tscn" id="hd-feat-hungry-winds-jaws"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hungry-winds.tscn" id="hd-feat-hungry-winds"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hunt-prey.tscn" id="hd-feat-hunt-prey"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hunted-fear-2.tscn" id="hd-feat-hunted-fear-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hunted-fear.tscn" id="hd-feat-hunted-fear"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hunters-aim.tscn" id="hd-feat-hunters-aim"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hush.tscn" id="hd-feat-hush"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-infrasonic-moan-2.tscn" id="hd-feat-infrasonic-moan-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-infrasonic-moan.tscn" id="hd-feat-infrasonic-moan"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-inner-strength.tscn" id="hd-feat-inner-strength"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-inspiring-marshal-stance.tscn" id="hd-feat-inspiring-marshal-stance"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-intimidating-display-2.tscn" id="hd-feat-intimidating-display-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-intimidating-display.tscn" id="hd-feat-intimidating-display"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-intimidating-strike.tscn" id="hd-feat-intimidating-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-irnakurse-strike-tentacle.tscn" id="hd-feat-irnakurse-strike-tentacle"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-iron-warden-inexorable-march-2.tscn" id="hd-feat-iron-warden-inexorable-march-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-iron-warden-inexorable-march.tscn" id="hd-feat-iron-warden-inexorable-march"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-jaunt-2.tscn" id="hd-feat-jaunt-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-jaunt.tscn" id="hd-feat-jaunt"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-jet.tscn" id="hd-feat-jet"]
@@ -313,25 +457,61 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-light-flash-2.tscn" id="hd-feat-light-flash-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-light-flash.tscn" id="hd-feat-light-flash"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-lingering-composition.tscn" id="hd-feat-lingering-composition"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-living-landslide-crumble.tscn" id="hd-feat-living-landslide-crumble"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-lunge.tscn" id="hd-feat-lunge"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-maddening-gibbers-2.tscn" id="hd-feat-maddening-gibbers-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-maddening-gibbers.tscn" id="hd-feat-maddening-gibbers"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-mage-hunter.tscn" id="hd-feat-mage-hunter"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-mandibles.tscn" id="hd-feat-mandibles"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-manifest-eidolon.tscn" id="hd-feat-manifest-eidolon"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-masquerade-of-seasons-stance.tscn" id="hd-feat-masquerade-of-seasons-stance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-maul.tscn" id="hd-feat-maul"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-moment-of-clarity.tscn" id="hd-feat-moment-of-clarity"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-mug.tscn" id="hd-feat-mug"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-nonlethal-spell.tscn" id="hd-feat-nonlethal-spell"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe-acid.tscn" id="hd-feat-noxious-needler-strike-syringe-acid"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe-cold.tscn" id="hd-feat-noxious-needler-strike-syringe-cold"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe-electricity.tscn" id="hd-feat-noxious-needler-strike-syringe-electricity"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe-fire.tscn" id="hd-feat-noxious-needler-strike-syringe-fire"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe-poison.tscn" id="hd-feat-noxious-needler-strike-syringe-poison"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-noxious-needler-strike-syringe.tscn" id="hd-feat-noxious-needler-strike-syringe"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ochre-jelly-constrict.tscn" id="hd-feat-ochre-jelly-constrict"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ogre-boss-trip.tscn" id="hd-feat-ogre-boss-trip"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-opportune-snack.tscn" id="hd-feat-opportune-snack"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-overextending-feint.tscn" id="hd-feat-overextending-feint"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-oversized-throw.tscn" id="hd-feat-oversized-throw"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-painful-cry-2.tscn" id="hd-feat-painful-cry-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-painful-cry.tscn" id="hd-feat-painful-cry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-parry.tscn" id="hd-feat-parry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-parting-shot.tscn" id="hd-feat-parting-shot"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-petrifying-glance-2.tscn" id="hd-feat-petrifying-glance-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-petrifying-glance.tscn" id="hd-feat-petrifying-glance"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pharyngeal-jaws.tscn" id="hd-feat-pharyngeal-jaws"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pierce-armor.tscn" id="hd-feat-pierce-armor"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pinch-2.tscn" id="hd-feat-pinch-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pinch.tscn" id="hd-feat-pinch"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-piteous-moan.tscn" id="hd-feat-piteous-moan"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-plant-evidence.tscn" id="hd-feat-plant-evidence"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-plaque-burst-2.tscn" id="hd-feat-plaque-burst-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-plaque-burst.tscn" id="hd-feat-plaque-burst"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-point-blank-stance.tscn" id="hd-feat-point-blank-stance"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-poison-tooth.tscn" id="hd-feat-poison-tooth"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-poison-weapon.tscn" id="hd-feat-poison-weapon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-powerful-dive.tscn" id="hd-feat-powerful-dive"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-prayer-touched-weapon.tscn" id="hd-feat-prayer-touched-weapon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-predatory-grab.tscn" id="hd-feat-predatory-grab"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-predictable.tscn" id="hd-feat-predictable"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-preserve-prey.tscn" id="hd-feat-preserve-prey"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-primordial-roar-2.tscn" id="hd-feat-primordial-roar-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-primordial-roar.tscn" id="hd-feat-primordial-roar"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pry.tscn" id="hd-feat-pry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-psi-strikes.tscn" id="hd-feat-psi-strikes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pull-the-strands-2.tscn" id="hd-feat-pull-the-strands-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pull-the-strands.tscn" id="hd-feat-pull-the-strands"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-punishing-momentum.tscn" id="hd-feat-punishing-momentum"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-pus-burst.tscn" id="hd-feat-pus-burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-push-or-pull-10-feet.tscn" id="hd-feat-push-or-pull-10-feet"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-push-or-pull-5-feet.tscn" id="hd-feat-push-or-pull-5-feet"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-push.tscn" id="hd-feat-push"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-quick-capture.tscn" id="hd-feat-quick-capture"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-quick-draw-throw.tscn" id="hd-feat-quick-draw-throw"]
@@ -341,34 +521,58 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-quick-grenadier.tscn" id="hd-feat-quick-grenadier"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-quick-reversal.tscn" id="hd-feat-quick-reversal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-raise-symbol.tscn" id="hd-feat-raise-symbol"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rat-swarm-swarming-bites-2.tscn" id="hd-feat-rat-swarm-swarming-bites-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rat-swarm-swarming-bites.tscn" id="hd-feat-rat-swarm-swarming-bites"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rattling-spear-2.tscn" id="hd-feat-rattling-spear-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rattling-spear.tscn" id="hd-feat-rattling-spear"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ravenous-bites-2.tscn" id="hd-feat-ravenous-bites-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ravenous-bites.tscn" id="hd-feat-ravenous-bites"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-reach-spell.tscn" id="hd-feat-reach-spell"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-reactive-gnaw.tscn" id="hd-feat-reactive-gnaw"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-reactive-lash.tscn" id="hd-feat-reactive-lash"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rebounding-toss.tscn" id="hd-feat-rebounding-toss"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-recall-knowledge.tscn" id="hd-feat-recall-knowledge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-recharge-spellstrike.tscn" id="hd-feat-recharge-spellstrike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-regal-shriek-2.tscn" id="hd-feat-regal-shriek-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-regal-shriek.tscn" id="hd-feat-regal-shriek"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-reinforce-eidolon.tscn" id="hd-feat-reinforce-eidolon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rend.tscn" id="hd-feat-rend"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-renewed-vigor.tscn" id="hd-feat-renewed-vigor"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-reposition.tscn" id="hd-feat-reposition"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-resilient-form.tscn" id="hd-feat-resilient-form"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-restorative-strike.tscn" id="hd-feat-restorative-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-retaliatory-strike.tscn" id="hd-feat-retaliatory-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-revealing-stab.tscn" id="hd-feat-revealing-stab"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-ricochet-stance.tscn" id="hd-feat-ricochet-stance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-rip-and-tear.tscn" id="hd-feat-rip-and-tear"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-roar-2.tscn" id="hd-feat-roar-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-roar.tscn" id="hd-feat-roar"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-root-to-life.tscn" id="hd-feat-root-to-life"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-roper-strike-strand.tscn" id="hd-feat-roper-strike-strand"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sabotage.tscn" id="hd-feat-sabotage"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sacred-wrappings.tscn" id="hd-feat-sacred-wrappings"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-safeguard-spell.tscn" id="hd-feat-safeguard-spell"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-salamander-constrict.tscn" id="hd-feat-salamander-constrict"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sandstorm-breath.tscn" id="hd-feat-sandstorm-breath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sandstorm-wrath.tscn" id="hd-feat-sandstorm-wrath"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-savage.tscn" id="hd-feat-savage"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-scare-to-death-2.tscn" id="hd-feat-scare-to-death-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-scare-to-death.tscn" id="hd-feat-scare-to-death"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-scorpion-swarm-swarming-stings-2.tscn" id="hd-feat-scorpion-swarm-swarming-stings-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-scorpion-swarm-swarming-stings.tscn" id="hd-feat-scorpion-swarm-swarming-stings"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-screeching-advance-2.tscn" id="hd-feat-screeching-advance-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-screeching-advance.tscn" id="hd-feat-screeching-advance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-second-wind-rage.tscn" id="hd-feat-second-wind-rage"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-seek-illusions.tscn" id="hd-feat-seek-illusions"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-seek-illusory-creature.tscn" id="hd-feat-seek-illusory-creature"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-seek.tscn" id="hd-feat-seek"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shadow-chain.tscn" id="hd-feat-shadow-chain"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shadow-giant-strike-fist.tscn" id="hd-feat-shadow-giant-strike-fist"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shadow-giant-strike-spiked-chain.tscn" id="hd-feat-shadow-giant-strike-spiked-chain"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shadowcloak.tscn" id="hd-feat-shadowcloak"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shake-it-off.tscn" id="hd-feat-shake-it-off"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shatter-defenses.tscn" id="hd-feat-shatter-defenses"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shed-armor.tscn" id="hd-feat-shed-armor"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shield-strike.tscn" id="hd-feat-shield-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shielded-charge.tscn" id="hd-feat-shielded-charge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shift-form.tscn" id="hd-feat-shift-form"]
@@ -376,28 +580,57 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-shove.tscn" id="hd-feat-shove"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-skirmish-strike-throw.tscn" id="hd-feat-skirmish-strike-throw"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-skirmish-strike.tscn" id="hd-feat-skirmish-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-skittering-assault-2.tscn" id="hd-feat-skittering-assault-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-skittering-assault.tscn" id="hd-feat-skittering-assault"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-skittering-reposition.tscn" id="hd-feat-skittering-reposition"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-slam-down.tscn" id="hd-feat-slam-down"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sleek-reposition.tscn" id="hd-feat-sleek-reposition"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-slice-and-swipe.tscn" id="hd-feat-slice-and-swipe"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sliding-earth-2.tscn" id="hd-feat-sliding-earth-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sliding-earth.tscn" id="hd-feat-sliding-earth"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-slink.tscn" id="hd-feat-slink"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sly-disarm.tscn" id="hd-feat-sly-disarm"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-snagging-strike.tscn" id="hd-feat-snagging-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-soul-scream-2.tscn" id="hd-feat-soul-scream-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-soul-scream.tscn" id="hd-feat-soul-scream"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-speakers-privilege.tscn" id="hd-feat-speakers-privilege"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-speed-surge.tscn" id="hd-feat-speed-surge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spell-parry.tscn" id="hd-feat-spell-parry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spell-protection-array.tscn" id="hd-feat-spell-protection-array"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spellstrike.tscn" id="hd-feat-spellstrike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spider-swarm-swarming-bites-2.tscn" id="hd-feat-spider-swarm-swarming-bites-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spider-swarm-swarming-bites.tscn" id="hd-feat-spider-swarm-swarming-bites"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spike-volley.tscn" id="hd-feat-spike-volley"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spirit-hunter.tscn" id="hd-feat-spirit-hunter"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spirit-shot.tscn" id="hd-feat-spirit-shot"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spirits-interference.tscn" id="hd-feat-spirits-interference"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spit-venom.tscn" id="hd-feat-spit-venom"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-splinter-spray.tscn" id="hd-feat-splinter-spray"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-split-shot.tscn" id="hd-feat-split-shot"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-split.tscn" id="hd-feat-split"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spray-acid.tscn" id="hd-feat-spray-acid"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-spreading-flames.tscn" id="hd-feat-spreading-flames"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-staccato-strike.tscn" id="hd-feat-staccato-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-steal.tscn" id="hd-feat-steal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stellas-stab-and-snag.tscn" id="hd-feat-stellas-stab-and-snag"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stomp.tscn" id="hd-feat-stomp"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stone-bulwark-inexorable-march-2.tscn" id="hd-feat-stone-bulwark-inexorable-march-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stone-bulwark-inexorable-march.tscn" id="hd-feat-stone-bulwark-inexorable-march"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stone-bulwark-throw-rock.tscn" id="hd-feat-stone-bulwark-throw-rock"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-stone-mauler-crumble.tscn" id="hd-feat-stone-mauler-crumble"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-storm-of-tentacles.tscn" id="hd-feat-storm-of-tentacles"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-suck-blood.tscn" id="hd-feat-suck-blood"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sudden-charge.tscn" id="hd-feat-sudden-charge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sudden-shove.tscn" id="hd-feat-sudden-shove"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-summon-steed.tscn" id="hd-feat-summon-steed"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sustain-soul-scream-2.tscn" id="hd-feat-sustain-soul-scream-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sustain-soul-scream.tscn" id="hd-feat-sustain-soul-scream"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-swallow-whole.tscn" id="hd-feat-swallow-whole"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-swat-projectile.tscn" id="hd-feat-swat-projectile"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sweeping-axes-2.tscn" id="hd-feat-sweeping-axes-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sweeping-axes.tscn" id="hd-feat-sweeping-axes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-sweeping-hook.tscn" id="hd-feat-sweeping-hook"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-swim-together.tscn" id="hd-feat-swim-together"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-swipe.tscn" id="hd-feat-swipe"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tag-team.tscn" id="hd-feat-tag-team"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tail-lash.tscn" id="hd-feat-tail-lash"]
@@ -407,31 +640,57 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tap-into-blood-demoralize.tscn" id="hd-feat-tap-into-blood-demoralize"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tap-into-blood-recall-knowledge.tscn" id="hd-feat-tap-into-blood-recall-knowledge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tap-into-blood-reposition.tscn" id="hd-feat-tap-into-blood-reposition"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tentacle-transfer.tscn" id="hd-feat-tentacle-transfer"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-terrifying-croak-2.tscn" id="hd-feat-terrifying-croak-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-terrifying-croak.tscn" id="hd-feat-terrifying-croak"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-three-headed-strike-dragon-jaws.tscn" id="hd-feat-three-headed-strike-dragon-jaws"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-three-headed-strike-goat-horns.tscn" id="hd-feat-three-headed-strike-goat-horns"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-three-headed-strike.tscn" id="hd-feat-three-headed-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-throw-weapon.tscn" id="hd-feat-throw-weapon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tidal-master-drench.tscn" id="hd-feat-tidal-master-drench"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tomb-jelly-strike-pseudopod.tscn" id="hd-feat-tomb-jelly-strike-pseudopod"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-trample-2.tscn" id="hd-feat-trample-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-trample.tscn" id="hd-feat-trample"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tremor.tscn" id="hd-feat-tremor"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-trip-up.tscn" id="hd-feat-trip-up"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-trip.tscn" id="hd-feat-trip"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-triple-shot.tscn" id="hd-feat-triple-shot"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-tumble-through.tscn" id="hd-feat-tumble-through"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-twin-feint.tscn" id="hd-feat-twin-feint"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-twin-parry.tscn" id="hd-feat-twin-parry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-twist-the-knife.tscn" id="hd-feat-twist-the-knife"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-twisting-tail.tscn" id="hd-feat-twisting-tail"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-underhanded-assault.tscn" id="hd-feat-underhanded-assault"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-united-assault.tscn" id="hd-feat-united-assault"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-unleash-psyche.tscn" id="hd-feat-unleash-psyche"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-unstoppable-charge-2.tscn" id="hd-feat-unstoppable-charge-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-unstoppable-charge-jaws.tscn" id="hd-feat-unstoppable-charge-jaws"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-unstoppable-charge.tscn" id="hd-feat-unstoppable-charge"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vengeful-throw.tscn" id="hd-feat-vengeful-throw"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vescavor-queen-strike-spit.tscn" id="hd-feat-vescavor-queen-strike-spit"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vicious-swing.tscn" id="hd-feat-vicious-swing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vigorous-shake.tscn" id="hd-feat-vigorous-shake"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vine-lash-2.tscn" id="hd-feat-vine-lash-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-vine-lash.tscn" id="hd-feat-vine-lash"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-warbling-song-2.tscn" id="hd-feat-warbling-song-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-warbling-song.tscn" id="hd-feat-warbling-song"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wasp-swarm-swarming-stings-2.tscn" id="hd-feat-wasp-swarm-swarming-stings-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wasp-swarm-swarming-stings.tscn" id="hd-feat-wasp-swarm-swarming-stings"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-watch-your-back-2.tscn" id="hd-feat-watch-your-back-2"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-watch-your-back.tscn" id="hd-feat-watch-your-back"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-weapon-trance.tscn" id="hd-feat-weapon-trance"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-white-dragon-young-breath-weapon.tscn" id="hd-feat-white-dragon-young-breath-weapon"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-white-dragon-young-ground-slam-2.tscn" id="hd-feat-white-dragon-young-ground-slam-2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-white-dragon-young-ground-slam.tscn" id="hd-feat-white-dragon-young-ground-slam"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-widen-spell.tscn" id="hd-feat-widen-spell"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wing-deflection.tscn" id="hd-feat-wing-deflection"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wing-thrash.tscn" id="hd-feat-wing-thrash"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-winter-breath.tscn" id="hd-feat-winter-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-worry.tscn" id="hd-feat-worry"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wrap-in-coils.tscn" id="hd-feat-wrap-in-coils"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-wrestle.tscn" id="hd-feat-wrestle"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-yeti-rend.tscn" id="hd-feat-yeti-rend"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-zecui-strike-spit.tscn" id="hd-feat-zecui-strike-spit"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feet-to-fins.tscn" id="hd-feet-to-fins"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/fey-disappearance.tscn" id="hd-fey-disappearance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/figment.tscn" id="hd-figment"]
@@ -599,6 +858,10 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tempest-cloak.tscn" id="hd-tempest-cloak"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tentacular-limbs.tscn" id="hd-tentacular-limbs"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tether.tscn" id="hd-tether"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-air.tscn" id="hd-toss-air"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-metal.tscn" id="hd-toss-metal"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-water.tscn" id="hd-toss-water"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-wood.tscn" id="hd-toss-wood"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/touch-of-obedience.tscn" id="hd-touch-of-obedience"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tremorsense.tscn" id="hd-tremorsense"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/undeaths-blessing.tscn" id="hd-undeaths-blessing"]
@@ -620,7 +883,7 @@
 
 [resource]
 script = ExtResource("library")
-Links = Dictionary[String, PackedScene]({"electric": ExtResource("electric_link"), "fire-ray": ExtResource("fire-ray_link"), "hd-bolt-acid": ExtResource("hd-bolt-acid"), "hd-bolt-arcane": ExtResource("hd-bolt-arcane"), "hd-bolt-blood": ExtResource("hd-bolt-blood"), "hd-bolt-bolt": ExtResource("hd-bolt-bolt"), "hd-bolt-divine": ExtResource("hd-bolt-divine"), "hd-bolt-drain-divine": ExtResource("hd-bolt-drain-divine"), "hd-bolt-drain-fire": ExtResource("hd-bolt-drain-fire"), "hd-bolt-drain-sand": ExtResource("hd-bolt-drain-sand"), "hd-bolt-drain-shadow": ExtResource("hd-bolt-drain-shadow"), "hd-bolt-drain-time": ExtResource("hd-bolt-drain-time"), "hd-bolt-drain-vitality": ExtResource("hd-bolt-drain-vitality"), "hd-bolt-drain-void": ExtResource("hd-bolt-drain-void"), "hd-bolt-earth": ExtResource("hd-bolt-earth"), "hd-bolt-fire": ExtResource("hd-bolt-fire"), "hd-bolt-force": ExtResource("hd-bolt-force"), "hd-bolt-frost": ExtResource("hd-bolt-frost"), "hd-bolt-metal": ExtResource("hd-bolt-metal"), "hd-bolt-occult": ExtResource("hd-bolt-occult"), "hd-bolt-primal": ExtResource("hd-bolt-primal"), "hd-bolt-shadow": ExtResource("hd-bolt-shadow"), "hd-bolt-spear": ExtResource("hd-bolt-spear"), "hd-bolt-spirit": ExtResource("hd-bolt-spirit"), "hd-bolt-stone": ExtResource("hd-bolt-stone"), "hd-bolt-void": ExtResource("hd-bolt-void"), "hd-bolt-water": ExtResource("hd-bolt-water")})
+Links = Dictionary[String, PackedScene]({"electric": ExtResource("electric_link"), "fire-ray": ExtResource("fire-ray_link"), "hd-bolt-acid": ExtResource("hd-bolt-acid"), "hd-bolt-adamant": ExtResource("hd-bolt-adamant"), "hd-bolt-arcane": ExtResource("hd-bolt-arcane"), "hd-bolt-blob": ExtResource("hd-bolt-blob"), "hd-bolt-blood": ExtResource("hd-bolt-blood"), "hd-bolt-bolt": ExtResource("hd-bolt-bolt"), "hd-bolt-boulder": ExtResource("hd-bolt-boulder"), "hd-bolt-divine": ExtResource("hd-bolt-divine"), "hd-bolt-drain-divine": ExtResource("hd-bolt-drain-divine"), "hd-bolt-drain-fire": ExtResource("hd-bolt-drain-fire"), "hd-bolt-drain-sand": ExtResource("hd-bolt-drain-sand"), "hd-bolt-drain-shadow": ExtResource("hd-bolt-drain-shadow"), "hd-bolt-drain-time": ExtResource("hd-bolt-drain-time"), "hd-bolt-drain-vitality": ExtResource("hd-bolt-drain-vitality"), "hd-bolt-drain-void": ExtResource("hd-bolt-drain-void"), "hd-bolt-earth": ExtResource("hd-bolt-earth"), "hd-bolt-fire": ExtResource("hd-bolt-fire"), "hd-bolt-force": ExtResource("hd-bolt-force"), "hd-bolt-frost": ExtResource("hd-bolt-frost"), "hd-bolt-gust": ExtResource("hd-bolt-gust"), "hd-bolt-log": ExtResource("hd-bolt-log"), "hd-bolt-marble": ExtResource("hd-bolt-marble"), "hd-bolt-metal": ExtResource("hd-bolt-metal"), "hd-bolt-occult": ExtResource("hd-bolt-occult"), "hd-bolt-primal": ExtResource("hd-bolt-primal"), "hd-bolt-quill": ExtResource("hd-bolt-quill"), "hd-bolt-rock": ExtResource("hd-bolt-rock"), "hd-bolt-sand": ExtResource("hd-bolt-sand"), "hd-bolt-shadow": ExtResource("hd-bolt-shadow"), "hd-bolt-spear": ExtResource("hd-bolt-spear"), "hd-bolt-spike": ExtResource("hd-bolt-spike"), "hd-bolt-spirit": ExtResource("hd-bolt-spirit"), "hd-bolt-stone": ExtResource("hd-bolt-stone"), "hd-bolt-void": ExtResource("hd-bolt-void"), "hd-bolt-water": ExtResource("hd-bolt-water")})
 Effects = Dictionary[String, PackedScene]({
 "fire": ExtResource("fire"),
 "fire-burst": ExtResource("fire-burst"),
@@ -778,45 +1041,90 @@ Effects = Dictionary[String, PackedScene]({
 "hd-false-vitality": ExtResource("hd-false-vitality"),
 "hd-fear-the-sun": ExtResource("hd-fear-the-sun"),
 "hd-feast-of-ashes": ExtResource("hd-feast-of-ashes"),
+"hd-feat-adamantine-dragon-young-avalanche-breath": ExtResource("hd-feat-adamantine-dragon-young-avalanche-breath"),
+"hd-feat-adamantine-dragon-young-throw-rock": ExtResource("hd-feat-adamantine-dragon-young-throw-rock"),
 "hd-feat-administer-first-aid": ExtResource("hd-feat-administer-first-aid"),
 "hd-feat-advanced-weaponry": ExtResource("hd-feat-advanced-weaponry"),
 "hd-feat-advantageous-assault": ExtResource("hd-feat-advantageous-assault"),
+"hd-feat-alchemical-rupture": ExtResource("hd-feat-alchemical-rupture"),
+"hd-feat-ambush": ExtResource("hd-feat-ambush"),
 "hd-feat-analyze-weakness": ExtResource("hd-feat-analyze-weakness"),
+"hd-feat-animal-shield": ExtResource("hd-feat-animal-shield"),
 "hd-feat-anoint-ally": ExtResource("hd-feat-anoint-ally"),
 "hd-feat-apply-poison": ExtResource("hd-feat-apply-poison"),
+"hd-feat-aquatic-ambush": ExtResource("hd-feat-aquatic-ambush"),
 "hd-feat-arcane-cascade": ExtResource("hd-feat-arcane-cascade"),
+"hd-feat-armor-of-flames": ExtResource("hd-feat-armor-of-flames"),
+"hd-feat-army-ant-swarm-swarming-bites-2": ExtResource("hd-feat-army-ant-swarm-swarming-bites-2"),
+"hd-feat-army-ant-swarm-swarming-bites": ExtResource("hd-feat-army-ant-swarm-swarming-bites"),
 "hd-feat-assisting-shot": ExtResource("hd-feat-assisting-shot"),
 "hd-feat-avenging-bite": ExtResource("hd-feat-avenging-bite"),
 "hd-feat-baleful-glow-2": ExtResource("hd-feat-baleful-glow-2"),
 "hd-feat-baleful-glow": ExtResource("hd-feat-baleful-glow"),
+"hd-feat-baleful-shriek-2": ExtResource("hd-feat-baleful-shriek-2"),
+"hd-feat-baleful-shriek": ExtResource("hd-feat-baleful-shriek"),
 "hd-feat-bark-orders-2": ExtResource("hd-feat-bark-orders-2"),
 "hd-feat-bark-orders": ExtResource("hd-feat-bark-orders"),
+"hd-feat-basilisk-petrifying-gaze-2": ExtResource("hd-feat-basilisk-petrifying-gaze-2"),
+"hd-feat-basilisk-petrifying-gaze": ExtResource("hd-feat-basilisk-petrifying-gaze"),
 "hd-feat-battle-assessment": ExtResource("hd-feat-battle-assessment"),
 "hd-feat-battle-cry-2": ExtResource("hd-feat-battle-cry-2"),
 "hd-feat-battle-cry": ExtResource("hd-feat-battle-cry"),
+"hd-feat-bellowing-command-2": ExtResource("hd-feat-bellowing-command-2"),
+"hd-feat-bellowing-command": ExtResource("hd-feat-bellowing-command"),
 "hd-feat-belly-grease": ExtResource("hd-feat-belly-grease"),
+"hd-feat-berserk-slam": ExtResource("hd-feat-berserk-slam"),
+"hd-feat-berserk": ExtResource("hd-feat-berserk"),
 "hd-feat-bespell-strikes": ExtResource("hd-feat-bespell-strikes"),
+"hd-feat-big-swing": ExtResource("hd-feat-big-swing"),
+"hd-feat-biting-snakes": ExtResource("hd-feat-biting-snakes"),
+"hd-feat-black-dragon-young-breath-weapon": ExtResource("hd-feat-black-dragon-young-breath-weapon"),
 "hd-feat-bleed-out": ExtResource("hd-feat-bleed-out"),
+"hd-feat-blighted-consumption": ExtResource("hd-feat-blighted-consumption"),
 "hd-feat-blood-drain": ExtResource("hd-feat-blood-drain"),
+"hd-feat-blood-feast-2": ExtResource("hd-feat-blood-feast-2"),
+"hd-feat-blood-feast": ExtResource("hd-feat-blood-feast"),
 "hd-feat-blood-frenzy": ExtResource("hd-feat-blood-frenzy"),
+"hd-feat-blood-soak": ExtResource("hd-feat-blood-soak"),
 "hd-feat-bloodcurdling-screech-2": ExtResource("hd-feat-bloodcurdling-screech-2"),
 "hd-feat-bloodcurdling-screech": ExtResource("hd-feat-bloodcurdling-screech"),
+"hd-feat-bogwid-strike-larval-spit": ExtResource("hd-feat-bogwid-strike-larval-spit"),
 "hd-feat-boost-eidolon": ExtResource("hd-feat-boost-eidolon"),
 "hd-feat-boulder-roll": ExtResource("hd-feat-boulder-roll"),
+"hd-feat-bound-in-death": ExtResource("hd-feat-bound-in-death"),
 "hd-feat-braggarts-boast-2": ExtResource("hd-feat-braggarts-boast-2"),
 "hd-feat-braggarts-boast": ExtResource("hd-feat-braggarts-boast"),
+"hd-feat-breath-poison": ExtResource("hd-feat-breath-poison"),
 "hd-feat-brutal-crush": ExtResource("hd-feat-brutal-crush"),
 "hd-feat-brutish-shove": ExtResource("hd-feat-brutish-shove"),
+"hd-feat-burrowing-pounce": ExtResource("hd-feat-burrowing-pounce"),
 "hd-feat-call-wizardly-tools": ExtResource("hd-feat-call-wizardly-tools"),
 "hd-feat-capturing-grab": ExtResource("hd-feat-capturing-grab"),
 "hd-feat-cast-down": ExtResource("hd-feat-cast-down"),
+"hd-feat-cast-out-2": ExtResource("hd-feat-cast-out-2"),
+"hd-feat-cast-out": ExtResource("hd-feat-cast-out"),
+"hd-feat-catch-rock": ExtResource("hd-feat-catch-rock"),
 "hd-feat-cats-luck": ExtResource("hd-feat-cats-luck"),
 "hd-feat-caustic-mucus": ExtResource("hd-feat-caustic-mucus"),
+"hd-feat-centipede-swarm-swarming-bites-2": ExtResource("hd-feat-centipede-swarm-swarming-bites-2"),
+"hd-feat-centipede-swarm-swarming-bites": ExtResource("hd-feat-centipede-swarm-swarming-bites"),
 "hd-feat-chalice": ExtResource("hd-feat-chalice"),
 "hd-feat-challenging-shriek-2": ExtResource("hd-feat-challenging-shriek-2"),
 "hd-feat-challenging-shriek": ExtResource("hd-feat-challenging-shriek"),
 "hd-feat-channel-smite": ExtResource("hd-feat-channel-smite"),
+"hd-feat-chaotic-spawning-2": ExtResource("hd-feat-chaotic-spawning-2"),
+"hd-feat-chaotic-spawning": ExtResource("hd-feat-chaotic-spawning"),
+"hd-feat-chase-prey-2": ExtResource("hd-feat-chase-prey-2"),
+"hd-feat-chase-prey": ExtResource("hd-feat-chase-prey"),
+"hd-feat-chill-breath": ExtResource("hd-feat-chill-breath"),
+"hd-feat-chimera-strike-dragon-jaws": ExtResource("hd-feat-chimera-strike-dragon-jaws"),
+"hd-feat-chipping-scales": ExtResource("hd-feat-chipping-scales"),
+"hd-feat-choking-pain": ExtResource("hd-feat-choking-pain"),
+"hd-feat-cinder-dispersal": ExtResource("hd-feat-cinder-dispersal"),
+"hd-feat-claw-frenzy-2": ExtResource("hd-feat-claw-frenzy-2"),
+"hd-feat-claw-frenzy": ExtResource("hd-feat-claw-frenzy"),
 "hd-feat-clawed-feet": ExtResource("hd-feat-clawed-feet"),
+"hd-feat-cling": ExtResource("hd-feat-cling"),
 "hd-feat-coil": ExtResource("hd-feat-coil"),
 "hd-feat-combat-assessment": ExtResource("hd-feat-combat-assessment"),
 "hd-feat-combat-grab": ExtResource("hd-feat-combat-grab"),
@@ -827,14 +1135,21 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-construct-trap": ExtResource("hd-feat-construct-trap"),
 "hd-feat-consume-flesh": ExtResource("hd-feat-consume-flesh"),
 "hd-feat-courageous-anthem": ExtResource("hd-feat-courageous-anthem"),
+"hd-feat-create-boulder": ExtResource("hd-feat-create-boulder"),
+"hd-feat-cut-free": ExtResource("hd-feat-cut-free"),
+"hd-feat-cyclops-swipe": ExtResource("hd-feat-cyclops-swipe"),
 "hd-feat-dazing-blow": ExtResource("hd-feat-dazing-blow"),
 "hd-feat-deadly-aim": ExtResource("hd-feat-deadly-aim"),
+"hd-feat-deadly-cleave": ExtResource("hd-feat-deadly-cleave"),
 "hd-feat-death-frenzy": ExtResource("hd-feat-death-frenzy"),
 "hd-feat-death-roll": ExtResource("hd-feat-death-roll"),
 "hd-feat-demoralize-2": ExtResource("hd-feat-demoralize-2"),
 "hd-feat-demoralize": ExtResource("hd-feat-demoralize"),
 "hd-feat-detonating-spell": ExtResource("hd-feat-detonating-spell"),
+"hd-feat-devastating-blast": ExtResource("hd-feat-devastating-blast"),
 "hd-feat-devoted-guardian": ExtResource("hd-feat-devoted-guardian"),
+"hd-feat-devour-all-2": ExtResource("hd-feat-devour-all-2"),
+"hd-feat-devour-all": ExtResource("hd-feat-devour-all"),
 "hd-feat-dimensional-assault": ExtResource("hd-feat-dimensional-assault"),
 "hd-feat-disarm": ExtResource("hd-feat-disarm"),
 "hd-feat-disarming-stance": ExtResource("hd-feat-disarming-stance"),
@@ -842,63 +1157,145 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-disgusting-demise": ExtResource("hd-feat-disgusting-demise"),
 "hd-feat-diverting-vortex": ExtResource("hd-feat-diverting-vortex"),
 "hd-feat-divine-infusion": ExtResource("hd-feat-divine-infusion"),
+"hd-feat-divine-revulsion": ExtResource("hd-feat-divine-revulsion"),
 "hd-feat-double-shot": ExtResource("hd-feat-double-shot"),
 "hd-feat-double-slice": ExtResource("hd-feat-double-slice"),
 "hd-feat-drag": ExtResource("hd-feat-drag"),
 "hd-feat-dragging-strike": ExtResource("hd-feat-dragging-strike"),
+"hd-feat-dragon-breath": ExtResource("hd-feat-dragon-breath"),
 "hd-feat-dragons-rage-breath": ExtResource("hd-feat-dragons-rage-breath"),
 "hd-feat-drain-bonded-item": ExtResource("hd-feat-drain-bonded-item"),
 "hd-feat-drain-familiar": ExtResource("hd-feat-drain-familiar"),
+"hd-feat-drench": ExtResource("hd-feat-drench"),
 "hd-feat-drink-blood": ExtResource("hd-feat-drink-blood"),
 "hd-feat-dual-handed-assault": ExtResource("hd-feat-dual-handed-assault"),
+"hd-feat-dual-stab-2": ExtResource("hd-feat-dual-stab-2"),
+"hd-feat-dual-stab": ExtResource("hd-feat-dual-stab"),
 "hd-feat-dueling-parry": ExtResource("hd-feat-dueling-parry"),
 "hd-feat-eat-fortune": ExtResource("hd-feat-eat-fortune"),
 "hd-feat-eidolon-strike": ExtResource("hd-feat-eidolon-strike"),
+"hd-feat-electric-reflexes": ExtResource("hd-feat-electric-reflexes"),
 "hd-feat-elemental-explosion": ExtResource("hd-feat-elemental-explosion"),
 "hd-feat-energy-ablation": ExtResource("hd-feat-energy-ablation"),
 "hd-feat-energy-ward": ExtResource("hd-feat-energy-ward"),
 "hd-feat-engulf-2": ExtResource("hd-feat-engulf-2"),
 "hd-feat-engulf": ExtResource("hd-feat-engulf"),
+"hd-feat-envelop": ExtResource("hd-feat-envelop"),
 "hd-feat-everstand-stance": ExtResource("hd-feat-everstand-stance"),
 "hd-feat-everstand-strike": ExtResource("hd-feat-everstand-strike"),
 "hd-feat-evolution-surge": ExtResource("hd-feat-evolution-surge"),
 "hd-feat-exacting-strike": ExtResource("hd-feat-exacting-strike"),
 "hd-feat-exploit-vulnerability": ExtResource("hd-feat-exploit-vulnerability"),
+"hd-feat-explosion": ExtResource("hd-feat-explosion"),
 "hd-feat-explosive-arrival": ExtResource("hd-feat-explosive-arrival"),
+"hd-feat-extend-strands": ExtResource("hd-feat-extend-strands"),
 "hd-feat-fanes-fourberie": ExtResource("hd-feat-fanes-fourberie"),
 "hd-feat-feather-fan-dustup": ExtResource("hd-feat-feather-fan-dustup"),
+"hd-feat-feeding-time-2": ExtResource("hd-feat-feeding-time-2"),
+"hd-feat-feeding-time": ExtResource("hd-feat-feeding-time"),
 "hd-feat-feint": ExtResource("hd-feat-feint"),
 "hd-feat-filth-wave": ExtResource("hd-feat-filth-wave"),
 "hd-feat-final-spite": ExtResource("hd-feat-final-spite"),
+"hd-feat-fireball-breath": ExtResource("hd-feat-fireball-breath"),
+"hd-feat-flaming-stroke": ExtResource("hd-feat-flaming-stroke"),
+"hd-feat-flash-of-insight": ExtResource("hd-feat-flash-of-insight"),
 "hd-feat-flurry-of-blows-2": ExtResource("hd-feat-flurry-of-blows-2"),
 "hd-feat-flurry-of-blows": ExtResource("hd-feat-flurry-of-blows"),
+"hd-feat-focus-gaze-2": ExtResource("hd-feat-focus-gaze-2"),
+"hd-feat-focus-gaze": ExtResource("hd-feat-focus-gaze"),
+"hd-feat-forced-regeneration": ExtResource("hd-feat-forced-regeneration"),
 "hd-feat-form-strike": ExtResource("hd-feat-form-strike"),
+"hd-feat-freezing-blood": ExtResource("hd-feat-freezing-blood"),
+"hd-feat-freezing-mist-breath": ExtResource("hd-feat-freezing-mist-breath"),
 "hd-feat-frightening-display-2": ExtResource("hd-feat-frightening-display-2"),
 "hd-feat-frightening-display": ExtResource("hd-feat-frightening-display"),
+"hd-feat-frost-giant-wide-swing": ExtResource("hd-feat-frost-giant-wide-swing"),
 "hd-feat-furious-finish-throw": ExtResource("hd-feat-furious-finish-throw"),
 "hd-feat-furious-finish": ExtResource("hd-feat-furious-finish"),
+"hd-feat-furious-flailing-2": ExtResource("hd-feat-furious-flailing-2"),
+"hd-feat-furious-flailing": ExtResource("hd-feat-furious-flailing"),
+"hd-feat-furious-roar": ExtResource("hd-feat-furious-roar"),
 "hd-feat-gallop": ExtResource("hd-feat-gallop"),
+"hd-feat-generals-cry-2": ExtResource("hd-feat-generals-cry-2"),
+"hd-feat-generals-cry-stride": ExtResource("hd-feat-generals-cry-stride"),
+"hd-feat-generals-cry": ExtResource("hd-feat-generals-cry"),
+"hd-feat-generate-bomb-acid": ExtResource("hd-feat-generate-bomb-acid"),
+"hd-feat-generate-bomb-cold": ExtResource("hd-feat-generate-bomb-cold"),
+"hd-feat-generate-bomb-electricity": ExtResource("hd-feat-generate-bomb-electricity"),
+"hd-feat-generate-bomb-fire": ExtResource("hd-feat-generate-bomb-fire"),
+"hd-feat-generate-bomb": ExtResource("hd-feat-generate-bomb"),
 "hd-feat-ghost-dodge": ExtResource("hd-feat-ghost-dodge"),
 "hd-feat-ghost-wrangler": ExtResource("hd-feat-ghost-wrangler"),
 "hd-feat-giants-stature": ExtResource("hd-feat-giants-stature"),
+"hd-feat-gibbering-mouther-strike-spittle": ExtResource("hd-feat-gibbering-mouther-strike-spittle"),
+"hd-feat-globster-strike-tendril": ExtResource("hd-feat-globster-strike-tendril"),
 "hd-feat-gnashing-grip": ExtResource("hd-feat-gnashing-grip"),
 "hd-feat-gnaw": ExtResource("hd-feat-gnaw"),
 "hd-feat-goblin-song-2": ExtResource("hd-feat-goblin-song-2"),
 "hd-feat-goblin-song": ExtResource("hd-feat-goblin-song"),
 "hd-feat-graffiti-egg": ExtResource("hd-feat-graffiti-egg"),
+"hd-feat-grizzly-arrival-2": ExtResource("hd-feat-grizzly-arrival-2"),
+"hd-feat-grizzly-arrival": ExtResource("hd-feat-grizzly-arrival"),
+"hd-feat-ground-manipulation": ExtResource("hd-feat-ground-manipulation"),
 "hd-feat-haft-strike": ExtResource("hd-feat-haft-strike"),
 "hd-feat-haft-striker-stance": ExtResource("hd-feat-haft-striker-stance"),
+"hd-feat-hair-barrage": ExtResource("hd-feat-hair-barrage"),
+"hd-feat-harden-chitin": ExtResource("hd-feat-harden-chitin"),
+"hd-feat-hateful-tide": ExtResource("hd-feat-hateful-tide"),
 "hd-feat-haul-away": ExtResource("hd-feat-haul-away"),
 "hd-feat-head-stomp": ExtResource("hd-feat-head-stomp"),
+"hd-feat-heavy-stride-2": ExtResource("hd-feat-heavy-stride-2"),
+"hd-feat-heavy-stride": ExtResource("hd-feat-heavy-stride"),
 "hd-feat-hellfire-breath": ExtResource("hd-feat-hellfire-breath"),
+"hd-feat-hellish-revenge": ExtResource("hd-feat-hellish-revenge"),
+"hd-feat-hill-giant-throw-rock": ExtResource("hd-feat-hill-giant-throw-rock"),
+"hd-feat-hill-giant-wide-swing": ExtResource("hd-feat-hill-giant-wide-swing"),
+"hd-feat-hit-bleed": ExtResource("hd-feat-hit-bleed"),
+"hd-feat-hit-bludgeoning-critical": ExtResource("hd-feat-hit-bludgeoning-critical"),
+"hd-feat-hit-bludgeoning": ExtResource("hd-feat-hit-bludgeoning"),
+"hd-feat-hit-cold-critical": ExtResource("hd-feat-hit-cold-critical"),
+"hd-feat-hit-cold": ExtResource("hd-feat-hit-cold"),
+"hd-feat-hit-electricity-critical": ExtResource("hd-feat-hit-electricity-critical"),
+"hd-feat-hit-electricity": ExtResource("hd-feat-hit-electricity"),
+"hd-feat-hit-fire-critical": ExtResource("hd-feat-hit-fire-critical"),
+"hd-feat-hit-fire": ExtResource("hd-feat-hit-fire"),
+"hd-feat-hit-force-critical": ExtResource("hd-feat-hit-force-critical"),
+"hd-feat-hit-force": ExtResource("hd-feat-hit-force"),
+"hd-feat-hit-mental-critical": ExtResource("hd-feat-hit-mental-critical"),
+"hd-feat-hit-mental": ExtResource("hd-feat-hit-mental"),
+"hd-feat-hit-piercing-critical": ExtResource("hd-feat-hit-piercing-critical"),
+"hd-feat-hit-piercing": ExtResource("hd-feat-hit-piercing"),
+"hd-feat-hit-poison-critical": ExtResource("hd-feat-hit-poison-critical"),
+"hd-feat-hit-poison": ExtResource("hd-feat-hit-poison"),
+"hd-feat-hit-slashing-critical": ExtResource("hd-feat-hit-slashing-critical"),
+"hd-feat-hit-slashing": ExtResource("hd-feat-hit-slashing"),
+"hd-feat-hit-sonic-critical": ExtResource("hd-feat-hit-sonic-critical"),
+"hd-feat-hit-sonic": ExtResource("hd-feat-hit-sonic"),
+"hd-feat-hit-spirit-critical": ExtResource("hd-feat-hit-spirit-critical"),
+"hd-feat-hit-spirit": ExtResource("hd-feat-hit-spirit"),
+"hd-feat-hit-vitality-critical": ExtResource("hd-feat-hit-vitality-critical"),
+"hd-feat-hit-vitality": ExtResource("hd-feat-hit-vitality"),
+"hd-feat-hit-void-critical": ExtResource("hd-feat-hit-void-critical"),
+"hd-feat-hit-void": ExtResource("hd-feat-hit-void"),
 "hd-feat-homunculus-poison": ExtResource("hd-feat-homunculus-poison"),
+"hd-feat-hop-dodge": ExtResource("hd-feat-hop-dodge"),
+"hd-feat-hungry-winds-jaws": ExtResource("hd-feat-hungry-winds-jaws"),
+"hd-feat-hungry-winds": ExtResource("hd-feat-hungry-winds"),
 "hd-feat-hunt-prey": ExtResource("hd-feat-hunt-prey"),
 "hd-feat-hunted-fear-2": ExtResource("hd-feat-hunted-fear-2"),
 "hd-feat-hunted-fear": ExtResource("hd-feat-hunted-fear"),
 "hd-feat-hunters-aim": ExtResource("hd-feat-hunters-aim"),
+"hd-feat-hush": ExtResource("hd-feat-hush"),
+"hd-feat-infrasonic-moan-2": ExtResource("hd-feat-infrasonic-moan-2"),
+"hd-feat-infrasonic-moan": ExtResource("hd-feat-infrasonic-moan"),
 "hd-feat-inner-strength": ExtResource("hd-feat-inner-strength"),
 "hd-feat-inspiring-marshal-stance": ExtResource("hd-feat-inspiring-marshal-stance"),
+"hd-feat-intimidating-display-2": ExtResource("hd-feat-intimidating-display-2"),
+"hd-feat-intimidating-display": ExtResource("hd-feat-intimidating-display"),
 "hd-feat-intimidating-strike": ExtResource("hd-feat-intimidating-strike"),
+"hd-feat-irnakurse-strike-tentacle": ExtResource("hd-feat-irnakurse-strike-tentacle"),
+"hd-feat-iron-warden-inexorable-march-2": ExtResource("hd-feat-iron-warden-inexorable-march-2"),
+"hd-feat-iron-warden-inexorable-march": ExtResource("hd-feat-iron-warden-inexorable-march"),
 "hd-feat-jaunt-2": ExtResource("hd-feat-jaunt-2"),
 "hd-feat-jaunt": ExtResource("hd-feat-jaunt"),
 "hd-feat-jet": ExtResource("hd-feat-jet"),
@@ -907,25 +1304,61 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-light-flash-2": ExtResource("hd-feat-light-flash-2"),
 "hd-feat-light-flash": ExtResource("hd-feat-light-flash"),
 "hd-feat-lingering-composition": ExtResource("hd-feat-lingering-composition"),
+"hd-feat-living-landslide-crumble": ExtResource("hd-feat-living-landslide-crumble"),
 "hd-feat-lunge": ExtResource("hd-feat-lunge"),
+"hd-feat-maddening-gibbers-2": ExtResource("hd-feat-maddening-gibbers-2"),
+"hd-feat-maddening-gibbers": ExtResource("hd-feat-maddening-gibbers"),
 "hd-feat-mage-hunter": ExtResource("hd-feat-mage-hunter"),
+"hd-feat-mandibles": ExtResource("hd-feat-mandibles"),
 "hd-feat-manifest-eidolon": ExtResource("hd-feat-manifest-eidolon"),
 "hd-feat-masquerade-of-seasons-stance": ExtResource("hd-feat-masquerade-of-seasons-stance"),
 "hd-feat-maul": ExtResource("hd-feat-maul"),
 "hd-feat-moment-of-clarity": ExtResource("hd-feat-moment-of-clarity"),
 "hd-feat-mug": ExtResource("hd-feat-mug"),
 "hd-feat-nonlethal-spell": ExtResource("hd-feat-nonlethal-spell"),
+"hd-feat-noxious-needler-strike-syringe-acid": ExtResource("hd-feat-noxious-needler-strike-syringe-acid"),
+"hd-feat-noxious-needler-strike-syringe-cold": ExtResource("hd-feat-noxious-needler-strike-syringe-cold"),
+"hd-feat-noxious-needler-strike-syringe-electricity": ExtResource("hd-feat-noxious-needler-strike-syringe-electricity"),
+"hd-feat-noxious-needler-strike-syringe-fire": ExtResource("hd-feat-noxious-needler-strike-syringe-fire"),
+"hd-feat-noxious-needler-strike-syringe-poison": ExtResource("hd-feat-noxious-needler-strike-syringe-poison"),
+"hd-feat-noxious-needler-strike-syringe": ExtResource("hd-feat-noxious-needler-strike-syringe"),
+"hd-feat-ochre-jelly-constrict": ExtResource("hd-feat-ochre-jelly-constrict"),
+"hd-feat-ogre-boss-trip": ExtResource("hd-feat-ogre-boss-trip"),
+"hd-feat-opportune-snack": ExtResource("hd-feat-opportune-snack"),
 "hd-feat-overextending-feint": ExtResource("hd-feat-overextending-feint"),
 "hd-feat-oversized-throw": ExtResource("hd-feat-oversized-throw"),
+"hd-feat-painful-cry-2": ExtResource("hd-feat-painful-cry-2"),
+"hd-feat-painful-cry": ExtResource("hd-feat-painful-cry"),
 "hd-feat-parry": ExtResource("hd-feat-parry"),
 "hd-feat-parting-shot": ExtResource("hd-feat-parting-shot"),
+"hd-feat-petrifying-glance-2": ExtResource("hd-feat-petrifying-glance-2"),
+"hd-feat-petrifying-glance": ExtResource("hd-feat-petrifying-glance"),
+"hd-feat-pharyngeal-jaws": ExtResource("hd-feat-pharyngeal-jaws"),
+"hd-feat-pierce-armor": ExtResource("hd-feat-pierce-armor"),
+"hd-feat-pinch-2": ExtResource("hd-feat-pinch-2"),
+"hd-feat-pinch": ExtResource("hd-feat-pinch"),
 "hd-feat-piteous-moan": ExtResource("hd-feat-piteous-moan"),
 "hd-feat-plant-evidence": ExtResource("hd-feat-plant-evidence"),
+"hd-feat-plaque-burst-2": ExtResource("hd-feat-plaque-burst-2"),
+"hd-feat-plaque-burst": ExtResource("hd-feat-plaque-burst"),
 "hd-feat-point-blank-stance": ExtResource("hd-feat-point-blank-stance"),
+"hd-feat-poison-tooth": ExtResource("hd-feat-poison-tooth"),
 "hd-feat-poison-weapon": ExtResource("hd-feat-poison-weapon"),
+"hd-feat-powerful-dive": ExtResource("hd-feat-powerful-dive"),
 "hd-feat-prayer-touched-weapon": ExtResource("hd-feat-prayer-touched-weapon"),
+"hd-feat-predatory-grab": ExtResource("hd-feat-predatory-grab"),
 "hd-feat-predictable": ExtResource("hd-feat-predictable"),
+"hd-feat-preserve-prey": ExtResource("hd-feat-preserve-prey"),
+"hd-feat-primordial-roar-2": ExtResource("hd-feat-primordial-roar-2"),
+"hd-feat-primordial-roar": ExtResource("hd-feat-primordial-roar"),
+"hd-feat-pry": ExtResource("hd-feat-pry"),
 "hd-feat-psi-strikes": ExtResource("hd-feat-psi-strikes"),
+"hd-feat-pull-the-strands-2": ExtResource("hd-feat-pull-the-strands-2"),
+"hd-feat-pull-the-strands": ExtResource("hd-feat-pull-the-strands"),
+"hd-feat-punishing-momentum": ExtResource("hd-feat-punishing-momentum"),
+"hd-feat-pus-burst": ExtResource("hd-feat-pus-burst"),
+"hd-feat-push-or-pull-10-feet": ExtResource("hd-feat-push-or-pull-10-feet"),
+"hd-feat-push-or-pull-5-feet": ExtResource("hd-feat-push-or-pull-5-feet"),
 "hd-feat-push": ExtResource("hd-feat-push"),
 "hd-feat-quick-capture": ExtResource("hd-feat-quick-capture"),
 "hd-feat-quick-draw-throw": ExtResource("hd-feat-quick-draw-throw"),
@@ -935,34 +1368,58 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-quick-grenadier": ExtResource("hd-feat-quick-grenadier"),
 "hd-feat-quick-reversal": ExtResource("hd-feat-quick-reversal"),
 "hd-feat-raise-symbol": ExtResource("hd-feat-raise-symbol"),
+"hd-feat-rat-swarm-swarming-bites-2": ExtResource("hd-feat-rat-swarm-swarming-bites-2"),
+"hd-feat-rat-swarm-swarming-bites": ExtResource("hd-feat-rat-swarm-swarming-bites"),
+"hd-feat-rattling-spear-2": ExtResource("hd-feat-rattling-spear-2"),
+"hd-feat-rattling-spear": ExtResource("hd-feat-rattling-spear"),
+"hd-feat-ravenous-bites-2": ExtResource("hd-feat-ravenous-bites-2"),
+"hd-feat-ravenous-bites": ExtResource("hd-feat-ravenous-bites"),
 "hd-feat-reach-spell": ExtResource("hd-feat-reach-spell"),
+"hd-feat-reactive-gnaw": ExtResource("hd-feat-reactive-gnaw"),
+"hd-feat-reactive-lash": ExtResource("hd-feat-reactive-lash"),
 "hd-feat-rebounding-toss": ExtResource("hd-feat-rebounding-toss"),
 "hd-feat-recall-knowledge": ExtResource("hd-feat-recall-knowledge"),
 "hd-feat-recharge-spellstrike": ExtResource("hd-feat-recharge-spellstrike"),
 "hd-feat-regal-shriek-2": ExtResource("hd-feat-regal-shriek-2"),
 "hd-feat-regal-shriek": ExtResource("hd-feat-regal-shriek"),
 "hd-feat-reinforce-eidolon": ExtResource("hd-feat-reinforce-eidolon"),
+"hd-feat-rend": ExtResource("hd-feat-rend"),
 "hd-feat-renewed-vigor": ExtResource("hd-feat-renewed-vigor"),
 "hd-feat-reposition": ExtResource("hd-feat-reposition"),
+"hd-feat-resilient-form": ExtResource("hd-feat-resilient-form"),
 "hd-feat-restorative-strike": ExtResource("hd-feat-restorative-strike"),
+"hd-feat-retaliatory-strike": ExtResource("hd-feat-retaliatory-strike"),
 "hd-feat-revealing-stab": ExtResource("hd-feat-revealing-stab"),
 "hd-feat-ricochet-stance": ExtResource("hd-feat-ricochet-stance"),
 "hd-feat-rip-and-tear": ExtResource("hd-feat-rip-and-tear"),
 "hd-feat-roar-2": ExtResource("hd-feat-roar-2"),
 "hd-feat-roar": ExtResource("hd-feat-roar"),
 "hd-feat-root-to-life": ExtResource("hd-feat-root-to-life"),
+"hd-feat-roper-strike-strand": ExtResource("hd-feat-roper-strike-strand"),
 "hd-feat-sabotage": ExtResource("hd-feat-sabotage"),
+"hd-feat-sacred-wrappings": ExtResource("hd-feat-sacred-wrappings"),
 "hd-feat-safeguard-spell": ExtResource("hd-feat-safeguard-spell"),
+"hd-feat-salamander-constrict": ExtResource("hd-feat-salamander-constrict"),
+"hd-feat-sandstorm-breath": ExtResource("hd-feat-sandstorm-breath"),
+"hd-feat-sandstorm-wrath": ExtResource("hd-feat-sandstorm-wrath"),
+"hd-feat-savage": ExtResource("hd-feat-savage"),
 "hd-feat-scare-to-death-2": ExtResource("hd-feat-scare-to-death-2"),
 "hd-feat-scare-to-death": ExtResource("hd-feat-scare-to-death"),
+"hd-feat-scorpion-swarm-swarming-stings-2": ExtResource("hd-feat-scorpion-swarm-swarming-stings-2"),
+"hd-feat-scorpion-swarm-swarming-stings": ExtResource("hd-feat-scorpion-swarm-swarming-stings"),
 "hd-feat-screeching-advance-2": ExtResource("hd-feat-screeching-advance-2"),
 "hd-feat-screeching-advance": ExtResource("hd-feat-screeching-advance"),
 "hd-feat-second-wind-rage": ExtResource("hd-feat-second-wind-rage"),
 "hd-feat-seek-illusions": ExtResource("hd-feat-seek-illusions"),
 "hd-feat-seek-illusory-creature": ExtResource("hd-feat-seek-illusory-creature"),
 "hd-feat-seek": ExtResource("hd-feat-seek"),
+"hd-feat-shadow-chain": ExtResource("hd-feat-shadow-chain"),
+"hd-feat-shadow-giant-strike-fist": ExtResource("hd-feat-shadow-giant-strike-fist"),
+"hd-feat-shadow-giant-strike-spiked-chain": ExtResource("hd-feat-shadow-giant-strike-spiked-chain"),
+"hd-feat-shadowcloak": ExtResource("hd-feat-shadowcloak"),
 "hd-feat-shake-it-off": ExtResource("hd-feat-shake-it-off"),
 "hd-feat-shatter-defenses": ExtResource("hd-feat-shatter-defenses"),
+"hd-feat-shed-armor": ExtResource("hd-feat-shed-armor"),
 "hd-feat-shield-strike": ExtResource("hd-feat-shield-strike"),
 "hd-feat-shielded-charge": ExtResource("hd-feat-shielded-charge"),
 "hd-feat-shift-form": ExtResource("hd-feat-shift-form"),
@@ -970,28 +1427,57 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-shove": ExtResource("hd-feat-shove"),
 "hd-feat-skirmish-strike-throw": ExtResource("hd-feat-skirmish-strike-throw"),
 "hd-feat-skirmish-strike": ExtResource("hd-feat-skirmish-strike"),
+"hd-feat-skittering-assault-2": ExtResource("hd-feat-skittering-assault-2"),
+"hd-feat-skittering-assault": ExtResource("hd-feat-skittering-assault"),
+"hd-feat-skittering-reposition": ExtResource("hd-feat-skittering-reposition"),
 "hd-feat-slam-down": ExtResource("hd-feat-slam-down"),
 "hd-feat-sleek-reposition": ExtResource("hd-feat-sleek-reposition"),
 "hd-feat-slice-and-swipe": ExtResource("hd-feat-slice-and-swipe"),
+"hd-feat-sliding-earth-2": ExtResource("hd-feat-sliding-earth-2"),
+"hd-feat-sliding-earth": ExtResource("hd-feat-sliding-earth"),
 "hd-feat-slink": ExtResource("hd-feat-slink"),
 "hd-feat-sly-disarm": ExtResource("hd-feat-sly-disarm"),
 "hd-feat-snagging-strike": ExtResource("hd-feat-snagging-strike"),
+"hd-feat-soul-scream-2": ExtResource("hd-feat-soul-scream-2"),
+"hd-feat-soul-scream": ExtResource("hd-feat-soul-scream"),
+"hd-feat-speakers-privilege": ExtResource("hd-feat-speakers-privilege"),
 "hd-feat-speed-surge": ExtResource("hd-feat-speed-surge"),
 "hd-feat-spell-parry": ExtResource("hd-feat-spell-parry"),
 "hd-feat-spell-protection-array": ExtResource("hd-feat-spell-protection-array"),
 "hd-feat-spellstrike": ExtResource("hd-feat-spellstrike"),
+"hd-feat-spider-swarm-swarming-bites-2": ExtResource("hd-feat-spider-swarm-swarming-bites-2"),
+"hd-feat-spider-swarm-swarming-bites": ExtResource("hd-feat-spider-swarm-swarming-bites"),
+"hd-feat-spike-volley": ExtResource("hd-feat-spike-volley"),
 "hd-feat-spirit-hunter": ExtResource("hd-feat-spirit-hunter"),
 "hd-feat-spirit-shot": ExtResource("hd-feat-spirit-shot"),
 "hd-feat-spirits-interference": ExtResource("hd-feat-spirits-interference"),
+"hd-feat-spit-venom": ExtResource("hd-feat-spit-venom"),
 "hd-feat-splinter-spray": ExtResource("hd-feat-splinter-spray"),
 "hd-feat-split-shot": ExtResource("hd-feat-split-shot"),
+"hd-feat-split": ExtResource("hd-feat-split"),
 "hd-feat-spray-acid": ExtResource("hd-feat-spray-acid"),
+"hd-feat-spreading-flames": ExtResource("hd-feat-spreading-flames"),
+"hd-feat-staccato-strike": ExtResource("hd-feat-staccato-strike"),
 "hd-feat-steal": ExtResource("hd-feat-steal"),
 "hd-feat-stellas-stab-and-snag": ExtResource("hd-feat-stellas-stab-and-snag"),
+"hd-feat-stomp": ExtResource("hd-feat-stomp"),
+"hd-feat-stone-bulwark-inexorable-march-2": ExtResource("hd-feat-stone-bulwark-inexorable-march-2"),
+"hd-feat-stone-bulwark-inexorable-march": ExtResource("hd-feat-stone-bulwark-inexorable-march"),
+"hd-feat-stone-bulwark-throw-rock": ExtResource("hd-feat-stone-bulwark-throw-rock"),
+"hd-feat-stone-mauler-crumble": ExtResource("hd-feat-stone-mauler-crumble"),
+"hd-feat-storm-of-tentacles": ExtResource("hd-feat-storm-of-tentacles"),
 "hd-feat-suck-blood": ExtResource("hd-feat-suck-blood"),
 "hd-feat-sudden-charge": ExtResource("hd-feat-sudden-charge"),
 "hd-feat-sudden-shove": ExtResource("hd-feat-sudden-shove"),
+"hd-feat-summon-steed": ExtResource("hd-feat-summon-steed"),
+"hd-feat-sustain-soul-scream-2": ExtResource("hd-feat-sustain-soul-scream-2"),
+"hd-feat-sustain-soul-scream": ExtResource("hd-feat-sustain-soul-scream"),
 "hd-feat-swallow-whole": ExtResource("hd-feat-swallow-whole"),
+"hd-feat-swat-projectile": ExtResource("hd-feat-swat-projectile"),
+"hd-feat-sweeping-axes-2": ExtResource("hd-feat-sweeping-axes-2"),
+"hd-feat-sweeping-axes": ExtResource("hd-feat-sweeping-axes"),
+"hd-feat-sweeping-hook": ExtResource("hd-feat-sweeping-hook"),
+"hd-feat-swim-together": ExtResource("hd-feat-swim-together"),
 "hd-feat-swipe": ExtResource("hd-feat-swipe"),
 "hd-feat-tag-team": ExtResource("hd-feat-tag-team"),
 "hd-feat-tail-lash": ExtResource("hd-feat-tail-lash"),
@@ -1001,31 +1487,57 @@ Effects = Dictionary[String, PackedScene]({
 "hd-feat-tap-into-blood-demoralize": ExtResource("hd-feat-tap-into-blood-demoralize"),
 "hd-feat-tap-into-blood-recall-knowledge": ExtResource("hd-feat-tap-into-blood-recall-knowledge"),
 "hd-feat-tap-into-blood-reposition": ExtResource("hd-feat-tap-into-blood-reposition"),
+"hd-feat-tentacle-transfer": ExtResource("hd-feat-tentacle-transfer"),
 "hd-feat-terrifying-croak-2": ExtResource("hd-feat-terrifying-croak-2"),
 "hd-feat-terrifying-croak": ExtResource("hd-feat-terrifying-croak"),
+"hd-feat-three-headed-strike-dragon-jaws": ExtResource("hd-feat-three-headed-strike-dragon-jaws"),
+"hd-feat-three-headed-strike-goat-horns": ExtResource("hd-feat-three-headed-strike-goat-horns"),
+"hd-feat-three-headed-strike": ExtResource("hd-feat-three-headed-strike"),
 "hd-feat-throw-weapon": ExtResource("hd-feat-throw-weapon"),
+"hd-feat-tidal-master-drench": ExtResource("hd-feat-tidal-master-drench"),
+"hd-feat-tomb-jelly-strike-pseudopod": ExtResource("hd-feat-tomb-jelly-strike-pseudopod"),
 "hd-feat-trample-2": ExtResource("hd-feat-trample-2"),
 "hd-feat-trample": ExtResource("hd-feat-trample"),
 "hd-feat-tremor": ExtResource("hd-feat-tremor"),
+"hd-feat-trip-up": ExtResource("hd-feat-trip-up"),
 "hd-feat-trip": ExtResource("hd-feat-trip"),
 "hd-feat-triple-shot": ExtResource("hd-feat-triple-shot"),
 "hd-feat-tumble-through": ExtResource("hd-feat-tumble-through"),
 "hd-feat-twin-feint": ExtResource("hd-feat-twin-feint"),
 "hd-feat-twin-parry": ExtResource("hd-feat-twin-parry"),
 "hd-feat-twist-the-knife": ExtResource("hd-feat-twist-the-knife"),
+"hd-feat-twisting-tail": ExtResource("hd-feat-twisting-tail"),
 "hd-feat-underhanded-assault": ExtResource("hd-feat-underhanded-assault"),
 "hd-feat-united-assault": ExtResource("hd-feat-united-assault"),
 "hd-feat-unleash-psyche": ExtResource("hd-feat-unleash-psyche"),
+"hd-feat-unstoppable-charge-2": ExtResource("hd-feat-unstoppable-charge-2"),
+"hd-feat-unstoppable-charge-jaws": ExtResource("hd-feat-unstoppable-charge-jaws"),
+"hd-feat-unstoppable-charge": ExtResource("hd-feat-unstoppable-charge"),
 "hd-feat-vengeful-throw": ExtResource("hd-feat-vengeful-throw"),
+"hd-feat-vescavor-queen-strike-spit": ExtResource("hd-feat-vescavor-queen-strike-spit"),
 "hd-feat-vicious-swing": ExtResource("hd-feat-vicious-swing"),
+"hd-feat-vigorous-shake": ExtResource("hd-feat-vigorous-shake"),
+"hd-feat-vine-lash-2": ExtResource("hd-feat-vine-lash-2"),
+"hd-feat-vine-lash": ExtResource("hd-feat-vine-lash"),
+"hd-feat-warbling-song-2": ExtResource("hd-feat-warbling-song-2"),
+"hd-feat-warbling-song": ExtResource("hd-feat-warbling-song"),
+"hd-feat-wasp-swarm-swarming-stings-2": ExtResource("hd-feat-wasp-swarm-swarming-stings-2"),
+"hd-feat-wasp-swarm-swarming-stings": ExtResource("hd-feat-wasp-swarm-swarming-stings"),
 "hd-feat-watch-your-back-2": ExtResource("hd-feat-watch-your-back-2"),
 "hd-feat-watch-your-back": ExtResource("hd-feat-watch-your-back"),
 "hd-feat-weapon-trance": ExtResource("hd-feat-weapon-trance"),
+"hd-feat-white-dragon-young-breath-weapon": ExtResource("hd-feat-white-dragon-young-breath-weapon"),
+"hd-feat-white-dragon-young-ground-slam-2": ExtResource("hd-feat-white-dragon-young-ground-slam-2"),
+"hd-feat-white-dragon-young-ground-slam": ExtResource("hd-feat-white-dragon-young-ground-slam"),
 "hd-feat-widen-spell": ExtResource("hd-feat-widen-spell"),
+"hd-feat-wing-deflection": ExtResource("hd-feat-wing-deflection"),
 "hd-feat-wing-thrash": ExtResource("hd-feat-wing-thrash"),
+"hd-feat-winter-breath": ExtResource("hd-feat-winter-breath"),
 "hd-feat-worry": ExtResource("hd-feat-worry"),
 "hd-feat-wrap-in-coils": ExtResource("hd-feat-wrap-in-coils"),
 "hd-feat-wrestle": ExtResource("hd-feat-wrestle"),
+"hd-feat-yeti-rend": ExtResource("hd-feat-yeti-rend"),
+"hd-feat-zecui-strike-spit": ExtResource("hd-feat-zecui-strike-spit"),
 "hd-feet-to-fins": ExtResource("hd-feet-to-fins"),
 "hd-fey-disappearance": ExtResource("hd-fey-disappearance"),
 "hd-figment": ExtResource("hd-figment"),
@@ -1193,6 +1705,10 @@ Effects = Dictionary[String, PackedScene]({
 "hd-tempest-cloak": ExtResource("hd-tempest-cloak"),
 "hd-tentacular-limbs": ExtResource("hd-tentacular-limbs"),
 "hd-tether": ExtResource("hd-tether"),
+"hd-toss-air": ExtResource("hd-toss-air"),
+"hd-toss-metal": ExtResource("hd-toss-metal"),
+"hd-toss-water": ExtResource("hd-toss-water"),
+"hd-toss-wood": ExtResource("hd-toss-wood"),
 "hd-touch-of-obedience": ExtResource("hd-touch-of-obedience"),
 "hd-tremorsense": ExtResource("hd-tremorsense"),
 "hd-undeaths-blessing": ExtResource("hd-undeaths-blessing"),

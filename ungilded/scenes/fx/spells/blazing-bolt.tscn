@@ -1159,7 +1159,7 @@ _data = {
 &"play": SubResource("Animation_c3ain")
 }
 
-[node name="SpellBlazing Bolt" type="Node3D" unique_id=2136342489 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellBlazing Bolt" type="Node3D" unique_id=554504229 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_due7i")
 Family = "blazing-bolt"
 EmissionSeconds = 0.1
@@ -1172,95 +1172,95 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorEmber0"), NodePath("Effect
 Lights = Array[NodePath]([NodePath("Effect/StrikeLight")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=992906357]
+[node name="Effect" type="Node3D" parent="." unique_id=1459890671]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=2139997818]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=2026223476]
 
-[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1057136878]
+[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=244701981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_vi5ej")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gjfkc")
 
-[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1981944987]
+[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1681391977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_hov2y")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mwd6i")
 
-[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1581693673]
+[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1786957387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_3ktrw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_u3n4d")
 
-[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1715379039]
+[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=597013061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_1qp7n")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2uamf")
 
-[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=1609744950]
+[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=357662930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_r6a5h")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v8jhy")
 
-[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=2128852628]
+[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=735641352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_3mjsi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_iemq7")
 
-[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1546731580]
+[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1376296342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_b5dko")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_youmt")
 
-[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=427335997]
+[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=438008224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_lv7pr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ac7sq")
 
-[node name="BlazingStrike0" type="MeshInstance3D" parent="Effect" unique_id=608968858]
+[node name="BlazingStrike0" type="MeshInstance3D" parent="Effect" unique_id=1067238978]
 transform = Transform3D(0.4055906, 0.8925203, 0.19724062, -0.8936275, 0.4325493, -0.119712204, -0.19216186, -0.1277055, 0.9730186, -0.4, -0.12, 0.35)
 visible = false
 material_override = SubResource("ShaderMaterial_ffhym")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_j4yae")
 
-[node name="StrikeContact0" type="MeshInstance3D" parent="Effect" unique_id=598466756]
+[node name="StrikeContact0" type="MeshInstance3D" parent="Effect" unique_id=343786474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.06, 0.38)
 visible = false
 material_override = SubResource("StandardMaterial3D_jnwja")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ojydo")
 
-[node name="BlazingStrike1" type="MeshInstance3D" parent="Effect" unique_id=1182195430]
+[node name="BlazingStrike1" type="MeshInstance3D" parent="Effect" unique_id=2071417730]
 transform = Transform3D(0.5748221, 0.7941508, 0.19724062, -0.78988016, 0.60146344, -0.119712204, -0.21370259, -0.086983226, 0.9730186, -0.4, 0.12, 0.39)
 visible = false
 material_override = SubResource("ShaderMaterial_uas28")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_20xgj")
 
-[node name="StrikeContact1" type="MeshInstance3D" parent="Effect" unique_id=324591843]
+[node name="StrikeContact1" type="MeshInstance3D" parent="Effect" unique_id=1015381238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.21, 0.38)
 visible = false
 material_override = SubResource("StandardMaterial3D_bckr0")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_1fp0o")
 
-[node name="StrikeEmbers" type="GPUParticles3D" parent="Effect" unique_id=1406022111]
+[node name="StrikeEmbers" type="GPUParticles3D" parent="Effect" unique_id=30498438]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_h817u")
 emitting = false
@@ -1276,7 +1276,7 @@ process_material = SubResource("ParticleProcessMaterial_khphk")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="StrikeSmoke" type="GPUParticles3D" parent="Effect" unique_id=481635236]
+[node name="StrikeSmoke" type="GPUParticles3D" parent="Effect" unique_id=868990106]
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_hcua1")
 emitting = false
@@ -1291,10 +1291,10 @@ process_material = SubResource("ParticleProcessMaterial_r8me2")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="StrikeLight" type="OmniLight3D" parent="Effect" unique_id=833244500]
+[node name="StrikeLight" type="OmniLight3D" parent="Effect" unique_id=1787753372]
 light_color = Color(1, 0.35, 0.04, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=202321490]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1993728019]
 libraries/ = SubResource("AnimationLibrary_c0hub")

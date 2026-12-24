@@ -90,7 +90,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         string key = $"encounter {index}";
         int attempt = NextAttempt(key);
         PrepareHeroes(key, attempt, index > 1 ? MinutesBetweenEncounters : 0);
-        await StartStage(index, attempt, scene, PrologueMaps.Encounter(index), CreateScript(index));
+        await StartStage(index, attempt, scene, PrologueMaps.Encounter(index, Scripted), CreateScript(index));
     }
 
     /// <summary>One more attempt at <paramref name="key"/>; the count so far plus one.</summary>
@@ -212,7 +212,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         return Scene;
     }
 
-    private EncounterScript CreateScript(int index) => !Scripted ? new FreeFightScript() : index switch
+    private EncounterScript CreateScript(int index) => !Scripted ? new FreeFightScript(ClaimTip) : index switch
     {
         1 => new Encounter1Script(),
         2 => new Encounter2Script(),

@@ -69,24 +69,26 @@ public partial class TurnStripProjector : Node
         var order = session?.TurnOrder;
         if (session == null || order == null || order.Count == 0) return false;
 
-        var current = session.CurrentActor;
+        var current = session.CurrentEntry;
         var delayed = session.DelayedEntries ?? System.Array.Empty<PF2e.TurnManagement.TurnEntry>();
         var views = new List<UnitView>(order.Count + delayed.Count);
-        foreach (var entry in order)
+        // The strip starts at the actor; the combatants before it act next round.
+        int start = System.Math.Max(0, order.ToList().FindIndex(entry => entry == current));
+        int wrapIndex = -1;
+        var seen = new HashSet<ICharacter>();
+        for (int i = 0; i < order.Count; i++)
         {
-            views.Add(ViewFor(session, entry, current));
+            if (start > 0 && start + i == order.Count) wrapIndex = views.Count;
+            var entry = order[(start + i) % order.Count];
+            // A Delay returns after the next turn of a creature with two in the order.
+            bool next = entry == current || seen.Add(entry.Character);
+            var view = ViewFor(session, entry, current);
+            views.Add(next ? view : view with { IsPickable = false });
+            if (!next) continue;
             // A delayer shows at the slot it returns to, right after its anchor.
             foreach (var waiting in delayed)
                 if (waiting.ReturnAfter == entry.Character)
                     views.Add(ViewFor(session, waiting, current, delayed: true));
-        }
-        // The strip starts at the actor; the combatants before it act next round.
-        int currentIndex = views.FindIndex(v => v.IsCurrent);
-        int wrapIndex = -1;
-        if (currentIndex > 0)
-        {
-            views = views.Skip(currentIndex).Concat(views.Take(currentIndex)).ToList();
-            wrapIndex = views.Count - currentIndex;
         }
         _wrap = wrapIndex;
         _round = session.RoundNumber + 1;
@@ -113,7 +115,7 @@ public partial class TurnStripProjector : Node
             visual.SetTimelineNumber(TurnBar.Numbers.TryGetValue(id, out int number) ? number : 0);
     }
 
-    private UnitView ViewFor(CombatSession session, PF2e.TurnManagement.TurnEntry entry, ICharacter? current, bool delayed = false)
+    private UnitView ViewFor(CombatSession session, PF2e.TurnManagement.TurnEntry entry, PF2e.TurnManagement.TurnEntry? current, bool delayed = false)
     {
         var c = entry.Character;
         return new UnitView
@@ -125,12 +127,13 @@ public partial class TurnStripProjector : Node
             TeamId = c.TeamId,
             HeroId = c.CreatureStats == null ? c.Id : "",
             SpriteFolder = CombatBoard.EnemyFolderFor(session, c) ?? "",
-            IsCurrent = c == current,
+            IsCurrent = entry == current,
             IsDead = c.Health != null && c.Health.IsDead,
             IsDelayed = delayed,
             IsPickable = _pickIds.Contains(c.UniqueId),
             Autobattle = session.IsAutobattling(c),
             Initiative = entry.Initiative,
+            Head = entry.Head,
             Hp = Board.Units.ShownHp(c) ?? c.Health?.CurrentHP ?? 0,
             MaxHp = c.Health?.MaxHP ?? 0,
             Conditions = _shownConditions.For(c),

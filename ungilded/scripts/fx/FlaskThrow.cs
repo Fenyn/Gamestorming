@@ -188,7 +188,8 @@ public partial class FlaskThrow : OneShotFx
     private static void AimDrops(GpuParticles3D trail, Vector3 flat)
     {
         if (flat.LengthSquared() <= Mathf.Epsilon) return;
-        var drops = (ParticleProcessMaterial)trail.ProcessMaterial.Duplicate();
+        // Disposed here for the reason given in ChannelMist.
+        using var drops = (ParticleProcessMaterial)trail.ProcessMaterial.Duplicate();
         drops.Direction = new Basis(Vector3.Up, Mathf.Atan2(-flat.Z, flat.X)) * drops.Direction;
         trail.ProcessMaterial = drops;
     }
@@ -204,7 +205,7 @@ public partial class FlaskThrow : OneShotFx
     /// throw gets its own copy.</summary>
     private void ReverseTumble()
     {
-        var process = (ParticleProcessMaterial)_flask.ProcessMaterial.Duplicate();
+        using var process = (ParticleProcessMaterial)_flask.ProcessMaterial.Duplicate();
         process.AnimSpeedMin = -process.AnimSpeedMin;
         process.AnimSpeedMax = -process.AnimSpeedMax;
         _flask.ProcessMaterial = process;

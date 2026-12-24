@@ -1,0 +1,54 @@
+screen: s7_cistern
+biome: sewer
+seed: 61017
+start: A
+yaw: 180
+floor: -1
+exit: A -> s5_collector_walk:B
+exit: B -> s8_approach:A
+spot: 1 cross scene5_flanking 14x1
+spot: 2 chest chest_s7_sump
+prop: 4 6 grate
+prop: 2 9 grate
+prop: 6 10 grate
+prop: 7 14 grate
+pack: 2 6 sewer_rat 1 tutorial from 4 6
+pack: 3 7 sewer_rat 1 tutorial from 4 6
+pack: 2 8 sewer_rat 1 tutorial from 2 9
+pack: 3 9 vicious_sewer_rat 1 tutorial from 2 9
+pack: 5 10 sewer_rat 1 tutorial from 6 10
+pack: 3 8 rat-swarm 1 story from 4 6 2 9 6 10
+
+#####~.A########
+####.~.......###
+###..=.......###
+##...~......P.##
+#1...~~~~~~....#
+#....~~~~~~....#
+#....~~~~~~....#
+B....~~~~~~....#
+#....~~~~~~....#
+#....~~~~~~....#
+##.P...=......##
+###^^^^~^^^^.###
+####...~..2#####
+#####..~..######
+######.~.#######
+#######~########
+
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+................
+................
+................
+................
+................

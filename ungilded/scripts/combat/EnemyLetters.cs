@@ -11,17 +11,23 @@ namespace Ungilded.Combat;
 public sealed class EnemyLetters
 {
     private readonly Dictionary<ICharacter, (string Letter, string BaseName)> _entries = new();
+    private int _next;
 
     public void Assign(IReadOnlyList<ICharacter> enemies)
     {
         Restore();
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            if (enemies[i] is not PF2eCharacter enemy) continue;
-            string letter = LetterAt(i);
-            _entries[enemy] = (letter, enemy.Name);
-            enemy.Name = $"{enemy.Name} {letter}";
-        }
+        _next = 0;
+        foreach (var enemy in enemies) Add(enemy);
+    }
+
+    /// <summary>The next letter for an enemy that joins later.</summary>
+    public void Add(ICharacter character)
+    {
+        int index = _next++;
+        if (character is not PF2eCharacter enemy) return;
+        string letter = LetterAt(index);
+        _entries[enemy] = (letter, enemy.Name);
+        enemy.Name = $"{enemy.Name} {letter}";
     }
 
     public void Restore()

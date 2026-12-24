@@ -75,6 +75,7 @@ public static partial class PresetCharacters
                 hero.Spellcasting.InitializeSlots();
             },
         });
+        c.Stats.Vision = FreeplaySight.Of(h.Id);
         if (FreeplayEquipment.IsShieldAttachment(offHand))
             c.Equipment.EquippedShield.SetWeaponAttachment(new PF2e.Equipment.WeaponInstance(FindWeapon(offHand)));
         if (lightId != "") CarriedLights.PlaceInHand(c, PF2e.Equipment.LightItems.Create(lightId));

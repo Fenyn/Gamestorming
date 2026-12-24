@@ -147,7 +147,7 @@ public sealed partial class GodotPresenter3D
         effect.GroundPosition = new Vector3(position.X, position.Y, position.Z);
         if (cue.Target != null && TryGetUnit(cue.Target.UniqueId, out var groundedTarget))
             effect.GroundPosition = groundedTarget.Position;
-        if (SpellVfxCatalog.Find(cue.SpellId)?.AimFromCaster == true && TryGetUnit(caster.UniqueId, out var source))
+        if (SpellVfxCatalog.Find(cue.SpellId)?.For(caster).AimFromCaster == true && TryGetUnit(caster.UniqueId, out var source))
         {
             var direction = effect.GroundPosition - source.Position;
             effect.CastYaw = Mathf.Atan2(direction.X, direction.Z);

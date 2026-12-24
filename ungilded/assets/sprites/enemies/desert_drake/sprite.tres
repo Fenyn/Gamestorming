@@ -1,0 +1,211 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=75 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_17.png" id="idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_18.png" id="idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_19.png" id="idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_20.png" id="idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_21.png" id="idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_22.png" id="idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_23.png" id="idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/idle_24.png" id="idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_9.png" id="attack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_10.png" id="attack_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_11.png" id="attack_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_12.png" id="attack_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_13.png" id="attack_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/attack_14.png" id="attack_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_5.png" id="hurt_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_6.png" id="hurt_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_7.png" id="hurt_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_1.png" id="tail_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_2.png" id="tail_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_3.png" id="tail_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_4.png" id="tail_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_5.png" id="tail_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_6.png" id="tail_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/tail_7.png" id="tail_7"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_1.png" id="breath_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_2.png" id="breath_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_3.png" id="breath_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_4.png" id="breath_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_5.png" id="breath_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_6.png" id="breath_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_7.png" id="breath_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_8.png" id="breath_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/breath_9.png" id="breath_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_1.png" id="guard_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_2.png" id="guard_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_3.png" id="guard_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_4.png" id="guard_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_5.png" id="guard_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/desert_drake/guard_6.png" id="guard_6"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.55, "texture": ExtResource("hurt_1")},
+{"duration": 0.5, "texture": ExtResource("hurt_2")},
+{"duration": 0.5, "texture": ExtResource("hurt_3")},
+{"duration": 0.5, "texture": ExtResource("hurt_4")},
+{"duration": 0.5, "texture": ExtResource("hurt_5")},
+{"duration": 0.5, "texture": ExtResource("hurt_6")},
+{"duration": 0.5, "texture": ExtResource("hurt_7")},
+{"duration": 0.5, "texture": ExtResource("hurt_8")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.7, "texture": ExtResource("attack_1")},
+{"duration": 0.5, "texture": ExtResource("attack_2")},
+{"duration": 0.8, "texture": ExtResource("attack_3")},
+{"duration": 0.7, "texture": ExtResource("attack_4")},
+{"duration": 0.9, "texture": ExtResource("attack_5")},
+{"duration": 0.5, "texture": ExtResource("attack_6")},
+{"duration": 0.5, "texture": ExtResource("attack_7")},
+{"duration": 0.5, "texture": ExtResource("attack_8")},
+{"duration": 0.9, "texture": ExtResource("attack_9")},
+{"duration": 0.6, "texture": ExtResource("attack_10")},
+{"duration": 0.7, "texture": ExtResource("attack_11")},
+{"duration": 0.9, "texture": ExtResource("attack_12")},
+{"duration": 0.8, "texture": ExtResource("attack_13")},
+{"duration": 0.7, "texture": ExtResource("attack_14")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.667, "texture": ExtResource("idle_1")},
+{"duration": 0.667, "texture": ExtResource("idle_2")},
+{"duration": 0.667, "texture": ExtResource("idle_3")},
+{"duration": 0.667, "texture": ExtResource("idle_4")},
+{"duration": 0.667, "texture": ExtResource("idle_5")},
+{"duration": 0.667, "texture": ExtResource("idle_6")},
+{"duration": 0.667, "texture": ExtResource("idle_7")},
+{"duration": 0.667, "texture": ExtResource("idle_8")},
+{"duration": 0.667, "texture": ExtResource("idle_9")},
+{"duration": 0.667, "texture": ExtResource("idle_10")},
+{"duration": 0.667, "texture": ExtResource("idle_11")},
+{"duration": 0.667, "texture": ExtResource("idle_12")},
+{"duration": 0.667, "texture": ExtResource("idle_13")},
+{"duration": 0.667, "texture": ExtResource("idle_14")},
+{"duration": 0.667, "texture": ExtResource("idle_15")},
+{"duration": 0.667, "texture": ExtResource("idle_16")},
+{"duration": 0.667, "texture": ExtResource("idle_17")},
+{"duration": 0.667, "texture": ExtResource("idle_18")},
+{"duration": 0.667, "texture": ExtResource("idle_19")},
+{"duration": 0.667, "texture": ExtResource("idle_20")},
+{"duration": 0.667, "texture": ExtResource("idle_21")},
+{"duration": 0.667, "texture": ExtResource("idle_22")},
+{"duration": 0.667, "texture": ExtResource("idle_23")},
+{"duration": 0.667, "texture": ExtResource("idle_24")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1.1, "texture": ExtResource("tail_1")},
+{"duration": 0.7, "texture": ExtResource("tail_2")},
+{"duration": 1.1, "texture": ExtResource("tail_3")},
+{"duration": 1.2, "texture": ExtResource("tail_4")},
+{"duration": 0.8, "texture": ExtResource("tail_5")},
+{"duration": 0.7, "texture": ExtResource("tail_6")},
+{"duration": 0.4, "texture": ExtResource("tail_7")}
+],
+"loop": false,
+"name": &"tail",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1, "texture": ExtResource("breath_1")},
+{"duration": 1.7, "texture": ExtResource("breath_2")},
+{"duration": 0.5, "texture": ExtResource("breath_3")},
+{"duration": 1.1, "texture": ExtResource("breath_4")},
+{"duration": 0.9, "texture": ExtResource("breath_5")},
+{"duration": 1.2, "texture": ExtResource("breath_6")},
+{"duration": 0.8, "texture": ExtResource("breath_7")},
+{"duration": 0.4, "texture": ExtResource("breath_8")},
+{"duration": 0.3, "texture": ExtResource("breath_9")}
+],
+"loop": false,
+"name": &"breath",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8, "texture": ExtResource("guard_1")},
+{"duration": 0.7, "texture": ExtResource("guard_2")},
+{"duration": 3.2, "texture": ExtResource("guard_3")},
+{"duration": 1.4, "texture": ExtResource("guard_4")},
+{"duration": 0.8, "texture": ExtResource("guard_5")},
+{"duration": 0.4, "texture": ExtResource("guard_6")}
+],
+"loop": false,
+"name": &"guard",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_tail"]
+script = ExtResource("clip_script")
+Keys = Array[String](["tail"])
+Animation = &"tail"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_breath"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sandstorm-breath"])
+Animation = &"breath"
+ImpactFrame = 3
+
+[sub_resource type="Resource" id="Clip_guard"]
+script = ExtResource("clip_script")
+Keys = Array[String](["wing-deflection"])
+Animation = &"guard"
+ImpactFrame = 2
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tail"), SubResource("Clip_breath"), SubResource("Clip_guard")])
+IdleAnimation = &"rest"
+AttackAnimation = &"attack"
+AttackImpactFrame = 7
+HurtAnimation = &"hurt"
+
+PixelSize = 0.02
+FootMarginPixels = 4.0
+GroundAnchorX = 105.0
+FacesRight = true

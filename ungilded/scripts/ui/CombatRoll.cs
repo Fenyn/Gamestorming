@@ -13,6 +13,9 @@ public sealed record DamageRoll(IReadOnlyList<int> Faces, int Sides, int Flat, b
 {
     public int DiceSum => Faces.Sum();
 
+    /// <summary>Every damage type that got through the defences, or "" when only <see cref="Type"/> is known.</summary>
+    public string Types { get; init; } = "";
+
     /// <summary>The roll behind one damage instance, or null for damage with no dice or with a label
     /// of its own (a persistent damage tick).</summary>
     public static DamageRoll? From(PF2e.Data.DamageResult result)
@@ -32,7 +35,7 @@ public sealed record DamageRoll(IReadOnlyList<int> Faces, int Sides, int Flat, b
             if (extra != 0) extras.Add(("", extra));
         }
         return new(faces.ToArray(), result.Formula?.DieSize ?? 0, flat, result.WasCritical, extras,
-            result.WeaknessApplied, result.ResistanceApplied, total, result.DamageType);
+            result.WeaknessApplied, result.ResistanceApplied, total, result.DamageType) { Types = RollDamage.TypesOf(result) };
     }
 }
 
@@ -47,7 +50,14 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
     /// <summary>True when the defence is not revealed yet: the line reads "vs AC ?" or "vs DC ?".</summary>
     public bool DcMasked { get; init; }
 
-    public string DcText => DcMasked ? "?" : DC.ToString();
+    /// <summary>A creature's save against an ability or a spell. Its panel names the source first.</summary>
+    public bool IsSave { get; init; }
+
+    /// <summary>False when the engine kept only the result: a save against a spell.</summary>
+    public bool HasDie { get; init; } = true;
+
+    /// <summary>Who the roll is between and what it is for.</summary>
+    public RollCard Card { get; init; } = RollCard.None;
 
     /// <summary>Every total of a check made again and again (Treat Wounds after a win), oldest first,
     /// when the roll stands for all of them; empty for a single roll.</summary>

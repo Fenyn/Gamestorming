@@ -427,7 +427,7 @@ _data = {
 &"play": SubResource("Animation_hv6a7")
 }
 
-[node name="SpellSlick" type="Node3D" unique_id=325901278 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellSlick" type="Node3D" unique_id=970207197 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_fx0rm")
 Family = "slick"
 EmissionSeconds = 0.5
@@ -438,36 +438,36 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/Ground/SpreadingGrease"), NodePath("Effect/Ground/GreaseLobe0"), NodePath("Effect/Ground/GreaseLobe1"), NodePath("Effect/Ground/GreaseLobe2"), NodePath("Effect/GreaseDrops")])
 Lifetime = 1.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=2125256713]
+[node name="Effect" type="Node3D" parent="." unique_id=177811044]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=90997015]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1108326626]
 
-[node name="SpreadingGrease" type="MeshInstance3D" parent="Effect/Ground" unique_id=357537453]
+[node name="SpreadingGrease" type="MeshInstance3D" parent="Effect/Ground" unique_id=763808245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_qnuel")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_fp2s2")
 
-[node name="GreaseLobe0" type="MeshInstance3D" parent="Effect/Ground" unique_id=352350909]
+[node name="GreaseLobe0" type="MeshInstance3D" parent="Effect/Ground" unique_id=630145944]
 visible = false
 material_override = SubResource("StandardMaterial3D_jnjgg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_socfq")
 
-[node name="GreaseLobe1" type="MeshInstance3D" parent="Effect/Ground" unique_id=620744588]
+[node name="GreaseLobe1" type="MeshInstance3D" parent="Effect/Ground" unique_id=352362490]
 visible = false
 material_override = SubResource("StandardMaterial3D_qobbw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_fev8x")
 
-[node name="GreaseLobe2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1116956523]
+[node name="GreaseLobe2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1494470315]
 visible = false
 material_override = SubResource("StandardMaterial3D_u81wt")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_owrv4")
 
-[node name="GreaseDrops" type="GPUParticles3D" parent="Effect" unique_id=558747405]
+[node name="GreaseDrops" type="GPUParticles3D" parent="Effect" unique_id=1630645849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 layers = 2
 material_override = SubResource("StandardMaterial3D_gx86n")
@@ -483,5 +483,5 @@ process_material = SubResource("ParticleProcessMaterial_jffr4")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1658527458]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1897354048]
 libraries/ = SubResource("AnimationLibrary_rn4gc")

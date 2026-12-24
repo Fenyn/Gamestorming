@@ -57,6 +57,12 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Optional non-looping clip from the held pose back to rest.</summary>
     [Export] public StringName ReleaseAnimation { get; set; } = "";
 
+    /// <summary>Optional id of an effect that recolours the body while it lasts, such as armour that turns black.
+    /// Each colour of <see cref="CoatFrom"/> becomes the one at the same place in <see cref="CoatTo"/>, eight at most.</summary>
+    [Export] public string CoatEffect { get; set; } = "";
+    [Export] public Color[] CoatFrom { get; set; } = System.Array.Empty<Color>();
+    [Export] public Color[] CoatTo { get; set; } = System.Array.Empty<Color>();
+
     /// <summary>See <see cref="EnemyActionClip.LeftPixels"/>.</summary>
     public int LeftPixels(StringName animation)
     {
@@ -81,6 +87,10 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public Vector2I ThrowReleasePixel { get; set; }
     /// <summary>Optional non-looping reaction to a hit. Missing art uses the hurt shake.</summary>
     [Export] public StringName HurtAnimation { get; set; } = "";
+    /// <summary>Optional looping picture of the body unconscious on the floor. Missing art keeps the stance.</summary>
+    [Export] public StringName DownedAnimation { get; set; } = "";
+    /// <summary>The same with open eyes, for a body that woke and has not stood up. Missing art uses the downed picture.</summary>
+    [Export] public StringName DownedAwakeAnimation { get; set; } = "";
     [Export] public float PixelSize { get; set; } = 0.02f;
     [Export] public float FootMarginPixels { get; set; }
     /// <summary>Static sprite lift above its ground marker and shadow, in world metres.</summary>

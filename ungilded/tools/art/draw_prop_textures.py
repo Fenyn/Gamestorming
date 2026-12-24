@@ -204,6 +204,26 @@ def rung(r, rng, face):
         r.row(0, "W3")
 
 
+def draw_chest_inside(img, rng):
+    """Bare boards in shade, the lid's lighter than the body's, and the lit sawn edge of the rim."""
+    for name, lit, dim in (("in_wide", 0.6, 0.25), ("in_side", 0.12, 0.0)):
+        r = Region(img, name)
+        r.fill("W0")
+        for y in range(0, r.h, 8):
+            r.row(y, "D")
+            for yy in range(y + 1, min(y + 8, r.h)):
+                x = rng.randrange(0, 6)
+                while x < r.w:
+                    run = rng.randrange(4, 11)
+                    if rng.random() < (lit if yy < y + 4 else dim):
+                        r.fill("W1", x, yy, min(x + run, r.w), yy + 1)
+                    x += run + rng.randrange(3, 9)
+    rim = Region(img, "rim")
+    rim.fill("W2")
+    rim.row(0, "W3")
+    rim.row(rim.h - 1, "W1")
+
+
 def draw():
     img = Image.new("RGBA", L.ATLAS_SIZE, (0, 0, 0, 0))
     rng = random.Random(7)
@@ -220,6 +240,7 @@ def draw():
     rail_top(Region(img, "rail_top"))
     for f in ("rung_top", "rung_front", "rung_bottom", "rung_back"):
         rung(Region(img, f), rng, f)
+    draw_chest_inside(img, random.Random(23))
     draw_batch2(img, random.Random(11))  # own seed: batch 1 regions stay texel for texel
     return img
 

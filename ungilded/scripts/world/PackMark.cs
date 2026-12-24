@@ -1,6 +1,10 @@
 using Godot;
+using Godot.Collections;
 
 namespace Ungilded.World;
+
+/// <summary>Which mode's fight a pack creature belongs to.</summary>
+public enum PackMode { Both, Story, Tutorial }
 
 /// <summary>One creature of an authored story pack on a field screen: it waits on its tile until
 /// its story spot plays, then steps toward the party ahead of the spot's fight. Written by
@@ -19,4 +23,10 @@ public partial class PackMark : Marker3D
     /// <summary>Tiles from this mark to the floor grate the creature climbs out of when its spot plays.
     /// Zero stands it in view from the start.</summary>
     [Export] public Vector2I GrateOffset { get; set; }
+
+    /// <summary>More grates, as offsets like <see cref="GrateOffset"/>. A creature with several runs out of them as
+    /// single small rats that gather on its tile (<see cref="SwarmGather"/>).</summary>
+    [Export] public Array<Vector2I> MoreGrates { get; set; } = new();
+
+    [Export] public PackMode Mode { get; set; }
 }

@@ -1017,7 +1017,7 @@ _data = {
 &"play": SubResource("Animation_4lsmo")
 }
 
-[node name="SpellNoise Blast" type="Node3D" unique_id=2035628655 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellNoise Blast" type="Node3D" unique_id=1627893040 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_2qqdr")
 Family = "noise-blast"
 EmissionSeconds = 0.1
@@ -1029,81 +1029,81 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/NoiseLight")])
 Lifetime = 1.1
 
-[node name="Effect" type="Node3D" parent="." unique_id=45083541]
+[node name="Effect" type="Node3D" parent="." unique_id=129281612]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1007762165]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1916043645]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1163292759]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1141053583]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ie23j")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ilp0n")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1729153091]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=804020156]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_h4qkp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_26xoh")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1361691239]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1659510958]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_femne")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1bk8v")
 
-[node name="NoiseCompression0" type="MeshInstance3D" parent="Effect" unique_id=1650376146]
+[node name="NoiseCompression0" type="MeshInstance3D" parent="Effect" unique_id=1801845114]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.8, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_p6jrc")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_lyljr")
 
-[node name="NoiseCompression1" type="MeshInstance3D" parent="Effect" unique_id=1467533949]
+[node name="NoiseCompression1" type="MeshInstance3D" parent="Effect" unique_id=488364058]
 transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0.8, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_f5cw4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_y88om")
 
-[node name="NoiseFront00" type="MeshInstance3D" parent="Effect" unique_id=758592909]
+[node name="NoiseFront00" type="MeshInstance3D" parent="Effect" unique_id=1667121320]
 transform = Transform3D(0.9926059, 0.117182784, 0.03165165, 0.012731869, 0.15880871, -0.98722726, -0.12071259, 0.9803306, 0.1561425, 0, 0.8, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_bjif1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3qdo2")
 
-[node name="NoiseFront01" type="MeshInstance3D" parent="Effect" unique_id=466150461]
+[node name="NoiseFront01" type="MeshInstance3D" parent="Effect" unique_id=2039210910]
 transform = Transform3D(-0.9926059, -0.11718268, -0.031651635, 0.012731869, 0.15880871, -0.98722726, 0.12071249, -0.9803306, -0.1561425, 0, 0.8, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_w2n7d")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_f25il")
 
-[node name="NoiseFront10" type="MeshInstance3D" parent="Effect" unique_id=766949585]
+[node name="NoiseFront10" type="MeshInstance3D" parent="Effect" unique_id=92026199]
 transform = Transform3D(0.9926059, 0.117182784, 0.03165165, 0.012731869, 0.15880871, -0.98722726, -0.12071259, 0.9803306, 0.1561425, 0, 0.72, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_r8epr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kdttc")
 
-[node name="NoiseFront11" type="MeshInstance3D" parent="Effect" unique_id=308642497]
+[node name="NoiseFront11" type="MeshInstance3D" parent="Effect" unique_id=1851380288]
 transform = Transform3D(-0.9926059, -0.11718268, -0.031651635, 0.012731869, 0.15880871, -0.98722726, 0.12071249, -0.9803306, -0.1561425, 0, 0.72, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_v8qyf")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_fq6v7")
 
-[node name="NoiseContact" type="MeshInstance3D" parent="Effect" unique_id=1552993351]
+[node name="NoiseContact" type="MeshInstance3D" parent="Effect" unique_id=1040900924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_uwh7l")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_eqcup")
 
-[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=5029186]
+[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=1140310598]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_ks005")
 emitting = false
@@ -1119,11 +1119,11 @@ process_material = SubResource("ParticleProcessMaterial_3gy3k")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="NoiseLight" type="OmniLight3D" parent="Effect" unique_id=67969108]
+[node name="NoiseLight" type="OmniLight3D" parent="Effect" unique_id=1914705036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 light_color = Color(0.95, 0.5, 0.65, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=110095367]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=797674055]
 libraries/ = SubResource("AnimationLibrary_rmtq7")

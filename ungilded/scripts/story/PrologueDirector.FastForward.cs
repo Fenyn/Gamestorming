@@ -13,8 +13,8 @@ public partial class PrologueDirector
         {
             var beat = Beats[i];
             if (beat.Kind == BeatKind.Encounter) Runner.Skip(beat.Encounter);
-            else if (beat.Sequence != null)
-                foreach (var line in beat.Sequence.Lines)
+            else if (beat.SequenceFor(Runner.Scripted) is { } sequence)
+                foreach (var line in sequence.Lines)
                 foreach (var cue in line.AccessoryCues)
                     Wardrobe.Apply(cue);
         }

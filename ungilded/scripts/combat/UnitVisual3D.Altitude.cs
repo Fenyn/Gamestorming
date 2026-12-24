@@ -35,6 +35,11 @@ public partial class UnitVisual3D
     /// <summary>Shadow scale over a burrowed unit: the patch of turned earth.</summary>
     [Export] public float BurrowShadowScale { get; set; } = 1.25f;
 
+    /// <summary>How long a body that the rules put underground waits for the move that takes it there. A reaction to a
+    /// Strike changes the rules at once and shows its events after the Strike.</summary>
+    [Export] public float BurrowWaitSeconds { get; set; } = 30f;
+
+    private double _sinkWait;
     private AltitudeLift? _lift;
     private MeshInstance3D? _dropLine;
     private Color _shadowRest;
@@ -87,10 +92,15 @@ public partial class UnitVisual3D
         }
     }
 
-    /// <summary>Between moves, follow the rules altitude: a fall, a levitation, a dive by a spell.</summary>
+    /// <summary>Follow what the rules change between events: lying down and standing up, and between moves the
+    /// altitude (a fall, a levitation, a dive by a spell).</summary>
     public override void _Process(double delta)
     {
+        if (_character != null) RefreshLying();
         if (_lift == null || _walking || _dead || _character == null) return;
+        bool sinks = _character.AltitudeFeet < 0 && _lift.AltitudeFeet >= 0;
+        _sinkWait = sinks ? _sinkWait + delta : 0;
+        if (sinks && _sinkWait < BurrowWaitSeconds) return;
         if (_character.AltitudeFeet != _lift.AltitudeFeet) ShowAltitude(_character.AltitudeFeet);
     }
 }

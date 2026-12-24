@@ -105,7 +105,7 @@ public static class SewerMarks
         };
         PixelSprite.Configure(sprite);
         sprite.Shaded = true;
-        DecorPainter.Paint(props.Painter, sprite, def, shade);
+        DecorPainter.Paint(props.Painter, sprite, def, shade, frontOnly: true);
         float tilt = Mathf.DegToRad(lean);
         float half = def.Size * def.Texture.GetHeight() / def.Texture.GetWidth() * 0.5f;
         // Turning about local X by -tilt tips the top toward the wall (local -Z).

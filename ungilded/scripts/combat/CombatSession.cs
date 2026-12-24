@@ -130,6 +130,8 @@ public sealed partial class CombatSession
     /// <summary>The combatant whose turn it is. A creature killed during its own turn stays the
     /// current actor until that turn ends (<see cref="CurrentTurnRemoved"/>).</summary>
     public ICharacter? CurrentActor => _turnManager?.CurrentTurn?.Character;
+    /// <summary>The turn being played. A creature with two heads has two in the order.</summary>
+    public TurnEntry? CurrentEntry => _turnManager?.CurrentTurn;
 
     /// <summary>The current actor left the fight during its own turn; the turn has not ended yet.</summary>
     public bool CurrentTurnRemoved => _turnManager?.CurrentTurnRemoved == true;
@@ -190,6 +192,7 @@ public sealed partial class CombatSession
         Grid = setup.Layout != null
             ? PF2e.MapGen.MapLayoutGridBuilder.Build(setup.Layout)
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
+        Grid.IsFilthy = setup.BiomeId == Content.SewerBoard.BiomeId;
         foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
         // A brazier fills its square for movement. Its tile stays flat floor with no cover flag, so
         // lines of sight and effect pass over it (GridSpatialRules, AreaLineOfEffect).
@@ -211,6 +214,7 @@ public sealed partial class CombatSession
         _runner = new BattleRunner(_runtime);
         _turnManager = _scope.Turns;
         _runtime.Events.StrikeResolved += OnStrikeResolved;
+        _runtime.Events.CombatantJoined += OnCombatantJoined;
 
         _ai = new AITurnExecutor(_runner, Grid) { ShouldStop = AiPlanStopped };
         PlayerActions = new PlayerActionExecutor(_runner, Grid, PresetSpells.Get);

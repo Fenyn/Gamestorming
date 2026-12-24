@@ -33,7 +33,7 @@ public partial class PrologueEncounterRunner
         PrepareHeroes(key, attempt, MinutesBetweenRoamerFights);
         var battle = FieldBattles.Build(encounter);
         CurrentFieldFight = encounter;
-        await StartStage(FieldIndex, attempt, scene, battle, new FreeFightScript());
+        await StartStage(FieldIndex, attempt, scene, battle, new FreeFightScript(ClaimTip));
     }
 
     public Task<EncounterOutcome> RunField(FieldEncounter encounter)

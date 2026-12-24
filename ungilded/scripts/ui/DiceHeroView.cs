@@ -5,7 +5,7 @@ using System.Linq;
 namespace Ungilded.UI;
 
 /// <summary>The transient hero roll above the roll row. Centre stage: a big die, the modifier
-/// counting into the total, "vs ?" and the outcome word. Degree track: a smaller die beside the
+/// counting into the total and the outcome word. Degree track: a smaller die beside the
 /// track, whose marker slides from the die face to the total. Both stages print the named modifiers
 /// under their numbers when any applied. A hit with rolled damage adds the damage row under them:
 /// one die per damage die, the flat, doubling, bonus, weakness and resistance chips, and the total
@@ -67,7 +67,6 @@ public partial class DiceHeroView : Control
     public Label Word => Stage == RollStage.CentreStage ? _centreWord : _trackWord;
     public Label Total => Stage == RollStage.CentreStage ? _centreTotal : _trackTotal;
     public string FaceText => _value.Text;
-    public string TargetText => GetNode<Label>("%Target").Text;
 
     public override void _Ready()
     {

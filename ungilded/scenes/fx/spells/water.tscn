@@ -947,7 +947,7 @@ _data = {
 &"play": SubResource("Animation_xegfq")
 }
 
-[node name="SpellWater" type="Node3D" unique_id=857329556 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellWater" type="Node3D" unique_id=1093960736 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_bs4e0")
 Family = "water"
 EmissionSeconds = 0.18
@@ -959,79 +959,79 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/WaterFootprint"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/WaterContactLight")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=776156994]
+[node name="Effect" type="Node3D" parent="." unique_id=496838457]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=438351502]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1110933315]
 
-[node name="WaterFootprint" type="MeshInstance3D" parent="Effect/Ground" unique_id=1233569140]
+[node name="WaterFootprint" type="MeshInstance3D" parent="Effect/Ground" unique_id=1438643869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_v3nuf")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_aqach")
 
-[node name="CurlingWater0" type="MeshInstance3D" parent="Effect/Ground" unique_id=118483855]
+[node name="CurlingWater0" type="MeshInstance3D" parent="Effect/Ground" unique_id=436137636]
 visible = false
 material_override = SubResource("ShaderMaterial_b873h")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2ip8d")
 
-[node name="CurlingWater1" type="MeshInstance3D" parent="Effect/Ground" unique_id=556826167]
+[node name="CurlingWater1" type="MeshInstance3D" parent="Effect/Ground" unique_id=543782062]
 visible = false
 material_override = SubResource("ShaderMaterial_g8kh4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_w4vss")
 
-[node name="FallingWater0" type="MeshInstance3D" parent="Effect/Ground" unique_id=518798500]
+[node name="FallingWater0" type="MeshInstance3D" parent="Effect/Ground" unique_id=354503698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.85, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_l8pvy")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_d7o87")
 
-[node name="FallingWater1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1960535204]
+[node name="FallingWater1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1066894243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5161756, 0.85, 0.47282425)
 visible = false
 material_override = SubResource("ShaderMaterial_fnkp6")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_68nfn")
 
-[node name="FallingWater2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1308086919]
+[node name="FallingWater2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1531434013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06124929, 0.85, -0.6973152)
 visible = false
 material_override = SubResource("ShaderMaterial_3mq0n")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_apetw")
 
-[node name="FallingWater3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1132286545]
+[node name="FallingWater3" type="MeshInstance3D" parent="Effect/Ground" unique_id=666538207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4258459, 0.85, 0.5555675)
 visible = false
 material_override = SubResource("ShaderMaterial_bfqjx")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_m15ad")
 
-[node name="FallingWater4" type="MeshInstance3D" parent="Effect/Ground" unique_id=561392120]
+[node name="FallingWater4" type="MeshInstance3D" parent="Effect/Ground" unique_id=364686178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6892815, 0.85, -0.122028746)
 visible = false
 material_override = SubResource("ShaderMaterial_ps23o")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_kapvm")
 
-[node name="FallingWater5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1451273611]
+[node name="FallingWater5" type="MeshInstance3D" parent="Effect/Ground" unique_id=650509415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59069777, 0.85, -0.37560105)
 visible = false
 material_override = SubResource("ShaderMaterial_yfx5s")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_d0wbg")
 
-[node name="FallingWater6" type="MeshInstance3D" parent="Effect/Ground" unique_id=161214825]
+[node name="FallingWater6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1742326692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18187214, 0.85, 0.6759604)
 visible = false
 material_override = SubResource("ShaderMaterial_w1k6k")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_a3ds1")
 
-[node name="CrestFoam0" type="GPUParticles3D" parent="Effect/Ground" unique_id=752449762]
+[node name="CrestFoam0" type="GPUParticles3D" parent="Effect/Ground" unique_id=411485172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7327107, 0.28, 0.2674603)
 material_override = SubResource("StandardMaterial3D_gsq41")
 emitting = false
@@ -1047,7 +1047,7 @@ process_material = SubResource("ParticleProcessMaterial_8t1wh")
 draw_pass_1 = SubResource("ArrayMesh_m58u5")
 metadata/timeline_emitter = true
 
-[node name="CrestFoam1" type="GPUParticles3D" parent="Effect/Ground" unique_id=2063724340]
+[node name="CrestFoam1" type="GPUParticles3D" parent="Effect/Ground" unique_id=1128570579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74319816, 0.28, -0.23676237)
 material_override = SubResource("StandardMaterial3D_mxpcq")
 emitting = false
@@ -1063,11 +1063,11 @@ process_material = SubResource("ParticleProcessMaterial_m5qnu")
 draw_pass_1 = SubResource("ArrayMesh_m58u5")
 metadata/timeline_emitter = true
 
-[node name="WaterContactLight" type="OmniLight3D" parent="Effect" unique_id=1117451425]
+[node name="WaterContactLight" type="OmniLight3D" parent="Effect" unique_id=1680414526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 light_color = Color(0.1, 0.5, 0.7, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1504647168]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1190536894]
 libraries/ = SubResource("AnimationLibrary_yxy78")

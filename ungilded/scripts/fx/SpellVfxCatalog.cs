@@ -4,9 +4,11 @@ using System.Linq;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
+using PF2e.RuleEvents.Features;
 using PF2e.Spellcasting;
 using PF2e.Spellcasting.Catalog;
 using PF2e.Spellcasting.Summoning;
+using PF2e.Spellcasting.Summoning.Extra;
 using PF2e.Spellcasting.Sustain;
 
 namespace Ungilded.Fx;
@@ -18,10 +20,17 @@ public sealed record SpellVfxProfile(string Family, SpellVfxPlacement Placement 
     string? DamageFamily = null, float Power = 1.4f, string? LinkFamily = null,
     bool ChainLinks = false, float LinkStepSeconds = 0.08f, string? AreaLinkFamily = null,
     bool AimFromCaster = false, string? Cast = null, string? Bolt = null, float FootprintRadius = 0,
-    DamageType? AltType = null, SpellVfxProfile? Alt = null, string? Drain = null, bool Wall = false)
+    string? Element = null, SpellVfxProfile? Alt = null, string? Drain = null, bool Wall = false)
 {
-    /// <summary>The look for the damage type this cast deals, for spells whose element is the caster's choice.</summary>
-    public SpellVfxProfile For(DamageType? type) => Alt != null && type == AltType ? Alt : this;
+    /// <summary>The look for the caster's elemental influence, for a spell whose element is that choice. Three of
+    /// the elements deal bludgeoning damage, so the damage type can't pick it.</summary>
+    public SpellVfxProfile For(ICharacter? caster)
+    {
+        string? element = Alt == null ? null : SorcererBloodlineFeature.Get(caster)?.Choice?.Trait;
+        for (var look = element == null ? null : this; look != null; look = look.Alt)
+            if (look.Element == element) return look;
+        return this;
+    }
 }
 
 public static partial class SpellVfxCatalog
@@ -46,7 +55,8 @@ public static partial class SpellVfxCatalog
         => spell?.Spell == null ? null : Find(spell.SpellId) ?? Default(spell, caster);
 
     /// <summary>A summon plays where its creature arrives, not where the cast resolves.</summary>
-    public static bool Calls(SpellAction? spell) => spell is LastingSpellCastAction { Behavior: SummonSpellBehavior };
+    public static bool Calls(SpellAction? spell) => spell is LastingSpellCastAction
+        { Behavior: SummonSpellBehavior or IllusoryCreatureBehavior or MarvelousMountBehavior or GhostlyCarrierBehavior };
 
     private static SpellVfxProfile Default(SpellAction spell, ICharacter? caster)
     {
@@ -163,8 +173,10 @@ public static partial class SpellVfxCatalog
         result["force-barrage"] = new("hd-force-shard", SpellVfxPlacement.Ground, Cast: "force", Bolt: "force", Power: 1);
         result["heal"] = new("hd-heal", SpellVfxPlacement.Ground, "vitality", Cast: "vitality", Power: 1);
         result["haste"] = new("hd-haste", SpellVfxPlacement.Ground, Cast: "time", Power: 1);
-        result["elemental-toss"] = new("hd-stone-hit", SpellVfxPlacement.Ground, Cast: "earth", Bolt: "stone", Power: 1,
-            AltType: DamageType.Fire, Alt: new("fire", Cast: "fire", Bolt: "fire"));
+        SpellVfxProfile? toss = new("fire", Element: "fire", Cast: "fire", Bolt: "fire");
+        foreach (var (element, cast, bolt) in new[] { ("wood", "wood", "log"), ("water", "water", "blob"), ("metal", "metal", "spike"), ("air", "wind", "gust") })
+            toss = new("hd-toss-" + element, SpellVfxPlacement.Ground, Element: element, Cast: cast, Bolt: bolt, Power: 1, AimFromCaster: true, Alt: toss);
+        result["elemental-toss"] = new("hd-stone-hit", SpellVfxPlacement.Ground, Element: "earth", Cast: "earth", Bolt: "stone", Power: 1, Alt: toss);
         // Spells made from parts (tools/vfx/spells/hd/looks.txt).
         foreach (var look in Looks)
             result[look.Id == "deja-vu" ? "déjà-vu" : look.Id] = new("hd-" + look.Id, look.Area ? SpellVfxPlacement.Area : SpellVfxPlacement.Ground, Cast: look.Cast, Bolt: look.Bolt,

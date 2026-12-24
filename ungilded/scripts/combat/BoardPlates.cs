@@ -18,6 +18,12 @@ public partial class BoardPlates : Node
     /// <summary>The most plate heights one plate moves to clear the plates before it.</summary>
     [Export] public int NudgeSteps { get; set; } = 6;
 
+    /// <summary>Screen pixels between the near corner of a swarm's space and its HP plate, while others stand in it.</summary>
+    [Export] public float SwarmPlateDrop { get; set; } = 16f;
+
+    private readonly Dictionary<WorldHpBar, float> _dropped = new();
+    private readonly HashSet<UnitVisual3D> _inSwarm = new();
+    private readonly List<Vector4> _crowd = new();
     private readonly List<Rect2> _taken = new();
     private readonly List<NamePlate3D> _visiblePlates = new();
     private readonly List<(float Depth, WorldHpBar Bar)> _hpPlates = new();
@@ -62,6 +68,7 @@ public partial class BoardPlates : Node
                 _hpPlates.Add((ZoomScale.Depth(camera, bar.GlobalPosition), bar));
             if (visual.Plate.PlateVisible) _visiblePlates.Add(visual.Plate);
         }
+        ShareSpaces(camera);
         LayoutHpPlates(camera);
         foreach (var visual in Board.Units.Values)
             if (visual.Dying.ScreenRect(camera) is { } badge) _taken.Add(badge);
@@ -89,16 +96,48 @@ public partial class BoardPlates : Node
         _hpPlates.Sort(NearestFirst);
         foreach (var (_, bar) in _hpPlates)
         {
-            float nudge = 0;
+            bool dropped = _dropped.TryGetValue(bar, out float start);
+            float nudge = start;
             var rect = bar.ScreenRect(camera, nudge);
             for (int step = 1; step <= NudgeSteps && Overlaps(rect); step++)
             {
-                nudge = step * rect.Size.Y;
+                nudge = start + step * rect.Size.Y * (dropped ? -1 : 1);
                 rect = bar.ScreenRect(camera, nudge);
             }
             if (!Mathf.IsEqualApprox(bar.Nudge, nudge)) bar.SetNudge(nudge, camera);
             _taken.Add(rect);
         }
+    }
+
+    /// <summary>A swarm with others in its space shows its HP plate under the space, clear of their bodies and plates.
+    /// The swarm and the others are told of each other, for the look of the crowd.</summary>
+    private void ShareSpaces(Camera3D camera)
+    {
+        _dropped.Clear();
+        _inSwarm.Clear();
+        foreach (var swarm in Board.Units.Values)
+        {
+            if (!swarm.IsSwarm) continue;
+            _crowd.Clear();
+            float half = swarm.Character.TileWidth * 0.5f;
+            var centre = swarm.GlobalPosition;
+            foreach (var other in Board.Units.Values)
+            {
+                var gap = other.GlobalPosition - centre;
+                if (other == swarm || !other.IsVisibleInTree() || other.Character.Health?.IsDead == true
+                    || Mathf.Abs(gap.X) >= half || Mathf.Abs(gap.Z) >= half) continue;
+                _inSwarm.Add(other);
+                _crowd.Add(new Vector4(other.GlobalPosition.X, other.GlobalPosition.Y, other.GlobalPosition.Z, other.HpBarHeight));
+            }
+            swarm.ShowCrowd(_crowd);
+            if (_crowd.Count == 0 || camera.IsPositionBehind(swarm.HpPlate.GlobalPosition)) continue;
+            float near = float.MinValue;
+            foreach (float x in new[] { -half, half })
+                foreach (float z in new[] { -half, half })
+                    near = Mathf.Max(near, camera.UnprojectPosition(centre + new Vector3(x, 0, z)).Y);
+            _dropped[swarm.HpPlate] = swarm.HpPlate.ScreenRect(camera, 0).GetCenter().Y - near - SwarmPlateDrop;
+        }
+        foreach (var visual in Board.Units.Values) visual.SetInSwarm(_inSwarm.Contains(visual));
     }
 
     private bool Overlaps(Rect2 rect)

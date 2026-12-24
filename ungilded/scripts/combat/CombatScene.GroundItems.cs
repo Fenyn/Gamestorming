@@ -14,8 +14,15 @@ public partial class CombatScene
     {
         _groundItems ??= GetNode<GroundItems3D>("%GroundItems");
         _groundItems.Occupied = StandsOn;
+        _groundItems.InPicture = LiesWithGear;
         _groundItems.Watch(runtime, heights);
     }
+
+    /// <summary>True while <paramref name="owner"/> lies on <paramref name="square"/> in its downed picture,
+    /// which has the weapon on the floor.</summary>
+    private bool LiesWithGear(PF2e.Core.ICharacter owner, PF2e.Vector2Int square)
+        => owner.GridPosition == square && _presenter != null && _presenter.TryGetUnit(owner.UniqueId, out var token)
+            && token.Lying != LyingPose.None;
 
     /// <summary>True when a living combatant of the running fight covers <paramref name="square"/>.</summary>
     private bool StandsOn(PF2e.Vector2Int square)
@@ -33,6 +40,9 @@ public partial class CombatScene
 
     /// <summary>How many items lie on the board. Dev spikes read it.</summary>
     public int GroundItemCount => _groundItems?.ItemCount ?? 0;
+
+    /// <summary>Dev use: how many item icons are on screen.</summary>
+    public int GroundIconCount => _groundItems?.IconCount ?? 0;
 
     /// <summary>Dev use: each drawn item's offset from its square's centre.</summary>
     public System.Collections.Generic.IReadOnlyList<Vector3> GroundItemOffsets

@@ -745,7 +745,7 @@ _data = {
 &"play": SubResource("Animation_xbl5o")
 }
 
-[node name="SpellBoon" type="Node3D" unique_id=1026303270 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellBoon" type="Node3D" unique_id=123948254 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_kq188")
 Family = "boon"
 EmissionSeconds = 0.2
@@ -757,65 +757,65 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundContact0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/BoonLight")])
 Lifetime = 1.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=1681882356]
+[node name="Effect" type="Node3D" parent="." unique_id=382289589]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=271372909]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1760581947]
 
-[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=270750086]
+[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1630548447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_gfmll")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_cora5")
 
-[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1952564473]
+[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=2088836660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_jvgai")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_23udm")
 
-[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1525222832]
+[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1760205132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_8nbpi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gijak")
 
-[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1518221246]
+[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=206261505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_6p2s7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_j3u3m")
 
-[node name="BenedictionStar0" type="MeshInstance3D" parent="Effect" unique_id=654383979]
+[node name="BenedictionStar0" type="MeshInstance3D" parent="Effect" unique_id=598543589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 1.48, 0.16)
 visible = false
 material_override = SubResource("StandardMaterial3D_cpbwi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_xdt3u")
 
-[node name="BenedictionStar1" type="MeshInstance3D" parent="Effect" unique_id=697093403]
+[node name="BenedictionStar1" type="MeshInstance3D" parent="Effect" unique_id=1037713190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 1.48, 0.16)
 visible = false
 material_override = SubResource("StandardMaterial3D_2us44")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tswas")
 
-[node name="StarDepth0" type="MeshInstance3D" parent="Effect" unique_id=256095851]
+[node name="StarDepth0" type="MeshInstance3D" parent="Effect" unique_id=797215174]
 visible = false
 material_override = SubResource("StandardMaterial3D_ty22u")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4jnxk")
 
-[node name="StarDepth1" type="MeshInstance3D" parent="Effect" unique_id=219692329]
+[node name="StarDepth1" type="MeshInstance3D" parent="Effect" unique_id=1267705648]
 visible = false
 material_override = SubResource("StandardMaterial3D_70dcr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wa40v")
 
-[node name="BoonMotes" type="GPUParticles3D" parent="Effect" unique_id=2011408018]
+[node name="BoonMotes" type="GPUParticles3D" parent="Effect" unique_id=875311197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_f4xy2")
@@ -832,11 +832,11 @@ process_material = SubResource("ParticleProcessMaterial_y74aw")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="BoonLight" type="OmniLight3D" parent="Effect" unique_id=784245899]
+[node name="BoonLight" type="OmniLight3D" parent="Effect" unique_id=814259741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 light_color = Color(1, 0.74, 0.22, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=6573847]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1460149086]
 libraries/ = SubResource("AnimationLibrary_d5ve1")

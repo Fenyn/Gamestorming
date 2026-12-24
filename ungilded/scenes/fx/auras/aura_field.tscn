@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/fx/AuraField.cs" id="1"]
 [ext_resource type="Shader" path="res://scenes/fx/auras/aura_ground.gdshader" id="2"]
 [ext_resource type="Shader" path="res://scenes/fx/auras/aura_mote.gdshader" id="3"]
+[ext_resource type="Script" path="res://scripts/fx/AuraGrowth.cs" id="4"]
 
 [sub_resource type="ShaderMaterial" id="ground"]
 render_priority = 1
@@ -35,10 +36,11 @@ color_ramp = SubResource("life_texture")
 
 [sub_resource type="QuadMesh" id="quad"]
 
-[node name="AuraField" type="Node3D" node_paths=PackedStringArray("Ground", "Motes")]
+[node name="AuraField" type="Node3D" node_paths=PackedStringArray("Ground", "Motes", "Growth")]
 script = ExtResource("1")
 Ground = NodePath("Ground")
 Motes = NodePath("Motes")
+Growth = NodePath("Growth")
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 layers = 4
@@ -54,3 +56,6 @@ preprocess = 1.0
 visibility_aabb = AABB(-10, -10, -10, 120, 30, 120)
 process_material = SubResource("rise")
 draw_pass_1 = SubResource("quad")
+
+[node name="Growth" type="Node3D" parent="."]
+script = ExtResource("4")

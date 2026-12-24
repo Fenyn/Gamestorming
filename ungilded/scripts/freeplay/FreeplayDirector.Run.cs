@@ -134,6 +134,9 @@ public partial class FreeplayDirector
                 Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", idle);
             if (ill && PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
                 Button(card.NextActions, "Treat Disease", () => ShowTreatDisease(h.Id), $"Attempt a Medicine check to help one party member's next save. Takes {TreatDiseaseTime}.", idle);
+            foreach (var patient in Session.SalvePatients(h.Id))
+                Button(card.NextActions, $"Salve: {patient.Name}", () => { Session.UseSalve(h.Id, patient.Id); Save(); ShowRun(); },
+                    $"{AntiparalysisSalve.Name}. {AntiparalysisSalve.Effect}", idle);
             if (h.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.SacredGroundFeature>().Any())
                 Button(card.Actions, "Sacred Ground", () => ShowSacredGround(h.Id), "Pray for 1 minute, then remain in the area for 10 minutes to regain HP equal to the caster's level.",
                     idle || !Session.CanUseSacredGround(h.Id));

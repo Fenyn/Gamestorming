@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace Ungilded.Look;
@@ -89,6 +92,10 @@ public partial class LookScene : Node3D
 
     /// <summary>Dress a freshly built board with this look's props.</summary>
     public void Dress(DressingContext context) => Dressing?.Dress(context, HaloShade);
+
+    /// <summary><see cref="Dress"/> in steps (<see cref="Ungilded.Terrain.StagedWork"/>).</summary>
+    public IEnumerable<Func<bool>?> DressSteps(DressingContext context) =>
+        Dressing?.DressSteps(context, HaloShade) ?? Enumerable.Empty<Func<bool>?>();
 
     /// <summary>Remove the props of the last <see cref="Dress"/>.</summary>
     public void Undress() => Dressing?.Clear();

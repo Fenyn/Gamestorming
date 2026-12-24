@@ -1,0 +1,72 @@
+[gd_resource type="Theme" format=3 uid="uid://bqr1gg3jagce2"]
+
+[ext_resource type="FontFile" uid="uid://c661nppyui4xu" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="body"]
+[ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" uid="uid://dar0nf3nbx7mq" path="res://assets/fonts/alagard/alagard.ttf" id="crawl"]
+[ext_resource type="Texture2D" uid="uid://iuv56vmt87ur" path="res://assets/ui/kenney/modal.png" id="panel"]
+
+[sub_resource type="FontVariation" id="crawl_spaced"]
+base_font = ExtResource("crawl")
+spacing_glyph = 0
+spacing_space = 3
+
+[sub_resource type="StyleBoxEmpty" id="sb_narration_pad"]
+
+[sub_resource type="StyleBoxTexture" id="sb_story_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[resource]
+DialogueColumn/base_type = &"VBoxContainer"
+DialogueColumn/constants/separation = 9
+DialogueName/base_type = &"Label"
+DialogueName/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+DialogueName/font_sizes/font_size = 27
+DialogueName/fonts/font = ExtResource("bold")
+DialogueNarration/base_type = &"RichTextLabel"
+DialogueNarration/colors/default_color = Color(0.721569, 0.682353, 0.603922, 1)
+DialogueNarration/constants/line_separation = 9
+DialogueNarration/font_sizes/normal_font_size = 27
+DialogueNarration/fonts/normal_font = ExtResource("body")
+DialogueRow/base_type = &"HBoxContainer"
+DialogueRow/constants/separation = 24
+DialogueText/base_type = &"RichTextLabel"
+DialogueText/colors/default_color = Color(0.909804, 0.92549, 0.913725, 1)
+DialogueText/constants/line_separation = 9
+DialogueText/font_sizes/bold_font_size = 27
+DialogueText/font_sizes/normal_font_size = 27
+DialogueText/fonts/bold_font = ExtResource("bold")
+DialogueText/fonts/normal_font = ExtResource("body")
+NarrationColumn/base_type = &"VBoxContainer"
+NarrationColumn/constants/separation = 24
+NarrationPad/base_type = &"PanelContainer"
+NarrationPad/styles/panel = SubResource("sb_narration_pad")
+NarrationPage/base_type = &"Label"
+NarrationPage/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+NarrationPage/colors/font_shadow_color = Color(0.0352941, 0.0313726, 0.0705882, 1)
+NarrationPage/constants/line_spacing = 24
+NarrationPage/constants/outline_size = 0
+NarrationPage/constants/shadow_offset_x = 0
+NarrationPage/constants/shadow_offset_y = 3
+NarrationPage/constants/shadow_outline_size = 0
+NarrationPage/font_sizes/font_size = 48
+NarrationPage/fonts/font = SubResource("crawl_spaced")
+StoryAccentButton/base_type = &"AccentButton"
+StoryAccentButton/font_sizes/font_size = 27
+StoryButton/base_type = &"Button"
+StoryButton/font_sizes/font_size = 27
+StoryButtons/base_type = &"VBoxContainer"
+StoryButtons/constants/separation = 9
+StoryPalette/colors/ember = Color(0.980392, 0.768627, 0.341176, 1)
+StoryPalette/colors/panel_border = Color(0.901961, 0.862745, 0.776471, 1)
+StoryPanel/base_type = &"PanelContainer"
+StoryPanel/styles/panel = SubResource("sb_story_panel")
+StoryStack/base_type = &"VBoxContainer"
+StoryStack/constants/separation = 24

@@ -44,10 +44,9 @@ public partial class FieldSegment
     private readonly List<FieldRoamer> _roamers = new();
     private readonly Dictionary<string, FieldRoamer> _roamerOfFight = new();
 
-    private void WireRoamers()
+    private IEnumerable<Func<bool>?> WireRoamers()
     {
-        WirePacks();
-        if (RoamerScene == null) return;
+        if (RoamerScene == null) yield break;
         foreach (var (id, def) in Plan.Screens)
         {
             if (def.Roamers.Count == 0) continue;
@@ -55,6 +54,7 @@ public partial class FieldSegment
             foreach (var mark in def.Roamers)
             {
                 if (State.BeatenRoamers.Contains((id, mark.Id))) continue;
+                yield return SpriteReady(FaceOf(id, mark));
                 string screen = id;
                 var roamer = RoamerScene.Instantiate<FieldRoamer>();
                 roamer.Name = $"{id}_{mark.Id}";
@@ -69,7 +69,7 @@ public partial class FieldSegment
                 roamer.IsOpen = tile => !barred.Contains(tile) && OpenFor(screen, tile);
                 roamer.Touched += OnRoamerTouched;
                 int seed = State.SeedFor(id, mark.Id);
-                roamer.Fight = FieldEncounter.Roll(id, mark.Id, mark.Table, seed);
+                roamer.Fight = FightOf(id, mark);
                 roamer.FaceCreature = RoamerTables.Strongest(roamer.Fight.Creatures);
                 RoamerLayer.AddChild(roamer);
                 roamer.Spawn(TileCentre(id, mark.Tile), FacingOf(def), FaceSprite(roamer.FaceCreature), seed);
@@ -78,6 +78,12 @@ public partial class FieldSegment
         }
         ShadeRoamers();
     }
+
+    /// <summary>The fight the roamer of <paramref name="mark"/> stands for: the same each time for its seed.</summary>
+    private FieldEncounter FightOf(string id, ScreenRoamerData mark) =>
+        FieldEncounter.Roll(id, mark.Id, mark.Table, State.SeedFor(id, mark.Id));
+
+    private string FaceOf(string id, ScreenRoamerData mark) => RoamerTables.Strongest(FightOf(id, mark).Creatures);
 
     /// <summary>True for a global tile of floor that <paramref name="screen"/> painted.</summary>
     private bool OpenFor(string screen, PF2eVec global)

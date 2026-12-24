@@ -23,7 +23,8 @@ public partial class FreeplaySpike : SpikeBase
             CheckClericInfusionAccess(); await CheckClericExclusionPrompt(); CheckClericTreatment(); return;
         }
         if (OS.GetEnvironment("UNGILDED_WIZARD_PREP_ONLY") == "1") { await CheckWizardPreparationAsync(); return; }
-        if (OS.GetEnvironment("UNGILDED_DISEASES_ONLY") == "1") { await CheckDiseasesAsync(data); return; }
+        if (OS.GetEnvironment("UNGILDED_DISEASES_ONLY") == "1") { await DiseaseChecks(data); return; }
+        if (OS.GetEnvironment("UNGILDED_SALVE_ONLY") == "1") { await SalveChecks(); return; }
         await CheckWizardPreparationAsync();
         CheckWizardChassis();
         CheckMinorMagicRunChoices();
@@ -213,8 +214,16 @@ public partial class FreeplaySpike : SpikeBase
         }
         await CheckBestiaryAsync(data);
         await CheckHeroCardMarksAsync();
-        await CheckDiseasesAsync(data);
+        await DiseaseChecks(data);
     }
+
+    // The files that hold these checks may be missing: .gitignore hides new files in this folder.
+    partial void CheckDiseases(DataManager data, ref Task? checks);
+    partial void CheckSalve(ref Task? checks);
+
+    private Task DiseaseChecks(DataManager data) { Task? checks = null; CheckDiseases(data, ref checks); return checks ?? Task.CompletedTask; }
+    private Task SalveChecks() { Task? checks = null; CheckSalve(ref checks); return checks ?? Task.CompletedTask; }
+
     private void CheckCastingResources()
     {
         foreach (string id in new[] { "fenwick", "tharr" })

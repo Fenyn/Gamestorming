@@ -1,4 +1,5 @@
-using Ungilded.Data;
+using System;
+using System.Collections.Generic;
 using Godot;
 using PF2e.MapGen;
 
@@ -35,36 +36,28 @@ public partial class MapView3D : Node3D
     public int SurfaceCount { get; private set; }
 
     /// <summary>
-    /// Replace the terrain with a mesh built from <paramref name="layout"/> under
-    /// <paramref name="theme"/>. A null layout or theme clears the view and returns. Each build gets a
-    /// fresh collision shape — trimesh shapes are never shared between maps.
+    /// Replace the terrain with a mesh of <paramref name="shape"/>, in steps (<see cref="StagedWork"/>).
+    /// Each build gets a fresh collision shape — trimesh shapes are never shared between maps.
     ///
     /// <paramref name="options"/> says where the layout sits and which tiles are gridded. This node
     /// is moved to the named world origin, so a skirted layout (board + halo) puts the BOARD's tile
     /// (0,0) back on the world origin and every grid-space call site keeps its meaning.
     ///
-    /// <paramref name="pickLayout"/>, when given, is what the collider is built from instead: the
-    /// same tiles with the walls the camera may cut lowered to their stubs, so a click lands on the
-    /// tile it shows rather than on a wall that is not drawn.
+    /// <paramref name="collision"/> is the pick surface, three corners per triangle: the same tiles with
+    /// the walls the camera may cut lowered to their stubs, so a click lands on the tile it shows
+    /// rather than on a wall that is not drawn.
     /// </summary>
-    public void Build(MapLayout? layout, MapThemeDefinition? theme, TerrainMeshOptions? options = null,
-        MapLayout? pickLayout = null)
+    internal IEnumerable<Func<bool>?> BuildSteps(TerrainBuildContext shape, GroundSheet? ground, TerrainMeshOptions options,
+        Vector3[] collision)
     {
         Clear();
-        if (layout == null || theme == null) return;
+        Position = new Vector3(options.WorldOrigin.X, 0f, options.WorldOrigin.Y);
 
-        var built = TerrainMeshBuilder.Build(layout, theme, options);
-        var collision = pickLayout == null ? built.Collision
-            : TerrainMeshBuilder.Build(pickLayout, theme, (options ?? new TerrainMeshOptions()) with { CollisionOnly = true }).Collision;
-        Vector2 origin = options?.WorldOrigin ?? Vector2.Zero;
-        Position = new Vector3(origin.X, 0f, origin.Y);
-
-        var terrain = _terrain = new MeshInstance3D
-        {
-            Name = TerrainNodeName,
-            Mesh = built.Visual,
-        };
-        AddChild(terrain);
+        var mesh = new ArrayMesh { ResourceName = $"terrain_{shape.Layout.Name ?? "map"}" };
+        foreach (int _ in TerrainMeshBuilder.AddSurfaces(mesh, shape, ground, options)) yield return null;
+        _terrain = new MeshInstance3D { Name = TerrainNodeName, Mesh = mesh };
+        AddChild(_terrain);
+        yield return null;
 
         var body = new StaticBody3D
         {
@@ -76,12 +69,12 @@ public partial class MapView3D : Node3D
         body.AddChild(new CollisionShape3D
         {
             Name = ShapeNodeName,
-            Shape = collision.CreateTrimeshShape(),
+            Shape = new ConcavePolygonShape3D { Data = collision },
         });
         AddChild(body);
 
-        Layout = layout;
-        SurfaceCount = built.SurfaceCount;
+        Layout = shape.Layout;
+        SurfaceCount = mesh.GetSurfaceCount();
     }
 
     private MeshInstance3D? _terrain;

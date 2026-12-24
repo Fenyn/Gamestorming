@@ -1601,7 +1601,7 @@ _data = {
 &"play": SubResource("Animation_k5x4t")
 }
 
-[node name="SpellEarth" type="Node3D" unique_id=1126609511 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellEarth" type="Node3D" unique_id=84127182 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_lf0of")
 Family = "earth"
 EmissionSeconds = 0.12
@@ -1612,144 +1612,144 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/Ground/RaisedScree0"), NodePath("Effect/Ground/EarthFracture0"), NodePath("Effect/Ground/RaisedScree1"), NodePath("Effect/Ground/EarthFracture1"), NodePath("Effect/Ground/RaisedScree2"), NodePath("Effect/Ground/EarthFracture2"), NodePath("Effect/Ground/RaisedScree3"), NodePath("Effect/Ground/EarthFracture3"), NodePath("Effect/Ground/RaisedScree4"), NodePath("Effect/Ground/EarthFracture4"), NodePath("Effect/Ground/RaisedScree5"), NodePath("Effect/Ground/EarthFracture5"), NodePath("Effect/Ground/FlyingChip0"), NodePath("Effect/Ground/FlyingChip1"), NodePath("Effect/Ground/FlyingChip2"), NodePath("Effect/Ground/FlyingChip3"), NodePath("Effect/Ground/FlyingChip4"), NodePath("Effect/Ground/FlyingChip5"), NodePath("Effect/Ground/FlyingChip6"), NodePath("Effect/ScreeDust")])
 Lifetime = 1.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=1278592444]
+[node name="Effect" type="Node3D" parent="." unique_id=962076258]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=2122386721]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=868453203]
 
-[node name="RaisedScree0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1034412943]
+[node name="RaisedScree0" type="MeshInstance3D" parent="Effect/Ground" unique_id=2110962816]
 transform = Transform3D(0.90044177, 0.38720232, 0.19818923, -0.3811388, 0.92190343, -0.06947824, -0.20961347, -0.012976497, 0.9776982, 0.27441865, 0.02, 0.055627413)
 visible = false
 material_override = SubResource("StandardMaterial3D_o4ph8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ycwbx")
 
-[node name="EarthFracture0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1812158222]
+[node name="EarthFracture0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1669378926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_0bxx8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mw3uf")
 
-[node name="RaisedScree1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1916306573]
+[node name="RaisedScree1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1740086745]
 transform = Transform3D(-0.7759557, 0.37511116, 0.50713354, 0.3306281, 0.92654383, -0.17944816, -0.53719443, 0.028428778, -0.8429792, -0.4284444, 0.02, 0.2577507)
 visible = false
 material_override = SubResource("StandardMaterial3D_0twkr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_utgcl")
 
-[node name="EarthFracture1" type="MeshInstance3D" parent="Effect/Ground" unique_id=254699976]
+[node name="EarthFracture1" type="MeshInstance3D" parent="Effect/Ground" unique_id=956228619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_odncp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wukrf")
 
-[node name="RaisedScree2" type="MeshInstance3D" parent="Effect/Ground" unique_id=385521395]
+[node name="RaisedScree2" type="MeshInstance3D" parent="Effect/Ground" unique_id=853389283]
 transform = Transform3D(0.24607949, 0.34591517, -0.90542126, -0.106904395, 0.9381337, 0.32935795, 0.96333605, 0.015745267, 0.26783532, 0.07942542, 0.02, -0.2684988)
 visible = false
 material_override = SubResource("StandardMaterial3D_kmbch")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_l1lc7")
 
-[node name="EarthFracture2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1925219798]
+[node name="EarthFracture2" type="MeshInstance3D" parent="Effect/Ground" unique_id=476017412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_hoog1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_q6w23")
 
-[node name="RaisedScree3" type="MeshInstance3D" parent="Effect/Ground" unique_id=974843587]
+[node name="RaisedScree3" type="MeshInstance3D" parent="Effect/Ground" unique_id=176468642]
 transform = Transform3D(0.38329196, 0.35031667, 0.85461426, -0.16595805, 0.93634284, -0.30938652, -0.90859526, -0.023244739, 0.41703054, 0.21927366, 0.02, 0.44935405)
 visible = false
 material_override = SubResource("StandardMaterial3D_rqpw3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_lijpk")
 
-[node name="EarthFracture3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1242036230]
+[node name="EarthFracture3" type="MeshInstance3D" parent="Effect/Ground" unique_id=859996275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_02fnb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1n30p")
 
-[node name="RaisedScree4" type="MeshInstance3D" parent="Effect/Ground" unique_id=2109434520]
+[node name="RaisedScree4" type="MeshInstance3D" parent="Effect/Ground" unique_id=1884944302]
 transform = Transform3D(-0.84968257, 0.38200787, -0.36346868, 0.3606509, 0.9238876, 0.12791626, 0.3846692, -0.022397079, -0.9227827, -0.26051936, 0.02, -0.10261416)
 visible = false
 material_override = SubResource("StandardMaterial3D_rmuik")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_22am8")
 
-[node name="EarthFracture4" type="MeshInstance3D" parent="Effect/Ground" unique_id=861356297]
+[node name="EarthFracture4" type="MeshInstance3D" parent="Effect/Ground" unique_id=808780931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_5encx")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_awrh0")
 
-[node name="RaisedScree5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1564466822]
+[node name="RaisedScree5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1726298381]
 transform = Transform3D(0.8529374, 0.3823299, -0.35541743, -0.3619691, 0.9237642, 0.125052, 0.37613302, 0.0219886, 0.9263047, 0.4668168, 0.02, -0.17911464)
 visible = false
 material_override = SubResource("StandardMaterial3D_42fry")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_nwq0d")
 
-[node name="EarthFracture5" type="MeshInstance3D" parent="Effect/Ground" unique_id=2016097103]
+[node name="EarthFracture5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1740045894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_usef5")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_w2utt")
 
-[node name="FlyingChip0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1666071232]
+[node name="FlyingChip0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1600867321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.05, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_5y76x")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_cx4da")
 
-[node name="FlyingChip1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1406681389]
+[node name="FlyingChip1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1510196862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16222662, 0.05, 0.1486019)
 visible = false
 material_override = SubResource("StandardMaterial3D_0jgun")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_fhmib")
 
-[node name="FlyingChip2" type="MeshInstance3D" parent="Effect/Ground" unique_id=2090331696]
+[node name="FlyingChip2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1362191213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019249776, 0.05, -0.21915622)
 visible = false
 material_override = SubResource("StandardMaterial3D_ofcyo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_arkek")
 
-[node name="FlyingChip3" type="MeshInstance3D" parent="Effect/Ground" unique_id=278731141]
+[node name="FlyingChip3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1427954395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13383728, 0.05, 0.17460692)
 visible = false
 material_override = SubResource("StandardMaterial3D_jv4nb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2vejr")
 
-[node name="FlyingChip4" type="MeshInstance3D" parent="Effect/Ground" unique_id=423404306]
+[node name="FlyingChip4" type="MeshInstance3D" parent="Effect/Ground" unique_id=522621021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21663132, 0.05, -0.03835189)
 visible = false
 material_override = SubResource("StandardMaterial3D_7sx01")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vcqqj")
 
-[node name="FlyingChip5" type="MeshInstance3D" parent="Effect/Ground" unique_id=648881414]
+[node name="FlyingChip5" type="MeshInstance3D" parent="Effect/Ground" unique_id=654730178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18564788, 0.05, -0.118046045)
 visible = false
 material_override = SubResource("StandardMaterial3D_gxo3m")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_uv3yt")
 
-[node name="FlyingChip6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1355026070]
+[node name="FlyingChip6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1091401412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05715982, 0.05, 0.21244471)
 visible = false
 material_override = SubResource("StandardMaterial3D_la6mg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mo3j3")
 
-[node name="ScreeDust" type="GPUParticles3D" parent="Effect" unique_id=951131122]
+[node name="ScreeDust" type="GPUParticles3D" parent="Effect" unique_id=1016804825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_7gxpe")
@@ -1764,5 +1764,5 @@ process_material = SubResource("ParticleProcessMaterial_27deg")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=101142170]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1134128206]
 libraries/ = SubResource("AnimationLibrary_tasqh")

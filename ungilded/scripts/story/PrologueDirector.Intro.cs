@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
@@ -8,9 +9,10 @@ namespace Ungilded.Story;
 /// <summary>
 /// The intro's hand-off into the field. When a narration beat has a page that reveals what comes next
 /// and the next beat is a Field beat (<see cref="PlanIntroField"/>), the field is built behind the
-/// narration as the page before the revealing one starts (<see cref="BuildIntroField"/>), with the
-/// party held, every room lit and the camera on the first key of <see cref="IntroFlyby"/>. The build
-/// waits until then so a host that changes <see cref="FieldScene"/> after the run starts is obeyed: with
+/// narration from <see cref="IntroBuildPages"/> pages before the revealing one (<see cref="BuildIntroField"/>), a few steps a
+/// frame so the pages stay smooth, with the party held, every room lit and the camera on the first key
+/// of <see cref="IntroFlyby"/>. A player who turns the pages faster gets the rest of the build at once
+/// (<see cref="PoseIntroField"/>). The build waits until then so a host that changes <see cref="FieldScene"/> after the run starts is obeyed: with
 /// no field scene there is no field and no flight, and the revealing page shows over black. The
 /// revealing page shows the live field behind its text and holds while the camera flies the path down
 /// onto the party; an advance cuts the rest of the flight to <see cref="FlybyPath.SettleSeconds"/>. The
@@ -23,10 +25,14 @@ public partial class PrologueDirector
     /// that page over black.</summary>
     [Export] public FlybyPath? IntroFlyby { get; set; }
 
-    /// <summary>The field the intro built behind the narration, until the Field beat takes it.</summary>
-    public FieldSegment? IntroField => _intro?.Segment;
+    /// <summary>How many pages before the revealing one the field starts to build.</summary>
+    [Export] public int IntroBuildPages { get; set; } = 4;
+
+    /// <summary>The field the intro built behind the narration, once it stands and until the Field beat takes it.</summary>
+    public FieldSegment? IntroField => _introPosed ? _intro?.Segment : null;
 
     private FieldStage? _intro;
+    private bool _introPosed;
     private int _introBeat = -1;
     private DialogueSequence? _introPages;
     private Task? _introLanding;
@@ -43,19 +49,18 @@ public partial class PrologueDirector
         _introPages = planned ? pages : null;
     }
 
-    /// <summary>The hold of each intro page. The page before the revealing one builds the planned field;
-    /// the revealing page flies the camera down onto the party.</summary>
+    /// <summary>The hold of each intro page. A page shortly before the revealing one starts to build the
+    /// planned field; the revealing page flies the camera down onto the party.</summary>
     private Task? HoldIntroPage(DialogueLine line, Task advanced)
     {
         if (_introPages == null) return null;
-        int page = _introPages.Lines.IndexOf(line);
-        bool revealsNext = page >= 0 && page + 1 < _introPages.Lines.Count && _introPages.Lines[page + 1].RevealsSet;
-        if (revealsNext || line.RevealsSet) BuildIntroField();
+        int page = _introPages.Lines.IndexOf(line), reveal = _introPages.Lines.ToList().FindIndex(l => l.RevealsSet);
+        if (page >= 0 && page >= reveal - IntroBuildPages) BuildIntroField();
+        if (line.RevealsSet) PoseIntroField();
         return line.RevealsSet && _intro != null && _introLanding == null ? FlyIntro(_intro.Segment, advanced) : null;
     }
 
-    /// <summary>Build the planned field behind the narration once, unless the run has no field scene.
-    /// The narration's own black and scenery cover it, so the overlay's black comes down.</summary>
+    /// <summary>Start to build the planned field behind the narration once, unless the run has no field scene.</summary>
     private void BuildIntroField()
     {
         if (_intro != null || _introBeat < 0 || FieldScene == null || IntroFlyby == null) return;
@@ -63,11 +68,33 @@ public partial class PrologueDirector
         if (_prepared != 0) Runner.Release(_prepared);
         _prepared = 0;
         var (screen, exit) = FieldStart(_introBeat, _introBeat + 1);
-        var stage = FieldStage.Open(FieldScene, this, World, screen, exit);
-        stage.Hold();
-        stage.Segment.PoseFlyby(IntroFlyby);
-        _intro = stage;
+        _intro = FieldStage.Open(FieldScene, this, World, screen, exit, buildsLater: true);
+        _introPosed = false;
         _introLanding = null;
+        _ = BuildOverPages(_intro);
+    }
+
+    private async Task BuildOverPages(FieldStage stage)
+    {
+        try
+        {
+            // The page's own picture fades in first, so no long step lands in the fade.
+            await ToSignal(GetTree().CreateTimer(Narration.SceneryFadeSeconds), SceneTreeTimer.SignalName.Timeout);
+            if (IsInstanceValid(stage.Segment) && stage.Segment.IsInsideTree()) await stage.Segment.Building.OverFrames(stage.Segment);
+        }
+        catch (Exception e) { GD.PushError($"[Prologue] the intro's field: {e}"); }
+        if (_intro == stage && IsInstanceValid(stage.Segment) && stage.Segment.Building.Done) PoseIntroField();
+    }
+
+    /// <summary>Finish the field if any of it is left to build, hold its party and put its camera at the start of
+    /// the flight. The narration's own black and scenery cover it, so the overlay's black comes down.</summary>
+    private void PoseIntroField()
+    {
+        if (_introPosed || _intro is not { } stage || !IsInstanceValid(stage.Segment)) return;
+        _intro.Segment.Building.Finish();
+        _intro.Hold();
+        _intro.Segment.PoseFlyby(IntroFlyby!);
+        _introPosed = true;
         Fade.SetOpaque(false);
     }
 
@@ -86,6 +113,7 @@ public partial class PrologueDirector
     /// run still has a field scene. Any other intro field is freed. Null when there is none.</summary>
     private async Task<IFieldStage?> TakeIntroField(int field, int from)
     {
+        PoseIntroField();
         var stage = _intro;
         var landing = _introLanding;
         int built = _introBeat;

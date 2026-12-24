@@ -25,6 +25,13 @@ CLASP_W = 0.08
 CLASP_Y = (0.27, 0.44)
 CLASP_Z = (-0.25, -0.225)  # front face, back face (embedded in body and lid)
 
+# Opened (chest_open): the lid stands up on the body's back rim, inside the closed chest's depth,
+# so it never enters the wall behind it.
+OPEN_WALL = 0.035          # thickness of the body and lid boards
+OPEN_FLOOR_Y = 0.06        # inside floor of the empty chest
+OPEN_BACK_Z = 0.25         # nothing stands further back than the closed chest's rear straps
+OPEN_LEAN_DEG = 8.0        # the lid leans back this far from upright
+
 # --- ladder ----------------------------------------------------------------------------
 LADDER_W = 0.60
 LADDER_H = 2.20
@@ -154,6 +161,10 @@ REGIONS = {
     "lid_cap": (30, 72, px(LID_D), px(LID_TOP - BODY_H)),
     "clasp": (30, 86, px(CLASP_W), px(CLASP_Y[1] - CLASP_Y[0])),
     "clasp_edge": (37, 86, 2, px(CLASP_Y[1] - CLASP_Y[0])),
+    # inside of the opened chest: dark boards, own regions so the closed chest's texels stay as they are
+    "in_wide": (101, 122, px(BODY_W), px(LID_D)),
+    "in_side": (101, 154, px(BODY_W), px(LID_D)),
+    "rim": (101, 186, px(LID_W), 3),
     "band": (96, 0, px(BAND_W), BAND_ROWS[-1]),
     "band_side": (102, 0, 2, BAND_ROWS[-1]),
     "rung_top": (0, 100, px(LADDER_W - 2 * RAIL + 2 * RUNG_EMBED), px(RUNG_T)),

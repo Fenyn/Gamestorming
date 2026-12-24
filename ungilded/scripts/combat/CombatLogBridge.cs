@@ -26,6 +26,9 @@ internal sealed partial class CombatLogBridge : IDisposable
     /// label the target while the roll row shows.</summary>
     internal event Action<ICharacter>? AttackTargetNamed;
 
+    /// <summary>A target's save against a spell, with the damage it led to. The engine keeps no die for it.</summary>
+    internal event Action<CombatRoll, string, RollDamage?>? SpellSaved;
+
     /// <param name="events">The session runtime's event channel.</param>
     /// <param name="knowledge">The session's journal, which masks unrevealed facts; null shows them all.</param>
     /// <param name="round">The round being played.</param>
@@ -44,6 +47,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         foreach (var unit in allies) { _units.Add(unit); actors.Add((unit.Name, false)); }
         foreach (var unit in enemies) { _units.Add(unit); actors.Add((unit.Name, true)); }
         panel.SetActors(actors);
+        panel.Cards.FaceOf = name => Find(name) is { } unit ? _face(unit) : null;
         _events.LogEntry += OnEntry;
         _events.SpellResolved += OnSpell;
         foreach (var unit in _units) WatchPersistentDamage(unit);
@@ -182,6 +186,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         bool save = ctx.Spell.DefenseType is SpellDefenseType.BasicSave or SpellDefenseType.Save;
         bool attack = ctx.Spell.DefenseType == SpellDefenseType.SpellAttack;
         if (!save && !attack) return;
+        string cast = $"{evt.Caster.Name} casts {evt.Context.SourceAction?.ActionName}";
         foreach (var target in ctx.TargetResults)
         {
             if (target.Target == null || target.HealingApplied > 0 || target.IsSecondaryDamage) continue;
@@ -196,6 +201,10 @@ internal sealed partial class CombatLogBridge : IDisposable
             if (target.ConcealmentMiss) result = "is missed due to concealment";
             int severity = target.Degree >= DegreeOfSuccess.Success ? 1 : 4;
             _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({target.EffectiveSaveType ?? ctx.Spell.SaveType})" : "")}.", severity, true);
+            if (!save) continue;
+            var roll = new CombatRoll($"{target.Target.Name}: {target.EffectiveSaveType ?? ctx.Spell.SaveType} save", 0, "", 0, "DC", 0,
+                target.Degree.ToString()) { IsSave = true, HasDie = false, DcMasked = true, EnemyRoll = target.Target.TeamId != 1 };
+            SpellSaved?.Invoke(roll with { Card = _panel.Cards.Read(roll, cast) }, cast, RollDamage.From(target.DamageResult));
         }
     }
 
@@ -205,6 +214,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         _disposed = true;
         _events.LogEntry -= OnEntry;
         _events.SpellResolved -= OnSpell;
+        _panel.Cards.FaceOf = null;
         StopWatchingPersistentDamage();
     }
 }

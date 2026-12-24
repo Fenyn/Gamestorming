@@ -53,7 +53,7 @@ public partial class FreeplayDirector : Node3D
         _right = GetNode<VBoxContainer>("%RightRows"); _footer = GetNode<HBoxContainer>("%Footer");
         _heading = GetNode<Label>("%Heading"); _notice = GetNode<Label>("%Notice");
         WireRunHeader();
-        _map = GetNode<FreeplayMap>("%WorldMap"); _map.TravelRequested += Travel;
+        _map = GetNode<FreeplayMap>("%WorldMap"); _map.TravelRequested += id => Travel(id, overFrames: true);
         _assembly = GetNode<SquadAssembly>("%SquadAssembly");
         _runScreen = GetNode<Control>("%Screen");
         _assembly.EditRequested += slot => Guard(() => ShowCharacter(Session.Progress.Party[slot]));
@@ -124,15 +124,17 @@ public partial class FreeplayDirector : Node3D
     {
         Session.Start(Random.Shared.Next()); Save(); ShowRun();
     }
-    public void Travel(int id) => Guard(() =>
+    public void Travel(int id) => Travel(id, overFrames: false);
+    private void Travel(int id, bool overFrames) => Guard(() =>
     {
         if (!Session.Travel(id)) return;
         Save();
         if (Session.Run.Defeated) { ShowRun(); return; }
-        if (Session.Run.Current!.Kind is FreeplayNodeKind.Battle or FreeplayNodeKind.Boss) StartFight();
+        if (Session.Run.Current!.Kind is FreeplayNodeKind.Battle or FreeplayNodeKind.Boss) StartFight(overFrames);
         else ShowRun();
     });
-    private void StartFight()
+    /// <param name="overFrames">Keep the map up while the board builds behind it.</param>
+    private void StartFight(bool overFrames = false)
     {
         if (_combat == null)
         {
@@ -152,7 +154,21 @@ public partial class FreeplayDirector : Node3D
         _combat.Journal = Session.Journal;
         Session.ReleasePartyForCombat();
         var setup = FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes);
-        _assembly.SetActive(false); _ui.Visible = false; _combat.SetPresentationVisible(true); _combat.StartEncounter(setup);
+        if (overFrames) _ = OpenOverFrames(setup);
+        else OpenFight(setup);
+    }
+    private async System.Threading.Tasks.Task OpenOverFrames(CombatSetup setup)
+    {
+        var run = Session.Run; var viewport = GetViewport();
+        viewport.GuiDisableInput = true;
+        try { await _combat!.BuildBoardAhead(setup); }
+        catch (Exception e) { GD.PushError($"[Freeplay] Board build ahead failed: {e}"); }
+        finally { viewport.GuiDisableInput = false; }
+        if (IsInsideTree() && ReferenceEquals(Session.Progress.Run, run)) Guard(() => OpenFight(setup));
+    }
+    private void OpenFight(CombatSetup setup)
+    {
+        _assembly.SetActive(false); _ui.Visible = false; _combat!.SetPresentationVisible(true); _combat.StartEncounter(setup);
         SetPauseAbandon(true);
     }
     public void ContinueCombat() => Guard(() =>

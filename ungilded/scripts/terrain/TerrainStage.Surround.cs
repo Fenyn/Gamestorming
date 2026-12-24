@@ -56,15 +56,16 @@ public partial class TerrainStage
 
     /// <summary>Switch the wall cutaway on for this build: stone caps on the stubs, the biome's
     /// ground colour under the masonry that drops away.</summary>
-    private void ApplyCutaway(CutawayMap map, Vector2 origin, MapThemeDefinition theme, BackdropThemeDefinition backdrop)
+    private IEnumerable<Func<bool>?> ApplyCutaway(CutawayMap map, Vector2 origin, MapThemeDefinition theme, BackdropThemeDefinition backdrop)
     {
         if (_cutaway == null)
         {
             _cutaway = new TerrainCutaway { Name = "Cutaway" };
             AddChild(_cutaway);
         }
-        _cutaway.Configure(map, origin, theme.HeightScale,
-            MapMaterials.CutawayCap(theme, backdrop.CutawayCapShade, FieldDressing),
+        var cap = MapMaterials.CutawayCap(theme, backdrop.CutawayCapShade, FieldDressing);
+        yield return null;
+        _cutaway.Configure(map, origin, theme.HeightScale, cap,
             MapMaterials.CutawayFloor(theme, backdrop.GroundPlaneColor, FieldDressing),
             MapMaterials.Wall(theme, backdrop.Skirt.WallSurface));
     }

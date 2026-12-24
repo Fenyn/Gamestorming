@@ -1,6 +1,7 @@
 using PF2e.Actions;
 using PF2e.Companions;
 using PF2e.Spellcasting.Summoning;
+using PF2e.Spellcasting.Summoning.Extra;
 using PF2e.Spellcasting.Sustain;
 using Ungilded.Terrain;
 
@@ -23,7 +24,7 @@ public partial class CombatScene
     {
         if (_ruleViews == null)
         {
-            _ruleViews = new BoardRuleViews { Name = "RuleViews", Auras = GetNode<AuraFieldView>("%AuraFields") };
+            _ruleViews = new BoardRuleViews { Name = "RuleViews", Auras = GetNode<AuraFieldView>("%AuraFields"), Lights = GetNode<BoardLightView>("%BoardLights") };
             AddChild(_ruleViews);
         }
         _ruleViews.Begin(session, _board.Units, heights);
@@ -32,14 +33,20 @@ public partial class CombatScene
             _summonsWired = true;
             SummonSpellBehavior.Summoned += OnSummoned;
             SummonSpellBehavior.Departed += OnDeparted;
+            ExtraMinions.Appeared += OnSummoned;
+            ExtraMinions.Departed += OnDeparted;
+            WireCarriers();
             _encounter.Stopping += UnhookFamiliars;
             TreeExiting += () =>
             {
                 SummonSpellBehavior.Summoned -= OnSummoned;
                 SummonSpellBehavior.Departed -= OnDeparted;
+                ExtraMinions.Appeared -= OnSummoned;
+                ExtraMinions.Departed -= OnDeparted;
                 UnhookFamiliars();
             };
         }
+        _carriers.Begin(session, _board.Units);
         UnhookFamiliars();
         foreach (var bond in session.Familiars)
         {
@@ -74,6 +81,11 @@ public partial class CombatScene
         var session = _session;
         var creature = companion.Creature;
         if (session == null || !session.Fields(creature)) return;
+        ClearToken(session, creature);
+    }
+
+    private void ClearToken(CombatSession session, PF2e.Core.ICharacter creature)
+    {
         session.ReleaseSummon(creature);
         _board.Units.Remove(creature.UniqueId);
         _projector.ForgetUnit(creature);

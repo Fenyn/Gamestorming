@@ -27,7 +27,7 @@ namespace Ungilded.Freeplay;
 /// </para>
 /// <para>
 /// Run-loss rule, kept here in one place: a lost fight loses the run (a foe still stands and no hero can act), and so
-/// does every hero being dead. Every hero down with no foe standing is not a loss while one survives the rounds.
+/// does every hero being dead or stone for good. Every hero down with no foe standing is not a loss while one survives the rounds.
 /// </para>
 /// </summary>
 public sealed partial class FreeplaySession
@@ -55,10 +55,10 @@ public sealed partial class FreeplaySession
     /// <summary>The run-loss rule for a lost fight.</summary>
     private void LoseFight() => Run.Defeated = true;
 
-    /// <summary>The run-loss rule outside a lost fight. True, and the run is lost, when every hero is dead.</summary>
-    private bool LoseIfEveryHeroDead()
+    /// <summary>The run-loss rule outside a lost fight. True, and the run is lost, when every hero is dead or stone for good.</summary>
+    private bool LoseIfNoHeroLeft()
     {
-        if (Heroes.Count == 0 || !Heroes.All(hero => hero.Health.IsDead)) return false;
+        if (Heroes.Count == 0 || !Heroes.All(hero => hero.Health.IsDead || PetrifiedRules.IsPermanent(hero))) return false;
         Run.Defeated = true;
         return true;
     }
@@ -71,14 +71,14 @@ public sealed partial class FreeplaySession
     /// </summary>
     private int RecoverDownedHeroes()
     {
-        if (LoseIfEveryHeroDead()) return 0;
+        if (LoseIfNoHeroLeft()) return 0;
         int used = 0;
         if (Heroes.Any(Downed))
         {
             if (!AnyHeroCanAct)
             {
                 used = ConditionTime.PassRounds(Heroes, DownedRoundsLimit, DownedRounds).RoundsPassed;
-                if (LoseIfEveryHeroDead()) return used;
+                if (LoseIfNoHeroLeft()) return used;
                 if (used >= DownedRoundsLimit && Heroes.Any(EncounterOutcome.NeedsRounds))
                     PF2e.Log.Warn($"[Freeplay] The party's rounds reached {DownedRoundsLimit} with a hero still dying or bleeding; "
                         + "the rescue gets it up.");

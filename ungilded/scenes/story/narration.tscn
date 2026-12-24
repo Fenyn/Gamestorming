@@ -7,7 +7,7 @@
 [node name="NarrationScreen" type="CanvasLayer"]
 layer = 21
 script = ExtResource("1_narration")
-WrapWidth = 1720.0
+WrapWidth = 1560.0
 
 [node name="Root" type="Control" parent="."]
 unique_name_in_owner = true

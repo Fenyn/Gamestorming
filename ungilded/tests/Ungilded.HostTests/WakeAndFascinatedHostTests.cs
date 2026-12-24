@@ -84,6 +84,26 @@ public class WakeAndFascinatedHostTests
     }
 
     [Test]
+    public async Task TheGreaterSalveIsAnItemAimedAtAPetrifiedAlly()
+    {
+        using var board = new Board(PresetCharacters.BuildPlayer(6));
+        const string salve = ApplyAntiparalysisSalveAction.Id;
+        void Petrify(ICharacter creature) => creature.Conditions.AddCondition(ConditionDatabase.Instance.GetCondition(Condition.Petrified), durationTypeOverride: DurationType.Permanent);
+        Petrify(board.Ally);
+        Assert.That(board.Entry(salve), Is.Null, "no salve carried");
+        PF2e.Utilities.CarriedItemRules.Add(board.Hero, PF2e.Utilities.AntiparalysisSalve.Create());
+        Assert.That((board.Entry(salve)!.Castable, board.Entry(salve)!.UnavailableReason), Is.EqualTo((false, "Needs two free hands.")));
+
+        board.Hero.Appendages.FreeBothHands();
+        var entry = board.Entry(salve)!;
+        Assert.That((entry.Castable, entry.Group, entry.ActionCost, entry.Name), Is.EqualTo((true, ActionMenuGroup.Items, 1, "Greater Salve of Antiparalysis")));
+        board.Controller.BeginSkill(salve);
+        Assert.That(board.Highlighted, Is.EquivalentTo(new[] { board.Ally.GridPosition }));
+        await board.Act(() => board.Controller.TileClicked(board.Ally.GridPosition));
+        Assert.That((board.Ally.Conditions.HasCondition(Condition.Petrified), board.Hero.Actions.TotalActionsRemaining, board.Entry(salve)), Is.EqualTo((false, 2, (SkillEntryView?)null)));
+    }
+
+    [Test]
     public void ADyingAllyCannotBeShakenAwake()
     {
         using var board = new Board(PresetCharacters.BuildPlayer(6));

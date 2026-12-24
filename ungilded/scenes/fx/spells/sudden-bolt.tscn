@@ -1213,7 +1213,7 @@ _data = {
 &"play": SubResource("Animation_hoteu")
 }
 
-[node name="SpellSudden Bolt" type="Node3D" unique_id=718376581 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellSudden Bolt" type="Node3D" unique_id=1629479845 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_wr62i")
 Family = "sudden-bolt"
 EmissionSeconds = 0.1
@@ -1225,98 +1225,98 @@ Draws = Array[NodePath]([NodePath("Effect/FallingTrunk0"), NodePath("Effect/Fall
 Lights = Array[NodePath]([NodePath("Effect/ThunderLight")])
 Lifetime = 1.1
 
-[node name="Effect" type="Node3D" parent="." unique_id=1413582896]
+[node name="Effect" type="Node3D" parent="." unique_id=1083176429]
 
-[node name="FallingTrunk0" type="MeshInstance3D" parent="Effect" unique_id=1894887090]
+[node name="FallingTrunk0" type="MeshInstance3D" parent="Effect" unique_id=1540886777]
 visible = false
 material_override = SubResource("StandardMaterial3D_0xbxm")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rndmo")
 
-[node name="FallingTrunk1" type="MeshInstance3D" parent="Effect" unique_id=849157159]
+[node name="FallingTrunk1" type="MeshInstance3D" parent="Effect" unique_id=1459187061]
 visible = false
 material_override = SubResource("StandardMaterial3D_ash61")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0p2kn")
 
-[node name="Restrike0" type="MeshInstance3D" parent="Effect" unique_id=1743402672]
+[node name="Restrike0" type="MeshInstance3D" parent="Effect" unique_id=118954215]
 visible = false
 material_override = SubResource("StandardMaterial3D_poitv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5u5nm")
 
-[node name="Restrike1" type="MeshInstance3D" parent="Effect" unique_id=1553320146]
+[node name="Restrike1" type="MeshInstance3D" parent="Effect" unique_id=2056349315]
 visible = false
 material_override = SubResource("StandardMaterial3D_ob3ej")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_bdlv5")
 
-[node name="CloudFork00" type="MeshInstance3D" parent="Effect" unique_id=1576044160]
+[node name="CloudFork00" type="MeshInstance3D" parent="Effect" unique_id=1076166196]
 visible = false
 material_override = SubResource("StandardMaterial3D_yjo7n")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_se0sx")
 
-[node name="CloudFork01" type="MeshInstance3D" parent="Effect" unique_id=1917985045]
+[node name="CloudFork01" type="MeshInstance3D" parent="Effect" unique_id=887626654]
 visible = false
 material_override = SubResource("StandardMaterial3D_1j6vs")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_njukb")
 
-[node name="CloudFork10" type="MeshInstance3D" parent="Effect" unique_id=2092833372]
+[node name="CloudFork10" type="MeshInstance3D" parent="Effect" unique_id=2046053160]
 visible = false
 material_override = SubResource("StandardMaterial3D_faw3q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8qxi7")
 
-[node name="CloudFork11" type="MeshInstance3D" parent="Effect" unique_id=472772059]
+[node name="CloudFork11" type="MeshInstance3D" parent="Effect" unique_id=1987315009]
 visible = false
 material_override = SubResource("StandardMaterial3D_a140h")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_khn0g")
 
-[node name="CloudFork20" type="MeshInstance3D" parent="Effect" unique_id=1323949301]
+[node name="CloudFork20" type="MeshInstance3D" parent="Effect" unique_id=461360382]
 visible = false
 material_override = SubResource("StandardMaterial3D_n3xw2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ynpg0")
 
-[node name="CloudFork21" type="MeshInstance3D" parent="Effect" unique_id=136222245]
+[node name="CloudFork21" type="MeshInstance3D" parent="Effect" unique_id=1582330043]
 visible = false
 material_override = SubResource("StandardMaterial3D_dyu5r")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4jxfh")
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=369971984]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=418021401]
 
-[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=140839270]
+[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=332005443]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_e3xte")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_bcx2x")
 
-[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=776189045]
+[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1917141098]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_tt0du")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ih3qk")
 
-[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=847720098]
+[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1493535054]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_4w104")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ckg4j")
 
-[node name="ThunderContact" type="MeshInstance3D" parent="Effect" unique_id=621450036]
+[node name="ThunderContact" type="MeshInstance3D" parent="Effect" unique_id=330388673]
 visible = false
 material_override = SubResource("StandardMaterial3D_phdrn")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ekeqb")
 
-[node name="FallingSparks" type="GPUParticles3D" parent="Effect" unique_id=1520565671]
+[node name="FallingSparks" type="GPUParticles3D" parent="Effect" unique_id=950485606]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_idcis")
 emitting = false
@@ -1332,11 +1332,11 @@ process_material = SubResource("ParticleProcessMaterial_56ve8")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="ThunderLight" type="OmniLight3D" parent="Effect" unique_id=366131982]
+[node name="ThunderLight" type="OmniLight3D" parent="Effect" unique_id=1660080741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 light_color = Color(0.3, 0.65, 1, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=372237997]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1901672912]
 libraries/ = SubResource("AnimationLibrary_4rxei")

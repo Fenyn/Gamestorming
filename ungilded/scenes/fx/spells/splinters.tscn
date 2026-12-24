@@ -1114,7 +1114,7 @@ _data = {
 &"play": SubResource("Animation_s4hnb")
 }
 
-[node name="SpellSplinters" type="Node3D" unique_id=1239573953 node_paths=PackedStringArray("Effect")]
+[node name="SpellSplinters" type="Node3D" unique_id=176938252 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_mv0fc")
 Family = "splinters"
 EmissionSeconds = 0.1
@@ -1124,100 +1124,100 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Draws = Array[NodePath]([NodePath("Effect/WoodSplinter0"), NodePath("Effect/WoodSplinter1"), NodePath("Effect/WoodSplinter2"), NodePath("Effect/WoodSplinter3"), NodePath("Effect/WoodSplinter4"), NodePath("Effect/WoodSplinter5"), NodePath("Effect/WoodSplinter6"), NodePath("Effect/WoodSplinterChip0"), NodePath("Effect/WoodSplinterChip1"), NodePath("Effect/WoodSplinterChip2"), NodePath("Effect/WoodSplinterChip3"), NodePath("Effect/WoodSplinterChip4"), NodePath("Effect/WoodSplinterChip5"), NodePath("Effect/WoodDust")])
 Lifetime = 1.1
 
-[node name="Effect" type="Node3D" parent="." unique_id=506994924]
+[node name="Effect" type="Node3D" parent="." unique_id=1066246665]
 
-[node name="WoodSplinter0" type="MeshInstance3D" parent="Effect" unique_id=1367268782]
+[node name="WoodSplinter0" type="MeshInstance3D" parent="Effect" unique_id=781143040]
 transform = Transform3D(0.9982753, -0.03984095, 0.043118294, 0.03984095, -0.07968211, -0.9960239, 0.043118294, 0.9960239, -0.07795739, -0.35015905, -0.1503181, -1.4160237)
 visible = false
 material_override = SubResource("StandardMaterial3D_c4lqu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_xjn0u")
 
-[node name="WoodSplinter1" type="MeshInstance3D" parent="Effect" unique_id=2014880973]
+[node name="WoodSplinter1" type="MeshInstance3D" parent="Effect" unique_id=1697463617]
 transform = Transform3D(1, 0, 0, 0, -0.07974517, -0.99681526, 0, 0.99681526, -0.07974517, 0, -0.18025477, -1.2168152)
 visible = false
 material_override = SubResource("StandardMaterial3D_8w6k0")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_swspb")
 
-[node name="WoodSplinter2" type="MeshInstance3D" parent="Effect" unique_id=708118297]
+[node name="WoodSplinter2" type="MeshInstance3D" parent="Effect" unique_id=1659427374]
 transform = Transform3D(0.9982753, 0.03984095, -0.043118294, -0.03984095, -0.07968211, -0.9960239, -0.043118294, 0.9960239, -0.07795739, 0.16015905, -0.18031809, -1.2160238)
 visible = false
 material_override = SubResource("StandardMaterial3D_ufuhj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_s85hx")
 
-[node name="WoodSplinter3" type="MeshInstance3D" parent="Effect" unique_id=2022102017]
+[node name="WoodSplinter3" type="MeshInstance3D" parent="Effect" unique_id=951841801]
 transform = Transform3D(0.9982753, -0.03984095, 0.043118294, 0.03984095, -0.07968211, -0.9960239, 0.043118294, 0.9960239, -0.07795739, 0.03984095, 0.0996819, -1.4160237)
 visible = false
 material_override = SubResource("StandardMaterial3D_ctmc2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_onaxm")
 
-[node name="WoodSplinter4" type="MeshInstance3D" parent="Effect" unique_id=898981866]
+[node name="WoodSplinter4" type="MeshInstance3D" parent="Effect" unique_id=1495482858]
 transform = Transform3D(1, 0, 0, 0, -0.07974517, -0.99681526, 0, 0.99681526, -0.07974517, 0, -0.00025478005, -1.2168152)
 visible = false
 material_override = SubResource("StandardMaterial3D_eby6f")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_pcvsw")
 
-[node name="WoodSplinter5" type="MeshInstance3D" parent="Effect" unique_id=1273972236]
+[node name="WoodSplinter5" type="MeshInstance3D" parent="Effect" unique_id=286666343]
 transform = Transform3D(0.9982753, 0.03984095, -0.043118294, -0.03984095, -0.07968211, -0.9960239, -0.043118294, 0.9960239, -0.07795739, 0.16015905, -0.0003180951, -1.2160238)
 visible = false
 material_override = SubResource("StandardMaterial3D_mrlnw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wjy68")
 
-[node name="WoodSplinter6" type="MeshInstance3D" parent="Effect" unique_id=1863930270]
+[node name="WoodSplinter6" type="MeshInstance3D" parent="Effect" unique_id=489909551]
 transform = Transform3D(0.9982753, -0.03984095, 0.043118294, 0.03984095, -0.07968211, -0.9960239, 0.043118294, 0.9960239, -0.07795739, 0.42984092, 0.3496819, -1.4160237)
 visible = false
 material_override = SubResource("StandardMaterial3D_ims7c")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_isj4f")
 
-[node name="WoodSplinterChip0" type="MeshInstance3D" parent="Effect" unique_id=162654138]
+[node name="WoodSplinterChip0" type="MeshInstance3D" parent="Effect" unique_id=1649318494]
 transform = Transform3D(0.9651232, -0.220512, 0.14110874, 0.20460255, 0.29906672, -0.9320391, 0.16332489, 0.92840374, 0.33375356, -0.49, -0.23, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_lv56y")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v0j01")
 
-[node name="WoodSplinterChip1" type="MeshInstance3D" parent="Effect" unique_id=1667483095]
+[node name="WoodSplinterChip1" type="MeshInstance3D" parent="Effect" unique_id=643963064]
 transform = Transform3D(-0.37708575, -0.85782033, -0.34921417, -0.8733061, 0.20374535, 0.44252035, -0.3084522, 0.471839, -0.8259692, -0.29, -0.23, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_idtvf")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_w7ajp")
 
-[node name="WoodSplinterChip2" type="MeshInstance3D" parent="Effect" unique_id=1272988943]
+[node name="WoodSplinterChip2" type="MeshInstance3D" parent="Effect" unique_id=2017279392]
 transform = Transform3D(-0.92719865, -0.022259526, 0.3739079, 0.13549922, -0.95056134, 0.2794155, 0.34920278, 0.3097379, 0.8843754, -0.1, 0.02, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_5v76m")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_alvhh")
 
-[node name="WoodSplinterChip3" type="MeshInstance3D" parent="Effect" unique_id=2001595659]
+[node name="WoodSplinterChip3" type="MeshInstance3D" parent="Effect" unique_id=1222157499]
 transform = Transform3D(-0.7416177, 0.63961715, -0.20222038, 0.45259905, 0.2545868, -0.8545991, -0.49513364, -0.72531056, -0.4782962, 0.1, 0.02, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_sxnfl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6ndax")
 
-[node name="WoodSplinterChip4" type="MeshInstance3D" parent="Effect" unique_id=627110977]
+[node name="WoodSplinterChip4" type="MeshInstance3D" parent="Effect" unique_id=890639945]
 transform = Transform3D(0.87978274, 0.46931392, -0.075675555, 0.1501711, -0.12333971, 0.9809363, 0.45103323, -0.8743751, -0.17898953, 0.29, 0.27, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_x07i2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1bys3")
 
-[node name="WoodSplinterChip5" type="MeshInstance3D" parent="Effect" unique_id=1329642518]
+[node name="WoodSplinterChip5" type="MeshInstance3D" parent="Effect" unique_id=83067656]
 transform = Transform3D(0.9470525, -0.067858845, 0.31382602, 0.25106615, 0.76577735, -0.5920734, -0.20014343, 0.6395157, 0.7422684, 0.49, 0.27, -0.35)
 visible = false
 material_override = SubResource("StandardMaterial3D_25j8b")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ya75m")
 
-[node name="WoodDust" type="GPUParticles3D" parent="Effect" unique_id=1552577581]
+[node name="WoodDust" type="GPUParticles3D" parent="Effect" unique_id=843794790]
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_82das")
 emitting = false
@@ -1232,5 +1232,5 @@ process_material = SubResource("ParticleProcessMaterial_cd0bs")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=737347697]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1646630780]
 libraries/ = SubResource("AnimationLibrary_5ylxy")

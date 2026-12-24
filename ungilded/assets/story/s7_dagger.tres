@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The first half of Scene 6, played on the field after Encounter 3 is won. The letter is s8_journal.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="9_emote"]
+
+[sub_resource type="Resource" id="face_friend_player"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="face_player_friend"]
+script = ExtResource("8_face")
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="emote_dagger"]
+script = ExtResource("9_emote")
+Delay = 0.6
+Actor = &"player"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "The swarm lies still. The two boys catch their breath in the aftermath. The Friend draws out the letter and dagger taken from the corpse."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("face_player_friend")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "I took these from beside the remains. A letter, and a blade."
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Text = "The Player takes the dagger, turns it in their hands. Their expression shifts."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("emote_dagger")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "This steel... I know its temper. This is my Father's craft."
+Emotion = 14
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Your Father forged a blade for one who perished in a sewer?"
+Emotion = 2
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Which means he knew. He knew of this place, and of whoever bore this blade into the dark."
+Emotion = 7
+
+[resource]
+script = ExtResource("1_seq")
+Id = "s7_dagger"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06")])

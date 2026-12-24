@@ -100,6 +100,17 @@ public partial class UnitVisual3D
     /// <summary>True while the token is shown as inside a monster.</summary>
     public bool Swallowed => _swallower != null;
 
+    /// <summary>True once the board has shown it turning to smoke, until it takes shape. The rules take it off the board before
+    /// the blow that set it off has landed on screen.</summary>
+    public bool SeenToDisperse { get; private set; }
+
+    public void SetSeenToDisperse(bool seen)
+    {
+        if (SeenToDisperse == seen) return;
+        SeenToDisperse = seen;
+        if (seen) SetPresence(TokenPresence.Hidden);
+    }
+
     private UnitVisual3D? _swallower;
     private int _shownInside;
 
@@ -113,13 +124,17 @@ public partial class UnitVisual3D
         SetPresence(Swallowed ? TokenPresence.Swallowed : TokenPresence.Shown);
     }
 
-    private uint _bodyLayers;
+    /// <summary>Farther than any camera stands.</summary>
+    private const float OutOfSight = 100000f;
 
-    /// <summary>Take the body off the cameras' layers. Its children keep their light.</summary>
+    /// <summary>Hides one thing and not its children. Changing its Layers for this crashes the renderer (Godot 4.6.2): a light it
+    /// was lit by keeps a link to it after it is freed.</summary>
+    public static void Draw(GeometryInstance3D thing, bool drawn) => thing.VisibilityRangeBegin = drawn ? 0f : OutOfSight;
+
+    /// <summary>Hide the body from the cameras. Its children keep their light.</summary>
     private void DrawBody(bool drawn)
     {
-        if (_bodyLayers == 0) _bodyLayers = _sprite.Layers;
-        _sprite.Layers = drawn ? _bodyLayers : 0;
+        Draw(_sprite, drawn);
         GetNode<HandLantern>("%Lantern").DrawBody(drawn);
     }
 

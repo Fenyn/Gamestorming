@@ -90,6 +90,7 @@ public partial class FieldSegment
             return;
         }
         MarkPlayed(spot.ScreenId, spot.Id);
+        if (kind == StorySpotKind.Chest) OpenChest(spot);
         bool lever = WorksGate(spot);
         if (lever)
         {

@@ -1988,7 +1988,7 @@ _data = {
 &"play": SubResource("Animation_tuikd")
 }
 
-[node name="SpellFire" type="Node3D" unique_id=1096955588 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellFire" type="Node3D" unique_id=1929271895 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_v7rkh")
 Family = "fire"
 EmissionSeconds = 0.12
@@ -2000,165 +2000,165 @@ Draws = Array[NodePath]([NodePath("Effect/Contact"), NodePath("Effect/Ground/Flo
 Lights = Array[NodePath]([NodePath("Effect/WarmContact"), NodePath("Effect/CoolingFlame")])
 Lifetime = 1.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=2121949357]
+[node name="Effect" type="Node3D" parent="." unique_id=1024557931]
 
-[node name="Contact" type="MeshInstance3D" parent="Effect" unique_id=471206355]
+[node name="Contact" type="MeshInstance3D" parent="Effect" unique_id=369175279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_p6vnm")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_m4r6n")
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=2026176853]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1620975723]
 
-[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1825964970]
+[node name="FloorEmber0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1104388856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_mh260")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_u21ey")
 
-[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1768938147]
+[node name="FloorEmber1" type="MeshInstance3D" parent="Effect/Ground" unique_id=984409684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_c5p0e")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_57j5r")
 
-[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1260268237]
+[node name="FloorEmber2" type="MeshInstance3D" parent="Effect/Ground" unique_id=962312042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_xoul4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4csnk")
 
-[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1989079924]
+[node name="FloorEmber3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1499438992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_cgkpc")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ik7s2")
 
-[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=978294581]
+[node name="FloorEmber4" type="MeshInstance3D" parent="Effect/Ground" unique_id=2088269110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_oue32")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_13lg2")
 
-[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1507139166]
+[node name="FloorEmber5" type="MeshInstance3D" parent="Effect/Ground" unique_id=1208478154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_shkqr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3gtuw")
 
-[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=1379064013]
+[node name="FloorEmber6" type="MeshInstance3D" parent="Effect/Ground" unique_id=481236277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_j7idx")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_80ejt")
 
-[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=1438649082]
+[node name="FloorEmber7" type="MeshInstance3D" parent="Effect/Ground" unique_id=2092383820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_fwimq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_a1lbc")
 
-[node name="FlameBacking0" type="MeshInstance3D" parent="Effect" unique_id=1323506584]
+[node name="FlameBacking0" type="MeshInstance3D" parent="Effect" unique_id=1562902518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.16, 0.1)
 visible = false
 material_override = SubResource("ShaderMaterial_yyi6l")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_7qhsp")
 
-[node name="FlameTongue0" type="MeshInstance3D" parent="Effect" unique_id=1269518070]
+[node name="FlameTongue0" type="MeshInstance3D" parent="Effect" unique_id=1828713116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.16, 0.1)
 visible = false
 material_override = SubResource("ShaderMaterial_6f370")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_wgxgp")
 
-[node name="FlameBacking1" type="MeshInstance3D" parent="Effect" unique_id=1374970533]
+[node name="FlameBacking1" type="MeshInstance3D" parent="Effect" unique_id=1232080651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.08, 0.05)
 visible = false
 material_override = SubResource("ShaderMaterial_y4328")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_yyeis")
 
-[node name="FlameTongue1" type="MeshInstance3D" parent="Effect" unique_id=1712340347]
+[node name="FlameTongue1" type="MeshInstance3D" parent="Effect" unique_id=1170211589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.08, 0.05)
 visible = false
 material_override = SubResource("ShaderMaterial_1lf0s")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_rtllj")
 
-[node name="FlameBacking2" type="MeshInstance3D" parent="Effect" unique_id=157956241]
+[node name="FlameBacking2" type="MeshInstance3D" parent="Effect" unique_id=820829985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, -0.45)
 visible = false
 material_override = SubResource("ShaderMaterial_8vqu4")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_oq6fp")
 
-[node name="FlameTongue2" type="MeshInstance3D" parent="Effect" unique_id=1224437083]
+[node name="FlameTongue2" type="MeshInstance3D" parent="Effect" unique_id=1088675224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, -0.45)
 visible = false
 material_override = SubResource("ShaderMaterial_5rnxg")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_7dgc8")
 
-[node name="DetachedEmber0" type="MeshInstance3D" parent="Effect" unique_id=1471182470]
+[node name="DetachedEmber0" type="MeshInstance3D" parent="Effect" unique_id=1038869090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.08, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_g8j7r")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_soxni")
 
-[node name="DetachedEmber1" type="MeshInstance3D" parent="Effect" unique_id=1110564293]
+[node name="DetachedEmber1" type="MeshInstance3D" parent="Effect" unique_id=1198736311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14747874, -0.08, 0.10807411)
 visible = false
 material_override = SubResource("StandardMaterial3D_ug7oo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_lhwgx")
 
-[node name="DetachedEmber2" type="MeshInstance3D" parent="Effect" unique_id=1435980416]
+[node name="DetachedEmber2" type="MeshInstance3D" parent="Effect" unique_id=1984834039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017499797, -0.08, -0.15938634)
 visible = false
 material_override = SubResource("StandardMaterial3D_716wi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0cne2")
 
-[node name="DetachedEmber3" type="MeshInstance3D" parent="Effect" unique_id=194906603]
+[node name="DetachedEmber3" type="MeshInstance3D" parent="Effect" unique_id=1856993888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12167026, -0.08, 0.12698686)
 visible = false
 material_override = SubResource("StandardMaterial3D_1gnhc")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sf4i5")
 
-[node name="DetachedEmber4" type="MeshInstance3D" parent="Effect" unique_id=546987937]
+[node name="DetachedEmber4" type="MeshInstance3D" parent="Effect" unique_id=45006901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19693758, -0.08, -0.027892284)
 visible = false
 material_override = SubResource("StandardMaterial3D_j5hms")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_cgwdx")
 
-[node name="DetachedEmber5" type="MeshInstance3D" parent="Effect" unique_id=1498422368]
+[node name="DetachedEmber5" type="MeshInstance3D" parent="Effect" unique_id=457540342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16877079, -0.08, -0.08585167)
 visible = false
 material_override = SubResource("StandardMaterial3D_arppg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vydwm")
 
-[node name="DetachedEmber6" type="MeshInstance3D" parent="Effect" unique_id=339372506]
+[node name="DetachedEmber6" type="MeshInstance3D" parent="Effect" unique_id=892482301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05196347, -0.08, 0.15450524)
 visible = false
 material_override = SubResource("StandardMaterial3D_rs3e5")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_hr5pv")
 
-[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=1745742805]
+[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=2136888776]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_j3fyp")
 emitting = false
@@ -2174,7 +2174,7 @@ process_material = SubResource("ParticleProcessMaterial_i81dl")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="Smoke" type="GPUParticles3D" parent="Effect" unique_id=963374738]
+[node name="Smoke" type="GPUParticles3D" parent="Effect" unique_id=291893921]
 sorting_offset = -2.0
 material_override = SubResource("StandardMaterial3D_886fa")
 emitting = false
@@ -2189,17 +2189,17 @@ process_material = SubResource("ParticleProcessMaterial_25cjc")
 draw_pass_1 = SubResource("ArrayMesh_4jo3c")
 metadata/timeline_emitter = true
 
-[node name="WarmContact" type="OmniLight3D" parent="Effect" unique_id=1337682905]
+[node name="WarmContact" type="OmniLight3D" parent="Effect" unique_id=7170755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 light_color = Color(1, 0.35, 0.06, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="CoolingFlame" type="OmniLight3D" parent="Effect" unique_id=1506286652]
+[node name="CoolingFlame" type="OmniLight3D" parent="Effect" unique_id=1910197998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 light_color = Color(1, 0.15, 0.02, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1782785683]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1180028364]
 libraries/ = SubResource("AnimationLibrary_cspfv")

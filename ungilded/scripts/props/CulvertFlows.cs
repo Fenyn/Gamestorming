@@ -29,7 +29,8 @@ public static class CulvertFlows
             float along = (a0 + a1) * 0.5f - m;
             var outward = span.AlongX ? new Vector3(0, 0, span.OutwardSign) : new Vector3(span.OutwardSign, 0, 0);
             bool upstream = flowDir.Dot(outward) < 0f;
-            var process = flow.ProcessMaterial as ParticleProcessMaterial;
+            // Disposed here for the reason given in ChannelMist.
+            using var process = flow.ProcessMaterial as ParticleProcessMaterial;
             // Upstream streaks start one drift length further out, so they end where the downstream ones start.
             float travel = upstream && process != null
                 ? (process.InitialVelocityMin + process.InitialVelocityMax) * 0.5f * (float)flow.Lifetime

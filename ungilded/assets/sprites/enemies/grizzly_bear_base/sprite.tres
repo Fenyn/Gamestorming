@@ -1,0 +1,267 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=85 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/base.png" id="frame_0"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/idle_5.png" id="idle_5"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_7.png" id="run_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/run_8.png" id="run_8"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_1.png" id="rush_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_2.png" id="rush_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_3.png" id="rush_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_4.png" id="rush_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_5.png" id="rush_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_6.png" id="rush_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_7.png" id="rush_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_8.png" id="rush_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_9.png" id="rush_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_10.png" id="rush_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_11.png" id="rush_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/rush_12.png" id="rush_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_1.png" id="hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_2.png" id="hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_3.png" id="hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_4.png" id="hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_5.png" id="hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_6.png" id="hold_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_7.png" id="hold_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_8.png" id="hold_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_9.png" id="hold_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_10.png" id="hold_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/hold_11.png" id="hold_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/held_1.png" id="held_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/held_2.png" id="held_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/held_3.png" id="held_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/held_4.png" id="held_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/held_5.png" id="held_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/squeeze_1.png" id="squeeze_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/squeeze_2.png" id="squeeze_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/squeeze_3.png" id="squeeze_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/release_1.png" id="release_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/release_2.png" id="release_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_1.png" id="jaws_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_2.png" id="jaws_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_3.png" id="jaws_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_4.png" id="jaws_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_5.png" id="jaws_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_6.png" id="jaws_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_7.png" id="jaws_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_8.png" id="jaws_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_9.png" id="jaws_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_10.png" id="jaws_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_11.png" id="jaws_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_12.png" id="jaws_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_13.png" id="jaws_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_14.png" id="jaws_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_15.png" id="jaws_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grizzly_bear_base/jaws_16.png" id="jaws_16"]
+[ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="jaws_effect"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8, "texture": ExtResource("attack_1")},
+{"duration": 1.0, "texture": ExtResource("attack_2")},
+{"duration": 0.8, "texture": ExtResource("attack_3")},
+{"duration": 1.0, "texture": ExtResource("attack_4")},
+{"duration": 1.2, "texture": ExtResource("attack_5")},
+{"duration": 1.0, "texture": ExtResource("attack_6")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 6.0, "texture": ExtResource("idle_1")},
+{"duration": 3.0, "texture": ExtResource("idle_2")},
+{"duration": 1.0, "texture": ExtResource("idle_3")},
+{"duration": 3.0, "texture": ExtResource("idle_4")},
+{"duration": 5.0, "texture": ExtResource("idle_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1, "texture": ExtResource("run_1")},
+{"duration": 1, "texture": ExtResource("run_2")},
+{"duration": 1, "texture": ExtResource("run_3")},
+{"duration": 1, "texture": ExtResource("run_4")},
+{"duration": 1, "texture": ExtResource("run_5")},
+{"duration": 1, "texture": ExtResource("run_6")},
+{"duration": 1, "texture": ExtResource("run_7")},
+{"duration": 1, "texture": ExtResource("run_8")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 0.625, "texture": ExtResource("rush_1")},
+{"duration": 0.625, "texture": ExtResource("rush_2")},
+{"duration": 0.625, "texture": ExtResource("rush_3")},
+{"duration": 1.1, "texture": ExtResource("rush_4")},
+{"duration": 0.625, "texture": ExtResource("rush_5")},
+{"duration": 0.625, "texture": ExtResource("rush_6")},
+{"duration": 0.625, "texture": ExtResource("rush_7")},
+{"duration": 0.625, "texture": ExtResource("rush_8")},
+{"duration": 0.625, "texture": ExtResource("rush_9")},
+{"duration": 0.625, "texture": ExtResource("rush_10")},
+{"duration": 0.625, "texture": ExtResource("rush_11")},
+{"duration": 0.625, "texture": ExtResource("rush_12")}
+],
+"loop": false,
+"name": &"rush",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.625, "texture": ExtResource("hold_1")},
+{"duration": 0.625, "texture": ExtResource("hold_2")},
+{"duration": 0.625, "texture": ExtResource("hold_3")},
+{"duration": 0.625, "texture": ExtResource("hold_4")},
+{"duration": 0.625, "texture": ExtResource("hold_5")},
+{"duration": 0.625, "texture": ExtResource("hold_6")},
+{"duration": 1.1, "texture": ExtResource("hold_7")},
+{"duration": 0.625, "texture": ExtResource("hold_8")},
+{"duration": 0.625, "texture": ExtResource("hold_9")},
+{"duration": 0.625, "texture": ExtResource("hold_10")},
+{"duration": 0.625, "texture": ExtResource("hold_11")}
+],
+"loop": false,
+"name": &"hold",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5, "texture": ExtResource("held_1")},
+{"duration": 3, "texture": ExtResource("held_2")},
+{"duration": 1, "texture": ExtResource("held_3")},
+{"duration": 3, "texture": ExtResource("held_4")},
+{"duration": 5, "texture": ExtResource("held_5")}
+],
+"loop": true,
+"name": &"held",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("squeeze_1")},
+{"duration": 0.8, "texture": ExtResource("squeeze_2")},
+{"duration": 0.8, "texture": ExtResource("squeeze_3")}
+],
+"loop": false,
+"name": &"squeeze",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.625, "texture": ExtResource("release_1")},
+{"duration": 0.625, "texture": ExtResource("release_2")},
+{"duration": 0.625, "texture": ExtResource("release_3")}
+],
+"loop": false,
+"name": &"release",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.625, "texture": ExtResource("jaws_1")},
+{"duration": 0.625, "texture": ExtResource("jaws_2")},
+{"duration": 0.625, "texture": ExtResource("jaws_3")},
+{"duration": 0.625, "texture": ExtResource("jaws_4")},
+{"duration": 0.625, "texture": ExtResource("jaws_5")},
+{"duration": 0.625, "texture": ExtResource("jaws_6")},
+{"duration": 1.1, "texture": ExtResource("jaws_7")},
+{"duration": 0.625, "texture": ExtResource("jaws_8")},
+{"duration": 0.625, "texture": ExtResource("jaws_9")},
+{"duration": 0.625, "texture": ExtResource("jaws_10")},
+{"duration": 0.625, "texture": ExtResource("jaws_11")},
+{"duration": 0.625, "texture": ExtResource("jaws_12")},
+{"duration": 0.625, "texture": ExtResource("jaws_13")},
+{"duration": 0.625, "texture": ExtResource("jaws_14")},
+{"duration": 0.625, "texture": ExtResource("jaws_15")},
+{"duration": 0.625, "texture": ExtResource("jaws_16")}
+],
+"loop": false,
+"name": &"jaws",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/rush"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 4
+
+[sub_resource type="Resource" id="Clip_rush"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/rush"])
+Animation = &"rush"
+ImpactFrame = 3
+
+[sub_resource type="Resource" id="Clip_hold"]
+script = ExtResource("clip_script")
+Keys = Array[String](["grab"])
+Animation = &"hold"
+ImpactFrame = 6
+
+[sub_resource type="Resource" id="Clip_squeeze"]
+script = ExtResource("clip_script")
+Keys = Array[String](["constrict", "held/jaws", "held/claw"])
+Animation = &"squeeze"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_jaws"]
+script = ExtResource("clip_script")
+Keys = Array[String](["jaws"])
+Animation = &"jaws"
+ImpactFrame = 6
+Effect = ExtResource("jaws_effect")
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_rush"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_jaws")])
+IdleAnimation = &"rest"
+HurtAnimation = &"hurt"
+PixelSize = 0.025
+FootMarginPixels = 4.0
+GroundAnchorX = 41.0
+FacesRight = true
+AttackEffect = ExtResource("attack_effect")
+
+HeldAnimation = &"held"
+ReleaseAnimation = &"release"
+AttackAnimation = &"attack"
+AttackImpactFrame = 2

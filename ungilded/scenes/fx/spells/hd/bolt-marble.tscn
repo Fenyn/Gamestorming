@@ -1,0 +1,211 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/fx/SpellBoltFx.cs" id="1_biult"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/crystal.gdshader" id="2_cwmb0"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_42t7e"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/puff.gdshader" id="4_icdmr"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/mote.gdshader" id="5_6jc58"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_73mlp"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_cwmb0")
+shader_parameter/noise = ExtResource("3_42t7e")
+shader_parameter/dark = Color(0.3, 0.33, 0.36, 1)
+shader_parameter/mid = Color(0.7, 0.72, 0.71, 1)
+shader_parameter/bright = Color(1, 0.98, 0.92, 1)
+shader_parameter/energy = null
+shader_parameter/rim = 0.14
+shader_parameter/vein = 0.0
+shader_parameter/veil = null
+shader_parameter/dissolve = null
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8eudh"]
+_surfaces = [{
+"aabb": AABB(-0.41946205, -0.39, -0.43354562, 0.82560205, 0.78, 0.90933514),
+"attribute_data": PackedByteArray("AAAAAP///74AAAAAMlyEvgAAAAAMDGW+AAAAAP///74AAAAADAxlvgAAAAD///++AAAAAP///74AAAAADAxlvgAAAAAZfXa+AAAAAP///74AAAAAGX12vgAAAAD///++AAAAAP///74AAAAAGX12vgAAAACnwC6+AAAAAP///74AAAAAp8AuvgAAAAD///++AAAAAP///74AAAAAp8AuvgAAAAC23YC+AAAAAP///74AAAAAtt2AvgAAAAD///++AAAAAP///74AAAAAtt2AvgAAAAC5ZXG+AAAAAP///74AAAAAuWVxvgAAAAD///++AAAAAP///74AAAAAuWVxvgAAAACGfoS+AAAAAP///74AAAAAhn6EvgAAAAD///++AAAAAP///74AAAAAhn6EvgAAAAAyXIS+AAAAAP///74AAAAAMlyEvgAAAAD///++AAAAADJchL4AAAAAn9xXPgAAAAADtTc+AAAAADJchL4AAAAAA7U3PgAAAAAMDGW+AAAAAAwMZb4AAAAAA7U3PgAAAAA/nUE+AAAAAAwMZb4AAAAAP51BPgAAAAAZfXa+AAAAABl9dr4AAAAAP51BPgAAAADxP2c+AAAAABl9dr4AAAAA8T9nPgAAAACnwC6+AAAAAKfALr4AAAAA8T9nPgAAAADEmFI+AAAAAKfALr4AAAAAxJhSPgAAAAC23YC+AAAAALbdgL4AAAAAxJhSPgAAAABPHUA+AAAAALbdgL4AAAAATx1APgAAAAC5ZXG+AAAAALllcb4AAAAATx1APgAAAAD+SG0+AAAAALllcb4AAAAA/khtPgAAAACGfoS+AAAAAIZ+hL4AAAAA/khtPgAAAACf3Fc+AAAAAIZ+hL4AAAAAn9xXPgAAAAAyXIS+AAAAAJ/cVz4AAAAA////PgAAAAD///8+AAAAAJ/cVz4AAAAA////PgAAAAADtTc+AAAAAAO1Nz4AAAAA////PgAAAAD///8+AAAAAAO1Nz4AAAAA////PgAAAAA/nUE+AAAAAD+dQT4AAAAA////PgAAAAD///8+AAAAAD+dQT4AAAAA////PgAAAADxP2c+AAAAAPE/Zz4AAAAA////PgAAAAD///8+AAAAAPE/Zz4AAAAA////PgAAAADEmFI+AAAAAMSYUj4AAAAA////PgAAAAD///8+AAAAAMSYUj4AAAAA////PgAAAABPHUA+AAAAAE8dQD4AAAAA////PgAAAAD///8+AAAAAE8dQD4AAAAA////PgAAAAD+SG0+AAAAAP5IbT4AAAAA////PgAAAAD///8+AAAAAP5IbT4AAAAA////PgAAAACf3Fc+"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 126,
+"vertex_data": PackedByteArray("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")
+}]
+
+[sub_resource type="Gradient" id="Gradient_6deyt"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.32, 0.23, 0.16, 1, 0.668, 0.52400005, 0.376, 1, 0.9, 0.72, 0.52, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wnfal"]
+gradient = SubResource("Gradient_6deyt")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_th5y1"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_icdmr")
+shader_parameter/noise = ExtResource("3_42t7e")
+shader_parameter/ramp = SubResource("GradientTexture1D_wnfal")
+shader_parameter/energy = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/erode_start = 0.0
+shader_parameter/softness = null
+shader_parameter/noise_scale = 0.4
+shader_parameter/roughness_amount = 1.5
+shader_parameter/burnout = null
+shader_parameter/scroll = null
+shader_parameter/cooling = null
+shader_parameter/tall = null
+shader_parameter/push = null
+shader_parameter/lift = null
+shader_parameter/opacity = 0.6
+
+[sub_resource type="Curve" id="Curve_5ejud"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.7), 0.0, 0.0, 0, 0, Vector2(1, 1.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_naub6"]
+width = 64
+curve = SubResource("Curve_5ejud")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pv660"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.48
+scale_curve = SubResource("CurveTexture_naub6")
+
+[sub_resource type="QuadMesh" id="QuadMesh_e6uhh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fsm2v"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("5_6jc58")
+shader_parameter/shape = 2
+shader_parameter/face_camera = null
+shader_parameter/tint = Color(0.85, 0.55, 0.25, 1)
+shader_parameter/core = Color(1, 0.9, 0.65, 1)
+shader_parameter/energy = 1.6
+shader_parameter/twinkle = 0.0
+
+[sub_resource type="Curve" id="Curve_lpdtm"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.15, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xnicp"]
+width = 64
+curve = SubResource("Curve_lpdtm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e347y"]
+emission_shape = 1
+emission_sphere_radius = 0.14
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+gravity = Vector3(0, -4, 0)
+scale_min = 0.05
+scale_max = 0.11
+scale_curve = SubResource("CurveTexture_xnicp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_n01g5"]
+
+[sub_resource type="Animation" id="Animation_tn5fg"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head0/Head0Rock:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-9, 2, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head0/Head0Dust:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head0/Head0Grit:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o3npx"]
+_data = {
+&"play": SubResource("Animation_tn5fg")
+}
+
+[node name="MarbleBolt" type="Node3D" unique_id=1973525779 node_paths=PackedStringArray("Animation")]
+script = ExtResource("1_biult")
+Heads = Array[NodePath]([NodePath("Effect/Head0")])
+Animation = NodePath("Effect/LayersAnim")
+
+[node name="Effect" type="Node3D" parent="." unique_id=1599602436]
+
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1961789473]
+
+[node name="Head0Rock" type="MeshInstance3D" parent="Effect/Head0" unique_id=2101776663]
+material_override = SubResource("ShaderMaterial_73mlp")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("ArrayMesh_8eudh")
+
+[node name="Head0Dust" type="GPUParticles3D" parent="Effect/Head0" unique_id=1202324630]
+material_override = SubResource("ShaderMaterial_th5y1")
+emitting = false
+amount = 40
+lifetime = 0.4
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_pv660")
+draw_pass_1 = SubResource("QuadMesh_e6uhh")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="Head0Grit" type="GPUParticles3D" parent="Effect/Head0" unique_id=1861702492]
+material_override = SubResource("ShaderMaterial_fsm2v")
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+process_material = SubResource("ParticleProcessMaterial_e347y")
+draw_pass_1 = SubResource("QuadMesh_n01g5")
+metadata/timeline_emitter = true
+metadata/world = true
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1656633911]
+libraries/ = SubResource("AnimationLibrary_o3npx")

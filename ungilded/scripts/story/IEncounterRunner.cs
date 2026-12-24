@@ -22,6 +22,9 @@ public enum EncounterOutcome
 /// </summary>
 public interface IEncounterRunner
 {
+    /// <summary>True for the Tutorial's taught fights, false for Story mode.</summary>
+    bool Scripted => false;
+
     /// <summary>Build the board for encounter <paramref name="index"/> (1 to 4) and stop before the
     /// first turn. The screen is black while this runs.</summary>
     Task Prepare(int index);

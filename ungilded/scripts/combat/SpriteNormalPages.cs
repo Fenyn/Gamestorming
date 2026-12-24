@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Godot;
 
 namespace Ungilded.Combat;
@@ -13,10 +15,10 @@ public static class SpriteNormalPages
 {
     public const string Suffix = "_n";
 
-    private static readonly Dictionary<string, Texture2D?> Pages = new();
+    private static readonly ConcurrentDictionary<string, Texture2D?> Pages = new();
 
     /// <summary>Frames whose page a worker thread was asked for and nothing has drawn yet.</summary>
-    private static readonly HashSet<string> Requested = new();
+    private static readonly ConcurrentDictionary<string, bool> Requested = new();
 
     /// <summary>False without a display: the stand-in renderer of a headless run is not safe to load images on from threads.</summary>
     public static bool LoadsOnThreads { get; } = DisplayServer.GetName() != "headless";
@@ -25,15 +27,23 @@ public static class SpriteNormalPages
     public static void Preload(SpriteFrames? frames)
     {
         if (frames == null || !LoadsOnThreads) return;
+        var sources = new HashSet<string>();
         foreach (string clip in frames.GetAnimationNames())
             for (int i = 0; i < frames.GetFrameCount(clip); i++)
-            {
-                string source = frames.GetFrameTexture(clip, i)?.ResourcePath ?? "";
-                if (source.Length == 0 || Pages.ContainsKey(source) || Requested.Contains(source)) continue;
-                string path = PathFor(source);
-                if (!ResourceLoader.Exists(path)) Pages[source] = null;
-                else if (ResourceLoader.LoadThreadedRequest(path) == Error.Ok) Requested.Add(source);
-            }
+                sources.Add(frames.GetFrameTexture(clip, i)?.ResourcePath ?? "");
+        Task.Run(() => Request(sources));
+    }
+
+    /// <summary>Asking for a page opens its import file, which adds up over the hundreds of frames of a sprite.</summary>
+    private static void Request(IEnumerable<string> sources)
+    {
+        foreach (string source in sources)
+        {
+            if (source.Length == 0 || Pages.ContainsKey(source) || Requested.ContainsKey(source)) continue;
+            string path = PathFor(source);
+            if (!ResourceLoader.Exists(path)) Pages[source] = null;
+            else if (ResourceLoader.LoadThreadedRequest(path) == Error.Ok) Requested[source] = true;
+        }
     }
 
     /// <summary>The normal page of <paramref name="colour"/>, or null when the frame has none.</summary>
@@ -43,7 +53,7 @@ public static class SpriteNormalPages
         if (source.Length == 0) return null;
         if (Pages.TryGetValue(source, out var cached)) return cached;
         string path = PathFor(source);
-        var page = Requested.Remove(source) ? ResourceLoader.LoadThreadedGet(path) as Texture2D
+        var page = Requested.TryRemove(source, out _) ? ResourceLoader.LoadThreadedGet(path) as Texture2D
             : ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
         Pages[source] = page;
         return page;

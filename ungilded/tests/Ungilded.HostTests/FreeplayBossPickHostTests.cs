@@ -7,12 +7,12 @@ using Ungilded.Freeplay;
 
 namespace Ungilded.HostTests;
 
-/// <summary>The Dwarf Stonecaster is kept out of boss fights at threat 3 and nowhere else.</summary>
+/// <summary>A boss fight picks one monster of its theme, a level above its threat.</summary>
 [TestFixture, NonParallelizable]
 public class FreeplayBossPickHostTests
 {
     private const string Stonecaster = "Dwarf Stonecaster";
-    private const int BarredThreat = 3;
+    private const int Threat = 3;
     private const int Seeds = 150;
 
     private static DataManager _data = null!;
@@ -41,19 +41,19 @@ public class FreeplayBossPickHostTests
 
     [TestCase("iron")]
     [TestCase("wild")]
-    public void EveryLevelThreeBossFightHasAMonsterThatIsNotTheStonecaster(string boss)
+    public void ABossFightHasOneMonster(string boss)
     {
         for (int seed = 0; seed < Seeds; seed++)
-        {
-            var foes = Foes(Run(seed, BarredThreat, FreeplayNodeKind.Boss, boss));
-            Assert.That(foes, Has.Length.EqualTo(1), $"seed {seed}");
-            Assert.That(foes[0], Does.Not.Contain(Stonecaster), $"seed {seed}");
-        }
+            Assert.That(Foes(Run(seed, Threat, FreeplayNodeKind.Boss, boss)), Has.Length.EqualTo(1), $"seed {seed}");
     }
 
     [Test]
-    public void LevelThreeBossesStillComeFromTheOtherLevelFourHumanoids()
-        => Assert.That(Picks(BarredThreat, FreeplayNodeKind.Boss, "iron"), Has.Count.GreaterThan(5));
+    public void EveryLevelFourHumanoidCanBeALevelThreeBoss()
+        => Assert.That(Picks(Threat, FreeplayNodeKind.Boss, "iron"), Has.Count.GreaterThan(5).And.Some.Contains(Stonecaster));
+
+    [Test]
+    public void ASwarmCanBeAWildBoss()
+        => Assert.That(Picks(2, FreeplayNodeKind.Boss, "wild"), Has.Some.Contains("Centipede Swarm"));
 
     [Test]
     public void TheStonecasterStillComesUpInNormalFights()
@@ -65,10 +65,10 @@ public class FreeplayBossPickHostTests
         string path = Path.Combine(Path.GetTempPath(), $"freeplay-boss-{Guid.NewGuid():N}.json");
         try
         {
-            new FreeplaySave(path).Write(new FreeplayProgress { Run = Run(5, BarredThreat, FreeplayNodeKind.Boss, "iron") });
+            new FreeplaySave(path).Write(new FreeplayProgress { Run = Run(5, Threat, FreeplayNodeKind.Boss, "iron") });
             var loaded = new FreeplaySave(path).Load().Run!;
             Assert.That(loaded.Current!.Kind, Is.EqualTo(FreeplayNodeKind.Boss));
-            Assert.That(Foes(loaded), Is.EqualTo(Foes(Run(5, BarredThreat, FreeplayNodeKind.Boss, "iron"))).And.Length.EqualTo(1));
+            Assert.That(Foes(loaded), Is.EqualTo(Foes(Run(5, Threat, FreeplayNodeKind.Boss, "iron"))).And.Length.EqualTo(1));
         }
         finally { File.Delete(path); }
     }

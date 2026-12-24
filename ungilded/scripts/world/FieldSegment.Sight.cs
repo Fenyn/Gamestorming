@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,24 +41,35 @@ public partial class FieldSegment
     /// <summary>Per area, the seconds it has been out of sight while still in view.</summary>
     private readonly Dictionary<int, double> _lost = new();
 
-    /// <summary>Forget the cuts of the floor before and start on this one's: each view a hero can have of a
-    /// room is found in the background, so a step round a corner costs no frame.</summary>
-    private void FindSights()
+    /// <summary>Forget the sights and cuts of the floor before.</summary>
+    private void ForgetSights()
     {
         _sights = new ConcurrentDictionary<string, RoomSight>();
         _sightCuts = new ConcurrentDictionary<(string, ulong), CutawayMap>();
         _finding.Clear();
         _inView = 0;
-        if (Stage.Cutaway?.Map is not { } map) return;
-        var floors = RoomFloors();
+    }
+
+    /// <summary>Whether a tile of the stage's skirt layout stops a sight line. Reads only the plan, so any thread may ask.</summary>
+    private Func<int, int, bool> SightBlocks()
+    {
         int margin = Stage.Skirt?.Margin ?? 0;
         var layout = Plan.Layout;
-        bool Blocks(int x, int y) => !layout.IsInBounds(x - margin, y - margin) || layout.GetTile(x - margin, y - margin) is TileRole.Wall or TileRole.Empty;
-        var (sights, cuts, enter, kept) = (_sights, _sightCuts, SeenShare, KeptShare);
-        Parallel.ForEach(floors, room => sights[room.Key] = new RoomSight(room.Value, Blocks));
-        var wanted = sights.SelectMany(s => s.Value.Views(enter).Union(s.Value.Views(kept)).Select(view => (Room: s.Key, View: view))).ToList();
-        Task.Run(() => Parallel.ForEach(wanted, new ParallelOptions { MaxDegreeOfParallelism = 4 },
-            key => cuts.TryAdd(key, map.WithFloorInView(sights[key.Room].Floor(key.View)))));
+        return (x, y) => !layout.IsInBounds(x - margin, y - margin) || layout.GetTile(x - margin, y - margin) is TileRole.Wall or TileRole.Empty;
+    }
+
+    /// <summary>Take this floor's sights and start on its cuts: each view a hero can have of a
+    /// room is found in the background, so a step round a corner costs no frame.</summary>
+    private void FindSightCuts(FloorCuts found)
+    {
+        ForgetSights();
+        var (map, sights, cuts, enter, kept) = (found.Floor, _sights = found.Sights, _sightCuts, SeenShare, KeptShare);
+        Task.Run(() =>
+        {
+            var wanted = sights.SelectMany(s => s.Value.Views(enter).Union(s.Value.Views(kept)).Select(view => (Room: s.Key, View: view))).ToList();
+            Parallel.ForEach(wanted, new ParallelOptions { MaxDegreeOfParallelism = 4 },
+                key => cuts.TryAdd(key, map.WithFloorInView(sights[key.Room].Floor(key.View))));
+        });
     }
 
     /// <summary>Show the cut for what the party sees now. On <paramref name="arrive"/> the room has just been

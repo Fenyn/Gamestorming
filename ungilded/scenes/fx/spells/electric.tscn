@@ -2058,7 +2058,7 @@ _data = {
 &"play": SubResource("Animation_mqdoa")
 }
 
-[node name="SpellElectric" type="Node3D" unique_id=1972425649 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellElectric" type="Node3D" unique_id=982043612 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_myf8s")
 Family = "electric"
 EmissionSeconds = 0.5
@@ -2070,158 +2070,158 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/Footprint0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/ContactLight")])
 Lifetime = 1.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=185256318]
+[node name="Effect" type="Node3D" parent="." unique_id=1478832115]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=2089660377]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=2043313598]
 
-[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=387850954]
+[node name="Footprint0" type="MeshInstance3D" parent="Effect/Ground" unique_id=817696610]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_wnsuy")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ywgu8")
 
-[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1053314896]
+[node name="Footprint1" type="MeshInstance3D" parent="Effect/Ground" unique_id=50097323]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_rmqa1")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_68ssa")
 
-[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1313213400]
+[node name="Footprint2" type="MeshInstance3D" parent="Effect/Ground" unique_id=582374962]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.035, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_o3w23")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_04piv")
 
-[node name="Contact" type="MeshInstance3D" parent="Effect" unique_id=1080950869]
+[node name="Contact" type="MeshInstance3D" parent="Effect" unique_id=1352272477]
 visible = false
 material_override = SubResource("StandardMaterial3D_b4a1j")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_qrex3")
 
-[node name="ContactFork0_00" type="MeshInstance3D" parent="Effect" unique_id=894391331]
+[node name="ContactFork0_00" type="MeshInstance3D" parent="Effect" unique_id=172349632]
 visible = false
 material_override = SubResource("StandardMaterial3D_w3x3n")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qw7b1")
 
-[node name="ContactFork0_01" type="MeshInstance3D" parent="Effect" unique_id=762905427]
+[node name="ContactFork0_01" type="MeshInstance3D" parent="Effect" unique_id=1086317679]
 visible = false
 material_override = SubResource("StandardMaterial3D_p5u6i")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0ijl7")
 
-[node name="ContactFork0_10" type="MeshInstance3D" parent="Effect" unique_id=193881757]
+[node name="ContactFork0_10" type="MeshInstance3D" parent="Effect" unique_id=514745610]
 visible = false
 material_override = SubResource("StandardMaterial3D_0yl4k")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_rysa1")
 
-[node name="ContactFork0_11" type="MeshInstance3D" parent="Effect" unique_id=455860074]
+[node name="ContactFork0_11" type="MeshInstance3D" parent="Effect" unique_id=1157281395]
 visible = false
 material_override = SubResource("StandardMaterial3D_wsele")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mq2ib")
 
-[node name="ContactFork0_20" type="MeshInstance3D" parent="Effect" unique_id=2127805355]
+[node name="ContactFork0_20" type="MeshInstance3D" parent="Effect" unique_id=1512354293]
 visible = false
 material_override = SubResource("StandardMaterial3D_sriiw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_7e36o")
 
-[node name="ContactFork0_21" type="MeshInstance3D" parent="Effect" unique_id=2079816450]
+[node name="ContactFork0_21" type="MeshInstance3D" parent="Effect" unique_id=1093606616]
 visible = false
 material_override = SubResource("StandardMaterial3D_yj6no")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_m644q")
 
-[node name="ContactFork0_30" type="MeshInstance3D" parent="Effect" unique_id=1534727214]
+[node name="ContactFork0_30" type="MeshInstance3D" parent="Effect" unique_id=2129086829]
 visible = false
 material_override = SubResource("StandardMaterial3D_dvqmn")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_llm1q")
 
-[node name="ContactFork0_31" type="MeshInstance3D" parent="Effect" unique_id=999008966]
+[node name="ContactFork0_31" type="MeshInstance3D" parent="Effect" unique_id=2063281018]
 visible = false
 material_override = SubResource("StandardMaterial3D_51gj6")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ls11q")
 
-[node name="ContactFork0_40" type="MeshInstance3D" parent="Effect" unique_id=941196094]
+[node name="ContactFork0_40" type="MeshInstance3D" parent="Effect" unique_id=2026934832]
 visible = false
 material_override = SubResource("StandardMaterial3D_ekpm7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tup1k")
 
-[node name="ContactFork0_41" type="MeshInstance3D" parent="Effect" unique_id=459462692]
+[node name="ContactFork0_41" type="MeshInstance3D" parent="Effect" unique_id=1031964881]
 visible = false
 material_override = SubResource("StandardMaterial3D_6rdrf")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_othyu")
 
-[node name="ContactFork1_00" type="MeshInstance3D" parent="Effect" unique_id=1687139484]
+[node name="ContactFork1_00" type="MeshInstance3D" parent="Effect" unique_id=89322994]
 visible = false
 material_override = SubResource("StandardMaterial3D_vsw7k")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6hnrn")
 
-[node name="ContactFork1_01" type="MeshInstance3D" parent="Effect" unique_id=1073641589]
+[node name="ContactFork1_01" type="MeshInstance3D" parent="Effect" unique_id=617343930]
 visible = false
 material_override = SubResource("StandardMaterial3D_myu0v")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1gvxy")
 
-[node name="ContactFork1_10" type="MeshInstance3D" parent="Effect" unique_id=770225148]
+[node name="ContactFork1_10" type="MeshInstance3D" parent="Effect" unique_id=2037635766]
 visible = false
 material_override = SubResource("StandardMaterial3D_m5v7m")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_n0u6s")
 
-[node name="ContactFork1_11" type="MeshInstance3D" parent="Effect" unique_id=365922381]
+[node name="ContactFork1_11" type="MeshInstance3D" parent="Effect" unique_id=1918065606]
 visible = false
 material_override = SubResource("StandardMaterial3D_hg7hs")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_51s0d")
 
-[node name="ContactFork1_20" type="MeshInstance3D" parent="Effect" unique_id=367169599]
+[node name="ContactFork1_20" type="MeshInstance3D" parent="Effect" unique_id=1034469508]
 visible = false
 material_override = SubResource("StandardMaterial3D_q8pap")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_uj16i")
 
-[node name="ContactFork1_21" type="MeshInstance3D" parent="Effect" unique_id=1233110957]
+[node name="ContactFork1_21" type="MeshInstance3D" parent="Effect" unique_id=1125580379]
 visible = false
 material_override = SubResource("StandardMaterial3D_p4pxv")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_pyy7f")
 
-[node name="ContactFork1_30" type="MeshInstance3D" parent="Effect" unique_id=103274863]
+[node name="ContactFork1_30" type="MeshInstance3D" parent="Effect" unique_id=1378375138]
 visible = false
 material_override = SubResource("StandardMaterial3D_jr5v2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3bjtj")
 
-[node name="ContactFork1_31" type="MeshInstance3D" parent="Effect" unique_id=2642068]
+[node name="ContactFork1_31" type="MeshInstance3D" parent="Effect" unique_id=136804472]
 visible = false
 material_override = SubResource("StandardMaterial3D_cosj6")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_kg5hf")
 
-[node name="ContactFork1_40" type="MeshInstance3D" parent="Effect" unique_id=844902358]
+[node name="ContactFork1_40" type="MeshInstance3D" parent="Effect" unique_id=783924368]
 visible = false
 material_override = SubResource("StandardMaterial3D_cgt2s")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_65l48")
 
-[node name="ContactFork1_41" type="MeshInstance3D" parent="Effect" unique_id=2044246321]
+[node name="ContactFork1_41" type="MeshInstance3D" parent="Effect" unique_id=467986418]
 visible = false
 material_override = SubResource("StandardMaterial3D_ay0xq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qjlyr")
 
-[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=1946159645]
+[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=1604664374]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_ya7tm")
 emitting = false
@@ -2237,7 +2237,7 @@ process_material = SubResource("ParticleProcessMaterial_cgoim")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="Residual" type="GPUParticles3D" parent="Effect" unique_id=977961308]
+[node name="Residual" type="GPUParticles3D" parent="Effect" unique_id=670042193]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_o11fa")
 emitting = false
@@ -2252,11 +2252,11 @@ process_material = SubResource("ParticleProcessMaterial_8cec4")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="ContactLight" type="OmniLight3D" parent="Effect" unique_id=455281185]
+[node name="ContactLight" type="OmniLight3D" parent="Effect" unique_id=2140496226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 light_color = Color(0.2, 0.5, 1, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1062239002]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1594062892]
 libraries/ = SubResource("AnimationLibrary_kayrn")

@@ -1175,7 +1175,7 @@ _data = {
 &"play": SubResource("Animation_1m24x")
 }
 
-[node name="SpellSpirit" type="Node3D" unique_id=1480269345 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellSpirit" type="Node3D" unique_id=1070475932 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_rgmbh")
 Family = "spirit"
 EmissionSeconds = 0.5
@@ -1187,87 +1187,87 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundContact0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/SpiritLight")])
 Lifetime = 1.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=1933312606]
+[node name="Effect" type="Node3D" parent="." unique_id=1517784922]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1970596546]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=510465210]
 
-[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1471751155]
+[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1289722208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_cgyp8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1bkes")
 
-[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1218827799]
+[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=379421916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_abe8i")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_17ern")
 
-[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=189950022]
+[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1779039075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_7v8b3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6w1t5")
 
-[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1930141306]
+[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1523337021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_02f5b")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v7m5e")
 
-[node name="SpiritWisp0" type="MeshInstance3D" parent="Effect" unique_id=369606852]
+[node name="SpiritWisp0" type="MeshInstance3D" parent="Effect" unique_id=1378000762]
 visible = false
 material_override = SubResource("ShaderMaterial_42abi")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2xxdo")
 
-[node name="SpiritFeather0_0" type="MeshInstance3D" parent="Effect" unique_id=1839448828]
+[node name="SpiritFeather0_0" type="MeshInstance3D" parent="Effect" unique_id=44001905]
 visible = false
 material_override = SubResource("ShaderMaterial_licnd")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sxalt")
 
-[node name="SpiritFeather0_1" type="MeshInstance3D" parent="Effect" unique_id=594625048]
+[node name="SpiritFeather0_1" type="MeshInstance3D" parent="Effect" unique_id=1258679739]
 visible = false
 material_override = SubResource("ShaderMaterial_18y2o")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_djjto")
 
-[node name="SpiritFeather0_2" type="MeshInstance3D" parent="Effect" unique_id=1944090668]
+[node name="SpiritFeather0_2" type="MeshInstance3D" parent="Effect" unique_id=1230735519]
 visible = false
 material_override = SubResource("ShaderMaterial_mudcl")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_xpsp6")
 
-[node name="SpiritWisp1" type="MeshInstance3D" parent="Effect" unique_id=1970679578]
+[node name="SpiritWisp1" type="MeshInstance3D" parent="Effect" unique_id=1944670629]
 visible = false
 material_override = SubResource("ShaderMaterial_lprm0")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qhd48")
 
-[node name="SpiritFeather1_0" type="MeshInstance3D" parent="Effect" unique_id=523459772]
+[node name="SpiritFeather1_0" type="MeshInstance3D" parent="Effect" unique_id=1572661363]
 visible = false
 material_override = SubResource("ShaderMaterial_26h21")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_l3gpm")
 
-[node name="SpiritFeather1_1" type="MeshInstance3D" parent="Effect" unique_id=140885720]
+[node name="SpiritFeather1_1" type="MeshInstance3D" parent="Effect" unique_id=1105905187]
 visible = false
 material_override = SubResource("ShaderMaterial_25csg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4cdbq")
 
-[node name="SpiritFeather1_2" type="MeshInstance3D" parent="Effect" unique_id=796309277]
+[node name="SpiritFeather1_2" type="MeshInstance3D" parent="Effect" unique_id=1228443479]
 visible = false
 material_override = SubResource("ShaderMaterial_pqg82")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_71xbb")
 
-[node name="SpiritDust" type="GPUParticles3D" parent="Effect" unique_id=1551868681]
+[node name="SpiritDust" type="GPUParticles3D" parent="Effect" unique_id=830101156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_fdxxs")
@@ -1284,10 +1284,10 @@ process_material = SubResource("ParticleProcessMaterial_ih4e5")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="SpiritLight" type="OmniLight3D" parent="Effect" unique_id=85005732]
+[node name="SpiritLight" type="OmniLight3D" parent="Effect" unique_id=1210427106]
 light_color = Color(0.66, 0.86, 1, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1248048231]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=325999096]
 libraries/ = SubResource("AnimationLibrary_bjli3")

@@ -37,10 +37,6 @@ public sealed record TerrainMeshOptions
     /// </summary>
     public TileRect? GridLineRect { get; init; }
 
-    /// <summary>Build only the collision mesh: no ground bake, an empty visual mesh. For a pick
-    /// surface that differs from the drawn one (<see cref="MapView3D.Build"/>).</summary>
-    public bool CollisionOnly { get; init; }
-
     /// <summary>World XZ metres per second the water's flow mask scrolls at. Zero keeps the water
     /// shader's default scroll.</summary>
     public Vector2 WaterFlow { get; init; }

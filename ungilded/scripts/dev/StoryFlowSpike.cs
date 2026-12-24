@@ -13,9 +13,9 @@ namespace Ungilded.Dev;
 /// and narration flags; checks both portrait sets; runs the
 /// Prologue director through every beat with <see cref="StubEncounterRunner"/> and
 /// <see cref="ScriptedFieldStage"/> and checks the beat order, the field and runner calls and the
-/// backdrop behind each line; checks who carries or wears the
-/// spectacles on each line; prepares Encounter 2 with the real runner and checks the glow on the
-/// hero tokens through the spectacles scene; checks the combat camera turns under the tips and the dialogue box
+/// backdrop behind each line; checks who carries the
+/// book on each line; prepares Encounter 2 with the real runner and checks the glow on the
+/// hero tokens through the body scene; checks the combat camera turns under the tips and the dialogue box
 /// in Encounter 1 (StoryFlowSpike.Camera.cs); and checks the tutorial popup queue.
 /// Rendered, it also saves the title, narration, dialogue, token glow and popup captures.
 /// </summary>
@@ -52,7 +52,6 @@ public partial class StoryFlowSpike : SpikeBase
         "dialogue:tutorial_scene2_rat_encounter:field",
         "encounter:1", "field suspend", "prepare 1", "run 1", "release 1", "field resume",
         "encounter:2", "field suspend", "prepare 2", "run 2", "release 2", "field resume",
-        "dialogue:s4_spectacles:field",
         "dialogue:s3_sluice:field",
         "dialogue:tutorial_scene4_dead_truthseeker:field",
         "dialogue:tutorial_scene5_flanking:field",
@@ -180,7 +179,7 @@ public partial class StoryFlowSpike : SpikeBase
             }
         };
         RecordWardrobeAtBeats(director);
-        var wornFaces = RecordWornFaces(director, () => beat);
+        var wornFaces = RecordWornFaces(director);
         var carriers = RecordCarriers(director, () => beat);
         bool finished = false;
         director.Finished += () => finished = true;
@@ -202,7 +201,7 @@ public partial class StoryFlowSpike : SpikeBase
             linesShown.TryGetValue(b.Sequence!.Id, out int shown);
             Check($"{b.Sequence.Id}: {shown} of {b.Sequence.Lines.Count} lines shown", shown == b.Sequence.Lines.Count);
         }
-        CheckWornFaces(director, wornFaces);
+        CheckWornFaces(wornFaces);
         CheckCarriers(carriers);
         Check("the screen is black after the last encounter", director.Fade.IsOpaque);
         Check("no story modal is left open", ModalStack.Instance?.Count == 0);

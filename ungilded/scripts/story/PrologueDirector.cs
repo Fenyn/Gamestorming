@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
+using Ungilded.Data;
 
 namespace Ungilded.Story;
 
@@ -68,6 +69,11 @@ public partial class PrologueDirector : Node
 
     private int _prepared;
 
+    /// <summary>The Player wears his homemade gear while this scene is up, however it ends.</summary>
+    public override void _EnterTree() => HeroSpriteMap.BeginPrologueOutfit(this);
+
+    public override void _ExitTree() => HeroSpriteMap.EndPrologueOutfit(this);
+
     public override void _Ready()
     {
         Fade = GetNode<FadeOverlay>("%Fade");
@@ -99,7 +105,7 @@ public partial class PrologueDirector : Node
         IsRunning = true;
         Fade.SetOpaque(true);
         _prepared = 0;
-        World = new();
+        World = new() { Tutorial = Runner.Scripted };
         startBeat = Math.Clamp(startBeat, 0, Beats.Count);
         FastForward(startBeat);
         try
@@ -153,20 +159,20 @@ public partial class PrologueDirector : Node
                 if (revealed != null) Fade.SetOpaque(false);
                 await pages;
                 break;
-            case BeatKind.Dialogue when beat.Sequence != null:
-                if (beat.Sequence.Backdrop == DialogueBackdrop.Board)
+            case BeatKind.Dialogue when beat.SequenceFor(Runner.Scripted) is { } sequence:
+                if (sequence.Backdrop == DialogueBackdrop.Board)
                 {
                     int next = NextEncounter(index);
                     if (next > 0) await PrepareEncounter(next);
                     await Fade.FadeOut(BoardRevealSeconds);
                 }
-                else if (beat.Sequence is { Backdrop: DialogueBackdrop.Set, CutsceneSet: { } set })
+                else if (sequence is { Backdrop: DialogueBackdrop.Set, CutsceneSet: { } set })
                 {
-                    await EnsureSet(set, beat.Sequence.Lines.FirstOrDefault());
+                    await EnsureSet(set, sequence.Lines.FirstOrDefault());
                     await Fade.FadeOut(BoardRevealSeconds);
                 }
                 else await Fade.FadeIn(BlackoutSeconds);
-                await Dialogue.Play(beat.Sequence);
+                await Dialogue.Play(sequence);
                 break;
             case BeatKind.Encounter:
                 await PlayEncounter(beat.Encounter);

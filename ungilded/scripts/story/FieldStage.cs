@@ -38,10 +38,12 @@ public sealed class FieldStage : IFieldStage
 
     /// <summary>Instance <paramref name="scene"/> under <paramref name="parent"/> with the party one
     /// tile in from <paramref name="screen"/>:<paramref name="exit"/> and the run's
-    /// <paramref name="state"/>. An empty screen keeps the scene's own start.</summary>
-    public static FieldStage Open(PackedScene scene, Node parent, WorldState state, string screen, string exit)
+    /// <paramref name="state"/>. An empty screen keeps the scene's own start. With
+    /// <paramref name="buildsLater"/> the caller runs <see cref="FieldSegment.Building"/>.</summary>
+    public static FieldStage Open(PackedScene scene, Node parent, WorldState state, string screen, string exit, bool buildsLater = false)
     {
         var segment = scene.Instantiate<FieldSegment>();
+        segment.BuildsLater = buildsLater;
         segment.State = state;
         if (screen.Length > 0)
         {
@@ -52,14 +54,19 @@ public sealed class FieldStage : IFieldStage
         return new FieldStage(segment);
     }
 
-    /// <summary>The spots of <paramref name="beats"/> count as played, and their story packs, whose
-    /// fights a start past them skipped, are gone.</summary>
-    public void MarkPlayed(IReadOnlyCollection<string> beats)
+    /// <summary>The story packs whose fights the start skipped are gone, and the party stands where a
+    /// walk onto the start's spot stops it.</summary>
+    public void StartAt(string start, IReadOnlyCollection<string> played, bool fightAhead)
     {
         foreach (var screen in Segment.Definitions)
             foreach (var spot in screen.Spots)
-                if (beats.Contains(spot.BeatId)) Segment.MarkPlayed(screen.Layout.Name, spot.Id);
-        foreach (var beat in beats) Segment.ClearPacks(beat);
+                if (spot.BeatId == start || played.Contains(spot.BeatId)) Segment.MarkPlayed(screen.Layout.Name, spot.Id);
+        foreach (var beat in played)
+            if (beat != start) Segment.ClearPacks(beat);
+        if (!fightAhead) Segment.ClearPacks(start);
+        Segment.StandAt(start);
+        // A start at a body's own beat plays that scene next, and the scene takes the items.
+        Segment.SetLooted(keepBodyOf: Segment.StartScreen);
     }
 
     public void OpenLeave() => Segment.LeaveOpen = true;

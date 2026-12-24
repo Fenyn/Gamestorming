@@ -17,7 +17,17 @@ public partial class BillboardSpriteAnimator
     /// <returns>False when the art has none, so the caller can play the attack.</returns>
     public bool PlayStrikeClip(string strike, bool ranged, out float impactDelay, string ability = "")
     {
-        if (ability != "" && PlayActionClip(out impactDelay, EnemyActionClip.StrikePrefix + ability)) return true;
+        if (ability != "" && ability == _swung)
+        {
+            impactDelay = 0;
+            return true;
+        }
+        string part = EnemyActionClip.StrikePrefix + ability;
+        if (ability != "" && !StrikesFromGrip(ability, strike) && PlayActionClip(out impactDelay, $"{part}/{++_strikes}", part))
+        {
+            if (_actionClip!.OneSwing) _swung = ability;
+            return true;
+        }
         string key = CreatureSlug.Normalize(strike);
         // A Strike after a grab that took nobody comes from the open hand.
         if (_gripShown && !_holding) _gripShown = false;
@@ -26,29 +36,51 @@ public partial class BillboardSpriteAnimator
             : PlayActionClip(out impactDelay, key);
     }
 
+    /// <summary>True for the Strike of a move the creature made with someone in its grip.</summary>
+    private bool StrikesFromGrip(string ability, string strike) => _gripShown && _holding
+        && _enemyDefinition?.ActionClip(EnemyActionClip.MovePrefix + ability) != null
+        && _enemyDefinition.ActionClip(EnemyActionClip.HeldPrefix + CreatureSlug.Normalize(strike)) != null;
+
+    /// <summary>The ability whose single swing is done. Its Strikes at further targets show no new one until it is used again.</summary>
+    private string _swung = "";
+    /// <summary>Strikes shown since the ability began.</summary>
+    private int _strikes;
+
     /// <summary>Start the art's own clip for an ability and return the time to its contact frame.</summary>
     /// <returns>False when the art has none.</returns>
     public bool PlayAbilityClip(string abilityId, out float impactDelay)
     {
+        _swung = "";
+        _strikes = 0;
         // Grab on someone already held keeps the hold going: the grip tightens.
-        if (abilityId == GrabAbility && _gripShown && _holding && PlayActionClip(out impactDelay, SqueezeAbility)) return true;
+        if (Grabs(abilityId) && _gripShown && _holding && PlayActionClip(out impactDelay, SqueezeAbility)) return true;
+        _coatShown |= abilityId != "" && abilityId == CoatEffect;
         bool played = PlayActionClip(out impactDelay, abilityId);
         // The rule decides after the clip starts. The grip waits for it, then lets go when nobody is held.
-        if (played && abilityId == GrabAbility && HoldsArt) { _gripShown = true; _gripWait = GripWaitSeconds; }
+        if (played && Grabs(abilityId)) { _gripShown = true; _gripWait = GripWaitSeconds; }
         return played;
     }
 
+    /// <summary>True for Grab, and for an ability of its own that plays the same clip.</summary>
+    private bool Grabs(string abilityId) =>
+        HoldsArt && _enemyDefinition!.ActionClip(abilityId) is { } clip && clip == _enemyDefinition.ActionClip(GrabAbility);
+
     private StringName _moveClip = "";
+    private float _stepSeconds;
+    private string _moveAbility = "";
     private double _landedFor;
 
     /// <summary>How long the last pose of an ability's move waits for the Strike that ends it.</summary>
     [Export] public double LandingSeconds { get; set; } = 0.25;
 
+    /// <summary>Seconds to cross one square in the ability's own walk, or 0 for the usual pace.</summary>
+    public float StepSeconds => _moving && _moveClip != "" ? _stepSeconds : 0f;
+
     /// <summary>Move inside an ability, with the art's own clip when it has one. The wind-up gives way to it.</summary>
-    /// <returns>False when the art has none and the creature moves as usual.</returns>
+    /// <returns>False when the art has none, or the creature drags who it holds, and it moves as usual.</returns>
     public bool SetAbilityMoving(string ability)
     {
-        if (_isHero || Frozen || _enemyDefinition?.ActionClip(EnemyActionClip.MovePrefix + ability) is not { } clip
+        if (_isHero || Frozen || _gripShown && _holding || _enemyDefinition?.ActionClip(EnemyActionClip.MovePrefix + ability) is not { } clip
             || _enemyDefinition.Frames?.HasAnimation(clip.Animation) != true)
         {
             SetMoving(true, carries: _gripShown && _holding);
@@ -57,15 +89,23 @@ public partial class BillboardSpriteAnimator
         SetMoving(true);
         _enemyActing = false;
         _moveClip = clip.Animation;
+        _moveAbility = ability;
+        _stepSeconds = clip.StepSeconds;
         PlayEnemyAnimation(_moveClip);
         return true;
     }
 
-    /// <summary>The clip of an ability's move is over: its last pose stays up until the Strike or for a moment.</summary>
+    /// <summary>The clip of an ability's move is over: its own ending plays, or its last pose stays up until the Strike
+    /// or for a moment.</summary>
     private bool WaitForLanding(double delta)
     {
         if (_moveClip == "" || _moving) return false;
         _landedFor += delta;
+        if (!_enemyActing && PlayActionClip(out _, EnemyActionClip.EndPrefix + _moveAbility))
+        {
+            _moveClip = "";
+            return false;
+        }
         if (!_enemyActing && _landedFor < LandingSeconds) return true;
         _moveClip = "";
         if (!_enemyActing) PlayEnemyAnimation(StanceClip(_enemyDefinition!));
@@ -157,7 +197,7 @@ public partial class BillboardSpriteAnimator
     /// <summary>World point where the flask leaves the drawn hand, or null when the art has no throw or no
     /// camera draws it. The sprite is a full billboard, so the point lies in the camera's plane.</summary>
     public Vector3? ThrowReleasePoint
-        => !_isHero && _enemyDefinition is { Frames: { } frames } definition
+        => !_isHero && Lying == LyingPose.None && _enemyDefinition is { Frames: { } frames } definition
             && IsStrike(frames, definition.ThrowAnimation, definition.ThrowReleaseFrame) ? PixelPoint(definition.ThrowReleasePixel) : null;
 
     /// <summary>What the playing clip throws, and the world point it leaves from.</summary>
@@ -182,7 +222,7 @@ public partial class BillboardSpriteAnimator
     private bool PlayStrike(StringName name, int keyFrame, out float delay)
     {
         delay = 0;
-        if (_enemyDefinition?.Frames is not { } frames || !IsStrike(frames, name, keyFrame)) return false;
+        if (Lying != LyingPose.None || _enemyDefinition?.Frames is not { } frames || !IsStrike(frames, name, keyFrame)) return false;
         double holds = 0;
         for (int i = 0; i < keyFrame; i++) holds += frames.GetFrameDuration(name, i);
         delay = (float)(holds / frames.GetAnimationSpeed(name));
@@ -200,7 +240,7 @@ public partial class BillboardSpriteAnimator
     public bool PlayHurt(float pace = 1f)
     {
         // A creature that holds someone shakes instead, so its grip stays closed.
-        if (_isHero || Frozen || _gripShown || pace <= 0 || _enemyDefinition is not { Frames: { } frames } definition) return false;
+        if (_isHero || Frozen || _gripShown || Lying != LyingPose.None || pace <= 0 || _enemyDefinition is not { Frames: { } frames } definition) return false;
         var name = definition.HurtAnimation;
         if (!frames.HasAnimation(name) || frames.GetAnimationLoop(name) || frames.GetAnimationSpeed(name) <= 0
             || !_enemyAnimation.Play(frames, name)) return false;

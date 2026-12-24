@@ -28,7 +28,11 @@ public partial class SpellVfxRange
         foreach (string id in new[] { "fenwick", "tharr", "flick", "grub" }.OrderBy(id => id == first ? 0 : 1))
         {
             var build = new FreeplayBuild { HeroId = id };
-            if (id == "flick") { build.Bloodline = "aberrant"; build.BloodlineChoice = FreeplayBloodlines.Choice("aberrant", null); }
+            if (id == "flick")
+            {
+                build.Bloodline = Option("element") == null ? "aberrant" : "elemental";
+                build.BloodlineChoice = FreeplayBloodlines.Choice(build.Bloodline, Option("element"));
+            }
             int level = AutoMode || CoverageGroup(Godot.OS.GetCmdlineUserArgs()) == "ranked"
                 || Godot.OS.GetCmdlineUserArgs().Contains("--hd-vfx-test") && !Flag("low") ? 6 : 1;
             var hero = PresetCharacters.BuildFreeplay(build, level);

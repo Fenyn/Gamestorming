@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/SpriteThrow.cs" id="1_throw"]
+[ext_resource type="Texture2D" path="res://assets/fx/thrown/flask.png" id="2_shot"]
+
+[node name="Thrown" type="Node3D"]
+script = ExtResource("1_throw")
+StaySeconds = 0.12
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+billboard = 1
+render_priority = 1
+texture = ExtResource("2_shot")
+hframes = 9

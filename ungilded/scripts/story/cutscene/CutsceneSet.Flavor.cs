@@ -77,6 +77,7 @@ public partial class CutsceneSet
 
     public void TakeProp(StringName id)
     {
+        Stage.Look?.Dressing?.TakeBodyItem(id);
         if (!_props.Remove(id, out var holder)) return;
         holder.QueueFree();
     }

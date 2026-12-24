@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_1.png" id="rend_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_2.png" id="rend_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_3.png" id="rend_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_4.png" id="rend_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_5.png" id="rend_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_6.png" id="rend_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_7.png" id="rend_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_8.png" id="rend_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll/rend_9.png" id="rend_9"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("attack_1")},
+{"duration": 0.7, "texture": ExtResource("attack_2")},
+{"duration": 1.3, "texture": ExtResource("attack_3")},
+{"duration": 0.5, "texture": ExtResource("attack_4")},
+{"duration": 0.9, "texture": ExtResource("attack_5")},
+{"duration": 1.2, "texture": ExtResource("attack_6")},
+{"duration": 0.8, "texture": ExtResource("attack_7")},
+{"duration": 0.5, "texture": ExtResource("attack_8")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5, "texture": ExtResource("idle_1")},
+{"duration": 3, "texture": ExtResource("idle_2")},
+{"duration": 1, "texture": ExtResource("idle_3")},
+{"duration": 3, "texture": ExtResource("idle_4")},
+{"duration": 5, "texture": ExtResource("idle_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 0.8, "texture": ExtResource("rend_1")},
+{"duration": 1.3, "texture": ExtResource("rend_2")},
+{"duration": 1.4, "texture": ExtResource("rend_3")},
+{"duration": 0.9, "texture": ExtResource("rend_4")},
+{"duration": 0.7, "texture": ExtResource("rend_5")},
+{"duration": 1.4, "texture": ExtResource("rend_6")},
+{"duration": 0.8, "texture": ExtResource("rend_7")},
+{"duration": 0.6, "texture": ExtResource("rend_8")},
+{"duration": 0.3, "texture": ExtResource("rend_9")}
+],
+"loop": false,
+"name": &"rend",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_rend"]
+script = ExtResource("clip_script")
+Keys = Array[String](["rend"])
+Animation = &"rend"
+ImpactFrame = 2
+LeftPixels = 28
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_rend")])
+IdleAnimation = &"rest"
+AttackAnimation = &"attack"
+AttackImpactFrame = 3
+
+HurtAnimation = &"hurt"
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 59.0
+FacesRight = true

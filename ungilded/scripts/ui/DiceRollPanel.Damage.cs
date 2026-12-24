@@ -7,7 +7,9 @@ namespace Ungilded.UI;
 /// no damage yet.</summary>
 public partial class DiceRollPanel
 {
-    private RichTextLabel _damage = null!;
+    private Control _damage = null!;
+    private Label _damageAmount = null!;
+    private Label _damageTypes = null!;
 
     /// <summary>True from the start of a full beat until its outcome hold ends; damage arriving later
     /// shows only in the settled row.</summary>
@@ -19,19 +21,29 @@ public partial class DiceRollPanel
         var latest = _pending.Count > 0 ? _pending.ToArray()[^1] : _current;
         if (latest is not { Damage: null } || !latest.Roll.IsAttack || latest.Roll.DegreeIndex < DegreeZones.Success) return;
         if (latest == _current && _phase != Phase.Beat && Beat?.Pace != RollPace.Settled) return;
-        latest.Damage = damage;
+        latest.Dice = damage;
+        latest.Damage = RollDamage.From(damage);
         if (latest != _current) return;
-        FillDamage(damage);
+        FillRow(latest.Roll, latest.Damage);
         if (_awaitingDamage) Hero?.SetDamage(damage);
     }
 
-    private void FillDamage(DamageRoll? damage)
+    /// <summary>The damage <paramref name="target"/> just took after a save. It belongs to the newest roll when that
+    /// is this creature's save, which may have settled while a reaction prompt was open.</summary>
+    public void ShowSaveDamage(string target, RollDamage damage)
+    {
+        var latest = _pending.Count > 0 ? _pending.ToArray()[^1] : _current;
+        if (latest is not { Damage: null, Roll: { IsSave: true, HasDie: true } roll }
+            || !roll.Prefix.StartsWith(target + ":", System.StringComparison.Ordinal)) return;
+        latest.Damage = damage;
+        if (latest == _current) FillRow(roll, damage);
+    }
+
+    private void FillDamage(RollDamage? damage)
     {
         _damage.Visible = damage != null;
         if (damage == null) return;
-        string dim = UiColors.TextDim.ToHtml();
-        var colour = Ungilded.Fx.DamageColors.For(damage.Type) ?? (damage.Doubled ? UiColors.PopupCrit : UiColors.Text);
-        _damage.Text = $"[font_size={SumDetailFontSize}][color=#{dim}]Damage[/color][/font_size] "
-            + $"[font_size={SumFontSize}][b][color=#{colour.ToHtml()}]{damage.Total}[/color][/b][/font_size]";
+        _damageAmount.Text = damage.Amount.ToString();
+        _damageTypes.Text = damage.Types.Length > 0 ? damage.Types : "damage";
     }
 }

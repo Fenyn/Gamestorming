@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/rest_1.png" id="rest_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/rest_2.png" id="rest_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/rest_3.png" id="rest_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/rest_4.png" id="rest_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/rest_5.png" id="rest_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/downed_1.png" id="downed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/hazel/awake_1.png" id="awake_1"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 4.0, "texture": ExtResource("rest_1")},
+{"duration": 3.0, "texture": ExtResource("rest_2")},
+{"duration": 1.0, "texture": ExtResource("rest_3")},
+{"duration": 3.0, "texture": ExtResource("rest_4")},
+{"duration": 5.0, "texture": ExtResource("rest_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("downed_1")}
+],
+"loop": true,
+"name": &"downed",
+"speed": 1.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("awake_1")}
+],
+"loop": true,
+"name": &"awake",
+"speed": 1.0
+}]
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+IdleAnimation = &"rest"
+DownedAnimation = &"downed"
+DownedAwakeAnimation = &"awake"
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 32.0
+FacesRight = true
+FaceRect = Rect2i(22, 19, 18, 18)

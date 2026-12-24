@@ -167,9 +167,13 @@ func _add_packs(root: Node3D, data: Dictionary) -> void:
 		_set_export(mark, "Creature", p.creature)
 		_set_export(mark, "Spot", p.spot)
 		_set_export(mark, "Facing", p.facing)
-		var from: Vector2i = p.get("from", Vector2i(-1, -1))
-		if from.x >= 0:
-			_set_export(mark, "GrateOffset", from - Vector2i(p.x, p.y))
+		_set_export(mark, "Mode", p.get("mode", 0))
+		var more: Array[Vector2i] = []
+		for from: Vector2i in p.get("from", []):
+			more.append(from - Vector2i(p.x, p.y))
+		if not more.is_empty():
+			_set_export(mark, "GrateOffset", more.pop_front())
+			_set_export(mark, "MoreGrates", more)
 		number += 1
 
 

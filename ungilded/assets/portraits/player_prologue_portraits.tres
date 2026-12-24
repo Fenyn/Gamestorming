@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="SpeakerPortraits" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/SpeakerPortraits.cs" id="1_portraits"]
+[ext_resource type="SpriteFrames" path="res://assets/portraits/player_prologue_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/portraits/spectacles_player_frames.tres" id="3_spectacles"]
+
+[resource]
+script = ExtResource("1_portraits")
+Speaker = "The Player"
+Side = 0
+FlipH = true
+Frames = ExtResource("2_frames")
+Accessories = Dictionary[StringName, SpriteFrames]({
+&"spectacles": ExtResource("3_spectacles")
+})
+Resting = Dictionary[int, StringName]({
+0: &"idle",
+1: &"angry",
+2: &"worried",
+3: &"happy",
+4: &"sad",
+5: &"determined",
+6: &"smirk",
+7: &"thinking",
+8: &"shock",
+9: &"exasperated",
+10: &"grin",
+11: &"awe",
+12: &"relieved",
+13: &"suspicious",
+14: &"solemn",
+15: &"hurt_face"
+})
+Talking = Dictionary[int, StringName]({
+0: &"talk",
+1: &"angry_talk",
+2: &"worried_talk",
+3: &"happy_talk",
+4: &"sad_talk",
+5: &"determined_talk",
+6: &"smirk_talk",
+7: &"thinking_talk",
+8: &"shock_talk",
+9: &"exasperated_talk",
+10: &"grin_talk",
+11: &"awe_talk",
+12: &"relieved_talk",
+13: &"suspicious_talk",
+14: &"solemn_talk",
+15: &"hurt_face_talk"
+})

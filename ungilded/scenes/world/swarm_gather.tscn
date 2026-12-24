@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+; The rats that run out of the drain grates and gather into a swarm. FieldPack adds one under a creature
+; with several grates.
+
+[ext_resource type="Script" path="res://scripts/world/SwarmGather.cs" id="1_gather"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="4_def"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/swarm_rat/brown/sprite.tres" id="5_brown"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/swarm_rat/grey/sprite.tres" id="6_grey"]
+[ext_resource type="Resource" path="res://assets/sprites/enemies/swarm_rat/tan/sprite.tres" id="7_tan"]
+
+[node name="SwarmGather" type="Node3D"]
+script = ExtResource("1_gather")
+ActorScene = ExtResource("2_actor")
+Look = ExtResource("3_look")
+Rats = Array[ExtResource("4_def")]([ExtResource("5_brown"), ExtResource("6_grey"), ExtResource("7_tan")])

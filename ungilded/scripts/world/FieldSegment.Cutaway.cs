@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,38 +23,56 @@ public partial class FieldSegment
     /// <summary>The cut of each room on the built floor, found once so a room change costs no frame.</summary>
     private readonly Dictionary<string, CutawayMap> _roomCuts = new();
 
+    /// <summary>The cut for the whole floor, as the flyby shows it.</summary>
+    private CutawayMap? _floorCut;
+
     /// <summary>Counts the cuts found, so one finished late for a floor since left is dropped.</summary>
     private int _cutBuild;
 
-    private void FindRoomCuts()
+    private IEnumerable<Func<bool>?> FindRoomCuts()
     {
         _roomCuts.Clear();
+        _floorCut = null;
+        ForgetSights();
         _cutBuild++;
-        if (Stage.Cutaway?.Map is not { } map) return;
+        if (Stage.Cutaway?.Map is not { } map) yield break;
         var flooded = FloodedTiles();
         bool redraw = flooded.Count > 0;
-        TakeCuts(FindCuts(map, redraw ? flooded : null, RoomFloors()), redraw);
+        var (floors, blocks) = (RoomFloors(), SightBlocks());
+        var finding = Task.Run(() => FindCuts(map, redraw ? flooded : null, floors, blocks));
+        yield return StagedWork.Until(finding);
+        TakeCuts(finding.GetAwaiter().GetResult(), redraw);
+        yield return null;
     }
 
     private Dictionary<string, HashSet<(int X, int Y)>> RoomFloors() => Plan.Screens.Keys.ToDictionary(id => id, FloorInView);
 
     /// <summary>The cut of the floor, rebuilt when <paramref name="flooded"/> is given, and of each room.
     /// Touches no node, so it may run off the main thread.</summary>
-    private static (CutawayMap Floor, ConcurrentDictionary<string, CutawayMap> Rooms) FindCuts(CutawayMap map,
-        HashSet<(int X, int Y)>? flooded, Dictionary<string, HashSet<(int X, int Y)>> floors)
+    private static FloorCuts FindCuts(CutawayMap map, HashSet<(int X, int Y)>? flooded,
+        Dictionary<string, HashSet<(int X, int Y)>> floors, Func<int, int, bool> blocks)
     {
         if (flooded != null) map = map.WithFlood(flooded);
         var rooms = new ConcurrentDictionary<string, CutawayMap>();
-        Parallel.ForEach(floors, room => rooms[room.Key] = map.WithFloorInView(room.Value));
-        return (map, rooms);
+        var sights = new ConcurrentDictionary<string, RoomSight>();
+        Parallel.ForEach(floors, room =>
+        {
+            rooms[room.Key] = map.WithFloorInView(room.Value);
+            sights[room.Key] = new RoomSight(room.Value, blocks);
+        });
+        return new FloorCuts(map, rooms, sights);
     }
 
-    private void TakeCuts((CutawayMap Floor, ConcurrentDictionary<string, CutawayMap> Rooms) cuts, bool redraw)
+    private sealed record FloorCuts(CutawayMap Floor, ConcurrentDictionary<string, CutawayMap> Rooms,
+        ConcurrentDictionary<string, RoomSight> Sights);
+
+    private void TakeCuts(FloorCuts cuts, bool redraw)
     {
+        _floorCut = cuts.Floor;
         _roomCuts.Clear();
         foreach (var (id, cut) in cuts.Rooms) _roomCuts[id] = cut;
         if (redraw) Stage.Cutaway?.Redraw(cuts.Floor);
-        FindSights();
+        FindSightCuts(cuts);
     }
 
     /// <summary>The floor under every basin still flooded, in the tiles of the stage's skirt layout.</summary>
@@ -81,8 +100,8 @@ public partial class FieldSegment
         if (Stage.Cutaway?.Map is not { } map) return;
         int build = ++_cutBuild;
         var flooded = FloodedTiles();
-        var floors = RoomFloors();
-        var cuts = Task.Run(() => FindCuts(map, flooded, floors));
+        var (floors, blocks) = (RoomFloors(), SightBlocks());
+        var cuts = Task.Run(() => FindCuts(map, flooded, floors, blocks));
         CreateTween().TweenCallback(Callable.From(() =>
         {
             if (build != _cutBuild) return;
@@ -104,7 +123,7 @@ public partial class FieldSegment
     private void CutForEveryRoom()
     {
         _everyRoom = true;
-        if (Stage.Cutaway is { Map: { } map } cutaway) cutaway.Show(map.WithFloorInView(null));
+        if (_floorCut != null) Stage.Cutaway?.Show(_floorCut);
     }
 
     /// <summary>The open tiles of <paramref name="screenId"/> and the floor within

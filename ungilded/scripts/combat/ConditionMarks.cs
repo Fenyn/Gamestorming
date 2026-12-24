@@ -12,7 +12,7 @@ public static class ConditionMarks
 {
     private static readonly Condition[] Priority =
     {
-        Condition.Dying, Condition.Wounded, Condition.Doomed, Condition.Unconscious, Condition.Paralyzed, Condition.Restrained,
+        Condition.Dying, Condition.Wounded, Condition.Doomed, Condition.Petrified, Condition.Unconscious, Condition.Paralyzed, Condition.Restrained,
         Condition.Grabbed, Condition.Immobilized, Condition.Stunned, Condition.Prone,
     };
 
@@ -23,7 +23,7 @@ public static class ConditionMarks
             .ThenBy(c => Name(c.Definition))
             .Select(c => new ConditionMarkView(IconKey(c), Label(character, c),
                 c.Definition.HasValue ? c.Value : 0, Description(c)))
-            .ToArray() ?? Array.Empty<ConditionMarkView>();
+            .Concat(BrokenArmor(character)).ToArray() ?? BrokenArmor(character);
 
     /// <summary>Marks for conditions at the values given, not the tracker's current ones: the
     /// conditions the board has shown so far (<see cref="ShownConditions"/>), one entry per condition as it
@@ -37,6 +37,12 @@ public static class ConditionMarks
             .Select(s => new ConditionMarkView(IconKey(s.Instance), Label(s.Instance, s.Value),
                 s.Instance.Definition.HasValue ? s.Value : 0, Description(s.Instance)))
             .ToArray();
+
+    /// <summary>A mark while the armor the unit wears is broken, else none.</summary>
+    public static ConditionMarkView[] BrokenArmor(ICharacter character)
+        => PF2e.Utilities.ItemRules.BrokenArmorPenalty(character.Equipment?.WornArmor) is > 0 and var penalty
+            ? new[] { new ConditionMarkView("brokenarmor", "Broken armor", 0, $"-{penalty} to AC until the armor is repaired. A rest repairs it.") }
+            : Array.Empty<ConditionMarkView>();
 
     /// <summary>What an affliction's stage does and its next save; for the rest, the condition's rules.</summary>
     private static string Description(ConditionInstance instance)

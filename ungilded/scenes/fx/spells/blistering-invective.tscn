@@ -648,7 +648,7 @@ _data = {
 &"play": SubResource("Animation_6ismy")
 }
 
-[node name="SpellBlistering Invective" type="Node3D" unique_id=411450816 node_paths=PackedStringArray("Effect")]
+[node name="SpellBlistering Invective" type="Node3D" unique_id=1450079866 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_x2mdf")
 Family = "blistering-invective"
 EmissionSeconds = 0.1
@@ -660,51 +660,51 @@ Draws = Array[NodePath]([NodePath("Effect/ScorchingVoice0"), NodePath("Effect/Sc
 Lights = Array[NodePath]([NodePath("Effect/CrownLight")])
 Lifetime = 1.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=1798592281]
+[node name="Effect" type="Node3D" parent="." unique_id=1593182479]
 
-[node name="ScorchingVoice0" type="MeshInstance3D" parent="Effect" unique_id=1244626211]
+[node name="ScorchingVoice0" type="MeshInstance3D" parent="Effect" unique_id=1191341711]
 transform = Transform3D(1, 0, 0, 0, 0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0.18, 0.18)
 visible = false
 material_override = SubResource("ShaderMaterial_bdwx7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_aolnj")
 
-[node name="ScorchingVoice1" type="MeshInstance3D" parent="Effect" unique_id=1917252346]
+[node name="ScorchingVoice1" type="MeshInstance3D" parent="Effect" unique_id=1213386480]
 transform = Transform3D(-0.6967068, -0.4341341, 0.57107556, -6.9595856e-08, -0.7960838, -0.6051864, 0.717356, -0.42163748, 0.55463696, 0, 0.32, 0.18)
 visible = false
 material_override = SubResource("ShaderMaterial_iuw35")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_lv634")
 
-[node name="FireBacking0" type="MeshInstance3D" parent="Effect" unique_id=395777763]
+[node name="FireBacking0" type="MeshInstance3D" parent="Effect" unique_id=1667009620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.35, 0.25)
 visible = false
 material_override = SubResource("ShaderMaterial_wjtdr")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_5aswd")
 
-[node name="FireTongue0" type="MeshInstance3D" parent="Effect" unique_id=1424028098]
+[node name="FireTongue0" type="MeshInstance3D" parent="Effect" unique_id=2078145663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.35, 0.25)
 visible = false
 material_override = SubResource("ShaderMaterial_2eryu")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_6gnv8")
 
-[node name="FireBacking1" type="MeshInstance3D" parent="Effect" unique_id=1637518663]
+[node name="FireBacking1" type="MeshInstance3D" parent="Effect" unique_id=734417705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.35, 0.25)
 visible = false
 material_override = SubResource("ShaderMaterial_gy1gu")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_d7ls5")
 
-[node name="FireTongue1" type="MeshInstance3D" parent="Effect" unique_id=1186223581]
+[node name="FireTongue1" type="MeshInstance3D" parent="Effect" unique_id=48956617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.35, 0.25)
 visible = false
 material_override = SubResource("ShaderMaterial_54ix8")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_uljkl")
 
-[node name="CinderWords" type="GPUParticles3D" parent="Effect" unique_id=2052207393]
+[node name="CinderWords" type="GPUParticles3D" parent="Effect" unique_id=62926526]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_rl5li")
 emitting = false
@@ -720,11 +720,11 @@ process_material = SubResource("ParticleProcessMaterial_8kruc")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="CrownLight" type="OmniLight3D" parent="Effect" unique_id=370944253]
+[node name="CrownLight" type="OmniLight3D" parent="Effect" unique_id=791558076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 light_color = Color(1, 0.18, 0.035, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1689382315]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2062184676]
 libraries/ = SubResource("AnimationLibrary_8e1n2")

@@ -131,16 +131,37 @@ public partial class Backdrop : Node3D
             MoteFieldHalfHeight,
             gridHeight * 0.5f + MoteFieldPadding);
 
-        var quad = new QuadMesh
+        using var skin = new StandardMaterial3D
+        {
+            ResourceName = "backdrop_mote",
+            AlbedoColor = MapMaterials.ToGodot(theme.MoteColor),
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+            BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled,
+        };
+        using var quad = new QuadMesh
         {
             Size = new Vector2(MoteQuadSize, MoteQuadSize),
-            Material = new StandardMaterial3D
+            Material = skin,
+        };
+
+        // Disposed here for the reason given in ChannelMist.
+        using var process = new ParticleProcessMaterial
+        {
+            EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Box,
+            EmissionBoxExtents = halfExtents,
+            Gravity = Vector3.Zero,
+            Direction = Vector3.Up,
+            Spread = 180f,
+            InitialVelocityMin = MoteSpeedMin,
+            InitialVelocityMax = MoteSpeedMax,
+            ColorRamp = new GradientTexture1D
             {
-                ResourceName = "backdrop_mote",
-                AlbedoColor = MapMaterials.ToGodot(theme.MoteColor),
-                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-                BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled,
+                Gradient = new Gradient
+                {
+                    Offsets = new[] { 0f, 0.25f, 0.75f, 1f },
+                    Colors = new[] { Colors.Transparent, Colors.White, Colors.White, Colors.Transparent },
+                },
             },
         };
 
@@ -155,24 +176,7 @@ public partial class Backdrop : Node3D
             // Explicit AABB: the default is far smaller than the emission box, and an undersized one
             // culls the whole system the moment the camera orbits off-centre.
             VisibilityAabb = new Aabb(-halfExtents, halfExtents * 2f).Grow(MoteSpeedMax * MoteLifetimeSeconds),
-            ProcessMaterial = new ParticleProcessMaterial
-            {
-                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Box,
-                EmissionBoxExtents = halfExtents,
-                Gravity = Vector3.Zero,
-                Direction = Vector3.Up,
-                Spread = 180f,
-                InitialVelocityMin = MoteSpeedMin,
-                InitialVelocityMax = MoteSpeedMax,
-                ColorRamp = new GradientTexture1D
-                {
-                    Gradient = new Gradient
-                    {
-                        Offsets = new[] { 0f, 0.25f, 0.75f, 1f },
-                        Colors = new[] { Colors.Transparent, Colors.White, Colors.White, Colors.Transparent },
-                    },
-                },
-            },
+            ProcessMaterial = process,
         });
     }
 }

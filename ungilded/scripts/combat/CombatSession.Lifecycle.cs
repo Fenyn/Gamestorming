@@ -59,6 +59,7 @@ public sealed partial class CombatSession
         clean(() => _runner?.ClearPending());
         if (_runtime != null) _runtime.Events.KnowledgeResolved -= OnKnowledgeResolved;
         if (_runtime != null) _runtime.Events.StrikeResolved -= OnStrikeResolved;
+        if (_runtime != null) _runtime.Events.CombatantJoined -= OnCombatantJoined;
         if (_runtime != null) Tutorial?.Unbind(_runtime);
         if (_runtime != null) UnsubscribeChoices(_runtime.Choices);
         clean(ClearPresentationQueues);

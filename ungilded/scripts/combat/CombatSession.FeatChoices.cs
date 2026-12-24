@@ -118,6 +118,18 @@ public sealed partial class CombatSession
             Description = $"Accept to let {blocker.Name} move you 5 feet. Decline to become off-guard until {blocker.Name}'s next turn.",
         });
     }
+    /// <summary>A monster marches into the hero. Autobattle and everyone the player doesn't control keep Core's own answer.</summary>
+    private Task<bool> DecideBarTheWay(ICharacter creature, ICharacter monster, BaseAction march, bool likely)
+    {
+        if (!IsPlayerControlled(creature) || _autoReactions.Contains(creature) || ReactionPromptHandler == null) return Task.FromResult(likely);
+        return ReactionPromptHandler(new ReactionPromptView
+        {
+            ReactorName = creature.Name, ReactorId = creature.UniqueId, SourceId = monster.UniqueId,
+            ReactionName = march.ActionName, Title = "Bar the way?", AcceptLabel = "Bar",
+            Trigger = $"{monster.Name} marches at {creature.Name}.",
+            Description = $"Fortitude save. On a success {monster.Name} stops. Any result but a critical success deals the damage of its fist. If you skip, it pushes {creature.Name} back.",
+        });
+    }
     private Task<bool> DecideTripWeaponRelease(ICharacter actor, PF2e.Equipment.WeaponInstance weapon)
     {
         if (!IsPlayerControlled(actor) || ReactionPromptHandler == null) return Task.FromResult(false);

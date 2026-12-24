@@ -56,6 +56,19 @@ public partial class RunHeroCard : PanelContainer
         _marks = GetNode<HBoxContainer>("%Marks");
         Actions = GetNode<HBoxContainer>("%Actions");
         _more = GetNode<HBoxContainer>("%MoreActions");
+        Actions.ChildEnteredTree += FitLongestWord;
+        _more.ChildEnteredTree += FitLongestWord;
+    }
+
+    /// <summary>A button wraps between words, so it needs the width of its longest one.</summary>
+    private static void FitLongestWord(Node node)
+    {
+        if (node is not Button button) return;
+        var font = button.GetThemeFont("font");
+        int size = button.GetThemeFontSize("font_size");
+        float word = button.Text.Split(' ').Max(text => font.GetStringSize(text, fontSize: size).X);
+        float width = Mathf.Ceil(word + button.GetThemeStylebox("normal").GetMinimumSize().X);
+        button.CustomMinimumSize = new Vector2(Mathf.Max(button.CustomMinimumSize.X, width), button.CustomMinimumSize.Y);
     }
 
     /// <summary>Fill the card. An empty <paramref name="casting"/> hides the spell line and an empty

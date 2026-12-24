@@ -83,9 +83,10 @@ public sealed partial class CombatSession
         if (_summons.Add(creature)) _runner.Watch(creature);
     }
 
+    /// <summary>A creature that just died stays watched: the runner is still to record its death, and it throws when the watch ends first.</summary>
     public void ReleaseSummon(ICharacter creature)
     {
-        if (_summons.Remove(creature)) _runner.Unwatch(creature);
+        if (_summons.Remove(creature) && creature.Health?.CurrentHP > 0) _runner.Unwatch(creature);
     }
 
     private static readonly PF2eVec[] Beside = { new(1, 0), new(0, 1), new(-1, 0), new(0, -1) };

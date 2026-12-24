@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/glow_on.png" id="2_on"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/glow_off.png" id="3_off"]
+[ext_resource type="PackedScene" path="res://scenes/combat/flash_beetle_glow.tscn" id="4_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_4.png" id="hurt_4"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2_on")}],
+"loop": true,
+"name": &"rest",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("3_off")}],
+"loop": true,
+"name": &"unlit",
+"speed": 1.0
+}]
+
+[resource]
+script = ExtResource("1_script")
+Frames = SubResource("Frames")
+IdleAnimation = &"rest"
+UnlitAnimation = &"unlit"
+GlowScene = ExtResource("4_glow")
+HurtAnimation = &"hurt"
+PixelSize = 0.02
+FootMarginPixels = 4.0
+GroundAnchorX = 32.0
+FacesRight = true

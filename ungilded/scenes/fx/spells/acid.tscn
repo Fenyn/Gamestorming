@@ -991,7 +991,7 @@ _data = {
 &"play": SubResource("Animation_7rn0x")
 }
 
-[node name="SpellAcid" type="Node3D" unique_id=1540149829 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellAcid" type="Node3D" unique_id=480280607 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_lboi7")
 Family = "acid"
 EmissionSeconds = 0.12
@@ -1003,95 +1003,95 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/AcidResidue"), NodePath("Effect
 Lights = Array[NodePath]([NodePath("Effect/CausticLight")])
 Lifetime = 1.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=323057988]
+[node name="Effect" type="Node3D" parent="." unique_id=1837023249]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=1213889331]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=856047887]
 
-[node name="AcidResidue" type="MeshInstance3D" parent="Effect/Ground" unique_id=545469338]
+[node name="AcidResidue" type="MeshInstance3D" parent="Effect/Ground" unique_id=2044873156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_b6lkg")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ymd8c")
 
-[node name="AcidContact" type="MeshInstance3D" parent="Effect" unique_id=65216872]
+[node name="AcidContact" type="MeshInstance3D" parent="Effect" unique_id=1752724311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_diahs")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_ohils")
 
-[node name="AcidSplash0" type="MeshInstance3D" parent="Effect" unique_id=1599424855]
+[node name="AcidSplash0" type="MeshInstance3D" parent="Effect" unique_id=2023443837]
 transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 0.14736976, -0.05, 0.062306933)
 visible = false
 material_override = SubResource("ShaderMaterial_6tk0e")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_f1gkj")
 
-[node name="AcidSplash1" type="MeshInstance3D" parent="Effect" unique_id=689272866]
+[node name="AcidSplash1" type="MeshInstance3D" parent="Effect" unique_id=1396383015]
 transform = Transform3D(-0.90407217, 0, -0.42737985, 0, 1, 0, 0.42737985, 0, -0.90407217, -0.14465155, 0.02, 0.06838078)
 visible = false
 material_override = SubResource("ShaderMaterial_k7ir6")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_q683y")
 
-[node name="AcidSplash2" type="MeshInstance3D" parent="Effect" unique_id=2117946243]
+[node name="AcidSplash2" type="MeshInstance3D" parent="Effect" unique_id=1664560156]
 transform = Transform3D(0.18651247, 0, 0.9824526, 0, 1, 0, -0.9824526, 0, 0.18651247, 0.029841978, 0.09, -0.15719242)
 visible = false
 material_override = SubResource("ShaderMaterial_6losb")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_wvfmk")
 
-[node name="AcidDrop0" type="MeshInstance3D" parent="Effect" unique_id=540901044]
+[node name="AcidDrop0" type="MeshInstance3D" parent="Effect" unique_id=1093576600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.08, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_jw7fm")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_2wm2n")
 
-[node name="AcidDrop1" type="MeshInstance3D" parent="Effect" unique_id=2051277457]
+[node name="AcidDrop1" type="MeshInstance3D" parent="Effect" unique_id=380663333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2580878, 0.08, 0.23641212)
 visible = false
 material_override = SubResource("ShaderMaterial_bhutj")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_5eswb")
 
-[node name="AcidDrop2" type="MeshInstance3D" parent="Effect" unique_id=486222301]
+[node name="AcidDrop2" type="MeshInstance3D" parent="Effect" unique_id=1106934389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030624645, 0.08, -0.3486576)
 visible = false
 material_override = SubResource("ShaderMaterial_cptls")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_5beh5")
 
-[node name="AcidDrop3" type="MeshInstance3D" parent="Effect" unique_id=1618144001]
+[node name="AcidDrop3" type="MeshInstance3D" parent="Effect" unique_id=969175554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21292295, 0.08, 0.27778375)
 visible = false
 material_override = SubResource("ShaderMaterial_8dvow")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_c1wy0")
 
-[node name="AcidDrop4" type="MeshInstance3D" parent="Effect" unique_id=825169058]
+[node name="AcidDrop4" type="MeshInstance3D" parent="Effect" unique_id=1170020360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34464076, 0.08, -0.061014373)
 visible = false
 material_override = SubResource("ShaderMaterial_kjht5")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_sjg1c")
 
-[node name="AcidDrop5" type="MeshInstance3D" parent="Effect" unique_id=1329561354]
+[node name="AcidDrop5" type="MeshInstance3D" parent="Effect" unique_id=553931962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29534888, 0.08, -0.18780053)
 visible = false
 material_override = SubResource("ShaderMaterial_xnkxk")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_n621m")
 
-[node name="AcidDrop6" type="MeshInstance3D" parent="Effect" unique_id=645048534]
+[node name="AcidDrop6" type="MeshInstance3D" parent="Effect" unique_id=1605160334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09093607, 0.08, 0.3379802)
 visible = false
 material_override = SubResource("ShaderMaterial_0483q")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_4rdwg")
 
-[node name="CausticSpray" type="GPUParticles3D" parent="Effect" unique_id=315086902]
+[node name="CausticSpray" type="GPUParticles3D" parent="Effect" unique_id=10498275]
 layers = 2
 material_override = SubResource("StandardMaterial3D_ipnim")
 emitting = false
@@ -1107,11 +1107,11 @@ process_material = SubResource("ParticleProcessMaterial_acobh")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="CausticLight" type="OmniLight3D" parent="Effect" unique_id=1243453802]
+[node name="CausticLight" type="OmniLight3D" parent="Effect" unique_id=1075468903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 light_color = Color(0.45, 0.8, 0.08, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1111664554]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1910222204]
 libraries/ = SubResource("AnimationLibrary_a3ox8")

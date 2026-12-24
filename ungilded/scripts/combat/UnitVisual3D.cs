@@ -111,6 +111,9 @@ public partial class UnitVisual3D : Node3D
         _ring.Visible = !moving && !_ringHidden && Presence is TokenPresence.Shown or TokenPresence.Translucent;
     }
 
+    /// <summary>Seconds to cross one square in the walk it plays now, or 0 for the usual pace.</summary>
+    public float StepSeconds => _sprite?.StepSeconds ?? 0f;
+
     /// <summary>True while the unit walks, or moves in an ability.</summary>
     public bool Walking => _walking;
 
@@ -150,6 +153,7 @@ public partial class UnitVisual3D : Node3D
     /// <summary>See <see cref="BillboardSpriteAnimator.SetHolding"/>.</summary>
     public void RefreshHold()
     {
+        if (_sprite.CoatEffect != "") _sprite.SetCoat(PF2e.Spellcasting.Effects.SpellEffects.Has(_character, _sprite.CoatEffect));
         if (!_sprite.HoldsArt) return;
         _holdPresented &= Holds;
         _sprite.SetHolding(_holdPresented);

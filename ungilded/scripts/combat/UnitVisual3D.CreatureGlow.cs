@@ -24,6 +24,19 @@ public partial class UnitVisual3D
     /// this off when the aura ends.</summary>
     public void SetCreatureGlowEnabled(bool enabled) => _creatureGlow?.SetEnabled(enabled);
 
+    private (bool Lit, bool Seen)? _shownLight;
+
+    /// <summary>Keep the glow in step with the creature's light in the rules. It ends in a flash when the light goes
+    /// out, and it does not show where the heroes can't see the creature.</summary>
+    public void FollowLight(bool lit, bool seen)
+    {
+        if (_creatureGlow == null || _shownLight == (lit, seen)) return;
+        bool wentOut = _shownLight is { Lit: true } && !lit;
+        _shownLight = (lit, seen);
+        if (wentOut && CreatureGlowEnabled) PlayCreatureFlash();
+        else SetCreatureGlowEnabled(lit && seen);
+    }
+
     /// <summary>Visual-only flash that extinguishes the creature's light.</summary>
     public void PlayCreatureFlash() => _creatureGlow?.PlayFlash();
 }

@@ -876,7 +876,7 @@ _data = {
 &"play": SubResource("Animation_3mrxu")
 }
 
-[node name="SpellShadow Wave" type="Node3D" unique_id=723085657 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellShadow Wave" type="Node3D" unique_id=1052032913 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_duqp5")
 Family = "shadow-wave"
 EmissionSeconds = 0.2
@@ -888,62 +888,62 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/ShadowRim")])
 Lifetime = 1.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=1589463849]
+[node name="Effect" type="Node3D" parent="." unique_id=1320420765]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=879211535]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=499839920]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1072030556]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=653806862]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_gq5in")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_p3a1j")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=2063500880]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=340772822]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_c5fdf")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_823pu")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=274564250]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=255875561]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_jpvee")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_qwiwq")
 
-[node name="ShadowTendril0" type="MeshInstance3D" parent="Effect" unique_id=1799796583]
+[node name="ShadowTendril0" type="MeshInstance3D" parent="Effect" unique_id=53503056]
 visible = false
 material_override = SubResource("ShaderMaterial_ahfk6")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_ffpvs")
 
-[node name="ShadowTendril1" type="MeshInstance3D" parent="Effect" unique_id=163524950]
+[node name="ShadowTendril1" type="MeshInstance3D" parent="Effect" unique_id=1024849631]
 visible = false
 material_override = SubResource("ShaderMaterial_i5u2j")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_npa8s")
 
-[node name="ShadowTendril2" type="MeshInstance3D" parent="Effect" unique_id=1426586069]
+[node name="ShadowTendril2" type="MeshInstance3D" parent="Effect" unique_id=1402416824]
 visible = false
 material_override = SubResource("ShaderMaterial_vqqa0")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_av02m")
 
-[node name="ShadowTendril3" type="MeshInstance3D" parent="Effect" unique_id=1859527197]
+[node name="ShadowTendril3" type="MeshInstance3D" parent="Effect" unique_id=266303889]
 visible = false
 material_override = SubResource("ShaderMaterial_ekc5r")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vor1j")
 
-[node name="ShadowTendril4" type="MeshInstance3D" parent="Effect" unique_id=80268124]
+[node name="ShadowTendril4" type="MeshInstance3D" parent="Effect" unique_id=572350592]
 visible = false
 material_override = SubResource("ShaderMaterial_3oybk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8mpqk")
 
-[node name="ShadowAsh" type="GPUParticles3D" parent="Effect" unique_id=480974854]
+[node name="ShadowAsh" type="GPUParticles3D" parent="Effect" unique_id=195828959]
 layers = 2
 material_override = SubResource("StandardMaterial3D_5jaux")
 emitting = false
@@ -959,11 +959,11 @@ process_material = SubResource("ParticleProcessMaterial_6qm5h")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="ShadowRim" type="OmniLight3D" parent="Effect" unique_id=1970977762]
+[node name="ShadowRim" type="OmniLight3D" parent="Effect" unique_id=1897960993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 light_color = Color(0.37, 0.12, 0.6, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1454583271]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1286491381]
 libraries/ = SubResource("AnimationLibrary_6yhfo")

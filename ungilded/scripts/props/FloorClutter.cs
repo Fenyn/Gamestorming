@@ -19,16 +19,17 @@ public static class FloorClutter
     /// <summary>A flat decal on the floor, turned in quarter steps so its pixels stay on the
     /// board's grid. With a <paramref name="painter"/> it takes the halo from that instead of
     /// <paramref name="shade"/>.</summary>
-    public static void AddDecal(Node3D parent, DecorSprite def, Vector3 centre, int quarterTurns, float shade,
+    public static Sprite3D? AddDecal(Node3D parent, DecorSprite def, Vector3 centre, int quarterTurns, float shade,
         DecorPainter? painter = null)
     {
-        if (def.Texture == null) return;
+        if (def.Texture == null) return null;
         var sprite = NewSprite(def, def.Size / Mathf.Max(def.Texture.GetWidth(), def.Texture.GetHeight()));
         DecorPainter.Paint(painter, sprite, def, shade);
         sprite.Axis = Vector3.Axis.Y;
         sprite.RotateY(quarterTurns * Mathf.Pi * 0.5f);
         sprite.Position = centre + Vector3.Up * FlatLift;
         parent.AddChild(sprite);
+        return sprite;
     }
 
     /// <summary>A sprite standing on the floor at <paramref name="foot"/>, turned about Y to the camera.</summary>

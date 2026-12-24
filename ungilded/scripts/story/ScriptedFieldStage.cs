@@ -46,7 +46,7 @@ public sealed class ScriptedFieldStage : IFieldStage
         else Left?.Invoke();
     }
 
-    public void MarkPlayed(IReadOnlyCollection<string> beats) { }
+    public void StartAt(string start, IReadOnlyCollection<string> played, bool fightAhead) { }
 
     public void OpenLeave() { }
 

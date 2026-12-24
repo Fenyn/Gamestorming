@@ -27,6 +27,9 @@ public partial class FreeplayDirector
         else
         {
             var hero = Session.Heroes.First(h => h.Id == heroId);
+            if (Session.OffersSalve(hero.Id))
+                choices.Add(new(PF2e.Utilities.AntiparalysisSalve.ItemId, PF2e.Utilities.AntiparalysisSalve.Name, PF2e.Utilities.AntiparalysisSalve.PriceGp, "", [],
+                    () => Session.BuySalve(hero.Id), PF2e.Utilities.AntiparalysisSalve.Effect));
             choices.Add(new("disguise-kit", "Disguise kit", 2, "", PF2e.Utilities.DisguiseRules.HasKit(hero) ? ["Already carried"] : [],
                 () => Session.BuyDisguiseKit(hero.Id), "Tools for preparing a disguise."));
             foreach (string id in PF2e.Equipment.PoisonCatalog.Ids)

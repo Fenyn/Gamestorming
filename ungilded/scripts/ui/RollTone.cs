@@ -20,6 +20,19 @@ public static class RollTone
 
     public static Color For(CombatRoll roll) => For(roll.DegreeIndex, roll.EnemyRoll);
 
+    /// <summary>The result on the roll panel: a missed attack is grey on either side, a critical success of the
+    /// party's is gold, and every other result is green or red for the party.</summary>
+    public static Color ForRow(CombatRoll roll)
+    {
+        if (roll.IsAttack && roll.DegreeIndex < DegreeZones.Success) return UiColors.TextDim;
+        return DegreeZones.ForParty(roll.DegreeIndex, roll.EnemyRoll) switch
+        {
+            DegreeZones.CriticalSuccess => UiColors.LogSeverity[(int)PF2e.Core.CombatLogSeverity.CriticalHit],
+            DegreeZones.Success => UiColors.HpHigh,
+            _ => UiColors.HpLow,
+        };
+    }
+
     /// <summary>A natural 20 reads in the accent, a natural 1 in the low tone, other faces in the
     /// label's own colour.</summary>
     public static void PaintFace(Label face, int die)

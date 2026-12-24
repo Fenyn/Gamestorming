@@ -48,6 +48,7 @@ public partial class PrologueContentSpike : SpikeBase
         CheckHurtClip();
         CheckActionClips();
         CheckAtEase();
+        CheckOutfit();
         await CheckThrowClip();
         CheckBestiary();
         for (int n = 1; n <= 4; n++) CheckMap(n);

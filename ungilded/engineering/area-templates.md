@@ -5,7 +5,7 @@ Every area in Pf2e.Core and Ungilded comes from one geometry: `F:\dev\Pf2e.Core\
 Sources:
 
 - Player Core p. 428, "Areas" (Archives of Nethys: Area https://2e.aonprd.com/Rules.aspx?ID=2384, Burst ID=2385, Cone ID=2386, Emanation ID=2387, Line ID=2388). Areas are measured like movement: diagonals alternate 5 and 10 feet. A creature is in an area when any square of its space is in it.
-- The Player Core area diagram, supplied by the user: `ungilded/engineering/area-templates-reference.png`. Every template on it is an exact square-set test in `Pf2e.Core.Tests/Rules/Areas/AreaSheetTests.cs`.
+- The Player Core area diagram. The picture is not in the repo. Every template on it is an exact square-set test in `Pf2e.Core.Tests/Rules/Areas/AreaSheetTests.cs`.
 
 Other Core tests: `Pf2e.Core.Tests/Rules/Areas/AreaTemplateTests.cs` (Large casters and targets, range, walls, AI). Host tests: `ungilded/tests/Ungilded.HostTests/AreaAimHostTests.cs`. Capture: `combat_smoke_spike` with `UNGILDED_SMOKE_AREA_TEMPLATES=1`.
 

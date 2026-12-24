@@ -1,6 +1,7 @@
 using Ungilded.Data;
 using Ungilded.Terrain;
 using Godot;
+using PF2e.Companions;
 using PF2e.Core;
 
 namespace Ungilded.Combat;
@@ -49,6 +50,10 @@ public partial class CombatBoard : Node
     /// HeroSpriteMap, so they get null. Enemies get their sprite folder by creature from
     /// EnemySpriteMap: real art or the size-matched missing-art placeholder.</summary>
     public static string? EnemyFolderFor(CombatSession session, ICharacter character) => character.CreatureStats != null
-        ? EnemySpriteMap.FolderForCreature(session.Letters.BaseNameFor(character), character.CreatureStats.Size)
+        ? EnemySpriteMap.FolderForCreature(ArtNameFor(session, character), character.CreatureStats.Size)
         : null;
+
+    /// <summary>A creature a spell makes from code can carry any name ("Arkus's Mount"); its kind names its sprite.</summary>
+    private static string ArtNameFor(CombatSession session, ICharacter character)
+        => CompanionRules.For(character)?.Profile.KindId is { } kind && EnemySpriteMap.HasArt(kind) ? kind : session.Letters.BaseNameFor(character);
 }

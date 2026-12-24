@@ -17,6 +17,23 @@ public class ShownConditionsHostTests
     [OneTimeSetUp] public void Load() => HostData.EnsureLoaded();
 
     [Test]
+    public void BrokenArmorHasAMarkUntilItIsRepaired()
+    {
+        var hero = PresetCharacters.BuildPlayer(1);
+        var armor = hero.Equipment.WornArmor.Durability;
+        var shown = new ShownConditions();
+        shown.Sync(hero);
+        bool Marked() => shown.For(hero).Any(m => m.IconKey == "brokenarmor") && ConditionMarks.For(hero).Any(m => m.IconKey == "brokenarmor");
+        Assert.That(Marked(), Is.False);
+        armor.RestoreHP(armor.Structure.BrokenThreshold);
+        shown.Sync(hero);
+        Assert.That(Marked(), Is.True);
+        armor.Repair(armor.Structure.MaxHP);
+        shown.Sync(hero);
+        Assert.That(ConditionMarks.For(hero).Concat(shown.For(hero)).Any(m => m.IconKey == "brokenarmor"), Is.False);
+    }
+
+    [Test]
     public async Task MarkFollowsTheApplyingFrightened()
     {
         var session = new CombatSession();

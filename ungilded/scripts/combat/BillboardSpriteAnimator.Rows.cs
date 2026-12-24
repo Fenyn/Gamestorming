@@ -28,6 +28,20 @@ public partial class BillboardSpriteAnimator
         RefreshRows();
     }
 
+    /// <summary>The creatures that stand in the body's space: the feet, and the height as W. The rows behind them darken
+    /// around them. The shader holds four.</summary>
+    public void SetCrowd(IReadOnlyList<Vector4> crowd)
+    {
+        if (_rows.Count == 0 || crowd.Count == 0 && !_crowded) return;
+        _crowded = crowd.Count > 0;
+        var held = new Vector4[4];
+        for (int i = 0; i < held.Length && i < crowd.Count; i++) held[i] = crowd[i];
+        SetLit("crowd", held);
+        SetLit("crowd_count", Mathf.Min(crowd.Count, held.Length));
+    }
+
+    private bool _crowded;
+
     private void ClearRows()
     {
         if (_rows.Count == 0) return;

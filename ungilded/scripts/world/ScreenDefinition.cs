@@ -39,7 +39,12 @@ public readonly record struct ScreenRoamerData(string Id, PF2eVec Tile, string T
 /// <summary>One creature of a story pack as read from a screen: its id (the mark's node name), its
 /// layout tile, the <see cref="Ungilded.Content.PrologueBestiary"/> creature it shows, the story spot
 /// whose fight it previews, and the way it faces (x along +X, y along +Z; zero faces the spot).</summary>
-public readonly record struct ScreenPackData(string Id, PF2eVec Tile, string Creature, string Spot, PF2eVec Facing, PF2eVec? Grate = null);
+public readonly record struct ScreenPackData(string Id, PF2eVec Tile, string Creature, string Spot, PF2eVec Facing,
+    IReadOnlyList<PF2eVec> Grates, PackMode Mode = PackMode.Both)
+{
+    /// <summary>True when the pack stands in the Tutorial (<paramref name="tutorial"/>) or in Story mode.</summary>
+    public bool StandsIn(bool tutorial) => Mode == PackMode.Both || Mode == PackMode.Tutorial == tutorial;
+}
 
 /// <summary>
 /// A field screen as <see cref="GridMapLayoutReader"/> reads it from its scene. Tiles are layout

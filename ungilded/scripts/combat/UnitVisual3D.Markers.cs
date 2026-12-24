@@ -63,6 +63,15 @@ public partial class UnitVisual3D
     /// <summary>The numbered HP plate, for the scene's plate layout.</summary>
     public WorldHpBar HpPlate => _hpBar;
 
+    /// <summary>The body is drawn in rows that others can stand between.</summary>
+    public bool IsSwarm => _sprite.Rows.Count > 0;
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.SetCrowd"/>.</summary>
+    public void ShowCrowd(System.Collections.Generic.IReadOnlyList<Vector4> crowd) => _sprite.SetCrowd(crowd);
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.SetInSwarm"/>.</summary>
+    public void SetInSwarm(bool inside) => _sprite.SetInSwarm(inside);
+
     private bool _ringHidden;
 
     /// <summary>Exploration draws the party with blob shadows only, as FFT does outside battle:

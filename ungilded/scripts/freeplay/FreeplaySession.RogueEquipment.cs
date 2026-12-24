@@ -20,7 +20,7 @@ public sealed partial class FreeplaySession
         AdvanceExplorationTime(elapsed);
         NoteTolls(); NoteCare();
         NoteDiseases(diseases);
-        LoseIfEveryHeroDead();
+        LoseIfNoHeroLeft();
     }
     public bool PrepareDisguise(string heroId)
     {

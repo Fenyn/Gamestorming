@@ -51,6 +51,7 @@ public partial class BoardLightingSpike : SpikeBase
             Print(battle.Id + " with carried lights", session, null);
             foreach (var unit in session.Team1.Concat(session.Team2))
                 Check($"{battle.Id} {unit.Name} starts in bright light", fixtures(unit.GridPosition) == LightLevel.BrightLight);
+            Check($"{battle.Id} adds no lamp to its torches and lantern", scene.RuleViews!.Lights!.LampCount == 0);
             foreach (var (name, tile) in battle.Anchors)
                 Check($"{battle.Id} anchor {name} {tile} is bright", fixtures(tile) == LightLevel.BrightLight);
             if (!Headless) await Capture($"light_prologue_e{n}.png", session);
@@ -63,12 +64,8 @@ public partial class BoardLightingSpike : SpikeBase
             using var entered = sewerSession.Runtime!.Enter();
             PrintTorchNotes(sewerScene, "sewer");
             Check("the generated sewer is dark where no light reaches", sewerSession.Lighting?.Ambient == LightLevel.Darkness);
-            Check("the generated sewer has placed fixture lights", sewerSession.Lighting?.Sources.Any(s => s.Carrier == null) == true);
-            var levels = Count(sewerSession, FixtureLevels(sewerSession));
-            GD.Print($"[light] sewer fixtures: {levels[LightLevel.BrightLight]} bright, {levels[LightLevel.DimLight]} dim, {levels[LightLevel.Darkness]} dark");
-            Check("the generated sewer has lit pools and dark corners",
-                levels[LightLevel.BrightLight] > 0 && levels[LightLevel.Darkness] > 0);
-            Print("sewer fixtures only", sewerSession, FixtureLevels(sewerSession));
+            Check("the generated sewer has no placed lights", sewerSession.Lighting?.Sources.All(s => s.Carrier != null) == true);
+            await CheckLamps(sewerScene, sewerSession);
             if (!Headless) await Capture("light_sewer.png", sewerSession);
             End(sewerScene);
         }
@@ -79,6 +76,26 @@ public partial class BoardLightingSpike : SpikeBase
             Check("the forest is in daylight", forestSession.Lighting?.Ambient == LightLevel.BrightLight);
             End(forestScene);
         }
+    }
+
+    /// <summary>A light the rules gain or lose during a fight gains or loses its lamp.</summary>
+    private async Task CheckLamps(CombatScene scene, CombatSession session)
+    {
+        var lamps = scene.RuleViews!.Lights!;
+        var hero = session.Team1[0];
+        int before = lamps.LampCount;
+        int held = session.Team1.Concat(session.Team2).Sum(unit => PF2e.Utilities.CarriedLights.Held(unit).Count());
+        Check($"the generated sewer draws a lamp for each held light ({held})", before == held);
+        session.Run(() => PF2e.Spellcasting.Zones.Light.SpellLights.Create(hero, "light", "Light", 1, 20, hero.GridPosition, hero));
+        await WaitSeconds(SettleSeconds);
+        Check("the Light cantrip draws a lamp that reaches its dim radius", lamps.LampCount == before + 1 && lamps.Lamps.Any(lamp => Mathf.IsEqualApprox(lamp.Reach, BoardLightView.Metres(40, 1))));
+        var levels = Count(session, session.LightAt);
+        GD.Print($"[light] sewer by the cantrip's light: {levels[LightLevel.BrightLight]} bright, {levels[LightLevel.DimLight]} dim, {levels[LightLevel.Darkness]} dark");
+        Check("carried light gives the generated sewer a bright pool, a dim ring and dark corners", levels.Values.All(squares => squares > 0));
+        Print("sewer by the cantrip's light", session, null);
+        session.Run(() => { foreach (var light in PF2e.Spellcasting.Zones.Light.SpellLights.Of(hero).ToList()) PF2e.Spellcasting.Zones.Light.SpellLights.End(light); });
+        await WaitSeconds(SettleSeconds);
+        Check("the lamp goes out with the cantrip", lamps.LampCount == before);
     }
 
     private async Task<CombatScene?> Start(CombatSetup setup, string label, bool lanternOnly = false)

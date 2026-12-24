@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/SewerLootSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/field.tscn" id="2_field"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/skeleton.png" id="3_old"]
+
+[node name="SewerLootSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+OldTexture = ExtResource("3_old")

@@ -23,12 +23,15 @@ public sealed partial class GodotPresenter3D
         return damage.HpAfter;
     }
 
+    /// <summary>Damage always shows its number. A spell's degree is the target's save, so a failed save
+    /// is a hit; a missed attack gets its callout from AttackRolled.</summary>
     private static DamagePopup3D DamagePopupFor(BattleEvent evt)
     {
+        var degree = evt.Degree < PF2e.Data.DegreeOfSuccess.Success ? null : evt.Degree;
         int absorbed = evt.Damage?.TempHpAbsorbed ?? 0;
         if ((evt.IntValue ?? 0) == 0 && absorbed > 0)
-            return DamagePopup3D.Create(absorbed, evt.DamageType, evt.Degree, TempHpPopupLabel);
-        return DamagePopup3D.Create(evt.IntValue ?? 0, evt.DamageType, evt.Degree,
+            return DamagePopup3D.Create(absorbed, evt.DamageType, degree, TempHpPopupLabel);
+        return DamagePopup3D.Create(evt.IntValue ?? 0, evt.DamageType, degree,
             evt.Get<string>(BombEventKeys.PopupLabel));
     }
 

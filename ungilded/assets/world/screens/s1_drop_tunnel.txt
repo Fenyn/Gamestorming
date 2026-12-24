@@ -1,0 +1,51 @@
+screen: s1_drop_tunnel
+biome: sewer
+seed: 61011
+start: A
+yaw: 90
+exit: A -> title
+exit: B -> s2_ribbed_tunnel:A
+spot: 1 enter scene1_sewer_banter 3x1
+spot: 2 chest chest_s1_alcove
+
+#~B..####
+#~...####
+#~...####
+#~...####
+#~....###
+#~...####
+#~vvv####
+#~vvv####
+#~1..####
+#~....###
+#~...####
+#~......#
+#~...#%2#
+#~...####
+#~....###
+#~...####
+#~......#
+#~.....A#
+#~...####
+#########
+
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+eeeeeeeee
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg
+ggggggggg

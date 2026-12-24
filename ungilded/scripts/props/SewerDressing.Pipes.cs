@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -10,7 +11,7 @@ namespace Ungilded.Props;
 /// water pipe on each long far wall over board floor, with a puddle at its foot.</summary>
 public partial class SewerDressing
 {
-    private void PlacePipes(Pass pass)
+    private IEnumerable<Func<bool>?> PlacePipes(Pass pass)
     {
         int margin = pass.Margin;
         var layout = pass.Layout;
@@ -26,11 +27,12 @@ public partial class SewerDressing
                 pass.Props.AddScene(SludgePipeScene, face, at, pass.Shade(face.OpenRing));
                 pass.Props.AddStain(PipeStain, face, margin, pass.Shade(face.OpenRing));
                 pass.Taken.Add(at);
+                yield return null;
             }
         }
 
         // The two far walls are the ones the combat opening camera faces.
-        if (WaterPipeScene == null) return;
+        if (WaterPipeScene == null) yield break;
         foreach (var normal in new[] { new Vector2I(1, 0), new Vector2I(0, 1) })
         {
             var wall = faces.Where(f => f.Normal == normal && f.OpenRing == 0).OrderBy(SewerWalls.Along).ToList();

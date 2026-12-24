@@ -20,7 +20,8 @@ namespace Ungilded.Content;
 ///             pipes. Two Sewer Rats 3 and 4 tiles away.
 ///   E3 10x10  an octagonal junction cistern with two 2x2 pillars and a passage in the middle of
 ///             each side. A drain sump on the south edge empties through an arched culvert. The
-///             narrow east passage behind the party is the way in and holds the skeleton. Rats 1
+///             narrow east passage behind the party is the way in and holds the skeleton. Story
+///             mode puts one Rat Swarm between the pillars. The Tutorial puts five rats: Rats 1
 ///             and 2 forward, Rats 3 and 4
 ///             beside the pillar on rows 1 and 2 (Rat 4 is the Vicious Sewer Rat), Rat 5 at the back.
 ///   E4 12x12  a vaulted hall running east to west: buttress piers along both long walls with a bay
@@ -35,6 +36,7 @@ public static class PrologueMaps
     public const string RatFleeMark = "rat_flee";
     public const string PlayerFlankRat1Mark = "player_flank_rat_1";
     public const string FriendFlankRat1Mark = "friend_flank_rat_1";
+    public const string SwarmAnchor = "swarm";
     public const string TyrantAnchor = "tyrant";
     public const string DireRatNorthAnchor = "dire_rat_north";
     public const string DireRatSouthAnchor = "dire_rat_south";
@@ -55,11 +57,13 @@ public static class PrologueMaps
     /// <summary>Halo coordinate past the rim, for runs painted along a whole side.</summary>
     private const int Rim = HaloPlan.Reach;
 
-    public static PrologueBattle Encounter(int number) => number switch
+    /// <summary>Encounter <paramref name="number"/> as Story mode fights it, or with
+    /// <paramref name="tutorial"/> as the Tutorial teaches it. Only Encounter 3 differs.</summary>
+    public static PrologueBattle Encounter(int number, bool tutorial = false) => number switch
     {
         1 => Encounter1(),
         2 => Encounter2(),
-        3 => Encounter3(),
+        3 => tutorial ? Encounter3() : Encounter3Swarm(),
         4 => Encounter4(),
         _ => throw new System.ArgumentOutOfRangeException(nameof(number), number, "The Prologue has encounters 1 to 4."),
     };
@@ -152,7 +156,24 @@ public static class PrologueMaps
         };
     }
 
-    /// <summary>Rat 3 has a clear line from the Friend. Rat 4 is adjacent to Rat 3 and to no other
+    /// <summary>Story mode's Encounter 3: one Rat Swarm on the open floor between the pillars of the
+    /// Tutorial's board, four tiles from the heroes. It stands on (3, 4) to (4, 5).</summary>
+    public static PrologueBattle Encounter3Swarm()
+    {
+        var board = Encounter3();
+        return board with
+        {
+            Anchors = new Dictionary<string, PF2eVec>
+            {
+                [PrologueBattle.PlayerAnchor] = board.Anchor(PrologueBattle.PlayerAnchor),
+                [PrologueBattle.FriendAnchor] = board.Anchor(PrologueBattle.FriendAnchor),
+                [SwarmAnchor] = new(3, 4),
+            },
+            Enemies = new[] { new PrologueSpawn(SwarmAnchor, PrologueBestiary.RatSwarmId) },
+        };
+    }
+
+    /// <summary>The Tutorial's five rats. Rat 3 has a clear line from the Friend. Rat 4 is adjacent to Rat 3 and to no other
     /// rat, so an acid flask on Rat 3 splashes Rat 4 only.</summary>
     public static PrologueBattle Encounter3()
     {

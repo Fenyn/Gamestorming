@@ -23,10 +23,27 @@ public partial class BillboardSpriteAnimator
     private bool _viewLeft;
     private bool _running;
 
+    /// <summary>The creature clip now drawn.</summary>
+    public StringName? DrawnClip => _enemyAnimation.Animation;
+
+    /// <summary>The clip the body stands with at ease while it holds something up, "book" for "book_front"
+    /// and the other sides. Empty, or art without that clip, stands as usual. Walking puts it away.</summary>
+    public StringName HeldPose
+    {
+        get => _heldPose;
+        set
+        {
+            if (_heldPose == value) return;
+            _heldPose = value;
+            if (ViewsActive && !Frozen) PlayEnemyAnimation(ViewClip(_enemyDefinition!));
+        }
+    }
+    private StringName _heldPose = "";
+
     /// <summary>The side now drawn, as its clip name ending, or empty for art with one side.</summary>
     public string DrawnView => ViewsActive ? ViewSuffixes[_view] : "";
 
-    private bool ViewsActive => _atEase && !_isHero && !_enemyActing && _enemyDefinition is { EaseViews: true };
+    private bool ViewsActive => _atEase && !_isHero && !_enemyActing && Lying == LyingPose.None && _enemyDefinition is { EaseViews: true };
 
     /// <summary>Walk, run or stand at <paramref name="speed"/> metres per second.
     /// <paramref name="clipSpeed"/> is the pace of a walk clip that does not name its own.</summary>
@@ -36,6 +53,7 @@ public partial class BillboardSpriteAnimator
         bool running = moving && art is { EaseRunSpeed: > 0f } && speed > (art.EaseMoveSpeed + art.EaseRunSpeed) * 0.5f;
         bool gaitChanged = running != _running;
         _running = running;
+        if (moving) _heldPose = "";
         bool wasMoving = _moving;
         SetMoving(moving);
         if (gaitChanged && wasMoving && moving && ViewsActive) PlayEnemyAnimation(ViewClip(_enemyDefinition!));
@@ -46,6 +64,11 @@ public partial class BillboardSpriteAnimator
 
     private StringName ViewClip(EnemySpriteDefinition definition)
     {
+        if (!_moving && !_heldPose.IsEmpty)
+        {
+            var held = definition.ViewClip(_heldPose, ViewSuffixes[_view]);
+            if (definition.Frames?.HasAnimation(held) == true) return held;
+        }
         var clip = !_moving ? definition.EaseIdleAnimation : _running ? definition.EaseRunAnimation : definition.EaseMoveAnimation;
         return definition.ViewClip(clip, ViewSuffixes[_view]);
     }

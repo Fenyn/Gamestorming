@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; The sluice lever: sluice_lever.glb with its handle bound, so a pull turns the handle and leaves the
+; plate on the wall. Origin on the wall face, bottom centre of the plate, front toward -Z.
+
+[ext_resource type="Script" path="res://scripts/props/SluiceLever.cs" id="1_lever"]
+[ext_resource type="PackedScene" uid="uid://snqef7f6jbt7" path="res://assets/models/props/sluice_lever.glb" id="2_model"]
+
+[node name="SluiceLever" type="Node3D" node_paths=PackedStringArray("Handle")]
+script = ExtResource("1_lever")
+Handle = NodePath("Model/SluiceLever/Handle")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

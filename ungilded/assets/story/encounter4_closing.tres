@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "The chamber lies open. What waits beyond, no map can show."
+IsNarration = true
+
+[resource]
+script = ExtResource("1_seq")
+Id = "encounter4_closing"
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Backdrop = 1

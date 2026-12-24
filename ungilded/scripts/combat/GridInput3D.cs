@@ -249,8 +249,10 @@ public partial class GridInput3D : Node3D
         {
             if (node is not UnitPickArea candidate || candidate.GetWorld3D() != world
                 || (candidate.CollisionLayer & UnitCollisionMask) == 0) continue;
-            if (!candidate.HitSprite(_camera, origin, dir, out float depth) || depth >= distance) continue;
+            if (!candidate.HitSprite(_camera, origin, dir, out float depth)) continue;
             if (!candidate.PickThroughTerrain && depth >= terrainDistance) continue;
+            depth = candidate.PickDepth(origin, dir, depth);
+            if (depth >= distance) continue;
             distance = depth;
             picked = candidate;
         }

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Ungilded.Data;
 using Ungilded.Look;
 using Godot;
@@ -187,7 +189,12 @@ public partial class TerrainStage : Node3D
     /// <param name="width">Board width in tiles.</param>
     /// <param name="height">Board height in tiles.</param>
     /// <param name="halo">The board's authored halo, or null to let the biome synthesize one.</param>
-    public void Build(MapLayout? layout, string? biomeId, int width, int height, HaloPlan? halo = null)
+    public void Build(MapLayout? layout, string? biomeId, int width, int height, HaloPlan? halo = null) =>
+        new StagedWork(BuildSteps(layout, biomeId, width, height, halo)).Finish();
+
+    /// <summary><see cref="Build"/> in steps, for a host that spreads it over frames. The wall cutaway,
+    /// the vertices and the ground painting run on background threads.</summary>
+    public IEnumerable<Func<bool>?> BuildSteps(MapLayout? layout, string? biomeId, int width, int height, HaloPlan? halo = null)
     {
         Clear();
 
@@ -197,6 +204,7 @@ public partial class TerrainStage : Node3D
         string id = biomeId ?? MapThemes.Forest.BiomeId;
         // First, so halo scenery below can take the look's shading.
         ApplyLook(layout != null ? id : null, width, height);
+        yield return null;
 
         if (layout != null)
         {
@@ -220,20 +228,11 @@ public partial class TerrainStage : Node3D
 
             var origin = new Vector2(-skirt.Margin, -skirt.Margin);
             var boardRect = new TileRect(skirt.Margin, skirt.Margin, layout.Width, layout.Height);
-            var cutaway = backdrop.Cutaway
-                ? CutawayMap.Build(skirt.Layout, wallHeight, boardRect, stubOnly: FieldMass(skirt),
-                    minRevealDepth: FieldDressing ? FieldMinRevealDepth : 1,
-                    maxFrontDepth: FieldDressing ? FieldCutFrontDepth : int.MaxValue,
-                    maxBayWidth: FieldDressing ? FieldBayWidth : 1)
-                : null;
-
             // Board y runs along world z.
             var (fx, fy) = halo?.Flow ?? default;
             var flow = new Vector2(fx, fy);
 
-            _mapView = new MapView3D { Name = MapViewName };
-            AddChild(_mapView);
-            _mapView.Build(skirt.Layout, theme, new TerrainMeshOptions
+            var options = new TerrainMeshOptions
             {
                 WorldOrigin = origin,
                 BakeOrigin = origin + WorldXZ,
@@ -241,8 +240,31 @@ public partial class TerrainStage : Node3D
                 WaterFlow = flow * (_look?.WaterFlowSpeed ?? 0f),
                 SludgeFlow = flow * (_look?.SludgeFlowSpeed ?? 0f),
                 Field = FieldDressing,
-            }, cutaway?.PickLayout(skirt.Layout));
-            if (cutaway != null) ApplyCutaway(cutaway, origin, theme, backdrop);
+            };
+            var surfaces = EffectiveSurfaceGrid.Build(skirt.Layout);
+            var ground = GroundSheet.Paints(theme) ? new GroundSheet(skirt.Layout, theme, surfaces) : null;
+            var (cutting, shaping) = (Task.Run(CutWalls(skirt, wallHeight, boardRect, backdrop)),
+                Task.Run(() => TerrainMeshBuilder.Shape(skirt.Layout, theme, options)));
+            var picking = cutting.ContinueWith(cut => cut.Result == null ? null
+                : TerrainMeshBuilder.Shape(cut.Result.PickLayout(skirt.Layout), theme, options).Collision.ToTriangles(), TaskScheduler.Default);
+            GroundTextureBaker.LoadShader();
+            yield return null;
+            foreach (string _ in ground?.LoadSheets() ?? Enumerable.Empty<string>()) yield return null;
+            var painting = Task.Run(() => ground?.Paint());
+            yield return StagedWork.Until(Task.WhenAll(shaping, picking, painting));
+
+            painting.GetAwaiter().GetResult();
+            var shape = shaping.GetAwaiter().GetResult();
+            var cutaway = cutting.GetAwaiter().GetResult();
+            var collision = picking.GetAwaiter().GetResult() ?? shape.Collision.ToTriangles();
+            yield return null;
+            _mapView = new MapView3D { Name = MapViewName };
+            AddChild(_mapView);
+            foreach (var step in _mapView.BuildSteps(shape, ground, options, collision)) yield return step;
+            yield return null;
+            if (cutaway != null)
+                foreach (var step in ApplyCutaway(cutaway, origin, theme, backdrop)) yield return step;
+            yield return null;
 
             Layout = layout;
             Skirt = skirt;
@@ -259,15 +281,28 @@ public partial class TerrainStage : Node3D
             if (_trees != null) AddChild(_trees);
 
             _look?.LightForLantern(TorchMode == TorchMode.RulesOnly);
-            _look?.Dress(new DressingContext(layout, skirt, _skirtHeights, theme.HeightScale,
+            yield return null;
+            var dressing = new DressingContext(layout, skirt, _skirtHeights, theme.HeightScale,
                 cutaway != null ? _cutaway : null, FieldDressing, FieldTorches, FieldAuthoredRooms,
-                FieldClimbs, FieldProps, FieldBasins, TorchMode));
+                FieldClimbs, FieldProps, FieldBasins, TorchMode);
+            foreach (var step in _look?.DressSteps(dressing) ?? Enumerable.Empty<Func<bool>?>()) yield return step;
+            yield return null;
         }
 
         ApplyBackdrop(layout != null ? id : null, width, height);
         ApplyFloor(width, height);
     }
 
+
+    /// <summary>The wall cutaway of a build, ready to run on any thread; null for a biome with none.</summary>
+    private Func<CutawayMap?> CutWalls(SkirtResult skirt, int wallHeight, TileRect board, BackdropThemeDefinition backdrop)
+    {
+        if (!backdrop.Cutaway) return () => null;
+        var mass = FieldMass(skirt);
+        var (reveal, front, bay) = FieldDressing ? (FieldMinRevealDepth, FieldCutFrontDepth, FieldBayWidth) : (1, int.MaxValue, 1);
+        return () => CutawayMap.Build(skirt.Layout, wallHeight, board, stubOnly: mass,
+            minRevealDepth: reveal, maxFrontDepth: front, maxBayWidth: bay);
+    }
 
     /// <summary>On a field build, the masonry the cut takes only down to its stub, never away, in skirt
     /// tiles: every wall, painted, filled between rooms or in the halo. Near the camera thick blocks

@@ -18,6 +18,7 @@ public partial class FieldSegment
 
     private InteractCue? _cue;
     private Node3D? _cueOver;
+    private Vector3 _cueAt;
 
     /// <summary>The area the cue shows over, or null while it is hidden.</summary>
     public Node3D? CueOver => _cue?.Visible == true ? _cueOver : null;
@@ -43,7 +44,20 @@ public partial class FieldSegment
         if (area is StorySpot spot && State.PlayedSpots.Contains((spot.ScreenId, spot.Id))) return;
         if (area is ScreenExit exit && LeaveShut(exit) && !ShutExitsSpeak) return;
         _cueOver = area;
-        _cue.ShowKey(area.GlobalPosition + Vector3.Up * CueHeight);
+        _cueAt = CueFloor(area);
+        _cue.ShowKey(_cueAt + Vector3.Up * CueHeight);
+    }
+
+    /// <summary>The floor point the cue floats over: the foot of the wall under the lever or sigil an
+    /// examined spot is for, or else the area's own centre.</summary>
+    private Vector3 CueFloor(Node3D area)
+    {
+        var at = area.GlobalPosition;
+        if (area is not StorySpot { Kind: StorySpotKind.Examine }) return at;
+        var tile = Plan.Merged(Ungilded.Terrain.GridSpace.WorldToGrid(at));
+        return Stage.Look?.Dressing?.WallPropBy(new Vector2I(tile.x, tile.y)) is { } prop
+            ? prop.GlobalPosition with { Y = at.Y }
+            : at;
     }
 
     /// <summary>Show <paramref name="text"/> where the cue stands for <see cref="CueFlashSeconds"/>.
@@ -51,14 +65,14 @@ public partial class FieldSegment
     private void FlashCue(string text)
     {
         if (!OS.IsDebugBuild() || _cue == null || _cueOver == null) return;
-        _cue.Flash(text, _cueOver.GlobalPosition + Vector3.Up * CueHeight, CueFlashSeconds);
+        _cue.Flash(text, _cueAt + Vector3.Up * CueHeight, CueFlashSeconds);
     }
 
     /// <summary>Show a short state label ("Locked") over the area the cue stands on, for
     /// <see cref="CueFlashSeconds"/>.</summary>
     private void ShowLabel(string text)
     {
-        if (_cueOver != null) ShowLabel(text, _cueOver.GlobalPosition);
+        if (_cueOver != null) ShowLabel(text, _cueAt);
     }
 
     private void ShowLabel(string text, Vector3 floor) =>

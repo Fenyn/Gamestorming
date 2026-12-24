@@ -784,7 +784,7 @@ _data = {
 &"play": SubResource("Animation_682vs")
 }
 
-[node name="SpellHealing" type="Node3D" unique_id=509918387 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellHealing" type="Node3D" unique_id=685840475 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_w32ah")
 Family = "healing"
 EmissionSeconds = 0.6
@@ -796,64 +796,64 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/GroundContact0"), NodePath("Eff
 Lights = Array[NodePath]([NodePath("Effect/MendingLight")])
 Lifetime = 1.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=1208088712]
+[node name="Effect" type="Node3D" parent="." unique_id=574528938]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=69268874]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1216752937]
 
-[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=395292640]
+[node name="GroundContact0" type="MeshInstance3D" parent="Effect/Ground" unique_id=322703547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_ncc06")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0uanh")
 
-[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=843056956]
+[node name="GroundContact1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1307619380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_1n4ck")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_up8o8")
 
-[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=1880335454]
+[node name="GroundContact2" type="MeshInstance3D" parent="Effect/Ground" unique_id=340636173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_pkcx3")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2ldvm")
 
-[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=958325619]
+[node name="GroundContact3" type="MeshInstance3D" parent="Effect/Ground" unique_id=1784266094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_lb2m5")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_jymm5")
 
-[node name="MendingLeaf0" type="MeshInstance3D" parent="Effect" unique_id=1154527404]
+[node name="MendingLeaf0" type="MeshInstance3D" parent="Effect" unique_id=984724781]
 visible = false
 material_override = SubResource("ShaderMaterial_j7xnu")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_60pi3")
 
-[node name="MendingLeaf1" type="MeshInstance3D" parent="Effect" unique_id=1390349912]
+[node name="MendingLeaf1" type="MeshInstance3D" parent="Effect" unique_id=1572057459]
 visible = false
 material_override = SubResource("ShaderMaterial_awwa2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yib17")
 
-[node name="MendingLeaf2" type="MeshInstance3D" parent="Effect" unique_id=1464907508]
+[node name="MendingLeaf2" type="MeshInstance3D" parent="Effect" unique_id=2006890314]
 visible = false
 material_override = SubResource("ShaderMaterial_5l1ya")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5lyhc")
 
-[node name="MendingContact" type="MeshInstance3D" parent="Effect" unique_id=992177029]
+[node name="MendingContact" type="MeshInstance3D" parent="Effect" unique_id=617780964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_othb0")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_si7gs")
 
-[node name="MendingMotes" type="GPUParticles3D" parent="Effect" unique_id=1066350932]
+[node name="MendingMotes" type="GPUParticles3D" parent="Effect" unique_id=440093759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_sguch")
@@ -870,11 +870,11 @@ process_material = SubResource("ParticleProcessMaterial_1nr65")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="MendingLight" type="OmniLight3D" parent="Effect" unique_id=796887342]
+[node name="MendingLight" type="OmniLight3D" parent="Effect" unique_id=1890752197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 light_color = Color(0.22, 0.94, 0.55, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=528936953]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1441715020]
 libraries/ = SubResource("AnimationLibrary_4ahnh")

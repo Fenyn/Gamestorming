@@ -96,9 +96,26 @@ public partial class FieldSegment : Node3D
     private readonly List<StorySpot> _spots = new();
     private Node3D? _leader;
 
+    /// <summary>Set before the segment enters the tree to have the host run <see cref="Building"/>, as the intro
+    /// does behind its pages. Until it is done the field has no party and answers nothing.</summary>
+    public bool BuildsLater { get; set; }
+
+    /// <summary>The build that <see cref="_Ready"/> starts: the start floor with the party on it.</summary>
+    public StagedWork Building { get; private set; } = null!;
+
     public override void _Ready()
     {
-        ReadScreens();
+        Building = new StagedWork(BuildSteps());
+        if (!BuildsLater) Building.Finish();
+    }
+
+    private IEnumerable<Func<bool>?> BuildSteps()
+    {
+        foreach (var scene in Screens)
+        {
+            ReadScreen(scene);
+            yield return null;
+        }
         var authored = new Dictionary<string, PF2eVec>();
         for (int i = 0; i < _definitions.Count && i < Offsets.Count; i++)
             authored[_definitions[i].Layout.Name] = new PF2eVec(Offsets[i].X, Offsets[i].Y);
@@ -113,9 +130,11 @@ public partial class FieldSegment : Node3D
         AddCue();
         _transition = new FloorTransition(this);
         PassThrough(StartScreen, StartExit);
-        BuildFloor(World.FloorOf[StartScreen]);
+        yield return null;
+        foreach (var step in FloorSteps(World.FloorOf[StartScreen])) yield return step;
         SetActiveRoom(StartScreen, false);
-        SpawnParty();
+        yield return null;
+        foreach (var step in SpawnParty()) yield return step;
         if (Leader == null) FrameWhole();
         if (GetTree().CurrentScene == this)
             GD.PushWarning("[FieldSegment] the field runs with no host: roamers chase and touch, but no fight runs and no beat plays. Run the title's Prologue or scenes/dev/field_play.tscn for those.");
@@ -158,19 +177,16 @@ public partial class FieldSegment : Node3D
     public Vector3 ExitCentre(string screenId, string exitId) =>
         TileCentre(screenId, Plan.Screens[screenId].Exits.First(exit => exit.Id == exitId).Tile);
 
-    /// <summary>Instance every screen once to read its definition; only the built floor's screens
+    /// <summary>Instance a screen once to read its definition; only the built floor's screens
     /// stay in the tree.</summary>
-    private void ReadScreens()
+    private void ReadScreen(PackedScene scene)
     {
-        foreach (var scene in Screens)
-        {
-            var screen = Host(scene);
-            var def = GridMapLayoutReader.Read(screen);
-            _definitions.Add(def);
-            _sceneOf[def.Layout.Name] = scene;
-            RoomLayer.RemoveChild(screen);
-            screen.QueueFree();
-        }
+        var screen = Host(scene);
+        var def = GridMapLayoutReader.Read(screen);
+        _definitions.Add(def);
+        _sceneOf[def.Layout.Name] = scene;
+        RoomLayer.RemoveChild(screen);
+        screen.QueueFree();
     }
 
     private ScreenScene Host(PackedScene scene)
@@ -183,9 +199,12 @@ public partial class FieldSegment : Node3D
 
     /// <summary>Host the floor's screens, build its terrain and wire its exits, spots and torches.
     /// The party, if any, takes the new floor's ground.</summary>
-    internal void BuildFloor(int floor)
+    internal void BuildFloor(int floor) => new StagedWork(FloorSteps(floor)).Finish();
+
+    private IEnumerable<Func<bool>?> FloorSteps(int floor)
     {
         Plan = World.Floors[floor];
+        RequestSprites();
         foreach (var id in Plan.Screens.Keys) _screens[id] = Host(_sceneOf[id]);
         PlaceScreens();
 
@@ -207,19 +226,26 @@ public partial class FieldSegment : Node3D
         Stage.FieldBasins = Plan.Screens.SelectMany(pair => pair.Value.Exits.Where(e => e.GateSpot != null)
                 .SelectMany(e => Basin(pair.Value.Layout, e.Tile)).Select(t => Plan.Merged(Plan.Global(pair.Key, t))))
             .Select(t => new Vector2I(t.x, t.y)).ToHashSet();
-        Stage.Build(render, Biome(), layout.Width, layout.Height, new HaloPlan { GroundFromEdge = true });
-        FindRoomCuts();
+        yield return null;
+        foreach (var step in Stage.BuildSteps(render, Biome(), layout.Width, layout.Height, new HaloPlan { GroundFromEdge = true }))
+            yield return step;
+        foreach (var step in FindRoomCuts()) yield return step;
         Ground = new FieldGround(Stage.HeightMap, layout, new Vector2I(Plan.Origin.x, Plan.Origin.y));
         if (Walker != null) Walker.Ground = Ground;
         if (Companion != null) Companion.Ground = Ground;
 
+        yield return null;
         WireExits();
         WireGates();
+        yield return null;
         WireSpots();
         WireTorches();
         SetPulledLevers();
+        SetLooted();
         WireSluices();
-        WireRoamers();
+        yield return null;
+        foreach (var step in WirePacks()) yield return step;
+        foreach (var step in WireRoamers()) yield return step;
         ApplyDim();
         Leader = _leader;
         FreezeRoamers(Blocked);

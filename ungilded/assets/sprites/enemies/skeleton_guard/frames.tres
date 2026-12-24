@@ -1,0 +1,55 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/unarmed.png" id="1_unarmed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/scimitar.png" id="2_scimitar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/shortbow.png" id="3_shortbow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/longsword.png" id="4_longsword"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/lance.png" id="5_lance"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/sword_shield.png" id="6_sword_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/skeleton_guard/hurt_4.png" id="hurt_4"]
+
+[resource]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("1_unarmed")}],
+"loop": true,
+"name": &"unarmed",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2_scimitar")}],
+"loop": true,
+"name": &"scimitar",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("3_shortbow")}],
+"loop": true,
+"name": &"shortbow",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("4_longsword")}],
+"loop": true,
+"name": &"longsword",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("5_lance")}],
+"loop": true,
+"name": &"lance",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("6_sword_shield")}],
+"loop": true,
+"name": &"sword_shield",
+"speed": 1.0
+}]

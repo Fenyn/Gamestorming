@@ -222,7 +222,9 @@ public partial class SewerDressing
             low = low.Min(top with { Y = floor });
             high = high.Max(top);
         }
-        if (drips.ProcessMaterial is ParticleProcessMaterial process)
+        // Disposed here for the reason given in ChannelMist.
+        using var process = drips.ProcessMaterial as ParticleProcessMaterial;
+        if (process != null)
         {
             process.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Points;
             process.EmissionPointTexture = ImageTexture.CreateFromImage(points);

@@ -17,7 +17,7 @@ public partial class CombatScene
         var look = lookActive ? _terrain.Look : null;
         var ambient = CombatLightSources.Ambient(setup.AmbientLight, look?.AmbientLight);
         var placed = (look?.Dressing?.PlacedLights ?? System.Array.Empty<Ungilded.Look.PlacedLight>())
-            .Select(light => (light.Tile, light.Light.ToSource()));
+            .Select(light => (light.Tile, light.Light.ToSource())).ToList();
         var carried = new List<(ICharacter, LightSource)>();
         foreach (var unit in _session.Team1.Concat(_session.Team2))
             if (UnitVisual(unit)?.GetNodeOrNull<HandLantern>("%Lantern") is { IsCarried: true, Rule: { } rule } lantern)
@@ -26,5 +26,6 @@ public partial class CombatScene
                 lantern.LightsRoom = LanternOnly;
             }
         _session.InstallLighting(ambient, placed, carried);
+        GetNode<BoardLightView>("%BoardLights").SetDrawnElsewhere(placed.Select(light => light.Item2).Concat(carried.Select(light => light.Item2)));
     }
 }

@@ -29,6 +29,9 @@ public sealed class WorldState
     /// that own them. They do not stand again this run.</summary>
     public HashSet<(string Screen, string Spot)> BeatenPacks { get; } = new();
 
+    /// <summary>The run plays the Tutorial's taught fights, so story packs show those (<see cref="PackMode"/>).</summary>
+    public bool Tutorial { get; init; }
+
     /// <summary>The run's seed. Every roamer roll derives from it, so a retry after a defeat meets
     /// the same pack and a spike can fix the rolls.</summary>
     public int Seed { get; set; } = Random.Shared.Next();

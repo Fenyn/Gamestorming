@@ -755,7 +755,7 @@ _data = {
 &"play": SubResource("Animation_xnxjx")
 }
 
-[node name="SpellSonic" type="Node3D" unique_id=1755175685 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellSonic" type="Node3D" unique_id=1865008171 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_e8roq")
 Family = "sonic"
 Effect = NodePath("Effect")
@@ -766,59 +766,59 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/SoundContact")])
 Lifetime = 1.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=111263699]
+[node name="Effect" type="Node3D" parent="." unique_id=1975894149]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=370613691]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=473097620]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1418874462]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=81426769]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_ojv6n")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_i5fio")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=713024102]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=680806976]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_4elil")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_v3oa4")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=451015785]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=25945583]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_53uyq")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_11b2o")
 
-[node name="PressureShell0" type="MeshInstance3D" parent="Effect" unique_id=933660004]
+[node name="PressureShell0" type="MeshInstance3D" parent="Effect" unique_id=1622629159]
 transform = Transform3D(0.87177914, -0.42770118, 0.2388992, 0.13841425, 0.68281895, 0.7173561, -0.46993893, -0.592309, 0.6544673, 0, 0.05, -0.12)
 visible = false
 material_override = SubResource("ShaderMaterial_8m2qo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_m6rha")
 
-[node name="PressureShell1" type="MeshInstance3D" parent="Effect" unique_id=472815685]
+[node name="PressureShell1" type="MeshInstance3D" parent="Effect" unique_id=554151405]
 transform = Transform3D(0.87177914, -0.42770118, 0.2388992, 0.13841425, 0.68281895, 0.7173561, -0.46993893, -0.592309, 0.6544673, 0, 0.08, 0.05)
 visible = false
 material_override = SubResource("ShaderMaterial_7cdtk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_avi5u")
 
-[node name="PressureShell2" type="MeshInstance3D" parent="Effect" unique_id=88261900]
+[node name="PressureShell2" type="MeshInstance3D" parent="Effect" unique_id=2005474841]
 transform = Transform3D(0.87177914, -0.42770118, 0.2388992, 0.13841425, 0.68281895, 0.7173561, -0.46993893, -0.592309, 0.6544673, 0, 0.11, 0.22)
 visible = false
 material_override = SubResource("ShaderMaterial_021h8")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tqlb2")
 
-[node name="FirstPressure" type="MeshInstance3D" parent="Effect" unique_id=956412962]
+[node name="FirstPressure" type="MeshInstance3D" parent="Effect" unique_id=848553617]
 visible = false
 material_override = SubResource("StandardMaterial3D_p5dbq")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_h8r6b")
 
-[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=572366699]
+[node name="Residue" type="GPUParticles3D" parent="Effect" unique_id=101376254]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_x7olo")
 emitting = false
@@ -834,11 +834,11 @@ process_material = SubResource("ParticleProcessMaterial_g8cpi")
 draw_pass_1 = SubResource("ArrayMesh_0hkbl")
 metadata/timeline_emitter = true
 
-[node name="SoundContact" type="OmniLight3D" parent="Effect" unique_id=2106112060]
+[node name="SoundContact" type="OmniLight3D" parent="Effect" unique_id=1428719823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 light_color = Color(0.96, 0.43, 0.68, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1584580790]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=872583347]
 libraries/ = SubResource("AnimationLibrary_u12k3")

@@ -8,6 +8,7 @@ using PF2e.Data;
 using PF2e.Grid;
 using PF2e.Spellcasting;
 using PF2e.Utilities;
+using PF2e.Spellcasting.Summoning.Extra;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -328,14 +329,17 @@ internal sealed class SpellActions
                 return ActionExecutionResult.Rejected;
             }
 
-            await _events.Emit(new BattleEvent
+            var shown = new BattleEvent
             {
                 Type = BattleEventType.SpellCast,
                 Source = caster,
                 Target = primary,
                 Description = $"{caster.Name} casts {spell.ActionName}",
                 Extra = SpellCastKeys.For(spell, targets, aim)
-            });
+            };
+            bool carried = primary != null && (targets?.Count ?? 1) == 1 && CarrierDelivery.Carries(caster, spell, primary);
+            if (carried) spell.CarrierArrived = () => _events.Emit(shown);
+            else await _events.Emit(shown);
 
             channel.SpellResolved += Capture;
             ActionExecutionResult result;
@@ -364,6 +368,7 @@ internal sealed class SpellActions
                     break;
             }
             await EmitSpellOutcomes(caster, resolved);
+            if (carried) await CarrierDelivery.ReturnAsync(caster);
             return result;
         }
         finally
@@ -476,6 +481,7 @@ internal sealed class SpellActions
 
     private static int RangeTiles(ICharacter caster, SpellCastAction spell, SpellCostVariant? variant)
     {
+        if (GhostlyCarrierBehavior.CanDeliver(caster, spell, caster, variant)) return GhostlyCarrierBehavior.ReachFeet / MovementActions.FeetPerTile;
         int feet = ReachSpellRules.GetRangeFeet(caster, spell, variant);
         int tiles = feet / MovementActions.FeetPerTile;
         return tiles <= 0 ? 1 : tiles; // 0 ft = touch/adjacent

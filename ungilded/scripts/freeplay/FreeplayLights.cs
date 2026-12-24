@@ -50,6 +50,14 @@ public static class FreeplayLights
         return CarriedLights.PlaceInHand(hero, LightItems.Create(id));
     }
 
+    /// <summary>Core lights a held light only for a holder who can't see in the dark. A hero with darkvision still
+    /// carries it for the others.</summary>
+    public static void LightHeld(ICharacter hero)
+    {
+        foreach (var held in CarriedLights.HeldLights(hero).ToArray())
+            if (!held.Light.Lit && !held.Light.Spent) held.Light.SetLit(true);
+    }
+
     /// <summary>A pint of oil refills every lantern the hero owns. False when the hero has no lantern.</summary>
     public static bool Refuel(ICharacter hero)
     {

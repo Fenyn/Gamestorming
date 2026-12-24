@@ -255,6 +255,138 @@ def build_chest(mat):
 
 # --- ladders ---------------------------------------------------------------------------
 
+class Turned:
+    """Passes faces to a builder after a turn about X and a move, for a part built in place."""
+
+    def __init__(self, b, deg, pivot, to):
+        self.b, self.name, self.pivot, self.to = b, b.name, Vector(pivot), Vector(to)
+        self.c, self.s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+
+    def turn(self, v):
+        return Vector((v[0], v[1] * self.c - v[2] * self.s, v[1] * self.s + v[2] * self.c))
+
+    def face(self, pts, uvs, outward, mat=0):
+        self.b.face([self.turn(Vector(p) - self.pivot) + self.to for p in pts], uvs, self.turn(outward), mat)
+
+
+def build_chest_open(mat):
+    """The chest after looting: lid up, empty inside. The outside faces are the closed chest's own,
+    with the same regions, so the two swap on one spot."""
+    b = MeshBuilder("ChestOpen")
+    bw, bd, bh, t = L.BODY_W / 2, L.BODY_D / 2, L.BODY_H, L.OPEN_WALL
+    fy = L.OPEN_FLOOR_Y
+    for z, us in ((-bd, [1, 0, 0, 1]), (bd, [0, 1, 1, 0])):
+        rect(b, "body_front", [(-bw, 0, z), (bw, 0, z), (bw, bh, z), (-bw, bh, z)], us, [1, 1, 0, 0], (0, 0, z))
+    for sx in (-1, 1):
+        rect(b, "body_side", [(sx * bw, 0, -bd), (sx * bw, 0, bd), (sx * bw, bh, bd), (sx * bw, bh, -bd)],
+             [0, 1, 1, 0], [1, 1, 0, 0], (sx, 0, 0))
+    # Inside: four walls and the floor, then the rim round the top.
+    iw, idp = bw - t, bd - t
+    for z in (-idp, idp):
+        swatch(b, [(-iw, fy, z), (iw, fy, z), (iw, bh, z), (-iw, bh, z)], "in_side", (0, 0, -z))
+    for sx in (-1, 1):
+        swatch(b, [(sx * iw, fy, -idp), (sx * iw, fy, idp), (sx * iw, bh, idp), (sx * iw, bh, -idp)], "in_side", (-sx, 0, 0))
+    swatch(b, [(-iw, fy, -idp), (iw, fy, -idp), (iw, fy, idp), (-iw, fy, idp)], "in_side", (0, 1, 0))
+    for z0, z1 in ((-bd, -idp), (idp, bd)):
+        swatch(b, [(-bw, bh, z0), (bw, bh, z0), (bw, bh, z1), (-bw, bh, z1)], "rim", (0, 1, 0))
+    for x0, x1 in ((-bw, -iw), (iw, bw)):
+        rect(b, "rim", [(x0, bh, -idp), (x1, bh, -idp), (x1, bh, idp), (x0, bh, idp)],
+             [0, 0, 0.6, 0.6], [0, 1, 1, 0], (0, 1, 0))
+    # Straps on the body: front and back, capped level with the rim.
+    bx, by, bwid, _ = L.REGIONS["band"]
+    sx_, sy_, swid, _ = L.REGIONS["band_side"]
+    rows, hw = L.BAND_ROWS, L.BAND_W / 2
+    top = rows[0] + bh * L.PPM
+    for c in (-L.BAND_X, L.BAND_X):
+        for zo, zi in ((-L.BAND_OUT, -bd), (L.BAND_OUT, bd)):
+            b.face([(c - hw, 0, zo), (c + hw, 0, zo), (c + hw, bh, zo), (c - hw, bh, zo)],
+                   [(bx, by), (bx + bwid, by), (bx + bwid, by + top), (bx, by + top)], (0, 0, zo))
+            b.face([(c - hw, bh, zo), (c + hw, bh, zo), (c + hw, bh, zi), (c - hw, bh, zi)],
+                   [(bx, by + 1), (bx + bwid, by + 1), (bx + bwid, by + 2), (bx, by + 2)], (0, 1, 0))
+            for side in (-1, 1):
+                x = c + side * hw
+                b.face([(x, 0, zo), (x, bh, zo), (x, bh, zi), (x, 0, zi)],
+                       [(sx_, sy_), (sx_, sy_ + top), (sx_ + swid, sy_ + top), (sx_ + swid, sy_)], (side, 0, 0))
+    # Lock plate, the part of the clasp below the seam.
+    cw2, (y0, y1), (zf, zb) = L.CLASP_W / 2, L.CLASP_Y, L.CLASP_Z
+    cut = (y1 - bh) / (y1 - y0)
+    rect(b, "clasp", [(-cw2, y0, zf), (cw2, y0, zf), (cw2, bh, zf), (-cw2, bh, zf)], [1, 0, 0, 1], [1, 1, cut, cut], (0, 0, -1))
+    for sx in (-1, 1):
+        rect(b, "clasp_edge", [(sx * cw2, y0, zf), (sx * cw2, y0, zb), (sx * cw2, bh, zb), (sx * cw2, bh, zf)],
+             [0, 1, 1, 0], [1, 1, cut, cut], (sx, 0, 0))
+    rect(b, "clasp_edge", [(-cw2, bh, zf), (cw2, bh, zf), (cw2, bh, zb), (-cw2, bh, zb)], [0, 0, 1, 1], [0, 1, 1, 0], (0, 1, 0))
+    build_open_lid(b)
+    return b.build(mat)
+
+
+def build_open_lid(b):
+    """The closed lid turned up about its back lower edge. Turning a point (y, z) by +a about X
+    sends -Z (the lid's front) up."""
+    prof, ld, bh, t = L.lid_profile(), L.LID_D / 2, L.BODY_H, L.OPEN_WALL
+    deg = 90.0 + L.OPEN_LEAN_DEG
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    band = L.band_profile()
+    # How far back the turned lid reaches from its hinge, straps included.
+    back = max((y - bh) * s + (z - ld) * c for z, y in list(prof) + band[1:5])
+    low = min((y - bh) * c - (z - ld) * s for z, y in prof)
+    lid = Turned(b, deg, (0, bh, ld), (0, bh - low, L.OPEN_BACK_Z - back))
+    lw = L.LID_W / 2
+    x, y, w, _ = L.REGIONS["lid"]
+    for k, ((z0, y0), (z1, y1)) in enumerate(zip(prof, prof[1:])):
+        lid.face([(-lw, y0, z0), (lw, y0, z0), (lw, y1, z1), (-lw, y1, z1)],
+                 [(x, y + L.LID_ROWS[k]), (x + w, y + L.LID_ROWS[k]), (x + w, y + L.LID_ROWS[k + 1]), (x, y + L.LID_ROWS[k + 1])],
+                 (0, z1 - z0, -(y1 - y0)))
+    cx, cy, cw, ch = L.REGIONS["lid_cap"]
+    for sx in (-1, 1):
+        lid.face([(sx * lw, py, pz) for pz, py in prof],
+                 [(cx + (pz + ld) / L.LID_D * cw, cy + (L.LID_TOP - py) / (L.LID_TOP - bh) * ch) for pz, py in prof], (sx, 0, 0))
+    # Hollow underside: the rim, four short walls and the boards of the top seen from inside.
+    iw, idp, deep = lw - t, ld - t, L.LID_SIDE_TOP
+    for z0, z1 in ((-ld, -idp), (idp, ld)):
+        rect(lid, "rim", [(-lw, bh, z0), (lw, bh, z0), (lw, bh, z1), (-lw, bh, z1)], [0, 1, 1, 0], [0, 0, 1, 1], (0, -1, 0))
+    for x0, x1 in ((-lw, -iw), (iw, lw)):
+        rect(lid, "rim", [(x0, bh, -idp), (x1, bh, -idp), (x1, bh, idp), (x0, bh, idp)], [0, 0, 0.6, 0.6], [0, 1, 1, 0], (0, -1, 0))
+    for z in (-idp, idp):
+        rect(lid, "in_wide", [(-iw, bh, z), (iw, bh, z), (iw, deep, z), (-iw, deep, z)], [0, 0.94, 0.94, 0], [0, 0, 0.2, 0.2], (0, 0, -z))
+    for sx in (-1, 1):
+        rect(lid, "in_wide", [(sx * iw, bh, -idp), (sx * iw, bh, idp), (sx * iw, deep, idp), (sx * iw, deep, -idp)],
+             [0, 0.55, 0.55, 0], [0, 0, 0.2, 0.2], (-sx, 0, 0))
+    rect(lid, "in_wide", [(-iw, deep, -idp), (iw, deep, -idp), (iw, deep, idp), (-iw, deep, idp)], [0, 0.94, 0.94, 0], [0, 0, 0.87, 0.87], (0, -1, 0))
+    # Straps over the lid.
+    inner = offset_path(band, -L.BAND_T)
+    band = [(z, max(y, bh)) for z, y in band]
+    inner = [(z, max(y, bh)) for z, y in inner]
+    rows = list(L.BAND_ROWS)
+    rows[0] += round(bh * L.PPM)
+    rows[-1] -= round(bh * L.PPM)
+    bx, by, bwid, _ = L.REGIONS["band"]
+    sx_, sy_, swid, _ = L.REGIONS["band_side"]
+    hw = L.BAND_W / 2
+    for c0 in (-L.BAND_X, L.BAND_X):
+        for k in range(len(band) - 1):
+            (z0, y0), (z1, y1) = band[k], band[k + 1]
+            (iz0, iy0), (iz1, iy1) = inner[k], inner[k + 1]
+            lid.face([(c0 - hw, y0, z0), (c0 + hw, y0, z0), (c0 + hw, y1, z1), (c0 - hw, y1, z1)],
+                     [(bx, by + rows[k]), (bx + bwid, by + rows[k]), (bx + bwid, by + rows[k + 1]), (bx, by + rows[k + 1])],
+                     (0, z1 - z0, -(y1 - y0)))
+            for side in (-1, 1):
+                sxp = c0 + side * hw
+                lid.face([(sxp, y0, z0), (sxp, y1, z1), (sxp, iy1, iz1), (sxp, iy0, iz0)],
+                         [(sx_, sy_ + rows[k]), (sx_, sy_ + rows[k + 1]), (sx_ + swid, sy_ + rows[k + 1]), (sx_ + swid, sy_ + rows[k])],
+                         (side, 0, 0))
+    # Hasp: the clasp's upper part stays on the lid.
+    cw2, (y0, y1), (zf, zb) = L.CLASP_W / 2, L.CLASP_Y, L.CLASP_Z
+    cut = (y1 - bh) / (y1 - y0)
+    rect(lid, "clasp", [(-cw2, bh, zf), (cw2, bh, zf), (cw2, y1, zf), (-cw2, y1, zf)], [1, 0, 0, 1], [cut, cut, 0, 0], (0, 0, -1))
+    for sx in (-1, 1):
+        rect(lid, "clasp_edge", [(sx * cw2, bh, zf), (sx * cw2, bh, zb), (sx * cw2, y1, zb), (sx * cw2, y1, zf)],
+             [0, 1, 1, 0], [cut, cut, 0, 0], (sx, 0, 0))
+    for yy, sy in ((bh, -1), (y1, 1)):
+        rect(lid, "clasp_edge", [(-cw2, yy, zf), (cw2, yy, zf), (cw2, yy, zb), (-cw2, yy, zb)], [0, 0, 1, 1], [0, 1, 1, 0], (0, sy, 0))
+
+
+# --- ladders ---------------------------------------------------------------------------
+
 def build_ladder(mat, name, height, lean_deg, rung_ys, back_at_top, rail_row0=0.0):
     """Two rails and rungs. Rails lean lean_deg back toward -Z; the rails' back faces reach
     z = back_at_top at the top end. Rail texture rows count from the top end of the long rail."""
@@ -432,6 +564,7 @@ def build_pipe_outlet(mat, void):
 
 
 def build_sluice_lever(mat):
+    """The plate and hub, with the bar and knob as a child whose origin is the hub, so the bar turns alone."""
     b = MeshBuilder("SluiceLever")
     pw, ph, pt = L.LEVER_PLATE[0] / 2, L.LEVER_PLATE[1], L.LEVER_PLATE[2]
     box(b, (-pw, 0, -pt), (pw, ph, 0), "sw_iron", skip=("+z", "-y"),
@@ -441,13 +574,16 @@ def build_sluice_lever(mat):
     box(b, (-hx, py - hy, -pt - hz), (hx, py + hy, -pt), "sw_iron", skip=("+z",))
     tilt = math.radians(L.LEVER_TILT_DEG)
     d = Vector((-math.sin(tilt), math.cos(tilt), 0))
-    pivot = Vector((0, py, -L.LEVER_OFF))
-    tip = pivot + d * L.LEVER_LEN
-    oriented_box(b, pivot, tip, (0, 0, 1), d.cross(Vector((0, 0, 1))), L.LEVER_BAR / 2, "sw_iron",
+    tip = d * L.LEVER_LEN
+    bar = MeshBuilder("Handle")
+    oriented_box(bar, (0, 0, 0), tip, (0, 0, 1), d.cross(Vector((0, 0, 1))), L.LEVER_BAR / 2, "sw_iron",
                  skip_ends=(False, True))
     k = L.LEVER_KNOB / 2
-    box(b, (tip.x - k, tip.y - k, tip.z - k), (tip.x + k, tip.y + k, tip.z + k), "sw_brass")
-    return b.build(mat)
+    box(bar, (tip.x - k, tip.y - k, tip.z - k), (tip.x + k, tip.y + k, tip.z + k), "sw_brass")
+    plate, handle = b.build(mat), bar.build(mat)
+    handle.parent = plate
+    handle.location = to_blender((0, py, -L.LEVER_OFF))
+    return plate
 
 
 def build_gate_bars(mat):
@@ -625,14 +761,15 @@ def void_material():
 
 def export(obj, path):
     bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
+    for part in (obj, *obj.children):
+        part.select_set(True)
     bpy.context.view_layer.objects.active = obj
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True,
                               export_yup=True, export_apply=True, export_materials="EXPORT")
 
 
 def tri_count(obj):
-    return sum(len(p.vertices) - 2 for p in obj.data.polygons)
+    return sum(len(p.vertices) - 2 for part in (obj, *obj.children) for p in part.data.polygons)
 
 
 def main():
@@ -644,7 +781,7 @@ def main():
     top = build_ladder(mat, "LadderTop", L.TOP_H, 0.0, L.TOP_RUNG_YS, back_at_top=-L.RAIL / 2)
     shaft = build_ladder(mat, "LadderShaft", L.SHAFT_H, 0.0, L.SHAFT_RUNG_YS, back_at_top=0.04)
     void = void_material()
-    models = [(chest, "chest.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"), (shaft, "ladder_shaft.glb"),
+    models = [(chest, "chest.glb"), (build_chest_open(mat), "chest_open.glb"), (ladder, "ladder.glb"), (top, "ladder_top.glb"), (shaft, "ladder_shaft.glb"),
               (build_torch_bracket(mat), "torch_bracket.glb"), (build_brazier(mat), "brazier.glb"),
               (build_pipe_outlet(mat, void), "pipe_outlet.glb"), (build_sluice_lever(mat), "sluice_lever.glb"),
               (build_stair_mouth(mat, void), "stair_mouth.glb"),
@@ -657,7 +794,8 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for obj, file in models:
         export(obj, OUT_DIR / file)
-        pts = [Vector((v.co.x, v.co.z, -v.co.y)) for v in obj.data.vertices]  # Godot axes
+        cos = [part.location + v.co for part in (obj, *obj.children) for v in part.data.vertices]
+        pts = [Vector((c.x, c.z, -c.y)) for c in cos]  # Godot axes
         lo = Vector([min(p[i] for p in pts) for i in range(3)])
         hi = Vector([max(p[i] for p in pts) for i in range(3)])
         print(f"[build] {file}: tris {tri_count(obj)}, min ({lo.x:.3f}, {lo.y:.3f}, {lo.z:.3f}) "

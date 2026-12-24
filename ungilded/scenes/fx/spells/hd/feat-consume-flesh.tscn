@@ -56,9 +56,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -81,9 +81,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -106,9 +106,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -131,9 +131,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -156,9 +156,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -181,9 +181,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -206,9 +206,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -231,9 +231,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -256,9 +256,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -316,9 +316,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -341,9 +341,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -366,9 +366,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -391,9 +391,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -416,9 +416,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -441,9 +441,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -466,9 +466,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -491,9 +491,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -516,9 +516,9 @@ resource_local_to_scene = true
 render_priority = 10
 shader = ExtResource("5_1t6j4")
 shader_parameter/noise = ExtResource("3_jcxr4")
-shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
-shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
-shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/dark = Color(0.52, 0.4, 0.29, 1)
+shader_parameter/mid = Color(0.9, 0.8, 0.62, 1)
+shader_parameter/bright = Color(1, 0.98, 0.9, 1)
 shader_parameter/energy = null
 shader_parameter/rim = 0.35
 shader_parameter/vein = 0.05
@@ -1325,7 +1325,7 @@ _data = {
 &"play": SubResource("Animation_v4vx4")
 }
 
-[node name="FeatConsumeFlesh" type="Node3D" unique_id=832724530 node_paths=PackedStringArray("Effect")]
+[node name="FeatConsumeFlesh" type="Node3D" unique_id=661932953 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_4s10u")
 Family = "feat-consume-flesh"
 Effect = NodePath("Effect")
@@ -1341,187 +1341,187 @@ Veil = 0.3
 HoldAt = 0.12
 Lifetime = 1.95
 
-[node name="Effect" type="Node3D" parent="." unique_id=1208415728]
+[node name="Effect" type="Node3D" parent="." unique_id=1202504429]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1030035025]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=895753955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_j4us5")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_wfajh")
 
-[node name="Pattern" type="MeshInstance3D" parent="Effect" unique_id=670413360]
+[node name="Pattern" type="MeshInstance3D" parent="Effect" unique_id=180253454]
 transform = Transform3D(0.94905573, 0, -0.3151083, 0, 1, 0, 0.3151083, 0, 0.94905573, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_2spkk")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_dhxlu")
 
-[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=879521733]
+[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=243143740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
 light_color = Color(0.91999996, 0.164, 0.164, 1)
 light_energy = 0.0
 omni_range = 2.47
 omni_attenuation = 0.9
 
-[node name="Head" type="Node3D" parent="Effect" unique_id=62617719]
+[node name="Head" type="Node3D" parent="Effect" unique_id=721129193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.15)
 
-[node name="Hinge0" type="Node3D" parent="Effect/Head" unique_id=922772895]
+[node name="Hinge0" type="Node3D" parent="Effect/Head" unique_id=1546341290]
 
-[node name="Row" type="Node3D" parent="Effect/Head/Hinge0" unique_id=1947482484]
+[node name="Row" type="Node3D" parent="Effect/Head/Hinge0" unique_id=1144413820]
 
-[node name="Tooth00" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=995342879]
+[node name="Tooth00" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1797714958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_4e78y")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_jddar")
 
-[node name="Tooth01" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1708549123]
+[node name="Tooth01" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=947918776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_t0wsb")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_uhrqd")
 
-[node name="Tooth02" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1119407765]
+[node name="Tooth02" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1445978170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_5vpsa")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_xvjr4")
 
-[node name="Tooth03" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1502355661]
+[node name="Tooth03" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=854171872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_otcdq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_u3rxf")
 
-[node name="Tooth04" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=958504169]
+[node name="Tooth04" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=79315574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7962796e-17, 0, 0.62)
 material_override = SubResource("ShaderMaterial_yxw42")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_1dapb")
 
-[node name="Tooth05" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=511300911]
+[node name="Tooth05" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=2062095093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_n2abg")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_jd321")
 
-[node name="Tooth06" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=686119635]
+[node name="Tooth06" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=796494844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_r2g23")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_c7ij5")
 
-[node name="Tooth07" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=50672063]
+[node name="Tooth07" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=409523964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_7wf8e")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4moe1")
 
-[node name="Tooth08" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1631789367]
+[node name="Tooth08" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=467788027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_7fubv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_b43a6")
 
-[node name="Gum0" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=812604582]
+[node name="Gum0" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1029227536]
 material_override = SubResource("ShaderMaterial_2belf")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_setlq")
 
-[node name="Hinge1" type="Node3D" parent="Effect/Head" unique_id=409133069]
+[node name="Hinge1" type="Node3D" parent="Effect/Head" unique_id=1924719948]
 
-[node name="Row" type="Node3D" parent="Effect/Head/Hinge1" unique_id=314312090]
+[node name="Row" type="Node3D" parent="Effect/Head/Hinge1" unique_id=421211179]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Tooth10" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1217179597]
+[node name="Tooth10" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=957015078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_glt48")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_c0kys")
 
-[node name="Tooth11" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=62197008]
+[node name="Tooth11" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1236001568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_1ghxv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_a3rfy")
 
-[node name="Tooth12" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1591375071]
+[node name="Tooth12" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1234970655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_nypyu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_s3wqg")
 
-[node name="Tooth13" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1383600835]
+[node name="Tooth13" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1670393059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_u8ycu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_aco3w")
 
-[node name="Tooth14" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=505990450]
+[node name="Tooth14" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=7323794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7962796e-17, 0, 0.62)
 material_override = SubResource("ShaderMaterial_gauns")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_m5rdl")
 
-[node name="Tooth15" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1213657580]
+[node name="Tooth15" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1126338480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_0sk8l")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_pxysu")
 
-[node name="Tooth16" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=903596426]
+[node name="Tooth16" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1787267750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_k1td1")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_pxwpc")
 
-[node name="Tooth17" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=2129505036]
+[node name="Tooth17" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1013295355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_uh3cu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4igd5")
 
-[node name="Tooth18" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1452216828]
+[node name="Tooth18" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=250698919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_txaj0")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_3eo84")
 
-[node name="Gum1" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1130050844]
+[node name="Gum1" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1704309621]
 material_override = SubResource("ShaderMaterial_qq6at")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_x5ku3")
 
-[node name="Snap0" type="MeshInstance3D" parent="Effect" unique_id=701437439]
+[node name="Snap0" type="MeshInstance3D" parent="Effect" unique_id=1125552897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 material_override = SubResource("ShaderMaterial_5b8my")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_orxbd")
 
-[node name="Drops0" type="GPUParticles3D" parent="Effect" unique_id=1602643531]
+[node name="Drops0" type="GPUParticles3D" parent="Effect" unique_id=1310478521]
 material_override = SubResource("ShaderMaterial_ieux1")
 emitting = false
 amount = 22
@@ -1537,14 +1537,14 @@ draw_pass_1 = SubResource("QuadMesh_f5qxg")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Snap1" type="MeshInstance3D" parent="Effect" unique_id=1911519069]
+[node name="Snap1" type="MeshInstance3D" parent="Effect" unique_id=361734361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 material_override = SubResource("ShaderMaterial_4mbot")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_uvtns")
 
-[node name="Drops1" type="GPUParticles3D" parent="Effect" unique_id=2045900668]
+[node name="Drops1" type="GPUParticles3D" parent="Effect" unique_id=1022413846]
 material_override = SubResource("ShaderMaterial_h2seq")
 emitting = false
 amount = 22
@@ -1560,14 +1560,14 @@ draw_pass_1 = SubResource("QuadMesh_yqldb")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Snap2" type="MeshInstance3D" parent="Effect" unique_id=1138769749]
+[node name="Snap2" type="MeshInstance3D" parent="Effect" unique_id=730380903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 material_override = SubResource("ShaderMaterial_j7mkg")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_87a8g")
 
-[node name="Drops2" type="GPUParticles3D" parent="Effect" unique_id=981166833]
+[node name="Drops2" type="GPUParticles3D" parent="Effect" unique_id=1547526618]
 material_override = SubResource("ShaderMaterial_i780p")
 emitting = false
 amount = 22
@@ -1583,25 +1583,25 @@ draw_pass_1 = SubResource("QuadMesh_jy6ni")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Pool" type="MeshInstance3D" parent="Effect" unique_id=1144041005]
+[node name="Pool" type="MeshInstance3D" parent="Effect" unique_id=1025621099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_ml2j5")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_wf6vl")
 
-[node name="Sign" type="MeshInstance3D" parent="Effect" unique_id=792182790]
+[node name="Sign" type="MeshInstance3D" parent="Effect" unique_id=171562105]
 material_override = SubResource("ShaderMaterial_o7paw")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_05gie")
 
-[node name="SignLight" type="MeshInstance3D" parent="Effect" unique_id=633224900]
+[node name="SignLight" type="MeshInstance3D" parent="Effect" unique_id=1180562358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 material_override = SubResource("ShaderMaterial_7m3am")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_8cs1a")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=877372221]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2013593370]
 libraries/ = SubResource("AnimationLibrary_y6xj7")

@@ -43,6 +43,7 @@ public partial class SpriteRow : Sprite3D
     public void Follow(Sprite3D leader, StringName clip, int frame, Camera3D? camera)
     {
         Layers = leader.Layers;
+        VisibilityRangeBegin = leader.VisibilityRangeBegin;
         PixelSize = leader.PixelSize;
         FlipH = leader.FlipH;
         Offset = leader.Offset;

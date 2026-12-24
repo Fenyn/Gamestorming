@@ -662,7 +662,7 @@ _data = {
 &"play": SubResource("Animation_6xid7")
 }
 
-[node name="SpellAdmonishing Ray" type="Node3D" unique_id=933356485 node_paths=PackedStringArray("Effect")]
+[node name="SpellAdmonishing Ray" type="Node3D" unique_id=1951192420 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_6xwht")
 Family = "admonishing-ray"
 EmissionSeconds = 0.1
@@ -674,51 +674,51 @@ Draws = Array[NodePath]([NodePath("Effect/AdmonitionRay0"), NodePath("Effect/Adm
 Lights = Array[NodePath]([NodePath("Effect/AdmonitionLight")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=1140877854]
+[node name="Effect" type="Node3D" parent="." unique_id=455131436]
 
-[node name="AdmonitionRay0" type="MeshInstance3D" parent="Effect" unique_id=1700099034]
+[node name="AdmonitionRay0" type="MeshInstance3D" parent="Effect" unique_id=547322353]
 visible = false
 material_override = SubResource("StandardMaterial3D_75axp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_o3cts")
 
-[node name="AdmonitionRay1" type="MeshInstance3D" parent="Effect" unique_id=447666064]
+[node name="AdmonitionRay1" type="MeshInstance3D" parent="Effect" unique_id=2003599564]
 visible = false
 material_override = SubResource("StandardMaterial3D_d0nmj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_y6rao")
 
-[node name="AdmonitionStop0_0" type="MeshInstance3D" parent="Effect" unique_id=1905676777]
+[node name="AdmonitionStop0_0" type="MeshInstance3D" parent="Effect" unique_id=924413426]
 visible = false
 material_override = SubResource("StandardMaterial3D_ygqux")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1wi62")
 
-[node name="AdmonitionStop0_1" type="MeshInstance3D" parent="Effect" unique_id=310353357]
+[node name="AdmonitionStop0_1" type="MeshInstance3D" parent="Effect" unique_id=1308026806]
 visible = false
 material_override = SubResource("StandardMaterial3D_3bcov")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6lrvt")
 
-[node name="AdmonitionStop1_0" type="MeshInstance3D" parent="Effect" unique_id=615327613]
+[node name="AdmonitionStop1_0" type="MeshInstance3D" parent="Effect" unique_id=801278482]
 visible = false
 material_override = SubResource("StandardMaterial3D_wmtmk")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3mluo")
 
-[node name="AdmonitionStop1_1" type="MeshInstance3D" parent="Effect" unique_id=239078007]
+[node name="AdmonitionStop1_1" type="MeshInstance3D" parent="Effect" unique_id=1898502102]
 visible = false
 material_override = SubResource("StandardMaterial3D_r08js")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_k5ure")
 
-[node name="AdmonitionContact" type="MeshInstance3D" parent="Effect" unique_id=292764120]
+[node name="AdmonitionContact" type="MeshInstance3D" parent="Effect" unique_id=1235972668]
 visible = false
 material_override = SubResource("StandardMaterial3D_ng0vj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yqv51")
 
-[node name="AdmonitionDust" type="GPUParticles3D" parent="Effect" unique_id=657971777]
+[node name="AdmonitionDust" type="GPUParticles3D" parent="Effect" unique_id=1717316438]
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_545p4")
 emitting = false
@@ -734,10 +734,10 @@ process_material = SubResource("ParticleProcessMaterial_800se")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="AdmonitionLight" type="OmniLight3D" parent="Effect" unique_id=1642964415]
+[node name="AdmonitionLight" type="OmniLight3D" parent="Effect" unique_id=216639050]
 light_color = Color(1, 0.83, 0.4, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1516577446]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1577296971]
 libraries/ = SubResource("AnimationLibrary_w682p")

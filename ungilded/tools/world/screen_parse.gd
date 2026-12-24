@@ -258,14 +258,21 @@ static func _parse_roam(h: Dictionary, value: String, line: String, line_no: int
 
 static func _parse_pack(h: Dictionary, value: String, line: String, line_no: int) -> Dictionary:
 	var pw := value.split(" ", false)
-	var from := Vector2i(-1, -1)
-	if pw.size() >= 7 and pw[pw.size() - 3] == "from":
-		if not pw[pw.size() - 2].is_valid_int() or not pw[pw.size() - 1].is_valid_int():
-			return ScreenText.fail(line_no, "pack from needs two integers, got '%s'" % line)
-		from = Vector2i(int(pw[pw.size() - 2]), int(pw[pw.size() - 1]))
-		pw.resize(pw.size() - 3)
+	var from: Array[Vector2i] = []
+	var at := pw.find("from")
+	if at >= 0:
+		var numbers := pw.slice(at + 1)
+		if numbers.is_empty() or numbers.size() % 2 != 0 or Array(numbers).any(func(n): return not n.is_valid_int()):
+			return ScreenText.fail(line_no, "pack from needs two integers for each grate, got '%s'" % line)
+		for i in range(0, numbers.size(), 2):
+			from.append(Vector2i(int(numbers[i]), int(numbers[i + 1])))
+		pw.resize(at)
+	var mode := 0
+	if pw.size() > 4 and ScreenText.PACK_MODES.find(pw[pw.size() - 1]) > 0:
+		mode = ScreenText.PACK_MODES.find(pw[pw.size() - 1])
+		pw.resize(pw.size() - 1)
 	if pw.size() < 4 or pw.size() > 5:
-		return ScreenText.fail(line_no, "expected 'pack: <x> <y> <creature> <spot> [<n|e|s|w>] [from <x> <y>]', got '%s'" % line)
+		return ScreenText.fail(line_no, "expected 'pack: <x> <y> <creature> <spot> [<n|e|s|w>] [story|tutorial] [from <x> <y> ...]', got '%s'" % line)
 	if not pw[0].is_valid_int() or not pw[1].is_valid_int():
 		return ScreenText.fail(line_no, "pack x and y must be integers, got '%s %s'" % [pw[0], pw[1]])
 	if not ScreenText.PACK_CREATURES.has(pw[2]):
@@ -277,5 +284,5 @@ static func _parse_pack(h: Dictionary, value: String, line: String, line_no: int
 		facing = ScreenText.FACES.find(pw[4])
 		if facing < 0:
 			return ScreenText.fail(line_no, "pack facing must be n, e, s or w, got '%s'" % pw[4])
-	h.packs.append({"x": int(pw[0]), "y": int(pw[1]), "creature": pw[2], "spot": pw[3], "facing": facing, "from": from, "line": line_no})
+	h.packs.append({"x": int(pw[0]), "y": int(pw[1]), "creature": pw[2], "spot": pw[3], "facing": facing, "mode": mode, "from": from, "line": line_no})
 	return {}

@@ -1,0 +1,39 @@
+screen: s2_ribbed_tunnel
+biome: sewer
+seed: 61012
+start: A
+yaw: 0
+exit: A -> s1_drop_tunnel:B
+exit: B -> s4_junction:A
+exit: C -> s3_lower_walkway:A
+spot: 1 cross scene2_rat_encounter 2x1
+spot: 2 chest chest_s2_east
+roam: 6 4 first 1
+roam: 18 4 first 2
+pack: 7 7 sewer_rat 1
+
+##########################
+##########################
+##..#..#..#..#..#..#..####
+#.......................2#
+B........................#
+#........................#
+~~~~~~~~~~=~~~~~~~~~~~~~~~
+#~1.....................##
+#~..###############...####
+#~..###############.C.####
+#~..######################
+#~A.######################
+
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc

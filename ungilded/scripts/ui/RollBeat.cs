@@ -12,12 +12,13 @@ public sealed record RollBeat(RollStage Stage, RollPace Pace, bool Freeze)
 {
     /// <summary>The party's own rolls, natural 20s and 1s, critical results and rolls that trigger a
     /// reaction get the full beat. A critical success adds the freeze. Other enemy rolls get the
-    /// short beat, and a disabled dice reveal shows only the settled row.</summary>
+    /// short beat, and a disabled dice reveal shows only the settled row. A save gets the short beat
+    /// too, since an area makes every fighter in it roll one, and so does a result with no die.</summary>
     public static RollBeat For(CombatRoll roll, bool reveal, bool reaction = false)
     {
         var stage = roll.DcMasked ? RollStage.CentreStage : RollStage.DegreeTrack;
         if (!reveal) return new(stage, RollPace.Settled, false);
-        bool full = !roll.EnemyRoll || roll.Die is 1 or 20 || roll.Critical || reaction;
+        bool full = roll.HasDie && (reaction || !roll.IsSave && (!roll.EnemyRoll || roll.Die is 1 or 20 || roll.Critical));
         return new(stage, full ? RollPace.Full : RollPace.Short, full && roll.Degree == "CriticalSuccess");
     }
 }

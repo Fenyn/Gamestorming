@@ -90,6 +90,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// <summary>The clip the body stands or walks with right now.</summary>
     private StringName StanceClip(EnemySpriteDefinition definition)
     {
+        if (Lying != LyingPose.None) return LyingClip(definition);
         if (ViewsActive) return ViewClip(definition);
         var ease = _moving ? definition.EaseMoveAnimation : definition.EaseIdleAnimation;
         if (_atEase && definition.Frames?.HasAnimation(ease) == true) return ease;
@@ -232,6 +233,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _swing.Stop();
         _enemyAnimation.Clear();
         _enemyActing = _gripShown = _holding = false;
+        Lying = LyingPose.None;
         _moveClip = "";
         _enemyDefinition = definition;
         Texture = null;
@@ -257,6 +259,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
                 * definition.PixelSize + definition.VisualElevationMetres;
         ApplyFacing();
         BuildRows(definition);
+        ConfigureCoat();
     }
 
     /// <summary>Play any authored clip. Missing movement clips fall back to the authored idle.</summary>
@@ -317,6 +320,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             if (_enemyDefinition == null || WaitForLanding(delta)) return;
             WaitForGrip(delta);
+            TickCoat(delta);
             var previous = _enemyAnimation.Texture;
             _enemyAnimation.Tick(delta * (_enemyActing ? AnimationSpeed * _hurtSpeed : AnimationSpeed));
             if (_enemyActing && !_enemyAnimation.Playing)

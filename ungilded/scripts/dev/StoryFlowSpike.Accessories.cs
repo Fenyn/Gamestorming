@@ -8,44 +8,28 @@ using Ungilded.Story;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Accessory checks: during the director run the Player wears the spectacles on every line after
-/// the spectacles scene's cue and the Friend only between his two cues; on a worn portrait the overlay shows
-/// the face's frame and flip on every sampled frame.
+/// Accessory checks: during the director run the Player carries the book on every line from the body
+/// scene's cue on, and no portrait shows an accessory; on a worn portrait the overlay shows the face's
+/// frame and flip on every sampled frame.
 /// </summary>
 public partial class StoryFlowSpike
 {
     /// <summary>Seconds the frame check samples a worn portrait while it talks and then rests.</summary>
     [Export] public float AccessorySampleSeconds { get; set; } = 3f;
 
-    private const string RatsAppearId = "s4_spectacles";
-    private const string AfterRatsAppearId = "tutorial_scene4_dead_truthseeker";
+    private const string BodySceneId = "tutorial_scene4_dead_truthseeker";
     private const string Player = "The Player";
     private const string Friend = "The Friend";
-    private const string Spectacles = "spectacles";
+    private const string Book = "book";
 
-    /// <summary>The start of the Friend's one line with the spectacles on.</summary>
-    private const string FriendWearsText = "The glass...";
+    /// <summary>An accessory with portrait art. The story has none now; the overlay check wears it.</summary>
+    private const string WornAccessory = "spectacles";
 
-    private sealed record WornFace(string Sequence, DialogueLine Line, bool Shown);
+    /// <summary>The book's carrier as each line of a sequence starts.</summary>
+    private sealed record Carrier(string Sequence, int Line, AccessoryState Friend, AccessoryState Player);
 
-    /// <summary>The spectacles' carrier as each line of a sequence starts: (line, Friend, Player).</summary>
-    private sealed record Carrier(string Sequence, int Line, AccessoryState Friend, AccessoryState Player, bool? PlayerActorGlows);
-
-    /// <summary>The spectacles scene, lines 1 to 10: they glow in the Friend's satchel, he puts them on,
-    /// takes them off, hands them over, and the Player puts them on.</summary>
-    private static readonly (AccessoryState Friend, AccessoryState Player)[] RatsAppearCarriers =
-    {
-        (AccessoryState.Carried, AccessoryState.Hidden),
-        (AccessoryState.Worn, AccessoryState.Hidden),
-        (AccessoryState.Worn, AccessoryState.Hidden),
-        (AccessoryState.Carried, AccessoryState.Hidden),
-        (AccessoryState.Carried, AccessoryState.Hidden),
-        (AccessoryState.Hidden, AccessoryState.Carried),
-        (AccessoryState.Hidden, AccessoryState.Carried),
-        (AccessoryState.Hidden, AccessoryState.Carried),
-        (AccessoryState.Hidden, AccessoryState.Carried),
-        (AccessoryState.Hidden, AccessoryState.Worn),
-    };
+    /// <summary>The body scene's line, from 1, that wakes the book.</summary>
+    private int BookLine => SequenceOf(BodySceneId).Lines.ToList().FindIndex(l => l.AccessoryCues.Count > 0) + 1;
 
     private static List<Carrier> RecordCarriers(PrologueDirector director, Func<PrologueBeat?> beat)
     {
@@ -53,79 +37,48 @@ public partial class StoryFlowSpike
         director.Dialogue.LineStarted += line =>
         {
             if (beat()?.Sequence is not { } sequence) return;
-            bool? glows = director.LiveSet is { } set && set.Speakers.TryGetValue(Player, out var id)
-                && set.Actors.FirstOrDefault(a => a.Name == id) is { Visible: true } actor ? actor.GlowOn : null;
             carriers.Add(new Carrier(sequence.Id, sequence.Lines.IndexOf(line) + 1,
-                director.Wardrobe.StateOf(Friend, Spectacles), director.Wardrobe.StateOf(Player, Spectacles), glows));
+                director.Wardrobe.StateOf(Friend, Book), director.Wardrobe.StateOf(Player, Book)));
         };
         return carriers;
     }
 
     private void CheckCarriers(List<Carrier> carriers)
     {
-        var before = carriers.TakeWhile(c => c.Sequence != RatsAppearId).ToList();
-        Check($"no one carries the spectacles in view before the spectacles scene ({before.Count} lines)",
-            before.Count > 0 && before.All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Hidden));
-        var scene3b = carriers.Where(c => c.Sequence == RatsAppearId).ToList();
-        Check($"Scene 3b: {scene3b.Count} lines of {RatsAppearCarriers.Length}", scene3b.Count == RatsAppearCarriers.Length);
-        foreach (var c in scene3b)
-        {
-            var (friend, player) = RatsAppearCarriers[c.Line - 1];
-            Check($"Scene 3b line {c.Line}: the Friend {c.Friend} (expected {friend}), the Player {c.Player} (expected {player})",
-                c.Friend == friend && c.Player == player);
-        }
-        int after = carriers.FindLastIndex(c => c.Sequence == RatsAppearId) + 1;
-        var later = carriers.Skip(after).Where(c => c.PlayerActorGlows != null).ToList();
-        // Since the Field beat no line of the Prologue list plays on a set; cutscene_spike covers the sets.
-        Check($"the Player's cutscene actor glows on all {later.Count} set lines after Scene 3b",
-            later.All(c => c.PlayerActorGlows == true));
+        int wake = carriers.FindIndex(c => c.Sequence == BodySceneId && c.Line == BookLine);
+        Check($"the body scene wakes the book (line {BookLine})", BookLine > 0 && wake > 0);
+        if (wake < 0) return;
+        Check($"no one carries the book on the {wake} lines before it wakes",
+            carriers.Take(wake).All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Hidden));
+        var later = carriers.Skip(wake).ToList();
+        Check($"the Player carries the book on all {later.Count} lines from then on",
+            later.All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Carried));
     }
 
-    private static List<WornFace> RecordWornFaces(PrologueDirector director, Func<PrologueBeat?> beat)
+    /// <summary>Count the spoken lines whose portrait shows an accessory: the book has no portrait art.</summary>
+    private static List<string> RecordWornFaces(PrologueDirector director)
     {
-        var faces = new List<WornFace>();
+        var worn = new List<string>();
         director.Dialogue.LineStarted += line =>
         {
-            if (line.IsNarration) return;
-            faces.Add(new WornFace(beat()?.Sequence?.Id ?? "", line, director.Dialogue.SpeakerPortrait?.OverlayShown == true));
+            if (!line.IsNarration && director.Dialogue.SpeakerPortrait?.OverlayShown == true) worn.Add(line.Text);
         };
-        return faces;
+        return worn;
     }
 
-    private void CheckWornFaces(PrologueDirector director, List<WornFace> faces)
-    {
-        var order = director.Beats.Where(b => b.Sequence != null).Select(b => b.Sequence!.Id).ToList();
-        int cue = order.IndexOf(RatsAppearId);
-        bool PlayerWears(WornFace f) => order.IndexOf(f.Sequence) > cue;
-        bool FriendWears(WornFace f) => f.Sequence == RatsAppearId && f.Line.Text.StartsWith(FriendWearsText);
+    private void CheckWornFaces(List<string> worn) =>
+        Check($"no portrait shows an accessory ({worn.Count} do)", worn.Count == 0);
 
-        var player = faces.Where(f => f.Line.Speaker == Player).ToList();
-        int after = player.Count(PlayerWears);
-        Check($"the Player's spectacles show on all {after} lines after the 3b cue",
-            after > 0 && player.Where(PlayerWears).All(f => f.Shown));
-        Check("the Player's spectacles show on no line before the 3b cue",
-            player.Where(f => !PlayerWears(f)).All(f => !f.Shown));
-
-        var friend = faces.Where(f => f.Line.Speaker == Friend).ToList();
-        Check($"the Friend wears the spectacles on \"{FriendWearsText}\"", friend.Any(f => FriendWears(f) && f.Shown));
-        int takenOff = friend.FindIndex(FriendWears) + 1;
-        Check($"the Friend's spectacles are hidden on all {friend.Count - takenOff} lines after he takes them off",
-            takenOff > 0 && friend.Skip(takenOff).All(f => !f.Shown));
-        Check("the Friend wears nothing before his 3b cue", friend.Take(Math.Max(takenOff - 1, 0)).All(f => !f.Shown));
-        Check("after the run the Player still wears the spectacles and the Friend does not",
-            director.Wardrobe.IsWearing(Player, Spectacles) && !director.Wardrobe.IsWearing(Friend, Spectacles));
-    }
-
-    /// <summary>After the 3b cue, the Player's overlay shows the face's atlas region and flip on every frame.</summary>
+    /// <summary>While the Player wears an accessory, the overlay shows the face's atlas region and flip on every frame.</summary>
     private async Task CheckAccessoryFrames()
     {
         var director = PrologueScene!.Instantiate<PrologueDirector>();
         director.AutoStart = false;
         AddChild(director);
         var box = director.Dialogue;
-        await PlayThrough(box, SequenceOf(RatsAppearId));
+        director.Wardrobe.Set(Player, WornAccessory, AccessoryState.Worn);
 
-        var play = box.Play(SequenceOf(AfterRatsAppearId));
+        var play = box.Play(SequenceOf(BodySceneId));
         await NextFrame();
         while (box.CurrentLine != null && box.CurrentLine.Speaker != Player)
         {
@@ -149,7 +102,7 @@ public partial class StoryFlowSpike
             }
             regions.Add(face.Region);
         }
-        Check($"the Player's spectacles track the face frame ({samples} samples, {off} off, {regions.Count} frames seen)",
+        Check($"a worn accessory tracks the face frame ({samples} samples, {off} off, {regions.Count} frames seen)",
             samples > 0 && off == 0 && regions.Count > 1);
 
         await PlayThrough(box, play);

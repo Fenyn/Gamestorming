@@ -981,7 +981,7 @@ _data = {
 &"play": SubResource("Animation_crcq5")
 }
 
-[node name="SpellHoly Light" type="Node3D" unique_id=2121639261 node_paths=PackedStringArray("Effect")]
+[node name="SpellHoly Light" type="Node3D" unique_id=1338603365 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_ppt4o")
 Family = "holy-light"
 EmissionSeconds = 0.1
@@ -993,69 +993,69 @@ Draws = Array[NodePath]([NodePath("Effect/HolyRay0"), NodePath("Effect/HolyRay1"
 Lights = Array[NodePath]([NodePath("Effect/HolyLight")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=2108580539]
+[node name="Effect" type="Node3D" parent="." unique_id=1557985484]
 
-[node name="HolyRay0" type="MeshInstance3D" parent="Effect" unique_id=1938130035]
+[node name="HolyRay0" type="MeshInstance3D" parent="Effect" unique_id=493886686]
 visible = false
 material_override = SubResource("StandardMaterial3D_5pmtj")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_y4vqw")
 
-[node name="HolyRay1" type="MeshInstance3D" parent="Effect" unique_id=1997899255]
+[node name="HolyRay1" type="MeshInstance3D" parent="Effect" unique_id=745372108]
 visible = false
 material_override = SubResource("StandardMaterial3D_2iuwr")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tuo6a")
 
-[node name="HolyRay2" type="MeshInstance3D" parent="Effect" unique_id=311680964]
+[node name="HolyRay2" type="MeshInstance3D" parent="Effect" unique_id=1711036038]
 visible = false
 material_override = SubResource("StandardMaterial3D_jbf20")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_1hw0y")
 
-[node name="HolyContact" type="MeshInstance3D" parent="Effect" unique_id=1405241336]
+[node name="HolyContact" type="MeshInstance3D" parent="Effect" unique_id=1313466225]
 visible = false
 material_override = SubResource("StandardMaterial3D_2ugs3")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_sep4r")
 
-[node name="HolyFlame0" type="MeshInstance3D" parent="Effect" unique_id=1466294182]
+[node name="HolyFlame0" type="MeshInstance3D" parent="Effect" unique_id=872061063]
 visible = false
 material_override = SubResource("ShaderMaterial_ska7c")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_i7f40")
 
-[node name="HolyFlame1" type="MeshInstance3D" parent="Effect" unique_id=1112460668]
+[node name="HolyFlame1" type="MeshInstance3D" parent="Effect" unique_id=1987901688]
 visible = false
 material_override = SubResource("ShaderMaterial_um5v7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5nrey")
 
-[node name="HolyFlame2" type="MeshInstance3D" parent="Effect" unique_id=1075202523]
+[node name="HolyFlame2" type="MeshInstance3D" parent="Effect" unique_id=1897661967]
 visible = false
 material_override = SubResource("ShaderMaterial_jt2n4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8fjvp")
 
-[node name="HolyFlame3" type="MeshInstance3D" parent="Effect" unique_id=1173373332]
+[node name="HolyFlame3" type="MeshInstance3D" parent="Effect" unique_id=1877603754]
 visible = false
 material_override = SubResource("ShaderMaterial_2sdj2")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_m1r78")
 
-[node name="HolyFlame4" type="MeshInstance3D" parent="Effect" unique_id=703256623]
+[node name="HolyFlame4" type="MeshInstance3D" parent="Effect" unique_id=1871325919]
 visible = false
 material_override = SubResource("ShaderMaterial_3tcq7")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_npoic")
 
-[node name="HolyFlame5" type="MeshInstance3D" parent="Effect" unique_id=1015149424]
+[node name="HolyFlame5" type="MeshInstance3D" parent="Effect" unique_id=1656074369]
 visible = false
 material_override = SubResource("ShaderMaterial_op7dw")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_a6w5k")
 
-[node name="HolyEmbers" type="GPUParticles3D" parent="Effect" unique_id=1708166742]
+[node name="HolyEmbers" type="GPUParticles3D" parent="Effect" unique_id=2005806547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 sorting_offset = -1.0
 material_override = SubResource("StandardMaterial3D_4y46w")
@@ -1072,10 +1072,10 @@ process_material = SubResource("ParticleProcessMaterial_mu0k0")
 draw_pass_1 = SubResource("ArrayMesh_itufy")
 metadata/timeline_emitter = true
 
-[node name="HolyLight" type="OmniLight3D" parent="Effect" unique_id=1266184941]
+[node name="HolyLight" type="OmniLight3D" parent="Effect" unique_id=353346071]
 light_color = Color(1, 0.83, 0.42, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1054454420]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1267544787]
 libraries/ = SubResource("AnimationLibrary_c614x")

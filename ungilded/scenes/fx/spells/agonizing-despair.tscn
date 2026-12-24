@@ -781,7 +781,7 @@ _data = {
 &"play": SubResource("Animation_e2w1w")
 }
 
-[node name="SpellAgonizing Despair" type="Node3D" unique_id=46532161 node_paths=PackedStringArray("Effect", "GroundAnchor")]
+[node name="SpellAgonizing Despair" type="Node3D" unique_id=750999054 node_paths=PackedStringArray("Effect", "GroundAnchor")]
 script = ExtResource("1_6w2pl")
 Family = "agonizing-despair"
 EmissionSeconds = 0.1
@@ -794,60 +794,60 @@ Draws = Array[NodePath]([NodePath("Effect/Ground/FloorWake0"), NodePath("Effect/
 Lights = Array[NodePath]([NodePath("Effect/DespairContact")])
 Lifetime = 1.2
 
-[node name="Effect" type="Node3D" parent="." unique_id=1057310692]
+[node name="Effect" type="Node3D" parent="." unique_id=231770014]
 
-[node name="Ground" type="Node3D" parent="Effect" unique_id=919660116]
+[node name="Ground" type="Node3D" parent="Effect" unique_id=1830753073]
 
-[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1071369899]
+[node name="FloorWake0" type="MeshInstance3D" parent="Effect/Ground" unique_id=1766158864]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_woxcg")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_a5s4e")
 
-[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=1146001501]
+[node name="FloorWake1" type="MeshInstance3D" parent="Effect/Ground" unique_id=568127151]
 transform = Transform3D(-0.50484604, -0.8632094, -3.7732082e-08, 0, -4.371139e-08, 1, -0.8632094, 0.50484604, 2.2067521e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_f7per")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_i4kfh")
 
-[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=101469581]
+[node name="FloorWake2" type="MeshInstance3D" parent="Effect/Ground" unique_id=195521823]
 transform = Transform3D(-0.490261, 0.87157565, 3.809778e-08, 0, -4.371139e-08, 1, 0.87157565, 0.490261, 2.1429988e-08, 0, 0.025, 0)
 visible = false
 material_override = SubResource("ShaderMaterial_p0bhp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_npwlq")
 
-[node name="DespairCanopy" type="MeshInstance3D" parent="Effect" unique_id=799800842]
+[node name="DespairCanopy" type="MeshInstance3D" parent="Effect" unique_id=787275510]
 transform = Transform3D(0.8525245, -0.52268726, 0, 0.52268726, 0.8525245, 0, 0, 0, 1, 0, 0.15, 0.36)
 visible = false
 material_override = SubResource("ShaderMaterial_wcigy")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6da4k")
 
-[node name="FallingDespair0" type="MeshInstance3D" parent="Effect" unique_id=1756778361]
+[node name="FallingDespair0" type="MeshInstance3D" parent="Effect" unique_id=1925110351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.4)
 visible = false
 material_override = SubResource("ShaderMaterial_ojy7g")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_cwmw6")
 
-[node name="FallingDespair1" type="MeshInstance3D" parent="Effect" unique_id=998618294]
+[node name="FallingDespair1" type="MeshInstance3D" parent="Effect" unique_id=1488501763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.425)
 visible = false
 material_override = SubResource("ShaderMaterial_sq1xo")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_7hfaj")
 
-[node name="FallingDespair2" type="MeshInstance3D" parent="Effect" unique_id=274512761]
+[node name="FallingDespair2" type="MeshInstance3D" parent="Effect" unique_id=641196938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.45)
 visible = false
 material_override = SubResource("ShaderMaterial_w5ay4")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wk0ic")
 
-[node name="DespairAsh" type="GPUParticles3D" parent="Effect" unique_id=1866319678]
+[node name="DespairAsh" type="GPUParticles3D" parent="Effect" unique_id=520458294]
 layers = 2
 material_override = SubResource("StandardMaterial3D_02or5")
 emitting = false
@@ -862,11 +862,11 @@ process_material = SubResource("ParticleProcessMaterial_e7l0l")
 draw_pass_1 = SubResource("ArrayMesh_0cvcu")
 metadata/timeline_emitter = true
 
-[node name="DespairContact" type="OmniLight3D" parent="Effect" unique_id=1796207876]
+[node name="DespairContact" type="OmniLight3D" parent="Effect" unique_id=1210382379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 light_color = Color(0.52, 0.23, 0.6, 1)
 light_energy = 0.0
 omni_range = 2.6
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1157342334]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1255908758]
 libraries/ = SubResource("AnimationLibrary_6oknh")

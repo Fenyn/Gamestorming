@@ -17,7 +17,7 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Combat;
 
 /// <summary>Every lasting aura on the board, drawn on the squares its rules reach: monsters' auras, the heroes' own and
-/// spells such as Bless. It walks with its creature. Auras of one kind that meet are drawn as one. No rules.</summary>
+/// spells such as Bless, and the ice, sand or gas some breaths leave. It walks with its creature. Auras of one kind that meet are drawn as one. No rules.</summary>
 public partial class AuraFieldView : Node3D
 {
     [Export] public PackedScene FieldScene { get; set; } = null!;
@@ -33,13 +33,16 @@ public partial class AuraFieldView : Node3D
         public float From(float x, float y) => new Vector2(x - Square.x - Width * 0.5f, y - Square.y - Width * 0.5f).Length();
     }
 
+    /// <summary>Squares that stay where they were laid.</summary>
+    private readonly record struct Patch(int Id, int Feet, IReadOnlyCollection<PF2eVec> Tiles, PF2eVec Center);
+
     private sealed class Kind
     {
         public AuraField Field = null!;
         public int Drawn;
         public AuraLook Look = null!;
         public readonly List<Source> Sources = new();
-        public readonly List<SpellAura> Placed = new();
+        public readonly List<Patch> Placed = new();
     }
 
     private readonly Dictionary<string, Kind> _kinds = new();
@@ -83,6 +86,9 @@ public partial class AuraFieldView : Node3D
                     if ((aura.AffectsAllies || aura.AffectsEnemies) && units.Any(other => other.Character != owner && Affects(aura, owner, other.Character))
                         && Make(aura.RadiusFeet, aura.BonusAmount < 0 ? AuraLooks.Harmful : AuraLooks.Helpful, aura.AuraId, null) is { } made) yield return made;
             if (feature is LuminescentAuraFeature light && light.IsLit(owner) && Make(light.Feet, AuraLooks.Other, feature.FeatureId, null) is { } glow) yield return glow;
+            if (feature is SacrilegiousAuraFeature profane && profane.IsOn(owner) && Make(profane.RadiusFeet, AuraLooks.Harmful, feature.FeatureId, null) is { } dread) yield return dread;
+            if (feature is HushFeature quiet && Make(quiet.Feet, AuraLooks.Other, feature.FeatureId, null) is { } still) yield return still;
+            if (feature is BalefulGlowFeature head && head.IsLit(owner) && Make(head.BrightFeet, AuraLooks.Other, feature.FeatureId, null) is { } flame) yield return flame;
         }
 
         Emitter? Make(int feet, string plain, string id, IEnumerable<string>? traits)
@@ -93,8 +99,14 @@ public partial class AuraFieldView : Node3D
     private static bool Affects(in AuraEffect aura, ICharacter owner, ICharacter other)
         => (other.TeamId == owner.TeamId ? aura.AffectsAllies : aura.AffectsEnemies) && aura.TargetPredicate?.Invoke(owner, other) != false;
 
+    /// <summary>True for a zone with a look of its own, which <see cref="SpellZoneMesh3D"/> leaves to this view.</summary>
+    public bool Shows(SpellZone zone) => LookOf(zone) != null;
+
+    private (string Id, AuraLook Look)? LookOf(SpellZone zone)
+        => zone.Definition.Key is { } key && SpellAuras.For(zone) == null ? Looks.Find(new[] { AuraLooks.Zone + key }) : null;
+
     /// <param name="unitOf">The token of a creature, or null without one.</param>
-    public void Draw(IReadOnlyList<SpellAura> spells, BattleGrid? grid, Func<ICharacter, UnitVisual3D?> unitOf)
+    public void Draw(IReadOnlyList<SpellAura> spells, IReadOnlyList<SpellZone> zones, BattleGrid? grid, Func<ICharacter, UnitVisual3D?> unitOf)
     {
         foreach (var kind in _kinds.Values) { kind.Sources.Clear(); kind.Placed.Clear(); }
         foreach (var emitter in _emitters)
@@ -102,12 +114,23 @@ public partial class AuraFieldView : Node3D
         foreach (var aura in spells)
         {
             if (aura.HasEnded || Looks.Find(new[] { aura.SpellId, Plain(aura.Disposition) }) is not { } found) continue;
-            var unit = aura.Anchor == null ? null : unitOf(aura.Anchor);
-            if (unit is { Presence: TokenPresence.Hidden or TokenPresence.Swallowed }) continue;
-            var kind = Of(found.Id, found.Look);
-            if (unit == null) kind.Placed.Add(aura);
-            else kind.Sources.Add(new Source(SquareOf(unit), aura.Anchor!.TileWidth, aura.RadiusFeet / PF2eRules.FeetPerTile));
+            Lay(found, aura.Zone, aura.Anchor, aura.Center);
         }
+        foreach (var zone in zones)
+            if (!zone.Ended && LookOf(zone) is { } look && !StillWhole(zone.Caster)) Lay(look, zone, zone.Placement.Anchor, zone.Placement.Origin);
+
+        // Its cloud comes when the board shows it burst.
+        bool StillWhole(ICharacter? caster) => caster != null && DispersalRules.IsDispersed(caster) && unitOf(caster) is { SeenToDisperse: false };
+
+        void Lay((string Id, AuraLook Look) found, SpellZone zone, ICharacter? anchor, PF2eVec centre)
+        {
+            var unit = anchor == null ? null : unitOf(anchor);
+            if (unit is { Presence: TokenPresence.Hidden or TokenPresence.Swallowed }) return;
+            var kind = Of(found.Id, found.Look);
+            if (unit == null) kind.Placed.Add(new Patch(zone.Id, zone.Placement.SizeFeet, zone.Tiles, centre));
+            else kind.Sources.Add(new Source(SquareOf(unit), anchor!.TileWidth, zone.Placement.SizeFeet / PF2eRules.FeetPerTile));
+        }
+
         foreach (var (id, kind) in _kinds.ToArray())
         {
             if (kind.Sources.Count + kind.Placed.Count == 0 || grid == null)
@@ -124,7 +147,7 @@ public partial class AuraFieldView : Node3D
     {
         var hash = new HashCode();
         foreach (var source in kind.Sources) hash.Add(source);
-        foreach (var aura in kind.Placed) { hash.Add(aura.Id); hash.Add(aura.RadiusFeet); }
+        foreach (var aura in kind.Placed) { hash.Add(aura.Id); hash.Add(aura.Feet); }
         int now = hash.ToHashCode() | 1;
         if (now == kind.Drawn) return;
         kind.Drawn = now;

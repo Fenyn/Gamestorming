@@ -132,7 +132,7 @@ public partial class TurnOrderBar : VBoxContainer
         for (int i = 0; i < units.Count; i++)
         {
             if (i == wrapIndex) rows.Add(Divider(nextRound));
-            _numbers[units[i].Id] = i + 1;
+            _numbers.TryAdd(units[i].Id, i + 1);
             _hps[units[i].Id] = units[i].Hp;
             rows.Add(ChipFor(units[i], i + 1));
         }
@@ -249,7 +249,8 @@ public partial class TurnOrderBar : VBoxContainer
 
         if (unit.IsDead || unit.IsDelayed) chip.Modulate = Faded(unit.IsDead ? DeadAlpha : DelayedAlpha);
         chip.MouseFilter = MouseFilterEnum.Pass;
-        chip.TooltipText = string.Join("\n", new[] { name }.Concat(unit.Conditions.Select(c => c.Label)));
+        string turn = unit.Head switch { 0 => name, 1 => $"{name}, first head", _ => $"{name}, second head" };
+        chip.TooltipText = string.Join("\n", new[] { turn }.Concat(unit.Conditions.Select(c => c.Label)));
 
         if (unit.IsPickable)
         {
@@ -318,7 +319,8 @@ public partial class TurnOrderBar : VBoxContainer
     private void RemoveRow(int index)
     {
         var row = _row.GetChild<Control>(index);
-        if (row.HasMeta(IdMeta)) _numbers.Remove(row.GetMeta(IdMeta).AsInt32());
+        if (row.HasMeta(IdMeta) && _chips.TryGetValue(row, out var shown) && _numbers.GetValueOrDefault(shown.Unit.Id) == shown.Number)
+            _numbers.Remove(shown.Unit.Id);
         if (_chips.ContainsKey(row)) _row.RemoveChild(row);
         else Drop(row);
     }

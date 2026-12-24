@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -35,15 +36,16 @@ public partial class FieldSegment
     private readonly List<FieldPack> _packs = new();
     private readonly List<FieldPack> _steppedOut = new();
 
-    private void WirePacks()
+    private IEnumerable<Func<bool>?> WirePacks()
     {
-        if (PackScene == null) return;
+        if (PackScene == null) yield break;
         foreach (var (id, def) in Plan.Screens)
         {
             string screen = id;
-            foreach (var mark in def.Packs)
+            foreach (var mark in PacksOf(def))
             {
                 if (State.BeatenPacks.Contains((id, mark.Spot))) continue;
+                yield return SpriteReady(mark.Creature);
                 var pack = PackScene.Instantiate<FieldPack>();
                 pack.Name = $"{id}_{mark.Id}";
                 pack.ScreenId = id;
@@ -52,8 +54,9 @@ public partial class FieldSegment
                 pack.Home = Plan.Global(id, mark.Tile);
                 pack.Ground = Ground;
                 pack.IsOpen = tile => OpenFor(screen, tile);
-                if (mark.Grate is { } grate) pack.Grate = TileCentre(id, grate);
+                pack.Grates = mark.Grates.Select(g => TileCentre(id, g)).ToList();
                 PackLayer.AddChild(pack);
+                yield return null;
                 var (sprite, width) = PackSprite(mark.Creature);
                 pack.Spawn(TileCentre(id, mark.Tile), PackFacing(def, mark), sprite, width);
                 _packs.Add(pack);
@@ -61,6 +64,9 @@ public partial class FieldSegment
         }
         ShadePacks();
     }
+
+    /// <summary>The pack creatures of <paramref name="def"/> that stand in the run's mode.</summary>
+    private IEnumerable<ScreenPackData> PacksOf(ScreenDefinition def) => def.Packs.Where(p => p.StandsIn(State.Tutorial));
 
     /// <summary>The authored facing, or the way to the centre of the pack's spot.</summary>
     private static Vector2 PackFacing(ScreenDefinition def, ScreenPackData mark)
@@ -70,6 +76,24 @@ public partial class FieldSegment
         var centre = new Vector2(spot.Tile.x + spot.Size.x * 0.5f, spot.Tile.y + spot.Size.y * 0.5f);
         return centre - new Vector2(mark.Tile.x + 0.5f, mark.Tile.y + 0.5f);
     }
+
+    /// <summary>Load the sprites of the floor's packs and roamers on worker threads while its terrain is built.</summary>
+    private void RequestSprites()
+    {
+        foreach (var (id, def) in Plan.Screens)
+        {
+            foreach (var mark in PacksOf(def))
+                if (!State.BeatenPacks.Contains((id, mark.Spot)) && SpriteFolder(mark.Creature) is { } folder) EnemySpriteMap.Request(folder);
+            foreach (var mark in def.Roamers)
+                if (!State.BeatenRoamers.Contains((id, mark.Id)) && SpriteFolder(FaceOf(id, mark)) is { } folder) EnemySpriteMap.Request(folder);
+        }
+    }
+
+    private static string? SpriteFolder(string creatureId) => PrologueBestiary.Find(creatureId) is { } creature
+        ? EnemySpriteMap.FolderForCreature(creature.CreatureName, creature.StatBlock.CreatureSize) : null;
+
+    private static Func<bool>? SpriteReady(string creatureId) =>
+        SpriteFolder(creatureId) is { } folder ? () => EnemySpriteMap.IsReady(folder) : null;
 
     private static (EnemySpriteDefinition? Sprite, int Width) PackSprite(string creatureId)
     {
@@ -100,7 +124,7 @@ public partial class FieldSegment
         GD.Print($"[FieldSegment] pack of {beat} steps out ({packs.Count})");
         var climbers = packs.Where(p => p.Hiding).ToList();
         if (climbers.Count > 0)
-            Camera.FrameDialogue(Figures().Concat(climbers.Select(p => p.Grate!.Value)).Concat(climbers.Select(p => p.GlobalPosition)).ToList());
+            Camera.FrameDialogue(Figures().Concat(climbers.SelectMany(p => p.Grates)).Concat(climbers.Select(p => p.GlobalPosition)).ToList());
         var stops = packs.ToDictionary(p => p, p => p.GlobalPosition);
         var under = climbers.GroupBy(p => p.Grate!.Value).SelectMany(g => g.Select((p, i) => (p, i))).ToDictionary(c => c.p, c => c.i);
         return Task.WhenAll(packs.Select(p => ComeOut(p, under.GetValueOrDefault(p, -1), leader, stops)));

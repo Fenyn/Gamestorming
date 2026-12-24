@@ -48,6 +48,10 @@ public sealed class PackLoader
 
     public bool IsLoaded { get; private set; }
 
+    /// <summary>The loader whose packs fill <see cref="GameDataLoader"/>: the last to finish
+    /// <see cref="LoadAll"/>. Null before any has.</summary>
+    public static PackLoader? Loaded { get; private set; }
+
     public IReadOnlyList<EnemyDefinition> Creatures => _creatures;
 
     /// <summary>Time, record count and allocation of each import step in the last <see cref="LoadAll"/>.</summary>
@@ -132,6 +136,7 @@ public sealed class PackLoader
             log?.Invoke($"PackLoader: skipped {skipped} malformed creature file(s)");
 
         IsLoaded = true;
+        Loaded = this;
         log?.Invoke(
             $"PackLoader: loaded {ConditionCount} conditions, {EquipmentCount} equipment, {CreatureCount} creatures");
     }

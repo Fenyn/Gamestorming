@@ -1,0 +1,127 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="body"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="title"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxEmpty" id="row"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="row_lit"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.149, 0.192, 0.216, 1)
+border_width_left = 6
+border_color = Color(0.980392, 0.768627, 0.341176, 1)
+
+[sub_resource type="StyleBoxEmpty" id="section"]
+content_margin_left = 24.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="tab"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxFlat" id="tab_open"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 9.0
+draw_center = false
+border_width_bottom = 3
+border_color = Color(0.980392, 0.768627, 0.341176, 1)
+
+[sub_resource type="StyleBoxFlat" id="action"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="action_lit"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+bg_color = Color(0.149, 0.192, 0.216, 1)
+
+[resource]
+OptionAction/base_type = &"Button"
+OptionAction/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+OptionAction/colors/font_disabled_color = Color(0.639216, 0.690196, 0.713725, 0.25)
+OptionAction/colors/font_focus_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionAction/colors/font_hover_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionAction/colors/font_hover_pressed_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionAction/colors/font_pressed_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionAction/font_sizes/font_size = 27
+OptionAction/fonts/font = ExtResource("body")
+OptionAction/styles/disabled = SubResource("action")
+OptionAction/styles/focus = SubResource("action_lit")
+OptionAction/styles/hover = SubResource("action_lit")
+OptionAction/styles/hover_pressed = SubResource("action_lit")
+OptionAction/styles/normal = SubResource("action")
+OptionAction/styles/pressed = SubResource("action_lit")
+OptionArrow/base_type = &"Button"
+OptionArrow/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+OptionArrow/colors/font_disabled_color = Color(0.639216, 0.690196, 0.713725, 0.25)
+OptionArrow/colors/font_focus_color = Color(0.980392, 0.768627, 0.341176, 1)
+OptionArrow/colors/font_hover_color = Color(0.980392, 0.768627, 0.341176, 1)
+OptionArrow/colors/font_hover_pressed_color = Color(0.980392, 0.768627, 0.341176, 1)
+OptionArrow/colors/font_pressed_color = Color(0.980392, 0.768627, 0.341176, 1)
+OptionArrow/font_sizes/font_size = 27
+OptionArrow/fonts/font = ExtResource("body")
+OptionArrow/styles/disabled = SubResource("empty")
+OptionArrow/styles/focus = SubResource("empty")
+OptionArrow/styles/hover = SubResource("empty")
+OptionArrow/styles/hover_pressed = SubResource("empty")
+OptionArrow/styles/normal = SubResource("empty")
+OptionArrow/styles/pressed = SubResource("empty")
+OptionCaption/base_type = &"Label"
+OptionCaption/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+OptionCaption/font_sizes/font_size = 27
+OptionCaption/fonts/font = ExtResource("body")
+OptionCaptionLit/base_type = &"Label"
+OptionCaptionLit/colors/font_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionCaptionLit/font_sizes/font_size = 27
+OptionCaptionLit/fonts/font = ExtResource("body")
+OptionHint/base_type = &"Label"
+OptionHint/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+OptionHint/font_sizes/font_size = 18
+OptionHint/fonts/font = ExtResource("body")
+OptionRow/base_type = &"PanelContainer"
+OptionRow/styles/panel = SubResource("row")
+OptionRowLit/base_type = &"PanelContainer"
+OptionRowLit/styles/panel = SubResource("row_lit")
+OptionSection/base_type = &"Label"
+OptionSection/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+OptionSection/font_sizes/font_size = 18
+OptionSection/fonts/font = ExtResource("bold")
+OptionSection/styles/normal = SubResource("section")
+OptionTab/base_type = &"Button"
+OptionTab/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+OptionTab/colors/font_disabled_color = Color(0.639216, 0.690196, 0.713725, 0.25)
+OptionTab/colors/font_focus_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionTab/colors/font_hover_color = Color(0.909804, 0.92549, 0.913725, 1)
+OptionTab/colors/font_hover_pressed_color = Color(0.901961, 0.862745, 0.776471, 1)
+OptionTab/colors/font_pressed_color = Color(0.901961, 0.862745, 0.776471, 1)
+OptionTab/font_sizes/font_size = 27
+OptionTab/fonts/font = ExtResource("body")
+OptionTab/styles/disabled = SubResource("tab")
+OptionTab/styles/focus = SubResource("empty")
+OptionTab/styles/hover = SubResource("tab")
+OptionTab/styles/hover_pressed = SubResource("tab_open")
+OptionTab/styles/normal = SubResource("tab")
+OptionTab/styles/pressed = SubResource("tab_open")
+OptionTitle/base_type = &"Label"
+OptionTitle/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
+OptionTitle/font_sizes/font_size = 48
+OptionTitle/fonts/font = ExtResource("title")

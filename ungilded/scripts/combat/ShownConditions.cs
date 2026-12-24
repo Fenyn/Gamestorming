@@ -17,6 +17,7 @@ namespace Ungilded.Combat;
 public sealed class ShownConditions
 {
     private readonly Dictionary<ICharacter, Dictionary<object, (ConditionInstance Instance, int Value)>> _shown = new();
+    private readonly Dictionary<ICharacter, ConditionMarkView[]> _armor = new();
 
     /// <summary>Copy the unit's conditions as they apply now.</summary>
     public void Sync(ICharacter unit)
@@ -26,6 +27,7 @@ public sealed class ShownConditions
             foreach (var applying in unit.Conditions.GetDistinctConditions())
                 if (ConditionTracker.DistinctKey(applying) is { } key) shown[key] = (applying, applying.Value);
         _shown[unit] = shown;
+        _armor[unit] = ConditionMarks.BrokenArmor(unit);
     }
 
     /// <summary>Apply one presented condition event. False for any other event.</summary>
@@ -33,6 +35,7 @@ public sealed class ShownConditions
     {
         if (evt.Type is not (BattleEventType.ConditionApplied or BattleEventType.ConditionRemoved
             or BattleEventType.ConditionValueChanged) || evt.Target is not { } unit) return false;
+        _armor[unit] = ConditionMarks.BrokenArmor(unit);
         var instance = evt.Get<ConditionInstance>(ConditionEventKeys.Instance);
         if (instance == null || (evt.Get<object>(ConditionEventKeys.Key) ?? ConditionTracker.DistinctKey(instance)) is not { } key)
         {
@@ -48,8 +51,8 @@ public sealed class ShownConditions
     /// <summary>The unit's shown conditions as marks; the tracker's when nothing was recorded.</summary>
     public ConditionMarkView[] For(ICharacter unit)
         => _shown.TryGetValue(unit, out var shown)
-            ? ConditionMarks.For(shown.Values)
+            ? [.. ConditionMarks.For(shown.Values), .. _armor.GetValueOrDefault(unit) ?? []]
             : ConditionMarks.For(unit);
 
-    public void Clear() => _shown.Clear();
+    public void Clear() { _shown.Clear(); _armor.Clear(); }
 }

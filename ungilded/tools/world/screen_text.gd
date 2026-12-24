@@ -8,7 +8,9 @@ const SIDED_PROPS := ["sigil", "sluice"]
 const ROAM_TABLES := ["rats", "deep", "first"]
 const DEFAULT_ROAM_RANGE := 3
 # Story pack creatures, as PrologueBestiary.cs names them.
-const PACK_CREATURES := ["sewer_rat", "vicious_sewer_rat", "dire_sewer_rat", "sewer_tyrant"]
+const PACK_CREATURES := ["sewer_rat", "vicious_sewer_rat", "dire_sewer_rat", "sewer_tyrant", "rat-swarm"]
+# The modes a pack stands in, as PackMark.Mode: both when the line names none.
+const PACK_MODES := ["both", "story", "tutorial"]
 const RAMP_CHARS := "^v<>"
 const ITEM_OF := {".": 0, "#": 1, "P": 2, "~": 3, "%": 4, "=": 5, "^": 6, "v": 6, "<": 6, ">": 6}
 const RAMP_ORIENT := {"^": 0, ">": 22, "v": 10, "<": 16}

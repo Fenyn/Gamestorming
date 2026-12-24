@@ -32,9 +32,11 @@ public interface IFieldStage
     /// <summary>True when a shut way out has lines to play, so it shows the key cue.</summary>
     bool ShutExitsSpeak { set; }
 
-    /// <summary>Count every story spot whose beat id is in <paramref name="beats"/> as played, so it
-    /// does not fire and shows no cue. A start past those beats calls it as the field opens.</summary>
-    void MarkPlayed(IReadOnlyCollection<string> beats);
+    /// <summary>Open the field on the spot of <paramref name="start"/>, whose beats play next. That spot
+    /// and every spot whose beat id is in <paramref name="played"/> count as played, so they do not fire
+    /// and show no cue. The pack of <paramref name="start"/> still stands when its fight is
+    /// <paramref name="fightAhead"/>. A start past the field's first beat calls it as the field opens.</summary>
+    void StartAt(string start, IReadOnlyCollection<string> played, bool fightAhead);
 
     /// <summary>Let a way out of the field work. The director calls it once the field-ending beat
     /// has played.</summary>

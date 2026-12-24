@@ -27,6 +27,11 @@ public partial class PrologueBeat : Resource
     /// <summary>The lines for a Narration or Dialogue beat.</summary>
     [Export] public DialogueSequence? Sequence { get; set; }
 
+    /// <summary>The lines Story mode plays instead, where its fight is not the Tutorial's. Empty plays <see cref="Sequence"/>.</summary>
+    [Export] public DialogueSequence? StorySequence { get; set; }
+
+    public DialogueSequence? SequenceFor(bool tutorial) => tutorial ? Sequence : StorySequence ?? Sequence;
+
     /// <summary>The encounter for an Encounter beat.</summary>
     [Export(PropertyHint.Range, "1,4,1")] public int Encounter { get; set; } = 1;
 

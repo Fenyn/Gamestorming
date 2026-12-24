@@ -63,7 +63,7 @@ public static class CreatureFacts
     }
 
     private static string Affinities(IEnumerable<DamageAffinity>? entries)
-        => List((entries ?? Enumerable.Empty<DamageAffinity>()).Select(a => $"{Lower(a.Type)} {a.Value}"));
+        => List((entries ?? Enumerable.Empty<DamageAffinity>()).Select(a => $"{a.Subject} {a.Value}"));
 
     private static string Immunities(EnemyDefinition? def)
     {

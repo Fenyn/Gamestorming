@@ -56,6 +56,9 @@ public partial class FieldPack : Node3D
     /// <summary>Seconds per tile of the run from the grate to its tile.</summary>
     [Export] public float ScurrySecondsPerTile { get; set; } = 0.18f;
 
+    /// <summary>What comes out when the creature has several grates.</summary>
+    [Export] public PackedScene? GatherScene { get; set; }
+
     /// <summary>Rim and shadow that make it read on dark stone. Null draws the plain actor.</summary>
     [Export] public FieldCreatureLook? Look { get; set; }
 
@@ -74,8 +77,14 @@ public partial class FieldPack : Node3D
     /// <summary>True once it has stepped out for its spot.</summary>
     public bool SteppedOut { get; private set; }
 
-    /// <summary>Where the creature climbs out, a floor grate's centre, or null when it waits in view.</summary>
-    public Vector3? Grate { get; set; }
+    /// <summary>The floor grates it comes out of, by their centres; empty when it waits in view.</summary>
+    public IReadOnlyList<Vector3> Grates { get; set; } = Array.Empty<Vector3>();
+
+    /// <summary>Where a creature with one grate climbs out, or null when it waits in view.</summary>
+    public Vector3? Grate => Grates.Count > 0 ? Grates[0] : null;
+
+    /// <summary>The small rats that run out of several grates and gather into this creature, or null.</summary>
+    public SwarmGather? Gather { get; private set; }
 
     /// <summary>True while it is still under its grate, out of sight.</summary>
     public bool Hiding => Grate != null && !SteppedOut;
@@ -100,6 +109,11 @@ public partial class FieldPack : Node3D
         _actor.Place(Vector2I.Zero, Vector3.Zero, facing);
         Look?.Apply(_actor);
         if (Hiding) _actor.Visible = false;
+        if (Grates.Count < 2 || GatherScene == null) return;
+        Gather = GatherScene.Instantiate<SwarmGather>();
+        AddChild(Gather);
+        var origin = GlobalPosition;
+        Gather.Build(Grates.Select(g => g - origin).ToList(), p => IsOpen?.Invoke(GridSpace.WorldToGrid(origin + p)) ?? true);
     }
 
     /// <summary>Draw the sprite at <paramref name="shade"/> of the look's tint (1 in the lit room).</summary>
@@ -159,6 +173,15 @@ public partial class FieldPack : Node3D
     {
         SteppedOut = true;
         if (_actor is not { } actor || Grate is not { } grate) return;
+        if (Gather is { } gather)
+        {
+            await gather.Run();
+            Gather = null;
+            if (!IsInsideTree()) return;
+            actor.Visible = true;
+            gather.QueueFree();
+            return;
+        }
         var from = grate - GlobalPosition;
         actor.Position = from + Vector3.Down * ClimbDepth;
         actor.Face(new Vector2(-from.X, -from.Z));

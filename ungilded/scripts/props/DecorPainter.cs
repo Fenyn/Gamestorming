@@ -14,10 +14,11 @@ public sealed class DecorPainter
 {
     private const string TextureUniform = "sprite_tex";
     private const string BillboardUniform = "billboard_y";
+    private const string FrontOnlyUniform = "front_only";
 
     private readonly Shader? _opaque;
     private readonly Shader? _blend;
-    private readonly Dictionary<(Texture2D, bool, bool), ShaderMaterial> _materials = new();
+    private readonly Dictionary<(Texture2D, bool, bool, bool), ShaderMaterial> _materials = new();
 
     public DecorPainter(Shader? opaque, Shader? blend, Shader? mesh = null)
     {
@@ -28,8 +29,9 @@ public sealed class DecorPainter
 
     /// <summary>Shade and tint <paramref name="sprite"/> drawn from <paramref name="def"/>: through
     /// the halo shader when there is one, else by <paramref name="shade"/>. A
-    /// <paramref name="billboardY"/> sprite turns about Y to the camera.</summary>
-    public void Paint(Sprite3D sprite, DecorSprite def, float shade, bool billboardY = false)
+    /// <paramref name="billboardY"/> sprite turns about Y to the camera. An opaque
+    /// <paramref name="frontOnly"/> sprite does not show from behind.</summary>
+    public void Paint(Sprite3D sprite, DecorSprite def, float shade, bool billboardY = false, bool frontOnly = false)
     {
         var tint = def.Tint;
         bool blend = tint.A < 1f && _blend != null;
@@ -40,12 +42,13 @@ public sealed class DecorPainter
             return;
         }
         sprite.Modulate = tint;
-        var key = (sprite.Texture, billboardY, blend);
+        var key = (sprite.Texture, billboardY, blend, frontOnly);
         if (!_materials.TryGetValue(key, out var material))
         {
             material = new ShaderMaterial { Shader = shader };
             material.SetShaderParameter(TextureUniform, sprite.Texture);
             material.SetShaderParameter(BillboardUniform, billboardY);
+            if (!blend) material.SetShaderParameter(FrontOnlyUniform, frontOnly);
             _materials[key] = material;
         }
         sprite.MaterialOverride = material;
@@ -96,9 +99,9 @@ public sealed class DecorPainter
     private readonly Dictionary<(Texture2D, bool), ShaderMaterial> _meshMaterials = new();
 
     /// <summary>Paint through <paramref name="painter"/>, or bake the shade when there is none.</summary>
-    public static void Paint(DecorPainter? painter, Sprite3D sprite, DecorSprite def, float shade, bool billboardY = false)
+    public static void Paint(DecorPainter? painter, Sprite3D sprite, DecorSprite def, float shade, bool billboardY = false, bool frontOnly = false)
     {
-        if (painter != null) painter.Paint(sprite, def, shade, billboardY);
+        if (painter != null) painter.Paint(sprite, def, shade, billboardY, frontOnly);
         else Bake(sprite, def, shade);
     }
 

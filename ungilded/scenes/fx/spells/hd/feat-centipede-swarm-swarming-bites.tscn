@@ -1,0 +1,1120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/StockSpellFx.cs" id="1_k87fn"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/glow.gdshader" id="2_rkitd"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_4ucna"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/glyph.gdshader" id="4_jucl0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/spell_glyphs.res" id="5_mi6ue"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/mote.gdshader" id="6_p8lvr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gvlrg"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_rkitd")
+shader_parameter/noise = ExtResource("3_4ucna")
+shader_parameter/tint = Color(1, 0.56, 0.12, 1)
+shader_parameter/core = Color(1, 0.56, 0.12, 1)
+shader_parameter/energy = 0.136
+shader_parameter/amount = null
+shader_parameter/falloff = 1.7
+shader_parameter/core_size = 0.7
+shader_parameter/ray_strength = null
+shader_parameter/turn = null
+shader_parameter/face_camera = null
+shader_parameter/camera_pull = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_o1aja"]
+size = Vector2(3, 3)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8thq"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_ntegg"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blk37"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_7qwln"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1k8uy"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_jl5t6"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5abv3"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_d3ay1"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_re6va"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_32avv"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n3q6j"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_xnryd"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x2d8q"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_ysqh6"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_070xh"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_m628f"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u80m4"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_360jk"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dyxvo"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_0h0hq"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fxoy0"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_1l584"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8fjlm"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_5v0v3"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lar2h"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_jucl0")
+shader_parameter/atlas = ExtResource("5_mi6ue")
+shader_parameter/first = 52
+shader_parameter/choices = 1
+shader_parameter/dark = Color(0.2, 0.14, 0.1, 1)
+shader_parameter/mid = Color(0.66, 0.56, 0.4, 1)
+shader_parameter/bright = Color(0.98, 0.94, 0.8, 1)
+shader_parameter/recolour = 0.0
+shader_parameter/energy = 0.9
+shader_parameter/amount = null
+shader_parameter/flip = null
+shader_parameter/camera_pull = 0.3
+shader_parameter/mirror = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_dvh2e"]
+size = Vector2(0.93, 0.93)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_puf7x"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("6_p8lvr")
+shader_parameter/shape = 2
+shader_parameter/face_camera = null
+shader_parameter/tint = Color(0.45, 0.36, 0.26, 1)
+shader_parameter/core = Color(0.85, 0.72, 0.5, 1)
+shader_parameter/energy = 1.1
+shader_parameter/twinkle = 0.0
+
+[sub_resource type="Curve" id="Curve_q00vp"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_agw5o"]
+width = 64
+curve = SubResource("Curve_q00vp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y0o7s"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 1.1
+emission_ring_inner_radius = 0.2
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.0
+gravity = Vector3(0, -8, 0)
+scale_min = 0.06
+scale_max = 0.13
+scale_curve = SubResource("CurveTexture_agw5o")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5r76v"]
+
+[sub_resource type="Animation" id="Animation_f6wmf"]
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FloorLight:material_override:shader_parameter/amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.77, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.3, 0.7, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glow:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.7, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 2.4, 0.9, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Out0:material_override:shader_parameter/mirror")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.045245502, 0.7577455),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Out0:material_override:shader_parameter/first")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.045245502, 0.1639955, 0.2827455, 0.40149552, 0.5202455, 0.6389955, 0.7577455, 0.8764955, 0.9952455),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Out0:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.045245502, 0.1639955, 0.2827455, 0.40149552, 0.5202455, 0.6389955, 0.7577455, 0.8764955, 0.9952455),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.90939677, 0.22993398, 0.061920196), Vector3(0.9188829, 0.2753734, 0.49364936), Vector3(0.62259406, 0.27903605, 0.81421995), Vector3(0.19824141, 0.23755446, 0.85509133), Vector3(-0.15064488, 0.18906663, 0.754038), Vector3(-0.4792452, 0.17815207, 0.6682007), Vector3(-0.8462208, 0.21484554, 0.48857653), Vector3(-1.0521743, 0.26541126, 0.10409069), Vector3(-0.9203103, 0.28335932, -0.3115234)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Out0:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.045245502, 0.1052455, 0.8752455, 0.9952455),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Out1:material_override:shader_parameter/mirror")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.14754187, 0.62254184),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Out1:material_override:shader_parameter/first")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.14754187, 0.26629186, 0.38504186, 0.50379187, 0.62254184, 0.7412919, 0.86004186, 0.9787919, 1.0975418),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Out1:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.14754187, 0.26629186, 0.38504186, 0.50379187, 0.62254184, 0.7412919, 0.86004186, 0.9787919, 1.0975418),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.53816205, 0.3222659, 0.9129298), Vector3(0.11400861, 0.2807843, 1.0549245), Vector3(-0.28640375, 0.23229648, 0.8719977), Vector3(-0.5360697, 0.22138192, 0.5843365), Vector3(-0.7620367, 0.2580754, 0.32528856), Vector3(-0.9838591, 0.3086411, -0.021204205), Vector3(-0.9764688, 0.32658917, -0.46753868), Vector3(-0.65141577, 0.29541823, -0.7745701), Vector3(-0.23092994, 0.24378668, -0.82083184)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Out1:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.14754187, 0.20754187, 0.97754186, 1.0975418),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Out2:material_override:shader_parameter/mirror")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.053115238, 0.17186524),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Out2:material_override:shader_parameter/first")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.053115238, 0.17186524, 0.29061523, 0.40936524, 0.5281152, 0.64686525, 0.7656152, 0.88436526, 1.0031153),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Out2:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.053115238, 0.17186524, 0.29061523, 0.40936524, 0.5281152, 0.64686525, 0.7656152, 0.88436526, 1.0031153),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.45831653, 0.20990588, 1.1281884), Vector3(-0.7726517, 0.19899131, 0.73425215), Vector3(-0.860227, 0.23568478, 0.29938722), Vector3(-0.92520195, 0.2862505, -0.08356718), Vector3(-0.95697963, 0.30419856, -0.54169405), Vector3(-0.72460425, 0.27302763, -0.99231714), Vector3(-0.2388577, 0.22139607, -1.1446698), Vector3(0.21514696, 0.19677375, -0.9653643), Vector3(0.5363442, 0.22179829, -0.71396273)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Out2:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.053115238, 0.113115236, 0.88311523, 1.0031153),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Out3:material_override:shader_parameter/mirror")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.1546725, 0.9859225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Out3:material_override:shader_parameter/first")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.1546725, 0.2734225, 0.39217252, 0.5109225, 0.6296725, 0.7484225, 0.8671725, 0.9859225, 1.1046726),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Out3:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.1546725, 0.2734225, 0.39217252, 0.5109225, 0.6296725, 0.7484225, 0.8671725, 0.9859225, 1.1046726),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.89734447, 0.27673677, 0.42190036), Vector3(-0.84045017, 0.3273025, 0.012184376), Vector3(-0.7669304, 0.34525055, -0.33379117), Vector3(-0.66001, 0.3140796, -0.7297003), Vector3(-0.3405164, 0.26244807, -1.0619556), Vector3(0.12372182, 0.23782574, -1.073853), Vector3(0.4728307, 0.26285025, -0.7893249), Vector3(0.67037684, 0.31451422, -0.4646471), Vector3(0.87193954, 0.345318, -0.15964769)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Out3:scale")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.1546725, 0.2146725, 0.9846725, 1.1046726),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Out4:material_override:shader_parameter/mirror")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.098782785, 0.6925328),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Out4:material_override:shader_parameter/first")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.098782785, 0.21753278, 0.3362828, 0.4550328, 0.5737828, 0.6925328, 0.8112828, 0.9300328, 1.0487828),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Out4:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.098782785, 0.21753278, 0.3362828, 0.4550328, 0.5737828, 0.6925328, 0.8112828, 0.9300328, 1.0487828),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6137762, 0.2432146, -0.18589029), Vector3(-0.46853667, 0.21204366, -0.41017777), Vector3(-0.30039102, 0.16041212, -0.6607072), Vector3(-0.0014288216, 0.1357898, -0.8332686), Vector3(0.33800536, 0.16081433, -0.7502581), Vector3(0.5299363, 0.21247828, -0.46714965), Vector3(0.58933884, 0.24328206, -0.1806979), Vector3(0.6499079, 0.2249048, 0.08330791), Vector3(0.6628583, 0.17424248, 0.40867534)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Out4:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.098782785, 0.15878278, 0.92878276, 1.0487828),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Out5:material_override:shader_parameter/mirror")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.09785912, 0.33535913),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Out5:material_override:shader_parameter/first")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0.09785912, 0.21660912, 0.33535913, 0.45410913, 0.5728591, 0.69160914, 0.8103591, 0.9291091, 1.0478591),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Out5:position")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.09785912, 0.21660912, 0.33535913, 0.45410913, 0.5728591, 0.69160914, 0.8103591, 0.9291091, 1.0478591),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.0070411633, 0.27272472, -0.8765299), Vector3(0.40876526, 0.24810238, -0.92284614), Vector3(0.87409335, 0.2731269, -0.7804003), Vector3(1.1251003, 0.32479087, -0.35276037), Vector3(1.0154698, 0.35559464, 0.1236511), Vector3(0.75283086, 0.3372174, 0.4576075), Vector3(0.5161983, 0.28655508, 0.75513166), Vector3(0.18863615, 0.25018638, 1.0692302), Vector3(-0.2972042, 0.26154855, 1.16213)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Out5:scale")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.09785912, 0.15785912, 0.9278591, 1.0478591),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Out6:material_override:shader_parameter/mirror")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0.14779226, 0.26654226, 1.0977923),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1.0, -1.0, 1.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Out6:material_override:shader_parameter/first")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0.14779226, 0.26654226, 0.38529226, 0.50404227, 0.62279224, 0.7415423, 0.86029226, 0.9790423, 1.0977923),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Out6:position")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0.14779226, 0.26654226, 0.38529226, 0.50404227, 0.62279224, 0.7415423, 0.86029226, 0.9790423, 1.0977923),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.46443453, 0.27325338, -0.6525831), Vector3(0.81105447, 0.32491735, -0.4722412), Vector3(0.9572049, 0.35572112, -0.09823616), Vector3(0.80150497, 0.33734387, 0.2680408), Vector3(0.52825654, 0.28668156, 0.48988673), Vector3(0.28298107, 0.25031286, 0.6729379), Vector3(-0.023239734, 0.26167503, 0.862645), Vector3(-0.422745, 0.3103217, 0.87084544), Vector3(-0.7116612, 0.35152736, 0.5919961)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Out6:scale")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.14779226, 0.20779227, 0.97779226, 1.0977923),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Back0:material_override:shader_parameter/mirror")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0.085492544, 0.44174254),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Back0:material_override:shader_parameter/first")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0.085492544, 0.20424254, 0.32299253, 0.44174254, 0.5604925, 0.67924255, 0.7979925, 0.91674256, 1.0354925),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Back0:position")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0.085492544, 0.20424254, 0.32299253, 0.44174254, 0.5604925, 0.67924255, 0.7979925, 0.91674256, 1.0354925),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.78253126, 0.62202764, 0.15237218), Vector3(0.88773084, 0.7482483, -0.21037616), Vector3(0.7094774, 0.75842226, -0.5480068), Vector3(0.3600283, 0.6431956, -0.6780717), Vector3(0.042413685, 0.50850725, -0.67119896), Vector3(-0.25463074, 0.478189, -0.6726199), Vector3(-0.60522014, 0.5801153, -0.60341346), Vector3(-0.86583316, 0.72057563, -0.3248185), Vector3(-0.84794074, 0.7704314, 0.05612781)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Back0:scale")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.085492544, 0.14549254, 0.91549253, 1.0354925),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Back1:material_override:shader_parameter/mirror")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0.105040655, 0.69879067),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Back1:material_override:shader_parameter/first")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0.105040655, 0.22379066, 0.34254065, 0.46129066, 0.58004063, 0.69879067, 0.81754065, 0.9362907, 1.0550406),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Back1:position")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0.105040655, 0.22379066, 0.34254065, 0.46129066, 0.58004063, 0.69879067, 0.81754065, 0.9362907, 1.0550406),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.27105463, 0.95695424, 0.56996226), Vector3(0.48254994, 0.8417276, 0.40800476), Vector3(0.52579314, 0.70703924, 0.1494232), Vector3(0.46709028, 0.676721, -0.0696928), Vector3(0.4146049, 0.7786473, -0.26757362), Vector3(0.31758705, 0.9191076, -0.49256632), Vector3(0.094874196, 0.9689634, -0.6377418), Vector3(-0.16501704, 0.8823774, -0.579715), Vector3(-0.32804897, 0.73895645, -0.38764682)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Back1:scale")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.105040655, 0.16504066, 0.93504065, 1.0550406),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Back2:material_override:shader_parameter/mirror")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0.07560631, 1.0256063),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, -1.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Back2:material_override:shader_parameter/first")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0.07560631, 0.1943563, 0.3131063, 0.4318563, 0.5506063, 0.6693563, 0.7881063, 0.9068563, 1.0256063),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Back2:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0.07560631, 0.1943563, 0.3131063, 0.4318563, 0.5506063, 0.6693563, 0.7881063, 0.9068563, 1.0256063),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6912081, 0.70101196, 0.9656659), Vector3(-0.20268045, 0.6706937, 1.0195228), Vector3(0.20143111, 0.77262, 0.86512434), Vector3(0.5509743, 0.91308033, 0.7191439), Vector3(0.94518787, 0.9629361, 0.506628), Vector3(1.1955761, 0.8763501, 0.08026831), Vector3(1.0680643, 0.73292917, -0.39954025), Vector3(0.68369067, 0.6645338, -0.6803687), Vector3(0.3090854, 0.7340464, -0.8141513)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Back2:scale")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.07560631, 0.1356063, 0.9056063, 1.0256063),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Back3:material_override:shader_parameter/mirror")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0.11078063, 0.34828064),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Back3:material_override:shader_parameter/first")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0.11078063, 0.22953063, 0.34828064, 0.4670306, 0.5857806, 0.70453066, 0.82328063, 0.9420306, 1.0607806),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Back3:position")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0.11078063, 0.22953063, 0.34828064, 0.4670306, 0.5857806, 0.70453066, 0.82328063, 0.9420306, 1.0607806),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6735888, 0.7359476, 0.13081387), Vector3(-0.4744691, 0.8764079, 0.3364527), Vector3(-0.2920951, 0.9262637, 0.49969456), Vector3(-0.07066875, 0.8396777, 0.6771888), Vector3(0.24350756, 0.69625676, 0.7323048), Vector3(0.5076997, 0.6278614, 0.54934543), Vector3(0.5865113, 0.697374, 0.24781819), Vector3(0.5642588, 0.840885, -0.014235868), Vector3(0.5522871, 0.926451, -0.26693764)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Back3:scale")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 0.11078063, 0.17078063, 0.94078064, 1.0607806),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Back4:material_override:shader_parameter/mirror")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0.11148122, 0.5864812),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Back4:material_override:shader_parameter/first")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0.11148122, 0.23023121, 0.34898123, 0.4677312, 0.5864812, 0.7052312, 0.8239812, 0.9427312, 1.0614812),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Back4:position")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0.11148122, 0.23023121, 0.34898123, 0.4677312, 0.5864812, 0.7052312, 0.8239812, 0.9427312, 1.0614812),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.58308506, 0.9371133, -0.6515797), Vector3(-0.7766807, 0.8505273, -0.34295538), Vector3(-0.9895236, 0.70710635, 0.009086397), Vector3(-1.0306945, 0.638711, 0.47792563), Vector3(-0.7326947, 0.7082236, 0.8496597), Vector3(-0.27229917, 0.8517346, 0.92389697), Vector3(0.11593521, 0.9373006, 0.83241206), Vector3(0.47709924, 0.8862527, 0.75529045), Vector3(0.8866899, 0.74552405, 0.58399063)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Back4:scale")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0, 0.11148122, 0.17148122, 0.94148123, 1.0614812),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Back5:material_override:shader_parameter/mirror")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0.14012876, 0.97137874),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Back5:material_override:shader_parameter/first")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0.14012876, 0.25887877, 0.37762877, 0.49637878, 0.61512876, 0.7338788, 0.85262877, 0.97137874, 1.0901288),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 52, 53, 52, 53, 52, 53, 52]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Back5:position")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0.14012876, 0.25887877, 0.37762877, 0.49637878, 0.61512876, 0.7338788, 0.85262877, 0.97137874, 1.0901288),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.19090463, 0.44385093, -0.58264714), Vector3(-0.07636038, 0.37545556, -0.7018485), Vector3(-0.41672903, 0.44496816, -0.7057743), Vector3(-0.67485565, 0.58847916, -0.4741081), Vector3(-0.7030051, 0.6740452, -0.13332456), Vector3(-0.59892195, 0.6229973, 0.1450286), Vector3(-0.5044305, 0.4822686, 0.3935775), Vector3(-0.35286212, 0.38124448, 0.6724893), Vector3(-0.04882101, 0.412806, 0.8376134)]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Back5:scale")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0, 0.14012876, 0.20012876, 0.9701288, 1.0901288),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001)]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Grit:emitting")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2iesq"]
+_data = {
+&"play": SubResource("Animation_f6wmf")
+}
+
+[node name="FeatCentipedeSwarmSwarmingBites" type="Node3D" unique_id=1588395495 node_paths=PackedStringArray("Effect")]
+script = ExtResource("1_k87fn")
+Family = "feat-centipede-swarm-swarming-bites"
+Effect = NodePath("Effect")
+TimelineEmitters = Array[NodePath]([NodePath("Effect/Grit")])
+Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
+Lights = Array[NodePath]([NodePath("Effect/Glow")])
+Beats = Array[Vector2]([Vector2(0.06, 0.14), Vector2(0.3, 0.12)])
+Veil = 0.4
+Lifetime = 1.95
+
+[node name="Effect" type="Node3D" parent="." unique_id=542727687]
+
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=832465328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+material_override = SubResource("ShaderMaterial_gvlrg")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_o1aja")
+
+[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=62669352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
+light_color = Color(1, 0.638, 0.228, 1)
+light_energy = 0.0
+omni_range = 2.85
+omni_attenuation = 0.9
+
+[node name="Out0" type="MeshInstance3D" parent="Effect" unique_id=435275712]
+material_override = SubResource("ShaderMaterial_o8thq")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_ntegg")
+
+[node name="Out1" type="MeshInstance3D" parent="Effect" unique_id=636931105]
+material_override = SubResource("ShaderMaterial_blk37")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_7qwln")
+
+[node name="Out2" type="MeshInstance3D" parent="Effect" unique_id=1105376977]
+material_override = SubResource("ShaderMaterial_1k8uy")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_jl5t6")
+
+[node name="Out3" type="MeshInstance3D" parent="Effect" unique_id=2069804006]
+material_override = SubResource("ShaderMaterial_5abv3")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_d3ay1")
+
+[node name="Out4" type="MeshInstance3D" parent="Effect" unique_id=30373766]
+material_override = SubResource("ShaderMaterial_re6va")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_32avv")
+
+[node name="Out5" type="MeshInstance3D" parent="Effect" unique_id=384284722]
+material_override = SubResource("ShaderMaterial_n3q6j")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_xnryd")
+
+[node name="Out6" type="MeshInstance3D" parent="Effect" unique_id=10581184]
+material_override = SubResource("ShaderMaterial_x2d8q")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_ysqh6")
+
+[node name="Back0" type="MeshInstance3D" parent="Effect" unique_id=313616554]
+material_override = SubResource("ShaderMaterial_070xh")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_m628f")
+
+[node name="Back1" type="MeshInstance3D" parent="Effect" unique_id=695450201]
+material_override = SubResource("ShaderMaterial_u80m4")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_360jk")
+
+[node name="Back2" type="MeshInstance3D" parent="Effect" unique_id=393115871]
+material_override = SubResource("ShaderMaterial_dyxvo")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_0h0hq")
+
+[node name="Back3" type="MeshInstance3D" parent="Effect" unique_id=876816692]
+material_override = SubResource("ShaderMaterial_fxoy0")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_1l584")
+
+[node name="Back4" type="MeshInstance3D" parent="Effect" unique_id=953006307]
+material_override = SubResource("ShaderMaterial_8fjlm")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_5v0v3")
+
+[node name="Back5" type="MeshInstance3D" parent="Effect" unique_id=1228713563]
+material_override = SubResource("ShaderMaterial_lar2h")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_dvh2e")
+
+[node name="Grit" type="GPUParticles3D" parent="Effect" unique_id=644470063]
+material_override = SubResource("ShaderMaterial_puf7x")
+emitting = false
+amount = 34
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.1
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_y0o7s")
+draw_pass_1 = SubResource("QuadMesh_5r76v")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=838883663]
+libraries/ = SubResource("AnimationLibrary_2iesq")

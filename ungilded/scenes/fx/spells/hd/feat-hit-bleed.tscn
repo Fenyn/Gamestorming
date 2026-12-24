@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/StockSpellFx.cs" id="1_mo6ai"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/star.gdshader" id="2_7k7nh"]
+[ext_resource type="Texture2D" path="res://scenes/fx/spells/hd/noise.res" id="3_a8g8y"]
+[ext_resource type="Shader" path="res://scenes/fx/spells/hd/mote.gdshader" id="4_6olag"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tr4lt"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("2_7k7nh")
+shader_parameter/noise = ExtResource("3_a8g8y")
+shader_parameter/deep = Color(0.3, 0, 0.02, 1)
+shader_parameter/tint = Color(0.9, 0.05, 0.08, 1)
+shader_parameter/core = Color(1, 0.62, 0.5, 1)
+shader_parameter/energy = 1.4
+shader_parameter/amount = null
+shader_parameter/cells = 26.0
+shader_parameter/camera_pull = 1.15
+shader_parameter/slide = Vector2(0, 0)
+shader_parameter/points = 6.0
+shader_parameter/shift = 1.0
+shader_parameter/hollow = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_e1pru"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2cod"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_6olag")
+shader_parameter/shape = 0
+shader_parameter/face_camera = null
+shader_parameter/tint = Color(0.9, 0.05, 0.08, 1)
+shader_parameter/core = Color(1, 0.62, 0.5, 1)
+shader_parameter/energy = 1.4
+shader_parameter/twinkle = 0.0
+
+[sub_resource type="Curve" id="Curve_o1vfd"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_cdu35"]
+width = 64
+curve = SubResource("Curve_o1vfd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6rm7g"]
+emission_shape_offset = Vector3(0, 0.95, 0)
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.4
+gravity = Vector3(0, -10, 0)
+scale_min = 0.1
+scale_max = 0.22
+scale_curve = SubResource("CurveTexture_cdu35")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wpcv2"]
+
+[sub_resource type="Animation" id="Animation_5vv2e"]
+length = 0.22
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Well:material_override:shader_parameter/amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Well:material_override:shader_parameter/hollow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.2),
+"transitions": PackedFloat32Array(1, 1, 0.7),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Well:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.22),
+"transitions": PackedFloat32Array(0.4, 1, 1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5), Vector3(1, 1, 1), Vector3(1.2, 1.2, 1.2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Drops:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yjrnp"]
+_data = {
+&"play": SubResource("Animation_5vv2e")
+}
+
+[node name="FeatHitBleed" type="Node3D" unique_id=1226758743 node_paths=PackedStringArray("Effect")]
+script = ExtResource("1_mo6ai")
+Family = "feat-hit-bleed"
+Effect = NodePath("Effect")
+TimelineEmitters = Array[NodePath]([NodePath("Effect/Drops")])
+Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
+Lifetime = 1.1
+
+[node name="Effect" type="Node3D" parent="." unique_id=1826539937]
+
+[node name="Well" type="MeshInstance3D" parent="Effect" unique_id=1269334813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+material_override = SubResource("ShaderMaterial_tr4lt")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("QuadMesh_e1pru")
+
+[node name="Drops" type="GPUParticles3D" parent="Effect" unique_id=733108293]
+material_override = SubResource("ShaderMaterial_m2cod")
+emitting = false
+amount = 18
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.4
+randomness = 0.35
+fixed_fps = 60
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_6rm7g")
+draw_pass_1 = SubResource("QuadMesh_wpcv2")
+metadata/timeline_emitter = true
+metadata/world = false
+
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=533231062]
+libraries/ = SubResource("AnimationLibrary_yjrnp")

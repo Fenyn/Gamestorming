@@ -11,8 +11,13 @@ namespace Ungilded.Fx;
 /// Fades in when it starts and frees itself once it has faded out.</summary>
 public partial class AuraField : Node3D
 {
+    /// <summary>The two ways to cut a square into triangles, by the diagonal they share.</summary>
+    private static readonly (float U, float V)[] Rising = { (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1) };
+    private static readonly (float U, float V)[] Falling = { (0, 0), (1, 0), (0, 1), (1, 0), (1, 1), (0, 1) };
+
     [Export] public MeshInstance3D Ground { get; set; } = null!;
     [Export] public GpuParticles3D Motes { get; set; } = null!;
+    [Export] public AuraGrowth Growth { get; set; } = null!;
     [Export] public float FadeSeconds { get; set; } = 0.5f;
     /// <summary>Height over the floor, below the move and target markers.</summary>
     [Export] public float Lift { get; set; } = 0.012f;
@@ -41,12 +46,14 @@ public partial class AuraField : Node3D
         var mote = (ShaderMaterial)Motes.MaterialOverride.Duplicate();
         mote.SetShaderParameter("tint", look.Rim);
         Motes.MaterialOverride = mote;
-        var process = (ParticleProcessMaterial)Motes.ProcessMaterial.Duplicate();
+        // Disposed here for the reason given in ChannelMist.
+        using var process = (ParticleProcessMaterial)Motes.ProcessMaterial.Duplicate();
         process.InitialVelocityMin = look.MoteRise * 0.6f;
         process.InitialVelocityMax = look.MoteRise * 1.3f;
         process.ScaleMin = look.MoteSize * 0.6f;
         process.ScaleMax = look.MoteSize * 1.4f;
         Motes.ProcessMaterial = process;
+        Growth.Begin(look);
         Show(0);
     }
 
@@ -56,6 +63,7 @@ public partial class AuraField : Node3D
     {
         Tiles = tiles;
         Visible = tiles.Count > 0;
+        Growth.Cover(tiles, height, reach);
         if (tiles.Count == 0) return;
         var skin = new SurfaceTool();
         skin.Begin(Mesh.PrimitiveType.Triangles);
@@ -79,10 +87,7 @@ public partial class AuraField : Node3D
             }
             // The floor's own diagonal (SurfacePatch), so the skin never cuts through a slope.
             bool rising = Mathf.Abs(corners.SW - corners.NE) <= Mathf.Abs(corners.SE - corners.NW);
-            Span<(float, float)> points = rising
-                ? stackalloc (float, float)[] { (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1) }
-                : stackalloc (float, float)[] { (0, 0), (1, 0), (0, 1), (1, 0), (1, 1), (0, 1) };
-            foreach (var (u, v) in points) Corner(u, v);
+            foreach (var (u, v) in rising ? Rising : Falling) Corner(u, v);
             for (int i = 0; i < SpotsPerSquare; i++)
             {
                 float u = random.RandfRange(0.1f, 0.9f), v = random.RandfRange(0.1f, 0.9f);
@@ -90,7 +95,7 @@ public partial class AuraField : Node3D
             }
         }
         Ground.Mesh = skin.Commit();
-        var process = (ParticleProcessMaterial)Motes.ProcessMaterial;
+        using var process = (ParticleProcessMaterial)Motes.ProcessMaterial;
         process.EmissionPointTexture = ImageTexture.CreateFromImage(spots);
         process.EmissionPointCount = spot;
         Motes.AmountRatio = Mathf.Clamp(tiles.Count * _look.MotesPerSquare / Motes.Amount, 0, 1);
@@ -99,6 +104,7 @@ public partial class AuraField : Node3D
     public void End()
     {
         _ending = true;
+        Growth.Sink();
         Motes.Emitting = false;
     }
 

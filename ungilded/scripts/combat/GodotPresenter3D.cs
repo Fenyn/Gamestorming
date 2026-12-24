@@ -102,6 +102,9 @@ public sealed partial class GodotPresenter3D
     /// Strike resolves and before its events are presented. The dice panel shows the dice from it.</summary>
     public event System.Action<Ungilded.UI.DamageRoll>? DamageRolled;
 
+    /// <summary>Raised beside <see cref="DamageRolled"/> for every applied instance, dice or not.</summary>
+    public event System.Action<PF2e.Events.DamageEvent>? DamageApplied;
+
     private readonly Dictionary<int, System.Action> _unwatch = new();
 
     public void RegisterUnit(ICharacter character, UnitVisual3D visual)
@@ -113,6 +116,7 @@ public sealed partial class GodotPresenter3D
         System.Action<PF2e.Events.DamageEvent> rolled = e =>
         {
             if (Ungilded.UI.DamageRoll.From(e.Result) is { } roll) DamageRolled?.Invoke(roll);
+            DamageApplied?.Invoke(e);
         };
         health.OnDamageTaken += rolled;
         _unwatch[character.UniqueId] = () => { health.OnDamageTaken -= rolled; _rolledPools.Remove(health); };
@@ -211,7 +215,7 @@ public sealed partial class GodotPresenter3D
                 if (TryGet(evt.Source, out var moveUnit))
                 {
                     // Someone who gets out of a monster is seen on the way out.
-                    if (SwallowRules.SwallowerOf(evt.Source) == null) moveUnit.SetSwallowedBy(null);
+                    if (Around(evt.Source) == null) moveUnit.SetSwallowedBy(null);
                     _broughtAlong = evt.Path is { Count: >= 2 } && evt.Get(BattleEventKeys.ForcedMove, false)
                         && moveUnit.Position.IsEqualApprox(BodyPlace(evt.Source, evt.Path[^1]));
                     if (_broughtAlong) break;
@@ -230,7 +234,7 @@ public sealed partial class GodotPresenter3D
                 {
                     // A Fly or Burrow step carries the altitude it ends at; the lift rides the segment.
                     if (evt.Extra?.ContainsKey(FlightRules.AltitudeEventKey) == true)
-                        stepUnit.ShowAltitude(evt.Get(FlightRules.AltitudeEventKey, 0), MoveDuration);
+                        stepUnit.ShowAltitude(evt.Get(FlightRules.AltitudeEventKey, 0), StepSeconds(stepUnit, evt.Path[0], evt.Path[1]));
                     var moves = new List<Task> { AnimateSegment(stepUnit, evt.Path[0], evt.Path[1]) };
                     // Who it holds goes along. Their own move events follow the step, already played.
                     foreach (var held in MonsterGrabRules.Held(evt.Source))
@@ -257,6 +261,7 @@ public sealed partial class GodotPresenter3D
                 // The Strike that ends a pounce or a charge comes without a beat between.
                 if (evt.Get(AbilityEventKeys.Id, "") == "" && !_broughtAlong) await Delay(PauseDuration);
                 _broughtAlong = false;
+                await PlayOnArrival(evt);
                 break;
 
             case BattleEventType.AttackRolled:
@@ -266,6 +271,7 @@ public sealed partial class GodotPresenter3D
                 // number exactly as the axe bites, instead of ahead of the animation that caused them.
                 float gate = AttackDuration;
                 bool clipGate = false;
+                (_strike, _strikeBy) = (evt.Get<string>(BattleEventKeys.Strike), evt.Source);
                 bool thrown = evt.Get(BombEventKeys.Thrown, false) || SpellVfxCatalog.Throws(evt.Get<string>(AbilityEventKeys.Id));
                 if (TryGet(evt.Source, out var attacker))
                 {
@@ -292,6 +298,7 @@ public sealed partial class GodotPresenter3D
                     if (thrown) await ThrowFlask(strikingUnit, evt.Target);
                     else if (strikingUnit.Projectile is { } shot) await ThrowSprite(strikingUnit, evt, shot.Scene, shot.From);
                     else PlayAttackAccent(strikingUnit, HorizontalDirection(evt.Source, evt.Target));
+                    await ThrowAtTarget(strikingUnit, evt);
                 }
 
                 // A whiff gets no spark — nothing connected. The defender ducks away on the frame the
@@ -394,6 +401,15 @@ public sealed partial class GodotPresenter3D
 
     private Vector3 BodyPlace(ICharacter unit, PF2eVec tile) => GridSpace.CreatureBodyToWorld(tile, unit.TileWidth, _height);
 
+    /// <summary>The monster that hides a unit: the one that swallowed it, or the cloaker whose wings are folded round it.</summary>
+    public static ICharacter? Around(ICharacter unit) => SwallowRules.SwallowerOf(unit) ?? Folded(unit);
+
+    private static ICharacter? Folded(ICharacter unit) =>
+        unit.Conditions?.GetAllConditions().Find(c => c.ConditionSource?.ConditionSourceName == EnvelopSource)?.Source;
+
+    /// <summary>The rules' name for the wings that hold a unit.</summary>
+    private const string EnvelopSource = "Envelop";
+
     /// <summary>Hide who is inside a monster and show who got out. The rules decide it before the move in or the
     /// blow that frees them is on screen, so each waits for the event that shows it.</summary>
     private void PresentSwallowed(BattleEvent evt)
@@ -409,8 +425,9 @@ public sealed partial class GodotPresenter3D
         foreach (var visual in _units.Values)
         {
             if (!GodotObject.IsInstanceValid(visual)) continue;
-            bool inside = TryGet(SwallowRules.SwallowerOf(visual.Character), out var monster);
-            if (inside ? turn || visual.Character == taken : frees) visual.SetSwallowedBy(inside ? monster : null);
+            bool inside = TryGet(Around(visual.Character), out var monster);
+            bool folded = evt.Type == BattleEventType.ConditionApplied && visual.Character == evt.Target && Folded(visual.Character) != null;
+            if (inside ? turn || folded || visual.Character == taken : frees) visual.SetSwallowedBy(inside ? monster : null);
         }
     }
 
@@ -452,11 +469,12 @@ public sealed partial class GodotPresenter3D
         // a hop off a ledge cuts the corner diagonally. Accepted for v1 — a two-stage tween (out, then
         // down) is the polish pass if cliff hops read badly in play.
         var target = BodyPlace(unit.Character, to);
+        float seconds = StepSeconds(unit, from, to);
         // The camera tracks the walker tile for tile at the same pace (strides, steps and slides all
         // pass through here), unless the player has taken the framing over this turn.
-        if (follow) Focus?.FocusOn(unit.GlobalPosition - unit.Position + target, MoveDuration, turnStart: false);
+        if (follow) Focus?.FocusOn(unit.GlobalPosition - unit.Position + target, seconds, turnStart: false);
         var tween = unit.CreateTween();
-        tween.TweenProperty(unit, "position", target, MoveDuration);
+        tween.TweenProperty(unit, "position", target, seconds);
 
         var tcs = new TaskCompletionSource<bool>();
         tween.Finished += () => tcs.TrySetResult(true);
@@ -470,6 +488,10 @@ public sealed partial class GodotPresenter3D
         if (!CancellationToken.IsCancellationRequested && GodotObject.IsInstanceValid(unit))
             unit.PlaceOnGround(to, _height);
     }
+
+    /// <summary>The time one step takes. A walk with its own pace takes longer over a diagonal, so its feet stay in place.</summary>
+    private static float StepSeconds(UnitVisual3D unit, PF2eVec from, PF2eVec to) =>
+        unit.StepSeconds is > 0f and var pace ? pace * new Vector2(to.x - from.x, to.y - from.y).Length() : MoveDuration;
 
     private static void FaceToward(UnitVisual3D unit, ICharacter? from, ICharacter? target)
     {
@@ -514,12 +536,12 @@ public sealed partial class GodotPresenter3D
 
     /// <summary>The impact effect of one damage event. Acid gets an <see cref="AcidSplash"/>: the full
     /// shatter where a flask struck the creature, the <see cref="AcidSplash.Minor"/> one for the splash
-    /// alone and any other acid. Every other type gets a <see cref="HitSpark"/>.</summary>
+    /// alone and any other acid. Every other type gets the ordinary look of its kind, or a <see cref="HitSpark"/> without one.</summary>
     private bool SpawnHitEffect(UnitVisual3D on, BattleEvent evt, bool crit)
     {
         if (ConsumeSpellDamage(evt) || PlayBlow(on, evt, crit)) return true;
         if (evt.DamageType == DamageType.Acid) SpawnAcidSplash(on, minor: !IsDirectBombHit(evt));
-        else SpawnHitSpark(on, HorizontalDirection(evt.Source, evt.Target), evt.DamageType, crit);
+        else if (!ShowHit(on, evt, crit)) SpawnHitSpark(on, HorizontalDirection(evt.Source, evt.Target), evt.DamageType, crit);
         return false;
     }
 

@@ -30,4 +30,7 @@ public partial class PropCue : StageCue
         else set.TakeProp(Id);
         return Task.CompletedTask;
     }
+
+    /// <summary>The field lays its own items, so only a cue that takes one away plays there.</summary>
+    public override bool PlayOnField(IFieldCast cast) => !Show && cast.TakeProp(Id);
 }

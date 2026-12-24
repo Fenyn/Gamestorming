@@ -335,6 +335,10 @@ static func bolt_head(k: Kit, label: String, element: String, kind: String) -> N
 		k.root.remove_child(rock)
 		head.add_child(rock)
 		k.curve(rock, "rotation", [[0, Vector3.ZERO], [0.6, Vector3(9.0, 5.0, 2.0)]])
+	elif kind in ["rock", "marble", "adamant", "boulder", "quill"]:
+		load("res://tools/vfx/spells/hd/blows.gd").thrown(k, head, kind)
+	elif kind in ["gust", "blob", "spike", "log"]:
+		load("res://tools/vfx/spells/hd/elements.gd").head(k, head, kind)
 	else:
 		k.halo(label + "Core", 0.42 if kind == "fire" else (0.13 if kind == "drop" else 0.26), 0.0, p[1], p[1] if kind == "drop" else WHITE, 1.2 if kind == "drop" else 3.0, [[0, 1.0], [2.0, 1.0]], 1.9, 0.0, 0.3, head)
 	return head
@@ -347,13 +351,17 @@ static func bolt_trail(k: Kit, head: Node3D, element: String, kind: String) -> v
 			var flame: ShaderMaterial = k.shader("puff", {"ramp": fire_ramp(), "energy": 2.3, "additive": 0.8, "erode_start": 0.0, "noise_scale": 0.5, "roughness_amount": 1.6})
 			k.emit(String(head.name) + "Flame", 60, 0.0, 0.32, Vector2(0.35, 0.62), flame, world.merged({"radius": 0.06, "speed": Vector2(0.1, 0.5), "scale": [[0, 1.0], [1, 0.3]]}), head)
 			k.emit(String(head.name) + "Embers", 30, 0.0, 0.5, Vector2(0.06, 0.13), k.motes(0, p[1], p[2], 2.8), world.merged({"radius": 0.1, "speed": Vector2(0.4, 1.2), "gravity": Vector3(0, -1.5, 0)}), head)
-		"stone":
+		"stone", "rock", "marble", "adamant", "boulder":
 			var dust: ShaderMaterial = k.shader("puff", {"ramp": smoke_ramp(Color(0.32, 0.23, 0.16), Color(0.9, 0.72, 0.52)), "energy": 1.0, "additive": 0.0, "erode_start": 0.0, "noise_scale": 0.4, "roughness_amount": 1.5, "opacity": 0.6})
 			k.emit(String(head.name) + "Dust", 40, 0.0, 0.4, Vector2(0.25, 0.48), dust, world.merged({"radius": 0.08, "speed": Vector2(0.1, 0.4), "scale": [[0, 0.7], [1, 1.1]]}), head)
 			k.emit(String(head.name) + "Grit", 24, 0.0, 0.5, Vector2(0.05, 0.11), k.motes(2, p[1], p[2], 1.6), world.merged({"radius": 0.14, "speed": Vector2(0.3, 1.0), "gravity": Vector3(0, -4, 0)}), head)
+		"quill":
+			k.tail(String(head.name) + "Tail", 1.3, 0.1, p[1], p[2], 0.8, head)
 		"drop":
 			var wet: ShaderMaterial = k.shader("puff", {"ramp": Kit.ramp([[0.0, p[0]], [0.5, p[1]], [1.0, p[2]]]), "energy": 1.1, "additive": 0.0, "erode_start": 0.0, "noise_scale": 0.8, "roughness_amount": 2.2})
 			k.emit(String(head.name) + "Clot", 36, 0.0, 0.3, Vector2(0.07, 0.2), wet, world.merged({"radius": 0.07, "speed": Vector2(0.3, 1.1), "gravity": Vector3(0, -5.0, 0), "scale": [[0, 1.0], [1, 0.2]]}), head)
+		"gust", "blob", "spike", "log":
+			load("res://tools/vfx/spells/hd/elements.gd").trail(k, head, kind)
 		_:
 			k.tail(String(head.name) + "Tail", 1.9, 0.2, p[1], p[2], 2.4, head)
 			k.emit(String(head.name) + "Shed", 22, 0.0, 0.4, Vector2(0.08, 0.16), k.motes(2, p[1], p[2], 2.4), world.merged({"radius": 0.05, "speed": Vector2(0.3, 1.0), "turn": 200.0}), head)

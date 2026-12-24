@@ -29,6 +29,11 @@ public partial class GroundItems3D : Node3D
     /// <summary>True for a square a creature stands on. Null treats every square as clear.</summary>
     public System.Func<PF2e.Vector2Int, bool>? Occupied { get; set; }
 
+    /// <summary>True when the owner lies on the square and its downed picture shows the item. The icon is
+    /// hidden then, so it does not cover the hero.</summary>
+    public System.Func<ICharacter, PF2e.Vector2Int, bool>? InPicture { get; set; }
+
+    private readonly HashSet<object> _pictured = new();
     private readonly List<Sprite3D> _pool = new();
     private readonly List<(object Item, PF2e.Vector2Int Square)> _drawn = new();
     private readonly List<(object Item, PF2e.Vector2Int Square)> _now = new();
@@ -36,7 +41,7 @@ public partial class GroundItems3D : Node3D
     private EncounterRuntime? _runtime;
     private TerrainHeightMap? _heights;
 
-    /// <summary>How many items show. Dev spikes read it.</summary>
+    /// <summary>How many items lie on the board. Dev spikes read it.</summary>
     public int ItemCount => _drawn.Count;
 
     /// <summary>Dev use: each drawn item's offset from its square's centre, in drawn order.</summary>
@@ -86,18 +91,28 @@ public partial class GroundItems3D : Node3D
                 offset = toward * FrontMetres + across * ((index - (count - 1) / 2f) * SpreadMetres);
             }
             _offsets.Add(offset);
-            if (i < _pool.Count) _pool[i].Position = centre + offset;
+            if (i >= _pool.Count) continue;
+            _pool[i].Position = centre + offset;
+            _pool[i].Visible = !_pictured.Contains(_drawn[i].Item);
         }
     }
 
     private void Collect()
     {
         _now.Clear();
+        _pictured.Clear();
         if (_runtime == null || _heights == null) return;
         foreach (var ground in _runtime.Weapons.Released)
             if (ground.LodgedIn == null && ground.Item != null) _now.Add((ground.Item, ground.Position));
-        foreach (var (_, item, square) in _runtime.DroppedItems.Lying()) _now.Add((item, square));
+        foreach (var (owner, item, square) in _runtime.DroppedItems.Lying())
+        {
+            _now.Add((item, square));
+            if (InPicture?.Invoke(owner, square) == true) _pictured.Add(item);
+        }
     }
+
+    /// <summary>Dev use: how many icons are on screen.</summary>
+    public int IconCount { get { int n = 0; foreach (var sprite in _pool) if (sprite.Visible) n++; return n; } }
 
     /// <summary>Dev use: the squares items lie on now.</summary>
     public IReadOnlyList<(object Item, PF2e.Vector2Int Square)> Drawn => _drawn;

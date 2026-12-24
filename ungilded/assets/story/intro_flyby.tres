@@ -3,54 +3,18 @@
 [ext_resource type="Script" path="res://scripts/world/FlybyPath.cs" id="1_path"]
 [ext_resource type="Script" path="res://scripts/world/FlybyKey.cs" id="2_key"]
 
-[sub_resource type="Resource" id="k_junction"]
+[sub_resource type="Resource" id="k_above"]
 script = ExtResource("2_key")
-Screen = "s4_junction"
-Tile = Vector2(6.5, 8)
-Yaw = 25.0
-Pitch = 60.0
-Distance = 27.0
+Tile = Vector2(-3.3, 0)
+Height = 0.0
+Yaw = -135.0
+Pitch = 28.0
+Distance = 4.0
 Seconds = 0.0
-
-[sub_resource type="Resource" id="k_barrel_west"]
-script = ExtResource("2_key")
-Screen = "s2_ribbed_tunnel"
-Tile = Vector2(5, 4.5)
-Yaw = 15.0
-Pitch = 52.0
-Distance = 23.0
-Seconds = 3.0
-
-[sub_resource type="Resource" id="k_barrel_seam"]
-script = ExtResource("2_key")
-Screen = "s2_ribbed_tunnel"
-Tile = Vector2(4, 7.5)
-Yaw = 25.0
-Pitch = 57.0
-Distance = 21.0
-Seconds = 2.6
-
-[sub_resource type="Resource" id="k_transit"]
-script = ExtResource("2_key")
-Screen = "s2_ribbed_tunnel"
-Tile = Vector2(6, 6)
-Yaw = 30.0
-Pitch = 76.0
-Distance = 23.0
-Seconds = 1.2
-
-[sub_resource type="Resource" id="k_drain"]
-script = ExtResource("2_key")
-Screen = "s1_drop_tunnel"
-Tile = Vector2(4.5, 9)
-Yaw = 55.0
-Pitch = 70.0
-Distance = 15.0
-Seconds = 1.2
 
 [resource]
 script = ExtResource("1_path")
-Keys = Array[ExtResource("2_key")]([SubResource("k_junction"), SubResource("k_barrel_west"), SubResource("k_barrel_seam"), SubResource("k_transit"), SubResource("k_drain")])
+Keys = Array[ExtResource("2_key")]([SubResource("k_above")])
 HoldSeconds = 0.6
-LandSeconds = 3.2
+LandSeconds = 11.2
 SettleSeconds = 0.6

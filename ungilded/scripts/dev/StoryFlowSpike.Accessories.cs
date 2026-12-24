@@ -8,8 +8,7 @@ using Ungilded.Story;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Accessory checks: during the director run the Player carries the book on every line from the body
-/// scene's cue on, and no portrait shows an accessory; on a worn portrait the overlay shows the face's
+/// Accessory checks: during the director run no one glows for the book, and no portrait shows an accessory; on a worn portrait the overlay shows the face's
 /// frame and flip on every sampled frame.
 /// </summary>
 public partial class StoryFlowSpike
@@ -17,7 +16,7 @@ public partial class StoryFlowSpike
     /// <summary>Seconds the frame check samples a worn portrait while it talks and then rests.</summary>
     [Export] public float AccessorySampleSeconds { get; set; } = 3f;
 
-    private const string BodySceneId = "tutorial_scene4_dead_truthseeker";
+    private const string BodySceneId = "s6_book";
     private const string Player = "The Player";
     private const string Friend = "The Friend";
     private const string Book = "book";
@@ -27,9 +26,6 @@ public partial class StoryFlowSpike
 
     /// <summary>The book's carrier as each line of a sequence starts.</summary>
     private sealed record Carrier(string Sequence, int Line, AccessoryState Friend, AccessoryState Player);
-
-    /// <summary>The body scene's line, from 1, that wakes the book.</summary>
-    private int BookLine => SequenceOf(BodySceneId).Lines.ToList().FindIndex(l => l.AccessoryCues.Count > 0) + 1;
 
     private static List<Carrier> RecordCarriers(PrologueDirector director, Func<PrologueBeat?> beat)
     {
@@ -45,14 +41,8 @@ public partial class StoryFlowSpike
 
     private void CheckCarriers(List<Carrier> carriers)
     {
-        int wake = carriers.FindIndex(c => c.Sequence == BodySceneId && c.Line == BookLine);
-        Check($"the body scene wakes the book (line {BookLine})", BookLine > 0 && wake > 0);
-        if (wake < 0) return;
-        Check($"no one carries the book on the {wake} lines before it wakes",
-            carriers.Take(wake).All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Hidden));
-        var later = carriers.Skip(wake).ToList();
-        Check($"the Player carries the book on all {later.Count} lines from then on",
-            later.All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Carried));
+        Check($"no one glows for the book on any of the {carriers.Count} lines",
+            carriers.Count > 0 && carriers.All(c => c.Friend == AccessoryState.Hidden && c.Player == AccessoryState.Hidden));
     }
 
     /// <summary>Count the spoken lines whose portrait shows an accessory: the book has no portrait art.</summary>

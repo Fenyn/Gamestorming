@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+; Option 1 of design/ui/party-menu/status. Parts are 20 apart, and 20 from the header and the bottom edge.
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyStatusPage.cs" id="page"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/stat_check.tscn" id="check"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/stat_shield.tscn" id="shield"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/gear_row.tscn" id="gear"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="icons"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/fortitude.png" id="fortitude"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/reflex.png" id="reflex"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/will.png" id="will"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/perception.png" id="perception"]
+
+[node name="PartyStatusPage" type="PanelContainer"]
+theme_type_variation = &"PartyPanel"
+script = ExtResource("page")
+GearScene = ExtResource("gear")
+Icons = ExtResource("icons")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"PartyHeaderPanel"
+
+[node name="SheetHeader" parent="Rows/Head" instance=ExtResource("header")]
+unique_name_in_owner = true
+layout_mode = 2
+MostNames = 2
+
+[node name="Sides" type="MarginContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Parts" type="VBoxContainer" parent="Rows/Sides"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Who" type="HBoxContainer" parent="Rows/Sides/Parts"]
+layout_mode = 2
+
+[node name="Class" type="Label" parent="Rows/Sides/Parts/Who"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PartyTitle"
+
+; Lifts the smaller font onto the class name's baseline.
+[node name="LevelLift" type="MarginContainer" parent="Rows/Sides/Parts/Who"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="Level" type="Label" parent="Rows/Sides/Parts/Who/LevelLift"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyMuted"
+
+[node name="HpBar" type="ProgressBar" parent="Rows/Sides/Parts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HpBarHigh"
+step = 1.0
+show_percentage = false
+
+[node name="HpSides" type="MarginContainer" parent="Rows/Sides/Parts/HpBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HpLine" type="HBoxContainer" parent="Rows/Sides/Parts/HpBar/HpSides"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HpName" type="Label" parent="Rows/Sides/Parts/HpBar/HpSides/HpLine"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PartyBarText"
+text = "HP"
+vertical_alignment = 1
+
+[node name="Hp" type="Label" parent="Rows/Sides/Parts/HpBar/HpSides/HpLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyBarText"
+vertical_alignment = 1
+
+[node name="Conditions" type="Label" parent="Rows/Sides/Parts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyText"
+autowrap_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="Rows/Sides/Parts"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Ac" parent="Rows/Sides/Parts/Stats" instance=ExtResource("shield")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "AC"
+
+[node name="Fortitude" parent="Rows/Sides/Parts/Stats" instance=ExtResource("check")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Fortitude"
+Picture = ExtResource("fortitude")
+
+[node name="Reflex" parent="Rows/Sides/Parts/Stats" instance=ExtResource("check")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Reflex"
+Picture = ExtResource("reflex")
+
+[node name="Will" parent="Rows/Sides/Parts/Stats" instance=ExtResource("check")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Will"
+Picture = ExtResource("will")
+
+[node name="Perception" parent="Rows/Sides/Parts/Stats" instance=ExtResource("check")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Perception"
+Picture = ExtResource("perception")
+
+[node name="Rule" type="Panel" parent="Rows/Sides/Parts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PartyRule"
+
+[node name="Gear" type="VBoxContainer" parent="Rows/Sides/Parts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12

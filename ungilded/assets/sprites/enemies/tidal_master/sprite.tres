@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=60 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=70 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/idle_1.png" id="idle_1"]
@@ -57,6 +57,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/surge_8.png" id="surge_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/surge_9.png" id="surge_9"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_1.png" id="drench_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_2.png" id="drench_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_3.png" id="drench_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_4.png" id="drench_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_5.png" id="drench_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_6.png" id="drench_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_7.png" id="drench_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_8.png" id="drench_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tidal_master/drench_9.png" id="drench_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -138,6 +147,21 @@ animations = [{
 "loop": false,
 "name": &"surge",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("drench_1")},
+{"duration": 0.8, "texture": ExtResource("drench_2")},
+{"duration": 1.8, "texture": ExtResource("drench_3")},
+{"duration": 1.0, "texture": ExtResource("drench_4")},
+{"duration": 2.0, "texture": ExtResource("drench_5")},
+{"duration": 0.8, "texture": ExtResource("drench_6")},
+{"duration": 1.8, "texture": ExtResource("drench_7")},
+{"duration": 1.1, "texture": ExtResource("drench_8")},
+{"duration": 0.4, "texture": ExtResource("drench_9")}
+],
+"loop": false,
+"name": &"drench",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_surge"]
@@ -146,10 +170,17 @@ Keys = Array[String](["push-or-pull-10-feet"])
 Animation = &"surge"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_drench"]
+script = ExtResource("clip_script")
+Keys = Array[String](["drench"])
+Animation = &"drench"
+ImpactFrame = 6
+LeftPixels = 16
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_surge")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_surge"), SubResource("Clip_drench")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

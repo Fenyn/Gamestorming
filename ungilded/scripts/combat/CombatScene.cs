@@ -116,7 +116,6 @@ public partial class CombatScene : Node3D
         _turnBar = GetNode<TurnOrderBar>("%TurnOrderBar");
         _log = GetNode<CombatLogPanel>("%CombatLog");
         _dice = GetNode<DiceRollPanel>("%DiceRoll");
-        _log.RollObserved += _dice.ShowRoll;
         ApplyUserSettings();
         Ungilded.Settings.UserSettings.Changed += ApplyUserSettings;
         _actionBar = GetNode<ActionBar>("%ActionBar");
@@ -181,9 +180,7 @@ public partial class CombatScene : Node3D
         _presenter.Shake = _cameraRig.Shake;
         _presenter.Focus = _cameraRig;
         _presenter.Cutaway = borrowedHeights == null ? _terrain.Cutaway : null;
-        _presenter.DamageRolled += _dice.ShowDamage;
-        _presenter.DamageRolled += _log.NoteDamage;
-        _presenter.DamageApplied += ShowSaveDamage;
+        WatchRolls(session);
         _strip.Presenter = _presenter;
         _overlay.SetHeightMap(heights, _presenter.Cutaway);
         _moveBands.SetHeightMap(heights);
@@ -204,7 +201,8 @@ public partial class CombatScene : Node3D
             () => session.RoundNumber,
             unit => UnitPortraits.For(unit.CreatureStats == null ? unit.Id : "", CombatBoard.EnemyFolderFor(session, unit) ?? ""));
         logBridge.AttackTargetNamed += _projector.NoteBoardTarget;
-        logBridge.SpellSaved += _dice.ShowRoll;
+        logBridge.SpellRolled += _rolls!.NoteSpell;
+        logBridge.OwnerOf = _rolls.OwnerOf;
         _logBridge = logBridge;
         var presenter = _presenter;
         var tree = GetTree();
@@ -215,8 +213,7 @@ public partial class CombatScene : Node3D
         // raised the prompt plays the full beat.
         session.ReactionPromptHandler = async view =>
         {
-            _dice.PromoteLatest();
-            await _dice.WaitForResultsAsync(presenter.CancellationToken);
+            if (_rolls is { } rolls) await rolls.BeforePrompt();
             bool use = await _projector.ShowReactionPrompt(view);
             if (use) _beforePlayerCommand?.Invoke(new PlayerOrder(PlayerOrderKind.Reaction, CombatantById(view.SourceId)));
             return use;
@@ -248,22 +245,18 @@ public partial class CombatScene : Node3D
         _encounter.Run(token => RunIntroAndEncounter(session, setup, outgoingPose, outgoingFov, token));
     }
 
-    /// <summary>Damage dealt after a save against an ability goes on that save's roll panel.</summary>
-    private void ShowSaveDamage(PF2e.Events.DamageEvent e)
-    {
-        if (e.Result?.SavingThrowType != null && RollDamage.From(e.Result) is { } damage) _dice.ShowSaveDamage(e.Target.Name, damage);
-    }
-
     /// <summary>Pace, log, frame and play one battle event, then bring the HUD up to date.</summary>
     private async Task PresentAsync(BattleEvent evt, CombatSession session, GodotPresenter3D presenter,
         CombatLogBridge logBridge, SceneTree tree)
     {
+        var pause = Task.CompletedTask;
         if (evt.Source != null)
         {
             SummonArt.RequestFor(evt, picked: session.IsPlayerControlled(evt.Source));
-            await AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
+            pause = AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
         }
-        await _dice.WaitForResultsAsync(presenter.CancellationToken);
+        if (_rolls is { } rolls) await rolls.Before(evt);
+        await pause;
         logBridge.Present(evt);
         if (evt.Type is BattleEventType.AttackRolled or BattleEventType.SpellCast
             && evt.Source != null && evt.Target != null)
@@ -276,6 +269,7 @@ public partial class CombatScene : Node3D
         _hidden.BeforePresented(evt);
         await presenter.Present(evt);
         _projector.Presented(evt);
+        if (_rolls is { } played) await played.After(evt);
         if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed
             or BattleEventType.CreatureDied
             || evt.Type == BattleEventType.AttackRolled && evt.Degree < PF2e.Data.DegreeOfSuccess.Success)
@@ -304,6 +298,7 @@ public partial class CombatScene : Node3D
             AddStanding(_session.Team2);
             cutaway.SetOccupied(_standing);
         }
+        _rolls?.Tick(delta);
         foreach (var unit in _board.Units.Values) unit.RefreshHold();
         _strip.Tick(delta);
         _cards.LayoutBand();

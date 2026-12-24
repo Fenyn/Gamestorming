@@ -8,23 +8,27 @@ exit: B -> s4_junction:A
 exit: C -> s3_lower_walkway:A
 spot: 1 cross scene2_rat_encounter 2x1
 spot: 2 chest chest_s2_east
-roam: 6 4 first 1
-roam: 18 4 first 2
-pack: 7 7 sewer_rat 1
+roam: 6 6 first 1
+roam: 18 6 first 2
+pack: 7 9 sewer_rat 1
 
 ##########################
-##########################
-##..#..#..#..#..#..#..####
+########..............####
+########C#............####
+####################..####
+##..#..#..#..#..#..#%.####
 #.......................2#
 B........................#
 #........................#
 ~~~~~~~~~~=~~~~~~~~~~~~~~~
-#~1.....................##
-#~..###############...####
-#~..###############.C.####
+#~1...................####
+#~..######################
+#~..######################
 #~..######################
 #~A.######################
 
+cccccccccccccccccccccccccc
+cccccccccccccccccccccccccc
 cccccccccccccccccccccccccc
 cccccccccccccccccccccccccc
 cccccccccccccccccccccccccc

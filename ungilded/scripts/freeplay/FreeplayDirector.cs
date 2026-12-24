@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using Ungilded.Autoload;
 using Ungilded.Combat;
+using Ungilded.Terrain;
 using PF2e.Core;
 
 namespace Ungilded.Freeplay;
@@ -10,6 +11,8 @@ namespace Ungilded.Freeplay;
 public partial class FreeplayDirector : Node3D
 {
     [Export] public PackedScene CombatScene { get; set; } = null!;
+    /// <summary>Covers the build of a fight's board.</summary>
+    [Export] public PackedScene LoadingScene { get; set; } = null!;
     [Export] public PackedScene ButtonScene { get; set; } = null!;
     [Export] public PackedScene LabelScene { get; set; } = null!;
     [Export] public PackedScene ActionDetailScene { get; set; } = null!;
@@ -73,19 +76,8 @@ public partial class FreeplayDirector : Node3D
         _assembly.TitleRequested += () => Guard(() => { Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
         GetNode<Button>("%TitleButton").Pressed += () => Guard(() =>
         { if (_loaded) Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
-        Guard(() =>
-        {
-            _save = new(ProjectSettings.GlobalizePath(SavePath));
-            Session = new(_save.Load(), new(RunLevelXp, StartingLevelXp, MaximumLevel, FeatCost, HeroCost,
-                PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PlayingCardCost, PartyWinsPerLevel));
-            _loaded = true;
-            if (Session.Progress.Run?.PendingOutcome is { } pending)
-            { Session.ResolveCombat(pending); Session.Run.PendingOutcome = null; Save(); }
-            if (Session.Progress.Run == null) { Session.PrepareBuilds(); ShowCamp(); }
-            else if (Session.Run.Current is { Kind: FreeplayNodeKind.Battle or FreeplayNodeKind.Boss } && !Session.Run.CurrentResolved) StartFight();
-            else ShowRun();
-            Ungilded.Dev.DevJumpMenu.Instance?.BindFreeplay(this);
-        });
+        if (_loading == null) Guard(() => new StagedWork(OpenSteps()).Finish());
+        else _ = OpenBehindLoading(_loading);
     }
     /// <summary>Every map screen handler runs here, with its fault shown.</summary>
     private void Guard(Action action)
@@ -94,11 +86,12 @@ public partial class FreeplayDirector : Node3D
         {
             action();
         }
-        catch (Exception e)
-        {
-            GD.PushError($"[Freeplay] {e}"); _notice.Text = e.Message; _ui.Visible = true;
-            if (_assembly.Visible) _assembly.ShowError(e.Message);
-        }
+        catch (Exception e) { ShowFault(e); }
+    }
+    private void ShowFault(Exception e)
+    {
+        GD.PushError($"[Freeplay] {e}"); _notice.Text = e.Message; _ui.Visible = true;
+        if (_assembly.Visible) _assembly.ShowError(e.Message);
     }
     public void Save() => _save.Write(Session.Progress);
     private void Clear()
@@ -133,8 +126,13 @@ public partial class FreeplayDirector : Node3D
         if (Session.Run.Current!.Kind is FreeplayNodeKind.Battle or FreeplayNodeKind.Boss) StartFight(overFrames);
         else ShowRun();
     });
-    /// <param name="overFrames">Keep the map up while the board builds behind it.</param>
+    /// <param name="overFrames">Build the board behind the loading screen.</param>
     private void StartFight(bool overFrames = false)
+    {
+        if (overFrames) _ = OpenOverFrames();
+        else OpenFight(PrepareFight());
+    }
+    private CombatSetup PrepareFight()
     {
         if (_combat == null)
         {
@@ -153,18 +151,20 @@ public partial class FreeplayDirector : Node3D
         _combatFinished = false;
         _combat.Journal = Session.Journal;
         Session.ReleasePartyForCombat();
-        var setup = FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes);
-        if (overFrames) _ = OpenOverFrames(setup);
-        else OpenFight(setup);
+        return FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes);
     }
-    private async System.Threading.Tasks.Task OpenOverFrames(CombatSetup setup)
+    private async System.Threading.Tasks.Task OpenOverFrames()
     {
-        var run = Session.Run; var viewport = GetViewport();
-        viewport.GuiDisableInput = true;
-        try { await _combat!.BuildBoardAhead(setup); }
-        catch (Exception e) { GD.PushError($"[Freeplay] Board build ahead failed: {e}"); }
-        finally { viewport.GuiDisableInput = false; }
-        if (IsInsideTree() && ReferenceEquals(Session.Progress.Run, run)) Guard(() => OpenFight(setup));
+        var run = Session.Run;
+        await Ungilded.UI.LoadingScreen.Cover(LoadingScene, GetTree(), async progress =>
+        {
+            CombatSetup? setup = null;
+            Guard(() => setup = PrepareFight());
+            if (setup == null) return;
+            try { await _combat!.BuildBoardAhead(setup, LoadingFrameMs, steps => progress(BoardShare(steps))); }
+            catch (Exception e) { GD.PushError($"[Freeplay] Board build ahead failed: {e}"); }
+            if (IsInsideTree() && ReferenceEquals(Session.Progress.Run, run)) Guard(() => OpenFight(setup));
+        });
     }
     private void OpenFight(CombatSetup setup)
     {

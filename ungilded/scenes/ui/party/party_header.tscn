@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyHeader.cs" id="1_header"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="2_key"]
+
+[node name="PartyHeader" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 36)
+script = ExtResource("1_header")
+MostNames = 1
+
+[node name="Previous" parent="." instance=ExtResource("2_key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"menu_prev"
+
+[node name="Names" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 90
+alignment = 1
+
+[node name="Next" parent="." instance=ExtResource("2_key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"menu_next"

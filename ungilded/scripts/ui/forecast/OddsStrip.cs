@@ -5,7 +5,7 @@ namespace Ungilded.UI;
 
 /// <summary>
 /// A thin outcome strip: four segments whose widths are the chances of the roller's crit failure, failure,
-/// success and crit success, left to right as on the dice panel's degree track, in its roll tones. A masked
+/// success and crit success, left to right, in the roll panel's tones. A masked
 /// roll draws a hatch.
 /// </summary>
 public partial class OddsStrip : Control

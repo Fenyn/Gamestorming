@@ -25,6 +25,10 @@ public interface IFieldStage
     /// gate spot has not played.</summary>
     event Action<string, string>? GateRefused;
 
+    /// <summary>Fires with the screen id and exit id of a gate as the party's key opens it. It opens once the
+    /// director gives the party back.</summary>
+    event Action<string, string>? GateUnlocked;
+
     /// <summary>The roamer whose fight <paramref name="encounter"/> was won is gone for the run.
     /// The director calls it before <see cref="ResumeAsync"/>.</summary>
     void Beaten(FieldEncounter encounter);
@@ -67,6 +71,9 @@ public interface IFieldStage
 
     /// <summary>The contact before the story fight of <paramref name="trigger"/>, toward its pack.</summary>
     Task ContactAsync(string trigger);
+
+    /// <summary>The story spots of <paramref name="triggers"/> do nothing in this run.</summary>
+    void CloseSpots(IReadOnlyCollection<string> triggers) { }
 
     /// <summary>The story fight of <paramref name="trigger"/> was won: its pack is gone for the run.
     /// The director calls it before <see cref="ResumeAsync"/>.</summary>

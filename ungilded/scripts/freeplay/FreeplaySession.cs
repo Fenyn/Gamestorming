@@ -45,21 +45,24 @@ public sealed partial class FreeplaySession
 
     public void PrepareBuilds()
     {
-        foreach (string id in Progress.Heroes)
+        foreach (string id in Progress.Heroes.ToList()) PrepareBuild(id);
+    }
+
+    /// <summary>Fill the empty picks of one hero's build.</summary>
+    public void PrepareBuild(string id)
+    {
+        var build = Progress.BuildFor(id);
+        foreach (var slot in FreeplayOptions.Slots(id, Progress.StartingLevel, build.Instinct))
         {
-            var build = Progress.BuildFor(id);
-            foreach (var slot in FreeplayOptions.Slots(id, Progress.StartingLevel, build.Instinct))
+            if (build.Picks.Any(p => p.Level == slot.Level && p.Slot == slot.Kind)) continue;
+            if (!FreeplayOptions.HasCandidates(build, slot, Progress.Unlocked)) continue;
+            var hero = PresetCharacters.BuildFreeplay(build, slot.Level);
+            hero.BuildChoices.FaithRetrainingAllowed = true;
+            var option = FreeplayOptions.Eligible(build, slot, hero, Progress.Unlocked).FirstOrDefault();
+            if (option != null)
             {
-                if (build.Picks.Any(p => p.Level == slot.Level && p.Slot == slot.Kind)) continue;
-                if (!FreeplayOptions.HasCandidates(build, slot, Progress.Unlocked)) continue;
-                var hero = PresetCharacters.BuildFreeplay(build, slot.Level);
-                hero.BuildChoices.FaithRetrainingAllowed = true;
-                var option = FreeplayOptions.Eligible(build, slot, hero, Progress.Unlocked).FirstOrDefault();
-                if (option != null)
-                {
-                    if (option.Id == "splinter-faith" && slot.Level > 1) build.SplinterRetrained = true;
-                    build.Picks.Add(new(slot.Level, slot.Kind, option.Id));
-                }
+                if (option.Id == "splinter-faith" && slot.Level > 1) build.SplinterRetrained = true;
+                build.Picks.Add(new(slot.Level, slot.Kind, option.Id));
             }
         }
     }

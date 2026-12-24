@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+; The way down from the street: a stairwell dug into the stone, climbing through a doorway into the dark.
+; Origin on the wall face at the floor, +Z out of the wall, the flight climbs along +X one tile in.
+
+[ext_resource type="PackedScene" path="res://assets/models/props/street_steps.glb" id="1_steps"]
+
+[sub_resource type="StandardMaterial3D" id="dark_mat"]
+shading_mode = 0
+albedo_color = Color(0.01, 0.012, 0.016, 1)
+
+[sub_resource type="QuadMesh" id="dark_quad"]
+material = SubResource("dark_mat")
+size = Vector2(1, 0.84)
+
+[node name="StreetSteps" type="Node3D"]
+
+[node name="Steps" parent="." instance=ExtResource("1_steps")]
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.48, 1.56, -1.5)
+cast_shadow = 0
+mesh = SubResource("dark_quad")
+
+[node name="Cue" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Top" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.42, -1.5)

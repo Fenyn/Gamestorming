@@ -86,13 +86,13 @@ public sealed partial class CombatLogSentence
     {
         string text = detail.Message;
         if (text == NoEffect) return;
-        if (detail.Roll is { } roll) { Roll(roll); return; }
-        if (RolledSave(text)) return;
         if (Saved.Match(text) is { Success: true } saved)
         {
-            Save(saved.Groups["who"].Value, saved.Groups["result"].Value);
+            Save(saved.Groups["who"].Value, saved.Groups["result"].Value, detail.Roll);
             return;
         }
+        if (detail.Roll is { } roll) { Roll(roll); return; }
+        if (RolledSave(text)) return;
         if (Takes.Match(text) is { Success: true } takes)
         {
             Damage(takes.Groups["who"].Value, int.Parse(takes.Groups["amount"].Value), takes.Groups["type"].Value, detail.Damage);
@@ -133,7 +133,7 @@ public sealed partial class CombatLogSentence
         line.Add(figure);
     }
 
-    private void Save(string who, string result)
+    private void Save(string who, string result, CombatRoll? roll)
     {
         string words = result switch
         {
@@ -150,7 +150,13 @@ public sealed partial class CombatLogSentence
         var damage = line.Damaged ? line.Units[^1] : null;
         line.Saved = true;
         line.Units.Clear();
-        Say(line.Units, who, words);
+        if (roll == null) Say(line.Units, who, words);
+        else
+        {
+            if (roll.IsSave) Say(line.Units, who, "rolls");
+            else Say(line.Units, "vs", who);
+            line.Units.Add(RollUnit(roll));
+        }
         if (damage != null) Join(line.Units, damage);
     }
 

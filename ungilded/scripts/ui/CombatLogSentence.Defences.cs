@@ -26,7 +26,7 @@ public sealed partial class CombatLogSentence
     {
         text = DefenceValue.Replace(DefenceNote.Replace(text, ""), "");
         text = DefenceWord.Replace(DefenceClause.Replace(text, ""), "");
-        return DegreeEnd.Replace(text, end => " " + CheckRoll("", 0, 0, end.Groups["degree"].Value).OutcomeWord);
+        return DegreeWords.InText(DegreeEnd.Replace(text, end => " " + DegreeWords.Short(end.Groups["degree"].Value, attack: false)));
     }
 
     private static CombatRoll CheckRoll(string prefix, int die, int bonus, string degree)

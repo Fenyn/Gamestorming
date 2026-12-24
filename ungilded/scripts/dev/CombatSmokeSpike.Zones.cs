@@ -78,10 +78,14 @@ public partial class CombatSmokeSpike
     {
         var plan = scene.Session!.PlayerActions.GetSpellTargets(hero, "grease", areaIndex);
         Check("Grease aims at contiguous squares", plan.Kind == TargetingKind.SquaresAim && plan.SquareCount == 4);
-        var seed = plan.Tiles.Contains(rat.GridPosition) ? rat.GridPosition
-            : plan.Tiles.OrderBy(t => AreaCalculator.GetPF2eDistance(t, rat.GridPosition)).First();
-        var squares = ContiguousSquares.Grow(seed, 4, plan.Tiles.Contains,
-            set => -set.Sum(t => AreaCalculator.GetPF2eDistance(t, rat.GridPosition)));
+        List<PF2eVec> squares;
+        using (scene.Session.Runtime!.Enter())
+        {
+            var seed = plan.Tiles.Contains(rat.GridPosition) ? rat.GridPosition
+                : plan.Tiles.OrderBy(t => AreaCalculator.GetPF2eDistance(t, rat.GridPosition)).First();
+            squares = ContiguousSquares.Grow(seed, 4, plan.Tiles.Contains,
+                set => -set.Sum(t => AreaCalculator.GetPF2eDistance(t, rat.GridPosition)));
+        }
 
         controller.BeginSpell("grease", areaIndex);
         Check("the controller picks squares", controller.Mode == PlayerTurnMode.SelectingAreaSquares);
@@ -103,5 +107,8 @@ public partial class CombatSmokeSpike
 
     /// <summary>The rat closest to the hero, so the zone sits in the opening camera frame.</summary>
     private static ICharacter NearestRat(CombatSession session, ICharacter hero)
-        => session.Team2.OrderBy(r => AreaCalculator.GetPF2eDistance(hero.GridPosition, r.GridPosition)).First();
+    {
+        using var entered = session.Runtime!.Enter();
+        return session.Team2.OrderBy(r => AreaCalculator.GetPF2eDistance(hero.GridPosition, r.GridPosition)).First();
+    }
 }

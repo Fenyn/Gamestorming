@@ -6,6 +6,7 @@ using Godot;
 using Ungilded.Settings;
 using Ungilded.Story;
 using Ungilded.World;
+using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Dev;
 
@@ -60,7 +61,10 @@ public partial class FieldStorySpike
         public bool FadeRose, BlackBehind, FreeWhileFlying;
         public double? AdvancedAt, LandedAt, ClosedAt, FreeAt;
         public bool? TextInBar;
-        public bool PackHiddenInFlight;
+        public bool OtherPackInFlight;
+        public string OtherRoomSeen = "";
+        public HashSet<int>? Down;
+        public int WallsMoved;
         public readonly List<(double Clock, float Yaw, float Height)> Flight = new();
     }
 
@@ -72,9 +76,8 @@ public partial class FieldStorySpike
     /// <summary>Least turn, degrees, and drop, metres, of the spiral down onto the party.</summary>
     private const float SpiralTurnDegrees = 45f, SpiralDropMetres = 8f;
 
-    /// <summary>The spiral runs from this many keys before the end (the transit key, then the drain)
-    /// to the landing.</summary>
-    [Export] public int SpiralKeys { get; set; } = 2;
+    /// <summary>The spiral runs from this many keys before the end to the landing.</summary>
+    [Export] public int SpiralKeys { get; set; } = 1;
 
     private async Task CheckIntro()
     {
@@ -196,8 +199,8 @@ public partial class FieldStorySpike
             await WaitSeconds(field.RoomFadeSeconds);
             CheckLitRoom($"{tag}: after the landing", field);
             var shown = field.Packs.Where(p => p.Visible).Select(p => p.ScreenId).Distinct().ToList();
-            Check($"{tag}: every story pack shows in flight ({!trace.PackHiddenInFlight}); after the landing only the lit room's show ({string.Join(", ", shown)} of {field.Packs.Count} pack creatures' rooms)",
-                field.Packs.Count > 0 && !trace.PackHiddenInFlight && shown.All(s => s == field.ActiveScreen)
+            Check($"{tag}: no other room's story pack shows in flight ({!trace.OtherPackInFlight}) or after the landing ({string.Join(", ", shown)} of {field.Packs.Count} pack creatures' rooms)",
+                field.Packs.Count > 0 && !trace.OtherPackInFlight && shown.All(s => s == field.ActiveScreen)
                 && field.Packs.Where(p => p.ScreenId == field.ActiveScreen).All(p => p.Visible));
             pose = field.Camera.Camera.GlobalTransform;
             if (capture)
@@ -246,9 +249,16 @@ public partial class FieldStorySpike
         if (field.Camera.Flying && field.Camera.FlybySeconds > 0)
         {
             trace.Flight.Add((field.Camera.FlybyClock, field.Camera.Yaw, field.Camera.Camera.GlobalPosition.Y));
-            trace.PackHiddenInFlight |= field.Packs.Any(p => !p.Visible);
+            trace.OtherPackInFlight |= field.Packs.Any(p => p.Visible && p.ScreenId != field.StartScreen);
+            if (trace.OtherRoomSeen == "") trace.OtherRoomSeen = RoomInView(field);
+            // Up to here the last page's picture still covers the field.
+            if (clock >= director.Narration.SceneryFadeSeconds) WatchWalls(field, trace);
         }
-        if (trace.LandedAt == null && !field.Camera.Flying) trace.LandedAt = clock;
+        if (trace.LandedAt == null && !field.Camera.Flying)
+        {
+            trace.LandedAt = clock;
+            WatchWalls(field, trace);
+        }
         if (trace.ClosedAt == null && !director.Narration.IsShowing) trace.ClosedAt = clock;
         if (trace.FreeAt == null && free && director.LiveField is FieldStage) trace.FreeAt = clock;
     }
@@ -260,9 +270,13 @@ public partial class FieldStorySpike
         double landed = trace.LandedAt ?? double.NaN, closed = trace.ClosedAt ?? double.NaN, free = trace.FreeAt ?? double.NaN;
         Check($"{tag}: the field is built once, before the revealing page ({trace.Segments} built)",
             trace.Segments == 1 && trace.Room != null);
-        Check($"{tag}: every room is lit as the flight starts",
-            field.Rooms.Values.All(r => trace.LitAtReveal.X <= r.Position.X && trace.LitAtReveal.Y <= r.Position.Y
-                && trace.LitAtReveal.Z >= r.End.X && trace.LitAtReveal.W >= r.End.Y));
+        var startRoom = field.Rooms[field.StartScreen];
+        Check($"{tag}: only {field.StartScreen} is lit as the flight starts ({trace.LitAtReveal})",
+            trace.LitAtReveal.IsEqualApprox(new Vector4(startRoom.Position.X, startRoom.Position.Y, startRoom.End.X, startRoom.End.Y)));
+        Check($"{tag}: no wall is cut or stands up in flight ({trace.WallsMoved} tiles changed, {trace.Down?.Count ?? 0} down)",
+            trace.WallsMoved == 0 && trace.Down is { Count: > 0 });
+        Check($"{tag}: the camera never points at another room's floor{(trace.OtherRoomSeen == "" ? "" : $" ({trace.OtherRoomSeen})")}",
+            trace.OtherRoomSeen == "");
         Check($"{tag}: the revealing page shows the live field, and no black comes up until the party is free",
             !trace.FadeRose && !trace.BlackBehind);
         if (early)
@@ -296,6 +310,34 @@ public partial class FieldStorySpike
             && Mathf.Abs(rig.Pitch - rig.FollowPitchDegrees) < PoseToleranceDegrees
             && Mathf.Abs(rig.Distance - distance) < PoseToleranceMetres
             && rig.GlobalPosition.DistanceTo(rig.FollowPoint) < PoseToleranceMetres);
+    }
+
+    /// <summary>Count the wall tiles that were cut or stood up since the last frame.</summary>
+    private static void WatchWalls(FieldSegment field, IntroTrace trace)
+    {
+        if (field.Stage.Cutaway is not { Map: { } map } cutaway) return;
+        var down = Enumerable.Range(0, map.Width * map.Height).Where(i => cutaway.CutsNow(i % map.Width, i / map.Width)).ToHashSet();
+        if (trace.Down != null) trace.WallsMoved += down.Count(i => !trace.Down.Contains(i)) + trace.Down.Count(i => !down.Contains(i));
+        trace.Down = down;
+    }
+
+    /// <summary>The first room other than the start screen's with an open floor tile inside the camera's
+    /// frame, or nothing.</summary>
+    private static string RoomInView(FieldSegment field)
+    {
+        var camera = field.Camera.Camera;
+        foreach (var (id, def) in field.Plan.Screens)
+        {
+            if (id == field.StartScreen) continue;
+            for (int y = 0; y < def.Layout.Height; y++)
+                for (int x = 0; x < def.Layout.Width; x++)
+                {
+                    var tile = new PF2eVec(x, y);
+                    if (field.Plan.IsFloor(field.Plan.Global(id, tile)) && camera.IsPositionInFrustum(field.TileCentre(id, tile)))
+                        return $"{id} tile {x},{y} at yaw {field.Camera.Yaw:0}, pitch {field.Camera.Pitch:0}, {field.Camera.FlybyClock:0.0} s";
+                }
+        }
+        return "";
     }
 
     /// <summary>From the <see cref="SpiralKeys"/>-th key from the end to the landing the camera turns

@@ -27,6 +27,10 @@ public static class PrologueBestiary
 
     public const int TyrantAcidWeakness = 7;
 
+    /// <summary>House rule for the Prologue: its rats and the Rat Swarm have this much less AC than
+    /// their stat blocks, so they are easy to hit. The Sewer Tyrant keeps its AC.</summary>
+    public const int RatAcReduction = 4;
+
     /// <summary>The definition for a creature id above, or null for an unknown id.</summary>
     public static EnemyDefinition? Find(string creatureId) => creatureId switch
     {
@@ -55,7 +59,7 @@ public static class PrologueBestiary
         {
             CreatureLevel = -1, CreatureSize = CreatureSize.Small,
             SpeedInFeet = 30, ClimbSpeedFeet = 10,
-            AC = 15, FortSave = 6, RefSave = 7, WillSave = 3, MaxHP = 8,
+            AC = 15 - RatAcReduction, FortSave = 6, RefSave = 7, WillSave = 3, MaxHP = 8,
             Str = 1, Dex = 3, Con = 2, Int = -4, Wis = 1, Cha = -3,
             Perception = 5,
             Strikes = new[] { Jaws(7, 6, 1, agile: true, finesse: true) },
@@ -96,19 +100,20 @@ public static class PrologueBestiary
         {
             CreatureLevel = 0, CreatureSize = CreatureSize.Small,
             SpeedInFeet = 30, ClimbSpeedFeet = 10,
-            AC = 16, FortSave = 5, RefSave = 5, WillSave = 2, MaxHP = 16,
+            AC = 16 - RatAcReduction, FortSave = 5, RefSave = 5, WillSave = 2, MaxHP = 16,
             Str = 2, Dex = 3, Con = 2, Int = -4, Wis = 1, Cha = -3,
             Perception = 5,
             Strikes = new[] { Jaws(8, 8, 2, agile: false, finesse: true) },
             SkillOverrides = Skills((Skill.Acrobatics, 6), (Skill.Stealth, 6)),
         });
 
-    /// <summary>The printed stat block, unchanged, read from the pack. Requires a finished <see cref="PackLoader.LoadAll"/>.</summary>
+    /// <summary>The printed stat block, read from the pack, with <see cref="RatAcReduction"/>. Requires a finished <see cref="PackLoader.LoadAll"/>.</summary>
     public static EnemyDefinition RatSwarm()
     {
         var packs = PackLoader.Loaded ?? throw new System.InvalidOperationException("[PrologueBestiary] The Rat Swarm needs the packs loaded.");
         var def = packs.LoadCreatureFile(RatSwarmPack, RatSwarmId);
         def.CreatureId = RatSwarmId;
+        def.StatBlock.AC -= RatAcReduction;
         return def;
     }
 

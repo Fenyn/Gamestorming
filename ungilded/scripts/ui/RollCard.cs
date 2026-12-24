@@ -20,12 +20,17 @@ public sealed record RollDamage(int Amount, string Types)
 {
     public static RollDamage From(DamageRoll dice) => new(dice.Total, dice.Types.Length > 0 ? dice.Types : TypeName(dice.Type));
 
-    /// <summary>The damage of one applied instance, temporary Hit Points included, or null for none.</summary>
+    /// <summary>The number over the creature: what reached its Hit Points, or what temporary Hit Points took
+    /// when they took it all.</summary>
+    public static int Shown(PF2e.Data.DamageResult result) => result.TotalDamage > 0 ? result.TotalDamage : result.TempHpAbsorbed;
+
+    /// <summary>The damage of one applied instance as the board shows it, or null with no instance.</summary>
     public static RollDamage? From(PF2e.Data.DamageResult? result)
     {
-        if (result == null || result.TotalDamage + result.TempHpAbsorbed is not (> 0 and var amount)) return null;
+        if (result == null) return null;
+        if (result.TotalDamage <= 0 && result.TempHpAbsorbed > 0) return new(result.TempHpAbsorbed, "temp HP");
         string types = TypesOf(result);
-        return new(amount, types.Length > 0 ? types : TypeName(result.DamageType));
+        return new(Shown(result), types.Length > 0 ? types : TypeName(result.DamageType));
     }
 
     /// <summary>Every damage type the defences let through, or "" when the result keeps no pools.</summary>

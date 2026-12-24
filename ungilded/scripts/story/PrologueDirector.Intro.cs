@@ -10,7 +10,7 @@ namespace Ungilded.Story;
 /// The intro's hand-off into the field. When a narration beat has a page that reveals what comes next
 /// and the next beat is a Field beat (<see cref="PlanIntroField"/>), the field is built behind the
 /// narration from <see cref="IntroBuildPages"/> pages before the revealing one (<see cref="BuildIntroField"/>), a few steps a
-/// frame so the pages stay smooth, with the party held, every room lit and the camera on the first key
+/// frame so the pages stay smooth, with the party held, only its room lit and the camera on the first key
 /// of <see cref="IntroFlyby"/>. A player who turns the pages faster gets the rest of the build at once
 /// (<see cref="PoseIntroField"/>). The build waits until then so a host that changes <see cref="FieldScene"/> after the run starts is obeyed: with
 /// no field scene there is no field and no flight, and the revealing page shows over black. The
@@ -61,7 +61,8 @@ public partial class PrologueDirector
     }
 
     /// <summary>Start to build the planned field behind the narration once, unless the run has no field scene.</summary>
-    private void BuildIntroField()
+    /// <param name="overPages">False when the caller runs the build.</param>
+    private void BuildIntroField(bool overPages = true)
     {
         if (_intro != null || _introBeat < 0 || FieldScene == null || IntroFlyby == null) return;
         FreeSet();
@@ -71,7 +72,7 @@ public partial class PrologueDirector
         _intro = FieldStage.Open(FieldScene, this, World, screen, exit, buildsLater: true);
         _introPosed = false;
         _introLanding = null;
-        _ = BuildOverPages(_intro);
+        if (overPages) _ = BuildOverPages(_intro);
     }
 
     private async Task BuildOverPages(FieldStage stage)

@@ -20,6 +20,9 @@ public partial class FieldGate : StaticBody3D
     public string ScreenId { get; set; } = "";
     public string ExitId { get; set; } = "";
 
+    /// <summary>True for a wall with no bars, which only turns the party back.</summary>
+    public bool Bare { get; set; }
+
     /// <summary>True on the tile that shows the lock.</summary>
     public bool HasLock { get; set; }
 
@@ -32,6 +35,7 @@ public partial class FieldGate : StaticBody3D
     public override void _Ready()
     {
         GetNode<Area3D>("%Bump").BodyEntered += OnBodyEntered;
+        if (Bare) GetNode<Node3D>("%Bars").Visible = false;
         GetNode<Node3D>("%Lock").Visible = HasLock;
         new DecorPainter(null, null, MeshShader).PaintModel(GetNode("%Bars"));
     }

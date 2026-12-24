@@ -52,9 +52,12 @@ public partial class FieldSegment
         Camera.FrameDialogue(Figures().Concat(pack.Select(p => p.Standing)).ToList());
     }
 
-    /// <summary>Give the camera back to the player after a dialogue or a contact, and clear the cut.</summary>
+    /// <summary>Give the camera back to the player after a dialogue or a contact, clear the cut and put
+    /// away what the heroes hold.</summary>
     public void ReleaseDialogue()
     {
+        foreach (var hero in new[] { ActorOf(Walker), ActorOf(Companion) })
+            if (hero != null) hero.Sprite.HeldPose = "";
         if (PartyHp is { } rows) rows.Quiet = false;
         Camera.ReleaseHold();
         Camera.ReleaseDialogue();

@@ -42,6 +42,15 @@ public sealed class RoomSight
         }
     }
 
+    /// <summary>The area that holds <paramref name="tile"/>, and the tiles of it that no other area has in sight.
+    /// Null when the room has no such tile.</summary>
+    public (HashSet<(int X, int Y)> Area, HashSet<(int X, int Y)> Unseen)? PassageOf((int X, int Y) tile, Func<int, int, bool> blocks)
+    {
+        if (!_areaOf.TryGetValue(tile, out int own)) return null;
+        var others = _areaOf.Where(t => t.Value != own).Select(t => t.Key).ToList();
+        return (_areas[own].ToHashSet(), _areas[own].Where(to => !others.Any(from => Clear(from, to, blocks))).ToHashSet());
+    }
+
     /// <summary>One bit per area in view of figures on <paramref name="tiles"/>. An area comes into view when
     /// <paramref name="enter"/> of it is seen and stays while <paramref name="leave"/> of it is. Of a large area
     /// that part of <see cref="FullAreaTiles"/> tiles is enough.

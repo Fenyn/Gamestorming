@@ -582,11 +582,10 @@ func write(name: String, wrapper: Node3D) -> void:
 	assert(ResourceSaver.save(packed, OUTPUT + name + ".tscn") == OK)
 	wrapper.free()
 
-## Puts every scene of this folder in the library the combat scene already loads.
-static func register(lines: Array[String], effects: Array[String], links: Array[String]) -> void:
+## Names every scene of this folder in the library. A fight loads the ones it plays.
+static func register(effects: Array[String], links: Array[String]) -> void:
 	for file: String in DirAccess.get_files_at(OUTPUT):
 		if not file.ends_with(".tscn"):
 			continue
 		var name: String = "hd-" + file.get_basename()
-		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + file + '" id="' + name + '"]')
-		(links if name.begins_with("hd-bolt-") else effects).append('"' + name + '": ExtResource("' + name + '")')
+		(links if name.begins_with("hd-bolt-") else effects).append('"' + name + '": "' + OUTPUT + file + '"')

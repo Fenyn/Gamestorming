@@ -25,7 +25,7 @@ public partial class PrologueEncounterRunner
         EnsureHeroes();
         if (index == 3)
             for (int i = 0; i < Encounter3Flasks; i++) Friend!.Equipment.Consumables.TryConsume(AlchemicalItems.AcidFlaskLesserId);
-        foreach (var spawn in PrologueMaps.Encounter(index, Scripted).Enemies)
+        foreach (var spawn in PrologueMaps.Encounter(index).Enemies)
             if (PrologueBestiary.Find(spawn.CreatureId) is { } creature)
                 Journal.MarkEncountered(creature.KnowledgeKey, creature.CreatureName);
         if (index == 3)

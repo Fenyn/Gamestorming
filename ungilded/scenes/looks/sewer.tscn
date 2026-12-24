@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://o53cmtrim28n" path="res://assets/sprites/decor/sewer/rubble_pile.png" id="tex_rubble"]
 [ext_resource type="PackedScene" path="res://assets/models/props/chest_open.glb" id="chest_open_model"]
 [ext_resource type="Script" path="res://scripts/props/BodyItem.cs" id="body_item"]
+[ext_resource type="PackedScene" path="res://scenes/fx/item_glint.tscn" id="item_glint"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/seeker_body.png" id="tex_seeker_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/seeker_key.png" id="tex_seeker_key"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/seeker_letter.png" id="tex_seeker_letter"]
@@ -39,6 +40,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/chest.png" id="tex_chest"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/sluice_lever.png" id="tex_sluice_lever"]
 [ext_resource type="PackedScene" path="res://scenes/props/climb_shaft.tscn" id="climb_shaft"]
+[ext_resource type="PackedScene" path="res://scenes/props/street_steps.tscn" id="street_steps"]
 [ext_resource type="PackedScene" path="res://scenes/props/floor_brazier_model.tscn" id="brazier"]
 [ext_resource type="PackedScene" uid="uid://coqku0a0jcgjp" path="res://assets/models/props/torch_bracket.glb" id="bracket_model"]
 [ext_resource type="PackedScene" path="res://scenes/props/sluice_lever.tscn" id="lever_model"]
@@ -127,6 +129,9 @@ Size = 1.44
 script = ExtResource("body_item")
 Id = &"key"
 Sprite = SubResource("seeker_key")
+TakenBy = "s6_key"
+GlintAt = Vector2(-29.5, -23)
+Label = "Iron key"
 
 [sub_resource type="Resource" id="seeker_letter"]
 script = ExtResource("decor")
@@ -137,6 +142,8 @@ Size = 1.44
 script = ExtResource("body_item")
 Id = &"letter"
 Sprite = SubResource("seeker_letter")
+TakenBy = "s6_body"
+GlintAt = Vector2(6.5, -14.5)
 
 [sub_resource type="Resource" id="seeker_book"]
 script = ExtResource("decor")
@@ -147,6 +154,9 @@ Size = 1.44
 script = ExtResource("body_item")
 Id = &"book"
 Sprite = SubResource("seeker_book")
+TakenBy = "s6_book"
+GlintAt = Vector2(7.5, -16.5)
+Offset = Vector2(0.76, 0)
 
 [sub_resource type="Resource" id="seeker_dagger"]
 script = ExtResource("decor")
@@ -158,6 +168,8 @@ Flat = true
 script = ExtResource("body_item")
 Id = &"dagger"
 Sprite = SubResource("seeker_dagger")
+TakenBy = "s6_dagger"
+GlintAt = Vector2(-10, 0)
 Offset = Vector2(-0.2, 0.84)
 
 [sub_resource type="Resource" id="slumped_skeleton"]
@@ -335,6 +347,7 @@ ClimbHole = SubResource("climb_hole")
 Chest = SubResource("chest")
 SluiceLever = SubResource("sluice_lever")
 ClimbShaftScene = ExtResource("climb_shaft")
+StreetStepsScene = ExtResource("street_steps")
 BrazierScene = ExtResource("brazier")
 TorchBracketModel = ExtResource("bracket_model")
 SluiceLeverModel = ExtResource("lever_model")
@@ -342,6 +355,7 @@ StairMouthModel = ExtResource("stair_model")
 ArchOpeningShader = ExtResource("arch_opening_shader")
 ChestModel = ExtResource("chest_model")
 ChestOpenModel = ExtResource("chest_open_model")
+GlintScene = ExtResource("item_glint")
 BodyItems = [SubResource("item_key"), SubResource("item_book"), SubResource("item_letter"), SubResource("item_dagger")]
 LadderModel = ExtResource("ladder_model")
 LadderTopModel = ExtResource("ladder_top_model")

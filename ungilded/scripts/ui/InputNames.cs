@@ -39,6 +39,9 @@ public static class InputNames
     public const string MenuPrev = "menu_prev";
     public const string MenuNext = "menu_next";
 
+    /// <summary>Party menu: hand the lit item to another hero.</summary>
+    public const string MenuGive = "menu_give";
+
     /// <summary>Field screens: walk the party, camera-relative on the ground plane.</summary>
     public const string WalkLeft = "walk_left";
     public const string WalkRight = "walk_right";

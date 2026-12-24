@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The letter on the body in S6. The book, the key and the dagger are their own spots.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="9_emote"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PropCue.cs" id="10_prop"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ApproachCue.cs" id="15_approach"]
+
+[sub_resource type="Resource" id="approach_player"]
+script = ExtResource("15_approach")
+Actor = &"player"
+Offset = Vector2(0.8, 0.8)
+
+[sub_resource type="Resource" id="approach_friend"]
+script = ExtResource("15_approach")
+Delay = 0.3
+Actor = &"friend"
+Offset = Vector2(1.7, 1.2)
+
+[sub_resource type="Resource" id="emote_flee"]
+script = ExtResource("9_emote")
+Actor = &"friend"
+Emote = 4
+
+[sub_resource type="Resource" id="take_letter"]
+script = ExtResource("10_prop")
+Id = &"letter"
+Show = false
+
+[sub_resource type="Resource" id="friend_player"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="player_friend"]
+script = ExtResource("8_face")
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Text = "A folded letter lies across the dead lap. On it, in dried blood: DO NOT OPEN THE GATE."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("approach_player"), SubResource("approach_friend")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Aveline preserve us... That is blood."
+Emotion = 8
+StageCues = Array[ExtResource("4_cue")]([SubResource("emote_flee")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Old blood, and dry bones. Whatever this poor soul feared is long since dust."
+StageCues = Array[ExtResource("4_cue")]([SubResource("player_friend")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "They spent their last strength to warn us. Would you see it wasted?"
+Emotion = 1
+StageCues = Array[ExtResource("4_cue")]([SubResource("friend_player")])
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "I would see what they feared."
+Emotion = 5
+StageCues = Array[ExtResource("4_cue")]([SubResource("take_letter")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "s6_body"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05")])

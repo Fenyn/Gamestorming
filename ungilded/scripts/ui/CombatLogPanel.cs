@@ -10,8 +10,8 @@ namespace Ungilded.UI;
 /// and turn once opened.</summary>
 public partial class CombatLogPanel : Control
 {
-    /// <summary>A roll line arrived, with the title of its action.</summary>
-    public event System.Action<CombatRoll, string>? RollObserved;
+    /// <summary>A roll line arrived, with the title of its action and its place in the log.</summary>
+    public event System.Action<CombatRoll, string, LogSpot>? RollObserved;
 
     [Export] public PackedScene EntryScene { get; set; } = null!;
     [Export] public PackedScene TurnScene { get; set; } = null!;
@@ -32,7 +32,6 @@ public partial class CombatLogPanel : Control
     [Export] public float TipGap { get; set; } = 60f;
 
     private static readonly Regex MoveLine = new(@"^.+ (strides|crawls|steps) (\d+ ft|to \(\d+, \d+\))$", RegexOptions.IgnoreCase);
-    private static readonly Regex DamageLine = new(@"^.+? takes (\d+)(?: ([a-z]+))? damage");
 
     private readonly CombatLogFormat _format = new();
     private RollCardReader? _cards;
@@ -42,7 +41,6 @@ public partial class CombatLogPanel : Control
     private readonly List<string> _history = new();
     private readonly List<CombatLogEntryView> _rows = new();
     private readonly List<CombatLogHeading> _headings = new();
-    private readonly List<DamageRoll> _dice = new();
     private PanelContainer _shell = null!;
     private ScrollContainer _scroll = null!;
     private VBoxContainer _entries = null!;
@@ -58,7 +56,7 @@ public partial class CombatLogPanel : Control
 
     public bool Expanded { get; private set; }
 
-    /// <summary>Every engine line of the fight as it was logged.</summary>
+    /// <summary>Every line of the fight as it was logged, with the degrees in words.</summary>
     public string HistoryText => string.Join("\n", _history);
 
     /// <summary>The logged actions, oldest first.</summary>
@@ -103,7 +101,6 @@ public partial class CombatLogPanel : Control
         _history.Add($"{name}'s turn");
         _turnActor = name;
         _action = null;
-        _dice.Clear();
         heading.Render(CombatLogFormat.ShortName(name), _format.IsEnemy(name) ? heading.GetThemeColor("enemy", "CombatLogHeading")
             : heading.GetThemeColor("ally", "CombatLogHeading"), face);
         Record();
@@ -115,48 +112,49 @@ public partial class CombatLogPanel : Control
     /// <param name="bonusBeforeModifiers">The roll's bonus before the named modifiers, when the engine sent the
     /// resolved roll's breakdown.</param>
     /// <param name="showRoll">False logs a roll line without handing it to the dice panel.</param>
-    public void AppendEntry(string message, int severity, bool isDetail, RollBreakdown? breakdown = null,
-        bool? enemyRoll = null, int? bonusBeforeModifiers = null, bool showRoll = true)
+    /// <param name="dice">The dice behind a damage line.</param>
+    /// <param name="spellRoll">The roll behind a spell's result on one target.</param>
+    /// <param name="under">The action a detail belongs to, when that is not the newest one.</param>
+    public LogSpot AppendEntry(string message, int severity, bool isDetail, RollBreakdown? breakdown = null,
+        bool? enemyRoll = null, int? bonusBeforeModifiers = null, bool showRoll = true, DamageRoll? dice = null, LogSpot? under = null,
+        CombatRoll? spellRoll = null)
     {
-        _history.Add(message);
+        _history.Add(DegreeWords.InText(message));
         var roll = CombatRoll.Parse(message);
         if (roll != null && breakdown != null)
             roll = bonusBeforeModifiers is { } before ? roll.WithEngineBreakdown(before, breakdown) : roll.WithBreakdown(breakdown);
-        var line = new LogDetail(message, severity, roll, DiceFor(message));
-        if (isDetail && _action != null) _action.Details.Add(line);
-        else _action = AddRow(line);
-        _action.Render(_format, Expanded);
-        // The log words a save from its line, so only the dice panel reads it as a roll.
-        var shown = roll ?? CombatLogSentence.ReadSave(message);
-        if (showRoll && shown != null)
-        {
-            string title = _action.Title.Message;
-            string? roller = _format.LeadingActor(shown.Prefix) ?? _format.LeadingActor(title);
-            RollObserved?.Invoke(shown with
-            {
-                EnemyRoll = roll != null && enemyRoll is { } known ? known : _format.IsEnemy(roller),
-                Card = Cards.Read(shown, title),
-            }, title);
-        }
+        var line = new LogDetail(message, severity, roll ?? spellRoll, dice);
+        var row = under is { Row: var owner } && IsInstanceValid(owner) ? owner : _action;
+        if (isDetail && row != null) row.Details.Add(line);
+        else row = _action = AddRow(line);
+        row.Render(_format, Expanded);
+        var spot = new LogSpot(row, line);
+        if (showRoll && Staged(message, row.Title.Message, roll, enemyRoll) is { } staged) RollObserved?.Invoke(staged, row.Title.Message, spot);
         Record();
+        return spot;
     }
 
-    /// <summary>The dice of damage the engine just applied. Its log line comes when the hit plays.</summary>
-    public void NoteDamage(DamageRoll dice) => _dice.Add(dice);
-
-    /// <summary>The noted dice a damage line belongs to. Temporary HP can make the line's amount smaller.</summary>
-    private DamageRoll? DiceFor(string message)
+    /// <summary>A roll or save line as the dice panel shows it, or null for any other line.</summary>
+    public CombatRoll? Staged(string message, string title, CombatRoll? roll = null, bool? enemyRoll = null)
     {
-        if (DamageLine.Match(message) is not { Success: true } line) return null;
-        int amount = int.Parse(line.Groups[1].Value);
-        string type = line.Groups[2].Value;
-        bool Fits(DamageRoll d) => type.Length == 0 || d.Type.ToString().Equals(type, System.StringComparison.OrdinalIgnoreCase);
-        int index = _dice.FindIndex(d => Fits(d) && d.Total == amount);
-        if (index < 0) index = _dice.FindIndex(d => Fits(d) && d.Total > amount);
-        if (index < 0) return null;
-        var dice = _dice[index];
-        _dice.RemoveAt(index);
-        return dice;
+        // The log words a save from its line, so only the dice panel reads it as a roll.
+        roll ??= CombatRoll.Parse(message);
+        if ((roll ?? CombatLogSentence.ReadSave(message)) is not { } shown) return null;
+        string? roller = _format.LeadingActor(shown.Prefix) ?? _format.LeadingActor(title);
+        return shown with
+        {
+            EnemyRoll = roll != null && enemyRoll is { } known ? known : _format.IsEnemy(roller),
+            Card = Cards.Read(shown, title),
+        };
+    }
+
+    /// <summary>Keep a line, and the lines after it in its action, out of the log until its die has landed.</summary>
+    public void SetHeld(LogSpot spot, bool held)
+    {
+        if (!IsInstanceValid(spot.Row) || !(held ? spot.Row.Held.Add(spot.Line) : spot.Row.Held.Remove(spot.Line))) return;
+        spot.Row.Render(_format, Expanded);
+        RefreshRows();
+        _settle = 3;
     }
 
     private CombatLogEntryView AddRow(LogDetail title)
@@ -245,7 +243,6 @@ public partial class CombatLogPanel : Control
         _rows.Clear();
         _headings.Clear();
         _history.Clear();
-        _dice.Clear();
         _action = null;
         _turnActor = null;
         _round = 0;

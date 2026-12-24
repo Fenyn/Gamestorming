@@ -17,7 +17,6 @@ pack: 3 7 sewer_rat 1 tutorial from 4 6
 pack: 2 8 sewer_rat 1 tutorial from 2 9
 pack: 3 9 vicious_sewer_rat 1 tutorial from 2 9
 pack: 5 10 sewer_rat 1 tutorial from 6 10
-pack: 3 8 rat-swarm 1 story from 4 6 2 9 6 10
 
 #####~.A########
 ####.~.......###

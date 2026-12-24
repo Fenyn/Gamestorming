@@ -34,6 +34,7 @@
 /ui/*
 !/ui/*.tres
 !/ui/advance_mark.png*
+!/ui/roll_die.png*
 !/ui/hud_icons/
 !/ui/kenney/
 !/ui/map_icons/

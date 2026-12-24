@@ -36,7 +36,6 @@ public static class PrologueMaps
     public const string RatFleeMark = "rat_flee";
     public const string PlayerFlankRat1Mark = "player_flank_rat_1";
     public const string FriendFlankRat1Mark = "friend_flank_rat_1";
-    public const string SwarmAnchor = "swarm";
     public const string TyrantAnchor = "tyrant";
     public const string DireRatNorthAnchor = "dire_rat_north";
     public const string DireRatSouthAnchor = "dire_rat_south";
@@ -57,13 +56,12 @@ public static class PrologueMaps
     /// <summary>Halo coordinate past the rim, for runs painted along a whole side.</summary>
     private const int Rim = HaloPlan.Reach;
 
-    /// <summary>Encounter <paramref name="number"/> as Story mode fights it, or with
-    /// <paramref name="tutorial"/> as the Tutorial teaches it. Only Encounter 3 differs.</summary>
-    public static PrologueBattle Encounter(int number, bool tutorial = false) => number switch
+    /// <summary>Encounter <paramref name="number"/> . Only the Tutorial plays Encounter 3.</summary>
+    public static PrologueBattle Encounter(int number) => number switch
     {
         1 => Encounter1(),
         2 => Encounter2(),
-        3 => tutorial ? Encounter3() : Encounter3Swarm(),
+        3 => Encounter3(),
         4 => Encounter4(),
         _ => throw new System.ArgumentOutOfRangeException(nameof(number), number, "The Prologue has encounters 1 to 4."),
     };
@@ -153,23 +151,6 @@ public static class PrologueMaps
                 new PrologueSpawn(RatAnchorN(1), PrologueBestiary.SewerRatId),
                 new PrologueSpawn(RatAnchorN(2), PrologueBestiary.SewerRatId),
             },
-        };
-    }
-
-    /// <summary>Story mode's Encounter 3: one Rat Swarm on the open floor between the pillars of the
-    /// Tutorial's board, four tiles from the heroes. It stands on (3, 4) to (4, 5).</summary>
-    public static PrologueBattle Encounter3Swarm()
-    {
-        var board = Encounter3();
-        return board with
-        {
-            Anchors = new Dictionary<string, PF2eVec>
-            {
-                [PrologueBattle.PlayerAnchor] = board.Anchor(PrologueBattle.PlayerAnchor),
-                [PrologueBattle.FriendAnchor] = board.Anchor(PrologueBattle.FriendAnchor),
-                [SwarmAnchor] = new(3, 4),
-            },
-            Enemies = new[] { new PrologueSpawn(SwarmAnchor, PrologueBestiary.RatSwarmId) },
         };
     }
 

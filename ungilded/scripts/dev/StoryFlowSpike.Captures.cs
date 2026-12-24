@@ -59,7 +59,7 @@ public partial class StoryFlowSpike
         await ShowLineAndCapture(director, SequenceOf("tutorial_scene2_rat_encounter"),
             line => line.Speaker == "The Friend", "dialogue_board.png");
         await ShowLineAndCapture(director, SequenceOf(BodySceneId),
-            line => line.AccessoryCues.Count > 0, "dialogue_book.png");
+            line => line.IsNarration, "dialogue_book.png");
 
         var popup = director.Popup;
         var message = popup.ShowMessage($"Each turn you have {popup.Highlight("3 actions")}. Every action you take in combat (moving, striking, raising a shield) costs 1 or more actions. Spend them wisely.");

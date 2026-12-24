@@ -98,11 +98,8 @@ public sealed partial class GodotPresenter3D
         _height = heightMap;
     }
 
-    /// <summary>Raised as the engine applies a registered unit's damage, which happens while the
-    /// Strike resolves and before its events are presented. The dice panel shows the dice from it.</summary>
-    public event System.Action<Ungilded.UI.DamageRoll>? DamageRolled;
-
-    /// <summary>Raised beside <see cref="DamageRolled"/> for every applied instance, dice or not.</summary>
+    /// <summary>Raised as the engine applies a registered unit's damage, which happens while the action resolves and
+    /// before its events are presented.</summary>
     public event System.Action<PF2e.Events.DamageEvent>? DamageApplied;
 
     private readonly Dictionary<int, System.Action> _unwatch = new();
@@ -110,14 +107,10 @@ public sealed partial class GodotPresenter3D
     public void RegisterUnit(ICharacter character, UnitVisual3D visual)
     {
         _units[character.UniqueId] = visual;
-        // An eidolon shares its summoner's pool: one dice row per hit, not one per token.
+        // An eidolon shares its summoner's pool: one event per hit, not one per token.
         if (_unwatch.ContainsKey(character.UniqueId) || character.Health is not { } health
             || !_rolledPools.Add(health)) return;
-        System.Action<PF2e.Events.DamageEvent> rolled = e =>
-        {
-            if (Ungilded.UI.DamageRoll.From(e.Result) is { } roll) DamageRolled?.Invoke(roll);
-            DamageApplied?.Invoke(e);
-        };
+        System.Action<PF2e.Events.DamageEvent> rolled = e => DamageApplied?.Invoke(e);
         health.OnDamageTaken += rolled;
         _unwatch[character.UniqueId] = () => { health.OnDamageTaken -= rolled; _rolledPools.Remove(health); };
     }

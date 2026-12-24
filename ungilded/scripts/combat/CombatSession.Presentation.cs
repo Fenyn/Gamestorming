@@ -59,14 +59,16 @@ public sealed partial class CombatSession
     {
         _runtime!.Events.RecordStrikePresented(ctx);
         string action = ctx.ActionName ?? ctx.SourceAction?.ActionName ?? "Strike";
-        await _runner.Emit(new BattleEvent
+        var attack = new BattleEvent
         {
             Type = BattleEventType.AttackRolled,
             Source = ctx.Attacker,
             Target = ctx.Defender,
             Degree = ctx.Degree,
             Description = $"{ctx.Attacker.Name} uses {action} against {ctx.Defender.Name}"
-        }.WithStrike(ctx));
+        }.WithStrike(ctx);
+        attack.Set(RollDirector.StrikeKey, ctx);
+        await _runner.Emit(attack);
         if (!ctx.Hit || ctx.DamageResult == null || ctx.SuppressDamageDelivery) return;
 
         int damage = ctx.DamageResult.TotalDamage;

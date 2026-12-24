@@ -27,7 +27,11 @@ public partial class FieldSegment
         {
             _held = value;
             ApplyFrozen();
-            if (!value) PlayDeferredSpots();
+            SetGlints();
+            if (value) return;
+            OpenAfterLines();
+            PlayDeferredSpots();
+            CueStanding();
         }
     }
 

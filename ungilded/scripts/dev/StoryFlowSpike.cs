@@ -43,7 +43,7 @@ public partial class StoryFlowSpike : SpikeBase
     private static readonly string[] Speakers = { "The Player", "The Friend" };
 
     /// <summary>Beat starts, field calls and runner calls in the order of the Prologue's beat list, with
-    /// the scripted field firing each spot's trigger in list order.</summary>
+    /// the stub runner in Story mode and the scripted field firing each spot's trigger in list order.</summary>
     private static readonly string[] ExpectedTrace =
     {
         "narration:tutorial_narrative_intro",
@@ -52,11 +52,12 @@ public partial class StoryFlowSpike : SpikeBase
         "dialogue:tutorial_scene2_rat_encounter:field",
         "encounter:1", "field suspend", "prepare 1", "run 1", "release 1", "field resume",
         "encounter:2", "field suspend", "prepare 2", "run 2", "release 2", "field resume",
-        "dialogue:s3_sluice:field",
+        "dialogue::field",
         "dialogue:tutorial_scene4_dead_truthseeker:field",
-        "dialogue:tutorial_scene5_flanking:field",
-        "encounter:3", "field suspend", "prepare 3", "run 3", "release 3", "field resume",
-        "dialogue:s7_dagger:field",
+        "dialogue:s6_body:field",
+        "dialogue:s6_book:field",
+        "dialogue::field",
+        "dialogue:s6_dagger:field",
         "dialogue:s8_journal:field",
         "dialogue:tutorial_scene7_boss_chamber:field",
         "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field close",
@@ -196,10 +197,11 @@ public partial class StoryFlowSpike : SpikeBase
         Check($"beat order and runner calls match the spec ({trace.Count} entries)", trace.SequenceEqual(ExpectedTrace));
         if (!trace.SequenceEqual(ExpectedTrace)) GD.Print("  trace: " + string.Join(" | ", trace));
         Check("each line showed over its backdrop (black, or clear over the board, set or field)", backdropsRight);
-        foreach (var b in director.Beats.Where(b => b.Sequence != null && b.Kind != BeatKind.Gate))
+        foreach (var b in director.Beats.Where(b => b is { Sequence: not null, TutorialOnly: false } && b.Kind != BeatKind.Gate))
         {
             linesShown.TryGetValue(b.Sequence!.Id, out int shown);
-            Check($"{b.Sequence.Id}: {shown} of {b.Sequence.Lines.Count} lines shown", shown == b.Sequence.Lines.Count);
+            int want = b.Sequence.Lines.Count;
+            Check($"{b.Sequence.Id}: {shown} of {want} lines shown", shown == want);
         }
         CheckWornFaces(wornFaces);
         CheckCarriers(carriers);

@@ -26,8 +26,14 @@ internal sealed partial class CombatLogBridge : IDisposable
     /// label the target while the roll row shows.</summary>
     internal event Action<ICharacter>? AttackTargetNamed;
 
-    /// <summary>A target's save against a spell, with the damage it led to. The engine keeps no die for it.</summary>
-    internal event Action<CombatRoll, string, RollDamage?>? SpellSaved;
+    /// <summary>A spell's result on one target: its save or the spell attack, with the damage it led to. The engine
+    /// keeps no die for either.</summary>
+    internal event Action<CombatRoll, string, LogSpot, DamageResult?>? SpellRolled;
+
+    /// <summary>The action a damage event belongs to, when that is not the newest one in the log.</summary>
+    internal Func<BattleEvent, LogSpot?>? OwnerOf { get; set; }
+
+    private (ICharacter Target, LogSpot? Owner)? _lastHurt;
 
     /// <param name="events">The session runtime's event channel.</param>
     /// <param name="knowledge">The session's journal, which masks unrevealed facts; null shows them all.</param>
@@ -137,13 +143,15 @@ internal sealed partial class CombatLogBridge : IDisposable
             case BattleEventType.DamageDealt when evt.Target != null && evt.IntValue is int damage
                 && evt.Damage?.Cause != DamageCause.Persistent:
                 string type = evt.DamageType is { } damageType ? $" {damageType.ToString().ToLowerInvariant()}" : "";
-                _panel.AppendEntry($"{evt.Target.Name} takes {damage}{type} damage{BombParts(evt)}.", 0, true);
+                _lastHurt = (evt.Target, OwnerOf?.Invoke(evt));
+                _panel.AppendEntry($"{evt.Target.Name} takes {damage}{type} damage{BombParts(evt)}.", 0, true,
+                    dice: evt.Damage == null ? null : DamageRoll.From(evt.Damage), under: _lastHurt.Value.Owner);
                 break;
             case BattleEventType.Healed when evt.Target != null && evt.IntValue is int healing:
                 _panel.AppendEntry($"{evt.Target.Name} regains {healing} HP.", 5, true);
                 break;
             case BattleEventType.CreatureDied when evt.Source != null:
-                _panel.AppendEntry($"{evt.Source.Name} dies.", 0, true);
+                _panel.AppendEntry($"{evt.Source.Name} dies.", 0, true, under: _lastHurt is { } hurt && hurt.Target == evt.Source ? hurt.Owner : null);
                 break;
             case BattleEventType.MovementStarted when evt.Path == null && !string.IsNullOrWhiteSpace(evt.Description):
                 _panel.AppendEntry(InFeet(evt), 8, false);
@@ -190,8 +198,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         foreach (var target in ctx.TargetResults)
         {
             if (target.Target == null || target.HealingApplied > 0 || target.IsSecondaryDamage) continue;
-            // Spell results store degree from the target's perspective. Per-target roll totals
-            // are not retained by the engine, so report the resolved degree without inventing dice.
+            // A spell result keeps its degree from the target's side, a spell attack's included.
             string result = target.Degree switch {
                 DegreeOfSuccess.CriticalSuccess => save ? "critically saves" : "is critically missed",
                 DegreeOfSuccess.Success => save ? "saves" : "is missed",
@@ -200,11 +207,23 @@ internal sealed partial class CombatLogBridge : IDisposable
             };
             if (target.ConcealmentMiss) result = "is missed due to concealment";
             int severity = target.Degree >= DegreeOfSuccess.Success ? 1 : 4;
-            _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({target.EffectiveSaveType ?? ctx.Spell.SaveType})" : "")}.", severity, true);
-            if (!save) continue;
-            var roll = new CombatRoll($"{target.Target.Name}: {target.EffectiveSaveType ?? ctx.Spell.SaveType} save", 0, "", 0, "DC", 0,
-                target.Degree.ToString()) { IsSave = true, HasDie = false, DcMasked = true, EnemyRoll = target.Target.TeamId != 1 };
-            SpellSaved?.Invoke(roll with { Card = _panel.Cards.Read(roll, cast) }, cast, RollDamage.From(target.DamageResult));
+            string saveName = $"{target.EffectiveSaveType ?? ctx.Spell.SaveType}";
+            // The engine names no roll when an automatic result, an immunity or a flat check decided it.
+            int die = target.NaturalRoll ?? 0, total = target.RollTotal ?? 0;
+            var made = new CombatRoll(attack ? "Spell attack" : $"{saveName} save", die, $"{total - die:+0;-0;+0}", total, attack ? "AC" : "DC", 0,
+                (attack ? DegreeOfSuccess.CriticalSuccess - (int)target.Degree : target.Degree).ToString())
+                { IsSave = save, HasDie = target.RollKind != null, DcMasked = true, EnemyRoll = (attack ? evt.Caster : target.Target).TeamId != 1 };
+            var spot = _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({saveName})" : "")}.", severity, true,
+                spellRoll: made.HasDie && !target.ConcealmentMiss ? made : null);
+            if (target.ConcealmentMiss) continue;
+            if (attack)
+            {
+                var card = new RollCard(_panel.Cards.Side(evt.Caster.Name), _panel.Cards.Side(target.Target.Name), ctx.SourceAction?.ActionName ?? "");
+                SpellRolled?.Invoke(made with { Card = card }, cast, spot, target.DamageResult);
+                continue;
+            }
+            var roll = made with { Prefix = $"{target.Target.Name}: {made.Prefix}" };
+            SpellRolled?.Invoke(roll with { Card = _panel.Cards.Read(roll, cast) }, cast, spot, target.DamageResult);
         }
     }
 

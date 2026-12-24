@@ -37,6 +37,7 @@ public partial class CombatScene
     private void OnEncounterStopping()
     {
         _presenter?.StopSpellEffects();
+        StopWatchingRolls();
         _logBridge?.Dispose();
         _logBridge = null;
         _hidden.Unwatch();
@@ -73,12 +74,6 @@ public partial class CombatScene
 
         // Registrations first, nodes second: the map must never hand out a freed visual.
         _strip.Presenter = null;
-        if (_presenter != null)
-        {
-            _presenter.DamageRolled -= _dice.ShowDamage;
-            _presenter.DamageRolled -= _log.NoteDamage;
-            _presenter.DamageApplied -= ShowSaveDamage;
-        }
         _presenter?.ClearUnits();
         _presenter = null!;
 

@@ -6,12 +6,16 @@ yaw: 90
 floor: -1
 exit: A -> s5_collector_walk:C
 spot: 1 cross scene4_dead_truthseeker 1x6
+spot: 2 examine s6_body 2x3
+spot: 3 examine s6_book 2x3
+spot: 4 examine s6_dagger 2x2
+spot: 5 examine s6_key 2x2
 prop: 1 3 skeleton
 
 ##########
-#..1.#####
-#....#####
-#........A
+#3.1.#####
+#2...#####
+#54......A
 #....#####
 #....#####
 #..%.#####

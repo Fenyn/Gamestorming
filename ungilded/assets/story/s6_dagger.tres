@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; Picking up the dagger beside the body in S6.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PropCue.cs" id="10_prop"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ApproachCue.cs" id="15_approach"]
+
+[sub_resource type="Resource" id="approach_player"]
+script = ExtResource("15_approach")
+Actor = &"player"
+Offset = Vector2(-1.2, 1.5)
+
+[sub_resource type="Resource" id="approach_friend"]
+script = ExtResource("15_approach")
+Delay = 0.3
+Actor = &"friend"
+Offset = Vector2(0.1, 1.9)
+
+[sub_resource type="Resource" id="take_dagger"]
+script = ExtResource("10_prop")
+Delay = 0.6
+Id = &"dagger"
+Show = false
+
+[sub_resource type="Resource" id="friend_player"]
+script = ExtResource("8_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="player_friend"]
+script = ExtResource("8_face")
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "This dagger... I know its temper. This is Father's work."
+Emotion = 14
+StageCues = Array[ExtResource("4_cue")]([SubResource("approach_player"), SubResource("approach_friend"), SubResource("take_dagger")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Your Father armed this poor soul?"
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("friend_player")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Then he knew of this place, and never said a word."
+Emotion = 7
+StageCues = Array[ExtResource("4_cue")]([SubResource("player_friend")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "s6_dagger"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03")])

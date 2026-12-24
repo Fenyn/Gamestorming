@@ -73,7 +73,8 @@ public static class CreatureFacts
                 .Where(c => c != null).Select(c => c.DisplayName.ToLowerInvariant()))
             .Concat((def.AfflictionTagImmunities ?? Array.Empty<AfflictionTag>())
                 .Where(t => t != AfflictionTag.None).Select(t => t.ToString().ToLowerInvariant()))
-            .Concat(def.TraitImmunities ?? Array.Empty<string>());
+            .Concat(def.TraitImmunities ?? Array.Empty<string>())
+            .Concat((def.KindImmunities ?? Array.Empty<string>()).Select(k => k.Replace('-', ' ')));
         return List(names.Distinct());
     }
 

@@ -179,7 +179,7 @@ public partial class FieldSegment
         foreach (var pack in _packs)
         {
             bool lit = pack.ScreenId == ActiveScreen;
-            pack.Visible = lit || Camera.Flying;
+            pack.Visible = lit;
             pack.SetShade(lit ? 1f : RoamerDimShade);
         }
     }

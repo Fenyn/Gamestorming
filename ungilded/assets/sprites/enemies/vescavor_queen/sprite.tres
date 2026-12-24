@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=76 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=105 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/idle_1.png" id="idle_1"]
@@ -70,6 +70,34 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3.png" id="feast_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_4.png" id="feast_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_5.png" id="feast_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_1.png" id="spawn_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_2.png" id="spawn_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_3.png" id="spawn_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_4.png" id="spawn_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_5.png" id="spawn_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_6.png" id="spawn_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_7.png" id="spawn_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_8.png" id="spawn_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_9.png" id="spawn_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_10.png" id="spawn_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_11.png" id="spawn_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_12.png" id="spawn_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_13.png" id="spawn_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_14.png" id="spawn_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_15.png" id="spawn_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_16.png" id="spawn_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_17.png" id="spawn_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_18.png" id="spawn_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_19.png" id="spawn_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_20.png" id="spawn_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_21.png" id="spawn_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_22.png" id="spawn_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_23.png" id="spawn_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_24.png" id="spawn_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_25.png" id="spawn_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_26.png" id="spawn_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_27.png" id="spawn_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_28.png" id="spawn_28"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -194,6 +222,40 @@ animations = [{
 "loop": false,
 "name": &"feast",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.5, "texture": ExtResource("spawn_1")},
+{"duration": 0.7, "texture": ExtResource("spawn_2")},
+{"duration": 1.6, "texture": ExtResource("spawn_3")},
+{"duration": 0.75, "texture": ExtResource("spawn_4")},
+{"duration": 0.75, "texture": ExtResource("spawn_5")},
+{"duration": 0.75, "texture": ExtResource("spawn_6")},
+{"duration": 0.75, "texture": ExtResource("spawn_7")},
+{"duration": 0.75, "texture": ExtResource("spawn_8")},
+{"duration": 0.75, "texture": ExtResource("spawn_9")},
+{"duration": 0.75, "texture": ExtResource("spawn_10")},
+{"duration": 0.75, "texture": ExtResource("spawn_11")},
+{"duration": 0.75, "texture": ExtResource("spawn_12")},
+{"duration": 0.75, "texture": ExtResource("spawn_13")},
+{"duration": 0.75, "texture": ExtResource("spawn_14")},
+{"duration": 0.75, "texture": ExtResource("spawn_15")},
+{"duration": 0.75, "texture": ExtResource("spawn_16")},
+{"duration": 0.75, "texture": ExtResource("spawn_17")},
+{"duration": 0.8, "texture": ExtResource("spawn_18")},
+{"duration": 0.8, "texture": ExtResource("spawn_19")},
+{"duration": 0.8, "texture": ExtResource("spawn_20")},
+{"duration": 0.8, "texture": ExtResource("spawn_21")},
+{"duration": 0.8, "texture": ExtResource("spawn_22")},
+{"duration": 0.8, "texture": ExtResource("spawn_23")},
+{"duration": 0.8, "texture": ExtResource("spawn_24")},
+{"duration": 0.8, "texture": ExtResource("spawn_25")},
+{"duration": 0.8, "texture": ExtResource("spawn_26")},
+{"duration": 1.2, "texture": ExtResource("spawn_27")},
+{"duration": 0.4, "texture": ExtResource("spawn_28")}
+],
+"loop": false,
+"name": &"spawn",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -220,10 +282,17 @@ Keys = Array[String](["feeding-time"])
 Animation = &"feast"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_spawn"]
+script = ExtResource("clip_script")
+Keys = Array[String](["chaotic-spawning"])
+Animation = &"spawn"
+ImpactFrame = 3
+LeftPixels = 60
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_sting"), SubResource("Clip_feast")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_sting"), SubResource("Clip_feast"), SubResource("Clip_spawn")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

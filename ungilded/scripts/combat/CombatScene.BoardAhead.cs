@@ -16,7 +16,10 @@ public partial class CombatScene
     /// host with something else on screen. <see cref="StartEncounter"/> with the same setup then opens on
     /// it, and finishes the board first if the host did not wait. Any other start drops it.
     /// </summary>
-    public Task BuildBoardAhead(CombatSetup setup)
+    /// <param name="setup">The fight to come.</param>
+    /// <param name="frameMs">Milliseconds of a frame after which no further step starts.</param>
+    /// <param name="stepped">Called each frame with the steps run so far.</param>
+    public Task BuildBoardAhead(CombatSetup setup, double frameMs = StagedWork.FrameBudgetMs, System.Action<int>? stepped = null)
     {
         ResetEncounter();
         SetPresentationVisible(false);
@@ -26,7 +29,7 @@ public partial class CombatScene
         ApplyBoardTorches(setup);
         var board = new StagedWork(_terrain.BuildSteps(setup.Layout, setup.BiomeId, setup.GridWidth, setup.GridHeight, setup.Halo));
         _ahead = (setup, board);
-        return board.OverFrames(this);
+        return board.OverFrames(this, frameMs, stepped == null ? null : () => stepped(board.Ran));
     }
 
     /// <summary>Put the setup's board on the stage: what is left of the one built ahead, or all of it now.</summary>

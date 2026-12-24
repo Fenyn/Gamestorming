@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bjp4uvnv8xcax" path="res://assets/title/UngildedTitle.png" id="2_art"]
 [ext_resource type="Theme" uid="uid://bqr1gg3jagce2" path="res://assets/story/story_theme.tres" id="3_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="4_options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="5_loading"]
 
 [node name="Title" type="Control" unique_id=793394333]
 layout_mode = 3
@@ -16,6 +17,7 @@ theme = ExtResource("3_theme")
 script = ExtResource("1_title")
 PrologueScenePath = "res://scenes/story/prologue.tscn"
 FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
+LoadingScene = ExtResource("5_loading")
 
 [node name="Background" type="ColorRect" parent="." unique_id=93803119]
 layout_mode = 1

@@ -29,6 +29,10 @@ public partial class FieldSegment : Node3D
     /// screen's floor comes from its own <see cref="ScreenScene.Floor"/>.</summary>
     [Export] public Godot.Collections.Array<Vector2I> Offsets { get; set; } = new();
 
+    /// <summary>The wall a climb's ladder leans on, by "screen:exit": 0 north, 1 east, 2 south, 3 west. A
+    /// climb not named takes the first wall beside it.</summary>
+    [Export] public Godot.Collections.Dictionary<string, int> ClimbWalls { get; set; } = new();
+
     [Export] public string StartScreen { get; set; } = "";
 
     [Export] public string StartExit { get; set; } = "";
@@ -80,7 +84,7 @@ public partial class FieldSegment : Node3D
             foreach (var exit in _exitScreen.Keys) exit.Leader = value;
             foreach (var spot in _spots) spot.Leader = value;
             foreach (var roamer in _roamers) roamer.Leader = value;
-            foreach (var gate in _gates) gate.Leader = value;
+            foreach (var gate in _gates.Concat(_stays)) gate.Leader = value;
         }
     }
 
@@ -156,8 +160,10 @@ public partial class FieldSegment : Node3D
         var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
         if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
         else if (!_everyRoom) CutForSight(arrive: false, delta);
+        LiftCovers(delta);
         ReportNearRoamer();
         DrainSeenFloods();
+        if (!Blocked) CueStanding();
     }
 
     /// <summary>Where the party stands, for the cutaway to keep in view: the leader, the walker and
@@ -221,7 +227,8 @@ public partial class FieldSegment : Node3D
         Stage.FieldClimbs = Plan.Links.Where(l => l.Kind == SegmentLinkKind.Climb)
             .Select(l => FieldSites.Climb(layout, Plan.Merged(Plan.ExitTile(l.FromScreen, l.FromExit)), Plan.Floor,
                 World.FloorOf[l.ToScreen], Plan.Screens[l.FromScreen].Exits.First(e => e.Id == l.FromExit).Stairs,
-                Plan.Screens[l.FromScreen].StartYaw))
+                Plan.Screens[l.FromScreen].StartYaw, ClimbWalls.TryGetValue($"{l.FromScreen}:{l.FromExit}", out int side) ? side : null))
+            .Concat(Plan.Screens.SelectMany(pair => FieldSites.StreetClimbs(pair.Value, layout, tile => Plan.Merged(Plan.Global(pair.Key, tile)))))
             .ToList();
         Stage.FieldBasins = Plan.Screens.SelectMany(pair => pair.Value.Exits.Where(e => e.GateSpot != null)
                 .SelectMany(e => Basin(pair.Value.Layout, e.Tile)).Select(t => Plan.Merged(Plan.Global(pair.Key, t))))
@@ -243,6 +250,7 @@ public partial class FieldSegment : Node3D
         SetPulledLevers();
         SetLooted();
         WireSluices();
+        WireCovers();
         yield return null;
         foreach (var step in WirePacks()) yield return step;
         foreach (var step in WireRoamers()) yield return step;
@@ -267,6 +275,7 @@ public partial class FieldSegment : Node3D
         _rooms.Clear();
         FreeRoamers();
         FreeGates();
+        FreeCovers();
         foreach (var screen in _screens.Values)
         {
             RoomLayer.RemoveChild(screen);

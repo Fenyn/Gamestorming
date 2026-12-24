@@ -116,7 +116,7 @@ public partial class ScreenScene : Node3D
             ? new[] { new Rect2I(0, 0, def.Layout.Width, def.Layout.Height) }
             : null;
         stage.FieldProps = FieldSites.Props(def, def.Layout, tile => tile).ToList();
-        stage.FieldClimbs = FieldSites.UnknownClimbs(def).ToList();
+        stage.FieldClimbs = FieldSites.UnknownClimbs(def).Concat(FieldSites.StreetClimbs(def, def.Layout, tile => tile)).ToList();
         stage.Build(def.Layout, def.BiomeId, def.Layout.Width, def.Layout.Height, def.Halo);
         Cells.Visible = false;
     }

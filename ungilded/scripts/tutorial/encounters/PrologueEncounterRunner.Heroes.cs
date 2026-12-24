@@ -18,7 +18,7 @@ namespace Ungilded.Tutorial.Encounters;
 /// the clock, in which the Friend regains versatile vials. Conditions clear between fights except
 /// Wounded, which only a Treat Wounds success or full HP removes; persistent damage ends. Shields
 /// are repaired and lowered and reactions come back. A retry of an encounter restores both heroes
-/// to full HP and the Friend's consumables to what she carried at its first start. A hero still at
+/// to full HP and their consumables to what each carried at its first start. A hero still at
 /// 0 HP at any other start wakes at 1 HP (<see cref="ZeroHpWake"/>). The <see cref="SafetyNet"/>
 /// caps each hero's dying value for the fight.
 /// </summary>
@@ -29,7 +29,8 @@ public partial class PrologueEncounterRunner
 
     public PrologueClock Clock { get; } = new();
 
-    private readonly Dictionary<string, List<(string Id, ConsumableLifetime Lifetime, int Count)>> _kitAtStart = new();
+    private readonly Dictionary<string, (List<(string Id, ConsumableLifetime Lifetime, int Count)> Player,
+        List<(string Id, ConsumableLifetime Lifetime, int Count)> Friend)> _kitAtStart = new();
 
     /// <summary>Build the heroes and run the daily preparations, once per Prologue.</summary>
     [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(Player), nameof(Friend))]
@@ -53,9 +54,13 @@ public partial class PrologueEncounterRunner
         if (attempt == 1)
         {
             if (minutes > 0) PassTime(minutes);
-            _kitAtStart[key] = Kit(friend.Equipment.Consumables);
+            _kitAtStart[key] = (Kit(Player!.Equipment.Consumables), Kit(friend.Equipment.Consumables));
         }
-        else if (_kitAtStart.TryGetValue(key, out var kit)) RestoreKit(friend.Equipment.Consumables, kit);
+        else if (_kitAtStart.TryGetValue(key, out var kit))
+        {
+            RestoreKit(Player!.Equipment.Consumables, kit.Player);
+            RestoreKit(friend.Equipment.Consumables, kit.Friend);
+        }
 
         // A restart follows a defeat: both heroes start it at full HP (house rule). Otherwise a hero
         // still at 0 HP, with no Treat Wounds after the win, wakes at 1 HP by the unconscious rule.

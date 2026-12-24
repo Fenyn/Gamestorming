@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-; The Prologue as the title's Prologue button plays it: the four story boards unscripted (Runner
+; The Prologue as the title's Prologue button plays it: the three story fights unscripted (Runner
 ; Scripted off), roamers on the field. tutorial.tscn inherits this scene with the scripts on.
 ; The intro plays over black, then one Field beat holds the rest of the Prologue on the sewer field.
 ; The field is built behind the intro, and its last page shows it while the camera flies IntroFlyby
@@ -11,6 +11,7 @@
 ; ShutSequence plays when the player uses the street ladder (s1:A) before the field ends. Encounter 4 ends
 ; the field; its victory and closing lines play in the runner, then the title loads. The cutscene
 ; sets the sequences name stay in the project for later and are not built by these beats.
+; The cistern's talk and fight (s7) are TutorialOnly.
 ; The Runner's Safety is the sewer's safety net (design/onboarding/sewer_polish.md, A) for every
 ; fight here and in tutorial.tscn. Its barks and tip stay empty until their wording is signed off.
 
@@ -28,13 +29,15 @@
 [ext_resource type="Resource" path="res://assets/story/s8_journal.tres" id="s_journal"]
 [ext_resource type="Resource" path="res://assets/story/scene4_dead_truthseeker.tres" id="s_4"]
 [ext_resource type="Resource" path="res://assets/story/scene5_flanking.tres" id="s_5"]
-[ext_resource type="Resource" path="res://assets/story/scene5_swarm.tres" id="s_5_swarm"]
-[ext_resource type="Resource" path="res://assets/story/s7_dagger.tres" id="s_dagger"]
+[ext_resource type="Resource" path="res://assets/story/s6_body.tres" id="s_body"]
+[ext_resource type="Resource" path="res://assets/story/s6_book.tres" id="s_book"]
+[ext_resource type="Resource" path="res://assets/story/s6_dagger.tres" id="s_dagger"]
+[ext_resource type="Resource" path="res://assets/story/s5_gate_key.tres" id="s_gate_key"]
 [ext_resource type="Resource" path="res://assets/story/scene7_boss_chamber.tres" id="s_7"]
 [ext_resource type="Resource" path="res://assets/story/s1_ladder_shut.tres" id="s_shut"]
-[ext_resource type="Resource" path="res://assets/story/s3_sluice.tres" id="s_sluice"]
 [ext_resource type="Resource" path="res://assets/story/s4_hatch_flooded.tres" id="s_hatch"]
 [ext_resource type="Resource" path="res://assets/story/s5_gate_locked.tres" id="s_gate"]
+[ext_resource type="Resource" path="res://assets/story/s6_stay.tres" id="s_stay"]
 [ext_resource type="Script" path="res://scripts/tutorial/encounters/PrologueEncounterRunner.cs" id="7_runner"]
 [ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="8_combat"]
 [ext_resource type="Resource" path="res://assets/story/encounter1_friend_strike.tres" id="s_e1"]
@@ -45,6 +48,7 @@
 [ext_resource type="Script" path="res://scripts/tutorial/encounters/SafetyNet.cs" id="11_safety"]
 [ext_resource type="Resource" path="res://assets/story/intro_flyby.tres" id="12_flyby"]
 [ext_resource type="Script" path="res://scripts/tutorial/encounters/RunnerPartyHealth.cs" id="13_party_hp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_menu.tscn" id="14_party_menu"]
 
 [sub_resource type="Resource" id="safety"]
 script = ExtResource("11_safety")
@@ -109,7 +113,7 @@ StartExit = "A"
 script = ExtResource("2_beat")
 Kind = 1
 Sequence = ExtResource("s_5")
-StorySequence = ExtResource("s_5_swarm")
+TutorialOnly = true
 Trigger = "scene5_flanking"
 StartScreen = "s7_cistern"
 StartExit = "A"
@@ -119,12 +123,38 @@ script = ExtResource("2_beat")
 Kind = 2
 Encounter = 3
 Trigger = "scene5_flanking"
+TutorialOnly = true
+
+[sub_resource type="Resource" id="b_body"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("s_body")
+Trigger = "s6_body"
+StartScreen = "s6_antechamber"
+StartExit = "A"
+
+[sub_resource type="Resource" id="b_book"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("s_book")
+Trigger = "s6_book"
+StartScreen = "s6_antechamber"
+StartExit = "A"
+
+[sub_resource type="Resource" id="b_key"]
+script = ExtResource("2_beat")
+Kind = 1
+Trigger = "s6_key"
+StartScreen = "s6_antechamber"
+StartExit = "A"
 
 [sub_resource type="Resource" id="b_dagger"]
 script = ExtResource("2_beat")
 Kind = 1
 Sequence = ExtResource("s_dagger")
-Trigger = "scene5_flanking"
+Trigger = "s6_dagger"
+StartScreen = "s6_antechamber"
+StartExit = "A"
 
 [sub_resource type="Resource" id="b_journal"]
 script = ExtResource("2_beat")
@@ -152,7 +182,6 @@ EndsField = true
 [sub_resource type="Resource" id="b_sluice"]
 script = ExtResource("2_beat")
 Kind = 1
-Sequence = ExtResource("s_sluice")
 Trigger = "sluice_s3"
 StartScreen = "s3_lower_walkway"
 StartExit = "A"
@@ -161,6 +190,7 @@ StartExit = "A"
 script = ExtResource("2_beat")
 Kind = 4
 Sequence = ExtResource("s_hatch")
+Once = true
 Trigger = "gate:s4_junction:B"
 
 [sub_resource type="Resource" id="b_gate"]
@@ -169,11 +199,25 @@ Kind = 4
 Sequence = ExtResource("s_gate")
 Trigger = "gate:s5_collector_walk:B"
 
-[node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode")]
+[sub_resource type="Resource" id="b_gate_key"]
+script = ExtResource("2_beat")
+Kind = 4
+Sequence = ExtResource("s_gate_key")
+Trigger = "unlock:s5_collector_walk:B"
+Once = true
+
+[sub_resource type="Resource" id="b_stay"]
+script = ExtResource("2_beat")
+Kind = 4
+Sequence = ExtResource("s_stay")
+Trigger = "gate:s6_antechamber:A"
+
+[node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode", "PartyMenu")]
 script = ExtResource("1_director")
-Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_sluice"), SubResource("b08"), SubResource("b09"), SubResource("b10"), SubResource("b_dagger"), SubResource("b_journal"), SubResource("b12"), SubResource("b13"), SubResource("b_hatch"), SubResource("b_gate")])
+Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_sluice"), SubResource("b08"), SubResource("b_body"), SubResource("b_book"), SubResource("b_key"), SubResource("b_dagger"), SubResource("b09"), SubResource("b10"), SubResource("b_journal"), SubResource("b12"), SubResource("b13"), SubResource("b_hatch"), SubResource("b_gate"), SubResource("b_gate_key"), SubResource("b_stay")])
 EncounterRunnerNode = NodePath("Runner")
 PartyHealthNode = NodePath("PartyHealth")
+PartyMenu = NodePath("PartyMenu")
 TitleScenePath = "res://scenes/story/title.tscn"
 FieldScene = ExtResource("10_field")
 IntroFlyby = ExtResource("12_flyby")
@@ -207,3 +251,5 @@ unique_name_in_owner = true
 
 [node name="Letterbox" parent="." instance=ExtResource("9_letterbox")]
 unique_name_in_owner = true
+
+[node name="PartyMenu" parent="." instance=ExtResource("14_party_menu")]

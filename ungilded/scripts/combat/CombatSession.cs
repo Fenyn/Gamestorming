@@ -226,6 +226,7 @@ public sealed partial class CombatSession
         _fixedInitiative = setup.FixedInitiative;
         _playOutDownedRounds = setup.PlayOutDownedRounds;
         _runtime.DiseasesThatLastDays = setup.DiseasesThatLastDays;
+        _runtime.TeamSparedWhenDown = 1;
         WireRecallKnowledge();
 
         foreach (var (unit, pos) in setup.Party)

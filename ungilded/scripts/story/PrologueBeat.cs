@@ -13,8 +13,8 @@ public enum BeatKind
     /// <summary>The walkable field. The beats after it that have a <see cref="PrologueBeat.Trigger"/>
     /// play when the party sets off their story spot.</summary>
     Field,
-    /// <summary>The lines a shut exit answers with, every time the player tries it. Its
-    /// <see cref="PrologueBeat.Trigger"/> is "gate:screen:exit". Never played in order.</summary>
+    /// <summary>The lines a shut exit answers with when the player tries it (<see cref="PrologueBeat.Trigger"/>
+    /// "gate:screen:exit"), or the lines as its key opens it ("unlock:screen:exit"). Never played in order.</summary>
     Gate,
 }
 
@@ -24,13 +24,12 @@ public partial class PrologueBeat : Resource
 {
     [Export] public BeatKind Kind { get; set; }
 
-    /// <summary>The lines for a Narration or Dialogue beat.</summary>
+    /// <summary>The lines for a Narration or Dialogue beat. A triggered beat with none only marks its spot as
+    /// played for a run that starts past it.</summary>
     [Export] public DialogueSequence? Sequence { get; set; }
 
-    /// <summary>The lines Story mode plays instead, where its fight is not the Tutorial's. Empty plays <see cref="Sequence"/>.</summary>
-    [Export] public DialogueSequence? StorySequence { get; set; }
-
-    public DialogueSequence? SequenceFor(bool tutorial) => tutorial ? Sequence : StorySequence ?? Sequence;
+    /// <summary>Only the Tutorial plays this beat. Story mode skips it, and its story spot does nothing there.</summary>
+    [Export] public bool TutorialOnly { get; set; }
 
     /// <summary>The encounter for an Encounter beat.</summary>
     [Export(PropertyHint.Range, "1,4,1")] public int Encounter { get; set; } = 1;
@@ -38,6 +37,9 @@ public partial class PrologueBeat : Resource
     /// <summary>The story spot beat id that plays this beat on the field. A beat with a trigger
     /// belongs to the Field beat before it, and its dialogue plays over the field.</summary>
     [Export] public string Trigger { get; set; } = "";
+
+    /// <summary>Gate beat: the lines play on the first try only.</summary>
+    [Export] public bool Once { get; set; }
 
     /// <summary>The field closes after this beat and the director goes on down the list.</summary>
     [Export] public bool EndsField { get; set; }

@@ -12,8 +12,9 @@ public partial class PrologueDirector
         for (int i = 0; i < startBeat; i++)
         {
             var beat = Beats[i];
+            if (Skips(beat)) continue;
             if (beat.Kind == BeatKind.Encounter) Runner.Skip(beat.Encounter);
-            else if (beat.SequenceFor(Runner.Scripted) is { } sequence)
+            else if (beat.Sequence is { } sequence)
                 foreach (var line in sequence.Lines)
                 foreach (var cue in line.AccessoryCues)
                     Wardrobe.Apply(cue);

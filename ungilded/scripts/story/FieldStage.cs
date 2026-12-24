@@ -21,6 +21,7 @@ public sealed class FieldStage : IFieldStage
     public event Action? LeaveRefused;
     public event Action<Ungilded.Content.FieldEncounter>? Fought;
     public event Action<string, string>? GateRefused;
+    public event Action<string, string>? GateUnlocked;
 
     public bool ShutExitsSpeak { set => Segment.ShutExitsSpeak = value; }
 
@@ -32,6 +33,8 @@ public sealed class FieldStage : IFieldStage
         segment.LeaveRefused += (_, _) => LeaveRefused?.Invoke();
         segment.RoamerTouched += encounter => Fought?.Invoke(encounter);
         segment.GateRefused += (screen, exit) => GateRefused?.Invoke(screen, exit);
+        segment.OpensAfterLines = true;
+        segment.GateUnlocked += (screen, exit) => GateUnlocked?.Invoke(screen, exit);
     }
 
     public void Beaten(Ungilded.Content.FieldEncounter encounter) => Segment.ClearRoamer(encounter);
@@ -65,8 +68,15 @@ public sealed class FieldStage : IFieldStage
             if (beat != start) Segment.ClearPacks(beat);
         if (!fightAhead) Segment.ClearPacks(start);
         Segment.StandAt(start);
-        // A start at a body's own beat plays that scene next, and the scene takes the items.
-        Segment.SetLooted(keepBodyOf: Segment.StartScreen);
+        // A start at a beat that takes something from a body plays it next, and its lines take the item.
+        Segment.SetLooted(keepFor: start);
+    }
+
+    public void CloseSpots(IReadOnlyCollection<string> triggers)
+    {
+        foreach (var screen in Segment.Definitions)
+            foreach (var spot in screen.Spots)
+                if (triggers.Contains(spot.BeatId)) Segment.MarkPlayed(screen.Layout.Name, spot.Id);
     }
 
     public void OpenLeave() => Segment.LeaveOpen = true;

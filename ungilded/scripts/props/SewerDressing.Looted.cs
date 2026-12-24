@@ -19,11 +19,44 @@ public partial class SewerDressing
     /// that much further, so it covers those before it.</summary>
     [Export] public float HeldItemLift { get; set; } = 0.01f;
 
+    /// <summary>Marks an item that can be picked up now.</summary>
+    [Export] public PackedScene? GlintScene { get; set; }
+
+    /// <summary>How far a glint stands off its item, metres.</summary>
+    [Export] public float GlintLift { get; set; } = 0.08f;
+
     private readonly Dictionary<StringName, Sprite3D> _bodyItems = new();
+    private readonly Dictionary<StringName, Node3D> _glints = new();
 
     private static readonly string ChestWhat = PropKind.Chest.ToString().ToLowerInvariant();
 
     public override IReadOnlyList<StringName> BodyItemIds => _bodyItems.Keys.ToList();
+
+    public override IReadOnlyList<StringName> BodyItemsTakenBy(string beat) =>
+        BodyItems.Where(i => i.TakenBy == beat && _bodyItems.ContainsKey(i.Id)).Select(i => i.Id).ToList();
+
+    public override Vector3? BodyItemAt(string beat) =>
+        BodyItems.FirstOrDefault(i => i.TakenBy == beat && _glints.ContainsKey(i.Id)) is { } item ? (item.Sprite!.Flat ? _bodyItems[item.Id] : _glints[item.Id]).GlobalPosition : null;
+
+    public override void SetGlints(IReadOnlyCollection<string> beats)
+    {
+        foreach (var item in BodyItems)
+            if (_glints.TryGetValue(item.Id, out var glint)) glint.Visible = beats.Contains(item.TakenBy);
+    }
+
+    private void AddGlint(BodyItem item, Sprite3D sprite)
+    {
+        if (GlintScene == null) return;
+        var glint = GlintScene.Instantiate<Node3D>();
+        glint.Visible = false;
+        var at = item.GlintAt * sprite.PixelSize;
+        glint.Position = item.Sprite!.Flat ? new Vector3(at.X, GlintLift, -at.Y) : new Vector3(at.X, at.Y, GlintLift);
+        sprite.AddChild(glint);
+        _glints[item.Id] = glint;
+    }
+
+    public override string PickUp(string beat) =>
+        BodyItems.FirstOrDefault(i => i.TakenBy == beat && i.Label.Length > 0) is { } item && TakeBodyItem(item.Id) ? item.Label : "";
 
     public override Transform3D? BodyAt => Skeleton?.GlobalTransform;
 
@@ -44,6 +77,7 @@ public partial class SewerDressing
     public override bool TakeBodyItem(StringName id)
     {
         if (!_bodyItems.Remove(id, out var item)) return false;
+        _glints.Remove(id);
         item.QueueFree();
         return true;
     }
@@ -66,9 +100,11 @@ public partial class SewerDressing
             else
             {
                 sprite = SewerMarks.Lean(holder, def, face, pass.Margin, SkeletonLean, props, shade);
-                if (sprite != null) sprite.Position += sprite.Basis.Z * HeldItemLift * ++onBody;
+                if (sprite != null) sprite.Position += sprite.Basis.Z * HeldItemLift * ++onBody + face.Facing.X * item.Offset.X;
             }
-            if (sprite != null) _bodyItems[item.Id] = sprite;
+            if (sprite == null) continue;
+            _bodyItems[item.Id] = sprite;
+            AddGlint(item, sprite);
         }
     }
 }

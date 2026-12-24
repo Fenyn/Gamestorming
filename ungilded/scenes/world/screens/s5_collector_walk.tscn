@@ -51,7 +51,7 @@ script = ExtResource("4_mi6w6")
 Id = "B"
 TargetScreen = "s7_cistern"
 TargetExit = "A"
-Gate = "s6_antechamber:1"
+Gate = "s6_antechamber:5"
 Keyed = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/B" unique_id=740761969]

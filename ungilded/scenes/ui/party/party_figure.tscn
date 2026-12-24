@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyFigure.cs" id="1_figure"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/hero_plate.tscn" id="2_plate"]
+
+[node name="PartyFigure" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_figure")
+SwapSeconds = 0.22
+DownedScale = 0.7
+StandingPixels = Vector2(26, 61)
+DownedPixels = Vector2(48, 21)
+PopGap = 4.0
+PopRise = 24.0
+PopSeconds = 0.8
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+
+[node name="Hit" type="Control" parent="."]
+unique_name_in_owner = true
+
+[node name="Plate" parent="." instance=ExtResource("2_plate")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="Pop" type="Label" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_type_variation = &"PartyPop"

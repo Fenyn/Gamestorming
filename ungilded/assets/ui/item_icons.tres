@@ -23,9 +23,18 @@
 
 [ext_resource type="Texture2D" path="res://assets/icons/equipment/hide-armor.png" id="hide-armor"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/equipment/elixir.png" id="elixir"]
+[ext_resource type="Texture2D" path="res://assets/icons/equipment/acid.png" id="acid"]
+[ext_resource type="Texture2D" path="res://assets/icons/equipment/vial.png" id="vial"]
+
 [resource]
 script = ExtResource("1")
 Icons = Dictionary[String, Texture2D]({
+"acid-flask-lesser": ExtResource("acid"),
+"elixir-of-life-lesser": ExtResource("elixir"),
+"elixir-of-life-minor": ExtResource("elixir"),
+"versatile-vial": ExtResource("vial"),
+"versatile-vial-quick": ExtResource("vial"),
 "rXt4629QSg7KDTgJ": ExtResource("mace"),
 "warhammer": ExtResource("mace"),
 "AnwzlOs0njF9Jqnr": ExtResource("hide-armor"),

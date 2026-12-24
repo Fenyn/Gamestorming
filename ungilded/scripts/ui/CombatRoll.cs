@@ -6,8 +6,8 @@ namespace Ungilded.UI;
 
 /// <summary>A hit's damage as the engine rolled it: the weapon dice, the flat modifier on them, the
 /// critical doubling, the damage added after the doubling (named bonus damage, fatal dice), then the
-/// target's weakness and resistance. <see cref="Total"/> is the damage dealt; temporary Hit Points
-/// that absorbed part of it are not taken off.</summary>
+/// target's weakness and resistance, then what a shield and temporary Hit Points took. <see cref="Total"/> is the
+/// number the board shows.</summary>
 public sealed record DamageRoll(IReadOnlyList<int> Faces, int Sides, int Flat, bool Doubled,
     IReadOnlyList<(string Label, int Value)> Extras, int Weakness, int Resistance, int Total, PF2e.Data.DamageType Type)
 {
@@ -34,6 +34,11 @@ public sealed record DamageRoll(IReadOnlyList<int> Faces, int Sides, int Flat, b
             extras.Clear();
             if (extra != 0) extras.Add(("", extra));
         }
+        int shown = RollDamage.Shown(result), absorbed = result.TotalDamage > 0 ? result.TempHpAbsorbed : 0;
+        int blocked = total - absorbed - shown;
+        if (blocked > 0) extras.Add(("Blocked", -blocked));
+        if (absorbed > 0) extras.Add(("Temp HP", -absorbed));
+        if (blocked >= 0) total = shown;
         return new(faces.ToArray(), result.Formula?.DieSize ?? 0, flat, result.WasCritical, extras,
             result.WeaknessApplied, result.ResistanceApplied, total, result.DamageType) { Types = RollDamage.TypesOf(result) };
     }
@@ -114,20 +119,10 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
 
     public static bool IsCheckLine(string message) => Check.IsMatch(message);
 
-    public string Outcome => Degree switch {
-        "CriticalSuccess" => Defense == "AC" ? "CRITICAL HIT" : "CRITICAL SUCCESS",
-        "Success" => Defense == "AC" ? "HIT" : "SUCCESS",
-        "CriticalFailure" => Defense == "AC" ? "CRITICAL MISS" : "CRITICAL FAILURE",
-        _ => Defense == "AC" ? "MISS" : "FAILURE",
-    };
+    public string Outcome => DegreeWords.Full(Degree, IsAttack);
 
     /// <summary>The outcome word after a total in the log: "28 Crit", "17 Success".</summary>
-    public string OutcomeWord => Degree switch {
-        "CriticalSuccess" => IsAttack ? "Crit" : "Crit success",
-        "Success" => IsAttack ? "Hit" : "Success",
-        "CriticalFailure" => IsAttack ? "Crit miss" : "Crit fail",
-        _ => IsAttack ? "Miss" : "Fail",
-    };
+    public string OutcomeWord => DegreeWords.Short(Degree, IsAttack);
 
     public static CombatRoll? Parse(string message)
     {

@@ -165,13 +165,15 @@ public partial class TerrainCutaway : Node3D
         _texture = null;
         _view = -1;
         _kept = null;
-        _held = false;
+        _held = _frozen = false;
         _tracked.Clear();
         _overSunk.Clear();
         _occupied.Clear();
         _figures.Clear();
         _openUntil.Clear();
         _revealed.Clear();
+        _openings.Clear();
+        _dug.Clear();
         CapTiles = 0;
         FreeMeshes();
         WriteState(Vector4.Zero);
@@ -283,6 +285,17 @@ public partial class TerrainCutaway : Node3D
         if (view != _view) Apply(view);
     }
 
+    /// <summary>Hold the cut the camera has now, sections open for a figure included, while the camera
+    /// flies off and comes back to this pose, or follow the camera again. A new map still shows.</summary>
+    public void HoldView(bool hold)
+    {
+        if (hold == _frozen) return;
+        if (hold && _map != null) Apply(ViewNow() ?? Mathf.Max(_view, 0));
+        _held = _frozen = hold;
+    }
+
+    private bool _frozen;
+
     /// <summary>Write the map's world rect. The shader reads world positions, while
     /// <see cref="_origin"/> is local to this node, so the node's own world position is added: a
     /// field segment's stage stands away from the world origin.</summary>
@@ -360,6 +373,7 @@ public partial class TerrainCutaway : Node3D
         _view = view;
         int quadrant = CutawayMap.QuadrantOf(view);
         WriteState(new Vector4((quadrant & 1) != 0 ? -1f : 1f, (quadrant & 2) != 0 ? -1f : 1f, 0f, 1f));
+        DigForView();
         if (_map == null) return;
         Reveal();
     }
@@ -372,8 +386,13 @@ public partial class TerrainCutaway : Node3D
     {
         _occupiedChanged = false;
         if (_map == null) return;
+        if (_frozen)
+        {
+            DrawTiles();
+            return;
+        }
         var down = _map.PillarsInFront(_occupied, CutawayMap.QuadrantOf(_view));
-        foreach (var (x, y, grazed) in Hidden(_view, down))
+        foreach (var (x, y, grazed) in Hidden(_view, _dug.Count == 0 ? down : down.Concat(_dug.Where(d => d.Value < Standing).Select(d => d.Key)).ToHashSet()))
         {
             int section = _map.SectionOf(x, y, _view);
             if (!grazed || _openUntil.ContainsKey(section)) _openUntil[section] = _clock + RevealHoldSeconds;
@@ -401,7 +420,7 @@ public partial class TerrainCutaway : Node3D
         foreach (var (seenFrom, passing) in Eyes(camera))
         {
             var eye = Local(seenFrom);
-            foreach (var feet in _figures)
+            foreach (var feet in Seen())
             {
                 var toCamera = (seenFrom - feet) with { Y = 0f };
                 var side = toCamera.LengthSquared() > Mathf.Epsilon ? toCamera.Normalized().Cross(Vector3.Up) * FigureHalfWidth : Vector3.Zero;

@@ -146,6 +146,8 @@ public partial class DevJumpMenu : CanvasLayer
         }
         for (int i = 0; i < director.Beats.Count; i++)
         {
+            // The menu opens Story mode.
+            if (director.Beats[i].TutorialOnly) continue;
             int beat = i;
             var button = (Button)BeatTemplate.Duplicate();
             button.Text = $"{i}  {Label(director.Beats[i])}";

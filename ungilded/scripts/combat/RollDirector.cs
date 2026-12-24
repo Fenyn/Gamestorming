@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Godot;
+using PF2e.Core;
+using PF2e.Data;
+using PF2e.Events;
+using Ungilded.UI;
+
+namespace Ungilded.Combat;
+
+/// <summary>
+/// Hands each roll to the dice panel as the board plays what it led to. The engine resolves a whole action before its
+/// events play, so rolls wait here with the Strike or the damage they belong to. A Strike's roll plays with its attack
+/// event, a save or a spell attack with its own damage, and a check or an unhurt save on its own, in engine order.
+/// </summary>
+internal sealed class RollDirector : IDisposable
+{
+    /// <summary>The resolved Strike (<see cref="StrikeContext"/>) of an attack event the session plays itself.</summary>
+    internal const string StrikeKey = "ungilded.strike";
+
+    /// <summary>Seconds a roll waits with the board idle before it plays on its own.</summary>
+    private const double IdleSeconds = 0.75;
+
+    private sealed class Entry
+    {
+        public required CombatRoll Roll;
+        public required string Context;
+        public LogSpot? Spot;
+        public StrikeContext? Strike;
+        public DamageResult? Damage;
+        public ICharacter? Source, Target;
+        /// <summary>Events the board had played when the engine made the roll.</summary>
+        public int Step;
+        public bool Shown, Swung, Spell;
+
+        public DamageResult? Result => Damage ?? (Strike is { Hit: true } ? Strike.DamageResult : null);
+        public bool IsStrike => !Spell && Roll is { IsAttack: true, HasDie: true };
+        /// <summary>No event of its own will play it.</summary>
+        public bool Loose => !Shown && !IsStrike && !(Result?.TotalDamage > 0);
+        /// <summary>A Strike whose blow or damage number is still to come.</summary>
+        public bool Open => IsStrike && !(Swung && (Strike is not { Hit: true, SuppressDamageDelivery: false } || Result == null));
+    }
+
+    private readonly DiceRollPanel _dice;
+    private readonly CombatLogPanel _log;
+    private readonly EncounterEvents _events;
+    private readonly SceneTree _tree;
+    private readonly Func<string, ICharacter?> _find;
+    private readonly Func<CancellationToken> _token;
+    private readonly Action _clearBoard;
+    private readonly List<Entry> _entries = new();
+    private Entry? _onShow;
+    private int _step, _presenting;
+    private double _idle;
+
+    internal RollDirector(DiceRollPanel dice, CombatLogPanel log, EncounterEvents events, SceneTree tree,
+        Func<string, ICharacter?> find, Func<CancellationToken> token, Action clearBoard)
+    {
+        (_dice, _log, _events, _tree, _find, _token, _clearBoard) = (dice, log, events, tree, find, token, clearBoard);
+        _log.RollObserved += Note;
+        _events.StrikeResolved += OnStrike;
+    }
+
+    public void Dispose()
+    {
+        _log.RollObserved -= Note;
+        _events.StrikeResolved -= OnStrike;
+        if (GodotObject.IsInstanceValid(_log)) foreach (var entry in _entries) Reveal(entry);
+        _entries.Clear();
+        _onShow = null;
+    }
+
+    private void Note(CombatRoll roll, string context, LogSpot spot)
+        => Add(new Entry { Roll = roll, Context = context, Spot = spot, Target = roll.IsSave ? _find(roll.Prefix[..Math.Max(0, roll.Prefix.IndexOf(':'))]) : null });
+
+    internal void NoteSpell(CombatRoll roll, string context, LogSpot spot, DamageResult? damage)
+        => Add(new Entry { Roll = roll, Context = context, Spot = spot, Damage = damage, Spell = true });
+
+    private void Add(Entry entry)
+    {
+        entry.Step = _step;
+        _entries.Add(entry);
+        _idle = 0;
+        if (entry.Spot != null) _log.SetHeld(entry.Spot, true);
+    }
+
+    private void OnStrike(ResolvedStrikeEvent strike)
+    {
+        if (strike.Context is { IsPreview: false } ctx) Bind(ctx);
+    }
+
+    private Entry? Bind(StrikeContext ctx)
+    {
+        if (_entries.FirstOrDefault(e => e.Strike == ctx) is { } bound) return bound;
+        var entry = _entries.LastOrDefault(e => e.Strike == null && e.IsStrike && e.Roll.Die == ctx.D20Roll && e.Roll.Total == ctx.Total);
+        if (entry != null) (entry.Strike, entry.Source, entry.Target) = (ctx, ctx.Attacker, ctx.Defender);
+        return entry;
+    }
+
+    /// <summary>Damage after a save belongs to the target's own save.</summary>
+    internal void NoteDamage(DamageEvent e)
+    {
+        if (e.Result?.SavingThrowType == null) return;
+        var entry = _entries.LastOrDefault(r => r.Roll is { IsSave: true, HasDie: true } && r.Target == e.Target && r.Step == _step);
+        if (entry != null) entry.Damage ??= e.Result;
+    }
+
+    /// <summary>The log entry a damage event belongs to.</summary>
+    internal LogSpot? OwnerOf(BattleEvent evt) => Match(evt)?.Spot;
+
+    private Entry? Match(BattleEvent evt)
+    {
+        // A reaction's attack event comes while its Strike is still being announced.
+        if (evt.Type == BattleEventType.AttackRolled && evt.Get<StrikeContext>(StrikeKey) is { } strikeMade)
+            return Bind(strikeMade) is { Swung: false } made ? made : null;
+        if (evt.Type == BattleEventType.AttackRolled)
+            return _entries.FirstOrDefault(e => !e.Swung && e.Strike is { } strike && strike.Attacker == evt.Source && strike.Defender == evt.Target
+                && (evt.Degree == null || strike.Degree == evt.Degree)
+                && (evt.Description?.Contains("d20(") != true || evt.Description.Contains($"d20({strike.D20Roll})")));
+        if (evt.Type != BattleEventType.DamageDealt || evt.Damage == null) return null;
+        if (_entries.LastOrDefault(e => ReferenceEquals(e.Result, evt.Damage)) is { } own) return own;
+        // Strikes that combine their damage (Double Slice) deliver it in one event after the last of them.
+        return _onShow is { Swung: true, Strike: { Hit: true, SuppressDamageDelivery: true } last }
+            && last.Attacker == evt.Source && last.Defender == evt.Target ? _onShow : null;
+    }
+
+    /// <summary>Show the roll <paramref name="evt"/> plays out, and first any earlier one that has no event.</summary>
+    internal async Task Before(BattleEvent evt)
+    {
+        _presenting++;
+        if (evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded or BattleEventType.EncounterEnded)
+        {
+            await PlayLoose(_ => true, wait: false);
+            // A turn can end while its last Strike still plays.
+            foreach (var entry in _entries.Where(entry => !entry.Shown || _presenting == 1).ToList())
+            {
+                Reveal(entry);
+                _entries.Remove(entry);
+            }
+            if (_entries.Count == 0) _dice.Pinned = false;
+            return;
+        }
+        if (Match(evt) is { } match)
+        {
+            int index = _entries.IndexOf(match);
+            await PlayLoose(entry => _entries.IndexOf(entry) < index, wait: false);
+            if (evt.Type == BattleEventType.DamageDealt) match.Damage ??= evt.Damage;
+            match.Source ??= evt.Source;
+            await Show(match);
+            return;
+        }
+        if (AiActionPacing.IsActionCue(evt.Type))
+        {
+            _entries.RemoveAll(entry => entry.Swung);
+            // A save made since the last event is this action's, so it waits for the action to play.
+            await PlayLoose(entry => entry.Step < _step || !entry.Roll.IsSave && entry.Roll.HasDie, wait: true);
+            _dice.Pinned = false;
+        }
+        else if (evt.Type == BattleEventType.DamageDealt && _onShow != null
+            && (evt.Damage?.Cause == DamageCause.Persistent || evt.Source != _onShow.Source))
+        {
+            _dice.Release();
+            _onShow = null;
+        }
+    }
+
+    internal async Task After(BattleEvent evt)
+    {
+        if (Match(evt) is { } match)
+        {
+            if (evt.Type == BattleEventType.AttackRolled) match.Swung = true;
+            if (evt.Type == BattleEventType.DamageDealt || !match.Open)
+            {
+                _entries.Remove(match);
+                _dice.Pinned = false;
+            }
+        }
+        _step++;
+        await PlayLoose(_ => true, wait: true);
+        _presenting--;
+        _idle = 0;
+    }
+
+    /// <summary>A reaction prompt opens inside an action: show the roll that raised it, and keep it up.</summary>
+    internal async Task BeforePrompt()
+    {
+        if (_entries.LastOrDefault(e => !e.Shown) is { } raised) await Show(raised);
+        else await _dice.WaitForResultsAsync(_token());
+    }
+
+    /// <summary>A check whose action sends no event still plays.</summary>
+    internal void Tick(double delta)
+    {
+        if (_presenting > 0 || _entries.Count == 0) return;
+        _idle += delta;
+        if (_idle < IdleSeconds || !_entries.Any(e => e.Loose)) return;
+        _idle = 0;
+        _ = PlayIdle();
+    }
+
+    private async Task PlayIdle()
+    {
+        try { await PlayLoose(_ => true, wait: true); }
+        catch (OperationCanceledException) { }
+    }
+
+    /// <param name="wait">True stops at a Strike whose blow is still to come.</param>
+    private async Task PlayLoose(Func<Entry, bool> pick, bool wait)
+    {
+        foreach (var entry in _entries.ToList())
+        {
+            if (wait && entry.Open) return;
+            if (!entry.Loose || !pick(entry)) continue;
+            await Show(entry);
+            _entries.Remove(entry);
+            _dice.Pinned = false;
+            if (_dice.AnimationsEnabled) await PausableDelay.Wait(_tree, _dice.QueuedSaveSeconds * _dice.Pace, _token());
+        }
+    }
+
+    private async Task Show(Entry entry)
+    {
+        var damage = RollDamage.From(entry.Result);
+        _dice.Pinned = true;
+        if (_onShow == entry && _dice.Showing == entry.Roll) _dice.SetDamage(damage);
+        else
+        {
+            // The saves of one area keep their numbers up together.
+            bool sameArea = entry.Roll.IsSave && _onShow is { Roll.IsSave: true } last && last.Context == entry.Context;
+            if (!entry.Shown && !sameArea) _clearBoard();
+            _ = _dice.ShowRoll(entry.Roll, entry.Context, damage, settled: entry.Shown);
+        }
+        (_onShow, entry.Shown) = (entry, true);
+        await _dice.WaitForResultsAsync(_token());
+        Reveal(entry);
+    }
+
+    private void Reveal(Entry entry)
+    {
+        if (entry.Spot != null) _log.SetHeld(entry.Spot, false);
+    }
+}

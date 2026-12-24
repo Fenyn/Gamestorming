@@ -1,3 +1,5 @@
+using System.Linq;
+using System.Linq;
 using Godot;
 
 namespace Ungilded.World;
@@ -39,22 +41,47 @@ public partial class FieldSegment
         if (!inside)
         {
             if (area == _cueOver && !_cue.Flashing) _cue.Dismiss();
+            CueStanding();
             return;
         }
-        if (area is StorySpot spot && State.PlayedSpots.Contains((spot.ScreenId, spot.Id))) return;
+        if (area is StorySpot spot && !CanPlay(spot)) return;
+        if (area is StorySpot { IsExamined: true } && NearestExamined() is { } near) area = near;
         if (area is ScreenExit exit && LeaveShut(exit) && !ShutExitsSpeak) return;
         _cueOver = area;
         _cueAt = CueFloor(area);
         _cue.ShowKey(_cueAt + Vector3.Up * CueHeight);
     }
 
+    private Vector3? ItemAt(StorySpot spot) => Stage.Look?.Dressing?.BodyItemAt(spot.BeatId);
+
+    /// <summary>Of the examined spots the leader stands in that can play now, the one whose item is nearest.</summary>
+    private StorySpot? NearestExamined()
+    {
+        if (_leader == null) return null;
+        var at = Flat(_leader.GlobalPosition);
+        return _spots.Where(s => s.IsExamined && s.LeaderInside && CanPlay(s))
+            .MinBy(s => Flat(ItemAt(s) ?? s.GlobalPosition).DistanceTo(at));
+    }
+
+    /// <summary>Show the key for the nearest examined spot when no other cue shows, and move it as the leader
+    /// comes nearer to another.</summary>
+    private void CueStanding()
+    {
+        if (_cue == null || _cue.Visible && (_cue.Flashing || _cueOver is not StorySpot { IsExamined: true })) return;
+        if (NearestExamined() is { } spot && (!_cue.Visible || spot != _cueOver)) OnStanding(spot, true);
+    }
+
     /// <summary>The floor point the cue floats over: the foot of the wall under the lever or sigil an
-    /// examined spot is for, or else the area's own centre.</summary>
+    /// examined spot is for, the steps a way out climbs, or else the area's own centre.</summary>
     private Vector3 CueFloor(Node3D area)
     {
         var at = area.GlobalPosition;
-        if (area is not StorySpot { Kind: StorySpotKind.Examine }) return at;
         var tile = Plan.Merged(Ungilded.Terrain.GridSpace.WorldToGrid(at));
+        if (area is ScreenExit && (Stage.Look?.Dressing as Props.SewerDressing)?.Interactables
+                .FirstOrDefault(p => p.Tile == new Vector2I(tile.x, tile.y)).Node?.FindChild(Props.SewerDressing.CueMarker, owned: false) is Node3D cue && cue.IsVisibleInTree())
+            return cue.GlobalPosition;
+        if (area is not StorySpot { Kind: StorySpotKind.Examine } spot) return at;
+        if (ItemAt(spot) is { } item) return item with { Y = at.Y };
         return Stage.Look?.Dressing?.WallPropBy(new Vector2I(tile.x, tile.y)) is { } prop
             ? prop.GlobalPosition with { Y = at.Y }
             : at;

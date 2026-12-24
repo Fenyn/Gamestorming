@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using PF2e.MapGen;
+using Ungilded.Data;
 using Ungilded.Look;
+using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Props;
@@ -69,6 +72,13 @@ public partial class SewerDressing
     [Export] public PackedScene? ClimbShaftScene { get; set; }
     [Export] public float ClimbShaftHeight { get; set; } = 3.5f;
 
+    /// <summary>The way down from the street: a stairwell dug into the stone. Origin on the wall face at the
+    /// floor, +Z out of the wall, the flight climbs along +X one tile in (FieldSites.StreetClimbs).</summary>
+    [Export] public PackedScene? StreetStepsScene { get; set; }
+
+    /// <summary>The marker in <see cref="StreetStepsScene"/> the key cue floats over.</summary>
+    public const string CueMarker = "Cue";
+
     private readonly List<PlacedInteractable> _interactables = new();
 
     /// <summary>Every climb and authored prop the last <see cref="Dress"/> marked. A node with no
@@ -91,7 +101,11 @@ public partial class SewerDressing
             var holder = Holder(pass, climb.Tile, what);
             var props = new WallProps(holder, pass.Context.Cutaway, WallInset, _painter);
             var centre = TileCentre(pass, climb.Tile);
-            if (what == "ladder" && face is { } shaft && shaft.TopY - shaft.FloorY > LadderReach && LadderShaftModel != null)
+            if (climb.Kind == ClimbKind.Street && face is { } street && StreetStepsScene?.Instantiate() is Node3D way)
+            {
+                PlaceStairwell(pass, holder, street, way);
+            }
+            else if (what == "ladder" && face is { } shaft && shaft.TopY - shaft.FloorY > LadderReach && LadderShaftModel != null)
                 for (float y = 0f; y + LadderShaftMetres <= shaft.TopY - shaft.FloorY; y += LadderShaftMetres)
                     AddModel(holder, LadderShaftModel, new Transform3D(shaft.Facing, shaft.Foot(pass.Margin) + Vector3.Up * y));
             else if (what == "ladder" && face is { } ladderWall && LadderModel != null)
@@ -134,6 +148,50 @@ public partial class SewerDressing
             }
             yield return null;
         }
+    }
+
+    /// <summary>The rock round the stairwell by tiles along the flight and into the wall: metres above the floor, or
+    /// <see cref="TerrainCutaway.FullHeight"/>. The passage and flight are dug to the floor, a low rim keeps the
+    /// alcove side open to view, and the doorway stands in the wall that runs on to the drain's far side.</summary>
+    private static readonly (int Along, int Into, float Height)[] StairwellRock =
+    {
+        (0, 0, 0f), (0, 1, 0f), (1, 1, 0f), (2, 1, 0f), (1, 0, 0.5f), (2, 0, TerrainCutaway.FullHeight),
+        (3, 1, TerrainCutaway.FullHeight), (4, 1, TerrainCutaway.FullHeight), (5, 1, TerrainCutaway.FullHeight),
+        (6, 1, TerrainCutaway.FullHeight), (7, 1, TerrainCutaway.FullHeight), (0, 2, TerrainCutaway.FullHeight),
+        (1, 2, TerrainCutaway.FullHeight), (2, 2, TerrainCutaway.FullHeight), (3, 2, TerrainCutaway.FullHeight),
+        (4, 2, TerrainCutaway.FullHeight), (5, 2, TerrainCutaway.FullHeight), (6, 2, TerrainCutaway.FullHeight),
+        (7, 2, TerrainCutaway.FullHeight),
+    };
+
+    private static void AddRockTop(Node3D way, Vector3 at, Vector2 size) => way.AddChild(new MeshInstance3D
+    {
+        Mesh = new PlaneMesh { Size = size },
+        MaterialOverride = MapMaterials.StoneTrim(MapThemes.Sewer, "stairwell_top", BackdropThemes.Get(MapThemes.Sewer.BiomeId).CutawayCapShade, always: true),
+        Position = at,
+    });
+
+    private void PlaceStairwell(Pass pass, Node3D holder, WallFace wall, Node3D way)
+    {
+        way.Transform = new Transform3D(wall.Facing, wall.Foot(pass.Margin));
+        holder.AddChild(way);
+        _painter?.PaintModel(way);
+        float top = wall.TopY - wall.FloorY;
+        // The doorway's roof and the top of the far wall: the same stone as the wall tops beside them.
+        AddRockTop(way, new Vector3(2f, top, -1.5f), Vector2.One);
+        AddRockTop(way, new Vector3(1f, top, -2.5f), new Vector2(3f, 1f));
+        // The terrain ends on the flight's far side: its wall, in the drain's own brick.
+        var brick = new MeshBuffer();
+        TerrainGeometry.AddWallQuad(brick, null, new Vector3(-0.5f, top, -2f), new Vector3(2.5f, top, -2f),
+            new Vector3(2.5f, 0f, -2f), new Vector3(-0.5f, 0f, -2f));
+        // The end of that wall, over the passage's foot.
+        TerrainGeometry.AddWallQuad(brick, null, new Vector3(-0.5f, top, -3f), new Vector3(-0.5f, top, -2f),
+            new Vector3(-0.5f, 0f, -2f), new Vector3(-0.5f, 0f, -3f));
+        way.AddChild(new MeshInstance3D { Name = "FarWall", Mesh = brick.ToArrayMesh("stairwell_wall", MapMaterials.Wall(MapThemes.Sewer, SurfaceType.Stone)) });
+        var along = new Vector2I(Mathf.RoundToInt(wall.Facing.X.X), Mathf.RoundToInt(wall.Facing.X.Z));
+        var into = new Vector2I(-wall.Normal.X, -wall.Normal.Y);
+        pass.Context.Cutaway?.Dig(way, StairwellRock.ToDictionary(
+            r => (wall.Wall.x + along.X * r.Along + into.X * r.Into, wall.Wall.y + along.Y * r.Along + into.Y * r.Into),
+            r => r.Height < TerrainCutaway.FullHeight ? wall.FloorY + r.Height : r.Height), into);
     }
 
     private void PlaceAuthoredProps(Pass pass)

@@ -35,6 +35,14 @@ public sealed partial class GodotPresenter3D
             evt.Get<string>(BombEventKeys.PopupLabel));
     }
 
+    /// <summary>Take the last blow's numbers and callouts off the board before the next roll shows.</summary>
+    public void ClearPopups()
+    {
+        if (!Godot.GodotObject.IsInstanceValid(_popupLayer)) return;
+        foreach (var child in _popupLayer.GetChildren())
+            if (child is DamagePopup3D popup) popup.Clear();
+    }
+
     /// <summary>The token of a unit, retired ones included, while its node is alive.</summary>
     public bool TryGetUnit(int uniqueId, out UnitVisual3D visual)
         => _units.TryGetValue(uniqueId, out visual!) && Godot.GodotObject.IsInstanceValid(visual);

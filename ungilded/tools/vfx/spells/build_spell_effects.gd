@@ -59,7 +59,6 @@ func _initialize() -> void:
 	var hd_only: bool = OS.get_cmdline_user_args().has("--hd-only")
 	for family: String in FAMILIES:
 		if hd_only:
-			lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '.tscn" id="' + family + '"]')
 			continue
 		var config: Array = FAMILIES[family]
 		var source: PackedScene = load(SOURCE + String(config[0]) + ".tscn") as PackedScene
@@ -171,19 +170,17 @@ func _initialize() -> void:
 			push_error("Spell effect build failed: " + family)
 			quit(1)
 			return
-		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '.tscn" id="' + family + '"]')
 	var link_entries: Array[String] = []
 	for family: String in ["electric", "fire-ray"]:
 		if not hd_only:
 			build_link(family)
-		lines.append('[ext_resource type="PackedScene" path="' + OUTPUT + family + '_link.tscn" id="' + family + '_link"]')
-		link_entries.append('"' + family + '": ExtResource("' + family + '_link")')
+		link_entries.append('"' + family + '": "' + OUTPUT + family + '_link.tscn"')
 	var hd_effects: Array[String] = []
-	Hd.register(lines, hd_effects, link_entries)
-	lines.append('\n[resource]\nscript = ExtResource("library")\nLinks = Dictionary[String, PackedScene]({' + ", ".join(link_entries) + '})\nEffects = Dictionary[String, PackedScene]({')
+	Hd.register(hd_effects, link_entries)
+	lines.append('\n[resource]\nscript = ExtResource("library")\nLinks = Dictionary[String, String]({' + ", ".join(link_entries) + '})\nEffects = Dictionary[String, String]({')
 	var entries: Array[String] = []
 	for family: String in FAMILIES:
-		entries.append('"' + family + '": ExtResource("' + family + '")')
+		entries.append('"' + family + '": "' + OUTPUT + family + '.tscn"')
 	entries.append_array(hd_effects)
 	lines.append(",\n".join(entries))
 	lines.append("})\n")

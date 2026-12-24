@@ -83,6 +83,17 @@ public static class ThemeNames
     public static string MapHpBarFor(float ratio)
         => ratio > 0.5f ? MapHpHigh : ratio > 0.25f ? MapHpMid : MapHpLow;
 
+    /// <summary>The party menu (assets/ui/party_menu_theme.tres). A row's and a count's lit and dim looks add
+    /// "Lit", "Dim" or "LitDim".</summary>
+    public const string PartyCount = "PartyCount";
+    public const string PartyPlate = "PartyPlate";
+    public const string PartyPlateLit = "PartyPlateLit";
+    public const string PartyText = "PartyText";
+    public const string PartyMuted = "PartyMuted";
+    public const string PartyAlert = "PartyAlert";
+    public const string PartyName = "PartyName";
+    public const string PartyNameDim = "PartyNameDim";
+
     /// <summary>HP-bar variation for a remaining-HP ratio — same 0.5 / 0.25 thresholds as
     /// <see cref="UiColors.HpFillColor"/>.</summary>
     public static string HpBarFor(float ratio)

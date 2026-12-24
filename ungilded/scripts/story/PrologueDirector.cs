@@ -94,6 +94,7 @@ public partial class PrologueDirector : Node
             Runner = new StubEncounterRunner();
         }
 
+        WirePartyMenu();
         if (AutoStart) _ = RunLogged();
     }
 
@@ -129,6 +130,7 @@ public partial class PrologueDirector : Node
         {
             FreeSet();
             IsRunning = false;
+            _loaded.TrySetResult();
         }
         Finished?.Invoke();
         if (TitleScenePath.Length > 0) GetTree().ChangeSceneToFile(TitleScenePath);
@@ -153,13 +155,14 @@ public partial class PrologueDirector : Node
                 var revealed = beat.Sequence.Lines.Any(l => l.RevealsSet) ? SetAt(index + 1) : null;
                 if (revealed != null) await EnsureSet(revealed);
                 PlanIntroField(index, beat.Sequence);
+                await LoadIntroField();
                 var pages = Narration.Play(beat.Sequence, HoldIntroPage);
                 // The narration's own black covers the set until a page reveals it. The intro field
                 // takes the overlay's black down itself once it is built.
                 if (revealed != null) Fade.SetOpaque(false);
                 await pages;
                 break;
-            case BeatKind.Dialogue when beat.SequenceFor(Runner.Scripted) is { } sequence:
+            case BeatKind.Dialogue when beat.Sequence is { } sequence:
                 if (sequence.Backdrop == DialogueBackdrop.Board)
                 {
                     int next = NextEncounter(index);

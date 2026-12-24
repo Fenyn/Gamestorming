@@ -40,6 +40,9 @@ public partial class CombatLogEntryView : RichTextLabel
     public LogDetail Title { get; private set; } = null!;
     public List<LogDetail> Details { get; } = new();
 
+    /// <summary>Details whose die has not landed. The entry is printed up to the first of them.</summary>
+    public HashSet<LogDetail> Held { get; } = new(ReferenceEqualityComparer.Instance);
+
     /// <summary>A movement line. The closed log leaves it to the history.</summary>
     public bool IsMove { get; private set; }
 
@@ -96,7 +99,7 @@ public partial class CombatLogEntryView : RichTextLabel
     /// <summary>Write the entry again. Under a turn heading the sentence leaves out the heading's fighter.</summary>
     public void Render(CombatLogFormat format, bool underHeading)
     {
-        _lines = CombatLogSentence.Write(format, Title, Details);
+        _lines = CombatLogSentence.Write(format, Title, Held.Count == 0 ? Details : Details.TakeWhile(line => !Held.Contains(line)).ToList());
         if (underHeading && TurnActor != null && _lines[0].Units is { Count: > 1 } units
             && units[0].Text == CombatLogFormat.ShortName(TurnActor))
             _lines = _lines.Skip(1).Prepend(_lines[0] with { Units = units.Skip(2).Prepend(Capital(units[1])).ToList() }).ToList();

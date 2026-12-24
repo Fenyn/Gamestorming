@@ -7,9 +7,6 @@ namespace Ungilded.UI;
 /// The sum stays in the log. It never prints the AC or DC.</summary>
 public partial class DiceRollPanel
 {
-    [Export] public ConditionIconSet? Icons { get; set; }
-    /// <summary>The condition icon beside a named modifier of the large die: the pack's 22 px art at 1x.</summary>
-    [Export] public int AppliedIconSize { get; set; } = 22;
     /// <summary>The widest the panel grows for a long result, damage type or weapon name. A longer name is cut with "...".</summary>
     [Export] public float MaxWidth { get; set; } = 720;
     /// <summary>The free width on screen; the band layout sets it.</summary>
@@ -53,48 +50,13 @@ public partial class DiceRollPanel
 
     private void ShowSettledRow()
     {
-        foreach (var node in new CanvasItem[] { _label, _outcome, _damage })
-            node.Modulate = node.Modulate with { A = 1 };
+        SetResultAlpha(1);
         _outcome.Scale = Vector2.One;
-        SetRowAlpha(1, 1);
     }
 
-    private void HideRow() => SetRowAlpha(0, 0);
-
-    /// <summary>The panel chrome and the row content fade separately from the whole node, whose alpha
-    /// belongs to the final fade.</summary>
-    private void SetRowAlpha(float panel, float content)
+    private void SetResultAlpha(float alpha)
     {
-        SelfModulate = SelfModulate with { A = panel };
-        _row.Modulate = _row.Modulate with { A = content };
+        foreach (var node in new CanvasItem[] { _label, _outcome, _damage })
+            node.Modulate = node.Modulate with { A = alpha };
     }
-
-    /// <summary>The named modifiers in the forecast's order: the roller's ("Prone -2"), then the
-    /// defence's ("AC -1"). A condition's icon names a defence entry; any other source keeps its label.
-    /// The compact form, for a row with no room, lets the icon name the roller's entries too. A roll
-    /// that stands for a repeated check lists every total there instead ("Medicine 12, 19, success").</summary>
-    internal static string FormatApplied(CombatRoll roll, ConditionIconSet? icons, int iconSize, bool compact = false)
-    {
-        if (roll.Totals.Count > 1)
-            return $"[color=#{UiColors.TextDim.ToHtml()}]{CombatLogFormat.Escape(roll.TriesText)}[/color]";
-        string defense = roll.IsAttack ? "AC" : "DC";
-        var parts = roll.Breakdown.Roll.Select(m => Entry(m, compact && m.IconKey.Length > 0 ? "" : m.Label, icons, iconSize))
-            .Concat(roll.Breakdown.Defense.Select(m => Entry(m, m.IconKey.Length > 0 ? defense : $"{m.Label} {defense}", icons, iconSize)));
-        return string.Join("  ", parts);
-    }
-
-    private static string Entry(Ungilded.Combat.ModifierChip modifier, string label, ConditionIconSet? icons, int iconSize)
-    {
-        string icon = modifier.IconKey.Length > 0 && icons?.Tile(modifier.IconKey) is { ResourcePath.Length: > 0 } texture
-            ? $"[img={iconSize}x{iconSize}]{texture.ResourcePath}[/img]" : "";
-        var color = modifier.Value < 0 ? UiColors.HpLow : UiColors.HpHigh;
-        string name = label.Length == 0 ? ""
-            : $"[color=#{UiColors.TextDim.ToHtml()}]{CombatLogFormat.Escape(label).Replace(' ', NoBreak)}[/color]{NoBreak}";
-        return $"{icon}{name}[color=#{color.ToHtml()}]{modifier.Value:+0;-0}[/color]";
-    }
-
-    /// <summary>Keeps one named modifier on one line when the detail wraps.</summary>
-    private const char NoBreak = ' ';
-
-    internal static string Plain(string parsed) => parsed.Replace(NoBreak, ' ');
 }

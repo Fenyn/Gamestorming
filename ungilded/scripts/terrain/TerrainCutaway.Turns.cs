@@ -16,6 +16,9 @@ public partial class TerrainCutaway
 
     private bool[] _down = Array.Empty<bool>();
 
+    /// <summary>What each tile's texel holds.</summary>
+    private float[] _limits = Array.Empty<float>();
+
     /// <summary>The tiles that were down when a turn started. Null outside its first half.</summary>
     private bool[]? _kept;
     private float _turnAtStart;
@@ -23,6 +26,8 @@ public partial class TerrainCutaway
     private void StandAll(CutawayMap map)
     {
         _down = new bool[map.Width * map.Height];
+        _limits = new float[_down.Length];
+        Array.Fill(_limits, Standing);
         _image = Image.CreateEmpty(map.Width, map.Height, false, Image.Format.Rf);
         _image.Fill(new Color(Standing, 0f, 0f));
         _texture = ImageTexture.CreateFromImage(_image);
@@ -38,9 +43,12 @@ public partial class TerrainCutaway
         {
             int x = i % _map.Width, y = i / _map.Width;
             bool down = _map.IsCutFrom(x, y, _view) || _kept?[i] == true || _revealed.Contains((x, y));
-            if (down == _down[i]) continue;
+            float limit = down ? _map.StubTop(x, y) * _heightScale : Standing;
+            if (_dug.TryGetValue((x, y), out float dug)) (down, limit) = (dug < Standing, dug);
+            if (down == _down[i] && limit == _limits[i]) continue;
             _down[i] = down;
-            _image.SetPixel(x, y, new Color(down ? _map.StubTop(x, y) * _heightScale : Standing, 0f, 0f));
+            _limits[i] = limit;
+            _image.SetPixel(x, y, new Color(limit, 0f, 0f));
             changed = true;
         }
         if (!changed) return;

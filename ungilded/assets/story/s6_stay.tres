@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The party turns to leave S6 with something still by the body.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Not yet. These bones have more to tell us."
+
+[resource]
+script = ExtResource("1_seq")
+Id = "s6_stay"
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])

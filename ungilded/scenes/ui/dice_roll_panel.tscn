@@ -1,9 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/DiceRollPanel.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_face.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dice_hero.tscn" id="4"]
-[ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/roll_die.tscn" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 12.0
@@ -21,7 +20,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[node name="DiceRoll" type="PanelContainer" node_paths=PackedStringArray("Hero")]
+[node name="DiceRoll" type="PanelContainer"]
 custom_minimum_size = Vector2(360, 104)
 anchors_preset = 7
 anchor_left = 0.5
@@ -36,37 +35,11 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 script = ExtResource("1")
-Hero = NodePath("Hero")
-HeroGap = 16.0
-TumbleStepSeconds = 0.06
-CentreTumbleSeconds = 0.48
-TrackTumbleSeconds = 0.48
-CentreLandSeconds = 0.24
-TrackLandSeconds = 0.24
-LandPopScale = 1.35
-LandRestSeconds = 0.12
-CountSeconds = 0.4
-SlideSeconds = 0.45
-WordSeconds = 0.18
-WordSlamScale = 2.4
-WordBounceSeconds = 0.14
-WordBounceScale = 1.15
-OutcomeHoldSeconds = 0.3
-FreezeSeconds = 0.2
-DamageTumbleSeconds = 0.36
-DamageLandSeconds = 0.2
-DamageStaggerSeconds = 0.1
-DamageCountSeconds = 0.3
-DamageHoldSeconds = 0.2
-ShrinkSeconds = 0.2
-ShrinkScale = 0.35
 ShortStepSeconds = 0.1
 HoldSeconds = 1.1
 FadeSeconds = 0.2
 QueuedSaveSeconds = 0.6
 MaxWidth = 720.0
-Icons = ExtResource("5")
-AppliedIconSize = 22
 
 [node name="Row" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
@@ -134,6 +107,7 @@ layout_mode = 2
 [node name="Texture" parent="Row/To/Box" index="0"]
 flip_h = true
 
-[node name="Hero" parent="." instance=ExtResource("4")]
+[node name="Die" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
 
 [editable path="Row/To"]

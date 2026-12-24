@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/KeyButton.cs" id="1_hint"]
+
+[node name="KeyButton" type="HBoxContainer"]
+mouse_filter = 0
+theme_override_constants/separation = 10
+script = ExtResource("1_hint")
+
+[node name="Cap" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"HintKeycap"
+
+[node name="Key" type="Label" parent="Cap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintKeycapLabel"
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintRowLabel"

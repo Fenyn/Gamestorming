@@ -12,7 +12,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jlsyl"]
 size = Vector3(1, 1, 6)
 
-[node name="s6_antechamber" type="Node3D" unique_id=945613859]
+[sub_resource type="BoxShape3D" id="BoxShape3D_f8tm6"]
+size = Vector3(2, 1, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kgxji"]
+size = Vector3(2, 1, 2)
+
+[node name="s6_antechamber" type="Node3D" unique_id=1880880968]
 script = ExtResource("1_s1ibt")
 ScreenId = "s6_antechamber"
 Seed = 61016
@@ -20,7 +26,7 @@ StartExit = "A"
 StartYaw = 90.0
 Floor = -1
 
-[node name="Cells" type="GridMap" parent="." unique_id=1604673310]
+[node name="Cells" type="GridMap" parent="." unique_id=1906827855]
 unique_name_in_owner = true
 mesh_library = ExtResource("2_oyc8h")
 cell_size = Vector3(1, 0.25, 1)
@@ -29,27 +35,27 @@ data = {
 "cells": PackedInt32Array(262144, 0, 1, 262145, 0, 1, 262146, 0, 1, 262147, 0, 1, 262148, 0, 1, 262149, 0, 1, 262150, 0, 1, 262151, 0, 1, 262152, 0, 1, 262153, 0, 1, 262144, 1, 1, 262145, 1, 0, 262146, 1, 0, 262147, 1, 0, 262148, 1, 0, 262149, 1, 1, 262150, 1, 1, 262151, 1, 1, 262152, 1, 1, 262153, 1, 1, 262144, 2, 1, 262145, 2, 0, 262146, 2, 0, 262147, 2, 0, 262148, 2, 0, 262149, 2, 1, 262150, 2, 1, 262151, 2, 1, 262152, 2, 1, 262153, 2, 1, 262144, 3, 1, 262145, 3, 0, 262146, 3, 0, 262147, 3, 0, 262148, 3, 0, 262149, 3, 0, 262150, 3, 0, 262151, 3, 0, 262152, 3, 0, 262153, 3, 0, 262144, 4, 1, 262145, 4, 0, 262146, 4, 0, 262147, 4, 0, 262148, 4, 0, 262149, 4, 1, 262150, 4, 1, 262151, 4, 1, 262152, 4, 1, 262153, 4, 1, 262144, 5, 1, 262145, 5, 0, 262146, 5, 0, 262147, 5, 0, 262148, 5, 0, 262149, 5, 1, 262150, 5, 1, 262151, 5, 1, 262152, 5, 1, 262153, 5, 1, 262144, 6, 1, 262145, 6, 0, 262146, 6, 0, 262147, 6, 4, 262148, 6, 0, 262149, 6, 1, 262150, 6, 1, 262151, 6, 1, 262152, 6, 1, 262153, 6, 1, 262144, 7, 1, 262145, 7, 1, 262146, 7, 1, 262147, 7, 1, 262148, 7, 1, 262149, 7, 1, 262150, 7, 1, 262151, 7, 1, 262152, 7, 1, 262153, 7, 1)
 }
 
-[node name="Stage" parent="." unique_id=2120033781 instance=ExtResource("3_wutrt")]
+[node name="Stage" parent="." unique_id=1547678055 instance=ExtResource("3_wutrt")]
 unique_name_in_owner = true
 
-[node name="Exits" type="Node3D" parent="." unique_id=756280651]
+[node name="Exits" type="Node3D" parent="." unique_id=944271909]
 unique_name_in_owner = true
 
-[node name="A" type="Area3D" parent="Exits" unique_id=1325882347]
+[node name="A" type="Area3D" parent="Exits" unique_id=1966907545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, 3.5)
 script = ExtResource("4_ym4rs")
 Id = "A"
 TargetScreen = "s5_collector_walk"
 TargetExit = "C"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=253904384]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=865866528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_whoco")
 
-[node name="Spots" type="Node3D" parent="." unique_id=843644659]
+[node name="Spots" type="Node3D" parent="." unique_id=322772831]
 unique_name_in_owner = true
 
-[node name="1" type="Area3D" parent="Spots" unique_id=1145251136]
+[node name="1" type="Area3D" parent="Spots" unique_id=466740432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, 4)
 script = ExtResource("5_1bh6i")
 Id = "1"
@@ -57,13 +63,61 @@ Kind = 1
 BeatId = "scene4_dead_truthseeker"
 Size = Vector2i(1, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/1" unique_id=554066210]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/1" unique_id=569947508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_jlsyl")
 
-[node name="Props" type="Node3D" parent="." unique_id=1330546715]
+[node name="2" type="Area3D" parent="Spots" unique_id=468935665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 3.5)
+script = ExtResource("5_1bh6i")
+Id = "2"
+Kind = 2
+BeatId = "s6_body"
+Size = Vector2i(2, 3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/2" unique_id=1133290943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_f8tm6")
+
+[node name="3" type="Area3D" parent="Spots" unique_id=1696210614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2.5)
+script = ExtResource("5_1bh6i")
+Id = "3"
+Kind = 2
+BeatId = "s6_book"
+Size = Vector2i(2, 3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/3" unique_id=1327979818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_f8tm6")
+
+[node name="4" type="Area3D" parent="Spots" unique_id=1352344369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
+script = ExtResource("5_1bh6i")
+Id = "4"
+Kind = 2
+BeatId = "s6_dagger"
+Size = Vector2i(2, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/4" unique_id=384043384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_kgxji")
+
+[node name="5" type="Area3D" parent="Spots" unique_id=1085276194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 4)
+script = ExtResource("5_1bh6i")
+Id = "5"
+Kind = 2
+BeatId = "s6_key"
+Size = Vector2i(2, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spots/5" unique_id=757415330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_kgxji")
+
+[node name="Props" type="Node3D" parent="." unique_id=1374899372]
 unique_name_in_owner = true
 
-[node name="P1" type="Marker3D" parent="Props" unique_id=736181517]
+[node name="P1" type="Marker3D" parent="Props" unique_id=807740390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 3.5)
 script = ExtResource("6_humvr")

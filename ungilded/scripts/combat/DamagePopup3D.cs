@@ -64,6 +64,11 @@ public partial class DamagePopup3D : Label3D
     /// <summary>Seconds at pace 1 from the spawn until the number sits at full size.</summary>
     public float LandSeconds => PopInSeconds + PopSettleSeconds;
 
+    /// <summary>Seconds a number takes to go when the next roll starts.</summary>
+    [Export] public float ClearSeconds { get; set; } = 0.12f;
+
+    private Tween? _tween;
+
     /// <summary>A zero scale gives the billboard a degenerate basis.</summary>
     private const float StartScale = 0.01f;
 
@@ -72,7 +77,7 @@ public partial class DamagePopup3D : Label3D
         var rest = Position;
         Position = rest + Vector3.Up * DropMetres;
         Scale = Vector3.One * StartScale;
-        var tween = CreateTween();
+        var tween = _tween = CreateTween();
         tween.SetSpeedScale(1f / Pace);
         tween.TweenProperty(this, "position", rest, PopInSeconds).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
         tween.Parallel().TweenProperty(this, "scale", Vector3.One * PopScale, PopInSeconds)
@@ -82,5 +87,14 @@ public partial class DamagePopup3D : Label3D
         tween.TweenProperty(this, "position", rest + Vector3.Up * RiseMetres, RiseSeconds).SetEase(Tween.EaseType.Out);
         tween.Parallel().TweenProperty(this, "modulate:a", 0f, FadeSeconds).SetDelay(FadeDelaySeconds);
         tween.TweenCallback(Callable.From(QueueFree));
+    }
+
+    /// <summary>Fade out at once: the next roll is starting.</summary>
+    public void Clear()
+    {
+        _tween?.Kill();
+        _tween = CreateTween();
+        _tween.TweenProperty(this, "modulate:a", 0f, ClearSeconds);
+        _tween.TweenCallback(Callable.From(QueueFree));
     }
 }

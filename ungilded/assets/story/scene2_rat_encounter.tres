@@ -20,14 +20,8 @@ Speaker = "The Friend"
 Text = "The honor is entirely yours. My hands are meant for precise measures, not the crude butchery of sewer-kin."
 Emotion = 3
 
-[sub_resource type="Resource" id="l04"]
-script = ExtResource("2_line")
-Speaker = "The Player"
-Text = "Fair enough. I've a mind to warm the steel."
-Emotion = 5
-
 [resource]
 script = ExtResource("1_seq")
 Id = "tutorial_scene2_rat_encounter"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03")])
 Backdrop = 1

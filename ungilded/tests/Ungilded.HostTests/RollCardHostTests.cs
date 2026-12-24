@@ -38,4 +38,28 @@ public class RollCardHostTests
     [Test]
     public void AnOrdinaryLine_IsNoSave()
         => Assert.That(CombatLogSentence.ReadSave("Sewer Rat B takes 22 slashing damage."), Is.Null);
+
+    /// <summary>The panel, the die and the number over the creature print one amount.</summary>
+    [TestCase(12, 0, 12, "")]
+    [TestCase(7, 0, 7, "Blocked -5")]
+    [TestCase(4, 3, 4, "Blocked -5, Temp HP -3")]
+    [TestCase(0, 0, 0, "Blocked -12")]
+    public void Damage_ReadsAsTheNumberOverTheCreature(int dealt, int absorbed, int shown, string taken)
+    {
+        var result = new PF2e.Data.DamageResult
+        {
+            Formula = new PF2e.Data.DiceFormula(1, 8, 4), DiceRolls = new() { 8 }, PreMitigationDamage = 12,
+            TotalDamage = dealt, TempHpAbsorbed = absorbed, DamageType = PF2e.Data.DamageType.Slashing,
+        };
+        var dice = DamageRoll.From(result)!;
+        Assert.Multiple(() =>
+        {
+            Assert.That((RollDamage.From(result)!.Amount, dice.Total), Is.EqualTo((shown, shown)));
+            Assert.That(string.Join(", ", dice.Extras.Select(e => $"{e.Label} {e.Value}")), Is.EqualTo(taken));
+        });
+    }
+
+    [TestCase("Tumble Behind (CriticalFailure), then off-guard", "Tumble Behind (critical failure), then off-guard")]
+    [TestCase("Medicine: 1 + 4 = 5 vs DC 15 \u2192 CriticalFailure", "Medicine: 1 + 4 = 5 vs DC 15 \u2192 critical failure")]
+    public void DegreeNames_ReadAsWords(string line, string words) => Assert.That(DegreeWords.InText(line), Is.EqualTo(words));
 }

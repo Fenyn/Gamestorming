@@ -25,6 +25,7 @@ public sealed class ScriptedFieldStage : IFieldStage
     /// <summary>The scripted field has no roamers and no gates.</summary>
     public event Action<Ungilded.Content.FieldEncounter>? Fought { add { } remove { } }
     public event Action<string, string>? GateRefused { add { } remove { } }
+    public event Action<string, string>? GateUnlocked { add { } remove { } }
 
     public void Beaten(Ungilded.Content.FieldEncounter encounter) => Record($"field beaten {encounter.Id}");
 

@@ -15,7 +15,7 @@ namespace Ungilded.Terrain;
 public sealed class StagedWork
 {
     /// <summary>Milliseconds of one frame after which no further step starts.</summary>
-    private const double FrameBudgetMs = 3;
+    public const double FrameBudgetMs = 3;
 
     private readonly IEnumerator<Func<bool>?> _steps;
 
@@ -29,15 +29,20 @@ public sealed class StagedWork
         while (!Done) Step();
     }
 
-    /// <summary>Run the steps over the coming frames. Stops for good once <paramref name="host"/> leaves the tree.</summary>
-    public async Task OverFrames(Node host)
+    /// <summary>Steps run so far.</summary>
+    public int Ran { get; private set; }
+
+    /// <summary>Run the steps over the coming frames. Stops for good once <paramref name="host"/> leaves the tree.
+    /// <paramref name="frameMs"/> is the time in one frame after which no further step starts.</summary>
+    public async Task OverFrames(Node host, double frameMs = FrameBudgetMs, Action? stepped = null)
     {
         while (!Done)
         {
             await host.ToSignal(host.GetTree(), SceneTree.SignalName.ProcessFrame);
             if (!GodotObject.IsInstanceValid(host) || !host.IsInsideTree()) return;
             var watch = Stopwatch.StartNew();
-            while (!Done && watch.Elapsed.TotalMilliseconds < FrameBudgetMs && _steps.Current?.Invoke() != false) Step();
+            while (!Done && watch.Elapsed.TotalMilliseconds < frameMs && _steps.Current?.Invoke() != false) Step();
+            stepped?.Invoke();
         }
     }
 
@@ -48,7 +53,11 @@ public sealed class StagedWork
         _steps.Dispose();
     }
 
-    private void Step() => Done = !_steps.MoveNext();
+    private void Step()
+    {
+        Done = !_steps.MoveNext();
+        Ran++;
+    }
 
     /// <summary>A step's test for a background task.</summary>
     public static Func<bool> Until(Task task) => () => task.IsCompleted;

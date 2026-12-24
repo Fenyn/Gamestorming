@@ -5,7 +5,7 @@ start: A
 yaw: 180
 floor: -1
 exit: A -> s4_junction:B
-exit: B -> s7_cistern:A key s6_antechamber:1
+exit: B -> s7_cistern:A key s6_antechamber:5
 exit: C -> s6_antechamber:A
 spot: 2 chest chest_s5_pocket
 roam: 5 9 rats 1

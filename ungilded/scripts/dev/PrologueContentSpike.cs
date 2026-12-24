@@ -186,9 +186,9 @@ public partial class PrologueContentSpike : SpikeBase
         var dire = PrologueBestiary.Create(PrologueBestiary.DireSewerRatId);
         var tyrant = PrologueBestiary.Create(PrologueBestiary.SewerTyrantId);
 
-        Check("Sewer Rat AC 15 HP 8 level -1", Block(rat, ac: 15, hp: 8, level: -1));
-        Check("Vicious Sewer Rat matches the Sewer Rat block", Block(vicious, ac: 15, hp: 8, level: -1));
-        Check("Dire Sewer Rat AC 16 HP 16 level 0", Block(dire, ac: 16, hp: 16, level: 0));
+        Check("Sewer Rat AC 11 HP 8 level -1", Block(rat, ac: 11, hp: 8, level: -1));
+        Check("Vicious Sewer Rat matches the Sewer Rat block", Block(vicious, ac: 11, hp: 8, level: -1));
+        Check("Dire Sewer Rat AC 12 HP 16 level 0", Block(dire, ac: 12, hp: 16, level: 0));
         Check("Sewer Tyrant AC 17 HP 35 level 1 Large", Block(tyrant, ac: 17, hp: 35, level: 1)
             && tyrant.CreatureStats.Size == CreatureSize.Large);
         Check($"Sewer Tyrant takes a 2x2 space and Jaws reach 5 ft (width {tyrant.TileWidth}, reach {Jaws(tyrant).MeleeReachTiles})",

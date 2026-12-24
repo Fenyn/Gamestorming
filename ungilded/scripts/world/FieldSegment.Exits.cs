@@ -14,6 +14,7 @@ public partial class FieldSegment
 
     /// <summary>Contact spots entered while the party was held or moving, to play once it is free.</summary>
     private readonly List<StorySpot> _deferredSpots = new();
+    private ulong _examineFrame = ulong.MaxValue;
 
     private FloorTransition _transition = null!;
 
@@ -80,15 +81,21 @@ public partial class FieldSegment
     private void SnapToFloor(Node3D area) =>
         area.GlobalPosition = area.GlobalPosition with { Y = Ground.HeightAt(area.GlobalPosition) };
 
+    /// <summary>True until the spot plays.</summary>
+    private bool CanPlay(StorySpot spot) => !State.PlayedSpots.Contains((spot.ScreenId, spot.Id));
+
     private void OnSpotEntered(StorySpot spot, StorySpotKind kind, string beat)
     {
-        if (State.PlayedSpots.Contains((spot.ScreenId, spot.Id))) return;
+        if (!CanPlay(spot)) return;
+        // One press plays one spot, the nearest, where examined spots overlap.
+        if (spot.IsExamined && (_examineFrame == Engine.GetProcessFrames() || NearestExamined() != spot)) return;
         if (Blocked)
         {
             // An examine press while blocked is dropped; a spot walked onto plays once the party is free.
             if (!spot.IsExamined && !_deferredSpots.Contains(spot)) _deferredSpots.Add(spot);
             return;
         }
+        if (spot.IsExamined) _examineFrame = Engine.GetProcessFrames();
         MarkPlayed(spot.ScreenId, spot.Id);
         if (kind == StorySpotKind.Chest) OpenChest(spot);
         bool lever = WorksGate(spot);
@@ -97,9 +104,11 @@ public partial class FieldSegment
             PullLever(spot, LeverPullSeconds);
             OpenSluice(spot, FillSeconds);
         }
+        string taken = Stage.Look?.Dressing?.PickUp(beat) ?? "";
         if (_cueOver == spot)
         {
             if (lever) ShowLabel(LeverText);
+            else if (taken.Length > 0) ShowLabel(taken);
             else FlashCue(beat);
         }
         GD.Print($"[FieldSegment] spot {spot.ScreenId}:{spot.Id} {kind} -> {beat}");
@@ -135,6 +144,7 @@ public partial class FieldSegment
             RefuseGate(screen, exit.Id, exit.GlobalPosition);
             return;
         }
+        if (_opensAfter) return;
         if (link.Kind != SegmentLinkKind.Seam) State.UsedExits.Add((screen, exit.Id));
         switch (link.Kind)
         {

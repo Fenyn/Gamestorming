@@ -150,9 +150,16 @@ public partial class CombatScene
         => _log.AppendEntry(message, (int)CombatLogSeverity.Info, isDetail);
 
     /// <summary>One combat log row the dice panel reads as a check ("Medicine: 14 + 4 = 18 vs DC 15 → Success").
-    /// With <paramref name="plate"/> false the row goes in the log and the dice panel does not play it.</summary>
+    /// With <paramref name="plate"/> false the row waits for the <see cref="ShowCheckPlate"/> that follows.</summary>
     public void AppendCheckLog(string message, bool plate = true)
-        => _log.AppendEntry(message, (int)CombatLogSeverity.Info, true, showRoll: plate);
+    {
+        var spot = _log.AppendEntry(message, (int)CombatLogSeverity.Info, true, showRoll: plate);
+        if (plate) return;
+        _log.SetHeld(spot, true);
+        _heldChecks.Add(spot);
+    }
+
+    private readonly System.Collections.Generic.List<LogSpot> _heldChecks = new();
 
     /// <summary>Raised as the dice panel takes a plate from <see cref="ShowCheckPlate"/>.</summary>
     public event Action<CombatRoll>? CheckPlateShown;
@@ -165,10 +172,19 @@ public partial class CombatScene
         if (CombatRoll.Parse(checkLine) is not { } roll) return;
         roll = roll with { Totals = totals, Card = _log.Cards.Read(roll, context) };
         CheckPlateShown?.Invoke(roll);
-        _dice.ShowRoll(roll, context);
+        _ = RevealChecks(_dice.ShowRoll(roll, context));
     }
 
-    /// <summary>Wait until every plate shown so far has reached its outcome.</summary>
+    /// <summary>The log prints the checks once their die has landed.</summary>
+    private async Task RevealChecks(Task landed)
+    {
+        var spots = _heldChecks.ToList();
+        _heldChecks.Clear();
+        await landed;
+        if (IsInstanceValid(_log)) foreach (var spot in spots) _log.SetHeld(spot, false);
+    }
+
+    /// <summary>Wait until the plate on show has reached its outcome.</summary>
     public Task WaitForRollPlates() => _dice.WaitForResultsAsync();
 
     /// <summary>The turn rows show every unit's conditions as the trackers hold them now, for a host

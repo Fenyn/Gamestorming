@@ -8,14 +8,10 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// Token glow check: Encounter 2 prepared with the real runner, where no token glows, then the body
-/// scene over its board. The Player's token glows at satchel height from the line that wakes the book,
-/// and the Friend's never does. Rendered, it saves that line over the board.
+/// scene over its board, where none does either.
 /// </summary>
 public partial class StoryFlowSpike
 {
-    /// <summary>Metres a glow may be off its target once its move has settled.</summary>
-    [Export] public float GlowHeightTolerance { get; set; } = 0.01f;
-
     private async Task CheckTokenGlow()
     {
         var director = PrologueScene!.Instantiate<PrologueDirector>();
@@ -45,32 +41,14 @@ public partial class StoryFlowSpike
 
         var sequence = SequenceOf(BodySceneId);
         var play = box.Play(sequence);
-        int shown = 0, lit = 0, wrong = 0;
+        int lit = 0;
         while (!play.IsCompleted)
         {
             await NextFrame();
-            if (box.CurrentLine is not { } line) continue;
-            int index = sequence.Lines.IndexOf(line) + 1;
-            if (index != shown)
-            {
-                shown = index;
-                lit += player.GlowLit ? 1 : 0;
-                wrong += friend.GlowLit || player.GlowLit != (index >= BookLine) || player.GlowLit && !IsCarried(player) ? 1 : 0;
-                if (!Headless && index == BookLine)
-                {
-                    if (box.IsRevealing) box.Advance();
-                    await WaitSeconds(friend.GlowMoveSeconds + CaptureSettleSeconds);
-                    Capture("glow_book.png");
-                }
-            }
+            lit += friend.GlowLit || player.GlowLit ? 1 : 0;
             box.Advance();
         }
-        await WaitSeconds(player.GlowMoveSeconds + CaptureSettleSeconds);
-        Check($"the Player's token glows at satchel height from line {BookLine} on, and only there ({lit} lines lit, {wrong} wrong)",
-            lit > 0 && wrong == 0);
-        Check($"after the body scene the Player's glow is at satchel height ({player.GlowShownHeight:0.00} m) and the Friend's is out",
-            player.GlowLit && IsCarried(player) && Mathf.Abs(player.GlowShownHeight - player.GlowHeight) <= GlowHeightTolerance
-            && !friend.GlowLit);
+        Check($"no hero token glows through the book scene ({lit} frames)", lit == 0);
 
         runner.Release(2);
         director.QueueFree();

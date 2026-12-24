@@ -44,6 +44,9 @@ public partial class PrologueDirector
     /// <summary>The sequence playing over the field, or null.</summary>
     private DialogueSequence? _fieldSequence;
 
+    /// <summary>True for a beat the running mode leaves out.</summary>
+    private bool Skips(PrologueBeat beat) => beat.TutorialOnly && !Runner.Scripted;
+
     /// <summary>The Field beat that owns beat <paramref name="index"/>, or -1.</summary>
     private int FieldOwning(int index)
     {
@@ -68,6 +71,8 @@ public partial class PrologueDirector
     {
         int end = FieldRunEnd(field);
         var played = new HashSet<int>(Enumerable.Range(field + 1, Math.Max(0, from - field - 1)));
+        var skipped = Enumerable.Range(field + 1, end - field - 1).Where(i => Skips(Beats[i])).ToList();
+        played.UnionWith(skipped);
         var (screen, exit) = FieldStart(field, from);
 
         // The intro may have built this field behind its last page (PrologueDirector.Intro.cs).
@@ -80,6 +85,7 @@ public partial class PrologueDirector
             _prepared = 0;
             stage = OpenField(field, end, played, screen, exit);
         }
+        stage.CloseSpots(skipped.Select(i => Beats[i].Trigger).ToHashSet());
         var pending = new Queue<string>();
         var fights = new Queue<FieldEncounter>();
         bool left = false, refused = false;
@@ -87,6 +93,7 @@ public partial class PrologueDirector
         stage.Triggered += pending.Enqueue;
         stage.Fought += fights.Enqueue;
         stage.GateRefused += (screen, exit) => gate ??= GateTrigger(screen, exit);
+        stage.GateUnlocked += (screen, exit) => gate ??= UnlockTrigger(screen, exit);
         stage.Left += () => left = true;
         var shut = Beats[field].ShutSequence;
         stage.ShutExitsSpeak = shut != null;
@@ -117,7 +124,7 @@ public partial class PrologueDirector
                 if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
                 stage.HandBack();
                 ShowPartyAfterFight(stage);
-                while (pending.Count == 0 && fights.Count == 0 && gate == null && !left && !refused)
+                while (PartyMenuOpen || pending.Count == 0 && fights.Count == 0 && gate == null && !left && !refused)
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 stage.Hold();
                 if (refused)
@@ -204,6 +211,9 @@ public partial class PrologueDirector
     /// <summary>The trigger of the Gate beat that answers a shut exit.</summary>
     public static string GateTrigger(string screen, string exit) => $"gate:{screen}:{exit}";
 
+    /// <summary>The trigger of the Gate beat that plays as the key opens an exit.</summary>
+    public static string UnlockTrigger(string screen, string exit) => $"unlock:{screen}:{exit}";
+
     /// <summary>Play the Gate beat for <paramref name="trigger"/> over the field. A shut exit with no
     /// Gate beat says nothing.</summary>
     private async Task PlayGateLines(IFieldStage stage, string trigger)
@@ -214,7 +224,8 @@ public partial class PrologueDirector
             GD.Print($"[Prologue] {trigger} has no Gate beat.");
             return;
         }
-        await PlayFieldLines(stage, beat.Sequence);
+        if (beat.Once && !World.SaidGates.Add(trigger)) return;
+        await PlayFieldLines(stage, beat.Sequence, story: trigger.StartsWith("unlock:"));
     }
 
     /// <summary>One narration line over the field for what a chest held.</summary>
@@ -229,8 +240,10 @@ public partial class PrologueDirector
     {
         switch (beat.Kind)
         {
-            case BeatKind.Dialogue when beat.SequenceFor(Runner.Scripted) is { } sequence:
+            case BeatKind.Dialogue when beat.Sequence is { } sequence:
                 await PlayFieldLines(stage, sequence, story: true, holdFrame: FightFollows(index));
+                break;
+            case BeatKind.Dialogue:
                 break;
             case BeatKind.Encounter:
                 await LeadIn(stage, stage.ContactAsync(beat.Trigger));

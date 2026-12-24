@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using PF2e.Core;
-using PF2e.Equipment;
 using PF2e.Utilities;
 using Ungilded.Combat;
 using Ungilded.Content;
@@ -21,16 +20,11 @@ internal sealed class FightTips
     internal const string FlankingId = "fight_flanking";
     internal const string HpId = "fight_hp";
     internal const string AimId = "fight_aim";
-    internal const string FlaskId = "fight_flask";
 
     internal const string HpTip = "At 0 HP a hero is Dying. Both heroes return to full HP after a won fight.";
 
     internal const string AimTipText = "A Strike rolls a d20 and adds your attack bonus. A total that meets the target's AC hits. "
         + "Beating the AC by 10 is a critical hit: double damage.";
-
-    /// <summary>The flask tip with the flask's splash from its definition.</summary>
-    internal static string FlaskTip(BombDefinition flask)
-        => $"The Friend can throw an Acid Flask from Items. Its {flask.SplashDamage} acid splash also hits everyone next to the target, allies included.";
 
     private const int ActionsFight = 1;
     private const int FlankingFight = 2;
@@ -75,8 +69,6 @@ internal sealed class FightTips
         if (_s.Index == ActionsFight) Run(() => AimTip(unit));
         if (_s.Index == ActionsFight && _claim(ActionsId))
             await _s.StepUntilSpent(unit, ActionsId, TutorialFocus.ActionPips(unit).Undimmed(), Encounter1Script.ActionsTip, "3 actions");
-        else if (ReferenceEquals(unit, _s.Friend) && unit.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId) > 0 && _claim(FlaskId))
-            await MenuTip(unit, FlaskId, "Items", FlaskTip(AlchemicalItems.AcidFlaskLesser()), "Acid Flask", "splash");
         else if (_s.Index == FlankingFight && _claim(FlankingId))
             await _s.StepUntilSpent(unit, FlankingId, TutorialFocus.Units(System.Linq.Enumerable.ToArray(_s.Enemies)).Undimmed(),
                 Encounter3Script.FlankingTip, "flank", "off-guard");

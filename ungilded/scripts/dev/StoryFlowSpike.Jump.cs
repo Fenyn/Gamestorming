@@ -19,7 +19,7 @@ public partial class StoryFlowSpike
 {
     /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4, both inside the
     /// Field beat.</summary>
-    [Export] public int[] JumpBeats { get; set; } = { 4, 13 };
+    [Export] public int[] JumpBeats { get; set; } = { 4, 16 };
 
     /// <summary>Who has the book as each beat starts in the full director run.</summary>
     private readonly Dictionary<int, (AccessoryState Friend, AccessoryState Player)> _wardrobeAtBeat = new();
@@ -54,7 +54,7 @@ public partial class StoryFlowSpike
 
     /// <summary>The runner calls before beat <paramref name="beat"/>'s own: one skip per earlier encounter.</summary>
     private static IEnumerable<string> SkipsBefore(PrologueDirector director, int beat) =>
-        director.Beats.Take(beat).Where(b => b.Kind == BeatKind.Encounter).Select(b => $"skip {b.Encounter}");
+        director.Beats.Take(beat).Where(b => b is { Kind: BeatKind.Encounter, TutorialOnly: false }).Select(b => $"skip {b.Encounter}");
 
     /// <summary>The Field beat whose triggered run holds <paramref name="beat"/>, or -1.</summary>
     private static int FieldBefore(PrologueDirector director, int beat)
@@ -87,7 +87,7 @@ public partial class StoryFlowSpike
         int encounter = director.Beats[beat].Encounter;
         int field = FieldBefore(director, beat);
         var expected = (field >= 0 ? new[] { field } : System.Array.Empty<int>())
-            .Concat(Enumerable.Range(beat, director.Beats.Count - beat).Where(i => director.Beats[i].Kind != BeatKind.Gate)).ToList();
+            .Concat(Enumerable.Range(beat, director.Beats.Count - beat).Where(i => director.Beats[i].Kind != BeatKind.Gate && !director.Beats[i].TutorialOnly)).ToList();
         Check($"start at beat {beat}: opens the field at beat {field}, then plays beats {beat} to {expected[^1]} only",
             run.IsCompletedSuccessfully && started.SequenceEqual(expected));
         Check($"start at beat {beat}: skips {skips.Count} encounters, then prepares Encounter {encounter}",

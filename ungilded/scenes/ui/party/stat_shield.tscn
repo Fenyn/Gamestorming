@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/StatEmblem.cs" id="1_emblem"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/ac_shield.png" id="2_shield"]
+
+[node name="StatShield" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+script = ExtResource("1_emblem")
+
+[node name="Top" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Top"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.0
+offset_right = 65.0
+offset_bottom = 130.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_shield")
+expand_mode = 1
+
+; The font leaves a gap after the last digit, so the box is moved right to centre what shows.
+[node name="Value" type="Label" parent="Top/Picture"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"PartyShieldValue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartySmall"
+horizontal_alignment = 1

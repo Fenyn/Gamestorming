@@ -1,0 +1,26 @@
+using System.Linq;
+using PF2e.Core;
+
+namespace Ungilded.Combat;
+
+/// <summary>The dice panel's rolls, from the engine to the board event each one belongs to.</summary>
+public partial class CombatScene
+{
+    private RollDirector? _rolls;
+
+    private void WatchRolls(CombatSession session)
+    {
+        StopWatchingRolls();
+        _rolls = new RollDirector(_dice, _log, session.Runtime!.Events, GetTree(),
+            name => session.Team1.Concat(session.Team2).FirstOrDefault(unit => unit.Name == name), () => _presenter.CancellationToken, () => _presenter.ClearPopups());
+        _presenter.DamageApplied += _rolls.NoteDamage;
+    }
+
+    private void StopWatchingRolls()
+    {
+        if (_rolls == null) return;
+        if (_presenter != null) _presenter.DamageApplied -= _rolls.NoteDamage;
+        _rolls.Dispose();
+        _rolls = null;
+    }
+}

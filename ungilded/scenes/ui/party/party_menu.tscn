@@ -1,0 +1,299 @@
+[gd_scene format=3]
+
+; B1 of design/ui/party-menu: the pointed-at hero in front, the others behind and dark.
+; Q, E, the arrows and the mouse point at a hero. Every look is in assets/ui/party_menu_theme.tres.
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyMenu.cs" id="menu"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyStage.cs" id="stage"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyStageLayout.cs" id="layout"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyRowList.cs" id="list"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyItemsPage.cs" id="items"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_status_page.tscn" id="status"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyJournalPage.cs" id="journal"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_figure.tscn" id="figure"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_command.tscn" id="command"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="icons"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.13
+
+[sub_resource type="Resource" id="pair"]
+script = ExtResource("layout")
+Spacing = 300.0
+FrontScale = 14.0
+BackScale = 10.0
+FrontFeet = 930.0
+BackFeet = 800.0
+FrontPlateTop = 945.0
+BackPlateTop = 820.0
+BackPlateNudge = 120.0
+PlateWidth = 300.0
+
+[sub_resource type="Resource" id="crowd"]
+script = ExtResource("layout")
+Spacing = 250.0
+FrontScale = 12.0
+BackScale = 8.0
+FrontFeet = 920.0
+BackFeet = 770.0
+FrontPlateTop = 935.0
+BackPlateTop = 935.0
+BackPlateNudge = 0.0
+PlateWidth = 240.0
+
+[node name="PartyMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+visible = false
+script = ExtResource("menu")
+CommandsAlone = Vector2(96, 260)
+CommandsBeside = Vector2(40, 230)
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stage" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("stage")
+FigureScene = ExtResource("figure")
+Pair = SubResource("pair")
+Crowd = SubResource("crowd")
+CentreX = 1380.0
+BackShade = 0.45
+BackPlateAlpha = 0.8
+
+[node name="Commands" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 250.0
+offset_right = 356.0
+offset_bottom = 250.0
+theme_type_variation = &"PartyPanel"
+
+[node name="CommandRows" type="VBoxContainer" parent="Root/Commands"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("command")
+
+[node name="ItemsPage" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 286.0
+offset_top = 250.0
+offset_right = 846.0
+offset_bottom = 250.0
+theme_override_constants/separation = 24
+script = ExtResource("items")
+Icons = ExtResource("icons")
+MostRows = 9
+RowHeight = 56.0
+
+[node name="Bag" type="PanelContainer" parent="Root/ItemsPage"]
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Root/ItemsPage/Bag"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Root/ItemsPage/Bag/Rows"]
+layout_mode = 2
+theme_type_variation = &"PartyHeaderPanel"
+
+[node name="BagHeader" parent="Root/ItemsPage/Bag/Rows/Head" instance=ExtResource("header")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BagScroll" type="ScrollContainer" parent="Root/ItemsPage/Bag/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BagRows" type="VBoxContainer" parent="Root/ItemsPage/Bag/Rows/BagScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("row")
+
+[node name="Empty" type="Label" parent="Root/ItemsPage/Bag/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"PartyMuted"
+text = "Empty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FactPanel" type="PanelContainer" parent="Root/ItemsPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyFact"
+
+[node name="Fact" type="Label" parent="Root/ItemsPage/FactPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyText"
+autowrap_mode = 2
+
+[node name="StatusPage" parent="Root" instance=ExtResource("status")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 120.0
+offset_right = 796.0
+offset_bottom = 120.0
+
+[node name="JournalPage" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 180.0
+offset_right = 1096.0
+offset_bottom = 180.0
+theme_override_constants/separation = 16
+script = ExtResource("journal")
+
+[node name="Creatures" type="PanelContainer" parent="Root/JournalPage"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PartyPanel"
+
+[node name="CreatureRows" type="VBoxContainer" parent="Root/JournalPage/Creatures"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("row")
+
+[node name="Creature" type="PanelContainer" parent="Root/JournalPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"PartyFact"
+
+[node name="Rows" type="VBoxContainer" parent="Root/JournalPage/Creature"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CreatureName" type="Label" parent="Root/JournalPage/Creature/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyName"
+
+[node name="CreatureKnown" type="Label" parent="Root/JournalPage/Creature/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyMuted"
+
+[node name="CreatureFacts" type="VBoxContainer" parent="Root/JournalPage/Creature/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OptionsPage" type="CenterContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="PanelContainer" parent="Root/OptionsPage"]
+layout_mode = 2
+theme_type_variation = &"ModalPanel"
+
+[node name="OptionsPanel" parent="Root/OptionsPage/Frame" instance=ExtResource("options")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuitPage" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 286.0
+offset_top = 250.0
+offset_right = 846.0
+offset_bottom = 250.0
+theme_type_variation = &"PartyPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Root/QuitPage"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Root/QuitPage/Rows"]
+layout_mode = 2
+theme_type_variation = &"PartyHeaderPanel"
+
+[node name="Question" type="Label" parent="Root/QuitPage/Rows/Head"]
+layout_mode = 2
+theme_type_variation = &"PartyText"
+text = "Quit to the title? You lose your progress in this chapter."
+autowrap_mode = 2
+
+[node name="QuitRows" type="VBoxContainer" parent="Root/QuitPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("command")
+
+[node name="HintPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -76.0
+offset_right = 96.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_type_variation = &"PartyHints"
+
+[node name="Hints" type="HBoxContainer" parent="Root/HintPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+script = ExtResource("hints")
+HintScene = ExtResource("key")

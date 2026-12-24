@@ -65,6 +65,9 @@ public enum ClimbKind
     Up,
     Down,
 
+    /// <summary>Up and out of the field: the steps the party came down from the street.</summary>
+    Street,
+
     /// <summary>A screen built alone cannot tell which way its jump exits lead: a ladder or stair
     /// mouth only, with no hole decal and no light shaft.</summary>
     Unknown,
@@ -148,6 +151,18 @@ public abstract partial class LookDressing : Node3D
 
     /// <summary>The items still lying by a body.</summary>
     public virtual System.Collections.Generic.IReadOnlyList<StringName> BodyItemIds => System.Array.Empty<StringName>();
+
+    /// <summary>The items still lying by a body that the story spot beat <paramref name="beat"/> takes.</summary>
+    public virtual System.Collections.Generic.IReadOnlyList<StringName> BodyItemsTakenBy(string beat) => System.Array.Empty<StringName>();
+
+    /// <summary>Where the item the story spot beat <paramref name="beat"/> takes lies, or null.</summary>
+    public virtual Vector3? BodyItemAt(string beat) => null;
+
+    /// <summary>Show the glint on the items the story spot beats <paramref name="beats"/> take, and on no others.</summary>
+    public virtual void SetGlints(System.Collections.Generic.IReadOnlyCollection<string> beats) { }
+
+    /// <summary>Take what the beat <paramref name="beat"/> takes with no lines, and return its label, or "".</summary>
+    public virtual string PickUp(string beat) => "";
 
     /// <summary>Take the item <paramref name="id"/> lying by a body away. False when none lies there.</summary>
     public virtual bool TakeBodyItem(StringName id) => false;

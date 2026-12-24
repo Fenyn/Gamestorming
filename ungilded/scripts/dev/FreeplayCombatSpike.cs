@@ -123,19 +123,19 @@ public partial class FreeplayCombatSpike : SpikeBase
         }
     }
 
-    /// <summary>Press the battle on the map: the map stays up without input while the board builds, then the fight opens on it.</summary>
+    /// <summary>Press the battle on the map: the loading screen covers the map while the board builds, then the fight opens on it.</summary>
     private async Task OpenFromMap(FreeplayDirector director)
     {
         var frontier = director.Session.Run.Frontier;
         var screen = director.GetNode<CanvasLayer>("%FreeplayUI");
         director.GetNode<FreeplayMap>("%WorldMap").GetChild<Button>(frontier.IndexOf(frontier.First(n => n.Kind == FreeplayNodeKind.Battle)))
             .EmitSignal(Button.SignalName.Pressed);
-        Check("a battle pressed on the map keeps the map up while its board builds", screen.Visible && GetViewport().GuiDisableInput);
+        Check("a battle pressed on the map brings up the loading screen while its board builds", LoadingScreen.Current != null && ModalStack.Instance!.IsOpen);
         var deadline = DateTime.UtcNow.AddSeconds(TimeoutSeconds);
-        while (screen.Visible && DateTime.UtcNow < deadline) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        while ((screen.Visible || LoadingScreen.Current != null) && DateTime.UtcNow < deadline) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         var combat = director.ActiveCombat!;
         Check("the fight then opens on that board and takes input", !screen.Visible && combat.Visible && combat.Session != null
-            && combat.GetNode<Terrain.TerrainStage>("%TerrainStage").Layout == combat.Session.MapLayout && !GetViewport().GuiDisableInput);
+            && combat.GetNode<Terrain.TerrainStage>("%TerrainStage").Layout == combat.Session.MapLayout && LoadingScreen.Current == null);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
     }
 

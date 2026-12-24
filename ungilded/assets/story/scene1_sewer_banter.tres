@@ -66,17 +66,6 @@ Fov = 24.0
 Shift = Vector2(0, -0.5)
 Seconds = 1.5
 
-[sub_resource type="Resource" id="shot_player_map"]
-script = ExtResource("5_shot")
-Actors = Array[StringName]([&"player"])
-Height = 0.8
-Yaw = 30.0
-Pitch = 14.0
-Distance = 7.5
-Fov = 24.0
-Shift = Vector2(0, -0.55)
-Seconds = 1.8
-
 [sub_resource type="Resource" id="shot_two_reverse"]
 script = ExtResource("5_shot")
 Actors = Array[StringName]([&"player", &"friend"])
@@ -87,17 +76,6 @@ Distance = 9.0
 Fov = 24.0
 Shift = Vector2(0, -0.5)
 Seconds = 1.5
-
-[sub_resource type="Resource" id="shot_friend_piece"]
-script = ExtResource("5_shot")
-Actors = Array[StringName]([&"friend"])
-Height = 0.8
-Yaw = -25.0
-Pitch = 14.0
-Distance = 7.5
-Fov = 24.0
-Shift = Vector2(0, -0.55)
-Seconds = 1.8
 
 [sub_resource type="Resource" id="face_player_ahead"]
 script = ExtResource("8_face")
@@ -114,31 +92,9 @@ Fov = 26.0
 Shift = Vector2(0, -0.5)
 Seconds = 2.0
 
-[sub_resource type="Resource" id="walk_on_player"]
-script = ExtResource("7_walk")
-Actor = &"player"
-Path = Array[Vector2i]([Vector2i(5, 2), Vector2i(4, 2), Vector2i(3, 2), Vector2i(2, 2)])
-SecondsPerTile = 0.6
-
-[sub_resource type="Resource" id="walk_on_friend"]
-script = ExtResource("7_walk")
-Actor = &"friend"
-Path = Array[Vector2i]([Vector2i(6, 2), Vector2i(5, 2), Vector2i(4, 2), Vector2i(3, 2)])
-SecondsPerTile = 0.6
-
-[sub_resource type="Resource" id="shot_press_on"]
-script = ExtResource("5_shot")
-Tile = Vector2(3.5, 2.5)
-Height = 0.5
-Yaw = 40.0
-Pitch = 26.0
-Distance = 11.0
-Fov = 26.0
-Seconds = 4.0
-
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
-Text = "Two boys pause to catch their breath in the dripping dark. Ahead, the passage stretches into shadow."
+Text = "Two boys pause to catch their breath in the dripping dark."
 IsNarration = true
 StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("shot_establish"), SubResource("walk_in_player"), SubResource("walk_in_friend")])
 
@@ -152,60 +108,13 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubR
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Peace, friend. A little damp never soured a man's spirit. 
-
-Besides, I'd thought you would find the stench of trouble quite a comfort by now."
+Text = "Peace, friend. A little damp never soured a man's spirit. 'Tis not far now, Father's map stops at the junction ahead."
 Emotion = 6
-
-[sub_resource type="Resource" id="l04"]
-script = ExtResource("2_line")
-Speaker = "The Friend"
-Text = "I much prefer the form of trouble that involves cooling baked goods and windowsills.
-
-Do you at least know the way out?"
-Emotion = 2
-
-[sub_resource type="Resource" id="l05"]
-script = ExtResource("2_line")
-Text = "The Player unfurls a map, its edges worn and stained."
-IsNarration = true
-StageCues = Array[ExtResource("4_cue")]([SubResource("shot_player_map")])
-
-[sub_resource type="Resource" id="l06"]
-script = ExtResource("2_line")
-Speaker = "The Player"
-Text = "Father's marks stop at the junction ahead. I don't think he ever made it further down."
-Emotion = 7
-
-[sub_resource type="Resource" id="l06b"]
-script = ExtResource("2_line")
-Speaker = "The Player"
-Text = "He drew this sign in the margin. It is his cipher for the chamber."
-Emotion = 7
-
-[sub_resource type="Resource" id="l07"]
-script = ExtResource("2_line")
-Text = "The Friend takes a small bar of black glass from his satchel. Copper teeth run along one edge, and the same sign is cut into it."
-IsNarration = true
-StageCues = Array[ExtResource("4_cue")]([SubResource("shot_friend_piece")])
-
-[sub_resource type="Resource" id="l08"]
-script = ExtResource("2_line")
-Speaker = "The Friend"
-Text = "And the same sign is on this. I have turned it every way there is. It is no key, and no tool I have ever read of."
-Emotion = 7
-
-[sub_resource type="Resource" id="l09"]
-script = ExtResource("2_line")
-Speaker = "The Player"
-Text = "He kept it under lock. It must be something."
-Emotion = 7
-StageCues = Array[ExtResource("4_cue")]([SubResource("shot_two")])
 
 [sub_resource type="Resource" id="l10"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "If he finds that strongbox empty, he'll have our hides for leather."
+Text = "If he finds his strongbox empty, he'll have our hides for leather."
 Emotion = 2
 StageCues = Array[ExtResource("4_cue")]([SubResource("shot_two_reverse")])
 
@@ -218,19 +127,13 @@ Emotion = 6
 [sub_resource type="Resource" id="l12"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "By Aveline's light, I swear you shall be the architect of our shared grave."
-Emotion = 7
+Text = "*sigh* Then may Aveline grant us haste."
+Emotion = 9
 StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_ahead"), SubResource("shot_ahead")])
-
-[sub_resource type="Resource" id="l15"]
-script = ExtResource("2_line")
-Text = "The two boys press deeper into the sewers."
-IsNarration = true
-StageCues = Array[ExtResource("4_cue")]([SubResource("walk_on_player"), SubResource("walk_on_friend"), SubResource("shot_press_on")])
 
 [resource]
 script = ExtResource("1_seq")
 Id = "tutorial_scene1_sewer_banter"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l06b"), SubResource("l07"), SubResource("l08"), SubResource("l09"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l15")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l10"), SubResource("l11"), SubResource("l12")])
 Backdrop = 2
 CutsceneSet = ExtResource("3_set")

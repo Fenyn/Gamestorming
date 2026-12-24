@@ -23,7 +23,7 @@ public partial class FieldSegment
     /// <summary>The cut of each room on the built floor, found once so a room change costs no frame.</summary>
     private readonly Dictionary<string, CutawayMap> _roomCuts = new();
 
-    /// <summary>The cut for the whole floor, as the flyby shows it.</summary>
+    /// <summary>The cut for the whole floor, as <see cref="LightAll"/> shows it.</summary>
     private CutawayMap? _floorCut;
 
     /// <summary>Counts the cuts found, so one finished late for a floor since left is dropped.</summary>
@@ -117,7 +117,7 @@ public partial class FieldSegment
         CutForSight(arrive: true);
     }
 
-    /// <summary>Every room is lit and cut for, as the flyby shows it.</summary>
+    /// <summary>Every room is lit and cut for (<see cref="LightAll"/>).</summary>
     private bool _everyRoom;
 
     private void CutForEveryRoom()

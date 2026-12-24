@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=101 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/idle_1.png" id="idle_1"]
@@ -74,6 +74,27 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_7.png" id="swing2_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_8.png" id="swing2_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_9.png" id="swing2_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_1.png" id="shed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_2.png" id="shed_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_3.png" id="shed_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_4.png" id="shed_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_5.png" id="shed_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_6.png" id="shed_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_7.png" id="shed_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_8.png" id="shed_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_9.png" id="shed_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_10.png" id="shed_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_11.png" id="shed_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_12.png" id="shed_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_13.png" id="shed_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_14.png" id="shed_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_15.png" id="shed_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_16.png" id="shed_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_17.png" id="shed_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_18.png" id="shed_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_19.png" id="shed_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_20.png" id="shed_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_21.png" id="shed_21"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -184,6 +205,33 @@ animations = [{
 "loop": false,
 "name": &"swing2",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.7, "texture": ExtResource("shed_1")},
+{"duration": 0.5, "texture": ExtResource("shed_2")},
+{"duration": 0.5, "texture": ExtResource("shed_3")},
+{"duration": 0.5, "texture": ExtResource("shed_4")},
+{"duration": 0.5, "texture": ExtResource("shed_5")},
+{"duration": 0.5, "texture": ExtResource("shed_6")},
+{"duration": 0.5, "texture": ExtResource("shed_7")},
+{"duration": 0.5, "texture": ExtResource("shed_8")},
+{"duration": 0.5, "texture": ExtResource("shed_9")},
+{"duration": 0.5, "texture": ExtResource("shed_10")},
+{"duration": 0.5, "texture": ExtResource("shed_11")},
+{"duration": 0.5, "texture": ExtResource("shed_12")},
+{"duration": 0.6, "texture": ExtResource("shed_13")},
+{"duration": 0.6, "texture": ExtResource("shed_14")},
+{"duration": 0.7, "texture": ExtResource("shed_15")},
+{"duration": 0.8, "texture": ExtResource("shed_16")},
+{"duration": 0.9, "texture": ExtResource("shed_17")},
+{"duration": 1.6, "texture": ExtResource("shed_18")},
+{"duration": 6.0, "texture": ExtResource("shed_19")},
+{"duration": 4.0, "texture": ExtResource("shed_20")},
+{"duration": 0.3, "texture": ExtResource("shed_21")}
+],
+"loop": false,
+"name": &"shed",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_shout"]
@@ -204,10 +252,17 @@ Keys = Array[String](["strike/sweeping-axes/2", "strike/sweeping-axes/4"])
 Animation = &"swing2"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_shed"]
+script = ExtResource("clip_script")
+Keys = Array[String](["shed-armor"])
+Animation = &"shed"
+ImpactFrame = 9
+LeftPixels = 64
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_swing"), SubResource("Clip_swing2")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_swing"), SubResource("Clip_swing2"), SubResource("Clip_shed")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

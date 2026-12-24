@@ -13,7 +13,9 @@ namespace Ungilded.World;
 /// the party reaches it after its spot (where the key is) has played, or reaches it from the far side.
 /// A shut seam gets a <see cref="FieldGate"/>, iron bars with a wall in them, on every tile of its
 /// edge run; a shut climb down stands under water (FieldSegment.Water.cs). A shut exit refuses its use, shows a
-/// state label and raises <see cref="GateRefused"/>, which the host may answer with a line.
+/// state label and raises <see cref="GateRefused"/>, which the host may answer with a line. A gate the
+/// key opens raises <see cref="GateUnlocked"/>, and with <see cref="OpensAfterLines"/> it sinks once the
+/// host gives the party back.
 /// </summary>
 public partial class FieldSegment
 {
@@ -28,6 +30,14 @@ public partial class FieldSegment
 
     /// <summary>Screen id and exit id of a shut exit the leader tried.</summary>
     public event Action<string, string>? GateRefused;
+
+    /// <summary>Screen id and exit id of a gate the party's key has just turned in.</summary>
+    public event Action<string, string>? GateUnlocked;
+
+    /// <summary>The host answers <see cref="GateUnlocked"/> with lines and then frees the party.</summary>
+    public bool OpensAfterLines { get; set; }
+
+    private bool _opensAfter;
 
     /// <summary>The walls standing on shut seams of the built floor.</summary>
     public IReadOnlyList<FieldGate> Gates => _gates;
@@ -47,6 +57,8 @@ public partial class FieldSegment
     {
         State.PlayedSpots.Add((screen, spot));
         OpenGates();
+        SetStays();
+        SetGlints();
     }
 
     private ScreenExitData ExitData(string screen, string exitId) =>
@@ -58,11 +70,21 @@ public partial class FieldSegment
     {
         var exit = ExitData(screen, exitId);
         if (!exit.Keyed || exit.GateSpot is not { } key) return false;
-        if (!State.PlayedSpots.Contains(key) && !OnFarSide(exit)) return false;
-        State.UnlockedExits.Add((screen, exitId));
+        bool far = OnFarSide(exit);
+        if (!State.PlayedSpots.Contains(key) && !far) return false;
+        if (!State.UnlockedExits.Add((screen, exitId))) return true;
         GD.Print($"[FieldSegment] exit {screen}:{exitId} is unlocked");
-        OpenGates();
+        _opensAfter = OpensAfterLines && !far;
+        if (!_opensAfter) OpenGates();
+        if (!far) GateUnlocked?.Invoke(screen, exitId);
         return true;
+    }
+
+    private void OpenAfterLines()
+    {
+        if (!_opensAfter) return;
+        _opensAfter = false;
+        OpenGates();
     }
 
     private bool OnFarSide(ScreenExitData exit) =>
@@ -168,6 +190,7 @@ public partial class FieldSegment
             node.QueueFree();
         }
         _gates.Clear();
+        _stays.Clear();
         FreeWater();
     }
 

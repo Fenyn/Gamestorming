@@ -12,6 +12,9 @@ public partial class TitleScreen : Control
 
     [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
 
+    /// <summary>Covers the load of a chapter or of Freeplay.</summary>
+    [Export] public PackedScene LoadingScene { get; set; } = null!;
+
     private Control _main = null!, _chapters = null!, _options = null!, _stack = null!;
     private Button _story = null!, _prologue = null!, _optionsButton = null!;
     private OptionsPanel _optionsPanel = null!;
@@ -28,7 +31,7 @@ public partial class TitleScreen : Control
         _optionsPanel = GetNode<OptionsPanel>("%OptionsPanel");
         _story.Pressed += OpenChapters;
         _prologue.Pressed += StartPrologue;
-        GetNode<Button>("%Freeplay").Pressed += () => GetTree().ChangeSceneToFile(FreeplayScenePath);
+        GetNode<Button>("%Freeplay").Pressed += () => Start(FreeplayScenePath, nameof(FreeplayScenePath));
         _optionsButton.Pressed += OpenOptions;
         GetNode<Button>("%Quit").Pressed += Quit;
         GetNode<Button>("%ChaptersBack").Pressed += Back;
@@ -78,7 +81,7 @@ public partial class TitleScreen : Control
             GD.PushError($"[Title] {export} is not set.");
             return;
         }
-        GetTree().ChangeSceneToFile(path);
+        LoadingScreen.Change(LoadingScene, GetTree(), path, SceneFilePath);
     }
 
     private void Quit() => GetTree().Quit();

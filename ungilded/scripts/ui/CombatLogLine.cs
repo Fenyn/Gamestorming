@@ -29,3 +29,6 @@ public sealed record LogLine(IReadOnlyList<LogUnit> Units, bool Effect)
 
 /// <summary>An engine line under an action, with the roll or the damage dice behind it.</summary>
 public sealed record LogDetail(string Message, int Severity, CombatRoll? Roll = null, DamageRoll? Damage = null);
+
+/// <summary>One line of the log and the action it stands in.</summary>
+public sealed record LogSpot(CombatLogEntryView Row, LogDetail Line);

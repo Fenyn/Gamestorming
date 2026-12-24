@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=72 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/idle_1.png" id="idle_1"]
@@ -47,6 +47,28 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap_1.png" id="slap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap_2.png" id="slap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap_3.png" id="slap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap_4.png" id="slap_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap2_1.png" id="slap2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap2_2.png" id="slap2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap2_3.png" id="slap2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap2_4.png" id="slap2_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap3_1.png" id="slap3_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap3_2.png" id="slap3_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap3_3.png" id="slap3_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap3_4.png" id="slap3_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/slap3_5.png" id="slap3_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/cower_1.png" id="cower_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/cower_2.png" id="cower_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/cower_3.png" id="cower_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/cower_4.png" id="cower_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/cower_5.png" id="cower_5"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/lump_1.png" id="lump_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pusk/lump_2.png" id="lump_2"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +135,126 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("slap_1")},
+{"duration": 1.2, "texture": ExtResource("slap_2")},
+{"duration": 3.0, "texture": ExtResource("slap_3")},
+{"duration": 0.3, "texture": ExtResource("slap_4")}
+],
+"loop": false,
+"name": &"slap",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8, "texture": ExtResource("slap2_1")},
+{"duration": 1.2, "texture": ExtResource("slap2_2")},
+{"duration": 3.0, "texture": ExtResource("slap2_3")},
+{"duration": 0.3, "texture": ExtResource("slap2_4")}
+],
+"loop": false,
+"name": &"slap2",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("slap3_1")},
+{"duration": 1.2, "texture": ExtResource("slap3_2")},
+{"duration": 3.0, "texture": ExtResource("slap3_3")},
+{"duration": 4.0, "texture": ExtResource("slap3_4")},
+{"duration": 0.4, "texture": ExtResource("slap3_5")}
+],
+"loop": false,
+"name": &"slap3",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("cower_1")},
+{"duration": 1.2, "texture": ExtResource("cower_2")},
+{"duration": 4.0, "texture": ExtResource("cower_3")},
+{"duration": 3.0, "texture": ExtResource("cower_4")}
+],
+"loop": false,
+"name": &"cower",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_slap"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/frenzied-slashes"])
+Animation = &"slap"
+ImpactFrame = 1
+LeftPixels = 20
+
+[sub_resource type="Resource" id="Clip_slap2"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/frenzied-slashes/2"])
+Animation = &"slap2"
+ImpactFrame = 1
+LeftPixels = 20
+
+[sub_resource type="Resource" id="Clip_slap3"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/frenzied-slashes/3"])
+Animation = &"slap3"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_cower"]
+script = ExtResource("clip_script")
+Keys = Array[String](["cower"])
+Animation = &"cower"
+ImpactFrame = 2
+
+[sub_resource type="SpriteFrames" id="LumpFrames"]
+animations = [{
+"frames": [
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_3")},
+{"duration": 0.667, "texture": ExtResource("cower_4")},
+{"duration": 0.667, "texture": ExtResource("cower_4")},
+{"duration": 0.667, "texture": ExtResource("cower_4")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")},
+{"duration": 0.667, "texture": ExtResource("lump_1")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 0.5, "texture": ExtResource("lump_2")},
+{"duration": 0.5, "texture": ExtResource("lump_2")},
+{"duration": 0.5, "texture": ExtResource("lump_1")},
+{"duration": 0.5, "texture": ExtResource("cower_3")},
+{"duration": 0.5, "texture": ExtResource("lump_1")},
+{"duration": 0.5, "texture": ExtResource("cower_3")},
+{"duration": 0.5, "texture": ExtResource("cower_3")},
+{"duration": 0.5, "texture": ExtResource("cower_3")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
 }]
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_slap"), SubResource("Clip_slap2"), SubResource("Clip_slap3"), SubResource("Clip_cower")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
@@ -127,3 +264,5 @@ PixelSize = 0.02
 FootMarginPixels = 4.0
 GroundAnchorX = 33.0
 FacesRight = true
+CoatEffect = "cower"
+CoatFrames = SubResource("LumpFrames")

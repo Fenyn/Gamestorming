@@ -193,7 +193,7 @@ static func _parse_spot(h: Dictionary, value: String, line: String, line_no: int
 	if not ScreenText.is_spot_digit(sid):
 		return ScreenText.fail(line_no, "spot id must be a digit 1 to 9, got '%s'" % sid)
 	if not ScreenText.KINDS.has(kind):
-		return ScreenText.fail(line_no, "spot kind must be enter, cross, examine or chest, got '%s'" % kind)
+		return ScreenText.fail(line_no, "spot kind must be enter, cross, examine, chest or save, got '%s'" % kind)
 	for s in h.spots:
 		if s.id == sid:
 			return ScreenText.fail(line_no, "spot %s is declared twice" % sid)

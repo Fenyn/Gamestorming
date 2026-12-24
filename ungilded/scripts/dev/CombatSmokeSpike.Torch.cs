@@ -95,7 +95,7 @@ public partial class CombatSmokeSpike
             scene.ClearHover();
             scene.HoverTile(rat.GridPosition);
             var dark = _lastForecast;
-            int dc = StrikeResolver.GetTargetingFlatCheckDC(friend, rat, out string reason);
+            var (dc, reason) = session.Query(() => (StrikeResolver.GetTargetingFlatCheckDC(friend, rat, out string why), why));
             Check($"the darkened rat stands in darkness while the Friend stays lit ({session.LightAt(rat.GridPosition)}, {session.LightAt(friend.GridPosition)})",
                 session.LightAt(rat.GridPosition) == PF2e.Data.LightLevel.Darkness && session.LightAt(friend.GridPosition) == PF2e.Data.LightLevel.BrightLight);
             var flat = dark?.Warnings.FirstOrDefault(w => w.Kind == WarningKind.FlatCheck);
@@ -219,15 +219,16 @@ public partial class CombatSmokeSpike
     {
         var session = scene.Session!;
         var exec = session.PlayerActions;
-        ICharacter? Adjacent() => session.Team2.FirstOrDefault(r => r.Health?.IsAlive == true
-            && AreaCalculator.GetPF2eDistance(unit.GridPosition, unit.TileWidth, r.GridPosition, r.TileWidth) == 1);
+        ICharacter? Adjacent() => session.Query(() => session.Team2.FirstOrDefault(r => r.Health?.IsAlive == true
+            && AreaCalculator.GetPF2eDistance(unit.GridPosition, unit.TileWidth, r.GridPosition, r.TileWidth) == 1));
         if (Adjacent() is { } near) { Check($"{near.Name} is next to {unit.Name}", true); return near; }
 
         int actions = unit.Actions?.TotalActionsRemaining ?? 0;
         var rats = session.Team2.Where(r => r.Health?.IsAlive == true).ToList();
-        var dest = exec.GetMovePlan(unit).Options
+        var options = exec.GetMovePlan(unit).Options;
+        var dest = session.Query(() => options
             .Where(o => o.Value.Actions < actions && rats.Any(r => AreaCalculator.GetPF2eDistance(o.Key, unit.TileWidth, r.GridPosition, r.TileWidth) == 1))
-            .OrderBy(o => o.Value.Actions).Select(o => (PF2eVec?)o.Key).FirstOrDefault();
+            .OrderBy(o => o.Value.Actions).Select(o => (PF2eVec?)o.Key).FirstOrDefault());
         Check($"{unit.Name} can walk next to a rat and keep an action", dest != null);
         if (dest == null) return null;
         var controller = scene.Controller!;

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/idle_1.png" id="idle_1"]
@@ -17,6 +17,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_1.png" id="burst_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_2.png" id="burst_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_3.png" id="burst_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_4.png" id="burst_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_5.png" id="burst_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_6.png" id="burst_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sewer_ooze/burst_7.png" id="burst_7"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -53,11 +61,31 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("burst_1")},
+{"duration": 1.2, "texture": ExtResource("burst_2")},
+{"duration": 1.5, "texture": ExtResource("burst_3")},
+{"duration": 0.9, "texture": ExtResource("burst_4")},
+{"duration": 2.2, "texture": ExtResource("burst_5")},
+{"duration": 2.2, "texture": ExtResource("burst_6")},
+{"duration": 0.4, "texture": ExtResource("burst_7")}
+],
+"loop": false,
+"name": &"burst",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_burst"]
+script = ExtResource("clip_script")
+Keys = Array[String](["filth-wave"])
+Animation = &"burst"
+ImpactFrame = 4
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_burst")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

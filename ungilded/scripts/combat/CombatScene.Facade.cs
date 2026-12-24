@@ -118,6 +118,5 @@ public partial class CombatScene
     public float FocusUnitMinShownShare { get => _focus.FocusUnitMinShownShare; set => _focus.FocusUnitMinShownShare = value; }
     public int MaxFocusQuads { get => _focus.MaxFocusQuads; set => _focus.MaxFocusQuads = value; }
     public double TurnRowRefreshSeconds { get => _strip.RefreshSeconds; set => _strip.RefreshSeconds = value; }
-    public float BandGap { get => _cards.BandGap; set => _cards.BandGap = value; }
     public int PlateNudgeSteps { get => _plates.NudgeSteps; set => _plates.NudgeSteps = value; }
 }

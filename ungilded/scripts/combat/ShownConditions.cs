@@ -54,5 +54,14 @@ public sealed class ShownConditions
             ? [.. ConditionMarks.For(shown.Values), .. _armor.GetValueOrDefault(unit) ?? []]
             : ConditionMarks.For(unit);
 
+    /// <summary>True when the board shows the condition on the unit; the tracker decides when nothing was recorded.</summary>
+    public bool Has(ICharacter unit, Condition condition)
+    {
+        if (!_shown.TryGetValue(unit, out var shown)) return unit.Conditions?.HasCondition(condition) == true;
+        foreach (var (instance, _) in shown.Values)
+            if (instance.Definition?.Condition == condition) return true;
+        return false;
+    }
+
     public void Clear() { _shown.Clear(); _armor.Clear(); }
 }

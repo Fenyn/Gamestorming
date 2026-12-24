@@ -180,7 +180,7 @@ public sealed partial class CombatSession
         var runtime = _runtime!;
         using var binding = runtime.Enter();
         ReconcileOccupancy();
-        await runtime.Lifetime.AwaitAsync(() => PlayQueuedStrikes(evt));
+        await runtime.Lifetime.AwaitAsync(() => PlayQueuedStrikes(evt.Get(BattleEventKeys.Before, evt)));
         if (_watch != null) await runtime.Lifetime.AwaitAsync(() => _watch.BeforeEvent(evt));
         if (_presenter != null)
             await runtime.Lifetime.AwaitAsync(() => _presenter(evt));

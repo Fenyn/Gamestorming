@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Ungilded.UI;
 using Godot;
+using PF2e.Conditions;
 using PF2e.Core;
 
 namespace Ungilded.Combat;
@@ -213,6 +214,9 @@ public partial class TurnStripProjector : Node
         _conditionsDirty = true;
         Refresh();
     }
+
+    /// <summary>True when the board has shown the unit turn to stone.</summary>
+    public bool ShowsPetrified(ICharacter unit) => _shownConditions.Has(unit, Condition.Petrified);
 
     private void SyncShownConditions()
     {

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=66 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/idle_1.png" id="idle_1"]
@@ -47,6 +47,20 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/alarm_1.png" id="alarm_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/alarm_2.png" id="alarm_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/alarm_3.png" id="alarm_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/alarm_4.png" id="alarm_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/alarm_5.png" id="alarm_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/trample_1.png" id="trample_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/trample_2.png" id="trample_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/trample_3.png" id="trample_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hadrosaurid/trample_4.png" id="trample_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +127,63 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("alarm_1")},
+{"duration": 1.4, "texture": ExtResource("alarm_2")},
+{"duration": 3.6, "texture": ExtResource("alarm_3")},
+{"duration": 1.6, "texture": ExtResource("alarm_4")},
+{"duration": 0.4, "texture": ExtResource("alarm_5")}
+],
+"loop": false,
+"name": &"alarm",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 4, "texture": ExtResource("run_1")},
+{"duration": 3, "texture": ExtResource("run_2")},
+{"duration": 4, "texture": ExtResource("run_3")},
+{"duration": 3, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 3, "texture": ExtResource("trample_1")},
+{"duration": 3, "texture": ExtResource("trample_2")},
+{"duration": 3, "texture": ExtResource("trample_3")},
+{"duration": 3, "texture": ExtResource("trample_4")}
+],
+"loop": true,
+"name": &"trample",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_alarm"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sprint"])
+Animation = &"alarm"
+ImpactFrame = 3
+LeftPixels = 20
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/sprint"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_trample"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/trample"])
+Animation = &"trample"
+ImpactFrame = 0
+LeftPixels = 8
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_alarm"), SubResource("Clip_run"), SubResource("Clip_trample")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=44 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=60 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -40,6 +40,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/carry_1.png" id="carry_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/carry_2.png" id="carry_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/carry_3.png" id="carry_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/carry_4.png" id="carry_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/stoop_1.png" id="stoop_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/stoop_2.png" id="stoop_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/stoop_3.png" id="stoop_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/stoop_4.png" id="stoop_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_eagle/stoop_5.png" id="stoop_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -121,6 +134,37 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 3.8, "texture": ExtResource("carry_1")},
+{"duration": 2.6, "texture": ExtResource("carry_2")},
+{"duration": 4.1, "texture": ExtResource("carry_3")},
+{"duration": 3.1, "texture": ExtResource("carry_4")}
+],
+"loop": true,
+"name": &"carry",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("run_1")},
+{"duration": 1.6, "texture": ExtResource("run_2")},
+{"duration": 1.6, "texture": ExtResource("run_3")},
+{"duration": 1.6, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("stoop_1")},
+{"duration": 2.0, "texture": ExtResource("stoop_2")},
+{"duration": 2.6, "texture": ExtResource("stoop_3")},
+{"duration": 2.6, "texture": ExtResource("stoop_4")},
+{"duration": 0.4, "texture": ExtResource("stoop_5")}
+],
+"loop": false,
+"name": &"stoop",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -135,10 +179,30 @@ Keys = Array[String](["constrict", "held/talon", "held/beak"])
 Animation = &"squeeze"
 ImpactFrame = 0
 
+[sub_resource type="Resource" id="Clip_carry"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/carry"])
+Animation = &"carry"
+ImpactFrame = 0
+LeftPixels = 4
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/eagle-dive"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_stoop"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/eagle-dive"])
+Animation = &"stoop"
+ImpactFrame = 1
+LeftPixels = 20
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_carry"), SubResource("Clip_run"), SubResource("Clip_stoop")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

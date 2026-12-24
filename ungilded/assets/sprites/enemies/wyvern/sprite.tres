@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=96 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=102 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/idle_1.png" id="idle_1"]
@@ -88,6 +88,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_7.png" id="dive_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_8.png" id="dive_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_9.png" id="dive_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_1.png" id="nail_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_2.png" id="nail_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_3.png" id="nail_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_4.png" id="nail_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_5.png" id="nail_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -242,6 +247,17 @@ animations = [{
 "loop": false,
 "name": &"dive",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("nail_1")},
+{"duration": 2.4, "texture": ExtResource("nail_2")},
+{"duration": 2.6, "texture": ExtResource("nail_3")},
+{"duration": 3.0, "texture": ExtResource("nail_4")},
+{"duration": 0.4, "texture": ExtResource("nail_5")}
+],
+"loop": false,
+"name": &"nail",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_stinger"]
@@ -280,10 +296,16 @@ Keys = Array[String](["strike/powerful-dive"])
 Animation = &"dive"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_nail"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/punishing-momentum"])
+Animation = &"nail"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_stinger"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_sting"), SubResource("Clip_run"), SubResource("Clip_dive")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_stinger"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_sting"), SubResource("Clip_run"), SubResource("Clip_dive"), SubResource("Clip_nail")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

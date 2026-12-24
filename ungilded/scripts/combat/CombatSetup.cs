@@ -108,6 +108,10 @@ public sealed record CombatSetup
     /// time for them after the fight and save them. Freeplay turns it on.</summary>
     public bool DiseasesThatLastDays { get; init; }
 
+    /// <summary>Monsters can put out the heroes' and the board's lights (Final Night, Drench). Freeplay turns it on; the
+    /// Prologue's lantern stays lit.</summary>
+    public bool LightsCanGoOut { get; init; }
+
     /// <summary>XP this fight awards on victory: the encounter's total, relative to the party's
     /// level at build time (PF2e RAW - the budget IS the award). 0 for spikes that never award.</summary>
     public int XpAward { get; init; }

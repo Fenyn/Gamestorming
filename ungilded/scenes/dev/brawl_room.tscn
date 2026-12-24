@@ -1,0 +1,391 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/BrawlRoom.cs" id="room"]
+[ext_resource type="Script" path="res://scripts/dev/BrawlSetupPanel.cs" id="setup"]
+[ext_resource type="Script" path="res://scripts/dev/BrawlFightPanel.cs" id="fight"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="combat"]
+[ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="theme"]
+
+[node name="BrawlRoom" type="Node"]
+script = ExtResource("room")
+CombatScene = ExtResource("combat")
+
+[node name="Controls" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="SetupPanel" type="Control" parent="Controls"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("setup")
+BoardNames = PackedStringArray("Empty board", "Sewer", "Forest")
+BoardBiomes = PackedStringArray("", "sewer", "forest")
+
+[node name="Back" type="ColorRect" parent="Controls/SetupPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Frame" type="PanelContainer" parent="Controls/SetupPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 60.0
+offset_right = -120.0
+offset_bottom = -60.0
+
+[node name="Rows" type="VBoxContainer" parent="Controls/SetupPanel/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Controls/SetupPanel/Frame/Rows"]
+layout_mode = 2
+text = "Brawl room"
+theme_type_variation = &"DetailHeading"
+
+[node name="Columns" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="CreatureColumn" type="VBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn"]
+layout_mode = 2
+text = "Creatures"
+theme_type_variation = &"BrowseSectionHeading"
+
+[node name="Search" type="LineEdit" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Name or level"
+clear_button_enabled = true
+
+[node name="ArtOnly" type="CheckBox" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "With sprites only"
+
+[node name="Creatures" type="ItemList" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Double-click adds an enemy."
+
+[node name="Buttons" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AddEnemy" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add enemy"
+
+[node name="AddAlly" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/CreatureColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add ally"
+
+[node name="HeroColumn" type="VBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Controls/SetupPanel/Frame/Rows/Columns/HeroColumn"]
+layout_mode = 2
+text = "Heroes"
+theme_type_variation = &"BrowseSectionHeading"
+
+[node name="Heroes" type="ItemList" parent="Controls/SetupPanel/Frame/Rows/Columns/HeroColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Double-click adds an ally."
+
+[node name="Buttons" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns/HeroColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AddHero" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/HeroColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add hero"
+
+[node name="AllyColumn" type="VBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Controls/SetupPanel/Frame/Rows/Columns/AllyColumn"]
+layout_mode = 2
+text = "Allies"
+theme_type_variation = &"BrowseSectionHeading"
+
+[node name="Allies" type="ItemList" parent="Controls/SetupPanel/Frame/Rows/Columns/AllyColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Double-click removes."
+
+[node name="Buttons" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns/AllyColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RemoveAlly" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/AllyColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove"
+
+[node name="ClearAllies" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/AllyColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="EnemyColumn" type="VBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Controls/SetupPanel/Frame/Rows/Columns/EnemyColumn"]
+layout_mode = 2
+text = "Enemies"
+theme_type_variation = &"BrowseSectionHeading"
+
+[node name="Enemies" type="ItemList" parent="Controls/SetupPanel/Frame/Rows/Columns/EnemyColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Double-click removes."
+
+[node name="Buttons" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows/Columns/EnemyColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RemoveEnemy" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/EnemyColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove"
+
+[node name="ClearEnemies" type="Button" parent="Controls/SetupPanel/Frame/Rows/Columns/EnemyColumn/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="Footer" type="HBoxContainer" parent="Controls/SetupPanel/Frame/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LevelLabel" type="Label" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+layout_mode = 2
+text = "Hero level"
+
+[node name="HeroLevel" type="SpinBox" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 5.0
+
+[node name="BoardLabel" type="Label" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+layout_mode = 2
+text = "Board"
+
+[node name="Board" type="OptionButton" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200, 0)
+
+[node name="Gap" type="Control" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fight" type="Button" parent="Controls/SetupPanel/Frame/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+text = "Fight"
+
+[node name="FightPanel" type="PanelContainer" parent="Controls"]
+unique_name_in_owner = true
+visible = false
+offset_left = 190.0
+offset_top = 16.0
+offset_right = 600.0
+offset_bottom = 16.0
+theme = ExtResource("theme")
+script = ExtResource("fight")
+KindNames = PackedStringArray("Strikes", "Abilities", "Spells", "Reactions", "Passive")
+CueHints = PackedStringArray("", "The hero Strikes the creature.", "The creature Strikes the target.", "The hero moves away from the creature.", "The hero moves next to the creature.", "The hero's turn ends.", "The creature drops to 0 Hit Points.", "The held hero critically fails to Escape.", "The creature Trips a hero.", "The creature fails a save.")
+
+[node name="Rows" type="VBoxContainer" parent="Controls/FightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Top" type="HBoxContainer" parent="Controls/FightPanel/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls/FightPanel/Rows/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Brawl room"
+theme_type_variation = &"BrowseSectionHeading"
+
+[node name="Collapse" type="Button" parent="Controls/FightPanel/Rows/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Hide"
+
+[node name="Body" type="VBoxContainer" parent="Controls/FightPanel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Picks" type="GridContainer" parent="Controls/FightPanel/Rows/Body"]
+layout_mode = 2
+columns = 2
+
+[node name="CreatureLabel" type="Label" parent="Controls/FightPanel/Rows/Body/Picks"]
+layout_mode = 2
+text = "User"
+
+[node name="Creature" type="OptionButton" parent="Controls/FightPanel/Rows/Body/Picks"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+fit_to_longest_item = false
+clip_text = true
+
+[node name="TargetLabel" type="Label" parent="Controls/FightPanel/Rows/Body/Picks"]
+layout_mode = 2
+text = "Target"
+
+[node name="Target" type="OptionButton" parent="Controls/FightPanel/Rows/Body/Picks"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+fit_to_longest_item = false
+clip_text = true
+
+[node name="RollsLabel" type="Label" parent="Controls/FightPanel/Rows/Body/Picks"]
+layout_mode = 2
+text = "d20"
+
+[node name="Rolls" type="OptionButton" parent="Controls/FightPanel/Rows/Body/Picks"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+fit_to_longest_item = false
+clip_text = true
+tooltip_text = "In its favour: a use with an attack roll rolls 18, any other use makes saves roll 3."
+item_count = 4
+selected = 0
+popup/item_0/text = "In its favour"
+popup/item_0/id = 0
+popup/item_1/text = "All 18"
+popup/item_1/id = 1
+popup/item_2/text = "All 3"
+popup/item_2/id = 2
+popup/item_3/text = "Random"
+popup/item_3/id = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Controls/FightPanel/Rows/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 294)
+horizontal_scroll_mode = 0
+
+[node name="Abilities" type="VBoxContainer" parent="Controls/FightPanel/Rows/Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Setup" type="HBoxContainer" parent="Controls/FightPanel/Rows/Body"]
+layout_mode = 2
+
+[node name="Hold" type="Button" parent="Controls/FightPanel/Rows/Body/Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Grab target"
+
+[node name="Kill" type="Button" parent="Controls/FightPanel/Rows/Body/Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Kill user"
+
+[node name="CreaturesAct" type="CheckBox" parent="Controls/FightPanel/Rows/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Creatures take turns"
+tooltip_text = "Off: enemies and allied creatures pass their turns. Reactions still work."
+
+[node name="NobodyDies" type="CheckBox" parent="Controls/FightPanel/Rows/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+text = "900 Hit Points"
+
+[node name="Fight" type="HBoxContainer" parent="Controls/FightPanel/Rows/Body"]
+layout_mode = 2
+
+[node name="Restart" type="Button" parent="Controls/FightPanel/Rows/Body/Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Restart"
+
+[node name="Parties" type="Button" parent="Controls/FightPanel/Rows/Body/Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Change sides"
+
+[node name="Status" type="Label" parent="Controls/FightPanel/Rows/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+theme_type_variation = &"DetailContext"
+
+[node name="AbilityTemplate" type="Button" parent="Controls/FightPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+alignment = 0
+clip_text = true
+
+[node name="KindTemplate" type="Label" parent="Controls/FightPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"DetailContext"

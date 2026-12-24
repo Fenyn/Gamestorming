@@ -46,6 +46,7 @@ public partial class CombatScene
         {
             if (_board.Units.For(character) == null) AddUnitVisual(character);
             _presenter.ShowArrival(character, JoinUnseenSeconds);
+            RefreshTurnOrder();
             _ruleViews?.MarkTokensDirty();
             _projector.RefreshBarVisibility();
         };

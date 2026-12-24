@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/idle_1.png" id="idle_1"]
@@ -47,6 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_1.png" id="season_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_2.png" id="season_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_3.png" id="season_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_4.png" id="season_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_5.png" id="season_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +119,29 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("season_1")},
+{"duration": 1.8, "texture": ExtResource("season_2")},
+{"duration": 3.8, "texture": ExtResource("season_3")},
+{"duration": 2.6, "texture": ExtResource("season_4")},
+{"duration": 0.4, "texture": ExtResource("season_5")}
+],
+"loop": false,
+"name": &"season",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_season"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sprinkle-pixie-dust"])
+Animation = &"season"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_season")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

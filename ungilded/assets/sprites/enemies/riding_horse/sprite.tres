@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
@@ -17,6 +17,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/gallop_1.png" id="gallop_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/gallop_2.png" id="gallop_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/gallop_3.png" id="gallop_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/riding_horse/gallop_4.png" id="gallop_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -52,11 +57,29 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("gallop_1")},
+{"duration": 1.8, "texture": ExtResource("gallop_2")},
+{"duration": 1.8, "texture": ExtResource("gallop_3")},
+{"duration": 2.0, "texture": ExtResource("gallop_4")}
+],
+"loop": true,
+"name": &"gallop",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_gallop"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/gallop"])
+Animation = &"gallop"
+ImpactFrame = 0
+LeftPixels = 4
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_gallop")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

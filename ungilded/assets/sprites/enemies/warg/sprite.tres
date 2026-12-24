@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=37 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -33,6 +33,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/gooddog_1.png" id="gooddog_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/gooddog_2.png" id="gooddog_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/gooddog_3.png" id="gooddog_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/gooddog_4.png" id="gooddog_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/warg/gooddog_5.png" id="gooddog_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -107,6 +112,17 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("gooddog_1")},
+{"duration": 2.4, "texture": ExtResource("gooddog_2")},
+{"duration": 4.0, "texture": ExtResource("gooddog_3")},
+{"duration": 3.2, "texture": ExtResource("gooddog_4")},
+{"duration": 0.4, "texture": ExtResource("gooddog_5")}
+],
+"loop": false,
+"name": &"gooddog",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -121,10 +137,17 @@ Keys = Array[String](["constrict", "held/jaws"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_gooddog"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swallow-whole"])
+Animation = &"gooddog"
+ImpactFrame = 0
+LeftPixels = 8
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_gooddog")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

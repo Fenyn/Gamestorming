@@ -204,13 +204,13 @@ public partial class ReactionPromptPanel : Control
         Pointing = true;
     }
 
-    /// <summary>The bottom-centre dock, with no pointer, for a trigger that is not on screen.</summary>
-    public void DockBottom()
+    /// <summary>The bottom-centre dock above <paramref name="below"/>, with no pointer, for a trigger that is not on screen.</summary>
+    public void DockBottom(Rect2 below)
     {
         _panel.ResetSize();
         var screen = GetGlobalRect();
         _panel.GlobalPosition = new Vector2(screen.GetCenter().X - _panel.Size.X / 2,
-            screen.End.Y - ScreenMargin - _panel.Size.Y).Round();
+            below.Position.Y - ScreenMargin - _panel.Size.Y).Round();
         _pointer.Clear();
         Pointing = false;
     }

@@ -229,7 +229,10 @@ static func glassburst(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	for wave: int in 2:
 		k.emit("Spill" + str(wave), 46, 0.02 + wave * 0.08, 0.75, Vector2(0.12, 0.34), k.motes(0, p[1], p[2], 1.5), {"radius": 0.35, "offset": Vector3(0, 1.2, 0), "direction": Vector3.UP, "spread": 80.0, "speed": Vector2(1.6, 4.0), "radial": Vector2(area * 1.0, area * 2.4), "radial_curve": [[0, 1.0], [0.6, 0.3], [1, 0.0]], "gravity": Vector3(0, -9, 0), "burst": 0.8, "scale": [[0, 1.0], [0.8, 0.9], [1, 0.0]]})
 	k.mark("Pool", area * 1.05, m["solid"][0], p[1], 0.8, [[0, 0.0], [0.15, 0.0], [0.45, 0.8], [1.2, 0.7], [1.8, 0.0]], [[0, 0.0], [0.45, 0.8], [1.2, 0.0]], {"radial": 0.7, "cover": 0.8, "grain": 0.6})
-	Forms.puffs(k, m, "Fume", 34, 0.1, 1.2, Vector2(0.45, 1.0), {"from": "ring", "radius": area * 0.6, "inner": 0.3, "offset": Vector3(0, 0.3, 0), "speed": Vector2(0.4, 1.1)}, 0.55)
+	# Clear keeps the middle open, so the one it bursts from can be seen.
+	var clear: bool = look.get("clear", false)
+	var fume: Vector2 = Vector2(0.3, 0.6) if clear else Vector2(0.45, 1.0)
+	Forms.puffs(k, m, "Fume", 26 if clear else 34, 0.1, 1.2 if not clear else 0.9, fume, {"from": "ring", "radius": area * (0.95 if clear else 0.6), "inner": area * 0.7 if clear else 0.3, "offset": Vector3(0, 0.12 if clear else 0.3, 0), "speed": Vector2(0.2, 0.5) if clear else Vector2(0.4, 1.1)}, 0.45 if clear else 0.55)
 
 ## A horse from below: a burning hole opens, black smoke and flame climb out of it, and hoofs strike sparks.
 static func charger(k: Kit, m: Dictionary, look: Dictionary) -> void:

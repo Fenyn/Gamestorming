@@ -1,16 +1,17 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=17 format=3]
 
 ; Hand light on a hero body (HandLantern). It shows the light item the hero holds: the torch child
 ; gripped in the hand, or the lantern on the root. A scripted carrier with no item shows the lantern.
 ; Torch art: assets/sprites/decor/hand_torch.png, cropped from Winlu's Fantasy Dungeon by
-; tools/art/import_hand_torch.py (three flicker frames).
+; tools/art/import_hand_torch.py (three flicker frames, then one with
+; no flame).
 ; Hand lantern hung on a hero body: the lit lantern sprite drawn a little toward the
 ; camera so it covers the hip it hangs from, an additive glow over the flame, and a warm, short,
 ; unshadowed light that keeps its carrier and the tiles around readable in a dark passage. The light
 ; sits in front of the carrier's body, so a shadow from it would throw the carrier's whole
 ; silhouette onto the wall behind.
 ; The Behind materials draw the light on the far side of the body, for clips whose far hand holds it.
-; Art: assets/sprites/decor/lantern.png, drawn by tools/art/draw_lantern.py. Normal page
+; Art: assets/sprites/decor/lantern.png and lantern_out.png, drawn by tools/art/draw_lantern.py. Normal page
 ; lantern_n.png from tools/art/sprite_normals.py.
 
 [ext_resource type="Script" path="res://scripts/combat/HandLantern.cs" id="1_lantern"]
@@ -20,6 +21,7 @@
 [ext_resource type="Script" path="res://scripts/props/RuleLight.cs" id="6_rule"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_n.png" id="5_normal"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/hand_torch.png" id="7_torch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_out.png" id="8_out"]
 
 [sub_resource type="ShaderMaterial" id="TorchLit"]
 shader = ExtResource("2_lit")
@@ -49,6 +51,24 @@ shader_parameter/toward_camera = -0.04
 [sub_resource type="ShaderMaterial" id="LitBehind"]
 shader = ExtResource("2_lit")
 shader_parameter/sprite_tex = ExtResource("3_tex")
+shader_parameter/normal_tex = ExtResource("5_normal")
+shader_parameter/has_normal_tex = true
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = -0.04
+
+[sub_resource type="ShaderMaterial" id="LanternOut"]
+shader = ExtResource("2_lit")
+shader_parameter/sprite_tex = ExtResource("8_out")
+shader_parameter/normal_tex = ExtResource("5_normal")
+shader_parameter/has_normal_tex = true
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = 0.04
+
+[sub_resource type="ShaderMaterial" id="LanternOutBehind"]
+shader = ExtResource("2_lit")
+shader_parameter/sprite_tex = ExtResource("8_out")
 shader_parameter/normal_tex = ExtResource("5_normal")
 shader_parameter/has_normal_tex = true
 shader_parameter/bend = 0.0
@@ -89,6 +109,8 @@ script = ExtResource("1_lantern")
 HookPixel = Vector2i(47, 46)
 LightLead = Vector2(0.05, 0.3)
 BehindMaterial = SubResource("LitBehind")
+OutMaterial = SubResource("LanternOut")
+OutBehindMaterial = SubResource("LanternOutBehind")
 TorchBehindMaterial = SubResource("TorchLitBehind")
 FlameRow = 8
 TorchScale = 0.7
@@ -108,7 +130,7 @@ pixel_size = 0.02
 billboard = 1
 texture_filter = 0
 texture = ExtResource("7_torch")
-hframes = 3
+hframes = 4
 
 [node name="Glow" type="Sprite3D" parent="."]
 material_override = SubResource("glow_material")

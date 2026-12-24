@@ -57,9 +57,11 @@ omni_range = 5.0
 omni_attenuation = 1.4
 script = ExtResource("5_flicker")
 
-[node name="RuleLight" type="Node" parent="."]
+[node name="RuleLight" type="Node" parent="." node_paths=PackedStringArray("Light", "Flame")]
 unique_name_in_owner = true
 script = ExtResource("6_rule")
-LightName = "Torch"
+LightName = "Brazier"
 BrightFeet = 20
 DimFeet = 40
+Light = NodePath("../Light")
+Flame = NodePath("../Flame")

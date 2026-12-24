@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/idle_1.png" id="idle_1"]
@@ -47,6 +47,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/appear_1.png" id="appear_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/appear_2.png" id="appear_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/appear_3.png" id="appear_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/appear_4.png" id="appear_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/appear_5.png" id="appear_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/storm_1.png" id="storm_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/storm_2.png" id="storm_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/storm_3.png" id="storm_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/storm_4.png" id="storm_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/storm_5.png" id="storm_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/tamer_1.png" id="tamer_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/tamer_2.png" id="tamer_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/tamer_3.png" id="tamer_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/tamer_4.png" id="tamer_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/poltergeist/tamer_5.png" id="tamer_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +129,65 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("appear_1")},
+{"duration": 2.6, "texture": ExtResource("appear_2")},
+{"duration": 4.0, "texture": ExtResource("appear_3")},
+{"duration": 1.8, "texture": ExtResource("appear_4")},
+{"duration": 0.4, "texture": ExtResource("appear_5")}
+],
+"loop": false,
+"name": &"appear",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("storm_1")},
+{"duration": 1.2, "texture": ExtResource("storm_2")},
+{"duration": 2.6, "texture": ExtResource("storm_3")},
+{"duration": 1.6, "texture": ExtResource("storm_4")},
+{"duration": 0.4, "texture": ExtResource("storm_5")}
+],
+"loop": false,
+"name": &"storm",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("tamer_1")},
+{"duration": 0.9, "texture": ExtResource("tamer_2")},
+{"duration": 2.4, "texture": ExtResource("tamer_3")},
+{"duration": 2.6, "texture": ExtResource("tamer_4")},
+{"duration": 0.4, "texture": ExtResource("tamer_5")}
+],
+"loop": false,
+"name": &"tamer",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_appear"]
+script = ExtResource("clip_script")
+Keys = Array[String](["frighten"])
+Animation = &"appear"
+ImpactFrame = 2
+Reveals = true
+
+[sub_resource type="Resource" id="Clip_storm"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/telekinetic-storm"])
+Animation = &"storm"
+ImpactFrame = 2
+OneSwing = true
+
+[sub_resource type="Resource" id="Clip_tamer"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/telekinetic-defense"])
+Animation = &"tamer"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_appear"), SubResource("Clip_storm"), SubResource("Clip_tamer")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

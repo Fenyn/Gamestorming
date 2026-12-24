@@ -32,5 +32,14 @@ public sealed class Wardrobe
         return shown;
     }
 
+    /// <summary>Every accessory someone has.</summary>
+    public IEnumerable<(string Accessory, string Speaker, AccessoryState State)> Holders
+    {
+        get
+        {
+            foreach (var (accessory, (speaker, state)) in _holders) yield return (accessory, speaker, state);
+        }
+    }
+
     public void Clear() => _holders.Clear();
 }

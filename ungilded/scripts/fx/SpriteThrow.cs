@@ -18,6 +18,9 @@ public partial class SpriteThrow : OneShotFx
     [Export] public float MetresPerSecond { get; set; } = 9f;
     [Export] public float MinFlightSeconds { get; set; } = 0.18f;
     [Export] public float ApexPerMetre { get; set; } = 0.08f;
+    /// <summary>Metres behind its line, away from the camera, at the start of the flight and none at the end, so a unit
+    /// that stands before the thrower covers the sprite.</summary>
+    [Export] public float StartBehind { get; set; }
     /// <summary>How long the last frame stays on a target that was hit.</summary>
     [Export] public float StaySeconds { get; set; } = 0.5f;
     [Export] public float FadeSeconds { get; set; } = 0.15f;
@@ -36,9 +39,10 @@ public partial class SpriteThrow : OneShotFx
         Vector3 from = toLocal * Start, to = toLocal * End;
         float flight = FlightSeconds, apex = Start.DistanceTo(End) * ApexPerMetre;
         sprite.FlipH = GetViewport().GetCamera3D() is { } camera && (GlobalBasis * (to - from)).Dot(camera.GlobalBasis.X) < 0f;
+        var behind = GetViewport().GetCamera3D() is { } eye ? GlobalBasis.Inverse() * (-eye.GlobalBasis.Z * StartBehind) : Vector3.Zero;
         void Fly(float s)
         {
-            sprite.Position = from.Lerp(to, s) + Vector3.Up * (4f * apex * s * (1f - s));
+            sprite.Position = from.Lerp(to, s) + Vector3.Up * (4f * apex * s * (1f - s)) + behind * (1f - s);
             sprite.Frame = Mathf.Min((int)(s * sprite.Hframes), sprite.Hframes - 1);
         }
         Fly(0f);

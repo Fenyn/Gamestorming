@@ -15,6 +15,11 @@ public partial class FieldSegment
     /// <summary>Metres above the floor the cue floats.</summary>
     [Export] public float CueHeight { get; set; } = 1.6f;
 
+    /// <summary>The same over a save point, clear of its sun.</summary>
+    [Export] public float SaveCueHeight { get; set; } = 1.95f;
+
+    private Vector3 CueRise(Node3D? area) => Vector3.Up * (area is StorySpot { Kind: StorySpotKind.Save } ? SaveCueHeight : CueHeight);
+
     /// <summary>Seconds a used spot's beat id stays over it.</summary>
     [Export] public float CueFlashSeconds { get; set; } = 1f;
 
@@ -49,7 +54,7 @@ public partial class FieldSegment
         if (area is ScreenExit exit && LeaveShut(exit) && !ShutExitsSpeak) return;
         _cueOver = area;
         _cueAt = CueFloor(area);
-        _cue.ShowKey(_cueAt + Vector3.Up * CueHeight);
+        _cue.ShowKey(_cueAt + CueRise(area), area is StorySpot { Kind: StorySpotKind.Save } ? "Save" : "");
     }
 
     private Vector3? ItemAt(StorySpot spot) => Stage.Look?.Dressing?.BodyItemAt(spot.BeatId);
@@ -92,14 +97,14 @@ public partial class FieldSegment
     private void FlashCue(string text)
     {
         if (!OS.IsDebugBuild() || _cue == null || _cueOver == null) return;
-        _cue.Flash(text, _cueAt + Vector3.Up * CueHeight, CueFlashSeconds);
+        _cue.Flash(text, _cueAt + CueRise(_cueOver), CueFlashSeconds);
     }
 
     /// <summary>Show a short state label ("Locked") over the area the cue stands on, for
     /// <see cref="CueFlashSeconds"/>.</summary>
     private void ShowLabel(string text)
     {
-        if (_cueOver != null) ShowLabel(text, _cueAt);
+        if (_cueOver != null) ShowLabel(text, _cueAt + CueRise(_cueOver) - CueRise(null));
     }
 
     private void ShowLabel(string text, Vector3 floor) =>

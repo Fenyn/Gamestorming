@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_giant_viper_bite.tscn" id="attack_effect"]
@@ -20,6 +20,20 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coil_1.png" id="coil_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coil_2.png" id="coil_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coil_3.png" id="coil_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coil_4.png" id="coil_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coil_5.png" id="coil_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_1.png" id="coiled_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_2.png" id="coiled_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_3.png" id="coiled_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_4.png" id="coiled_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_5.png" id="coiled_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_6.png" id="coiled_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_viper_base/coiled_7.png" id="coiled_7"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +69,52 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("coil_1")},
+{"duration": 2.0, "texture": ExtResource("coil_2")},
+{"duration": 2.6, "texture": ExtResource("coil_3")},
+{"duration": 3.4, "texture": ExtResource("coil_4")}
+],
+"loop": false,
+"name": &"coil",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_coil"]
+script = ExtResource("clip_script")
+Keys = Array[String](["coil"])
+Animation = &"coil"
+ImpactFrame = 2
+
+[sub_resource type="SpriteFrames" id="CoilFrames"]
+animations = [{
+"frames": [
+{"duration": 5.0, "texture": ExtResource("coiled_1")},
+{"duration": 3.0, "texture": ExtResource("coiled_2")},
+{"duration": 2.0, "texture": ExtResource("coiled_3")},
+{"duration": 2.0, "texture": ExtResource("coiled_4")},
+{"duration": 5.0, "texture": ExtResource("coiled_5")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 0.7, "texture": ExtResource("coiled_6")},
+{"duration": 1.1, "texture": ExtResource("coiled_6")},
+{"duration": 0.9, "texture": ExtResource("coiled_7")},
+{"duration": 0.8, "texture": ExtResource("coiled_1")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
 }]
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_coil")])
 IdleAnimation = &"rest"
 HurtAnimation = &"hurt"
 PixelSize = 0.02
@@ -68,3 +123,5 @@ FacesRight = true
 AttackEffect = ExtResource("attack_effect")
 AttackAnimation = &"attack"
 AttackImpactFrame = 2
+CoatEffect = "coil"
+CoatFrames = SubResource("CoilFrames")

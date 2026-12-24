@@ -36,6 +36,7 @@ internal static class ActionMenuGroups
         ["pick-up"] = ActionMenuGroup.Items, ["interact-wake"] = ActionMenuGroup.Items, ["interact-clean-off"] = ActionMenuGroup.Items,
         [ApplyAntiparalysisSalveAction.Id] = ActionMenuGroup.Items,
         ["release-weapon"] = ActionMenuGroup.Items,
+        ["ignite-light"] = ActionMenuGroup.Items, ["douse-light"] = ActionMenuGroup.Items, ["drop-light"] = ActionMenuGroup.Items, ["pick-up-light"] = ActionMenuGroup.Items,
         ["release-shield-grip"] = ActionMenuGroup.Items, ["pick-up-released-weapon"] = ActionMenuGroup.Items,
         ["remove-lodged-weapon"] = ActionMenuGroup.Items, ["draw-carried-item"] = ActionMenuGroup.Items,
         ["stow-held-item"] = ActionMenuGroup.Items, ["steal"] = ActionMenuGroup.Items,

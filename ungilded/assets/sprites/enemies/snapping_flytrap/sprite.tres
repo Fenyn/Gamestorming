@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=31 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=52 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/idle_1.png" id="idle_1"]
@@ -28,6 +28,23 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/release_2.png" id="release_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/plate_1.png" id="plate_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/plate_2.png" id="plate_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/plate_3.png" id="plate_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/plate_4.png" id="plate_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/plate_5.png" id="plate_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood_1.png" id="brood_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood_2.png" id="brood_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood_3.png" id="brood_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood2_1.png" id="brood2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood2_2.png" id="brood2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood2_3.png" id="brood2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/brood2_4.png" id="brood2_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/digest_1.png" id="digest_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/digest_2.png" id="digest_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/digest_3.png" id="digest_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/digest_4.png" id="digest_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/snapping_flytrap/digest_5.png" id="digest_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -92,6 +109,47 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("plate_1")},
+{"duration": 2.0, "texture": ExtResource("plate_2")},
+{"duration": 2.8, "texture": ExtResource("plate_3")},
+{"duration": 3.2, "texture": ExtResource("plate_4")},
+{"duration": 0.4, "texture": ExtResource("plate_5")}
+],
+"loop": false,
+"name": &"plate",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.8, "texture": ExtResource("brood_1")},
+{"duration": 2.4, "texture": ExtResource("brood_2")},
+{"duration": 0.2, "texture": ExtResource("brood_3")}
+],
+"loop": false,
+"name": &"brood",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.4, "texture": ExtResource("brood2_1")},
+{"duration": 2.4, "texture": ExtResource("brood2_2")},
+{"duration": 3.4, "texture": ExtResource("brood2_3")},
+{"duration": 0.4, "texture": ExtResource("brood2_4")}
+],
+"loop": false,
+"name": &"brood2",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("digest_1")},
+{"duration": 2.8, "texture": ExtResource("digest_2")},
+{"duration": 3.2, "texture": ExtResource("digest_3")},
+{"duration": 3.6, "texture": ExtResource("digest_4")},
+{"duration": 0.4, "texture": ExtResource("digest_5")}
+],
+"loop": false,
+"name": &"digest",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_squeeze"]
@@ -100,10 +158,37 @@ Keys = Array[String](["constrict", "held/leaf"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_plate"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/focused-assault"])
+Animation = &"plate"
+ImpactFrame = 2
+LeftPixels = 8
+
+[sub_resource type="Resource" id="Clip_brood"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/hungry-flurry"])
+Animation = &"brood"
+ImpactFrame = 1
+LeftPixels = 8
+
+[sub_resource type="Resource" id="Clip_brood2"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/hungry-flurry/2"])
+Animation = &"brood2"
+ImpactFrame = 1
+LeftPixels = 8
+
+[sub_resource type="Resource" id="Clip_digest"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swallow-whole"])
+Animation = &"digest"
+ImpactFrame = 1
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_squeeze"), SubResource("Clip_plate"), SubResource("Clip_brood"), SubResource("Clip_brood2"), SubResource("Clip_digest")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

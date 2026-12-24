@@ -13,7 +13,7 @@ public partial class SpellVfxRange
         var popup = _combat!.GetNode<Node3D>("%PopupLayer");
         var instances = new List<StockSpellFx>();
         string? group = CoverageGroup(OS.GetCmdlineUserArgs());
-        string[] families = group == null ? new[] { "electric", "fire", "void" }
+        string[] families = group == null ? new[] { "hd-frostbite", "hd-fireball", "hd-heal" }
             : CoverageCases(group).Select(c => SpellVfxCatalog.Find(c.Id)!.Family).Distinct().ToArray();
         foreach (string family in families)
             for (int repeat = 0; repeat < 3; repeat++)

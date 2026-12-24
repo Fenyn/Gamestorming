@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=64 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/idle_1.png" id="idle_1"]
@@ -47,6 +47,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/squirt_1.png" id="squirt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/squirt_2.png" id="squirt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/squirt_3.png" id="squirt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/squirt_4.png" id="squirt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/squirt_5.png" id="squirt_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_1.png" id="shake_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_2.png" id="shake_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_3.png" id="shake_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_4.png" id="shake_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_5.png" id="shake_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_6.png" id="shake_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_7.png" id="shake_7"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +126,49 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("squirt_1")},
+{"duration": 3.4, "texture": ExtResource("squirt_2")},
+{"duration": 3.4, "texture": ExtResource("squirt_3")},
+{"duration": 2.8, "texture": ExtResource("squirt_4")},
+{"duration": 0.4, "texture": ExtResource("squirt_5")}
+],
+"loop": false,
+"name": &"squirt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("shake_1")},
+{"duration": 0.8, "texture": ExtResource("shake_2")},
+{"duration": 1.0, "texture": ExtResource("shake_3")},
+{"duration": 0.7, "texture": ExtResource("shake_4")},
+{"duration": 1.0, "texture": ExtResource("shake_5")},
+{"duration": 2.6, "texture": ExtResource("shake_6")},
+{"duration": 0.4, "texture": ExtResource("shake_7")}
+],
+"loop": false,
+"name": &"shake",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_squirt"]
+script = ExtResource("clip_script")
+Keys = Array[String](["acid-breath"])
+Animation = &"squirt"
+ImpactFrame = 2
+LeftPixels = 4
+
+[sub_resource type="Resource" id="Clip_shake"]
+script = ExtResource("clip_script")
+Keys = Array[String](["drench"])
+Animation = &"shake"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_squirt"), SubResource("Clip_shake")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

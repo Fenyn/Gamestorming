@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=61 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/idle_1.png" id="idle_1"]
@@ -47,6 +47,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_1.png" id="song_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_2.png" id="song_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_3.png" id="song_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_4.png" id="song_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_5.png" id="song_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_1.png" id="encore_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_2.png" id="encore_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3.png" id="encore_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_4.png" id="encore_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +123,45 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("song_1")},
+{"duration": 2.4, "texture": ExtResource("song_2")},
+{"duration": 4.6, "texture": ExtResource("song_3")},
+{"duration": 3.0, "texture": ExtResource("song_4")},
+{"duration": 0.4, "texture": ExtResource("song_5")}
+],
+"loop": false,
+"name": &"song",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("encore_1")},
+{"duration": 3.4, "texture": ExtResource("encore_2")},
+{"duration": 1.6, "texture": ExtResource("encore_3")},
+{"duration": 0.4, "texture": ExtResource("encore_4")}
+],
+"loop": false,
+"name": &"encore",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_song"]
+script = ExtResource("clip_script")
+Keys = Array[String](["haunting-melody"])
+Animation = &"song"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_encore"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sustain-haunting-melody"])
+Animation = &"encore"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_song"), SubResource("Clip_encore")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

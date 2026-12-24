@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/idle_1.png" id="idle_1"]
@@ -47,6 +47,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/run_4.png" id="run_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_1.png" id="lance_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_2.png" id="lance_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_3.png" id="lance_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_4.png" id="lance_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_5.png" id="lance_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/unicorn/lance_6.png" id="lance_6"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +124,48 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("run_1")},
+{"duration": 2.0, "texture": ExtResource("run_2")},
+{"duration": 2.0, "texture": ExtResource("run_3")},
+{"duration": 2.0, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("lance_1")},
+{"duration": 1.8, "texture": ExtResource("lance_2")},
+{"duration": 1.4, "texture": ExtResource("lance_3")},
+{"duration": 1.8, "texture": ExtResource("lance_4")},
+{"duration": 1.8, "texture": ExtResource("lance_5")},
+{"duration": 0.4, "texture": ExtResource("lance_6")}
+],
+"loop": false,
+"name": &"lance",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/powerful-charge"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 28
+
+[sub_resource type="Resource" id="Clip_lance"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/powerful-charge"])
+Animation = &"lance"
+ImpactFrame = 1
+LeftPixels = 8
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_lance")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

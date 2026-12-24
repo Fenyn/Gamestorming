@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=41 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=47 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/idle_1.png" id="idle_1"]
@@ -37,6 +37,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/charge_10.png" id="charge_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/charge_11.png" id="charge_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/charge_12.png" id="charge_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/sumo_1.png" id="sumo_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/sumo_2.png" id="sumo_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/sumo_3.png" id="sumo_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/sumo_4.png" id="sumo_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pachycephalosaurus/sumo_5.png" id="sumo_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -104,6 +109,17 @@ animations = [{
 "loop": false,
 "name": &"charge",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("sumo_1")},
+{"duration": 2.8, "texture": ExtResource("sumo_2")},
+{"duration": 2.8, "texture": ExtResource("sumo_3")},
+{"duration": 2.8, "texture": ExtResource("sumo_4")},
+{"duration": 0.4, "texture": ExtResource("sumo_5")}
+],
+"loop": false,
+"name": &"sumo",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -118,10 +134,17 @@ Keys = Array[String](["strike/clobbering-charge"])
 Animation = &"charge"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_sumo"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sudden-shove"])
+Animation = &"sumo"
+ImpactFrame = 1
+LeftPixels = 24
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge"), SubResource("Clip_sumo")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

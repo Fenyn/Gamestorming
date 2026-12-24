@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=196 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=292 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -187,6 +187,102 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_idle_24.png" id="back_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_1.png" id="drill_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_2.png" id="drill_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_3.png" id="drill_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_4.png" id="drill_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_5.png" id="drill_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_6.png" id="drill_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_7.png" id="drill_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_8.png" id="drill_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_9.png" id="drill_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_10.png" id="drill_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_11.png" id="drill_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_12.png" id="drill_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_13.png" id="drill_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_14.png" id="drill_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_15.png" id="drill_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_16.png" id="drill_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_17.png" id="drill_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_18.png" id="drill_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_19.png" id="drill_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_20.png" id="drill_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_21.png" id="drill_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_22.png" id="drill_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_23.png" id="drill_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/drill_24.png" id="drill_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_1.png" id="front_drill_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_2.png" id="front_drill_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_3.png" id="front_drill_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_4.png" id="front_drill_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_5.png" id="front_drill_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_6.png" id="front_drill_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_7.png" id="front_drill_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_8.png" id="front_drill_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_9.png" id="front_drill_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_10.png" id="front_drill_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_11.png" id="front_drill_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_12.png" id="front_drill_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_13.png" id="front_drill_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_14.png" id="front_drill_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_15.png" id="front_drill_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_16.png" id="front_drill_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_17.png" id="front_drill_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_18.png" id="front_drill_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_19.png" id="front_drill_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_20.png" id="front_drill_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_21.png" id="front_drill_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_22.png" id="front_drill_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_23.png" id="front_drill_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/front_drill_24.png" id="front_drill_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_1.png" id="middle_drill_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_2.png" id="middle_drill_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_3.png" id="middle_drill_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_4.png" id="middle_drill_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_5.png" id="middle_drill_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_6.png" id="middle_drill_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_7.png" id="middle_drill_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_8.png" id="middle_drill_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_9.png" id="middle_drill_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_10.png" id="middle_drill_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_11.png" id="middle_drill_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_12.png" id="middle_drill_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_13.png" id="middle_drill_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_14.png" id="middle_drill_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_15.png" id="middle_drill_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_16.png" id="middle_drill_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_17.png" id="middle_drill_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_18.png" id="middle_drill_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_19.png" id="middle_drill_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_20.png" id="middle_drill_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_21.png" id="middle_drill_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_22.png" id="middle_drill_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_23.png" id="middle_drill_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/middle_drill_24.png" id="middle_drill_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_1.png" id="back_drill_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_2.png" id="back_drill_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_3.png" id="back_drill_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_4.png" id="back_drill_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_5.png" id="back_drill_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_6.png" id="back_drill_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_7.png" id="back_drill_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_8.png" id="back_drill_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_9.png" id="back_drill_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_10.png" id="back_drill_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_11.png" id="back_drill_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_12.png" id="back_drill_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_13.png" id="back_drill_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_14.png" id="back_drill_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_15.png" id="back_drill_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_16.png" id="back_drill_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_17.png" id="back_drill_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_18.png" id="back_drill_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_19.png" id="back_drill_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_20.png" id="back_drill_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_21.png" id="back_drill_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_22.png" id="back_drill_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_23.png" id="back_drill_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scorpion_swarm/back_drill_24.png" id="back_drill_24"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -253,6 +349,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("drill_1")},
+{"duration": 1.0, "texture": ExtResource("drill_2")},
+{"duration": 1.0, "texture": ExtResource("drill_3")},
+{"duration": 1.0, "texture": ExtResource("drill_4")},
+{"duration": 1.0, "texture": ExtResource("drill_5")},
+{"duration": 1.0, "texture": ExtResource("drill_6")},
+{"duration": 1.0, "texture": ExtResource("drill_7")},
+{"duration": 1.0, "texture": ExtResource("drill_8")},
+{"duration": 1.0, "texture": ExtResource("drill_9")},
+{"duration": 1.0, "texture": ExtResource("drill_10")},
+{"duration": 1.0, "texture": ExtResource("drill_11")},
+{"duration": 1.0, "texture": ExtResource("drill_12")},
+{"duration": 1.0, "texture": ExtResource("drill_13")},
+{"duration": 1.0, "texture": ExtResource("drill_14")},
+{"duration": 1.0, "texture": ExtResource("drill_15")},
+{"duration": 1.0, "texture": ExtResource("drill_16")},
+{"duration": 1.0, "texture": ExtResource("drill_17")},
+{"duration": 1.0, "texture": ExtResource("drill_18")},
+{"duration": 1.0, "texture": ExtResource("drill_19")},
+{"duration": 1.0, "texture": ExtResource("drill_20")},
+{"duration": 1.0, "texture": ExtResource("drill_21")},
+{"duration": 1.0, "texture": ExtResource("drill_22")},
+{"duration": 1.0, "texture": ExtResource("drill_23")},
+{"duration": 1.0, "texture": ExtResource("drill_24")}
+],
+"loop": false,
+"name": &"drill",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="front_frames"]
@@ -320,6 +446,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_drill_1")},
+{"duration": 1.0, "texture": ExtResource("front_drill_2")},
+{"duration": 1.0, "texture": ExtResource("front_drill_3")},
+{"duration": 1.0, "texture": ExtResource("front_drill_4")},
+{"duration": 1.0, "texture": ExtResource("front_drill_5")},
+{"duration": 1.0, "texture": ExtResource("front_drill_6")},
+{"duration": 1.0, "texture": ExtResource("front_drill_7")},
+{"duration": 1.0, "texture": ExtResource("front_drill_8")},
+{"duration": 1.0, "texture": ExtResource("front_drill_9")},
+{"duration": 1.0, "texture": ExtResource("front_drill_10")},
+{"duration": 1.0, "texture": ExtResource("front_drill_11")},
+{"duration": 1.0, "texture": ExtResource("front_drill_12")},
+{"duration": 1.0, "texture": ExtResource("front_drill_13")},
+{"duration": 1.0, "texture": ExtResource("front_drill_14")},
+{"duration": 1.0, "texture": ExtResource("front_drill_15")},
+{"duration": 1.0, "texture": ExtResource("front_drill_16")},
+{"duration": 1.0, "texture": ExtResource("front_drill_17")},
+{"duration": 1.0, "texture": ExtResource("front_drill_18")},
+{"duration": 1.0, "texture": ExtResource("front_drill_19")},
+{"duration": 1.0, "texture": ExtResource("front_drill_20")},
+{"duration": 1.0, "texture": ExtResource("front_drill_21")},
+{"duration": 1.0, "texture": ExtResource("front_drill_22")},
+{"duration": 1.0, "texture": ExtResource("front_drill_23")},
+{"duration": 1.0, "texture": ExtResource("front_drill_24")}
+],
+"loop": false,
+"name": &"drill",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="middle_frames"]
@@ -387,6 +543,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_drill_1")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_2")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_3")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_4")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_5")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_6")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_7")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_8")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_9")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_10")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_11")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_12")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_13")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_14")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_15")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_16")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_17")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_18")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_19")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_20")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_21")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_22")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_23")},
+{"duration": 1.0, "texture": ExtResource("middle_drill_24")}
+],
+"loop": false,
+"name": &"drill",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="back_frames"]
@@ -454,6 +640,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_drill_1")},
+{"duration": 1.0, "texture": ExtResource("back_drill_2")},
+{"duration": 1.0, "texture": ExtResource("back_drill_3")},
+{"duration": 1.0, "texture": ExtResource("back_drill_4")},
+{"duration": 1.0, "texture": ExtResource("back_drill_5")},
+{"duration": 1.0, "texture": ExtResource("back_drill_6")},
+{"duration": 1.0, "texture": ExtResource("back_drill_7")},
+{"duration": 1.0, "texture": ExtResource("back_drill_8")},
+{"duration": 1.0, "texture": ExtResource("back_drill_9")},
+{"duration": 1.0, "texture": ExtResource("back_drill_10")},
+{"duration": 1.0, "texture": ExtResource("back_drill_11")},
+{"duration": 1.0, "texture": ExtResource("back_drill_12")},
+{"duration": 1.0, "texture": ExtResource("back_drill_13")},
+{"duration": 1.0, "texture": ExtResource("back_drill_14")},
+{"duration": 1.0, "texture": ExtResource("back_drill_15")},
+{"duration": 1.0, "texture": ExtResource("back_drill_16")},
+{"duration": 1.0, "texture": ExtResource("back_drill_17")},
+{"duration": 1.0, "texture": ExtResource("back_drill_18")},
+{"duration": 1.0, "texture": ExtResource("back_drill_19")},
+{"duration": 1.0, "texture": ExtResource("back_drill_20")},
+{"duration": 1.0, "texture": ExtResource("back_drill_21")},
+{"duration": 1.0, "texture": ExtResource("back_drill_22")},
+{"duration": 1.0, "texture": ExtResource("back_drill_23")},
+{"duration": 1.0, "texture": ExtResource("back_drill_24")}
+],
+"loop": false,
+"name": &"drill",
+"speed": 12.0
 }]
 
 [sub_resource type="Resource" id="front"]
@@ -474,17 +690,17 @@ Frames = SubResource("back_frames")
 Forward = -0.06
 FootMarginPixels = 29.0
 
-[sub_resource type="Resource" id="Clip_attack"]
+[sub_resource type="Resource" id="Clip_drill"]
 script = ExtResource("clip_script")
 Keys = Array[String](["swarming-stings"])
-Animation = &"attack"
-ImpactFrame = 7
+Animation = &"drill"
+ImpactFrame = 15
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_attack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_drill")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

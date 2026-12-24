@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/idle_1.png" id="idle_1"]
@@ -18,6 +18,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_warrior/run_4.png" id="run_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +60,28 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("run_1")},
+{"duration": 1.2, "texture": ExtResource("run_2")},
+{"duration": 1.2, "texture": ExtResource("run_3")},
+{"duration": 1.2, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/shielded-charge"])
+Animation = &"run"
+ImpactFrame = 0
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

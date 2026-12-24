@@ -58,7 +58,6 @@ public partial class StoryFlowSpike : SpikeBase
         "dialogue:s6_book:field",
         "dialogue::field",
         "dialogue:s6_dagger:field",
-        "dialogue:s8_journal:field",
         "dialogue:tutorial_scene7_boss_chamber:field",
         "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field close",
     };

@@ -42,6 +42,15 @@ public sealed class EnemyAnimationPlayer
         return true;
     }
 
+    /// <summary>Go on with the same clip at the same moment, drawn from another set of pages.</summary>
+    public bool Swap(SpriteFrames? frames)
+    {
+        if (frames == null || frames == _frames || !frames.HasAnimation(Animation)
+            || frames.GetFrameCount(Animation) != _frames?.GetFrameCount(Animation)) return false;
+        _frames = frames;
+        return true;
+    }
+
     public void Clear()
     {
         _frames = null;

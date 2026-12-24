@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=60 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/idle_1.png" id="idle_1"]
@@ -57,6 +57,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/tooth_8.png" id="tooth_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/tooth_9.png" id="tooth_9"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/below_1.png" id="below_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/below_2.png" id="below_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/below_3.png" id="below_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/krooth/below_4.png" id="below_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -138,6 +144,24 @@ animations = [{
 "loop": false,
 "name": &"tooth",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 4, "texture": ExtResource("run_1")},
+{"duration": 4, "texture": ExtResource("run_2")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("below_1")},
+{"duration": 3.0, "texture": ExtResource("below_2")},
+{"duration": 3.0, "texture": ExtResource("below_3")},
+{"duration": 0.4, "texture": ExtResource("below_4")}
+],
+"loop": false,
+"name": &"below",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_tooth"]
@@ -146,10 +170,22 @@ Keys = Array[String](["poison-tooth"])
 Animation = &"tooth"
 ImpactFrame = 3
 
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/aquatic-ambush"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_below"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/aquatic-ambush"])
+Animation = &"below"
+ImpactFrame = 1
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tooth")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tooth"), SubResource("Clip_run"), SubResource("Clip_below")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

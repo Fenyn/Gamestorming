@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=66 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/idle_1.png" id="idle_1"]
@@ -47,21 +47,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_1.png" id="snatch_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_2.png" id="snatch_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_3.png" id="snatch_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_4.png" id="snatch_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_5.png" id="snatch_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_6.png" id="snatch_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_7.png" id="snatch_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_8.png" id="snatch_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_9.png" id="snatch_9"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_1.png" id="trick_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_2.png" id="trick_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3.png" id="trick_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_4.png" id="trick_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_5.png" id="trick_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_1.png" id="snatch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_2.png" id="snatch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_3.png" id="snatch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_4.png" id="snatch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_5.png" id="snatch_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -130,21 +126,6 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 0.9, "texture": ExtResource("snatch_1")},
-{"duration": 0.6, "texture": ExtResource("snatch_2")},
-{"duration": 0.9, "texture": ExtResource("snatch_3")},
-{"duration": 1.0, "texture": ExtResource("snatch_4")},
-{"duration": 0.7, "texture": ExtResource("snatch_5")},
-{"duration": 0.8, "texture": ExtResource("snatch_6")},
-{"duration": 1.6, "texture": ExtResource("snatch_7")},
-{"duration": 0.6, "texture": ExtResource("snatch_8")},
-{"duration": 0.3, "texture": ExtResource("snatch_9")}
-],
-"loop": false,
-"name": &"snatch",
-"speed": 10.0
-}, {
-"frames": [
 {"duration": 0.9, "texture": ExtResource("trick_1")},
 {"duration": 0.9, "texture": ExtResource("trick_2")},
 {"duration": 1.5, "texture": ExtResource("trick_3")},
@@ -154,13 +135,18 @@ animations = [{
 "loop": false,
 "name": &"trick",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("snatch_1")},
+{"duration": 1.4, "texture": ExtResource("snatch_2")},
+{"duration": 4.0, "texture": ExtResource("snatch_3")},
+{"duration": 2.0, "texture": ExtResource("snatch_4")},
+{"duration": 0.4, "texture": ExtResource("snatch_5")}
+],
+"loop": false,
+"name": &"snatch",
+"speed": 10.0
 }]
-
-[sub_resource type="Resource" id="Clip_snatch"]
-script = ExtResource("clip_script")
-Keys = Array[String](["sly-disarm"])
-Animation = &"snatch"
-ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_trick"]
 script = ExtResource("clip_script")
@@ -168,10 +154,16 @@ Keys = Array[String](["trip-up"])
 Animation = &"trick"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_snatch"]
+script = ExtResource("clip_script")
+Keys = Array[String](["sly-disarm"])
+Animation = &"snatch"
+ImpactFrame = 1
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_snatch"), SubResource("Clip_trick")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_trick"), SubResource("Clip_snatch")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

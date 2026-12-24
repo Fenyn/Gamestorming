@@ -58,9 +58,6 @@ public partial class ActionBar
 
     public bool MenuShown => _stack.Visible;
 
-    /// <summary>Right edge of the menu column, sub-menu left out; 0 while the menu is closed.</summary>
-    public float MenuRight => _bar.IsVisibleInTree() ? _bar.GetGlobalRect().End.X : 0;
-
     /// <summary>The global rect covering the menu and its open sub-menu, for HUD parts that keep
     /// off it (tutorial tips, the reaction prompt). Empty while the menu is not shown.</summary>
     public Rect2 MenuRect

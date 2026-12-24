@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
@@ -17,6 +17,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_1.png" id="bramble_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_2.png" id="bramble_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_3.png" id="bramble_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_4.png" id="bramble_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_5.png" id="bramble_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/bramble_6.png" id="bramble_6"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/splinter_1.png" id="splinter_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/splinter_2.png" id="splinter_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/splinter_3.png" id="splinter_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/splinter_4.png" id="splinter_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/twigjack/splinter_5.png" id="splinter_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -52,11 +64,47 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("bramble_1")},
+{"duration": 2.2, "texture": ExtResource("bramble_2")},
+{"duration": 1.4, "texture": ExtResource("bramble_3")},
+{"duration": 1.4, "texture": ExtResource("bramble_4")},
+{"duration": 1.8, "texture": ExtResource("bramble_5")},
+{"duration": 0.4, "texture": ExtResource("bramble_6")}
+],
+"loop": false,
+"name": &"bramble",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("splinter_1")},
+{"duration": 2.2, "texture": ExtResource("splinter_2")},
+{"duration": 2.2, "texture": ExtResource("splinter_3")},
+{"duration": 3.0, "texture": ExtResource("splinter_4")},
+{"duration": 0.4, "texture": ExtResource("splinter_5")}
+],
+"loop": false,
+"name": &"splinter",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_bramble"]
+script = ExtResource("clip_script")
+Keys = Array[String](["bramble-jump"])
+Animation = &"bramble"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_splinter"]
+script = ExtResource("clip_script")
+Keys = Array[String](["splinter-spray"])
+Animation = &"splinter"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_bramble"), SubResource("Clip_splinter")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=72 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/idle_1.png" id="idle_1"]
@@ -47,6 +47,25 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/refuse_1.png" id="refuse_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/refuse_2.png" id="refuse_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/refuse_3.png" id="refuse_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/refuse_4.png" id="refuse_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/refuse_5.png" id="refuse_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/shovel_1.png" id="shovel_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/shovel_2.png" id="shovel_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/shovel_3.png" id="shovel_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/shovel_4.png" id="shovel_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/shovel_5.png" id="shovel_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/trample_1.png" id="trample_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/trample_2.png" id="trample_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/trample_3.png" id="trample_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/woolly_rhinoceros/trample_4.png" id="trample_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +132,79 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("refuse_1")},
+{"duration": 3.2, "texture": ExtResource("refuse_2")},
+{"duration": 1.8, "texture": ExtResource("refuse_3")},
+{"duration": 3.0, "texture": ExtResource("refuse_4")},
+{"duration": 0.4, "texture": ExtResource("refuse_5")}
+],
+"loop": false,
+"name": &"refuse",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("run_1")},
+{"duration": 1.8, "texture": ExtResource("run_2")},
+{"duration": 1.8, "texture": ExtResource("run_3")},
+{"duration": 1.8, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("shovel_1")},
+{"duration": 2.8, "texture": ExtResource("shovel_2")},
+{"duration": 2.2, "texture": ExtResource("shovel_3")},
+{"duration": 3.4, "texture": ExtResource("shovel_4")},
+{"duration": 0.4, "texture": ExtResource("shovel_5")}
+],
+"loop": false,
+"name": &"shovel",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 3.6, "texture": ExtResource("trample_1")},
+{"duration": 3.6, "texture": ExtResource("trample_2")},
+{"duration": 3.6, "texture": ExtResource("trample_3")},
+{"duration": 3.6, "texture": ExtResource("trample_4")}
+],
+"loop": true,
+"name": &"trample",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_refuse"]
+script = ExtResource("clip_script")
+Keys = Array[String](["ferocity"])
+Animation = &"refuse"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/rhinoceros-charge"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 4
+
+[sub_resource type="Resource" id="Clip_shovel"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/rhinoceros-charge"])
+Animation = &"shovel"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_trample"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/trample"])
+Animation = &"trample"
+ImpactFrame = 0
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_refuse"), SubResource("Clip_run"), SubResource("Clip_shovel"), SubResource("Clip_trample")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

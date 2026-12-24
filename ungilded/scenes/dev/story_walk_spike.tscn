@@ -7,4 +7,4 @@
 script = ExtResource("1_spike")
 PrologueScene = ExtResource("2_prologue")
 ShotDirectory = "res://dev_shots"
-Expected = Array[String](["tutorial_scene1_sewer_banter", "tutorial_scene2_rat_encounter", "run 1", "run 2", "s4_hatch_flooded", "s5_gate_locked", "tutorial_scene4_dead_truthseeker", "s6_body", "s6_book", "s6_dagger", "s5_gate_key", "s8_journal", "tutorial_scene7_boss_chamber", "run 4"])
+Expected = Array[String](["tutorial_scene1_sewer_banter", "tutorial_scene2_rat_encounter", "run 1", "run 2", "s4_hatch_flooded", "s5_gate_locked", "tutorial_scene4_dead_truthseeker", "s6_book", "s6_body", "s6_dagger", "s5_gate_key", "tutorial_scene7_boss_chamber", "run 4"])

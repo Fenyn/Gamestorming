@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_die.tscn" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 12.0
+content_margin_left = 8.0
 content_margin_top = 8.0
-content_margin_right = 12.0
+content_margin_right = 8.0
 content_margin_bottom = 8.0
 bg_color = Color(0.070588, 0.094118, 0.129412, 0.94)
 border_width_left = 2
@@ -21,16 +21,16 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [node name="DiceRoll" type="PanelContainer"]
-custom_minimum_size = Vector2(360, 104)
+custom_minimum_size = Vector2(592, 104)
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -180.0
-offset_top = -16.0
-offset_right = 180.0
-offset_bottom = -16.0
+offset_left = -194.0
+offset_top = -160.0
+offset_right = 398.0
+offset_bottom = -56.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
@@ -39,53 +39,64 @@ ShortStepSeconds = 0.1
 HoldSeconds = 1.1
 FadeSeconds = 0.2
 QueuedSaveSeconds = 0.6
-MaxWidth = 720.0
+TextFontSize = 27
+SmallTextFontSize = 18
+TextTop = 53.0
 
-[node name="Row" type="HBoxContainer" parent="."]
-unique_name_in_owner = true
+[node name="Row" type="Control" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 24
 
 [node name="From" parent="Row" instance=ExtResource("3")]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
 
-[node name="Middle" type="VBoxContainer" parent="Row"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = -4
-alignment = 1
-
-[node name="RollOutcome" type="Label" parent="Row/Middle"]
+[node name="RollOutcome" type="Label" parent="Row"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 92.0
+offset_top = 2.0
+offset_right = 490.0
+offset_bottom = 57.0
 mouse_filter = 2
 theme_type_variation = &"CombatLogCaption"
 theme_override_font_sizes/font_size = 45
 
-[node name="RollLabel" type="Label" parent="Row/Middle"]
+[node name="RollLabel" type="Label" parent="Row"]
 unique_name_in_owner = true
-layout_mode = 2
+custom_minimum_size = Vector2(218, 0)
+layout_mode = 0
+offset_left = 92.0
+offset_top = 53.0
+offset_right = 310.0
+offset_bottom = 95.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
 text_overrun_behavior = 3
+max_lines_visible = 2
 
-[node name="RollDamage" type="VBoxContainer" parent="Row"]
+[node name="RollDamage" type="Control" parent="Row"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(130, 0)
-layout_mode = 2
-size_flags_vertical = 8
+layout_mode = 1
+offset_left = 316.0
+offset_right = 490.0
+offset_bottom = 88.0
 mouse_filter = 2
-theme_override_constants/separation = -4
 
 [node name="DamageAmount" type="Label" parent="Row/RollDamage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_top = 15.0
+offset_right = 174.0
+offset_bottom = 59.0
 mouse_filter = 2
 theme_type_variation = &"CombatLogCaption"
 theme_override_colors/font_color = Color(0.909804, 0.92549, 0.913725, 1)
@@ -94,15 +105,29 @@ horizontal_alignment = 1
 
 [node name="DamageTypes" type="Label" parent="Row/RollDamage"]
 unique_name_in_owner = true
-layout_mode = 2
+custom_minimum_size = Vector2(174, 0)
+layout_mode = 0
+offset_top = 53.0
+offset_right = 174.0
+offset_bottom = 95.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
 horizontal_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 2
 
 [node name="To" parent="Row" instance=ExtResource("3")]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.0
+offset_bottom = 40.0
 
 [node name="Texture" parent="Row/To/Box" index="0"]
 flip_h = true

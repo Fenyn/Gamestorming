@@ -6,13 +6,12 @@ yaw: 90
 floor: -1
 exit: A -> s7_cistern:B
 exit: B -> s9_hall:A stairs
-spot: 1 cross s8_journal 1x3
 spot: 2 chest chest_s8_pocket
 roam: 8 6 deep 1
 
 ##############
 ###..2########
-#.<<.1%%.....#
+#.<<..%%.....#
 #B<<..%%.....A
 #.<<..%%.....#
 ########.%####

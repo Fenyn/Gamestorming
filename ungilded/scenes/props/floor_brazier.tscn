@@ -45,6 +45,6 @@ script = ExtResource("4_flicker")
 [node name="RuleLight" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("5_rule")
-LightName = "Torch"
+LightName = "Brazier"
 BrightFeet = 20
 DimFeet = 40

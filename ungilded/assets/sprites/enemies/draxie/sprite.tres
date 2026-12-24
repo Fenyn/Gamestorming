@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/idle_1.png" id="idle_1"]
@@ -47,6 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/secret_1.png" id="secret_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/secret_2.png" id="secret_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/secret_3.png" id="secret_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/secret_4.png" id="secret_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/draxie/secret_5.png" id="secret_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +119,29 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.6, "texture": ExtResource("secret_1")},
+{"duration": 1.6, "texture": ExtResource("secret_2")},
+{"duration": 2.8, "texture": ExtResource("secret_3")},
+{"duration": 3.4, "texture": ExtResource("secret_4")},
+{"duration": 0.4, "texture": ExtResource("secret_5")}
+],
+"loop": false,
+"name": &"secret",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_secret"]
+script = ExtResource("clip_script")
+Keys = Array[String](["draxie-dust"])
+Animation = &"secret"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_secret")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

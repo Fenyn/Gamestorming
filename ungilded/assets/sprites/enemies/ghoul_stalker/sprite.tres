@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=46 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -42,6 +42,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/whisper_1.png" id="whisper_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/whisper_2.png" id="whisper_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/whisper_3.png" id="whisper_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/whisper_4.png" id="whisper_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/whisper_5.png" id="whisper_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/crouch_1.png" id="crouch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/crouch_2.png" id="crouch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/crouch_3.png" id="crouch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/land_1.png" id="land_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/land_2.png" id="land_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/anteater_1.png" id="anteater_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/anteater_2.png" id="anteater_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/anteater_3.png" id="anteater_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/anteater_4.png" id="anteater_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ghoul_stalker/anteater_5.png" id="anteater_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -125,6 +141,52 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("whisper_1")},
+{"duration": 1.4, "texture": ExtResource("whisper_2")},
+{"duration": 6.5, "texture": ExtResource("whisper_3")},
+{"duration": 2.4, "texture": ExtResource("whisper_4")},
+{"duration": 0.4, "texture": ExtResource("whisper_5")}
+],
+"loop": false,
+"name": &"whisper",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("crouch_1")},
+{"duration": 1.8, "texture": ExtResource("crouch_2")},
+{"duration": 0.1, "texture": ExtResource("crouch_3")}
+],
+"loop": false,
+"name": &"crouch",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 6, "texture": ExtResource("run_1")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 2.8, "texture": ExtResource("land_1")},
+{"duration": 0.4, "texture": ExtResource("land_2")}
+],
+"loop": false,
+"name": &"land",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.8, "texture": ExtResource("anteater_1")},
+{"duration": 2.6, "texture": ExtResource("anteater_2")},
+{"duration": 2.8, "texture": ExtResource("anteater_3")},
+{"duration": 3.2, "texture": ExtResource("anteater_4")},
+{"duration": 0.4, "texture": ExtResource("anteater_5")}
+],
+"loop": false,
+"name": &"anteater",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -139,10 +201,40 @@ Keys = Array[String](["constrict", "held/claw", "held/jaws"])
 Animation = &"squeeze"
 ImpactFrame = 0
 
+[sub_resource type="Resource" id="Clip_whisper"]
+script = ExtResource("clip_script")
+Keys = Array[String](["ghoul-whispers"])
+Animation = &"whisper"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_crouch"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swift-leap"])
+Animation = &"crouch"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/swift-leap"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_land"]
+script = ExtResource("clip_script")
+Keys = Array[String](["end/swift-leap"])
+Animation = &"land"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_anteater"]
+script = ExtResource("clip_script")
+Keys = Array[String](["consume-flesh"])
+Animation = &"anteater"
+ImpactFrame = 1
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_whisper"), SubResource("Clip_crouch"), SubResource("Clip_run"), SubResource("Clip_land"), SubResource("Clip_anteater")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

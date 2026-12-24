@@ -99,8 +99,9 @@ public partial class PrologueDirector : Node
     }
 
     /// <summary>Play every beat from <paramref name="startBeat"/> on, then load the title scene when
-    /// one is set. The beats before <paramref name="startBeat"/> are fast-forwarded first.</summary>
-    public async Task RunAsync(int startBeat = 0)
+    /// one is set. The beats before <paramref name="startBeat"/> are fast-forwarded first. A run from a
+    /// <paramref name="save"/> goes on where that was made.</summary>
+    public async Task RunAsync(int startBeat = 0, StorySave? save = null)
     {
         if (IsRunning) return;
         IsRunning = true;
@@ -108,7 +109,8 @@ public partial class PrologueDirector : Node
         _prepared = 0;
         World = new() { Tutorial = Runner.Scripted };
         startBeat = Math.Clamp(startBeat, 0, Beats.Count);
-        FastForward(startBeat);
+        if (save != null) startBeat = Restore(save);
+        else FastForward(startBeat);
         try
         {
             // A start inside a Field beat's triggered run opens that field and plays from there.
@@ -138,7 +140,7 @@ public partial class PrologueDirector : Node
 
     private async Task RunLogged()
     {
-        try { await RunAsync(StartBeat); }
+        try { await RunAsync(StartBeat, StorySaves.TakeNext()); }
         catch (Exception e)
         {
             // A scene change frees the director mid-beat; its abandoned awaits may throw on freed nodes.

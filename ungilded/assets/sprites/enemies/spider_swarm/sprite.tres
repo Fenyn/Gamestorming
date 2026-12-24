@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=196 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=288 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -187,6 +187,98 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_idle_24.png" id="back_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_1.png" id="ball_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_2.png" id="ball_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_3.png" id="ball_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_4.png" id="ball_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_5.png" id="ball_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_6.png" id="ball_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_7.png" id="ball_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_8.png" id="ball_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_9.png" id="ball_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_10.png" id="ball_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_11.png" id="ball_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_12.png" id="ball_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_13.png" id="ball_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_14.png" id="ball_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_15.png" id="ball_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_16.png" id="ball_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_17.png" id="ball_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_18.png" id="ball_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_19.png" id="ball_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_20.png" id="ball_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_21.png" id="ball_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_22.png" id="ball_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/ball_23.png" id="ball_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_1.png" id="front_ball_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_2.png" id="front_ball_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_3.png" id="front_ball_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_4.png" id="front_ball_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_5.png" id="front_ball_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_6.png" id="front_ball_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_7.png" id="front_ball_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_8.png" id="front_ball_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_9.png" id="front_ball_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_10.png" id="front_ball_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_11.png" id="front_ball_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_12.png" id="front_ball_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_13.png" id="front_ball_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_14.png" id="front_ball_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_15.png" id="front_ball_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_16.png" id="front_ball_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_17.png" id="front_ball_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_18.png" id="front_ball_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_19.png" id="front_ball_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_20.png" id="front_ball_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_21.png" id="front_ball_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_22.png" id="front_ball_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/front_ball_23.png" id="front_ball_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_1.png" id="middle_ball_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_2.png" id="middle_ball_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_3.png" id="middle_ball_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_4.png" id="middle_ball_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_5.png" id="middle_ball_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_6.png" id="middle_ball_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_7.png" id="middle_ball_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_8.png" id="middle_ball_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_9.png" id="middle_ball_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_10.png" id="middle_ball_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_11.png" id="middle_ball_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_12.png" id="middle_ball_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_13.png" id="middle_ball_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_14.png" id="middle_ball_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_15.png" id="middle_ball_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_16.png" id="middle_ball_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_17.png" id="middle_ball_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_18.png" id="middle_ball_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_19.png" id="middle_ball_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_20.png" id="middle_ball_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_21.png" id="middle_ball_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_22.png" id="middle_ball_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/middle_ball_23.png" id="middle_ball_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_1.png" id="back_ball_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_2.png" id="back_ball_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_3.png" id="back_ball_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_4.png" id="back_ball_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_5.png" id="back_ball_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_6.png" id="back_ball_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_7.png" id="back_ball_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_8.png" id="back_ball_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_9.png" id="back_ball_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_10.png" id="back_ball_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_11.png" id="back_ball_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_12.png" id="back_ball_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_13.png" id="back_ball_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_14.png" id="back_ball_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_15.png" id="back_ball_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_16.png" id="back_ball_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_17.png" id="back_ball_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_18.png" id="back_ball_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_19.png" id="back_ball_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_20.png" id="back_ball_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_21.png" id="back_ball_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_22.png" id="back_ball_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spider_swarm/back_ball_23.png" id="back_ball_23"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -253,6 +345,35 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("ball_1")},
+{"duration": 1.0, "texture": ExtResource("ball_2")},
+{"duration": 1.0, "texture": ExtResource("ball_3")},
+{"duration": 1.0, "texture": ExtResource("ball_4")},
+{"duration": 1.0, "texture": ExtResource("ball_5")},
+{"duration": 1.0, "texture": ExtResource("ball_6")},
+{"duration": 1.0, "texture": ExtResource("ball_7")},
+{"duration": 1.0, "texture": ExtResource("ball_8")},
+{"duration": 1.0, "texture": ExtResource("ball_9")},
+{"duration": 1.0, "texture": ExtResource("ball_10")},
+{"duration": 1.0, "texture": ExtResource("ball_11")},
+{"duration": 1.0, "texture": ExtResource("ball_12")},
+{"duration": 1.0, "texture": ExtResource("ball_13")},
+{"duration": 1.0, "texture": ExtResource("ball_14")},
+{"duration": 1.0, "texture": ExtResource("ball_15")},
+{"duration": 1.0, "texture": ExtResource("ball_16")},
+{"duration": 1.0, "texture": ExtResource("ball_17")},
+{"duration": 1.0, "texture": ExtResource("ball_18")},
+{"duration": 1.0, "texture": ExtResource("ball_19")},
+{"duration": 1.0, "texture": ExtResource("ball_20")},
+{"duration": 1.0, "texture": ExtResource("ball_21")},
+{"duration": 1.0, "texture": ExtResource("ball_22")},
+{"duration": 1.0, "texture": ExtResource("ball_23")}
+],
+"loop": false,
+"name": &"ball",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="front_frames"]
@@ -320,6 +441,35 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_ball_1")},
+{"duration": 1.0, "texture": ExtResource("front_ball_2")},
+{"duration": 1.0, "texture": ExtResource("front_ball_3")},
+{"duration": 1.0, "texture": ExtResource("front_ball_4")},
+{"duration": 1.0, "texture": ExtResource("front_ball_5")},
+{"duration": 1.0, "texture": ExtResource("front_ball_6")},
+{"duration": 1.0, "texture": ExtResource("front_ball_7")},
+{"duration": 1.0, "texture": ExtResource("front_ball_8")},
+{"duration": 1.0, "texture": ExtResource("front_ball_9")},
+{"duration": 1.0, "texture": ExtResource("front_ball_10")},
+{"duration": 1.0, "texture": ExtResource("front_ball_11")},
+{"duration": 1.0, "texture": ExtResource("front_ball_12")},
+{"duration": 1.0, "texture": ExtResource("front_ball_13")},
+{"duration": 1.0, "texture": ExtResource("front_ball_14")},
+{"duration": 1.0, "texture": ExtResource("front_ball_15")},
+{"duration": 1.0, "texture": ExtResource("front_ball_16")},
+{"duration": 1.0, "texture": ExtResource("front_ball_17")},
+{"duration": 1.0, "texture": ExtResource("front_ball_18")},
+{"duration": 1.0, "texture": ExtResource("front_ball_19")},
+{"duration": 1.0, "texture": ExtResource("front_ball_20")},
+{"duration": 1.0, "texture": ExtResource("front_ball_21")},
+{"duration": 1.0, "texture": ExtResource("front_ball_22")},
+{"duration": 1.0, "texture": ExtResource("front_ball_23")}
+],
+"loop": false,
+"name": &"ball",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="middle_frames"]
@@ -387,6 +537,35 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_ball_1")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_2")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_3")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_4")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_5")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_6")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_7")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_8")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_9")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_10")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_11")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_12")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_13")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_14")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_15")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_16")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_17")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_18")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_19")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_20")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_21")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_22")},
+{"duration": 1.0, "texture": ExtResource("middle_ball_23")}
+],
+"loop": false,
+"name": &"ball",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="back_frames"]
@@ -454,6 +633,35 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_ball_1")},
+{"duration": 1.0, "texture": ExtResource("back_ball_2")},
+{"duration": 1.0, "texture": ExtResource("back_ball_3")},
+{"duration": 1.0, "texture": ExtResource("back_ball_4")},
+{"duration": 1.0, "texture": ExtResource("back_ball_5")},
+{"duration": 1.0, "texture": ExtResource("back_ball_6")},
+{"duration": 1.0, "texture": ExtResource("back_ball_7")},
+{"duration": 1.0, "texture": ExtResource("back_ball_8")},
+{"duration": 1.0, "texture": ExtResource("back_ball_9")},
+{"duration": 1.0, "texture": ExtResource("back_ball_10")},
+{"duration": 1.0, "texture": ExtResource("back_ball_11")},
+{"duration": 1.0, "texture": ExtResource("back_ball_12")},
+{"duration": 1.0, "texture": ExtResource("back_ball_13")},
+{"duration": 1.0, "texture": ExtResource("back_ball_14")},
+{"duration": 1.0, "texture": ExtResource("back_ball_15")},
+{"duration": 1.0, "texture": ExtResource("back_ball_16")},
+{"duration": 1.0, "texture": ExtResource("back_ball_17")},
+{"duration": 1.0, "texture": ExtResource("back_ball_18")},
+{"duration": 1.0, "texture": ExtResource("back_ball_19")},
+{"duration": 1.0, "texture": ExtResource("back_ball_20")},
+{"duration": 1.0, "texture": ExtResource("back_ball_21")},
+{"duration": 1.0, "texture": ExtResource("back_ball_22")},
+{"duration": 1.0, "texture": ExtResource("back_ball_23")}
+],
+"loop": false,
+"name": &"ball",
+"speed": 12.0
 }]
 
 [sub_resource type="Resource" id="front"]
@@ -474,17 +682,17 @@ Frames = SubResource("back_frames")
 Forward = -0.06
 FootMarginPixels = 29.0
 
-[sub_resource type="Resource" id="Clip_attack"]
+[sub_resource type="Resource" id="Clip_ball"]
 script = ExtResource("clip_script")
 Keys = Array[String](["swarming-bites"])
-Animation = &"attack"
-ImpactFrame = 7
+Animation = &"ball"
+ImpactFrame = 12
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_attack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_ball")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

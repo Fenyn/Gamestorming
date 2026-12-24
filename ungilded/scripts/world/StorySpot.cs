@@ -3,19 +3,20 @@ using Godot;
 
 namespace Ungilded.World;
 
-/// <summary>What sets off a story spot: entering the screen, stepping on the tile, examining it, or
-/// opening the chest that stands on it (examined like an Examine spot).</summary>
+/// <summary>What sets off a story spot: entering the screen, stepping on the tile, examining it,
+/// opening the chest that stands on it, or using the save point there (both examined like an Examine spot).</summary>
 public enum StorySpotKind
 {
     Enter,
     Cross,
     Examine,
     Chest,
+    Save,
 }
 
 /// <summary>
 /// A tile on a field screen that plays a story beat. The host sets <see cref="ScreenId"/> and
-/// <see cref="Leader"/>; only the leader's body counts. An Examine or Chest spot raises
+/// <see cref="Leader"/>; only the leader's body counts. An Examine, Chest or Save spot raises
 /// <see cref="Entered"/> on the interact action while the leader is inside, every other kind as the
 /// leader's body enters.
 /// </summary>
@@ -58,8 +59,8 @@ public partial class StorySpot : Area3D
         SetProcess(IsExamined);
     }
 
-    /// <summary>True for a spot the interact action sets off (Examine, Chest) rather than contact.</summary>
-    public bool IsExamined => Kind is StorySpotKind.Examine or StorySpotKind.Chest;
+    /// <summary>True for a spot the interact action sets off (Examine, Chest, Save) rather than contact.</summary>
+    public bool IsExamined => Kind is StorySpotKind.Examine or StorySpotKind.Chest or StorySpotKind.Save;
 
     public override void _Process(double delta)
     {

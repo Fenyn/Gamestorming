@@ -150,10 +150,14 @@ public partial class UnitVisual3D : Node3D
         if (_sprite.HoldsArt) _holdPresented = Holds;
     }
 
+    /// <summary>A coiled snake is a state of its own in the rules, not a spell effect.</summary>
+    private const string CoilEffect = "coil";
+
     /// <summary>See <see cref="BillboardSpriteAnimator.SetHolding"/>.</summary>
     public void RefreshHold()
     {
-        if (_sprite.CoatEffect != "") _sprite.SetCoat(PF2e.Spellcasting.Effects.SpellEffects.Has(_character, _sprite.CoatEffect));
+        if (_sprite.CoatEffect != "") _sprite.SetCoat(PF2e.Spellcasting.Effects.SpellEffects.Has(_character, _sprite.CoatEffect)
+            || _sprite.CoatEffect == CoilEffect && PF2e.Utilities.CoilRules.IsCoiled(_character));
         if (!_sprite.HoldsArt) return;
         _holdPresented &= Holds;
         _sprite.SetHolding(_holdPresented);
@@ -162,8 +166,16 @@ public partial class UnitVisual3D : Node3D
     /// <summary>See <see cref="BillboardSpriteAnimator.GrabResolved"/>.</summary>
     public void GrabResolved() => _sprite.GrabResolved();
 
+    /// <summary>See <see cref="BillboardSpriteAnimator.BlowComes"/>.</summary>
+    public void BlowComes() => _sprite.BlowComes();
+
     /// <summary>See <see cref="BillboardSpriteAnimator.PlayAbilityClip"/>.</summary>
-    public bool PlayAbility(string abilityId, out float impactDelay) => _sprite.PlayAbilityClip(abilityId, out impactDelay);
+    public bool PlayAbility(string abilityId, out float impactDelay)
+    {
+        bool played = _sprite.PlayAbilityClip(abilityId, out impactDelay);
+        if (played) RevealNow();
+        return played;
+    }
 
     /// <summary>The authored throw, or the attack for art without one.</summary>
     public bool PlayThrow(out float releaseDelay) => _sprite.PlayThrow(out releaseDelay) || _sprite.PlayAttack(out releaseDelay);

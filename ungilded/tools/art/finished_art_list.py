@@ -60,6 +60,7 @@ OURS = (
     r"ui/(hud_icons|map_icons)/.+",                 # Kenney, CC0
     r"ui/conditions/((tiles/)?brokenarmor\.png|[^/]+\.tres)",  # tools/art/draw_broken_armor.py, and the icon table
     r"ui/advance_mark\.png",
+    r"ui/roll_die\.png",                            # tools/art/draw_roll_die.py, drawn from code
     r"fonts/pixeloid/.+",                           # SIL OFL 1.1
     r"sprites/decor/lantern(_n)?\.png",
     r"sprites/decor/sewer/seeker_\w+\.png",

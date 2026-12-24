@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=101 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=103 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/idle_1.png" id="idle_1"]
@@ -47,17 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_1.png" id="shout_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_2.png" id="shout_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_3.png" id="shout_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_4.png" id="shout_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_5.png" id="shout_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_6.png" id="shout_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_7.png" id="shout_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_8.png" id="shout_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_9.png" id="shout_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_10.png" id="shout_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_11.png" id="shout_11"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing_1.png" id="swing_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing_2.png" id="swing_2"]
@@ -74,6 +63,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_7.png" id="swing2_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_8.png" id="swing2_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/swing2_9.png" id="swing2_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_1.png" id="shout_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_2.png" id="shout_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_3.png" id="shout_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_4.png" id="shout_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_5.png" id="shout_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_6.png" id="shout_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shout_7.png" id="shout_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_1.png" id="shed_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_2.png" id="shed_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_3.png" id="shed_3"]
@@ -95,6 +91,85 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_19.png" id="shed_19"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_20.png" id="shed_20"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/shed_21.png" id="shed_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/fire_1.png" id="fire_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/fire_2.png" id="fire_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/fire_3.png" id="fire_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/fire_4.png" id="fire_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/fire_5.png" id="fire_5"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_1.png" id="bare_attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_10.png" id="bare_attack_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_11.png" id="bare_attack_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_12.png" id="bare_attack_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_13.png" id="bare_attack_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_14.png" id="bare_attack_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_2.png" id="bare_attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_3.png" id="bare_attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_4.png" id="bare_attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_5.png" id="bare_attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_6.png" id="bare_attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_7.png" id="bare_attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_8.png" id="bare_attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_attack_9.png" id="bare_attack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_fire_1.png" id="bare_fire_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_fire_2.png" id="bare_fire_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_fire_3.png" id="bare_fire_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_fire_4.png" id="bare_fire_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_fire_5.png" id="bare_fire_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_1.png" id="bare_hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_2.png" id="bare_hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_3.png" id="bare_hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_4.png" id="bare_hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_5.png" id="bare_hurt_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_6.png" id="bare_hurt_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_7.png" id="bare_hurt_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_hurt_8.png" id="bare_hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_1.png" id="bare_idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_10.png" id="bare_idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_11.png" id="bare_idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_12.png" id="bare_idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_13.png" id="bare_idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_14.png" id="bare_idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_15.png" id="bare_idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_16.png" id="bare_idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_17.png" id="bare_idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_18.png" id="bare_idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_19.png" id="bare_idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_2.png" id="bare_idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_20.png" id="bare_idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_21.png" id="bare_idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_22.png" id="bare_idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_23.png" id="bare_idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_24.png" id="bare_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_3.png" id="bare_idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_4.png" id="bare_idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_5.png" id="bare_idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_6.png" id="bare_idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_7.png" id="bare_idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_8.png" id="bare_idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_idle_9.png" id="bare_idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_1.png" id="bare_shout_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_2.png" id="bare_shout_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_3.png" id="bare_shout_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_4.png" id="bare_shout_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_5.png" id="bare_shout_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_6.png" id="bare_shout_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_shout_7.png" id="bare_shout_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_1.png" id="bare_swing2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_2.png" id="bare_swing2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_3.png" id="bare_swing2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_4.png" id="bare_swing2_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_5.png" id="bare_swing2_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_6.png" id="bare_swing2_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_7.png" id="bare_swing2_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_8.png" id="bare_swing2_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing2_9.png" id="bare_swing2_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_1.png" id="bare_swing_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_2.png" id="bare_swing_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_3.png" id="bare_swing_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_4.png" id="bare_swing_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_5.png" id="bare_swing_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/troll_warleader/bare_swing_6.png" id="bare_swing_6"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -163,23 +238,6 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("shout_1")},
-{"duration": 1.6, "texture": ExtResource("shout_2")},
-{"duration": 0.5, "texture": ExtResource("shout_3")},
-{"duration": 1, "texture": ExtResource("shout_4")},
-{"duration": 0.8, "texture": ExtResource("shout_5")},
-{"duration": 0.8, "texture": ExtResource("shout_6")},
-{"duration": 0.8, "texture": ExtResource("shout_7")},
-{"duration": 1.1, "texture": ExtResource("shout_8")},
-{"duration": 1.2, "texture": ExtResource("shout_9")},
-{"duration": 0.8, "texture": ExtResource("shout_10")},
-{"duration": 0.4, "texture": ExtResource("shout_11")}
-],
-"loop": false,
-"name": &"shout",
-"speed": 10.0
-}, {
-"frames": [
 {"duration": 0.9, "texture": ExtResource("swing_1")},
 {"duration": 1.3, "texture": ExtResource("swing_2")},
 {"duration": 0.9, "texture": ExtResource("swing_3")},
@@ -204,6 +262,19 @@ animations = [{
 ],
 "loop": false,
 "name": &"swing2",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("shout_1")},
+{"duration": 0.8, "texture": ExtResource("shout_2")},
+{"duration": 1.8, "texture": ExtResource("shout_3")},
+{"duration": 0.8, "texture": ExtResource("shout_4")},
+{"duration": 1.8, "texture": ExtResource("shout_5")},
+{"duration": 1.4, "texture": ExtResource("shout_6")},
+{"duration": 0.4, "texture": ExtResource("shout_7")}
+],
+"loop": false,
+"name": &"shout",
 "speed": 10.0
 }, {
 "frames": [
@@ -232,13 +303,136 @@ animations = [{
 "loop": false,
 "name": &"shed",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("fire_1")},
+{"duration": 2.4, "texture": ExtResource("fire_2")},
+{"duration": 3.2, "texture": ExtResource("fire_3")},
+{"duration": 3.0, "texture": ExtResource("fire_4")},
+{"duration": 0.4, "texture": ExtResource("fire_5")}
+],
+"loop": false,
+"name": &"fire",
+"speed": 10.0
 }]
 
-[sub_resource type="Resource" id="Clip_shout"]
-script = ExtResource("clip_script")
-Keys = Array[String](["primordial-roar"])
-Animation = &"shout"
-ImpactFrame = 3
+[sub_resource type="SpriteFrames" id="BareFrames"]
+animations = [{
+"frames": [
+{"duration": 0.55, "texture": ExtResource("bare_hurt_1")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_2")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_3")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_4")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_5")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_6")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_7")},
+{"duration": 0.5, "texture": ExtResource("bare_hurt_8")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.7, "texture": ExtResource("bare_attack_1")},
+{"duration": 0.5, "texture": ExtResource("bare_attack_2")},
+{"duration": 0.8, "texture": ExtResource("bare_attack_3")},
+{"duration": 0.7, "texture": ExtResource("bare_attack_4")},
+{"duration": 0.9, "texture": ExtResource("bare_attack_5")},
+{"duration": 0.5, "texture": ExtResource("bare_attack_6")},
+{"duration": 0.5, "texture": ExtResource("bare_attack_7")},
+{"duration": 0.5, "texture": ExtResource("bare_attack_8")},
+{"duration": 0.9, "texture": ExtResource("bare_attack_9")},
+{"duration": 0.6, "texture": ExtResource("bare_attack_10")},
+{"duration": 0.7, "texture": ExtResource("bare_attack_11")},
+{"duration": 0.9, "texture": ExtResource("bare_attack_12")},
+{"duration": 0.8, "texture": ExtResource("bare_attack_13")},
+{"duration": 0.7, "texture": ExtResource("bare_attack_14")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.667, "texture": ExtResource("bare_idle_1")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_2")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_3")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_4")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_5")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_6")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_7")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_8")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_9")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_10")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_11")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_12")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_13")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_14")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_15")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_16")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_17")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_18")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_19")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_20")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_21")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_22")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_23")},
+{"duration": 0.667, "texture": ExtResource("bare_idle_24")}
+],
+"loop": true,
+"name": &"rest",
+"speed": 8.0
+}, {
+"frames": [
+{"duration": 0.9, "texture": ExtResource("bare_swing_1")},
+{"duration": 1.3, "texture": ExtResource("bare_swing_2")},
+{"duration": 0.9, "texture": ExtResource("bare_swing_3")},
+{"duration": 3.0, "texture": ExtResource("bare_swing_4")},
+{"duration": 0.9, "texture": ExtResource("bare_swing_5")},
+{"duration": 0.4, "texture": ExtResource("bare_swing_6")}
+],
+"loop": false,
+"name": &"swing",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.9, "texture": ExtResource("bare_swing2_1")},
+{"duration": 0.5, "texture": ExtResource("bare_swing2_2")},
+{"duration": 0.9, "texture": ExtResource("bare_swing2_3")},
+{"duration": 1.1, "texture": ExtResource("bare_swing2_4")},
+{"duration": 0.9, "texture": ExtResource("bare_swing2_5")},
+{"duration": 0.9, "texture": ExtResource("bare_swing2_6")},
+{"duration": 0.8, "texture": ExtResource("bare_swing2_7")},
+{"duration": 0.7, "texture": ExtResource("bare_swing2_8")},
+{"duration": 0.4, "texture": ExtResource("bare_swing2_9")}
+],
+"loop": false,
+"name": &"swing2",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("bare_shout_1")},
+{"duration": 0.8, "texture": ExtResource("bare_shout_2")},
+{"duration": 1.8, "texture": ExtResource("bare_shout_3")},
+{"duration": 0.8, "texture": ExtResource("bare_shout_4")},
+{"duration": 1.8, "texture": ExtResource("bare_shout_5")},
+{"duration": 1.4, "texture": ExtResource("bare_shout_6")},
+{"duration": 0.4, "texture": ExtResource("bare_shout_7")}
+],
+"loop": false,
+"name": &"shout",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("bare_fire_1")},
+{"duration": 2.4, "texture": ExtResource("bare_fire_2")},
+{"duration": 3.2, "texture": ExtResource("bare_fire_3")},
+{"duration": 3.0, "texture": ExtResource("bare_fire_4")},
+{"duration": 0.4, "texture": ExtResource("bare_fire_5")}
+],
+"loop": false,
+"name": &"fire",
+"speed": 10.0
+}]
 
 [sub_resource type="Resource" id="Clip_swing"]
 script = ExtResource("clip_script")
@@ -252,6 +446,12 @@ Keys = Array[String](["strike/sweeping-axes/2", "strike/sweeping-axes/4"])
 Animation = &"swing2"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_shout"]
+script = ExtResource("clip_script")
+Keys = Array[String](["primordial-roar"])
+Animation = &"shout"
+ImpactFrame = 2
+
 [sub_resource type="Resource" id="Clip_shed"]
 script = ExtResource("clip_script")
 Keys = Array[String](["shed-armor"])
@@ -259,10 +459,16 @@ Animation = &"shed"
 ImpactFrame = 9
 LeftPixels = 64
 
+[sub_resource type="Resource" id="Clip_fire"]
+script = ExtResource("clip_script")
+Keys = Array[String](["furious-roar"])
+Animation = &"fire"
+ImpactFrame = 3
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_swing"), SubResource("Clip_swing2"), SubResource("Clip_shed")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swing"), SubResource("Clip_swing2"), SubResource("Clip_shout"), SubResource("Clip_shed"), SubResource("Clip_fire")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
@@ -272,3 +478,5 @@ PixelSize = 0.02
 FootMarginPixels = 6.0
 GroundAnchorX = 81.0
 FacesRight = true
+CoatEffect = "shed-armor"
+CoatFrames = SubResource("BareFrames")

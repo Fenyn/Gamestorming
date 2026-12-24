@@ -35,7 +35,7 @@ public static class FreeplayEncounters
         var layout = MapGenerator.GenerateValidated(node.Biome, seed)
             ?? throw new InvalidOperationException("Could not generate the encounter map.");
         var setup = new CombatSetup { Layout = layout, BiomeId = node.Biome, RngSeed = seed, MapKey = run.MapKey(node),
-            PlayOutDownedRounds = true, DiseasesThatLastDays = true };
+            PlayOutDownedRounds = true, DiseasesThatLastDays = true, LightsCanGoOut = true };
         var allies = DeploymentPlanner.GetAnchors(layout, 0, party.Count);
         for (int i = 0; i < party.Count; i++) setup.Party.Add((party[i], allies[Math.Min(i, allies.Count - 1)]));
         foreach (var hero in party) FreeplayLights.LightHeld(hero);

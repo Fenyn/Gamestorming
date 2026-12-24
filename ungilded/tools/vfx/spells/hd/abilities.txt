@@ -232,7 +232,7 @@ engulf+ jelly shell - trail -
 knockdown earth yank - reach - cracks
 push wind push - aim -
 shielded-charge metal dash - trail -
-tangle-prey silk net - reach -
+tangle-prey hide bola_wrap - hit fly:bola
 homunculus-poison acid orbit icon:drop self -
 # Answers
 avenging-bite blood chomp - hit -
@@ -531,8 +531,188 @@ shadowcloak shadow cloak - self -
 swim-together water dash - trail ripples
 # Answers and frights that are always on
 alchemical-rupture acid glassburst - around emanation1
+alchemical-rupture-acid acid glassburst - around emanation1
+alchemical-rupture-cold frost glassburst - around emanation1
+alchemical-rupture-electricity storm glassburst - around emanation1
+alchemical-rupture-fire fire glassburst - around emanation1
+alchemical-rupture-poison venom:06281f,1c7a5a,a4f0c4 glassburst - around emanation1
 sacred-wrappings divine bandage - target -
 divine-revulsion blood quail - self -
 # A new creature joins the fight
 summon-steed fire charger - tile -
 split amber bud - tile -
+# Smaller monsters: the Strike, and under it each stride or wing beat before it
+pounce bone:7c6a50,d8c8a4,ffffff cat_land - hit -
+pounce+ earth pawfall - trail -
+griffon:pounce hide:4a2c1c,84502c,f0dcb0 griffon_beak - hit -
+griffon:pounce+ earth clawfall - trail -
+alce:pounce hide:5a3428,a06a50,f4ecdc alce_kick - hit -
+alce:pounce+ earth clawfall - trail -
+rush bone:3c3024,8c7858,f0e4c8 bear_maul - hit - cracks
+rush+ earth pawfall - trail -
+leaping-charge bone:5c2420,b04840,48c0b4 sickle_kick - hit -
+leaping-charge+ hide clawfall - trail -
+darting-strike bone:202c58,3c5098,f0a838 raptor_snap - hit - stain
+darting-strike+ hide clawfall - trail -
+lurching-charge mucus lizard_lurch - hit -
+lurching-charge+ mucus clawfall - trail -
+boar-charge hide tusk_toss - hit -
+boar-charge+ earth dash - trail -
+daeodon-charge clay:5a3a26,a87850,f0dcb4 bone_crusher - hit - cracks
+daeodon-charge+ earth hooves - trail -
+rhinoceros-charge rock:4c3c38,8c7468,e0d0c0 horn_toss - hit - cracks
+rhinoceros-charge+ earth hooves - trail -
+powerful-charge clay:5a2420,a85040,f0d0b0 bull_horns - hit - cracks
+powerful-charge+ earth hooves - trail -
+unicorn:powerful-charge light spiral_horn - hit - rays
+unicorn:powerful-charge+ light dash - trail -
+clobbering-charge iron:2c3448,5c6c84,d07040 dome_butt - hit - cracks
+clobbering-charge+ earth clawfall - trail -
+terrifying-charge bone giant_skull - hit - heptagram
+terrifying-charge+ shadow hooves - trail -
+gluttons-rush flesh:6a2c28,b8685c,f0b8a0 glutton_bite - hit - stain
+gluttons-rush+ earth bootfall - trail -
+gluttons-feast flesh gorge - self -
+shield-push wood:3c5420,7c9c3c,c8dc80 bough_shove - hit -
+shield-push+ wood tread - trail -
+bushwhack hide:3c1c14,84442c,d89468 dark_grab - reach -
+bushwhack+ shadow bootfall - trail -
+swoop hide:5c4c3c,b89c78,e06040 beak_scoop - hit -
+swoop+ wind wingbeat - trail -
+eagle-dive hide:2c1810,6c4028,f4e8d0 eagle_stoop - hit - rays
+eagle-dive+ wind wingbeat - trail -
+flying-strafe steel:28344c,586c90,f0e4c8 passing_rake - hit -
+flying-strafe+ wind wingbeat - trail -
+aquatic-dash metal prong_wave - hit - ripples
+aquatic-dash+ water dash - trail -
+sudden-retreat arcane:28285c,5464b4,8cd0f0 fluke_slap - hit - ripples
+sudden-retreat+ water dash - trail -
+shared-feast coral school_bites - hit - ripples
+axe-swipe steel swath - hit - cracks
+broad-swipe bone swath - hit - cracks
+slithering-attack steel cleave - hit -
+slithering-attack@tail clay:5a2a1c,b0663a,f0c088 tail_sweep - hit -
+lunging-strike hide:5a3820,b07c4c,e8c08c mantis_scythe - hit -
+draconic-frenzy adamant:2c4450,8cb0c0,f0ffff dragon_rake - hit2 -
+draconic-frenzy+ adamant:2c4450,8cb0c0,f0ffff dragon_rake - hit2 -
+draconic-frenzy@tail adamant:2c4450,8cb0c0,f0ffff tail_sweep - hit - cracks
+focused-assault vine:3c4414,7c8430,d0cc70 trap_shut - hit - petals
+reap spirit head_taken - self -
+hydra:focused-assault venom hydra_heads - hit - stain
+hungry-flurry vine:3c4414,7c8430,d0cc70 trap_shut - hit -
+# Moves without a Strike
+elf-step primal bootfall - trail -
+running-reload steel bootfall - trail -
+scamper earth clawfall - trail -
+swift-leap shadow clawfall - trail -
+goblin-scuttle earth bootfall - trail -
+swim-away water sidestep - self -
+shadow-shift shadow burst - self -
+tighten-coils amber:6a4418,c08c40,f4dc98 python_squeeze - reach -
+flurry-of-strands tendril lash - hit -
+# What monsters do to prey that can't fight back, and to their own kind
+ghoul-whispers spirit:26242e,7c7c90,c8c8d4 ghoul_murmur - target -
+implant-eggs wasp egg_clutch - target -
+armor-rending-bite acid plate_rend - hit - cracks
+wight-spawn spirit:26263c,5c6cb0,c8dcff barrow_rise - self -
+load-sachet vine sachet_tie - self -
+subservience fire ort_whip - self -
+wriggling-rush water wriggle - trail -
+bramble-jump vine bramble_out - self -
+bramble-jump+ vine bramble_in - self -
+carry wind wingbeat - trail -
+# Group 1 of the abilities whose rules were built late: scamps, spirits, leshies and sea hunters, each from its own body
+air-scamp:sirocco-breath wind cloud_cut - aim cone3
+earth-scamp:scree-breath rock:3a2c26,84695a,cbb39a scree_spill - aim cone3
+fire-scamp:flame-breath fire bat_flames scorch aim cone3
+water-scamp:acid-breath acid acid_spit - aim cone3
+eye-beams light twin_beams - line line3
+eye-beams-fire fire twin_beams - line line3
+eye-beams-cold frost twin_beams - line line3
+electrical-burst storm eye_storm - around emanation2
+starlight-blast spirit:101840,5a70d8,f0f4ff star_wings - around emanation1
+forceful-winds sand:5c452c,b8976c,ecd8b0 whirl_line - line line12
+hurricane-blast wind:4a3a78,a898d0,f4f0ff genie_gale - around emanation4
+frightful-moan spirit:0e3a3e,3f9c98,c8f4ea ghost_lament - around emanation6 ripples
+spore-cloud amber:6a4a1c,c89a48,f8e4a4 cap_puff - around emanation3
+verdant-burst vine last_green - around emanation6
+fungus-leshy:verdant-burst vine last_green - around emanation6
+gourd-leshy:verdant-burst vine last_green - around emanation6
+frenzied-slashes flesh:5c2430,c4707c,f8c4c0 arm_flail - hit2 -
+frenzied-slashes+ flesh:5c2430,c4707c,f8c4c0 arm_flail - hit2 -
+ramming-speed water:1c2c44,58789c,b8d0e4 snout_ram - hit -
+ramming-speed+ water wriggle - trail -
+strafing-chomp hide:24303a,5c6c78,b0bec8 shark_pass - hit -
+strafing-chomp+ water wriggle - trail -
+breach hide:24303a,5c6c78,b0bec8 sea_breach - hit - ripples
+orca:breach hide:06080e,1a2030,6c7c98 sea_breach - hit - ripples
+megalodon:breach hide:20282c,4c5c60,a0b0ac sea_breach - hit - ripples
+great-white-shark:savage hide:24303a,5c6c78,b0bec8 shark_shake - hit -
+megalodon:savage hide:20282c,4c5c60,a0b0ac shark_shake - hit -
+circling-attack wind:4c4878,9c9ccc,ecf0ff wing_lash - hit -
+circling-attack+ wind wingbeat - trail -
+cower flesh:5c2430,c4707c,f8c4c0 arms_fold - self -
+fiendish-healing fire tail_mend - self -
+sprint earth:3a2a1c,8c6c48,d8bc90 duckbill_dash - trail -
+pegasus:gallop wind:7a6a40,dcd0a0,fffdf0 wing_gallop - trail -
+skeletal-horse:gallop bone bone_gallop - trail -
+kraken:jet shadow:14101c,3c2a4c,94749c ink_jet - trail -
+quetz-coatl:wrap-in-coils scale:0c3c34,2c9474,b4f0c4 feather_coils - reach -
+zombie-hulk:wide-swing flesh:3c3024,8c7458,c8b088 meat_swing - hit - cracks
+warsworn:trample flesh:2c2c28,747460,bcb89c corpse_wave - trail -
+# Group 2: zoaem, nosoi, tooth fairy and jann. behold-far is the burst it can put down away from itself.
+behold divine beholding - around emanation2
+behold-far divine beholding - burst burst1
+light-of-truth divine truth_beam - line line12
+archons-protection divine ring_blow - hit -
+archons-protection+ divine ring_ward - self -
+haunting-melody spirit:241c34,8c7cb0,f0e8ff raven_song - around emanation12
+sustain-haunting-melody spirit:241c34,8c7cb0,f0e8ff raven_song - around emanation12
+tooth-tug iron:3a1c10,8c5034,d8a480 tooth_pull - target -
+all-made-one arcane six_in_one - self -
+all-made-one-air wind six_in_one - self -
+all-made-one-earth earth six_in_one - self -
+all-made-one-fire fire six_in_one - self -
+all-made-one-metal steel six_in_one - self -
+all-made-one-water water six_in_one - self -
+all-made-one-wood vine six_in_one - self -
+# Group 3: poltergeist, shadow, living whirlwind, draxie, satyr, pixie and cacodaemon. The pipes' row is picked by what is played.
+poltergeist:frighten spirit:3a2c48,a88cc0,ecdcf8 polter_show - around emanation6 ripples
+telekinetic-storm spirit:3a2c48,a88cc0,ecdcf8 crockery_storm - hit -
+telekinetic-storm+ spirit:3a2c48,a88cc0,ecdcf8 crockery_lift - self -
+telekinetic-defense spirit:3a2c48,a88cc0,ecdcf8 chair_smash - hit -
+steal-shadow shadow:0c0c18,3c3860,a8a0d8 shadow_tear - reach -
+shadow-spawn shadow:0c0c18,3c3860,a8a0d8 shadow_rise - self -
+disperse sand:5c452c,b8976c,ecd8b0 wind_apart - self -
+draxie-dust mind wing_dust - aim cone3
+sprinkle-pixie-dust amber:80500c,f0b83c,fff4b0 pixie_sprinkle - self -
+play-the-pipes vine:3c1430,e06c9c,ffd8e8 pan_pipes - around emanation12
+play-the-pipes-charm vine:3c1430,e06c9c,ffd8e8 pan_pipes - around emanation12
+play-the-pipes-sleep mind:14204c,5c80e8,d8e8ff pan_pipes - around emanation12
+play-the-pipes-fear shadow:2c0408,c03020,ffb080 pan_pipes - around emanation12
+soul-lock spirit:1c3048,6ca4d8,e8f8ff soul_gulp - reach -
+eat-soul-gem spirit:1c3048,6ca4d8,e8f8ff gem_crunch - self -
+
+# The last ones with an event and no look.
+antenna-disarm clay:43170a,b4501c,ffb060 feeler_stroke - target -
+otyugh:reposition clay:3c2020,744640,a87468 tentacle_haul - target -
+final-night shadow final_night - around emanation4
+final-night+ shadow flame_pinch - self -
+luminous-fire fire:8a4a10,f0b83c,fff0b0 firefly_lamp - self -
+calming-bioluminescence water:0a3856,1fa0c4,b8fff0 mantle_glow - self -
+ferocity blood heart_stands - self - cracks
+boar:ferocity clay:3a1c10,8c4c30,d8a888 bristle_stands - self - cracks
+daeodon:ferocity clay:3a1c10,8c4c30,d8a888 bristle_stands - self - cracks
+woolly-rhinoceros:ferocity clay:34140e,7c3826,b88468 bristle_stands - self - cracks
+nimble-dodge hide tail_feint - self -
+glide vine leaf_canopy - self -
+carry-off-prey clay:34202a,7c4c58,b88490 prey_drag - trail -
+barreling-charge steel charge - hit - cracks
+barreling-charge+ earth shoulder_wave - trail -
+bashing-charge hide shoulder_wave - trail -
+shielded-stride metal shield_walk - trail -
+tap-into-blood-step blood blood_step - trail -
+burrow earth burrow_run - trail -
+divine-weapon spirit winged_blade - self -
+lightning-swap steel quick_swap - self -
+scoundrels-surprise silk:2a1c34,5c4470,a48cb8 mask_off - self -

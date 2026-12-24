@@ -4,7 +4,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/dev/freeplay_debug_panel.tscn" id="2_freeplay"]
 
-[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton")]
+[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton", "BrawlRoomButton")]
 process_mode = 3
 layer = 40
 visible = false
@@ -13,6 +13,8 @@ PrologueScenePath = "res://scenes/story/prologue.tscn"
 TitleScenePath = "res://scenes/story/title.tscn"
 SpellRangeScenePath = "res://scenes/dev/spell_vfx_range.tscn"
 SpellRangeButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/SpellRange")
+BrawlRoomScenePath = "res://scenes/dev/brawl_room.tscn"
+BrawlRoomButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/BrawlRoom")
 FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
 BeatTemplate = NodePath("BeatTemplate")
 
@@ -83,6 +85,10 @@ theme_override_constants/separation = 12
 [node name="SpellRange" type="Button" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
 layout_mode = 2
 text = "Spell casting range"
+
+[node name="BrawlRoom" type="Button" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
+layout_mode = 2
+text = "Brawl room"
 
 [node name="Entries" type="VBoxContainer" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
 unique_name_in_owner = true

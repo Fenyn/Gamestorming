@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/field_pack.tscn" id="20_pack"]
 [ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="21_cut"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="22_hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/save_point.tscn" id="28_save"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_flood.tscn" id="23_flood"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_sluice.tscn" id="24_sluice"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_spill.tscn" id="25_spill"]
@@ -46,6 +47,7 @@ SpillFallScene = ExtResource("27_fall")
 TideMaterial = ExtResource("26_tide")
 RoamerScene = ExtResource("18_roamer")
 PackScene = ExtResource("20_pack")
+SavePointScene = ExtResource("28_save")
 Speakers = Dictionary[String, StringName]({
 "The Friend": &"friend",
 "The Player": &"player"

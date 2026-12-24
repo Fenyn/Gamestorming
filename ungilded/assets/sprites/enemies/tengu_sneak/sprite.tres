@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/idle_1.png" id="idle_1"]
@@ -18,6 +18,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/dust_1.png" id="dust_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/dust_2.png" id="dust_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/dust_3.png" id="dust_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/dust_4.png" id="dust_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/dust_5.png" id="dust_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_1.png" id="luck_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_2.png" id="luck_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_3.png" id="luck_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_4.png" id="luck_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_5.png" id="luck_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_6.png" id="luck_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_7.png" id="luck_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_8.png" id="luck_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tengu_sneak/luck_9.png" id="luck_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +70,50 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.3, "texture": ExtResource("dust_1")},
+{"duration": 1.6, "texture": ExtResource("dust_2")},
+{"duration": 2.0, "texture": ExtResource("dust_3")},
+{"duration": 3.0, "texture": ExtResource("dust_4")},
+{"duration": 0.4, "texture": ExtResource("dust_5")}
+],
+"loop": false,
+"name": &"dust",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("luck_1")},
+{"duration": 0.6, "texture": ExtResource("luck_2")},
+{"duration": 2.2, "texture": ExtResource("luck_3")},
+{"duration": 2.0, "texture": ExtResource("luck_4")},
+{"duration": 2.4, "texture": ExtResource("luck_5")},
+{"duration": 3.0, "texture": ExtResource("luck_6")},
+{"duration": 0.6, "texture": ExtResource("luck_7")},
+{"duration": 0.6, "texture": ExtResource("luck_8")},
+{"duration": 0.4, "texture": ExtResource("luck_9")}
+],
+"loop": false,
+"name": &"luck",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_dust"]
+script = ExtResource("clip_script")
+Keys = Array[String](["feather-fan-dustup"])
+Animation = &"dust"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_luck"]
+script = ExtResource("clip_script")
+Keys = Array[String](["eat-fortune"])
+Animation = &"luck"
+ImpactFrame = 3
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_dust"), SubResource("Clip_luck")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

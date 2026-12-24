@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=44 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -40,6 +40,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/heave_1.png" id="heave_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/heave_2.png" id="heave_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/heave_3.png" id="heave_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/heave_4.png" id="heave_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/otyugh/heave_5.png" id="heave_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -121,6 +126,17 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("heave_1")},
+{"duration": 2.6, "texture": ExtResource("heave_2")},
+{"duration": 2.2, "texture": ExtResource("heave_3")},
+{"duration": 2.8, "texture": ExtResource("heave_4")},
+{"duration": 0.4, "texture": ExtResource("heave_5")}
+],
+"loop": false,
+"name": &"heave",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -135,10 +151,17 @@ Keys = Array[String](["constrict", "held/tentacle", "held/jaws"])
 Animation = &"squeeze"
 ImpactFrame = 0
 
+[sub_resource type="Resource" id="Clip_heave"]
+script = ExtResource("clip_script")
+Keys = Array[String](["reposition"])
+Animation = &"heave"
+ImpactFrame = 2
+LeftPixels = 88
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_heave")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

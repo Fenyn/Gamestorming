@@ -326,7 +326,7 @@ static func hand(k: Kit, element: String) -> void:
 
 ## A head that flies and the trail it sheds. The runtime moves the head; the trail stays in the world.
 static func bolt_head(k: Kit, label: String, element: String, kind: String) -> Node3D:
-	var p: Array = PALETTES[element]
+	var p: Array = PALETTES.get(element, PALETTES["acid"])
 	var head: Node3D = Node3D.new()
 	head.name = label
 	k.root.add_child(head)
@@ -337,6 +337,10 @@ static func bolt_head(k: Kit, label: String, element: String, kind: String) -> N
 		k.curve(rock, "rotation", [[0, Vector3.ZERO], [0.6, Vector3(9.0, 5.0, 2.0)]])
 	elif kind in ["rock", "marble", "adamant", "boulder", "quill"]:
 		load("res://tools/vfx/spells/hd/blows.gd").thrown(k, head, kind)
+	elif kind == "bola":
+		load("res://tools/vfx/spells/hd/carries.gd").bola_head(k, head)
+	elif kind == "spat":
+		load("res://tools/vfx/spells/hd/carries.gd").spat_head(k, head, element)
 	elif kind in ["gust", "blob", "spike", "log"]:
 		load("res://tools/vfx/spells/hd/elements.gd").head(k, head, kind)
 	else:
@@ -344,7 +348,7 @@ static func bolt_head(k: Kit, label: String, element: String, kind: String) -> N
 	return head
 
 static func bolt_trail(k: Kit, head: Node3D, element: String, kind: String) -> void:
-	var p: Array = PALETTES[element]
+	var p: Array = PALETTES.get(element, PALETTES["acid"])
 	var world: Dictionary = {"stream": true, "local": false}
 	match kind:
 		"fire":
@@ -360,6 +364,10 @@ static func bolt_trail(k: Kit, head: Node3D, element: String, kind: String) -> v
 		"drop":
 			var wet: ShaderMaterial = k.shader("puff", {"ramp": Kit.ramp([[0.0, p[0]], [0.5, p[1]], [1.0, p[2]]]), "energy": 1.1, "additive": 0.0, "erode_start": 0.0, "noise_scale": 0.8, "roughness_amount": 2.2})
 			k.emit(String(head.name) + "Clot", 36, 0.0, 0.3, Vector2(0.07, 0.2), wet, world.merged({"radius": 0.07, "speed": Vector2(0.3, 1.1), "gravity": Vector3(0, -5.0, 0), "scale": [[0, 1.0], [1, 0.2]]}), head)
+		"bola":
+			load("res://tools/vfx/spells/hd/carries.gd").bola_trail(k, head)
+		"spat":
+			load("res://tools/vfx/spells/hd/carries.gd").spat_trail(k, head, element)
 		"gust", "blob", "spike", "log":
 			load("res://tools/vfx/spells/hd/elements.gd").trail(k, head, kind)
 		_:

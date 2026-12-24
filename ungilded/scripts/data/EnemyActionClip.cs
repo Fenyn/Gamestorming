@@ -28,6 +28,10 @@ public partial class EnemyActionClip : Resource
     [Export] public StringName Animation { get; set; } = "";
     /// <summary>Zero-based contact frame.</summary>
     [Export] public int ImpactFrame { get; set; }
+    /// <summary>For a dodge: the contact frame stays up until the blow it answers is swung, however long the roll takes.</summary>
+    [Export] public bool WaitsForBlow { get; set; }
+    /// <summary>The creature comes into view in this clip, so an unseen one stays unseen until it starts.</summary>
+    [Export] public bool Reveals { get; set; }
     /// <summary>For a move clip: seconds to cross one square, so a slow walk keeps its feet in place. 0 is the usual pace.</summary>
     [Export] public float StepSeconds { get; set; }
     /// <summary>One swing for all targets of the ability: only its first Strike plays the clip.</summary>

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=196 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=292 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -187,6 +187,102 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_idle_24.png" id="back_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_1.png" id="bigsting_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_2.png" id="bigsting_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_3.png" id="bigsting_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_4.png" id="bigsting_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_5.png" id="bigsting_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_6.png" id="bigsting_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_7.png" id="bigsting_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_8.png" id="bigsting_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_9.png" id="bigsting_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_10.png" id="bigsting_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_11.png" id="bigsting_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_12.png" id="bigsting_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_13.png" id="bigsting_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_14.png" id="bigsting_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_15.png" id="bigsting_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_16.png" id="bigsting_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_17.png" id="bigsting_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_18.png" id="bigsting_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_19.png" id="bigsting_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_20.png" id="bigsting_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_21.png" id="bigsting_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_22.png" id="bigsting_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_23.png" id="bigsting_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/bigsting_24.png" id="bigsting_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_1.png" id="front_bigsting_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_2.png" id="front_bigsting_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_3.png" id="front_bigsting_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_4.png" id="front_bigsting_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_5.png" id="front_bigsting_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_6.png" id="front_bigsting_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_7.png" id="front_bigsting_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_8.png" id="front_bigsting_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_9.png" id="front_bigsting_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_10.png" id="front_bigsting_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_11.png" id="front_bigsting_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_12.png" id="front_bigsting_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_13.png" id="front_bigsting_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_14.png" id="front_bigsting_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_15.png" id="front_bigsting_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_16.png" id="front_bigsting_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_17.png" id="front_bigsting_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_18.png" id="front_bigsting_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_19.png" id="front_bigsting_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_20.png" id="front_bigsting_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_21.png" id="front_bigsting_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_22.png" id="front_bigsting_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_23.png" id="front_bigsting_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/front_bigsting_24.png" id="front_bigsting_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_1.png" id="middle_bigsting_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_2.png" id="middle_bigsting_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_3.png" id="middle_bigsting_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_4.png" id="middle_bigsting_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_5.png" id="middle_bigsting_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_6.png" id="middle_bigsting_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_7.png" id="middle_bigsting_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_8.png" id="middle_bigsting_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_9.png" id="middle_bigsting_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_10.png" id="middle_bigsting_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_11.png" id="middle_bigsting_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_12.png" id="middle_bigsting_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_13.png" id="middle_bigsting_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_14.png" id="middle_bigsting_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_15.png" id="middle_bigsting_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_16.png" id="middle_bigsting_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_17.png" id="middle_bigsting_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_18.png" id="middle_bigsting_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_19.png" id="middle_bigsting_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_20.png" id="middle_bigsting_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_21.png" id="middle_bigsting_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_22.png" id="middle_bigsting_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_23.png" id="middle_bigsting_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/middle_bigsting_24.png" id="middle_bigsting_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_1.png" id="back_bigsting_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_2.png" id="back_bigsting_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_3.png" id="back_bigsting_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_4.png" id="back_bigsting_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_5.png" id="back_bigsting_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_6.png" id="back_bigsting_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_7.png" id="back_bigsting_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_8.png" id="back_bigsting_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_9.png" id="back_bigsting_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_10.png" id="back_bigsting_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_11.png" id="back_bigsting_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_12.png" id="back_bigsting_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_13.png" id="back_bigsting_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_14.png" id="back_bigsting_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_15.png" id="back_bigsting_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_16.png" id="back_bigsting_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_17.png" id="back_bigsting_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_18.png" id="back_bigsting_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_19.png" id="back_bigsting_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_20.png" id="back_bigsting_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_21.png" id="back_bigsting_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_22.png" id="back_bigsting_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_23.png" id="back_bigsting_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wasp_swarm/back_bigsting_24.png" id="back_bigsting_24"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -253,6 +349,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("bigsting_1")},
+{"duration": 1.0, "texture": ExtResource("bigsting_2")},
+{"duration": 1.0, "texture": ExtResource("bigsting_3")},
+{"duration": 1.0, "texture": ExtResource("bigsting_4")},
+{"duration": 1.0, "texture": ExtResource("bigsting_5")},
+{"duration": 1.0, "texture": ExtResource("bigsting_6")},
+{"duration": 1.0, "texture": ExtResource("bigsting_7")},
+{"duration": 1.0, "texture": ExtResource("bigsting_8")},
+{"duration": 1.0, "texture": ExtResource("bigsting_9")},
+{"duration": 1.0, "texture": ExtResource("bigsting_10")},
+{"duration": 1.0, "texture": ExtResource("bigsting_11")},
+{"duration": 1.0, "texture": ExtResource("bigsting_12")},
+{"duration": 1.0, "texture": ExtResource("bigsting_13")},
+{"duration": 1.0, "texture": ExtResource("bigsting_14")},
+{"duration": 1.0, "texture": ExtResource("bigsting_15")},
+{"duration": 1.0, "texture": ExtResource("bigsting_16")},
+{"duration": 1.0, "texture": ExtResource("bigsting_17")},
+{"duration": 1.0, "texture": ExtResource("bigsting_18")},
+{"duration": 1.0, "texture": ExtResource("bigsting_19")},
+{"duration": 1.0, "texture": ExtResource("bigsting_20")},
+{"duration": 1.0, "texture": ExtResource("bigsting_21")},
+{"duration": 1.0, "texture": ExtResource("bigsting_22")},
+{"duration": 1.0, "texture": ExtResource("bigsting_23")},
+{"duration": 1.0, "texture": ExtResource("bigsting_24")}
+],
+"loop": false,
+"name": &"bigsting",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="front_frames"]
@@ -320,6 +446,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_bigsting_1")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_2")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_3")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_4")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_5")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_6")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_7")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_8")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_9")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_10")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_11")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_12")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_13")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_14")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_15")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_16")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_17")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_18")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_19")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_20")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_21")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_22")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_23")},
+{"duration": 1.0, "texture": ExtResource("front_bigsting_24")}
+],
+"loop": false,
+"name": &"bigsting",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="middle_frames"]
@@ -387,6 +543,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_1")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_2")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_3")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_4")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_5")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_6")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_7")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_8")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_9")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_10")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_11")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_12")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_13")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_14")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_15")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_16")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_17")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_18")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_19")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_20")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_21")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_22")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_23")},
+{"duration": 1.0, "texture": ExtResource("middle_bigsting_24")}
+],
+"loop": false,
+"name": &"bigsting",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="back_frames"]
@@ -454,6 +640,36 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_bigsting_1")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_2")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_3")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_4")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_5")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_6")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_7")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_8")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_9")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_10")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_11")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_12")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_13")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_14")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_15")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_16")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_17")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_18")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_19")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_20")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_21")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_22")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_23")},
+{"duration": 1.0, "texture": ExtResource("back_bigsting_24")}
+],
+"loop": false,
+"name": &"bigsting",
+"speed": 12.0
 }]
 
 [sub_resource type="Resource" id="front"]
@@ -474,17 +690,17 @@ Frames = SubResource("back_frames")
 Forward = -0.06
 FootMarginPixels = 24.0
 
-[sub_resource type="Resource" id="Clip_attack"]
+[sub_resource type="Resource" id="Clip_bigsting"]
 script = ExtResource("clip_script")
 Keys = Array[String](["swarming-stings"])
-Animation = &"attack"
-ImpactFrame = 7
+Animation = &"bigsting"
+ImpactFrame = 11
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_attack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_bigsting")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

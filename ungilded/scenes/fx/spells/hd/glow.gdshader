@@ -18,7 +18,7 @@ void vertex() {
 	if (face_camera) {
 		vec2 size = vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz));
 		vec4 centre = VIEW_MATRIX * vec4(MODEL_MATRIX[3].xyz, 1.0);
-		centre.z += camera_pull;
+		centre.xyz += normalize(-centre.xyz) * camera_pull;
 		MODELVIEW_MATRIX = mat4(vec4(1, 0, 0, 0), vec4(0, 1, 0, 0), vec4(0, 0, 1, 0), centre);
 		VERTEX = vec3(VERTEX.xy * size, 0.0);
 	}

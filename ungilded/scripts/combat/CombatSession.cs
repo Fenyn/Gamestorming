@@ -192,7 +192,7 @@ public sealed partial class CombatSession
         Grid = setup.Layout != null
             ? PF2e.MapGen.MapLayoutGridBuilder.Build(setup.Layout)
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
-        Grid.IsFilthy = setup.BiomeId == Content.SewerBoard.BiomeId;
+        Grid.IsFilthy = Grid.IsUnderground = setup.BiomeId == Content.SewerBoard.BiomeId;
         foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
         // A brazier fills its square for movement. Its tile stays flat floor with no cover flag, so
         // lines of sight and effect pass over it (GridSpatialRules, AreaLineOfEffect).
@@ -226,6 +226,7 @@ public sealed partial class CombatSession
         _fixedInitiative = setup.FixedInitiative;
         _playOutDownedRounds = setup.PlayOutDownedRounds;
         _runtime.DiseasesThatLastDays = setup.DiseasesThatLastDays;
+        _runtime.LightsCanGoOut = setup.LightsCanGoOut;
         _runtime.TeamSparedWhenDown = 1;
         WireRecallKnowledge();
 

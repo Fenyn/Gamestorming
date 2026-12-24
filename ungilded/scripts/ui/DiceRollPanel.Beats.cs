@@ -66,6 +66,7 @@ public partial class DiceRollPanel
     private void FadeAway()
     {
         _resting = false;
+        _fading = true;
         _tween?.Kill();
         _tween = NewTween();
         _tween.TweenProperty(this, "modulate:a", 0f, FadeSeconds);
@@ -78,6 +79,7 @@ public partial class DiceRollPanel
         if (_hold == HoldKind.Paused) _hold = HoldKind.Reshown;
         _current = null;
         _phase = Phase.Idle;
+        _fading = false;
         ResultShowing = false;
         Visible = false;
         _tween = null;

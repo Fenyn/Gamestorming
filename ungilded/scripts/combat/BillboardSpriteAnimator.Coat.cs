@@ -22,9 +22,16 @@ public partial class BillboardSpriteAnimator
     /// <summary>The effect is on the creature. The colour waits for the ability's clip to reach it.</summary>
     public void SetCoat(bool active)
     {
-        if (_coatActive && !active) _coatShown = false;
+        if (_coatActive == active) return;
+        if (!active) _coatShown = false;
         _coatActive = active;
+        if (_enemyDefinition?.CoatFrames == null || Frozen || !_enemyAnimation.Swap(Pages(_enemyAnimation.Animation))) return;
+        ApplyEnemyTexture();
     }
+
+    /// <summary>The pages a clip is drawn from: the second set while the effect lasts, once its own clip has begun.</summary>
+    private SpriteFrames? Pages(StringName clip)
+        => _coatActive && _coatShown && _enemyDefinition?.CoatFrames is { } coat && coat.HasAnimation(clip) ? coat : _enemyDefinition?.Frames;
 
     private void ConfigureCoat()
     {

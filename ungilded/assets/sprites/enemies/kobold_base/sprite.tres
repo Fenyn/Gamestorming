@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/base.png" id="frame_0"]
@@ -21,6 +21,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_1.png" id="trap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_2.png" id="trap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_3.png" id="trap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_4.png" id="trap_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_5.png" id="trap_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_6.png" id="trap_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/trap_7.png" id="trap_7"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/scamper_1.png" id="scamper_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/scamper_2.png" id="scamper_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/scamper_3.png" id="scamper_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/kobold_base/scamper_4.png" id="scamper_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -56,16 +68,54 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("trap_1")},
+{"duration": 1.8, "texture": ExtResource("trap_2")},
+{"duration": 1.8, "texture": ExtResource("trap_3")},
+{"duration": 2.0, "texture": ExtResource("trap_4")},
+{"duration": 1.6, "texture": ExtResource("trap_5")},
+{"duration": 2.2, "texture": ExtResource("trap_6")},
+{"duration": 0.4, "texture": ExtResource("trap_7")}
+],
+"loop": false,
+"name": &"trap",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2, "texture": ExtResource("scamper_1")},
+{"duration": 1.8, "texture": ExtResource("scamper_2")},
+{"duration": 3, "texture": ExtResource("scamper_3")},
+{"duration": 1.8, "texture": ExtResource("scamper_4")}
+],
+"loop": true,
+"name": &"scamper",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_trap"]
+script = ExtResource("clip_script")
+Keys = Array[String](["construct-trap"])
+Animation = &"trap"
+ImpactFrame = 3
+
+[sub_resource type="Resource" id="Clip_scamper"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/scamper"])
+Animation = &"scamper"
+ImpactFrame = 0
+LeftPixels = 16
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_trap"), SubResource("Clip_scamper")])
 IdleAnimation = &"rest"
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 6.0
 FacesRight = true
 AttackEffect = ExtResource("attack_effect")
+GroundAnchorX = 32.0
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=59 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/idle_1.png" id="idle_1"]
@@ -47,6 +47,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel_1.png" id="wheel_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel_2.png" id="wheel_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel_3.png" id="wheel_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel_4.png" id="wheel_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel2_1.png" id="wheel2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel2_2.png" id="wheel2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zephyr_hawk/wheel2_3.png" id="wheel2_3"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +121,43 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("wheel_1")},
+{"duration": 1.4, "texture": ExtResource("wheel_2")},
+{"duration": 3.0, "texture": ExtResource("wheel_3")},
+{"duration": 0.3, "texture": ExtResource("wheel_4")}
+],
+"loop": false,
+"name": &"wheel",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("wheel2_1")},
+{"duration": 2.0, "texture": ExtResource("wheel2_2")},
+{"duration": 0.4, "texture": ExtResource("wheel2_3")}
+],
+"loop": false,
+"name": &"wheel2",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_wheel"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/circling-attack"])
+Animation = &"wheel"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_wheel2"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/circling-attack/2"])
+Animation = &"wheel2"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_wheel"), SubResource("Clip_wheel2")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

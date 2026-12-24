@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/idle_1.png" id="idle_1"]
@@ -18,6 +18,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/stick_1.png" id="stick_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/stick_2.png" id="stick_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/stick_3.png" id="stick_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/stick_4.png" id="stick_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_brute/stick_5.png" id="stick_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +61,30 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.6, "texture": ExtResource("stick_1")},
+{"duration": 2.4, "texture": ExtResource("stick_2")},
+{"duration": 3.0, "texture": ExtResource("stick_3")},
+{"duration": 3.0, "texture": ExtResource("stick_4")},
+{"duration": 0.4, "texture": ExtResource("stick_5")}
+],
+"loop": false,
+"name": &"stick",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_stick"]
+script = ExtResource("clip_script")
+Keys = Array[String](["blood-frenzy"])
+Animation = &"stick"
+ImpactFrame = 2
+LeftPixels = 12
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_stick")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

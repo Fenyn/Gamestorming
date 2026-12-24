@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/idle_1.png" id="idle_1"]
@@ -53,6 +53,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_4.png" id="shroud_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_5.png" id="shroud_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_1.png" id="fish_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_2.png" id="fish_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_3.png" id="fish_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_4.png" id="fish_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_5.png" id="fish_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -130,6 +135,17 @@ animations = [{
 "loop": false,
 "name": &"shroud",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("fish_1")},
+{"duration": 2.6, "texture": ExtResource("fish_2")},
+{"duration": 2.2, "texture": ExtResource("fish_3")},
+{"duration": 2.8, "texture": ExtResource("fish_4")},
+{"duration": 0.4, "texture": ExtResource("fish_5")}
+],
+"loop": false,
+"name": &"fish",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_shroud"]
@@ -138,10 +154,16 @@ Keys = Array[String](["shadowcloak"])
 Animation = &"shroud"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_fish"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/shadow-chain"])
+Animation = &"fish"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shroud")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shroud"), SubResource("Clip_fish")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

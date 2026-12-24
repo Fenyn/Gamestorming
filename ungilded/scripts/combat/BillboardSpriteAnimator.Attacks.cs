@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Ungilded.Data;
 
@@ -41,6 +42,21 @@ public partial class BillboardSpriteAnimator
         && _enemyDefinition?.ActionClip(EnemyActionClip.MovePrefix + ability) != null
         && _enemyDefinition.ActionClip(EnemyActionClip.HeldPrefix + CreatureSlug.Normalize(strike)) != null;
 
+    /// <summary>The longest a dodge waits for the blow it answers.</summary>
+    [Export] public double BlowWaitSeconds { get; set; } = 6;
+    private double _blowWait;
+
+    /// <summary>The blow is on its way: a dodge that waits for it goes on.</summary>
+    public void BlowComes() => _blowWait = 0;
+
+    private bool WaitForBlow(double delta)
+    {
+        if (_blowWait <= 0 || !_enemyActing || _actionClip is not { WaitsForBlow: true } clip || _enemyAnimation.Animation != clip.Animation
+            || _enemyAnimation.FrameIndex < clip.ImpactFrame) return false;
+        _blowWait -= delta;
+        return true;
+    }
+
     /// <summary>The ability whose single swing is done. Its Strikes at further targets show no new one until it is used again.</summary>
     private string _swung = "";
     /// <summary>Strikes shown since the ability began.</summary>
@@ -60,6 +76,9 @@ public partial class BillboardSpriteAnimator
         if (played && Grabs(abilityId)) { _gripShown = true; _gripWait = GripWaitSeconds; }
         return played;
     }
+
+    /// <summary>True when the art has a clip in which the creature comes into view.</summary>
+    public bool ComesIntoView => !_isHero && _enemyDefinition is { } art && art.ActionClips.Any(c => c.Reveals);
 
     /// <summary>True for Grab, and for an ability of its own that plays the same clip.</summary>
     private bool Grabs(string abilityId) =>
@@ -167,6 +186,7 @@ public partial class BillboardSpriteAnimator
         if (_isHero || Frozen || _enemyDefinition?.ActionClip(keys) is not { } clip
             || !PlayStrike(clip.Animation, clip.ImpactFrame, out impactDelay)) return false;
         _actionClip = clip;
+        _blowWait = clip.WaitsForBlow ? BlowWaitSeconds : 0;
         return true;
     }
 
@@ -229,7 +249,7 @@ public partial class BillboardSpriteAnimator
         _actionClip = null;
         // A new strike restarts its wind-up, even if the previous recovery is still playing.
         _hurtSpeed = 1;
-        _enemyActing = _enemyAnimation.Play(frames, name);
+        _enemyActing = _enemyAnimation.Play(Pages(name), name);
         ApplyEnemyTexture();
         return _enemyActing;
     }
@@ -243,7 +263,7 @@ public partial class BillboardSpriteAnimator
         if (_isHero || Frozen || _gripShown || Lying != LyingPose.None || pace <= 0 || _enemyDefinition is not { Frames: { } frames } definition) return false;
         var name = definition.HurtAnimation;
         if (!frames.HasAnimation(name) || frames.GetAnimationLoop(name) || frames.GetAnimationSpeed(name) <= 0
-            || !_enemyAnimation.Play(frames, name)) return false;
+            || !_enemyAnimation.Play(Pages(name), name)) return false;
         _hurtSpeed = 1 / pace;
         _enemyActing = true;
         ApplyEnemyTexture();

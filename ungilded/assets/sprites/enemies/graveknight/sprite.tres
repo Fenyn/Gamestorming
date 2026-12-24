@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/idle_1.png" id="idle_1"]
@@ -47,18 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/hurt_8.png" id="hurt_8"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_1.png" id="blast_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_2.png" id="blast_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_3.png" id="blast_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_4.png" id="blast_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_5.png" id="blast_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_6.png" id="blast_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_7.png" id="blast_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_8.png" id="blast_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_9.png" id="blast_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_10.png" id="blast_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_11.png" id="blast_11"]
-[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -127,17 +121,11 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1, "texture": ExtResource("blast_1")},
-{"duration": 1.7, "texture": ExtResource("blast_2")},
-{"duration": 0.5, "texture": ExtResource("blast_3")},
-{"duration": 1.1, "texture": ExtResource("blast_4")},
-{"duration": 1, "texture": ExtResource("blast_5")},
-{"duration": 1, "texture": ExtResource("blast_6")},
-{"duration": 1, "texture": ExtResource("blast_7")},
-{"duration": 1.1, "texture": ExtResource("blast_8")},
-{"duration": 1, "texture": ExtResource("blast_9")},
-{"duration": 0.8, "texture": ExtResource("blast_10")},
-{"duration": 0.4, "texture": ExtResource("blast_11")}
+{"duration": 1.6, "texture": ExtResource("blast_1")},
+{"duration": 0.9, "texture": ExtResource("blast_2")},
+{"duration": 3.2, "texture": ExtResource("blast_3")},
+{"duration": 1.6, "texture": ExtResource("blast_4")},
+{"duration": 0.4, "texture": ExtResource("blast_5")}
 ],
 "loop": false,
 "name": &"blast",
@@ -148,7 +136,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["devastating-blast"])
 Animation = &"blast"
-ImpactFrame = 3
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")

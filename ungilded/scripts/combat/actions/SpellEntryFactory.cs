@@ -7,6 +7,7 @@ using PF2e.Data;
 using PF2e.Spellcasting;
 using PF2e.Spellcasting.Compulsion;
 using PF2e.Spellcasting.Reactions;
+using PF2e.Utilities;
 
 namespace Ungilded.Combat;
 
@@ -121,7 +122,7 @@ internal static class SpellEntryFactory
         ICharacter c, SpellCastAction spell, bool isCantrip, int actions, bool baseCan,
         SpellCostVariant? variant, int variantIndex, string slotsText, TargetResolver targets)
     {
-        int cost = variant?.ActionCost ?? spell.ActionCostCount;
+        int cost = (variant?.ActionCost ?? spell.ActionCostCount) + SpeechRules.ExtraActions(spell, c);
         if (variant != null && spell.SupportsIsolatedExecution) baseCan = spell.CreateExecution(variant).CanPerform(c);
         bool hasTargets = HasTargets(targets(spell.SpellId, variantIndex));
         string? compelled = CompulsionRules.Restriction(c, spell);

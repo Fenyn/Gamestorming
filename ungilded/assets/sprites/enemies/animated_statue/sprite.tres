@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/idle_1.png" id="idle_1"]
@@ -18,16 +18,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hurt_4.png" id="hurt_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hold_2.png" id="hold_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hold_3.png" id="hold_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/hold_4.png" id="hold_4"]
-[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/held_1.png" id="held_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/held_2.png" id="held_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/held_3.png" id="held_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/held_4.png" id="held_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/held_5.png" id="held_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/squeeze_1.png" id="squeeze_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/squeeze_2.png" id="squeeze_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/animated_statue/squeeze_3.png" id="squeeze_3"]
@@ -73,38 +71,36 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1, "texture": ExtResource("hold_1")},
-{"duration": 0.8, "texture": ExtResource("hold_2")},
-{"duration": 1.1, "texture": ExtResource("hold_3")},
-{"duration": 1, "texture": ExtResource("hold_4")}
+{"duration": 1.2, "texture": ExtResource("hold_1")},
+{"duration": 2.6, "texture": ExtResource("hold_2")},
+{"duration": 1.6, "texture": ExtResource("hold_3")}
 ],
 "loop": false,
 "name": &"hold",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 5, "texture": ExtResource("held_1")},
+{"duration": 16, "texture": ExtResource("held_1")},
 {"duration": 3, "texture": ExtResource("held_2")},
-{"duration": 1, "texture": ExtResource("held_3")},
-{"duration": 3, "texture": ExtResource("held_4")},
-{"duration": 5, "texture": ExtResource("held_5")}
+{"duration": 9, "texture": ExtResource("held_3")},
+{"duration": 3, "texture": ExtResource("held_4")}
 ],
 "loop": true,
 "name": &"held",
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.2, "texture": ExtResource("squeeze_1")},
-{"duration": 1.4, "texture": ExtResource("squeeze_2")},
-{"duration": 0.9, "texture": ExtResource("squeeze_3")}
+{"duration": 1.0, "texture": ExtResource("squeeze_1")},
+{"duration": 2.4, "texture": ExtResource("squeeze_2")},
+{"duration": 1.0, "texture": ExtResource("squeeze_3")}
 ],
 "loop": false,
 "name": &"squeeze",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("release_1")},
-{"duration": 0.9, "texture": ExtResource("release_2")},
+{"duration": 1.8, "texture": ExtResource("release_1")},
+{"duration": 1.1, "texture": ExtResource("release_2")},
 {"duration": 0.5, "texture": ExtResource("release_3")}
 ],
 "loop": false,
@@ -116,7 +112,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["grab"])
 Animation = &"hold"
-ImpactFrame = 2
+ImpactFrame = 1
 
 [sub_resource type="Resource" id="Clip_squeeze"]
 script = ExtResource("clip_script")

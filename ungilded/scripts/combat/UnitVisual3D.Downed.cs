@@ -17,4 +17,10 @@ public partial class UnitVisual3D
         bool stillDown = _sprite.Lying != LyingPose.None && _character.Conditions?.HasCondition(Condition.Prone) == true;
         _sprite.SetLying(asleep ? LyingPose.Unconscious : stillDown ? LyingPose.Awake : LyingPose.None);
     }
+
+    /// <summary>Stand as a statue while petrified. A dead hero keeps the picture it died with.</summary>
+    public void ShowStone(bool petrified)
+    {
+        if (_isHero && !_dead) _sprite.SetStone(petrified);
+    }
 }

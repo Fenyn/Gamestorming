@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=43 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=49 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/idle_1.png" id="idle_1"]
@@ -39,6 +39,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/charge_10.png" id="charge_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/charge_11.png" id="charge_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/charge_12.png" id="charge_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/land_1.png" id="land_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/land_2.png" id="land_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/land_3.png" id="land_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/land_4.png" id="land_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/catfolk_pouncer/land_5.png" id="land_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -108,6 +113,17 @@ animations = [{
 "loop": false,
 "name": &"charge",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("land_1")},
+{"duration": 1.6, "texture": ExtResource("land_2")},
+{"duration": 2.2, "texture": ExtResource("land_3")},
+{"duration": 3.4, "texture": ExtResource("land_4")},
+{"duration": 0.4, "texture": ExtResource("land_5")}
+],
+"loop": false,
+"name": &"land",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -123,10 +139,17 @@ Animation = &"charge"
 ImpactFrame = 3
 LeftPixels = 4
 
+[sub_resource type="Resource" id="Clip_land"]
+script = ExtResource("clip_script")
+Keys = Array[String](["cats-luck"])
+Animation = &"land"
+ImpactFrame = 2
+LeftPixels = 48
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge"), SubResource("Clip_land")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

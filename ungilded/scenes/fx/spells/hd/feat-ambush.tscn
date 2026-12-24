@@ -1180,7 +1180,7 @@ tracks/18/keys = {
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("@MeshInstance3D@42:material_override:shader_parameter/amount")
+tracks/19/path = NodePath("@MeshInstance3D@45:material_override:shader_parameter/amount")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
@@ -1192,7 +1192,7 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("@OmniLight3D@43:light_energy")
+tracks/20/path = NodePath("@OmniLight3D@46:light_energy")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
@@ -1543,13 +1543,13 @@ _data = {
 &"play": SubResource("Animation_x2vpp")
 }
 
-[node name="FeatAmbush" type="Node3D" unique_id=781781305 node_paths=PackedStringArray("Effect")]
+[node name="FeatAmbush" type="Node3D" unique_id=1134169314 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_aqe1d")
 Family = "feat-ambush"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Column"), NodePath("Effect/Crown"), NodePath("Effect/Drops0")])
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
-Lights = Array[NodePath]([NodePath("Effect/@OmniLight3D@43")])
+Lights = Array[NodePath]([NodePath("Effect/@OmniLight3D@46")])
 Beats = Array[Vector2]([Vector2(0.06, 0.6)])
 HoldSeconds = 0.09
 Shove = 0.12
@@ -1558,23 +1558,23 @@ FlashSeconds = 0.06
 Veil = 0.3
 Lifetime = 1.95
 
-[node name="Effect" type="Node3D" parent="." unique_id=1870654164]
+[node name="Effect" type="Node3D" parent="." unique_id=1422316202]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=153392966]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=783225600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_7bx70")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_urdcg")
 
-[node name="Pattern" type="MeshInstance3D" parent="Effect" unique_id=737288932]
+[node name="Pattern" type="MeshInstance3D" parent="Effect" unique_id=987531509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("ShaderMaterial_h0ds6")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_f8txy")
 
-[node name="Column" type="GPUParticles3D" parent="Effect" unique_id=657303131]
+[node name="Column" type="GPUParticles3D" parent="Effect" unique_id=1571479692]
 material_override = SubResource("ShaderMaterial_ynbk5")
 emitting = false
 amount = 40
@@ -1590,7 +1590,7 @@ draw_pass_1 = SubResource("QuadMesh_d5bft")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Crown" type="GPUParticles3D" parent="Effect" unique_id=1826318259]
+[node name="Crown" type="GPUParticles3D" parent="Effect" unique_id=578386960]
 material_override = SubResource("ShaderMaterial_mee6q")
 emitting = false
 amount = 40
@@ -1606,220 +1606,220 @@ draw_pass_1 = SubResource("QuadMesh_35j53")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Ripple0" type="MeshInstance3D" parent="Effect" unique_id=2126895013]
+[node name="Ripple0" type="MeshInstance3D" parent="Effect" unique_id=1518567475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 material_override = SubResource("ShaderMaterial_yxgqr")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_stq8f")
 
-[node name="Ripple1" type="MeshInstance3D" parent="Effect" unique_id=1391589311]
+[node name="Ripple1" type="MeshInstance3D" parent="Effect" unique_id=287853446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 material_override = SubResource("ShaderMaterial_wwro0")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_7pdh8")
 
-[node name="Up0" type="MeshInstance3D" parent="Effect" unique_id=184181299]
+[node name="Up0" type="MeshInstance3D" parent="Effect" unique_id=1442239171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 material_override = SubResource("ShaderMaterial_rgvgx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_nfryy")
 
-[node name="Up1" type="MeshInstance3D" parent="Effect" unique_id=1275627009]
+[node name="Up1" type="MeshInstance3D" parent="Effect" unique_id=696977868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 material_override = SubResource("ShaderMaterial_elbja")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_lrxvw")
 
-[node name="Up2" type="MeshInstance3D" parent="Effect" unique_id=831033972]
+[node name="Up2" type="MeshInstance3D" parent="Effect" unique_id=1753909389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 material_override = SubResource("ShaderMaterial_tloxi")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_kyx83")
 
-[node name="Up3" type="MeshInstance3D" parent="Effect" unique_id=1426246973]
+[node name="Up3" type="MeshInstance3D" parent="Effect" unique_id=52753784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 material_override = SubResource("ShaderMaterial_m3c3t")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_4fsg5")
 
-[node name="@MeshInstance3D@42" type="MeshInstance3D" parent="Effect" unique_id=1444818400]
+[node name="@MeshInstance3D@45" type="MeshInstance3D" parent="Effect" unique_id=1255541854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_3qnbu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_my5ea")
 
-[node name="@OmniLight3D@43" type="OmniLight3D" parent="Effect" unique_id=1040295258]
+[node name="@OmniLight3D@46" type="OmniLight3D" parent="Effect" unique_id=1545217354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
 light_color = Color(0.91999996, 0.164, 0.164, 1)
 light_energy = 0.0
 omni_range = 2.47
 omni_attenuation = 0.9
 
-[node name="Head" type="Node3D" parent="Effect" unique_id=332958318]
+[node name="Head" type="Node3D" parent="Effect" unique_id=917497438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.15)
 
-[node name="Hinge0" type="Node3D" parent="Effect/Head" unique_id=975584389]
+[node name="Hinge0" type="Node3D" parent="Effect/Head" unique_id=2014447807]
 
-[node name="Row" type="Node3D" parent="Effect/Head/Hinge0" unique_id=1243961343]
+[node name="Row" type="Node3D" parent="Effect/Head/Hinge0" unique_id=1112018124]
 
-[node name="Tooth00" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1673436555]
+[node name="Tooth00" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1457601242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_v0rgs")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_y2lbe")
 
-[node name="Tooth01" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=2009536246]
+[node name="Tooth01" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=151030557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_bnhim")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8d78w")
 
-[node name="Tooth02" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=712448298]
+[node name="Tooth02" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=234364334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_a8ja4")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_qac88")
 
-[node name="Tooth03" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1641064779]
+[node name="Tooth03" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=957611253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_tmtf6")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_1qisp")
 
-[node name="Tooth04" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1232074568]
+[node name="Tooth04" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1750058968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7962796e-17, 0, 0.62)
 material_override = SubResource("ShaderMaterial_gxr5h")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_yyg42")
 
-[node name="Tooth05" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1398057902]
+[node name="Tooth05" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1552385947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_yf23g")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_kcqf3")
 
-[node name="Tooth06" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1102430437]
+[node name="Tooth06" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=848739181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_dybgn")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_rb5rc")
 
-[node name="Tooth07" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=704667876]
+[node name="Tooth07" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=229526852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_6wnph")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_7ydph")
 
-[node name="Tooth08" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1674381918]
+[node name="Tooth08" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1101820081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_7u5rt")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_j04bk")
 
-[node name="Gum0" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=1793871777]
+[node name="Gum0" type="MeshInstance3D" parent="Effect/Head/Hinge0/Row" unique_id=774644503]
 material_override = SubResource("ShaderMaterial_vyffy")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_gbb0d")
 
-[node name="Hinge1" type="Node3D" parent="Effect/Head" unique_id=674014554]
+[node name="Hinge1" type="Node3D" parent="Effect/Head" unique_id=235439711]
 
-[node name="Row" type="Node3D" parent="Effect/Head/Hinge1" unique_id=979128225]
+[node name="Row" type="Node3D" parent="Effect/Head/Hinge1" unique_id=441747661]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Tooth10" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1142544652]
+[node name="Tooth10" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1708970982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_j13xb")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_5cl64")
 
-[node name="Tooth11" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=487371386]
+[node name="Tooth11" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=898642728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_i1kc7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_p2je7")
 
-[node name="Tooth12" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=228510693]
+[node name="Tooth12" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1638589983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_kx3ke")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_1uy3k")
 
-[node name="Tooth13" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1413535366]
+[node name="Tooth13" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1659446802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_w2rs2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_5dgg4")
 
-[node name="Tooth14" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=728605681]
+[node name="Tooth14" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=583153512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7962796e-17, 0, 0.62)
 material_override = SubResource("ShaderMaterial_g2645")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4kadm")
 
-[node name="Tooth15" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=429710093]
+[node name="Tooth15" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1855588987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25857207, 0, 0.5635073)
 material_override = SubResource("ShaderMaterial_tauyp")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ikrfb")
 
-[node name="Tooth16" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=115224560]
+[node name="Tooth16" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=188332854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47002342, 0, 0.4043241)
 material_override = SubResource("ShaderMaterial_073ku")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_da58g")
 
-[node name="Tooth17" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=2086917129]
+[node name="Tooth17" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=305309585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59582025, 0, 0.17145912)
 material_override = SubResource("ShaderMaterial_jlr1x")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8eh6i")
 
-[node name="Tooth18" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1794403404]
+[node name="Tooth18" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=7771904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61303806, 0, -0.09265164)
 material_override = SubResource("ShaderMaterial_tm05b")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_d3rjr")
 
-[node name="Gum1" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1976840251]
+[node name="Gum1" type="MeshInstance3D" parent="Effect/Head/Hinge1/Row" unique_id=1300370124]
 material_override = SubResource("ShaderMaterial_uk07r")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_v5qe7")
 
-[node name="Snap0" type="MeshInstance3D" parent="Effect" unique_id=1962067813]
+[node name="Snap0" type="MeshInstance3D" parent="Effect" unique_id=1009332500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 material_override = SubResource("ShaderMaterial_wqpr7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_pg24u")
 
-[node name="Drops0" type="GPUParticles3D" parent="Effect" unique_id=1949243046]
+[node name="Drops0" type="GPUParticles3D" parent="Effect" unique_id=219966973]
 material_override = SubResource("ShaderMaterial_unndq")
 emitting = false
 amount = 22
@@ -1835,12 +1835,12 @@ draw_pass_1 = SubResource("QuadMesh_wy84h")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Pool" type="MeshInstance3D" parent="Effect" unique_id=1090462357]
+[node name="Pool" type="MeshInstance3D" parent="Effect" unique_id=1874645608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_kh588")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_60aer")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2122112695]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1798870093]
 libraries/ = SubResource("AnimationLibrary_b6y36")

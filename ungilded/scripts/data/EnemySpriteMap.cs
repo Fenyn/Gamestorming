@@ -363,6 +363,7 @@ public static class EnemySpriteMap
             : ResourceLoader.Exists(path) ? LoadOnThreads(path) : null;
         if (definition is { Rows.Count: > 0 }) foreach (var row in definition.Rows) SpriteNormalPages.Preload(row.Frames);
         else SpriteNormalPages.Preload(definition?.Frames);
+        if (definition?.CoatFrames is { } coat) SpriteNormalPages.Preload(coat);
         Definitions[folder] = definition;
         return definition;
     }

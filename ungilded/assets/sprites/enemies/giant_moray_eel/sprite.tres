@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=89 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/idle_1.png" id="idle_1"]
@@ -63,6 +63,23 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/throat_1.png" id="throat_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/throat_2.png" id="throat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/throat_3.png" id="throat_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/throat_4.png" id="throat_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/throat_5.png" id="throat_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/box_1.png" id="box_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/box_2.png" id="box_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_1.png" id="lid_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_2.png" id="lid_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3.png" id="lid_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_4.png" id="lid_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_1.png" id="knot_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_2.png" id="knot_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_3.png" id="knot_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_4.png" id="knot_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_5.png" id="knot_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -168,6 +185,53 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("throat_1")},
+{"duration": 2.2, "texture": ExtResource("throat_2")},
+{"duration": 2.0, "texture": ExtResource("throat_3")},
+{"duration": 2.8, "texture": ExtResource("throat_4")},
+{"duration": 0.4, "texture": ExtResource("throat_5")}
+],
+"loop": false,
+"name": &"throat",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.6, "texture": ExtResource("box_1")},
+{"duration": 0.1, "texture": ExtResource("box_2")}
+],
+"loop": false,
+"name": &"box",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 6, "texture": ExtResource("run_1")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("lid_1")},
+{"duration": 2.4, "texture": ExtResource("lid_2")},
+{"duration": 3.2, "texture": ExtResource("lid_3")},
+{"duration": 0.4, "texture": ExtResource("lid_4")}
+],
+"loop": false,
+"name": &"lid",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("knot_1")},
+{"duration": 2.8, "texture": ExtResource("knot_2")},
+{"duration": 3.2, "texture": ExtResource("knot_3")},
+{"duration": 3.4, "texture": ExtResource("knot_4")},
+{"duration": 0.4, "texture": ExtResource("knot_5")}
+],
+"loop": false,
+"name": &"knot",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -182,10 +246,42 @@ Keys = Array[String](["constrict", "held/jaws"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_throat"]
+script = ExtResource("clip_script")
+Keys = Array[String](["pharyngeal-jaws"])
+Animation = &"throat"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_box"]
+script = ExtResource("clip_script")
+Keys = Array[String](["ambush"])
+Animation = &"box"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/ambush"])
+Animation = &"run"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_lid"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/ambush"])
+Animation = &"lid"
+ImpactFrame = 1
+LeftPixels = 48
+
+[sub_resource type="Resource" id="Clip_knot"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swallow-whole"])
+Animation = &"knot"
+ImpactFrame = 0
+LeftPixels = 36
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_throat"), SubResource("Clip_box"), SubResource("Clip_run"), SubResource("Clip_lid"), SubResource("Clip_knot")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

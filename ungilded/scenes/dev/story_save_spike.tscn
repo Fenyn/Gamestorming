@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/StorySaveSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="2_prologue"]
+[ext_resource type="PackedScene" path="res://scenes/story/title.tscn" id="3_title"]
+
+[node name="StorySaveSpike" type="Node"]
+script = ExtResource("1_spike")
+PrologueScene = ExtResource("2_prologue")
+TitleScene = ExtResource("3_title")

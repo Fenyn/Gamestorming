@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=27 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/idle_1.png" id="idle_1"]
@@ -24,6 +24,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_6.png" id="tail_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_7.png" id="tail_7"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_1.png" id="disarm_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_2.png" id="disarm_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_3.png" id="disarm_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_4.png" id="disarm_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_5.png" id="disarm_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -72,6 +77,17 @@ animations = [{
 "loop": false,
 "name": &"tail",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("disarm_1")},
+{"duration": 1.8, "texture": ExtResource("disarm_2")},
+{"duration": 1.8, "texture": ExtResource("disarm_3")},
+{"duration": 3.0, "texture": ExtResource("disarm_4")},
+{"duration": 0.4, "texture": ExtResource("disarm_5")}
+],
+"loop": false,
+"name": &"disarm",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_tail"]
@@ -81,10 +97,16 @@ Animation = &"tail"
 ImpactFrame = 2
 LeftPixels = 4
 
+[sub_resource type="Resource" id="Clip_disarm"]
+script = ExtResource("clip_script")
+Keys = Array[String](["antenna-disarm"])
+Animation = &"disarm"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tail")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tail"), SubResource("Clip_disarm")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

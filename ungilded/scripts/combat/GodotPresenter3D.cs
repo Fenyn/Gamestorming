@@ -282,6 +282,7 @@ public sealed partial class GodotPresenter3D
                         attacker.FlashAttack();
                     }
                 }
+                if (TryGet(evt.Target, out var dodger)) dodger.BlowComes();
                 // The clip's STRIKE frame keeps the clip's own time, or the spark would trail the bite.
                 await Delay(gate, paced: !clipGate);
                 // A bomb leaves the hand at the end of the lunge and the gate holds for its flight, so
@@ -375,13 +376,19 @@ public sealed partial class GodotPresenter3D
 
             case BattleEventType.SpellCast:
                 if (!await PlayCasting(evt)) await Delay(PauseDuration);
+                if (TryGet(evt.Target, out var struckBySpell)) struckBySpell.BlowComes();
                 break;
 
             case BattleEventType.AbilityStarted:
                 // An extra of the hit just shown ("plus ghoul paralysis"): no clip and no area of its own.
-                if (evt.Get(AbilityEventKeys.OnHit, false)) break;
+                if (evt.Get(AbilityEventKeys.OnHit, false))
+                {
+                    MarkHit(evt);
+                    break;
+                }
                 await PlayAbilityClip(evt);
                 await PlayMonsterArea(evt);
+                SettlePresence(evt.Source);
                 break;
 
             case BattleEventType.ActionUsed:
@@ -394,7 +401,7 @@ public sealed partial class GodotPresenter3D
     /// <summary>The move being shown was already played beside its carrier's step.</summary>
     private bool _broughtAlong;
 
-    private Vector3 BodyPlace(ICharacter unit, PF2eVec tile) => GridSpace.CreatureBodyToWorld(tile, unit.TileWidth, _height);
+    private Vector3 BodyPlace(ICharacter unit, PF2eVec tile) => UnitVisual3D.BodyPlace(unit, tile, _height);
 
     /// <summary>The monster that hides a unit: the one that swallowed it, or the cloaker whose wings are folded round it.</summary>
     public static ICharacter? Around(ICharacter unit) => SwallowRules.SwallowerOf(unit) ?? Folded(unit);

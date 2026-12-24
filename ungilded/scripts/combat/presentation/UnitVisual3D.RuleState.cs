@@ -83,9 +83,20 @@ public partial class UnitVisual3D
         else _hiddenTag.HideTag();
     }
 
+    /// <summary>How long a creature that comes into view in a clip waits for it. The rules show it before the clip starts.</summary>
+    [Export] public double RevealWaitSeconds { get; set; } = 0.6;
+    private ulong _revealBy;
+
     public void SetPresence(TokenPresence presence)
     {
-        if (_character == null || presence == Presence) return;
+        if (_character == null) return;
+        if (presence != TokenPresence.Shown || Presence is not (TokenPresence.Hidden or TokenPresence.SquareOnly)) _revealBy = 0;
+        else if (_sprite.ComesIntoView && !_dead)
+        {
+            if (_revealBy == 0) _revealBy = Time.GetTicksMsec() + (ulong)(RevealWaitSeconds * 1000);
+            if (Time.GetTicksMsec() < _revealBy) return;
+        }
+        if (presence == Presence) return;
         Presence = presence;
         RefreshHiddenTag();
         bool body = presence is TokenPresence.Shown or TokenPresence.Translucent;
@@ -97,6 +108,14 @@ public partial class UnitVisual3D
         if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence is not (TokenPresence.Hidden or TokenPresence.Swallowed));
     }
 
+    /// <summary>The clip a revealed creature waited for has started.</summary>
+    private void RevealNow()
+    {
+        if (_revealBy == 0) return;
+        _revealBy = 1;
+        SetPresence(TokenPresence.Shown);
+    }
+
     /// <summary>True while the token is shown as inside a monster.</summary>
     public bool Swallowed => _swallower != null;
 
@@ -104,11 +123,15 @@ public partial class UnitVisual3D
     /// the blow that set it off has landed on screen.</summary>
     public bool SeenToDisperse { get; private set; }
 
+    /// <summary>The rules' id for turning to wind or smoke. The art's end clip for it shows the return.</summary>
+    private const string DisperseAbility = "disperse";
+
     public void SetSeenToDisperse(bool seen)
     {
         if (SeenToDisperse == seen) return;
         SeenToDisperse = seen;
         if (seen) SetPresence(TokenPresence.Hidden);
+        else if (!_dead) PlayAbility(Ungilded.Data.EnemyActionClip.EndPrefix + DisperseAbility, out _);
     }
 
     private UnitVisual3D? _swallower;

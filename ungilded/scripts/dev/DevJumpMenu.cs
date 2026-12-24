@@ -6,7 +6,7 @@ using Ungilded.Freeplay;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Debug builds only: freeplay testing controls and jumps to story beats or the spell range.
+/// Debug builds only: freeplay testing controls and jumps to story beats, the spell range or the brawl room.
 /// Pauses the tree while open. Freeplay owns its commands; this autoload only routes them.
 /// </summary>
 public partial class DevJumpMenu : CanvasLayer
@@ -17,6 +17,8 @@ public partial class DevJumpMenu : CanvasLayer
     [Export(PropertyHint.File, "*.tscn")] public string TitleScenePath { get; set; } = "";
     [Export(PropertyHint.File, "*.tscn")] public string SpellRangeScenePath { get; set; } = "";
     [Export] public Button SpellRangeButton { get; set; } = null!;
+    [Export(PropertyHint.File, "*.tscn")] public string BrawlRoomScenePath { get; set; } = "";
+    [Export] public Button BrawlRoomButton { get; set; } = null!;
 
     /// <summary>A hidden button each beat's entry is copied from.</summary>
     [Export] public Button? BeatTemplate { get; set; }
@@ -67,26 +69,22 @@ public partial class DevJumpMenu : CanvasLayer
         _freeplayPanel.CommandRequested += (command, amount) =>
             RefreshFreeplay(_freeplay?.ExecuteDebugCommand(command, amount) ?? "Open Freeplay first.");
         GetNode<Button>("%CloseDebug").Pressed += Close;
-        GetNode<Button>("%OpenFreeplay").Pressed += () =>
-        {
-            _pausedBefore = false;
-            _focusBefore = null;
-            Close();
-            PauseMenu.Instance?.Close();
-            GetTree().ChangeSceneToFile(FreeplayScenePath);
-        };
+        GetNode<Button>("%OpenFreeplay").Pressed += () => OpenScene(FreeplayScenePath);
         _entries = GetNode<Container>("%Entries");
         _title = GetNode<Button>("%Title");
         _title.Pressed += () => Jump(null);
-        SpellRangeButton.Pressed += () =>
-        {
-            _pausedBefore = false;
-            _focusBefore = null;
-            Close();
-            PauseMenu.Instance?.Close();
-            GetTree().ChangeSceneToFile(SpellRangeScenePath);
-        };
+        SpellRangeButton.Pressed += () => OpenScene(SpellRangeScenePath);
+        BrawlRoomButton.Pressed += () => OpenScene(BrawlRoomScenePath);
         Hide();
+    }
+
+    private void OpenScene(string path)
+    {
+        _pausedBefore = false;
+        _focusBefore = null;
+        Close();
+        PauseMenu.Instance?.Close();
+        GetTree().ChangeSceneToFile(path);
     }
 
     public override void _Input(InputEvent e)

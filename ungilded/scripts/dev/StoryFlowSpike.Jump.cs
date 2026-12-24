@@ -19,7 +19,7 @@ public partial class StoryFlowSpike
 {
     /// <summary>Beats the check starts the director at: Encounter 1 and Encounter 4, both inside the
     /// Field beat.</summary>
-    [Export] public int[] JumpBeats { get; set; } = { 4, 16 };
+    [Export] public int[] JumpBeats { get; set; } = { 4, 15 };
 
     /// <summary>Who has the book as each beat starts in the full director run.</summary>
     private readonly Dictionary<int, (AccessoryState Friend, AccessoryState Player)> _wardrobeAtBeat = new();

@@ -99,7 +99,8 @@ public class FreeplaySightHostTests
         var run = new FreeplayRun { Seed = 1, StartingLevel = 2, Level = 2, Current = new FreeplayNode(0, FreeplayNodeKind.Battle, 3, "sewer", "wild") };
         var flick = Hero("flick");
         Assert.That(CarriedLights.HeldLights(flick).Single().Light.Lit, Is.False);
-        FreeplayEncounters.Build(data, run, new[] { flick, Hero("player") });
+        var setup = FreeplayEncounters.Build(data, run, new[] { flick, Hero("player") });
+        Assert.That(setup.LightsCanGoOut, Is.True, "Freeplay fights let monsters put lights out");
         Assert.That(CarriedLights.HeldLights(flick).Single().Light.Lit, Is.True);
     }
 

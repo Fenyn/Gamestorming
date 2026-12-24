@@ -346,12 +346,12 @@ static func cloud(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	var area: float = look.get("area", 0.0)
 	var reach: float = maxf(1.0, area)
 	Shapes.floor_light(k, m, reach * 1.2, 1.8, 0.7)
-	var big: float = sqrt(reach)
-	puffs(k, m, "Low", 40, 0.02, 1.5, Vector2(0.7, 1.35) * big, {"from": "ring", "radius": reach * 0.85, "inner": 0.05, "height": 0.2, "offset": Vector3(0, 0.3, 0), "spread": 60.0, "speed": Vector2(0.1, 0.5), "radial": Vector2(0.1, 0.5), "burst": 0.7, "turbulence": 0.6}, 0.42)
-	puffs(k, m, "High", 26, 0.12, 1.4, Vector2(0.5, 1.05) * big, {"from": "ring", "radius": reach * 0.6, "inner": 0.05, "height": 0.8, "offset": Vector3(0, 0.95, 0), "spread": 60.0, "speed": Vector2(0.1, 0.4), "burst": 0.6, "turbulence": 0.6}, 0.28)
+	var big: float = sqrt(reach) * float(look.get("puff", 1.0))
+	puffs(k, m, "Low", 40, 0.02, 1.5, Vector2(0.7, 1.35) * big, {"from": "ring", "radius": reach * 0.85, "inner": 0.05, "height": 0.2, "offset": Vector3(0, 0.3, 0), "spread": 60.0, "speed": Vector2(0.1, 0.5), "radial": Vector2(0.1, 0.5), "burst": 0.7, "turbulence": 0.6}, 0.42 * float(look.get("dim", 1.0)))
+	puffs(k, m, "High", 26, 0.12, 1.4, Vector2(0.5, 1.05) * big, {"from": "ring", "radius": reach * 0.6, "inner": 0.05, "height": 0.8, "offset": Vector3(0, 0.95, 0), "spread": 60.0, "speed": Vector2(0.1, 0.4), "burst": 0.6, "turbulence": 0.6}, 0.28 * float(look.get("dim", 1.0)))
 	for label: String in ["Low", "High"]:
 		var haze: ShaderMaterial = (k.root.get_node(label) as GPUParticles3D).material_override
-		haze.set_shader_parameter("energy", float(haze.get_shader_parameter("energy")) * (0.75 if m["matter"] == "mist" else 1.0))
+		haze.set_shader_parameter("energy", float(haze.get_shader_parameter("energy")) * (0.75 if m["matter"] == "mist" else 1.0) * float(look.get("dim", 1.0)))
 		if m["matter"] == "mist":
 			haze.set_shader_parameter("additive", 0.12)
 	accent(k, m, "Shed", 0.3, reach * 0.8, 0.9, 34)

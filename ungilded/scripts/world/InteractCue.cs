@@ -27,11 +27,11 @@ public partial class InteractCue : Label3D
         if (Text == shown) Text = _key;
     }
 
-    /// <summary>Show the key over <paramref name="at"/>.</summary>
-    public void ShowKey(Vector3 at)
+    /// <summary>Show the key over <paramref name="at"/>, and what it does when <paramref name="use"/> names it.</summary>
+    public void ShowKey(Vector3 at, string use = "")
     {
         _flash = null;
-        Text = _key;
+        Text = use.Length > 0 ? $"{_key}  {use}" : _key;
         GlobalPosition = at;
         Visible = true;
     }

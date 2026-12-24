@@ -42,14 +42,19 @@ public partial class CombatSmokeSpike
             AreaResult = new AreaTargetResult { Origin = squares[0], AffectedTiles = squares, AreaType = AreaType.Squares },
         };
         var definition = spell.Spell.TargetComponents.OfType<SpellZoneComponent>().Single().DefinitionFor(ctx);
-        var zone = bridge.Registry.CreateFromCast(ctx, definition);
+        SpellZone? zone;
+        using (session.Runtime!.Enter()) zone = bridge.Registry.CreateFromCast(ctx, definition);
         Check("Grease makes a zone on the 4 chosen squares", zone != null && zone.Tiles.Count == 4 && squares.All(zone.Contains));
 
         await WaitSeconds(SettleSeconds);
         var mesh = scene.GetNode<SpellZoneMesh3D>("%SpellZones");
         Check($"the zone mesh draws the Grease squares ({mesh.TileCount})", mesh.TileCount == 4);
         Check("the Grease capture saved", SaveViewportCapture(path, ShotSize) == Error.Ok);
-        if (zone != null) bridge.Registry.Dismiss(zone);
+        if (zone != null)
+        {
+            using var entered = session.Runtime.Enter();
+            bridge.Registry.Dismiss(zone);
+        }
         await WaitSeconds(SettleSeconds);
     }
 

@@ -5,6 +5,10 @@ const OUT: String = "res://scenes/fx/auras/growth_%s.res"
 const ROCK: Array = [Color("34323a"), Color("77747a"), Color("c9c2b6")]
 const MARBLE: Array = [Color("5a5f66"), Color("a3a7a6"), Color("e6e2d6")]
 const ROOT: Array = [Color("1e1a12"), Color("4a4128"), Color("8b8147")]
+const LEAF: Array = [Color("123a12"), Color("3a7426"), Color("a4cc58")]
+const CAP: Array = [Color("4c0f0d"), Color("8c2a20"), Color("cc5a3c")]
+const STEM: Array = [Color("8f7f5e"), Color("d8c8a0"), Color("fff6dc")]
+const GOURD: Array = [Color("8a350a"), Color("d56e1c"), Color("ffc060")]
 const THORN: Array = [Color("5a5648"), Color("8c8468"), Color("c8bd92")]
 
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -32,7 +36,32 @@ func _init() -> void:
 		for vine: int in 2:
 			vine_run(vine * 1.9 + index, [1.0, 0.85, 1.15][index] * (1.0 - vine * 0.25), [0.2, 0.15, 0.25][index], 0.05 - vine * 0.01)
 		save("tangle_%d" % index)
+	for index: int in 3:
+		start(80 + index)
+		if index == 0:
+			fern(Vector3.ZERO, 6, 0.46)
+		elif index == 1:
+			toadstool(Vector3.ZERO, 0.3, 0.17)
+			toadstool(Vector3(0.21, 0, 0.1), 0.17, 0.11)
+			toadstool(Vector3(-0.15, 0, 0.17), 0.12, 0.08)
+		else:
+			for rib: int in 5:
+				var angle: float = rib * TAU / 5.0
+				rings(Vector3(cos(angle), 0, sin(angle)) * 0.08, 0.26, [Vector2(0.0, 0.05), Vector2(0.25, 0.12), Vector2(0.7, 0.12), Vector2(1.0, 0.03), Vector2(1.0, 0.0)], 6, Vector2.ZERO, GOURD, 0.05)
+			spike(Vector3(0, 0.22, 0), 0.14, 0.03, LEAF, Vector2(0.05, 0.02))
+			fern(Vector3(0.24, 0, 0.08), 4, 0.3)
+		save("sprout_%d" % index)
 	quit()
+
+## Leaves that lean out from one root.
+func fern(at: Vector3, leaves: int, tall: float) -> void:
+	for leaf: int in leaves:
+		var angle: float = leaf * TAU / leaves + random.randf_range(-0.2, 0.2)
+		spike(at, tall * random.randf_range(0.7, 1.0), 0.06, LEAF, Vector2(cos(angle), sin(angle)) * tall * 0.75)
+
+func toadstool(at: Vector3, tall: float, wide: float) -> void:
+	rings(at, tall, [Vector2(-0.05, wide * 0.36), Vector2(0.8, wide * 0.24)], 6, Vector2.ZERO, STEM, 0.08)
+	rings(at + Vector3.UP * tall * 0.7, wide * 0.8, [Vector2(0.0, wide * 0.3), Vector2(0.05, wide), Vector2(0.5, wide * 0.8), Vector2(0.9, wide * 0.4), Vector2(1.0, 0.0)], 8, Vector2.ZERO, CAP, 0.05)
 
 func start(value: int) -> void:
 	random.seed = value

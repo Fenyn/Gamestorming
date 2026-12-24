@@ -94,7 +94,12 @@ public sealed partial class GodotPresenter3D
     {
         if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || !TryGet(evt.Source, out var actor)) return;
         if (evt.Target != null && evt.Target != evt.Source) FaceToward(actor, evt.Source, evt.Target);
-        if (actor.PlayAbility(id, out float impactDelay)) await Delay(impactDelay, paced: false);
+        if (actor.PlayAbility(id, out float impactDelay))
+        {
+            // The newcomer's own clip shows how it comes.
+            if (_waiting?.Token == actor) RevealArrival(faded: false);
+            await Delay(impactDelay, paced: false);
+        }
         else if (SpellVfxCatalog.AbilityLook(id, evt.Source) != null && evt.Source?.Health?.CurrentHP > 0) actor.FlashAttack(HeroLungeDistance * 0.6f, CastLeanSeconds, HeroLungeRecovery);
     }
 

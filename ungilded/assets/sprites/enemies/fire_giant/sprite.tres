@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/idle_1.png" id="idle_1"]
@@ -47,6 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/match_1.png" id="match_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/match_2.png" id="match_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/match_3.png" id="match_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/match_4.png" id="match_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fire_giant/match_5.png" id="match_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +119,31 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("match_1")},
+{"duration": 1.8, "texture": ExtResource("match_2")},
+{"duration": 2.2, "texture": ExtResource("match_3")},
+{"duration": 2.8, "texture": ExtResource("match_4")},
+{"duration": 0.4, "texture": ExtResource("match_5")}
+],
+"loop": false,
+"name": &"match",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_match"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/flaming-stroke"])
+Animation = &"match"
+ImpactFrame = 2
+OneSwing = true
+LeftPixels = 4
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_match")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

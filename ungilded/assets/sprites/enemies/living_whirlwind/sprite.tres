@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=65 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/idle_1.png" id="idle_1"]
@@ -47,6 +47,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gun_1.png" id="gun_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gun_2.png" id="gun_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gun_3.png" id="gun_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gun_4.png" id="gun_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gun_5.png" id="gun_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/scatter_1.png" id="scatter_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/scatter_2.png" id="scatter_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/scatter_3.png" id="scatter_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gather_1.png" id="gather_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gather_2.png" id="gather_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gather_3.png" id="gather_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/living_whirlwind/gather_4.png" id="gather_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +126,60 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("gun_1")},
+{"duration": 1.2, "texture": ExtResource("gun_2")},
+{"duration": 3.6, "texture": ExtResource("gun_3")},
+{"duration": 1.8, "texture": ExtResource("gun_4")},
+{"duration": 0.4, "texture": ExtResource("gun_5")}
+],
+"loop": false,
+"name": &"gun",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("scatter_1")},
+{"duration": 1.6, "texture": ExtResource("scatter_2")},
+{"duration": 4.0, "texture": ExtResource("scatter_3")}
+],
+"loop": false,
+"name": &"scatter",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("gather_1")},
+{"duration": 2.0, "texture": ExtResource("gather_2")},
+{"duration": 1.8, "texture": ExtResource("gather_3")},
+{"duration": 0.4, "texture": ExtResource("gather_4")}
+],
+"loop": false,
+"name": &"gather",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_gun"]
+script = ExtResource("clip_script")
+Keys = Array[String](["forceful-winds"])
+Animation = &"gun"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_scatter"]
+script = ExtResource("clip_script")
+Keys = Array[String](["disperse"])
+Animation = &"scatter"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_gather"]
+script = ExtResource("clip_script")
+Keys = Array[String](["end/disperse"])
+Animation = &"gather"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_gun"), SubResource("Clip_scatter"), SubResource("Clip_gather")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

@@ -23,5 +23,6 @@ public partial class DiceRollPanel
         if (damage == null) return;
         _damageAmount.Text = damage.Amount.ToString();
         _damageTypes.Text = damage.Types.Length > 0 ? damage.Types : "damage";
+        FitText(_damageTypes);
     }
 }

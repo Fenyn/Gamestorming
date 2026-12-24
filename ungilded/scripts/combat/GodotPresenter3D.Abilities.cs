@@ -15,6 +15,8 @@ namespace Ungilded.Combat;
 public partial class GodotPresenter3D
 {
     private const float AnswerDelaySeconds = 0.2f;
+    /// <summary>A little longer than the board takes to look at who can be seen.</summary>
+    private const float TokenRefreshSeconds = 0.3f;
     private const float CriticalScale = 1.2f;
     /// <summary>The Strike rolled last, by its name on the stat block.</summary>
     private string? _strike;
@@ -86,13 +88,25 @@ public partial class GodotPresenter3D
     private const float FearSpeedMetres = 16f;
     private const string MonsterBolt = "hd-bolt-";
 
+    /// <summary>One id can stand for several shapes. A name such as "All-Made-One (Fire)" picks the row id-fire, and an area set
+    /// down away from its user picks the row id-far.</summary>
+    private AbilityVfxLook? ShapeLook(BattleEvent evt, string id)
+    {
+        if (evt.Description is { } text && text.EndsWith(')') && text.LastIndexOf('(') is >= 0 and var from
+            && SpellVfxCatalog.AbilityLook(id + "-" + text[(from + 1)..^1].ToLowerInvariant()) is { } named) return named;
+        return evt.Extra?.GetValueOrDefault(AbilityEventKeys.Aim) is PF2eVec aim && TryGet(evt.Source, out var by)
+            && HorizontalGap(by.Position, new Vector3(aim.x, 0, aim.y)) > evt.Source!.TileWidth * 0.75f ? SpellVfxCatalog.AbilityLook(id + "-far") : null;
+    }
+
     /// <summary>A monster's breath, wave or roar over the squares it takes in, before anyone saves against it.</summary>
     private async Task PlayMonsterArea(BattleEvent evt)
     {
         _bombKind = evt.Extra?.GetValueOrDefault(AbilityEventKeys.Damage) as DamageType?;
-        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || SpellVfxCatalog.AbilityLook(id, evt.Source) is not { } look
+        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || (ShapeLook(evt, id) ?? SpellVfxCatalog.BlowLook(id, _bombKind, evt.Source)) is not { } look
             || (look = look.Moment is AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2 ? look.Before : look) == null
             || _spellLibrary?.For(look.Family) is not { } scene || !TryGet(evt.Source, out var by) || !GodotObject.IsInstanceValid(_popupLayer)) return;
+        // One that shows itself to do this is drawn as hidden until the board looks again.
+        if (by.Presence == TokenPresence.Hidden && !PF2e.Spellcasting.Illusions.InvisibilityRules.IsInvisible(evt.Source!)) await Delay(TokenRefreshSeconds, paced: false);
         // Something set off by another creature's action must not use up that action's own effect.
         if (_lastAction?.Actor == evt.Source) _areaShown = _lastAction;
         if (look.Moment == AbilityVfxMoment.Trail)
@@ -291,5 +305,12 @@ public partial class GodotPresenter3D
         _spellStruck.Add(evt.Damage!);
         SpellEffectPlayed?.Invoke(played);
         return true;
+    }
+
+    /// <summary>What a monster's hit leaves on the one it hit, such as venom or a hold. It plays over the hit and nothing waits for it.</summary>
+    private void MarkHit(BattleEvent evt)
+    {
+        if (SpellVfxCatalog.ExtraFamily(evt.Get<string>(AbilityEventKeys.Id), evt.Source) is { } family
+            && _spellLibrary?.For(family) is { } mark && TryGet(evt.Target, out var struck)) Answer(mark, struck);
     }
 }

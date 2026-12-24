@@ -29,7 +29,6 @@ public partial class DiceRollPanel : PanelContainer
     private RollFaceView _to = null!;
     private Label _label = null!;
     private Label _outcome = null!;
-    private Control _row = null!;
     private Pending? _current;
     private Phase _phase;
     private Tween? _tween;
@@ -78,7 +77,6 @@ public partial class DiceRollPanel : PanelContainer
         _damage = GetNode<Control>("%RollDamage");
         _damageAmount = GetNode<Label>("%DamageAmount");
         _damageTypes = GetNode<Label>("%DamageTypes");
-        _row = GetNode<Control>("%Row");
         ClearRoll();
     }
 
@@ -93,7 +91,7 @@ public partial class DiceRollPanel : PanelContainer
         ResultShowing = false;
         _last = null;
         _pinned = false;
-        _resting = false;
+        _resting = _fading = false;
         _hold = HoldKind.None;
         Visible = false;
     }
@@ -115,7 +113,7 @@ public partial class DiceRollPanel : PanelContainer
 
     private void Start(Pending next, bool settled)
     {
-        _resting = false;
+        _resting = _fading = false;
         _current = next;
         _last = next;
         _hold = HoldKind.None;

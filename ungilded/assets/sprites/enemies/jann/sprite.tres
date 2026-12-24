@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/idle_1.png" id="idle_1"]
@@ -47,6 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/element_1.png" id="element_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/element_2.png" id="element_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/element_3.png" id="element_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/element_4.png" id="element_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jann/element_5.png" id="element_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +119,29 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("element_1")},
+{"duration": 2.4, "texture": ExtResource("element_2")},
+{"duration": 3.0, "texture": ExtResource("element_3")},
+{"duration": 3.0, "texture": ExtResource("element_4")},
+{"duration": 0.4, "texture": ExtResource("element_5")}
+],
+"loop": false,
+"name": &"element",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_element"]
+script = ExtResource("clip_script")
+Keys = Array[String](["all-made-one"])
+Animation = &"element"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_element")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

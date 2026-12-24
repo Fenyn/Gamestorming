@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/base.png" id="2_base"]
@@ -6,6 +6,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_1.png" id="bud_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_2.png" id="bud_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_3.png" id="bud_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_4.png" id="bud_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_5.png" id="bud_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sprigjack/bud_6.png" id="bud_6"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -23,11 +30,31 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 1.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("bud_1")},
+{"duration": 2.0, "texture": ExtResource("bud_2")},
+{"duration": 1.4, "texture": ExtResource("bud_3")},
+{"duration": 2.4, "texture": ExtResource("bud_4")},
+{"duration": 1.8, "texture": ExtResource("bud_5")},
+{"duration": 0.4, "texture": ExtResource("bud_6")}
+],
+"loop": false,
+"name": &"bud",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_bud"]
+script = ExtResource("clip_script")
+Keys = Array[String](["bramble-jump"])
+Animation = &"bud"
+ImpactFrame = 2
+LeftPixels = 4
 
 [resource]
 script = ExtResource("1_script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_bud")])
 IdleAnimation = &"rest"
 HurtAnimation = &"hurt"
 PixelSize = 0.015

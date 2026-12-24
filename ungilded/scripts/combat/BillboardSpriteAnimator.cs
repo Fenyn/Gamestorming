@@ -175,7 +175,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             _litTexture = Texture;
             _lit.SetShaderParameter(SpriteTextureParameter, Texture);
-            var normal = SpriteNormalPages.For(Texture);
+            var normal = SpriteNormalPages.For(_stoneOf ?? Texture);
             _lit.SetShaderParameter(NormalTextureParameter, normal != null ? normal : default(Variant));
             _lit.SetShaderParameter(HasNormalParameter, normal != null);
         }
@@ -225,6 +225,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     public void ConfigureEnemy(EnemySpriteDefinition? definition)
     {
         Frozen = false;
+        _stoneOf = null;
         _moving = false;
         _glowEnabled = true;
         _isHero = false;
@@ -275,7 +276,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
             name = definition.IdleAnimation;
         if (_enemyAnimation.Animation == name && _enemyAnimation.Playing) return true;
         var previous = Texture;
-        if (!_enemyAnimation.Play(definition.Frames, name)) return false;
+        if (!_enemyAnimation.Play(Pages(name), name)) return false;
         if (previous?.GetHeight() != _enemyAnimation.Texture?.GetHeight()) ApplyEnemyTexture();
         else { Texture = _enemyAnimation.Texture; ApplyGroundAnchor(); }
         return true;
@@ -318,7 +319,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (Frozen) return;
         if (!_isHero)
         {
-            if (_enemyDefinition == null || WaitForLanding(delta)) return;
+            if (_enemyDefinition == null || WaitForLanding(delta) || WaitForBlow(delta)) return;
             WaitForGrip(delta);
             TickCoat(delta);
             var previous = _enemyAnimation.Texture;

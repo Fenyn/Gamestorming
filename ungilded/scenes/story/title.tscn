@@ -59,6 +59,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"StoryButtons"
 
+[node name="Continue" type="Button" parent="Center/Stack/MainPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StoryAccentButton"
+text = "Continue"
+
 [node name="Story" type="Button" parent="Center/Stack/MainPage"]
 unique_name_in_owner = true
 layout_mode = 2

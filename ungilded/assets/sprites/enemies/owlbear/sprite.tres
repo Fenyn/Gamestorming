@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=31 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/idle_1.png" id="idle_1"]
@@ -16,18 +16,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/hurt_4.png" id="hurt_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_1.png" id="shout_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_2.png" id="shout_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_3.png" id="shout_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_4.png" id="shout_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_5.png" id="shout_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_6.png" id="shout_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_7.png" id="shout_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_8.png" id="shout_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_9.png" id="shout_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_10.png" id="shout_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/shout_11.png" id="shout_11"]
-[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/bolt_1.png" id="bolt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/bolt_2.png" id="bolt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/bolt_3.png" id="bolt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/bolt_4.png" id="bolt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/owlbear/bolt_5.png" id="bolt_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -65,33 +68,61 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("shout_1")},
-{"duration": 1.6, "texture": ExtResource("shout_2")},
-{"duration": 0.5, "texture": ExtResource("shout_3")},
-{"duration": 1, "texture": ExtResource("shout_4")},
-{"duration": 0.8, "texture": ExtResource("shout_5")},
-{"duration": 0.8, "texture": ExtResource("shout_6")},
-{"duration": 0.8, "texture": ExtResource("shout_7")},
-{"duration": 1.1, "texture": ExtResource("shout_8")},
-{"duration": 1.2, "texture": ExtResource("shout_9")},
-{"duration": 0.8, "texture": ExtResource("shout_10")},
-{"duration": 0.4, "texture": ExtResource("shout_11")}
+{"duration": 1.8, "texture": ExtResource("shout_1")},
+{"duration": 1.0, "texture": ExtResource("shout_2")},
+{"duration": 3.4, "texture": ExtResource("shout_3")},
+{"duration": 1.6, "texture": ExtResource("shout_4")},
+{"duration": 0.4, "texture": ExtResource("shout_5")}
 ],
 "loop": false,
 "name": &"shout",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 3, "texture": ExtResource("run_1")},
+{"duration": 3, "texture": ExtResource("run_2")},
+{"duration": 3, "texture": ExtResource("run_3")},
+{"duration": 3, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("bolt_1")},
+{"duration": 2.2, "texture": ExtResource("bolt_2")},
+{"duration": 2.6, "texture": ExtResource("bolt_3")},
+{"duration": 3.4, "texture": ExtResource("bolt_4")},
+{"duration": 0.4, "texture": ExtResource("bolt_5")}
+],
+"loop": false,
+"name": &"bolt",
 "speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_shout"]
 script = ExtResource("clip_script")
-Keys = Array[String](["bloodcurdling-screech"])
+Keys = Array[String](["bloodcurdling-screech", "screeching-advance"])
 Animation = &"shout"
-ImpactFrame = 3
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/screeching-advance"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 20
+
+[sub_resource type="Resource" id="Clip_bolt"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/gnaw"])
+Animation = &"bolt"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_run"), SubResource("Clip_bolt")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

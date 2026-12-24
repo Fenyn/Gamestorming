@@ -7,7 +7,7 @@ namespace Ungilded.Combat;
 /// <summary>Keeps the reaction prompt beside the creature that set it off, every frame, with the
 /// pointer at it. The box never covers the reactor and keeps off the HUD panels, the combat log
 /// and the roll banner where it can. With the creature off screen the box sits beside the reactor;
-/// with neither on screen it docks at the bottom centre.</summary>
+/// with neither on screen it docks at the bottom centre, above the roll panel.</summary>
 public partial class ReactionPromptPlacement : Node
 {
     [Export] public ReactionPromptPanel Prompt { get; set; } = null!;
@@ -42,7 +42,7 @@ public partial class ReactionPromptPlacement : Node
         ReactorRect = source != null ? reactor : null;
         if (trigger is not { } bounds)
         {
-            Prompt.DockBottom();
+            Prompt.DockBottom(Dice.GetGlobalRect());
             return;
         }
         Geometry.HudPanels(_panels);

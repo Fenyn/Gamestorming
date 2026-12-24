@@ -1,7 +1,7 @@
 extends RefCounted
 
 const LEVEL_CHARS := "0123456789abcdefghijklmnopqrstuvwxyz"
-const KINDS := ["enter", "cross", "examine", "chest"]
+const KINDS := ["enter", "cross", "examine", "chest", "save"]
 const PROP_KINDS := ["skeleton", "sigil", "sluice", "grate"]
 const SIDED_PROPS := ["sigil", "sluice"]
 # Roamer encounter tables, as RoamerTables.cs names them.

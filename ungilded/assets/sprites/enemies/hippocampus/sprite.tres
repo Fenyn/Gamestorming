@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/idle_1.png" id="idle_1"]
@@ -16,6 +16,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/slap_1.png" id="slap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/slap_2.png" id="slap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/slap_3.png" id="slap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/slap_4.png" id="slap_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_4.png" id="run_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -51,11 +60,45 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("slap_1")},
+{"duration": 2.0, "texture": ExtResource("slap_2")},
+{"duration": 2.4, "texture": ExtResource("slap_3")},
+{"duration": 0.3, "texture": ExtResource("slap_4")}
+],
+"loop": false,
+"name": &"slap",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("run_1")},
+{"duration": 2.4, "texture": ExtResource("run_2")},
+{"duration": 2.4, "texture": ExtResource("run_3")},
+{"duration": 2.4, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
 }]
+
+[sub_resource type="Resource" id="Clip_slap"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/sudden-retreat"])
+Animation = &"slap"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/sudden-retreat"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 4
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_slap"), SubResource("Clip_run")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

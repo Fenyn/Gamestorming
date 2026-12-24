@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=39 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=45 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/idle_1.png" id="idle_1"]
@@ -35,6 +35,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_4.png" id="vision_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_5.png" id="vision_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/vision_6.png" id="vision_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/refuse_1.png" id="refuse_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/refuse_2.png" id="refuse_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/refuse_3.png" id="refuse_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/refuse_4.png" id="refuse_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cyclops/refuse_5.png" id="refuse_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -100,6 +105,17 @@ animations = [{
 "loop": false,
 "name": &"vision",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("refuse_1")},
+{"duration": 2.4, "texture": ExtResource("refuse_2")},
+{"duration": 3.0, "texture": ExtResource("refuse_3")},
+{"duration": 3.0, "texture": ExtResource("refuse_4")},
+{"duration": 0.4, "texture": ExtResource("refuse_5")}
+],
+"loop": false,
+"name": &"refuse",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_swing"]
@@ -116,10 +132,16 @@ Keys = Array[String](["flash-of-insight"])
 Animation = &"vision"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_refuse"]
+script = ExtResource("clip_script")
+Keys = Array[String](["ferocity"])
+Animation = &"refuse"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swing"), SubResource("Clip_vision")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swing"), SubResource("Clip_vision"), SubResource("Clip_refuse")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

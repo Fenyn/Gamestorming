@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=196 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=393 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -187,6 +187,202 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_idle_24.png" id="back_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_1.png" id="roses_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_2.png" id="roses_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_3.png" id="roses_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_4.png" id="roses_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_5.png" id="roses_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_6.png" id="roses_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_7.png" id="roses_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_8.png" id="roses_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_9.png" id="roses_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_10.png" id="roses_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_11.png" id="roses_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_12.png" id="roses_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_13.png" id="roses_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_14.png" id="roses_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_15.png" id="roses_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_16.png" id="roses_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_17.png" id="roses_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_18.png" id="roses_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_19.png" id="roses_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_20.png" id="roses_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_21.png" id="roses_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_22.png" id="roses_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_23.png" id="roses_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/roses_24.png" id="roses_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_1.png" id="front_roses_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_2.png" id="front_roses_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_3.png" id="front_roses_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_4.png" id="front_roses_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_5.png" id="front_roses_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_6.png" id="front_roses_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_7.png" id="front_roses_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_8.png" id="front_roses_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_9.png" id="front_roses_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_10.png" id="front_roses_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_11.png" id="front_roses_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_12.png" id="front_roses_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_13.png" id="front_roses_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_14.png" id="front_roses_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_15.png" id="front_roses_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_16.png" id="front_roses_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_17.png" id="front_roses_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_18.png" id="front_roses_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_19.png" id="front_roses_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_20.png" id="front_roses_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_21.png" id="front_roses_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_22.png" id="front_roses_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_23.png" id="front_roses_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_roses_24.png" id="front_roses_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_1.png" id="middle_roses_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_2.png" id="middle_roses_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_3.png" id="middle_roses_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_4.png" id="middle_roses_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_5.png" id="middle_roses_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_6.png" id="middle_roses_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_7.png" id="middle_roses_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_8.png" id="middle_roses_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_9.png" id="middle_roses_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_10.png" id="middle_roses_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_11.png" id="middle_roses_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_12.png" id="middle_roses_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_13.png" id="middle_roses_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_14.png" id="middle_roses_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_15.png" id="middle_roses_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_16.png" id="middle_roses_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_17.png" id="middle_roses_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_18.png" id="middle_roses_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_19.png" id="middle_roses_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_20.png" id="middle_roses_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_21.png" id="middle_roses_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_22.png" id="middle_roses_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_23.png" id="middle_roses_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_roses_24.png" id="middle_roses_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_1.png" id="back_roses_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_2.png" id="back_roses_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_3.png" id="back_roses_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_4.png" id="back_roses_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_5.png" id="back_roses_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_6.png" id="back_roses_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_7.png" id="back_roses_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_8.png" id="back_roses_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_9.png" id="back_roses_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_10.png" id="back_roses_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_11.png" id="back_roses_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_12.png" id="back_roses_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_13.png" id="back_roses_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_14.png" id="back_roses_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_15.png" id="back_roses_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_16.png" id="back_roses_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_17.png" id="back_roses_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_18.png" id="back_roses_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_19.png" id="back_roses_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_20.png" id="back_roses_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_21.png" id="back_roses_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_22.png" id="back_roses_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_23.png" id="back_roses_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_roses_24.png" id="back_roses_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_1.png" id="turnip_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_2.png" id="turnip_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_3.png" id="turnip_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_4.png" id="turnip_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_5.png" id="turnip_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_6.png" id="turnip_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_7.png" id="turnip_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_8.png" id="turnip_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_9.png" id="turnip_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_10.png" id="turnip_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_11.png" id="turnip_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_12.png" id="turnip_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_13.png" id="turnip_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_14.png" id="turnip_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_15.png" id="turnip_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_16.png" id="turnip_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_17.png" id="turnip_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_18.png" id="turnip_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_19.png" id="turnip_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_20.png" id="turnip_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_21.png" id="turnip_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_22.png" id="turnip_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_23.png" id="turnip_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_24.png" id="turnip_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/turnip_25.png" id="turnip_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_1.png" id="front_turnip_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_2.png" id="front_turnip_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_3.png" id="front_turnip_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_4.png" id="front_turnip_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_5.png" id="front_turnip_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_6.png" id="front_turnip_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_7.png" id="front_turnip_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_8.png" id="front_turnip_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_9.png" id="front_turnip_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_10.png" id="front_turnip_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_11.png" id="front_turnip_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_12.png" id="front_turnip_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_13.png" id="front_turnip_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_14.png" id="front_turnip_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_15.png" id="front_turnip_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_16.png" id="front_turnip_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_17.png" id="front_turnip_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_18.png" id="front_turnip_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_19.png" id="front_turnip_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_20.png" id="front_turnip_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_21.png" id="front_turnip_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_22.png" id="front_turnip_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_23.png" id="front_turnip_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_24.png" id="front_turnip_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/front_turnip_25.png" id="front_turnip_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_1.png" id="middle_turnip_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_2.png" id="middle_turnip_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_3.png" id="middle_turnip_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_4.png" id="middle_turnip_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_5.png" id="middle_turnip_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_6.png" id="middle_turnip_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_7.png" id="middle_turnip_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_8.png" id="middle_turnip_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_9.png" id="middle_turnip_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_10.png" id="middle_turnip_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_11.png" id="middle_turnip_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_12.png" id="middle_turnip_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_13.png" id="middle_turnip_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_14.png" id="middle_turnip_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_15.png" id="middle_turnip_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_16.png" id="middle_turnip_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_17.png" id="middle_turnip_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_18.png" id="middle_turnip_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_19.png" id="middle_turnip_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_20.png" id="middle_turnip_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_21.png" id="middle_turnip_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_22.png" id="middle_turnip_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_23.png" id="middle_turnip_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_24.png" id="middle_turnip_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/middle_turnip_25.png" id="middle_turnip_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_1.png" id="back_turnip_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_2.png" id="back_turnip_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_3.png" id="back_turnip_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_4.png" id="back_turnip_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_5.png" id="back_turnip_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_6.png" id="back_turnip_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_7.png" id="back_turnip_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_8.png" id="back_turnip_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_9.png" id="back_turnip_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_10.png" id="back_turnip_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_11.png" id="back_turnip_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_12.png" id="back_turnip_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_13.png" id="back_turnip_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_14.png" id="back_turnip_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_15.png" id="back_turnip_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_16.png" id="back_turnip_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_17.png" id="back_turnip_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_18.png" id="back_turnip_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_19.png" id="back_turnip_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_20.png" id="back_turnip_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_21.png" id="back_turnip_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_22.png" id="back_turnip_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_23.png" id="back_turnip_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_24.png" id="back_turnip_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tooth_fairy_swarm/back_turnip_25.png" id="back_turnip_25"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -253,6 +449,67 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("roses_1")},
+{"duration": 1.0, "texture": ExtResource("roses_2")},
+{"duration": 1.0, "texture": ExtResource("roses_3")},
+{"duration": 1.0, "texture": ExtResource("roses_4")},
+{"duration": 1.0, "texture": ExtResource("roses_5")},
+{"duration": 1.0, "texture": ExtResource("roses_6")},
+{"duration": 1.0, "texture": ExtResource("roses_7")},
+{"duration": 1.0, "texture": ExtResource("roses_8")},
+{"duration": 1.0, "texture": ExtResource("roses_9")},
+{"duration": 1.0, "texture": ExtResource("roses_10")},
+{"duration": 1.0, "texture": ExtResource("roses_11")},
+{"duration": 1.0, "texture": ExtResource("roses_12")},
+{"duration": 1.0, "texture": ExtResource("roses_13")},
+{"duration": 1.0, "texture": ExtResource("roses_14")},
+{"duration": 1.0, "texture": ExtResource("roses_15")},
+{"duration": 1.0, "texture": ExtResource("roses_16")},
+{"duration": 1.0, "texture": ExtResource("roses_17")},
+{"duration": 1.0, "texture": ExtResource("roses_18")},
+{"duration": 1.0, "texture": ExtResource("roses_19")},
+{"duration": 1.0, "texture": ExtResource("roses_20")},
+{"duration": 1.0, "texture": ExtResource("roses_21")},
+{"duration": 1.0, "texture": ExtResource("roses_22")},
+{"duration": 1.0, "texture": ExtResource("roses_23")},
+{"duration": 1.0, "texture": ExtResource("roses_24")}
+],
+"loop": false,
+"name": &"roses",
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("turnip_1")},
+{"duration": 1.0, "texture": ExtResource("turnip_2")},
+{"duration": 1.0, "texture": ExtResource("turnip_3")},
+{"duration": 1.0, "texture": ExtResource("turnip_4")},
+{"duration": 1.0, "texture": ExtResource("turnip_5")},
+{"duration": 1.0, "texture": ExtResource("turnip_6")},
+{"duration": 1.0, "texture": ExtResource("turnip_7")},
+{"duration": 1.0, "texture": ExtResource("turnip_8")},
+{"duration": 1.0, "texture": ExtResource("turnip_9")},
+{"duration": 1.0, "texture": ExtResource("turnip_10")},
+{"duration": 1.0, "texture": ExtResource("turnip_11")},
+{"duration": 1.0, "texture": ExtResource("turnip_12")},
+{"duration": 1.0, "texture": ExtResource("turnip_13")},
+{"duration": 1.0, "texture": ExtResource("turnip_14")},
+{"duration": 1.0, "texture": ExtResource("turnip_15")},
+{"duration": 1.0, "texture": ExtResource("turnip_16")},
+{"duration": 1.0, "texture": ExtResource("turnip_17")},
+{"duration": 1.0, "texture": ExtResource("turnip_18")},
+{"duration": 1.0, "texture": ExtResource("turnip_19")},
+{"duration": 1.0, "texture": ExtResource("turnip_20")},
+{"duration": 1.0, "texture": ExtResource("turnip_21")},
+{"duration": 1.0, "texture": ExtResource("turnip_22")},
+{"duration": 1.0, "texture": ExtResource("turnip_23")},
+{"duration": 1.0, "texture": ExtResource("turnip_24")},
+{"duration": 1.0, "texture": ExtResource("turnip_25")}
+],
+"loop": false,
+"name": &"turnip",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="front_frames"]
@@ -320,6 +577,67 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_roses_1")},
+{"duration": 1.0, "texture": ExtResource("front_roses_2")},
+{"duration": 1.0, "texture": ExtResource("front_roses_3")},
+{"duration": 1.0, "texture": ExtResource("front_roses_4")},
+{"duration": 1.0, "texture": ExtResource("front_roses_5")},
+{"duration": 1.0, "texture": ExtResource("front_roses_6")},
+{"duration": 1.0, "texture": ExtResource("front_roses_7")},
+{"duration": 1.0, "texture": ExtResource("front_roses_8")},
+{"duration": 1.0, "texture": ExtResource("front_roses_9")},
+{"duration": 1.0, "texture": ExtResource("front_roses_10")},
+{"duration": 1.0, "texture": ExtResource("front_roses_11")},
+{"duration": 1.0, "texture": ExtResource("front_roses_12")},
+{"duration": 1.0, "texture": ExtResource("front_roses_13")},
+{"duration": 1.0, "texture": ExtResource("front_roses_14")},
+{"duration": 1.0, "texture": ExtResource("front_roses_15")},
+{"duration": 1.0, "texture": ExtResource("front_roses_16")},
+{"duration": 1.0, "texture": ExtResource("front_roses_17")},
+{"duration": 1.0, "texture": ExtResource("front_roses_18")},
+{"duration": 1.0, "texture": ExtResource("front_roses_19")},
+{"duration": 1.0, "texture": ExtResource("front_roses_20")},
+{"duration": 1.0, "texture": ExtResource("front_roses_21")},
+{"duration": 1.0, "texture": ExtResource("front_roses_22")},
+{"duration": 1.0, "texture": ExtResource("front_roses_23")},
+{"duration": 1.0, "texture": ExtResource("front_roses_24")}
+],
+"loop": false,
+"name": &"roses",
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_turnip_1")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_2")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_3")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_4")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_5")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_6")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_7")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_8")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_9")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_10")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_11")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_12")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_13")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_14")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_15")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_16")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_17")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_18")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_19")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_20")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_21")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_22")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_23")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_24")},
+{"duration": 1.0, "texture": ExtResource("front_turnip_25")}
+],
+"loop": false,
+"name": &"turnip",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="middle_frames"]
@@ -387,6 +705,67 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_roses_1")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_2")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_3")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_4")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_5")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_6")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_7")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_8")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_9")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_10")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_11")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_12")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_13")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_14")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_15")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_16")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_17")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_18")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_19")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_20")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_21")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_22")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_23")},
+{"duration": 1.0, "texture": ExtResource("middle_roses_24")}
+],
+"loop": false,
+"name": &"roses",
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_turnip_1")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_2")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_3")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_4")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_5")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_6")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_7")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_8")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_9")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_10")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_11")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_12")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_13")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_14")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_15")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_16")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_17")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_18")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_19")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_20")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_21")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_22")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_23")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_24")},
+{"duration": 1.0, "texture": ExtResource("middle_turnip_25")}
+],
+"loop": false,
+"name": &"turnip",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="back_frames"]
@@ -454,6 +833,67 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_roses_1")},
+{"duration": 1.0, "texture": ExtResource("back_roses_2")},
+{"duration": 1.0, "texture": ExtResource("back_roses_3")},
+{"duration": 1.0, "texture": ExtResource("back_roses_4")},
+{"duration": 1.0, "texture": ExtResource("back_roses_5")},
+{"duration": 1.0, "texture": ExtResource("back_roses_6")},
+{"duration": 1.0, "texture": ExtResource("back_roses_7")},
+{"duration": 1.0, "texture": ExtResource("back_roses_8")},
+{"duration": 1.0, "texture": ExtResource("back_roses_9")},
+{"duration": 1.0, "texture": ExtResource("back_roses_10")},
+{"duration": 1.0, "texture": ExtResource("back_roses_11")},
+{"duration": 1.0, "texture": ExtResource("back_roses_12")},
+{"duration": 1.0, "texture": ExtResource("back_roses_13")},
+{"duration": 1.0, "texture": ExtResource("back_roses_14")},
+{"duration": 1.0, "texture": ExtResource("back_roses_15")},
+{"duration": 1.0, "texture": ExtResource("back_roses_16")},
+{"duration": 1.0, "texture": ExtResource("back_roses_17")},
+{"duration": 1.0, "texture": ExtResource("back_roses_18")},
+{"duration": 1.0, "texture": ExtResource("back_roses_19")},
+{"duration": 1.0, "texture": ExtResource("back_roses_20")},
+{"duration": 1.0, "texture": ExtResource("back_roses_21")},
+{"duration": 1.0, "texture": ExtResource("back_roses_22")},
+{"duration": 1.0, "texture": ExtResource("back_roses_23")},
+{"duration": 1.0, "texture": ExtResource("back_roses_24")}
+],
+"loop": false,
+"name": &"roses",
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_turnip_1")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_2")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_3")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_4")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_5")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_6")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_7")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_8")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_9")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_10")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_11")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_12")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_13")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_14")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_15")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_16")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_17")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_18")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_19")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_20")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_21")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_22")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_23")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_24")},
+{"duration": 1.0, "texture": ExtResource("back_turnip_25")}
+],
+"loop": false,
+"name": &"turnip",
+"speed": 12.0
 }]
 
 [sub_resource type="Resource" id="front"]
@@ -474,17 +914,23 @@ Frames = SubResource("back_frames")
 Forward = -0.06
 FootMarginPixels = 28.0
 
-[sub_resource type="Resource" id="Clip_attack"]
+[sub_resource type="Resource" id="Clip_roses"]
 script = ExtResource("clip_script")
-Keys = Array[String](["pinch", "pry"])
-Animation = &"attack"
-ImpactFrame = 7
+Keys = Array[String](["pinch"])
+Animation = &"roses"
+ImpactFrame = 15
+
+[sub_resource type="Resource" id="Clip_turnip"]
+script = ExtResource("clip_script")
+Keys = Array[String](["pry"])
+Animation = &"turnip"
+ImpactFrame = 13
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_attack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_roses"), SubResource("Clip_turnip")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

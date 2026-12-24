@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Godot;
 
@@ -73,6 +74,7 @@ public partial class FieldSegment
                 spot.Entered += (s, i, k, b) => OnSpotEntered(spot, k, b);
                 spot.LeaderStanding += OnStanding;
                 SnapToFloor(spot);
+                AddSavePoint(spot);
                 _spots.Add(spot);
             }
     }
@@ -96,6 +98,12 @@ public partial class FieldSegment
             return;
         }
         if (spot.IsExamined) _examineFrame = Engine.GetProcessFrames();
+        if (kind == StorySpotKind.Save)
+        {
+            _usedSavePoint = spot.GetChildren().OfType<SavePoint>().FirstOrDefault();
+            SaveUsed?.Invoke();
+            return;
+        }
         MarkPlayed(spot.ScreenId, spot.Id);
         if (kind == StorySpotKind.Chest) OpenChest(spot);
         bool lever = WorksGate(spot);

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=71 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=77 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/idle_1.png" id="idle_1"]
@@ -67,6 +67,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_6.png" id="sustain_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_7.png" id="sustain_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_8.png" id="sustain_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_1.png" id="ribbon_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_2.png" id="ribbon_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_3.png" id="ribbon_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_4.png" id="ribbon_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_5.png" id="ribbon_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -164,6 +169,17 @@ animations = [{
 "loop": false,
 "name": &"sustain",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.6, "texture": ExtResource("ribbon_1")},
+{"duration": 2.6, "texture": ExtResource("ribbon_2")},
+{"duration": 2.8, "texture": ExtResource("ribbon_3")},
+{"duration": 3.8, "texture": ExtResource("ribbon_4")},
+{"duration": 0.4, "texture": ExtResource("ribbon_5")}
+],
+"loop": false,
+"name": &"ribbon",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_shout"]
@@ -178,10 +194,18 @@ Keys = Array[String](["sustain-soul-scream"])
 Animation = &"sustain"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_ribbon"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/storm-of-tentacles"])
+Animation = &"ribbon"
+ImpactFrame = 2
+OneSwing = true
+LeftPixels = 88
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_sustain")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_sustain"), SubResource("Clip_ribbon")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

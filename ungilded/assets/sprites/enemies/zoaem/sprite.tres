@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=72 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/idle_1.png" id="idle_1"]
@@ -47,6 +47,25 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/behold_1.png" id="behold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/behold_2.png" id="behold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/behold_3.png" id="behold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/behold_4.png" id="behold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/behold_5.png" id="behold_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/scope_1.png" id="scope_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/scope_2.png" id="scope_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/scope_3.png" id="scope_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/scope_4.png" id="scope_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/scope_5.png" id="scope_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/disc_1.png" id="disc_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/disc_2.png" id="disc_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/disc_3.png" id="disc_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/disc_4.png" id="disc_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/wheel_1.png" id="wheel_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/wheel_2.png" id="wheel_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/wheel_3.png" id="wheel_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zoaem/wheel_4.png" id="wheel_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +132,78 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("behold_1")},
+{"duration": 1.8, "texture": ExtResource("behold_2")},
+{"duration": 4.2, "texture": ExtResource("behold_3")},
+{"duration": 1.4, "texture": ExtResource("behold_4")},
+{"duration": 0.4, "texture": ExtResource("behold_5")}
+],
+"loop": false,
+"name": &"behold",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("scope_1")},
+{"duration": 1.8, "texture": ExtResource("scope_2")},
+{"duration": 3.8, "texture": ExtResource("scope_3")},
+{"duration": 1.4, "texture": ExtResource("scope_4")},
+{"duration": 0.4, "texture": ExtResource("scope_5")}
+],
+"loop": false,
+"name": &"scope",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("disc_1")},
+{"duration": 3.0, "texture": ExtResource("disc_2")},
+{"duration": 1.4, "texture": ExtResource("disc_3")},
+{"duration": 0.4, "texture": ExtResource("disc_4")}
+],
+"loop": false,
+"name": &"disc",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("wheel_1")},
+{"duration": 1.8, "texture": ExtResource("wheel_2")},
+{"duration": 1.4, "texture": ExtResource("wheel_3")},
+{"duration": 0.4, "texture": ExtResource("wheel_4")}
+],
+"loop": false,
+"name": &"wheel",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_behold"]
+script = ExtResource("clip_script")
+Keys = Array[String](["behold"])
+Animation = &"behold"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_scope"]
+script = ExtResource("clip_script")
+Keys = Array[String](["light-of-truth"])
+Animation = &"scope"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_disc"]
+script = ExtResource("clip_script")
+Keys = Array[String](["archons-protection"])
+Animation = &"disc"
+ImpactFrame = 1
+
+[sub_resource type="Resource" id="Clip_wheel"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/archons-protection"])
+Animation = &"wheel"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_behold"), SubResource("Clip_scope"), SubResource("Clip_disc"), SubResource("Clip_wheel")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

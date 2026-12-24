@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=81 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=87 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/idle_1.png" id="idle_1"]
@@ -74,6 +74,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3.png" id="extend_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_4.png" id="extend_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_5.png" id="extend_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_1.png" id="drum_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_2.png" id="drum_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_3.png" id="drum_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_4.png" id="drum_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_5.png" id="drum_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -208,6 +213,17 @@ animations = [{
 "loop": false,
 "name": &"extend",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("drum_1")},
+{"duration": 2.2, "texture": ExtResource("drum_2")},
+{"duration": 2.4, "texture": ExtResource("drum_3")},
+{"duration": 3.0, "texture": ExtResource("drum_4")},
+{"duration": 0.4, "texture": ExtResource("drum_5")}
+],
+"loop": false,
+"name": &"drum",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -240,10 +256,17 @@ Keys = Array[String](["extend-strands"])
 Animation = &"extend"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_drum"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/flurry-of-strands"])
+Animation = &"drum"
+ImpactFrame = 2
+OneSwing = true
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_gulp"), SubResource("Clip_sting"), SubResource("Clip_extend")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_gulp"), SubResource("Clip_sting"), SubResource("Clip_extend"), SubResource("Clip_drum")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

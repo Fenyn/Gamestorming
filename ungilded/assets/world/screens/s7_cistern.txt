@@ -8,6 +8,7 @@ exit: A -> s5_collector_walk:B
 exit: B -> s8_approach:A
 spot: 1 cross scene5_flanking 14x1
 spot: 2 chest chest_s7_sump
+spot: 3 save save_s7 2x2
 prop: 4 6 grate
 prop: 2 9 grate
 prop: 6 10 grate
@@ -24,7 +25,7 @@ pack: 5 10 sewer_rat 1 tutorial from 6 10
 ##...~......P.##
 #1...~~~~~~....#
 #....~~~~~~....#
-#....~~~~~~....#
+#.3..~~~~~~....#
 B....~~~~~~....#
 #....~~~~~~....#
 #....~~~~~~....#

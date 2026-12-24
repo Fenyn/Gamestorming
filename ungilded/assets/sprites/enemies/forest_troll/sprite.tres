@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=86 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=92 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/idle_1.png" id="idle_1"]
@@ -80,6 +80,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/rend_7.png" id="rend_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/rend_8.png" id="rend_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/rend_9.png" id="rend_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/moss_1.png" id="moss_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/moss_2.png" id="moss_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/moss_3.png" id="moss_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/moss_4.png" id="moss_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/forest_troll/moss_5.png" id="moss_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -202,6 +207,17 @@ animations = [{
 "loop": false,
 "name": &"rend",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("moss_1")},
+{"duration": 2.4, "texture": ExtResource("moss_2")},
+{"duration": 2.4, "texture": ExtResource("moss_3")},
+{"duration": 3.2, "texture": ExtResource("moss_4")},
+{"duration": 0.4, "texture": ExtResource("moss_5")}
+],
+"loop": false,
+"name": &"moss",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -229,10 +245,17 @@ Keys = Array[String](["rend"])
 Animation = &"rend"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_moss"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/furious-flailing"])
+Animation = &"moss"
+ImpactFrame = 2
+LeftPixels = 16
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_claws"), SubResource("Clip_claws2"), SubResource("Clip_rend")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_claws"), SubResource("Clip_claws2"), SubResource("Clip_rend"), SubResource("Clip_moss")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

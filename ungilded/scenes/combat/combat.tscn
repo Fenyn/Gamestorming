@@ -383,7 +383,7 @@ Terrain = NodePath("../TerrainStage")
 unique_name_in_owner = true
 script = ExtResource("c_selection")
 
-[node name="UnitCardProjector" type="Node" parent="." node_paths=PackedStringArray("HeroCard", "ActorCard", "TargetCard", "Dice", "ActionBar", "ReactionPrompt", "Hud", "Selection", "Encounter", "Board")]
+[node name="UnitCardProjector" type="Node" parent="." node_paths=PackedStringArray("HeroCard", "ActorCard", "TargetCard", "Dice", "ActionBar", "Selection", "Encounter", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_cards")
 HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
@@ -391,12 +391,9 @@ ActorCard = NodePath("../HUD/HudRoot/ActorCard")
 TargetCard = NodePath("../HUD/HudRoot/TargetCard")
 Dice = NodePath("../HUD/HudRoot/DiceRoll")
 ActionBar = NodePath("../HUD/HudRoot/ActionBar")
-ReactionPrompt = NodePath("../HUD/HudRoot/ReactionPrompt")
-Hud = NodePath("../HUD/HudRoot")
 Selection = NodePath("../HudSelection")
 Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
-BandGap = 8.0
 
 [node name="BoardPlates" type="Node" parent="." node_paths=PackedStringArray("CameraRig", "Selection", "Encounter", "Board")]
 unique_name_in_owner = true

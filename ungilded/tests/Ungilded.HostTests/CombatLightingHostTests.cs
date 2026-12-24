@@ -87,6 +87,7 @@ public class CombatLightingHostTests
         {
             var battle = PrologueMaps.Encounter(n);
             Assert.That(battle.BuildSetup().AmbientLight, Is.Null, $"Encounter {n} takes the sewer look's darkness");
+            Assert.That(battle.BuildSetup().LightsCanGoOut, Is.False, $"Encounter {n} keeps the lantern lit");
             var torches = battle.Halo!.Marks.Where(m => m.Kind == SewerBoard.TorchMark)
                 .Select(m => (new PF2eVec(m.X, m.Y), LightSource.Torch())).ToList();
             Assert.That(torches, Is.Not.Empty, $"Encounter {n} has torch marks");

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=42 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=47 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_boar_tusk.tscn" id="attack_effect"]
@@ -38,6 +38,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/charge_10.png" id="charge_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/charge_11.png" id="charge_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/charge_12.png" id="charge_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/trample_1.png" id="trample_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/trample_2.png" id="trample_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/trample_3.png" id="trample_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rhinoceros/trample_4.png" id="trample_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -105,6 +109,16 @@ animations = [{
 "loop": false,
 "name": &"charge",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 3, "texture": ExtResource("trample_1")},
+{"duration": 3, "texture": ExtResource("trample_2")},
+{"duration": 3, "texture": ExtResource("trample_3")},
+{"duration": 3, "texture": ExtResource("trample_4")}
+],
+"loop": true,
+"name": &"trample",
+"speed": 24.0
 }]
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -119,10 +133,16 @@ Keys = Array[String](["strike/rhinoceros-charge"])
 Animation = &"charge"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_trample"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/trample"])
+Animation = &"trample"
+ImpactFrame = 0
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge"), SubResource("Clip_trample")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

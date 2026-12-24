@@ -91,6 +91,14 @@ public static partial class SpellVfxCatalog
         _ => tradition,
     };
 
+    /// <summary>What a monster's hit leaves behind on the one it hit, such as venom or a hold.</summary>
+    public static string? ExtraFamily(string? abilityId, ICharacter? by) => abilityId == null ? null
+        : ExtraLooks.GetValueOrDefault(Ungilded.Data.CreatureSlug.Normalize(by?.CreatureStats?.SourceDefinition?.CreatureName) + ":" + abilityId)
+            ?? ExtraLooks.GetValueOrDefault(abilityId);
+
+    /// <summary>Every look one creature's hits can leave behind. creature is its slug and a colon.</summary>
+    public static IEnumerable<string> ExtraFamilies(string creature) => ExtraLooks.Where(look => look.Key.StartsWith(creature)).Select(look => look.Value);
+
     /// <summary>Effects for abilities that are not spells, by action id.</summary>
     public static string? AbilityFamily(string? actionId) => actionId switch
     {
@@ -102,78 +110,13 @@ public static partial class SpellVfxCatalog
     private static Dictionary<string, SpellVfxProfile> Build()
     {
         var result = new Dictionary<string, SpellVfxProfile>(StringComparer.Ordinal);
-        void Add(string ids, string family, SpellVfxPlacement placement = SpellVfxPlacement.Body, string? damage = null)
-        {
-            foreach (string id in ids.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                result.Add(id, new(family, placement, damage));
-        }
-        Add("ignition", "fire");
-        Add("breathe-fire signal-skyrocket", "fire-burst", SpellVfxPlacement.Area);
-        Add("electric-arc live-wire thunderstrike", "electric");
-        result["electric-arc"] = result["electric-arc"] with { LinkFamily = "electric", ChainLinks = true };
-        Add("frostbite", "frost");
-        Add("caustic-blast puff-of-poison spider-sting goblin-pox camel-spit", "acid");
-        Add("acidic-burst noxious-vapors", "acid", SpellVfxPlacement.Area);
-        Add("chilling-spray", "frost", SpellVfxPlacement.Area);
-        Add("briny-bolt dehydrate", "water");
-        Add("telekinetic-projectile needle-darts phase-bolt force-barrage", "force");
-        Add("divine-lance vitality-lash", "vitality");
-        Add("void-warp harm phantom-pain", "void");
-        Add("grim-tendrils", "shadow-wave", SpellVfxPlacement.Area);
-        Add("daze fear befuddle enfeeble command sleep dizzying-colors charm forced-mercy agitate ill-omen", "mental");
-        Add("concordant-choir haunting-hymn", "sonic", SpellVfxPlacement.Area);
-        Add("sacred-beasts", "spirit");
-        Add("spirit-link", "spirit-link");
-        Add("gouging-claw slashing-gust gale-blast", "wind");
-        Add("hydraulic-push", "water");
-        Add("gust-of-wind", "wind", SpellVfxPlacement.Area);
-        Add("kinetic-ram", "force");
-        Add("pummeling-rubble shockwave weaken-earth", "earth", SpellVfxPlacement.Area);
-        Add("timber", "earth");
-        Add("tangle-vine", "growth", SpellVfxPlacement.Ground);
-        Add("spout", "water", SpellVfxPlacement.Area);
-        Add("scatter-scree bramble-bush mud-pit", "earth", SpellVfxPlacement.Area);
-        Add("grease", "slick", SpellVfxPlacement.Area);
-        Add("heal soothe stabilize rousing-splash", "healing", SpellVfxPlacement.Ground, damage: "vitality");
-        Add("shield glass-shield protection mystic-armor sanctuary shielded-arm", "ward", SpellVfxPlacement.Ground);
-        Add("guidance forbidding-ward take-root sure-strike fleet-step tailwind endure anticipate-peril liberating-command", "boon", SpellVfxPlacement.Ground);
-        Add("runic-body runic-weapon", "runic", SpellVfxPlacement.Ground);
-        Add("conductive-weapon", "electric", SpellVfxPlacement.Ground);
-        Add("infuse-vitality", "vitality", SpellVfxPlacement.Ground);
-        Add("wooden-fists", "growth", SpellVfxPlacement.Ground);
-        Add("penumbral-shroud", "shadow-wave", SpellVfxPlacement.Ground);
-        Add("hippocampus-retreat", "water", SpellVfxPlacement.Ground);
-        Add("leaden-steps", "earth", SpellVfxPlacement.Ground);
-        Add("bless benediction", "boon", SpellVfxPlacement.Area);
-        Add("bane malediction", "shadow-wave", SpellVfxPlacement.Area);
-        Add("warp-step jump", "force", SpellVfxPlacement.Ground);
-        Add("blazing-bolt", "blazing-bolt");
-        result["blazing-bolt"] = result["blazing-bolt"] with { LinkFamily = "fire-ray" };
-        Add("blistering-invective", "blistering-invective");
-        Add("fireball", "fireball", SpellVfxPlacement.Area);
-        Add("splinter-volley", "splinters");
-        Add("bone-spray", "bone");
-        result["splinter-volley"] = result["splinter-volley"] with { AimFromCaster = true };
-        result["bone-spray"] = result["bone-spray"] with { AimFromCaster = true };
-        Add("noise-blast", "noise-blast", SpellVfxPlacement.Area);
-        Add("lightning-bolt", "electric");
-        Add("freeplay-sudden-bolt", "sudden-bolt");
-        result["lightning-bolt"] = result["lightning-bolt"] with { AreaLinkFamily = "electric" };
-        Add("slow", "temporal");
-        Add("holy-light", "holy-light");
-        Add("admonishing-ray", "admonishing-ray");
-        Add("agonizing-despair", "agonizing-despair");
-        Add("stupefy", "stupefy");
-        Add("force-bolt", "force-bolt");
-        Add("crashing-wave", "crashing-wave");
-        result["crashing-wave"] = result["crashing-wave"] with { AimFromCaster = true };
-        Add("sudden-blight", "sudden-blight", SpellVfxPlacement.Area);
         result["fireball"] = new("hd-fireball", SpellVfxPlacement.Area, Cast: "fire", Bolt: "fire", Power: 1, FootprintRadius: 4);
         result["frostbite"] = new("hd-frostbite", SpellVfxPlacement.Ground, Cast: "frost", Power: 1);
         result["force-barrage"] = new("hd-force-shard", SpellVfxPlacement.Ground, Cast: "force", Bolt: "force", Power: 1);
-        result["heal"] = new("hd-heal", SpellVfxPlacement.Ground, "vitality", Cast: "vitality", Power: 1);
+        result["heal"] = new("hd-heal", SpellVfxPlacement.Ground, "hd-vitality-lash", Cast: "vitality", Power: 1);
+        result["freeplay-sudden-bolt"] = new("hd-thunderstrike", SpellVfxPlacement.Ground, Cast: "storm", Power: 1);
         result["haste"] = new("hd-haste", SpellVfxPlacement.Ground, Cast: "time", Power: 1);
-        SpellVfxProfile? toss = new("fire", Element: "fire", Cast: "fire", Bolt: "fire");
+        SpellVfxProfile? toss = new("hd-ignition", SpellVfxPlacement.Ground, Element: "fire", Cast: "fire", Bolt: "fire", Power: 1);
         foreach (var (element, cast, bolt) in new[] { ("wood", "wood", "log"), ("water", "water", "blob"), ("metal", "metal", "spike"), ("air", "wind", "gust") })
             toss = new("hd-toss-" + element, SpellVfxPlacement.Ground, Element: element, Cast: cast, Bolt: bolt, Power: 1, AimFromCaster: true, Alt: toss);
         result["elemental-toss"] = new("hd-stone-hit", SpellVfxPlacement.Ground, Element: "earth", Cast: "earth", Bolt: "stone", Power: 1, Alt: toss);

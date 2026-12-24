@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/idle_1.png" id="idle_1"]
@@ -47,6 +47,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/open_1.png" id="open_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/open_2.png" id="open_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/open_3.png" id="open_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/open_4.png" id="open_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/arbiter/open_5.png" id="open_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +119,29 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("open_1")},
+{"duration": 2.0, "texture": ExtResource("open_2")},
+{"duration": 3.6, "texture": ExtResource("open_3")},
+{"duration": 5.0, "texture": ExtResource("open_4")},
+{"duration": 0.4, "texture": ExtResource("open_5")}
+],
+"loop": false,
+"name": &"open",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_open"]
+script = ExtResource("clip_script")
+Keys = Array[String](["electrical-burst"])
+Animation = &"open"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_open")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

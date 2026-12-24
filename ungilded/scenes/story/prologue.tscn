@@ -26,7 +26,6 @@
 [ext_resource type="Resource" path="res://assets/story/narrative_intro.tres" id="s_intro"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter.tres" id="s_1"]
 [ext_resource type="Resource" path="res://assets/story/scene2_rat_encounter.tres" id="s_2"]
-[ext_resource type="Resource" path="res://assets/story/s8_journal.tres" id="s_journal"]
 [ext_resource type="Resource" path="res://assets/story/scene4_dead_truthseeker.tres" id="s_4"]
 [ext_resource type="Resource" path="res://assets/story/scene5_flanking.tres" id="s_5"]
 [ext_resource type="Resource" path="res://assets/story/s6_body.tres" id="s_body"]
@@ -156,14 +155,6 @@ Trigger = "s6_dagger"
 StartScreen = "s6_antechamber"
 StartExit = "A"
 
-[sub_resource type="Resource" id="b_journal"]
-script = ExtResource("2_beat")
-Kind = 1
-Sequence = ExtResource("s_journal")
-Trigger = "s8_journal"
-StartScreen = "s8_approach"
-StartExit = "A"
-
 [sub_resource type="Resource" id="b12"]
 script = ExtResource("2_beat")
 Kind = 1
@@ -214,7 +205,7 @@ Trigger = "gate:s6_antechamber:A"
 
 [node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode", "PartyMenu")]
 script = ExtResource("1_director")
-Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_sluice"), SubResource("b08"), SubResource("b_body"), SubResource("b_book"), SubResource("b_key"), SubResource("b_dagger"), SubResource("b09"), SubResource("b10"), SubResource("b_journal"), SubResource("b12"), SubResource("b13"), SubResource("b_hatch"), SubResource("b_gate"), SubResource("b_gate_key"), SubResource("b_stay")])
+Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_field"), SubResource("b02"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_sluice"), SubResource("b08"), SubResource("b_body"), SubResource("b_book"), SubResource("b_key"), SubResource("b_dagger"), SubResource("b09"), SubResource("b10"), SubResource("b12"), SubResource("b13"), SubResource("b_hatch"), SubResource("b_gate"), SubResource("b_gate_key"), SubResource("b_stay")])
 EncounterRunnerNode = NodePath("Runner")
 PartyHealthNode = NodePath("PartyHealth")
 PartyMenu = NodePath("PartyMenu")

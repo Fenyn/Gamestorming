@@ -299,9 +299,13 @@ public partial class CombatScene : Node3D
             cutaway.SetOccupied(_standing);
         }
         _rolls?.Tick(delta);
-        foreach (var unit in _board.Units.Values) unit.RefreshHold();
+        foreach (var unit in _board.Units.Values)
+        {
+            unit.RefreshHold();
+            unit.ShowStone(_strip.ShowsPetrified(unit.Character));
+        }
         _strip.Tick(delta);
-        _cards.LayoutBand();
+        _cards.ClearRollPanel();
         if (_session != null) _plates.Layout();
         _placement.Layout();
     });

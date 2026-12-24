@@ -236,3 +236,86 @@ shield force aegis - - - hexes
 guidance light beacon - - - rays
 runic-weapon arcane imbue light - - squares
 mystic-armor arcane raiment - - - squares
+# The other common spells.
+signal-skyrocket fire skyrocket - - burst6
+live-wire storm lash - - - zigzag
+caustic-blast acid rupture spores lob burst1 stain
+puff-of-poison venom reek spores - - stain
+spider-sting venom stinger - - - spiral
+goblin-pox plaque pus - - - stain
+camel-spit mucus cud - - - stain
+acidic-burst acid burst pool - emanation1 stain
+noxious-vapors venom cloud spores - emanation2 stain
+chilling-spray frost breath - - cone3
+briny-bolt water burst pool bolt - ripples
+dehydrate sand cinders embers - burst1 cracks
+phase-bolt arcane skewer waves bolt - hexes
+phantom-pain illusion rend - - - zigzag
+grim-tendrils void creepers - - line6
+befuddle illusion addled icon:mask - - spiral
+enfeeble void shackle - - - circles
+command mind seized icon:hand - - rays
+dizzying-colors illusion breath - - cone3
+charm mind bloom icon:heart - - petals
+forced-mercy light bandage icon:hand - - circles
+agitate mind seethe - - - zigzag
+ill-omen shadow flock feathers - - heptagram
+concordant-choir sound crown waves - - rays
+haunting-hymn spirit breath - - cone3
+sacred-beasts divine cat_land light - burst1 rays
+spirit-link spirit tethers icon:heart - - circles
+gouging-claw bone rake blood - -
+slashing-gust wind slash feathers bolt - spiral
+gale-blast wind expel feathers - emanation1 zigzag
+hydraulic-push water riptide - bolt - ripples
+gust-of-wind wind jet feathers - line12
+kinetic-ram force ram_horns - - - rays
+pummeling-rubble rock breath - - cone3
+shockwave earth breath - - cone3
+weaken-earth sand shatter crack - - cracks
+timber wood treefall - - line3
+tangle-vine vine tethers leaves - - petals
+spout water blast pool - cube1 ripples
+scatter-scree rock slabs rubble - line2 cracks
+bramble-bush vine thrash leaves - cube1 petals
+mud-pit hide mire - - burst3 stain
+soothe mind waves petals - - petals
+stabilize vitality regrow - - - circles
+rousing-splash water douse - - - ripples
+glass-shield frost aegis - - - hexes
+protection divine shell waves - - circles
+sanctuary light pillar - - - circles
+shielded-arm metal plating - - - hexes
+forbidding-ward arcane guard icon:shield - - hexes
+take-root vine coil leaves - - cracks
+sure-strike light reticle - - -
+fleet-step wind spur - - - spiral
+tailwind wind wings feathers - -
+endure vitality grow icon:heart - -
+anticipate-peril light insight icon:eye - -
+liberating-command light shatter icon:arrow - - rays
+runic-body force script - - - squares
+conductive-weapon storm imbue - - - zigzag
+infuse-vitality vitality orbit icon:sword - - petals
+wooden-fists wood grow icon:hand - - petals
+penumbral-shroud shadow cloak - - - spiral
+hippocampus-retreat water orbit waves - - ripples
+leaden-steps iron mired - - - squares
+benediction light benison - - emanation3
+bane void benison - - emanation2
+malediction occult lament icon:skull - emanation2 heptagram
+warp-step illusion floorfold - - - squares
+jump wind leapoff - - -
+blazing-bolt fire thrust scorch ray - rays
+blistering-invective fire script icon:mask - - rays
+splinter-volley wood quills - bolt:quill -
+bone-spray bone breath - - cone3
+noise-blast sound blast waves - burst2 zigzag
+slow time dial - - - spiral
+holy-light divine lances light ray - rays
+admonishing-ray force daze - ray -
+agonizing-despair shadow maw - - - heptagram
+stupefy mind mindlash - - - spiral
+force-bolt force shot - bolt - hexes
+crashing-wave water breath - - cone6
+sudden-blight void cinders spores - burst4 stain

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=53 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -48,6 +48,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_14.png" id="stinger_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_15.png" id="stinger_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_16.png" id="stinger_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_4.png" id="run_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -143,6 +147,16 @@ animations = [{
 "loop": false,
 "name": &"stinger",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.1, "texture": ExtResource("run_1")},
+{"duration": 1.1, "texture": ExtResource("run_2")},
+{"duration": 1.1, "texture": ExtResource("run_3")},
+{"duration": 1.1, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -163,10 +177,17 @@ Keys = Array[String](["stinger"])
 Animation = &"stinger"
 ImpactFrame = 8
 
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/haul-away"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 24
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_stinger")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_stinger"), SubResource("Clip_run")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

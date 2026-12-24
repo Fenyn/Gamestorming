@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -51,6 +52,7 @@ public static class SpellVfxWarmup
         // A creature's own rows are the looks of its Strikes and of abilities it shares with others.
         foreach (string id in SpellVfxCatalog.AbilityIds.Where(id => id.StartsWith("hit-") || slugs.Any(id.StartsWith)))
             foreach (string? path in LookPaths(library, SpellVfxCatalog.AbilityLook(id)!)) yield return path;
+        foreach (string family in slugs.SelectMany(SpellVfxCatalog.ExtraFamilies)) yield return library.EffectPath(family);
     }
 
     private static IEnumerable<string?> SpellPaths(SpellVfxLibrary library, ICharacter caster)
@@ -80,6 +82,8 @@ public static class SpellVfxWarmup
             yield return library.EffectPath(SpellVfxCatalog.AbilityFamily(id));
             if (SpellVfxCatalog.AbilityLook(id, unit) is { } look)
                 foreach (string? path in LookPaths(library, look)) yield return path;
+            foreach (var kind in Enum.GetValues<PF2e.Data.DamageType>())
+                if (SpellVfxCatalog.AbilityLook(id + "-" + kind.ToString().ToLowerInvariant()) is { } dyed) yield return library.EffectPath(dyed.Family);
         }
     }
 

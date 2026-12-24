@@ -38,7 +38,7 @@ public partial class DiceRollPanel
         Modulate = Modulate with { A = 1 };
     }
 
-    private bool _pinned, _resting;
+    private bool _pinned, _resting, _fading;
 
     /// <summary>True keeps the roll up until the board has played what it led to. False starts its last hold.</summary>
     public bool Pinned
@@ -48,7 +48,7 @@ public partial class DiceRollPanel
         {
             _pinned = value;
             if (value || _current == null || _phase != Phase.Settled) return;
-            _resting = false;
+            _resting = _fading = false;
             _tween?.Kill();
             _tween = NewTween();
             AppendHoldAndFade();
@@ -61,6 +61,12 @@ public partial class DiceRollPanel
     {
         _pinned = false;
         if (_current != null && _phase == Phase.Settled && _hold == HoldKind.None) FadeAway();
+    }
+
+    /// <summary>Make way for a panel that covers the roll. A roll the board still plays stays.</summary>
+    public void Yield()
+    {
+        if (!_pinned && !_fading) Release();
     }
 
     public bool Held => _hold != HoldKind.None;

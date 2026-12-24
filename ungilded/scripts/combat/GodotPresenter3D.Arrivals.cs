@@ -33,18 +33,27 @@ public partial class GodotPresenter3D
         };
     }
 
+    /// <summary>Once an ability has played, with or without an effect of its own, a newcomer that used it is in sight and a creature
+    /// that dispersed is out of it.</summary>
+    private void SettlePresence(ICharacter? actor)
+    {
+        if (!TryGet(actor, out var token)) return;
+        if (_waiting?.Token == token) RevealArrival();
+        if (PF2e.Utilities.DispersalRules.IsDispersed(actor)) token.SetSeenToDisperse(true);
+    }
+
     private void OpenArrival(PF2eVec square)
     {
         if (_waiting is { } waiting && waiting.Square.Equals(square)) RevealArrival();
         else _openedAt = square;
     }
 
-    private void RevealArrival()
+    private void RevealArrival(bool faded = true)
     {
         if (_waiting is not { } waiting) return;
         _waiting = null;
         if (!GodotObject.IsInstanceValid(waiting.Token)) return;
         waiting.Token.Visible = true;
-        waiting.Token.Appear(waiting.UnseenSeconds);
+        if (faded) waiting.Token.Appear(waiting.UnseenSeconds);
     }
 }

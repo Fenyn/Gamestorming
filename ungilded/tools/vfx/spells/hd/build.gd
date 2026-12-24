@@ -44,9 +44,16 @@ const LOOK_FILE: String = "res://tools/vfx/spells/hd/looks.txt"
 const ABILITY_FILE: String = "res://tools/vfx/spells/hd/abilities.txt"
 const ICONS: Dictionary = {"coin": 0, "eye": 24, "ear": 25, "skull": 26, "bolt": 27, "heart": 28, "shield": 29, "arrow": 30, "book": 31, "sword": 32, "mask": 33, "hand": 34, "drop": 35, "hourglass": 37, "axe": 38}
 const TUNED: Dictionary = {
-	"breathe-fire": {"shape": "dragonfire"}, "divine-lance": {"aimed": true}, "needle-darts": {"aimed": true}, "telekinetic-projectile": {"part_material": "force"}, "grease": {"area": 1.15}, "bane": {"foul": true}, "vitality-lash": {"glowing": true},
+	"alchemical-rupture-acid": {"clear": true}, "alchemical-rupture-cold": {"clear": true}, "alchemical-rupture-electricity": {"clear": true}, "alchemical-rupture-fire": {"clear": true}, "alchemical-rupture-poison": {"clear": true},
+	"breathe-fire": {"shape": "dragonfire"}, "divine-lance": {"aimed": true}, "needle-darts": {"aimed": true}, "telekinetic-projectile": {"part_material": "force"}, "grease": {"area": 1.15}, "bane": {"foul": true},
+	"chilling-spray": {"shape": "blizzard"}, "dizzying-colors": {"shape": "prismfan"}, "pummeling-rubble": {"shape": "avalanche", "grit": 0.5}, "noxious-vapors": {"area": 1.5, "puff": 0.6, "dim": 0.6}, "gale-blast": {"shape": "squall"}, "shockwave": {"shape": "roller"}, "crashing-wave": {"shape": "breaker"}, "slow": {"backwards": true},
+	"grim-tendrils": {"area": 3.0}, "timber": {"area": 1.5}, "scatter-scree": {"area": 1.0}, "bramble-bush": {"area": 1.0}, "gust-of-wind": {"shape": "galeway", "area": 6.0}, "phase-bolt": {"aimed": true},
+	"live-wire": {"aimed": true}, "spider-sting": {"aimed": true}, "gouging-claw": {"aimed": true}, "hydraulic-push": {"aimed": true}, "kinetic-ram": {"aimed": true}, "splinter-volley": {"aimed": true}, "blazing-bolt": {"aimed": true}, "slashing-gust": {"aimed": true}, "phantom-pain": {"aimed": true}, "stupefy": {"aimed": true}, "force-bolt": {"aimed": true}, "vitality-lash": {"glowing": true},
 	"shadow-giant:strike@fist": {"fist": true},
-	"envelop": {"wrap": true},
+	"envelop": {"wrap": true}, "sustain-haunting-melody": {"gentle": true},
+	"all-made-one-air": {"element": "air"}, "all-made-one-earth": {"element": "earth"}, "all-made-one-fire": {"element": "fire"}, "all-made-one-metal": {"element": "metal"}, "all-made-one-water": {"element": "water"}, "all-made-one-wood": {"element": "wood"},
+	"play-the-pipes-sleep": {"mood": "sleep"}, "play-the-pipes-fear": {"mood": "fear"}, "fungus-leshy:verdant-burst": {"seed": "cap"}, "gourd-leshy:verdant-burst": {"seed": "gourd"},
+	"frenzied-slashes+": {"mirror": true}, "orca:breach": {"fish": "orca", "size": 1.1}, "megalodon:breach": {"size": 1.5}, "megalodon:savage": {"size": 1.45},
 	"salamander:constrict": {"glowing": true},
 	"opportune-snack": {"snaps": 2},
 	"wing-deflection": {"wing": true},
@@ -80,7 +87,9 @@ const TUNED: Dictionary = {
 	"courageous-anthem": {"flyer": 45, "flap": 0.0, "area": 1.3, "count": 8.0},
 	"kgalaserkes-axes": {"icon": 38}, "mad-monkeys": {"icon": 34}, "blur": {"parts": ["fade", "orbit"]},
 }
-const SECONDS: Dictionary = {"slit": 1.0, "prick": 1.0, "thump": 1.0, "singe": 1.4, "weep": 1.1, "fireball": 3.0, "wail": 2.2, "bellow": 2.2, "coil": 1.85, "spikes": 1.75, "shell": 1.6, "fade": 1.6, "drain": 1.75, "gate": 2.0, "rain": 1.95}
+const SECONDS: Dictionary = {"slit": 1.0, "prick": 1.0, "thump": 1.0, "singe": 1.4, "weep": 1.1, "fireball": 3.0, "ghost_lament": 2.2, "pan_pipes": 2.75, "polter_show": 2.1, "mantle_glow": 2.4, "firefly_lamp": 2.0, "soul_gulp": 2.15, "raven_song": 2.5, "last_green": 2.3, "final_night": 2.3, "wail": 2.2, "bellow": 2.2, "coil": 1.85, "spikes": 1.75, "shell": 1.6, "fade": 1.6, "drain": 1.75, "gate": 2.0, "rain": 1.95}
+## A hit has shown its own weight already.
+const EXTRA_WEIGHT: Dictionary = {"flash_seconds": 0.35, "flash": 0.3}
 const LOOK_WEIGHT: Dictionary = {
 	"oilpool": {"beats": [[0.03, 0.2]], "veil": 0.2},
 	"kindle": {"beats": [[0.05, 0.3]], "flash_seconds": 0.2, "flash": 0.7, "veil": 0.4, "hold": 0.05},
@@ -94,6 +103,24 @@ const LOOK_WEIGHT: Dictionary = {
 	"benison": {"beats": [[0.05, 0.25], [0.4, 0.15]], "veil": 0.5},
 	"aegis": {"beats": [[0.11, 0.35]], "flash_seconds": 0.12, "flash": 0.35, "veil": 0.35},
 	"raiment": {"beats": [[0.24, 0.1], [0.4, 0.1], [0.56, 0.18]], "flash_seconds": 0.15, "flash": 0.3, "veil": 0.35},
+	"firefly_lamp": {"beats": [[0.1, 0.12], [0.28, 0.18], [0.47, 0.35]], "flash_seconds": 0.16, "flash": 0.3, "veil": 0.45}, "mantle_glow": {"beats": [[0.9, 0.12]], "veil": 0.45},
+	"final_night": {"beats": [[0.2, 0.3]], "veil": 0.95}, "flame_pinch": {"veil": 0.0},
+	"bola_wrap": {"beats": [[0.36, 0.3]]},
+	"heart_stands": {"beats": [[0.26, 0.3], [0.55, 0.55]], "veil": 0.6}, "bristle_stands": {"beats": [[0.12, 0.3], [0.28, 0.4]], "veil": 0.5}, "tail_feint": {}, "leaf_canopy": {},
+	"tentacle_haul": {"beats": [[0.2, 0.15], [0.74, 0.45]], "veil": 0.4}, "feeler_stroke": {"beats": [[0.74, 0.25]], "veil": 0.45}, "winged_blade": {"beats": [[0.58, 0.3]], "veil": 0.5}, "quick_swap": {"beats": [[0.32, 0.2]]}, "mask_off": {"beats": [[0.34, 0.25]], "veil": 0.4},
+	"prey_drag": {}, "shoulder_wave": {}, "shield_walk": {}, "blood_step": {}, "burrow_run": {},
+	"polter_show": {"beats": [[0.12, 0.35], [1.32, 0.3]], "veil": 0.8}, "crockery_lift": {"veil": 0.4}, "crockery_storm": {"beats": [[0.05, 0.3], [0.15, 0.2], [0.26, 0.4]], "flash_seconds": 0.05, "flash": 0.6, "hold": 0.05, "hold_at": 0.05, "shove": 0.12}, "chair_smash": {"beats": [[0.06, 0.55]], "flash_seconds": 0.06, "flash": 0.7, "hold": 0.07, "hold_at": 0.06, "shove": 0.28},
+	"shadow_tear": {"beats": [[0.27, 0.15], [0.47, 0.2], [0.86, 0.35]], "veil": 0.6}, "shadow_rise": {"veil": 0.6}, "wind_apart": {"beats": [[0.12, 0.25]], "veil": 0.2}, "wing_dust": {"beats": [[0.05, 0.2]], "veil": 0.45}, "pan_pipes": {"veil": 0.6},
+	"soul_gulp": {"beats": [[0.95, 0.4]], "veil": 0.7}, "gem_crunch": {"beats": [[0.64, 0.3], [0.82, 0.2], [1.0, 0.2]], "veil": 0.45}, "pixie_sprinkle": {"veil": 0.4},
+	"beholding": {"beats": [[0.3, 0.2], [0.8, 0.2]], "veil": 0.6}, "truth_beam": {"beats": [[0.26, 0.45]], "flash_seconds": 0.2, "flash": 0.6, "veil": 0.6}, "raven_song": {"veil": 0.6}, "six_in_one": {"beats": [[0.62, 0.35]], "veil": 0.45},
+	"ring_ward": {"beats": [[0.24, 0.2]]}, "ring_blow": {"beats": [[0.09, 0.4]], "flash_seconds": 0.06, "flash": 0.7, "hold": 0.06, "hold_at": 0.09, "shove": 0.2}, "tooth_pull": {"beats": [[0.16, 0.15], [0.25, 0.15], [0.41, 0.2], [0.54, 0.4]], "flash_seconds": 0.05, "flash": 0.5, "hold": 0.05, "hold_at": 0.54},
+	"cloud_cut": {"beats": [[0.0, 0.3], [0.2, 0.3]], "veil": 0.5}, "scree_spill": {"beats": [[0.05, 0.35], [0.2, 0.3], [0.34, 0.2]], "veil": 0.3}, "bat_flames": {"beats": [[0.0, 0.4], [0.2, 0.3]], "veil": 0.6}, "acid_spit": {"beats": [[0.05, 0.3], [0.3, 0.2]], "veil": 0.35},
+	"twin_beams": {"beats": [[0.16, 0.3]], "flash_seconds": 0.1, "flash": 0.6, "veil": 0.45}, "eye_storm": {"beats": [[0.16, 0.5], [0.25, 0.3], [0.34, 0.25]], "flash_seconds": 0.12, "flash": 0.8, "veil": 0.55}, "star_wings": {"beats": [[0.45, 0.4]], "veil": 0.6},
+	"whirl_line": {"beats": [[0.1, 0.4], [0.3, 0.3]], "veil": 0.35}, "genie_gale": {"beats": [[0.1, 0.35], [0.4, 0.35]], "veil": 0.55}, "ghost_lament": {"beats": [[0.2, 0.25], [0.6, 0.2]], "veil": 0.8}, "cap_puff": {"beats": [[0.13, 0.25], [0.45, 0.25]], "veil": 0.3}, "last_green": {"beats": [[0.0, 0.35], [0.3, 0.2]], "flash_seconds": 0.25, "flash": 0.4, "veil": 0.35},
+	"arm_flail": {"beats": [[0.07, 0.2], [0.2, 0.2], [0.33, 0.25]], "flash_seconds": 0.05, "flash": 0.5}, "snout_ram": {"beats": [[0.11, 0.5]], "flash_seconds": 0.06, "flash": 0.7, "hold": 0.07, "hold_at": 0.11, "shove": 0.32}, "shark_pass": {"beats": [[0.14, 0.45]], "flash_seconds": 0.05, "flash": 0.7, "hold": 0.05, "hold_at": 0.14, "shove": 0.16},
+	"sea_breach": {"beats": [[0.03, 0.4], [0.19, 0.5], [0.62, 0.35]], "flash_seconds": 0.06, "flash": 0.7, "veil": 0.3, "hold": 0.07, "hold_at": 0.19}, "shark_shake": {"beats": [[0.09, 0.35], [0.16, 0.2], [0.31, 0.2], [0.46, 0.2]], "flash_seconds": 0.05, "flash": 0.6, "hold": 0.05, "hold_at": 0.09},
+	"wing_lash": {"beats": [[0.09, 0.25], [0.33, 0.3]], "flash_seconds": 0.05, "flash": 0.55}, "arms_fold": {}, "tail_mend": {"veil": 0.35}, "duckbill_dash": {"beats": [[0.0, 0.2], [0.08, 0.2]]}, "wing_gallop": {}, "bone_gallop": {}, "ink_jet": {}, "corpse_wave": {"beats": [[0.36, 0.35], [0.46, 0.25]]},
+	"feather_coils": {"beats": [[0.52, 0.3], [0.8, 0.25]], "flash_seconds": 0.05, "flash": 0.4}, "meat_swing": {"beats": [[0.13, 0.6]], "flash_seconds": 0.06, "flash": 0.7, "hold": 0.08, "hold_at": 0.13, "shove": 0.34},
 	"slit": {}, "prick": {}, "thump": {}, "singe": {}, "weep": {},
 	"lodged": {"beats": [[0.05, 0.3]], "flash_seconds": 0.05, "flash": 0.7, "hold": 0.06},
 	"gullet": {"beats": [[0.11, 0.22], [0.24, 0.4]], "flash_seconds": 0.05, "flash": 0.75, "hold": 0.07, "hold_at": 0.24, "shove": -0.2},
@@ -220,7 +247,62 @@ const LOOK_WEIGHT: Dictionary = {
 	"chomp": {"beats": [[0.12, 0.45]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.07, "hold_at": 0.12, "shove": 0.08},
 	"roll": {"beats": [[0.06, 0.4], [0.3, 0.3], [0.54, 0.3]], "flash_seconds": 0.08, "flash": 0.6, "veil": 0.4},
 	"slick": {"beats": [[0.0, 0.12]]},
+	# One monster's own body, from bodies.gd
+	"alce_kick": {"beats": [[0.07, 0.36], [0.2, 0.16], [0.3, 0.16], [0.4, 0.16], [0.5, 0.2]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.05, "hold_at": 0.08, "shove": 0.1},
+	"eagle_stoop": {"beats": [[0.08, 0.6], [0.34, 0.12]], "flash_seconds": 0.07, "flash": 0.85, "veil": 0.35, "hold": 0.07, "hold_at": 0.09, "shove": 0.08},
+	"griffon_beak": {"beats": [[0.09, 0.42], [0.34, 0.36]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.07, "hold_at": 0.1, "shove": 0.14},
+	"plate_rend": {"beats": [[0.08, 0.45], [0.22, 0.4]], "flash_seconds": 0.07, "flash": 0.85, "veil": 0.35, "hold": 0.08, "hold_at": 0.1, "shove": 0.1},
+	"ram_horns": {"beats": [[0.16, 0.65]], "flash_seconds": 0.08, "flash": 0.85, "veil": 0.35, "hold": 0.07, "hold_at": 0.17, "shove": 0.3},
+	# Blows of the lower level beasts, from packs.gd
+	"cat_land": {"beats": [[0.05, 0.36], [0.1, 0.24]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.06, "shove": 0.2},
+	"bear_maul": {"beats": [[0.07, 0.55]], "flash_seconds": 0.08, "flash": 0.9, "veil": 0.35, "hold": 0.08, "hold_at": 0.08, "shove": 0.26},
+	"sickle_kick": {"beats": [[0.05, 0.3], [0.19, 0.3]], "flash_seconds": 0.06, "flash": 0.8, "veil": 0.3, "hold": 0.05, "shove": 0.14},
+	"raptor_snap": {"beats": [[0.05, 0.26], [0.22, 0.26]], "flash_seconds": 0.06, "flash": 0.8, "veil": 0.3, "hold": 0.05, "shove": 0.1},
+	"lizard_lurch": {"beats": [[0.07, 0.45]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.07, "hold_at": 0.08, "shove": 0.1},
+	"tusk_toss": {"beats": [[0.08, 0.45], [0.2, 0.2]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.07, "hold_at": 0.09, "shove": 0.24},
+	"bone_crusher": {"beats": [[0.06, 0.4], [0.28, 0.5]], "flash_seconds": 0.07, "flash": 0.85, "veil": 0.35, "hold": 0.07, "hold_at": 0.29, "shove": 0.12},
+	"head_taken": {"beats": [[0.03, 0.3], [0.48, 0.35]], "flash_seconds": 0.3, "flash": 0.25, "veil": 0.5},
+	"ghoul_murmur": {"beats": [[0.85, 0.2], [1.07, 0.2]], "flash_seconds": 0.5, "flash": 0.35, "veil": 0.5},
+	"egg_clutch": {"beats": [[0.08, 0.4], [0.28, 0.2], [0.48, 0.2]], "flash_seconds": 0.1, "flash": 0.7, "veil": 0.35, "hold": 0.05, "hold_at": 0.08},
+	"barrow_rise": {"beats": [[0.1, 0.3], [0.9, 0.3]], "flash_seconds": 0.6, "flash": 0.4, "veil": 0.7},
+	"sachet_tie": {"beats": [[0.68, 0.12]], "flash_seconds": 0.2, "flash": 0.15},
+	"ort_whip": {"beats": [[0.17, 0.4], [0.47, 0.4]], "flash_seconds": 0.2, "flash": 0.35, "veil": 0.5},
+	"wriggle": {}, "bramble_out": {"beats": [[0.02, 0.2]], "veil": 0.2, "flash_seconds": 0.15, "flash": 0.3}, "bramble_in": {"beats": [[0.02, 0.25]], "veil": 0.2, "flash_seconds": 0.15, "flash": 0.3},
+	"horn_toss": {"beats": [[0.07, 0.65], [0.2, 0.25]], "flash_seconds": 0.08, "flash": 0.9, "veil": 0.4, "hold": 0.09, "hold_at": 0.1, "shove": 0.32},
+	"bull_horns": {"beats": [[0.12, 0.6]], "flash_seconds": 0.08, "flash": 0.85, "veil": 0.35, "hold": 0.08, "hold_at": 0.12, "shove": 0.28},
+	"spiral_horn": {"beats": [[0.06, 0.4]], "flash_seconds": 0.08, "flash": 0.8, "veil": 0.45, "hold": 0.07, "hold_at": 0.07, "shove": 0.2},
+	"dome_butt": {"beats": [[0.06, 0.6]], "flash_seconds": 0.08, "flash": 0.9, "veil": 0.35, "hold": 0.08, "hold_at": 0.07, "shove": 0.32},
+	"giant_skull": {"beats": [[0.14, 0.6]], "flash_seconds": 0.1, "flash": 0.8, "veil": 0.55, "hold": 0.07, "hold_at": 0.14, "shove": 0.28},
+	"passing_rake": {"beats": [[0.05, 0.3], [0.2, 0.2], [0.27, 0.2]], "flash_seconds": 0.06, "flash": 0.8, "veil": 0.3, "hold": 0.05, "shove": 0.18},
+	"beak_scoop": {"beats": [[0.12, 0.35]], "flash_seconds": 0.06, "flash": 0.75, "veil": 0.3, "hold": 0.05, "hold_at": 0.12, "shove": 0.14},
+	"prong_wave": {"beats": [[0.06, 0.4]], "flash_seconds": 0.07, "flash": 0.75, "veil": 0.35, "hold": 0.06, "hold_at": 0.08, "shove": 0.22},
+	"fluke_slap": {"beats": [[0.09, 0.45]], "flash_seconds": 0.07, "flash": 0.75, "veil": 0.35, "hold": 0.06, "hold_at": 0.1, "shove": 0.26},
+	"school_bites": {"beats": [[0.05, 0.22], [0.15, 0.22], [0.25, 0.22], [0.35, 0.22]], "flash_seconds": 0.05, "flash": 0.8, "veil": 0.3},
+	"glutton_bite": {"beats": [[0.05, 0.25], [0.17, 0.55]], "flash_seconds": 0.08, "flash": 0.85, "veil": 0.35, "hold": 0.08, "hold_at": 0.18, "shove": 0.1},
+	"gorge": {"beats": [[0.06, 0.12], [0.26, 0.12], [0.46, 0.12]], "flash_seconds": 0.4, "flash": 0.25},
+	"bough_shove": {"beats": [[0.08, 0.5]], "flash_seconds": 0.07, "flash": 0.75, "veil": 0.3, "hold": 0.07, "hold_at": 0.09, "shove": 0.34},
+	"dark_grab": {"beats": [[0.1, 0.4]], "flash_seconds": 0.3, "flash": 0.4, "veil": 0.6},
+	"mantis_scythe": {"beats": [[0.08, 0.34], [0.14, 0.34]], "flash_seconds": 0.06, "flash": 0.85, "veil": 0.3, "hold": 0.07, "hold_at": 0.14, "shove": 0.1},
+	"dragon_rake": {"beats": [[0.05, 0.5]], "flash_seconds": 0.07, "flash": 0.9, "veil": 0.4, "hold": 0.07, "hold_at": 0.07, "shove": 0.24},
+	"tail_sweep": {"beats": [[0.08, 0.45]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.3, "hold": 0.06, "hold_at": 0.1, "shove": 0.2},
+	"trap_shut": {"beats": [[0.14, 0.45]], "flash_seconds": 0.08, "flash": 0.7, "veil": 0.35, "hold": 0.07, "hold_at": 0.14},
+	"hydra_heads": {"beats": [[0.09, 0.22], [0.16, 0.22], [0.23, 0.22], [0.3, 0.22], [0.37, 0.24]], "flash_seconds": 0.05, "flash": 0.8, "veil": 0.35},
+	"python_squeeze": {"beats": [[0.44, 0.3], [0.74, 0.38]], "flash_seconds": 0.3, "flash": 0.35, "veil": 0.35},
 	"dash": {},
+	"powder": {}, "gushing": {"flash_seconds": 0.05, "flash": 0.4}, "dimming": {"flash_seconds": 0.5, "flash": 0.35}, "eyesore": {"flash_seconds": 0.06, "flash": 0.5}, "swoon": {"flash_seconds": 0.3, "flash": 0.25}, "rimed": {"flash_seconds": 0.3, "flash": 0.4},
+	"skyrocket": {"beats": [[0.32, 0.35]], "flash_seconds": 0.1, "flash": 0.3, "veil": 0.4},
+	"prismfan": {"beats": [[0.1, 0.3]], "veil": 0.45},
+	"leapoff": {"beats": [[0.0, 0.25]]},
+	"treefall": {"beats": [[0.52, 0.6]], "flash_seconds": 0.1, "flash": 0.4, "veil": 0.25},
+	"floorfold": {"flash_seconds": 0.25, "flash": 0.25, "veil": 0.35},
+	"cud": {"beats": [[0.0, 0.2]], "flash_seconds": 0.2, "flash": 0.35, "veil": 0.2},
+	"creepers": {"beats": [[0.3, 0.25]], "veil": 0.45},
+	"squall": {"beats": [[0.02, 0.5]], "veil": 0.35}, "galeway": {"beats": [[0.05, 0.35], [0.3, 0.25]], "veil": 0.35}, "breaker": {"beats": [[0.1, 0.25], [0.35, 0.35], [0.68, 0.55]], "veil": 0.45},
+	"roller": {"beats": [[0.1, 0.25], [0.35, 0.35], [0.62, 0.5]], "veil": 0.3},
+	"pawfall": {},
+	"clawfall": {},
+	"bootfall": {},
+	"wingbeat": {},
 	"paint": {"beats": [[0.0, 0.3]], "flash_seconds": 0.1, "flash": 0.5, "veil": 0.2},
 	"snare": {"beats": [[0.05, 0.14], [0.23, 0.14], [0.41, 0.3]], "veil": 0.2},
 	"grease": {"beats": [[0.05, 0.2]], "veil": 0.3},
@@ -304,7 +386,7 @@ const LOOK_WEIGHT: Dictionary = {
 	"rain": {"beats": [[0.3, 0.26], [0.44, 0.2], [0.58, 0.14]], "flash_seconds": 0.06, "flash": 0.5, "veil": 0.4},
 }
 const BOLTS: Dictionary = {"fire": ["fire", "fire", 1], "force": ["force", "force", 3], "stone": ["earth", "stone", 1],
-	"gust": ["wind", "gust", 1], "blob": ["water", "blob", 1], "spike": ["metal", "spike", 1], "log": ["wood", "log", 1],
+	"gust": ["wind", "gust", 1], "blob": ["water", "blob", 1], "slime": ["acid", "spat", 1], "bola": ["earth", "bola", 1], "venom": ["venom", "spat", 1], "spike": ["metal", "spike", 1], "log": ["wood", "log", 1],
 	"arcane": ["arcane", "spark", 1], "divine": ["divine", "spark", 1], "occult": ["occult", "spark", 1], "primal": ["primal", "spark", 1],
 	"frost": ["frost", "spark", 1], "earth": ["earth", "stone", 1], "acid": ["acid", "spark", 1], "void": ["void", "spark", 1], "bolt": ["force", "spark", 1], "shadow": ["shadow", "spark", 1], "spirit": ["spirit", "spark", 1], "metal": ["metal", "spark", 1], "sand": ["sand", "spark", 1], "water": ["water", "drop", 1],
 	"rock": ["earth", "rock", 1], "marble": ["earth", "marble", 1], "adamant": ["earth", "adamant", 1], "boulder": ["earth", "boulder", 1], "quill": ["metal", "quill", 1], "needles": ["metal", "quill", 3],
@@ -342,6 +424,7 @@ func _initialize() -> void:
 	for name: String in abilities:
 		save_look("feat-" + scene_name(name), abilities[name])
 	write_abilities(abilities)
+	write_extras()
 	write_table(looks)
 	for element: String in Recipes.PALETTES:
 		var kit: Kit = Kit.new("Effect")
@@ -361,14 +444,24 @@ func _initialize() -> void:
 static func scene_name(name: String) -> String:
 	return name.replace("+", "-2").replace(":", "-").replace("@", "-")
 
+## --only=extra- writes just the scenes whose names start with that. The tables are always written whole.
+func wanted(name: String) -> bool:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--only="):
+			return name.begins_with(arg.get_slice("=", 1))
+	return true
+
 func save_look(name: String, look: Dictionary) -> void:
+	if not wanted(name):
+		return
 	var kit: Kit = Kit.new("Effect")
 	Shapes.compose(kit, look)
-	var weight: Dictionary = (LOOK_WEIGHT[look["shape"]] as Dictionary).duplicate()
+	var weight: Dictionary = (LOOK_WEIGHT[look["shape"]] if not name.begins_with("extra-") else EXTRA_WEIGHT).duplicate()
 	if weight.has("flash"):
 		var tint: Color = (Shapes.material(look["material"])["light"][1] as Color) * 1.3
 		tint.a = weight["flash"]
 		weight["flash"] = tint
+	weight["toward_viewer"] = Shapes.faces_viewer(look["shape"])
 	save_effect(name, kit, float(SECONDS.get(look["shape"], 1.95)), weight)
 
 ## A line becomes {material, shape, parts, icon, area}. A cone is always a breath; a line spell runs its length.
@@ -378,7 +471,9 @@ static func read_looks(path: String = LOOK_FILE) -> Dictionary:
 		if line.begins_with("#"):
 			continue
 		var r: PackedStringArray = line.split(" ", false)
-		var look: Dictionary = {"material": r[1], "shape": r[2], "parts": [], "turn": float(r[0].hash() % 97 + 1) / 98.0}
+		var look: Dictionary = {"material": r[1].get_slice(":", 0), "shape": r[2], "parts": [], "turn": turn_of(r[0])}
+		if ":" in r[1]:
+			look["hue"] = hues(r[1].get_slice(":", 1))
 		if r[3].begins_with("icon:"):
 			var icon: String = r[3].trim_prefix("icon:")
 			if icon == "halo":
@@ -415,8 +510,8 @@ static func read_looks(path: String = LOOK_FILE) -> Dictionary:
 ## The same table for the game: which spell plays which scene, and how it arrives.
 const TABLE: String = "res://scripts/fx/SpellVfxLooks.cs"
 ## Materials that gather light in another one's colours at the caster.
-const CASTS: Dictionary = {"mist": "wind", "coral": "water", "hide": "earth", "steel": "metal", "grease": "earth"}
-const FLIGHTS: Dictionary = {"force": "bolt", "blood": "spear", "arcane": "arcane"}
+const CASTS: Dictionary = {"mist": "wind", "coral": "water", "hide": "earth", "steel": "metal", "grease": "earth", "venom": "acid", "plaque": "acid", "mucus": "acid", "rock": "earth", "clay": "earth", "vine": "wood", "iron": "metal"}
+const FLIGHTS: Dictionary = {"force": "bolt", "blood": "spear", "arcane": "arcane", "wind": "gust", "mucus": "blob"}
 func write_table(looks: Dictionary) -> void:
 	var lines: PackedStringArray = ["// Written by tools/vfx/spells/hd/build.gd from looks.txt. Change that file and run the build.",
 		"namespace Ungilded.Fx;", "", "public static partial class SpellVfxCatalog", "{",
@@ -453,6 +548,8 @@ func write_table(looks: Dictionary) -> void:
 
 ## What a thrown area flies as. The rest fly as acid.
 const LOBBED: Dictionary = {"frost": "frost", "fire": "fire", "sand": "sand"}
+## What a monster spits flies as a ball of it.
+const SPAT: Dictionary = {"caustic-mucus": "slime", "spit-venom": "venom"}
 const ABILITY_TABLE: String = "res://scripts/fx/AbilityVfxLooks.cs"
 func write_abilities(abilities: Dictionary) -> void:
 	var lines: PackedStringArray = ["// Written by tools/vfx/spells/hd/build.gd from abilities.txt. Change that file and run the build.",
@@ -479,11 +576,47 @@ func write_abilities(abilities: Dictionary) -> void:
 		if opening != "":
 			opening = " {" + opening.trim_suffix(",") + " }"
 		lines.append('        ["%s"] = new("hd-feat-%s", %s, AbilityVfxMoment.%s, %sf%s)%s,' % [name, scene_name(name), '"hd-feat-%s-2"' % scene_name(name) if abilities.has(name + "+") else "null", (look["arrival"] as String).capitalize().replace(" ", ""), String.num(ahead),
-			', "%s"' % LOBBED[look["material"]] if look["arrival"] == "burst" and LOBBED.has(look["material"]) else "", opening])
+			', "%s"' % SPAT[name] if SPAT.has(name) else ', "%s"' % LOBBED[look["material"]] if look["arrival"] == "burst" and LOBBED.has(look["material"]) else "", opening])
 	lines.append_array(["    };", "}", ""])
 	var file: FileAccess = FileAccess.open(ABILITY_TABLE, FileAccess.WRITE)
 	file.store_string("\n".join(lines))
 	file.close()
+
+## The small looks for what a hit leaves behind, and which ability shows which.
+const EXTRA_FILE: String = "res://tools/vfx/spells/hd/extras.txt"
+const EXTRA_TABLE: String = "res://scripts/fx/ExtraVfxLooks.cs"
+func write_extras() -> void:
+	var lines: PackedStringArray = ["// Written by tools/vfx/spells/hd/build.gd from extras.txt. Change that file and run the build.",
+		"namespace Ungilded.Fx;", "", "public static partial class SpellVfxCatalog", "{",
+		"    private static readonly System.Collections.Generic.Dictionary<string, string> ExtraLooks = new()", "    {"]
+	for line: String in FileAccess.get_file_as_string(EXTRA_FILE).split("\n", false):
+		if line.begins_with("#"):
+			continue
+		var r: PackedStringArray = line.strip_edges().split(" ", false)
+		if r[0] == "look":
+			save_look("extra-" + r[1], {"material": r[2], "shape": r[3], "sign": ICONS["skull"], "turn": turn_of(r[1])})
+		elif r[0] == "mark":
+			var first: String = r[1].get_slice(",", 0) + "-" + r[2]
+			var look: Dictionary = {"material": r[3], "shape": r[5], "turn": turn_of(first)}
+			if r[4] != "-":
+				look["hue"] = hues(r[4])
+			save_look("extra-" + first, look)
+			for monster: String in r[1].split(","):
+				lines.append('        ["%s:%s"] = "hd-extra-%s",' % [monster, r[2], first])
+		else:
+			for index: int in range(1, r.size()):
+				lines.append('        ["%s"] = "hd-extra-%s",' % [r[index], r[0]])
+	lines.append_array(["    };", "}", ""])
+	var file: FileAccess = FileAccess.open(EXTRA_TABLE, FileAccess.WRITE)
+	file.store_string("\n".join(lines))
+	file.close()
+
+## A creature's own colours, dark to light: 2c3a1e,6f7f3a,c9cf8a
+static func hues(codes: String) -> Array:
+	return Array(codes.split(",")).map(func(code: String) -> Color: return Color(code))
+
+static func turn_of(name: String) -> float:
+	return float(name.hash() % 97 + 1) / 98.0
 
 func save_effect(name: String, kit: Kit, seconds: float, own_weight: Dictionary = {}) -> void:
 	var wrapper: Node3D = Node3D.new()
@@ -503,6 +636,7 @@ func save_effect(name: String, kit: Kit, seconds: float, own_weight: Dictionary 
 	wrapper.set("FlashSeconds", weight.get("flash_seconds", 0.08))
 	wrapper.set("Vanish", weight.get("vanish", 0.0))
 	wrapper.set("Veil", weight.get("veil", 0.0))
+	wrapper.set("TowardViewer", weight.get("toward_viewer", false))
 	var effect: Node3D = kit.finish()
 	wrapper.add_child(effect)
 	own(effect, wrapper)

@@ -7,8 +7,7 @@ namespace Ungilded.Combat;
 
 /// <summary>
 /// The FFT unit cards: the hero card bottom left, and the band on the centre axis with the attacker
-/// card bottom left, the target card bottom right and the roll row between them, above a docked
-/// reaction prompt. On turns that show the action bar the roll row sits above the bar's stack.
+/// card bottom left, the target card bottom right and the roll panel between them.
 /// </summary>
 public partial class UnitCardProjector : Node
 {
@@ -17,29 +16,13 @@ public partial class UnitCardProjector : Node
     [Export] public UnitInspectPanel TargetCard { get; set; } = null!;
     [Export] public DiceRollPanel Dice { get; set; } = null!;
     [Export] public ActionBar ActionBar { get; set; } = null!;
-    [Export] public ReactionPromptPanel ReactionPrompt { get; set; } = null!;
-    [Export] public HudRoot Hud { get; set; } = null!;
     [Export] public HudSelection Selection { get; set; } = null!;
     [Export] public EncounterOwner Encounter { get; set; } = null!;
     [Export] public CombatBoard Board { get; set; } = null!;
 
-    /// <summary>Pixels between the roll row and the bar or docked prompt under it.</summary>
-    [Export] public float BandGap { get; set; } = 8;
-
-    private float _rollRestBottom;
-    private float _rollWidth;
-
-    /// <summary>Narrowest the roll row gets between the menu and the target card.</summary>
-    [Export] public float MinRollWidth { get; set; } = 520f;
-
     /// <summary>The units the band's two cards show now, or null.</summary>
     public ICharacter? ActorCardUnit { get; private set; }
     public ICharacter? TargetCardUnit { get; private set; }
-
-    public override void _Ready()
-        => (_rollRestBottom, _rollWidth) = (Dice.OffsetBottom, Dice.CustomMinimumSize.X);
-
-    private static float CardRight(Control card) => card.IsVisibleInTree() ? card.GetGlobalRect().End.X : 0;
 
     private CombatSession? Session => Encounter.Session;
 
@@ -107,34 +90,13 @@ public partial class UnitCardProjector : Node
         return shown;
     }
 
-    /// <summary>Keep the roll row above the action bar, or above a docked reaction prompt, and right
-    /// of the open command menu, where it sits on the target card's bottom line, over the key hints.</summary>
-    public void LayoutBand()
+    /// <summary>The roll panel keeps one place. A forecast or a sub-menu that opens over it ends its hold.</summary>
+    public void ClearRollPanel()
     {
-        float height = Hud.Size.Y;
-        float bottom = height + _rollRestBottom;
-        if (ActionBar.Visible) bottom = ActionBar.DecisionTop - BandGap;
-        // A prompt beside its trigger is up on the board; only a docked one takes the bottom centre.
-        else if (ReactionPrompt.Visible && !ReactionPrompt.Pointing) bottom = ReactionPrompt.BoxRect.Position.Y - BandGap;
-        // Centred, and pushed right by the menu or the cards. A long roll widens it up to the free room.
-        float wanted = Mathf.Max(_rollWidth, Dice.ContentWidth);
-        bool beside = ActionBar.MenuRight + BandGap > (Hud.Size.X - wanted) / 2 && ActionBar.MenuRight > 0;
-        float free = Mathf.Max(beside ? ActionBar.MenuRight : 0, Mathf.Max(CardRight(HeroCard), CardRight(ActorCard))) + BandGap;
-        float right = (TargetCard.IsVisibleInTree() ? TargetCard.GetGlobalRect().Position.X : Hud.Size.X) - BandGap;
-        float room = Mathf.Max(MinRollWidth, right - free);
-        Dice.Room = room;
-        float width = Mathf.Min(room, wanted);
-        float left = Mathf.Max(free, Mathf.Min((Hud.Size.X - width) / 2, right - width));
-        if (beside) bottom = Mathf.Min(bottom, height + TargetCard.OffsetBottom);
-        float offset = bottom - height;
-        left -= Hud.Size.X / 2;
-        if (Mathf.IsEqualApprox(offset, Dice.OffsetBottom) && Mathf.IsEqualApprox(left, Dice.OffsetLeft)
-            && Mathf.IsEqualApprox(width, Dice.CustomMinimumSize.X)) return;
-        Dice.CustomMinimumSize = Dice.CustomMinimumSize with { X = width };
-        Dice.OffsetLeft = left;
-        Dice.OffsetRight = left + width;
-        Dice.OffsetBottom = offset;
-        Dice.OffsetTop = offset;
+        if (!Dice.Visible || !ActionBar.Visible) return;
+        var row = Dice.GetGlobalRect();
+        bool forecast = ActionBar.Decision.IsVisibleInTree() && ActionBar.Decision.GetGlobalRect().Intersects(row);
+        if (forecast || ActionBar.MenuRect.Intersects(row)) Dice.Yield();
     }
 
     /// <summary>Inspect view with the encounter letter, the portrait source, temporary HP, the

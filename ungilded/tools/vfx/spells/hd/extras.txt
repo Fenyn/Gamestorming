@@ -1,0 +1,93 @@
+# What a monster's hit leaves behind (the events with ability.on_hit). Each look is small and lasts about a second.
+# mark <monster,monster> | ability | material | its own colours, dark to light, or - | shape
+# The shapes are in marks.gd, scars.gd and sins.gd. Each is built from that monster's own body.
+mark aapoph-granitescale serpentfolk-venom venom 2c3a1e,6f7f3a,c9cf8a serpent_coil
+mark aapoph-serpentfolk,bone-prophet,coil-spy,zyss-serpentfolk serpentfolk-venom amber 5a2a1c,b0663a,f0c088 serpent_coil
+mark compsognathus compsognathus-venom venom 4a4a20,9aa050,e8ecb0 tiny_pecks
+mark dezullon amnesia-venom blood 4a0f18,b03038,f0b0a0 forget_bloom
+mark giant-ant giant-ant-venom ant - ant_fire
+mark giant-centipede giant-centipede-venom hide 4a3428,96705c,d8b498 leg_march
+mark lizardfolk-scout giant-centipede-venom venom - blowdart
+mark giant-monitor-lizard monitor-lizard-venom mucus - drool
+mark giant-scorpion giant-scorpion-venom amber 5c1f18,b0503a,f0a878 scorpion_hook
+mark giant-tarantula,goliath-spider giant-tarantula-venom hide 3c1812,9c3a24,f09a50 tarantula_grip
+mark goliath-spider goliath-spider-venom hide 2a2020,6a5040,c0a080 tarantula_grip
+mark giant-viper giant-viper-venom venom - viper_fangs
+mark viper viper-venom amber 3a3a14,a0a040,f0f0a0 viper_fangs
+mark giant-wasp giant-wasp-venom wasp - wasp_throb
+mark homunculus homunculus-poison clay 4a2418,a4664a,e8b494 clay_creep
+mark soulbound-homunculus homunculus-poison arcane - gem_veins
+mark hunting-spider,drider hunting-spider-venom venom 2a2420,6c5c50,d0c0a8 skin_web
+mark drider drider-venom toxin - skin_web
+mark imp imp-venom fire 5a1420,c04850,ffa090 imp_tail
+mark jungle-drake jungle-drake-venom venom 14402c,3c8848,c8e070 stabbing
+mark manticore-scorpion-tail manticore-venom ant 3c1414,8c3428,e8c8a0 tail_lash
+mark medusa serpent-venom venom 1c3420,5a7a38,c04038 snake_nest
+mark reefclaw reefclaw-venom coral 5a1020,d8402c,ffb080 reef_pincer
+mark web-lurker web-lurker-venom toxin 3c2838,8c6078,d8b0c8 many_eyes
+mark wyvern wyvern-venom toxin 24405c,54788c,d8b8a0 tail_spur
+mark athamaru-hunter fan-bolt coral 5a3a14,d8a040,fff0c0 fan_open
+mark bogwid bogwid-fever scale 2c3c14,74883c,d8dc90 bog_sweat
+mark bogwid ravenous-young flesh 5a3030,d8a090,fff0d8 brood
+mark cockatrice calcification rock - stone_crust
+mark ghast ghast-fever filth 201c0c,5c5228,8c8450 grave_reek
+mark ghast paralysis flesh 5a2030,b07848,e8c888 cold_fingers
+mark ghoul ghoul-fever spirit - hunger
+mark ghoul paralysis spirit 26242e,7c7c90,c8c8d4 cold_fingers
+mark gelatinous-cube paralysis jelly 2c5058,78a8b0,d0ecec cube_set
+mark giant-rat putrid-plague filth - flea_hop
+mark harpy putrid-plague hide 3c241c,84583f,c8a088 foul_feathers
+mark goblin-dog goblin-pox flesh - mange
+mark larval-ofalth wretched-weeps flesh 6a2c34,c87078,f4c0b8 offal_weep
+mark ofalth wretched-weeps filth 2c2414,6c5c2c,b0a050 offal_weep
+mark otyugh filth-fever filth 30200f,6c5230,b09058 dung
+mark plague-zombie zombie-rot toxin 2c1830,785080,c8a0c0 rot_patch
+mark tomb-jelly tomb-curse slime 3a3a1a,8c8c44,d8d898 coffin_lid
+mark bloodseeker attach blood - blood_sip
+mark boggard-scout,boggard-swampseer tongue-grab flesh 6a2038,c85a78,ffb8c0 tongue_wrap
+mark boggard-warrior tongue-grab flesh 5a1c20,b0403c,f0a088 tongue_wrap
+mark hunting-spider,drider web-trap silk - snared
+mark web-lurker web-trap silk 5a4a5c,b8a8bc,f4ecf8 silk_bundle
+mark roper sticky-strand tendril 4a2c30,a07c7c,e8c8c0 strand_haul
+mark slurk entangling-slime amber 6a5414,c8ac3c,fff0a0 slime_set
+mark stone-bulwark binding-stone marble - stone_drag
+mark zecui spit-mucus amber - amber_drops
+mark noxious-needler,alchemical-golem alchemical-injection venom - syringe
+mark animated-broom dust sand - broom_dust
+mark bunyip shift-form blood - shark_ring
+mark cythnigot tangle-spores plaque - powder
+mark electric-eel stunning-shock storm 2c4c5c,58c0d0,ffffff eel_shock
+mark envyspawn sinful-bite acid 143c30,2c8c60,c0f8b0 sin_envy
+mark gluttonyspawn sinful-bite flesh 5a2c20,c08868,f4d0b0 sin_gluttony
+mark greedspawn sinful-bite metal 6a4410,d8a02c,fff0a0 sin_greed
+mark lustspawn sinful-bite blood 5a0c1c,c0284c,ffa8b8 sin_lust
+mark pridespawn sinful-bite iron 1c2c6a,3c5cb0,d0dcff sin_pride
+mark slothspawn sinful-bite hide 4a3424,94705a,d4b498 hide_drape
+mark wrathspawn sinful-bite fire 5a0c0c,d03028,ffb080 sin_wrath
+mark gibbering-mouther burn-eyes flesh 6a2c34,c07878,f0c0b8 mouths_spit
+mark globster nauseating-slap flesh 7a5a64,d0b0b8,fff0ec dead_tide
+mark graveknight weapon-master frost - frost_blade
+mark hobgoblin-general polearm-critical-specialization steel - glaive_sweep
+mark hyaenodon bonecrunching-bite bone - bone_crack
+mark irnakurse mind-lash slime 6a3850,c890a4,ffd8e0 thought_lash
+mark sea-devil-baron bloodletting water 14343c,2c6470,c04040 fin_circle
+mark sea-devil-scout,sea-devil-brute bloodletting water 1c2c44,48688c,b0c8d8 fin_circle
+mark shadow-giant pall-of-shadow shadow 1c1020,583850,b890a8 shade_chain
+mark vescavor-queen rage-pheromones acid 4a4a10,b0b430,f4f8a0 queens_scent
+mark wight corrupting-spite void 1c2430,54506a,c8c0d0 pale_hand
+mark xulgath-leader weakening-strike hide 2c2c28,6c6860,c0b898 reek_sap
+mark fungus-leshy spores amber 6a4a1c,c89a48,f8e4a4 body_caps
+mark leaf-leshy deafening-blow sound - pod_bang
+mark gourd-leshy ensnare vine - gourd_vines
+mark voidworm confounding-lash mind 2c1048,9040c0,f0c0ff tail_daze
+mark pusk vicious-criticals blood - panic_tears
+mark pixie sprinkle-pixie-dust amber 80500c,f0b83c,fff4b0 dust_pop
+mark cacodaemon cacodaemonia void 2c0820,7c2c60,e0a0c8 caco_whisper
+mark rust-monster rust clay 43170a,b4501c,ffb060 rust_bloom
+# For a monster without a mark of its own, by what its hit does.
+look venom venom dose
+look rot plaque fester
+look curse shadow hexmark
+venom benthic-worm-venom cave-worm-venom con-rit-venom crag-linnorm-venom ice-linnorm-venom tarn-linnorm-venom tor-linnorm-venom dark-naga-venom guardian-naga-venom smaranava-venom vicharamuni-venom giant-octopus-venom gongorinan-venom mind-snatcher-venom magma-worm-venom nessari-venom pukwudgie-poison quasit-venom quetz-couatl-venom raktavarna-venom sarglagon-venom shuln-saliva thulgant-venom yamaraj-venom
+rot slime sea-serpent-algae
+curse rotting-curse

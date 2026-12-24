@@ -54,6 +54,10 @@ public partial class HandLantern : Sprite3D
     [Export] public Material BehindMaterial { get; set; } = null!;
     [Export] public Material TorchBehindMaterial { get; set; } = null!;
 
+    /// <summary>The same two for a lantern item that is out or shut.</summary>
+    [Export] public Material OutMaterial { get; set; } = null!;
+    [Export] public Material OutBehindMaterial { get; set; } = null!;
+
     /// <summary>Lantern pixel rows from its top edge to the flame's middle.</summary>
     [Export] public int FlameRow { get; set; } = 6;
 
@@ -97,7 +101,7 @@ public partial class HandLantern : Sprite3D
     /// <summary>The scripted lantern's rule radii. The combat rules move this light with its carrier.</summary>
     [Export] public RuleLight? Rule { get; set; }
 
-    /// <summary>The held torch sprite: a strip of flicker frames.</summary>
+    /// <summary>The held torch sprite: a strip of flicker frames, then one with no flame.</summary>
     [Export] public Sprite3D Torch { get; set; } = null!;
 
     /// <summary>Torch frames per second.</summary>
@@ -135,6 +139,7 @@ public partial class HandLantern : Sprite3D
     private Material? _frontMaterial;
     private Material? _torchFrontMaterial;
     private bool _behind;
+    private bool _dark;
     private Vector2I _hand;
     private bool _scripted;
     private Held _shown;
@@ -191,7 +196,7 @@ public partial class HandLantern : Sprite3D
 
         if (_body.Texture is not { } sheet) return;
         int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
-        PlaceBehind((_body as BillboardSpriteAnimator)?.HandBehind == true);
+        PickMaterials((_body as BillboardSpriteAnimator)?.HandBehind == true, item != null && !lit);
         var hand = (_body as BillboardSpriteAnimator)?.HandPixel ?? _hand;
         int column = _body.FlipH ? bodyWidth - 1 - hand.X : hand.X;
         float hookUp = bodyHeight * 0.5f - hand.Y + _body.Offset.Y;
@@ -202,7 +207,8 @@ public partial class HandLantern : Sprite3D
             float scale = Mathf.Max(TorchScale, 0.01f);
             Torch.PixelSize = _body.PixelSize * scale;
             Torch.FlipH = _body.FlipH;
-            Torch.Frame = (int)(_clock * TorchFps) % Math.Max(1, Torch.Hframes);
+            int flames = Math.Max(1, Torch.Hframes - 1);
+            Torch.Frame = _dark ? flames : (int)(_clock * TorchFps) % flames;
             int height = Torch.Texture.GetHeight();
             // The hook is in body pixels; the offset is in torch pixels.
             Torch.Offset = new Vector2(hookX / scale, hookUp / scale - height * 0.5f + TorchGripRow);
@@ -217,11 +223,12 @@ public partial class HandLantern : Sprite3D
         PlaceLights(this, Texture.GetHeight() * 0.5f - FlameRow);
     }
 
-    private void PlaceBehind(bool behind)
+    private void PickMaterials(bool behind, bool dark)
     {
-        if (behind == _behind) return;
+        if (behind == _behind && dark == _dark) return;
         _behind = behind;
-        MaterialOverride = behind ? BehindMaterial : _frontMaterial;
+        _dark = dark;
+        MaterialOverride = dark ? behind ? OutBehindMaterial : OutMaterial : behind ? BehindMaterial : _frontMaterial;
         Torch.MaterialOverride = behind ? TorchBehindMaterial : _torchFrontMaterial;
     }
 

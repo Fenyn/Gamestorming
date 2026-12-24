@@ -1,7 +1,8 @@
 """Draw the Friend's hand lantern: a 9x14 iron lantern, a ring at the top centre and a cage of 2 px
 bars around a lit flame.
 
-Writes assets/sprites/decor/lantern.png at 1x and checks every pixel against PALETTE.
+Writes assets/sprites/decor/lantern.png and lantern_out.png (the same cage with dark glass and no flame)
+at 1x and checks every pixel against PALETTE.
 Run from the ungilded folder: python tools/art/draw_lantern.py
 """
 import sys
@@ -37,26 +38,41 @@ ROWS = [
     "001111100",
 ]
 
-OUT = Path(__file__).resolve().parents[2] / "assets" / "sprites" / "decor" / "lantern.png"
+# The glass with no flame behind it: dark, with a grey glint across the upper left.
+OUT_ROWS = ROWS[:5] + [
+    "121131121",
+    "121311121",
+    "123111121",
+    "121111121",
+    "121111121",
+    "121111121",
+] + ROWS[11:]
+
+FOLDER = Path(__file__).resolve().parents[2] / "assets" / "sprites" / "decor"
+SPRITES = {FOLDER / "lantern.png": ROWS, FOLDER / "lantern_out.png": OUT_ROWS}
 
 
-def main() -> int:
-    width = len(ROWS[0])
-    image = Image.new("RGBA", (width, len(ROWS)))
-    for y, row in enumerate(ROWS):
+def draw(path: Path, rows: list) -> int:
+    width = len(rows[0])
+    image = Image.new("RGBA", (width, len(rows)))
+    for y, row in enumerate(rows):
         assert len(row) == width, f"row {y} is {len(row)} wide"
         for x, index in enumerate(row):
             image.putpixel((x, y), PALETTE[int(index)])
-    image.save(OUT)
+    image.save(path)
 
     allowed = set(PALETTE.values())
-    used = Image.open(OUT).convert("RGBA").getcolors(maxcolors=4096)
+    used = Image.open(path).convert("RGBA").getcolors(maxcolors=4096)
     stray = {c for _, c in used if c not in allowed}
     if stray:
         print(f"FAIL off-palette colours: {sorted(stray)}")
         return 1
-    print(f"OK {OUT} {image.size}")
+    print(f"OK {path} {image.size}")
     return 0
+
+
+def main() -> int:
+    return max(draw(path, rows) for path, rows in SPRITES.items())
 
 
 if __name__ == "__main__":

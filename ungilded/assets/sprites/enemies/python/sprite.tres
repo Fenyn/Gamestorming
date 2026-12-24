@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=36 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -32,6 +32,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/release_2.png" id="release_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_1.png" id="nest_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_2.png" id="nest_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_3.png" id="nest_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_4.png" id="nest_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_5.png" id="nest_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -105,6 +110,17 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("nest_1")},
+{"duration": 2.0, "texture": ExtResource("nest_2")},
+{"duration": 2.6, "texture": ExtResource("nest_3")},
+{"duration": 3.0, "texture": ExtResource("nest_4")},
+{"duration": 0.4, "texture": ExtResource("nest_5")}
+],
+"loop": false,
+"name": &"nest",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -119,10 +135,16 @@ Keys = Array[String](["constrict", "held/jaws"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_nest"]
+script = ExtResource("clip_script")
+Keys = Array[String](["wrap-in-coils"])
+Animation = &"nest"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_nest")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

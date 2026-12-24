@@ -180,14 +180,14 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResourc
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "The stonework matches the cipher. The chamber is ahead."
+Text = "Father's sign, cut into the stone. The chamber is ahead."
 Emotion = 7
 StageCues = Array[ExtResource("4_cue")]([SubResource("shot_sigil")])
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "That is the beast from the letter."
+Text = "So this is what the gate was for."
 Emotion = 2
 StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("shot_friend"), SubResource("emote_beasts"), SubResource("grade_neutral")])
 

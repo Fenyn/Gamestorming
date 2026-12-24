@@ -83,9 +83,6 @@ public partial class ActionBar : Control
     public Control BarPanel => _bar;
     public string ActorName => _lastActorName;
 
-    /// <summary>Global top edge of the forecast slot at the bottom centre (its bottom edge when empty).</summary>
-    public float DecisionTop => Decision.GetGlobalRect().Position.Y;
-
     public override void _Ready()
     {
         _stack = GetNode<Control>("%Stack");

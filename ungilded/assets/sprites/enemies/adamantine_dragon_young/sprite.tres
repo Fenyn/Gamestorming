@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=141 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=162 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/idle_1.png" id="idle_1"]
@@ -128,6 +128,23 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/ward_4.png" id="ward_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/ward_5.png" id="ward_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/ward_6.png" id="ward_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/heldtoss_1.png" id="heldtoss_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/heldtoss_2.png" id="heldtoss_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/heldtoss_3.png" id="heldtoss_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/heldtoss_4.png" id="heldtoss_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/heldtoss_5.png" id="heldtoss_5"]
+[ext_resource type="PackedScene" path="res://scenes/fx/thrown_rock_red_lob.tscn" id="heldtoss_shot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy_1.png" id="frenzy_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy_2.png" id="frenzy_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy_3.png" id="frenzy_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy_4.png" id="frenzy_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy2_1.png" id="frenzy2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy2_2.png" id="frenzy2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy2_3.png" id="frenzy2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy3_1.png" id="frenzy3_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy3_2.png" id="frenzy3_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy3_3.png" id="frenzy3_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/adamantine_dragon_young/frenzy3_4.png" id="frenzy3_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -351,6 +368,46 @@ animations = [{
 "loop": false,
 "name": &"ward",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.1, "texture": ExtResource("heldtoss_1")},
+{"duration": 1.2, "texture": ExtResource("heldtoss_2")},
+{"duration": 0.9, "texture": ExtResource("heldtoss_3")},
+{"duration": 0.9, "texture": ExtResource("heldtoss_4")},
+{"duration": 0.5, "texture": ExtResource("heldtoss_5")}
+],
+"loop": false,
+"name": &"heldtoss",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("frenzy_1")},
+{"duration": 1.8, "texture": ExtResource("frenzy_2")},
+{"duration": 1.2, "texture": ExtResource("frenzy_3")},
+{"duration": 0.2, "texture": ExtResource("frenzy_4")}
+],
+"loop": false,
+"name": &"frenzy",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.3, "texture": ExtResource("frenzy2_1")},
+{"duration": 2.6, "texture": ExtResource("frenzy2_2")},
+{"duration": 0.2, "texture": ExtResource("frenzy2_3")}
+],
+"loop": false,
+"name": &"frenzy2",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.3, "texture": ExtResource("frenzy3_1")},
+{"duration": 2.6, "texture": ExtResource("frenzy3_2")},
+{"duration": 2.0, "texture": ExtResource("frenzy3_3")},
+{"duration": 0.4, "texture": ExtResource("frenzy3_4")}
+],
+"loop": false,
+"name": &"frenzy3",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_knockdown"]
@@ -426,10 +483,38 @@ Keys = Array[String](["resilient-form"])
 Animation = &"ward"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_heldtoss"]
+script = ExtResource("clip_script")
+Keys = Array[String](["held/rock"])
+Animation = &"heldtoss"
+ImpactFrame = 2
+Projectile = ExtResource("heldtoss_shot")
+ReleasePixel = Vector2i(156, 137)
+
+[sub_resource type="Resource" id="Clip_frenzy"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/draconic-frenzy"])
+Animation = &"frenzy"
+ImpactFrame = 1
+LeftPixels = 8
+
+[sub_resource type="Resource" id="Clip_frenzy2"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/draconic-frenzy/2"])
+Animation = &"frenzy2"
+ImpactFrame = 1
+LeftPixels = 4
+
+[sub_resource type="Resource" id="Clip_frenzy3"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/draconic-frenzy/3"])
+Animation = &"frenzy3"
+ImpactFrame = 1
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_knockdown"), SubResource("Clip_tail"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_rake"), SubResource("Clip_gulp"), SubResource("Clip_breath"), SubResource("Clip_toss"), SubResource("Clip_run"), SubResource("Clip_pounce"), SubResource("Clip_ward")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_knockdown"), SubResource("Clip_tail"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_rake"), SubResource("Clip_gulp"), SubResource("Clip_breath"), SubResource("Clip_toss"), SubResource("Clip_run"), SubResource("Clip_pounce"), SubResource("Clip_ward"), SubResource("Clip_heldtoss"), SubResource("Clip_frenzy"), SubResource("Clip_frenzy2"), SubResource("Clip_frenzy3")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

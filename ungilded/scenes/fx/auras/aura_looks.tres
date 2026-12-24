@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AuraLooks" load_steps=44 format=3]
+[gd_resource type="Resource" script_class="AuraLooks" load_steps=52 format=3]
 
 [ext_resource type="Script" path="res://scripts/fx/AuraLooks.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/fx/AuraLook.cs" id="2"]
@@ -8,6 +8,9 @@
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_0.res" id="tangle_0"]
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_1.res" id="tangle_1"]
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_tangle_2.res" id="tangle_2"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_sprout_0.res" id="sprout_0"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_sprout_1.res" id="sprout_1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_sprout_2.res" id="sprout_2"]
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_0.res" id="marble_0"]
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_1.res" id="marble_1"]
 [ext_resource type="ArrayMesh" path="res://scenes/fx/auras/growth_marble_2.res" id="marble_2"]
@@ -426,6 +429,68 @@ MotesPerSquare = 1.6
 MoteSize = 0.16
 MoteRise = 0.12
 
+[sub_resource type="Resource" id="high_winds"]
+script = ExtResource("2")
+Tint = Color(0.62, 0.5, 0.34, 1)
+Rim = Color(0.7, 0.92, 0.9, 1)
+Motion = 0
+Fill = 0.4
+RimStrength = 0.5
+Speed = 1.8
+MotesPerSquare = 1.1
+MoteSize = 0.12
+MoteRise = 0.25
+
+[sub_resource type="Resource" id="turbulent_skies"]
+script = ExtResource("2")
+Tint = Color(0.46, 0.4, 0.68, 1)
+Rim = Color(0.94, 0.92, 1, 1)
+Motion = 0
+Fill = 0.4
+RimStrength = 0.5
+Speed = 1.2
+MotesPerSquare = 0.6
+MoteSize = 0.24
+MoteRise = 0.5
+
+[sub_resource type="Resource" id="commanding_presence"]
+script = ExtResource("2")
+Tint = Color(0.12, 0.34, 0.2, 1)
+Rim = Color(0.95, 0.72, 0.28, 1)
+Motion = 1
+Fill = 0.26
+RimStrength = 0.5
+Speed = 0.6
+MotesPerSquare = 0.12
+MoteSize = 0.08
+MoteRise = 0.4
+
+[sub_resource type="Resource" id="unluck_aura"]
+script = ExtResource("2")
+Tint = Color(0.3, 0.32, 0.1, 1)
+Rim = Color(0.78, 0.66, 0.34, 1)
+Motion = 1
+Fill = 0.28
+RimStrength = 0.45
+Speed = -0.35
+MotesPerSquare = 0.3
+MoteSize = 0.1
+MoteRise = -0.25
+
+[sub_resource type="Resource" id="zone_verdant"]
+script = ExtResource("2")
+Tint = Color(0.12, 0.3, 0.08, 1)
+Rim = Color(0.6, 0.85, 0.35, 1)
+Motion = 2
+Fill = 0.3
+RimStrength = 0.42
+Speed = 0.08
+MotesPerSquare = 0.18
+MoteSize = 0.08
+MoteRise = 0.3
+Growth = Array[Mesh]([ExtResource("sprout_0"), ExtResource("sprout_1"), ExtResource("sprout_2")])
+GrowthPerSquare = 0.8
+
 [resource]
 script = ExtResource("1")
 Named = Dictionary[String, ExtResource("2")]({
@@ -473,5 +538,12 @@ Named = Dictionary[String, ExtResource("2")]({
 "zone:ground-manipulation": SubResource("zone_mud"),
 "zone:spike-stones": SubResource("zone_spike_stones"),
 "zone:treacherous-aura": SubResource("zone_treacherous"),
-"zone:statuary-aura": SubResource("zone_statuary")
+"zone:statuary-aura": SubResource("zone_statuary"),
+"high-winds": SubResource("high_winds"),
+"zone:high-winds": SubResource("high_winds"),
+"turbulent-skies": SubResource("turbulent_skies"),
+"zone:turbulent-skies": SubResource("turbulent_skies"),
+"commanding-presence": SubResource("commanding_presence"),
+"unluck-aura": SubResource("unluck_aura"),
+"zone:verdant-burst": SubResource("zone_verdant")
 })

@@ -238,13 +238,72 @@ The scarecrow's light uses the lasting auras: `BalefulGlowFeature.IsLit` turns i
 - `build.gd` stops when an effect draws nothing. Run `build_spell_effects.gd -- --hd-only` to list new effects. Without that option it saves the older stock scenes again.
 - References: `design/vfx/help_refs/PICKS.md`.
 
-## Known gaps
+## The common spells and the smaller monsters
 
+- `staples.gd` draws the spells cast most often. `prowls.gd` draws the strides and wing beats before a small monster's Strike.
+- `crest.gdshader` draws a shield or a moon that faces the camera. `stroke.gdshader` is lightning, `slick.gdshader` is a wet pool, and `print.gdshader` is a foot print or a feather.
+- `save_link` writes `bolt-link-arc` and `bolt-link-line`, the lightning between two points. They are drawn at the length they are mostly seen at. A short one that is stretched loses its kinks.
+- In `looks.txt`, the arrival `bolt:name` picks what flies. In `TUNED`, `"aimed": true` turns an effect along the cast.
+- `Feats.spark` shows faintly before its moment. Use `Staples.glint` for a flash that must not show early.
+- Grease in the colour of its material reads as holy light. It needs a dark body and a few curved highlights.
+- The test fight casts a spell that picks squares in its area form, on four squares by the target.
+- More setups for a monster in the test fight: `--frail` (the friend has 1 HP), `--burning` (the monsters burn), `--flood` (every square is water).
+- References: `design/vfx/common_refs/PICKS.md`.
+
+## Monster moves drawn from the monster's own body
+
+- Every monster effect starts from that monster's body, lore and ability. A leopard's pounce lands four paws and rakes, and a rhino's charge shows one horn.
+- `packs.gd` has the smaller monsters' moves. `prey.gd` has nests, insects, thorns and what the dead leave. `marks.gd`, `scars.gd` and `sins.gd` have the extras that some monsters add to a hit.
+- `bodies.gd` has whole parts of one monster: wings, a head, a claw, loose hide. Inside `plane()` x is right, y is up and z comes toward the viewer.
+- `Styles.blade` is drawn from one side only. Turn it round with `PI` on y, or a feather or plate that faces the viewer is invisible.
+- `"clear": true` in `TUNED` keeps the middle of `glassburst` open, so the target can be seen.
+- `extras.txt` lists those extras, one line each: `mark <monsters> <ability> <material> <hexes or -> <shape>`.
+- `Packs.chest(across, up, out)` gives a point on the body. The head is at about 0.27 up.
+- Shapes from these five libraries turn with the camera (`TowardViewer` on `StockSpellFx`). The rest turn with the blow.
+- In `abilities.txt`, own colours can follow the material: `mucus:a0b060,506020`.
+- An area look can depend on the damage: `alchemical-rupture-acid` and so on.
+- The `strand` shader draws nothing until `head` is set. Use 1.2 for a whole strand.
+- Two libraries must not share a function name. `solid` in `marks.gd` broke the shape `solid` in `styles.gd`.
+- `shelf.gd` makes a contact sheet of many scenes in one run. `--film` gives 20 moments a row.
+- The spells in this set that never cast in the test fight are Forbidding Ward, Sacred Beasts and Hippocampus Retreat.
+
+## Late abilities (three groups, installed 2026-12-24)
+
+- `gusts.gd` has breaths, bursts and strides. `maws.gd` has heads, arms and tails that face the viewer. `choirs.gd` has the zoaem, nosoi and jann. `haunts.gd` has the poltergeist's room, the shadow, the whirlwind, the draxie, the satyr and the cacodaemon's soul lock. `pranks.gd` has what faces the viewer in that group.
+- An ability whose name ends in brackets picks its own row: "All Made One (Fire)" plays `all-made-one-fire`, "Play the Pipes (Sleep)" plays `play-the-pipes-sleep`. An area aimed away from its user picks `<id>-far`. `ShapeLook` in `GodotPresenter3D.Abilities.cs` does this.
+- Draxie Dust has one look, because the outcome is rolled after the effect starts.
+- The poltergeist's body clip throws the chair, jug and knife, so Telekinetic Storm and Telekinetic Defense only show what they do on landing.
+- Frighten needs two changes to be seen. Core must call `Effect.Begins` before the ability's start event, and `PlayMonsterArea` waits 0.3 s for the board to show a creature that has just become visible.
+- Disperse has no effect for the return, because no event is raised for it.
+- `caco_head` opens and shuts with `caco_bite`, keys `[time, how open]`. `dark_man` is a figure in x and y with its feet at the origin. `oddment` is one thing out of a house.
+- Fired in a test fight without drawing: 22 of 28 tried in groups 1 and 2, and 7 of 10 tried in group 3. Never came up: Ramming Speed, Fiendish Healing, Sprint, Tooth Tug, Hurricane Blast, Jet, Cacodaemonia, Soul Lock, Telekinetic Defense. Not tried: Eat Soul Gem, Shadow Spawn, the scree, flame and acid breaths, Verdant Burst, Archon's Protection.
+
+## Last gaps (installed 2026-12-24)
+
+- `rusts.gd` faces the viewer: the rust monster's feelers and rust, Divine Weapon, Lightning Swap and Scoundrel's Surprise. `carries.gd` is one stride per call: Carry Off Prey, Barreling Charge, Bashing Charge, Shielded Stride, Tap into Blood (Step) and Burrow.
+- Lightning Swap always shows a sword and an axe, and Antenna Disarm always shows a sword, whatever the creature holds.
+- In a test fight without drawing, Antenna Disarm fired. Rust and Carry Off Prey never came up. The hero actions have not been tried in a fight.
+- The otyugh's Reposition has its own row, `otyugh:reposition` (`tentacle_haul` in `rusts.gd`). A hero's Reposition keeps the push.
+- Caustic Mucus and Spit Venom fly as a ball of slime (`SPAT` in `build.gd`, `spat_head` in `carries.gd`). They flew as the plain acid spark before.
+- Later fights without drawing: Reposition, Frighten, Soul Lock and Telekinetic Defense fired. Cacodaemonia did not come up in two tries.
+- `stands.gd` has Ferocity, Nimble Dodge (wererat) and Glide (leaf leshy). Orcs and the cyclops use `heart_stands`; the boar, daeodon and woolly rhinoceros have rows of their own with `bristle_stands`.
+- Ferocity fired in a test fight without drawing for the orc scrapper and the boar, and Nimble Dodge for the wererat. Glide was not tried, because it needs a ledge.
+- Tangle Prey was an approved net and played on the target only. It is now a bola: `bola` flies there and `bola_wrap` winds round the legs on a hit. A miss shows only the flight.
+- Final Night (caligni skulker) is `final_night` in `nights.gd` over the area and `flame_pinch` in `stands.gd` on each creature that carries a light. The lights themselves go out through `HandLantern` and `RuleLight`.
+- Force Open and Agile Shield Grip still have no look. The other monster abilities without one only change numbers, and Core raises no event for them.
+- The range prints FAIL for an ability used twice in one fight, because it expects one.
+
+## Lighting up again (installed 2026-12-24)
+
+- `lamps.gd`: `firefly_lamp` (sprite, Luminous Fire) and `mantle_glow` (quatoid, Calming Bioluminescence). Both play when the creature sets its own light going again.
+- The sprite's lamp sits over the lamp in its tail sprite. It shows two other colours first, because a sprite can change the colour of its light.
+- The quatoid has no sprite yet, so the arms and the face were drawn from its rules text. Fit them to the sprite when there is one.
+- Both were set off by hand on the test range. Neither was seen after a light really went out.
+
+## Known gaps
 
 - About 35 spells were never cast in the test fight, because they are reactions or need a special target. A host test checks that their scenes exist.
 - A wall one square long plays a small effect, because the scene scales with the length.
 - Phantasmal Minion shows the missing-sprite block. It has no creature art.
-
-- The fire version of Elemental Toss still uses the older fire effect.
 - Not checked behind walls.
 - No sound.

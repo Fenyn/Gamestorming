@@ -55,7 +55,7 @@ func _initialize() -> void:
 		return
 	var lines: Array[String] = ["[gd_resource type=\"Resource\" format=3]", "",
 		"[ext_resource type=\"Script\" path=\"res://scripts/fx/SpellVfxLibrary.cs\" id=\"library\"]"]
-	# With --hd-only the older scenes stay as they are, and only the list of effects is written again.
+	# With --hd-only the older scenes stay as they are, and only the list of effects is written again. The game no longer plays them, so the list leaves them out.
 	var hd_only: bool = OS.get_cmdline_user_args().has("--hd-only")
 	for family: String in FAMILIES:
 		if hd_only:
@@ -174,20 +174,15 @@ func _initialize() -> void:
 	for family: String in ["electric", "fire-ray"]:
 		if not hd_only:
 			build_link(family)
-		link_entries.append('"' + family + '": "' + OUTPUT + family + '_link.tscn"')
 	var hd_effects: Array[String] = []
 	Hd.register(hd_effects, link_entries)
 	lines.append('\n[resource]\nscript = ExtResource("library")\nLinks = Dictionary[String, String]({' + ", ".join(link_entries) + '})\nEffects = Dictionary[String, String]({')
-	var entries: Array[String] = []
-	for family: String in FAMILIES:
-		entries.append('"' + family + '": "' + OUTPUT + family + '.tscn"')
-	entries.append_array(hd_effects)
-	lines.append(",\n".join(entries))
+	lines.append(",\n".join(hd_effects))
 	lines.append("})\n")
 	var file: FileAccess = FileAccess.open(OUTPUT + "spell_effects.tres", FileAccess.WRITE)
 	file.store_string("\n".join(lines))
 	file.close()
-	print("SPELL VFX BUILD: PASS (", FAMILIES.size(), " families)")
+	print("SPELL VFX BUILD: PASS (", hd_effects.size(), " effects registered)")
 	quit()
 
 func build_link(family: String) -> void:

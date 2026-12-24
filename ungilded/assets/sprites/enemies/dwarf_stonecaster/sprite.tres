@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/idle_1.png" id="idle_1"]
@@ -18,6 +18,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_1.png" id="bowl_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_2.png" id="bowl_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_3.png" id="bowl_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_4.png" id="bowl_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_5.png" id="bowl_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/knock_1.png" id="knock_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/knock_2.png" id="knock_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/knock_3.png" id="knock_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/knock_4.png" id="knock_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/knock_5.png" id="knock_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +66,47 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("bowl_1")},
+{"duration": 1.8, "texture": ExtResource("bowl_2")},
+{"duration": 2.2, "texture": ExtResource("bowl_3")},
+{"duration": 3.0, "texture": ExtResource("bowl_4")},
+{"duration": 0.4, "texture": ExtResource("bowl_5")}
+],
+"loop": false,
+"name": &"bowl",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("knock_1")},
+{"duration": 1.6, "texture": ExtResource("knock_2")},
+{"duration": 1.8, "texture": ExtResource("knock_3")},
+{"duration": 2.8, "texture": ExtResource("knock_4")},
+{"duration": 0.4, "texture": ExtResource("knock_5")}
+],
+"loop": false,
+"name": &"knock",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_bowl"]
+script = ExtResource("clip_script")
+Keys = Array[String](["boulder-roll"])
+Animation = &"bowl"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_knock"]
+script = ExtResource("clip_script")
+Keys = Array[String](["tremor"])
+Animation = &"knock"
+ImpactFrame = 2
+LeftPixels = 8
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_bowl"), SubResource("Clip_knock")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

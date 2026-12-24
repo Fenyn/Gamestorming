@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=196 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=296 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -187,6 +187,106 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_24.png" id="back_idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_1.png" id="hush_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_2.png" id="hush_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_3.png" id="hush_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_4.png" id="hush_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_5.png" id="hush_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_6.png" id="hush_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_7.png" id="hush_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_8.png" id="hush_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_9.png" id="hush_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_10.png" id="hush_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_11.png" id="hush_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_12.png" id="hush_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_13.png" id="hush_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_14.png" id="hush_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_15.png" id="hush_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_16.png" id="hush_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_17.png" id="hush_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_18.png" id="hush_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_19.png" id="hush_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_20.png" id="hush_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_21.png" id="hush_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_22.png" id="hush_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_23.png" id="hush_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_24.png" id="hush_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hush_25.png" id="hush_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_1.png" id="front_hush_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_2.png" id="front_hush_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_3.png" id="front_hush_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_4.png" id="front_hush_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_5.png" id="front_hush_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_6.png" id="front_hush_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_7.png" id="front_hush_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_8.png" id="front_hush_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_9.png" id="front_hush_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_10.png" id="front_hush_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_11.png" id="front_hush_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_12.png" id="front_hush_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_13.png" id="front_hush_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_14.png" id="front_hush_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_15.png" id="front_hush_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_16.png" id="front_hush_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_17.png" id="front_hush_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_18.png" id="front_hush_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_19.png" id="front_hush_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_20.png" id="front_hush_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_21.png" id="front_hush_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_22.png" id="front_hush_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_23.png" id="front_hush_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_24.png" id="front_hush_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hush_25.png" id="front_hush_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_1.png" id="middle_hush_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_2.png" id="middle_hush_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_3.png" id="middle_hush_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_4.png" id="middle_hush_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_5.png" id="middle_hush_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_6.png" id="middle_hush_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_7.png" id="middle_hush_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_8.png" id="middle_hush_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_9.png" id="middle_hush_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_10.png" id="middle_hush_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_11.png" id="middle_hush_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_12.png" id="middle_hush_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_13.png" id="middle_hush_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_14.png" id="middle_hush_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_15.png" id="middle_hush_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_16.png" id="middle_hush_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_17.png" id="middle_hush_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_18.png" id="middle_hush_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_19.png" id="middle_hush_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_20.png" id="middle_hush_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_21.png" id="middle_hush_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_22.png" id="middle_hush_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_23.png" id="middle_hush_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_24.png" id="middle_hush_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hush_25.png" id="middle_hush_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_1.png" id="back_hush_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_2.png" id="back_hush_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_3.png" id="back_hush_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_4.png" id="back_hush_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_5.png" id="back_hush_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_6.png" id="back_hush_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_7.png" id="back_hush_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_8.png" id="back_hush_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_9.png" id="back_hush_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_10.png" id="back_hush_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_11.png" id="back_hush_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_12.png" id="back_hush_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_13.png" id="back_hush_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_14.png" id="back_hush_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_15.png" id="back_hush_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_16.png" id="back_hush_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_17.png" id="back_hush_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_18.png" id="back_hush_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_19.png" id="back_hush_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_20.png" id="back_hush_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_21.png" id="back_hush_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_22.png" id="back_hush_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_23.png" id="back_hush_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_24.png" id="back_hush_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hush_25.png" id="back_hush_25"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -253,6 +353,37 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hush_1")},
+{"duration": 1.0, "texture": ExtResource("hush_2")},
+{"duration": 1.0, "texture": ExtResource("hush_3")},
+{"duration": 1.0, "texture": ExtResource("hush_4")},
+{"duration": 1.0, "texture": ExtResource("hush_5")},
+{"duration": 1.0, "texture": ExtResource("hush_6")},
+{"duration": 1.0, "texture": ExtResource("hush_7")},
+{"duration": 1.0, "texture": ExtResource("hush_8")},
+{"duration": 1.0, "texture": ExtResource("hush_9")},
+{"duration": 1.0, "texture": ExtResource("hush_10")},
+{"duration": 1.0, "texture": ExtResource("hush_11")},
+{"duration": 1.0, "texture": ExtResource("hush_12")},
+{"duration": 1.0, "texture": ExtResource("hush_13")},
+{"duration": 1.0, "texture": ExtResource("hush_14")},
+{"duration": 1.0, "texture": ExtResource("hush_15")},
+{"duration": 1.0, "texture": ExtResource("hush_16")},
+{"duration": 1.0, "texture": ExtResource("hush_17")},
+{"duration": 1.0, "texture": ExtResource("hush_18")},
+{"duration": 1.0, "texture": ExtResource("hush_19")},
+{"duration": 1.0, "texture": ExtResource("hush_20")},
+{"duration": 1.0, "texture": ExtResource("hush_21")},
+{"duration": 1.0, "texture": ExtResource("hush_22")},
+{"duration": 1.0, "texture": ExtResource("hush_23")},
+{"duration": 1.0, "texture": ExtResource("hush_24")},
+{"duration": 1.0, "texture": ExtResource("hush_25")}
+],
+"loop": false,
+"name": &"hush",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="front_frames"]
@@ -320,6 +451,37 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("front_hush_1")},
+{"duration": 1.0, "texture": ExtResource("front_hush_2")},
+{"duration": 1.0, "texture": ExtResource("front_hush_3")},
+{"duration": 1.0, "texture": ExtResource("front_hush_4")},
+{"duration": 1.0, "texture": ExtResource("front_hush_5")},
+{"duration": 1.0, "texture": ExtResource("front_hush_6")},
+{"duration": 1.0, "texture": ExtResource("front_hush_7")},
+{"duration": 1.0, "texture": ExtResource("front_hush_8")},
+{"duration": 1.0, "texture": ExtResource("front_hush_9")},
+{"duration": 1.0, "texture": ExtResource("front_hush_10")},
+{"duration": 1.0, "texture": ExtResource("front_hush_11")},
+{"duration": 1.0, "texture": ExtResource("front_hush_12")},
+{"duration": 1.0, "texture": ExtResource("front_hush_13")},
+{"duration": 1.0, "texture": ExtResource("front_hush_14")},
+{"duration": 1.0, "texture": ExtResource("front_hush_15")},
+{"duration": 1.0, "texture": ExtResource("front_hush_16")},
+{"duration": 1.0, "texture": ExtResource("front_hush_17")},
+{"duration": 1.0, "texture": ExtResource("front_hush_18")},
+{"duration": 1.0, "texture": ExtResource("front_hush_19")},
+{"duration": 1.0, "texture": ExtResource("front_hush_20")},
+{"duration": 1.0, "texture": ExtResource("front_hush_21")},
+{"duration": 1.0, "texture": ExtResource("front_hush_22")},
+{"duration": 1.0, "texture": ExtResource("front_hush_23")},
+{"duration": 1.0, "texture": ExtResource("front_hush_24")},
+{"duration": 1.0, "texture": ExtResource("front_hush_25")}
+],
+"loop": false,
+"name": &"hush",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="middle_frames"]
@@ -387,6 +549,37 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("middle_hush_1")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_2")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_3")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_4")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_5")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_6")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_7")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_8")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_9")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_10")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_11")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_12")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_13")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_14")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_15")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_16")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_17")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_18")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_19")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_20")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_21")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_22")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_23")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_24")},
+{"duration": 1.0, "texture": ExtResource("middle_hush_25")}
+],
+"loop": false,
+"name": &"hush",
+"speed": 12.0
 }]
 
 [sub_resource type="SpriteFrames" id="back_frames"]
@@ -454,6 +647,37 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_hush_1")},
+{"duration": 1.0, "texture": ExtResource("back_hush_2")},
+{"duration": 1.0, "texture": ExtResource("back_hush_3")},
+{"duration": 1.0, "texture": ExtResource("back_hush_4")},
+{"duration": 1.0, "texture": ExtResource("back_hush_5")},
+{"duration": 1.0, "texture": ExtResource("back_hush_6")},
+{"duration": 1.0, "texture": ExtResource("back_hush_7")},
+{"duration": 1.0, "texture": ExtResource("back_hush_8")},
+{"duration": 1.0, "texture": ExtResource("back_hush_9")},
+{"duration": 1.0, "texture": ExtResource("back_hush_10")},
+{"duration": 1.0, "texture": ExtResource("back_hush_11")},
+{"duration": 1.0, "texture": ExtResource("back_hush_12")},
+{"duration": 1.0, "texture": ExtResource("back_hush_13")},
+{"duration": 1.0, "texture": ExtResource("back_hush_14")},
+{"duration": 1.0, "texture": ExtResource("back_hush_15")},
+{"duration": 1.0, "texture": ExtResource("back_hush_16")},
+{"duration": 1.0, "texture": ExtResource("back_hush_17")},
+{"duration": 1.0, "texture": ExtResource("back_hush_18")},
+{"duration": 1.0, "texture": ExtResource("back_hush_19")},
+{"duration": 1.0, "texture": ExtResource("back_hush_20")},
+{"duration": 1.0, "texture": ExtResource("back_hush_21")},
+{"duration": 1.0, "texture": ExtResource("back_hush_22")},
+{"duration": 1.0, "texture": ExtResource("back_hush_23")},
+{"duration": 1.0, "texture": ExtResource("back_hush_24")},
+{"duration": 1.0, "texture": ExtResource("back_hush_25")}
+],
+"loop": false,
+"name": &"hush",
+"speed": 12.0
 }]
 
 [sub_resource type="Resource" id="front"]
@@ -474,17 +698,17 @@ Frames = SubResource("back_frames")
 Forward = -0.06
 FootMarginPixels = 19.0
 
-[sub_resource type="Resource" id="Clip_attack"]
+[sub_resource type="Resource" id="Clip_hush"]
 script = ExtResource("clip_script")
 Keys = Array[String](["blood-feast"])
-Animation = &"attack"
-ImpactFrame = 7
+Animation = &"hush"
+ImpactFrame = 14
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_attack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hush")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

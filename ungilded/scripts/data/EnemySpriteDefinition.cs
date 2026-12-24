@@ -62,6 +62,9 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public string CoatEffect { get; set; } = "";
     [Export] public Color[] CoatFrom { get; set; } = System.Array.Empty<Color>();
     [Export] public Color[] CoatTo { get; set; } = System.Array.Empty<Color>();
+    /// <summary>Optional second set of pages for the time <see cref="CoatEffect"/> lasts, such as a body without its
+    /// armour. A clip has the same name in both sets; one that is missing here plays from <see cref="Frames"/>.</summary>
+    [Export] public SpriteFrames? CoatFrames { get; set; }
 
     /// <summary>See <see cref="EnemyActionClip.LeftPixels"/>.</summary>
     public int LeftPixels(StringName animation)

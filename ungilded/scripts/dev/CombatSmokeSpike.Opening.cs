@@ -27,7 +27,7 @@ public partial class CombatSmokeSpike
             if (rat == null) continue;
 
             var shown = await AimAndHover(scene, entry.ActionId, rat);
-            var core = CombatPreviewCalculator.CalculateOpeningStrikePreview(hero, rat, (BaseAction)action);
+            var core = session.Query(() => CombatPreviewCalculator.CalculateOpeningStrikePreview(hero, rat, (BaseAction)action));
             var strikeMods = ForecastProbe.Mods(shown?.Deciding);
             string chips = string.Join(", ", ForecastProbe.ModTexts(strikeMods));
             var parts = ForecastProbe.PartTexts(shown);
@@ -75,7 +75,7 @@ public partial class CombatSmokeSpike
             {
                 if (exec.Skills.StrikeOrigin(hero, charge, rat) != square) continue;
                 var start = hero.GridPosition;
-                var here = CombatPreviewCalculator.CalculateOpeningStrikePreview(hero, rat, charge);
+                var here = session.Query(() => CombatPreviewCalculator.CalculateOpeningStrikePreview(hero, rat, charge));
                 var shown = await AimAndHover(scene, "sudden-charge", rat);
                 var mods = ForecastProbe.Mods(shown);
                 string chips = string.Join(", ", ForecastProbe.ModTexts(mods));

@@ -74,6 +74,9 @@ public partial class PrologueDirector
         var skipped = Enumerable.Range(field + 1, end - field - 1).Where(i => Skips(Beats[i])).ToList();
         played.UnionWith(skipped);
         var (screen, exit) = FieldStart(field, from);
+        var place = _place;
+        _place = null;
+        if (place != null) (screen, exit) = (place.Screen, place.Exit);
 
         // The intro may have built this field behind its last page (PrologueDirector.Intro.cs).
         var stage = await TakeIntroField(field, from);
@@ -85,6 +88,10 @@ public partial class PrologueDirector
             _prepared = 0;
             stage = OpenField(field, end, played, screen, exit);
         }
+        if (place != null) (stage as FieldStage)?.Segment.StandAt(place);
+        // A field with no intro before it is what the loading screen waits for.
+        _loaded.TrySetResult();
+        WireSavePoints(stage);
         stage.CloseSpots(skipped.Select(i => Beats[i].Trigger).ToHashSet());
         var pending = new Queue<string>();
         var fights = new Queue<FieldEncounter>();

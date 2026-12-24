@@ -47,6 +47,8 @@ public sealed class RollCardReader(CombatLogFormat format)
 {
     private static readonly Regex Uses = new(@"^.+? uses (?<action>.+?) against .+? with (?<weapon>.+)$");
     private static readonly Regex StrikeWith = new(@"^.+? Strikes .+? with (?<weapon>.+)$");
+    /// <summary>The runes in front of a magic weapon's name: "+1 Striking Flaming Longsword" is a Longsword here.</summary>
+    private static readonly Regex Runes = new(@"^\+\d (?:(?:(?:greater|major) )?(?:striking|flaming|frost|shock|thundering|corrosive|keen|holy|unholy|returning|wounding|ghost touch) )*(?=\S)", RegexOptions.IgnoreCase);
     private static readonly Regex Action = new(@"^(?:uses|casts) (?<action>.+?)(?: (?:on|against|at) .+)?\.?$");
 
     /// <summary>A fighter's portrait by name; null while no fight runs.</summary>
@@ -73,9 +75,9 @@ public sealed class RollCardReader(CombatLogFormat format)
         if (Uses.Match(title) is { Success: true } uses)
         {
             string action = uses.Groups["action"].Value, weapon = uses.Groups["weapon"].Value;
-            return Capital(action == $"Throw {weapon}" ? weapon : action);
+            return Capital(action == $"Throw {weapon}" ? Runes.Replace(weapon, "") : action);
         }
-        if (StrikeWith.Match(title) is { Success: true } strike) return Capital(strike.Groups["weapon"].Value);
+        if (StrikeWith.Match(title) is { Success: true } strike) return Capital(Runes.Replace(strike.Groups["weapon"].Value, ""));
         return Action.Match(actor == null ? title : title[actor.Length..].Trim()) is { Success: true } other
             ? other.Groups["action"].Value : "";
     }

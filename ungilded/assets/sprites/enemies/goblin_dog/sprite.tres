@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -17,6 +17,20 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_1.png" id="scratch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_2.png" id="scratch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_3.png" id="scratch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_4.png" id="scratch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_5.png" id="scratch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_6.png" id="scratch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_7.png" id="scratch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_8.png" id="scratch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_9.png" id="scratch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_10.png" id="scratch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_11.png" id="scratch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_12.png" id="scratch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/goblin_dog/scratch_13.png" id="scratch_13"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -52,11 +66,37 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("scratch_1")},
+{"duration": 0.6, "texture": ExtResource("scratch_2")},
+{"duration": 0.6, "texture": ExtResource("scratch_3")},
+{"duration": 0.6, "texture": ExtResource("scratch_4")},
+{"duration": 0.6, "texture": ExtResource("scratch_5")},
+{"duration": 0.6, "texture": ExtResource("scratch_6")},
+{"duration": 0.6, "texture": ExtResource("scratch_7")},
+{"duration": 0.6, "texture": ExtResource("scratch_8")},
+{"duration": 0.6, "texture": ExtResource("scratch_9")},
+{"duration": 0.6, "texture": ExtResource("scratch_10")},
+{"duration": 0.6, "texture": ExtResource("scratch_11")},
+{"duration": 1.0, "texture": ExtResource("scratch_12")},
+{"duration": 0.4, "texture": ExtResource("scratch_13")}
+],
+"loop": false,
+"name": &"scratch",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_scratch"]
+script = ExtResource("clip_script")
+Keys = Array[String](["scratch"])
+Animation = &"scratch"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_scratch")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 2

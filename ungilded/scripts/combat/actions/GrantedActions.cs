@@ -195,7 +195,7 @@ internal sealed partial class GrantedActions
         return result;
     }
 
-    private static int Cost(ICharacter actor, BaseAction action) => action.IsReaction ? 0 : action.GetEffectiveCost(actor).ActionCount;
+    private static int Cost(ICharacter actor, BaseAction action) => action.IsReaction ? 0 : action.CostNow(actor).ActionCount;
 
     /// <summary>Run an engine action and report its outcome. An action without explicit outcomes
     /// counts as completed when it spent an action.</summary>

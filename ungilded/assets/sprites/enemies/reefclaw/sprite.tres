@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=36 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -32,6 +32,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/release_2.png" id="release_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/reflex_1.png" id="reflex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/reflex_2.png" id="reflex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/reflex_3.png" id="reflex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/reefclaw/reflex_4.png" id="reflex_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -105,6 +109,16 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("reflex_1")},
+{"duration": 2.4, "texture": ExtResource("reflex_2")},
+{"duration": 2.0, "texture": ExtResource("reflex_3")},
+{"duration": 40, "texture": ExtResource("reflex_4")}
+],
+"loop": false,
+"name": &"reflex",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_hold"]
@@ -119,10 +133,17 @@ Keys = Array[String](["constrict", "held/claw"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_reflex"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/death-frenzy"])
+Animation = &"reflex"
+ImpactFrame = 2
+LeftPixels = 20
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_reflex")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

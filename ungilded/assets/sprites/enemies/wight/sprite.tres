@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/idle_1.png" id="idle_1"]
@@ -18,6 +18,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/rise_1.png" id="rise_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/rise_2.png" id="rise_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/rise_3.png" id="rise_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/rise_4.png" id="rise_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/rise_5.png" id="rise_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/spite_1.png" id="spite_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/spite_2.png" id="spite_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/spite_3.png" id="spite_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wight/spite_4.png" id="spite_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +65,47 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 3.0, "texture": ExtResource("rise_1")},
+{"duration": 1.8, "texture": ExtResource("rise_2")},
+{"duration": 2.4, "texture": ExtResource("rise_3")},
+{"duration": 3.0, "texture": ExtResource("rise_4")},
+{"duration": 0.4, "texture": ExtResource("rise_5")}
+],
+"loop": false,
+"name": &"rise",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("spite_1")},
+{"duration": 2.6, "texture": ExtResource("spite_2")},
+{"duration": 2.4, "texture": ExtResource("spite_3")},
+{"duration": 40, "texture": ExtResource("spite_4")}
+],
+"loop": false,
+"name": &"spite",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_rise"]
+script = ExtResource("clip_script")
+Keys = Array[String](["wight-spawn"])
+Animation = &"rise"
+ImpactFrame = 3
+LeftPixels = 24
+
+[sub_resource type="Resource" id="Clip_spite"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/final-spite"])
+Animation = &"spite"
+ImpactFrame = 2
+LeftPixels = 28
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_rise"), SubResource("Clip_spite")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

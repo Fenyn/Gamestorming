@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/idle_1.png" id="idle_1"]
@@ -56,6 +56,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/release_3.png" id="release_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/release_4.png" id="release_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/oyster_1.png" id="oyster_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/oyster_2.png" id="oyster_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/oyster_3.png" id="oyster_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/oyster_4.png" id="oyster_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_glutton/oyster_5.png" id="oyster_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -166,6 +171,17 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("oyster_1")},
+{"duration": 2.8, "texture": ExtResource("oyster_2")},
+{"duration": 3.6, "texture": ExtResource("oyster_3")},
+{"duration": 3.2, "texture": ExtResource("oyster_4")},
+{"duration": 0.4, "texture": ExtResource("oyster_5")}
+],
+"loop": false,
+"name": &"oyster",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -192,10 +208,16 @@ Keys = Array[String](["constrict", "held/jaws", "held/greataxe"])
 Animation = &"squeeze"
 ImpactFrame = 0
 
+[sub_resource type="Resource" id="Clip_oyster"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swallow-whole"])
+Animation = &"oyster"
+ImpactFrame = 0
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_rush"), SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_rush"), SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_oyster")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/idle_1.png" id="idle_1"]
@@ -63,6 +63,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/swat_3.png" id="swat_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/swat_4.png" id="swat_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/swat_5.png" id="swat_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mold_1.png" id="mold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mold_2.png" id="mold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mold_3.png" id="mold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mold_4.png" id="mold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mold_5.png" id="mold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mow_1.png" id="mow_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mow_2.png" id="mow_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mow_3.png" id="mow_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mow_4.png" id="mow_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/stone_giant/mow_5.png" id="mow_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -155,6 +165,28 @@ animations = [{
 "loop": false,
 "name": &"swat",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("mold_1")},
+{"duration": 2.8, "texture": ExtResource("mold_2")},
+{"duration": 2.0, "texture": ExtResource("mold_3")},
+{"duration": 3.0, "texture": ExtResource("mold_4")},
+{"duration": 0.4, "texture": ExtResource("mold_5")}
+],
+"loop": false,
+"name": &"mold",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("mow_1")},
+{"duration": 1.8, "texture": ExtResource("mow_2")},
+{"duration": 2.0, "texture": ExtResource("mow_3")},
+{"duration": 3.0, "texture": ExtResource("mow_4")},
+{"duration": 0.4, "texture": ExtResource("mow_5")}
+],
+"loop": false,
+"name": &"mow",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_toss"]
@@ -171,10 +203,22 @@ Keys = Array[String](["swat-projectile"])
 Animation = &"swat"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_mold"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/create-boulder"])
+Animation = &"mold"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_mow"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/big-swing"])
+Animation = &"mow"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_toss"), SubResource("Clip_swat")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_toss"), SubResource("Clip_swat"), SubResource("Clip_mold"), SubResource("Clip_mow")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

@@ -89,15 +89,48 @@ static func compose(k: Kit, look: Dictionary) -> void:
 	var answers: Script = load("res://tools/vfx/spells/hd/answers.gd")
 	var helps: Script = load("res://tools/vfx/spells/hd/helps.gd")
 	var staples: Script = load("res://tools/vfx/spells/hd/staples.gd")
+	var prowls: Script = load("res://tools/vfx/spells/hd/prowls.gd")
+	var cantrips: Script = load("res://tools/vfx/spells/hd/cantrips.gd")
+	var extras: Script = load("res://tools/vfx/spells/hd/extras.gd")
+	var marks: Script = load("res://tools/vfx/spells/hd/marks.gd")
+	var scars: Script = load("res://tools/vfx/spells/hd/scars.gd")
+	var sins: Script = load("res://tools/vfx/spells/hd/sins.gd")
+	var packs: Script = load("res://tools/vfx/spells/hd/packs.gd")
+	var prey: Script = load("res://tools/vfx/spells/hd/prey.gd")
+	var bodies: Script = load("res://tools/vfx/spells/hd/bodies.gd")
+	var gusts: Script = load("res://tools/vfx/spells/hd/gusts.gd")
+	var choirs: Script = load("res://tools/vfx/spells/hd/choirs.gd")
+	var maws: Script = load("res://tools/vfx/spells/hd/maws.gd")
+	var haunts: Script = load("res://tools/vfx/spells/hd/haunts.gd")
+	var pranks: Script = load("res://tools/vfx/spells/hd/pranks.gd")
+	var rusts: Script = load("res://tools/vfx/spells/hd/rusts.gd")
+	var nights: Script = load("res://tools/vfx/spells/hd/nights.gd")
+	var lamps: Script = load("res://tools/vfx/spells/hd/lamps.gd")
+	var stands: Script = load("res://tools/vfx/spells/hd/stands.gd")
+	var carries: Script = load("res://tools/vfx/spells/hd/carries.gd")
 	var parts: Script = load("res://tools/vfx/spells/hd/parts.gd")
 	var m: Dictionary = material(look["material"])
+	if look.has("hue"):
+		recolour(m, look["hue"])
 	m["floor"] = look.get("floor", "round")
 	m["turn"] = look.get("turn", 0.0)
-	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps, staples]:
+	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps, staples, prowls, cantrips, extras, marks, scars, sins, packs, prey, bodies, gusts, choirs, maws, haunts, pranks, rusts, carries, stands, nights, lamps]:
 		if owns(library, look["shape"]):
 			library.call(look["shape"], k, m, look)
 	for part: String in look.get("parts", []):
 		(here if owns(here, "part_" + part) else parts).call("part_" + part, k, material(look.get("part_material", look["material"])), look)
+
+## A creature's own colours, dark to light, in place of the material's. Its light is the same colours, brighter.
+static func recolour(m: Dictionary, hue: Array) -> void:
+	m["solid"] = hue
+	m["light"] = [hue[0], (hue[1] as Color).lightened(0.12) * 1.25, (hue[2] as Color).lerp(Color.WHITE, 0.45)]
+
+## Shapes drawn to be seen from the front, such as teeth and hands. They turn with the camera, not with the blow.
+static func faces_viewer(shape: String) -> bool:
+	for file: String in ["marks", "scars", "sins", "packs", "prey", "bodies", "maws", "pranks", "rusts", "stands", "lamps"]:
+		if owns(load("res://tools/vfx/spells/hd/" + file + ".gd"), shape):
+			return true
+	return false
 
 static func owns(library: Script, method: String) -> bool:
 	return library.get_script_method_list().any(func(entry: Dictionary) -> bool: return entry["name"] == method)
@@ -147,7 +180,7 @@ static func dust(k: Kit, label: String, dark: Color, light: Color, at: float, ra
 		"radial": Vector2(1.0, 2.6), "radial_curve": [[0, 1.0], [0.45, 0.35], [1, 0.05]], "scale": [[0, 0.4], [1, 1.3]]})
 
 ## A tube along points. UV.y runs from 0 at the first point to 1 at the last.
-static func tube(points: Array[Vector3], thick: float, sides: int = 6) -> ArrayMesh:
+static func tube(points: Array[Vector3], thick: float, sides: int = 6, pointed: bool = false) -> ArrayMesh:
 	var surface: SurfaceTool = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: Array = []
@@ -167,7 +200,8 @@ static func tube(points: Array[Vector3], thick: float, sides: int = 6) -> ArrayM
 				var out: Vector3 = rings[corner[0]][corner[1]]
 				surface.set_normal(out)
 				surface.set_uv(Vector2(float(corner[1]) / sides, float(corner[0]) / (points.size() - 1)))
-				surface.add_vertex(points[corner[0]] + out * thick)
+				var full: float = pow(sin(PI * clampf(float(corner[0]) / (points.size() - 1), 0.02, 0.98)), 0.7) if pointed else 1.0
+				surface.add_vertex(points[corner[0]] + out * thick * full)
 	return surface.commit()
 
 ## Climbs from the floor, winds round the body and tightens. Vines, roots and chains.

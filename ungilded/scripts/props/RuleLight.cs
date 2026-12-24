@@ -24,9 +24,27 @@ public partial class RuleLight : Node
     /// <summary>Spell rank of a magical light.</summary>
     [Export] public int Rank { get; set; }
 
-    /// <summary>A new Core light source with these radii.</summary>
-    public LightSource ToSource() => new()
+    /// <summary>The light the player sees, which goes out with the rules' light. Optional.</summary>
+    [Export] public FlickerLight? Light { get; set; }
+
+    /// <summary>The flame, hidden once the light is out. Optional.</summary>
+    [Export] public Node3D? Flame { get; set; }
+
+    /// <summary>Seconds the light takes to go out.</summary>
+    [Export] public float FadeSeconds { get; set; } = 0.5f;
+
+    private LightSource? _source;
+
+    /// <summary>A new Core light source with these radii. The light and flame follow the newest one.</summary>
+    public LightSource ToSource() => _source = new()
     {
-        Name = LightName, BrightRadiusFeet = BrightFeet, DimRadiusFeet = DimFeet, Magical = Magical, Rank = Rank,
+        Name = LightName, BrightRadiusFeet = BrightFeet, DimRadiusFeet = DimFeet, Magical = Magical, Rank = Rank, Fire = !Magical,
     };
+
+    public override void _Process(double delta)
+    {
+        if (_source == null) return;
+        if (Light != null) Light.Level = Mathf.MoveToward(Light.Level, _source.Lit ? 1f : 0f, (float)delta / Mathf.Max(FadeSeconds, 0.01f));
+        if (Flame != null) Flame.Visible = _source.Lit;
+    }
 }

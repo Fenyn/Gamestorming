@@ -331,7 +331,9 @@ internal static partial class SkillActionCatalog
             .Where(creature => CleanOffRules.CanBeCleaned(creature));
 
     internal static string SoiledFacts(ICharacter actor)
-        => string.Join("\n", Soiled(actor).Select(creature => $"{creature.Name}: -{CleanOffRules.PenaltyFeet(creature)} ft Speed."));
+        => string.Join("\n", Soiled(actor).Select(creature => CleanOffRules.IsFanBolt(creature)
+            ? $"{creature.Name}: -{CleanOffRules.PenaltyFeet(creature)} ft swim Speed. Athletics DC {CleanOffRules.FanBoltDC}."
+            : $"{creature.Name}: -{CleanOffRules.PenaltyFeet(creature)} ft Speed."));
 
     /// <summary>Each tongue or strand the actor can cut and the damage one hit has to deal.</summary>
     internal static string CutFreeFacts(ICharacter actor)

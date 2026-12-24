@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=61 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/idle_1.png" id="idle_1"]
@@ -47,6 +47,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/tree_1.png" id="tree_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/tree_2.png" id="tree_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/tree_3.png" id="tree_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/tree_4.png" id="tree_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/glide_1.png" id="glide_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/glide_2.png" id="glide_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/glide_3.png" id="glide_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/glide_4.png" id="glide_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/leaf_leshy/glide_5.png" id="glide_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +123,45 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("tree_1")},
+{"duration": 2.2, "texture": ExtResource("tree_2")},
+{"duration": 3.0, "texture": ExtResource("tree_3")},
+{"duration": 40, "texture": ExtResource("tree_4")}
+],
+"loop": false,
+"name": &"tree",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("glide_1")},
+{"duration": 2.2, "texture": ExtResource("glide_2")},
+{"duration": 2.2, "texture": ExtResource("glide_3")},
+{"duration": 3.0, "texture": ExtResource("glide_4")},
+{"duration": 0.4, "texture": ExtResource("glide_5")}
+],
+"loop": false,
+"name": &"glide",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_tree"]
+script = ExtResource("clip_script")
+Keys = Array[String](["verdant-burst"])
+Animation = &"tree"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_glide"]
+script = ExtResource("clip_script")
+Keys = Array[String](["glide"])
+Animation = &"glide"
+ImpactFrame = 3
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tree"), SubResource("Clip_glide")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

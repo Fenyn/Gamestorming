@@ -11,7 +11,7 @@
 [ext_resource type="Script" path="res://scripts/ui/ActionGlyph.cs" id="glyph"]
 
 [node name="UnitInspectPanel" type="PanelContainer"]
-custom_minimum_size = Vector2(520, 154)
+custom_minimum_size = Vector2(538, 154)
 offset_left = 16.0
 offset_top = 312.0
 offset_right = 536.0
@@ -103,6 +103,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 text = ""
 theme_type_variation = &"HintLabel"
+text_overrun_behavior = 3
 
 [node name="ActionPips" parent="Row/Col/ClassRow" instance=ExtResource("2_pips")]
 unique_name_in_owner = true
@@ -131,10 +132,11 @@ mouse_filter = 2
 script = ExtResource("glyph")
 Shape = 1
 
-[node name="StatRow" type="HBoxContainer" parent="Row/Col"]
+[node name="StatRow" type="HFlowContainer" parent="Row/Col"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 16
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 2
 
 [node name="HpLabel" type="Label" parent="Row/Col/StatRow"]
 unique_name_in_owner = true

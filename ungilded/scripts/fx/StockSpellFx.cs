@@ -31,12 +31,16 @@ public partial class StockSpellFx : OneShotFx
     [Export] public float FlashSeconds { get; set; } = 0.08f;
     /// <summary>How far the board darkens around the cast.</summary>
     [Export] public float Veil { get; set; }
+    /// <summary>Drawn to be seen from the front, such as teeth and hands, so it turns with the camera and not with the blow.</summary>
+    [Export] public bool TowardViewer { get; set; }
     /// <summary>Seconds the creature stays out of sight. 0 leaves it shown.</summary>
     [Export] public float Vanish { get; set; }
 
     /// <summary>Seconds after the effect starts that the hold begins, so the brightest frame is the one held.</summary>
     [Export] public float HoldAt { get; set; } = 0.05f;
     private const float HeldRate = 0.06f;
+    /// <summary>The camera's turn on a fresh board, which such effects are drawn for.</summary>
+    private const float DrawnFromYaw = Mathf.Pi / 4;
     public event System.Action<float>? Shaken;
 
     public string SpellId { get; set; } = "";
@@ -68,7 +72,8 @@ public partial class StockSpellFx : OneShotFx
             Effect.Scale *= new Vector3(1, 1, Stretch);
             foreach (var even in Effect.FindChildren("Even*", "Node3D", true, false)) ((Node3D)even).Scale = new Vector3(1, 1, 1 / Stretch);
         }
-        if (!FaceCamera) Effect.RotateY(CastYaw);
+        if (!FaceCamera)
+            Effect.RotateY(TowardViewer ? (GetViewport().GetCamera3D()?.GlobalRotation.Y ?? DrawnFromYaw) - DrawnFromYaw : CastYaw);
         if (FaceCamera && GetViewport().GetCamera3D() is { } camera)
             Effect.Quaternion = camera.GlobalBasis.GetRotationQuaternion();
         if (GroundAnchor != null)

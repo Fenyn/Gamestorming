@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=28 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/idle_1.png" id="idle_1"]
@@ -25,6 +25,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_5.png" id="dagger_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_6.png" id="dagger_6"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_4.png" id="run_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -74,6 +78,16 @@ animations = [{
 "loop": false,
 "name": &"dagger",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.8, "texture": ExtResource("run_1")},
+{"duration": 1.8, "texture": ExtResource("run_2")},
+{"duration": 1.8, "texture": ExtResource("run_3")},
+{"duration": 1.8, "texture": ExtResource("run_4")}
+],
+"loop": true,
+"name": &"run",
+"speed": 24.0
 }]
 
 [sub_resource type="Resource" id="Clip_dagger"]
@@ -82,10 +96,17 @@ Keys = Array[String](["dagger"])
 Animation = &"dagger"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_run"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/elf-step"])
+Animation = &"run"
+ImpactFrame = 0
+LeftPixels = 8
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_dagger")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_dagger"), SubResource("Clip_run")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

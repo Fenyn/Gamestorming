@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=63 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=69 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/idle_1.png" id="idle_1"]
@@ -60,6 +60,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/breath_11.png" id="breath_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/breath_12.png" id="breath_12"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/stove_1.png" id="stove_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/stove_2.png" id="stove_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/stove_3.png" id="stove_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/stove_4.png" id="stove_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/greater_hell_hound/stove_5.png" id="stove_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -144,6 +149,17 @@ animations = [{
 "loop": false,
 "name": &"breath",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.2, "texture": ExtResource("stove_1")},
+{"duration": 2.4, "texture": ExtResource("stove_2")},
+{"duration": 2.8, "texture": ExtResource("stove_3")},
+{"duration": 1.8, "texture": ExtResource("stove_4")},
+{"duration": 0.4, "texture": ExtResource("stove_5")}
+],
+"loop": false,
+"name": &"stove",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_breath"]
@@ -152,10 +168,16 @@ Keys = Array[String](["hellfire-breath"])
 Animation = &"breath"
 ImpactFrame = 3
 
+[sub_resource type="Resource" id="Clip_stove"]
+script = ExtResource("clip_script")
+Keys = Array[String](["hellish-revenge"])
+Animation = &"stove"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_breath")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_breath"), SubResource("Clip_stove")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

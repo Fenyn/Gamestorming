@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -19,6 +19,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/hurt_4.png" id="hurt_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/trample_1.png" id="trample_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/trample_2.png" id="trample_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/trample_3.png" id="trample_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_stag_beetle_base/trample_4.png" id="trample_4"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -56,12 +61,28 @@ animations = [{
 "loop": false,
 "name": &"attack",
 "speed": 10.0
-}
-]
+}, {
+"frames": [
+{"duration": 2.4, "texture": ExtResource("trample_1")},
+{"duration": 2.4, "texture": ExtResource("trample_2")},
+{"duration": 2.4, "texture": ExtResource("trample_3")},
+{"duration": 2.4, "texture": ExtResource("trample_4")}
+],
+"loop": true,
+"name": &"trample",
+"speed": 24.0
+}]
+
+[sub_resource type="Resource" id="Clip_trample"]
+script = ExtResource("clip_script")
+Keys = Array[String](["move/trample"])
+Animation = &"trample"
+ImpactFrame = 0
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_trample")])
 IdleAnimation = &"rest"
 HurtAnimation = &"hurt"
 PixelSize = 0.025

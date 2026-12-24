@@ -35,7 +35,7 @@ static func avalanche(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	for index: int in 19:
 		var wave: int = index % 4
 		# Few big ones, many small ones.
-		var big: float = [0.62, 0.3, 0.44, 0.24][wave] * random.randf_range(0.9, 1.12)
+		var big: float = [0.62, 0.3, 0.44, 0.24][wave] * random.randf_range(0.9, 1.12) * float(look.get("grit", 1.0))
 		var along: float = clampf(0.42 + (index % 7) * 0.09 + random.randf_range(-0.04, 0.04), 0.3, 0.98)
 		var across: float = sin(index * 2.39996) * 0.95
 		var stop: Vector3 = inside(half, along, across) + Vector3.UP * big * 0.72
@@ -74,7 +74,7 @@ static func jet(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	var mouth: Vector3 = Vector3(0, 0.95, -0.35)
 	var down: Vector3 = Vector3(0, -0.055, 1)
 	var wet: ShaderMaterial = k.shader("puff", {"ramp": Recipes.smoke_ramp(m["solid"][0], (m["solid"][2] as Color).lerp(p[1], 0.2)), "energy": 1.25, "additive": 0.0, "erode_start": 0.55, "noise_scale": 0.45, "roughness_amount": 1.0, "opacity": 1.0, "cooling": 0.2})
-	k.emit("Rush", 118, 0.0, 0.36, Vector2(0.44, 0.7), wet, {"radius": 0.07, "offset": mouth, "direction": down, "spread": 1.5, "speed": Vector2(2.4, 3.1) * length, "burst": 0.0, "scale": [[0, 0.55], [0.5, 0.9], [1, 1.35]]})
+	k.emit("Rush", int(118 * float(look.get("flow", 1.0))), 0.0, 0.36, Vector2(0.44, 0.7), wet, {"radius": 0.07, "offset": mouth, "direction": down, "spread": 1.5, "speed": Vector2(2.4, 3.1) * length, "burst": 0.0, "scale": [[0, 0.55], [0.5, 0.9], [1, 1.35]]})
 	k.emit("Core", 34, 0.0, 0.3, Vector2(0.9, 1.7), k.motes(3, p[1], p[2], 1.7), {"radius": 0.06, "offset": mouth + Vector3.UP * 0.04, "direction": down, "spread": 1.2, "speed": Vector2(3.0, 3.5) * length, "stretch": 9.0, "spin": false, "burst": 0.0, "scale": [[0, 1.0], [0.8, 0.9], [1, 0.2]]})
 	k.emit("Drops", 30, 0.0, 0.42, Vector2(0.1, 0.24), k.motes(0, p[1], p[2], 1.8), {"radius": 0.1, "offset": mouth, "direction": down + Vector3.UP * 0.08, "spread": 6.0, "speed": Vector2(1.4, 2.5) * length, "gravity": Vector3(0, -7, 0), "stretch": 2.4, "spin": false, "burst": 0.0, "scale": [[0, 1.0], [0.85, 0.8], [1, 0.0]]})
 	for index: int in 2:

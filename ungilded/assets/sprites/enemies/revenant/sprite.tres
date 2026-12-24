@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=73 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/idle_1.png" id="idle_1"]
@@ -47,17 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_1.png" id="shout_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_2.png" id="shout_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_3.png" id="shout_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_4.png" id="shout_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_5.png" id="shout_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_6.png" id="shout_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_7.png" id="shout_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_8.png" id="shout_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_9.png" id="shout_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_10.png" id="shout_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_11.png" id="shout_11"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/hold_2.png" id="hold_2"]
@@ -74,6 +63,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_1.png" id="shout_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_2.png" id="shout_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_3.png" id="shout_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_4.png" id="shout_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/revenant/shout_5.png" id="shout_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -142,23 +136,6 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("shout_1")},
-{"duration": 1.6, "texture": ExtResource("shout_2")},
-{"duration": 0.5, "texture": ExtResource("shout_3")},
-{"duration": 1, "texture": ExtResource("shout_4")},
-{"duration": 0.8, "texture": ExtResource("shout_5")},
-{"duration": 0.8, "texture": ExtResource("shout_6")},
-{"duration": 0.8, "texture": ExtResource("shout_7")},
-{"duration": 1.1, "texture": ExtResource("shout_8")},
-{"duration": 1.2, "texture": ExtResource("shout_9")},
-{"duration": 0.8, "texture": ExtResource("shout_10")},
-{"duration": 0.4, "texture": ExtResource("shout_11")}
-],
-"loop": false,
-"name": &"shout",
-"speed": 10.0
-}, {
-"frames": [
 {"duration": 1, "texture": ExtResource("hold_1")},
 {"duration": 0.8, "texture": ExtResource("hold_2")},
 {"duration": 1.1, "texture": ExtResource("hold_3")},
@@ -196,14 +173,18 @@ animations = [{
 "loop": false,
 "name": &"release",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("shout_1")},
+{"duration": 0.9, "texture": ExtResource("shout_2")},
+{"duration": 3.2, "texture": ExtResource("shout_3")},
+{"duration": 2.0, "texture": ExtResource("shout_4")},
+{"duration": 0.4, "texture": ExtResource("shout_5")}
+],
+"loop": false,
+"name": &"shout",
+"speed": 10.0
 }]
-
-[sub_resource type="Resource" id="Clip_shout"]
-script = ExtResource("clip_script")
-Keys = Array[String](["baleful-shriek"])
-Animation = &"shout"
-ImpactFrame = 3
-LeftPixels = 8
 
 [sub_resource type="Resource" id="Clip_hold"]
 script = ExtResource("clip_script")
@@ -217,10 +198,16 @@ Keys = Array[String](["constrict", "held/claw"])
 Animation = &"squeeze"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_shout"]
+script = ExtResource("clip_script")
+Keys = Array[String](["baleful-shriek"])
+Animation = &"shout"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_hold"), SubResource("Clip_squeeze")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_shout")])
 IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"

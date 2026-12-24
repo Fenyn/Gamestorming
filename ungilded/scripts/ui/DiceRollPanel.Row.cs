@@ -4,16 +4,15 @@ using System.Linq;
 namespace Ungilded.UI;
 
 /// <summary>The settled row: the two faces, and between them the result, the weapon or save under it, and the damage.
+/// The scene fixes the width and each part's place; a weapon name or damage type too long for its place prints smaller, then on two lines.
 /// The sum stays in the log. It never prints the AC or DC.</summary>
 public partial class DiceRollPanel
 {
-    /// <summary>The widest the panel grows for a long result, damage type or weapon name. A longer name is cut with "...".</summary>
-    [Export] public float MaxWidth { get; set; } = 720;
-    /// <summary>The free width on screen; the band layout sets it.</summary>
-    public float Room { get; set; } = float.MaxValue;
-
-    /// <summary>The width the shown texts need.</summary>
-    public float ContentWidth => _row.GetCombinedMinimumSize().X + GetThemeStylebox("panel").GetMinimumSize().X;
+    [Export] public int TextFontSize { get; set; } = 27;
+    /// <summary>For a text wider than its place. The pixel font is sharp only at multiples of 9.</summary>
+    [Export] public int SmallTextFontSize { get; set; } = 18;
+    /// <summary>The top of the weapon and damage type lines in the row.</summary>
+    [Export] public float TextTop { get; set; } = 53;
 
     public RollFaceView From => _from;
     public RollFaceView To => _to;
@@ -35,17 +34,20 @@ public partial class DiceRollPanel
         RollTone.Paint(_outcome, RollTone.ForRow(roll));
         _label.Text = roll.Card.Label;
         _label.Visible = _label.Text.Length > 0;
-        FitLabel();
+        FitText(_label);
     }
 
-    /// <summary>Give the label its full width, or what is left of the panel's widest size.</summary>
-    private void FitLabel()
+    /// <summary>Print the text at its normal size, else smaller, else smaller on two lines. One line keeps the
+    /// same baseline at both sizes.</summary>
+    private void FitText(Label label)
     {
-        _label.CustomMinimumSize = Vector2.Zero;
-        float full = Mathf.Ceil(_label.GetThemeFont("font").GetStringSize(_label.Text, HorizontalAlignment.Left, -1,
-            _label.GetThemeFontSize("font_size")).X) + 1;
-        float room = Mathf.Min(MaxWidth, Room) - ContentWidth + _label.GetParentControl().GetCombinedMinimumSize().X;
-        _label.CustomMinimumSize = new Vector2(Mathf.Max(0, Mathf.Min(full, room)), 0);
+        var font = label.GetThemeFont("font");
+        bool Fits(int size) => font.GetStringSize(label.Text, HorizontalAlignment.Left, -1, size).X <= label.CustomMinimumSize.X;
+        int size = Fits(TextFontSize) ? TextFontSize : SmallTextFontSize;
+        bool oneLine = Fits(size);
+        label.AddThemeFontSizeOverride("font_size", size);
+        label.AutowrapMode = oneLine ? TextServer.AutowrapMode.Off : TextServer.AutowrapMode.WordSmart;
+        label.OffsetTop = oneLine ? TextTop + TextFontSize - size : TextTop;
     }
 
     private void ShowSettledRow()

@@ -95,7 +95,7 @@ internal sealed partial class SkillActions
         bool performable = def?.Mode == SkillExecutionMode.MoveTile || action.CanPerform(character);
         bool castable = Ungilded.Rules.ClassAction.Restriction(character,action)==null && performable && hasTargets
                         && CompulsionRules.Restriction(character, action) == null
-                        && actions >= action.GetEffectiveCost(character).ActionCount;
+                        && actions >= action.CostNow(character).ActionCount;
 
         return new SkillEntryView
         {
@@ -106,8 +106,8 @@ internal sealed partial class SkillActions
             SignaturePriority = owned ? def?.SignaturePriority ?? 0 : 0,
             BadgeText = AbilityBadges.For(character, id),
             Name = def?.DisplayName ?? action.ActionName,
-            ActionCost = action.GetEffectiveCost(character).ActionCount,
-            CostText = $"{action.GetEffectiveCost(character).ActionCount}a",
+            ActionCost = action.CostNow(character).ActionCount,
+            CostText = $"{action.CostNow(character).ActionCount}a",
             Targeting = SkillActionCatalog.Get(id)?.Kind ?? TargetingKind.SingleEnemy,
             Castable = castable,
             Description = def?.HoverFacts?.Invoke(character) is { Length: > 0 } facts
@@ -130,8 +130,8 @@ internal sealed partial class SkillActions
     {
         if (Ungilded.Rules.ClassAction.Restriction(c,action) is { } restriction) return restriction;
         if (CompulsionRules.Restriction(c, action) is { } compelled) return compelled;
-        if (actions < action.GetEffectiveCost(c).ActionCount)
-            return CombatantQuery.NeedsActionsReason(action.GetEffectiveCost(c).ActionCount, actions);
+        if (actions < action.CostNow(c).ActionCount)
+            return CombatantQuery.NeedsActionsReason(action.CostNow(c).ActionCount, actions);
 
         if (SkillActionCatalog.Get(id)?.Mode != SkillExecutionMode.MoveTile && !action.CanPerform(c))
         {

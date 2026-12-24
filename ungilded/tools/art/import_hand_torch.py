@@ -4,11 +4,13 @@ Source: Winlu's Fantasy Dungeon decoration sheet, the side-view wall torch (thre
 Each frame stacks crop bands of the sheet's own rows: the flame and the head, then the plain stick
 above the wall bracket repeated, masked to the stick's columns, so the bracket and wall plate never
 show and the hand holds a plain stick. The sheet's soft glow (alpha below 200) is cleared as in
-import_sewer.py, because the torch's own light replaces it. No pixel is drawn.
+import_sewer.py, because the torch's own light replaces it. No pixel is drawn. A fourth
+frame is the first with its flame taken out: flame pixels inside the head turn to the torch's own dark
+brown, and the rest are cleared.
 
     python tools/art/import_hand_torch.py
 
-Output: assets/sprites/decor/hand_torch.png, the three frames side by side (18 x 29 each).
+Output: assets/sprites/decor/hand_torch.png, the four frames side by side (18 x 29 each).
 """
 import pathlib
 import sys
@@ -29,6 +31,9 @@ STICK_COLUMNS = (8, 13)  # crop columns [start, end) of the stick; the wall plat
 BANDS = ((0, HEAD_END),) + (STICK,) * STICK_REPEATS
 HEIGHT = sum(end - start for start, end in BANDS)
 ALPHA_FLOOR = 200
+MOUTH = 12  # rows from here down are inside the head
+RIM_BACK = (7, 14)  # columns [start, end) over the mouth, where the flame left scraps of the far rim
+CHAR = (0x40, 0x32, 0x22, 255)  # the stick's darkest brown
 
 
 def crop_frame(sheet, cell_x, shift):
@@ -48,9 +53,22 @@ def crop_frame(sheet, cell_x, shift):
     return frame
 
 
+def put_out(frame):
+    out = frame.copy()
+    px = out.load()
+    for y in range(HEAD_END):
+        for x in range(WIDTH):
+            r, g, b, a = px[x, y]
+            if y < MOUTH and RIM_BACK[0] <= x < RIM_BACK[1]:
+                px[x, y] = (0, 0, 0, 0)
+            elif a and r > 0xE0 and b < 0x90:
+                px[x, y] = CHAR if y >= MOUTH else (0, 0, 0, 0)
+    return out
+
+
 def main():
     sheet = Image.open(SHEET).convert("RGBA")
-    strip = Image.new("RGBA", (WIDTH * len(FRAME_CELLS), HEIGHT), (0, 0, 0, 0))
+    strip = Image.new("RGBA", (WIDTH * (len(FRAME_CELLS) + 1), HEIGHT), (0, 0, 0, 0))
     for i, (cell_x, shift) in enumerate(zip(FRAME_CELLS, FRAME_SHIFT)):
         frame = crop_frame(sheet, cell_x, shift)
         box = frame.split()[3].getbbox()
@@ -59,6 +77,8 @@ def main():
         if box[0] == 0 or box[1] == 0 or box[2] == WIDTH:
             sys.exit(f"frame {i} touches the crop edge: {box}")
         strip.paste(frame, (i * WIDTH, 0))
+        if i == 0:
+            strip.paste(put_out(frame), (len(FRAME_CELLS) * WIDTH, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     strip.save(OUT)
     print(f"wrote {OUT} {strip.size}")

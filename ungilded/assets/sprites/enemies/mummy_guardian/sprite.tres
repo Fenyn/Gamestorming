@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=60 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/idle_1.png" id="idle_1"]
@@ -47,16 +47,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/hurt_8.png" id="hurt_8"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_1.png" id="choke_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_2.png" id="choke_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_3.png" id="choke_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_4.png" id="choke_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_5.png" id="choke_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_6.png" id="choke_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_7.png" id="choke_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_8.png" id="choke_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/choke_9.png" id="choke_9"]
-[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/taste_1.png" id="taste_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/taste_2.png" id="taste_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/taste_3.png" id="taste_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/taste_4.png" id="taste_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mummy_guardian/taste_5.png" id="taste_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -127,16 +128,23 @@ animations = [{
 "frames": [
 {"duration": 1.0, "texture": ExtResource("choke_1")},
 {"duration": 1.6, "texture": ExtResource("choke_2")},
-{"duration": 0.8, "texture": ExtResource("choke_3")},
-{"duration": 0.9, "texture": ExtResource("choke_4")},
-{"duration": 1.5, "texture": ExtResource("choke_5")},
-{"duration": 1.1, "texture": ExtResource("choke_6")},
-{"duration": 0.8, "texture": ExtResource("choke_7")},
-{"duration": 0.6, "texture": ExtResource("choke_8")},
-{"duration": 0.3, "texture": ExtResource("choke_9")}
+{"duration": 3.2, "texture": ExtResource("choke_3")},
+{"duration": 1.6, "texture": ExtResource("choke_4")},
+{"duration": 0.4, "texture": ExtResource("choke_5")}
 ],
 "loop": false,
 "name": &"choke",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0, "texture": ExtResource("taste_1")},
+{"duration": 2.6, "texture": ExtResource("taste_2")},
+{"duration": 2.4, "texture": ExtResource("taste_3")},
+{"duration": 3.0, "texture": ExtResource("taste_4")},
+{"duration": 0.4, "texture": ExtResource("taste_5")}
+],
+"loop": false,
+"name": &"taste",
 "speed": 10.0
 }]
 
@@ -144,12 +152,19 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["choking-pain"])
 Animation = &"choke"
-ImpactFrame = 3
+ImpactFrame = 2
+LeftPixels = 16
+
+[sub_resource type="Resource" id="Clip_taste"]
+script = ExtResource("clip_script")
+Keys = Array[String](["blighted-consumption"])
+Animation = &"taste"
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_choke")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_choke"), SubResource("Clip_taste")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

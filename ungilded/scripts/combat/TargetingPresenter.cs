@@ -59,7 +59,7 @@ public partial class TargetingPresenter : Node
             MoveBands.SetBands(bands);
             Overlay.SetPathBands(bands);
         };
-        controller.HoverTileChanged += tile => MoveBands.SetHoverTile(MarkersHeld ? null : tile);
+        controller.HoverTileChanged += tile => MoveBands.SetHoverTile(MarkersHeld || tile is { } at && Board.IsCutAway(at) ? null : tile);
         controller.MoveHoverChanged += hover =>
         {
             ActionBar.SetMoveHint(hover);

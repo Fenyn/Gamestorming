@@ -48,3 +48,6 @@
 # The rulebook's area diagram, for reference only.
 /engineering/area-templates-reference.png
 /engineering/area-templates-reference.png.import
+
+# The lore bible and story drafts stay on disk only; this repo is public.
+/lore/

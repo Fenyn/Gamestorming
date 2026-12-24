@@ -30,6 +30,9 @@ public partial class CombatBoard : Node
     /// <summary>True when a dungeon lent its height map for this fight.</summary>
     public bool Borrowed => _borrowedHeights != null;
 
+    /// <summary>True while the camera's wall cut takes <paramref name="tile"/> down: nothing is drawn at its height.</summary>
+    public bool IsCutAway(PF2e.Vector2Int tile) => !Borrowed && Terrain.Cutaway?.CutTopY(tile.x, tile.y) != null;
+
     /// <summary>Use <paramref name="heights"/> for this fight, or the terrain's own map (null).</summary>
     public void Borrow(TerrainHeightMap? heights) => _borrowedHeights = heights;
 

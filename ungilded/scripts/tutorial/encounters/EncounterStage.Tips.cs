@@ -14,6 +14,10 @@ internal sealed partial class EncounterStage
 {
     private readonly List<TipHandle> _steps = new();
 
+    /// <summary>A click on a step tip's box closes it. Off in the scripted fights, whose next step
+    /// needs the tip.</summary>
+    public bool ClickClosesTips { get; init; }
+
     /// <summary>A modal tip with Continue, beside <paramref name="focus"/> or centred when it is null.</summary>
     public async Task Rule(string id, TutorialFocus? focus, string text, params string[] gold)
     {
@@ -83,6 +87,7 @@ internal sealed partial class EncounterStage
             Shown = () => scene.HoldFocus(focus, true),
             Hidden = () => scene.HoldFocus(focus, false),
             Dimmed = focus.Dimmed,
+            ClickCloses = ClickClosesTips,
         };
     }
 

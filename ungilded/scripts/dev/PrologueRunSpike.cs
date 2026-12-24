@@ -18,7 +18,7 @@ using Ungilded.UI;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Plays the whole Prologue from the title: presses Prologue, advances every narration page,
+/// Plays the whole parked Tutorial (tutorial.tscn) after the title: advances every narration page,
 /// dialogue line and popup, and plays each hero turn by following the tutorial's restrictions (the
 /// allowed command, the gold tiles, the one allowed target), as a player would. Encounter 4's first
 /// attempt is forced to a wipe; the retry runs both heroes on AI with high d20s for the party and
@@ -29,6 +29,9 @@ namespace Ungilded.Dev;
 public partial class PrologueRunSpike : SpikeBase
 {
     [Export] public PackedScene? TitleScene { get; set; }
+
+    /// <summary>The parked Tutorial: the Prologue with the taught fights.</summary>
+    [Export] public PackedScene? TutorialScene { get; set; }
     [Export(PropertyHint.Dir)] public string ShotDirectory { get; set; } = "";
     [Export] public Vector2I ShotSize { get; set; } = new(1600, 900);
 
@@ -74,7 +77,7 @@ public partial class PrologueRunSpike : SpikeBase
         else GetWindow().Size = ViewportSize;
         var viewport = (Vector2I)GetViewport().GetVisibleRect().Size;
         Check($"the viewport is {ViewportSize.X}x{ViewportSize.Y} ({viewport.X}x{viewport.Y})", viewport == ViewportSize);
-        if (TitleScene == null) { AbortFail("[PrologueRun] TitleScene not assigned."); return; }
+        if (TitleScene == null || TutorialScene == null) { AbortFail("[PrologueRun] TitleScene or TutorialScene not assigned."); return; }
 
         // The root is still adding the spike scene; the title goes in on the next frame.
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -82,7 +85,8 @@ public partial class PrologueRunSpike : SpikeBase
         GetTree().Root.AddChild(title);
         GetTree().CurrentScene = title;
         await WaitSeconds(PollSeconds);
-        title.StartTutorial();
+        // The title has no Tutorial button while the mode is parked, so the spike loads the scene.
+        GetTree().ChangeSceneToPacked(TutorialScene);
 
         if (!await WaitForDirector()) return;
         WatchStory();
@@ -105,7 +109,7 @@ public partial class PrologueRunSpike : SpikeBase
             }
             await WaitSeconds(PollSeconds);
         }
-        Check("the title's Prologue button loads the Prologue", _director != null);
+        Check("the Tutorial scene loads", _director != null);
         if (_director == null) return false;
         _director.BoardRevealSeconds = QuickFadeSeconds;
         _director.BlackoutSeconds = QuickFadeSeconds;

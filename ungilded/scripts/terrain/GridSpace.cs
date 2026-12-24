@@ -71,13 +71,17 @@ public static class GridSpace
     public static PF2eVec WorldToCorner(Vector3 world) =>
         new(Mathf.RoundToInt(world.X), Mathf.RoundToInt(world.Z));
 
-    /// <summary>A grid intersection in world space, on the highest surface of the tiles that touch it.</summary>
-    public static Vector3 CornerToWorld(PF2eVec corner, TerrainHeightMap height)
+    /// <summary>A grid intersection in world space, on the highest surface of the tiles that touch it and that
+    /// <paramref name="skip"/> does not name.</summary>
+    public static Vector3 CornerToWorld(PF2eVec corner, TerrainHeightMap height, System.Func<PF2eVec, bool>? skip = null)
     {
         float y = float.NegativeInfinity;
         for (int dx = -1; dx <= 0; dx++)
             for (int dy = -1; dy <= 0; dy++)
-                y = Mathf.Max(y, height.CenterY(new PF2eVec(corner.x + dx, corner.y + dy)));
+            {
+                var tile = new PF2eVec(corner.x + dx, corner.y + dy);
+                if (skip?.Invoke(tile) != true) y = Mathf.Max(y, height.CenterY(tile));
+            }
         return new Vector3(corner.x, float.IsNegativeInfinity(y) ? 0f : y, corner.y);
     }
 

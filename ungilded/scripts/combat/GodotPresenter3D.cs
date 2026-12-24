@@ -385,6 +385,8 @@ public sealed partial class GodotPresenter3D
                 break;
 
             case BattleEventType.AbilityStarted:
+                // An extra of the hit just shown ("plus ghoul paralysis"): no clip and no area of its own.
+                if (evt.Get(AbilityEventKeys.OnHit, false)) break;
                 await PlayAbilityClip(evt);
                 await PlayMonsterArea(evt);
                 break;

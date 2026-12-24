@@ -142,11 +142,11 @@ public partial class HudProjector : Node
     }
 
     /// <summary>The FFT height readout for the hovered tile: its surface height in feet (one
-    /// elevation step is 5 ft) and its surface name.</summary>
+    /// elevation step is 5 ft) and its surface name. A wall the camera cuts down has none.</summary>
     public void RefreshTileReadout(PF2e.Vector2Int? tile)
     {
         if (tile is not { } p || Session?.MapLayout is not { } layout || !layout.IsInBounds(p.x, p.y)
-            || Selection.IntroPlaying || Selection.Finished)
+            || Selection.IntroPlaying || Selection.Finished || Board.IsCutAway(p))
         {
             TileReadout.Render(null, "");
             return;

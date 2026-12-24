@@ -10,26 +10,26 @@ namespace Ungilded.Dev;
 /// <summary>
 /// The safety net in the tutorial run: no taught step of Encounters 1 to 3 drops a hero, so no
 /// rescue fires there; the Encounter 4 wipe shows its post-mortem popup in place of the Defeat banner;
-/// both heroes carry the dying cap. The Encounter 4 win leaves the Player hurt, and its Treat Wounds
-/// runs after the closing lines: the Prologue clock moves on only after the last closing line starts.
+/// both heroes carry the dying cap. The Encounter 4 win leaves the Player hurt, and he
+/// returns to full HP only after the last closing line starts.
 /// </summary>
 public partial class PrologueRunSpike
 {
-    /// <summary>HP below max the Player is left on as Encounter 4 is won, so Treat Wounds runs.</summary>
+    /// <summary>HP below max the Player is left on as Encounter 4 is won, so the heal shows.</summary>
     [Export] public int FinalWinShortfall { get; set; } = 3;
 
     private int _defeatBanners;
     private readonly List<(int Encounter, ICharacter Fallen, ICharacter Rescuer)> _rescues = new();
-    private long _minuteAtClosing = -1, _minuteAtEnd = -1;
+    private int _hpAtClosing = -1, _hpAtEnd = -1;
 
     private void WatchSafety()
     {
         _runner.HeroRescued += (fallen, rescuer, _) => _rescues.Add((_runner.CurrentEncounter, fallen, rescuer));
         _director.Dialogue.LineStarted += line =>
         {
-            if (_runner.ClosingLines?.Lines.LastOrDefault() is { } last && line.Text == last.Text) _minuteAtClosing = _runner.Clock.Minute;
+            if (_runner.ClosingLines?.Lines.LastOrDefault() is { } last && line.Text == last.Text) _hpAtClosing = _runner.Player!.Health.CurrentHP;
         };
-        _director.Finished += () => _minuteAtEnd = _runner.Clock.Minute;
+        _director.Finished += () => _hpAtEnd = _runner.Player!.Health.CurrentHP;
     }
 
     private void HurtAtFinalWin(int index, int attempt)
@@ -53,7 +53,7 @@ public partial class PrologueRunSpike
         Check("both heroes carry the dying cap",
             _runner.Player?.Health.MaxDyingValue == _runner.Safety?.MaxDying && _runner.Friend?.Health.MaxDyingValue == _runner.Safety?.MaxDying
             && _runner.Safety?.MaxDying > 0);
-        Check($"Encounter 4's Treat Wounds ran after the closing lines (clock {_minuteAtClosing} at the last closing line, {_minuteAtEnd} at the end)",
-            _minuteAtClosing >= 0 && _minuteAtEnd >= _minuteAtClosing + TreatWoundsBeat.Minutes);
+        Check($"Encounter 4's heal to full ran after the closing lines (HP {_hpAtClosing} at the last closing line, {_hpAtEnd} at the end)",
+            _hpAtClosing >= 0 && _hpAtClosing < _hpAtEnd && _hpAtEnd == _runner.Player?.Health.MaxHP);
     }
 }

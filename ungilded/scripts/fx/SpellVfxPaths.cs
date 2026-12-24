@@ -18,10 +18,13 @@ public static class SpellVfxPaths
             return Array.Empty<SpellVfxPathCue>();
         var profile = SpellVfxCatalog.Find(context.SourceAction.SpellId);
         if (profile?.AreaLinkFamily == null) return Array.Empty<SpellVfxPathCue>();
-        var start = area.Aim?.Origin ?? new Vector2(area.Origin.x + 0.5f, area.Origin.y + 0.5f);
+        // A cast that only names a square starts at the edge of the caster, as the rules draw it.
+        var aim = area.Aim ?? (context.Caster == null ? null : PF2e.Utilities.AreaTemplates.DefaultLineAim(context.Caster.GridPosition,
+            context.Caster.TileWidth, new Vector2(area.Origin.x + 0.5f, area.Origin.y + 0.5f)));
+        var start = aim?.Origin ?? new Vector2(area.Origin.x + 0.5f, area.Origin.y + 0.5f);
         var farthest = area.AffectedTiles.OrderByDescending(tile =>
             Math.Pow(tile.x + 0.5f - start.x, 2) + Math.Pow(tile.y + 0.5f - start.y, 2)).First();
-        var end = area.Aim?.Target ?? new Vector2(farthest.x + 0.5f, farthest.y + 0.5f);
+        var end = aim?.Target ?? new Vector2(farthest.x + 0.5f, farthest.y + 0.5f);
         float dx = end.x - start.x, dy = end.y - start.y;
         float length = MathF.Sqrt(dx * dx + dy * dy);
         if (length < 0.001f) return Array.Empty<SpellVfxPathCue>();

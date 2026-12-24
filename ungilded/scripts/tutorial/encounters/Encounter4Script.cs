@@ -48,7 +48,7 @@ internal sealed class Encounter4Script : EncounterScript
         });
     }
 
-    /// <summary>The safety net's Treat Wounds plays after the closing lines.</summary>
+    /// <summary>The heroes recover after the closing lines.</summary>
     protected override bool TreatsWoundsItself => true;
 
     public override async Task<EncounterOutcome> Play()
@@ -65,7 +65,7 @@ internal sealed class Encounter4Script : EncounterScript
         await S.Delay(1);
         await S.Say(S.Lines.Victory);
         await S.Say(S.Lines.Closing);
-        await TreatWoundsBeat.AfterWin(S);
+        await WinRecovery.Play(S);
         return outcome;
     }
 

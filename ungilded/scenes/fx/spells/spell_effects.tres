@@ -65,6 +65,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bind-undead.tscn" id="hd-bind-undead"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blastback.tscn" id="hd-blastback"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blazing-armory.tscn" id="hd-blazing-armory"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bless.tscn" id="hd-bless"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blindness.tscn" id="hd-blindness"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blister-bomb.tscn" id="hd-blister-bomb"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/blood-vendetta.tscn" id="hd-blood-vendetta"]
@@ -89,9 +90,12 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-force.tscn" id="hd-bolt-force"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-frost.tscn" id="hd-bolt-frost"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-gust.tscn" id="hd-bolt-gust"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-link-arc.tscn" id="hd-bolt-link-arc"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-link-line.tscn" id="hd-bolt-link-line"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-log.tscn" id="hd-bolt-log"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-marble.tscn" id="hd-bolt-marble"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-metal.tscn" id="hd-bolt-metal"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-needles.tscn" id="hd-bolt-needles"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-occult.tscn" id="hd-bolt-occult"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-primal.tscn" id="hd-bolt-primal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-quill.tscn" id="hd-bolt-quill"]
@@ -105,6 +109,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-void.tscn" id="hd-bolt-void"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bolt-water.tscn" id="hd-bolt-water"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/bracing-tendrils.tscn" id="hd-bracing-tendrils"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/breathe-fire.tscn" id="hd-breathe-fire"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/brine-dragon-bile.tscn" id="hd-brine-dragon-bile"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/burrow-ward.tscn" id="hd-burrow-ward"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/calm.tscn" id="hd-calm"]
@@ -157,6 +162,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/dancing-shield.tscn" id="hd-dancing-shield"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/darkness.tscn" id="hd-darkness"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/darkvision.tscn" id="hd-darkvision"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/daze.tscn" id="hd-daze"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/dazzling-flash.tscn" id="hd-dazzling-flash"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/deafness.tscn" id="hd-deafness"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/debilitating-terror.tscn" id="hd-debilitating-terror"]
@@ -168,6 +174,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/divine-boon.tscn" id="hd-divine-boon"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/divine-circle.tscn" id="hd-divine-circle"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/divine-hex.tscn" id="hd-divine-hex"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/divine-lance.tscn" id="hd-divine-lance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/divine-strike.tscn" id="hd-divine-strike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/dragon-breath.tscn" id="hd-dragon-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/drain-life.tscn" id="hd-drain-life"]
@@ -176,6 +183,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/earthworks.tscn" id="hd-earthworks"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/eat-fire.tscn" id="hd-eat-fire"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/echo-jump.tscn" id="hd-echo-jump"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/electric-arc.tscn" id="hd-electric-arc"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/elemental-absorption.tscn" id="hd-elemental-absorption"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/elemental-annihilation-wave.tscn" id="hd-elemental-annihilation-wave"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/elemental-counter.tscn" id="hd-elemental-counter"]
@@ -193,6 +201,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/faerie-dust.tscn" id="hd-faerie-dust"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/false-vitality.tscn" id="hd-false-vitality"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/fear-the-sun.tscn" id="hd-fear-the-sun"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/fear.tscn" id="hd-fear"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feast-of-ashes.tscn" id="hd-feast-of-ashes"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-adamantine-dragon-young-avalanche-breath.tscn" id="hd-feat-adamantine-dragon-young-avalanche-breath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-adamantine-dragon-young-throw-rock.tscn" id="hd-feat-adamantine-dragon-young-throw-rock"]
@@ -720,6 +729,8 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/gluttons-jaws.tscn" id="hd-gluttons-jaws"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/grasping-vine.tscn" id="hd-grasping-vine"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/gravity-well.tscn" id="hd-gravity-well"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/grease.tscn" id="hd-grease"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/guidance.tscn" id="hd-guidance"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/halcyon-mists.tscn" id="hd-halcyon-mists"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hand-acid.tscn" id="hd-hand-acid"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hand-arcane.tscn" id="hd-hand-arcane"]
@@ -750,6 +761,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hand-water.tscn" id="hd-hand-water"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hand-wind.tscn" id="hd-hand-wind"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hand-wood.tscn" id="hd-hand-wood"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/harm.tscn" id="hd-harm"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/haste.tscn" id="hd-haste"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/heal.tscn" id="hd-heal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/healers-blessing.tscn" id="hd-healers-blessing"]
@@ -763,6 +775,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hypercognition.tscn" id="hd-hypercognition"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/hypnotize.tscn" id="hd-hypnotize"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/ibexs-harvest.tscn" id="hd-ibexs-harvest"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/ignition.tscn" id="hd-ignition"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/illusory-creature.tscn" id="hd-illusory-creature"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/illusory-object.tscn" id="hd-illusory-object"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/insect-form.tscn" id="hd-insect-form"]
@@ -776,6 +789,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/lay-on-hands.tscn" id="hd-lay-on-hands"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/levitate.tscn" id="hd-levitate"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/light.tscn" id="hd-light"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/lightning-bolt.tscn" id="hd-lightning-bolt"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/lock-item.tscn" id="hd-lock-item"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/loose-times-arrow.tscn" id="hd-loose-times-arrow"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/lotus-walk.tscn" id="hd-lotus-walk"]
@@ -787,6 +801,8 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/marvelous-mount.tscn" id="hd-marvelous-mount"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/mist.tscn" id="hd-mist"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/moonlight-ray.tscn" id="hd-moonlight-ray"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/mystic-armor.tscn" id="hd-mystic-armor"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/needle-darts.tscn" id="hd-needle-darts"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/net-test.tscn" id="hd-net-test"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/noxious-metals.tscn" id="hd-noxious-metals"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/oaken-resilience.tscn" id="hd-oaken-resilience"]
@@ -820,6 +836,7 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/revealing-light.tscn" id="hd-revealing-light"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/rouse-skeletons.tscn" id="hd-rouse-skeletons"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/rubble-step.tscn" id="hd-rubble-step"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/runic-weapon.tscn" id="hd-runic-weapon"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/safe-passage.tscn" id="hd-safe-passage"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/sand-form.tscn" id="hd-sand-form"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/schadenfreude.tscn" id="hd-schadenfreude"]
@@ -832,10 +849,12 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shared-invisibility.tscn" id="hd-shared-invisibility"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shatter.tscn" id="hd-shatter"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shattering-gem.tscn" id="hd-shattering-gem"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shield.tscn" id="hd-shield"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shifting-sand.tscn" id="hd-shifting-sand"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/shrink.tscn" id="hd-shrink"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/silence.tscn" id="hd-silence"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/sky-test.tscn" id="hd-sky-test"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/sleep.tscn" id="hd-sleep"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/slough-skin.tscn" id="hd-slough-skin"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/soothing-blossoms.tscn" id="hd-soothing-blossoms"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/sound-body.tscn" id="hd-sound-body"]
@@ -855,9 +874,11 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/swamp-of-sloth.tscn" id="hd-swamp-of-sloth"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/swear-oath.tscn" id="hd-swear-oath"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/telekinetic-maneuver.tscn" id="hd-telekinetic-maneuver"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/telekinetic-projectile.tscn" id="hd-telekinetic-projectile"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tempest-cloak.tscn" id="hd-tempest-cloak"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tentacular-limbs.tscn" id="hd-tentacular-limbs"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/tether.tscn" id="hd-tether"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/thunderstrike.tscn" id="hd-thunderstrike"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-air.tscn" id="hd-toss-air"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-metal.tscn" id="hd-toss-metal"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/toss-water.tscn" id="hd-toss-water"]
@@ -867,7 +888,9 @@
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/undeaths-blessing.tscn" id="hd-undeaths-blessing"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/unexpected-windfall.tscn" id="hd-unexpected-windfall"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/vampiric-feast.tscn" id="hd-vampiric-feast"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/vitality-lash.tscn" id="hd-vitality-lash"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/void-strike.tscn" id="hd-void-strike"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/void-warp.tscn" id="hd-void-warp"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/vomit-swarm.tscn" id="hd-vomit-swarm"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/wall-of-shadow.tscn" id="hd-wall-of-shadow"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/wall-of-shrubs.tscn" id="hd-wall-of-shrubs"]
@@ -883,7 +906,7 @@
 
 [resource]
 script = ExtResource("library")
-Links = Dictionary[String, PackedScene]({"electric": ExtResource("electric_link"), "fire-ray": ExtResource("fire-ray_link"), "hd-bolt-acid": ExtResource("hd-bolt-acid"), "hd-bolt-adamant": ExtResource("hd-bolt-adamant"), "hd-bolt-arcane": ExtResource("hd-bolt-arcane"), "hd-bolt-blob": ExtResource("hd-bolt-blob"), "hd-bolt-blood": ExtResource("hd-bolt-blood"), "hd-bolt-bolt": ExtResource("hd-bolt-bolt"), "hd-bolt-boulder": ExtResource("hd-bolt-boulder"), "hd-bolt-divine": ExtResource("hd-bolt-divine"), "hd-bolt-drain-divine": ExtResource("hd-bolt-drain-divine"), "hd-bolt-drain-fire": ExtResource("hd-bolt-drain-fire"), "hd-bolt-drain-sand": ExtResource("hd-bolt-drain-sand"), "hd-bolt-drain-shadow": ExtResource("hd-bolt-drain-shadow"), "hd-bolt-drain-time": ExtResource("hd-bolt-drain-time"), "hd-bolt-drain-vitality": ExtResource("hd-bolt-drain-vitality"), "hd-bolt-drain-void": ExtResource("hd-bolt-drain-void"), "hd-bolt-earth": ExtResource("hd-bolt-earth"), "hd-bolt-fire": ExtResource("hd-bolt-fire"), "hd-bolt-force": ExtResource("hd-bolt-force"), "hd-bolt-frost": ExtResource("hd-bolt-frost"), "hd-bolt-gust": ExtResource("hd-bolt-gust"), "hd-bolt-log": ExtResource("hd-bolt-log"), "hd-bolt-marble": ExtResource("hd-bolt-marble"), "hd-bolt-metal": ExtResource("hd-bolt-metal"), "hd-bolt-occult": ExtResource("hd-bolt-occult"), "hd-bolt-primal": ExtResource("hd-bolt-primal"), "hd-bolt-quill": ExtResource("hd-bolt-quill"), "hd-bolt-rock": ExtResource("hd-bolt-rock"), "hd-bolt-sand": ExtResource("hd-bolt-sand"), "hd-bolt-shadow": ExtResource("hd-bolt-shadow"), "hd-bolt-spear": ExtResource("hd-bolt-spear"), "hd-bolt-spike": ExtResource("hd-bolt-spike"), "hd-bolt-spirit": ExtResource("hd-bolt-spirit"), "hd-bolt-stone": ExtResource("hd-bolt-stone"), "hd-bolt-void": ExtResource("hd-bolt-void"), "hd-bolt-water": ExtResource("hd-bolt-water")})
+Links = Dictionary[String, PackedScene]({"electric": ExtResource("electric_link"), "fire-ray": ExtResource("fire-ray_link"), "hd-bolt-acid": ExtResource("hd-bolt-acid"), "hd-bolt-adamant": ExtResource("hd-bolt-adamant"), "hd-bolt-arcane": ExtResource("hd-bolt-arcane"), "hd-bolt-blob": ExtResource("hd-bolt-blob"), "hd-bolt-blood": ExtResource("hd-bolt-blood"), "hd-bolt-bolt": ExtResource("hd-bolt-bolt"), "hd-bolt-boulder": ExtResource("hd-bolt-boulder"), "hd-bolt-divine": ExtResource("hd-bolt-divine"), "hd-bolt-drain-divine": ExtResource("hd-bolt-drain-divine"), "hd-bolt-drain-fire": ExtResource("hd-bolt-drain-fire"), "hd-bolt-drain-sand": ExtResource("hd-bolt-drain-sand"), "hd-bolt-drain-shadow": ExtResource("hd-bolt-drain-shadow"), "hd-bolt-drain-time": ExtResource("hd-bolt-drain-time"), "hd-bolt-drain-vitality": ExtResource("hd-bolt-drain-vitality"), "hd-bolt-drain-void": ExtResource("hd-bolt-drain-void"), "hd-bolt-earth": ExtResource("hd-bolt-earth"), "hd-bolt-fire": ExtResource("hd-bolt-fire"), "hd-bolt-force": ExtResource("hd-bolt-force"), "hd-bolt-frost": ExtResource("hd-bolt-frost"), "hd-bolt-gust": ExtResource("hd-bolt-gust"), "hd-bolt-link-arc": ExtResource("hd-bolt-link-arc"), "hd-bolt-link-line": ExtResource("hd-bolt-link-line"), "hd-bolt-log": ExtResource("hd-bolt-log"), "hd-bolt-marble": ExtResource("hd-bolt-marble"), "hd-bolt-metal": ExtResource("hd-bolt-metal"), "hd-bolt-needles": ExtResource("hd-bolt-needles"), "hd-bolt-occult": ExtResource("hd-bolt-occult"), "hd-bolt-primal": ExtResource("hd-bolt-primal"), "hd-bolt-quill": ExtResource("hd-bolt-quill"), "hd-bolt-rock": ExtResource("hd-bolt-rock"), "hd-bolt-sand": ExtResource("hd-bolt-sand"), "hd-bolt-shadow": ExtResource("hd-bolt-shadow"), "hd-bolt-spear": ExtResource("hd-bolt-spear"), "hd-bolt-spike": ExtResource("hd-bolt-spike"), "hd-bolt-spirit": ExtResource("hd-bolt-spirit"), "hd-bolt-stone": ExtResource("hd-bolt-stone"), "hd-bolt-void": ExtResource("hd-bolt-void"), "hd-bolt-water": ExtResource("hd-bolt-water")})
 Effects = Dictionary[String, PackedScene]({
 "fire": ExtResource("fire"),
 "fire-burst": ExtResource("fire-burst"),
@@ -947,11 +970,13 @@ Effects = Dictionary[String, PackedScene]({
 "hd-bind-undead": ExtResource("hd-bind-undead"),
 "hd-blastback": ExtResource("hd-blastback"),
 "hd-blazing-armory": ExtResource("hd-blazing-armory"),
+"hd-bless": ExtResource("hd-bless"),
 "hd-blindness": ExtResource("hd-blindness"),
 "hd-blister-bomb": ExtResource("hd-blister-bomb"),
 "hd-blood-vendetta": ExtResource("hd-blood-vendetta"),
 "hd-blur": ExtResource("hd-blur"),
 "hd-bracing-tendrils": ExtResource("hd-bracing-tendrils"),
+"hd-breathe-fire": ExtResource("hd-breathe-fire"),
 "hd-brine-dragon-bile": ExtResource("hd-brine-dragon-bile"),
 "hd-burrow-ward": ExtResource("hd-burrow-ward"),
 "hd-calm": ExtResource("hd-calm"),
@@ -1004,6 +1029,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-dancing-shield": ExtResource("hd-dancing-shield"),
 "hd-darkness": ExtResource("hd-darkness"),
 "hd-darkvision": ExtResource("hd-darkvision"),
+"hd-daze": ExtResource("hd-daze"),
 "hd-dazzling-flash": ExtResource("hd-dazzling-flash"),
 "hd-deafness": ExtResource("hd-deafness"),
 "hd-debilitating-terror": ExtResource("hd-debilitating-terror"),
@@ -1015,6 +1041,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-divine-boon": ExtResource("hd-divine-boon"),
 "hd-divine-circle": ExtResource("hd-divine-circle"),
 "hd-divine-hex": ExtResource("hd-divine-hex"),
+"hd-divine-lance": ExtResource("hd-divine-lance"),
 "hd-divine-strike": ExtResource("hd-divine-strike"),
 "hd-dragon-breath": ExtResource("hd-dragon-breath"),
 "hd-drain-life": ExtResource("hd-drain-life"),
@@ -1023,6 +1050,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-earthworks": ExtResource("hd-earthworks"),
 "hd-eat-fire": ExtResource("hd-eat-fire"),
 "hd-echo-jump": ExtResource("hd-echo-jump"),
+"hd-electric-arc": ExtResource("hd-electric-arc"),
 "hd-elemental-absorption": ExtResource("hd-elemental-absorption"),
 "hd-elemental-annihilation-wave": ExtResource("hd-elemental-annihilation-wave"),
 "hd-elemental-counter": ExtResource("hd-elemental-counter"),
@@ -1040,6 +1068,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-faerie-dust": ExtResource("hd-faerie-dust"),
 "hd-false-vitality": ExtResource("hd-false-vitality"),
 "hd-fear-the-sun": ExtResource("hd-fear-the-sun"),
+"hd-fear": ExtResource("hd-fear"),
 "hd-feast-of-ashes": ExtResource("hd-feast-of-ashes"),
 "hd-feat-adamantine-dragon-young-avalanche-breath": ExtResource("hd-feat-adamantine-dragon-young-avalanche-breath"),
 "hd-feat-adamantine-dragon-young-throw-rock": ExtResource("hd-feat-adamantine-dragon-young-throw-rock"),
@@ -1567,6 +1596,8 @@ Effects = Dictionary[String, PackedScene]({
 "hd-gluttons-jaws": ExtResource("hd-gluttons-jaws"),
 "hd-grasping-vine": ExtResource("hd-grasping-vine"),
 "hd-gravity-well": ExtResource("hd-gravity-well"),
+"hd-grease": ExtResource("hd-grease"),
+"hd-guidance": ExtResource("hd-guidance"),
 "hd-halcyon-mists": ExtResource("hd-halcyon-mists"),
 "hd-hand-acid": ExtResource("hd-hand-acid"),
 "hd-hand-arcane": ExtResource("hd-hand-arcane"),
@@ -1597,6 +1628,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-hand-water": ExtResource("hd-hand-water"),
 "hd-hand-wind": ExtResource("hd-hand-wind"),
 "hd-hand-wood": ExtResource("hd-hand-wood"),
+"hd-harm": ExtResource("hd-harm"),
 "hd-haste": ExtResource("hd-haste"),
 "hd-heal": ExtResource("hd-heal"),
 "hd-healers-blessing": ExtResource("hd-healers-blessing"),
@@ -1610,6 +1642,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-hypercognition": ExtResource("hd-hypercognition"),
 "hd-hypnotize": ExtResource("hd-hypnotize"),
 "hd-ibexs-harvest": ExtResource("hd-ibexs-harvest"),
+"hd-ignition": ExtResource("hd-ignition"),
 "hd-illusory-creature": ExtResource("hd-illusory-creature"),
 "hd-illusory-object": ExtResource("hd-illusory-object"),
 "hd-insect-form": ExtResource("hd-insect-form"),
@@ -1623,6 +1656,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-lay-on-hands": ExtResource("hd-lay-on-hands"),
 "hd-levitate": ExtResource("hd-levitate"),
 "hd-light": ExtResource("hd-light"),
+"hd-lightning-bolt": ExtResource("hd-lightning-bolt"),
 "hd-lock-item": ExtResource("hd-lock-item"),
 "hd-loose-times-arrow": ExtResource("hd-loose-times-arrow"),
 "hd-lotus-walk": ExtResource("hd-lotus-walk"),
@@ -1634,6 +1668,8 @@ Effects = Dictionary[String, PackedScene]({
 "hd-marvelous-mount": ExtResource("hd-marvelous-mount"),
 "hd-mist": ExtResource("hd-mist"),
 "hd-moonlight-ray": ExtResource("hd-moonlight-ray"),
+"hd-mystic-armor": ExtResource("hd-mystic-armor"),
+"hd-needle-darts": ExtResource("hd-needle-darts"),
 "hd-net-test": ExtResource("hd-net-test"),
 "hd-noxious-metals": ExtResource("hd-noxious-metals"),
 "hd-oaken-resilience": ExtResource("hd-oaken-resilience"),
@@ -1667,6 +1703,7 @@ Effects = Dictionary[String, PackedScene]({
 "hd-revealing-light": ExtResource("hd-revealing-light"),
 "hd-rouse-skeletons": ExtResource("hd-rouse-skeletons"),
 "hd-rubble-step": ExtResource("hd-rubble-step"),
+"hd-runic-weapon": ExtResource("hd-runic-weapon"),
 "hd-safe-passage": ExtResource("hd-safe-passage"),
 "hd-sand-form": ExtResource("hd-sand-form"),
 "hd-schadenfreude": ExtResource("hd-schadenfreude"),
@@ -1679,10 +1716,12 @@ Effects = Dictionary[String, PackedScene]({
 "hd-shared-invisibility": ExtResource("hd-shared-invisibility"),
 "hd-shatter": ExtResource("hd-shatter"),
 "hd-shattering-gem": ExtResource("hd-shattering-gem"),
+"hd-shield": ExtResource("hd-shield"),
 "hd-shifting-sand": ExtResource("hd-shifting-sand"),
 "hd-shrink": ExtResource("hd-shrink"),
 "hd-silence": ExtResource("hd-silence"),
 "hd-sky-test": ExtResource("hd-sky-test"),
+"hd-sleep": ExtResource("hd-sleep"),
 "hd-slough-skin": ExtResource("hd-slough-skin"),
 "hd-soothing-blossoms": ExtResource("hd-soothing-blossoms"),
 "hd-sound-body": ExtResource("hd-sound-body"),
@@ -1702,9 +1741,11 @@ Effects = Dictionary[String, PackedScene]({
 "hd-swamp-of-sloth": ExtResource("hd-swamp-of-sloth"),
 "hd-swear-oath": ExtResource("hd-swear-oath"),
 "hd-telekinetic-maneuver": ExtResource("hd-telekinetic-maneuver"),
+"hd-telekinetic-projectile": ExtResource("hd-telekinetic-projectile"),
 "hd-tempest-cloak": ExtResource("hd-tempest-cloak"),
 "hd-tentacular-limbs": ExtResource("hd-tentacular-limbs"),
 "hd-tether": ExtResource("hd-tether"),
+"hd-thunderstrike": ExtResource("hd-thunderstrike"),
 "hd-toss-air": ExtResource("hd-toss-air"),
 "hd-toss-metal": ExtResource("hd-toss-metal"),
 "hd-toss-water": ExtResource("hd-toss-water"),
@@ -1714,7 +1755,9 @@ Effects = Dictionary[String, PackedScene]({
 "hd-undeaths-blessing": ExtResource("hd-undeaths-blessing"),
 "hd-unexpected-windfall": ExtResource("hd-unexpected-windfall"),
 "hd-vampiric-feast": ExtResource("hd-vampiric-feast"),
+"hd-vitality-lash": ExtResource("hd-vitality-lash"),
 "hd-void-strike": ExtResource("hd-void-strike"),
+"hd-void-warp": ExtResource("hd-void-warp"),
 "hd-vomit-swarm": ExtResource("hd-vomit-swarm"),
 "hd-wall-of-shadow": ExtResource("hd-wall-of-shadow"),
 "hd-wall-of-shrubs": ExtResource("hd-wall-of-shrubs"),

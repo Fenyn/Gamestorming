@@ -3,6 +3,8 @@
 ; The Tutorial: prologue.tscn with the four encounters played by their teaching scripts (forced
 ; dice, popups, held turns). Beats, sequences and the field are the Prologue's; only the runner's
 ; Scripted flag differs. The spikes that check the taught fights run this scene.
+; PARKED 2026-12-23: off the title menu, to be rebuilt one day. The Prologue teaches the basics
+; (scripts/tutorial/encounters/FightTips.cs).
 
 [ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="1_prologue"]
 

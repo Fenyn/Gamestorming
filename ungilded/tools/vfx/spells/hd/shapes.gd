@@ -88,11 +88,12 @@ static func compose(k: Kit, look: Dictionary) -> void:
 	var holds: Script = load("res://tools/vfx/spells/hd/holds.gd")
 	var answers: Script = load("res://tools/vfx/spells/hd/answers.gd")
 	var helps: Script = load("res://tools/vfx/spells/hd/helps.gd")
+	var staples: Script = load("res://tools/vfx/spells/hd/staples.gd")
 	var parts: Script = load("res://tools/vfx/spells/hd/parts.gd")
 	var m: Dictionary = material(look["material"])
 	m["floor"] = look.get("floor", "round")
 	m["turn"] = look.get("turn", 0.0)
-	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps]:
+	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps, staples]:
 		if owns(library, look["shape"]):
 			library.call(look["shape"], k, m, look)
 	for part: String in look.get("parts", []):

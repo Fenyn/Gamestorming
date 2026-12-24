@@ -9,7 +9,7 @@ namespace Ungilded.Story;
 /// <summary>
 /// The tutorial tip layer. A rule tip (<see cref="ShowRule"/>, <see cref="ShowMessage"/>) is modal
 /// with Continue; its task completes on dismiss, and rule tips queue behind each other. A step tip
-/// (<see cref="OpenStep"/>) has no button and stays until its handle is disposed; it holds no modal,
+/// (<see cref="OpenStep"/>) has no button and stays until its handle is disposed or, with <see cref="TipRequest.ClickCloses"/>, its box is clicked; it holds no modal,
 /// and clicks inside its cutout reach the HUD and the board. Rule tips show before step tips, and
 /// the newest step tip covers older ones. A tip with a focus dims the screen around the focus
 /// quads and sits beside them with a pointer; an undimmed one only outlines them, and as a step tip
@@ -123,10 +123,21 @@ public partial class TutorialPopup : CanvasLayer
     }
 
     /// <summary>A shown panel has mouse filter Pass: it stops every mouse event but the combat
-    /// camera's drag and wheel, which reach the camera under the tip.</summary>
+    /// camera's drag and wheel, which reach the camera under the tip. A left click closes a step tip
+    /// with <see cref="TipRequest.ClickCloses"/>.</summary>
     private void OnPanelInput(InputEvent @event)
     {
-        if (!StoryInput.IsCameraMouse(@event)) _panel.AcceptEvent();
+        if (StoryInput.IsCameraMouse(@event)) return;
+        _panel.AcceptEvent();
+        if (StoryInput.IsAdvanceClick(@event) && _shown is { Step: true, Request.ClickCloses: true }) CloseClicked();
+    }
+
+    /// <summary>Close the clicked step tip and every other one a click closes, so an older tip does not
+    /// come up in its place.</summary>
+    private void CloseClicked()
+    {
+        foreach (var tip in _steps.FindAll(t => t.Request.ClickCloses && t != _shown)) Close(tip);
+        Close(_shown!);
     }
 
     /// <summary>A centred rule tip of <paramref name="bbcode"/>, after any queued one. Completes on dismiss.</summary>
@@ -212,10 +223,12 @@ public partial class TutorialPopup : CanvasLayer
         _text.Text = tip.Request.Bbcode;
         _continue.Visible = !tip.Step;
         _dim.PassThrough = tip.Step;
-        // An undimmed step tip leaves the screen live, so neither the dim nor the box takes a click.
+        // An undimmed step tip leaves the screen live: the dim takes no click, and the box only one that closes it.
         _live = tip.Step && !tip.Request.Dimmed;
         _dim.PassAll = _live;
-        _panel.MouseFilter = _live ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Pass;
+        bool closes = tip.Step && tip.Request.ClickCloses;
+        _panel.MouseFilter = _live && !closes ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Pass;
+        _panel.MouseDefaultCursorShape = closes ? Control.CursorShape.PointingHand : Control.CursorShape.Arrow;
         _arrows.SetMarks(System.Array.Empty<Vector2>());
         _placed = false;
         if (tip.Request.Resolve == null && tip.Request.Panels == null) Centre();

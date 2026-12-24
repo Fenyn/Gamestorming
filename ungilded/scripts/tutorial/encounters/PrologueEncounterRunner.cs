@@ -123,6 +123,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             Clock = Clock,
             Net = Safety,
             VictoryBanner = VictoryBanner,
+            ClickClosesTips = !_script.LocksControl,
         };
         var stage = _stage;
         Hooks.OnTurnStarted(stage.OnTurnStarted);

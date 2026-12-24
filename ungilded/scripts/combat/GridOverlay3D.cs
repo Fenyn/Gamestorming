@@ -14,6 +14,9 @@ namespace Ungilded.Combat;
 /// slope-conforming per tile); colours come from the palette through <see cref="UiColors"/>.
 /// The Idle movement bands are a sibling, <see cref="MoveBandOverlay3D"/>.
 ///
+/// A square on a wall the camera cuts away is not drawn, and shows again when the wall stands. Only the
+/// drawing leaves it out: the controller still counts it.
+///
 /// Markers carry NO baked material — colour is a <c>MaterialOverride</c> on the pooled instance,
 /// because one mesh is shared by every tile of a given shape. (Terrain meshes are the opposite case
 /// and bake their materials; see <see cref="Map.MapMaterials"/>.)
@@ -32,6 +35,11 @@ public partial class GridOverlay3D : Node3D
     private readonly List<MeshInstance3D> _tilePool = new();
     private readonly List<MeshInstance3D> _pathPool = new();
     private readonly List<MeshInstance3D> _areaPool = new();
+
+    /// <summary>The tile each used marker of <see cref="_tilePool"/> and <see cref="_areaPool"/> lies on.</summary>
+    private readonly List<PF2eVec> _tileAt = new(), _areaAt = new();
+    private PF2eVec? _aimCorner;
+    private TerrainCutaway? _cutaway;
     private int _tileUsed;
     private int _pathUsed;
     private int _areaUsed;
@@ -47,8 +55,12 @@ public partial class GridOverlay3D : Node3D
     /// <summary>The Idle bands, kept so a path dot can take the colour of the band it crosses.</summary>
     private IReadOnlyDictionary<PF2eVec, MoveOption>? _bands;
 
+    /// <summary>After the cutaway's own update, so a square and its wall change in the same frame.</summary>
+    private const int AfterCutaway = 101;
+
     public override void _Ready()
     {
+        ProcessPriority = AfterCutaway;
         foreach (HighlightKind kind in System.Enum.GetValues<HighlightKind>())
         {
             if (kind != HighlightKind.None)
@@ -59,9 +71,30 @@ public partial class GridOverlay3D : Node3D
         _cornerMat = HighlightMeshes.FlatMaterial(UiColors.BoardPath);
     }
 
+    private bool IsCutAway(PF2eVec tile) => _cutaway?.CutTopY(tile.x, tile.y) != null;
+
+    /// <summary>The cut changes under markers that stay put, as the camera turns.</summary>
+    public override void _Process(double delta)
+    {
+        if (_cutaway == null) return;
+        ShowStanding(_tilePool, _tileAt);
+        ShowStanding(_areaPool, _areaAt);
+        if (_aimCorner is { } corner) _meshes.PlaceAtCorner(_cornerMarker!, corner, CornerLift, IsCutAway);
+    }
+
+    private void ShowStanding(List<MeshInstance3D> pool, List<PF2eVec> tiles)
+    {
+        for (int i = 0; i < tiles.Count; i++)
+        {
+            bool shown = !IsCutAway(tiles[i]);
+            if (pool[i].Visible != shown) pool[i].Visible = shown;
+        }
+    }
+
     /// <summary>Show the dot on the grid intersection an aimed burst starts at; null hides it.</summary>
     public void SetAimCorner(PF2eVec? corner)
     {
+        _aimCorner = corner;
         if (corner is not { } at)
         {
             if (_cornerMarker != null) _cornerMarker.Visible = false;
@@ -73,20 +106,26 @@ public partial class GridOverlay3D : Node3D
             _cornerMarker.MaterialOverride = _cornerMat;
             AddChild(_cornerMarker);
         }
-        _meshes.PlaceAtCorner(_cornerMarker, at, CornerLift);
+        _meshes.PlaceAtCorner(_cornerMarker, at, CornerLift, IsCutAway);
         _cornerMarker.Visible = true;
     }
 
     /// <summary>
     /// Tell the overlay which surface it is drawing on. Called once per encounter, before any
     /// highlights. Passing <see cref="TerrainHeightMap.Flat"/> (the default) keeps the flat quad path.
+    /// <paramref name="cutaway"/> is the wall cut of that surface, or null for none.
     /// </summary>
-    public void SetHeightMap(TerrainHeightMap heightMap) => _meshes.SetHeightMap(heightMap);
+    public void SetHeightMap(TerrainHeightMap heightMap, TerrainCutaway? cutaway)
+    {
+        _meshes.SetHeightMap(heightMap);
+        _cutaway = cutaway;
+    }
 
     /// <summary>Replace the highlighted tiles and how they render.</summary>
     public void SetHighlights(IReadOnlyCollection<PF2eVec> tiles, HighlightKind kind)
     {
         _tileUsed = 0;
+        _tileAt.Clear();
         if (kind != HighlightKind.None)
         {
             var mat = _highlightMats[kind];
@@ -95,7 +134,8 @@ public partial class GridOverlay3D : Node3D
                 var mi = Rent(_tilePool, ref _tileUsed);
                 mi.MaterialOverride = mat;
                 _meshes.Place(mi, t, MarkerShape.Fill, 0f);
-                mi.Visible = true;
+                _tileAt.Add(t);
+                mi.Visible = !IsCutAway(t);
             }
         }
         HideRest(_tilePool, _tileUsed);
@@ -105,6 +145,7 @@ public partial class GridOverlay3D : Node3D
     public void SetAreaPreview(IReadOnlyCollection<PF2eVec> tiles)
     {
         _areaUsed = 0;
+        _areaAt.Clear();
         if (tiles != null)
         {
             foreach (var t in tiles)
@@ -112,7 +153,8 @@ public partial class GridOverlay3D : Node3D
                 var mi = Rent(_areaPool, ref _areaUsed);
                 mi.MaterialOverride = _areaTemplateMat;
                 _meshes.Place(mi, t, MarkerShape.Fill, AreaLift);
-                mi.Visible = true;
+                _areaAt.Add(t);
+                mi.Visible = !IsCutAway(t);
             }
         }
         HideRest(_areaPool, _areaUsed);

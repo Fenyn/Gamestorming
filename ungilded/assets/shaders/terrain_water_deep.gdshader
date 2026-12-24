@@ -7,9 +7,12 @@
 //
 // A lamp leaves a column of short level dashes on the surface (glint), broken by the ripples; the
 // rest is matte.
+//
+// It writes depth (depth_draw_always): nothing solid lies under a channel, so without it the depth of
+// field reads the void there and blurs the board markers and HP bars drawn over the water.
 
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back;
+render_mode blend_mix, depth_draw_always, cull_back;
 
 uniform vec4 water_color : source_color = vec4(0.2, 0.33, 0.27, 0.86);
 uniform vec4 deep_color : source_color = vec4(0.075, 0.165, 0.14, 1.0);

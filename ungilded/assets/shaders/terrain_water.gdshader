@@ -19,9 +19,12 @@
 //
 // Spatial shader, so colours are authored as ordinary sRGB (the `source_color` hint handles the
 // conversion). The project's linear-buffer caveat applies to the 2D canvas post stack, not here.
+//
+// It writes depth (depth_draw_always): nothing solid lies under a channel, so without it the depth of
+// field reads the void there and blurs the board markers and HP bars drawn over the water.
 
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_disabled;
+render_mode blend_mix, depth_draw_always, cull_back, diffuse_lambert, specular_disabled;
 
 uniform vec4 water_color : source_color = vec4(0.16, 0.38, 0.62, 0.8);
 

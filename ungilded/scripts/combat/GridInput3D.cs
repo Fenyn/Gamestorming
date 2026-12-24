@@ -13,7 +13,8 @@ namespace Ungilded.Combat;
 /// Right-drag also orbits (handled by the rig), so cancel only fires when the right button is
 /// RELEASED after traveling less than <see cref="DragThresholdPixels"/> — a click, not a drag.
 ///
-/// Picking intersects the visible billboard pixels and the terrain. Transparent sprite padding
+/// Picking intersects the visible billboard pixels and the terrain as the wall cutaway draws it this
+/// frame: a wall that is cut down lets the ray through to what shows behind it. Transparent sprite padding
 /// does not steal a neighboring target. Mouse presses retain their own screen coordinates and are
 /// resolved at the next physics step, even if no motion event preceded the press.
 /// </summary>
@@ -22,7 +23,8 @@ public partial class GridInput3D : Node3D
     /// <summary>A tile was left-clicked.</summary>
     public event Action<PF2eVec>? TileClicked;
 
-    /// <summary>The hovered tile changed. Null means the cursor left the board.</summary>
+    /// <summary>The hovered tile changed, or its wall was cut or stood up under a still pointer. Null means the
+    /// cursor left the board.</summary>
     public event Action<PF2eVec?>? TileHovered;
 
     /// <summary>The pointer moved onto another square or another creature's sprite; the creature is null over the ground.
@@ -78,11 +80,17 @@ public partial class GridInput3D : Node3D
     /// </summary>
     private const float HitNudge = 0.001f;
 
+    /// <summary>Most blocks of cut masonry one ray looks past. More than any board's walls line up.</summary>
+    private const int MaxMasonryPasses = 32;
+
     private Camera3D _camera = null!;
     private int _gridWidth;
     private int _gridHeight;
 
+    private TerrainCutaway? _cutaway;
+
     private PF2eVec? _lastHover;
+    private bool _lastCut;
     private PF2e.Core.ICharacter? _lastCreature;
     private PF2eVec? _lastCorner;
     private Vector2? _lastPoint;
@@ -96,14 +104,16 @@ public partial class GridInput3D : Node3D
     /// would be a null check and nothing else.</summary>
     public override void _Ready() => SetPhysicsProcess(false);
 
-    public void Setup(Camera3D camera, int gridWidth, int gridHeight, TerrainHeightMap heightMap)
+    public void Setup(Camera3D camera, int gridWidth, int gridHeight, TerrainHeightMap heightMap, TerrainCutaway? cutaway)
     {
         _camera = camera;
         _gridWidth = gridWidth;
         _gridHeight = gridHeight;
         _terrain = heightMap.HasTerrain;
+        _cutaway = cutaway;
         _clicks.Clear();
         _lastHover = null;
+        _lastCut = false;
         _lastCreature = null;
         _lastCorner = null;
         _lastPoint = null;
@@ -133,8 +143,10 @@ public partial class GridInput3D : Node3D
 
     private void ReportHover(PF2eVec? cell, PF2e.Core.ICharacter? creature)
     {
-        if (Equals(cell, _lastHover) && ReferenceEquals(creature, _lastCreature)) return;
+        bool cut = cell is { } at && _cutaway?.CutTopY(at.x, at.y) != null;
+        if (Equals(cell, _lastHover) && cut == _lastCut && ReferenceEquals(creature, _lastCreature)) return;
         _lastHover = cell;
+        _lastCut = cut;
         _lastCreature = creature;
         CreaturePointed?.Invoke(cell, creature);
         TileHovered?.Invoke(cell);
@@ -234,13 +246,10 @@ public partial class GridInput3D : Node3D
         Vector3 origin = _camera.ProjectRayOrigin(screen);
         Vector3 dir = _camera.ProjectRayNormal(screen);
 
-        var query = PhysicsRayQueryParameters3D.Create(origin, origin + dir * RayLength);
-        query.CollisionMask = TerrainCollisionMask;
-        query.CollideWithAreas = true;
-        var hit = world.DirectSpaceState.IntersectRay(query);
-        float terrainDistance = hit.Count > 0 ? origin.DistanceTo((Vector3)hit["position"]) : RayLength;
-        if (hit.Count > 0 && hit["collider"].AsGodotObject() is not UnitPickArea)
-            ground = OnGroundBoard((Vector3)hit["position"]);
+        var hit = CastTerrain(world.DirectSpaceState, origin, dir);
+        float terrainDistance = hit is { } struck ? origin.DistanceTo(struck.Point) : RayLength;
+        if (hit is { Unit: null } surface)
+            ground = OnGroundBoard(surface.Point + dir * HitNudge);
         else if (!_terrain && GridSpace.TryRayToFloor(_camera, screen, out var floor))
             ground = OnGroundBoard(floor);
         float distance = RayLength;
@@ -258,17 +267,34 @@ public partial class GridInput3D : Node3D
         }
         creature = picked?.Creature;
         if (picked != null) return OnBoard(picked.Tile);
-        // An empty dictionary is the miss result — indexing it would throw, so bail before reading.
-        if (hit.Count > 0)
-        {
-            if (hit["collider"].AsGodotObject() is UnitPickArea unit)
-                return OnBoard(unit.Tile);
-            return OnBoard(GridSpace.WorldToGrid((Vector3)hit["position"] + dir * HitNudge));
-        }
+        if (hit is { } found)
+            return OnBoard(found.Unit?.Tile ?? GridSpace.WorldToGrid(found.Point + dir * HitNudge));
 
         if (!_terrain && GridSpace.TryRayToTile(_camera, screen, _gridWidth, _gridHeight, out var tile))
             return tile;
         return null;
+    }
+
+    /// <summary>The nearest terrain drawn along a ray, or null on a miss. The cutaway answers for the masonry it can
+    /// lower, and the collider for everything else.</summary>
+    private (Vector3 Point, UnitPickArea? Unit)? CastTerrain(PhysicsDirectSpaceState3D space, Vector3 origin, Vector3 dir)
+    {
+        float? masonry = _cutaway?.MasonryDistance(origin, dir);
+        float reach = masonry ?? RayLength, start = 0f;
+        for (int pass = 0; pass < MaxMasonryPasses && start < reach; pass++)
+        {
+            var query = PhysicsRayQueryParameters3D.Create(origin + dir * start, origin + dir * reach);
+            query.CollisionMask = TerrainCollisionMask;
+            query.CollideWithAreas = true;
+            var hit = space.IntersectRay(query);
+            // An empty dictionary is the miss result; indexing it would throw.
+            if (hit.Count == 0) break;
+            var point = (Vector3)hit["position"];
+            if (hit["collider"].AsGodotObject() is UnitPickArea unit) return (point, unit);
+            if (_cutaway?.MasonryExit(point + dir * HitNudge, dir) is not { } exit) return (point, null);
+            start = origin.DistanceTo(point) + HitNudge + exit;
+        }
+        return masonry is { } distance ? (origin + dir * distance, null) : null;
     }
 
     private PF2eVec? OnBoard(PF2eVec cell)

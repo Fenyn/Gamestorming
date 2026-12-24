@@ -17,6 +17,9 @@ public partial class PrologueEncounterRunner
     /// <summary>Lesser acid flasks the Friend throws in Encounter 3.</summary>
     private const int Encounter3Flasks = 2;
 
+    /// <summary>Live fights end with both heroes at full HP. The Tutorial's scripts leave the shortfalls.</summary>
+    private bool HealsToFull => !Scripted && Safety is { HealToFullAfterWin: true };
+
     public void Skip(int index)
     {
         EnsureHeroes();
@@ -28,12 +31,12 @@ public partial class PrologueEncounterRunner
         if (index == 3)
         {
             Player.Health.RestoreToFull();
-            Friend.Health.SetCurrentHP(Friend.Health.MaxHP - Encounter3FriendShortfall);
+            if (!HealsToFull) Friend.Health.SetCurrentHP(Friend.Health.MaxHP - Encounter3FriendShortfall);
         }
         if (index != 2) return;
         // Encounter 2's two forced Recall Knowledge successes.
         Journal.Reveal(PrologueBestiary.SewerRatId, DegreeOfSuccess.Success, forced: new[] { CreatureKnowledgeField.Strikes });
         Journal.Reveal(PrologueBestiary.SewerRatId, DegreeOfSuccess.Success, forced: new[] { CreatureKnowledgeField.AC });
-        Player.Health.SetCurrentHP(Player.Health.MaxHP - Encounter2PlayerShortfall);
+        if (!HealsToFull) Player.Health.SetCurrentHP(Player.Health.MaxHP - Encounter2PlayerShortfall);
     }
 }

@@ -185,7 +185,7 @@ public partial class CombatScene : Node3D
         _presenter.DamageRolled += _log.NoteDamage;
         _presenter.DamageApplied += ShowSaveDamage;
         _strip.Presenter = _presenter;
-        _overlay.SetHeightMap(heights);
+        _overlay.SetHeightMap(heights, _presenter.Cutaway);
         _moveBands.SetHeightMap(heights);
         ShowSpellZones(session, heights);
         WatchGroundItems(session.Runtime, heights);
@@ -222,7 +222,7 @@ public partial class CombatScene : Node3D
             return use;
         };
         session.RemovedTurnBeat = () => PausableDelay.Wait(tree, RemovedTurnBeatSeconds * PresentationPace, presenter.CancellationToken);
-        _input.Setup(_cameraRig.Camera, setup.GridWidth, setup.GridHeight, heights);
+        _input.Setup(_cameraRig.Camera, setup.GridWidth, setup.GridHeight, heights, _presenter.Cutaway);
         // One click-vs-drag threshold for the whole gesture: the rig's value wins.
         _input.DragThresholdPixels = _cameraRig.DragThresholdPixels;
 

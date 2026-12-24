@@ -3,15 +3,12 @@ using Ungilded.UI;
 
 namespace Ungilded.Story;
 
-/// <summary>Title screen: the title art over the main page (Story, Tutorial, Freeplay, Options and
+/// <summary>Title screen: the title art over the main page (Story, Freeplay, Options and
 /// Quit) or the chapter list, and the options, which take the whole screen. Esc goes back.</summary>
 public partial class TitleScreen : Control
 {
     /// <summary>Scene the Prologue chapter loads: the opening on the field, fights unscripted.</summary>
     [Export(PropertyHint.File, "*.tscn")] public string PrologueScenePath { get; set; } = "";
-
-    /// <summary>Scene the Tutorial button loads: the same opening with the taught fights.</summary>
-    [Export(PropertyHint.File, "*.tscn")] public string TutorialScenePath { get; set; } = "";
 
     [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
 
@@ -31,7 +28,6 @@ public partial class TitleScreen : Control
         _optionsPanel = GetNode<OptionsPanel>("%OptionsPanel");
         _story.Pressed += OpenChapters;
         _prologue.Pressed += StartPrologue;
-        GetNode<Button>("%Tutorial").Pressed += StartTutorial;
         GetNode<Button>("%Freeplay").Pressed += () => GetTree().ChangeSceneToFile(FreeplayScenePath);
         _optionsButton.Pressed += OpenOptions;
         GetNode<Button>("%Quit").Pressed += Quit;
@@ -42,8 +38,6 @@ public partial class TitleScreen : Control
     }
 
     public void StartPrologue() => Start(PrologueScenePath, nameof(PrologueScenePath));
-
-    public void StartTutorial() => Start(TutorialScenePath, nameof(TutorialScenePath));
 
     private void OpenChapters()
     {

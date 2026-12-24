@@ -27,6 +27,8 @@ namespace Ungilded.Dev;
 /// the fight is lost and the Defeat banner holds the runner until Continue. Fight A again: both heroes
 /// full, the kit as it was; the Player rescues the Friend, the Friend rescues the Player again; the
 /// win plays Treat Wounds, whose three forced critical failures deal nothing and end the attempts.
+/// These fights run on a copy of the net with Treat Wounds in place of the sewer's full heal, which
+/// has its own check last (CheckFullHeal).
 /// Fight B: the Player is still immune, and Treat Wounds goes ahead. The rescued hero's state and
 /// fights C and D (a hero down at the win) are in FieldRoamSpike.Wake.cs. With <c>--safety-only</c>
 /// the spike runs this part alone; rendered, it saves the Friend's draught mid-flight.
@@ -81,22 +83,25 @@ public partial class FieldRoamSpike
         }
         _net = real;
         WatchOpening(real);
-        Check("safety: the runner's net is the sewer's (rescue 1d6, dying cap 3, Defeat banner, Treat Wounds after a win, immunity and critical failure waived)",
-            real.Safety is { Rescue: true, RescueHealing: "1d6", MaxDying: 3, DefeatBanner: true, TreatWoundsAfterWin: true,
-                WaiveTreatWoundsImmunity: true, HarmlessTreatWoundsCriticalFailure: true });
-        Check($"safety: the rescue holds {RescueLead} s on the drop, Treat Wounds repeats up to {TreatTries} times, and the Defeat button keeps its text ({real.Safety?.RescueLeadSeconds} s, {real.Safety?.TreatWoundsTries}, '{real.Safety?.DefeatButtonText}')",
-            real.Safety != null && Mathf.IsEqualApprox(real.Safety.RescueLeadSeconds, RescueLead) && real.Safety.TreatWoundsTries == TreatTries
+        Check("safety: the runner's net is the sewer's (rescue 1d6, dying cap 3, Defeat banner, full HP after a win, no Treat Wounds)",
+            real.Safety is { Rescue: true, RescueHealing: "1d6", MaxDying: 3, DefeatBanner: true, HealToFullAfterWin: true, TreatWoundsAfterWin: false });
+        Check($"safety: the rescue holds {RescueLead} s on the drop and the Defeat button keeps its text ({real.Safety?.RescueLeadSeconds} s, '{real.Safety?.DefeatButtonText}')",
+            real.Safety != null && Mathf.IsEqualApprox(real.Safety.RescueLeadSeconds, RescueLead)
             && real.Safety.DefeatButtonText == "Continue");
         real.HeroRescued += (fallen, rescuer, healed) => _rescues.Add((fallen, rescuer, healed, _lobs, _wraps));
         GetTree().NodeAdded += WatchRescueFx;
         try
         {
             var fight = new FieldEncounter("safety:a", "rats", 1, new[] { PrologueBestiary.SewerRatId, PrologueBestiary.SewerRatId });
+            var sewer = real.Safety!;
+            UseTreatWounds(real);
             string kit = await LoseFight(fight);
             await WinFight(fight, kit);
             await WaivedImmunity();
             await CheckWakeAndTreat();
             CheckOpening();
+            real.Safety = sewer;
+            await CheckFullHeal();
         }
         finally
         {
@@ -379,5 +384,49 @@ public partial class FieldRoamSpike
     {
         await WaitSeconds(seconds);
         await Shot(file);
+    }
+
+    /// <summary>The sewer's rule after a won fight: both heroes at full HP with no Medicine check. The
+    /// fight is won with the Friend hurt and the Player at 0 HP after his one rescue.</summary>
+    private async Task CheckFullHeal()
+    {
+        var fight = new FieldEncounter("safety:full", "rats", 9, new[] { PrologueBestiary.SewerRatId });
+        await Prepare(fight, () => _net.Hooks.OnTurnStarted(unit => DownAtWin(unit, _net.Player!)));
+        var heroes = new ICharacter[] { _net.Player!, _net.Friend! };
+        string atWin = "";
+        bool hurt = false;
+        void Hurt(BattleResult result)
+        {
+            _net.Scene!.Session!.Run(() => heroes[1].Health.SetCurrentHP(heroes[1].Health.MaxHP - 5));
+            hurt = heroes[0].Health.CurrentHP == 0 && heroes[1].Health.CurrentHP < heroes[1].Health.MaxHP;
+            atWin = string.Join("; ", heroes.Select(h => $"{h.Name} {StateOf(h)}"));
+        }
+        _net.Scene!.EncounterFinished += Hurt;
+        long minute = _net.Clock.Minute;
+        var (outcome, _, _) = await RunToEnd(fight);
+        _net.Scene.EncounterFinished -= Hurt;
+        string log = _net.Scene.LogText;
+        string rail = RailMarks(heroes[0]);
+        _net.ReleaseField(fight);
+        Check($"full heal: the fight is won with the Player down and the Friend hurt ({atWin}; {outcome})", hurt && outcome == EncounterOutcome.Victory);
+        Check($"full heal: both heroes end it at full HP with no Dying or Wounded ({string.Join("; ", heroes.Select(h => $"{h.Name} {StateOf(h)}"))})",
+            heroes.All(h => StateOf(h) == new HeroState(h.Health.MaxHP, 0, 0, false, false)));
+        Check("full heal: the log has each HP pair, no Treat Wounds and no Medicine check",
+            heroes.All(h => log.Contains($"→ {h.Health.MaxHP}")) && log.Contains($"{heroes[0].Name} HP 0 → {heroes[0].Health.MaxHP}")
+            && !log.Contains("Treat Wounds") && !log.Contains(Medicine));
+        Check($"full heal: no time passes and the rail drops Wounded and Dying ({_net.Clock.Minute - minute} minutes, '{rail}')",
+            _net.Clock.Minute == minute && !rail.Contains(nameof(Condition.Wounded)) && !rail.Contains(nameof(Condition.Dying)));
+    }
+
+    /// <summary>Give the runner a copy of its net with Treat Wounds after a win, the rule for later areas.</summary>
+    private void UseTreatWounds(PrologueEncounterRunner runner)
+    {
+        var net = (SafetyNet)runner.Safety!.Duplicate();
+        net.HealToFullAfterWin = false;
+        net.TreatWoundsAfterWin = true;
+        net.TreatWoundsTries = TreatTries;
+        net.WaiveTreatWoundsImmunity = true;
+        net.HarmlessTreatWoundsCriticalFailure = true;
+        runner.Safety = net;
     }
 }

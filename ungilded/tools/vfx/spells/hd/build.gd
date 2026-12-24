@@ -44,6 +44,7 @@ const LOOK_FILE: String = "res://tools/vfx/spells/hd/looks.txt"
 const ABILITY_FILE: String = "res://tools/vfx/spells/hd/abilities.txt"
 const ICONS: Dictionary = {"coin": 0, "eye": 24, "ear": 25, "skull": 26, "bolt": 27, "heart": 28, "shield": 29, "arrow": 30, "book": 31, "sword": 32, "mask": 33, "hand": 34, "drop": 35, "hourglass": 37, "axe": 38}
 const TUNED: Dictionary = {
+	"breathe-fire": {"shape": "dragonfire"}, "divine-lance": {"aimed": true}, "needle-darts": {"aimed": true}, "telekinetic-projectile": {"part_material": "force"}, "grease": {"area": 1.15}, "bane": {"foul": true}, "vitality-lash": {"glowing": true},
 	"shadow-giant:strike@fist": {"fist": true},
 	"envelop": {"wrap": true},
 	"salamander:constrict": {"glowing": true},
@@ -81,6 +82,18 @@ const TUNED: Dictionary = {
 }
 const SECONDS: Dictionary = {"slit": 1.0, "prick": 1.0, "thump": 1.0, "singe": 1.4, "weep": 1.1, "fireball": 3.0, "wail": 2.2, "bellow": 2.2, "coil": 1.85, "spikes": 1.75, "shell": 1.6, "fade": 1.6, "drain": 1.75, "gate": 2.0, "rain": 1.95}
 const LOOK_WEIGHT: Dictionary = {
+	"oilpool": {"beats": [[0.03, 0.2]], "veil": 0.2},
+	"kindle": {"beats": [[0.05, 0.3]], "flash_seconds": 0.2, "flash": 0.7, "veil": 0.4, "hold": 0.05},
+	"arcjolt": {"beats": [[0.0, 0.35], [0.17, 0.2]], "flash_seconds": 0.14, "flash": 0.85, "veil": 0.45, "hold": 0.06},
+	"javelin": {"beats": [[0.07, 0.4]], "flash_seconds": 0.07, "flash": 0.75, "veil": 0.45, "hold": 0.08, "hold_at": 0.07, "shove": 0.22},
+	"voidmaw": {"beats": [[0.05, 0.2], [0.93, 0.3]], "flash_seconds": 0.5, "flash": 0.45, "veil": 0.55, "hold": 0.05},
+	"wither": {"beats": [[0.1, 0.35]], "flash_seconds": 0.3, "flash": 0.55, "veil": 0.45, "hold": 0.08, "hold_at": 0.1},
+	"watchers": {"beats": [[0.78, 0.22]], "veil": 0.6},
+	"drowse": {"flash_seconds": 0.5, "flash": 0.25, "veil": 0.5},
+	"beacon": {"beats": [[0.23, 0.1]], "flash_seconds": 0.3, "flash": 0.4, "veil": 0.35},
+	"benison": {"beats": [[0.05, 0.25], [0.4, 0.15]], "veil": 0.5},
+	"aegis": {"beats": [[0.11, 0.35]], "flash_seconds": 0.12, "flash": 0.35, "veil": 0.35},
+	"raiment": {"beats": [[0.24, 0.1], [0.4, 0.1], [0.56, 0.18]], "flash_seconds": 0.15, "flash": 0.3, "veil": 0.35},
 	"slit": {}, "prick": {}, "thump": {}, "singe": {}, "weep": {},
 	"lodged": {"beats": [[0.05, 0.3]], "flash_seconds": 0.05, "flash": 0.7, "hold": 0.06},
 	"gullet": {"beats": [[0.11, 0.22], [0.24, 0.4]], "flash_seconds": 0.05, "flash": 0.75, "hold": 0.07, "hold_at": 0.24, "shove": -0.2},
@@ -294,9 +307,11 @@ const BOLTS: Dictionary = {"fire": ["fire", "fire", 1], "force": ["force", "forc
 	"gust": ["wind", "gust", 1], "blob": ["water", "blob", 1], "spike": ["metal", "spike", 1], "log": ["wood", "log", 1],
 	"arcane": ["arcane", "spark", 1], "divine": ["divine", "spark", 1], "occult": ["occult", "spark", 1], "primal": ["primal", "spark", 1],
 	"frost": ["frost", "spark", 1], "earth": ["earth", "stone", 1], "acid": ["acid", "spark", 1], "void": ["void", "spark", 1], "bolt": ["force", "spark", 1], "shadow": ["shadow", "spark", 1], "spirit": ["spirit", "spark", 1], "metal": ["metal", "spark", 1], "sand": ["sand", "spark", 1], "water": ["water", "drop", 1],
-	"rock": ["earth", "rock", 1], "marble": ["earth", "marble", 1], "adamant": ["earth", "adamant", 1], "boulder": ["earth", "boulder", 1], "quill": ["metal", "quill", 1],
+	"rock": ["earth", "rock", 1], "marble": ["earth", "marble", 1], "adamant": ["earth", "adamant", 1], "boulder": ["earth", "boulder", 1], "quill": ["metal", "quill", 1], "needles": ["metal", "quill", 3],
 	"spear": ["blood", "spark", 1], "blood": ["blood", "drop", 5], "drain-shadow": ["shadow", "drop", 5], "drain-sand": ["sand", "drop", 5], "drain-void": ["void", "drop", 5],
 	"drain-vitality": ["vitality", "drop", 5], "drain-time": ["time", "drop", 5], "drain-divine": ["divine", "drop", 5], "drain-fire": ["fire", "drop", 5]}
+## Strokes between two points, and how long each lasts.
+const LINKS: Dictionary = {"arc": 0.35, "line": 0.55}
 const PARTICLE_LIMIT: int = 200
 
 func _initialize() -> void:
@@ -337,6 +352,8 @@ func _initialize() -> void:
 		save_effect("hand-" + element, kit, 0.6)
 	for name: String in BOLTS:
 		save_bolt(name)
+	for name: String in LINKS:
+		save_link(name)
 	print("HD VFX BUILD: PASS")
 	quit()
 
@@ -398,7 +415,7 @@ static func read_looks(path: String = LOOK_FILE) -> Dictionary:
 ## The same table for the game: which spell plays which scene, and how it arrives.
 const TABLE: String = "res://scripts/fx/SpellVfxLooks.cs"
 ## Materials that gather light in another one's colours at the caster.
-const CASTS: Dictionary = {"mist": "wind", "coral": "water", "hide": "earth"}
+const CASTS: Dictionary = {"mist": "wind", "coral": "water", "hide": "earth", "steel": "metal", "grease": "earth"}
 const FLIGHTS: Dictionary = {"force": "bolt", "blood": "spear", "arcane": "arcane"}
 func write_table(looks: Dictionary) -> void:
 	var lines: PackedStringArray = ["// Written by tools/vfx/spells/hd/build.gd from looks.txt. Change that file and run the build.",
@@ -416,8 +433,9 @@ func write_table(looks: Dictionary) -> void:
 		elif footprint.begins_with("cube") or footprint.begins_with("square"):
 			radius = 1.0
 		var bolt: String = "null"
-		if look["arrival"] in ["ray", "bolt", "lob"]:
-			var flight: String = FLIGHTS.get(material, material)
+		var arrival: PackedStringArray = (look["arrival"] as String).split(":")
+		if arrival[0] in ["ray", "bolt", "lob"]:
+			var flight: String = arrival[1] if arrival.size() > 1 else String(FLIGHTS.get(material, material))
 			assert(BOLTS.has(flight), name)
 			bolt = '"' + flight + '"'
 		var drain: String = "null"
@@ -427,7 +445,7 @@ func write_table(looks: Dictionary) -> void:
 		var cast: String = CASTS.get(material, material)
 		assert(Recipes.PALETTES.has(cast), name)
 		lines.append('        ("%s", "%s", %s, %s, %s, %sf, %s, %s),' % [name, cast, bolt, drain, "false" if footprint == "-" else "true",
-			String.num(radius), "true" if footprint.begins_with("cone") or footprint.begins_with("line") else "false", "true" if look["wall"] else "false"])
+			String.num(radius), "true" if footprint.begins_with("cone") or footprint.begins_with("line") or look.get("aimed", false) else "false", "true" if look["wall"] else "false"])
 	lines.append_array(["    };", "}", ""])
 	var file: FileAccess = FileAccess.open(TABLE, FileAccess.WRITE)
 	file.store_string("\n".join(lines))
@@ -518,6 +536,22 @@ func save_bolt(name: String) -> void:
 		wrapper.set("MinSeconds", 0.35)
 		wrapper.set("MaxSeconds", 0.7)
 	write("bolt-" + name, wrapper)
+
+func save_link(name: String) -> void:
+	var kit: Kit = Kit.new("Effect")
+	var staples: Script = load("res://tools/vfx/spells/hd/staples.gd")
+	var beam: Node3D = staples.link(kit, name)
+	var wrapper: Node3D = Node3D.new()
+	wrapper.name = (name + "-link").to_pascal_case()
+	wrapper.set_script(load("res://scripts/fx/SpellLinkFx.cs"))
+	wrapper.set("Lifetime", LINKS[name])
+	var effect: Node3D = kit.finish()
+	wrapper.add_child(effect)
+	own(effect, wrapper)
+	wrapper.set("Beam", beam)
+	wrapper.set("Animation", effect.get_node("LayersAnim"))
+	assert(kit.animation.length <= LINKS[name], name)
+	write("bolt-link-" + name, wrapper)
 
 func paths(wrapper: Node3D, type: String) -> Array[NodePath]:
 	var found: Array[NodePath] = []

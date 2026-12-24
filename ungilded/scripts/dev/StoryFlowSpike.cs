@@ -125,14 +125,14 @@ public partial class StoryFlowSpike : SpikeBase
         }
     }
 
-    /// <summary>The title's Tutorial button opens this scripted scene and its Prologue button the
-    /// same beats with the scripts off; the Prologue returns to the title; the title is the main scene.</summary>
+    /// <summary>The title has no way into the parked Tutorial (this scripted scene), and its Prologue
+    /// button opens the same beats with the scripts off; the Prologue returns to the title; the title
+    /// is the main scene.</summary>
     private void CheckSceneLinks()
     {
         var title = TitleScene!.Instantiate<TitleScreen>();
         var director = PrologueScene!.Instantiate<PrologueDirector>();
-        Check($"the title's Tutorial button loads {title.TutorialScenePath}",
-            title.TutorialScenePath == PrologueScene.ResourcePath);
+        Check("the title has no Tutorial button", title.FindChild("Story", owned: false) != null && title.FindChild("Tutorial", owned: false) == null);
         Check("the Tutorial's runner plays the scripted fights",
             director.GetChildren().OfType<Tutorial.Encounters.PrologueEncounterRunner>().FirstOrDefault() is { Scripted: true });
         var free = ResourceLoader.Load<PackedScene>(title.PrologueScenePath)?.Instantiate() as PrologueDirector;

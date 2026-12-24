@@ -33,12 +33,12 @@ internal abstract class EncounterScript
 
     public abstract Task<EncounterOutcome> Play();
 
-    /// <summary>True when the script plays its own Treat Wounds beat after a win, or the safety
-    /// net's at a later point, so <see cref="Outcome"/> does not run it.</summary>
+    /// <summary>True when the script plays its own Treat Wounds beat after a win, or the
+    /// recovery (<see cref="WinRecovery"/>) at a later point, so <see cref="Outcome"/> does not run it.</summary>
     protected virtual bool TreatsWoundsItself => false;
 
     /// <summary>Wait for the result once the scripted steps are done. A win shows the short Victory
-    /// banner once the death dust is gone, then plays the safety net's Treat Wounds on the board,
+    /// banner once the death dust is gone, then plays the recovery (<see cref="WinRecovery"/>) on the board,
     /// before anything the script plays after it.</summary>
     protected async Task<EncounterOutcome> Outcome()
     {
@@ -47,7 +47,7 @@ internal abstract class EncounterScript
         await S.WaitResult();
         if (!S.Won) return EncounterOutcome.Defeat;
         await S.CelebrateWin();
-        if (!TreatsWoundsItself) await TreatWoundsBeat.AfterWin(S);
+        if (!TreatsWoundsItself) await WinRecovery.Play(S);
         return EncounterOutcome.Victory;
     }
 

@@ -215,3 +215,24 @@ undeaths-blessing void shell icon:skull - - heptagram
 unexpected-windfall metal rain icon:coin - -
 wings-of-the-valkyrie divine wings feathers - - circles
 word-of-truth divine script icon:book - - circles
+# The spells cast most often.
+ignition fire kindle embers - -
+electric-arc storm arcjolt - - - zigzag
+thunderstrike storm sky waves - - zigzag
+lightning-bolt storm jolt scorch - - cracks
+breathe-fire fire dragonfire - - cone3
+telekinetic-projectile earth crag waves bolt:rock -
+needle-darts steel quills - bolt:needles -
+divine-lance divine javelin light - -
+void-warp void voidmaw - - - spiral
+vitality-lash vitality lash petals - - petals
+harm void wither - - - heptagram
+daze mind addled - - - circles
+fear shadow watchers - - -
+sleep force drowse - - burst1
+grease grease oilpool - - square2
+bless divine benison - - emanation3
+shield force aegis - - - hexes
+guidance light beacon - - - rays
+runic-weapon arcane imbue light - - squares
+mystic-armor arcane raiment - - - squares

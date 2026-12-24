@@ -55,10 +55,7 @@ RescueHoldSeconds = 1.0
 MaxDying = 3
 DefeatBanner = true
 DefeatButtonText = "Continue"
-TreatWoundsAfterWin = true
-TreatWoundsTries = 3
-WaiveTreatWoundsImmunity = true
-HarmlessTreatWoundsCriticalFailure = true
+HealToFullAfterWin = true
 
 [sub_resource type="Resource" id="b01"]
 script = ExtResource("2_beat")

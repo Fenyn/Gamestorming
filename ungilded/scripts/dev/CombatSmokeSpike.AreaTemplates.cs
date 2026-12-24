@@ -24,7 +24,7 @@ public partial class CombatSmokeSpike
 {
     private static bool AreaTemplatesRun => OS.GetEnvironment("UNGILDED_SMOKE_AREA_TEMPLATES").Length > 0;
 
-    private static SpellCastAction TemplateSpell(string id, AreaType type, int feet, int rangeFeet) => new()
+    internal static SpellCastAction TemplateSpell(string id, AreaType type, int feet, int rangeFeet) => new()
     {
         SpellId = id, ActionName = id, ActionCostCount = 2, RequiresAreaTarget = true, TargetMode = TargetMode.Enemies,
         Area = new AreaDefinition { Type = type, SizeInFeet = feet, RangeInFeet = rangeFeet },

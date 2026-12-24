@@ -37,7 +37,7 @@ public partial class SpellVfxRange
     private static (string Id, string Hero, int Variant, bool Ally, bool Ability)[] HdCases => new[]
     {
         ("fireball", "fenwick", -1, false, false), ("frostbite", "fenwick", -1, false, false),
-        ("heal", "tharr", 1, true, false), ("force-barrage", "fenwick", 2, false, false),
+        ("heal", "tharr", 1, true, false), ("harm", "tharr", 1, false, false), ("stabilize", "tharr", -1, true, false), ("force-barrage", "fenwick", 2, false, false),
         ("elemental-toss", "flick", -1, false, false), ("haste", "fenwick", -1, true, false),
         ("lay-on-hands", "aldric", -1, true, true), ("rage", "arkus", -1, false, true),
         ("vicious-swing", "arkus", -1, false, true), ("double-slice", "aldric", -1, false, true), ("flurry-of-blows", "josen", -1, false, true),
@@ -58,6 +58,9 @@ public partial class SpellVfxRange
         => HdCases.FirstOrDefault(test => test.Id == id) is { Id: not null } known ? known
             : SpellVfxCatalog.AbilityLook(id) is { } look ? (id, OS.GetCmdlineUserArgs().FirstOrDefault(arg => arg.StartsWith("--hero="))?[7..] ?? "arkus", -1, false, true)
             : (id, "fenwick", -1, RangeSpell(id).Spell is { DefenseType: PF2e.Data.SpellDefenseType.None, IsDamaging: false }, false);
+
+    private static int SquaresVariant(string id)
+        => RangeSpell(id).Spell.CostVariants?.FindIndex(variant => variant.Area?.Type == PF2e.Data.AreaType.Squares) ?? -1;
 
     /// <summary>An ability case needs a hero who has the ability.</summary>
     private static PF2eCharacter? AbilityHero(string id)
@@ -122,6 +125,7 @@ public partial class SpellVfxRange
             await ToSignal(GetTree().CreateTimer(test.Id == "grasping-vine" ? 1.6 : 0.05), SceneTreeTimer.SignalName.Timeout);
             return tiles.OrderBy(tile => Math.Abs(tile.x - 6) + Math.Abs(tile.y - 5)).First();
         };
+        if (!test.Ability) session.Run(() => { PrepareFixture(test.Id); return Task.CompletedTask; }).Wait();
         var party = session.Team1.ToArray();
         var caster = party.First(c => c.Id == test.Hero || c.Id.Contains(test.Hero) || c.Name.ToLowerInvariant().Contains(test.Hero));
         var target = test.Ally ? party.First(c => c != caster && Math.Abs(c.GridPosition.x - caster.GridPosition.x) <= 1 && Math.Abs(c.GridPosition.y - caster.GridPosition.y) <= 1) : session.Team2.First();
@@ -161,6 +165,8 @@ public partial class SpellVfxRange
         {
             _ when test.Ability => PlayerActionExecutor.IsSelfSkill(test.Id) ? actions.ExecuteSelfSkill(caster, test.Id)
                 : actions.ExecuteSkillAction(caster, test.Id, target.GridPosition),
+            _ when PF2e.Utilities.ContiguousSquares.AreaOf(RangeSpell(test.Id), null) != null => actions.ExecuteCastSquares(caster, RangeSpell(test.Id).SpellId, SquaresVariant(test.Id),
+                new[] { target.GridPosition, target.GridPosition + PF2e.Vector2Int.up, target.GridPosition - PF2e.Vector2Int.right, target.GridPosition - PF2e.Vector2Int.right + PF2e.Vector2Int.up }),
             _ => actions.ExecuteCast(caster, RangeSpell(test.Id).SpellId, test.Variant, target.GridPosition),
         };
         await CaptureHd(ai ? "ai-" + test.Id : test.Id);

@@ -70,8 +70,8 @@ public partial class SpellVfxRange
             guest.Health.GrantTempHP(1000);
             setup.Party.Insert(0, (guest, new PF2eVec(4, 5)));
         }
-        var firstKind = AutoMode && SelectedSpell?.SpellId == "vitality-lash" ? EncounterTables.SkeletonGuard
-            : AutoMode && SelectedSpell?.SpellId == "goblin-pox" ? EncounterTables.KoboldWarrior : EncounterTables.GoblinWarrior;
+        string? cast = AutoMode ? SelectedSpell?.SpellId : Hd ? CaptureFilter(Godot.OS.GetCmdlineUserArgs()) : null;
+        var firstKind = cast == "vitality-lash" ? EncounterTables.SkeletonGuard : cast == "goblin-pox" ? EncounterTables.KoboldWarrior : EncounterTables.GoblinWarrior;
         var firstDummy = CreatureFactory.Create(data.ResolveCreature(firstKind)!, teamId: 2);
         var secondDummy = CreatureFactory.Create(data.ResolveCreature(EncounterTables.KoboldWarrior)!, teamId: 2);
         if (firstDummy != null) setup.Enemies.Add((firstDummy, new PF2eVec(AutoMode ? 5 : 7, 4)));

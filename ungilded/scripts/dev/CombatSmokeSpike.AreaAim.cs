@@ -170,7 +170,7 @@ public partial class CombatSmokeSpike
 
     /// <summary>Lend <paramref name="hero"/> the spell and a sorcerer's slots while <paramref name="aim"/> runs.
     /// The harness heroes cast no spells.</summary>
-    private static async Task WithLentSpell(PF2eCharacter hero, SpellCastAction spell, Func<Task> aim)
+    internal static async Task WithLentSpell(PF2eCharacter hero, SpellCastAction spell, Func<Task> aim)
     {
         bool lentComponent = hero.Spellcasting == null;
         if (lentComponent) hero.Spellcasting = new PF2e.CharacterComponents.Spellcasting(hero, hero.Stats);

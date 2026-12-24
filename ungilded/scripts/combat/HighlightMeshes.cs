@@ -101,12 +101,12 @@ public sealed class HighlightMeshes
     }
 
     /// <summary>Give <paramref name="mi"/> the dot shape centred on the grid intersection <paramref name="corner"/>,
-    /// flat at the height of the highest tile that touches it.</summary>
-    public void PlaceAtCorner(MeshInstance3D mi, PF2eVec corner, float lift)
+    /// flat at the height of the highest tile that touches it, leaving out those <paramref name="skip"/> names.</summary>
+    public void PlaceAtCorner(MeshInstance3D mi, PF2eVec corner, float lift, System.Func<PF2eVec, bool> skip)
     {
         mi.Mesh = _flat[MarkerShape.Dot];
         mi.RotationDegrees = new Vector3(-90f, 0f, 0f);
-        var at = GridSpace.CornerToWorld(corner, _height);
+        var at = GridSpace.CornerToWorld(corner, _height, skip);
         mi.Position = at with { Y = at.Y + SurfaceY + lift };
     }
 

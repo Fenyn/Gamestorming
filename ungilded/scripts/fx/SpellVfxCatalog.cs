@@ -181,6 +181,8 @@ public static partial class SpellVfxCatalog
         foreach (var look in Looks)
             result[look.Id == "deja-vu" ? "déjà-vu" : look.Id] = new("hd-" + look.Id, look.Area ? SpellVfxPlacement.Area : SpellVfxPlacement.Ground, Cast: look.Cast, Bolt: look.Bolt,
                 Power: 1, FootprintRadius: look.Radius, AimFromCaster: look.Aimed, Drain: look.Drain, Wall: look.Wall);
+        result["electric-arc"] = result["electric-arc"] with { LinkFamily = "hd-bolt-link-arc", ChainLinks = true };
+        result["lightning-bolt"] = result["lightning-bolt"] with { AreaLinkFamily = "hd-bolt-link-line" };
         return result;
     }
 }

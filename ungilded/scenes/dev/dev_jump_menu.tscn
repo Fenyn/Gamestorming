@@ -4,17 +4,77 @@
 
 [ext_resource type="PackedScene" path="res://scenes/dev/freeplay_debug_panel.tscn" id="2_freeplay"]
 
-[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton", "BrawlRoomButton")]
+[ext_resource type="Script" path="res://scripts/dev/WardJump.cs" id="3_ward"]
+
+[sub_resource type="Resource" id="ward_1"]
+script = ExtResource("3_ward")
+Label = "1 The Mother"
+Screen = "w4_loft"
+Tile = Vector2i(2, 2)
+Facing = Vector2(-1, 0)
+Done = PackedStringArray()
+
+[sub_resource type="Resource" id="ward_2"]
+script = ExtResource("3_ward")
+Label = "2 The Father"
+Screen = "w3_forge"
+Tile = Vector2i(4, 4)
+Facing = Vector2(0, -1)
+Done = PackedStringArray("ward_1_mother")
+
+[sub_resource type="Resource" id="ward_3"]
+script = ExtResource("3_ward")
+Label = "3 The Cleric"
+Screen = "w1_ward"
+Tile = Vector2i(34, 18)
+Facing = Vector2(0, -1)
+Done = PackedStringArray("ward_1_mother", "ward_2_father")
+
+[sub_resource type="Resource" id="ward_4"]
+script = ExtResource("3_ward")
+Label = "4 The Friend"
+Screen = "w1_ward"
+Tile = Vector2i(34, 17)
+Facing = Vector2(0, 1)
+Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric")
+
+[sub_resource type="Resource" id="ward_5"]
+script = ExtResource("3_ward")
+Label = "5 The strongbox"
+Screen = "w3_forge"
+Tile = Vector2i(4, 4)
+Facing = Vector2(0, -1)
+Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric", "ward_4_friend")
+
+[sub_resource type="Resource" id="ward_6"]
+script = ExtResource("3_ward")
+Label = "6 The sewer steps"
+Screen = "w1_ward"
+Tile = Vector2i(31, 32)
+Facing = Vector2(1, 0)
+Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric", "ward_4_friend", "ward_5_burner", "ward_5_open", "ward_5b_mended")
+
+[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton", "BrawlRoomButton", "SceneryButton")]
 process_mode = 3
 layer = 40
 visible = false
 script = ExtResource("1_jump")
+WardJumps = Array[ExtResource("3_ward")]([SubResource("ward_1"), SubResource("ward_2"), SubResource("ward_3"), SubResource("ward_4"), SubResource("ward_5"), SubResource("ward_6")])
 PrologueScenePath = "res://scenes/story/prologue.tscn"
+OuterMaps = Dictionary[String, String]({
+"o1_hollow": "The Hollow",
+"o2_meadows": "The Meadows",
+"o3_ford": "Old Road",
+"o4_swing": "Swing hill",
+"o7_den": "Beast den",
+"o8_graves": "Old graveyard"
+})
 TitleScenePath = "res://scenes/story/title.tscn"
 SpellRangeScenePath = "res://scenes/dev/spell_vfx_range.tscn"
 SpellRangeButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/SpellRange")
 BrawlRoomScenePath = "res://scenes/dev/brawl_room.tscn"
 BrawlRoomButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/BrawlRoom")
+SceneryButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/Scenery")
 FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
 BeatTemplate = NodePath("BeatTemplate")
 
@@ -89,6 +149,11 @@ text = "Spell casting range"
 [node name="BrawlRoom" type="Button" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
 layout_mode = 2
 text = "Brawl room"
+
+[node name="Scenery" type="CheckButton" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
+layout_mode = 2
+tooltip_text = "The next map or fight you open uses it."
+text = "3D scenery"
 
 [node name="Entries" type="VBoxContainer" parent="Center/Frame/Rows/DebugTabs/Jump/JumpRows"]
 unique_name_in_owner = true

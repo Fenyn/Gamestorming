@@ -685,7 +685,7 @@ _data = {
 &"play": SubResource("Animation_5pr1o")
 }
 
-[node name="Fireball" type="Node3D" unique_id=2130048031 node_paths=PackedStringArray("Effect")]
+[node name="Fireball" type="Node3D" unique_id=173122794 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_uh45n")
 Family = "fireball"
 Effect = NodePath("Effect")
@@ -700,51 +700,51 @@ FlashSeconds = 0.12
 Veil = 0.75
 Lifetime = 3.0
 
-[node name="Effect" type="Node3D" parent="." unique_id=2017738019]
+[node name="Effect" type="Node3D" parent="." unique_id=1883174914]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1332797855]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=703582431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_d1kb3")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_4np8g")
 
-[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=1303370896]
+[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=487905718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 material_override = SubResource("ShaderMaterial_2imj4")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_wx6dv")
 
-[node name="FireFront" type="MeshInstance3D" parent="Effect" unique_id=1131758134]
+[node name="FireFront" type="MeshInstance3D" parent="Effect" unique_id=165383731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 material_override = SubResource("ShaderMaterial_fwhsx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_w31ri")
 
-[node name="Scorch" type="MeshInstance3D" parent="Effect" unique_id=426467699]
+[node name="Scorch" type="MeshInstance3D" parent="Effect" unique_id=1631732351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_j3r26")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_bo7b0")
 
-[node name="Core" type="MeshInstance3D" parent="Effect" unique_id=432124706]
+[node name="Core" type="MeshInstance3D" parent="Effect" unique_id=1494956135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 material_override = SubResource("ShaderMaterial_flg7d")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_yrcj4")
 
-[node name="Shock" type="MeshInstance3D" parent="Effect" unique_id=1450050329]
+[node name="Shock" type="MeshInstance3D" parent="Effect" unique_id=867710502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 material_override = SubResource("ShaderMaterial_w2xi2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8sf2h")
 
-[node name="Fragments" type="GPUParticles3D" parent="Effect" unique_id=62337630]
+[node name="Fragments" type="GPUParticles3D" parent="Effect" unique_id=2051438460]
 material_override = SubResource("ShaderMaterial_jal75")
 emitting = false
 amount = 22
@@ -761,7 +761,7 @@ draw_pass_1 = SubResource("QuadMesh_pbnkq")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Roll" type="GPUParticles3D" parent="Effect" unique_id=728808129]
+[node name="Roll" type="GPUParticles3D" parent="Effect" unique_id=2136334959]
 material_override = SubResource("ShaderMaterial_vljje")
 emitting = false
 amount = 46
@@ -777,7 +777,7 @@ draw_pass_1 = SubResource("QuadMesh_1mlp3")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="StandingFlame" type="GPUParticles3D" parent="Effect" unique_id=9708268]
+[node name="StandingFlame" type="GPUParticles3D" parent="Effect" unique_id=1763320638]
 material_override = SubResource("ShaderMaterial_qvdn2")
 emitting = false
 amount = 62
@@ -793,7 +793,7 @@ draw_pass_1 = SubResource("QuadMesh_dmoem")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Smoke" type="GPUParticles3D" parent="Effect" unique_id=442691112]
+[node name="Smoke" type="GPUParticles3D" parent="Effect" unique_id=1977062143]
 material_override = SubResource("ShaderMaterial_w3bj1")
 emitting = false
 amount = 24
@@ -809,7 +809,7 @@ draw_pass_1 = SubResource("QuadMesh_5tfrj")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=1657731268]
+[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=1060854687]
 material_override = SubResource("ShaderMaterial_3wnqx")
 emitting = false
 amount = 64
@@ -826,7 +826,7 @@ draw_pass_1 = SubResource("QuadMesh_obby0")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Cinders" type="GPUParticles3D" parent="Effect" unique_id=1166833405]
+[node name="Cinders" type="GPUParticles3D" parent="Effect" unique_id=1268721578]
 material_override = SubResource("ShaderMaterial_r1cgf")
 emitting = false
 amount = 26
@@ -842,12 +842,12 @@ draw_pass_1 = SubResource("QuadMesh_7qm2g")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Blast" type="OmniLight3D" parent="Effect" unique_id=1291719812]
+[node name="Blast" type="OmniLight3D" parent="Effect" unique_id=1177530647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 light_color = Color(1, 0.45, 0.14, 1)
 light_energy = 0.0
 omni_range = 9.0
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1288159406]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1304414745]
 libraries/ = SubResource("AnimationLibrary_00ino")

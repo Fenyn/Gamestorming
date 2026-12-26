@@ -1,0 +1,157 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_1.png" id="stand_sheathed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_2.png" id="stand_sheathed_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_3.png" id="stand_sheathed_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_4.png" id="stand_sheathed_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_5.png" id="stand_sheathed_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_6.png" id="stand_sheathed_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_7.png" id="stand_sheathed_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/stand_sheathed_8.png" id="stand_sheathed_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_1.png" id="walk_sheathed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_2.png" id="walk_sheathed_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_3.png" id="walk_sheathed_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_4.png" id="walk_sheathed_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_5.png" id="walk_sheathed_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_6.png" id="walk_sheathed_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_7.png" id="walk_sheathed_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_sheathed_8.png" id="walk_sheathed_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_1.png" id="draw_raise_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_2.png" id="draw_raise_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_3.png" id="draw_raise_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_4.png" id="draw_raise_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_5.png" id="draw_raise_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_6.png" id="draw_raise_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/draw_raise_7.png" id="draw_raise_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_1.png" id="wipe_sheathe_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_2.png" id="wipe_sheathe_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_3.png" id="wipe_sheathe_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_4.png" id="wipe_sheathe_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_5.png" id="wipe_sheathe_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_6.png" id="wipe_sheathe_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_7.png" id="wipe_sheathe_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/wipe_sheathe_8.png" id="wipe_sheathe_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_1.png" id="shove_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_2.png" id="shove_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_3.png" id="shove_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_4.png" id="shove_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_5.png" id="shove_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/shove_6.png" id="shove_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_1.png" id="search_pack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_2.png" id="search_pack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_3.png" id="search_pack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_4.png" id="search_pack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_5.png" id="search_pack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_6.png" id="search_pack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_7.png" id="search_pack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_8.png" id="search_pack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_9.png" id="search_pack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_10.png" id="search_pack_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_11.png" id="search_pack_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_pack_12.png" id="search_pack_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_1.png" id="protest_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_2.png" id="protest_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_3.png" id="protest_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_4.png" id="protest_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_5.png" id="protest_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_6.png" id="protest_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/protest_7.png" id="protest_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_1.png" id="look_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_2.png" id="look_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_3.png" id="look_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_4.png" id="look_down_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_5.png" id="look_down_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_6.png" id="look_down_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_7.png" id="look_down_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_8.png" id="look_down_8"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.67, "texture": ExtResource("stand_1")}, {"duration": 1.67, "texture": ExtResource("stand_2")}, {"duration": 1.67, "texture": ExtResource("stand_3")}, {"duration": 1.67, "texture": ExtResource("stand_4")}, {"duration": 1.67, "texture": ExtResource("stand_5")}, {"duration": 1.67, "texture": ExtResource("stand_6")}, {"duration": 1.67, "texture": ExtResource("stand_7")}, {"duration": 1.67, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("run_1")}, {"duration": 0.80, "texture": ExtResource("run_2")}, {"duration": 0.80, "texture": ExtResource("run_3")}, {"duration": 0.80, "texture": ExtResource("run_4")}, {"duration": 0.80, "texture": ExtResource("run_5")}, {"duration": 0.80, "texture": ExtResource("run_6")}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.80, "texture": ExtResource("attack_1")}, {"duration": 1.20, "texture": ExtResource("attack_2")}, {"duration": 0.90, "texture": ExtResource("attack_3")}, {"duration": 1.70, "texture": ExtResource("attack_4")}, {"duration": 1.20, "texture": ExtResource("attack_5")}, {"duration": 1.30, "texture": ExtResource("attack_6")}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.85, "texture": ExtResource("walk_1")}, {"duration": 1.35, "texture": ExtResource("walk_2")}, {"duration": 1.45, "texture": ExtResource("walk_3")}, {"duration": 0.95, "texture": ExtResource("walk_4")}, {"duration": 1.00, "texture": ExtResource("walk_5")}, {"duration": 1.00, "texture": ExtResource("walk_6")}, {"duration": 1.30, "texture": ExtResource("walk_7")}, {"duration": 1.30, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.67, "texture": ExtResource("stand_sheathed_1")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_2")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_3")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_4")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_5")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_6")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_7")}, {"duration": 1.67, "texture": ExtResource("stand_sheathed_8")}],
+"loop": true,
+"name": &"stand_sheathed",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.85, "texture": ExtResource("walk_sheathed_1")}, {"duration": 1.35, "texture": ExtResource("walk_sheathed_2")}, {"duration": 1.45, "texture": ExtResource("walk_sheathed_3")}, {"duration": 0.95, "texture": ExtResource("walk_sheathed_4")}, {"duration": 1.00, "texture": ExtResource("walk_sheathed_5")}, {"duration": 1.00, "texture": ExtResource("walk_sheathed_6")}, {"duration": 1.30, "texture": ExtResource("walk_sheathed_7")}, {"duration": 1.30, "texture": ExtResource("walk_sheathed_8")}],
+"loop": true,
+"name": &"walk_sheathed",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("draw_raise_1")}, {"duration": 1.30, "texture": ExtResource("draw_raise_2")}, {"duration": 1.70, "texture": ExtResource("draw_raise_3")}, {"duration": 0.60, "texture": ExtResource("draw_raise_4")}, {"duration": 0.80, "texture": ExtResource("draw_raise_5")}, {"duration": 0.90, "texture": ExtResource("draw_raise_6")}, {"duration": 2.00, "texture": ExtResource("draw_raise_7")}],
+"loop": false,
+"name": &"draw_raise",
+"speed": 10.0
+}, {
+"frames": [{"duration": 3.00, "texture": ExtResource("wipe_sheathe_1")}, {"duration": 1.60, "texture": ExtResource("wipe_sheathe_2")}, {"duration": 1.80, "texture": ExtResource("wipe_sheathe_3")}, {"duration": 2.20, "texture": ExtResource("wipe_sheathe_4")}, {"duration": 2.00, "texture": ExtResource("wipe_sheathe_5")}, {"duration": 1.30, "texture": ExtResource("wipe_sheathe_6")}, {"duration": 1.40, "texture": ExtResource("wipe_sheathe_7")}, {"duration": 1.70, "texture": ExtResource("wipe_sheathe_8")}],
+"loop": false,
+"name": &"wipe_sheathe",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.50, "texture": ExtResource("shove_1")}, {"duration": 1.30, "texture": ExtResource("shove_2")}, {"duration": 0.70, "texture": ExtResource("shove_3")}, {"duration": 1.50, "texture": ExtResource("shove_4")}, {"duration": 1.00, "texture": ExtResource("shove_5")}, {"duration": 1.00, "texture": ExtResource("shove_6")}],
+"loop": false,
+"name": &"shove",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("search_pack_1")}, {"duration": 1.10, "texture": ExtResource("search_pack_2")}, {"duration": 1.30, "texture": ExtResource("search_pack_3")}, {"duration": 1.70, "texture": ExtResource("search_pack_4")}, {"duration": 1.30, "texture": ExtResource("search_pack_5")}, {"duration": 1.50, "texture": ExtResource("search_pack_6")}, {"duration": 1.30, "texture": ExtResource("search_pack_7")}, {"duration": 2.60, "texture": ExtResource("search_pack_8")}, {"duration": 1.50, "texture": ExtResource("search_pack_9")}, {"duration": 0.80, "texture": ExtResource("search_pack_10")}, {"duration": 0.90, "texture": ExtResource("search_pack_11")}, {"duration": 4.00, "texture": ExtResource("search_pack_12")}],
+"loop": false,
+"name": &"search_pack",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("protest_1")}, {"duration": 1.10, "texture": ExtResource("protest_2")}, {"duration": 1.50, "texture": ExtResource("protest_3")}, {"duration": 1.20, "texture": ExtResource("protest_4")}, {"duration": 0.80, "texture": ExtResource("protest_5")}, {"duration": 1.60, "texture": ExtResource("protest_6")}, {"duration": 1.10, "texture": ExtResource("protest_7")}],
+"loop": false,
+"name": &"protest",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("look_down_1")}, {"duration": 1.30, "texture": ExtResource("look_down_2")}, {"duration": 2.60, "texture": ExtResource("look_down_3")}, {"duration": 1.30, "texture": ExtResource("look_down_4")}, {"duration": 1.50, "texture": ExtResource("look_down_5")}, {"duration": 1.10, "texture": ExtResource("look_down_6")}, {"duration": 1.10, "texture": ExtResource("look_down_7")}, {"duration": 4.90, "texture": ExtResource("look_down_8")}],
+"loop": false,
+"name": &"look_down",
+"speed": 10.0
+}]

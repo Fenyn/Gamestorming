@@ -3,8 +3,8 @@ using Godot;
 
 namespace Ungilded.UI;
 
-/// <summary>The d20 on the roll panel. It hops from the roller's face to the middle, lands on its number, holds, then
-/// makes way for the result. Ivory for the party and red for monsters; it turns gold on a critical success, grey on a
+/// <summary>The d20 on the roll panel. It hops from the roller's face to the middle, lands on its number, takes in its
+/// modifiers and shows the total, then makes way for the result. Ivory for the party and red for monsters; it turns gold on a critical success, grey on a
 /// failure, dark and cracked on a critical failure. Display only: <see cref="DiceRollPanel"/> drives it.</summary>
 public partial class RollDie : Control
 {
@@ -12,6 +12,9 @@ public partial class RollDie : Control
     private enum Look { Hero, Monster, Gold, Grey, Flash, Cracked }
 
     private const int Columns = 10, RowsPerLook = 3;
+
+    /// <summary>The digits under the blank face, five to a line, and where the sheet's own faces print theirs.</summary>
+    private const int DigitCell = 8, DigitsPerLine = 5, DigitStep = 7, DigitTop = 17, DigitMiddle = 20, Minus = 10;
 
     [Export] public Texture2D Sheet { get; set; } = null!;
     [Export] public int Cell { get; set; } = 40;
@@ -24,6 +27,14 @@ public partial class RollDie : Control
     [Export] public float HopShare { get; set; } = 0.62f;
     [Export] public float RollSeconds { get; set; } = 0.34f;
     [Export] public float HoldSeconds { get; set; } = 0.26f;
+    /// <summary>With modifiers, the die shows its own number, takes them in and shows the total instead of holding.</summary>
+    [Export] public float ReadSeconds { get; set; } = 0.18f;
+    [Export] public float GatherSeconds { get; set; } = 0.09f;
+    [Export] public float FlySeconds { get; set; } = 0.11f;
+    [Export] public float TotalSeconds { get; set; } = 0.20f;
+    /// <summary>A natural 1 or 20 shows its own number this much longer.</summary>
+    [Export] public float NaturalRead { get; set; } = 1.7f;
+    [Export] public float PopSeconds { get; set; } = 0.10f;
     [Export] public float LeaveSeconds { get; set; } = 0.10f;
     [Export] public float LeaveRise { get; set; } = 24;
     /// <summary>A critical holds this much longer.</summary>
@@ -44,9 +55,23 @@ public partial class RollDie : Control
     private CombatRoll? _roll;
     private Look _own, _landed;
     private float _rolling, _holding, _time, _startX;
+    /// <summary>When the modifiers start to gather, start to fly and reach the die. Past the end with none.</summary>
+    private float _gathers, _flies, _joins;
 
-    /// <summary>The number on show: 0 until the die lands.</summary>
-    public int Number => _roll != null && _time >= _rolling ? _roll.Die : 0;
+    /// <summary>The die's own number while it shows: 0 until the die lands and once the total has replaced it.</summary>
+    public int Number => _roll != null && _time >= _rolling && _time < _joins ? _roll.Die : 0;
+
+    /// <summary>The total on the die, or null until the modifiers have joined it.</summary>
+    public int? Total => _roll != null && _time >= _joins ? _roll.Total : null;
+
+    public float Elapsed => _time;
+    /// <summary>0 to 1 while the modifiers pull together, then while they fly.</summary>
+    public float Gather => Mathf.Clamp((_time - _gathers) / (_flies - _gathers), 0, 1);
+    public float Fly => Mathf.Clamp((_time - _flies) / (_joins - _flies), 0, 1);
+    /// <summary>Seconds since the modifiers reached the die, negative before.</summary>
+    public float SinceJoined => _time - _joins;
+    /// <summary>The middle of the resting die.</summary>
+    public Vector2 Rest => new(Size.X / 2, Size.Y / 2 - Lift);
 
     /// <summary>Seconds of the whole beat at pace 1.</summary>
     public float Seconds => _rolling + _holding + LeaveSeconds;
@@ -54,7 +79,8 @@ public partial class RollDie : Control
     /// <summary>0 while the die is up, rising to 1 as it makes way for the result.</summary>
     public float Leaving => Mathf.Clamp((_time - _rolling - _holding) / LeaveSeconds, 0, 1);
 
-    public void Begin(CombatRoll roll)
+    /// <param name="joined">Whether modifiers join the die.</param>
+    public void Begin(CombatRoll roll, bool joined)
     {
         _roll = roll;
         _own = roll.EnemyRoll ? Look.Monster : Look.Hero;
@@ -67,7 +93,13 @@ public partial class RollDie : Control
         };
         float part = roll.IsSave ? SaveTime : 1;
         _rolling = RollSeconds * part;
-        _holding = HoldSeconds * part * (roll.Critical ? CriticalHold : 1);
+        float critical = roll.Critical ? CriticalHold : 1;
+        _holding = HoldSeconds * part * critical;
+        _gathers = _rolling + ReadSeconds * part * (roll.Die is 1 or 20 ? NaturalRead : 1);
+        _flies = _gathers + GatherSeconds * part;
+        _joins = _flies + FlySeconds * part;
+        if (joined) _holding = _joins - _rolling + TotalSeconds * critical;
+        else (_gathers, _flies, _joins) = (float.MaxValue / 4, float.MaxValue / 3, float.MaxValue / 2);
         _time = 0;
         Visible = true;
     }
@@ -91,9 +123,8 @@ public partial class RollDie : Control
     public override void _Draw()
     {
         if (_roll == null) return;
-        var rest = new Vector2(Size.X / 2, Size.Y / 2 - Lift);
-        if (_time < _rolling) DrawRolling(rest, _time / _rolling);
-        else DrawLanded(rest, _time - _rolling);
+        if (_time < _rolling) DrawRolling(Rest, _time / _rolling);
+        else DrawLanded(Rest, _time - _rolling);
     }
 
     private void DrawRolling(Vector2 rest, float t)
@@ -112,10 +143,31 @@ public partial class RollDie : Control
         var look = since < FlashSeconds ? Look.Flash : _landed == Look.Grey && since < GreyDelay ? _own : _landed;
         var at = rest + Vector2.Up * LeaveRise * Leaving;
         if (_landed == Look.Cracked && since < GreyDelay) at.X += (int)(since * 40) % 2 == 0 ? PixelScale : -PixelScale;
-        DrawDie(look, (_roll.Die - 1) % Columns, 1 + (_roll.Die - 1) / Columns, at, 1 - Leaving);
+        if (SinceJoined < 0) DrawDie(look, (_roll.Die - 1) % Columns, 1 + (_roll.Die - 1) / Columns, at, 1 - Leaving);
+        else DrawTotal(SinceJoined < FlashSeconds ? Look.Flash : _landed, at);
         DrawChips(rest + Vector2.Down * 50, since, _own == Look.Monster ? MonsterDustColors : DustColors, 7, 190, 0.18f, 1);
         if (_landed == Look.Gold) DrawChips(rest, since, GoldColors, 26, 540, 0.44f, 3);
         if (_landed == Look.Cracked) DrawChips(rest, since, CrackedColors, 9, 210, 0.32f, 2);
+    }
+
+    /// <summary>The blank face with the total on it. It hops as the modifiers land.</summary>
+    private void DrawTotal(Look look, Vector2 at)
+    {
+        float pop = Mathf.Clamp(1 - SinceJoined / PopSeconds, 0, 1);
+        at += Vector2.Up * Mathf.Round(pop * 3) * PixelScale;
+        DrawDie(look, Columns, 0, at, 1 - Leaving);
+        string digits = _roll!.Total.ToString();
+        var corner = (at - Vector2.One * Cell * PixelScale / 2).Round();
+        int x = Mathf.RoundToInt(DigitMiddle - (digits.Length * DigitStep - 1) / 2f + 0.01f);
+        foreach (char digit in digits)
+        {
+            int index = digit == '-' ? Minus : digit - '0';
+            DrawTextureRectRegion(Sheet, new Rect2(corner + new Vector2(x, DigitTop) * PixelScale, Vector2.One * DigitCell * PixelScale),
+                new Rect2(Columns * Cell + index % DigitsPerLine * DigitCell, ((int)look * RowsPerLook + 1) * Cell + index / DigitsPerLine * DigitCell, DigitCell, DigitCell),
+                new Color(1, 1, 1, 1 - Leaving));
+            x += DigitStep;
+        }
+        DrawChips(Rest + Vector2.Down * 50, SinceJoined, _landed == Look.Gold ? GoldColors : _own == Look.Monster ? MonsterDustColors : DustColors, 9, 260, 0.2f, 2);
     }
 
     private void DrawDie(Look look, int column, int row, Vector2 center, float alpha)

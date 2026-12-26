@@ -3,7 +3,7 @@ using Ungilded.UI;
 
 namespace Ungilded.Story;
 
-/// <summary>Title screen: the title art over the main page (Continue while there is a
+/// <summary>Title screen: the title art over the main page (Continue and Load while there is a
 /// save, Story, Freeplay, Options and Quit) or the chapter list, and the options, which take the whole screen. Esc goes back.</summary>
 public partial class TitleScreen : Control
 {
@@ -16,7 +16,8 @@ public partial class TitleScreen : Control
     [Export] public PackedScene LoadingScene { get; set; } = null!;
 
     private Control _main = null!, _chapters = null!, _options = null!, _stack = null!;
-    private Button _continue = null!, _story = null!, _prologue = null!, _optionsButton = null!;
+    private SaveMenu _saves = null!;
+    private Button _continue = null!, _load = null!, _story = null!, _prologue = null!, _optionsButton = null!;
     private OptionsPanel _optionsPanel = null!;
 
     public override void _Ready()
@@ -30,8 +31,13 @@ public partial class TitleScreen : Control
         _prologue = GetNode<Button>("%Prologue");
         _optionsButton = GetNode<Button>("%Options");
         _optionsPanel = GetNode<OptionsPanel>("%OptionsPanel");
-        _continue.Visible = StorySaves.Read() != null;
-        _continue.Pressed += Continue;
+        _load = GetNode<Button>("%Load");
+        _saves = GetNode<SaveMenu>("%SaveMenu");
+        _continue.Visible = _load.Visible = StorySaves.Newest() != null;
+        _continue.Pressed += () => { if (StorySaves.Newest() is { } newest) Load(newest.Number); };
+        _load.Pressed += () => _saves.OpenToLoad(StorySaves.Newest()?.Number ?? 1);
+        _saves.Chosen += Load;
+        _saves.Cancelled += () => UiFocus.Grab(_load);
         _story.Pressed += OpenChapters;
         _prologue.Pressed += StartPrologue;
         GetNode<Button>("%Freeplay").Pressed += () => Start(FreeplayScenePath, nameof(FreeplayScenePath));
@@ -41,19 +47,18 @@ public partial class TitleScreen : Control
         _optionsPanel.BackPressed += Back;
         ShowPage(_main);
         (_continue.Visible ? _continue : _story).GrabFocus();
+        Audio.SoundBoard.Instance?.EnterScene("title");
     }
 
     public void StartPrologue()
     {
-        StorySaves.OpenNext(null);
+        StorySaves.OpenNew();
         Start(PrologueScenePath, nameof(PrologueScenePath));
     }
 
-    private void Continue()
+    private void Load(int slot)
     {
-        if (StorySaves.Read() is not { } save) return;
-        StorySaves.OpenNext(save);
-        Start(PrologueScenePath, nameof(PrologueScenePath));
+        if (StorySaves.OpenSlot(slot)) Start(PrologueScenePath, nameof(PrologueScenePath));
     }
 
     private void OpenChapters()

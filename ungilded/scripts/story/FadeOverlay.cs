@@ -37,6 +37,18 @@ public partial class FadeOverlay : CanvasLayer
         Apply(opaque ? 1f : 0f);
     }
 
+    /// <summary>Use <paramref name="color"/> in place of the black for the fades that follow.</summary>
+    public void Tint(Color color) => _black.Color = color;
+
+    /// <summary>Darken a tinted overlay to black over <paramref name="seconds"/>. Nothing to do when it is black.</summary>
+    public async Task Darken(float seconds)
+    {
+        if (_black.Color == Colors.Black) return;
+        var tween = CreateTween().SetIgnoreTimeScale();
+        tween.TweenProperty(_black, "color", Colors.Black, seconds);
+        await ToSignal(tween, Tween.SignalName.Finished);
+    }
+
     /// <summary>Bring the black up over <paramref name="seconds"/>.</summary>
     public Task FadeIn(float seconds) => FadeTo(1f, seconds);
 

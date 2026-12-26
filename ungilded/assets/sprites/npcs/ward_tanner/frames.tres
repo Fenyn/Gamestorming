@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_1.png" id="stir_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_2.png" id="stir_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_3.png" id="stir_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_4.png" id="stir_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_5.png" id="stir_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_6.png" id="stir_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_7.png" id="stir_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_8.png" id="stir_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_9.png" id="stir_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_10.png" id="stir_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_11.png" id="stir_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/stir_12.png" id="stir_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_1.png" id="scrape_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_2.png" id="scrape_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_3.png" id="scrape_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_4.png" id="scrape_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_5.png" id="scrape_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_6.png" id="scrape_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_7.png" id="scrape_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_8.png" id="scrape_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_9.png" id="scrape_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_10.png" id="scrape_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_11.png" id="scrape_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_12.png" id="scrape_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_13.png" id="scrape_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_14.png" id="scrape_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_15.png" id="scrape_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_16.png" id="scrape_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_17.png" id="scrape_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_tanner/scrape_18.png" id="scrape_18"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 3.30, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.80, "texture": ExtResource("stand_3")}, {"duration": 2.30, "texture": ExtResource("stand_4")}, {"duration": 1.10, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.35, "texture": ExtResource("stir_1")}, {"duration": 1.35, "texture": ExtResource("stir_2")}, {"duration": 1.35, "texture": ExtResource("stir_3")}, {"duration": 1.35, "texture": ExtResource("stir_4")}, {"duration": 1.35, "texture": ExtResource("stir_5")}, {"duration": 1.15, "texture": ExtResource("stir_6")}, {"duration": 1.15, "texture": ExtResource("stir_7")}, {"duration": 1.15, "texture": ExtResource("stir_8")}, {"duration": 1.15, "texture": ExtResource("stir_9")}, {"duration": 1.35, "texture": ExtResource("stir_10")}, {"duration": 1.35, "texture": ExtResource("stir_11")}, {"duration": 1.35, "texture": ExtResource("stir_12")}],
+"loop": true,
+"name": &"stir",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.70, "texture": ExtResource("scrape_1")}, {"duration": 0.80, "texture": ExtResource("scrape_2")}, {"duration": 0.70, "texture": ExtResource("scrape_3")}, {"duration": 0.75, "texture": ExtResource("scrape_4")}, {"duration": 1.50, "texture": ExtResource("scrape_5")}, {"duration": 0.90, "texture": ExtResource("scrape_6")}, {"duration": 0.90, "texture": ExtResource("scrape_7")}, {"duration": 0.90, "texture": ExtResource("scrape_8")}, {"duration": 1.10, "texture": ExtResource("scrape_9")}, {"duration": 1.70, "texture": ExtResource("scrape_10")}, {"duration": 0.80, "texture": ExtResource("scrape_11")}, {"duration": 0.70, "texture": ExtResource("scrape_12")}, {"duration": 0.75, "texture": ExtResource("scrape_13")}, {"duration": 1.50, "texture": ExtResource("scrape_14")}, {"duration": 0.90, "texture": ExtResource("scrape_15")}, {"duration": 0.90, "texture": ExtResource("scrape_16")}, {"duration": 0.90, "texture": ExtResource("scrape_17")}, {"duration": 1.10, "texture": ExtResource("scrape_18")}],
+"loop": true,
+"name": &"scrape",
+"speed": 10.0
+}]

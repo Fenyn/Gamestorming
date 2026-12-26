@@ -32,8 +32,12 @@ public partial class CutsceneActor
     /// stub just in front of the feet no longer covers a short body.</summary>
     public void SetDepthPull(float metres)
     {
+        DepthPull = Lantern.DepthPull = metres;
         if (_sprite.MaterialOverride is ShaderMaterial lit) lit.SetShaderParameter(TowardCameraParameter, metres);
     }
+
+    /// <summary>The metres of <see cref="SetDepthPull"/>.</summary>
+    public float DepthPull { get; private set; }
 
     /// <summary>Put the sprite on render <paramref name="layer"/> as well as its own, or take it off.</summary>
     public void SetExtraLayer(int layer, bool on) => _sprite.SetLayerMaskValue(layer, on);
@@ -72,6 +76,9 @@ public partial class CutsceneActor
         if (_emoteLead == 0f || _sprite.Texture is not { } page) return 0f;
         return (HeadOnScreenRight ? 1f : -1f) * _emoteLead * page.GetWidth();
     }
+
+    /// <summary>Draw the body <paramref name="offset"/> metres from where the actor stands. Its shadow stays on the ground.</summary>
+    public void Raise(Vector3 offset) => _body.Position = offset;
 
     /// <summary>Stop the walk and hold the sprite on the frame it shows, or let it play again.</summary>
     public void Freeze(bool frozen)

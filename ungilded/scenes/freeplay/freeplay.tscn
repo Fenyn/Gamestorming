@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_stat_tile.tscn" id="stat_tile"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_hero_card.tscn" id="hero_card"]
+[ext_resource type="Resource" path="res://scenes/freeplay/dungeon/dungeon_kit.tres" id="dungeon_kit"]
 
 [ext_resource type="PackedScene" path="res://scenes/freeplay/character_field_group.tscn" id="character_fields"]
 
@@ -32,6 +33,7 @@
 script = ExtResource("1")
 CombatScene = ExtResource("2")
 LoadingScene = ExtResource("loading")
+Dungeon = ExtResource("dungeon_kit")
 CharacterFieldGroupScene = ExtResource("character_fields")
 EquipmentComparisonRowScene = ExtResource("comparison")
 CharacterStatSectionScene = ExtResource("stat_section")

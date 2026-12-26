@@ -104,6 +104,8 @@ func _read(root: Node) -> Dictionary:
 				"stairs": bool(_prop(child, "Stairs", false)),
 				"gate": str(_prop(child, "Gate", "")),
 				"keyed": bool(_prop(child, "Keyed", false)),
+				"door": str(_prop(child, "Door", "")),
+				"door_side": int(_prop(child, "DoorSide", -1)),
 			})
 	var spots: Array = []
 	var spots_node := root.get_node_or_null("Spots")
@@ -136,13 +138,13 @@ func _read(root: Node) -> Dictionary:
 			var tile := Vector2i(floori(child.position.x), floori(child.position.z)) - lo
 			var kind := int(_prop(child, "Kind", 0))
 			var side := int(_prop(child, "Side", -1))
-			if kind < 0 or kind >= ScreenText.PROP_KINDS.size():
+			if kind != ScreenText.DETAIL_KIND and (kind < 0 or kind >= ScreenText.PROP_KINDS.size()):
 				return _fail("prop %s has unknown Kind %d" % [child.name, kind])
 			if side < -1 or side >= ScreenText.FACES.size():
 				return _fail("prop %s has unknown Side %d" % [child.name, side])
 			if tile.y < 0 or tile.y >= depth or tile.x < 0 or tile.x >= width:
 				return _fail("prop %s is outside the painted cells" % child.name)
-			props.append({"x": tile.x, "y": tile.y, "kind": kind, "side": side})
+			props.append({"x": tile.x, "y": tile.y, "kind": kind, "detail": str(_prop(child, "Detail", "")), "side": side})
 	var roamers: Array = []
 	var roamers_node := root.get_node_or_null("Roamers")
 	if roamers_node != null:

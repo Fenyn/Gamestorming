@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/heron/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/heron/clips.json" id="3_travel"]
+
+[node name="Heron" instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 7.5
+FleeMetres = 6.0
+Flies = true
+ShadowShrink = 0.25
+OnWater = true
+Freezes = true
+PatchMetres = 1.2
+StrollClip = &"step"
+StrollSeconds = 7.0
+ShadowSize = Vector2(0.4, 0.2)
+FleeSound = "heron_croak"
+FeedClip = &"stand"
+LookUpClip = &""
+WatchClip = &"stand"
+StartClip = &"take_off"
+FleeClip = &"fly"

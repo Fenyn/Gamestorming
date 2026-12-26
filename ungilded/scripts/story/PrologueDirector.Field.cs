@@ -34,6 +34,8 @@ public partial class PrologueDirector
     /// <summary>The open field, or null.</summary>
     public IFieldStage? LiveField { get; private set; }
 
+    private PrologueBeat? _liveBeat;
+
     /// <summary>The run's field state (played spots, used exits). <see cref="RunAsync"/> starts a new
     /// one, and every field the run opens shares it.</summary>
     public WorldState World { get; private set; } = new();
@@ -45,7 +47,7 @@ public partial class PrologueDirector
     private DialogueSequence? _fieldSequence;
 
     /// <summary>True for a beat the running mode leaves out.</summary>
-    private bool Skips(PrologueBeat beat) => beat.TutorialOnly && !Runner.Scripted;
+    private bool Skips(PrologueBeat beat) => beat.TutorialOnly && !Runner.Scripted || beat.OutsideWalls && Runner.Scripted || OtherOpening(beat);
 
     /// <summary>The Field beat that owns beat <paramref name="index"/>, or -1.</summary>
     private int FieldOwning(int index)
@@ -83,6 +85,7 @@ public partial class PrologueDirector
         if (stage == null)
         {
             await Fade.FadeIn(BlackoutSeconds);
+            await Fade.Darken(EndDarkenSeconds);
             FreeSet();
             if (_prepared != 0) Runner.Release(_prepared);
             _prepared = 0;
@@ -92,7 +95,8 @@ public partial class PrologueDirector
         // A field with no intro before it is what the loading screen waits for.
         _loaded.TrySetResult();
         WireSavePoints(stage);
-        stage.CloseSpots(skipped.Select(i => Beats[i].Trigger).ToHashSet());
+        stage.CloseSpots(skipped.Select(i => Beats[i].Trigger)
+            .Except(Enumerable.Range(field + 1, end - field - 1).Except(skipped).Select(i => Beats[i].Trigger)).ToHashSet());
         var pending = new Queue<string>();
         var fights = new Queue<FieldEncounter>();
         bool left = false, refused = false;
@@ -114,6 +118,10 @@ public partial class PrologueDirector
             stage.StartAt(start, played.Select(i => Beats[i].Trigger).ToHashSet(), fightAhead);
         }
         LiveField = stage;
+        _liveBeat = Beats[field];
+        if (Beats[field].OutsideWalls) EnterOuterWorld();
+        for (int i = field + 1; i < end; i++)
+            if (Beats[i].Picture is { } ahead && !played.Contains(i)) PictureView.Prepare(ahead);
         FieldOpened?.Invoke(stage);
         _partyAfterFight = false;
         ShowParty(stage, false);
@@ -123,7 +131,8 @@ public partial class PrologueDirector
         try
         {
             stage.Hold();
-            await Fade.FadeOut(BoardRevealSeconds);
+            if (Beats[field].PartyAsleep && place == null && from <= field + 1) await WakeParty(stage, Beats[field].WakeSequence);
+            else await Fade.FadeOut(BoardRevealSeconds);
             if (from > field + 1 && from < end)
                 closed = await PlayTrigger(stage, Beats[from].Trigger, field, end, played);
             while (!closed)
@@ -132,7 +141,11 @@ public partial class PrologueDirector
                 stage.HandBack();
                 ShowPartyAfterFight(stage);
                 while (PartyMenuOpen || pending.Count == 0 && fights.Count == 0 && gate == null && !left && !refused)
+                {
+                    // A jump to another scene takes the director out of the tree; RunLogged drops this.
+                    if (!IsInsideTree()) throw new OperationCanceledException();
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                }
                 stage.Hold();
                 if (refused)
                 {
@@ -160,6 +173,8 @@ public partial class PrologueDirector
         {
             stage.Hold();
             if (IsInsideTree()) await Fade.FadeIn(BlackoutSeconds);
+            if (closed && IsInsideTree()) await ToSignal(GetTree().CreateTimer(FieldEndBlackSeconds), SceneTreeTimer.SignalName.Timeout);
+            if (stage is FieldStage { Segment: var closing }) World.LeftBeats.UnionWith(PlayedBeats(closing));
             stage.Close();
             LiveField = null;
         }
@@ -168,7 +183,7 @@ public partial class PrologueDirector
 
     private IFieldStage OpenField(int field, int end, HashSet<int> played, string screen, string exit)
     {
-        if (FieldScene != null) return FieldStage.Open(FieldScene, this, World, screen, exit);
+        if (FieldScene != null) return FieldStage.Open(Beats[field].FieldScene ?? FieldScene, this, World, screen, exit);
         var triggers = Enumerable.Range(field + 1, end - field - 1)
             .Where(i => !played.Contains(i) && Beats[i].Kind != BeatKind.Gate)
             .Select(i => Beats[i].Trigger)
@@ -205,6 +220,8 @@ public partial class PrologueDirector
             return true;
         }
         if (any) return false;
+        await stage.GatherAsync(trigger);
+        if (stage.BeginTalk(trigger) is { } talk) return await PlayTalk(stage, talk, field, end, played);
         if (ChestLoots.TryGet(trigger, out var loot))
         {
             Runner.Grant(loot);
@@ -236,10 +253,12 @@ public partial class PrologueDirector
     }
 
     /// <summary>One narration line over the field for what a chest held.</summary>
-    private static DialogueSequence FoundLines(ChestLoot loot)
+    private static DialogueSequence FoundLines(ChestLoot loot) => EventLine($"found:{loot.Chest}", loot.FoundText);
+
+    private static DialogueSequence EventLine(string id, string text)
     {
-        var sequence = new DialogueSequence { Id = $"found:{loot.Chest}", Backdrop = DialogueBackdrop.Field };
-        sequence.Lines.Add(new DialogueLine { Text = loot.FoundText, IsNarration = true });
+        var sequence = new DialogueSequence { Id = id, Backdrop = DialogueBackdrop.Field };
+        sequence.Lines.Add(new DialogueLine { Text = text, IsNarration = true });
         return sequence;
     }
 
@@ -247,7 +266,20 @@ public partial class PrologueDirector
     {
         switch (beat.Kind)
         {
+            case BeatKind.Dialogue when beat.Picture is { } picture:
+                await stage.StandForAsync(beat.Trigger);
+                await Fade.FadeIn(BlackoutSeconds);
+                Picture.Open(picture);
+                await Fade.FadeOut(BlackoutSeconds);
+                await Picture.Arrive();
+                if (beat.Sequence is { } over) await Dialogue.Play(over);
+                else await Picture.WaitForAdvance();
+                await Fade.FadeIn(BlackoutSeconds);
+                Picture.Close();
+                await Fade.FadeOut(BlackoutSeconds);
+                break;
             case BeatKind.Dialogue when beat.Sequence is { } sequence:
+                await stage.StandForAsync(beat.Trigger);
                 await PlayFieldLines(stage, sequence, story: true, holdFrame: FightFollows(index));
                 break;
             case BeatKind.Dialogue:
@@ -256,7 +288,7 @@ public partial class PrologueDirector
                 await LeadIn(stage, stage.ContactAsync(beat.Trigger));
                 await stage.SuspendAsync();
                 await PlayEncounter(beat.Encounter);
-                stage.StoryFightWon(beat.Trigger);
+                stage.StoryFightWon(beat.Trigger, Runner.FightEnd);
                 if (beat.EndsField) break;
                 await stage.ResumeAsync();
                 ShowParty(stage, false);
@@ -294,18 +326,24 @@ public partial class PrologueDirector
     }
 
     /// <summary>Play <paramref name="sequence"/> in the dialogue box over the live field, with the
-    /// camera framed on the party and any story pack that stepped out. A <paramref name="story"/>
+    /// camera framed on the party and any story pack that stepped out, or for a story beat still waits. A <paramref name="story"/>
     /// beat shows the letterbox from its first line to its last; chest, gate and shut-exit lines show
     /// none. With <paramref name="holdFrame"/> the framing stays for the fight's lead-in.</summary>
     private async Task PlayFieldLines(IFieldStage stage, DialogueSequence sequence, bool story = false, bool holdFrame = false)
     {
         if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
         _fieldSequence = sequence;
-        stage.FrameDialogue();
+        stage.FrameDialogue(waiting: story);
         if (story) Letterbox.ShowBars();
-        try { await Dialogue.Play(sequence); }
+        try
+        {
+            await Dialogue.Play(sequence);
+            if (_whiteOut is { } white) await white;
+            await stage.PlayOutAsync();
+        }
         finally
         {
+            _whiteOut = null;
             FlushFieldCues();
             _fieldSequence = null;
             if (story) Letterbox.HideBars();

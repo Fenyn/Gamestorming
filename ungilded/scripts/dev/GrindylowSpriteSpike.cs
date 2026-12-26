@@ -63,7 +63,7 @@ public partial class GrindylowSpriteSpike : SpikeBase
         if (compVisual == null || heroVisual == null) return;
         var body = compVisual.GetNode<BillboardSpriteAnimator>("%Sprite");
         Check("Grindylow draws its own frame",
-            body.Texture?.ResourcePath.EndsWith("/grindylow/base_spear.png") == true);
+            body.Texture?.ResourcePath.Contains("/grindylow/idle_") == true);
         for (float waited = 0; !combat.IsPlayerTurn && waited < TurnWaitSeconds; waited += PollSeconds)
             await WaitSeconds(PollSeconds);
         Check("sewer encounter reaches the first hero turn", combat.IsPlayerTurn);

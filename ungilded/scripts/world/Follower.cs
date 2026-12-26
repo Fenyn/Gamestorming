@@ -90,6 +90,7 @@ public partial class Follower : Node3D
     /// <summary>Put the follower at <paramref name="position"/>, stopped, with no recorded path.</summary>
     public void Teleport(Vector3 position)
     {
+        if (TakePost()) return;
         _crumbs.Clear();
         _leadHeading = Vector2.Zero;
         GlobalPosition = Ground == null ? position : position with { Y = Ground.HeightAt(position) };
@@ -110,6 +111,7 @@ public partial class Follower : Node3D
     /// all three, the leader's own spot.</summary>
     public void PlaceBehind(Vector3 leader, Vector2 facing)
     {
+        if (TakePost()) return;
         var spot = leader;
         if (facing != Vector2.Zero)
         {
@@ -144,6 +146,7 @@ public partial class Follower : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
+        _actor?.Wade(Ground?.IsShallows(GlobalPosition) == true, (float)delta);
         if (Frozen) return;
         if (Target == null || !IsInstanceValid(Target)) { SetMoving(false, 0f); return; }
         var lead = Plane(Target.GlobalPosition);
@@ -152,11 +155,17 @@ public partial class Follower : Node3D
         RecordCorner(lead);
         _targetLast = lead;
         if (lead.DistanceTo(_crumbs.Count > 0 ? _crumbs[^1] : here) >= CrumbSpacing) _crumbs.Add(lead);
+        if (Posted)
+        {
+            WalkToPost((float)delta);
+            return;
+        }
 
         float slack = PathLength(here, lead) - Gap;
-        if (travel < StillDistance || slack <= 0f) { SetMoving(false, 0f); return; }
+        float stride = Stride(travel, slack, (float)delta);
+        if (stride <= 0f) { SetMoving(false, 0f); return; }
 
-        var to = Advance(here, Mathf.Min(travel, slack), lead);
+        var to = Advance(here, stride, lead);
         var at = new Vector3(to.X, GlobalPosition.Y, to.Y);
         if (Ground != null) at.Y = Ground.HeightAt(at);
         GlobalPosition = at;

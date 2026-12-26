@@ -16,7 +16,7 @@ namespace Ungilded.Combat;
 /// events play, so rolls wait here with the Strike or the damage they belong to. A Strike's roll plays with its attack
 /// event, a save or a spell attack with its own damage, and a check or an unhurt save on its own, in engine order.
 /// </summary>
-internal sealed class RollDirector : IDisposable
+internal sealed partial class RollDirector : IDisposable
 {
     /// <summary>The resolved Strike (<see cref="StrikeContext"/>) of an attack event the session plays itself.</summary>
     internal const string StrikeKey = "ungilded.strike";
@@ -31,15 +31,16 @@ internal sealed class RollDirector : IDisposable
         public LogSpot? Spot;
         public StrikeContext? Strike;
         public DamageResult? Damage;
+        public RollDamage? Healing;
         public ICharacter? Source, Target;
         /// <summary>Events the board had played when the engine made the roll.</summary>
         public int Step;
-        public bool Shown, Swung, Spell;
+        public bool Shown, Swung, Spell, DiceThrown;
 
         public DamageResult? Result => Damage ?? (Strike is { Hit: true } ? Strike.DamageResult : null);
         public bool IsStrike => !Spell && Roll is { IsAttack: true, HasDie: true };
         /// <summary>No event of its own will play it.</summary>
-        public bool Loose => !Shown && !IsStrike && !(Result?.TotalDamage > 0);
+        public bool Loose => !Shown && !IsStrike && Healing == null && !(Result?.TotalDamage > 0);
         /// <summary>A Strike whose blow or damage number is still to come.</summary>
         public bool Open => IsStrike && !(Swung && (Strike is not { Hit: true, SuppressDamageDelivery: false } || Result == null));
     }
@@ -68,6 +69,7 @@ internal sealed class RollDirector : IDisposable
     {
         _log.RollObserved -= Note;
         _events.StrikeResolved -= OnStrike;
+        StopWatchingHealing();
         if (GodotObject.IsInstanceValid(_log)) foreach (var entry in _entries) Reveal(entry);
         _entries.Clear();
         _onShow = null;
@@ -76,8 +78,11 @@ internal sealed class RollDirector : IDisposable
     private void Note(CombatRoll roll, string context, LogSpot spot)
         => Add(new Entry { Roll = roll, Context = context, Spot = spot, Target = roll.IsSave ? _find(roll.Prefix[..Math.Max(0, roll.Prefix.IndexOf(':'))]) : null });
 
-    internal void NoteSpell(CombatRoll roll, string context, LogSpot spot, DamageResult? damage)
+    internal void NoteSpell(CombatRoll roll, string context, LogSpot? spot, DamageResult? damage)
         => Add(new Entry { Roll = roll, Context = context, Spot = spot, Damage = damage, Spell = true });
+
+    internal void NoteHeal(CombatRoll roll, string context, ICharacter source, ICharacter target, RollDamage healing)
+        => Add(new Entry { Roll = roll, Context = context, Source = source, Target = target, Healing = healing, Spell = true });
 
     private void Add(Entry entry)
     {
@@ -120,6 +125,8 @@ internal sealed class RollDirector : IDisposable
             return _entries.FirstOrDefault(e => !e.Swung && e.Strike is { } strike && strike.Attacker == evt.Source && strike.Defender == evt.Target
                 && (evt.Degree == null || strike.Degree == evt.Degree)
                 && (evt.Description?.Contains("d20(") != true || evt.Description.Contains($"d20({strike.D20Roll})")));
+        if (evt.Type == BattleEventType.Healed)
+            return _entries.FirstOrDefault(e => e.Healing != null && e.Source == evt.Source && e.Target == evt.Target);
         if (evt.Type != BattleEventType.DamageDealt || evt.Damage == null) return null;
         if (_entries.LastOrDefault(e => ReferenceEquals(e.Result, evt.Damage)) is { } own) return own;
         // Strikes that combine their damage (Double Slice) deliver it in one event after the last of them.
@@ -131,9 +138,12 @@ internal sealed class RollDirector : IDisposable
     internal async Task Before(BattleEvent evt)
     {
         _presenting++;
+        MatchHealing(evt);
         if (evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded or BattleEventType.EncounterEnded)
         {
             await PlayLoose(_ => true, wait: false);
+            _thrown.Clear();
+            _healed.Clear();
             // A turn can end while its last Strike still plays.
             foreach (var entry in _entries.Where(entry => !entry.Shown || _presenting == 1).ToList())
             {
@@ -155,6 +165,7 @@ internal sealed class RollDirector : IDisposable
         if (AiActionPacing.IsActionCue(evt.Type))
         {
             _entries.RemoveAll(entry => entry.Swung);
+            _thrown.Clear();
             // A save made since the last event is this action's, so it waits for the action to play.
             await PlayLoose(entry => entry.Step < _step || !entry.Roll.IsSave && entry.Roll.HasDie, wait: true);
             _dice.Pinned = false;
@@ -172,7 +183,7 @@ internal sealed class RollDirector : IDisposable
         if (Match(evt) is { } match)
         {
             if (evt.Type == BattleEventType.AttackRolled) match.Swung = true;
-            if (evt.Type == BattleEventType.DamageDealt || !match.Open)
+            if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed || !match.Open)
             {
                 _entries.Remove(match);
                 _dice.Pinned = false;
@@ -223,7 +234,7 @@ internal sealed class RollDirector : IDisposable
 
     private async Task Show(Entry entry)
     {
-        var damage = RollDamage.From(entry.Result);
+        var damage = Thrown(entry, entry.Healing ?? RollDamage.From(entry.Result));
         _dice.Pinned = true;
         if (_onShow == entry && _dice.Showing == entry.Roll) _dice.SetDamage(damage);
         else
@@ -236,6 +247,22 @@ internal sealed class RollDirector : IDisposable
         (_onShow, entry.Shown) = (entry, true);
         await _dice.WaitForResultsAsync(_token());
         Reveal(entry);
+    }
+
+    /// <summary>The dice an area has rolled since the last action began, each with its action.</summary>
+    private readonly List<(string Context, IReadOnlyList<DamageDie> Dice)> _thrown = new();
+
+    /// <summary>The damage with its dice, or without them once they have rolled: for this roll, or for another creature
+    /// in the same area when the engine rolled once for all of them.</summary>
+    private RollDamage? Thrown(Entry entry, RollDamage? damage)
+    {
+        if (damage == null || damage.Dice.Count == 0) return damage;
+        bool shared = entry.Healing != null || entry.Roll.IsSave;
+        if (entry.DiceThrown || shared && _thrown.Any(t => t.Context == entry.Context && t.Dice.SequenceEqual(damage.Dice)))
+            return damage with { Dice = Array.Empty<DamageDie>() };
+        entry.DiceThrown = true;
+        if (shared) _thrown.Add((entry.Context, damage.Dice));
+        return damage;
     }
 
     private void Reveal(Entry entry)

@@ -3,18 +3,20 @@ using Godot;
 
 namespace Ungilded.Story.Cutscene;
 
-/// <summary>Brightens the set's sigil (Encounter 4) toward its awake glow.</summary>
+/// <summary>Runs white light along the grooves of the symbol on the wall, on a set or the field.</summary>
 [GlobalClass]
 public partial class SigilCue : StageCue
 {
-    /// <summary>0 keeps the glow, 1 is fully awake.</summary>
+    /// <summary>Share of the grooves the light has filled at the end.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float Strength { get; set; } = 1f;
 
     [Export] public float Seconds { get; set; } = 3f;
 
     public override Task Play(CutsceneSet set)
     {
-        set.Sigil?.Awaken(Strength, Seconds);
+        set.Sigil?.Fill(Strength, Seconds);
         return Task.CompletedTask;
     }
+
+    public override bool PlayOnField(IFieldCast cast) => cast.FillSigil(Strength, Seconds);
 }

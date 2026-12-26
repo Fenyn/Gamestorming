@@ -168,6 +168,7 @@ public partial class CombatScene
             : UiColors.Defeat;
         _projector.Finish();
         bool won = result == PF2e.Core.BattleResult.Team1Wins;
+        Audio.SoundBoard.Instance?.EndFight(won);
         if (ResultBannerEnabled && (won ? VictoryBannerEnabled : DefeatBannerEnabled))
             _victoryBanner.ShowResult(text, color, new CombatResultsView
             {

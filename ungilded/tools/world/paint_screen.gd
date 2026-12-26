@@ -126,6 +126,8 @@ func _build(data: Dictionary) -> Node3D:
 		_set_export(area, "Stairs", e.stairs)
 		_set_export(area, "Gate", e.get("gate", ""))
 		_set_export(area, "Keyed", e.get("keyed", false))
+		_set_export(area, "Door", e.get("door", ""))
+		_set_export(area, "DoorSide", e.get("door_side", -1))
 	var spot_shapes := {}
 	for s in data.spots:
 		var size: Vector2i = s.size
@@ -212,6 +214,8 @@ func _add_props(root: Node3D, data: Dictionary) -> void:
 		_add(props, mark, root)
 		_set_export(mark, "Kind", p.kind)
 		_set_export(mark, "Side", p.side)
+		if p.detail != "":
+			_set_export(mark, "Detail", p.detail)
 		number += 1
 
 
@@ -253,7 +257,24 @@ func _paint_cells(cells: GridMap, data: Dictionary) -> void:
 				item = ScreenText.ITEM_OF[c]
 				if ScreenText.RAMP_ORIENT.has(c):
 					orient = ScreenText.RAMP_ORIENT[c]
+			else:
+				item = _paving_under_door(data, x, z, c)
 			cells.set_cell_item(Vector3i(x, _level_at(data, x, z), z), item, orient)
+
+
+## A door in a town stands on the paving round it. Any other letter stands on plain floor.
+func _paving_under_door(data: Dictionary, x: int, z: int, letter: String) -> int:
+	var is_door: bool = data.exits.any(func(e: Dictionary) -> bool: return e.id == letter and e.get("door", "") != "")
+	if not is_door:
+		return FLOOR_ITEM
+	for way: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
+		var at := Vector2i(x, z) + way
+		if at.y < 0 or at.y >= data.rows.size() or at.x < 0 or at.x >= data.rows[at.y].length():
+			continue
+		var c: String = data.rows[at.y][at.x]
+		if c in [",", ":", "o"]:
+			return ScreenText.ITEM_OF[c]
+	return FLOOR_ITEM
 
 
 func _tile_positions(data: Dictionary) -> Dictionary:

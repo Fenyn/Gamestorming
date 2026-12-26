@@ -33,9 +33,23 @@ public sealed record CombatSetup
     /// <summary>Enemy-team combatants (team 2) with their starting grid anchors.</summary>
     public List<(ICharacter Unit, PF2eVec Pos)> Enemies { get; init; } = new();
 
+    /// <summary>The creature whose sprite an enemy wears instead of its own.</summary>
+    public Dictionary<ICharacter, string> ArtNames { get; init; } = new();
+
     /// <summary>Team-1 combatants the player does not command: AI-run allies who fight beside the
     /// party but are not in it, and never count toward its defeat check.</summary>
     public List<(ICharacter Unit, PF2eVec Pos)> Allies { get; init; } = new();
+
+    /// <summary>Who starts the fight on whose back. A mount that is in none of the lists above joins its rider's side and acts
+    /// on its rider's turn.</summary>
+    public List<(ICharacter Rider, ICharacter Mount)> Mounts { get; init; } = new();
+
+    /// <summary>Enemies that lie in wait start hidden where the board has what they hide in (<see cref="PF2e.Utilities.LurkRules"/>).
+    /// Freeplay turns it on.</summary>
+    public bool EnemiesLurk { get; init; }
+
+    /// <summary>The finds of the room the fight is in that show as used up.</summary>
+    public IReadOnlyCollection<string> UsedFinds { get; init; } = System.Array.Empty<string>();
 
     /// <summary>How carefully the units in <see cref="Allies"/> fight.</summary>
     public AllyAiRules AllyAi { get; init; } = AllyAiRules.Default;
@@ -57,6 +71,12 @@ public sealed record CombatSetup
     /// mis-dressed map, never a crash.
     /// </summary>
     public string? BiomeId { get; init; }
+
+    /// <summary>The look the board is lit by (<see cref="Ungilded.Terrain.TerrainStage.LookId"/>), or empty for the biome's own.</summary>
+    public string LookId { get; init; } = "";
+
+    /// <summary>The fight's music, a score of the sound bank.</summary>
+    public string Music { get; init; } = "battle";
 
     /// <summary>
     /// Board width. With a <see cref="Layout"/> the layout's own width wins (an authored value that
@@ -98,6 +118,10 @@ public sealed record CombatSetup
     /// <summary>A successful Recall Knowledge does not use up the actor's attempt on that species,
     /// so the actor can study it again for the next fact. A failed check still does.</summary>
     public bool RecallAfterSuccess { get; init; }
+
+    /// <summary>Leave Recall Knowledge out of the heroes' commands and show every enemy number. The Prologue's Story
+    /// fights do. Chapter 1 turns the command and the hidden numbers on together.</summary>
+    public bool NoRecallKnowledge { get; init; }
 
     /// <summary>When every party member and every foe is down, the rounds go on while a party member is dying or has
     /// persistent damage (<c>EncounterOutcome.DownedRoundsGoOn</c>); then the fight is a loss if every party member is

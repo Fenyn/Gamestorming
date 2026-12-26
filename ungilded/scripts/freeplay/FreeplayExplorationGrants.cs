@@ -24,7 +24,7 @@ public static class FreeplayExplorationGrants
         var lines = new List<string>();
         var ids = records.Select(r => r.SpellId).ToHashSet();
         if (ids.Contains("detect-magic")) lines.Add(HasMagic(node.Kind) ? "Detect Magic: magic here" : "Detect Magic: no magic");
-        if (ids.Contains("know-the-way")) lines.Add($"Know the Way: exit in {NodesToExit(run.Step)}");
+        if (ids.Contains("know-the-way")) lines.Add($"Know the Way: exit in {run.Dungeon?.CurrentRoom.Depth ?? NodesToExit(run.Step)}");
         return lines;
     }
 }

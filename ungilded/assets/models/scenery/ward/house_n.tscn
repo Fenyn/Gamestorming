@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_foot.res" id="1_4v7sx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_floor_0.res" id="2_0pej1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_floor_1.res" id="3_e0ccn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_floor_2.res" id="4_3eodd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_floor_3.res" id="5_skqge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_floor_4.res" id="6_k41u6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_n_roof.res" id="7_0w6rc"]
+
+[node name="HouseN" type="Node3D" unique_id=1652236964]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=1218854986]
+unique_name_in_owner = true
+mesh = ExtResource("1_4v7sx")
+
+[node name="floor_0" type="MeshInstance3D" parent="." unique_id=603588358]
+unique_name_in_owner = true
+mesh = ExtResource("2_0pej1")
+
+[node name="floor_1" type="MeshInstance3D" parent="." unique_id=645637976]
+unique_name_in_owner = true
+mesh = ExtResource("3_e0ccn")
+
+[node name="floor_2" type="MeshInstance3D" parent="." unique_id=553756754]
+unique_name_in_owner = true
+mesh = ExtResource("4_3eodd")
+
+[node name="floor_3" type="MeshInstance3D" parent="." unique_id=662057465]
+unique_name_in_owner = true
+mesh = ExtResource("5_skqge")
+
+[node name="floor_4" type="MeshInstance3D" parent="." unique_id=85627005]
+unique_name_in_owner = true
+mesh = ExtResource("6_k41u6")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=2014127626]
+unique_name_in_owner = true
+mesh = ExtResource("7_0w6rc")

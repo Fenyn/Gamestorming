@@ -38,6 +38,14 @@ public partial class ScreenExit : Area3D
     /// <c>key</c> word.</summary>
     [Export] public bool Keyed { get; set; }
 
+    /// <summary>"door" or "hatch" for one the party goes through into a map on another floor. It names the sounds too:
+    /// door_open and door_shut, or hatch. Written from the exit line's <c>door</c> or <c>hatch</c> word.</summary>
+    [Export] public string Door { get; set; } = "";
+
+    /// <summary>The side of the tile the door is on: 0 north, 1 east, 2 south, 3 west. The party comes in facing away from it.
+    /// -1 takes the first wall beside the tile.</summary>
+    [Export] public int DoorSide { get; set; } = -1;
+
     /// <summary>True when this exit leaves the field instead of leading to a screen.</summary>
     public bool LeavesField => TargetScreen == LeaveTarget;
 

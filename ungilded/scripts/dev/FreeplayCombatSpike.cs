@@ -20,7 +20,7 @@ public partial class FreeplayCombatSpike : SpikeBase
         var path = ProjectSettings.GlobalizePath(SavePath);
         new FreeplaySave(path).Write(new FreeplayProgress());
         var director = FreeplayScene.Instantiate<FreeplayDirector>(); director.SavePath = SavePath; AddChild(director);
-        director.Session.Start(1701); director.Save(); director.ShowRun();
+        director.StartDungeon(1701); director.Save();
         var prior = CombatPacing.Config;
         CombatPacing.Config = new() { PauseBetweenSteps = 0, PreActionPause = 0,
             MinPostStrikeDelay = 0, EnemyTurnTransitionDelay = 0, MovementSpeed = 20 };
@@ -33,8 +33,7 @@ public partial class FreeplayCombatSpike : SpikeBase
                 var session = director.Session;
                 int levelBefore = session.Run.Level, partyXpBefore = session.Run.Experience;
                 int pointsBefore = session.Progress.Points, rosterXpBefore = session.Run.BankedExperience, goldBefore = session.Run.Gold;
-                director.Travel(session.Run.Frontier.First(n => n.Kind == FreeplayNodeKind.Battle).Id);
-                Check($"fight {fight + 1} hosted combat opens", director.ActiveCombat != null);
+                Check($"fight {fight + 1} hosted combat opens", await director.MeetMonsters());
                 director.ActiveCombat!.SetAllPlayerAi(true);
                 var deadline = DateTime.UtcNow.AddSeconds(TimeoutSeconds);
                 while (session.Run.PendingOutcome == null && DateTime.UtcNow < deadline)
@@ -99,7 +98,7 @@ public partial class FreeplayCombatSpike : SpikeBase
                 Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = false, Position = click });
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 Check($"fight {fight + 1} result click dismisses the banner", !banner.Visible);
-                Check($"fight {fight + 1} reward commits once", session.Run.PendingOutcome == null && session.Run.CurrentResolved);
+                Check($"fight {fight + 1} reward commits once", session.Run.PendingOutcome == null && (session.Run.CurrentResolved || session.Run.Dungeon!.Here.Cleared));
                 Check($"fight {fight + 1} awarded gains match its displayed rewards", !won || reward != null
                     && session.Progress.Points == pointsBefore + reward.Points
                     && session.Run.BankedExperience == rosterXpBefore + reward.RosterXp && session.Run.Gold == goldBefore + reward.Gold);
@@ -123,31 +122,25 @@ public partial class FreeplayCombatSpike : SpikeBase
         }
     }
 
-    /// <summary>Press the battle on the map: the loading screen covers the map while the board builds, then the fight opens on it.</summary>
-    private async Task OpenFromMap(FreeplayDirector director)
+    /// <summary>The party touches the monsters of a room and the fight opens on that room.</summary>
+    private async Task OpenFromRoom(FreeplayDirector director)
     {
-        var frontier = director.Session.Run.Frontier;
-        var screen = director.GetNode<CanvasLayer>("%FreeplayUI");
-        director.GetNode<FreeplayMap>("%WorldMap").GetChild<Button>(frontier.IndexOf(frontier.First(n => n.Kind == FreeplayNodeKind.Battle)))
-            .EmitSignal(Button.SignalName.Pressed);
-        Check("a battle pressed on the map brings up the loading screen while its board builds", LoadingScreen.Current != null && ModalStack.Instance!.IsOpen);
-        var deadline = DateTime.UtcNow.AddSeconds(TimeoutSeconds);
-        while ((screen.Visible || LoadingScreen.Current != null) && DateTime.UtcNow < deadline) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        bool met = await director.MeetMonsters();
         var combat = director.ActiveCombat!;
-        Check("the fight then opens on that board and takes input", !screen.Visible && combat.Visible && combat.Session != null
-            && combat.GetNode<Terrain.TerrainStage>("%TerrainStage").Layout == combat.Session.MapLayout && LoadingScreen.Current == null);
+        Check("touching the monsters opens the fight on the room and takes input", met && !director.GetNode<CanvasLayer>("%FreeplayUI").Visible
+            && combat.GetNode<Terrain.TerrainStage>("%TerrainStage").Layout == combat.Session!.MapLayout && LoadingScreen.Current == null);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
     }
 
-    /// <summary>A fresh run on the seed whose first stop is a battle; abandon it from the Esc menu
+    /// <summary>A fresh run; abandon it from the Esc menu
     /// mid-fight through the menu's own buttons.</summary>
     private async Task CheckPauseAbandon(FreeplayDirector director)
     {
         var session = director.Session;
-        if (session.Progress.Run != null) session.Abandon();
-        session.Start(1701); director.Save(); director.ShowRun();
+        if (session.Progress.Run != null) { await director.FieldOpen(); session.Abandon(); director.ShowCamp(); }
+        director.StartDungeon(1701); director.Save();
         int points = session.Progress.Points;
-        await OpenFromMap(director);
+        await OpenFromRoom(director);
         var menu = PauseMenu.Instance!;
         Check("the pause menu offers Abandon run during a freeplay fight", menu.AbandonRun != null);
         menu.Open();

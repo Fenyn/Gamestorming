@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/FindPanel.cs" id="panel"]
+[ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/find_cell.tscn" id="cell"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/find_head.tscn" id="head"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dice_roll_panel.tscn" id="dice"]
+
+[node name="FindPanel" type="CanvasLayer"]
+layer = 20
+script = ExtResource("panel")
+CellScene = ExtResource("cell")
+HeadScene = ExtResource("head")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Box" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_right = -72.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Box"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Rows" type="VBoxContainer" parent="Root/Box/Margin"]
+theme_override_constants/separation = 10
+
+[node name="Top" type="HBoxContainer" parent="Root/Box/Margin/Rows"]
+
+[node name="FindName" type="Label" parent="Root/Box/Margin/Rows/Top"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+
+[node name="Dc" type="Label" parent="Root/Box/Margin/Rows/Top"]
+unique_name_in_owner = true
+mouse_filter = 0
+tooltip_text = "A hero who fails can't try this again on this floor. A critical failure makes noise, and noise makes wandering monsters more likely."
+theme_override_font_sizes/font_size = 22
+
+[node name="Ways" type="GridContainer" parent="Root/Box/Margin/Rows"]
+unique_name_in_owner = true
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+
+[node name="Leave" type="Button" parent="Root/Box/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+theme_override_font_sizes/font_size = 18
+text = "Leave it"
+
+[node name="Dice" parent="Root" instance=ExtResource("dice")]
+unique_name_in_owner = true
+offset_left = -296.0
+offset_right = 296.0

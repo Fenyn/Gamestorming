@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The boys see the dire wolf the first time they enter its den.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "By the gods, that wolf stands as tall as I do."
+Emotion = 11
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "It could bite clean through your shield and through the arm behind it. We should not go near."
+Emotion = 2
+
+[resource]
+script = ExtResource("1_seq")
+Id = "a_wolf"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

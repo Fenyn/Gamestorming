@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_ks0ou"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/rooms_nature_atlas.res" id="2_xa60u"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_rooms_swampwood.res" id="3_ejf7s"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ks0ou")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_xa60u")
+shader_parameter/palette = ExtResource("3_ejf7s")
+shader_parameter/shade_steps = null

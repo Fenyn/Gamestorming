@@ -36,7 +36,7 @@ public partial class OrbitCameraRig
     public void FrameDialogue(IReadOnlyList<Vector3> figures)
     {
         FrameDialogue();
-        if (figures.Count < 2) return;
+        if (figures.Count < 2 || HoldsRoom) return;
         var centre = Vector3.Zero;
         foreach (var point in figures) centre += point;
         centre /= figures.Count;
@@ -51,6 +51,66 @@ public partial class OrbitCameraRig
         _hold = centre + Vector3.Up * FollowPivotHeight + down * (GroupDropPerMetre * distance);
         _holdEases = true;
     }
+
+    /// <summary>Frame a dialogue on <paramref name="point"/> from <paramref name="distance"/> metres.</summary>
+    public void FrameDialogue(Vector3 point, float distance)
+    {
+        FrameDialogue();
+        BlendDistance(distance);
+        _pushIn = 0f;
+        _hold = point;
+        _holdEases = true;
+    }
+
+    /// <summary>Show a dialogue on <paramref name="point"/> from <paramref name="distance"/> metres and
+    /// <paramref name="pitch"/> degrees up, with no move on the way, then close in by <paramref name="pushIn"/> metres a
+    /// second.</summary>
+    public void CutDialogue(Vector3 point, float distance, float pitch, float pushIn = 0f)
+    {
+        FrameDialogue();
+        _glideTween?.Kill();
+        _distanceTween?.Kill();
+        _pitchTween?.Kill();
+        _pitchBeforeDialogue ??= _pitch;
+        _pitch = pitch;
+        _distance = distance;
+        _hold = point;
+        _holdEases = true;
+        _pushIn = pushIn;
+        GlobalPosition = point;
+        Compose(DialogueComposeShift, 0);
+        UpdateCameraPose();
+    }
+
+    private Tween? _glideTween;
+
+    /// <summary>Move from the picture now shown to the one <see cref="CutDialogue"/> would show, over <paramref name="seconds"/>, slowly at
+    /// both ends, and hold there.</summary>
+    public void GlideDialogue(Vector3 point, float distance, float pitch, float seconds)
+    {
+        if (!DialogueFramed || seconds <= 0f) { CutDialogue(point, distance, pitch); return; }
+        _glideTween?.Kill();
+        _distanceTween?.Kill();
+        _pitchTween?.Kill();
+        _pitchBeforeDialogue ??= _pitch;
+        _pushIn = 0f;
+        _holdEases = false;
+        var (from, fromDistance, fromPitch) = (GlobalPosition, _distance, _pitch);
+        _hold = from;
+        _glideTween = CreateTween();
+        _glideTween.TweenMethod(Callable.From<float>(share =>
+        {
+            _hold = GlobalPosition = from.Lerp(point, share);
+            _distance = Mathf.Lerp(fromDistance, distance, share);
+            _pitch = Mathf.Lerp(fromPitch, pitch, share);
+            UpdateCameraPose();
+        }), 0f, 1f, seconds).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+    }
+
+    /// <summary>Metres at which a cut stops closing in.</summary>
+    [Export] public float PushInClosest { get; set; } = 2f;
+
+    private float _pushIn;
 
     /// <summary>Move the pivot and the camera <paramref name="share"/> of the way toward
     /// <paramref name="point"/> over <paramref name="seconds"/> and hold there. The task ends with
@@ -87,11 +147,13 @@ public partial class OrbitCameraRig
     /// step has the pivot again. A push still moving ends where it is.</summary>
     public void ReleaseHold()
     {
+        _glideTween?.Kill();
         if (_pushTween?.IsValid() == true) _pushTween.Kill();
         _pushTween = null;
         _pushDone?.TrySetResult();
         _pushDone = null;
         _hold = null;
+        _pushIn = 0f;
         if (!_pushed) return;
         _pushed = false;
         SetDolly(_dollyBeforePush);
@@ -102,6 +164,7 @@ public partial class OrbitCameraRig
     private bool HoldStep(double delta)
     {
         if (_hold is not { } point) return false;
+        if (_pushIn > 0f) SetDistance(Mathf.Max(PushInClosest, _distance - _pushIn * (float)delta));
         if (_holdEases) GlobalPosition = GlobalPosition.Lerp(point, Ease(delta, FollowHalfLifeSeconds));
         return true;
     }

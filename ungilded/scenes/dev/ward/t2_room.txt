@@ -1,0 +1,17 @@
+screen: t2_room
+biome: sewer
+seed: 72902
+start: A
+yaw: 0
+floor: 1
+exit: A -> t1_yard:A door s
+exit: B -> t1_yard:B hatch s
+
+############
+#..........#
+#..........#
+#..........#
+#..........#
+#..........#
+#.A....B...#
+############

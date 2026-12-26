@@ -1,0 +1,61 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_1.png" id="sit_drink_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_2.png" id="sit_drink_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_3.png" id="sit_drink_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_4.png" id="sit_drink_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_5.png" id="sit_drink_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_6.png" id="sit_drink_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_7.png" id="sit_drink_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_8.png" id="sit_drink_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_9.png" id="sit_drink_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/sit_drink_10.png" id="sit_drink_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_1.png" id="stand_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_2.png" id="stand_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_3.png" id="stand_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_4.png" id="stand_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_5.png" id="stand_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/stand_up_6.png" id="stand_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/townsfolk_3/walk_12.png" id="walk_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.20, "texture": ExtResource("stand_1")}, {"duration": 2.20, "texture": ExtResource("stand_2")}, {"duration": 2.20, "texture": ExtResource("stand_3")}, {"duration": 2.20, "texture": ExtResource("stand_4")}, {"duration": 2.20, "texture": ExtResource("stand_5")}, {"duration": 2.20, "texture": ExtResource("stand_6")}, {"duration": 2.20, "texture": ExtResource("stand_7")}, {"duration": 2.20, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.60, "texture": ExtResource("sit_drink_1")}, {"duration": 1.10, "texture": ExtResource("sit_drink_2")}, {"duration": 1.00, "texture": ExtResource("sit_drink_3")}, {"duration": 1.10, "texture": ExtResource("sit_drink_4")}, {"duration": 1.30, "texture": ExtResource("sit_drink_5")}, {"duration": 3.40, "texture": ExtResource("sit_drink_6")}, {"duration": 1.10, "texture": ExtResource("sit_drink_7")}, {"duration": 1.00, "texture": ExtResource("sit_drink_8")}, {"duration": 1.10, "texture": ExtResource("sit_drink_9")}, {"duration": 2.30, "texture": ExtResource("sit_drink_10")}],
+"loop": true,
+"name": &"sit_drink",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("stand_up_1")}, {"duration": 0.90, "texture": ExtResource("stand_up_2")}, {"duration": 0.90, "texture": ExtResource("stand_up_3")}, {"duration": 0.90, "texture": ExtResource("stand_up_4")}, {"duration": 0.90, "texture": ExtResource("stand_up_5")}, {"duration": 1.50, "texture": ExtResource("stand_up_6")}],
+"loop": false,
+"name": &"stand_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.64, "texture": ExtResource("walk_1")}, {"duration": 0.64, "texture": ExtResource("walk_2")}, {"duration": 0.64, "texture": ExtResource("walk_3")}, {"duration": 0.64, "texture": ExtResource("walk_4")}, {"duration": 0.64, "texture": ExtResource("walk_5")}, {"duration": 0.64, "texture": ExtResource("walk_6")}, {"duration": 0.64, "texture": ExtResource("walk_7")}, {"duration": 0.64, "texture": ExtResource("walk_8")}, {"duration": 0.64, "texture": ExtResource("walk_9")}, {"duration": 0.64, "texture": ExtResource("walk_10")}, {"duration": 0.64, "texture": ExtResource("walk_11")}, {"duration": 0.64, "texture": ExtResource("walk_12")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

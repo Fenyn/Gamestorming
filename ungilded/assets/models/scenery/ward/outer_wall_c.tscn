@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/outer_wall_c_foot.res" id="1_0d6gk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/outer_wall_c_low.res" id="2_h3dm7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/outer_wall_c_high.res" id="3_yxgin"]
+
+[node name="OuterWallC" type="Node3D" unique_id=1133350762]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=596059580]
+unique_name_in_owner = true
+mesh = ExtResource("1_0d6gk")
+
+[node name="low" type="MeshInstance3D" parent="." unique_id=910383609]
+unique_name_in_owner = true
+mesh = ExtResource("2_h3dm7")
+
+[node name="high" type="MeshInstance3D" parent="." unique_id=908330534]
+unique_name_in_owner = true
+mesh = ExtResource("3_yxgin")

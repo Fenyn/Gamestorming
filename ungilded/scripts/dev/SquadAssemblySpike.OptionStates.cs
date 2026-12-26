@@ -26,6 +26,7 @@ public partial class SquadAssemblySpike
         screen.ShowEquipment("player", FreeplayEquipmentSlot.Weapon); await OptionCapture("equipment_weapons");
         screen.ShowEquipment("fenwick", FreeplayEquipmentSlot.Armor); await OptionCapture("equipment_armor");
         screen.Embark();
+        Check("the dungeon opens", await screen.FieldOpen());
         var run = screen.Session.Run;
         run.Gold = 0;
         run.Current = new(8701, FreeplayNodeKind.Merchant, 1, "forest", "");

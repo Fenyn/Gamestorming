@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonPerson.cs" id="person"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_hero_actor.tscn" id="actor"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.5, 1.2, 0.4)
+
+[node name="Model" type="Node3D"]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+CueHeight = 1.65
+
+[node name="Person" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("person")
+ActorScene = ExtResource("actor")
+SpritePath = "res://assets/sprites/npcs/dungeon_trainer/sprite.tres"
+Faces = Array[StringName]([&"aldric", &"josen", &"arkus", &"sera", &"wynn"])
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("body")

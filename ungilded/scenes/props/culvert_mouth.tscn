@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+; The mouth a wide channel runs into or out of: a stone headwall in the channel, open to the dark.
+; Origin on the wall face, level with the walkway beside the channel; the front faces -Z.
+; The shades darken what lies further in, the water with it, down to black at the back.
+
+[ext_resource type="PackedScene" path="res://assets/models/props/culvert_mouth.glb" id="1_mouth"]
+
+[sub_resource type="StandardMaterial3D" id="dark_mat"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.01, 0.012, 0.016, 1)
+
+[sub_resource type="QuadMesh" id="dark_quad"]
+material = SubResource("dark_mat")
+size = Vector2(2.5, 1.88)
+
+[sub_resource type="StandardMaterial3D" id="shade_mat"]
+render_priority = 3
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.01, 0.012, 0.016, 0.45)
+
+[sub_resource type="QuadMesh" id="shade_quad"]
+material = SubResource("shade_mat")
+size = Vector2(2.4, 1.85)
+
+[node name="CulvertMouth" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_mouth")]
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56, -0.02)
+cast_shadow = 0
+mesh = SubResource("dark_quad")
+
+[node name="Shade1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.575, -0.4)
+cast_shadow = 0
+mesh = SubResource("shade_quad")
+
+[node name="Shade2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.575, -0.27)
+cast_shadow = 0
+mesh = SubResource("shade_quad")
+
+[node name="Shade3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.575, -0.14)
+cast_shadow = 0
+mesh = SubResource("shade_quad")

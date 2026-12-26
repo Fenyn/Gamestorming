@@ -88,7 +88,8 @@ public partial class TutorialPopup
         var bounds = full.Intersection(screen);
         _dim.SetCutout(marksOnly ? null : _quads, tip.Request.Dimmed && !marksOnly);
         _panel.Size = _panel.CustomMinimumSize;
-        var layout = TipPlacement.Place(space, bounds, _clear, bounds.GetCenter(), _panel.Size, PointerLength, PointerInset);
+        var layout = TipPlacement.Place(space, bounds, _clear, bounds.GetCenter(), _panel.Size, PointerLength, PointerInset,
+            tip.Request.Beside);
         _panel.Position = layout.BoxPosition;
         _placed = true;
         var box = new Rect2(layout.BoxPosition, _panel.Size);

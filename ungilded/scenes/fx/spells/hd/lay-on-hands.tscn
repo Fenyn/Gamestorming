@@ -471,7 +471,7 @@ _data = {
 &"play": SubResource("Animation_66ii4")
 }
 
-[node name="LayOnHands" type="Node3D" unique_id=259920517 node_paths=PackedStringArray("Effect")]
+[node name="LayOnHands" type="Node3D" unique_id=124460032 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_koyi3")
 Family = "lay-on-hands"
 Effect = NodePath("Effect")
@@ -483,36 +483,36 @@ FlashSeconds = 0.2
 Veil = 0.5
 Lifetime = 1.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=239211029]
+[node name="Effect" type="Node3D" parent="." unique_id=956375774]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1147559928]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1096012021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_rh3ir")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_sgskv")
 
-[node name="Descent" type="MeshInstance3D" parent="Effect" unique_id=1793547157]
+[node name="Descent" type="MeshInstance3D" parent="Effect" unique_id=1601116898]
 material_override = SubResource("ShaderMaterial_vh6ry")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_7js7f")
 
-[node name="Rays" type="MeshInstance3D" parent="Effect" unique_id=239199687]
+[node name="Rays" type="MeshInstance3D" parent="Effect" unique_id=65609830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 material_override = SubResource("ShaderMaterial_0g1ds")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_dmscn")
 
-[node name="Palm" type="MeshInstance3D" parent="Effect" unique_id=1646436404]
+[node name="Palm" type="MeshInstance3D" parent="Effect" unique_id=1079854204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 material_override = SubResource("ShaderMaterial_lyhs1")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_4gj3i")
 
-[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=145640721]
+[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=547973596]
 material_override = SubResource("ShaderMaterial_4shu1")
 emitting = false
 amount = 1
@@ -528,14 +528,14 @@ draw_pass_1 = SubResource("QuadMesh_7u65i")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Ring" type="MeshInstance3D" parent="Effect" unique_id=70351304]
+[node name="Ring" type="MeshInstance3D" parent="Effect" unique_id=1933619340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = SubResource("ShaderMaterial_0siws")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ep8kt")
 
-[node name="Fall" type="GPUParticles3D" parent="Effect" unique_id=535559826]
+[node name="Fall" type="GPUParticles3D" parent="Effect" unique_id=1739365344]
 material_override = SubResource("ShaderMaterial_tmojf")
 emitting = false
 amount = 30
@@ -551,14 +551,14 @@ draw_pass_1 = SubResource("QuadMesh_c1hsp")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Ripple" type="MeshInstance3D" parent="Effect" unique_id=717991118]
+[node name="Ripple" type="MeshInstance3D" parent="Effect" unique_id=980330633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 material_override = SubResource("ShaderMaterial_apwue")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_hxlac")
 
-[node name="Burst" type="GPUParticles3D" parent="Effect" unique_id=502777510]
+[node name="Burst" type="GPUParticles3D" parent="Effect" unique_id=1499355452]
 material_override = SubResource("ShaderMaterial_ooifm")
 emitting = false
 amount = 22
@@ -575,12 +575,12 @@ draw_pass_1 = SubResource("QuadMesh_rn2cd")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Warmth" type="OmniLight3D" parent="Effect" unique_id=493394396]
+[node name="Warmth" type="OmniLight3D" parent="Effect" unique_id=115111111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.4)
 light_color = Color(1, 0.8, 0.4, 1)
 light_energy = 0.0
 omni_range = 3.2
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1055858819]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1693800895]
 libraries/ = SubResource("AnimationLibrary_2htxm")

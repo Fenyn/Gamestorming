@@ -22,6 +22,7 @@ public partial class BoardPlates : Node
     [Export] public float SwarmPlateDrop { get; set; } = 16f;
 
     private readonly Dictionary<WorldHpBar, float> _dropped = new();
+    private readonly Dictionary<WorldHpBar, WorldHpBar> _carrying = new();
     private readonly HashSet<UnitVisual3D> _inSwarm = new();
     private readonly List<Vector4> _crowd = new();
     private readonly List<Rect2> _taken = new();
@@ -61,11 +62,13 @@ public partial class BoardPlates : Node
         _taken.Clear();
         _visiblePlates.Clear();
         _hpPlates.Clear();
+        _carrying.Clear();
         foreach (var visual in Board.Units.Values)
         {
             var bar = visual.HpPlate;
-            if (bar.IsVisibleInTree() && !camera.IsPositionBehind(bar.GlobalPosition))
+            if (!visual.Ridden && bar.IsVisibleInTree() && !camera.IsPositionBehind(bar.GlobalPosition))
                 _hpPlates.Add((ZoomScale.Depth(camera, bar.GlobalPosition), bar));
+            if (visual.Carrier is { } mount) _carrying[bar] = mount.HpPlate;
             if (visual.Plate.PlateVisible) _visiblePlates.Add(visual.Plate);
         }
         ShareSpaces(camera);
@@ -97,6 +100,7 @@ public partial class BoardPlates : Node
         foreach (var (_, bar) in _hpPlates)
         {
             bool dropped = _dropped.TryGetValue(bar, out float start);
+            if (_carrying.ContainsKey(bar)) start = bar.ScreenRect(camera, 0).Size.Y;
             float nudge = start;
             var rect = bar.ScreenRect(camera, nudge);
             for (int step = 1; step <= NudgeSteps && Overlaps(rect); step++)
@@ -106,6 +110,11 @@ public partial class BoardPlates : Node
             }
             if (!Mathf.IsEqualApprox(bar.Nudge, nudge)) bar.SetNudge(nudge, camera);
             _taken.Add(rect);
+            if (!_carrying.TryGetValue(bar, out var under)) continue;
+            // The mount's plate hangs directly under its rider's, so the two read as one pair.
+            under.RestPosition = under.GetParent<Node3D>().ToLocal(bar.GetParent<Node3D>().ToGlobal(bar.RestPosition));
+            under.SetNudge(nudge - rect.Size.Y, camera);
+            _taken.Add(under.ScreenRect(camera, under.Nudge));
         }
     }
 

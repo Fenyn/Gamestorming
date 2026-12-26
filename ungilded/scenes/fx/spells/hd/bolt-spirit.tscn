@@ -117,28 +117,28 @@ _data = {
 &"play": SubResource("Animation_edn4m")
 }
 
-[node name="SpiritBolt" type="Node3D" unique_id=650716892 node_paths=PackedStringArray("Animation")]
+[node name="SpiritBolt" type="Node3D" unique_id=1643864338 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_teu6o")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1839424157]
+[node name="Effect" type="Node3D" parent="." unique_id=1599572481]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=2137827804]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1240037544]
 
-[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=507754317]
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=1520778902]
 material_override = SubResource("ShaderMaterial_viiek")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_vo4fu")
 
-[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=1524150475]
+[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=1849155905]
 material_override = SubResource("ShaderMaterial_mwy46")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_cvqsu")
 
-[node name="Head0Shed" type="GPUParticles3D" parent="Effect/Head0" unique_id=22841586]
+[node name="Head0Shed" type="GPUParticles3D" parent="Effect/Head0" unique_id=512645390]
 material_override = SubResource("ShaderMaterial_b604f")
 emitting = false
 amount = 22
@@ -152,5 +152,5 @@ draw_pass_1 = SubResource("QuadMesh_c7f0a")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=474681682]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=413902333]
 libraries/ = SubResource("AnimationLibrary_cx0ao")

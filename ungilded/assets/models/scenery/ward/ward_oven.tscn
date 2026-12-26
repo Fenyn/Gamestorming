@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ward_oven.res" id="1_36sca"]
+
+[node name="WardOven" type="Node3D" unique_id=594844237]
+
+[node name="oven" type="MeshInstance3D" parent="." unique_id=629496298]
+unique_name_in_owner = true
+mesh = ExtResource("1_36sca")

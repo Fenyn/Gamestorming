@@ -63,7 +63,8 @@ public static class PrologueMaps
         2 => Encounter2(),
         3 => Encounter3(),
         4 => Encounter4(),
-        _ => throw new System.ArgumentOutOfRangeException(nameof(number), number, "The Prologue has encounters 1 to 4."),
+        5 => WaveFights.FirstUndead.Battle(),
+        _ => throw new System.ArgumentOutOfRangeException(nameof(number), number, "The Prologue has encounters 1 to 5."),
     };
 
     /// <summary>Tunnel rhythm: a rib every <see cref="RibPeriod"/> tiles along x, at the columns

@@ -11,6 +11,31 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName IdleAnimation { get; set; } = "";
     /// <summary>Empty or unavailable means keep the idle clip while moving.</summary>
     [Export] public StringName MoveAnimation { get; set; } = "";
+    /// <summary>Seconds to cross one square in <see cref="MoveAnimation"/>, so a planted foot stays in place on the
+    /// board. Zero uses the usual pace. A push never plays the walk and keeps the usual pace.</summary>
+    [Export] public float MoveStepSeconds { get; set; }
+    /// <summary>Clip that takes the place of <see cref="MoveAnimation"/> in deep water. Empty keeps the walk.</summary>
+    [Export] public StringName SwimAnimation { get; set; } = "";
+    /// <summary>Rows by which a flier is drawn higher in <see cref="MoveAnimation"/> than in the idle, for wings that beat
+    /// down past its feet. The body rises and sinks by them over a moment.</summary>
+    [Export] public int MoveRisePixels { get; set; }
+    /// <summary>Optional non-looping clip from the walk to the idle. It starts from picture <see cref="StopFrom"/> of
+    /// <see cref="MoveAnimation"/>, counted from 0, and a Stride is timed to end there.</summary>
+    [Export] public StringName StopAnimation { get; set; } = "";
+    [Export] public int StopFrom { get; set; }
+    /// <summary>Optional non-looping clip in which the weapons go away at the start of a walk. It leads into picture
+    /// <see cref="StowTo"/> of <see cref="MoveAnimation"/>, counted from 0, and runs backwards when the walk ends.</summary>
+    [Export] public StringName StowAnimation { get; set; } = "";
+    [Export] public int StowTo { get; set; }
+    /// <summary>Optional clip of the body standing with its weapons away, shown for a moment after a walk before they come out.</summary>
+    [Export] public StringName StowedAnimation { get; set; } = "";
+
+    /// <summary>Ending of the walk, stow and stowed clips drawn with a torch arm raised, such as walk_torch.</summary>
+    private const string TorchSuffix = "_torch";
+
+    /// <summary><paramref name="clip"/> drawn with a torch arm raised, or the clip itself where the art has none.</summary>
+    public StringName TorchClip(StringName clip)
+        => !clip.IsEmpty && ViewClip(clip, TorchSuffix) is var torch && Frames?.HasAnimation(torch) == true ? torch : clip;
     /// <summary>Optional idle and walk with the weapons put away, for a body outside combat. Missing art uses
     /// the idle and move clips.</summary>
     [Export] public StringName EaseIdleAnimation { get; set; } = "";
@@ -37,6 +62,8 @@ public partial class EnemySpriteDefinition : Resource
 
     /// <summary>Optional resting clip while the creature's own light is extinguished.</summary>
     [Export] public StringName UnlitAnimation { get; set; } = "";
+    /// <summary>Optional walk while that light is out. Without it the creature moves in <see cref="UnlitAnimation"/>.</summary>
+    [Export] public StringName UnlitMoveAnimation { get; set; } = "";
     /// <summary>Optional light and emissive overlay attached to this creature's body.</summary>
     [Export] public PackedScene? GlowScene { get; set; }
     /// <summary>Optional non-looping attack. Missing art uses the presenter's lunge.</summary>
@@ -44,6 +71,13 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Zero-based contact frame; delay derives from the clip's FPS and frame holds.</summary>
     [Export] public int AttackImpactFrame { get; set; }
     [Export] public PackedScene? AttackEffect { get; set; }
+    /// <summary>Seconds in which the sway of the idle runs back to picture 1 before a strike, from the far end of the loop.
+    /// The blow lands that much later. Zero starts the strike at once.</summary>
+    [Export] public float StrikeEaseSeconds { get; set; }
+    /// <summary>True when each body starts the idle at another picture as it appears.</summary>
+    [Export] public bool SwaysApart { get; set; }
+    /// <summary>Strikes that <see cref="AttackAnimation"/> does not show, as slugs. They use the presenter's lunge.</summary>
+    [Export] public string[] PlainStrikes { get; set; } = System.Array.Empty<string>();
     /// <summary>Clips for single Strikes and abilities. Anything without one plays the attack.</summary>
     [Export] public Godot.Collections.Array<EnemyActionClip> ActionClips { get; set; } = new();
 
@@ -56,6 +90,9 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName HeldAnimation { get; set; } = "";
     /// <summary>Optional non-looping clip from the held pose back to rest.</summary>
     [Export] public StringName ReleaseAnimation { get; set; } = "";
+
+    /// <summary>Colours of the pages that show as drawn without any light on them, such as eyes in a dark hood. Four at most.</summary>
+    [Export] public Color[] UnlitColours { get; set; } = System.Array.Empty<Color>();
 
     /// <summary>Optional id of an effect that recolours the body while it lasts, such as armour that turns black.
     /// Each colour of <see cref="CoatFrom"/> becomes the one at the same place in <see cref="CoatTo"/>, eight at most.</summary>
@@ -94,6 +131,8 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName DownedAnimation { get; set; } = "";
     /// <summary>The same with open eyes, for a body that woke and has not stood up. Missing art uses the downed picture.</summary>
     [Export] public StringName DownedAwakeAnimation { get; set; } = "";
+    /// <summary>Optional clip from the awake picture to standing, played once at ease. Missing art stands at once.</summary>
+    [Export] public StringName RiseAnimation { get; set; } = "";
     [Export] public float PixelSize { get; set; } = 0.02f;
     [Export] public float FootMarginPixels { get; set; }
     /// <summary>Static sprite lift above its ground marker and shadow, in world metres.</summary>
@@ -102,6 +141,11 @@ public partial class EnemySpriteDefinition : Resource
     /// Negative uses the canvas center. Set explicitly when a long tail makes the canvas asymmetric.</summary>
     [Export] public float GroundAnchorX { get; set; } = -1f;
     [Export] public bool FacesRight { get; set; } = true;
+    /// <summary>Where a rider sits, in the first idle frame (from the top left, unflipped). Zero uses the top of the
+    /// body's middle.</summary>
+    [Export] public Vector2I SaddlePixel { get; set; }
+    /// <summary>Draw the rider over this body, because a mane or a wing covers the saddle.</summary>
+    [Export] public bool RiderInFront { get; set; }
     /// <summary>Head crop of the first idle frame for timeline tiles and unit cards. Empty uses the
     /// square at the top of the figure.</summary>
     [Export] public Rect2I FaceRect { get; set; }
@@ -114,6 +158,9 @@ public partial class EnemySpriteDefinition : Resource
 
     /// <summary>Clips in which the free hand is on the far side of the body, so a light it carries draws behind the figure.</summary>
     [Export] public Godot.Collections.Array<StringName> HandBehindAnimations { get; set; } = new();
+
+    /// <summary>The same for single pictures of a clip, from 0.</summary>
+    [Export] public Godot.Collections.Dictionary<StringName, int[]> HandBehindPictures { get; set; } = new();
 
     /// <summary>The free hand's pixel in one frame, or null when the clip does not place it.</summary>
     public Vector2I? HandPixel(StringName clip, int frame)

@@ -22,12 +22,15 @@ public sealed class FloorTransition
     /// <summary>Seconds the last climb took to free one floor and build the next.</summary>
     public double LastBuildSeconds { get; private set; }
 
-    public async Task ClimbAsync(string screen, string exitId)
+    /// <param name="fade">Seconds each way of the fade; null for a jump's.</param>
+    /// <param name="landed">Run once the party stands on the new floor, while the screen is still black.</param>
+    public async Task ClimbAsync(string screen, string exitId, float? fade = null, System.Action? landed = null)
     {
+        float seconds = fade ?? _field.JumpDipSeconds;
         _field.BeginMove();
         try
         {
-            await _field.Fade.FadeIn(_field.JumpDipSeconds);
+            await _field.Fade.FadeIn(seconds);
             if (!GodotObject.IsInstanceValid(_field)) return;
             var watch = Stopwatch.StartNew();
             _field.TearDownFloor();
@@ -39,7 +42,8 @@ public sealed class FloorTransition
             if (hold > 0)
                 await _field.ToSignal(_field.GetTree().CreateTimer(hold), SceneTreeTimer.SignalName.Timeout);
             if (!GodotObject.IsInstanceValid(_field)) return;
-            await _field.Fade.FadeOut(_field.JumpDipSeconds);
+            landed?.Invoke();
+            await _field.Fade.FadeOut(seconds);
         }
         finally
         {

@@ -1,0 +1,322 @@
+[gd_scene format=3]
+
+; The Magistrate's court at night, 13 x 11 m. The doors are in the west wall at z 6.2 to 7.4. The platform is north of z 3.9, its steps from x 4.6 to 8.4.
+; The Magistrate's desk stands at x 5.0 to 8.0, the window behind it. The clerk's desk is at (2.6, 5.1), the evidence table at (10.2, 5.0). The captive's mark is (6.5, 6.0).
+; Light: the three windows, the hearth, and a candle on each of the two desks and the table.
+
+[ext_resource type="Script" path="res://scripts/story/cutscene/RoomSet.cs" id="set"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/CutsceneCamera.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/terrain/TerrainStage.cs" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="actor"]
+[ext_resource type="Resource" path="res://assets/story/story_cast.tres" id="cast"]
+[ext_resource type="Script" path="res://scripts/look/ScreenOverlay.cs" id="overlay"]
+[ext_resource type="Script" path="res://scripts/look/LookScene.cs" id="look"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_room.res" id="court_room"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_bench.res" id="court_bench"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_chair.res" id="court_chair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_table.res" id="court_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_hearth.res" id="court_hearth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/candle.res" id="candle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_clerk_desk.res" id="court_clerk_desk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_rail.res" id="court_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_pew.res" id="court_pew"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_door.res" id="court_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lamp_short.res" id="tavern_lamp_short"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_candlestick.res" id="court_candlestick"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_quill.res" id="court_quill"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_map.res" id="court_map"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/dagger.res" id="dagger"]
+
+[sub_resource type="CameraAttributesPractical" id="camera_attributes"]
+
+[sub_resource type="CanvasItemMaterial" id="grade_material"]
+blend_mode = 3
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.020, 0.024, 0.031, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.439, 0.518, 0.706, 1)
+ambient_light_energy = 0.26
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 0.95
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/vignette_strength = 0.42
+shader_parameter/vignette_radius = 0.42
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[node name="CourtRoom" type="Node3D"]
+script = ExtResource("set")
+Platforms = Dictionary[Rect2i, float]({
+Rect2i(0, 0, 13, 4): 0.3
+})
+ActorScene = ExtResource("actor")
+Cast = ExtResource("cast")
+Speakers = Dictionary[String, StringName]({
+"The Player": &"player_bound",
+"The Friend": &"friend_captive",
+"The Magistrate": &"magistrate",
+"The Guard": &"guard",
+"The Father": &"father",
+"The Stranger": &"stranger"
+})
+ShowsAccessories = false
+ActorRim = 1.2
+
+[node name="Stage" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("terrain")
+
+[node name="Camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+attributes = SubResource("camera_attributes")
+fov = 26.0
+far = 120.0
+script = ExtResource("camera")
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("Environment", "Post")]
+script = ExtResource("look")
+Environment = NodePath("WorldEnvironment")
+SpriteTint = Color(1.000, 1.000, 1.000, 1)
+Post = NodePath("Post")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Look"]
+environment = SubResource("environment")
+
+[node name="Post" type="CanvasLayer" parent="Look"]
+layer = 0
+
+[node name="Overlay" type="Node2D" parent="Look/Post"]
+material = SubResource("post_material")
+script = ExtResource("overlay")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Pieces" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Actors" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Props" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="GradeLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Grade" type="Node2D" parent="GradeLayer"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("grade_material")
+script = ExtResource("overlay")
+
+[node name="Fill" type="DirectionalLight3D" parent="Lights"]
+rotation_degrees = Vector3(-38, -24, 0)
+light_color = Color(0.580, 0.659, 0.839, 1)
+light_energy = 0.24
+light_specular = 0.0
+
+[node name="Window1" type="SpotLight3D" parent="Lights"]
+position = Vector3(2.4, 3.9, 0.35)
+rotation_degrees = Vector3(-42, 180, 0)
+light_color = Color(0.616, 0.706, 0.863, 1)
+light_energy = 6
+light_specular = 0.0
+spot_range = 11
+spot_angle = 36
+spot_angle_attenuation = 0.7
+
+[node name="Window2" type="SpotLight3D" parent="Lights"]
+position = Vector3(6.5, 3.9, 0.35)
+rotation_degrees = Vector3(-42, 180, 0)
+light_color = Color(0.616, 0.706, 0.863, 1)
+light_energy = 6
+light_specular = 0.0
+shadow_enabled = true
+spot_range = 11
+spot_angle = 36
+spot_angle_attenuation = 0.7
+
+[node name="Window3" type="SpotLight3D" parent="Lights"]
+position = Vector3(10.6, 3.9, 0.35)
+rotation_degrees = Vector3(-42, 180, 0)
+light_color = Color(0.616, 0.706, 0.863, 1)
+light_energy = 6
+light_specular = 0.0
+spot_range = 11
+spot_angle = 36
+spot_angle_attenuation = 0.7
+
+[node name="Embers" type="OmniLight3D" parent="Lights"]
+position = Vector3(11.9, 0.55, 6.25)
+light_color = Color(1.000, 0.706, 0.494, 1)
+light_energy = 2.8
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+light_size = 0.15
+omni_range = 7.5
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.22
+Rate = 1.3
+
+[node name="DeskLight" type="OmniLight3D" parent="Pieces"]
+position = Vector3(5.45, 1.75, 3.1)
+light_color = Color(1.000, 0.718, 0.396, 1)
+light_energy = 2.4
+light_specular = 0.0
+omni_range = 4.6
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="TableCandle" type="OmniLight3D" parent="Lights"]
+position = Vector3(10.98, 1.05, 4.85)
+light_color = Color(1.000, 0.718, 0.396, 1)
+light_energy = 1.2
+light_specular = 0.0
+omni_range = 3.6
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="ClerkCandle" type="OmniLight3D" parent="Lights"]
+position = Vector3(3.05, 1.28, 5.15)
+light_color = Color(1.000, 0.718, 0.396, 1)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 3.8
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="Walls" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("court_room")
+
+[node name="Bench" type="MeshInstance3D" parent="Room"]
+position = Vector3(6.5, 0.3, 2.75)
+mesh = ExtResource("court_bench")
+
+[node name="Chair" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.75, 0.3, 1.35)
+rotation_degrees = Vector3(0, -18, 0)
+mesh = ExtResource("court_chair")
+
+[node name="Table" type="MeshInstance3D" parent="Room"]
+position = Vector3(10.2, 0, 5)
+mesh = ExtResource("court_table")
+
+[node name="Hearth" type="MeshInstance3D" parent="Room"]
+position = Vector3(13, 0, 6.25)
+mesh = ExtResource("court_hearth")
+
+[node name="Candle" type="MeshInstance3D" parent="Room"]
+position = Vector3(10.98, 0.54, 4.8)
+mesh = ExtResource("candle")
+
+[node name="ClerkDesk" type="MeshInstance3D" parent="Room"]
+position = Vector3(2.6, 0, 5.1)
+mesh = ExtResource("court_clerk_desk")
+
+[node name="ClerkCandlestick" type="MeshInstance3D" parent="Room"]
+position = Vector3(3.08, 0.75, 5.18)
+mesh = ExtResource("candle")
+
+[node name="RailWest1" type="MeshInstance3D" parent="Room"]
+position = Vector3(0.5, 0.3, 3.72)
+mesh = ExtResource("court_rail")
+
+[node name="RailWest2" type="MeshInstance3D" parent="Room"]
+position = Vector3(1.5, 0.3, 3.72)
+mesh = ExtResource("court_rail")
+
+[node name="RailWest3" type="MeshInstance3D" parent="Room"]
+position = Vector3(2.5, 0.3, 3.72)
+mesh = ExtResource("court_rail")
+
+[node name="RailWest4" type="MeshInstance3D" parent="Room"]
+position = Vector3(3.5, 0.3, 3.72)
+mesh = ExtResource("court_rail")
+
+[node name="RailEast1" type="MeshInstance3D" parent="Room"]
+position = Vector3(8.5, 0.3, 3.72)
+mesh = ExtResource("court_rail")
+
+[node name="PewWest1" type="MeshInstance3D" parent="Room"]
+position = Vector3(0.35, 0, 9.3)
+mesh = ExtResource("court_pew")
+
+[node name="PewEast" type="MeshInstance3D" parent="Room"]
+position = Vector3(12.7, 0, 9.4)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = ExtResource("court_pew")
+
+[node name="DoorNorth" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(-0.12, 0, 6.2)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = ExtResource("court_door")
+
+[node name="DoorSouth" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(-0.12, 0, 7.4)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = ExtResource("court_door")
+
+[node name="PassageLamp" type="MeshInstance3D" parent="Room"]
+position = Vector3(-1, 1.95, 6.42)
+mesh = ExtResource("tavern_lamp_short")
+cast_shadow = 0
+
+[node name="DoorLight" type="SpotLight3D" parent="Pieces"]
+position = Vector3(-1, 1.45, 6.5)
+rotation_degrees = Vector3(-13, -94, 0)
+light_color = Color(1.000, 0.753, 0.478, 1)
+light_energy = 0
+light_specular = 0.0
+shadow_enabled = true
+spot_range = 9
+spot_angle = 40
+spot_angle_attenuation = 0.7
+
+[node name="DeskCandle" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(5.45, 1.05, 2.75)
+mesh = ExtResource("court_candlestick")
+
+[node name="Quill" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(2.2, 0.785, 5.1)
+mesh = ExtResource("court_quill")
+visible = false
+
+[node name="Map" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(9.8, 0.545, 4.75)
+rotation_degrees = Vector3(0, 4, 0)
+mesh = ExtResource("court_map")
+visible = false
+
+[node name="Dagger" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(9.61, 0.55, 5.16)
+rotation_degrees = Vector3(0, 176, 0)
+mesh = ExtResource("dagger")
+visible = false

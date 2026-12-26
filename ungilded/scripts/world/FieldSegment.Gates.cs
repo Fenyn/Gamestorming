@@ -11,15 +11,25 @@ namespace Ungilded.World;
 /// Gated exits of a <see cref="FieldSegment"/>. An exit whose picture line says <c>gate</c> stays
 /// shut until its spot (a lever) has played this run. One whose line says <c>key</c> stays shut until
 /// the party reaches it after its spot (where the key is) has played, or reaches it from the far side.
-/// A shut seam gets a <see cref="FieldGate"/>, iron bars with a wall in them, on every tile of its
-/// edge run; a shut climb down stands under water (FieldSegment.Water.cs). A shut exit refuses its use, shows a
+/// A shut seam gets a <see cref="FieldGate"/> wall on every tile of its edge run and one <see cref="BarredGate"/>
+/// across them, whose leaves stay open once unlocked; a shut climb down stands under water (FieldSegment.Water.cs). A shut exit refuses its use, shows a
 /// state label and raises <see cref="GateRefused"/>, which the host may answer with a line. A gate the
-/// key opens raises <see cref="GateUnlocked"/>, and with <see cref="OpensAfterLines"/> it sinks once the
+/// key opens raises <see cref="GateUnlocked"/>, and with <see cref="OpensAfterLines"/> it opens once the
 /// host gives the party back.
 /// </summary>
 public partial class FieldSegment
 {
     [Export] public PackedScene? GateScene { get; set; }
+
+    /// <summary>The <see cref="BarredGate"/> that stands on a gated seam, shut or open.</summary>
+    [Export] public PackedScene? BarsScene { get; set; }
+
+    /// <summary>Metres the wall of a shut seam stands on toward the gate from the middle of its tiles, so
+    /// the party stops near the bars and still on the tile before.</summary>
+    [Export] public float GateWallShift { get; set; } = 0.2f;
+
+    /// <summary>Seconds after the leaves start to swing that the party can walk through.</summary>
+    [Export] public float GateClearSeconds { get; set; } = 0.7f;
 
     /// <summary>State labels over a keyed gate, a flooded hatch and a pulled lever.</summary>
     [Export] public string LockedText { get; set; } = "Locked";
@@ -43,6 +53,11 @@ public partial class FieldSegment
     public IReadOnlyList<FieldGate> Gates => _gates;
 
     private readonly List<FieldGate> _gates = new();
+
+    /// <summary>The barred gates of the built floor, shut and open.</summary>
+    public IReadOnlyList<BarredGate> BarredGates => _bars;
+
+    private readonly List<BarredGate> _bars = new();
 
     /// <summary>True while the exit is shut. An exit with no gate is never gated.</summary>
     public bool IsGated(string screen, string exitId)
@@ -94,6 +109,7 @@ public partial class FieldSegment
     {
         GD.Print($"[FieldSegment] exit {screen}:{exitId} is shut");
         ShowLabel(ExitData(screen, exitId).Keyed ? LockedText : FloodedText, at);
+        if (ExitData(screen, exitId).Keyed) Audio.SoundBoard.Instance?.Play("gate_locked");
         NoteDrowned(screen, exitId, at);
         GateRefused?.Invoke(screen, exitId);
     }
@@ -121,7 +137,11 @@ public partial class FieldSegment
             foreach (var exit in def.Exits)
             {
                 if (exit.GateSpot == null || !_links.TryGetValue((id, exit.Id), out var link)) continue;
-                if (link.Kind == SegmentLinkKind.Seam && IsGated(id, exit.Id)) AddBars(id, def, exit);
+                if (link.Kind == SegmentLinkKind.Seam)
+                {
+                    AddBars(id, def, exit);
+                    if (IsGated(id, exit.Id)) AddGateWalls(id, def, exit);
+                }
                 if (link.Kind != SegmentLinkKind.Climb) continue;
                 AddTide(id, def, exit);
                 if (State.DrainedExits.Contains((id, exit.Id))) AddSpills(id, def, exit);
@@ -131,8 +151,37 @@ public partial class FieldSegment
 
     private void AddBars(string id, ScreenDefinition def, ScreenExitData exit)
     {
+        if (BarsScene == null) return;
+        var way = SeamWay(def, exit.Tile);
+        var bars = BarsScene.Instantiate<BarredGate>();
+        bars.ScreenId = id;
+        bars.ExitId = exit.Id;
+        RoomLayer.AddChild(bars);
+        bars.GlobalPosition = TileCentre(id, exit.Tile) + way * 0.5f;
+        bars.RotateY(Mathf.Atan2(way.X, way.Z));
+        _bars.Add(bars);
+        if (!IsGated(id, exit.Id)) OpenBars(bars, atOnce: true);
+    }
+
+    /// <summary>Open the gate for good. From then on its upper part goes with the wall it is fixed to, so
+    /// it never stands between the camera and a party beyond it. A shut gate always shows.</summary>
+    private void OpenBars(BarredGate bars, bool atOnce)
+    {
+        bars.Open(atOnce);
+        int margin = Stage.Skirt?.Margin ?? 0;
+        var wall = Plan.Merged(Ungilded.Terrain.GridSpace.WorldToGrid(bars.WallPoint));
+        Stage.Cutaway?.Track(bars.Upper, wall.x + margin, wall.y + margin);
+    }
+
+    /// <summary>The way out over the screen edge the seam exit stands on.</summary>
+    private static Vector3 SeamWay(ScreenDefinition def, PF2eVec exit) => SeamAlongX(def, exit)
+        ? exit.y == 0 ? Vector3.Forward : Vector3.Back
+        : exit.x == 0 ? Vector3.Left : Vector3.Right;
+
+    private void AddGateWalls(string id, ScreenDefinition def, ScreenExitData exit)
+    {
         if (GateScene == null) return;
-        bool alongX = SeamAlongX(def, exit.Tile);
+        var shift = SeamWay(def, exit.Tile) * GateWallShift;
         float floor = TileCentre(id, exit.Tile).Y;
         foreach (var tile in SeamRun(def, exit.Tile))
         {
@@ -140,11 +189,9 @@ public partial class FieldSegment
             gate.ScreenId = id;
             gate.ExitId = exit.Id;
             gate.Leader = _leader;
-            gate.HasLock = exit.Keyed && tile == exit.Tile;
             gate.Bumped += OnGateBumped;
             RoomLayer.AddChild(gate);
-            gate.GlobalPosition = TileCentre(id, tile) with { Y = floor };
-            if (!alongX) gate.RotateY(Mathf.Pi / 2f);
+            gate.GlobalPosition = (TileCentre(id, tile) with { Y = floor }) + shift;
             _gates.Add(gate);
         }
     }
@@ -177,19 +224,22 @@ public partial class FieldSegment
             var gate = _gates[i];
             if (IsGated(gate.ScreenId, gate.ExitId)) continue;
             _gates.RemoveAt(i);
-            gate.Open();
+            gate.Open(GateClearSeconds);
         }
+        foreach (var bars in _bars)
+            if (!bars.IsOpen && !IsGated(bars.ScreenId, bars.ExitId)) OpenBars(bars, atOnce: false);
     }
 
-    /// <summary>Free the gates with the floor, and any gate still sinking.</summary>
+    /// <summary>Free the gates with the floor, and any wall still waiting on a swinging leaf.</summary>
     private void FreeGates()
     {
-        foreach (var node in RoomLayer.GetChildren().Where(n => n is FieldGate))
+        foreach (var node in RoomLayer.GetChildren().Where(n => n is FieldGate or BarredGate))
         {
             RoomLayer.RemoveChild(node);
             node.QueueFree();
         }
         _gates.Clear();
+        _bars.Clear();
         _stays.Clear();
         FreeWater();
     }

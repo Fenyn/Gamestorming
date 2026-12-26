@@ -58,5 +58,5 @@ public partial class CombatBoard : Node
 
     /// <summary>A creature a spell makes from code can carry any name ("Arkus's Mount"); its kind names its sprite.</summary>
     private static string ArtNameFor(CombatSession session, ICharacter character)
-        => CompanionRules.For(character)?.Profile.KindId is { } kind && EnemySpriteMap.HasArt(kind) ? kind : session.Letters.BaseNameFor(character);
+        => session.ArtNames.TryGetValue(character, out var art) ? art : SummonArt.KindOf(character) is { } kind && EnemySpriteMap.HasArt(kind) ? kind : session.Letters.BaseNameFor(character);
 }

@@ -25,6 +25,26 @@ uniform float join_step : hint_range(0.0, 0.5) = 0.3;
 // Drawn whatever the cut, with no rim: the same stone for trim that is not a wall top (kerbs).
 uniform bool always_drawn = false;
 
+// On a field the stone fades to front_void over the first tile from floor, pillars apart. COLOR:
+// red the bits of the eight neighbours that are floor (TerrainCutaway.FrontFlags), green a pillar.
+uniform bool front_fade = false;
+uniform vec4 front_void : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
+// Metres from the nearest floor tile, square at the corners; 1 or more past the first tile.
+float floor_distance(vec2 c, int open) {
+    vec2 far = 1.0 - c;
+    float d = 1.0;
+    if ((open & 1) != 0) d = min(d, c.x);
+    if ((open & 2) != 0) d = min(d, far.x);
+    if ((open & 4) != 0) d = min(d, c.y);
+    if ((open & 8) != 0) d = min(d, far.y);
+    if ((open & 16) != 0) d = min(d, max(c.x, c.y));
+    if ((open & 32) != 0) d = min(d, max(far.x, c.y));
+    if ((open & 64) != 0) d = min(d, max(c.x, far.y));
+    if ((open & 128) != 0) d = min(d, max(far.x, far.y));
+    return d;
+}
+
 #include "res://assets/shaders/look_halo.gdshaderinc"
 #include "res://assets/shaders/cutaway.gdshaderinc"
 
@@ -63,4 +83,9 @@ void fragment() {
     ALBEDO = look_halo_apply(rim ? stone * lift : stone, world_pos);
     ROUGHNESS = 1.0;
     SPECULAR = 0.0;
+    if (front_fade && COLOR.g < 0.5) {
+        float t = smoothstep(0.0, 1.0, floor_distance(UV, int(round(COLOR.r * 255.0))));
+        ALBEDO *= 1.0 - t;
+        EMISSION = front_void.rgb * t;
+    }
 }

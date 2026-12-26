@@ -3,40 +3,49 @@ using Godot;
 namespace Ungilded.Props;
 
 /// <summary>
-/// The Encounter 4 sigil. Its Pulse animation breathes the glow; <see cref="Awaken"/> stops the
-/// breathing and brightens the glow and the light toward their awake values, for a cutscene.
+/// The symbol on the hall's wall: grooves cut in a round stone, dark until <see cref="Fill"/> runs white
+/// light along them (sigil_stone.gdshader) and lights the room with it.
 /// </summary>
 [Tool]
 public partial class SewerSigil : Node3D
 {
-    [Export] public float AwakeGlowAlpha { get; set; } = 0.95f;
-    [Export] public float AwakeLightEnergy { get; set; } = 2.4f;
-    [Export] public float AwakeLightRange { get; set; } = 4.5f;
+    /// <summary>The light's energy and range once the grooves are full.</summary>
+    [Export] public float FullLightEnergy { get; set; } = 5f;
+    [Export] public float FullLightRange { get; set; } = 8f;
 
-    /// <summary>0 asleep, 1 fully awake.</summary>
-    public float Awakening { get; private set; }
+    private const string FillParameter = "fill";
 
-    private Sprite3D _glow = null!;
+    /// <summary>Share of the grooves the light has reached.</summary>
+    public float Filled { get; private set; }
+
+    /// <summary>Share the last <see cref="Fill"/> runs to.</summary>
+    public float FillTarget { get; private set; }
+
+    private ShaderMaterial? _stone;
     private OmniLight3D _light = null!;
-    private AnimationPlayer _pulse = null!;
+    private Tween? _filling;
 
     public override void _Ready()
     {
-        _glow = GetNode<Sprite3D>("%Glow");
+        _stone = GetNode<Sprite3D>("%Stone").MaterialOverride as ShaderMaterial;
         _light = GetNode<OmniLight3D>("%Light");
-        _pulse = GetNode<AnimationPlayer>("%Pulse");
     }
 
-    /// <summary>Brighten to <paramref name="strength"/> of the awake glow over
+    /// <summary>Run the light from where it stands to <paramref name="share"/> of the grooves over
     /// <paramref name="seconds"/>.</summary>
-    public void Awaken(float strength, float seconds)
+    public void Fill(float share, float seconds)
     {
-        Awakening = strength;
-        _pulse.Pause();
-        float alpha = Mathf.Lerp(_glow.Modulate.A, AwakeGlowAlpha, strength);
-        var tween = CreateTween().SetParallel();
-        tween.TweenProperty(_glow, "modulate:a", alpha, seconds);
-        tween.TweenProperty(_light, "light_energy", Mathf.Lerp(_light.LightEnergy, AwakeLightEnergy, strength), seconds);
-        tween.TweenProperty(_light, "omni_range", Mathf.Lerp(_light.OmniRange, AwakeLightRange, strength), seconds);
+        FillTarget = share;
+        _filling?.Kill();
+        var tween = _filling = CreateTween().SetParallel();
+        tween.TweenMethod(Callable.From<float>(SetFill), Filled, share, seconds);
+        tween.TweenProperty(_light, "light_energy", FullLightEnergy * share, seconds);
+        tween.TweenProperty(_light, "omni_range", FullLightRange, seconds);
+    }
+
+    private void SetFill(float share)
+    {
+        Filled = share;
+        _stone?.SetShaderParameter(FillParameter, share);
     }
 }

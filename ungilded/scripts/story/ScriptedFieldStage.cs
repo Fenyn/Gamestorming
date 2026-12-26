@@ -51,7 +51,7 @@ public sealed class ScriptedFieldStage : IFieldStage
 
     public void OpenLeave() { }
 
-    public void FrameDialogue() { }
+    public void FrameDialogue(bool waiting = false) { }
 
     public void ReleaseDialogue() { }
 
@@ -62,7 +62,7 @@ public sealed class ScriptedFieldStage : IFieldStage
 
     public Task ContactAsync(string trigger) => Task.CompletedTask;
 
-    public void StoryFightWon(string trigger) { }
+    public void StoryFightWon(string trigger, Ungilded.Content.WaveFightEnd? end) { }
 
     public Cutscene.IFieldCast? Cast => null;
 

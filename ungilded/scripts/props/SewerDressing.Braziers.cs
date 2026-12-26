@@ -19,6 +19,7 @@ public partial class SewerDressing
             fire.RemoveChild(rule);
             rule.Owner = null;
             rule.UniqueNameInOwner = false;
+            (rule.Light, rule.Flame) = (null, null);
             AddChild(rule);
             _ruleOnly.Add(rule);
             _lights.Add(new PlacedLight(tile, rule));

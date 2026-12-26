@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+; The ground of a walked dungeon room, with the looks a fight board has (scenes/combat/combat.tscn, TerrainStage).
+
+[ext_resource type="Script" uid="uid://8s6gjks5xnc5" path="res://scripts/terrain/TerrainStage.cs" id="14_terrain"]
+[ext_resource type="Shader" uid="uid://brto6821irko8" path="res://assets/shaders/combat_outskirts_mist.gdshader" id="outskirts_mist"]
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="look_meadow_day"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swing_night.tscn" id="look_swing_night"]
+[ext_resource type="PackedScene" path="res://scenes/looks/sewer.tscn" id="look_sewer"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cave.tscn" id="look_cave"]
+[ext_resource type="PackedScene" path="res://scenes/looks/snow.tscn" id="look_snow"]
+[ext_resource type="PackedScene" path="res://scenes/looks/crypt.tscn" id="look_crypt"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swamp.tscn" id="look_swamp"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cave_mouth.tscn" id="look_cave_mouth"]
+[ext_resource type="PackedScene" path="res://scenes/looks/desert.tscn" id="look_desert"]
+[ext_resource type="PackedScene" path="res://scenes/looks/tomb.tscn" id="look_tomb"]
+[ext_resource type="PackedScene" path="res://scenes/looks/canyon_pass.tscn" id="look_canyon_pass"]
+[ext_resource type="PackedScene" path="res://scenes/looks/pyramid_gate.tscn" id="look_pyramid_gate"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swamp_dead.tscn" id="look_swamp_dead"]
+[ext_resource type="PackedScene" path="res://scenes/looks/default.tscn" id="look_default"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="15_tree_canopy"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_conifer.tscn" id="16_tree_conifer"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="17_tree_bush"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_dead.tscn" id="18_tree_dead"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_giant.tscn" id="19_tree_giant"]
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("14_terrain")
+OutskirtsMistShader = ExtResource("outskirts_mist")
+Looks = Dictionary[String, PackedScene]({
+"forest": ExtResource("look_forest"),
+"meadow_day": ExtResource("look_meadow_day"),
+"swing_night": ExtResource("look_swing_night"),
+"sewer": ExtResource("look_sewer"),
+"cave": ExtResource("look_cave"),
+"snow": ExtResource("look_snow"),
+"crypt": ExtResource("look_crypt"),
+"swamp": ExtResource("look_swamp"),
+"cave_mouth": ExtResource("look_cave_mouth"),
+"desert": ExtResource("look_desert"),
+"tomb": ExtResource("look_tomb"),
+"canyon_pass": ExtResource("look_canyon_pass"),
+"pyramid_gate": ExtResource("look_pyramid_gate"),
+"sunken_ruin": ExtResource("look_swamp_dead")
+})
+DefaultLook = ExtResource("look_default")
+HaloTreeScenes = [ExtResource("15_tree_canopy"), ExtResource("16_tree_conifer"), ExtResource("17_tree_bush"), ExtResource("18_tree_dead"), ExtResource("19_tree_giant")]
+BoardTreeScenes = [ExtResource("15_tree_canopy"), ExtResource("16_tree_conifer")]

@@ -2,7 +2,9 @@
 
 ; Option 1 of design/ui/party-menu/status. Parts are 20 apart, and 20 from the header and the bottom edge.
 
+[ext_resource type="Script" path="res://scripts/ui/party/RollLabel.cs" id="roll"]
 [ext_resource type="Script" path="res://scripts/ui/party/PartyStatusPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/AccentRule.cs" id="accent"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/stat_check.tscn" id="check"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/stat_shield.tscn" id="shield"]
@@ -31,6 +33,14 @@ theme_type_variation = &"PartyHeaderPanel"
 unique_name_in_owner = true
 layout_mode = 2
 MostNames = 2
+
+[node name="StatusAccent" type="Control" parent="Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("accent")
+Accent = Color(0.85098, 0.690196, 0.376471, 1)
 
 [node name="Sides" type="MarginContainer" parent="Rows"]
 layout_mode = 2
@@ -99,6 +109,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PartyBarText"
 vertical_alignment = 1
+script = ExtResource("roll")
 
 [node name="Conditions" type="Label" parent="Rows/Sides/Parts"]
 unique_name_in_owner = true

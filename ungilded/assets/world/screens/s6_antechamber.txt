@@ -11,6 +11,9 @@ spot: 3 examine s6_book 2x3
 spot: 4 examine s6_dagger 2x2
 spot: 5 examine s6_key 2x2
 prop: 1 3 skeleton
+prop: 1 5 seeker_candles w
+prop: 1 1 corner_webs w
+prop: 1 6 pipe_lime w
 
 ##########
 #3.1.#####

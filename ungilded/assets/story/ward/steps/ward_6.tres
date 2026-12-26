@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WardTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WardTalks.cs" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="2_entry"]
+[ext_resource type="Resource" path="res://assets/story/ward/ward_6_steps.tres" id="ward_6_steps"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_entry")
+After = "ward_5b_mended"
+Sequence = ExtResource("ward_6_steps")
+Marks = "ward_6_steps"
+Bars = true
+StartsByItself = true
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_entry")
+After = "ward_6_steps"
+
+[resource]
+script = ExtResource("1_talks")
+Entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2")])

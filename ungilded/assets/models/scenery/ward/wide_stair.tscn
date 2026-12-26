@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/wide_stair.res" id="1_ko6sd"]
+
+[node name="WideStair" type="Node3D" unique_id=849394917]
+
+[node name="stair" type="MeshInstance3D" parent="." unique_id=914983442]
+unique_name_in_owner = true
+mesh = ExtResource("1_ko6sd")

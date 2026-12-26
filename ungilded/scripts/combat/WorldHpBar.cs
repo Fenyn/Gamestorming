@@ -235,7 +235,9 @@ public partial class WorldHpBar : Node3D
 
     /// <summary>Timeline number shown left of the bar; 0 hides it.</summary>
     /// <param name="suffix">An enemy's letter, printed right after the number ("3C").</param>
-    public void SetNumber(int number, string suffix = "") => _number.Text = number > 0 ? $"{number}{suffix}" : "";
+    /// <param name="suffixAlone">Print the letter when there is no number.</param>
+    public void SetNumber(int number, string suffix = "", bool suffixAlone = false)
+        => _number.Text = number > 0 ? $"{number}{suffix}" : suffixAlone ? suffix : "";
 
     public string NumberText => _number.Text;
 

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_s5fsd"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/rooms_nature_atlas.res" id="2_8hemh"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_rooms_glow_cave.res" id="3_j6g7j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s5fsd")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_8hemh")
+shader_parameter/palette = ExtResource("3_j6g7j")
+shader_parameter/shade_steps = null

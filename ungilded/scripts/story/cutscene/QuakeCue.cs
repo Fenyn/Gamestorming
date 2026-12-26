@@ -23,4 +23,7 @@ public partial class QuakeCue : StageCue
         if (Dust) set.DropDust(DustTile);
         return Task.CompletedTask;
     }
+
+    /// <summary>The field drops no dust.</summary>
+    public override bool PlayOnField(IFieldCast cast) => cast.Quake(Amplitude, Seconds);
 }

@@ -18,6 +18,10 @@ public partial class SewerDressing
     [Export] public DecorSprite[] BoardPuddles { get; set; } = Array.Empty<DecorSprite>();
     [Export] public DecorSprite[] WalkwayPuddles { get; set; } = Array.Empty<DecorSprite>();
 
+    /// <summary>How much smaller or larger than its size a puddle may lie, as a share, turned any way. 0 keeps every
+    /// puddle the same and square to the tiles.</summary>
+    [Export(PropertyHint.Range, "0,0.8,0.05")] public float PuddleSpread { get; set; }
+
     /// <summary>Slime on the floor beside the sludge.</summary>
     [Export] public DecorSprite? FloorSlime { get; set; }
 
@@ -71,6 +75,7 @@ public partial class SewerDressing
     private const int SaltPick = 0x51A3;
     private const int SaltTurn = 0x51A4;
     private const int SaltCount = 0x51A6;
+    private const int SaltShape = 0x51A7;
 
     /// <summary>A decal stays this far inside its tile's edge, metres.</summary>
     private const float TileEdge = 0.04f;
@@ -119,20 +124,20 @@ public partial class SewerDressing
                     SewerSites.Role(layout, t + d) is TileRole.Water or TileRole.DifficultTerrain
                     && mouth.Any(m => SewerSites.Chebyshev(m, t + d) <= 1)))
                 .OrderBy(t => t.Y).ThenBy(t => t.X).FirstOrDefault(t => Fits(DressKind.Puddle, t));
-            if (spot != default) Puddle(pass, spot, "culvert");
+            if (spot != default && !Tidy(pass)) Puddle(pass, spot, "culvert");
         }
         var grates = _ledger.OfKind(DressKind.FloorGrate).Select(g => g.Tile + new Vector2I(pass.Margin, pass.Margin)).ToList();
         var ring = tiles.Where(t => grates.Any(g => SewerSites.Chebyshev(g, t) == 1));
         foreach (var t in Rolled(ring, GrateRingChance, SaltRoll))
-            if (Fits(DressKind.Puddle, t)) Puddle(pass, t, "grate ring");
+            if (!Tidy(pass) && Fits(DressKind.Puddle, t)) Puddle(pass, t, "grate ring");
         foreach (var t in Rolled(tiles.Where(t => Beside(t, TileRole.Water)), ChannelEdgeChance, SaltRoll))
-            if (Fits(DressKind.Puddle, t)) Puddle(pass, t, "channel edge");
+            if (!Tidy(pass) && Fits(DressKind.Puddle, t)) Puddle(pass, t, "channel edge");
 
         if (FloorSlime != null && pass.Context.Basins is { Count: > 0 } basins)
             foreach (var t in Rolled(tiles.Where(t => basins.Contains(pass.Board(t))), BasinSlimeChance, SaltRoll))
                 if (Fits(DressKind.Slime, t)) Decal(pass, FloorSlime, t, DressKind.Slime, "old flood");
 
-        if (FloorSlime != null)
+        if (FloorSlime != null && !Tidy(pass))
             foreach (var t in Rolled(tiles.Where(t => Beside(t, TileRole.DifficultTerrain)), SludgeSlimeChance, SaltRoll))
                 if (Fits(DressKind.Slime, t)) Decal(pass, FloorSlime, t, DressKind.Slime, "sludge edge");
 
@@ -153,6 +158,9 @@ public partial class SewerDressing
     private static bool NearBasin(Pass pass, Vector2I board) =>
         pass.Context.Basins is { Count: > 0 } basins && basins.Any(b => SewerSites.Chebyshev(b, board) <= 2);
 
+    /// <summary>The room brings its own marks of water and age (<see cref="Ungilded.Terrain.RoomDressing.Tidy"/>).</summary>
+    private static bool Tidy(Pass pass) => Ungilded.Terrain.RoomDressing.For(pass.Layout.RoomId)?.Tidy == true;
+
     private void Puddle(Pass pass, Vector2I t, string reason)
     {
         var list = pass.Ring(t) == 0 ? BoardPuddles : WalkwayPuddles;
@@ -164,7 +172,13 @@ public partial class SewerDressing
         var board = pass.Board(t);
         var centre = new Vector3(board.X + 0.5f, pass.FloorY(t), board.Y + 0.5f);
         int turn = (int)(MapHash.Hash01(t.X, t.Y, pass.Layout.Seed + SaltTurn) * 4f);
-        FloorClutter.AddDecal(_props!, def, centre, turn, pass.FloorShade(t), pass.Props.Painter);
+        var decal = FloorClutter.AddDecal(_props!, def, centre, turn, pass.FloorShade(t), pass.Props.Painter);
+        if (kind == DressKind.Puddle && PuddleSpread > 0f && decal != null)
+        {
+            float Roll(int salt) => MapHash.Hash01(t.X, t.Y, pass.Layout.Seed + SaltShape + salt);
+            decal.RotateY(Roll(0) * Mathf.Tau);
+            decal.Scale = new Vector3(1f + (Roll(1) * 2f - 1f) * PuddleSpread, 1f, 1f + (Roll(2) * 2f - 1f) * PuddleSpread);
+        }
         _ledger.Add(new DressPlacement(kind, board, board, new Vector2(centre.X, centre.Z), reason));
     }
 
@@ -178,7 +192,8 @@ public partial class SewerDressing
         var centre = new Vector3(board.X + 0.5f, pass.FloorY(t), board.Y + 0.5f)
             + new Vector3(side.X, 0f, side.Y) * Mathf.Min(WallLean, Slack(def));
         bool flip = MapHash.Hash01(t.X, t.Y, seed + SaltTurn) < 0.5f;
-        if (def.Flat) FloorClutter.AddDecal(_props!, def, centre, 0, pass.FloorShade(t), pass.Props.Painter);
+        if (FloorClutter.AddModel(_props!, def, centre, MapHash.Hash01(t.X, t.Y, seed + SaltTurn))) { }
+        else if (def.Flat) FloorClutter.AddDecal(_props!, def, centre, 0, pass.FloorShade(t), pass.Props.Painter);
         else FloorClutter.AddStanding(_props!, def, centre, flip, pass.FloorShade(t), pass.Props.Painter);
         _ledger.Add(new DressPlacement(DressKind.Rubble, board, board, new Vector2(centre.X, centre.Z), "wall foot"));
     }

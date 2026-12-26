@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Ungilded.Look;
 using Ungilded.Terrain;
@@ -29,7 +30,8 @@ public partial class FieldSegment
 
     private void OpenChest(StorySpot spot)
     {
-        var tile = Plan.Merged(GridSpace.WorldToGrid(spot.GlobalPosition));
+        // The chest stands on the spot's first tile; the spot may reach over the tile before it.
+        var tile = Plan.Merged(Plan.Global(spot.ScreenId, Plan.Screens[spot.ScreenId].Spots.First(s => s.Id == spot.Id).Tile));
         Stage.Look?.Dressing?.OpenChest(new Vector2I(tile.x, tile.y));
     }
 }

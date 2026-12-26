@@ -93,6 +93,16 @@ public sealed partial class GodotPresenter3D
     private async Task PlayAbilityClip(BattleEvent evt)
     {
         if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || !TryGet(evt.Source, out var actor)) return;
+        if (id == PF2e.Actions.ChangeShapeAction.Id)
+        {
+            string? shape = evt.Get<string>(AbilityEventKeys.Shape);
+            if (actor.BeginShapeChange(shape) is > 0 and var first)
+            {
+                await Delay(first, paced: false);
+                if (GodotObject.IsInstanceValid(actor)) await Delay(actor.FinishShapeChange(shape), paced: false);
+            }
+            return;
+        }
         if (evt.Target != null && evt.Target != evt.Source) FaceToward(actor, evt.Source, evt.Target);
         if (actor.PlayAbility(id, out float impactDelay))
         {

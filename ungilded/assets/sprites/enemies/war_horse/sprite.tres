@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
@@ -22,9 +22,44 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/gallop_3.png" id="gallop_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/gallop_4.png" id="gallop_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/buck_1.png" id="buck_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/buck_2.png" id="buck_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/buck_3.png" id="buck_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/buck_4.png" id="buck_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/buck_5.png" id="buck_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/war_horse/walk_12.png" id="walk_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 20.0000
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -67,6 +102,17 @@ animations = [{
 "loop": true,
 "name": &"gallop",
 "speed": 24.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("buck_1")},
+{"duration": 0.8, "texture": ExtResource("buck_2")},
+{"duration": 1.7, "texture": ExtResource("buck_3")},
+{"duration": 1.4, "texture": ExtResource("buck_4")},
+{"duration": 0.4, "texture": ExtResource("buck_5")}
+],
+"loop": false,
+"name": &"buck",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_gallop"]
@@ -76,11 +122,21 @@ Animation = &"gallop"
 ImpactFrame = 0
 LeftPixels = 4
 
+[sub_resource type="Resource" id="Clip_buck"]
+script = ExtResource("clip_script")
+Keys = Array[String](["buck"])
+Animation = &"buck"
+ImpactFrame = 2
+LeftPixels = 16
+SaddleShift = Array[Vector2i]([Vector2i(-24, -2), Vector2i(-10, -19), Vector2i(8, -8), Vector2i(2, 5), Vector2i(0, 0)])
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_gallop")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_gallop"), SubResource("Clip_buck")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.3540
 AttackAnimation = &"attack"
 AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")

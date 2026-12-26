@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+; For the slow hop in place of the run: StartClip = &"" and FleeClip = &"hop".
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/rabbit/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/rabbit/clips.json" id="3_travel"]
+
+[node name="Rabbit" instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 7.0
+FleeMetres = 5.0
+ShadowSize = Vector2(0.3, 0.16)
+FleeSound = "rustle"
+FeedClip = &"nibble"
+LookUpClip = &"sit_up"
+WatchClip = &"sit_up_hold"
+StartClip = &"run_start"
+FleeClip = &"run"

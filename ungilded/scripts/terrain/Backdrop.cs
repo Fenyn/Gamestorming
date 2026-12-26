@@ -1,4 +1,5 @@
 using Ungilded.Data;
+using System.Linq;
 using Godot;
 using PF2e.MapGen;
 
@@ -44,6 +45,17 @@ public partial class Backdrop : Node3D
     private const float MoteFieldPadding = 2f;
     private const float MoteSpeedMin = 0.05f;
     private const float MoteSpeedMax = 0.25f;
+    private const string MotesName = "Motes";
+
+    // In a room the motes drift slowly enough to stay between the walls for as long as they live.
+    private const float RoomMoteSpeedMin = 0.015f;
+    private const float RoomMoteSpeedMax = 0.05f;
+    private const float RoomMotesPerSquareMetre = 0.5f;
+
+    private BackdropThemeDefinition? _theme;
+
+    /// <summary>The scenery of the authored room on the board, or null.</summary>
+    public RoomScenery? Scenery { get; private set; }
 
     /// <summary>
     /// Apply <paramref name="biomeId"/>'s backdrop (null/unknown → the neutral default) around a
@@ -61,25 +73,43 @@ public partial class Backdrop : Node3D
         int gridWidth,
         int gridHeight,
         Shader? outskirtsMistShader = null,
-        System.Func<int, float>? haloShade = null)
+        System.Func<int, float>? haloShade = null,
+        bool bareRoads = false,
+        System.Collections.Generic.IReadOnlySet<Vector2I>? bare = null,
+        System.Collections.Generic.IReadOnlyCollection<string>? usedFinds = null)
     {
         var theme = BackdropThemes.Get(biomeId);
+        _theme = theme;
 
         this.ClearChildren();
         Vector3 center = GridSpace.BoardCenter(gridWidth, gridHeight);
         int margin = skirt?.Margin ?? 0;
-        if (theme.HasGroundPlane)
+        if (theme.HasGroundPlane && skirt?.OpenLand != true)
             AddGroundSurround(center, gridWidth, gridHeight, margin, theme);
 
         var decorLayout = skirt?.Layout;
+        var dressing = RoomDressing.For(decorLayout?.RoomId);
+        Scenery = dressing == null ? null : RoomScenery.Build(dressing, decorLayout!, skirtHeights, margin, usedFinds ?? System.Array.Empty<string>());
+        if (Scenery != null) AddChild(Scenery);
+        var own = dressing?.Own.Select(square => RoomDressing.Turned(square, decorLayout!.Mirrored, gridHeight)).ToHashSet();
+        if (dressing != null) bare = dressing.Bare.Select(square => RoomDressing.Turned(square, decorLayout!.Mirrored, gridHeight)).Concat(bare ?? Enumerable.Empty<Vector2I>()).ToHashSet();
         var decor = TileDecor.Build(
             theme, decorLayout,
             decorLayout?.Width ?? gridWidth, decorLayout?.Height ?? gridHeight,
-            skirtHeights, margin, haloShade);
+            skirtHeights, margin, haloShade, bareRoads, bare, bones: dressing?.Tidy != true);
         if (decor != null) AddChild(decor);
+        if (FeatureProps.Build(theme, decorLayout, skirtHeights, margin, own) is { } props) AddChild(props);
+        if (decorLayout != null && RoomBackdrops.HasRopes(decorLayout.RoomId)) AddChild(RopeRails.Build(decorLayout, skirtHeights, margin));
+        if (decorLayout != null && RoomBackdrops.HasFalls(decorLayout.RoomId)) AddChild(WaterFalls.Build(decorLayout, skirtHeights, margin));
+        if (decorLayout != null && RoomBackdrops.HasLogBridge(decorLayout.RoomId)) AddChild(LogBridge.Build(decorLayout, skirtHeights, margin));
+        if (decorLayout != null && RoomBackdrops.LightsFor(decorLayout.RoomId) is { } lights)
+            AddChild(RoomLights.Build(decorLayout, skirtHeights, margin, lights.Shafts, lights.Fungus));
+        if (decorLayout?.Snowfall == true) AddChild(Snowfall.Build(center, gridWidth, gridHeight));
 
         if (theme.Particles == BackdropParticleKind.Motes)
-            AddMotes(center, gridWidth, gridHeight, theme);
+            AddMotes(center with { Y = MoteFieldCenterY },
+                new Vector3(gridWidth * 0.5f + MoteFieldPadding, MoteFieldHalfHeight, gridHeight * 0.5f + MoteFieldPadding),
+                theme.MoteCount, MoteSpeedMin, MoteSpeedMax, theme);
         if (outskirtsMistShader != null && theme.OutskirtsMistOpacity > 0 && margin > 4)
             AddChild(OutskirtsMist.Build(outskirtsMistShader, gridWidth, gridHeight, margin, theme));
     }
@@ -120,17 +150,27 @@ public partial class Backdrop : Node3D
             new Vector3(x0, GroundPlaneY, z0), new Vector3(x1, GroundPlaneY, z0),
             new Vector3(x1, GroundPlaneY, z1), new Vector3(x0, GroundPlaneY, z1));
 
+    /// <summary>Put the motes of this backdrop inside <paramref name="room"/> (world metres) instead of all over the board.</summary>
+    public void KeepMotesIn(Aabb room)
+    {
+        if (_theme is not { Particles: BackdropParticleKind.Motes } theme) return;
+        if (GetNodeOrNull(MotesName) is { } old)
+        {
+            RemoveChild(old);
+            old.QueueFree();
+        }
+        float drift = RoomMoteSpeedMax * MoteLifetimeSeconds + MoteQuadSize;
+        var half = (room.Size * 0.5f - Vector3.One * drift).Max(Vector3.Zero);
+        int count = Mathf.Max(1, Mathf.RoundToInt(room.Size.X * room.Size.Z * RoomMotesPerSquareMetre));
+        AddMotes(ToLocal(room.GetCenter()), half, count, RoomMoteSpeedMin, RoomMoteSpeedMax, theme);
+    }
+
     /// <summary>
     /// Slow ambient motes drifting over the whole board. Preprocessed for a full lifetime so the
     /// field is already populated on the first rendered frame.
     /// </summary>
-    private void AddMotes(Vector3 boardCenter, int gridWidth, int gridHeight, BackdropThemeDefinition theme)
+    private void AddMotes(Vector3 center, Vector3 halfExtents, int count, float slowest, float fastest, BackdropThemeDefinition theme)
     {
-        var halfExtents = new Vector3(
-            gridWidth * 0.5f + MoteFieldPadding,
-            MoteFieldHalfHeight,
-            gridHeight * 0.5f + MoteFieldPadding);
-
         using var skin = new StandardMaterial3D
         {
             ResourceName = "backdrop_mote",
@@ -139,6 +179,16 @@ public partial class Backdrop : Node3D
             Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
             BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled,
         };
+        bool lifts = theme.MoteGain > 1f;
+        if (lifts)
+        {
+            // The ground's own light times the gain.
+            skin.BlendMode = BaseMaterial3D.BlendModeEnum.Mul;
+            skin.AlbedoColor = Colors.White;
+            skin.VertexColorUseAsAlbedo = true;
+            skin.DisableFog = true;
+        }
+        Color none = lifts ? Colors.White : Colors.Transparent, most = lifts ? Colors.White * theme.MoteGain : Colors.White;
         using var quad = new QuadMesh
         {
             Size = new Vector2(MoteQuadSize, MoteQuadSize),
@@ -153,29 +203,30 @@ public partial class Backdrop : Node3D
             Gravity = Vector3.Zero,
             Direction = Vector3.Up,
             Spread = 180f,
-            InitialVelocityMin = MoteSpeedMin,
-            InitialVelocityMax = MoteSpeedMax,
+            InitialVelocityMin = slowest,
+            InitialVelocityMax = fastest,
             ColorRamp = new GradientTexture1D
             {
+                UseHdr = true,
                 Gradient = new Gradient
                 {
                     Offsets = new[] { 0f, 0.25f, 0.75f, 1f },
-                    Colors = new[] { Colors.Transparent, Colors.White, Colors.White, Colors.Transparent },
+                    Colors = new[] { none, most, most, none },
                 },
             },
         };
 
         AddChild(new GpuParticles3D
         {
-            Name = "Motes",
-            Amount = theme.MoteCount,
+            Name = MotesName,
+            Amount = count,
             Lifetime = MoteLifetimeSeconds,
             Preprocess = MoteLifetimeSeconds,
             DrawPass1 = quad,
-            Position = new Vector3(boardCenter.X, MoteFieldCenterY, boardCenter.Z),
+            Position = center,
             // Explicit AABB: the default is far smaller than the emission box, and an undersized one
             // culls the whole system the moment the camera orbits off-centre.
-            VisibilityAabb = new Aabb(-halfExtents, halfExtents * 2f).Grow(MoteSpeedMax * MoteLifetimeSeconds),
+            VisibilityAabb = new Aabb(-halfExtents, halfExtents * 2f).Grow(fastest * MoteLifetimeSeconds),
             ProcessMaterial = process,
         });
     }

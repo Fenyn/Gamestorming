@@ -409,6 +409,10 @@ def draw_batch2(img, rng):
     riser.row(riser.h - 1, "D")
     arch_face(Region(img, "arch_face"), rng)
     outlet_face(Region(img, "outlet_face"), rng)
+    # Its own seed, so the other regions keep their texels.
+    grate = Region(img, "sw_grate_iron")
+    grate.fill("G1")
+    speckle(grate, random.Random(24), [("G0", 0.28), ("G2", 0.07)])
 
 
 def pixels(img):

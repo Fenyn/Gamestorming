@@ -29,4 +29,13 @@ public partial class DialogueSequence : Resource
     /// <summary>The <see cref="Cutscene.CutsceneSet"/> scene a <see cref="DialogueBackdrop.Set"/>
     /// backdrop plays on. Consecutive beats with the same scene share one instance.</summary>
     [Export] public PackedScene? CutsceneSet { get; set; }
+
+    /// <summary>Puts the lines in the small cinema box at a place on the screen. Empty keeps the normal box.</summary>
+    [Export] public TextPlacement? TextPlace { get; set; }
+
+    /// <summary>Staging on the cutscene set after the last line, with the dialogue box closed.</summary>
+    [Export] public Array<Cutscene.StageCue> EndCues { get; set; } = new();
+
+    /// <summary>Seconds the set takes to go to black after the last cue. Zero uses the director's own.</summary>
+    [Export] public float EndFadeSeconds { get; set; }
 }

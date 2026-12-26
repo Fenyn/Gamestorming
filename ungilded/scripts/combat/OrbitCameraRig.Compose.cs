@@ -26,8 +26,8 @@ public partial class OrbitCameraRig
     /// <summary>The zoom distance from the pivot, before the dolly.</summary>
     public float Distance => _distance;
 
-    /// <summary>The camera's distance from the pivot: the zoom times the dolly.</summary>
-    public float ViewDistance => _distance * _dolly;
+    /// <summary>The camera's distance from the pivot: the zoom times the dolly, and farther off where a held room needs it.</summary>
+    public float ViewDistance => _distance * _dolly * RoomFit();
 
     /// <summary>Glide the pivot's screen position to <paramref name="shift"/> (viewport heights from
     /// the centre, y down). Zero seconds snaps.</summary>

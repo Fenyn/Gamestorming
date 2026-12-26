@@ -7,6 +7,7 @@ using PF2e.Data;
 using PF2e.Equipment;
 using PF2e.Utilities;
 using Ungilded.Combat;
+using Ungilded.Content;
 
 namespace Ungilded.UI;
 
@@ -36,9 +37,9 @@ public sealed record HeroSheet(string ClassName, int Level, int Hp, int MaxHp, s
 
     private static IEnumerable<GearLine> GearOf(ICharacter hero)
     {
-        foreach (var weapon in new[] { hero.Equipment?.MainHandWeapon, hero.Equipment?.OffHandWeapon })
+        foreach (var weapon in new[] { hero.Equipment?.MainHandWeapon ?? FieldGear.Striking(hero), hero.Equipment?.OffHandWeapon })
             if (weapon != null)
-                yield return new(weapon.WeaponDef.ItemId, weapon.ItemName, Damage(hero, weapon), WeaponAttackCalculator.CalculateAttackBonus(hero, weapon));
+                yield return new(FieldGear.PictureOf(weapon), weapon.ItemName, FieldGear.Damage(hero, weapon), WeaponAttackCalculator.CalculateAttackBonus(hero, weapon));
         if (hero.Equipment?.Shield is { HasShieldEquipped: true } shield)
             yield return new(shield.EquippedShield.ItemId, shield.EquippedShield.ItemName,
                 $"{shield.CurrentShieldHP}/{shield.MaxShieldHP}", Wear: (shield.CurrentShieldHP, shield.MaxShieldHP));
@@ -55,12 +56,5 @@ public sealed record HeroSheet(string ClassName, int Level, int Hp, int MaxHp, s
         string damage = bomb.HasPersistentDamage ? $"{bomb.Damage} + {bomb.PersistentDamage} persistent" : bomb.Damage.ToString();
         int attack = WeaponAttackCalculator.CalculateAttackBonus(hero, new WeaponInstance(bomb.ToWeaponDefinition()), isThrowing: true);
         return new(bomb.Id, bomb.Name.Split(" (")[0], damage, attack, count, Hover: $"{bomb.Name}: {BombActions.Describe(bomb)}");
-    }
-
-    private static string Damage(ICharacter hero, WeaponInstance weapon)
-    {
-        int bonus = hero.Stats == null ? 0 : WeaponAttackCalculator.GetEffectiveDamageAbilityModifier(
-            hero.Stats, weapon, hero.Stats.CharacterClass, hero.Stats.Level, hero.Features);
-        return weapon.GetEffectiveDamageDice() + (bonus == 0 ? "" : Signed(bonus));
     }
 }

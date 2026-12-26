@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=42 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=57 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -37,9 +37,45 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_3.png" id="nest_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_4.png" id="nest_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/nest_5.png" id="nest_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_15.png" id="walk_15"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 25.0000
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -141,11 +177,18 @@ Keys = Array[String](["wrap-in-coils"])
 Animation = &"nest"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_walk"]
+script = ExtResource("clip_script")
+Animation = &"walk"
+LeftPixels = 20
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_nest")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hold"), SubResource("Clip_squeeze"), SubResource("Clip_nest"), SubResource("Clip_walk")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.4720
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"
 AttackAnimation = &"attack"

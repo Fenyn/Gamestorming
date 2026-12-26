@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/candle_stub.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_household.tres" id="3"]
+
+[node name="SeekerCandles" type="Node3D"]
+script = ExtResource("1")
+LeavesPipes = true
+
+[node name="CandleStub" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, -0, 0, 0, 1.2, -0.15, 0, 0.3)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="CandleStub2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.64279, 0, 0.76604, 0, 1, -0, -0.76604, 0, -0.64279, 0.1, 0, 0.24)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="CandleStub3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.425, 0, 0.73612, 0, 0.85, -0, -0.73612, 0, 0.425, 0.02, 0, 0.44)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")

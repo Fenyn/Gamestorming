@@ -334,6 +334,7 @@ public partial class SquadAssemblySpike : SpikeBase
             }
         }
         screen.Embark();
+        Check("the dungeon opens", await screen.FieldOpen());
         Check("departure switches to the run menu", !assembly.Visible && screen.GetNode<Control>("%Screen").Visible
             && assembly.GetNode<SubViewport>("%StageViewport").RenderTargetUpdateMode == SubViewport.UpdateMode.Disabled);
         screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

@@ -23,7 +23,25 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
+[sub_resource type="StyleBoxTexture" id="sb_cinema_panel"]
+content_margin_left = 21.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1, 1, 1, 0.84)
+
 [resource]
+CinemaColumn/base_type = &"VBoxContainer"
+CinemaColumn/constants/separation = 3
+CinemaPanel/base_type = &"PanelContainer"
+CinemaPanel/styles/panel = SubResource("sb_cinema_panel")
+CinemaRow/base_type = &"HBoxContainer"
+CinemaRow/constants/separation = 15
 DialogueColumn/base_type = &"VBoxContainer"
 DialogueColumn/constants/separation = 9
 DialogueName/base_type = &"Label"

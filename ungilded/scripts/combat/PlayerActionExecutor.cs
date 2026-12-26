@@ -363,6 +363,9 @@ public sealed partial class PlayerActionExecutor
         set => _skills.HasRecallAttempted = value;
     }
 
+    /// <summary>From <see cref="CombatSetup.NoRecallKnowledge"/>: the command is not offered.</summary>
+    public bool NoRecallKnowledge { get; set; }
+
     /// <summary>Self-actions (no target) that execute immediately when their chip is pressed.</summary>
     public static bool IsSelfSkill(string id)
         => ElixirActions.IsElixirId(id) || SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.Self;
@@ -381,6 +384,7 @@ public sealed partial class PlayerActionExecutor
     public List<SkillEntryView> GetSkillEntries(ICharacter character) => Query(() =>
     {
         var entries = _skills.GetSkillEntries(character);
+        if (NoRecallKnowledge) entries.RemoveAll(e => e.ActionId == "recall-knowledge");
         entries.AddRange(_strikes.GetWeaponEntries(character));
         entries.AddRange(_bombs.GetEntries(character));
         entries.AddRange(ElixirActions.GetEntries(character));

@@ -30,6 +30,9 @@ public partial class PauseMenu : CanvasLayer
 
     public bool IsOpen => Visible;
 
+    /// <summary>False in a release build, where the F1 reporter frees itself.</summary>
+    private bool ReporterOpen => GetNodeOrNull("/root/BugReporter")?.Call("is_open").AsBool() == true;
+
     public override void _EnterTree() => Instance = this;
 
     public override void _ExitTree()
@@ -117,7 +120,7 @@ public partial class PauseMenu : CanvasLayer
 
     public override void _Input(InputEvent e)
     {
-        if (!Visible || !e.IsActionPressed(InputNames.UiCancel)) return;
+        if (!Visible || ReporterOpen || !e.IsActionPressed(InputNames.UiCancel)) return;
         if (_main.Visible) Close();
         else Back();
         GetViewport().SetInputAsHandled();

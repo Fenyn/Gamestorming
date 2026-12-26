@@ -7,7 +7,13 @@ floor: 1
 exit: A -> s8_approach:B stairs
 spot: 1 cross scene7_boss_chamber 1x5
 spot: 2 examine scene8_sigil
+spot: 3 cross s9_talk 1x5
 prop: 0 5 sigil e
+prop: 5 3 tyrant_nest
+prop: 5 2 rubbed_brick w
+prop: 5 5 worn_path
+prop: 1 3 vault_roots w
+prop: 14 7 pier_stone
 pack: 2 5 sewer_tyrant 1
 pack: 2 3 dire_sewer_rat 1
 pack: 2 7 dire_sewer_rat 1
@@ -15,7 +21,7 @@ pack: 2 7 dire_sewer_rat 1
 ##################
 ##################
 ##..#..#..#..#..##
-#......1........##
+#......1..3.....##
 #...<...........##
 #2..<...........A#
 #...<%%%%%%%%%%%##

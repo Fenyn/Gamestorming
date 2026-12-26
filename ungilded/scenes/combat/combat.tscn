@@ -30,7 +30,19 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hero_face_strip.tscn" id="hero_faces"]
 [ext_resource type="PackedScene" path="res://scenes/ui/autobattle_panel.tscn" id="autobattle"]
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="look_meadow_day"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swing_night.tscn" id="look_swing_night"]
 [ext_resource type="PackedScene" path="res://scenes/looks/sewer.tscn" id="look_sewer"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cave.tscn" id="look_cave"]
+[ext_resource type="PackedScene" path="res://scenes/looks/snow.tscn" id="look_snow"]
+[ext_resource type="PackedScene" path="res://scenes/looks/crypt.tscn" id="look_crypt"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swamp.tscn" id="look_swamp"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cave_mouth.tscn" id="look_cave_mouth"]
+[ext_resource type="PackedScene" path="res://scenes/looks/desert.tscn" id="look_desert"]
+[ext_resource type="PackedScene" path="res://scenes/looks/tomb.tscn" id="look_tomb"]
+[ext_resource type="PackedScene" path="res://scenes/looks/canyon_pass.tscn" id="look_canyon_pass"]
+[ext_resource type="PackedScene" path="res://scenes/looks/pyramid_gate.tscn" id="look_pyramid_gate"]
+[ext_resource type="PackedScene" path="res://scenes/looks/swamp_dead.tscn" id="look_swamp_dead"]
 [ext_resource type="PackedScene" path="res://scenes/looks/default.tscn" id="look_default"]
 [ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="tile_glow"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tile_readout.tscn" id="tile_readout"]
@@ -101,7 +113,7 @@ HudSlidePixels = 24.0
 LobMinApexMetres = 1.4
 LobMinFlightSeconds = 0.6
 LobHandForwardMetres = 0.3
-HeroFaces = NodePath("HUD/HudRoot/RightRail/HeroFaces")
+HeroFaces = NodePath("HUD/HudRoot/HeroFaces")
 _encounter = NodePath("EncounterOwner")
 _board = NodePath("CombatBoard")
 _selection = NodePath("HudSelection")
@@ -122,7 +134,19 @@ script = ExtResource("14_terrain")
 OutskirtsMistShader = ExtResource("outskirts_mist")
 Looks = Dictionary[String, PackedScene]({
 "forest": ExtResource("look_forest"),
-"sewer": ExtResource("look_sewer")
+"meadow_day": ExtResource("look_meadow_day"),
+"swing_night": ExtResource("look_swing_night"),
+"sewer": ExtResource("look_sewer"),
+"cave": ExtResource("look_cave"),
+"snow": ExtResource("look_snow"),
+"crypt": ExtResource("look_crypt"),
+"swamp": ExtResource("look_swamp"),
+"cave_mouth": ExtResource("look_cave_mouth"),
+"desert": ExtResource("look_desert"),
+"tomb": ExtResource("look_tomb"),
+"canyon_pass": ExtResource("look_canyon_pass"),
+"pyramid_gate": ExtResource("look_pyramid_gate"),
+"sunken_ruin": ExtResource("look_swamp_dead")
 })
 DefaultLook = ExtResource("look_default")
 HaloTreeScenes = [ExtResource("15_tree_canopy"), ExtResource("16_tree_conifer"), ExtResource("17_tree_bush"), ExtResource("18_tree_dead"), ExtResource("19_tree_giant")]
@@ -199,7 +223,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("13_hudroot")
-LogPath = NodePath("RightRail/CombatLog")
+LogPath = NodePath("CombatLog")
 
 [node name="TurnOrderBar" parent="HUD/HudRoot" unique_id=1094648664 node_paths=PackedStringArray("CardsBelow") instance=ExtResource("5_turn")]
 unique_name_in_owner = true
@@ -212,28 +236,29 @@ offset_right = 216.0
 offset_bottom = -216.0
 CardsBelow = [NodePath("../UnitInspect"), NodePath("../ActorCard")]
 
-[node name="RightRail" type="VBoxContainer" parent="HUD/HudRoot"]
+[node name="HeroFaces" parent="HUD/HudRoot" instance=ExtResource("hero_faces")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+
+[node name="CombatLog" parent="HUD/HudRoot" unique_id=1673882180 instance=ExtResource("6_log")]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -528.0
-offset_top = 16.0
+offset_top = 134.0
 offset_right = -16.0
-offset_bottom = -64.0
+offset_bottom = -252.0
 grow_horizontal = 0
 grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="HeroFaces" parent="HUD/HudRoot/RightRail" instance=ExtResource("hero_faces")]
-layout_mode = 2
-
-[node name="CombatLog" parent="HUD/HudRoot/RightRail" unique_id=1673882180 instance=ExtResource("6_log")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
 
 [node name="TileReadout" parent="HUD/HudRoot" instance=ExtResource("tile_readout")]
 unique_name_in_owner = true
@@ -406,7 +431,7 @@ Board = NodePath("../CombatBoard")
 [node name="TurnStripProjector" type="Node" parent="." node_paths=PackedStringArray("TurnBar", "HeroFaces", "Encounter", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_strip")
-HeroFaces = NodePath("../HUD/HudRoot/RightRail/HeroFaces")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
 TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
 Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
@@ -417,13 +442,14 @@ script = ExtResource("c_hidden")
 Cards = NodePath("../UnitCardProjector")
 Encounter = NodePath("../EncounterOwner")
 
-[node name="HudGeometry" type="Node" parent="." node_paths=PackedStringArray("Hud", "HeroCard", "ActorCard", "TargetCard", "TurnBar", "ActionBar", "CommandPrompt", "CameraRig", "Encounter", "Board")]
+[node name="HudGeometry" type="Node" parent="." node_paths=PackedStringArray("Hud", "HeroCard", "ActorCard", "TargetCard", "Log", "TurnBar", "ActionBar", "CommandPrompt", "CameraRig", "Encounter", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_geometry")
 Hud = NodePath("../HUD/HudRoot")
 HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
 ActorCard = NodePath("../HUD/HudRoot/ActorCard")
 TargetCard = NodePath("../HUD/HudRoot/TargetCard")
+Log = NodePath("../HUD/HudRoot/CombatLog")
 TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
 ActionBar = NodePath("../HUD/HudRoot/ActionBar")
 CommandPrompt = NodePath("../HUD/HudRoot/CommandPrompt")
@@ -432,13 +458,12 @@ Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
 UnitPadding = 6.0
 
-[node name="ReactionPromptPlacement" type="Node" parent="." node_paths=PackedStringArray("Prompt", "Hud", "Log", "HeroFaces", "Dice", "CameraRig", "Geometry", "Selection", "Board")]
+[node name="ReactionPromptPlacement" type="Node" parent="." node_paths=PackedStringArray("Prompt", "Hud", "HeroFaces", "Dice", "CameraRig", "Geometry", "Selection", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_placement")
 Prompt = NodePath("../HUD/HudRoot/ReactionPrompt")
 Hud = NodePath("../HUD/HudRoot")
-Log = NodePath("../HUD/HudRoot/RightRail/CombatLog")
-HeroFaces = NodePath("../HUD/HudRoot/RightRail/HeroFaces")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
 Dice = NodePath("../HUD/HudRoot/DiceRoll")
 CameraRig = NodePath("../CameraRig")
 Geometry = NodePath("../HudGeometry")
@@ -450,7 +475,7 @@ unique_name_in_owner = true
 script = ExtResource("c_tutorial")
 MoveBands = NodePath("../MoveBands")
 ActionBar = NodePath("../HUD/HudRoot/ActionBar")
-Log = NodePath("../HUD/HudRoot/RightRail/CombatLog")
+Log = NodePath("../HUD/HudRoot/CombatLog")
 Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
 
@@ -489,7 +514,7 @@ ActionBar = NodePath("../HUD/HudRoot/ActionBar")
 Dice = NodePath("../HUD/HudRoot/DiceRoll")
 TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")
 HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
-HeroFaces = NodePath("../HUD/HudRoot/RightRail/HeroFaces")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
 Cards = NodePath("../UnitCardProjector")
 Targeting = NodePath("../TargetingPresenter")
 Geometry = NodePath("../HudGeometry")

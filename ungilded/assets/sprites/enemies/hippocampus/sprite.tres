@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=29 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=63 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/idle_1.png" id="idle_1"]
@@ -25,9 +25,80 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_3.png" id="run_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/buck_1.png" id="buck_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/buck_2.png" id="buck_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/buck_3.png" id="buck_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/buck_4.png" id="buck_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/buck_5.png" id="buck_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_1.png" id="swim_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_2.png" id="swim_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_3.png" id="swim_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_4.png" id="swim_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_5.png" id="swim_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_6.png" id="swim_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_7.png" id="swim_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_8.png" id="swim_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_9.png" id="swim_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_10.png" id="swim_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_11.png" id="swim_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_12.png" id="swim_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_13.png" id="swim_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_14.png" id="swim_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_15.png" id="swim_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_16.png" id="swim_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_17.png" id="swim_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hippocampus/swim_18.png" id="swim_18"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("swim_1")},
+{"duration": 1.0, "texture": ExtResource("swim_2")},
+{"duration": 1.0, "texture": ExtResource("swim_3")},
+{"duration": 1.0, "texture": ExtResource("swim_4")},
+{"duration": 1.0, "texture": ExtResource("swim_5")},
+{"duration": 1.0, "texture": ExtResource("swim_6")},
+{"duration": 1.0, "texture": ExtResource("swim_7")},
+{"duration": 1.0, "texture": ExtResource("swim_8")},
+{"duration": 1.0, "texture": ExtResource("swim_9")},
+{"duration": 1.0, "texture": ExtResource("swim_10")},
+{"duration": 1.0, "texture": ExtResource("swim_11")},
+{"duration": 1.0, "texture": ExtResource("swim_12")},
+{"duration": 1.0, "texture": ExtResource("swim_13")},
+{"duration": 1.0, "texture": ExtResource("swim_14")},
+{"duration": 1.0, "texture": ExtResource("swim_15")},
+{"duration": 1.0, "texture": ExtResource("swim_16")},
+{"duration": 1.0, "texture": ExtResource("swim_17")},
+{"duration": 1.0, "texture": ExtResource("swim_18")}
+],
+"loop": true,
+"name": &"swim",
+"speed": 16.1290
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 26.3158
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -80,6 +151,17 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 24.0
+}, {
+"frames": [
+{"duration": 1.3, "texture": ExtResource("buck_1")},
+{"duration": 0.8, "texture": ExtResource("buck_2")},
+{"duration": 1.6, "texture": ExtResource("buck_3")},
+{"duration": 1.5, "texture": ExtResource("buck_4")},
+{"duration": 0.4, "texture": ExtResource("buck_5")}
+],
+"loop": false,
+"name": &"buck",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_slap"]
@@ -95,11 +177,27 @@ Animation = &"run"
 ImpactFrame = 0
 LeftPixels = 4
 
+[sub_resource type="Resource" id="Clip_buck"]
+script = ExtResource("clip_script")
+Keys = Array[String](["buck"])
+Animation = &"buck"
+ImpactFrame = 2
+LeftPixels = 16
+SaddleShift = Array[Vector2i]([Vector2i(13, 6), Vector2i(7, 10), Vector2i(17, 20), Vector2i(1, 7), Vector2i(0, 0)])
+
+[sub_resource type="Resource" id="Clip_swim"]
+script = ExtResource("clip_script")
+Animation = &"swim"
+LeftPixels = 4
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_slap"), SubResource("Clip_run")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_slap"), SubResource("Clip_run"), SubResource("Clip_buck"), SubResource("Clip_swim")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+SwimAnimation = &"swim"
+MoveStepSeconds = 0.4484
 AttackAnimation = &"attack"
 AttackImpactFrame = 2
 

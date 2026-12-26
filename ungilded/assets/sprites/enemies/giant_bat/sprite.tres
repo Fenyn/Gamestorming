@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=30 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -26,9 +26,71 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/umbrella2_1.png" id="umbrella2_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/umbrella2_2.png" id="umbrella2_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/umbrella2_3.png" id="umbrella2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/roost_1.png" id="roost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/roost_2.png" id="roost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/roost_3.png" id="roost_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/roost_4.png" id="roost_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_1.png" id="wake_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_2.png" id="wake_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_3.png" id="wake_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_4.png" id="wake_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_5.png" id="wake_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_6.png" id="wake_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_7.png" id="wake_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_bat/wake_8.png" id="wake_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 9, "texture": ExtResource("roost_1")},
+{"duration": 4, "texture": ExtResource("roost_2")},
+{"duration": 8, "texture": ExtResource("roost_3")},
+{"duration": 4, "texture": ExtResource("roost_4")}
+],
+"loop": true,
+"name": &"roost",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("wake_1")},
+{"duration": 0.8, "texture": ExtResource("wake_2")},
+{"duration": 1, "texture": ExtResource("wake_3")},
+{"duration": 0.9, "texture": ExtResource("wake_4")},
+{"duration": 0.8, "texture": ExtResource("wake_5")},
+{"duration": 0.8, "texture": ExtResource("wake_6")},
+{"duration": 0.8, "texture": ExtResource("wake_7")},
+{"duration": 0.8, "texture": ExtResource("wake_8")}
+],
+"loop": false,
+"name": &"wake",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 26.3158
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -95,11 +157,18 @@ Keys = Array[String](["strike/wing-thrash/2"])
 Animation = &"umbrella2"
 ImpactFrame = 1
 
+[sub_resource type="Resource" id="Clip_walk"]
+script = ExtResource("clip_script")
+Animation = &"walk"
+LeftPixels = 6
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_umbrella"), SubResource("Clip_umbrella2")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_umbrella"), SubResource("Clip_umbrella2"), SubResource("Clip_walk")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveRisePixels = 26
 AttackAnimation = &"attack"
 AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")
@@ -108,3 +177,7 @@ PixelSize = 0.02
 FootMarginPixels = 4.0
 GroundAnchorX = 61.0
 FacesRight = true
+HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"roost": PackedVector2Array(62, 22, 62, 22, 62, 22, 62, 22),
+&"wake": PackedVector2Array(62, 22, 62, 22, 62, 22)
+})

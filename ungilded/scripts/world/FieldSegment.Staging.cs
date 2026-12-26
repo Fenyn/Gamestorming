@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
@@ -38,15 +39,29 @@ public partial class FieldSegment
     public event Action<Vector3>? ContactStarted;
 
     /// <summary>Frame a dialogue on the party and on the pack that stepped out last, if it still stands.
-    /// The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
-    public void FrameDialogue()
+    /// With <paramref name="waiting"/>, a pack that still waits in the lit room is framed too, from a
+    /// lower camera. The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
+    public void FrameDialogue(bool waiting = false)
     {
         if (PartyHp is { } rows) rows.Quiet = true;
-        if (FrameDrowned()) return;
+        // A scene sets its own view.
+        if (_scene != null || FrameDrowned()) return;
+        if (FiguresInFrame() is { Count: > 0 } figures)
+        {
+            Camera.FrameDialogue(Figures().Concat(figures).ToList());
+            return;
+        }
         var pack = SteppedOutPacks;
         if (pack.Count == 0)
         {
-            Camera.FrameDialogue();
+            var ahead = waiting ? PackFigures().ToList() : new List<Vector3>();
+            if (ahead.Count == 0)
+            {
+                Camera.FrameDialogue();
+                return;
+            }
+            Camera.FrameDialogue(Figures().Concat(ahead).ToList());
+            Camera.LowerDialogue();
             return;
         }
         Camera.FrameDialogue(Figures().Concat(pack.Select(p => p.Standing)).ToList());
@@ -56,6 +71,7 @@ public partial class FieldSegment
     /// away what the heroes hold.</summary>
     public void ReleaseDialogue()
     {
+        if (_scene != null) return;
         foreach (var hero in new[] { ActorOf(Walker), ActorOf(Companion) })
             if (hero != null) hero.Sprite.HeldPose = "";
         if (PartyHp is { } rows) rows.Quiet = false;

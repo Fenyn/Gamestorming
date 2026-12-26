@@ -34,6 +34,7 @@ public static class EnemySpriteMap
     // Roles share their unarmed species base until outfit animations are integrated.
     private static readonly Dictionary<string, string> BySlug = new()
     {
+        ["one-armed-dead"] = "res://assets/sprites/npcs/one_armed",
         ["giant-rat"] = Root + "rat_v1",
         ["spider-swarm"] = Root + "spider_swarm",
         ["vampire-bat-swarm"] = Root + "vampire_bat_swarm",
@@ -82,7 +83,12 @@ public static class EnemySpriteMap
         ["giant-centipede"] = Root + "giant_centipede",
         ["crawling-hand"] = Root + "crawling_hand",
         ["animated-broom"] = Root + "animated_broom",
-        ["zombie-shambler"] = Root + "zombie_shambler",
+        ["zombie-shambler"] = Root + "zombie_farmer",
+        ["zombie-farmer"] = Root + "zombie_farmer",
+        ["zombie-smith"] = Root + "zombie_smith",
+        ["zombie-farmwife"] = Root + "zombie_farmwife",
+        ["zombie-shepherd"] = Root + "zombie_shepherd",
+        ["zombie-carter"] = Root + "zombie_carter",
         ["soulbound-homunculus"] = Root + "soulbound_homunculus",
         ["orc-scrapper"] = Root + "orc_scrapper",
         ["ort"] = Root + "ort",

@@ -1,0 +1,11 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father_dead/dead_1.png" id="dead_1"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 10.00, "texture": ExtResource("dead_1")}],
+"loop": true,
+"name": &"dead",
+"speed": 10.0
+}]

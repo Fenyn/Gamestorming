@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_kjst1"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_eyoli"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_fence.res" id="3_n8ya3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kjst1")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_eyoli")
+shader_parameter/palette = ExtResource("3_n8ya3")
+shader_parameter/shade_steps = null

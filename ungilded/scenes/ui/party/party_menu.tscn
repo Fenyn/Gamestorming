@@ -9,14 +9,23 @@
 [ext_resource type="Script" path="res://scripts/ui/party/PartyRowList.cs" id="list"]
 [ext_resource type="Script" path="res://scripts/ui/party/PartyItemsPage.cs" id="items"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_status_page.tscn" id="status"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_key_items_page.tscn" id="key_items"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_actions_page.tscn" id="actions"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_equipment_page.tscn" id="equipment"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_level_page.tscn" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_spellbook_page.tscn" id="spellbook"]
+[ext_resource type="Script" path="res://scripts/ui/party/RowScroll.cs" id="scroll"]
 [ext_resource type="Script" path="res://scripts/ui/party/PartyJournalPage.cs" id="journal"]
 [ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="Script" path="res://scripts/ui/party/AccentRule.cs" id="accent"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_figure.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_command.tscn" id="command"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_row.tscn" id="row"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dice_roll_panel.tscn" id="dice"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="fight_theme"]
 [ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
 [ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="icons"]
 [ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
@@ -57,6 +66,9 @@ visible = false
 script = ExtResource("menu")
 CommandsAlone = Vector2(96, 260)
 CommandsBeside = Vector2(40, 230)
+SlowRollPace = 1.25
+NormalRollPace = 1.0
+FastRollPace = 0.8
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
@@ -68,6 +80,7 @@ grow_vertical = 2
 theme = ExtResource("theme")
 
 [node name="Backdrop" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
 material = SubResource("backdrop_mat")
 layout_mode = 1
 anchors_preset = 15
@@ -90,6 +103,8 @@ FigureScene = ExtResource("figure")
 Pair = SubResource("pair")
 Crowd = SubResource("crowd")
 CentreX = 1380.0
+BesideX = 1277.0
+MostX = 1780.0
 BackShade = 0.45
 BackPlateAlpha = 0.8
 
@@ -139,10 +154,19 @@ theme_type_variation = &"PartyHeaderPanel"
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="BagAccent" type="Control" parent="Root/ItemsPage/Bag/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("accent")
+Accent = Color(0.639216, 0.839216, 0.560784, 1)
+
 [node name="BagScroll" type="ScrollContainer" parent="Root/ItemsPage/Bag/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
+script = ExtResource("scroll")
 
 [node name="BagRows" type="VBoxContainer" parent="Root/ItemsPage/Bag/Rows/BagScroll"]
 unique_name_in_owner = true
@@ -172,6 +196,48 @@ layout_mode = 2
 theme_type_variation = &"PartyText"
 autowrap_mode = 2
 
+[node name="ActionsPage" parent="Root" instance=ExtResource("actions")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 286.0
+offset_top = 250.0
+offset_right = 846.0
+offset_bottom = 250.0
+
+[node name="DiceRoll" parent="Root" instance=ExtResource("dice")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 270.0
+offset_top = 756.0
+offset_right = 862.0
+offset_bottom = 860.0
+grow_vertical = 1
+theme = ExtResource("fight_theme")
+
+[node name="KeyItemsPage" parent="Root" instance=ExtResource("key_items")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 286.0
+offset_top = 250.0
+offset_right = 846.0
+offset_bottom = 250.0
+
+[node name="EquipmentPage" parent="Root" instance=ExtResource("equipment")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 96.0
+offset_top = 180.0
+offset_right = 96.0
+offset_bottom = 180.0
+
 [node name="StatusPage" parent="Root" instance=ExtResource("status")]
 unique_name_in_owner = true
 layout_mode = 0
@@ -179,6 +245,24 @@ offset_left = 96.0
 offset_top = 120.0
 offset_right = 796.0
 offset_bottom = 120.0
+
+[node name="LevelPage" parent="Root" instance=ExtResource("level")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 96.0
+offset_top = 84.0
+offset_right = 96.0
+offset_bottom = 84.0
+
+[node name="SpellbookPage" parent="Root" instance=ExtResource("spellbook")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 96.0
+offset_top = 180.0
+offset_right = 96.0
+offset_bottom = 180.0
 
 [node name="JournalPage" type="HBoxContainer" parent="Root"]
 unique_name_in_owner = true

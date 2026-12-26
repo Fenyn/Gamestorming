@@ -1,0 +1,10 @@
+screen: w5_neighbour
+biome: ward
+seed: 72018
+start: A
+floor: 1
+exit: A -> w1_ward:D door s
+
+ ,,
+,, 
+ A 

@@ -10,7 +10,7 @@ namespace Ungilded.Combat;
 
 /// <summary>
 /// Screen geometry of the fight in HUD pixels: the drawn HUD panels a tip box or a prompt keeps off
-/// (the unit cards, the timeline with its heading, the open command menu, the mode pill), the board
+/// (the unit cards, the combat log, the timeline with its heading, the open command menu, the mode pill), the board
 /// tiles that show outside them, and a unit's rect from its feet to its HP bar.
 /// </summary>
 public partial class HudGeometry : Node
@@ -19,6 +19,7 @@ public partial class HudGeometry : Node
     [Export] public UnitInspectPanel HeroCard { get; set; } = null!;
     [Export] public UnitInspectPanel ActorCard { get; set; } = null!;
     [Export] public UnitInspectPanel TargetCard { get; set; } = null!;
+    [Export] public CombatLogPanel Log { get; set; } = null!;
     [Export] public TurnOrderBar TurnBar { get; set; } = null!;
     [Export] public ActionBar ActionBar { get; set; } = null!;
     [Export] public CommandPromptView CommandPrompt { get; set; } = null!;
@@ -38,6 +39,7 @@ public partial class HudGeometry : Node
         if (Encounter.Session == null) return;
         foreach (var card in new[] { HeroCard, ActorCard, TargetCard })
             if (card.IsVisibleInTree()) panels.Add(card.GetGlobalRect());
+        if (Log.IsVisibleInTree() && Log.ShownRect.HasArea()) panels.Add(Log.ShownRect);
         if (TurnBar.IsVisibleInTree()) panels.Add(TurnBar.ContentRect);
         if (ActionBar.MenuRect.HasArea()) panels.Add(ActionBar.MenuRect);
         if (CommandPrompt.Pill.IsVisibleInTree()) panels.Add(CommandPrompt.Pill.GetGlobalRect());

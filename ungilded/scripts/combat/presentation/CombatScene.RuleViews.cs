@@ -15,6 +15,7 @@ public partial class CombatScene
 {
     private BoardRuleViews? _ruleViews;
     private bool _summonsWired;
+    private readonly RiderTokens _riders = new() { Name = "RiderTokens" };
 
     /// <summary>The rule views of the board. Dev spikes read their counts.</summary>
     public BoardRuleViews? RuleViews => _ruleViews;
@@ -36,6 +37,7 @@ public partial class CombatScene
             ExtraMinions.Appeared += OnSummoned;
             ExtraMinions.Departed += OnDeparted;
             WireCarriers();
+            AddChild(_riders);
             _encounter.Stopping += UnhookFamiliars;
             TreeExiting += () =>
             {
@@ -47,6 +49,7 @@ public partial class CombatScene
             };
         }
         _carriers.Begin(session, _board.Units);
+        _riders.Begin(session, _board);
         UnhookFamiliars();
         foreach (var bond in session.Familiars)
         {

@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+; The beast den: its rock mouth in the face of the low cliff, the crags that narrow the way in, and what the wolf has left.
+; The origin is the map's north-west corner, 1 m a tile, +X east, +Z south. The ground before the mouth lies at 0.25 m.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/den_mouth.res" id="mouth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/den_crag.res" id="crag"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_skull_ribs.res" id="ribs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_skull_pile.res" id="pile"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_skull.res" id="skull"]
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0.025, 0.022, 0.03, 1)
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="hole"]
+material = SubResource("dark")
+size = Vector2(2.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="mouth_box"]
+size = Vector3(6.0, 2.4, 1.2)
+
+[sub_resource type="CylinderShape3D" id="crag_round"]
+radius = 0.75
+height = 2.0
+
+[node name="Den" type="Node3D"]
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12.3, 0.25, 7.3)
+mesh = ExtResource("mouth")
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12.3, 1.15, 7.02)
+mesh = SubResource("hole")
+
+[node name="MouthBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 1.45, 7.1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MouthBody"]
+shape = SubResource("mouth_box")
+
+[node name="Crag1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1513, 0, 0.4868, 0, 1.25, 0, -0.4868, 0, 1.1513, 8.6, 0.4, 15.4)
+mesh = ExtResource("crag")
+
+[node name="CragBody1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1, 15.4)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CragBody1"]
+shape = SubResource("crag_round")
+
+[node name="Crag2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6058, 0, 1.0359, 0, 1.2, 0, -1.0359, 0, -0.6058, 16.3, 0.4, 14.6)
+mesh = ExtResource("crag")
+
+[node name="CragBody2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 1, 14.6)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CragBody2"]
+shape = SubResource("crag_round")
+
+[node name="Crag3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8415, 0, 0.1200, 0, 0.85, 0, -0.1200, 0, -0.8415, 9.2, 0.25, 13.2)
+mesh = ExtResource("crag")
+
+[node name="CragBody3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 1, 13.2)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CragBody3"]
+shape = SubResource("crag_round")
+
+[node name="Crag4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3261, 0, 0.8388, 0, 0.9, 0, -0.8388, 0, 0.3261, 15.6, 0.25, 12.9)
+mesh = ExtResource("crag")
+
+[node name="CragBody4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 1, 12.9)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CragBody4"]
+shape = SubResource("crag_round")
+
+[node name="Bones1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, 9.8, 0.27, 9.2)
+mesh = ExtResource("ribs")
+
+[node name="Bones2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 14.7, 0.27, 8.7)
+mesh = ExtResource("pile")
+
+[node name="Bones3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5403, 0, 0.8415, 0, 1, 0, -0.8415, 0, 0.5403, 10.8, 0.27, 8.6)
+mesh = ExtResource("skull")
+
+[node name="Bones4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5899, 0, 0.5404, 0, 0.8, 0, -0.5404, 0, -0.5899, 15, 0.27, 10.8)
+mesh = ExtResource("ribs")
+
+[node name="Bones5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5885, 0, 0.8085, 0, 1, 0, -0.8085, 0, -0.5885, 13.9, 0.27, 12.4)
+mesh = ExtResource("skull")

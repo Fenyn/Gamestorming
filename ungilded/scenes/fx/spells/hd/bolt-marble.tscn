@@ -164,22 +164,22 @@ _data = {
 &"play": SubResource("Animation_tn5fg")
 }
 
-[node name="MarbleBolt" type="Node3D" unique_id=1973525779 node_paths=PackedStringArray("Animation")]
+[node name="MarbleBolt" type="Node3D" unique_id=467324299 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_biult")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1599602436]
+[node name="Effect" type="Node3D" parent="." unique_id=534605670]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1961789473]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=2109173435]
 
-[node name="Head0Rock" type="MeshInstance3D" parent="Effect/Head0" unique_id=2101776663]
+[node name="Head0Rock" type="MeshInstance3D" parent="Effect/Head0" unique_id=453174617]
 material_override = SubResource("ShaderMaterial_73mlp")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8eudh")
 
-[node name="Head0Dust" type="GPUParticles3D" parent="Effect/Head0" unique_id=1202324630]
+[node name="Head0Dust" type="GPUParticles3D" parent="Effect/Head0" unique_id=1951212141]
 material_override = SubResource("ShaderMaterial_th5y1")
 emitting = false
 amount = 40
@@ -193,7 +193,7 @@ draw_pass_1 = SubResource("QuadMesh_e6uhh")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head0Grit" type="GPUParticles3D" parent="Effect/Head0" unique_id=1861702492]
+[node name="Head0Grit" type="GPUParticles3D" parent="Effect/Head0" unique_id=1014680503]
 material_override = SubResource("ShaderMaterial_fsm2v")
 emitting = false
 amount = 24
@@ -207,5 +207,5 @@ draw_pass_1 = SubResource("QuadMesh_n01g5")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1656633911]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=887248765]
 libraries/ = SubResource("AnimationLibrary_o3npx")

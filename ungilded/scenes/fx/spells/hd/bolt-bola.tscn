@@ -373,96 +373,96 @@ _data = {
 &"play": SubResource("Animation_y6y8a")
 }
 
-[node name="BolaBolt" type="Node3D" unique_id=108886533 node_paths=PackedStringArray("Animation")]
+[node name="BolaBolt" type="Node3D" unique_id=1916316317 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_vb7jb")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=436446691]
+[node name="Effect" type="Node3D" parent="." unique_id=1198824773]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1670915706]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1194809215]
 
-[node name="Head0Spin" type="Node3D" parent="Effect/Head0" unique_id=1435857944]
+[node name="Head0Spin" type="Node3D" parent="Effect/Head0" unique_id=1849320506]
 
-[node name="Head0Cord0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=740066733]
+[node name="Head0Cord0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=933114892]
 material_override = SubResource("ShaderMaterial_rqnir")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_kdbmx")
 
-[node name="Head0Stone0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=20709475]
+[node name="Head0Stone0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=858614247]
 transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, 0.52, 0, 0)
 material_override = SubResource("ShaderMaterial_f337e")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_vy86k")
 
-[node name="Head0Stone0Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1106410338]
+[node name="Head0Stone0Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=553976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0, 0)
 material_override = SubResource("ShaderMaterial_vbk3m")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("BoxMesh_fa54k")
 
-[node name="Head0Blur0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=124890303]
+[node name="Head0Blur0" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1015942743]
 material_override = SubResource("ShaderMaterial_tctyp")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_usq0d")
 
-[node name="Head0Cord1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1633471027]
+[node name="Head0Cord1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1551644088]
 material_override = SubResource("ShaderMaterial_f6jty")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_o65l6")
 
-[node name="Head0Stone1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1858338558]
+[node name="Head0Stone1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=2049207918]
 transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, -0.26, 0, 0.45033318)
 material_override = SubResource("ShaderMaterial_4ihtb")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_lcfnq")
 
-[node name="Head0Stone1Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1261973228]
+[node name="Head0Stone1Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=790832501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, 0.45033318)
 material_override = SubResource("ShaderMaterial_8mhux")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("BoxMesh_d2rxm")
 
-[node name="Head0Blur1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=854436435]
+[node name="Head0Blur1" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=270543665]
 material_override = SubResource("ShaderMaterial_0pv4y")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_svehi")
 
-[node name="Head0Cord2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1724974281]
+[node name="Head0Cord2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=762364860]
 material_override = SubResource("ShaderMaterial_m10bg")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_flop8")
 
-[node name="Head0Stone2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1586794049]
+[node name="Head0Stone2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=484056595]
 transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, -0.26, 0, -0.45033318)
 material_override = SubResource("ShaderMaterial_iudfq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_5wbf0")
 
-[node name="Head0Stone2Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1806683252]
+[node name="Head0Stone2Lash" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=156305207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, -0.45033318)
 material_override = SubResource("ShaderMaterial_ndrxq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("BoxMesh_a1d84")
 
-[node name="Head0Blur2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1484320587]
+[node name="Head0Blur2" type="MeshInstance3D" parent="Effect/Head0/Head0Spin" unique_id=1467690096]
 material_override = SubResource("ShaderMaterial_tl7i8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_otw6t")
 
-[node name="Head0Whirl" type="GPUParticles3D" parent="Effect/Head0" unique_id=2117847639]
+[node name="Head0Whirl" type="GPUParticles3D" parent="Effect/Head0" unique_id=1512128399]
 material_override = SubResource("ShaderMaterial_trw1s")
 emitting = false
 amount = 14
@@ -477,5 +477,5 @@ draw_pass_1 = SubResource("QuadMesh_5x8bs")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1219690593]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1100045905]
 libraries/ = SubResource("AnimationLibrary_8p4jk")

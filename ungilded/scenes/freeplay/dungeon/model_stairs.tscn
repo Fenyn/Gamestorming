@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+; The head of a stairwell, front toward +Z: a small house in the room's own brick, dark inside.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="Script" path="res://scripts/world/GateMasonry.cs" id="stone"]
+[ext_resource type="Material" path="res://assets/models/props/props_void.tres" id="dark"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(1.7, 2, 1.1)
+
+[sub_resource type="BoxMesh" id="inside"]
+size = Vector3(1.1, 1.6, 0.6)
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Stone")]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+Stone = NodePath("House")
+
+[node name="House" type="MeshInstance3D" parent="."]
+script = ExtResource("stone")
+Blocks = Array[AABB]([AABB(-0.85, 0, -0.65, 0.3, 1.6, 1.15), AABB(0.55, 0, -0.65, 0.3, 1.6, 1.15), AABB(-0.55, 0, -0.65, 1.1, 1.6, 0.15), AABB(-0.85, 1.6, -0.65, 1.7, 0.3, 1.15), AABB(-0.55, 0, 0.32, 1.1, 0.1, 0.18), AABB(-0.55, 0, 0.14, 1.1, 0.05, 0.18)])
+WallTop = 1.9
+Edged = true
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.2)
+material_override = ExtResource("dark")
+cast_shadow = 0
+mesh = SubResource("inside")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.05)
+shape = SubResource("body")

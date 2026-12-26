@@ -15,7 +15,7 @@ public enum LootHolder
 public sealed record ChestLoot(string Chest, string ItemId, int Count, LootHolder Holder, string FoundText);
 
 /// <summary>
-/// The chests of the sewer and their contents. The items are PF2e consumables the fights already
+/// The chests of the sewer and the outer world, and their contents. The items are PF2e consumables the fights already
 /// use; the names in the found line are what the ward calls them. A chest id with no row gives
 /// nothing and says nothing.
 /// </summary>
@@ -39,6 +39,14 @@ public static class ChestLoots
         ["chest_s5_pocket"] = Make("chest_s5_pocket", AlchemicalItems.ElixirOfLifeMinorId, 2, LootHolder.Player),
         ["chest_s7_sump"] = Make("chest_s7_sump", AlchemicalItems.ElixirOfLifeLesserId, 1, LootHolder.Player),
         ["chest_s8_pocket"] = Make("chest_s8_pocket", AlchemicalItems.ElixirOfLifeMinorId, 2, LootHolder.Friend),
+        ["chest_o1_dell"] = Make("chest_o1_dell", AlchemicalItems.ElixirOfLifeMinorId, 2, LootHolder.Player),
+        ["chest_o2_hill"] = Make("chest_o2_hill", AlchemicalItems.ElixirOfLifeLesserId, 1, LootHolder.Player),
+        ["chest_o2_pond"] = Make("chest_o2_pond", AlchemicalItems.AcidFlaskLesserId, 2, LootHolder.Friend),
+        ["chest_o2_farm"] = Make("chest_o2_farm", AlchemicalItems.ElixirOfLifeMinorId, 2, LootHolder.Player),
+        ["chest_o3_station"] = Make("chest_o3_station", AlchemicalItems.ElixirOfLifeMinorId, 2, LootHolder.Player),
+        ["chest_o3_bank"] = Make("chest_o3_bank", AlchemicalItems.AcidFlaskLesserId, 2, LootHolder.Friend),
+        ["chest_o7_den"] = Make("chest_o7_den", AlchemicalItems.ElixirOfLifeLesserId, 2, LootHolder.Player),
+        ["chest_o8_graves"] = Make("chest_o8_graves", AlchemicalItems.ElixirOfLifeLesserId, 1, LootHolder.Player),
     };
 
     public static IReadOnlyDictionary<string, ChestLoot> All => Chests;

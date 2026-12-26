@@ -158,7 +158,7 @@ public static class SegmentLayout
                 }
                 if (elsewhere.Contains(exit.TargetScreen))
                 {
-                    links.Add(new SegmentLink(id, exit.Id, exit.TargetScreen, exit.TargetExit, SegmentLinkKind.Climb));
+                    links.Add(new SegmentLink(id, exit.Id, exit.TargetScreen, exit.TargetExit, exit.Doorway ? SegmentLinkKind.Doorway : SegmentLinkKind.Climb));
                     continue;
                 }
                 if (!byId.TryGetValue(exit.TargetScreen, out var target))
@@ -264,6 +264,8 @@ public static class SegmentLayout
                 layout.SetTerrainDifficulty(mx, my, source.GetTerrainDifficulty(x, y));
                 layout.SetElevation(mx, my, source.GetElevation(x, y));
                 layout.SetCornerHeights(mx, my, source.GetCornerHeights(x, y));
+                layout.SetFeatures(mx, my, source.GetFeatures(x, y));
+                layout.SetFeatureLabel(mx, my, source.GetFeatureLabel(x, y));
             }
         }
         return (layout, new PF2eVec(minX, minY));

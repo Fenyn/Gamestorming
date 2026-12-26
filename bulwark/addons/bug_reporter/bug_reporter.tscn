@@ -1,7 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://addons/bug_reporter/bug_reporter.gd" id="1_reporter"]
 [ext_resource type="PackedScene" path="res://addons/bug_reporter/bug_panel.tscn" id="2_panel"]
+
+[sub_resource type="Shader" id="screen_colors"]
+code = "shader_type canvas_item;
+render_mode unshaded, blend_disabled;
+
+// Linear light to sRGB, before the target cuts it to 8 bits.
+void fragment() {
+	vec3 light = clamp(texture(TEXTURE, UV).rgb, 0.0, 1.0);
+	COLOR = vec4(mix(1.055 * pow(light, vec3(1.0 / 2.4)) - 0.055, light * 12.92, lessThan(light, vec3(0.0031308))), 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="to_screen"]
+shader = SubResource("screen_colors")
 
 [node name="BugReporter" type="Node"]
 process_mode = 3
@@ -20,3 +34,18 @@ timeout = 2.0
 
 [node name="PollTimer" type="Timer" parent="."]
 unique_name_in_owner = true
+
+[node name="ScreenColors" type="SubViewport" parent="."]
+unique_name_in_owner = true
+disable_3d = true
+use_hdr_2d = false
+render_target_update_mode = 0
+
+[node name="LinearFrame" type="TextureRect" parent="ScreenColors"]
+unique_name_in_owner = true
+texture_filter = 1
+material = SubResource("to_screen")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1

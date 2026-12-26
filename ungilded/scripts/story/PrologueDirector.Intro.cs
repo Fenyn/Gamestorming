@@ -43,8 +43,9 @@ public partial class PrologueDirector
     private void PlanIntroField(int index, DialogueSequence pages)
     {
         int field = index + 1;
+        while (field < Beats.Count && OtherOpening(Beats[field])) field = Beats[field].Kind == BeatKind.Field ? FieldRunEnd(field) : field + 1;
         bool planned = IntroFlyby is { Keys.Count: > 0 } && field < Beats.Count
-            && Beats[field].Kind == BeatKind.Field && pages.Lines.Any(l => l.RevealsSet);
+            && Beats[field].Kind == BeatKind.Field && Beats[field].FieldScene == null && pages.Lines.Any(l => l.RevealsSet);
         _introBeat = planned ? field : -1;
         _introPages = planned ? pages : null;
     }

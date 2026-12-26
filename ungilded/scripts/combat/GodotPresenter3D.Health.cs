@@ -10,6 +10,9 @@ public sealed partial class GodotPresenter3D
     /// <summary>The word before the number when temporary HP soaked the whole hit ("Temp 5").</summary>
     private const string TempHpPopupLabel = "Temp";
 
+    /// <summary>The word before the 0 when resistance took the whole hit.</summary>
+    private const string ResistedPopupLabel = "Resisted";
+
     /// <summary>HP pools whose damage rolls already reach the dice panel.</summary>
     private readonly HashSet<Health> _rolledPools = new();
 
@@ -31,6 +34,8 @@ public sealed partial class GodotPresenter3D
         int absorbed = evt.Damage?.TempHpAbsorbed ?? 0;
         if ((evt.IntValue ?? 0) == 0 && absorbed > 0)
             return DamagePopup3D.Create(absorbed, evt.DamageType, degree, TempHpPopupLabel);
+        if ((evt.IntValue ?? 0) == 0 && evt.Damage is { ResistanceApplied: > 0 })
+            return DamagePopup3D.Create(0, evt.DamageType, degree, ResistedPopupLabel);
         return DamagePopup3D.Create(evt.IntValue ?? 0, evt.DamageType, degree,
             evt.Get<string>(BombEventKeys.PopupLabel));
     }

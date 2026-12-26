@@ -43,7 +43,7 @@ public partial class FieldSegment
     /// <summary>Spots that have played this run, as screen and spot id.</summary>
     public IEnumerable<(string Screen, string Spot)> PlayedSpots => State.PlayedSpots;
 
-    /// <summary>Seams are walked across; ways out, jumps and climbs wait for the interact action.</summary>
+    /// <summary>Seams and roads are walked across; ways out, jumps and climbs wait for the interact action.</summary>
     private void WireExits()
     {
         foreach (var link in Plan.Links) _links[(link.FromScreen, link.FromExit)] = link;
@@ -52,9 +52,12 @@ public partial class FieldSegment
             {
                 if (child is not ScreenExit exit) continue;
                 exit.CollisionMask = PartyLayers;
-                exit.Trigger = _links.TryGetValue((id, exit.Id), out var link) && link.Kind == SegmentLinkKind.Seam
+                exit.Trigger = _links.TryGetValue((id, exit.Id), out var link)
+                        && (link.Kind == SegmentLinkKind.Seam || link.Kind == SegmentLinkKind.Doorway && MadeRooms != null)
+                    || IsRoad(id, exit)
                     ? ExitTrigger.Automatic
                     : ExitTrigger.Interact;
+                if (IsRoad(id, exit)) SpanRoad(id, exit);
                 exit.Used += OnExitUsed;
                 exit.LeaderStanding += OnStanding;
                 SnapToFloor(exit);
@@ -84,7 +87,8 @@ public partial class FieldSegment
         area.GlobalPosition = area.GlobalPosition with { Y = Ground.HeightAt(area.GlobalPosition) };
 
     /// <summary>True until the spot plays.</summary>
-    private bool CanPlay(StorySpot spot) => !State.PlayedSpots.Contains((spot.ScreenId, spot.Id));
+    private bool CanPlay(StorySpot spot) => !State.PlayedSpots.Contains((spot.ScreenId, spot.Id)) && InOrder(spot) && Answers(spot)
+        && MadeRooms?.IsOpen(spot.ScreenId, spot.Id) != false;
 
     private void OnSpotEntered(StorySpot spot, StorySpotKind kind, string beat)
     {
@@ -98,26 +102,39 @@ public partial class FieldSegment
             return;
         }
         if (spot.IsExamined) _examineFrame = Engine.GetProcessFrames();
+        if (kind == StorySpotKind.Talk)
+        {
+            TalkTo(spot);
+            return;
+        }
         if (kind == StorySpotKind.Save)
         {
             _usedSavePoint = spot.GetChildren().OfType<SavePoint>().FirstOrDefault();
             SaveUsed?.Invoke();
             return;
         }
-        MarkPlayed(spot.ScreenId, spot.Id);
-        if (kind == StorySpotKind.Chest) OpenChest(spot);
+        if (MadeRooms?.Repeats(spot.ScreenId, spot.Id) != true) MarkPlayed(spot.ScreenId, spot.Id);
+        MarkStep(beat);
+        if (kind == StorySpotKind.Chest)
+        {
+            OpenChest(spot);
+            Audio.SoundBoard.Instance?.Play("chest");
+        }
         bool lever = WorksGate(spot);
         if (lever)
         {
             PullLever(spot, LeverPullSeconds);
+            Audio.SoundBoard.Instance?.Play("lever");
+            Audio.SoundBoard.Instance?.Play("sluice");
             OpenSluice(spot, FillSeconds);
         }
         string taken = Stage.Look?.Dressing?.PickUp(beat) ?? "";
+        if (taken.Length > 0) Audio.SoundBoard.Instance?.Play("pickup");
         if (_cueOver == spot)
         {
             if (lever) ShowLabel(LeverText);
             else if (taken.Length > 0) ShowLabel(taken);
-            else FlashCue(beat);
+            else _cue?.Dismiss();
         }
         GD.Print($"[FieldSegment] spot {spot.ScreenId}:{spot.Id} {kind} -> {beat}");
         SpotTriggered?.Invoke(spot.ScreenId, spot.Id, kind, beat);
@@ -131,11 +148,12 @@ public partial class FieldSegment
         _deferredSpots.Clear();
         foreach (var spot in waiting)
             if (IsInstanceValid(spot) && spot.LeaderInside) OnSpotEntered(spot, spot.Kind, spot.BeatId);
+        StartStanding();
     }
 
     private void OnExitUsed(ScreenExit exit)
     {
-        if (Blocked) return;
+        if (Blocked || _talk != null) return;
         string screen = _exitScreen[exit];
         if (!_links.TryGetValue((screen, exit.Id), out var link))
         {
@@ -147,12 +165,18 @@ public partial class FieldSegment
             LeaveRefused?.Invoke(screen, exit.Id);
             return;
         }
+        if (RefusedDoor(screen, exit)) return;
         if (IsGated(screen, exit.Id) && !Unlock(screen, exit.Id))
         {
             RefuseGate(screen, exit.Id, exit.GlobalPosition);
             return;
         }
         if (_opensAfter) return;
+        if (MadeRooms?.ShutText(screen, exit.Id) is { } shut)
+        {
+            ShowLabel(shut, exit.GlobalPosition);
+            return;
+        }
         if (link.Kind != SegmentLinkKind.Seam) State.UsedExits.Add((screen, exit.Id));
         switch (link.Kind)
         {
@@ -164,10 +188,17 @@ public partial class FieldSegment
                 break;
             case SegmentLinkKind.Climb:
                 PassThrough(link.ToScreen, link.ToExit);
-                RunMove(() => _transition.ClimbAsync(link.ToScreen, link.ToExit));
+                if (!IsRoad(screen, exit)) Audio.SoundBoard.Instance?.Play("ladder");
+                RunMove(() => IsRoad(screen, exit) ? WalkRoad(link) : _transition.ClimbAsync(link.ToScreen, link.ToExit));
+                break;
+            case SegmentLinkKind.Doorway:
+                RunMove(() => MadeRooms != null ? EnterRoom(link.ToScreen, link.ToExit) : GoThrough(exit.Door, link));
                 break;
         }
     }
+
+    /// <summary>True for an exit whose map is not made yet.</summary>
+    private bool LeadsNowhere(ScreenExit exit) => !_links.ContainsKey((_exitScreen[exit], exit.Id));
 
     /// <summary>True for an exit that leaves the field while the host keeps it shut.</summary>
     private bool LeaveShut(ScreenExit exit) =>

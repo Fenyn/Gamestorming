@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=97 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/idle_1.png" id="idle_1"]
@@ -74,9 +74,51 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/release_3.png" id="release_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_18.png" id="walk_18"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")},
+{"duration": 1.0, "texture": ExtResource("walk_17")},
+{"duration": 1.0, "texture": ExtResource("walk_18")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.1818
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -221,6 +263,7 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_hold"), SubResource("Clip_squeeze")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"
 AttackAnimation = &"attack"

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_brazier.tscn" id="fire"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[node name="Model" type="Node3D"]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+
+[node name="Fire" parent="." instance=ExtResource("fire")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("body")

@@ -47,6 +47,20 @@ public class FreeplaySightHostTests
     }
 
     [Test]
+    public void GoblinHalflingGnomeAndLeshyHeroesAreSmallAndCanRideADog()
+    {
+        var small = FreeplayRoster.All.Where(h => Hero(h.Id).Stats.Size == CreatureSize.Small).Select(h => h.Id);
+        Assert.That(small, Is.EquivalentTo(new[] { "grub", "flick", "hazel", "fenwick", "thistle", "spore" }));
+        var loader = new PackLoader(HostData.PacksRoot);
+        loader.LoadAll();
+        var data = (DataManager)RuntimeHelpers.GetUninitializedObject(typeof(DataManager));
+        GC.SuppressFinalize(data);
+        typeof(DataManager).GetField("_loader", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(data, loader);
+        Assert.That(FreeplayMounts.For(data, Hero("grub")).Select(m => m.Offer.Kind), Does.Contain("riding-dog").And.Contains("war-pony"));
+        Assert.That(FreeplayMounts.For(data, Hero("arkus")).Select(m => m.Offer.Kind), Does.Not.Contain("riding-dog"));
+    }
+
+    [Test]
     public void EveryRosterHeroHasAnAncestry()
         => Assert.That(FreeplayRoster.All.Where(h => FreeplaySight.Ancestry(h.Id) == null).Select(h => h.Id), Is.Empty);
 

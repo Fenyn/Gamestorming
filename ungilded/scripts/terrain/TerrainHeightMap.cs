@@ -71,6 +71,18 @@ public sealed class TerrainHeightMap
         return _layout.GetCornerHeights(p.x, p.y).SampleSurfaceHeight(0.5f, 0.5f) * HeightScale;
     }
 
+    /// <summary>World Y of the ground at the foot of a tree. The rules count a tree as a wall, so its tile's own height is the top.
+    /// Null for a tile with no tree.</summary>
+    public float? TreeFootY(PF2eVec p)
+    {
+        if (_layout == null || !_layout.IsInBounds(p.x, p.y) || !_layout.Holds(p.x, p.y, SquareFeature.Tree)) return null;
+        float foot = float.PositiveInfinity;
+        for (int y = p.y - 1; y <= p.y + 1; y++)
+            for (int x = p.x - 1; x <= p.x + 1; x++)
+                if (_layout.IsInBounds(x, y) && _layout.GetTile(x, y) is not (TileRole.Wall or TileRole.Empty)) foot = System.Math.Min(foot, CenterY(new PF2eVec(x, y)));
+        return float.IsFinite(foot) ? foot : null;
+    }
+
     /// <summary>World height on a terrain triangle at tile-local coordinates in [0, 1].</summary>
     public float SampleY(PF2eVec tile, float u, float v) =>
         Corners(tile).SampleSurfaceHeight(u, v) * HeightScale;

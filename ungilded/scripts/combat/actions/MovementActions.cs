@@ -99,6 +99,7 @@ internal sealed class MovementActions
     internal string? MoveRestriction(ICharacter character)
     {
         if (MoveLegality.StrideBlockedReason(character) == null) return null;
+        if (PF2e.Mounted.MountedRules.IsRiding(character)) return "Mounted: Command an Animal to move";
         if (MoveLegality.IsImmobile(character))
             return character.Conditions?.HasCondition(Condition.Immobilized) == true
                 ? "Immobilized: cannot move" : "Cannot move";

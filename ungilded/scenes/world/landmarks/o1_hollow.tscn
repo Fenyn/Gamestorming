@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; Where the boys stand on the ridge's edge as the view of Aurenthal opens. The view has them on the same two spots, by the
+; same trees: a place (x, z) there is (30 - z, 11.5 + x) here (tools/art/vista/aurenthal/shots.gd, RIDGE).
+
+[ext_resource type="Script" path="res://scripts/world/FieldLandmark.cs" id="landmark"]
+[ext_resource type="Script" path="res://scripts/world/StandMark.cs" id="stand"]
+
+[node name="Hollow" type="Node3D" node_paths=PackedStringArray("Stands")]
+script = ExtResource("landmark")
+Stands = [NodePath("RidgeFriend"), NodePath("RidgePlayer")]
+
+[node name="RidgeFriend" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.4, 3, 10.85)
+script = ExtResource("stand")
+Beat = "outer2_ridge"
+HeroId = &"friend"
+
+[node name="RidgePlayer" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.8, 3, 9.6)
+script = ExtResource("stand")
+Beat = "outer2_ridge"
+HeroId = &"player"

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/duck/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/duck/clips.json" id="3_travel"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/water_ring.tscn" id="4_ring"]
+[ext_resource type="Shader" path="res://assets/shaders/water_ring.gdshader" id="5_shader"]
+
+[sub_resource type="ShaderMaterial" id="Water"]
+render_priority = 3
+shader = ExtResource("5_shader")
+shader_parameter/strength = 0.4
+shader_parameter/size = Vector2(0.76, 0.4)
+
+[sub_resource type="PlaneMesh" id="Plane"]
+material = SubResource("Water")
+size = Vector2(0.76, 0.4)
+
+[node name="Duck" node_paths=PackedStringArray("Waterline") instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 6.0
+FleeMetres = 5.0
+Flies = true
+ShadowShrink = 0.25
+OnWater = true
+RingScene = ExtResource("4_ring")
+Waterline = NodePath("Waterline")
+PatchMetres = 3.0
+ShadowSize = Vector2(0.34, 0.16)
+FleeSound = "duck_flush"
+FeedClip = &"swim"
+LookUpClip = &""
+WatchClip = &"swim"
+StartClip = &"take_off"
+FleeClip = &"fly"
+
+[node name="Waterline" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+cast_shadow = 0
+mesh = SubResource("Plane")

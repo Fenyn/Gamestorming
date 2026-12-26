@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The boys meet the Glowing Woman on her swing. She looks into the nearby forest before l08,
+; and fades after it.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FigureLeaveCue.cs" id="leave"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/LightCue.cs" id="light"]
+
+[sub_resource type="Resource" id="c_turn"]
+; Her clip "look" turns her head to the forest behind her, holds and turns back, in 3 seconds.
+script = ExtResource("hold")
+Actor = &"glowing_woman"
+Pose = &"look"
+Seconds = 3.0
+Wait = true
+
+
+[sub_resource type="Resource" id="c_night"]
+script = ExtResource("light")
+Look = "o4_swing:outer_swing_woman"
+Seconds = 12.0
+
+
+; The delay outlasts the line, so she goes as the box closes on it.
+[sub_resource type="Resource" id="c_leave"]
+script = ExtResource("leave")
+Actor = &"glowing_woman"
+Seconds = 2.5
+Delay = 3600.0
+
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Hello? Do you come from the city?"
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Glowing Woman"
+Text = "No. But you do, by your garb. You've come a long way."
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Then how do you come to be here, fair lady?"
+Emotion = 7
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Glowing Woman"
+Text = "I have always been here. Did you cross by the standing stones?"
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "We woke among them."
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+Speaker = "The Glowing Woman"
+Text = "So the smith's ventures finally bore fruit. I am glad."
+
+[sub_resource type="Resource" id="l07"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "A smith? Do you mean my father?"
+Emotion = 8
+
+[sub_resource type="Resource" id="l08"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_turn"), SubResource("c_night"), SubResource("c_leave")])
+Speaker = "The Glowing Woman"
+Text = "Terrible horrors wander these fields, and one has caught your scent. Go, and keep searching. We will meet again."
+
+[resource]
+script = ExtResource("1_seq")
+Id = "o4_woman"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08")])

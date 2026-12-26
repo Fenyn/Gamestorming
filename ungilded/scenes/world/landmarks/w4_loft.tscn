@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; The Player's loft over the tavern. The origin is the map's north-west tile. People, things and talks go here, beside the
+; room. The room itself is written by tools/art/lower_ward/rooms/make_scenes.py and stands one tile out on every side.
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/loft_room.tscn" id="room"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+
+[node name="Landmarks" type="Node3D"]
+
+[node name="Room" parent="." instance=ExtResource("room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, -1)
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="bucket" parent="Things" instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0, 0.3)
+ReachSize = Vector3(1.8, 1, 1.6)

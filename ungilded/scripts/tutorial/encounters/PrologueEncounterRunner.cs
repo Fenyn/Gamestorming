@@ -38,6 +38,9 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     [Export] public DialogueSequence? VictoryLines { get; set; }
     [Export] public DialogueSequence? ClosingLines { get; set; }
 
+    /// <summary>The lost fight on Swing hill: after the first weapon hit that an undead resists.</summary>
+    [Export] public DialogueSequence? ResistedLines { get; set; }
+
     /// <summary>Seconds Prepare waits for the first turn before it reports an error.</summary>
     [Export] public float FirstTurnTimeoutSeconds { get; set; } = 30f;
 
@@ -80,6 +83,9 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         Hooks.MoveRefused += _ => ShowRefusal();
     }
 
+    /// <summary>The encounter with the boss's music.</summary>
+    [Export] public int BossEncounter { get; set; } = 4;
+
     public override void _ExitTree() => _stage?.Cancel();
 
     // ---------------------------------------------------------------- IEncounterRunner
@@ -103,6 +109,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         var enemies = battle.CreateEnemies();
         _script = script;
         var setup = _script.Configure(battle.ToSetup(Player!, Friend!, enemies));
+        if (index == BossEncounter) setup = setup with { Music = "boss" };
 
         ResetHooks();
         Hooks.ControlLocked = _script.LocksControl;
@@ -118,7 +125,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             Player = Player!,
             Friend = Friend!,
             Enemies = enemies,
-            Lines = new PrologueLines(FriendStrikeLines, HalfHpLines, QuarterHpLines, VictoryLines, ClosingLines),
+            Lines = new PrologueLines(FriendStrikeLines, HalfHpLines, QuarterHpLines, VictoryLines, ClosingLines, ResistedLines),
             PopupLog = PopupLog,
             Clock = Clock,
             Net = Safety,
@@ -166,6 +173,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             await PlayOpening();
             var outcome = await _script.Play();
             if (outcome == EncounterOutcome.Defeat) await HoldDefeatBanner(stage);
+            else Actions.Refresh();
             return outcome;
         }
         catch (OperationCanceledException)
@@ -184,8 +192,11 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         }
     }
 
+    public WaveFightEnd? FightEnd { get; private set; }
+
     public void Release(int index)
     {
+        FightEnd = _script?.End;
         _fightHudShown = false;
         _stage?.Cancel();
         Scene?.EndHostedEncounter();
@@ -195,6 +206,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
             Scene.TargetFilter = null;
             Scene.SetStoryModal(false);
         }
+        _script?.OnReleased();
         _stage = null;
         _script = null;
         _rescue = null;
@@ -213,7 +225,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         return Scene;
     }
 
-    private EncounterScript CreateScript(int index) => !Scripted ? new FreeFightScript(ClaimTip) : index switch
+    private EncounterScript CreateScript(int index) => WaveFights.Of(index) is { } waves ? new WaveFightScript(waves) : !Scripted ? new FreeFightScript(ClaimTip) : index switch
     {
         1 => new Encounter1Script(),
         2 => new Encounter2Script(),

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/TreeProp.cs" id="1_treeprop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/trees/snow_round.png" id="2_tree"]
+[ext_resource type="Shader" path="res://assets/shaders/tree_occluder.gdshader" id="4_occluder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_snow_round_a.res" id="m_snow_round_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_snow_round_b.res" id="m_snow_round_b"]
+[ext_resource type="Material" path="res://assets/models/scenery/scenery_rooms_snowtree.tres" id="m_mat"]
+
+[node name="TreeSnowRound" type="Node3D"]
+script = ExtResource("1_treeprop")
+Variants = [ExtResource("2_tree")]
+OccluderShader = ExtResource("4_occluder")
+KindGhostAlpha = 0.08
+Models = Array[Mesh]([ExtResource("m_snow_round_a"), ExtResource("m_snow_round_b")])
+ModelMaterial = ExtResource("m_mat")
+ModelGhostShare = 0.04
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true

@@ -33,13 +33,16 @@ public partial class CutsceneSet : Node3D
     /// creature id. Such an actor draws the creature's board sprite. Every other id is a hero.</summary>
     [Export] public Godot.Collections.Dictionary<StringName, string> Creatures { get; set; } = new();
 
+    /// <summary>Who draws the story's own people. Its ids come before the heroes'.</summary>
+    [Export] public StoryCast? Cast { get; set; }
+
     /// <summary>Fires as each cue starts.</summary>
     public event Action<StageCue>? CueStarted;
 
     public TerrainStage Stage { get; private set; } = null!;
     public CutsceneCamera Camera { get; private set; } = null!;
 
-    public bool IsBuilt => _skirtHeights != null;
+    public virtual bool IsBuilt => _skirtHeights != null;
 
     public IEnumerable<CutsceneActor> Actors => _actors.Values;
 
@@ -64,7 +67,7 @@ public partial class CutsceneSet : Node3D
 
     /// <summary>Build the board with no torch burning, as the field it stands for has none, and take the
     /// view. The lantern an actor carries lights it.</summary>
-    public void Build()
+    public virtual void Build()
     {
         var battle = PrologueMaps.Encounter(Encounter);
         Stage.TorchMode = TorchMode.RulesOnly;
@@ -82,11 +85,13 @@ public partial class CutsceneSet : Node3D
     }
 
     /// <summary>Stage the opening of <paramref name="line"/> before the set shows: its actors stand
-    /// on their tiles and the camera cuts to its first shot. The line still plays all of its cues
+    /// or lie on their tiles, hold the first picture of their poses, and the camera cuts to its first shot. The line still plays all of its cues
     /// as it starts.</summary>
     public void Frame(DialogueLine line)
     {
         foreach (var place in line.StageCues.OfType<PlaceCue>().Where(c => c.Delay <= 0f)) place.Play(this);
+        foreach (var lie in line.StageCues.OfType<LieCue>().Where(c => c.Delay <= 0f)) lie.Play(this);
+        foreach (var pose in line.StageCues.OfType<PoseCue>().Where(c => c.Delay <= 0f)) Actor(pose.Actor).Pose(pose.Clip, true, pose.From, still: true);
         if (line.StageCues.OfType<ShotCue>().FirstOrDefault(c => c.Delay <= 0f) is { } shot)
             Camera.Blend(shot.ShotOn(this), 0f, shot.Transition, shot.Ease);
     }
@@ -95,33 +100,23 @@ public partial class CutsceneSet : Node3D
     /// later. The task ends when the cues marked <see cref="StageCue.Wait"/> do.</summary>
     public Task Play(IEnumerable<StageCue> cues)
     {
-        FlushDelayed();
+        LeaveLine();
         var waits = new List<Task>();
         foreach (var cue in cues)
         {
             CueStarted?.Invoke(cue);
-            var running = cue.Delay > 0f ? PlayLater(cue) : cue.Play(this);
+            var running = cue.Delay > 0f ? PlayLater(cue) : PlayInTurn(cue);
             if (cue.Wait) waits.Add(running);
         }
         return waits.Count == 0 ? Task.CompletedTask : Task.WhenAll(waits);
     }
 
-    /// <summary>Delayed cues not yet played. The next line plays them at once, so a line skipped
-    /// early still leaves the stage as authored.</summary>
-    private readonly List<StageCue> _delayed = new();
+    private int _linesPlayed;
 
-    private async Task PlayLater(StageCue cue)
+    /// <summary>Start cues that belong to another cue, each after its own delay.</summary>
+    public void PlayAlong(IEnumerable<StageCue> cues)
     {
-        _delayed.Add(cue);
-        await ToSignal(GetTree().CreateTimer(cue.Delay), SceneTreeTimer.SignalName.Timeout);
-        if (_delayed.Remove(cue) && IsInsideTree()) await cue.Play(this);
-    }
-
-    private void FlushDelayed()
-    {
-        var pending = _delayed.ToList();
-        _delayed.Clear();
-        foreach (var cue in pending) cue.Play(this);
+        foreach (var cue in cues) _ = cue.Delay > 0f ? PlayLater(cue) : PlayInTurn(cue);
     }
 
     /// <summary>The actor for a hero id or a <see cref="Creatures"/> id, spawned hidden on first use.</summary>
@@ -129,16 +124,22 @@ public partial class CutsceneSet : Node3D
     {
         if (_actors.TryGetValue(id, out var actor)) return actor;
         if (ActorScene == null) throw new InvalidOperationException("[CutsceneSet] ActorScene is not assigned.");
-        actor = CutsceneActor.Spawn(ActorScene, id, EnemySpriteMap.Definition(SpriteFolder(id)), WidthOf(id));
+        var art = EnemySpriteMap.Definition(SpriteFolder(id));
+        actor = CutsceneActor.Spawn(ActorScene, id, Cast != null ? Cast.WithWalk(id, art) : art, WidthOf(id));
         actor.ShadeInDark = Creatures.ContainsKey(id);
         _actorLayer.AddChild(actor);
         if (actor.Lantern.IsCarried) LightFrom(actor.Lantern);
         _actors[id] = actor;
+        Dress(id, actor);
         return actor;
     }
 
+    /// <summary>Called once for each actor as it joins the set.</summary>
+    protected virtual void Dress(StringName id, CutsceneActor actor) { }
+
     private string SpriteFolder(StringName id)
     {
+        if (Cast?.FolderFor(id) is { } folder) return folder;
         if (!Creatures.TryGetValue(id, out var creatureId)) return HeroSpriteMap.FolderFor(id);
         var creature = PrologueBestiary.Find(creatureId)
             ?? throw new InvalidOperationException($"[CutsceneSet] actor {id}: no creature '{creatureId}'.");
@@ -180,7 +181,7 @@ public partial class CutsceneSet : Node3D
     public ActorStep Step(StringName actor, Vector2I tile) => new(tile, StandPoint(tile, Actor(actor).Width));
 
     /// <summary>Floor height of a board tile, halo tiles included.</summary>
-    public float SurfaceY(Vector2I tile) =>
+    public virtual float SurfaceY(Vector2I tile) =>
         _skirtHeights?.CenterY(new PF2eVec(tile.X + _margin, tile.Y + _margin)) ?? 0f;
 
     /// <summary>The terrain role of a board tile, halo tiles included; Empty past the rendered rim.</summary>

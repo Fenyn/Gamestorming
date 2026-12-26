@@ -6,6 +6,49 @@
 ; 6 tiles, puts bones only in wall niches and lights a channel wall only beside a plank or bend.
 
 [ext_resource type="PackedScene" uid="uid://ptdj5tbryd7c" path="res://scenes/looks/sewer.tscn" id="1_sewer"]
+[ext_resource type="PackedScene" path="res://scenes/props/culvert_mouth.tscn" id="2_mouth"]
+[ext_resource type="PackedScene" path="res://assets/models/props/crossing_grate.glb" id="3_crossing"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/rakes.tscn" id="d_rakes"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/raked_muck.tscn" id="d_raked_muck"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/raker_pegs.tscn" id="d_raker_pegs"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/street_gully.tscn" id="d_street_gully"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/channel_snag.tscn" id="d_channel_snag"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/sorting_place.tscn" id="d_sorting_place"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/old_bed.tscn" id="d_old_bed"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/caught_rubbish.tscn" id="d_caught_rubbish"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/lime_drip.tscn" id="d_lime_drip"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/rat_hole.tscn" id="d_rat_hole"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/depth_post_high.tscn" id="d_depth_post_high"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/depth_post_low.tscn" id="d_depth_post_low"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/spare_boards.tscn" id="d_spare_boards"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/keepers_corner.tscn" id="d_keepers_corner"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/bar_weed.tscn" id="d_bar_weed"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/drowned_barrow.tscn" id="d_drowned_barrow"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/pillar_weed.tscn" id="d_pillar_weed"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/rail_stumps.tscn" id="d_rail_stumps"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/tally.tscn" id="d_tally"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/turning_scum.tscn" id="d_turning_scum"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/cave_in.tscn" id="d_cave_in"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/shoring.tscn" id="d_shoring"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/crew_tools.tscn" id="d_crew_tools"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/trickle.tscn" id="d_trickle"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/seeker_candles.tscn" id="d_seeker_candles"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/corner_webs.tscn" id="d_corner_webs"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/pipe_lime.tscn" id="d_pipe_lime"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/sunk_punt.tscn" id="d_sunk_punt"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/long_scoops.tscn" id="d_long_scoops"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/silt_bar.tscn" id="d_silt_bar"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/old_offerings.tscn" id="d_old_offerings"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/outfall_weed.tscn" id="d_outfall_weed"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/old_stone.tscn" id="d_old_stone"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/masons_leavings.tscn" id="d_masons_leavings"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/drag_trail.tscn" id="d_drag_trail"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/stair_webs.tscn" id="d_stair_webs"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/tyrant_nest.tscn" id="d_tyrant_nest"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/rubbed_brick.tscn" id="d_rubbed_brick"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/worn_path.tscn" id="d_worn_path"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/vault_roots.tscn" id="d_vault_roots"]
+[ext_resource type="PackedScene" path="res://scenes/props/sewer/pier_stone.tscn" id="d_pier_stone"]
 
 [node name="SewerFieldLook" instance=ExtResource("1_sewer")]
 HaloDesaturate = 0.65
@@ -19,5 +62,52 @@ light_energy = 0.2
 TorchHeight = 1.6
 TorchSpacing = 5
 GrateMinGap = 6
+RuleFloorGrates = false
 BonesInNichesOnly = true
 ChannelTorchesAtCrossings = true
+CulvertMouthScene = ExtResource("2_mouth")
+CrossingGrateModel = ExtResource("3_crossing")
+PuddleSpread = 0.3
+Details = {
+"rakes": ExtResource("d_rakes"),
+"raked_muck": ExtResource("d_raked_muck"),
+"raker_pegs": ExtResource("d_raker_pegs"),
+"street_gully": ExtResource("d_street_gully"),
+"channel_snag": ExtResource("d_channel_snag"),
+"sorting_place": ExtResource("d_sorting_place"),
+"old_bed": ExtResource("d_old_bed"),
+"caught_rubbish": ExtResource("d_caught_rubbish"),
+"lime_drip": ExtResource("d_lime_drip"),
+"rat_hole": ExtResource("d_rat_hole"),
+"depth_post_high": ExtResource("d_depth_post_high"),
+"depth_post_low": ExtResource("d_depth_post_low"),
+"spare_boards": ExtResource("d_spare_boards"),
+"keepers_corner": ExtResource("d_keepers_corner"),
+"bar_weed": ExtResource("d_bar_weed"),
+"drowned_barrow": ExtResource("d_drowned_barrow"),
+"pillar_weed": ExtResource("d_pillar_weed"),
+"rail_stumps": ExtResource("d_rail_stumps"),
+"tally": ExtResource("d_tally"),
+"turning_scum": ExtResource("d_turning_scum"),
+"cave_in": ExtResource("d_cave_in"),
+"shoring": ExtResource("d_shoring"),
+"crew_tools": ExtResource("d_crew_tools"),
+"trickle": ExtResource("d_trickle"),
+"seeker_candles": ExtResource("d_seeker_candles"),
+"corner_webs": ExtResource("d_corner_webs"),
+"pipe_lime": ExtResource("d_pipe_lime"),
+"sunk_punt": ExtResource("d_sunk_punt"),
+"long_scoops": ExtResource("d_long_scoops"),
+"silt_bar": ExtResource("d_silt_bar"),
+"old_offerings": ExtResource("d_old_offerings"),
+"outfall_weed": ExtResource("d_outfall_weed"),
+"old_stone": ExtResource("d_old_stone"),
+"masons_leavings": ExtResource("d_masons_leavings"),
+"drag_trail": ExtResource("d_drag_trail"),
+"stair_webs": ExtResource("d_stair_webs"),
+"tyrant_nest": ExtResource("d_tyrant_nest"),
+"rubbed_brick": ExtResource("d_rubbed_brick"),
+"worn_path": ExtResource("d_worn_path"),
+"vault_roots": ExtResource("d_vault_roots"),
+"pier_stone": ExtResource("d_pier_stone")
+}

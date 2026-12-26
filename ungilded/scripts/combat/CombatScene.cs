@@ -146,7 +146,7 @@ public partial class CombatScene : Node3D
         ProcessMode = ProcessModeEnum.Inherit;
         _cameraRig.Camera.Current = true;
 
-        var session = _encounter.Begin(setup, Journal, Tutorial);
+        var session = _encounter.Begin(setup, setup.NoRecallKnowledge ? null : Journal, Tutorial);
         session.Run(() => PresentEncounter(session, setup, borrowedHeights, outgoingPose, outgoingFov));
     }
 
@@ -156,7 +156,11 @@ public partial class CombatScene : Node3D
     {
         // The sprites load on worker threads while the board builds.
         foreach (var unit in session.Team1.Concat(session.Team2))
+        {
             EnemySpriteMap.Request(CombatBoard.EnemyFolderFor(session, unit) ?? HeroSpriteMap.FolderFor(unit.Id));
+            foreach (var shape in ShapeArt.FoldersFor(unit)) EnemySpriteMap.Request(shape);
+        }
+        ShapeArt.Register();
         var controller = _encounter.Controller!;
         session.PlayerActions.ForcedMovementDestinationChooser = controller.RequestFeatDestination;
         session.PlayerActions.FighterFeatTargetChooser = controller.RequestFeatTarget;
@@ -174,7 +178,9 @@ public partial class CombatScene : Node3D
 
         // The HD-2D effects load here, as the board builds, and not in the frame of the first hit.
         Ungilded.Fx.FxLibrary.PreloadEncounterEffects();
-        _presenter = new GodotPresenter3D(_popupLayer, heights) { Pace = PresentationPace };
+        _presenter = new GodotPresenter3D(_popupLayer, heights) { Pace = PresentationPace, StepSound = setup.BiomeId is { } biome && Ungilded.World.OpenAir.Is(biome) ? "step_grass" : "step_stone" };
+        _presenter.SpellEffectPlayed += GodotPresenter3D.SoundEffect;
+        Audio.SoundBoard.Instance?.EnterFight(setup.Music);
         // Crits and deaths kick the camera through the rig's shake seam (rig > ShakePivot > Camera3D);
         // turn starts and walks move the rig itself through its focus seam.
         _presenter.Shake = _cameraRig.Shake;
@@ -202,6 +208,7 @@ public partial class CombatScene : Node3D
             unit => UnitPortraits.For(unit.CreatureStats == null ? unit.Id : "", CombatBoard.EnemyFolderFor(session, unit) ?? ""));
         logBridge.AttackTargetNamed += _projector.NoteBoardTarget;
         logBridge.SpellRolled += _rolls!.NoteSpell;
+        logBridge.SpellHealed += _rolls.NoteHeal;
         logBridge.OwnerOf = _rolls.OwnerOf;
         _logBridge = logBridge;
         var presenter = _presenter;
@@ -338,5 +345,6 @@ public partial class CombatScene : Node3D
         var visual = _board.Spawn(_session, character, PresentationPace);
         _presenter.RegisterUnit(character, visual);
         _strip.Track(character);
+        visual.ShapeShown += _cards.Refresh;
     }
 }

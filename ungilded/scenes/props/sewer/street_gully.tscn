@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/lye_stain.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/detail.tres" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/props/pipe_outlet.glb" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_water_0.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/pour_water_1.png" id="6"]
+[ext_resource type="Script" path="res://scripts/props/PropMotion.cs" id="7"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("5")}, {"duration": 1.0, "texture": ExtResource("6")}],
+"loop": true,
+"name": &"pour",
+"speed": 5.0
+}]
+
+[node name="StreetGully" type="Node3D" node_paths=PackedStringArray("OnWall")]
+script = ExtResource("1")
+OnWall = NodePath("OnWall")
+
+[node name="OnWall" type="Node3D" parent="."]
+
+[node name="LyeStain" type="MeshInstance3D" parent="OnWall"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0.008)
+cast_shadow = 0
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Outlet" parent="OnWall" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.9, 0)
+
+[node name="Weakens" type="Node3D" parent="OnWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.25)
+script = ExtResource("7")
+Thin = 0.55
+ThinSeconds = 5.0
+
+[node name="Pour" type="AnimatedSprite3D" parent="OnWall/Weakens"]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+pixel_size = 0.0208
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("frames")
+animation = &"pour"
+autoplay = "pour"

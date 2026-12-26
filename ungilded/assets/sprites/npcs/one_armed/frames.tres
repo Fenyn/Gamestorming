@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_1.png" id="limp_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_2.png" id="limp_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_3.png" id="limp_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_4.png" id="limp_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_5.png" id="limp_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/limp_6.png" id="limp_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_1.png" id="lift_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_2.png" id="lift_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_3.png" id="lift_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_4.png" id="lift_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_5.png" id="lift_5"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.70, "texture": ExtResource("limp_1")}, {"duration": 2.10, "texture": ExtResource("limp_2")}, {"duration": 1.90, "texture": ExtResource("limp_3")}, {"duration": 1.50, "texture": ExtResource("limp_4")}, {"duration": 1.50, "texture": ExtResource("limp_5")}, {"duration": 1.70, "texture": ExtResource("limp_6")}],
+"loop": true,
+"name": &"limp",
+"speed": 10.0
+}, {
+"frames": [{"duration": 5.00, "texture": ExtResource("lift_1")}, {"duration": 7.00, "texture": ExtResource("lift_2")}, {"duration": 1.10, "texture": ExtResource("lift_3")}, {"duration": 1.10, "texture": ExtResource("lift_4")}, {"duration": 15.00, "texture": ExtResource("lift_5")}],
+"loop": false,
+"name": &"lift",
+"speed": 10.0
+}]

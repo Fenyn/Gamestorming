@@ -164,22 +164,22 @@ _data = {
 &"play": SubResource("Animation_c8h4m")
 }
 
-[node name="BoulderBolt" type="Node3D" unique_id=542483156 node_paths=PackedStringArray("Animation")]
+[node name="BoulderBolt" type="Node3D" unique_id=670310201 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_dfhft")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1296771461]
+[node name="Effect" type="Node3D" parent="." unique_id=1293228487]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1586516687]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=149586128]
 
-[node name="Head0Rock" type="MeshInstance3D" parent="Effect/Head0" unique_id=956104384]
+[node name="Head0Rock" type="MeshInstance3D" parent="Effect/Head0" unique_id=2018791108]
 material_override = SubResource("ShaderMaterial_nngbi")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ikegi")
 
-[node name="Head0Dust" type="GPUParticles3D" parent="Effect/Head0" unique_id=1091275858]
+[node name="Head0Dust" type="GPUParticles3D" parent="Effect/Head0" unique_id=1106385771]
 material_override = SubResource("ShaderMaterial_5b2e8")
 emitting = false
 amount = 40
@@ -193,7 +193,7 @@ draw_pass_1 = SubResource("QuadMesh_36j2r")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head0Grit" type="GPUParticles3D" parent="Effect/Head0" unique_id=1106894119]
+[node name="Head0Grit" type="GPUParticles3D" parent="Effect/Head0" unique_id=883247472]
 material_override = SubResource("ShaderMaterial_ff0rj")
 emitting = false
 amount = 24
@@ -207,5 +207,5 @@ draw_pass_1 = SubResource("QuadMesh_wsque")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1392543104]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1550130182]
 libraries/ = SubResource("AnimationLibrary_57i62")

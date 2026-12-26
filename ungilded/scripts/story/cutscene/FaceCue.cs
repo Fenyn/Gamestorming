@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 
@@ -13,6 +14,8 @@ public partial class FaceCue : StageCue
     [Export] public StringName Toward { get; set; } = "";
 
     [Export] public Vector2I Facing { get; set; } = new(-1, 0);
+
+    public override IEnumerable<StringName> People => [Actor];
 
     public override Task Play(CutsceneSet set)
     {

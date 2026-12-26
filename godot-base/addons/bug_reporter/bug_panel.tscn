@@ -9,6 +9,7 @@ script = ExtResource("1_panel")
 
 [node name="Root" type="Control" parent="."]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,6 +123,7 @@ text = "Close"
 
 [node name="Toast" type="Label" parent="."]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0

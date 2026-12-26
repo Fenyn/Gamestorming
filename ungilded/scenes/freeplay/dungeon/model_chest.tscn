@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest.glb" id="a"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest_open.glb" id="b"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.8, 0.6, 0.5)
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After")]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+Before = NodePath("Before")
+After = NodePath("After")
+
+[node name="Before" parent="." instance=ExtResource("a")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="After" parent="." instance=ExtResource("b")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("body")

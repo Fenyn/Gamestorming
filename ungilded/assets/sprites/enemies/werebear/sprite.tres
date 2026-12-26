@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/idle_1.png" id="idle_1"]
@@ -18,6 +18,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/into_grizzly_bear_base_1.png" id="into_grizzly_bear_base_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/into_grizzly_bear_base_2.png" id="into_grizzly_bear_base_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/into_grizzly_bear_base_3.png" id="into_grizzly_bear_base_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/into_grizzly_bear_base_4.png" id="into_grizzly_bear_base_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/into_grizzly_bear_base_5.png" id="into_grizzly_bear_base_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/out_of_grizzly_bear_base_1.png" id="out_of_grizzly_bear_base_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/out_of_grizzly_bear_base_2.png" id="out_of_grizzly_bear_base_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/out_of_grizzly_bear_base_3.png" id="out_of_grizzly_bear_base_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/out_of_grizzly_bear_base_4.png" id="out_of_grizzly_bear_base_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/werebear/out_of_grizzly_bear_base_5.png" id="out_of_grizzly_bear_base_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -55,11 +66,46 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("into_grizzly_bear_base_1")},
+{"duration": 2.8, "texture": ExtResource("into_grizzly_bear_base_2")},
+{"duration": 3.4, "texture": ExtResource("into_grizzly_bear_base_3")},
+{"duration": 5, "texture": ExtResource("into_grizzly_bear_base_4")},
+{"duration": 1.4, "texture": ExtResource("into_grizzly_bear_base_5")}
+],
+"loop": false,
+"name": &"into_grizzly_bear_base",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("out_of_grizzly_bear_base_1")},
+{"duration": 1.4, "texture": ExtResource("out_of_grizzly_bear_base_2")},
+{"duration": 4.2, "texture": ExtResource("out_of_grizzly_bear_base_3")},
+{"duration": 1.8, "texture": ExtResource("out_of_grizzly_bear_base_4")},
+{"duration": 3, "texture": ExtResource("out_of_grizzly_bear_base_5")}
+],
+"loop": false,
+"name": &"out_of_grizzly_bear_base",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_into_grizzly_bear_base"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/grizzly_bear_base"])
+Animation = &"into_grizzly_bear_base"
+ImpactFrame = 0
+
+[sub_resource type="Resource" id="Clip_out_of_grizzly_bear_base"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/grizzly_bear_base"])
+Animation = &"out_of_grizzly_bear_base"
+ImpactFrame = 0
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_into_grizzly_bear_base"), SubResource("Clip_out_of_grizzly_bear_base")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 3

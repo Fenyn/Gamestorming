@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+; The test room: the Father, and the strongbox moment from step test_watch to step test_taken.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="DialogueLine0"]
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="DialogueSequence1"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="TalkEntry2"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="ward_person3"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/father/sprite.tres" id="sprite4"]
+[ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="StepSwap5"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="ward_thing6"]
+[ext_resource type="Script" path="res://scripts/world/WardMoment.cs" id="WardMoment7"]
+[ext_resource type="Script" path="res://scripts/world/PoseMark.cs" id="PoseMark8"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Father, first talk."
+Speaker = "The Father"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r0")])
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r1")
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Father, with the Friend here. He turns his back."
+Speaker = "The Father"
+
+[sub_resource type="Resource" id="r4"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r3")])
+
+[sub_resource type="Resource" id="r5"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r4")
+After = "test_friend"
+Marks = "test_watch"
+
+[sub_resource type="Resource" id="r6"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Father, after the theft."
+Speaker = "The Father"
+
+[sub_resource type="Resource" id="r7"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r6")])
+
+[sub_resource type="Resource" id="r8"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r7")
+After = "test_taken"
+
+[sub_resource type="StandardMaterial3D" id="r9"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="r10"]
+material = SubResource("r9")
+size = Vector3(0.7, 0.45, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="r11"]
+albedo_color = Color(0.8, 0.6, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="r12"]
+material = SubResource("r11")
+size = Vector3(0.7, 0.25, 0.45)
+
+[sub_resource type="Resource" id="r13"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Strongbox, shut."
+IsNarration = true
+
+[sub_resource type="Resource" id="r14"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r13")])
+
+[sub_resource type="Resource" id="r15"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r14")
+
+[sub_resource type="Resource" id="r16"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Strongbox, opened."
+IsNarration = true
+
+[sub_resource type="Resource" id="r17"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r16")])
+
+[sub_resource type="Resource" id="r18"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r17")
+After = "test_watch"
+MarksFirst = "test_open"
+Marks = "test_taken"
+
+[sub_resource type="Resource" id="r19"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Strongbox, empty."
+IsNarration = true
+
+[sub_resource type="Resource" id="r20"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r19")])
+
+[sub_resource type="Resource" id="r21"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r20")
+After = "test_taken"
+
+[sub_resource type="Resource" id="r22"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Friend, when the Player tries to leave."
+Speaker = "The Friend"
+
+[sub_resource type="Resource" id="r23"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r22")])
+
+[sub_resource type="Resource" id="r24"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r23")
+
+[node name="Landmarks" type="Node3D"]
+
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.6, 4)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="Father" parent="." instance=ExtResource("ward_person3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 3.5)
+PersonId = &"father"
+Facing = Vector2(-1, 0)
+Talks = [SubResource("r2"), SubResource("r5"), SubResource("r8")]
+Definition = ExtResource("sprite4")
+
+[node name="BoxShut" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.22, 1.4)
+mesh = SubResource("r10")
+
+[node name="BoxOpen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.22, 1.4)
+visible = false
+mesh = SubResource("r12")
+
+[node name="BoxLid" type="Node3D" parent="." node_paths=PackedStringArray("Before", "After")]
+script = ExtResource("StepSwap5")
+Step = "test_open"
+Before = [NodePath("../BoxShut")]
+After = [NodePath("../BoxOpen")]
+Sound = "strongbox"
+
+[node name="Strongbox" parent="." instance=ExtResource("ward_thing6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 1.5)
+PersonId = &"strongbox"
+Talks = [SubResource("r15"), SubResource("r18"), SubResource("r21")]
+
+[node name="Theft" type="Node3D" parent="." node_paths=PackedStringArray("Poses")]
+script = ExtResource("WardMoment7")
+From = "test_watch"
+Until = "test_taken"
+Poses = [NodePath("FatherMark"), NodePath("FriendMark")]
+ExitTalks = [SubResource("r24")]
+
+[node name="FatherMark" type="Marker3D" parent="Theft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 1.5)
+script = ExtResource("PoseMark8")
+PersonId = &"father"
+Facing = Vector2(-1, 0)
+
+[node name="FriendMark" type="Marker3D" parent="Theft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 1.5)
+script = ExtResource("PoseMark8")
+PersonId = &"friend"
+Facing = Vector2(1, 0)

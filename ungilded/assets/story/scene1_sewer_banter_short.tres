@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
+
+[sub_resource type="Resource" id="face_friend_player"]
+script = ExtResource("4_face")
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="face_player_friend"]
+script = ExtResource("4_face")
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "*sigh* Must every one of your \"grand designs\" find its end in a sewer?"
+Emotion = 9
+StageCues = Array[ExtResource("3_cue")]([SubResource("face_friend_player"), SubResource("face_player_friend")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Peace, friend. A little damp never soured a man's spirit. Father's map stops at the junction ahead, and we have until twilight."
+Emotion = 6
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "*sigh* Then may Aveline grant us haste."
+Emotion = 9
+
+[resource]
+script = ExtResource("1_seq")
+Id = "scene1_sewer_banter_short"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03")])

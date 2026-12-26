@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
+
+[sub_resource type="Resource" id="to_bench"]
+script = ExtResource("7_mark")
+Actor = &"friend"
+Mark = &"bench"
+Wait = true
+
+[sub_resource type="Resource" id="face_father_friend"]
+script = ExtResource("4_face")
+Actor = &"father"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Might I trouble you to mend this? It snapped this morning."
+Emotion = 2
+StageCues = Array[ExtResource("3_cue")]([SubResource("to_bench"), SubResource("face_father_friend")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "This is my own work. It ought to have lasted you ten years."
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Oh, um, I fear I pulled it too hard."
+Emotion = 2
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "Then I shall make it stronger. Give me a moment."
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_5_burner"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])

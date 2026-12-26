@@ -3,8 +3,8 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>The beats on one stored tween. A roll with a die plays <see cref="RollDie"/>, which makes way for the result.
-/// A result with no die fills the row in two short steps. The presenter goes on once the result is up; the hold and
-/// the fade play during the next board effect.</summary>
+/// A result with no die fills the row in two short steps. Then the damage dice roll, when there are any. The presenter
+/// goes on once the damage is up; the hold and the fade play during the next board effect.</summary>
 public partial class DiceRollPanel
 {
     /// <summary>A result with no die: the label, then the outcome with the damage, take one step each.</summary>
@@ -17,25 +17,50 @@ public partial class DiceRollPanel
 
     private void BuildDie(CombatRoll roll)
     {
-        _die.Begin(roll);
+        _tween = NewTween();
+        Audio.SoundBoard.Instance?.Play("dice");
+        var sum = _modifiers.Of(roll);
+        _die.Begin(roll, sum.Joins);
         SetResultAlpha(0);
         // The roller stands on the left, except that a save is rolled by its target.
         var roller = roll.IsSave && _to.Visible ? _to : _from;
-        _tween!.TweenMethod(Callable.From<float>(time =>
+        _modifiers.Begin(sum, _die, roller == _from);
+        _tween.TweenMethod(Callable.From<float>(time =>
         {
             _die.ShowAt(time, GetGlobalRect(), roller.GetGlobalRect().GetCenter().X);
+            _modifiers.Follow();
             SetResultAlpha(_die.Leaving);
         }), 0f, _die.Seconds, _die.Seconds);
         _tween.TweenCallback(Callable.From(() =>
         {
-            _die.Clear();
-            Arrive();
+            ClearDie();
+            AfterResult();
+        }));
+    }
+
+    private void RollDamageDice(Pending roll)
+    {
+        // The dice belong to the one who acts, also when the target rolled a save.
+        _dice.Begin(roll.Damage!, roll.Roll.Card.From?.Enemy ?? roll.Roll.EnemyRoll != roll.Roll.IsSave);
+        Audio.SoundBoard.Instance?.Play("dice_damage");
+        _tween = NewTween();
+        _tween.TweenMethod(Callable.From<float>(time =>
+        {
+            _dice.ShowAt(time);
+            _damage.Modulate = _damage.Modulate with { A = _dice.Leaving };
+        }), 0f, _dice.Seconds, _dice.Seconds);
+        _tween.TweenCallback(Callable.From(() =>
+        {
+            _dice.Clear();
+            roll.DiceDone = true;
+            ShowSettledRow();
+            Settle();
         }));
     }
 
     private void BuildShort()
     {
-        var tween = _tween!;
+        var tween = _tween = NewTween();
         SetResultAlpha(0);
         tween.TweenProperty(_label, "modulate:a", 1f, ShortStepSeconds);
         tween.TweenCallback(Callable.From(() =>
@@ -44,10 +69,10 @@ public partial class DiceRollPanel
             _outcome.Scale = Vector2.One * 0.7f;
         }));
         tween.TweenProperty(_outcome, "modulate:a", 1f, ShortStepSeconds);
-        tween.Parallel().TweenProperty(_damage, "modulate:a", 1f, ShortStepSeconds);
+        if (_current is { DiceDone: true }) tween.Parallel().TweenProperty(_damage, "modulate:a", 1f, ShortStepSeconds);
         tween.Parallel().TweenProperty(_outcome, "scale", Vector2.One, ShortStepSeconds)
             .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-        tween.TweenCallback(Callable.From(Arrive));
+        tween.TweenCallback(Callable.From(AfterResult));
     }
 
     private void AppendHoldAndFade()

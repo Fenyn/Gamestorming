@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+; An open book: the ranks and their spells on the left page, the lit spell on the right.
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartySpellbookPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyRowList.cs" id="list"]
+[ext_resource type="Script" path="res://scripts/ui/party/RowScroll.cs" id="scroll"]
+[ext_resource type="Script" path="res://scripts/ui/party/AccentRule.cs" id="accent"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/spell_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/spell_tab.tscn" id="tab"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/spell_fact.tscn" id="fact"]
+[ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="icons"]
+
+[node name="PartySpellbookPage" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("page")
+Icons = ExtResource("icons")
+TabScene = ExtResource("tab")
+FactScene = ExtResource("fact")
+MostRows = 8
+RowHeight = 56.0
+
+[node name="Strip" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 76.0
+mouse_filter = 2
+
+[node name="SpellTabs" type="HBoxContainer" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="SpellAccent" type="Control" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 68.0
+offset_right = 800.0
+offset_bottom = 74.0
+mouse_filter = 2
+script = ExtResource("accent")
+Accent = Color(0.729412, 0.576471, 0.901961, 1)
+
+[node name="LeftPage" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 94.0
+offset_right = 372.0
+offset_bottom = 664.0
+theme_type_variation = &"PartyPanel"
+
+[node name="Rows" type="VBoxContainer" parent="LeftPage"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="LeftPage/Rows"]
+layout_mode = 2
+theme_type_variation = &"PartyHeaderPanel"
+
+[node name="SpellHeader" parent="LeftPage/Rows/Head" instance=ExtResource("header")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SpellScroll" type="ScrollContainer" parent="LeftPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+script = ExtResource("scroll")
+
+[node name="SpellRows" type="VBoxContainer" parent="LeftPage/Rows/SpellScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("row")
+
+[node name="RightPage" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 380.0
+offset_top = 94.0
+offset_right = 800.0
+offset_bottom = 664.0
+theme_type_variation = &"PartyFact"
+
+[node name="Rows" type="VBoxContainer" parent="RightPage"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Top" type="HBoxContainer" parent="RightPage/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Slot" type="PanelContainer" parent="RightPage/Rows/Top"]
+layout_mode = 2
+theme_type_variation = &"PartySlot"
+
+[node name="SpellPicture" type="TextureRect" parent="RightPage/Rows/Top/Slot"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Names" type="VBoxContainer" parent="RightPage/Rows/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SpellName" type="Label" parent="RightPage/Rows/Top/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyName"
+autowrap_mode = 2
+
+[node name="SpellCost" type="Label" parent="RightPage/Rows/Top/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyMuted"
+
+[node name="SpellFacts" type="VBoxContainer" parent="RightPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SpellText" type="Label" parent="RightPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyText"
+autowrap_mode = 2

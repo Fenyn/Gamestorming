@@ -1,0 +1,36 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_1.png" id="warm_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_2.png" id="warm_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_3.png" id="warm_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_4.png" id="warm_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_5.png" id="warm_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_6.png" id="warm_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_7.png" id="warm_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_8.png" id="warm_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_9.png" id="warm_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_10.png" id="warm_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_11.png" id="warm_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_12.png" id="warm_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_13.png" id="warm_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_14.png" id="warm_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_15.png" id="warm_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_16.png" id="warm_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_17.png" id="warm_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_18.png" id="warm_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_19.png" id="warm_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_20.png" id="warm_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_21.png" id="warm_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_22.png" id="warm_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_23.png" id="warm_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_24.png" id="warm_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_25.png" id="warm_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_idler/warm_26.png" id="warm_26"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 4.20, "texture": ExtResource("warm_1")}, {"duration": 3.20, "texture": ExtResource("warm_2")}, {"duration": 2.60, "texture": ExtResource("warm_3")}, {"duration": 3.80, "texture": ExtResource("warm_4")}, {"duration": 1.10, "texture": ExtResource("warm_5")}, {"duration": 3.00, "texture": ExtResource("warm_6")}, {"duration": 3.40, "texture": ExtResource("warm_7")}, {"duration": 1.20, "texture": ExtResource("warm_8")}, {"duration": 1.10, "texture": ExtResource("warm_9")}, {"duration": 1.10, "texture": ExtResource("warm_10")}, {"duration": 1.10, "texture": ExtResource("warm_11")}, {"duration": 1.10, "texture": ExtResource("warm_12")}, {"duration": 1.10, "texture": ExtResource("warm_13")}, {"duration": 1.10, "texture": ExtResource("warm_14")}, {"duration": 1.10, "texture": ExtResource("warm_15")}, {"duration": 1.10, "texture": ExtResource("warm_16")}, {"duration": 1.60, "texture": ExtResource("warm_17")}, {"duration": 2.00, "texture": ExtResource("warm_18")}, {"duration": 4.20, "texture": ExtResource("warm_19")}, {"duration": 2.00, "texture": ExtResource("warm_20")}, {"duration": 1.40, "texture": ExtResource("warm_21")}, {"duration": 3.00, "texture": ExtResource("warm_22")}, {"duration": 3.40, "texture": ExtResource("warm_23")}, {"duration": 1.20, "texture": ExtResource("warm_24")}, {"duration": 2.60, "texture": ExtResource("warm_25")}, {"duration": 3.40, "texture": ExtResource("warm_26")}],
+"loop": true,
+"name": &"warm",
+"speed": 10.0
+}]

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+; The Father's hammer in the forge. The street's sounds are in landmarks/w1_ward_sounds.tscn.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+
+[node name="WardSounds" type="Node3D"]
+
+[node name="FatherBlow" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "forge_hammer"
+PersonId = &"father"
+Clip = &"hammer"
+StrikeFrames = PackedInt32Array(4)
+NearMetres = 2.5
+FarMetres = 14.0
+VolumeDb = -7.0
+
+[node name="FatherTap" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "forge_hammer"
+PersonId = &"father"
+Clip = &"hammer"
+StrikeFrames = PackedInt32Array(7)
+NearMetres = 2.5
+FarMetres = 14.0
+VolumeDb = -15.0

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=75 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=91 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/idle_1.png" id="idle_1"]
@@ -69,9 +69,47 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3.png" id="breach_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_4.png" id="breach_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_5.png" id="breach_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_16.png" id="walk_16"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 13.8889
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -212,6 +250,8 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_chomp"), SubResource("Clip_savage"), SubResource("Clip_breach")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveRisePixels = 1
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

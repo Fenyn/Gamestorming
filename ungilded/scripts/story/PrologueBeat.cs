@@ -16,6 +16,16 @@ public enum BeatKind
     /// <summary>The lines a shut exit answers with when the player tries it (<see cref="PrologueBeat.Trigger"/>
     /// "gate:screen:exit"), or the lines as its key opens it ("unlock:screen:exit"). Never played in order.</summary>
     Gate,
+    /// <summary>A card on black, <see cref="PrologueBeat.Card"/>.</summary>
+    Card,
+}
+
+/// <summary>The start of the Prologue a beat belongs to (<see cref="PrologueDirector.StartsInLowerWard"/>).</summary>
+public enum PrologueOpening
+{
+    Either,
+    LowerWard,
+    Sewer,
 }
 
 /// <summary>One step of the Prologue, run in order by <see cref="PrologueDirector"/>.</summary>
@@ -28,11 +38,20 @@ public partial class PrologueBeat : Resource
     /// played for a run that starts past it.</summary>
     [Export] public DialogueSequence? Sequence { get; set; }
 
+    /// <summary>A triggered Dialogue beat: the painting (a <see cref="CrawlScenery"/>) its lines play over. With no lines it shows until the player advances.</summary>
+    [Export] public PackedScene? Picture { get; set; }
+
+    /// <summary>A Card beat's <see cref="TitleCard"/>.</summary>
+    [Export] public PackedScene? Card { get; set; }
+
     /// <summary>Only the Tutorial plays this beat. Story mode skips it, and its story spot does nothing there.</summary>
     [Export] public bool TutorialOnly { get; set; }
 
+    /// <summary>The beat plays only in a run with this start. A Field beat takes its triggered beats with it.</summary>
+    [Export] public PrologueOpening Opening { get; set; }
+
     /// <summary>The encounter for an Encounter beat.</summary>
-    [Export(PropertyHint.Range, "1,4,1")] public int Encounter { get; set; } = 1;
+    [Export(PropertyHint.Range, "1,5,1")] public int Encounter { get; set; } = 1;
 
     /// <summary>The story spot beat id that plays this beat on the field. A beat with a trigger
     /// belongs to the Field beat before it, and its dialogue plays over the field.</summary>
@@ -52,6 +71,24 @@ public partial class PrologueBeat : Resource
     /// <summary>The exit of <see cref="StartScreen"/> the party stands one tile in from.</summary>
     [Export] public string StartExit { get; set; } = "";
 
+    /// <summary>Field beat: the field it opens. Empty opens the director's own.</summary>
+    [Export] public PackedScene? FieldScene { get; set; }
+
+    /// <summary>Field beat: the party is out beyond the city walls. The Tutorial ends before it.</summary>
+    [Export] public bool OutsideWalls { get; set; }
+
+    /// <summary>Field beat: a run that starts here counts story steps from none (<see cref="Ungilded.World.WorldState.Steps"/>).</summary>
+    [Export] public bool CountsSteps { get; set; }
+
+    /// <summary>Field beat: the party menu offers a save anywhere on it.</summary>
+    [Export] public bool FreeSaves { get; set; }
+
+    /// <summary>Field beat: the party lies unconscious as the field opens, and wakes. A save made there skips it.</summary>
+    [Export] public bool PartyAsleep { get; set; }
+
+    /// <summary>Field beat: the lines the party wakes with. Empty wakes them without any.</summary>
+    [Export] public DialogueSequence? WakeSequence { get; set; }
+
     /// <summary>Field beat: the lines that play when the player uses a way out of the field before
     /// the field-ending beat. Empty leaves a shut way out silent and without a key cue.</summary>
     [Export] public DialogueSequence? ShutSequence { get; set; }
@@ -70,6 +107,7 @@ public partial class PrologueBeat : Resource
         BeatKind.Dialogue => $"dialogue:{Sequence?.Id}:{Backdrop.ToString().ToLowerInvariant()}",
         BeatKind.Field => $"field:{StartScreen}",
         BeatKind.Gate => $"gate:{Sequence?.Id}",
+        BeatKind.Card => "title card",
         _ => $"encounter:{Encounter}",
     };
 }

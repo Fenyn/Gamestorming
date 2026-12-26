@@ -87,6 +87,7 @@ internal sealed partial class EncounterStage
             Shown = () => scene.HoldFocus(focus, true),
             Hidden = () => scene.HoldFocus(focus, false),
             Dimmed = focus.Dimmed,
+            Beside = focus.Beside,
             ClickCloses = ClickClosesTips,
         };
     }

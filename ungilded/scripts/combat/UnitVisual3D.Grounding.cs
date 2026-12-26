@@ -19,15 +19,21 @@ public partial class UnitVisual3D
     public void RefreshSize(TerrainHeightMap height)
     {
         var size = CurrentSize;
-        if (_renderedWidth <= 0 || _renderedWidth == Character.TileWidth && _renderedSize == size) return;
+        if (_renderedWidth <= 0 || _renderedWidth == Character.TileWidth && _renderedSize == size || ShapeAhead) return;
         float ratio = TokenSizeScale.For(size) / TokenSizeScale.For(_renderedSize);
         _sprite.Scale *= ratio; _hpBarY *= ratio; _renderedWidth = Character.TileWidth; _renderedSize = size;
-        _pick.Configure(Character.TileWidth, _hpBarY);
         _ring.SetFootprint(Character.TileWidth);
+        PlaceOverBody(); PlaceOnGround(Character.GridPosition, height);
+    }
+
+    /// <summary>Put the pick column, the bar, the name and the markers at the body's present height.</summary>
+    private void PlaceOverBody()
+    {
+        _pick.Configure(Character.TileWidth, _hpBarY);
         _hpBar.RestPosition = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
         _plate.Position = new Vector3(0f, _hpBarY, 0f);
         _dying.Position = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
-        ConfigureMarkers(); PlaceOnGround(Character.GridPosition, height);
+        ConfigureMarkers();
     }
     /// <summary>How far beside its ally a creature with Swarming stands in the square they share.</summary>
     private const float SharedSquareOffset = 0.4f;
@@ -36,6 +42,7 @@ public partial class UnitVisual3D
     public static Vector3 BodyPlace(ICharacter unit, PF2eVec tile, TerrainHeightMap height)
     {
         var place = GridSpace.CreatureBodyToWorld(tile, unit.TileWidth, height);
+        if (unit.TileWidth == 1 && height.TreeFootY(tile) is { } foot) place.Y = foot;
         return JoinsAlly(unit, tile) ? place + new Vector3(SharedSquareOffset, 0f, 0f) : place;
     }
 

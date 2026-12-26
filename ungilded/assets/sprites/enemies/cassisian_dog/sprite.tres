@@ -1,0 +1,144 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=47 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/jaws_1.png" id="jaws_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/jaws_2.png" id="jaws_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/jaws_3.png" id="jaws_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/jaws_4.png" id="jaws_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_1.png" id="out_of_cassisian_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_2.png" id="out_of_cassisian_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_3.png" id="out_of_cassisian_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_4.png" id="out_of_cassisian_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_5.png" id="out_of_cassisian_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/out_of_cassisian_6.png" id="out_of_cassisian_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_1.png" id="into_cassisian_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_2.png" id="into_cassisian_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_3.png" id="into_cassisian_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_4.png" id="into_cassisian_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_5.png" id="into_cassisian_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/into_cassisian_6.png" id="into_cassisian_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_dog/walk_12.png" id="walk_12"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 33.3333
+}, {
+"frames": [{"duration": 1.5, "texture": ExtResource("idle_1")},
+{"duration": 1.5, "texture": ExtResource("idle_2")},
+{"duration": 1.5, "texture": ExtResource("idle_3")},
+{"duration": 1.5, "texture": ExtResource("idle_4")},
+{"duration": 1.5, "texture": ExtResource("idle_5")},
+{"duration": 1.5, "texture": ExtResource("idle_6")},
+{"duration": 1.5, "texture": ExtResource("idle_7")},
+{"duration": 1.5, "texture": ExtResource("idle_8")}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.3, "texture": ExtResource("hurt_2")},
+{"duration": 1.1, "texture": ExtResource("hurt_3")},
+{"duration": 1, "texture": ExtResource("hurt_4")}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.2, "texture": ExtResource("jaws_1")},
+{"duration": 1.2, "texture": ExtResource("jaws_2")},
+{"duration": 2, "texture": ExtResource("jaws_3")},
+{"duration": 3, "texture": ExtResource("jaws_4")}],
+"loop": false,
+"name": &"jaws",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("out_of_cassisian_1")},
+{"duration": 1.4, "texture": ExtResource("out_of_cassisian_2")},
+{"duration": 1.2, "texture": ExtResource("out_of_cassisian_3")},
+{"duration": 1, "texture": ExtResource("out_of_cassisian_4")},
+{"duration": 2, "texture": ExtResource("out_of_cassisian_5")},
+{"duration": 3, "texture": ExtResource("out_of_cassisian_6")}],
+"loop": false,
+"name": &"out_of_cassisian",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.2, "texture": ExtResource("into_cassisian_1")},
+{"duration": 1.6, "texture": ExtResource("into_cassisian_2")},
+{"duration": 1, "texture": ExtResource("into_cassisian_3")},
+{"duration": 1.2, "texture": ExtResource("into_cassisian_4")},
+{"duration": 0.8, "texture": ExtResource("into_cassisian_5")},
+{"duration": 1, "texture": ExtResource("into_cassisian_6")}],
+"loop": false,
+"name": &"into_cassisian",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_jaws"]
+script = ExtResource("clip_script")
+Keys = Array[String](["jaws"])
+Animation = &"jaws"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_out_of_cassisian"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/cassisian"])
+Animation = &"out_of_cassisian"
+
+[sub_resource type="Resource" id="Clip_into_cassisian"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/cassisian"])
+Animation = &"into_cassisian"
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_jaws"), SubResource("Clip_out_of_cassisian"), SubResource("Clip_into_cassisian")])
+IdleAnimation = &"idle"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.3540
+AttackAnimation = &"jaws"
+AttackImpactFrame = 2
+HurtAnimation = &"hurt"
+PixelSize = 0.015
+FootMarginPixels = 4.0
+GroundAnchorX = 32.0
+FacesRight = true

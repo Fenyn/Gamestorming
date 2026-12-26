@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "That road goes up to the gate. It won't open for me."
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_turn_back_alone"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])

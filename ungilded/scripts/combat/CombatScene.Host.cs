@@ -217,6 +217,15 @@ public partial class CombatScene
             GridSpace.CreatureToWorld(to.GridPosition, to.TileWidth, heights));
     }
 
+    /// <summary>The way a unit's token faces, x east and y south.</summary>
+    public Vector2 FacingOf(ICharacter unit) => _board.Units.TryGetValue(unit.UniqueId, out var token) ? token.Facing : Vector2.Zero;
+
+    /// <summary>Whether a creature's token is drawn looking left. It keeps its side when it faces straight up or down the screen.</summary>
+    public bool LooksLeft(ICharacter unit) => _board.Units.TryGetValue(unit.UniqueId, out var token) && token.LooksLeft;
+
+    /// <summary>Let a creature that has just joined come into sight now, with no effect of its own to wait for.</summary>
+    public void ShowArrivals() => _presenter.ShowWaiting();
+
     public void UnframeUnits() => _cameraRig.RestorePlanningView();
 
     /// <summary>Dev use: true while the reaction prompt waits for a choice.</summary>

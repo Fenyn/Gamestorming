@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+; The level large at the top, the steps under it, then one step at a time: feats to choose, the review, the new numbers.
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyLevelPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyRowList.cs" id="list"]
+[ext_resource type="Script" path="res://scripts/ui/party/RowScroll.cs" id="scroll"]
+[ext_resource type="Script" path="res://scripts/ui/party/RollLabel.cs" id="roll"]
+[ext_resource type="Script" path="res://scripts/ui/party/StepTrack.cs" id="track"]
+[ext_resource type="Script" path="res://scripts/ui/party/AccentRule.cs" id="accent"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/gear_choice_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/gear_number_row.tscn" id="number"]
+
+[node name="PartyLevelPage" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("page")
+NumberScene = ExtResource("number")
+MostRows = 7
+RowHeight = 56.0
+
+[node name="LevelHead" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 760.0
+offset_bottom = 196.0
+mouse_filter = 2
+
+[node name="Levels" type="HBoxContainer" parent="LevelHead"]
+layout_mode = 0
+offset_top = -8.0
+offset_right = 420.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Word" type="Label" parent="LevelHead/Levels"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"PartyTitle"
+text = "Level"
+
+[node name="From" type="HBoxContainer" parent="LevelHead/Levels"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="WasLevel" type="Label" parent="LevelHead/Levels/From"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_type_variation = &"PartyTitle"
+
+[node name="Arrow" type="Label" parent="LevelHead/Levels/From"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PartyMuted"
+text = "→"
+vertical_alignment = 1
+
+[node name="Numeral" type="Label" parent="LevelHead/Levels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyNumeral"
+vertical_alignment = 1
+script = ExtResource("roll")
+
+[node name="LevelHeader" parent="LevelHead" instance=ExtResource("header")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 80.0
+offset_right = 760.0
+offset_bottom = 116.0
+
+[node name="Track" type="HBoxContainer" parent="LevelHead"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 148.0
+offset_right = 760.0
+offset_bottom = 182.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+script = ExtResource("track")
+
+[node name="LevelAccent" type="Control" parent="LevelHead"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 188.0
+offset_right = 760.0
+offset_bottom = 194.0
+mouse_filter = 2
+script = ExtResource("accent")
+Accent = Color(0.984314, 0.803922, 0.360784, 1)
+
+[node name="FeatChoices" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 214.0
+offset_right = 760.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Panel" type="PanelContainer" parent="FeatChoices"]
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="FeatScroll" type="ScrollContainer" parent="FeatChoices/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+script = ExtResource("scroll")
+
+[node name="FeatRows" type="VBoxContainer" parent="FeatChoices/Panel/FeatScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("row")
+
+[node name="Fact" type="PanelContainer" parent="FeatChoices"]
+custom_minimum_size = Vector2(0, 236)
+layout_mode = 2
+theme_type_variation = &"PartyFact"
+
+[node name="FeatFact" type="Label" parent="FeatChoices/Fact"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PartyText"
+autowrap_mode = 2
+
+[node name="LevelNumbersPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 214.0
+offset_right = 760.0
+offset_bottom = 214.0
+theme_type_variation = &"PartyFact"
+
+[node name="LevelNumbers" type="VBoxContainer" parent="LevelNumbersPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0

@@ -4,7 +4,7 @@ using Godot;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Raises its children for a flying unit and sinks them for a burrowed one. Knows nothing about
+/// Raises its children for a flying unit and sinks them for a burrowed or swimming one. Knows nothing about
 /// characters: it is told an altitude in feet and reports the height it moved to through
 /// <see cref="LiftChanged"/>, every frame of a tween, so the owner can keep ground markers in step.
 /// </summary>
@@ -22,16 +22,21 @@ public partial class AltitudeLift : Node3D
     /// <summary>The altitude last shown, in feet.</summary>
     public int AltitudeFeet { get; private set; }
 
+    /// <summary>How far the body stands in water at altitude 0, in metres.</summary>
+    public float WaterMetres { get; private set; }
+
     /// <summary>The current lift in metres (mid-tween included).</summary>
     public float Metres { get; private set; }
 
     private Tween? _tween;
 
-    /// <summary>Move to <paramref name="altitudeFeet"/> over <paramref name="seconds"/>; 0 snaps.</summary>
-    public void Show(int altitudeFeet, float seconds)
+    /// <summary>Move to <paramref name="altitudeFeet"/> over <paramref name="seconds"/>; 0 snaps.
+    /// At altitude 0 the body sinks <paramref name="waterMetres"/>.</summary>
+    public void Show(int altitudeFeet, float seconds, float waterMetres = 0f)
     {
+        WaterMetres = waterMetres;
         AltitudeFeet = altitudeFeet;
-        float target = altitudeFeet > 0 ? altitudeFeet * MetresPerFoot : altitudeFeet < 0 ? -BurrowDepthMetres : 0f;
+        float target = altitudeFeet > 0 ? altitudeFeet * MetresPerFoot : altitudeFeet < 0 ? -BurrowDepthMetres : -waterMetres;
         _tween?.Kill();
         _tween = null;
         if (seconds <= 0f || !IsInsideTree() || Mathf.IsEqualApprox(target, Metres)) { Apply(target); return; }

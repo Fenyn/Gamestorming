@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+; The end of a road that leads to another outside map: a worn waystone on each side and a faint dust arrow on the
+; road, past them. The origin is the middle of the road's last tile, and -Z points off the map.
+
+[ext_resource type="Script" path="res://scripts/world/RoadMouth.cs" id="mouth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_road_marker.res" id="stone"]
+[ext_resource type="Material" path="res://assets/models/scenery/scenery_outer.tres" id="outer"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/outer_road_arrow.res" id="arrow"]
+
+[node name="RoadMouth" type="Node3D" node_paths=PackedStringArray("Stones", "Arrow")]
+script = ExtResource("mouth")
+Stones = [NodePath("Left"), NodePath("Right")]
+Arrow = NodePath("Arrow")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.17, 0.08, 0.3, -0.07, 1.3, -0.06, -0.3, 0.04, 1.17, -2.2, 0, -0.7)
+instance_shader_parameters/fill = 0.3
+material_override = ExtResource("outer")
+mesh = ExtResource("stone")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.22, -0.05, -0.2, 0.06, 1.3, 0.03, 0.2, -0.04, 1.22, 2.2, 0, -0.7)
+instance_shader_parameters/fill = 0.3
+material_override = ExtResource("outer")
+mesh = ExtResource("stone")
+
+[node name="Arrow" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+visible = false
+size = Vector3(0.62, 1, 0.8)
+texture_albedo = ExtResource("arrow")
+upper_fade = 0.2
+lower_fade = 0.2
+cull_mask = 1

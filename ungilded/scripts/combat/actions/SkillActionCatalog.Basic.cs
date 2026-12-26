@@ -98,6 +98,14 @@ internal static partial class SkillActionCatalog
         },
         new SkillActionDefinition
         {
+            Id = "strike-object", SignaturePriority = 2,
+            Kind = TargetingKind.SingleAny, Mode = SkillExecutionMode.Tile, TargetsAny = true,
+            Factory = () => new StrikeObjectAction(), RangeTiles = _ => AnyRange,
+            ShowWhen = actor => new StrikeObjectAction().CanPerform(actor),
+            NoTargetReason = _ => "",
+        },
+        new SkillActionDefinition
+        {
             Id = "end-take-cover",
             Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
             Factory = () => new EndTakeCoverAction(),

@@ -45,6 +45,13 @@ public partial class BillboardSpriteAnimator
         SetLit("coat_count", Mathf.Min(definition.CoatFrom.Length, definition.CoatTo.Length));
     }
 
+    private void ConfigureUnlitColours()
+    {
+        var colours = _enemyDefinition?.UnlitColours ?? System.Array.Empty<Color>();
+        if (colours.Length > 0) SetLit("unlit_colours", colours.Select(Linear).ToArray());
+        SetLit("unlit_count", Mathf.Min(colours.Length, 4));
+    }
+
     private static Vector3 Linear(Color colour)
     {
         var linear = colour.SrgbToLinear();

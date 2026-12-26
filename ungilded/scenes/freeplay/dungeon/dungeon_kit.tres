@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="DungeonKit" format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonKit.cs" id="kit"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_field.tscn" id="field"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_spot.tscn" id="spot"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_bars.tscn" id="bars"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_chest.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_lever.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_camp.tscn" id="camp"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_shop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_retraining.tscn" id="train"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs.tscn" id="stairs"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/find_panel.tscn" id="find"]
+[ext_resource type="PackedScene" path="res://scenes/story/dialogue_box.tscn" id="speech"]
+[ext_resource type="PackedScene" path="res://scenes/fx/item_glint.tscn" id="glint"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_desert.tscn" id="stairs_desert"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_forest.tscn" id="stairs_forest"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_snow.tscn" id="stairs_snow"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_swamp.tscn" id="stairs_swamp"]
+[ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="place"]
+
+[sub_resource type="Resource" id="SpeechPlace"]
+script = ExtResource("place")
+Spot = 7
+ShowPortrait = true
+
+[resource]
+script = ExtResource("kit")
+FieldScene = ExtResource("field")
+RoomScene = ExtResource("room")
+DoorScene = ExtResource("door")
+SpotScene = ExtResource("spot")
+BarsScene = ExtResource("bars")
+MapScene = ExtResource("map")
+FindPanelScene = ExtResource("find")
+SpeechScene = ExtResource("speech")
+SpeechPlace = SubResource("SpeechPlace")
+GlintScene = ExtResource("glint")
+Models = Dictionary[String, PackedScene]({
+"treasure": ExtResource("chest"),
+"key": ExtResource("chest"),
+"lever": ExtResource("lever"),
+"camp": ExtResource("camp"),
+"shop": ExtResource("shop"),
+"retraining": ExtResource("train"),
+"up": ExtResource("stairs"),
+"down": ExtResource("stairs"),
+"stairs_desert": ExtResource("stairs_desert"),
+"stairs_forest": ExtResource("stairs_forest"),
+"stairs_snow": ExtResource("stairs_snow"),
+"stairs_swamp": ExtResource("stairs_swamp")
+})

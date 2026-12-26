@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+; The small dialogue panel of a cutscene. A TextPlacement on a sequence or a line puts it on the screen.
+
+[ext_resource type="Script" path="res://scripts/story/CinemaTextBox.cs" id="1_cinema"]
+[ext_resource type="Script" path="res://scripts/story/PortraitView.cs" id="2_view"]
+[ext_resource type="PackedScene" path="res://scenes/story/advance_mark.tscn" id="3_mark"]
+[ext_resource type="Theme" path="res://assets/story/story_theme.tres" id="4_theme"]
+
+[node name="CinemaTextBox" type="PanelContainer"]
+mouse_filter = 2
+theme = ExtResource("4_theme")
+theme_type_variation = &"CinemaPanel"
+script = ExtResource("1_cinema")
+ScreenMargin = Vector2(48, 48)
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CinemaRow"
+
+[node name="CinemaFrame" type="PanelContainer" parent="Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudInset"
+
+[node name="CinemaPortrait" type="TextureRect" parent="Row/CinemaFrame" node_paths=PackedStringArray("Overlay")]
+unique_name_in_owner = true
+script = ExtResource("2_view")
+Overlay = NodePath("CinemaOverlay")
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CinemaOverlay" type="TextureRect" parent="Row/CinemaFrame/CinemaPortrait"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Column" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CinemaColumn"
+
+[node name="CinemaName" type="Label" parent="Row/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DialogueName"
+
+[node name="CinemaText" type="RichTextLabel" parent="Row/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DialogueText"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="CaretStrip" type="Control" parent="Row"]
+custom_minimum_size = Vector2(27, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CinemaMark" parent="Row/CaretStrip" instance=ExtResource("3_mark")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0

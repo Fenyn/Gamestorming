@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpeakerPortraits" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/SpeakerPortraits.cs" id="1_portraits"]
+[ext_resource type="SpriteFrames" path="res://assets/portraits/glowing_woman_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_portraits")
+Speaker = "The Glowing Woman"
+Side = 1
+FlipH = false
+Frames = ExtResource("2_frames")
+Resting = Dictionary[int, StringName]({
+0: &"idle"
+})
+Talking = Dictionary[int, StringName]({
+0: &"talk"
+})

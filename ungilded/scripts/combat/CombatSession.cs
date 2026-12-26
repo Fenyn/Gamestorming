@@ -126,6 +126,10 @@ public sealed partial class CombatSession
     /// </summary>
     public Func<ReactionPromptView, Task<bool>>? ReactionPromptHandler { get; set; }
 
+    /// <summary>A creature that needs light takes one from its pack into a free hand as the fight starts, and lights it.
+    /// False where another light serves the party, so an emptied hand stays empty.</summary>
+    public bool DrawsPackLights { get; set; } = true;
+
     // ---------------------------------------------------------------- Pass-throughs
     /// <summary>The combatant whose turn it is. A creature killed during its own turn stays the
     /// current actor until that turn ends (<see cref="CurrentTurnRemoved"/>).</summary>
@@ -150,6 +154,17 @@ public sealed partial class CombatSession
     public IReadOnlyList<ICharacter> Team1 => _team1;
     public IReadOnlyList<ICharacter> Team2 => _team2;
     public EnemyLetters Letters { get; } = new();
+
+    /// <summary>From <see cref="CombatSetup.ArtNames"/>.</summary>
+    public IReadOnlyDictionary<ICharacter, string> ArtNames => _artNames;
+
+    private Dictionary<ICharacter, string> _artNames = new();
+
+    /// <summary>One who joins later wears the sprite of the creature <paramref name="art"/>. Empty: its own.</summary>
+    public void Dress(ICharacter unit, string art)
+    {
+        if (art.Length > 0) _artNames[unit] = art;
+    }
 
     // ---------------------------------------------------------------- Setup / teardown
 
@@ -192,7 +207,9 @@ public sealed partial class CombatSession
         Grid = setup.Layout != null
             ? PF2e.MapGen.MapLayoutGridBuilder.Build(setup.Layout)
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
-        Grid.IsFilthy = Grid.IsUnderground = setup.BiomeId == Content.SewerBoard.BiomeId;
+        Grid.IsFilthy = setup.BiomeId == Content.SewerBoard.BiomeId;
+        Grid.IsUnderground = Grid.IsFilthy || setup.BiomeId == Data.RoomThemes.Cave.BiomeId || setup.BiomeId == Data.RoomThemes.Crypt.BiomeId
+            || setup.BiomeId == Data.RoomThemes.Tomb.BiomeId;
         foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
         // A brazier fills its square for movement. Its tile stays flat floor with no cover flag, so
         // lines of sight and effect pass over it (GridSpatialRules, AreaLineOfEffect).
@@ -223,6 +240,7 @@ public sealed partial class CombatSession
         PlayerActions.ActionFinished = OnPlayerActionFinishedAsync;
         PlayerActions.HasRecallAttempted = HasRecallAttempted;
         _recallAfterSuccess = setup.RecallAfterSuccess;
+        PlayerActions.NoRecallKnowledge = setup.NoRecallKnowledge;
         _fixedInitiative = setup.FixedInitiative;
         _playOutDownedRounds = setup.PlayOutDownedRounds;
         _runtime.DiseasesThatLastDays = setup.DiseasesThatLastDays;
@@ -250,6 +268,7 @@ public sealed partial class CombatSession
             _team2.Add(unit);
         }
         Letters.Assign(_team2);
+        _artNames = setup.ArtNames;
 
         foreach (var summoner in _team1.OfType<PF2eCharacter>().Where(c => WayfarerFeature.Find(c)?.Class == "Summoner").ToArray())
         {
@@ -260,6 +279,9 @@ public sealed partial class CombatSession
             link.Manifested += OnEidolonManifested;
         }
         PlaceFamiliars();
+        SeatRiders(setup);
+        if (setup.EnemiesLurk)
+            foreach (var foe in _team2) LurkRules.Begin(foe, Grid);
         // Ordering trap: components must be subscribed to the TurnManager (which now exists) so
         // shield auto-lower and condition/cooldown ticking fire on turn boundaries.
         foreach (var c in _team1) if (!IsCompanionToken(c)) SubscribeCharacter(c);
@@ -378,6 +400,7 @@ public sealed partial class CombatSession
             // so the turn-start reconcile does not take them off the board.
             var companions = _eidolons.Select(e => (ICharacter)e.Eidolon).ToList();
             companions.AddRange(JoinFamiliars());
+            companions.AddRange(JoinMounts());
             if (_fixedInitiative) EncounterCompanions.StartEncounterWithFixedOrder(_turnManager, all, companions);
             else
             {
@@ -391,7 +414,7 @@ public sealed partial class CombatSession
             // Carried spell lights (Light on a creature) join this board's lighting; lights left on a square end.
             if (Lighting is { } lighting) PF2e.Spellcasting.Zones.Light.SpellLights.Rejoin(lighting, all.Concat(companions));
             // Held torches and lanterns shed from their holders; a creature that needs light lights its own.
-            if (Lighting is { } carried) PF2e.Utilities.CarriedLights.Register(carried, all.Concat(companions));
+            if (Lighting is { } carried) PF2e.Utilities.CarriedLights.Register(carried, all.Concat(companions), DrawsPackLights);
 
             while (_turnManager.IsEncounterActive && !_finished)
             {

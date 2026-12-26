@@ -53,8 +53,9 @@ public interface IFieldStage
     void HandBack();
 
     /// <summary>Frame the party for a dialogue: the camera holds its yaw, closes in and lifts the
-    /// party above the dialogue box, and takes no orbit or zoom input.</summary>
-    void FrameDialogue();
+    /// party above the dialogue box, and takes no orbit or zoom input. With <paramref name="waiting"/>,
+    /// a story pack still waiting in the room is framed too.</summary>
+    void FrameDialogue(bool waiting = false);
 
     /// <summary>Give the camera back to the player after a dialogue or a contact.</summary>
     void ReleaseDialogue();
@@ -63,6 +64,13 @@ public interface IFieldStage
     /// party, shows its emote and steps toward it. Completes when it stands again; at once when the
     /// trigger has no pack.</summary>
     Task StepOutAsync(string trigger);
+
+    /// <summary>The heroes walk to where the map wants them for the beats of <paramref name="trigger"/> and turn as it says.
+    /// Completes when they stand; at once when the map says nothing.</summary>
+    Task StandForAsync(string trigger) => Task.CompletedTask;
+
+    /// <summary>What the map still plays after the last line of a beat, up to the fade.</summary>
+    Task PlayOutAsync() => Task.CompletedTask;
 
     /// <summary>The contact before a roamer fight: the creatures hold still, the camera pushes toward
     /// where the leader and the roamer meet and the screen flashes. Completes when the push ends; the
@@ -75,9 +83,9 @@ public interface IFieldStage
     /// <summary>The story spots of <paramref name="triggers"/> do nothing in this run.</summary>
     void CloseSpots(IReadOnlyCollection<string> triggers) { }
 
-    /// <summary>The story fight of <paramref name="trigger"/> was won: its pack is gone for the run.
+    /// <summary>The story fight of <paramref name="trigger"/> was won: its pack is gone for the run. <paramref name="end"/>: where it left everyone, if the story goes on from there.
     /// The director calls it before <see cref="ResumeAsync"/>.</summary>
-    void StoryFightWon(string trigger);
+    void StoryFightWon(string trigger, Ungilded.Content.WaveFightEnd? end);
 
     /// <summary>The field actors a dialogue line's stage cues play on, or null when there are none.</summary>
     IFieldCast? Cast { get; }
@@ -91,6 +99,24 @@ public interface IFieldStage
     /// <summary>The heroes' hit points for the field's party rows; with <paramref name="show"/> the
     /// rows show for a moment. A field without rows ignores it.</summary>
     void ShowParty(IReadOnlyList<HeroHealth> heroes, bool show) { }
+
+    /// <summary>The second hero is with the party.</summary>
+    bool Together => true;
+
+    /// <summary>Wait for the one that the talk of <paramref name="trigger"/> is with, while they are on their way.</summary>
+    Task GatherAsync(string trigger) => Task.CompletedTask;
+
+    /// <summary>The talk that <paramref name="trigger"/> stands for, with the two turned to each other, or null for any other trigger.</summary>
+    Ungilded.World.TalkEntry? BeginTalk(string trigger) => null;
+
+    /// <summary>The talk is over, with the beats it set off.</summary>
+    void EndTalk() { }
+
+    /// <summary>Walk the party back once the lines of a talk that turns them back are over. Nothing for any other talk.</summary>
+    Task TurnBackAsync() => Task.CompletedTask;
+
+    /// <summary>Count a story step as done. An empty one does nothing.</summary>
+    void MarkStep(string step) { }
 
     /// <summary>Free the field.</summary>
     void Close();

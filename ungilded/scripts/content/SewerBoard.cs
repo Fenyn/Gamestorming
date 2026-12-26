@@ -26,7 +26,7 @@ public sealed class SewerBoard
 
     /// <summary>Halo dressing marks (<see cref="Mark"/>): a water pipe pouring from the marked wall
     /// tile, a drain grate set in it, a skeleton slumped against the wall beside the marked floor
-    /// tile, a drain grate in the marked floor tile. <see cref="Run"/> marks each channel or sludge
+    /// tile, a drain grate in the marked floor tile (a board has no others). <see cref="Run"/> marks each channel or sludge
     /// tile where a run leaves the board.</summary>
     public const string OutfallMark = "outfall";
     public const string GrateMark = "grate";
@@ -53,6 +53,7 @@ public sealed class SewerBoard
         _layout.Initialize(width, height);
         Fill(0, 0, width - 1, height - 1, TileRole.Ground, _biome.DefaultGroundSurface, TerrainDifficulty.Normal);
         _halo = new SewerHalo(_layout, -ChannelRecessUnits);
+        _halo.Plan.FloorGratesMarkedOnly = true;
     }
 
     /// <summary>Pillar top above the floor, in corner units (0.625 m). The camera never cuts a

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+; The sounds of o4_swing, in its own metres: +X east, +Z south. scenes/world/landmarks/details/o4_swing.tscn holds this scene.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+
+[node name="Sounds" type="Node3D"]
+
+[node name="Frogs" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 36.4)
+script = ExtResource("sound")
+SoundName = "frogs"
+EverySeconds = 2.5
+SpreadSeconds = 5.0
+NearMetres = 3.0
+FarMetres = 16.0
+HushMetres = 3.5
+
+[node name="FrogsFarther" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 37.2)
+script = ExtResource("sound")
+SoundName = "frogs"
+EverySeconds = 4.0
+SpreadSeconds = 8.0
+NearMetres = 3.0
+FarMetres = 16.0
+HushMetres = 3.5

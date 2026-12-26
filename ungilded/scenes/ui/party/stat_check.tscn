@@ -2,6 +2,7 @@
 
 ; The number stands under the picture. The top part is as tall as the AC shield, so every name shares a line.
 
+[ext_resource type="Script" path="res://scripts/ui/party/RollLabel.cs" id="roll"]
 [ext_resource type="Script" path="res://scripts/ui/party/StatEmblem.cs" id="1_emblem"]
 
 [node name="StatCheck" type="VBoxContainer"]
@@ -40,6 +41,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_type_variation = &"PartyValue"
 horizontal_alignment = 1
+script = ExtResource("roll")
 
 [node name="Caption" type="Label" parent="."]
 unique_name_in_owner = true

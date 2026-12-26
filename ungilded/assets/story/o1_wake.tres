@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The boys wake on the stone circle. The Friend gets up first.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/LieCue.cs" id="5_lie"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
+
+[sub_resource type="Resource" id="player_eyes"]
+script = ExtResource("5_lie")
+Hold = 1.3
+Wait = true
+Actor = &"player"
+Pose = 2
+
+[sub_resource type="Resource" id="friend_eyes"]
+script = ExtResource("5_lie")
+Hold = 1.2
+Wait = true
+Actor = &"friend"
+Pose = 2
+
+[sub_resource type="Resource" id="friend_up"]
+script = ExtResource("5_lie")
+Hold = 1.6
+Wait = true
+Delay = 1.2
+Actor = &"friend"
+Pose = 0
+
+[sub_resource type="Resource" id="player_up"]
+script = ExtResource("5_lie")
+Hold = 1.6
+Wait = true
+Actor = &"player"
+Pose = 0
+
+[sub_resource type="Resource" id="player_friend"]
+script = ExtResource("8_face")
+Delay = 1.5
+Actor = &"player"
+Toward = &"friend"
+
+[sub_resource type="Resource" id="friend_player"]
+script = ExtResource("8_face")
+Delay = 0.5
+Actor = &"friend"
+Toward = &"player"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Where... are we?"
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("player_eyes")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Beyond the walls. Look at the light! No smog, no soot... it's beautiful!"
+Emotion = 11
+StageCues = Array[ExtResource("4_cue")]([SubResource("friend_eyes"), SubResource("friend_up")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "I felt it in the marrow. I knew the world held more than iron's bite and ashen shroud."
+Emotion = 5
+StageCues = Array[ExtResource("4_cue")]([SubResource("player_up"), SubResource("player_friend"), SubResource("friend_player")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "And I took you for a dreamer. I have never been so pleased to be mistaken."
+Emotion = 10
+
+[resource]
+script = ExtResource("1_seq")
+Id = "o1_wake"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])

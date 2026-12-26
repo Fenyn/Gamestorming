@@ -1,0 +1,1121 @@
+[gd_scene format=3]
+
+; What grows, lies and lives in the Hollow. First laid out by a script; edit it by hand from here on.
+; The origin is the map's north-west corner, 1 m a tile, +X east, +Z south.
+
+[ext_resource type="Script" path="res://scripts/world/FieldLandmark.cs" id="landmark"]
+[ext_resource type="Script" path="res://scripts/world/BarePatch.cs" id="bare"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_stone_fallen.res" id="stone_fallen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_tall_a.res" id="grass_tall_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_tall_b.res" id="grass_tall_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_slabs_loose.res" id="slabs_loose"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_a.res" id="grass_low_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_b.res" id="grass_low_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/bush_low.res" id="bush_low"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_puddle_a.res" id="puddle_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_puddle_b.res" id="puddle_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_rush_c.res" id="rush_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_rush_a.res" id="rush_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_rush_b.res" id="rush_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_iris_a.res" id="iris_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_oak_fallen.res" id="oak_fallen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fern_a.res" id="fern_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fern_b.res" id="fern_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fern_c.res" id="fern_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bramble_a.res" id="bramble_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_sapling_a.res" id="sapling_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_sapling_b.res" id="sapling_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/mushroom.res" id="mushroom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_thicket.res" id="thicket"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_thorn.tscn" id="tree_thorn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/boulder_a.res" id="boulder_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/boulder_b.res" id="boulder_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/pebble.res" id="pebble"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rock.res" id="rock"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/bush.res" id="bush"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bramble_b.res" id="bramble_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_road_grass_b.res" id="road_grass_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_road_grass_a.res" id="road_grass_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bough_shelter.res" id="bough_shelter"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/doe.tscn" id="doe"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/rabbit.tscn" id="rabbit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_step_stone.res" id="outer_step_stone"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/frog.tscn" id="frog"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o1_hollow_sounds.tscn" id="sounds"]
+
+[sub_resource type="BoxShape3D" id="box_19_06_06"]
+size = Vector3(1.9, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_49_14_09"]
+size = Vector3(4.9, 1.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_09_16_20"]
+size = Vector3(0.9, 1.6, 2.0)
+
+[sub_resource type="CylinderShape3D" id="post_055_09"]
+radius = 0.55
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="box_19_08_05"]
+size = Vector3(1.9, 0.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_09_08_05"]
+size = Vector3(0.9, 0.8, 0.5)
+
+[sub_resource type="CylinderShape3D" id="post_025_12"]
+radius = 0.25
+height = 1.2
+
+[sub_resource type="CylinderShape3D" id="post_02_12"]
+radius = 0.2
+height = 1.2
+
+[sub_resource type="CylinderShape3D" id="post_0462_08"]
+radius = 0.462
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0336_08"]
+radius = 0.336
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0294_08"]
+radius = 0.294
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_063_08"]
+radius = 0.63
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0546_08"]
+radius = 0.546
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0378_08"]
+radius = 0.378
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0588_08"]
+radius = 0.588
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_045_08"]
+radius = 0.45
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_0405_08"]
+radius = 0.405
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_04275_08"]
+radius = 0.4275
+height = 0.8
+
+[sub_resource type="CylinderShape3D" id="post_036000000000000004_08"]
+radius = 0.36000000000000004
+height = 0.8
+
+[sub_resource type="BoxShape3D" id="box_14_08_07"]
+size = Vector3(1.4, 0.8, 0.7)
+
+[node name="Details" type="Node3D" node_paths=PackedStringArray("Trees")]
+script = ExtResource("landmark")
+Trees = [NodePath("TreeThorn1"), NodePath("TreeThorn2")]
+
+[node name="Sounds" parent="." instance=ExtResource("sounds")]
+
+[node name="BareStone1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 22.0)
+script = ExtResource("bare")
+Size = Vector2(2.9, 1.9)
+
+[node name="BarePuddle1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 29.5)
+script = ExtResource("bare")
+Size = Vector2(4.9, 2.9)
+
+[node name="BareOak1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 33.5)
+script = ExtResource("bare")
+Size = Vector2(6.9, 2.9)
+
+[node name="BareShelter1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.0, 0, 26.0)
+script = ExtResource("bare")
+Size = Vector2(1.9, 1.9)
+
+[node name="BareThicket1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.0, 0, 9.0)
+script = ExtResource("bare")
+Size = Vector2(3.9, 1.9)
+
+[node name="StoneFallen1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8924, 0.0000, 0.3258, 0.0000, 0.9500, 0.0000, -0.3258, 0.0000, 0.8924, 5.30, 0.088, 21.60)
+mesh = ExtResource("stone_fallen")
+
+[node name="BlockFallenStone1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 5.30, 0.288, 21.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFallenStone1"]
+shape = SubResource("box_19_06_06")
+
+[node name="GrassTallA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7035, 0.0000, -0.1613, 0.0000, 0.7217, 0.0000, 0.1613, 0.0000, -0.7035, 5.10, 0.118, 20.96)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6503, 0.0000, 0.2880, 0.0000, 0.7112, 0.0000, -0.2880, 0.0000, -0.6503, 5.12, 0.119, 20.93)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6579, 0.0000, -0.2869, 0.0000, 0.7177, 0.0000, 0.2869, 0.0000, -0.6579, 5.62, 0.057, 20.92)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6955, 0.0000, 0.5278, 0.0000, 0.8731, 0.0000, -0.5278, 0.0000, -0.6955, 6.37, 0.000, 20.84)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4852, 0.0000, 0.6195, 0.0000, 0.7869, 0.0000, -0.6195, 0.0000, 0.4852, 5.54, 0.070, 20.89)
+mesh = ExtResource("grass_tall_a")
+
+[node name="SlabsLoose1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 13.00, 0.000, 25.90)
+mesh = ExtResource("slabs_loose")
+
+[node name="SlabsLoose2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6855, 0.0000, 0.4124, 0.0000, 0.8000, 0.0000, -0.4124, 0.0000, -0.6855, 8.20, 0.000, 24.60)
+mesh = ExtResource("slabs_loose")
+
+[node name="GrassLowA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5688, 0.0000, -0.2729, 0.0000, 0.6309, 0.0000, 0.2729, 0.0000, -0.5688, 13.55, 0.000, 26.34)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5641, 0.0000, -0.5231, 0.0000, 0.7693, 0.0000, 0.5231, 0.0000, -0.5641, 13.37, 0.000, 26.30)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6557, 0.0000, -0.3422, 0.0000, 0.7397, 0.0000, 0.3422, 0.0000, 0.6557, 12.81, 0.000, 26.21)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0300, 0.0000, 0.8091, 0.0000, 0.8097, 0.0000, -0.8091, 0.0000, 0.0300, 13.10, 0.000, 26.34)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1933, 0.0000, 0.7957, 0.0000, 0.8188, 0.0000, -0.7957, 0.0000, -0.1933, 12.86, 0.000, 26.06)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassTallB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4188, 0.0000, 0.6414, 0.0000, 0.7660, 0.0000, -0.6414, 0.0000, -0.4188, 9.87, 0.000, 18.39)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9018, 0.0000, -0.4455, 0.0000, 1.0058, 0.0000, 0.4455, 0.0000, -0.9018, 10.03, 0.000, 18.33)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8221, 0.0000, -0.4512, 0.0000, 0.9377, 0.0000, 0.4512, 0.0000, -0.8221, 9.92, 0.000, 18.29)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4569, 0.0000, -0.7633, 0.0000, 0.8896, 0.0000, 0.7633, 0.0000, -0.4569, 9.06, 0.000, 18.49)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6131, 0.0000, 0.5352, 0.0000, 0.8138, 0.0000, -0.5352, 0.0000, -0.6131, 10.21, 0.000, 18.50)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6458, 0.0000, -0.5406, 0.0000, 0.8422, 0.0000, 0.5406, 0.0000, -0.6458, 13.66, 0.000, 18.27)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0113, 0.0000, 0.7517, 0.0000, 0.7517, 0.0000, -0.7517, 0.0000, 0.0113, 13.45, 0.000, 18.30)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6248, 0.0000, 0.4441, 0.0000, 0.7665, 0.0000, -0.4441, 0.0000, -0.6248, 13.15, 0.000, 18.52)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1857, 0.0000, 1.0290, 0.0000, 1.0456, 0.0000, -1.0290, 0.0000, -0.1857, 13.67, 0.000, 18.39)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6315, 0.0000, 0.8799, 0.0000, 1.0831, 0.0000, -0.8799, 0.0000, 0.6315, 7.42, 0.000, 20.38)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3438, 0.0000, -0.6153, 0.0000, 0.7048, 0.0000, 0.6153, 0.0000, 0.3438, 7.81, 0.000, 20.41)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5909, 0.0000, 0.6352, 0.0000, 0.8676, 0.0000, -0.6352, 0.0000, -0.5909, 7.82, 0.000, 20.43)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6082, 0.0000, -0.6397, 0.0000, 0.8827, 0.0000, 0.6397, 0.0000, 0.6082, 6.91, 0.006, 20.12)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB10" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6760, 0.0000, 0.5304, 0.0000, 0.8592, 0.0000, -0.5304, 0.0000, -0.6760, 8.20, 0.000, 20.22)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1862, 0.0000, 0.7027, 0.0000, 0.7269, 0.0000, -0.7027, 0.0000, 0.1862, 7.35, 0.000, 23.32)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6767, 0.0000, -0.3019, 0.0000, 0.7410, 0.0000, 0.3019, 0.0000, -0.6767, 7.87, 0.000, 23.44)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1901, 0.0000, 0.7029, 0.0000, 0.7281, 0.0000, -0.7029, 0.0000, 0.1901, 6.87, 0.000, 23.20)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9285, 0.0000, 0.1521, 0.0000, 0.9409, 0.0000, -0.1521, 0.0000, -0.9285, 7.35, 0.000, 23.47)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB12" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3381, 0.0000, 0.8256, 0.0000, 0.8922, 0.0000, -0.8256, 0.0000, -0.3381, 8.00, 0.000, 23.43)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB13" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3174, 0.0000, -0.8330, 0.0000, 0.8914, 0.0000, 0.8330, 0.0000, -0.3174, 8.06, 0.000, 23.53)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB14" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7309, 0.0000, -0.2033, 0.0000, 0.7586, 0.0000, 0.2033, 0.0000, -0.7309, 10.46, 0.000, 25.39)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA13" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0683, 0.0000, 0.9761, 0.0000, 0.9785, 0.0000, -0.9761, 0.0000, -0.0683, 11.12, 0.000, 25.44)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA14" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1658, 0.0000, -0.8979, 0.0000, 0.9130, 0.0000, 0.8979, 0.0000, 0.1658, 10.56, 0.000, 25.48)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA15" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4256, 0.0000, -0.9296, 0.0000, 1.0224, 0.0000, 0.9296, 0.0000, 0.4256, 10.58, 0.000, 25.51)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB15" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8283, 0.0000, 0.1525, 0.0000, 0.8422, 0.0000, -0.1525, 0.0000, 0.8283, 10.68, 0.000, 25.27)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB16" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6139, 0.0000, -0.4770, 0.0000, 0.7775, 0.0000, 0.4770, 0.0000, -0.6139, 14.98, 0.094, 25.22)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB17" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7137, 0.0000, 0.8133, 0.0000, 1.0820, 0.0000, -0.8133, 0.0000, -0.7137, 14.34, 0.002, 25.46)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA16" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8301, 0.0000, 0.0908, 0.0000, 0.8351, 0.0000, -0.0908, 0.0000, -0.8301, 14.75, 0.052, 25.32)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA17" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5106, 0.0000, -0.7312, 0.0000, 0.8918, 0.0000, 0.7312, 0.0000, -0.5106, 15.18, 0.125, 25.18)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA18" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2145, 0.0000, -1.0421, 0.0000, 1.0639, 0.0000, 1.0421, 0.0000, 0.2145, 14.75, 0.077, 25.13)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA19" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5742, 0.0000, -0.6583, 0.0000, 0.8736, 0.0000, 0.6583, 0.0000, -0.5742, 14.70, 0.088, 25.00)
+mesh = ExtResource("grass_tall_a")
+
+[node name="BushLow1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7696, 0.0000, 0.4666, 0.0000, 0.9000, 0.0000, -0.4666, 0.0000, 0.7696, 8.30, 0.000, 18.00)
+mesh = ExtResource("bush_low")
+
+[node name="BushLow2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6603, 0.0000, -0.2323, 0.0000, 0.7000, 0.0000, 0.2323, 0.0000, 0.6603, 15.00, 0.125, 24.80)
+mesh = ExtResource("bush_low")
+
+[node name="PuddleA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9553, 0.0000, 0.2955, 0.0000, 1.0000, 0.0000, -0.2955, 0.0000, 0.9553, 10.80, 0.167, 29.10)
+mesh = ExtResource("puddle_a")
+
+[node name="PuddleB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3624, 0.0000, 0.9320, 0.0000, 1.0000, 0.0000, -0.9320, 0.0000, 0.3624, 12.90, 0.118, 28.70)
+mesh = ExtResource("puddle_b")
+
+[node name="RushC1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1784, 0.0000, -1.1172, 0.0000, 1.1314, 0.0000, 1.1172, 0.0000, -0.1784, 8.73, 0.157, 28.26)
+mesh = ExtResource("rush_c")
+
+[node name="RushA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9830, 0.0000, 0.2174, 0.0000, 1.0068, 0.0000, -0.2174, 0.0000, -0.9830, 8.89, 0.235, 28.88)
+mesh = ExtResource("rush_a")
+
+[node name="RushC2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6290, 0.0000, -0.9545, 0.0000, 1.1431, 0.0000, 0.9545, 0.0000, -0.6290, 8.53, 0.155, 28.24)
+mesh = ExtResource("rush_c")
+
+[node name="RushA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2464, 0.0000, -0.7690, 0.0000, 0.8075, 0.0000, 0.7690, 0.0000, 0.2464, 8.54, 0.263, 29.11)
+mesh = ExtResource("rush_a")
+
+[node name="RushC3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.0307, 0.0000, 0.4552, 0.0000, 1.1268, 0.0000, -0.4552, 0.0000, -1.0307, 8.78, 0.190, 28.52)
+mesh = ExtResource("rush_c")
+
+[node name="RushA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1877, 0.0000, 0.7878, 0.0000, 0.8098, 0.0000, -0.7878, 0.0000, 0.1877, 9.25, 0.113, 28.16)
+mesh = ExtResource("rush_a")
+
+[node name="RushB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7779, 0.0000, 0.4340, 0.0000, 0.8908, 0.0000, -0.4340, 0.0000, -0.7779, 8.21, 0.212, 28.70)
+mesh = ExtResource("rush_b")
+
+[node name="RushB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5823, 0.0000, -0.9499, 0.0000, 1.1142, 0.0000, 0.9499, 0.0000, -0.5823, 9.32, 0.287, 29.34)
+mesh = ExtResource("rush_b")
+
+[node name="RushC4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4892, 0.0000, 0.6899, 0.0000, 0.8458, 0.0000, -0.6899, 0.0000, 0.4892, 8.97, 0.157, 28.26)
+mesh = ExtResource("rush_c")
+
+[node name="RushA4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1176, 0.0000, -0.7121, 0.0000, 0.7217, 0.0000, 0.7121, 0.0000, 0.1176, 9.88, 0.448, 30.58)
+mesh = ExtResource("rush_a")
+
+[node name="RushC5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6986, 0.0000, -0.2589, 0.0000, 0.7450, 0.0000, 0.2589, 0.0000, -0.6986, 11.53, 0.332, 30.66)
+mesh = ExtResource("rush_c")
+
+[node name="RushC6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1154, 0.0000, -0.6869, 0.0000, 0.6965, 0.0000, 0.6869, 0.0000, 0.1154, 10.91, 0.353, 30.73)
+mesh = ExtResource("rush_c")
+
+[node name="RushA5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0914, 0.0000, -0.6490, 0.0000, 0.6554, 0.0000, 0.6490, 0.0000, 0.0914, 11.48, 0.322, 30.57)
+mesh = ExtResource("rush_a")
+
+[node name="RushA6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5236, 0.0000, -0.4473, 0.0000, 0.6886, 0.0000, 0.4473, 0.0000, -0.5236, 10.40, 0.399, 30.59)
+mesh = ExtResource("rush_a")
+
+[node name="RushC7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6546, 0.0000, -0.0336, 0.0000, 0.6554, 0.0000, 0.0336, 0.0000, -0.6546, 10.46, 0.392, 30.59)
+mesh = ExtResource("rush_c")
+
+[node name="RushA7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6245, 0.0000, -0.6126, 0.0000, 0.8748, 0.0000, 0.6126, 0.0000, 0.6245, 14.10, 0.121, 27.97)
+mesh = ExtResource("rush_a")
+
+[node name="RushC8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2710, 0.0000, 0.8825, 0.0000, 0.9232, 0.0000, -0.8825, 0.0000, 0.2710, 14.18, 0.152, 28.22)
+mesh = ExtResource("rush_c")
+
+[node name="RushB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7278, 0.0000, 0.3568, 0.0000, 0.8105, 0.0000, -0.3568, 0.0000, 0.7278, 13.75, 0.144, 28.40)
+mesh = ExtResource("rush_b")
+
+[node name="RushC9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5576, 0.0000, 0.5393, 0.0000, 0.7757, 0.0000, -0.5393, 0.0000, 0.5576, 14.01, 0.177, 28.42)
+mesh = ExtResource("rush_c")
+
+[node name="RushC10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5388, 0.0000, 0.6767, 0.0000, 0.8651, 0.0000, -0.6767, 0.0000, 0.5388, 14.10, 0.075, 27.60)
+mesh = ExtResource("rush_c")
+
+[node name="IrisA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8811, 0.0000, 0.5917, 0.0000, 1.0613, 0.0000, -0.5917, 0.0000, 0.8811, 10.38, 0.332, 30.04)
+mesh = ExtResource("iris_a")
+
+[node name="IrisA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7784, 0.0000, 0.3573, 0.0000, 0.8565, 0.0000, -0.3573, 0.0000, -0.7784, 9.86, 0.405, 30.24)
+mesh = ExtResource("iris_a")
+
+[node name="IrisA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7739, 0.0000, 0.5063, 0.0000, 0.9248, 0.0000, -0.5063, 0.0000, 0.7739, 9.38, 0.411, 30.29)
+mesh = ExtResource("iris_a")
+
+[node name="GrassLowB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7274, 0.0000, 0.0830, 0.0000, 0.7321, 0.0000, -0.0830, 0.0000, 0.7274, 12.33, 0.374, 30.67)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5526, 0.0000, -0.3104, 0.0000, 0.6339, 0.0000, 0.3104, 0.0000, 0.5526, 12.29, 0.377, 30.72)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowA5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6588, 0.0000, 0.1673, 0.0000, 0.6797, 0.0000, -0.1673, 0.0000, 0.6588, 12.72, 0.441, 30.80)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowA6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4955, 0.0000, -0.6857, 0.0000, 0.8459, 0.0000, 0.6857, 0.0000, 0.4955, 12.66, 0.398, 30.52)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5634, 0.0000, -0.3136, 0.0000, 0.6448, 0.0000, 0.3136, 0.0000, 0.5634, 12.11, 0.312, 30.38)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2096, 0.0000, -0.6508, 0.0000, 0.6837, 0.0000, 0.6508, 0.0000, 0.2096, 10.16, 0.000, 27.16)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5853, 0.0000, -0.6592, 0.0000, 0.8815, 0.0000, 0.6592, 0.0000, -0.5853, 11.52, 0.000, 27.32)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4035, 0.0000, -0.4707, 0.0000, 0.6200, 0.0000, 0.4707, 0.0000, 0.4035, 11.08, 0.000, 27.18)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0983, 0.0000, 0.8725, 0.0000, 0.8780, 0.0000, -0.8725, 0.0000, -0.0983, 10.48, 0.000, 27.22)
+mesh = ExtResource("grass_low_b")
+
+[node name="OakFallen1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9872, 0.0000, 0.1593, 0.0000, 1.0000, 0.0000, -0.1593, 0.0000, 0.9872, 19.60, 1.350, 33.60)
+mesh = ExtResource("oak_fallen")
+
+[node name="BlockOakTrunk1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9872, 0, 0.1593, 0, 1, 0, -0.1593, 0, 0.9872, 19.70, 2.006, 33.55)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockOakTrunk1"]
+shape = SubResource("box_49_14_09")
+
+[node name="BlockOakRoots1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9872, 0, 0.1593, 0, 1, 0, -0.1593, 0, 0.9872, 17.00, 1.950, 34.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockOakRoots1"]
+shape = SubResource("box_09_16_20")
+
+[node name="FernA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1073, 0.0000, -0.2169, 0.0000, 1.1283, 0.0000, 0.2169, 0.0000, 1.1073, 16.58, 1.025, 32.81)
+mesh = ExtResource("fern_a")
+
+[node name="FernB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.0006, 0.0000, -0.1980, 0.0000, 1.0200, 0.0000, 0.1980, 0.0000, -1.0006, 16.18, 0.965, 32.72)
+mesh = ExtResource("fern_b")
+
+[node name="FernC1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4936, 0.0000, 0.7070, 0.0000, 0.8623, 0.0000, -0.7070, 0.0000, -0.4936, 16.33, 1.008, 32.87)
+mesh = ExtResource("fern_c")
+
+[node name="FernA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8059, 0.0000, -0.0286, 0.0000, 0.8065, 0.0000, 0.0286, 0.0000, -0.8059, 16.54, 0.950, 32.53)
+mesh = ExtResource("fern_a")
+
+[node name="FernA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8850, 0.0000, 0.6980, 0.0000, 1.1271, 0.0000, -0.6980, 0.0000, 0.8850, 16.74, 0.953, 32.44)
+mesh = ExtResource("fern_a")
+
+[node name="FernB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7585, 0.0000, -0.6378, 0.0000, 0.9911, 0.0000, 0.6378, 0.0000, 0.7585, 21.11, 1.431, 32.33)
+mesh = ExtResource("fern_b")
+
+[node name="FernA4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6292, 0.0000, 0.9552, 0.0000, 1.1439, 0.0000, -0.9552, 0.0000, -0.6292, 21.39, 1.483, 32.47)
+mesh = ExtResource("fern_a")
+
+[node name="FernC2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8470, 0.0000, -0.0563, 0.0000, 0.8489, 0.0000, 0.0563, 0.0000, 0.8470, 21.34, 1.451, 32.26)
+mesh = ExtResource("fern_c")
+
+[node name="FernA5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0472, 0.0000, -0.8234, 0.0000, 0.8248, 0.0000, 0.8234, 0.0000, -0.0472, 22.12, 1.574, 32.46)
+mesh = ExtResource("fern_a")
+
+[node name="BrambleA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7568, 0.0000, 0.7028, 0.0000, 1.0328, 0.0000, -0.7028, 0.0000, -0.7568, 22.59, 1.889, 34.52)
+mesh = ExtResource("bramble_a")
+
+[node name="BrambleA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0006, 0.0000, 0.2923, 0.0000, 1.0424, 0.0000, -0.2923, 0.0000, 1.0006, 21.80, 1.773, 34.38)
+mesh = ExtResource("bramble_a")
+
+[node name="SaplingA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3951, 0.0000, 0.9186, 0.0000, 1.0000, 0.0000, -0.9186, 0.0000, 0.3951, 15.30, 1.083, 33.70)
+mesh = ExtResource("sapling_a")
+
+[node name="SaplingB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1193, 0.0000, 0.9929, 0.0000, 1.0000, 0.0000, -0.9929, 0.0000, -0.1193, 14.50, 0.850, 32.80)
+mesh = ExtResource("sapling_b")
+
+[node name="SaplingB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8998, 0.0000, 0.0205, 0.0000, 0.9000, 0.0000, -0.0205, 0.0000, 0.8998, 21.90, 1.525, 32.30)
+mesh = ExtResource("sapling_b")
+
+[node name="Mushroom1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8650, 0.0000, -0.1896, 0.0000, 0.8856, 0.0000, 0.1896, 0.0000, 0.8650, 17.64, 1.463, 35.03)
+mesh = ExtResource("mushroom")
+
+[node name="Mushroom2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7929, 0.0000, 0.4615, 0.0000, 0.9174, 0.0000, -0.4615, 0.0000, 0.7929, 17.75, 1.487, 35.07)
+mesh = ExtResource("mushroom")
+
+[node name="Mushroom3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9762, 0.0000, 0.0304, 0.0000, 0.9767, 0.0000, -0.0304, 0.0000, 0.9762, 17.78, 1.516, 35.19)
+mesh = ExtResource("mushroom")
+
+[node name="Mushroom4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7904, 0.0000, 0.6213, 0.0000, 1.0054, 0.0000, -0.6213, 0.0000, -0.7904, 17.88, 1.484, 34.99)
+mesh = ExtResource("mushroom")
+
+[node name="Mushroom5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9881, 0.0000, -0.1833, 0.0000, 1.0050, 0.0000, 0.1833, 0.0000, -0.9881, 17.71, 1.505, 35.17)
+mesh = ExtResource("mushroom")
+
+[node name="GrassTallB18" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1702, 0.0000, -0.9136, 0.0000, 0.9293, 0.0000, 0.9136, 0.0000, -0.1702, 19.41, 1.582, 34.68)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA20" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3641, 0.0000, -0.6132, 0.0000, 0.7131, 0.0000, 0.6132, 0.0000, 0.3641, 18.50, 1.539, 34.90)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA21" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0175, 0.0000, -0.9728, 0.0000, 0.9730, 0.0000, 0.9728, 0.0000, 0.0175, 20.60, 1.671, 34.77)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA22" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8187, 0.0000, -0.4777, 0.0000, 0.9479, 0.0000, 0.4777, 0.0000, -0.8187, 17.57, 1.419, 34.79)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallA23" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7006, 0.0000, 0.1886, 0.0000, 0.7255, 0.0000, -0.1886, 0.0000, 0.7006, 20.70, 1.683, 34.76)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB19" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8872, 0.0000, -0.3418, 0.0000, 0.9507, 0.0000, 0.3418, 0.0000, -0.8872, 17.59, 1.400, 34.61)
+mesh = ExtResource("grass_tall_b")
+
+[node name="Thicket1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 18.60, 1.838, 8.30)
+mesh = ExtResource("thicket")
+
+[node name="BlockStump1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 19.38, 2.120, 8.46)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockStump1"]
+shape = SubResource("post_055_09")
+
+[node name="BlockBrambles1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 18.20, 2.175, 8.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBrambles1"]
+shape = SubResource("box_19_08_05")
+
+[node name="BlockBrambles2" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 19.50, 2.113, 7.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBrambles2"]
+shape = SubResource("box_09_08_05")
+
+[node name="FernC3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0659, 0.0000, 0.7583, 0.0000, 0.7611, 0.0000, -0.7583, 0.0000, -0.0659, 17.21, 1.914, 6.90)
+mesh = ExtResource("fern_c")
+
+[node name="FernC4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7744, 0.0000, 0.5048, 0.0000, 0.9245, 0.0000, -0.5048, 0.0000, 0.7744, 17.45, 1.931, 7.01)
+mesh = ExtResource("fern_c")
+
+[node name="FernB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6811, 0.0000, 0.3441, 0.0000, 0.7630, 0.0000, -0.3441, 0.0000, 0.6811, 16.95, 1.878, 6.97)
+mesh = ExtResource("fern_b")
+
+[node name="TreeThorn1" parent="." instance=ExtResource("tree_thorn")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 28.20, 3.000, 7.60)
+Variant = 0
+
+[node name="BlockThorn1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 28.20, 3.500, 7.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockThorn1"]
+shape = SubResource("post_025_12")
+
+[node name="TreeThorn2" parent="." instance=ExtResource("tree_thorn")]
+transform = Transform3D(0.8776, 0, 0.4794, 0, 1.0000, 0, -0.4794, 0, 0.8776, 26.30, 2.700, 8.70)
+Variant = 1
+
+[node name="BlockThorn2" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26.30, 3.200, 8.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockThorn2"]
+shape = SubResource("post_02_12")
+
+[node name="BoulderA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1074, 0.0000, 1.0947, 0.0000, 1.1000, 0.0000, -1.0947, 0.0000, -0.1074, 29.40, 2.920, 8.30)
+mesh = ExtResource("boulder_a")
+
+[node name="BlockBoulder1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 29.40, 3.300, 8.30)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder1"]
+shape = SubResource("post_0462_08")
+
+[node name="BoulderB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1036, 0.0000, -0.7933, 0.0000, 0.8000, 0.0000, 0.7933, 0.0000, -0.1036, 30.10, 2.920, 7.70)
+mesh = ExtResource("boulder_b")
+
+[node name="BlockBoulder2" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30.10, 3.300, 7.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder2"]
+shape = SubResource("post_0336_08")
+
+[node name="BoulderB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1944, 0.0000, 0.6725, 0.0000, 0.7000, 0.0000, -0.6725, 0.0000, 0.1944, 27.30, 2.832, 8.60)
+mesh = ExtResource("boulder_b")
+
+[node name="BlockBoulder3" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 27.30, 3.212, 8.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder3"]
+shape = SubResource("post_0294_08")
+
+[node name="Pebble1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9710, 0.0000, 0.5082, 0.0000, 1.0959, 0.0000, -0.5082, 0.0000, 0.9710, 28.86, 3.000, 8.36)
+mesh = ExtResource("pebble")
+
+[node name="Rock1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6339, 0.0000, -0.7939, 0.0000, 1.0159, 0.0000, 0.7939, 0.0000, -0.6339, 29.56, 3.000, 8.81)
+mesh = ExtResource("rock")
+
+[node name="Pebble2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3610, 0.0000, -0.9626, 0.0000, 1.0280, 0.0000, 0.9626, 0.0000, -0.3610, 29.40, 3.000, 8.95)
+mesh = ExtResource("pebble")
+
+[node name="Pebble3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0966, 0.0000, 0.8155, 0.0000, 0.8212, 0.0000, -0.8155, 0.0000, -0.0966, 28.69, 3.000, 8.83)
+mesh = ExtResource("pebble")
+
+[node name="Pebble4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8969, 0.0000, -0.0935, 0.0000, 0.9018, 0.0000, 0.0935, 0.0000, -0.8969, 28.42, 3.000, 8.63)
+mesh = ExtResource("pebble")
+
+[node name="Rock2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.0935, 0.0000, -0.3483, 0.0000, 1.1477, 0.0000, 0.3483, 0.0000, -1.0935, 28.13, 3.000, 8.95)
+mesh = ExtResource("rock")
+
+[node name="Pebble5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7795, 0.0000, 0.2055, 0.0000, 0.8061, 0.0000, -0.2055, 0.0000, -0.7795, 28.87, 3.000, 8.98)
+mesh = ExtResource("pebble")
+
+[node name="GrassLowB7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6806, 0.0000, 0.5861, 0.0000, 0.8982, 0.0000, -0.5861, 0.0000, -0.6806, 29.49, 3.000, 7.69)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4871, 0.0000, 0.6021, 0.0000, 0.7744, 0.0000, -0.6021, 0.0000, 0.4871, 30.20, 3.000, 8.05)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowA10" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5286, 0.0000, -0.5749, 0.0000, 0.7810, 0.0000, 0.5749, 0.0000, -0.5286, 26.65, 2.787, 8.29)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5358, 0.0000, -0.4012, 0.0000, 0.6694, 0.0000, 0.4012, 0.0000, 0.5358, 28.53, 3.000, 8.54)
+mesh = ExtResource("grass_low_b")
+
+[node name="GrassLowA11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3688, 0.0000, -0.8045, 0.0000, 0.8850, 0.0000, 0.8045, 0.0000, -0.3688, 28.42, 3.000, 8.41)
+mesh = ExtResource("grass_low_a")
+
+[node name="GrassLowB9" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2836, 0.0000, 0.6434, 0.0000, 0.7032, 0.0000, -0.6434, 0.0000, -0.2836, 27.53, 2.942, 8.67)
+mesh = ExtResource("grass_low_b")
+
+[node name="BoulderA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8056, 0.0000, -1.2653, 0.0000, 1.5000, 0.0000, 1.2653, 0.0000, 0.8056, 33.60, 0.400, 4.60)
+mesh = ExtResource("boulder_a")
+
+[node name="BlockBoulder4" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 33.60, 0.800, 4.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder4"]
+shape = SubResource("post_063_08")
+
+[node name="BoulderB3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2999, 0.0000, 0.0142, 0.0000, 1.3000, 0.0000, -0.0142, 0.0000, 1.2999, 33.40, 0.400, 6.70)
+mesh = ExtResource("boulder_b")
+
+[node name="BlockBoulder5" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 33.40, 0.800, 6.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder5"]
+shape = SubResource("post_0546_08")
+
+[node name="BoulderB4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0042, 0.0000, -0.9000, 0.0000, 0.9000, 0.0000, 0.9000, 0.0000, 0.0042, 34.40, 0.400, 5.40)
+mesh = ExtResource("boulder_b")
+
+[node name="BlockBoulder6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 34.40, 0.800, 5.40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder6"]
+shape = SubResource("post_0378_08")
+
+[node name="BoulderA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7435, 0.0000, -1.1862, 0.0000, 1.4000, 0.0000, 1.1862, 0.0000, 0.7435, 33.30, 0.475, 8.30)
+mesh = ExtResource("boulder_a")
+
+[node name="BlockBoulder7" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 33.30, 0.875, 8.30)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder7"]
+shape = SubResource("post_0588_08")
+
+[node name="BoulderB5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6559, 0.0000, 0.6163, 0.0000, 0.9000, 0.0000, -0.6163, 0.0000, 0.6559, 34.50, 0.800, 9.60)
+mesh = ExtResource("boulder_b")
+
+[node name="BlockBoulder8" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 34.50, 1.200, 9.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoulder8"]
+shape = SubResource("post_0378_08")
+
+[node name="Bush1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8950, 0.0000, -0.4461, 0.0000, 1.0000, 0.0000, 0.4461, 0.0000, 0.8950, 32.50, 3.000, 5.20)
+mesh = ExtResource("bush")
+
+[node name="BlockBush1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.50, 3.300, 5.20)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush1"]
+shape = SubResource("post_045_08")
+
+[node name="Bush2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2072, 0.0000, -0.8758, 0.0000, 0.9000, 0.0000, 0.8758, 0.0000, -0.2072, 32.70, 3.000, 7.20)
+mesh = ExtResource("bush")
+
+[node name="BlockBush2" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.70, 3.300, 7.20)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush2"]
+shape = SubResource("post_0405_08")
+
+[node name="Bush3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7333, 0.0000, -0.5218, 0.0000, 0.9000, 0.0000, 0.5218, 0.0000, 0.7333, 32.40, 2.613, 3.30)
+mesh = ExtResource("bush")
+
+[node name="BlockBush3" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.40, 2.913, 3.30)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush3"]
+shape = SubResource("post_0405_08")
+
+[node name="Bush4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2353, 0.0000, 0.9204, 0.0000, 0.9500, 0.0000, -0.9204, 0.0000, -0.2353, 32.40, 3.000, 8.90)
+mesh = ExtResource("bush")
+
+[node name="BlockBush4" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.40, 3.300, 8.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush4"]
+shape = SubResource("post_04275_08")
+
+[node name="Bush5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5557, 0.0000, 0.5755, 0.0000, 0.8000, 0.0000, -0.5755, 0.0000, -0.5557, 34.30, 0.500, 7.70)
+mesh = ExtResource("bush")
+
+[node name="BlockBush5" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 34.30, 0.800, 7.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush5"]
+shape = SubResource("post_036000000000000004_08")
+
+[node name="Bush6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7820, 0.0000, 0.6233, 0.0000, 1.0000, 0.0000, -0.6233, 0.0000, -0.7820, 33.60, 0.850, 9.40)
+mesh = ExtResource("bush")
+
+[node name="BlockBush6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 33.60, 1.150, 9.40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush6"]
+shape = SubResource("post_045_08")
+
+[node name="Bush7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9500, 0.0000, -0.0072, 0.0000, 0.9500, 0.0000, 0.0072, 0.0000, 0.9500, 33.40, 0.525, 8.10)
+mesh = ExtResource("bush")
+
+[node name="BlockBush7" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 33.40, 0.825, 8.10)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush7"]
+shape = SubResource("post_04275_08")
+
+[node name="Bush8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7624, 0.0000, -0.4783, 0.0000, 0.9000, 0.0000, 0.4783, 0.0000, -0.7624, 34.00, 0.500, 6.20)
+mesh = ExtResource("bush")
+
+[node name="BlockBush8" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 34.00, 0.800, 6.20)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBush8"]
+shape = SubResource("post_0405_08")
+
+[node name="FernB4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2103, 0.0000, 1.0787, 0.0000, 1.0990, 0.0000, -1.0787, 0.0000, -0.2103, 34.00, 0.500, 7.49)
+mesh = ExtResource("fern_b")
+
+[node name="FernC5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0048, 0.0000, 1.1274, 0.0000, 1.1275, 0.0000, -1.1274, 0.0000, 0.0048, 34.62, 0.500, 7.12)
+mesh = ExtResource("fern_c")
+
+[node name="FernA6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2345, 0.0000, -1.0446, 0.0000, 1.0706, 0.0000, 1.0446, 0.0000, 0.2345, 34.16, 0.500, 7.91)
+mesh = ExtResource("fern_a")
+
+[node name="FernC6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6677, 0.0000, -0.6617, 0.0000, 0.9400, 0.0000, 0.6617, 0.0000, 0.6677, 34.13, 0.500, 6.72)
+mesh = ExtResource("fern_c")
+
+[node name="FernA7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0904, 0.0000, -0.8123, 0.0000, 0.8173, 0.0000, 0.8123, 0.0000, -0.0904, 34.01, 0.500, 6.35)
+mesh = ExtResource("fern_a")
+
+[node name="BrambleB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6781, 0.0000, -0.4190, 0.0000, 0.7971, 0.0000, 0.4190, 0.0000, 0.6781, 33.60, 0.601, 8.40)
+mesh = ExtResource("bramble_b")
+
+[node name="BrambleB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2273, 0.0000, 0.7344, 0.0000, 0.7687, 0.0000, -0.7344, 0.0000, -0.2273, 33.85, 0.531, 8.12)
+mesh = ExtResource("bramble_b")
+
+[node name="BushLow3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0670, 0.0000, 0.9398, 0.0000, 0.9422, 0.0000, -0.9398, 0.0000, 0.0670, 34.84, 0.500, 2.65)
+mesh = ExtResource("bush_low")
+
+[node name="BushLow4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4525, 0.0000, 0.7297, 0.0000, 0.8586, 0.0000, -0.7297, 0.0000, 0.4525, 34.46, 0.500, 6.40)
+mesh = ExtResource("bush_low")
+
+[node name="BushLow5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9496, 0.0000, 0.2890, 0.0000, 0.9926, 0.0000, -0.2890, 0.0000, -0.9496, 35.07, 0.732, 8.93)
+mesh = ExtResource("bush_low")
+
+[node name="SaplingA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4973, 0.0000, 0.8676, 0.0000, 1.0000, 0.0000, -0.8676, 0.0000, -0.4973, 35.00, 0.500, 4.30)
+mesh = ExtResource("sapling_a")
+
+[node name="RoadGrassB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5854, 0.0000, 0.5453, 0.0000, 0.8000, 0.0000, -0.5453, 0.0000, 0.5854, 17.40, 0.725, 15.80)
+mesh = ExtResource("road_grass_b")
+
+[node name="RoadGrassB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6119, 0.0000, 0.5154, 0.0000, 0.8000, 0.0000, -0.5154, 0.0000, 0.6119, 19.70, 1.300, 13.90)
+mesh = ExtResource("road_grass_b")
+
+[node name="RoadGrassA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7204, 0.0000, 0.3480, 0.0000, 0.8000, 0.0000, -0.3480, 0.0000, 0.7204, 22.60, 1.825, 12.40)
+mesh = ExtResource("road_grass_a")
+
+[node name="RoadGrassA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2899, 0.0000, -0.7456, 0.0000, 0.8000, 0.0000, 0.7456, 0.0000, 0.2899, 20.60, 1.525, 17.80)
+mesh = ExtResource("road_grass_a")
+
+[node name="RoadGrassA3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2523, 0.0000, -0.7592, 0.0000, 0.8000, 0.0000, 0.7592, 0.0000, 0.2523, 22.00, 1.625, 21.60)
+mesh = ExtResource("road_grass_a")
+
+[node name="BushLow6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6170, 0.0000, 0.6712, 0.0000, 0.9118, 0.0000, -0.6712, 0.0000, -0.6170, 33.09, 2.141, 9.40)
+mesh = ExtResource("bush_low")
+
+[node name="BushLow7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9068, 0.0000, 0.5535, 0.0000, 1.0624, 0.0000, -0.5535, 0.0000, -0.9068, 32.96, 2.963, 9.17)
+mesh = ExtResource("bush_low")
+
+[node name="Pebble6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0119, 0.0000, -0.8945, 0.0000, 0.8946, 0.0000, 0.8945, 0.0000, 0.0119, 19.75, 1.312, 14.30)
+mesh = ExtResource("pebble")
+
+[node name="Pebble7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6634, 0.0000, -0.5028, 0.0000, 0.8324, 0.0000, 0.5028, 0.0000, 0.6634, 19.83, 1.334, 14.74)
+mesh = ExtResource("pebble")
+
+[node name="Pebble8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6589, 0.0000, -0.9228, 0.0000, 1.1339, 0.0000, 0.9228, 0.0000, 0.6589, 19.71, 1.302, 14.56)
+mesh = ExtResource("pebble")
+
+[node name="Pebble9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0815, 0.0000, -0.9453, 0.0000, 0.9488, 0.0000, 0.9453, 0.0000, 0.0815, 21.18, 1.647, 13.68)
+mesh = ExtResource("pebble")
+
+[node name="Pebble10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0110, 0.0000, 1.1402, 0.0000, 1.1403, 0.0000, -1.1402, 0.0000, 0.0110, 20.53, 1.508, 13.82)
+mesh = ExtResource("pebble")
+
+[node name="Pebble11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1995, 0.0000, -1.1118, 0.0000, 1.1295, 0.0000, 1.1118, 0.0000, -0.1995, 21.54, 1.693, 14.09)
+mesh = ExtResource("pebble")
+
+[node name="Pebble12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5637, 0.0000, 0.5683, 0.0000, 0.8005, 0.0000, -0.5683, 0.0000, 0.5637, 19.53, 1.259, 14.07)
+mesh = ExtResource("pebble")
+
+[node name="Pebble13" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7964, 0.0000, -0.8113, 0.0000, 1.1369, 0.0000, 0.8113, 0.0000, -0.7964, 20.70, 1.550, 13.71)
+mesh = ExtResource("pebble")
+
+[node name="BoughShelter1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0658, 0.0000, -0.2721, 0.0000, 1.1000, 0.0000, 0.2721, 0.0000, 1.0658, 25.90, 1.600, 26.00)
+mesh = ExtResource("bough_shelter")
+
+[node name="BlockShelter1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9689, 0, -0.2474, 0, 1, 0, 0.2474, 0, 0.9689, 25.90, 1.900, 25.80)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockShelter1"]
+shape = SubResource("box_14_08_07")
+
+[node name="GrassTallA24" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2271, 0.0000, 0.6936, 0.0000, 0.7298, 0.0000, -0.6936, 0.0000, -0.2271, 26.28, 1.660, 25.57)
+mesh = ExtResource("grass_tall_a")
+
+[node name="GrassTallB20" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6176, 0.0000, -0.4550, 0.0000, 0.7671, 0.0000, 0.4550, 0.0000, -0.6176, 26.78, 1.723, 25.57)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallB21" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3173, 0.0000, 0.7165, 0.0000, 0.7836, 0.0000, -0.7165, 0.0000, -0.3173, 26.85, 1.732, 25.61)
+mesh = ExtResource("grass_tall_b")
+
+[node name="GrassTallA25" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8495, 0.0000, 0.1581, 0.0000, 0.8641, 0.0000, -0.1581, 0.0000, 0.8495, 26.72, 1.715, 25.51)
+mesh = ExtResource("grass_tall_a")
+
+[node name="DoeRefuge1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.20, 2.000, 30.00)
+
+[node name="DoeRefuge2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.20, 0.625, 31.00)
+
+[node name="DoeRefuge3" type="Marker3D" parent="DoeRefuge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.90, 0.900, 5.60)
+
+[node name="Doe1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("doe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 1.300, 29.9)
+Facing = Vector2(1, 0)
+StartFrame = 0
+Refuges = [NodePath("../DoeRefuge1"), NodePath("../DoeRefuge2")]
+
+[node name="DoeRefuge4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.30, 2.000, 33.30)
+
+[node name="DoeRefuge5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.50, 1.187, 31.00)
+
+[node name="DoeRefuge6" type="Marker3D" parent="DoeRefuge5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.90, -0.437, 0.70)
+
+[node name="DoeRefuge7" type="Marker3D" parent="DoeRefuge5/DoeRefuge6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, 0.700, 4.90)
+
+[node name="Doe2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("doe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, 1.798, 31.7)
+Facing = Vector2(-1, 0)
+StartFrame = 17
+Refuges = [NodePath("../DoeRefuge4"), NodePath("../DoeRefuge5")]
+Follows = NodePath("../Doe1")
+
+[node name="RabbitRefuge1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 1.669, 9.10)
+
+[node name="RabbitRefuge2" type="Marker3D" parent="RabbitRefuge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 0.244, -1.40)
+
+[node name="Rabbit1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("rabbit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 1.262, 11.3)
+Facing = Vector2(1, 0)
+StartFrame = 0
+Refuges = [NodePath("../RabbitRefuge1")]
+
+[node name="RabbitRefuge3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 1.669, 9.10)
+
+[node name="RabbitRefuge4" type="Marker3D" parent="RabbitRefuge3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.237, -1.35)
+
+[node name="Rabbit2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("rabbit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 1.375, 11.2)
+Facing = Vector2(-1, 0)
+StartFrame = 11
+Refuges = [NodePath("../RabbitRefuge3")]
+Follows = NodePath("../Rabbit1")
+FollowSeconds = 0.45
+
+[node name="RabbitRefuge5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.30, 1.650, 9.10)
+
+[node name="RabbitRefuge6" type="Marker3D" parent="RabbitRefuge5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 0.262, -1.40)
+
+[node name="Rabbit3" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("rabbit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 1.293, 10.6)
+Facing = Vector2(1, 0)
+StartFrame = 19
+Refuges = [NodePath("../RabbitRefuge5")]
+Follows = NodePath("../Rabbit1")
+FollowSeconds = 0.6
+
+[node name="OuterStepStone1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4605, 0.0000, 0.1947, 0.0000, 0.3500, 0.0000, -0.1947, 0.0000, 0.4605, 12.20, 0.188, 29.50)
+mesh = ExtResource("outer_step_stone")
+
+[node name="FrogRefuge1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.05, 0.160, 28.95)
+
+[node name="Frog1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("frog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0.135, 28.8)
+Facing = Vector2(-1, 0)
+StartFrame = 0
+Refuges = [NodePath("../FrogRefuge1")]
+
+[node name="FrogRefuge2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.10, 0.160, 29.35)
+
+[node name="Frog2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("frog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.303, 29.52)
+Facing = Vector2(-1, 0)
+StartFrame = 9
+Refuges = [NodePath("../FrogRefuge2")]
+Follows = NodePath("../Frog1")
+FollowSeconds = 0.15
+
+[node name="FrogRefuge3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 0.160, 29.10)
+
+[node name="Frog3" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("frog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.45, 0.047, 28.1)
+Facing = Vector2(1, 0)
+StartFrame = 16
+Refuges = [NodePath("../FrogRefuge3")]
+Follows = NodePath("../Frog1")
+FollowSeconds = 0.4

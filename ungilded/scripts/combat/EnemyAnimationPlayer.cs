@@ -11,6 +11,13 @@ public sealed class EnemyAnimationPlayer
     public StringName Animation { get; private set; } = "";
     public int FrameIndex { get; private set; }
     public bool Playing { get; private set; }
+
+    /// <summary>Seconds of the clip played before the picture now shown, and of that picture.</summary>
+    public float At => BillboardSpriteAnimator.ClipSeconds(_frames, Animation, FrameIndex)
+        + (_frames?.HasAnimation(Animation) == true ? (float)(_elapsed / Mathf.Max(0.001, _frames.GetAnimationSpeed(Animation))) : 0f);
+
+    /// <summary>The clip runs from its last frame to its first.</summary>
+    public bool Backwards { get; set; }
     public Texture2D? Texture => _frames?.GetFrameTexture(Animation, FrameIndex);
 
     public bool Play(SpriteFrames? frames, StringName name)
@@ -26,6 +33,15 @@ public sealed class EnemyAnimationPlayer
             _cycleDuration += frames.GetFrameDuration(name, i);
         Playing = true;
         return true;
+    }
+
+    /// <summary>Go to a frame of the clip now playing, and with <paramref name="still"/> stop there.</summary>
+    public void SkipTo(int frame, bool still)
+    {
+        if (_frames == null) return;
+        FrameIndex = Mathf.Clamp(frame, 0, _frames.GetFrameCount(Animation) - 1);
+        _elapsed = 0;
+        Playing = !still;
     }
 
     /// <summary>Continue at the same moment of <paramref name="name"/>, the same motion drawn from
@@ -71,7 +87,10 @@ public sealed class EnemyAnimationPlayer
         while (_elapsed >= _frames.GetFrameDuration(Animation, FrameIndex))
         {
             _elapsed -= _frames.GetFrameDuration(Animation, FrameIndex);
-            if (FrameIndex + 1 < _frames.GetFrameCount(Animation)) FrameIndex++;
+            if (loop && Backwards) FrameIndex = (FrameIndex + _frames.GetFrameCount(Animation) - 1) % _frames.GetFrameCount(Animation);
+            else if (Backwards && FrameIndex > 0) FrameIndex--;
+            else if (Backwards) { Playing = false; _elapsed = 0; break; }
+            else if (FrameIndex + 1 < _frames.GetFrameCount(Animation)) FrameIndex++;
             else if (loop) FrameIndex = 0;
             else { Playing = false; _elapsed = 0; break; }
         }

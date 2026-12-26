@@ -1,0 +1,280 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_1.png" id="pour_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_2.png" id="pour_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_3.png" id="pour_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_4.png" id="pour_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_5.png" id="pour_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_6.png" id="pour_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_7.png" id="pour_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_8.png" id="pour_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_9.png" id="pour_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_10.png" id="pour_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_11.png" id="pour_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_12.png" id="pour_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_13.png" id="pour_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_14.png" id="pour_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_15.png" id="pour_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_16.png" id="pour_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_17.png" id="pour_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_18.png" id="pour_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_19.png" id="pour_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_1.png" id="drink_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_2.png" id="drink_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_3.png" id="drink_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_4.png" id="drink_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_5.png" id="drink_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_6.png" id="drink_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_7.png" id="drink_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_8.png" id="drink_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_9.png" id="drink_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_10.png" id="drink_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_11.png" id="drink_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_12.png" id="drink_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/drink_13.png" id="drink_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_1.png" id="nod_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_2.png" id="nod_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_3.png" id="nod_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_4.png" id="nod_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_5.png" id="nod_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/nod_6.png" id="nod_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_1.png" id="toast_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_2.png" id="toast_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_3.png" id="toast_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_4.png" id="toast_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_5.png" id="toast_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_6.png" id="toast_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_7.png" id="toast_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_8.png" id="toast_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_9.png" id="toast_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_10.png" id="toast_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_11.png" id="toast_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/toast_12.png" id="toast_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_1.png" id="pour_two_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_2.png" id="pour_two_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_3.png" id="pour_two_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_4.png" id="pour_two_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_5.png" id="pour_two_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_6.png" id="pour_two_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_7.png" id="pour_two_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_8.png" id="pour_two_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_9.png" id="pour_two_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_10.png" id="pour_two_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_11.png" id="pour_two_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_12.png" id="pour_two_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_13.png" id="pour_two_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_14.png" id="pour_two_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_15.png" id="pour_two_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_16.png" id="pour_two_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_17.png" id="pour_two_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_18.png" id="pour_two_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_19.png" id="pour_two_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_20.png" id="pour_two_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_21.png" id="pour_two_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_22.png" id="pour_two_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_23.png" id="pour_two_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_24.png" id="pour_two_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_25.png" id="pour_two_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/pour_two_26.png" id="pour_two_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_1.png" id="cup_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_2.png" id="cup_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_3.png" id="cup_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_4.png" id="cup_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_5.png" id="cup_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_6.png" id="cup_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_1.png" id="kneel_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_2.png" id="kneel_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_3.png" id="kneel_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_4.png" id="kneel_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_5.png" id="kneel_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_6.png" id="kneel_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_7.png" id="kneel_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_1.png" id="cup_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_2.png" id="cup_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_3.png" id="cup_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_4.png" id="cup_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_5.png" id="cup_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_6.png" id="cup_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_7.png" id="cup_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_up_8.png" id="cup_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_1.png" id="cup_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_2.png" id="cup_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_3.png" id="cup_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_4.png" id="cup_down_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_5.png" id="cup_down_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_6.png" id="cup_down_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_7.png" id="cup_down_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/cup_down_8.png" id="cup_down_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_1.png" id="wipe_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_2.png" id="wipe_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_3.png" id="wipe_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_4.png" id="wipe_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_5.png" id="wipe_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/wipe_6.png" id="wipe_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_1.png" id="kneel_look_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_2.png" id="kneel_look_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_3.png" id="kneel_look_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_4.png" id="kneel_look_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_5.png" id="kneel_look_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_6.png" id="kneel_look_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_7.png" id="kneel_look_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_8.png" id="kneel_look_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_9.png" id="kneel_look_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/kneel_look_10.png" id="kneel_look_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_1.png" id="hammer_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_2.png" id="hammer_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_3.png" id="hammer_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_4.png" id="hammer_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_5.png" id="hammer_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_6.png" id="hammer_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_7.png" id="hammer_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_8.png" id="hammer_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_9.png" id="hammer_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_10.png" id="hammer_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/hammer_11.png" id="hammer_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_1.png" id="break_loaf_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_2.png" id="break_loaf_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_3.png" id="break_loaf_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_4.png" id="break_loaf_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_5.png" id="break_loaf_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_6.png" id="break_loaf_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_7.png" id="break_loaf_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_8.png" id="break_loaf_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_9.png" id="break_loaf_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_10.png" id="break_loaf_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_11.png" id="break_loaf_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_12.png" id="break_loaf_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_13.png" id="break_loaf_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_14.png" id="break_loaf_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_15.png" id="break_loaf_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_16.png" id="break_loaf_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_17.png" id="break_loaf_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_1.png" id="mend_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_2.png" id="mend_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_3.png" id="mend_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_4.png" id="mend_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_5.png" id="mend_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_6.png" id="mend_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_7.png" id="mend_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_8.png" id="mend_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_9.png" id="mend_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_10.png" id="mend_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_1.png" id="mend_in_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_2.png" id="mend_in_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_3.png" id="mend_in_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_1.png" id="mend_out_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_2.png" id="mend_out_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_3.png" id="mend_out_3"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}, {"duration": 2.00, "texture": ExtResource("stand_9")}, {"duration": 2.00, "texture": ExtResource("stand_10")}, {"duration": 1.30, "texture": ExtResource("stand_11")}, {"duration": 2.00, "texture": ExtResource("stand_12")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("walk_1")}, {"duration": 1.60, "texture": ExtResource("walk_2")}, {"duration": 1.60, "texture": ExtResource("walk_3")}, {"duration": 1.20, "texture": ExtResource("walk_4")}, {"duration": 1.00, "texture": ExtResource("walk_5")}, {"duration": 1.70, "texture": ExtResource("walk_6")}, {"duration": 1.80, "texture": ExtResource("walk_7")}, {"duration": 1.10, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("pour_1")}, {"duration": 1.00, "texture": ExtResource("pour_2")}, {"duration": 0.90, "texture": ExtResource("pour_3")}, {"duration": 1.40, "texture": ExtResource("pour_4")}, {"duration": 1.10, "texture": ExtResource("pour_5")}, {"duration": 1.00, "texture": ExtResource("pour_6")}, {"duration": 0.90, "texture": ExtResource("pour_7")}, {"duration": 1.30, "texture": ExtResource("pour_8")}, {"duration": 1.30, "texture": ExtResource("pour_9")}, {"duration": 1.30, "texture": ExtResource("pour_10")}, {"duration": 1.30, "texture": ExtResource("pour_11")}, {"duration": 1.30, "texture": ExtResource("pour_12")}, {"duration": 1.00, "texture": ExtResource("pour_13")}, {"duration": 1.00, "texture": ExtResource("pour_14")}, {"duration": 1.00, "texture": ExtResource("pour_15")}, {"duration": 1.30, "texture": ExtResource("pour_16")}, {"duration": 1.00, "texture": ExtResource("pour_17")}, {"duration": 1.10, "texture": ExtResource("pour_18")}, {"duration": 1.60, "texture": ExtResource("pour_19")}],
+"loop": false,
+"name": &"pour",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("drink_1")}, {"duration": 1.10, "texture": ExtResource("drink_2")}, {"duration": 0.80, "texture": ExtResource("drink_3")}, {"duration": 1.10, "texture": ExtResource("drink_4")}, {"duration": 1.10, "texture": ExtResource("drink_5")}, {"duration": 1.30, "texture": ExtResource("drink_6")}, {"duration": 3.30, "texture": ExtResource("drink_7")}, {"duration": 1.50, "texture": ExtResource("drink_8")}, {"duration": 2.60, "texture": ExtResource("drink_9")}, {"duration": 1.10, "texture": ExtResource("drink_10")}, {"duration": 1.00, "texture": ExtResource("drink_11")}, {"duration": 1.70, "texture": ExtResource("drink_12")}, {"duration": 2.20, "texture": ExtResource("drink_13")}],
+"loop": false,
+"name": &"drink",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("nod_1")}, {"duration": 0.90, "texture": ExtResource("nod_2")}, {"duration": 4.60, "texture": ExtResource("nod_3")}, {"duration": 1.10, "texture": ExtResource("nod_4")}, {"duration": 0.90, "texture": ExtResource("nod_5")}, {"duration": 0.60, "texture": ExtResource("nod_6")}],
+"loop": false,
+"name": &"nod",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("toast_1")}, {"duration": 1.30, "texture": ExtResource("toast_2")}, {"duration": 0.80, "texture": ExtResource("toast_3")}, {"duration": 0.60, "texture": ExtResource("toast_4")}, {"duration": 0.90, "texture": ExtResource("toast_5")}, {"duration": 0.70, "texture": ExtResource("toast_6")}, {"duration": 0.80, "texture": ExtResource("toast_7")}, {"duration": 3.30, "texture": ExtResource("toast_8")}, {"duration": 1.10, "texture": ExtResource("toast_9")}, {"duration": 1.10, "texture": ExtResource("toast_10")}, {"duration": 1.20, "texture": ExtResource("toast_11")}, {"duration": 1.60, "texture": ExtResource("toast_12")}],
+"loop": false,
+"name": &"toast",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("pour_two_1")}, {"duration": 1.00, "texture": ExtResource("pour_two_2")}, {"duration": 0.90, "texture": ExtResource("pour_two_3")}, {"duration": 1.40, "texture": ExtResource("pour_two_4")}, {"duration": 1.10, "texture": ExtResource("pour_two_5")}, {"duration": 1.00, "texture": ExtResource("pour_two_6")}, {"duration": 0.90, "texture": ExtResource("pour_two_7")}, {"duration": 1.30, "texture": ExtResource("pour_two_8")}, {"duration": 1.30, "texture": ExtResource("pour_two_9")}, {"duration": 1.30, "texture": ExtResource("pour_two_10")}, {"duration": 1.30, "texture": ExtResource("pour_two_11")}, {"duration": 1.30, "texture": ExtResource("pour_two_12")}, {"duration": 1.00, "texture": ExtResource("pour_two_13")}, {"duration": 1.20, "texture": ExtResource("pour_two_14")}, {"duration": 1.30, "texture": ExtResource("pour_two_15")}, {"duration": 1.30, "texture": ExtResource("pour_two_16")}, {"duration": 1.30, "texture": ExtResource("pour_two_17")}, {"duration": 1.30, "texture": ExtResource("pour_two_18")}, {"duration": 1.30, "texture": ExtResource("pour_two_19")}, {"duration": 1.00, "texture": ExtResource("pour_two_20")}, {"duration": 1.00, "texture": ExtResource("pour_two_21")}, {"duration": 1.00, "texture": ExtResource("pour_two_22")}, {"duration": 1.30, "texture": ExtResource("pour_two_23")}, {"duration": 1.00, "texture": ExtResource("pour_two_24")}, {"duration": 1.10, "texture": ExtResource("pour_two_25")}, {"duration": 1.60, "texture": ExtResource("pour_two_26")}],
+"loop": false,
+"name": &"pour_two",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.60, "texture": ExtResource("cup_1")}, {"duration": 2.60, "texture": ExtResource("cup_2")}, {"duration": 2.60, "texture": ExtResource("cup_3")}, {"duration": 2.60, "texture": ExtResource("cup_4")}, {"duration": 2.60, "texture": ExtResource("cup_5")}, {"duration": 2.60, "texture": ExtResource("cup_6")}],
+"loop": true,
+"name": &"cup",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("kneel_1")}, {"duration": 1.20, "texture": ExtResource("kneel_2")}, {"duration": 1.40, "texture": ExtResource("kneel_3")}, {"duration": 1.70, "texture": ExtResource("kneel_4")}, {"duration": 1.10, "texture": ExtResource("kneel_5")}, {"duration": 1.10, "texture": ExtResource("kneel_6")}, {"duration": 2.70, "texture": ExtResource("kneel_7")}],
+"loop": false,
+"name": &"kneel",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("cup_up_1")}, {"duration": 0.90, "texture": ExtResource("cup_up_2")}, {"duration": 0.90, "texture": ExtResource("cup_up_3")}, {"duration": 1.50, "texture": ExtResource("cup_up_4")}, {"duration": 1.00, "texture": ExtResource("cup_up_5")}, {"duration": 1.00, "texture": ExtResource("cup_up_6")}, {"duration": 1.10, "texture": ExtResource("cup_up_7")}, {"duration": 1.60, "texture": ExtResource("cup_up_8")}],
+"loop": false,
+"name": &"cup_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.60, "texture": ExtResource("cup_down_1")}, {"duration": 1.10, "texture": ExtResource("cup_down_2")}, {"duration": 1.00, "texture": ExtResource("cup_down_3")}, {"duration": 1.00, "texture": ExtResource("cup_down_4")}, {"duration": 1.50, "texture": ExtResource("cup_down_5")}, {"duration": 0.90, "texture": ExtResource("cup_down_6")}, {"duration": 0.90, "texture": ExtResource("cup_down_7")}, {"duration": 0.80, "texture": ExtResource("cup_down_8")}],
+"loop": false,
+"name": &"cup_down",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.50, "texture": ExtResource("wipe_1")}, {"duration": 1.50, "texture": ExtResource("wipe_2")}, {"duration": 1.50, "texture": ExtResource("wipe_3")}, {"duration": 1.50, "texture": ExtResource("wipe_4")}, {"duration": 1.50, "texture": ExtResource("wipe_5")}, {"duration": 1.50, "texture": ExtResource("wipe_6")}],
+"loop": true,
+"name": &"wipe",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("kneel_look_1")}, {"duration": 1.20, "texture": ExtResource("kneel_look_2")}, {"duration": 1.30, "texture": ExtResource("kneel_look_3")}, {"duration": 2.60, "texture": ExtResource("kneel_look_4")}, {"duration": 3.00, "texture": ExtResource("kneel_look_5")}, {"duration": 1.30, "texture": ExtResource("kneel_look_6")}, {"duration": 1.00, "texture": ExtResource("kneel_look_7")}, {"duration": 1.70, "texture": ExtResource("kneel_look_8")}, {"duration": 1.10, "texture": ExtResource("kneel_look_9")}, {"duration": 3.60, "texture": ExtResource("kneel_look_10")}],
+"loop": false,
+"name": &"kneel_look",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("hammer_1")}, {"duration": 0.80, "texture": ExtResource("hammer_2")}, {"duration": 1.20, "texture": ExtResource("hammer_3")}, {"duration": 0.40, "texture": ExtResource("hammer_4")}, {"duration": 1.00, "texture": ExtResource("hammer_5")}, {"duration": 0.60, "texture": ExtResource("hammer_6")}, {"duration": 0.90, "texture": ExtResource("hammer_7")}, {"duration": 0.80, "texture": ExtResource("hammer_8")}, {"duration": 1.30, "texture": ExtResource("hammer_9")}, {"duration": 1.40, "texture": ExtResource("hammer_10")}, {"duration": 0.90, "texture": ExtResource("hammer_11")}],
+"loop": true,
+"name": &"hammer",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("break_loaf_1")}, {"duration": 1.10, "texture": ExtResource("break_loaf_2")}, {"duration": 1.80, "texture": ExtResource("break_loaf_3")}, {"duration": 1.10, "texture": ExtResource("break_loaf_4")}, {"duration": 1.10, "texture": ExtResource("break_loaf_5")}, {"duration": 2.70, "texture": ExtResource("break_loaf_6")}, {"duration": 1.70, "texture": ExtResource("break_loaf_7")}, {"duration": 0.60, "texture": ExtResource("break_loaf_8")}, {"duration": 2.00, "texture": ExtResource("break_loaf_9")}, {"duration": 1.20, "texture": ExtResource("break_loaf_10")}, {"duration": 3.00, "texture": ExtResource("break_loaf_11")}, {"duration": 2.80, "texture": ExtResource("break_loaf_12")}, {"duration": 1.20, "texture": ExtResource("break_loaf_13")}, {"duration": 2.60, "texture": ExtResource("break_loaf_14")}, {"duration": 1.50, "texture": ExtResource("break_loaf_15")}, {"duration": 1.10, "texture": ExtResource("break_loaf_16")}, {"duration": 2.00, "texture": ExtResource("break_loaf_17")}],
+"loop": false,
+"name": &"break_loaf",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("mend_1")}, {"duration": 1.30, "texture": ExtResource("mend_2")}, {"duration": 0.80, "texture": ExtResource("mend_3")}, {"duration": 0.80, "texture": ExtResource("mend_4")}, {"duration": 1.10, "texture": ExtResource("mend_5")}, {"duration": 0.90, "texture": ExtResource("mend_6")}, {"duration": 1.20, "texture": ExtResource("mend_7")}, {"duration": 2.00, "texture": ExtResource("mend_8")}, {"duration": 6.20, "texture": ExtResource("mend_9")}, {"duration": 1.30, "texture": ExtResource("mend_10")}],
+"loop": true,
+"name": &"mend",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("mend_in_1")}, {"duration": 1.10, "texture": ExtResource("mend_in_2")}, {"duration": 1.10, "texture": ExtResource("mend_in_3")}],
+"loop": false,
+"name": &"mend_in",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("mend_out_1")}, {"duration": 1.10, "texture": ExtResource("mend_out_2")}, {"duration": 0.60, "texture": ExtResource("mend_out_3")}],
+"loop": false,
+"name": &"mend_out",
+"speed": 10.0
+}]

@@ -179,6 +179,26 @@ internal static class LayoutQueries
         return fallback;
     }
 
+    /// <summary>True for a walkway tile that carries the way across a channel, not across a void.</summary>
+    internal static bool IsWaterCrossing(MapLayout layout, int x, int y)
+        => layout.GetTile(x, y) == TileRole.Bridge && !IsBridgeOverVoid(layout, x, y) && HighestWaterBeside(layout, x, y) != null;
+
+    /// <summary>Corner height of the highest water a crossing touches, past further crossing tiles, or null.
+    /// The water under the crossing stands level with that side.</summary>
+    internal static int? HighestWaterBeside(MapLayout layout, int x, int y)
+    {
+        int? highest = null;
+        foreach (var dir in Cardinals)
+        {
+            (int nx, int ny) = Step(x, y, dir);
+            while (layout.IsInBounds(nx, ny) && layout.GetTile(nx, ny) == TileRole.Bridge) (nx, ny) = Step(nx, ny, dir);
+            if (!layout.IsInBounds(nx, ny) || layout.GetTile(nx, ny) != TileRole.Water) continue;
+            int water = TerrainGeometry.RoundToInt(layout.GetCornerHeights(nx, ny).CenterHeight);
+            highest = Math.Max(highest ?? water, water);
+        }
+        return highest;
+    }
+
     /// <summary>
     /// True when any cardinal neighbour of (x, y) is an Empty tile. Off-map neighbours do not count:
     /// the caller uses this to decide whether the span's under-deck fill continues the canyon floor the

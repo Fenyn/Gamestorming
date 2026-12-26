@@ -62,7 +62,7 @@ public partial class SewerDressing : LookDressing
     [Export] public string SigilAnchor { get; set; } = "";
 
     /// <summary>Sigil centre height above the floor, metres.</summary>
-    [Export] public float SigilHeight { get; set; } = 1.05f;
+    [Export] public float SigilHeight { get; set; } = 0.78f;
 
     /// <summary>Gap between a wall prop and its wall, metres, so it never z-fights the bricks.</summary>
     [Export] public float WallInset { get; set; } = 0.03f;
@@ -128,6 +128,8 @@ public partial class SewerDressing : LookDressing
     private sealed record Pass(DressingContext Context, List<WallFace> Faces, WallProps Props, List<Vector3> Taken,
         HashSet<PF2eVec> Reserved, Func<float, float> Shade)
     {
+        /// <summary>Tiles only a detail with <see cref="RoomDetail.LeavesPipes"/> keeps: the drain pipes count them as open.</summary>
+        public HashSet<PF2eVec> UnderPipes { get; } = new();
         public int Margin => Context.Skirt.Margin;
         public MapLayout Layout => Context.Skirt.Layout;
         public Vector2I Board(Vector2I skirt) => skirt - new Vector2I(Margin, Margin);
@@ -163,6 +165,7 @@ public partial class SewerDressing : LookDressing
         Sigil = null;
         Skeleton = null;
         _bodyItems.Clear();
+        _glints.Clear();
         _wet.Clear();
         _torches.Clear();
         _lights.Clear();
@@ -218,6 +221,8 @@ public partial class SewerDressing : LookDressing
         foreach (var step in PlaceClimbs(pass)) yield return step;
         PlaceAuthoredProps(pass);
         yield return null;
+        PlaceDetails(pass);
+        yield return null;
         CulvertArches.Place(_props, context, new ArchShape(ArchSpring, ArchCrown, ArchDepth, ArchSegmentsPerTile));
         yield return null;
         if (FlowScene != null) CulvertFlows.Place(_props, context, FlowScene, WaterFlowColor, SludgeFlowColor, FlowLift);
@@ -227,6 +232,7 @@ public partial class SewerDressing : LookDressing
             new KerbShape(KerbWidth, KerbHeight), KerbRings);
         yield return null;
         foreach (var step in PlacePipes(pass)) yield return step;
+        foreach (var step in PlaceChannels(pass)) yield return step;
         PlaceGrates(pass);
         yield return null;
         PlaceTorches(pass, sigil);

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+; Someone behind the leader in a dungeon room, with the step of dungeon_walker.tscn.
+
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="1"]
+
+[node name="Follower" instance=ExtResource("1")]
+PlaceStepHeight = 0.3

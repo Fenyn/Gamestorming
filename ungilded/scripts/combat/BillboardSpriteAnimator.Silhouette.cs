@@ -35,6 +35,12 @@ public partial class BillboardSpriteAnimator
         SetOutline("depth_bias", inside ? SwarmDepth : OpenDepth);
     }
 
+    /// <summary>The shader's own water_line: no water.</summary>
+    private const float NoWater = -100000f;
+
+    /// <summary>Hide the outline below <paramref name="height"/>, the world height of the water the body stands in. Null is no water.</summary>
+    public void SetWaterLine(float? height) => SetOutline("water_line", height ?? NoWater);
+
     /// <summary>The shader's own depth_bias.</summary>
     private const float OpenDepth = 0.025f;
 

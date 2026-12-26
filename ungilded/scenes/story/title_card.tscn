@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+; The title over black at the end of the Prologue. Above the fade.
+
+[ext_resource type="Script" path="res://scripts/story/TitleCard.cs" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://bjp4uvnv8xcax" path="res://assets/title/UngildedTitle.png" id="2_art"]
+
+[node name="TitleCard" type="CanvasLayer" node_paths=PackedStringArray("Art")]
+layer = 21
+script = ExtResource("1_card")
+Art = NodePath("Art")
+
+[node name="Art" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -226.0
+offset_right = 450.0
+offset_bottom = 227.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 5

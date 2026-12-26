@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_dirt.res" id="1_dxege"]
+
+[resource]
+resource_name = "dirt_solid"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_dxege")
+metallic_specular = 0.1
+texture_filter = 0

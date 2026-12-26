@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonMap.cs" id="1"]
+
+[node name="DungeonMap" type="Control"]
+custom_minimum_size = Vector2(0, 450)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

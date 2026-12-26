@@ -61,6 +61,7 @@ public partial class OptionRow : SettingRow
     {
         if (index == _index) return;
         Display(index);
+        Audio.SoundBoard.Instance?.Play("ui_step");
         if (SettleSeconds > 0f) _settle.Start(SettleSeconds);
         else Picked?.Invoke(index);
     }

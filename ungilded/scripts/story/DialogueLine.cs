@@ -48,6 +48,9 @@ public partial class DialogueLine : Resource
     /// next set-backdrop beat shows instead.</summary>
     [Export] public bool RevealsSet { get; set; }
 
+    /// <summary>This line's own place on the screen, over the <see cref="DialogueSequence.TextPlace"/> of its sequence.</summary>
+    [Export] public TextPlacement? TextPlace { get; set; }
+
     /// <summary>Applied as the line starts, before its portrait shows.</summary>
     [Export] public Array<AccessoryCue> AccessoryCues { get; set; } = new();
 

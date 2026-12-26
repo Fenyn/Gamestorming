@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+; The ward's field, opened in the Player's loft.
+
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="field"]
+
+[node name="WardField" instance=ExtResource("field")]
+StartScreen = "w4_loft"

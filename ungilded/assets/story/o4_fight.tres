@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; Mid-fight on Swing hill, after the first hit on an undead and the Resistance prompt.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "They do not even seem to notice our blows!"
+Emotion = 8
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Then strike harder!"
+Emotion = 5
+
+[resource]
+script = ExtResource("1_seq")
+Id = "o4_fight"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])
+Backdrop = 1

@@ -11,6 +11,9 @@ internal enum FaceKind
     EdgeStrip,
     CliffBand,
     Void,
+
+    /// <summary>A step between two rock tops on a field, fading with its distance from floor.</summary>
+    RockStep,
 }
 
 internal readonly record struct PaletteKey(SurfaceType Surface, FaceKind Kind);
@@ -32,6 +35,8 @@ internal sealed class SurfacePalette
     public MeshBuffer Top(SurfaceType surface) => Get(new PaletteKey(surface, FaceKind.Top));
 
     public MeshBuffer Wall(SurfaceType surface) => Get(new PaletteKey(surface, FaceKind.Wall));
+
+    public MeshBuffer RockStep(SurfaceType surface) => Get(new PaletteKey(surface, FaceKind.RockStep));
 
     public MeshBuffer Overlay(FaceKind kind) => Get(new PaletteKey(default, kind));
 

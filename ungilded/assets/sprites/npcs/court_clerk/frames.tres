@@ -1,0 +1,52 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_1.png" id="write_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_2.png" id="write_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_3.png" id="write_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_4.png" id="write_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_5.png" id="write_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_6.png" id="write_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_7.png" id="write_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_8.png" id="write_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_9.png" id="write_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_10.png" id="write_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_11.png" id="write_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/court_clerk/write_12.png" id="write_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.40, "texture": ExtResource("stand_1")}, {"duration": 2.40, "texture": ExtResource("stand_2")}, {"duration": 2.40, "texture": ExtResource("stand_3")}, {"duration": 2.40, "texture": ExtResource("stand_4")}, {"duration": 2.40, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}, {"duration": 2.40, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.66, "texture": ExtResource("walk_1")}, {"duration": 0.66, "texture": ExtResource("walk_2")}, {"duration": 0.66, "texture": ExtResource("walk_3")}, {"duration": 0.66, "texture": ExtResource("walk_4")}, {"duration": 0.66, "texture": ExtResource("walk_5")}, {"duration": 0.66, "texture": ExtResource("walk_6")}, {"duration": 0.66, "texture": ExtResource("walk_7")}, {"duration": 0.66, "texture": ExtResource("walk_8")}, {"duration": 0.66, "texture": ExtResource("walk_9")}, {"duration": 0.66, "texture": ExtResource("walk_10")}, {"duration": 0.66, "texture": ExtResource("walk_11")}, {"duration": 0.66, "texture": ExtResource("walk_12")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.30, "texture": ExtResource("write_1")}, {"duration": 1.30, "texture": ExtResource("write_2")}, {"duration": 1.30, "texture": ExtResource("write_3")}, {"duration": 1.30, "texture": ExtResource("write_4")}, {"duration": 1.30, "texture": ExtResource("write_5")}, {"duration": 1.30, "texture": ExtResource("write_6")}, {"duration": 1.30, "texture": ExtResource("write_7")}, {"duration": 2.00, "texture": ExtResource("write_8")}, {"duration": 1.10, "texture": ExtResource("write_9")}, {"duration": 2.60, "texture": ExtResource("write_10")}, {"duration": 1.20, "texture": ExtResource("write_11")}, {"duration": 2.00, "texture": ExtResource("write_12")}],
+"loop": true,
+"name": &"write",
+"speed": 10.0
+}]

@@ -13,3 +13,5 @@ Copied unchanged from Kenney Board Game Icons 1.1, `PNG/Default (64px)`. They ar
 `fast_forward.png` (Autobattle, 16x12) is not from the pack. It was drawn for this project.
 
 Kenney licence: Creative Commons Zero (CC0), see `License.txt`. Crediting Kenney (www.kenney.nl) is appreciated, not required.
+
+`per_fight.png` is our own, drawn by `design/ui/party-menu/actions/icon.py`.

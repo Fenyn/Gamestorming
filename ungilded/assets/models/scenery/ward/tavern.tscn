@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_foot.res" id="1_0hhcp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_floor_0.res" id="2_w1p8q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_window_street.res" id="3_t6swg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_door_street.res" id="4_x386h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_sign.res" id="5_btx27"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_floor_1.res" id="6_bbhlr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_board.res" id="7_a8rqs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_board_text.res" id="8_q7fal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_floor_2.res" id="9_i74ee"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_floor_3.res" id="10_jmfxl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_roof.res" id="11_nm6ru"]
+
+[node name="Tavern" type="Node3D" unique_id=1953567099]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=603048378]
+unique_name_in_owner = true
+mesh = ExtResource("1_0hhcp")
+
+[node name="floor_0" type="MeshInstance3D" parent="." unique_id=1796759659]
+unique_name_in_owner = true
+mesh = ExtResource("2_w1p8q")
+
+[node name="window" type="MeshInstance3D" parent="floor_0" unique_id=2056521294]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0.7, 5.7)
+mesh = ExtResource("3_t6swg")
+
+[node name="door" type="MeshInstance3D" parent="floor_0" unique_id=729627628]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, 2.7)
+mesh = ExtResource("4_x386h")
+
+[node name="sign" type="MeshInstance3D" parent="floor_0" unique_id=824841730]
+unique_name_in_owner = true
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 10.1, 2.42, 1.9)
+mesh = ExtResource("5_btx27")
+
+[node name="floor_1" type="MeshInstance3D" parent="." unique_id=605773369]
+unique_name_in_owner = true
+mesh = ExtResource("6_bbhlr")
+
+[node name="board" type="MeshInstance3D" parent="floor_1" unique_id=1271912032]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0.119712204, 0.99280864, 0, 0.99280864, -0.119712204, -1, -5.2327866e-09, -4.3397044e-08, 11.06, 3.8, 5.7)
+mesh = ExtResource("7_a8rqs")
+
+[node name="board_text" type="MeshInstance3D" parent="floor_1/board" unique_id=1857060904]
+unique_name_in_owner = true
+mesh = ExtResource("8_q7fal")
+
+[node name="floor_2" type="MeshInstance3D" parent="." unique_id=507263086]
+unique_name_in_owner = true
+mesh = ExtResource("9_i74ee")
+
+[node name="floor_3" type="MeshInstance3D" parent="." unique_id=2114604765]
+unique_name_in_owner = true
+mesh = ExtResource("10_jmfxl")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=1668078357]
+unique_name_in_owner = true
+mesh = ExtResource("11_nm6ru")

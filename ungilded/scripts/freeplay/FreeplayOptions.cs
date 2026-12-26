@@ -168,6 +168,7 @@ public static partial class FreeplayOptions
         result.Add(new("fleet", General, [], 1, () => Named(new FleetFeature(), "fleet", "Fleet", "Speed increases by 5 feet.")));
         result.Add(new("incredible-initiative", General, [], 1, () => Named(new IncredibleInitiativeFeature(), "incredible-initiative", "Incredible Initiative", "+2 circumstance bonus to initiative.")));
         result.Add(new("diehard", General, [], 1, () => Named(new DiehardFeature(), "diehard", "Diehard", "Death occurs at dying 5 instead of dying 4.")));
+        result.Add(new("ride", General, [], 1, () => Named(new RideFeature(), "ride", "Ride", "Your command to a mount to move always works. One command gives the mount two actions, once a turn.")));
         AddRemainingFighterOptions(result);
         AddRogueOptions(result);
         AddBarbarianOptions(result);

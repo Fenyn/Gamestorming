@@ -91,8 +91,16 @@ public static class ThemeNames
     public const string PartyText = "PartyText";
     public const string PartyMuted = "PartyMuted";
     public const string PartyAlert = "PartyAlert";
+    public const string PartyPop = "PartyPop";
+    public const string PartyPopBad = "PartyPopBad";
     public const string PartyName = "PartyName";
     public const string PartyNameDim = "PartyNameDim";
+    public const string PartyStepDone = "PartyStepDone";
+    public const string PartyStepNext = "PartyStepNext";
+    public const string PartySmall = "PartySmall";
+    public const string PartyValue = "PartyValue";
+    public const string PartyValueUp = "PartyValueUp";
+    public const string PartyValueDown = "PartyValueDown";
 
     /// <summary>HP-bar variation for a remaining-HP ratio — same 0.5 / 0.25 thresholds as
     /// <see cref="UiColors.HpFillColor"/>.</summary>

@@ -60,6 +60,8 @@ environment = SubResource("environment")
 [node name="KeyLight" parent="." index="1"]
 light_color = Color(0.75, 0.8, 1, 1)
 light_energy = 0.8
+shadow_opacity = 1.0
+shadow_blur = 1.5
 
 [node name="Overlay" parent="Post" index="0"]
 material = SubResource("post_material")

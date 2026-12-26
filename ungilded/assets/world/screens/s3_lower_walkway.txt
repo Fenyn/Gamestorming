@@ -7,6 +7,11 @@ exit: A -> s2_ribbed_tunnel:C
 spot: 2 chest chest_s3_corner
 spot: 3 examine sluice_s3
 prop: 7 0 sluice s
+prop: 5 3 depth_post_high
+prop: 9 3 depth_post_low
+prop: 9 1 spare_boards n
+prop: 11 1 keepers_corner n
+prop: 1 4 bar_weed w
 roam: 10 6 first 1
 
 ##############

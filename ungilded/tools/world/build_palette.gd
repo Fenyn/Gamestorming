@@ -9,6 +9,11 @@ const BOXES := [
 	[3, "channel", "2f6f6f", 0.25],
 	[4, "sludge", "6b5a2f", 0.25],
 	[5, "bridge", "a0804a", 0.25],
+	[7, "road", "7a5c3c", 0.25],
+	[8, "paving", "6c6e76", 0.25],
+	[9, "rock", "55585e", 1.0],
+	[10, "column", "9a9ca4", 2.0],
+	[11, "flowers", "b05a78", 0.25],
 ]
 const RAMP_ID := 6
 const RAMP_COLOR := "b0a070"

@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_halberd_2/walk_8.png" id="walk_8"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.67, "texture": ExtResource("stand_1")}, {"duration": 1.67, "texture": ExtResource("stand_2")}, {"duration": 1.67, "texture": ExtResource("stand_3")}, {"duration": 1.67, "texture": ExtResource("stand_4")}, {"duration": 1.67, "texture": ExtResource("stand_5")}, {"duration": 1.67, "texture": ExtResource("stand_6")}, {"duration": 1.67, "texture": ExtResource("stand_7")}, {"duration": 1.67, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("run_1")}, {"duration": 0.80, "texture": ExtResource("run_2")}, {"duration": 0.80, "texture": ExtResource("run_3")}, {"duration": 0.80, "texture": ExtResource("run_4")}, {"duration": 0.80, "texture": ExtResource("run_5")}, {"duration": 0.80, "texture": ExtResource("run_6")}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.80, "texture": ExtResource("attack_1")}, {"duration": 1.20, "texture": ExtResource("attack_2")}, {"duration": 0.90, "texture": ExtResource("attack_3")}, {"duration": 1.70, "texture": ExtResource("attack_4")}, {"duration": 1.20, "texture": ExtResource("attack_5")}, {"duration": 1.30, "texture": ExtResource("attack_6")}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("walk_1")}, {"duration": 1.25, "texture": ExtResource("walk_2")}, {"duration": 1.55, "texture": ExtResource("walk_3")}, {"duration": 1.10, "texture": ExtResource("walk_4")}, {"duration": 1.35, "texture": ExtResource("walk_5")}, {"duration": 1.50, "texture": ExtResource("walk_6")}, {"duration": 1.00, "texture": ExtResource("walk_7")}, {"duration": 0.85, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

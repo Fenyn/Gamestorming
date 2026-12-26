@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/props/earth_trickle.tscn" id="2"]
+
+[node name="Trickle" type="Node3D" node_paths=PackedStringArray("OnWall")]
+script = ExtResource("1")
+OnWall = NodePath("OnWall")
+LeavesPipes = true
+
+[node name="OnWall" type="Node3D" parent="."]
+
+[node name="Trickle" parent="OnWall" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0.2)

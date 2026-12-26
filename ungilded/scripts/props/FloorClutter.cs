@@ -45,6 +45,39 @@ public static class FloorClutter
         parent.AddChild(sprite);
     }
 
+    /// <summary>How far a skull turns from straight out of its corner, both ways together, radians.</summary>
+    private const float BoneYawSpread = 1f;
+
+    /// <summary>The grey-green a bone keeps in the dark of the sewer, against the orange of the lantern.</summary>
+    private const float SewerFill = 0.35f;
+
+    /// <summary>The 3D model that stands in for <paramref name="def"/>, no wider than its picture. False when it has none, or
+    /// while the models are off.
+    /// Bones use <paramref name="facing"/>, the way out of their corner, so a skull looks into the room.</summary>
+    public static bool AddModel(Node3D parent, DecorSprite def, Vector3 foot, float turn, Vector2 facing = default)
+    {
+        if (def.Texture == null || SceneryCatalog.For(def.Texture.ResourcePath, authoredRoom: false) is not { } model) return false;
+        float across = def.Size * (def.Flat ? 1f : (float)def.Texture.GetWidth() / def.Texture.GetHeight());
+        float height = across * def.Texture.GetHeight() / def.Texture.GetWidth();
+        if (model.Material == "scenery_rooms") model = model with { Material = "scenery_rooms_sewer" };
+        // A picture lying on the floor reads smaller than a model that stands on the same width.
+        if (def.Flat) across *= 0.72f;
+        if (model.Meshes[0] == "rooms_skull_pile") model = model with { Meshes = ["rooms_sewer_skulls"] };
+        float yaw = facing == Vector2.Zero ? turn * Mathf.Tau : Mathf.Atan2(facing.X, facing.Y) + (turn - 0.5f) * BoneYawSpread;
+        var mesh = GD.Load<Mesh>(model.MeshPath(turn));
+        float scale = Mathf.Min(height / model.Height, across / mesh.GetAabb().GetLongestAxisSize());
+        var stand = new MeshInstance3D
+        {
+            Mesh = mesh,
+            MaterialOverride = GD.Load<Material>(model.MaterialPath),
+            Transform = new Transform3D(new Basis(Vector3.Up, yaw).Scaled(Vector3.One * scale), foot),
+            CastShadow = model.Shadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+        };
+        parent.AddChild(stand);
+        if (model.Material == "scenery_rooms_sewer") stand.SetInstanceShaderParameter("fill", SewerFill);
+        return true;
+    }
+
     private static Sprite3D NewSprite(DecorSprite def, float pixelSize)
     {
         var sprite = new Sprite3D

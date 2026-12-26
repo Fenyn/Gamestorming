@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Ungilded.Combat;
+using Ungilded.Content;
 using Ungilded.Story;
 
 namespace Ungilded.Tutorial.Encounters;
@@ -22,6 +23,15 @@ internal abstract class EncounterScript
     /// <summary>True keeps the heroes off autobattle and automatic reactions
     /// (<see cref="TutorialHooks.ControlLocked"/>): the taught steps wait for the player's own orders.</summary>
     public virtual bool LocksControl => true;
+
+    /// <summary>False leaves a hero who drops where they fall: no rescue by the other one.</summary>
+    public virtual bool Rescues => true;
+
+    /// <summary>Where a fight that the story goes on from left everyone, or null.</summary>
+    public WaveFightEnd? End { get; protected set; }
+
+    /// <summary>The fight is off the board and its runtime is gone.</summary>
+    public virtual void OnReleased() { }
 
     public void Arm(EncounterStage stage)
     {

@@ -19,6 +19,16 @@ public partial class LookScene : Node3D
 {
     [Export] public WorldEnvironment Environment { get; set; } = null!;
 
+    /// <summary>The drawn part of <see cref="Post"/>, for looks that blend into each other.</summary>
+    [Export] public CanvasItem? PostOverlay { get; set; }
+
+    /// <summary>A soft light on the sprites alone, so people stand out a little from the ground at night.</summary>
+    [Export] public DirectionalLight3D? PeopleLight { get; set; }
+
+    /// <summary>Colour and strength of the far light the friend's lantern sheds in the open under this look. Black for a
+    /// look the lantern stays out in.</summary>
+    [Export] public Color OpenLantern { get; set; } = Colors.Black;
+
     /// <summary>Screen overlay drawn over the 3D view and under the HUD. A CanvasLayer ignores the
     /// visibility of a 3D parent, so it is switched explicitly.</summary>
     [Export] public CanvasLayer? Post { get; set; }
@@ -46,6 +56,9 @@ public partial class LookScene : Node3D
     /// <summary>Metres past the board edge over which the halo treatment reaches full strength.</summary>
     [Export] public float HaloFalloffMetres { get; set; } = 6f;
 
+    /// <summary>Metres past the board's west edge that keep their light, for a side open to the day.</summary>
+    [Export] public float LitWestMetres { get; set; }
+
     /// <summary>Metres per second the water's flow mask scrolls along a board's authored flow. 0
     /// keeps the water shader's default scroll.</summary>
     [Export] public float WaterFlowSpeed { get; set; }
@@ -56,6 +69,28 @@ public partial class LookScene : Node3D
 
     /// <summary>Props this look places on each board, or null for none.</summary>
     [Export] public LookDressing? Dressing { get; set; }
+
+    /// <summary>The trees of this look, in place of the stage's own mixes. Empty keeps the stage's.</summary>
+    [Export] public PackedScene[] HaloTreeScenes { get; set; } = Array.Empty<PackedScene>();
+    [Export] public float[] HaloTreeWeights { get; set; } = Array.Empty<float>();
+    [Export] public float[] HaloTreeMinRings { get; set; } = Array.Empty<float>();
+    [Export] public PackedScene[] BoardTreeScenes { get; set; } = Array.Empty<PackedScene>();
+
+    /// <summary>Great trees that stand in this look, by the board's own metres. The blocked tiles under one get no tree of
+    /// their own.</summary>
+    [Export] public Ungilded.Props.TreeProp[] OwnTrees { get; set; } = Array.Empty<Ungilded.Props.TreeProp>();
+
+    /// <summary>Tiles round the board, counted from its corner, that stay without a tree so the fight camera sees in.</summary>
+    [Export] public Godot.Collections.Array<Rect2I> NoTrees { get; set; } = new();
+
+    /// <summary>True for a tile inside one of <see cref="NoTrees"/>.</summary>
+    public bool StaysClear(int x, int y) => NoTrees.Any(r => r.HasPoint(new Vector2I(x, y)));
+
+    /// <summary>Metres from the foot of one of <see cref="OwnTrees"/> to the middle of the tiles it stands on.</summary>
+    private const float OwnTreeReach = 1.2f;
+
+    /// <summary>True for a board tile one of <see cref="OwnTrees"/> stands on.</summary>
+    public bool StandsAt(int x, int y) => OwnTrees.Any(t => new Vector2(t.Position.X - x - 0.5f, t.Position.Z - y - 0.5f).Length() < OwnTreeReach);
 
     /// <summary>The rules light level where none of the dressing's lights reach. Darkness unless
     /// the look declares otherwise: an open-air look in daylight declares bright light.</summary>
@@ -108,6 +143,12 @@ public partial class LookScene : Node3D
     /// look down. Only the look that set it may clear it.</summary>
     public static Color ActiveSpriteTint => _tintOwner?.SpriteTint ?? Colors.White;
 
+    /// <summary>How strongly the key light rims the edge of a sprite it stands behind or beside. 0 for a look with none.</summary>
+    [Export] public float KeyRim { get; set; }
+
+    /// <summary>The <see cref="KeyRim"/> of the look switched on last.</summary>
+    public static float ActiveKeyRim => _tintOwner?.KeyRim ?? 0f;
+
     private static LookScene? _tintOwner;
 
     /// <summary>Shader global names, declared in project.godot and read by look_halo.gdshaderinc.</summary>
@@ -141,6 +182,7 @@ public partial class LookScene : Node3D
     /// WorldEnvironment in the world takes over.</summary>
     public void SetActive(bool active)
     {
+        FinishBlend();
         Visible = active;
         Environment.Environment = active ? _authored : null;
         Environment.CameraAttributes = active ? _authoredAttributes : null;
@@ -163,6 +205,17 @@ public partial class LookScene : Node3D
         bool on = HaloOn = active && (HaloDesaturate > 0f || HaloDarken > 0f);
         RenderingServer.GlobalShaderParameterSet(HaloGlobal,
             new Vector4(HaloDesaturate, HaloDarken, HaloFalloffMetres, on ? 1f : 0f));
+    }
+
+    /// <summary>Haze that begins <paramref name="begin"/> metres from the camera and hides <paramref name="share"/> of what
+    /// stands <paramref name="end"/> metres off or more, in place of the authored fog.</summary>
+    public void HazeFrom(float begin, float end, float share)
+    {
+        if (_authored == null) return;
+        _authored.FogMode = Godot.Environment.FogModeEnum.Depth;
+        _authored.FogDepthBegin = begin;
+        _authored.FogDepthEnd = end;
+        _authored.FogDensity = share;
     }
 
     /// <summary>Thin the authored fog for a board of the given tile size. Never thickens: the

@@ -48,4 +48,7 @@ public sealed record TerrainMeshOptions
     /// (<see cref="Ungilded.Data.MapThemeDefinition.FieldWallMassDarken"/>), deeper and fading to the
     /// void colour, so the rock between rooms recedes. A battle board keeps the theme's own.</summary>
     public bool Field { get; init; }
+
+    /// <summary>The ground falls under the water beside it, so water is drawn over the tiles round it as well.</summary>
+    public bool SlopedShores { get; init; }
 }

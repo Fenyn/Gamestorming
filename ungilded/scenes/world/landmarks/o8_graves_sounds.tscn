@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+; The sounds of o8_graves, in its own metres: +X east, +Z south. scenes/world/landmarks/details/o8_graves.tscn holds this scene.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+
+[node name="Sounds" type="Node3D"]
+
+[node name="Crow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, 19.5)
+script = ExtResource("sound")
+SoundName = "crow_caw"
+EverySeconds = 18.0
+SpreadSeconds = 25.0
+NearMetres = 4.0
+FarMetres = 26.0
+HushMetres = 5.0
+GoneOnceHushed = true

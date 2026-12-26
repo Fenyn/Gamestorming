@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/WardMapSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="2_field"]
+
+[node name="WardMapSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+Places = PackedStringArray("door", "street", "square", "forge", "wall_foot", "lane", "court", "yard")
+PlaceTiles = Array[Vector2i]([Vector2i(22, 11), Vector2i(23, 17), Vector2i(23, 23), Vector2i(9, 10), Vector2i(6, 25), Vector2i(31, 22), Vector2i(35, 17), Vector2i(34, 32)])
+TurnedPlaces = PackedStringArray("door", "square", "forge", "lane", "yard")
+LowCutPlace = "forge"
+ShotDirectory = "res://dev_shots"

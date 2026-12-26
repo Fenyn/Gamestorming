@@ -6,17 +6,23 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "Aveline protect us. By every probability, that should have been our tomb."
-Emotion = 12
+Text = "Is it dead? Strike it again, to be sure."
+Emotion = 2
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Probability does not carry a blade, my friend. We fought as one!"
-Emotion = 10
+Text = "Peace, friend, we are safe now. Bring the lantern. I wish to see this symbol up close."
+Emotion = 6
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Touch nothing until I have had a look at it."
+Emotion = 13
 
 [resource]
 script = ExtResource("1_seq")
 Id = "encounter4_victory"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03")])
 Backdrop = 1

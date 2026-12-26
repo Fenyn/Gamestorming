@@ -29,7 +29,7 @@ internal static class ActionMenuGroups
         ["everstand-stance"] = ActionMenuGroup.Abilities, ["disarming-stance"] = ActionMenuGroup.Abilities,
         ["inspiring-marshal-stance"] = ActionMenuGroup.Abilities, ["devoted-guardian"] = ActionMenuGroup.Abilities,
         ["shielded-stride"] = ActionMenuGroup.Abilities, ["renewed-vigor"] = ActionMenuGroup.Abilities,
-        ["stand"] = ActionMenuGroup.Abilities, ["escape"] = ActionMenuGroup.Abilities, ["cut-free"] = ActionMenuGroup.Abilities,
+        ["stand"] = ActionMenuGroup.Abilities, ["escape"] = ActionMenuGroup.Abilities, ["cut-free"] = ActionMenuGroup.Abilities, ["strike-object"] = ActionMenuGroup.Abilities,
         ["hide"] = ActionMenuGroup.Abilities, ["end-take-cover"] = ActionMenuGroup.Abilities,
 
         ["quick-vial"] = ActionMenuGroup.Items, ["reload"] = ActionMenuGroup.Items,
@@ -48,9 +48,9 @@ internal static class ActionMenuGroups
     };
 
     /// <summary>Actions that also get a row on the menu itself while they are listed, because the
-    /// turn usually starts with them (standing up from prone, breaking a grab, cutting a strand, picking up a weapon, shaking a sleeping
+    /// turn usually starts with them (standing up from prone, breaking a grab, cutting a strand, striking a hiding place, picking up a weapon, shaking a sleeping
     /// ally awake, cleaning off filth that slows).</summary>
-    private static readonly HashSet<string> Pinned = new() { "stand", "escape", "cut-free", "pick-up", "interact-wake", "interact-clean-off" };
+    private static readonly HashSet<string> Pinned = new() { "stand", "escape", "cut-free", "strike-object", "pick-up", "interact-wake", "interact-clean-off" };
 
     internal static ActionMenuGroup For(string id, BaseAction action, bool owned = false)
         => Groups.TryGetValue(id, out var group) ? group

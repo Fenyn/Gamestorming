@@ -85,6 +85,7 @@ public partial class FieldSegment : Node3D
             foreach (var spot in _spots) spot.Leader = value;
             foreach (var roamer in _roamers) roamer.Leader = value;
             foreach (var gate in _gates.Concat(_stays)) gate.Leader = value;
+            foreach (var mouth in _mouths) mouth.Leader = value;
         }
     }
 
@@ -120,11 +121,7 @@ public partial class FieldSegment : Node3D
             ReadScreen(scene);
             yield return null;
         }
-        var authored = new Dictionary<string, PF2eVec>();
-        for (int i = 0; i < _definitions.Count && i < Offsets.Count; i++)
-            authored[_definitions[i].Layout.Name] = new PF2eVec(Offsets[i].X, Offsets[i].Y);
-
-        World = WorldPlan.Build(_definitions, authored, StartScreen);
+        PlanWorld();
         foreach (var plan in World.Floors.Values)
         {
             foreach (var line in plan.AutoPlaced) GD.PushWarning(line);
@@ -144,6 +141,20 @@ public partial class FieldSegment : Node3D
             GD.PushWarning("[FieldSegment] the field runs with no host: roamers chase and touch, but no fight runs and no beat plays. Run the title's Prologue or scenes/dev/field_play.tscn for those.");
     }
 
+    private void PlanWorld()
+    {
+        var authored = new Dictionary<string, PF2eVec>();
+        if (MadeRooms != null)
+        {
+            _definitions.Clear();
+            _definitions.AddRange(MadeRooms.Definitions);
+            foreach (var room in _definitions) authored[room.Layout.Name] = new PF2eVec(0, 0);
+        }
+        for (int i = 0; i < _definitions.Count && i < Offsets.Count; i++)
+            authored[_definitions[i].Layout.Name] = new PF2eVec(Offsets[i].X, Offsets[i].Y);
+        World = WorldPlan.Build(_definitions, authored, StartScreen);
+    }
+
     /// <summary>Stop following and frame the whole floor.</summary>
     public void FrameWhole()
     {
@@ -155,8 +166,18 @@ public partial class FieldSegment : Node3D
 
     public override void _Process(double delta)
     {
-        if (_leader == null || _moving) return;
+        KeepOpenLantern();
+        if (_leader == null) return;
+        KeepTints();
+        if (_moving)
+        {
+            // Behind the black after a door, so that nothing fades once the picture is back.
+            FadeOverhead(delta);
+            return;
+        }
         Stage.Cutaway?.SetFigures(Figures().Concat(PackFigures()));
+        KeepPartyInView();
+        FadeOverhead(delta);
         var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
         if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
         else if (!_everyRoom) CutForSight(arrive: false, delta);
@@ -164,6 +185,7 @@ public partial class FieldSegment : Node3D
         ReportNearRoamer();
         DrainSeenFloods();
         if (!Blocked) CueStanding();
+        KeepCueClear();
     }
 
     /// <summary>Where the party stands, for the cutaway to keep in view: the leader, the walker and
@@ -172,7 +194,7 @@ public partial class FieldSegment : Node3D
     {
         if (_leader != null) yield return _leader.GlobalPosition;
         if (Walker != null && Walker != _leader) yield return Walker.GlobalPosition;
-        if (Companion != null) yield return Companion.GlobalPosition;
+        foreach (var follower in _followers) yield return follower.GlobalPosition;
     }
 
     /// <summary>World centre of a screen's layout tile on the current floor, standing on the built terrain.</summary>
@@ -189,15 +211,17 @@ public partial class FieldSegment : Node3D
     {
         var screen = Host(scene);
         var def = GridMapLayoutReader.Read(screen);
+        if (!PlainEdges.Contains(def.Layout.Name)) RoadEnds.Widen(def);
         _definitions.Add(def);
         _sceneOf[def.Layout.Name] = scene;
         RoomLayer.RemoveChild(screen);
         screen.QueueFree();
     }
 
-    private ScreenScene Host(PackedScene scene)
+    private ScreenScene Host(PackedScene scene) => Host(scene.Instantiate<ScreenScene>());
+
+    private ScreenScene Host(ScreenScene screen)
     {
-        var screen = scene.Instantiate<ScreenScene>();
         screen.BuildsOwnStage = false;
         RoomLayer.AddChild(screen);
         return screen;
@@ -211,18 +235,21 @@ public partial class FieldSegment : Node3D
     {
         Plan = World.Floors[floor];
         RequestSprites();
-        foreach (var id in Plan.Screens.Keys) _screens[id] = Host(_sceneOf[id]);
+        foreach (var id in Plan.Screens.Keys) _screens[id] = MadeRooms != null ? Host(MadeRooms.Scene(id)) : Host(_sceneOf[id]);
         PlaceScreens();
 
         var layout = Plan.Layout;
         Stage.Position = new Vector3(Plan.Origin.x, 0f, Plan.Origin.y);
-        var render = SegmentVoidFill.Fill(layout);
-        Stage.FieldDressing = true;
-        Stage.TorchMode = TorchMode.AuthoredOnly;
-        Stage.FieldTorches = MergedTorches();
-        Stage.FieldAuthoredRooms = AuthoredRooms();
+        // A made room is drawn from its own layout, as a fight there draws it.
+        bool made = MadeRooms != null;
+        var render = made ? Plan.Screens.Values.First().Layout : Plan.Screens.Keys.Any(OpenDrops.Contains) ? layout : SegmentVoidFill.Fill(layout);
+        Stage.FieldDressing = !made;
+        Stage.UsedFinds = made ? MadeRooms!.UsedFinds(Plan.Screens.Keys.First()) : Array.Empty<string>();
+        Stage.TorchMode = made ? default : TorchMode.AuthoredOnly;
+        Stage.FieldTorches = made ? null : MergedTorches();
+        Stage.FieldAuthoredRooms = made ? null : AuthoredRooms();
         Stage.FieldProps = Plan.Screens
-            .SelectMany(pair => FieldSites.Props(pair.Value, layout, tile => Plan.Merged(Plan.Global(pair.Key, tile))))
+            .SelectMany(pair => FieldSites.Props(pair.Value, layout, tile => Plan.Merged(Plan.Global(pair.Key, tile)), State.Tutorial))
             .ToList();
         Stage.FieldClimbs = Plan.Links.Where(l => l.Kind == SegmentLinkKind.Climb)
             .Select(l => FieldSites.Climb(layout, Plan.Merged(Plan.ExitTile(l.FromScreen, l.FromExit)), Plan.Floor,
@@ -233,13 +260,20 @@ public partial class FieldSegment : Node3D
         Stage.FieldBasins = Plan.Screens.SelectMany(pair => pair.Value.Exits.Where(e => e.GateSpot != null)
                 .SelectMany(e => Basin(pair.Value.Layout, e.Tile)).Select(t => Plan.Merged(Plan.Global(pair.Key, t))))
             .Select(t => new Vector2I(t.x, t.y)).ToHashSet();
+        Stage.FieldBareTiles = BareTiles();
+        Stage.Neighbours = Neighbours();
+        Stage.LookId = FloorLook();
         yield return null;
-        foreach (var step in Stage.BuildSteps(render, Biome(), layout.Width, layout.Height, new HaloPlan { GroundFromEdge = true }))
+        foreach (var step in Stage.BuildSteps(render, Biome(), layout.Width, layout.Height, made || OpenAir.Is(Biome()) ? null : new HaloPlan { GroundFromEdge = true }))
             yield return step;
+        PlaceLandmarks();
+        KeepDustIn();
+        PlaceRoadEnds();
+        ShowNeighbourLandmarks();
         foreach (var step in FindRoomCuts()) yield return step;
-        Ground = new FieldGround(Stage.HeightMap, layout, new Vector2I(Plan.Origin.x, Plan.Origin.y));
+        Ground = GroundOf(layout);
         if (Walker != null) Walker.Ground = Ground;
-        if (Companion != null) Companion.Ground = Ground;
+        foreach (var follower in _followers) follower.Ground = Ground;
 
         yield return null;
         WireExits();
@@ -251,10 +285,14 @@ public partial class FieldSegment : Node3D
         SetLooted();
         WireSluices();
         WireCovers();
+        WirePeople();
+        _tinted = null;
+        WireOverhead();
         yield return null;
         foreach (var step in WirePacks()) yield return step;
         foreach (var step in WireRoamers()) yield return step;
         ApplyDim();
+        _viewKept = Vector3.Inf;
         Leader = _leader;
         FreezeRoamers(Blocked);
     }
@@ -276,6 +314,9 @@ public partial class FieldSegment : Node3D
         FreeRoamers();
         FreeGates();
         FreeCovers();
+        FreeRoadEnds();
+        FreePeople();
+        _overhead.Clear();
         foreach (var screen in _screens.Values)
         {
             RoomLayer.RemoveChild(screen);

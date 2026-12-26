@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/bow_head_1.png" id="bow_head_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/bow_head_2.png" id="bow_head_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/bow_head_3.png" id="bow_head_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/bow_head_4.png" id="bow_head_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/bow_head_5.png" id="bow_head_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_1.png" id="tend_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_2.png" id="tend_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_3.png" id="tend_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_4.png" id="tend_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_5.png" id="tend_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_6.png" id="tend_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_7.png" id="tend_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_8.png" id="tend_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_9.png" id="tend_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_10.png" id="tend_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_11.png" id="tend_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_12.png" id="tend_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_13.png" id="tend_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_1.png" id="tend_in_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_2.png" id="tend_in_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_3.png" id="tend_in_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_4.png" id="tend_in_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_5.png" id="tend_in_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_6.png" id="tend_in_6"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}, {"duration": 2.00, "texture": ExtResource("stand_9")}, {"duration": 2.00, "texture": ExtResource("stand_10")}, {"duration": 1.30, "texture": ExtResource("stand_11")}, {"duration": 2.00, "texture": ExtResource("stand_12")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.95, "texture": ExtResource("walk_1")}, {"duration": 1.35, "texture": ExtResource("walk_2")}, {"duration": 1.85, "texture": ExtResource("walk_3")}, {"duration": 1.45, "texture": ExtResource("walk_4")}, {"duration": 1.15, "texture": ExtResource("walk_5")}, {"duration": 1.65, "texture": ExtResource("walk_6")}, {"duration": 1.65, "texture": ExtResource("walk_7")}, {"duration": 1.15, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("bow_head_1")}, {"duration": 1.30, "texture": ExtResource("bow_head_2")}, {"duration": 1.50, "texture": ExtResource("bow_head_3")}, {"duration": 2.00, "texture": ExtResource("bow_head_4")}, {"duration": 4.00, "texture": ExtResource("bow_head_5")}],
+"loop": false,
+"name": &"bow_head",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.60, "texture": ExtResource("tend_1")}, {"duration": 1.30, "texture": ExtResource("tend_2")}, {"duration": 3.00, "texture": ExtResource("tend_3")}, {"duration": 1.20, "texture": ExtResource("tend_4")}, {"duration": 3.40, "texture": ExtResource("tend_5")}, {"duration": 1.40, "texture": ExtResource("tend_6")}, {"duration": 1.20, "texture": ExtResource("tend_7")}, {"duration": 1.60, "texture": ExtResource("tend_8")}, {"duration": 2.40, "texture": ExtResource("tend_9")}, {"duration": 2.40, "texture": ExtResource("tend_10")}, {"duration": 2.60, "texture": ExtResource("tend_11")}, {"duration": 1.20, "texture": ExtResource("tend_12")}, {"duration": 1.30, "texture": ExtResource("tend_13")}],
+"loop": true,
+"name": &"tend",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("tend_in_1")}, {"duration": 1.20, "texture": ExtResource("tend_in_2")}, {"duration": 1.00, "texture": ExtResource("tend_in_3")}, {"duration": 1.00, "texture": ExtResource("tend_in_4")}, {"duration": 1.30, "texture": ExtResource("tend_in_5")}, {"duration": 0.60, "texture": ExtResource("tend_in_6")}],
+"loop": false,
+"name": &"tend_in",
+"speed": 10.0
+}]

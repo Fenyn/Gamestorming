@@ -11,6 +11,10 @@ namespace Ungilded.Combat;
 /// <summary>Starts to load a summoned creature's sprite before the creature arrives, so the board does not stop for it.</summary>
 internal static class SummonArt
 {
+    /// <summary>The kind whose sprite a controlled creature wears. A graveknight's phantom mount looks as the spell's does.</summary>
+    internal static string? KindOf(ICharacter creature)
+        => PF2e.Companions.CompanionRules.For(creature)?.Profile.KindId is { } kind ? kind == PhantomMountAction.KindId ? MarvelousMountBehavior.KindId : kind : null;
+
     /// <summary>The creature a player picked.</summary>
     internal static void Request(SummonCandidate candidate)
     {

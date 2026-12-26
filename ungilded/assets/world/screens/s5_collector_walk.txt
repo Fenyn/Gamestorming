@@ -8,6 +8,10 @@ exit: A -> s4_junction:B
 exit: B -> s7_cistern:A key s6_antechamber:5
 exit: C -> s6_antechamber:A
 spot: 2 chest chest_s5_pocket
+prop: 6 5 cave_in s
+prop: 6 3 shoring e
+prop: 7 1 crew_tools s
+prop: 6 5 trickle e
 roam: 5 9 rats 1
 
 ###~######

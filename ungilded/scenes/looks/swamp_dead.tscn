@@ -1,0 +1,12 @@
+[gd_scene load_steps=5 format=3]
+
+; The swamp with more dead trees and stumps than willows.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/swamp.tscn" id="swamp"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_swamp_dead.tscn" id="dead"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_swamp_stump.tscn" id="stump"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_swamp_willow.tscn" id="willow"]
+
+[node name="SwampDeadLook" instance=ExtResource("swamp")]
+HaloTreeWeights = PackedFloat32Array(1, 1, 4, 2)
+BoardTreeScenes = [ExtResource("dead"), ExtResource("dead"), ExtResource("stump"), ExtResource("willow")]

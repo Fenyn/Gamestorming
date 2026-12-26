@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ward_window.gdshader" id="1_wgvxc"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/neighbour.res" id="2_n4gyl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wgvxc")
+shader_parameter/neighbour = ExtResource("2_n4gyl")
+shader_parameter/wall_depth = 3.0
+shader_parameter/smoke_depth = 1.1
+shader_parameter/picture = Vector2(6, 6)
+shader_parameter/corner = Vector2(-0.6, 0.62)
+shader_parameter/smoke_colour = Color(0.2901961, 0.26666668, 0.2784314, 1)
+shader_parameter/smoke = 0.5
+shader_parameter/drift = Vector2(0.11, 0.2)
+shader_parameter/brightness = 0.75

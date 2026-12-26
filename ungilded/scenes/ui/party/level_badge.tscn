@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+; Top right on the field (layer 17, with the party's HP rows): the party menu's own mark, "Level Up" and the menu's key.
+; PrologueDirector shows it while a level waits and the menu can open.
+
+[ext_resource type="Script" path="res://scripts/ui/party/LevelBadge.cs" id="1_badge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="2_hint"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="3_theme"]
+
+[node name="LevelBadge" type="CanvasLayer"]
+layer = 17
+visible = false
+script = ExtResource("1_badge")
+
+[node name="Row" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 20.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+theme_override_constants/separation = 14
+
+[node name="Slot" type="Control" parent="Row"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Mark" type="Panel" parent="Row/Slot"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 14.0
+offset_bottom = 14.0
+rotation = 0.785398
+pivot_offset = Vector2(6, 6)
+mouse_filter = 2
+theme_type_variation = &"PartyMark"
+
+[node name="Open" parent="Row" instance=ExtResource("2_hint")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"ui_cancel"
+Caption = "Level Up"

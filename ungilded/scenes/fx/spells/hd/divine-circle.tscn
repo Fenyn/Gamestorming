@@ -492,7 +492,7 @@ _data = {
 &"play": SubResource("Animation_sb1o5")
 }
 
-[node name="DivineCircle" type="Node3D" unique_id=1860442535 node_paths=PackedStringArray("Effect")]
+[node name="DivineCircle" type="Node3D" unique_id=350071638 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_7ag4b")
 Family = "divine-circle"
 Effect = NodePath("Effect")
@@ -503,41 +503,41 @@ Beats = Array[Vector2]([Vector2(0.3, 0.16)])
 Veil = 0.45
 Lifetime = 1.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=67196584]
+[node name="Effect" type="Node3D" parent="." unique_id=378021075]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1409725698]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1110803821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_ex14u")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_m8ylj")
 
-[node name="Sigil" type="MeshInstance3D" parent="Effect" unique_id=1628679288]
+[node name="Sigil" type="MeshInstance3D" parent="Effect" unique_id=298425172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("ShaderMaterial_ugv8f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_gx0m1")
 
-[node name="Wall0" type="MeshInstance3D" parent="Effect" unique_id=1775908645]
+[node name="Wall0" type="MeshInstance3D" parent="Effect" unique_id=1630261749]
 material_override = SubResource("ShaderMaterial_bbw7f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_dicuq")
 
-[node name="Wall1" type="MeshInstance3D" parent="Effect" unique_id=1535962413]
+[node name="Wall1" type="MeshInstance3D" parent="Effect" unique_id=1187833725]
 material_override = SubResource("ShaderMaterial_oa28b")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_y42bt")
 
-[node name="Wall2" type="MeshInstance3D" parent="Effect" unique_id=1901200089]
+[node name="Wall2" type="MeshInstance3D" parent="Effect" unique_id=876699128]
 material_override = SubResource("ShaderMaterial_l6q5d")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_cs3tv")
 
-[node name="Rim" type="GPUParticles3D" parent="Effect" unique_id=119269817]
+[node name="Rim" type="GPUParticles3D" parent="Effect" unique_id=1109993514]
 material_override = SubResource("ShaderMaterial_7xxra")
 emitting = false
 amount = 54
@@ -554,7 +554,7 @@ draw_pass_1 = SubResource("QuadMesh_eugnk")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Motes" type="GPUParticles3D" parent="Effect" unique_id=1759088530]
+[node name="Motes" type="GPUParticles3D" parent="Effect" unique_id=681926734]
 material_override = SubResource("ShaderMaterial_dltqs")
 emitting = false
 amount = 26
@@ -570,7 +570,7 @@ draw_pass_1 = SubResource("QuadMesh_bdtjy")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Haze" type="GPUParticles3D" parent="Effect" unique_id=999916960]
+[node name="Haze" type="GPUParticles3D" parent="Effect" unique_id=1518221180]
 material_override = SubResource("ShaderMaterial_lu16c")
 emitting = false
 amount = 22
@@ -586,12 +586,12 @@ draw_pass_1 = SubResource("QuadMesh_pt68h")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=1513237592]
+[node name="Glow" type="OmniLight3D" parent="Effect" unique_id=115533225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
 light_color = Color(1, 0.816, 0.41500002, 1)
 light_energy = 0.0
 omni_range = 4.5
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1113026615]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1010720424]
 libraries/ = SubResource("AnimationLibrary_qde2i")

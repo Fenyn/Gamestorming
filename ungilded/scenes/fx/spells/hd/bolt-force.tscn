@@ -323,29 +323,29 @@ _data = {
 &"play": SubResource("Animation_k6kdf")
 }
 
-[node name="ForceBolt" type="Node3D" unique_id=1887995223 node_paths=PackedStringArray("Animation")]
+[node name="ForceBolt" type="Node3D" unique_id=1231555422 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_3vw1a")
 Heads = Array[NodePath]([NodePath("Effect/Head0"), NodePath("Effect/Head1"), NodePath("Effect/Head2")])
 Animation = NodePath("Effect/LayersAnim")
 Straight = false
 
-[node name="Effect" type="Node3D" parent="." unique_id=1376596566]
+[node name="Effect" type="Node3D" parent="." unique_id=992819299]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1801005880]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=771882463]
 
-[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=577263527]
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=1944763265]
 material_override = SubResource("ShaderMaterial_so28h")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_crf5r")
 
-[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=502094011]
+[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=1065225848]
 material_override = SubResource("ShaderMaterial_pgox7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_drjcp")
 
-[node name="Head0Shed" type="GPUParticles3D" parent="Effect/Head0" unique_id=842716990]
+[node name="Head0Shed" type="GPUParticles3D" parent="Effect/Head0" unique_id=2123939177]
 material_override = SubResource("ShaderMaterial_o5i0g")
 emitting = false
 amount = 22
@@ -359,21 +359,21 @@ draw_pass_1 = SubResource("QuadMesh_jxdhw")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head1" type="Node3D" parent="Effect" unique_id=1478839688]
+[node name="Head1" type="Node3D" parent="Effect" unique_id=2010328677]
 
-[node name="Head1Core" type="MeshInstance3D" parent="Effect/Head1" unique_id=1455176720]
+[node name="Head1Core" type="MeshInstance3D" parent="Effect/Head1" unique_id=1319003723]
 material_override = SubResource("ShaderMaterial_2oyst")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_1aj3w")
 
-[node name="Head1Tail" type="MeshInstance3D" parent="Effect/Head1" unique_id=246426931]
+[node name="Head1Tail" type="MeshInstance3D" parent="Effect/Head1" unique_id=1043662523]
 material_override = SubResource("ShaderMaterial_d6l5j")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_sbra3")
 
-[node name="Head1Shed" type="GPUParticles3D" parent="Effect/Head1" unique_id=1313782448]
+[node name="Head1Shed" type="GPUParticles3D" parent="Effect/Head1" unique_id=1428995301]
 material_override = SubResource("ShaderMaterial_ayin0")
 emitting = false
 amount = 22
@@ -387,21 +387,21 @@ draw_pass_1 = SubResource("QuadMesh_o0iuw")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head2" type="Node3D" parent="Effect" unique_id=1071100901]
+[node name="Head2" type="Node3D" parent="Effect" unique_id=652579246]
 
-[node name="Head2Core" type="MeshInstance3D" parent="Effect/Head2" unique_id=460236198]
+[node name="Head2Core" type="MeshInstance3D" parent="Effect/Head2" unique_id=855392376]
 material_override = SubResource("ShaderMaterial_6myli")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_s1thf")
 
-[node name="Head2Tail" type="MeshInstance3D" parent="Effect/Head2" unique_id=163179592]
+[node name="Head2Tail" type="MeshInstance3D" parent="Effect/Head2" unique_id=1160836328]
 material_override = SubResource("ShaderMaterial_u3fwq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_w2qo1")
 
-[node name="Head2Shed" type="GPUParticles3D" parent="Effect/Head2" unique_id=1841115454]
+[node name="Head2Shed" type="GPUParticles3D" parent="Effect/Head2" unique_id=2039441554]
 material_override = SubResource("ShaderMaterial_oe8vr")
 emitting = false
 amount = 22
@@ -415,5 +415,5 @@ draw_pass_1 = SubResource("QuadMesh_21v0y")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1567191745]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=666947802]
 libraries/ = SubResource("AnimationLibrary_55i16")

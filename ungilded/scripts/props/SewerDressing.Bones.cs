@@ -17,7 +17,7 @@ public partial class SewerDressing
 
     private void PlaceBones(Pass pass, List<Vector2I> tiles, Func<DressKind, Vector2I, bool> fits)
     {
-        if (BonePieces.Length == 0 || BoneClusters <= 0) return;
+        if (BonePieces.Length == 0 || BoneClusters <= 0 || Tidy(pass)) return;
         var layout = pass.Layout;
         int seed = layout.Seed;
         var skeletons = pass.Context.Skirt.Plan?.Marks.Where(k => k.Kind == SewerBoard.SkeletonMark)
@@ -87,6 +87,7 @@ public partial class SewerDressing
             float slack = Slack(piece);
             var spot = centre + new Vector3(Mathf.Clamp(offset.X, -slack, slack), 0f, Mathf.Clamp(offset.Y, -slack, slack));
             int turn = (int)(MapHash.Hash01(k, t.X + t.Y, seed + SaltTurn) * 4f);
+            if (FloorClutter.AddModel(_props!, piece, spot, MapHash.Hash01(k, t.X + t.Y, seed + SaltTurn), -toward)) continue;
             if (piece.Flat) FloorClutter.AddDecal(_props!, piece, spot, turn, pass.FloorShade(t), pass.Props.Painter);
             else FloorClutter.AddStanding(_props!, piece, spot, turn % 2 == 1, pass.FloorShade(t), pass.Props.Painter);
         }

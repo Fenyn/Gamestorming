@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_8dn0n"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_2vv3s"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_outer_cloth.res" id="3_dbhau"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8dn0n")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_2vv3s")
+shader_parameter/palette = ExtResource("3_dbhau")
+shader_parameter/shade_steps = null

@@ -141,17 +141,25 @@ static func _parse_exit(h: Dictionary, value: String, line: String, line_no: int
 	var stairs := false
 	var gate := ""
 	var keyed := false
+	var door := ""
+	var door_side := -1
 	var ti := 1
 	while ti < tail.size():
 		if tail[ti] == "stairs":
 			stairs = true
 			ti += 1
+		elif (tail[ti] == "door" or tail[ti] == "hatch") and door == "":
+			door = tail[ti]
+			ti += 1
+			if ti < tail.size() and ScreenText.FACES.has(tail[ti]):
+				door_side = ScreenText.FACES.find(tail[ti])
+				ti += 1
 		elif (tail[ti] == "gate" or tail[ti] == "key") and gate == "" and ti + 1 < tail.size():
 			keyed = tail[ti] == "key"
 			gate = tail[ti + 1]
 			ti += 2
 		else:
-			return ScreenText.fail(line_no, "expected 'exit: <letter> -> <screen>[:<letter>] [stairs] [gate|key <spot>]', got '%s'" % line)
+			return ScreenText.fail(line_no, "expected 'exit: <letter> -> <screen>[:<letter>] [stairs] [door|hatch [n|e|s|w]] [gate|key <spot>]', got '%s'" % line)
 	if gate != "":
 		var gc := gate.find(":")
 		var gate_spot := gate if gc < 0 else gate.substr(gc + 1)
@@ -175,7 +183,7 @@ static func _parse_exit(h: Dictionary, value: String, line: String, line_no: int
 			return ScreenText.fail(line_no, "target exit must be a letter A to Z, got '%s'" % target_exit)
 	if not ScreenText.is_id(target_screen):
 		return ScreenText.fail(line_no, "target screen must use a-z, 0-9 and _, got '%s'" % target_screen)
-	h.exits.append({"id": id, "target_screen": target_screen, "target_exit": target_exit, "stairs": stairs, "gate": gate, "keyed": keyed})
+	h.exits.append({"id": id, "target_screen": target_screen, "target_exit": target_exit, "stairs": stairs, "gate": gate, "keyed": keyed, "door": door, "door_side": door_side})
 	return {}
 
 
@@ -223,10 +231,18 @@ static func _parse_prop(h: Dictionary, value: String, line: String, line_no: int
 	if not pw[0].is_valid_int() or not pw[1].is_valid_int():
 		return ScreenText.fail(line_no, "prop x and y must be integers, got '%s %s'" % [pw[0], pw[1]])
 	var kind := ScreenText.PROP_KINDS.find(pw[2])
+	var detail := ""
 	if kind < 0:
-		return ScreenText.fail(line_no, "prop kind must be skeleton, sigil, sluice or grate, got '%s'" % pw[2])
+		if not ScreenText.is_id(pw[2]) or not ResourceLoader.exists(ScreenText.DETAIL_DIR + pw[2] + ".tscn"):
+			return ScreenText.fail(line_no, "prop kind must be skeleton, sigil, sluice, grate or a scene in %s, got '%s'" % [ScreenText.DETAIL_DIR, pw[2]])
+		kind = ScreenText.DETAIL_KIND
+		detail = pw[2]
 	var side := -1
-	if ScreenText.SIDED_PROPS.has(pw[2]):
+	if kind == ScreenText.DETAIL_KIND and pw.size() == 4:
+		side = ScreenText.FACES.find(pw[3])
+		if side < 0:
+			return ScreenText.fail(line_no, "prop side must be n, e, s or w, got '%s'" % pw[3])
+	elif ScreenText.SIDED_PROPS.has(pw[2]):
 		if pw.size() != 4:
 			return ScreenText.fail(line_no, "prop %s needs a side n, e, s or w" % pw[2])
 		side = ScreenText.FACES.find(pw[3])
@@ -234,7 +250,7 @@ static func _parse_prop(h: Dictionary, value: String, line: String, line_no: int
 			return ScreenText.fail(line_no, "prop side must be n, e, s or w, got '%s'" % pw[3])
 	elif pw.size() != 3:
 		return ScreenText.fail(line_no, "prop %s takes no side" % pw[2])
-	h.props.append({"x": int(pw[0]), "y": int(pw[1]), "kind": kind, "side": side, "line": line_no})
+	h.props.append({"x": int(pw[0]), "y": int(pw[1]), "kind": kind, "detail": detail, "side": side, "line": line_no})
 	return {}
 
 

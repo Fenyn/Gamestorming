@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/ChangeShapeSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/brawl_room.tscn" id="room"]
+
+[node name="SmallShapeSpike" type="Node"]
+script = ExtResource("spike")
+RoomScene = ExtResource("room")
+Changes = PackedStringArray("Cacodaemon/lizard/Jaws", "Cacodaemon/octopus/Tentacle", "Cacodaemon/scorpion/Pincer", "Cassisian/dog/Jaws", "Cassisian/fish/Headbutt")

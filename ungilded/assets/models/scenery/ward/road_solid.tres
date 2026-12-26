@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ward_far_haze.gdshader" id="1_71jjb"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_gate.res" id="2_os6ai"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_71jjb")
+shader_parameter/atlas = ExtResource("2_os6ai")
+shader_parameter/fog_colour = null
+shader_parameter/from = null
+shader_parameter/reach = 23.0
+shader_parameter/haze = 0.56
+shader_parameter/shine = 0.0
+shader_parameter/soot = 0.5
+shader_parameter/middle = null

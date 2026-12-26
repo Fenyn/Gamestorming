@@ -22,17 +22,17 @@ public partial class MonsterPoolSpriteSpike : SpikeBase
         (EncounterTables.HalflingStreetWatcher, "pan", 4),
         (EncounterTables.SewerOoze, "rest", 3),
         (EncounterTables.Compsognathus, "rest", 2),
-        (EncounterTables.Grindylow, "spear", 3),
+        (EncounterTables.Grindylow, "spear", 8),
         (EncounterTables.Homunculus, "rest", 2),
-        (EncounterTables.Eagle, "rest", 2),
-        (EncounterTables.Bloodseeker, "rest", 2),
+        (EncounterTables.Eagle, "rest", 6),
+        (EncounterTables.Bloodseeker, "rest", 4),
         (EncounterTables.Sprigjack, "rest", 2),
-        (EncounterTables.AzarketiCrabCatcher, "dagger_cage", 3),
+        (EncounterTables.AzarketiCrabCatcher, "dagger_cage", 5),
         (EncounterTables.GiantCentipede, "rest", 2),
         (EncounterTables.CrawlingHand, "rest", 2),
-        (EncounterTables.FlashBeetle, "rest", 3),
+        (EncounterTables.FlashBeetle, "rest", 5),
         (EncounterTables.AnimatedBroom, "rest", 2),
-        (EncounterTables.ZombieShambler, "shirt_grey", 4),
+        (EncounterTables.ZombieShambler, "stand", 7),
     };
 
     protected override Task RunSpikeAsync(DataManager data)

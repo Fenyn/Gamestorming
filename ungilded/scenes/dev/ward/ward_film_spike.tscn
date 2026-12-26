@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/WardFilmSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="2_field"]
+
+[node name="WardFilmSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+Walk = PackedStringArray("w4_loft 0 0 1.5", "w4_loft 0 2 1", "w4_loft 3 2 0.3", "w4_loft -> w2_tavern:C", "w2_tavern 3 5 1.5", "w2_tavern 4 3 0.8", "w2_tavern 1 1 0.3", "w2_tavern -> w1_ward:A", "w1_ward 23 11 2", "w1_ward 23 21 0.5", "w1_ward turn 11", "w1_ward 12 22", "w1_ward 9 11 1.5", "w1_ward 14 22", "w1_ward 30 22", "w1_ward 34 18 3", "w1_ward 34 24", "w1_ward 34 32 3")
+Doors = PackedStringArray("w2_tavern 1 5 1", "w2_tavern 0 4", "w2_tavern -> w5_store:A", "w5_store 2 3 1.5", "w5_store 1 0", "w5_store -> w2_tavern:B", "w2_tavern 1 2", "w2_tavern -> w4_loft:A", "w4_loft 1 2 1", "w4_loft -> w1_ward:B", "w1_ward 9 11 1", "w1_ward -> w3_forge:A", "w3_forge 4 4 1.5", "w3_forge 5 1 1", "w3_forge -> w1_ward:B", "w1_ward 9 10 1", "w1_ward 14 22", "w1_ward 21 26 1", "w1_ward -> w6_washhouse:A", "w6_washhouse 3 1 1", "w6_washhouse 1 1 1.5", "w6_washhouse 4 1", "w6_washhouse -> w1_ward:E", "w1_ward 22 25 1.5", "w1_ward 23 22", "w1_ward 33 22", "w1_ward 33 18", "w1_ward 34 15 1.5", "w1_ward -> w7_chapel:A", "w7_chapel 0 3 1.5", "w7_chapel 0 5", "w7_chapel -> w1_ward:F", "w1_ward 34 15", "w1_ward 34 17 1.5")
+ShotDirectory = "res://dev_shots"

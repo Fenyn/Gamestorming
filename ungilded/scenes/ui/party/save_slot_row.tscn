@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/SaveSlotRow.cs" id="1_row"]
+
+[node name="SaveSlotRow" type="Button"]
+custom_minimum_size = Vector2(0, 92)
+focus_mode = 0
+theme_type_variation = &"PartyRow"
+script = ExtResource("1_row")
+Look = "PartyRow"
+
+[node name="Slot" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 88.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_type_variation = &"PartySlot"
+
+[node name="Number" type="Label" parent="Slot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyName"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 108.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Place" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyCount"
+
+[node name="When" type="Label" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartySmall"

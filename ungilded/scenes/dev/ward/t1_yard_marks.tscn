@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+; The test yard: a Friend to meet, a Cleric on a path, a Warden, a barrel to look at, and a door that shuts after the theft.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="DialogueLine0"]
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="DialogueSequence1"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="TalkEntry2"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="ward_person3"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/cleric/sprite.tres" id="sprite4"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/garrison_halberd/sprite.tres" id="sprite5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_barrel.res" id="rooms_rooms_barrel6"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="ward_thing7"]
+[ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="DoorHours8"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ward_turn_back.tscn" id="turn_back"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Cleric, first talk. The Friend gets the lantern."
+Speaker = "The Cleric"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r0")])
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r1")
+Marks = "test_lantern"
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Cleric, after the lantern."
+Speaker = "The Cleric"
+
+[sub_resource type="Resource" id="r4"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r3")])
+
+[sub_resource type="Resource" id="r5"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r4")
+After = "test_lantern"
+
+[sub_resource type="Resource" id="r6"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Cleric, after the theft."
+Speaker = "The Cleric"
+
+[sub_resource type="Resource" id="r7"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r6")])
+
+[sub_resource type="Resource" id="r8"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r7")
+After = "test_taken"
+
+[sub_resource type="Resource" id="r9"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Friend, first talk."
+Speaker = "The Friend"
+
+[sub_resource type="Resource" id="r10"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r9")])
+
+[sub_resource type="Resource" id="r11"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r10")
+
+[sub_resource type="Resource" id="r12"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Friend, outside. The Friend joins."
+Speaker = "The Friend"
+
+[sub_resource type="Resource" id="r13"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r12")])
+
+[sub_resource type="Resource" id="r14"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r13")
+After = "test_lantern"
+Marks = "test_friend"
+
+[sub_resource type="Resource" id="r15"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Warden."
+Speaker = "The Warden"
+
+[sub_resource type="Resource" id="r16"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r15")])
+
+[sub_resource type="Resource" id="r17"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r16")
+
+[sub_resource type="Resource" id="r18"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Barrel."
+IsNarration = true
+
+[sub_resource type="Resource" id="r19"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r18")])
+
+[sub_resource type="Resource" id="r20"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r19")
+
+[sub_resource type="Resource" id="r21"]
+script = ExtResource("DialogueLine0")
+Text = "[placeholder] Friend, at the shut door."
+Speaker = "The Friend"
+
+[sub_resource type="Resource" id="r22"]
+script = ExtResource("DialogueSequence1")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine0")]([SubResource("r21")])
+
+[sub_resource type="Resource" id="r23"]
+script = ExtResource("TalkEntry2")
+Sequence = SubResource("r22")
+
+[node name="Landmarks" type="Node3D"]
+
+
+[node name="Stop1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6.5)
+
+[node name="Stop2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 6.5)
+
+[node name="Way1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.75, 8.5)
+
+[node name="Way2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.75, 8.5)
+
+[node name="Cleric" parent="." node_paths=PackedStringArray("Path") instance=ExtResource("ward_person3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6.5)
+PersonId = &"cleric"
+Facing = Vector2(1, 0)
+Talks = [SubResource("r2"), SubResource("r5"), SubResource("r8")]
+Definition = ExtResource("sprite4")
+Path = [NodePath("../Stop1"), NodePath("../Stop2")]
+
+[node name="Friend" parent="." node_paths=PackedStringArray("MovesAlong") instance=ExtResource("ward_person3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 3.5)
+PersonId = &"friend"
+Facing = Vector2(-1, 0)
+Talks = [SubResource("r11"), SubResource("r14")]
+HeroId = &"friend"
+MovesAfter = "test_lantern"
+MovesAlong = [NodePath("../Way1"), NodePath("../Way2")]
+MovedFacing = Vector2(-1, 0)
+
+[node name="Warden" parent="." instance=ExtResource("ward_person3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.25, 9.5)
+PersonId = &"warden"
+Facing = Vector2(-1, 0)
+Talks = [SubResource("r17")]
+Definition = ExtResource("sprite5")
+IdleClip = &"stand"
+
+[node name="Barrel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.25, 9.5)
+mesh = ExtResource("rooms_rooms_barrel6")
+
+[node name="BarrelLook" parent="." instance=ExtResource("ward_thing7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.25, 9.5)
+PersonId = &"barrellook"
+Talks = [SubResource("r20")]
+
+[node name="TurnBackView" type="Marker3D" parent="."]
+transform = Transform3D(0.83205, -0.14825, 0.53452, 0, 0.96362, 0.26726, -0.5547, -0.22237, 0.80178, 13, 6.5, 15)
+
+[node name="TurnBack" parent="." node_paths=PackedStringArray("View") instance=ExtResource("turn_back")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.5, 10.5)
+BackWay = Vector2(0, -1)
+View = NodePath("../TurnBackView")
+ViewFov = 45.0
+ReachSize = Vector3(3, 1, 1)
+
+[node name="TurnBackPlain" parent="." instance=ExtResource("turn_back")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 1.5, 10.5)
+BackWay = Vector2(0, -1)
+ReachSize = Vector3(1.8, 1, 1)
+
+[node name="DoorBHours" type="Node" parent="."]
+script = ExtResource("DoorHours8")
+Exit = "B"
+ShutsAfter = "test_taken"
+ShutTalks = [SubResource("r23")]

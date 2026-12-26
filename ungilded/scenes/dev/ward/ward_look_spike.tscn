@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+; One look at the ward code in the game: talk, look, doors, the Friend joining, the strongbox, save and load, an older save, the sewer start.
+
+[ext_resource type="Script" path="res://scripts/dev/WardLookSpike.cs" id="WardLookSpike0"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/ward_test_prologue.tscn" id="ward_test_prologue1"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="prologue2"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="ward_field3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/plank_bridge.res" id="plank_bridge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_5a.res" id="washing_line_5a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_4a.res" id="washing_line_4a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/hoist.res" id="hoist"]
+
+[node name="WardLookSpike" type="Node"]
+script = ExtResource("WardLookSpike0")
+WardScene = ExtResource("ward_test_prologue1")
+PrologueScene = ExtResource("prologue2")
+WardField = ExtResource("ward_field3")
+StreetProps = Dictionary[String, Mesh]({
+"plank_bridge": ExtResource("plank_bridge"),
+"washing_line_5a": ExtResource("washing_line_5a"),
+"washing_line_4a": ExtResource("washing_line_4a"),
+"hoist": ExtResource("hoist")
+})

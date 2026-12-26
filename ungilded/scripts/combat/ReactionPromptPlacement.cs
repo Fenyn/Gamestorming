@@ -5,14 +5,13 @@ using Godot;
 namespace Ungilded.Combat;
 
 /// <summary>Keeps the reaction prompt beside the creature that set it off, every frame, with the
-/// pointer at it. The box never covers the reactor and keeps off the HUD panels, the combat log
-/// and the roll banner where it can. With the creature off screen the box sits beside the reactor;
+/// pointer at it. The box never covers the reactor and keeps off the HUD panels and the
+/// roll banner where it can. With the creature off screen the box sits beside the reactor;
 /// with neither on screen it docks at the bottom centre, above the roll panel.</summary>
 public partial class ReactionPromptPlacement : Node
 {
     [Export] public ReactionPromptPanel Prompt { get; set; } = null!;
     [Export] public HudRoot Hud { get; set; } = null!;
-    [Export] public CombatLogPanel Log { get; set; } = null!;
     [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
     [Export] public DiceRollPanel Dice { get; set; } = null!;
     [Export] public OrbitCameraRig CameraRig { get; set; } = null!;
@@ -46,7 +45,6 @@ public partial class ReactionPromptPlacement : Node
             return;
         }
         Geometry.HudPanels(_panels);
-        if (Log.IsVisibleInTree()) _panels.Add(Log.ShownRect);
         if (HeroFaces.IsVisibleInTree()) _panels.Add(HeroFaces.GetGlobalRect());
         if (Dice.IsVisibleInTree()) _panels.Add(Dice.GetGlobalRect());
         _keepOff.Clear();

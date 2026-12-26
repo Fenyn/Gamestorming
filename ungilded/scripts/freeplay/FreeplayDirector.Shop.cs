@@ -49,6 +49,11 @@ public partial class FreeplayDirector
                         deck == null ? ["Playing-card deck"] : [], () => Session.BuyDeckRune(hero.Id),
                         "Etch a potency or striking rune on a carried deck. Its cards share the rune."));
             }
+            foreach (var (mount, animal) in FreeplayMounts.For(Ungilded.Autoload.DataManager.Instance, hero))
+                choices.Add(new(mount.Kind, animal.CreatureName, mount.Gold, "", [], () => Session.BuyMount(hero.Id, mount.Kind),
+                    $"{animal.StatBlock.MaxHP} HP, Speed {animal.StatBlock.SpeedInFeet} feet. {hero.Name} starts each fight on its back. It takes one action for each Command an Animal."
+                        + (mount.Trained ? "" : " It panics when a fight begins or it is attacked, and runs until its rider commands it."),
+                    Session.Run.Mounts.GetValueOrDefault(hero.Id)?.Kind == mount.Kind));
             var weapon = hero.Equipment.MainHandWeapon;
             choices.Add(new("off-hand", "Off-hand dagger", WeaponCost, "dagger",
                 weapon?.Hands == HandRequirement.TwoHands ? ["One free hand"] : [], () => Session.BuyOffHand(hero.Id),

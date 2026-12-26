@@ -716,3 +716,22 @@ burrow earth burrow_run - trail -
 divine-weapon spirit winged_blade - self -
 lightning-swap steel quick_swap - self -
 scoundrels-surprise silk:2a1c34,5c4470,a48cb8 mask_off - self -
+# Riding and lurking (set 77)
+buck earth buck_off - self -
+hippocampus:buck water buck_off - self -
+witchwarg:buck frost buck_off - self -
+riding-dog:buck hide:2a2830,6c6a74,c8c4c0 buck_off - self -
+dire-wolf:buck hide:2c2c2c,747068,c4c0ac buck_off - self -
+goblin-dog:buck hide:3a2428,8c5c58,d89890 buck_off - self -
+juke hide:3a2428,8c5c58,d89890 tail_feint - self -
+assisted-mount light wing_stair - self -
+phantom-mount spirit grave_steed - tile -
+shape-ice frost ice_shaped - tile emanation1
+deep-plunge water undertow - self -
+descend-on-a-web silk web_line - self -
+spring-upon-prey hide:3a2018,8c5c44,d8b48c tarantula_grip - hit -
+spring-upon-prey+ earth clawfall - trail -
+shamble vine bough_shove - hit - cracks
+shamble+ vine:1c2c14,5c7430,b8b858 heap_wakes - self -
+tree-meld wood:2e1c12,74482a,b07c4c bark_closes - self -
+object-meld marble:34302a,78726a,b0a89a stone_closes - self -

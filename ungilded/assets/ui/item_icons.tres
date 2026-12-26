@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ItemIconCatalog" load_steps=18 format=3]
+[gd_resource type="Resource" script_class="ItemIconCatalog" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ItemIconCatalog.cs" id="1"]
 [ext_resource type="Texture2D" path="res://assets/icons/equipment/longsword.png" id="longsword"]
@@ -26,10 +26,14 @@
 [ext_resource type="Texture2D" path="res://assets/icons/equipment/elixir.png" id="elixir"]
 [ext_resource type="Texture2D" path="res://assets/icons/equipment/acid.png" id="acid"]
 [ext_resource type="Texture2D" path="res://assets/icons/equipment/vial.png" id="vial"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/flurry-of-blows.png" id="unarmed"]
+[ext_resource type="Texture2D" path="res://assets/icons/abilities/administer-first-aid.png" id="treat-wounds"]
 
 [resource]
 script = ExtResource("1")
 Icons = Dictionary[String, Texture2D]({
+"unarmed": ExtResource("unarmed"),
+"treat-wounds": ExtResource("treat-wounds"),
 "acid-flask-lesser": ExtResource("acid"),
 "elixir-of-life-lesser": ExtResource("elixir"),
 "elixir-of-life-minor": ExtResource("elixir"),
@@ -59,6 +63,7 @@ Icons = Dictionary[String, Texture2D]({
 "staff": ExtResource("staff"),
 "Kf4eJEXnFPuAsseP": ExtResource("chain-mail"),
 "chain-mail": ExtResource("chain-mail"),
+"scale-mail": ExtResource("chain-mail"),
 "4tIVTg9wj56RrveA": ExtResource("leather-armor"),
 "leather-armor": ExtResource("leather-armor"),
 "r0ifJfoz8aqf0mwk": ExtResource("breastplate"),

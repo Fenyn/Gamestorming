@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using PF2e.Data;
 using Ungilded.Content;
 using Ungilded.Data;
+using Ungilded.Props;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.World;
@@ -22,6 +24,10 @@ namespace Ungilded.World;
 public partial class FieldSegment
 {
     [Export] public PackedScene? RoamerScene { get; set; }
+
+    /// <summary>The branch a sleeper hangs from, by "screen:roamer": the middle of the branch in the map's own metres. The tree is in the
+    /// map's landmarks or details, so a tree that moves takes a new point here.</summary>
+    [Export] public Godot.Collections.Dictionary<string, Vector3> Perches { get; set; } = new();
 
     /// <summary>Metres from the party within which a roamer is startled after a resume.</summary>
     [Export] public float RoamerStartleMetres { get; set; } = 4f;
@@ -51,10 +57,11 @@ public partial class FieldSegment
         {
             if (def.Roamers.Count == 0) continue;
             var barred = RoamerGround.Barred(Plan, id);
+            var chests = def.Spots.Where(s => s.Kind == StorySpotKind.Chest).SelectMany(RoamerGround.SpotTiles).Select(t => Plan.Global(id, t)).ToHashSet();
             foreach (var mark in def.Roamers)
             {
                 if (State.BeatenRoamers.Contains((id, mark.Id))) continue;
-                yield return SpriteReady(FaceOf(id, mark));
+                if (MadeRooms == null) yield return SpriteReady(FaceOf(id, mark));
                 string screen = id;
                 var roamer = RoamerScene.Instantiate<FieldRoamer>();
                 roamer.Name = $"{id}_{mark.Id}";
@@ -62,17 +69,25 @@ public partial class FieldSegment
                 roamer.Id = mark.Id;
                 roamer.Table = mark.Table;
                 roamer.Range = mark.Range;
+                roamer.Temper = RoamerTables.TemperOf(mark.Table);
+                // A sleeper may lie by a chest, so the chest does not hide the party from it.
+                bool guards = roamer.Temper.Nature == RoamerNature.Sleeps;
                 roamer.Home = Plan.Global(id, mark.Tile);
                 roamer.Ground = Ground;
                 roamer.Leader = _leader;
                 roamer.CollisionMask = PartyLayers;
-                roamer.IsOpen = tile => !barred.Contains(tile) && OpenFor(screen, tile);
+                roamer.IsOpen = tile => (!barred.Contains(tile) || guards && chests.Contains(tile)) && !_solid.Contains(tile) && OpenFor(screen, tile);
                 roamer.Touched += OnRoamerTouched;
                 int seed = State.SeedFor(id, mark.Id);
                 roamer.Fight = FightOf(id, mark);
-                roamer.FaceCreature = RoamerTables.Strongest(roamer.Fight.Creatures);
+                roamer.FaceCreature = MadeRooms == null ? RoamerTables.Strongest(roamer.Fight.Creatures) : roamer.Fight.Creatures[0];
+                if (Perches.TryGetValue($"{id}:{mark.Id}", out var perch) && _screens.TryGetValue(id, out var stand))
+                {
+                    roamer.Perch = perch += stand.GlobalPosition;
+                    roamer.PerchTree = Below<TreeProp>(stand).MinBy(tree => tree.GlobalPosition.DistanceSquaredTo(perch));
+                }
                 RoamerLayer.AddChild(roamer);
-                roamer.Spawn(TileCentre(id, mark.Tile), FacingOf(def), FaceSprite(roamer.FaceCreature), seed);
+                roamer.Spawn(TileCentre(id, mark.Tile), FacingOf(def), MadeRooms == null ? FaceSprite(roamer.FaceCreature) : MadeRooms.SpriteOf(roamer.Fight), seed);
                 _roamers.Add(roamer);
             }
         }
@@ -81,7 +96,7 @@ public partial class FieldSegment
 
     /// <summary>The fight the roamer of <paramref name="mark"/> stands for: the same each time for its seed.</summary>
     private FieldEncounter FightOf(string id, ScreenRoamerData mark) =>
-        FieldEncounter.Roll(id, mark.Id, mark.Table, State.SeedFor(id, mark.Id));
+        MadeRooms != null ? MadeRooms.FightOf(id, mark) : FieldEncounter.Roll(id, mark.Id, mark.Table, State.SeedFor(id, mark.Id));
 
     private string FaceOf(string id, ScreenRoamerData mark) => RoamerTables.Strongest(FightOf(id, mark).Creatures);
 
@@ -89,7 +104,8 @@ public partial class FieldSegment
     private bool OpenFor(string screen, PF2eVec global)
     {
         var merged = Plan.Merged(global);
-        return Plan.Layout.IsInBounds(merged.x, merged.y) && Plan.IsFloor(global) && Plan.RoomAt(global) == screen;
+        return Plan.Layout.IsInBounds(merged.x, merged.y) && Plan.IsFloor(global) && Plan.RoomAt(global) == screen
+            && MadeRooms?.CanStand(screen, merged) != false;
     }
 
     /// <summary>The way a fresh roamer faces: into the screen from its start exit.</summary>

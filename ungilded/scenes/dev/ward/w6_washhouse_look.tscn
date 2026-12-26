@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; One look at the washhouse in the game: the party walks to each place and the view turns round in the middle.
+
+[ext_resource type="Script" path="res://scripts/dev/WardMapSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/w6_washhouse_field.tscn" id="field"]
+
+[node name="WardWashhouseLook" type="Node"]
+script = ExtResource("spike")
+FieldScene = ExtResource("field")
+Places = PackedStringArray("wash_ladder", "wash_trough", "wash_door", "wash_middle")
+PlaceTiles = Array[Vector2i]([Vector2i(180, 0), Vector2i(180, 1), Vector2i(184, 1), Vector2i(182, 1)])
+TurnedPlaces = PackedStringArray("wash_middle")
+ShotDirectory = "res://dev_shots"

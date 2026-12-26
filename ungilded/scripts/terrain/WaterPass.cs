@@ -61,6 +61,14 @@ internal static class WaterPass
         (int nx, int ny) = LayoutQueries.Step(x, y, dir);
         if (!layout.IsInBounds(nx, ny) || layout.GetTile(nx, ny) != TileRole.Water) return;
         (int thisA, int thisB) = corners.EdgeCorners(dir);
+        AddFall(ctx, x, y, dir, thisA, thisB);
+    }
+
+    /// <summary>The riser itself, from a surface at <paramref name="thisA"/> and <paramref name="thisB"/> on this
+    /// edge to the water tile beyond it.</summary>
+    internal static void AddFall(TerrainBuildContext ctx, int x, int y, CardinalDirection dir, int thisA, int thisB)
+    {
+        var layout = ctx.Layout;
         (int lowerA, int lowerB) = LayoutQueries.NeighborEdgeHeights(layout, x, y, dir);
         if (thisA <= lowerA && thisB <= lowerB) return;
         int bottomA = thisA > lowerA ? lowerA - TerrainMeshBuilder.WaterWallDepth : thisA;

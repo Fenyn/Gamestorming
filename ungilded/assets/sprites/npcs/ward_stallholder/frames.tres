@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_1.png" id="work_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_2.png" id="work_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_3.png" id="work_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_4.png" id="work_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_5.png" id="work_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_6.png" id="work_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_7.png" id="work_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_8.png" id="work_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_9.png" id="work_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_10.png" id="work_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_stallholder/work_11.png" id="work_11"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.60, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.40, "texture": ExtResource("stand_3")}, {"duration": 2.60, "texture": ExtResource("stand_4")}, {"duration": 2.40, "texture": ExtResource("stand_5")}, {"duration": 1.20, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}, {"duration": 2.20, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.80, "texture": ExtResource("work_1")}, {"duration": 1.40, "texture": ExtResource("work_2")}, {"duration": 1.00, "texture": ExtResource("work_3")}, {"duration": 3.40, "texture": ExtResource("work_4")}, {"duration": 1.80, "texture": ExtResource("work_5")}, {"duration": 1.60, "texture": ExtResource("work_6")}, {"duration": 1.60, "texture": ExtResource("work_7")}, {"duration": 2.80, "texture": ExtResource("work_8")}, {"duration": 1.10, "texture": ExtResource("work_9")}, {"duration": 1.60, "texture": ExtResource("work_10")}, {"duration": 1.30, "texture": ExtResource("work_11")}],
+"loop": true,
+"name": &"work",
+"speed": 10.0
+}]

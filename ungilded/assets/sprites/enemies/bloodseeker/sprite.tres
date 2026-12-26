@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/base.png" id="2_base"]
@@ -6,9 +6,75 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_17.png" id="idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_18.png" id="idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_19.png" id="idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_20.png" id="idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_21.png" id="idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_22.png" id="idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_23.png" id="idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_24.png" id="idle_24"]
+[ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_1.png" id="legs_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_2.png" id="legs_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3.png" id="legs_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_4.png" id="legs_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_5.png" id="legs_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_1.png" id="drink_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_2.png" id="drink_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_3.png" id="drink_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_4.png" id="drink_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_5.png" id="drink_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_12.png" id="walk_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 33.3333
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -19,16 +85,81 @@ animations = [{
 "name": &"hurt",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("2_base")}],
+"frames": [
+{"duration": 1.0, "texture": ExtResource("idle_1")},
+{"duration": 1.0, "texture": ExtResource("idle_2")},
+{"duration": 1.0, "texture": ExtResource("idle_3")},
+{"duration": 1.0, "texture": ExtResource("idle_4")},
+{"duration": 1.0, "texture": ExtResource("idle_5")},
+{"duration": 1.0, "texture": ExtResource("idle_6")},
+{"duration": 1.0, "texture": ExtResource("idle_7")},
+{"duration": 1.0, "texture": ExtResource("idle_8")},
+{"duration": 1.0, "texture": ExtResource("idle_9")},
+{"duration": 1.0, "texture": ExtResource("idle_10")},
+{"duration": 1.0, "texture": ExtResource("idle_11")},
+{"duration": 1.0, "texture": ExtResource("idle_12")},
+{"duration": 1.0, "texture": ExtResource("idle_13")},
+{"duration": 1.0, "texture": ExtResource("idle_14")},
+{"duration": 1.0, "texture": ExtResource("idle_15")},
+{"duration": 1.0, "texture": ExtResource("idle_16")},
+{"duration": 1.0, "texture": ExtResource("idle_17")},
+{"duration": 1.0, "texture": ExtResource("idle_18")},
+{"duration": 1.0, "texture": ExtResource("idle_19")},
+{"duration": 1.0, "texture": ExtResource("idle_20")},
+{"duration": 1.0, "texture": ExtResource("idle_21")},
+{"duration": 1.0, "texture": ExtResource("idle_22")},
+{"duration": 1.0, "texture": ExtResource("idle_23")},
+{"duration": 1.0, "texture": ExtResource("idle_24")}
+],
 "loop": true,
 "name": &"rest",
-"speed": 1.0
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("legs_1")},
+{"duration": 0.8, "texture": ExtResource("legs_2")},
+{"duration": 1.5, "texture": ExtResource("legs_3")},
+{"duration": 1.2, "texture": ExtResource("legs_4")},
+{"duration": 0.4, "texture": ExtResource("legs_5")}
+],
+"loop": false,
+"name": &"legs",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("drink_1")},
+{"duration": 1.8, "texture": ExtResource("drink_2")},
+{"duration": 2.6, "texture": ExtResource("drink_3")},
+{"duration": 2.4, "texture": ExtResource("drink_4")},
+{"duration": 0.4, "texture": ExtResource("drink_5")}
+],
+"loop": false,
+"name": &"drink",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_legs"]
+script = ExtResource("clip_script")
+Keys = Array[String](["barbed-leg"])
+Animation = &"legs"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_drink"]
+script = ExtResource("clip_script")
+Keys = Array[String](["blood-drain"])
+Animation = &"drink"
+ImpactFrame = 1
 
 [resource]
 script = ExtResource("1_script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_legs"), SubResource("Clip_drink")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveRisePixels = 1
+AttackAnimation = &"legs"
+AttackImpactFrame = 2
+AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.012
 FootMarginPixels = 4.0

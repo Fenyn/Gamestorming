@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+; The Player's loft: no daylight but what the skylight and the window let in, and black round the room. The ambient
+; light is in the room's own scene (RoomAmbient in loft_room.tscn), so the land outside gets none.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/ward.tscn" id="ward"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0, 0, 0, 1)
+ambient_light_energy = 0.0
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 0.95
+
+[sub_resource type="CameraAttributesPractical" id="camera"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/vignette_strength = 0.3
+shader_parameter/vignette_radius = 0.65
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[node name="WardLoftLook" instance=ExtResource("ward")]
+SpriteTint = Color(1, 1, 1, 1)
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("environment")
+camera_attributes = SubResource("camera")
+
+[node name="KeyLight" parent="." index="1"]
+visible = false
+light_energy = 0.0
+
+[node name="SkyLight" parent="." index="3"]
+visible = false
+light_energy = 0.0
+
+[node name="Overlay" parent="Post" index="0"]
+material = SubResource("post_material")

@@ -75,17 +75,27 @@ __pycache__/
 /ungilded/dev_shots
 # Test scripts stay local, apart from those already tracked and the ones named here, which tracked scenes or code need.
 /ungilded/scripts/dev/*
+!/ungilded/scripts/dev/BrawlAbilities.cs*
+!/ungilded/scripts/dev/BrawlFightPanel.cs*
+!/ungilded/scripts/dev/BrawlRoom.cs*
+!/ungilded/scripts/dev/BrawlRoster.cs*
+!/ungilded/scripts/dev/BrawlSetupPanel.cs*
+!/ungilded/scripts/dev/BrawlTrigger*.cs*
 !/ungilded/scripts/dev/CombatSmokeSpike.Pushed.cs*
+!/ungilded/scripts/dev/CourtPlay.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.ActionClip.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.AtEase.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.HurtClip.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.LanternHand.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.Outfit.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.ThrowClip.cs*
+!/ungilded/scripts/dev/ScreenPicture.cs*
 !/ungilded/scripts/dev/ScreenPlanSpike.Gates.cs*
 !/ungilded/scripts/dev/SpellVfxRange.Auras.cs*
 !/ungilded/scripts/dev/SpellVfxRange.Hd.cs*
 !/ungilded/scripts/dev/SpellVfxRange.Monsters.cs*
+!/ungilded/scripts/dev/WardJump.cs*
+!/ungilded/scripts/dev/WardPlay.cs*
 /ungilded/**/*.bak
 
 # --- zenith ---
@@ -123,5 +133,3 @@ __pycache__/
 
 # In-game bug reports (godot-base/addons/bug_reporter)
 .bug-inbox/
-*.import
-*.uid

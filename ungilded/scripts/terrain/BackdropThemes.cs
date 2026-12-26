@@ -16,7 +16,7 @@ public enum BackdropParticleKind
 /// <summary>One tile-decor sprite: art path under assets/sprites/decor/, its pick weight inside its
 /// list, and its world height in metres. <paramref name="Flat"/> lays the sprite on the tile surface
 /// instead of billboarding it (flower patches).</summary>
-public readonly record struct DecorDef(string Texture, float Weight, float Height, bool Flat = false);
+public readonly record struct DecorDef(string Texture, float Weight, float Height, bool Flat = false, bool Bones = false);
 
 /// <summary>The two scatter lists <see cref="TileDecor"/> draws from: one for ordinary ground, one
 /// for difficult terrain, where the denser scrub is what makes the movement penalty visible.</summary>
@@ -25,6 +25,10 @@ public sealed record DecorSet
     public required DecorDef[] Ground { get; init; }
 
     public required DecorDef[] Difficult { get; init; }
+
+    /// <summary>What floats on deep water and what grows in the shallows; empty for bare water.</summary>
+    public DecorDef[] Deep { get; init; } = [];
+    public DecorDef[] Shallow { get; init; } = [];
 }
 
 /// <summary>
@@ -58,6 +62,10 @@ public sealed record BackdropThemeDefinition
     /// <summary>Mote colour; alpha is the mote opacity.</summary>
     public MapColor MoteColor { get; init; }
     public int MoteCount { get; init; } = 12;
+
+    /// <summary>How much brighter than the ground behind it a mote is, 1 for no more. Above 1 it takes the place of
+    /// <see cref="MoteColor"/>, and no mote shows over black.</summary>
+    public float MoteGain { get; init; } = 1f;
     public float OutskirtsMistOpacity { get; init; }
     public MapColor OutskirtsMistColor { get; init; }
 
@@ -80,6 +88,15 @@ public sealed record BackdropThemeDefinition
 
     /// <summary>Open-ground decor chance as a multiple of <see cref="TileDecor"/>'s base scatter.</summary>
     public float DecorDensity { get; init; } = 1f;
+
+    /// <summary>Scatter <see cref="Decor"/> on bare stone too, for a biome whose ground is rock.</summary>
+    public bool DecorOnStone { get; init; }
+
+    /// <summary>What stands on a square that holds a room feature, or null for a biome without authored rooms.</summary>
+    public IReadOnlyDictionary<SquareFeature, FeatureLook>? Features { get; init; }
+
+    /// <summary>The decor and feature props take the scene's light, for a biome that is dark between its lights.</summary>
+    public bool LitProps { get; init; }
 
     /// <summary>True when this biome's Wall tiles are TREES: the renderer flattens them to their
     /// ground elevation and stands a billboard tree prop on each (<see cref="TreeWalls"/>), instead
@@ -181,6 +198,7 @@ public static class BackdropThemes
         OutskirtsMistColor = new(0.48f, 0.57f, 0.53f),
         Decor = ForestDecor,
         DecorDensity = 1.8f,
+        Features = RoomBackdrops.Forest,
         WallsAreTrees = true,
         // Surfaces mirror the forest biome's own defaults (Grass / Dirt / Dirt), so a synthesized
         // patch outside the board is made of the same material as one inside it.
@@ -219,6 +237,8 @@ public static class BackdropThemes
         // never slices the wall faces.
         OutskirtsMistHeight = 2.15f,
         OutskirtsMistSpacing = 1.2f,
+        LitProps = true,
+        Features = RoomBackdrops.Sewer,
         // Surfaces mirror the sewer biome's defaults (Stone / Mud / Stone).
         Skirt = new SkirtStyle
         {
@@ -241,6 +261,13 @@ public static class BackdropThemes
         {
             [Forest.BiomeId] = Forest,
             [Sewer.BiomeId] = Sewer,
+            [RoomBackdrops.Cave.BiomeId] = RoomBackdrops.Cave,
+            [RoomBackdrops.Snow.BiomeId] = RoomBackdrops.Snow,
+            [RoomBackdrops.Crypt.BiomeId] = RoomBackdrops.Crypt,
+            [RoomBackdrops.Swamp.BiomeId] = RoomBackdrops.Swamp,
+            [RoomBackdrops.Desert.BiomeId] = RoomBackdrops.Desert,
+            [RoomBackdrops.Tomb.BiomeId] = RoomBackdrops.Tomb,
+            [WardTheme.Ward.BiomeId] = WardBackdrop.Ward,
         };
 
     /// <summary>

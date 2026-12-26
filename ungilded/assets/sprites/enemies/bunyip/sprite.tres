@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=40 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=49 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -35,9 +35,33 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/seal_5.png" id="seal_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/seal_6.png" id="seal_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/seal_7.png" id="seal_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bunyip/walk_9.png" id="walk_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 25.0000
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -130,6 +154,8 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shout"), SubResource("Clip_folktale"), SubResource("Clip_seal")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.4189
 AttackAnimation = &"attack"
 AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")

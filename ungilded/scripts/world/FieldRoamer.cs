@@ -14,7 +14,8 @@ namespace Ungilded.World;
 /// then draws it into a chase; its body touching the leader's raises <see cref="Touched"/> once. The
 /// host wires <see cref="ScreenId"/>, <see cref="Id"/>, <see cref="Table"/>, <see cref="IsOpen"/>,
 /// <see cref="Ground"/> and <see cref="Leader"/>, freezes it with the party and startles it after a
-/// fight so the party has time to step away. The behaviour is in FieldRoamer.Wander.cs.
+/// fight so the party has time to step away. The behaviour is in FieldRoamer.Wander.cs, and that of one that warns or
+/// sleeps (<see cref="Temper"/>) in FieldRoamer.Temper.cs, and that of one that hangs from a branch in FieldRoamer.Roost.cs.
 /// </summary>
 public partial class FieldRoamer : Area3D
 {
@@ -31,6 +32,22 @@ public partial class FieldRoamer : Area3D
 
     /// <summary>Distance, metres, past which a chase ends.</summary>
     [Export] public float LoseMetres { get; set; } = 7f;
+
+    /// <summary>Distance, metres, within which one that warns stops and faces a leader in sight, and past which, with
+    /// <see cref="CalmMetres"/> more, it calms down.</summary>
+    [Export] public float WarnMetres { get; set; } = 6f;
+    [Export] public float CalmMetres { get; set; } = 1f;
+
+    /// <summary>Distance, metres, within which one that warns charges.</summary>
+    [Export] public float ChargeMetres { get; set; } = 3f;
+
+    /// <summary>Distance, metres, within which a sleeper wakes, seen or not.</summary>
+    [Export] public float WakeMetres { get; set; } = 3.3f;
+
+    /// <summary>Seconds between two of its warnings.</summary>
+    [Export] public float WarnEverySeconds { get; set; } = 2.6f;
+
+    [Export] public Emote WarnEmote { get; set; } = Emote.Anger;
 
     /// <summary>Mean seconds it rests between two wanders; each rest is half to one and a half of it.</summary>
     [Export] public float RestSeconds { get; set; } = 1.8f;
@@ -59,6 +76,9 @@ public partial class FieldRoamer : Area3D
     public string Id { get; set; } = "";
     public string Table { get; set; } = "";
     public int Range { get; set; } = 3;
+
+    /// <summary>Whether it hunts, warns or sleeps.</summary>
+    public Ungilded.Content.RoamerTemper Temper { get; set; } = Ungilded.Content.RoamerTemper.Hunter;
 
     /// <summary>The pack it rolled at spawn from its stable seed: the fight a touch starts, and the
     /// group whose strongest creature it shows.</summary>
@@ -126,6 +146,7 @@ public partial class FieldRoamer : Area3D
     {
         _rng = new Random(seed);
         GlobalPosition = world;
+        _voice = definition?.ResourcePath.GetBaseDir() ?? "";
         if (ActorScene == null) return;
         _actor = CutsceneActor.Spawn(ActorScene, Id, definition);
         _actor.ShadeInDark = true;
@@ -133,6 +154,7 @@ public partial class FieldRoamer : Area3D
         _actor.Place(Vector2I.Zero, Vector3.Zero, facing);
         Look?.Apply(_actor);
         _rest = RestSeconds * (0.5f + (float)_rng.NextDouble());
+        if (Sleeps) FallAsleep();
     }
 
     /// <summary>Draw the sprite at <paramref name="shade"/> of the look's tint (1 in the lit room).</summary>
@@ -149,6 +171,9 @@ public partial class FieldRoamer : Area3D
     {
         _touched = false;
         _startle = StartleSeconds;
+        if (Perch != null && Asleep) return;
+        if (OnPerch) _actor?.Raise(Vector3.Zero);
+        Pose("");
         _state = State.Rest;
         _rest = 0f;
         SetMoving(false);

@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://bqr1gg3jagce2" path="res://assets/story/story_theme.tres" id="3_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="4_options"]
 [ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="5_loading"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/save_menu.tscn" id="6_saves"]
 
 [node name="Title" type="Control" unique_id=793394333]
 layout_mode = 3
@@ -65,6 +66,13 @@ visible = false
 layout_mode = 2
 theme_type_variation = &"StoryAccentButton"
 text = "Continue"
+
+[node name="Load" type="Button" parent="Center/Stack/MainPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "Load"
 
 [node name="Story" type="Button" parent="Center/Stack/MainPage"]
 unique_name_in_owner = true
@@ -130,3 +138,6 @@ mouse_filter = 2
 [node name="OptionsPanel" parent="OptionsPage" instance=ExtResource("4_options")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="SaveMenu" parent="." instance=ExtResource("6_saves")]
+unique_name_in_owner = true

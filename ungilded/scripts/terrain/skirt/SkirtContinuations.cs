@@ -18,6 +18,7 @@ namespace Ungilded.Terrain;
 internal static class SkirtContinuations
 {
     private const int MeanderSalt = 0x71A3;
+    private const int BankSalt = 0x3E19;
 
     /// <summary>Rings over which a run narrows to a 1-tile tip before it ends.</summary>
     private const int TaperRings = 3;
@@ -87,7 +88,8 @@ internal static class SkirtContinuations
                     {
                         int rung = wide ? RampedLevel(level, d, margin) : level;
                         for (int i = 0; i < width; i++)
-                            PaintWater(skirt, board, margin, s, start + i, d, rung, waterUnits);
+                            if (!wide || style.BankRings == 0 || d <= BankAt(style, board.Seed + s, start + i))
+                                PaintWater(skirt, board, margin, s, start + i, d, rung, waterUnits);
                     }
                     else if (!wide)
                     {
@@ -100,6 +102,10 @@ internal static class SkirtContinuations
             }
         }
     }
+
+    /// <summary>The last ring of water in one lane: up to two rings either side of <see cref="SkirtStyle.BankRings"/>, in steps two lanes wide.</summary>
+    private static int BankAt(SkirtStyle style, int seed, int lane)
+        => style.BankRings - 2 + (int)(MapHash.Hash01(lane >> 1, BankSalt, seed) * 4.99f);
 
     /// <summary>A wide river's level at ring <paramref name="d"/>: a board river above the ground
     /// plane steps down to it across the halo (mild rapids), one already at or below it stays flat.

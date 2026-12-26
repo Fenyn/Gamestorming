@@ -16,7 +16,10 @@ uniform vec3 battlefield_size = vec3(0.0);
 uniform float clear_depth = 3.0;
 uniform float fade_alpha = 0.25;
 uniform float feather = 2.0;
+uniform float edge_feather = 2.0;
 uniform vec4 tint : source_color = vec4(1.0);
+// Share of the whole tree that is drawn (TreeProp.SetShown).
+uniform float shown = 1.0;
 
 varying vec3 world_pos;
 
@@ -60,12 +63,14 @@ void fragment() {
 		float enter = max(max(lo.x, lo.y), lo.z);
 		float exit = min(min(hi.x, hi.y), hi.z);
 		if (exit > max(enter, 0.0)) {
-			occl = smoothstep(clear_depth, clear_depth + feather, exit - dist);
+			// The second factor softens the line where the fade meets the board's near edge.
+			occl = smoothstep(clear_depth, clear_depth + feather, exit - dist)
+				* smoothstep(0.0, edge_feather, exit - max(enter, dist));
 		}
 	}
 
 	// The sprite's modulate (TreeProp.Shade), passed as an sRGB uniform so a fading halo tree
 	// keeps the exact shade the stock material drew.
 	ALBEDO = tex.rgb * tint.rgb;
-	ALPHA = mix(1.0, fade_alpha, occl);
+	ALPHA = mix(1.0, fade_alpha, occl) * shown;
 }

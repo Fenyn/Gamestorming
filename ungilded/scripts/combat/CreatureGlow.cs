@@ -66,6 +66,8 @@ public partial class CreatureGlow : Node3D
 
     private void Place()
     {
+        // The emissive patch has the shape of the resting picture only.
+        Emission.Visible = Enabled && _body is { Acting: false, GlowEnabled: true };
         if (_body?.Texture is not { } texture || GetViewport().GetCamera3D() is not { } camera) return;
         var basis = camera.GlobalBasis;
         int width = texture.GetWidth() / _body.Hframes;

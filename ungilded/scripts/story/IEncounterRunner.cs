@@ -36,6 +36,9 @@ public interface IEncounterRunner
     /// <summary>Free everything <see cref="Prepare"/> and <see cref="Run"/> made. The screen is black.</summary>
     void Release(int index);
 
+    /// <summary>Where the encounter last released left everyone, when the story goes on from there.</summary>
+    Ungilded.Content.WaveFightEnd? FightEnd => null;
+
     /// <summary>Leave the state a won encounter <paramref name="index"/> leaves, without playing it.
     /// The director calls this for each encounter before its start beat, in order.</summary>
     void Skip(int index) { }
@@ -51,4 +54,7 @@ public interface IEncounterRunner
 
     /// <summary>Put what a field chest held into its holder's hands, to carry into the fights.</summary>
     void Grant(ChestLoot loot) { }
+
+    /// <summary>The party comes out beyond the walls. True when that leaves a new level waiting.</summary>
+    bool EnterOuterWorld() => false;
 }

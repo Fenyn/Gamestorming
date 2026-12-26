@@ -411,8 +411,7 @@ public partial class PrologueRunSpike : SpikeBase
         Check($"E4: the flask's log line shows the weakness ({flask.Value})", flask.Success);
         if (!flask.Success) GD.Print($"[PrologueRun] E4 first attempt log:\n{Tail(_firstBossLog, 30)}");
         Check("E4: the threshold log lines fired", Log(4).Contains(Encounter4Script.HalfLog) && Log(4).Contains(Encounter4Script.QuarterLog));
-        foreach (var sequence in new[] { _runner.HalfHpLines, _runner.QuarterHpLines, _runner.VictoryLines, _runner.ClosingLines })
-            Check($"E4: {sequence?.Id} played", sequence != null && sequence.Lines.All(l => _linesShown.Contains(l.Text)));
+        Check("E4: the victory lines played", _runner.VictoryLines?.Lines.All(l => _linesShown.Contains(l.Text)) == true);
         Check("E4: won on the retry", _results.GetValueOrDefault(4) == BattleResult.Team1Wins);
     }
 

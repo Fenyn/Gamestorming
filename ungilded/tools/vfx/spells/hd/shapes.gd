@@ -109,12 +109,13 @@ static func compose(k: Kit, look: Dictionary) -> void:
 	var stands: Script = load("res://tools/vfx/spells/hd/stands.gd")
 	var carries: Script = load("res://tools/vfx/spells/hd/carries.gd")
 	var parts: Script = load("res://tools/vfx/spells/hd/parts.gd")
+	var lairs: Script = load("res://tools/vfx/spells/hd/lairs.gd")
 	var m: Dictionary = material(look["material"])
 	if look.has("hue"):
 		recolour(m, look["hue"])
 	m["floor"] = look.get("floor", "round")
 	m["turn"] = look.get("turn", 0.0)
-	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps, staples, prowls, cantrips, extras, marks, scars, sins, packs, prey, bodies, gusts, choirs, maws, haunts, pranks, rusts, carries, stands, nights, lamps]:
+	for library: Script in [here, forms, styles, feats, moves, monsters, tricks, swarms, shouts, breaths, clouds, dins, blows, rushes, riders, hits, holds, answers, helps, staples, prowls, cantrips, extras, marks, scars, sins, packs, prey, bodies, gusts, choirs, maws, haunts, pranks, rusts, carries, stands, nights, lamps, lairs]:
 		if owns(library, look["shape"]):
 			library.call(look["shape"], k, m, look)
 	for part: String in look.get("parts", []):

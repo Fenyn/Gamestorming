@@ -47,7 +47,7 @@ public partial class PrologueDirector
     private async Task LeaveSet(int index)
     {
         if (_set == null || SetAt(index + 1) == _setSource) return;
-        await Fade.FadeIn(BlackoutSeconds);
+        await Fade.FadeIn(Beats[index].Sequence is { EndFadeSeconds: > 0f } sequence ? sequence.EndFadeSeconds : BlackoutSeconds);
         FreeSet();
     }
 
@@ -76,7 +76,7 @@ public partial class PrologueDirector
     {
         if (LiveField?.Cast is { } cast)
             foreach (string speaker in FieldSpeakers) cast.ShowAccessory(speaker, Wardrobe.ShownOn(speaker));
-        if (_set == null) return;
+        if (_set is not { ShowsAccessories: true }) return;
         foreach (var (speaker, id) in _set.Speakers)
         {
             var state = Wardrobe.ShownOn(speaker);
@@ -88,11 +88,7 @@ public partial class PrologueDirector
     /// <summary>Start the line's stage cues on the live set, then hop its speaker.</summary>
     private Task PlayCues(DialogueLine line)
     {
-        if (_set == null)
-        {
-            PlayFieldCues(line);
-            return Task.CompletedTask;
-        }
+        if (_set == null) return PlayFieldCues(line);
         var cues = line.StageCues.Count > 0 ? _set.Play(line.StageCues) : Task.CompletedTask;
         _set.HopSpeaker(line);
         return cues;

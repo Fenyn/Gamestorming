@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using PF2e.MapGen;
 using Ungilded.Look;
@@ -18,17 +19,33 @@ public static class FieldSites
     /// <summary>North, east, south, west, as <see cref="AuthoredTorch"/> numbers its sides.</summary>
     private static readonly PF2eVec[] Sides = FloorPlan.Sides;
 
-    /// <summary>A screen's authored props and a chest on each of its Chest spots, in board tiles.</summary>
-    public static IEnumerable<PropSite> Props(ScreenDefinition screen, MapLayout board, Func<PF2eVec, PF2eVec> toBoard)
+    /// <summary>A screen's authored props, a chest on each of its Chest spots and the tiles a save point keeps clear, in
+    /// board tiles. A grate only packs of the other mode climb out of is left out: <paramref name="tutorial"/>
+    /// is the run's mode, or null to keep them all.</summary>
+    public static IEnumerable<PropSite> Props(ScreenDefinition screen, MapLayout board, Func<PF2eVec, PF2eVec> toBoard, bool? tutorial = null)
     {
         foreach (var prop in screen.Props)
-            yield return prop with { Tile = Board(toBoard(new PF2eVec(prop.Tile.X, prop.Tile.Y))) };
+            if (prop.Kind != PropKind.Grate || tutorial is not { } mode || GrateIsUsed(screen, prop.Tile, mode)) yield return prop with { Tile = Board(toBoard(new PF2eVec(prop.Tile.X, prop.Tile.Y))) };
         foreach (var spot in screen.Spots)
         {
+            if (spot.Kind == StorySpotKind.Save)
+            {
+                for (int y = 0; y < spot.Size.y; y++)
+                    for (int x = 0; x < spot.Size.x; x++)
+                        yield return new PropSite(Board(toBoard(new PF2eVec(spot.Tile.x + x, spot.Tile.y + y))), PropKind.Statue, ClimbSite.NoWall);
+                continue;
+            }
             if (spot.Kind != StorySpotKind.Chest) continue;
             var tile = toBoard(spot.Tile);
             yield return new PropSite(Board(tile), PropKind.Chest, WallSide(board, tile));
         }
+    }
+
+    /// <summary>True unless every pack that climbs out of the grate on <paramref name="tile"/> stands in the other mode.</summary>
+    private static bool GrateIsUsed(ScreenDefinition screen, Vector2I tile, bool tutorial)
+    {
+        var packs = screen.Packs.Where(p => p.Grates.Any(g => g.x == tile.X && g.y == tile.Y)).ToList();
+        return packs.Count == 0 || packs.Any(p => p.StandsIn(tutorial));
     }
 
     /// <summary>A ladder or stairs on the board tile of a climb exit: down when it leads to a lower
@@ -43,17 +60,21 @@ public static class FieldSites
     {
         foreach (var exit in screen.Exits)
         {
-            if (!exit.LeavesField || SegmentLayout.EdgeStep(screen, exit.Tile) != null) continue;
+            if (!exit.LeavesField || exit.Doorway || SegmentLayout.EdgeStep(screen, exit.Tile) != null) continue;
             var tile = toBoard(exit.Tile);
             yield return new ClimbSite(Board(tile), ClimbKind.Street, StreetSide(board, tile, screen.StartYaw), exit.Stairs, screen.StartYaw);
         }
     }
 
+    /// <summary>One tile step away from a camera at <paramref name="yaw"/>, along x and z.</summary>
+    public static Vector2I Away(float yaw) =>
+        new(-Mathf.RoundToInt(Mathf.Sin(Mathf.DegToRad(yaw))), -Mathf.RoundToInt(Mathf.Cos(Mathf.DegToRad(yaw))));
+
     /// <summary>The wall beside <paramref name="tile"/> whose steps climb away from a camera at
     /// <paramref name="yaw"/>, so their fronts face it, or the first wall there is.</summary>
     private static int StreetSide(MapLayout board, PF2eVec tile, float yaw)
     {
-        var away = new Vector2I(-Mathf.RoundToInt(Mathf.Sin(Mathf.DegToRad(yaw))), -Mathf.RoundToInt(Mathf.Cos(Mathf.DegToRad(yaw))));
+        var away = Away(yaw);
         for (int side = 0; side < Sides.Length; side++)
             if (new Vector2I(-Sides[side].y, Sides[side].x) == away && board.GetTile(tile.x + Sides[side].x, tile.y + Sides[side].y) == TileRole.Wall)
                 return side;

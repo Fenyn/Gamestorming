@@ -1,0 +1,492 @@
+[gd_scene format=3]
+
+; The Player's loft over the tavern. Written by tools/art/lower_ward/rooms/make_scenes.py: change the table there.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_floor.res" id="loft_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_north.res" id="loft_north"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_west.res" id="loft_west"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_east.res" id="loft_east"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_view.res" id="loft_view"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_ties.res" id="loft_ties"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_bed.res" id="loft_bed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_box.res" id="loft_box"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/leak_bucket.res" id="leak_bucket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_hatch_lid.res" id="loft_hatch_lid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_table.res" id="loft_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_stool.res" id="loft_stool"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_cord.res" id="loft_cord"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel.res" id="barrel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_c.res" id="crate_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="crate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="crate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_planks.res" id="loft_planks"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_boards.res" id="loft_boards"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/clothes_cord.res" id="clothes_cord"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/pegs_clothes.res" id="pegs_clothes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/shelf_jars.res" id="shelf_jars"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washbasin.res" id="washbasin"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boots.res" id="boots"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rug.res" id="rug"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bowl_set.res" id="bowl_set"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/candle_stub.res" id="candle_stub"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/game_board.res" id="game_board"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/onion_string.res" id="onion_string"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/herb_bundle_a.res" id="herb_bundle_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/herb_bundle_b.res" id="herb_bundle_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/patched_curtain.res" id="patched_curtain"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/drip_pot.res" id="drip_pot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="basket_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_b.res" id="basket_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/blanket_folded.res" id="blanket_folded"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/carved_toy.res" id="carved_toy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sewing_box.res" id="sewing_box"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="rope_coil"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="broom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="sack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/bottle.res" id="story/bottle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/kettle.res" id="kettle"]
+[ext_resource type="PackedScene" path="res://scenes/props/bucket_drip.tscn" id="bucket_drip"]
+[ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]
+[ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
+
+[sub_resource type="BoxShape3D" id="inside"]
+size = Vector3(6, 3, 5)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="dark0"]
+material = SubResource("dark")
+size = Vector2(126, 60)
+
+[sub_resource type="PlaneMesh" id="dark1"]
+material = SubResource("dark")
+size = Vector2(126, 60)
+
+[sub_resource type="PlaneMesh" id="dark2"]
+material = SubResource("dark")
+size = Vector2(60, 5)
+
+[sub_resource type="PlaneMesh" id="dark3"]
+material = SubResource("dark")
+size = Vector2(60, 5)
+
+[node name="Loft" type="Node3D"]
+
+[node name="wall_n" type="Node3D" parent="."]
+
+[node name="wall_e" type="Node3D" parent="."]
+
+[node name="wall_w" type="Node3D" parent="."]
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Line" type="Node3D" parent="." groups=["overhead_part"]]
+
+[node name="Walls" type="Node3D" parent="." node_paths=PackedStringArray("Houses", "Zones")]
+script = ExtResource("cutaway")
+Houses = [NodePath("Cut_wall_n"), NodePath("Cut_wall_e"), NodePath("Cut_wall_w")]
+Zones = [NodePath("../Inside")]
+Overhang = 0.0
+
+[node name="Cut_wall_n" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24)
+script = ExtResource("cut")
+Size = Vector3(6, 2.2, 0.24)
+Floors = [NodePath("Foot"), NodePath("../../wall_n")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_n"]
+
+[node name="Cut_wall_e" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 5)
+Floors = [NodePath("Foot"), NodePath("../../wall_e")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_e"]
+
+[node name="Cut_wall_w" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 5)
+Floors = [NodePath("Foot"), NodePath("../../wall_w")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_w"]
+
+[node name="Inside" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 2.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Inside"]
+shape = SubResource("inside")
+
+[node name="LoftFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_floor")
+
+[node name="LoftNorth" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_north")
+
+[node name="LoftWest" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_west")
+
+[node name="LoftEast" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_east")
+
+[node name="LoftView" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -0.13, 1.08, 3.35)
+mesh = ExtResource("loft_view")
+cast_shadow = 0
+
+[node name="LoftTies" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_ties")
+
+[node name="LoftBed" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.88, 0, 0.56)
+mesh = ExtResource("loft_bed")
+
+[node name="LoftBox" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.38, 0, 1.52)
+mesh = ExtResource("loft_box")
+
+[node name="LeakBucket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0, 0.5)
+mesh = ExtResource("leak_bucket")
+
+[node name="LoftHatchLid" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 5.8, 0, 3.5)
+mesh = ExtResource("loft_hatch_lid")
+
+[node name="LoftTable" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9962, 0, 0.08716, 0, 1, 0, -0.08716, 0, 0.9962, 2.5, 0, 2.5)
+mesh = ExtResource("loft_table")
+
+[node name="LoftStool" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 3.3, 0, 2.5)
+mesh = ExtResource("loft_stool")
+
+[node name="LoftCord" type="MeshInstance3D" parent="Line"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.72)
+mesh = ExtResource("loft_cord")
+
+[node name="Barrel" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 5.68, 0, 0.45)
+mesh = ExtResource("barrel")
+
+[node name="Barrel2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, 5.14, 0, 0.36)
+mesh = ExtResource("barrel")
+
+[node name="Barrel3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 5.62, 0, 1.1)
+mesh = ExtResource("barrel")
+
+[node name="Barrel4" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 5.6, 0.62, 1.12)
+mesh = ExtResource("barrel")
+
+[node name="CrateC" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 5.66, 0, 1.86)
+mesh = ExtResource("crate_c")
+
+[node name="CrateA" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.06976, 0, -0.9976, 0, 1, 0, 0.9976, 0, 0.06976, 5.6, 0, 2.6)
+mesh = ExtResource("crate_a")
+
+[node name="CrateB" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 5.66, 0.42, 2.58)
+mesh = ExtResource("crate_b")
+
+[node name="CrateB2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.1392, 0, -0.9903, 0, 1, 0, 0.9903, 0, -0.1392, 5.7, 0.36, 1.7)
+mesh = ExtResource("crate_b")
+
+[node name="CrateA2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.36, 0, 3.35)
+mesh = ExtResource("crate_a")
+
+[node name="LoftPlanks" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 0, 2.5)
+mesh = ExtResource("loft_planks")
+
+[node name="CrateA3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 0.42, 0, 4.6)
+mesh = ExtResource("crate_a")
+
+[node name="CrateB3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9781, 0, -0.2079, 0, 1, 0, 0.2079, 0, 0.9781, 0.44, 0.42, 4.6)
+mesh = ExtResource("crate_b")
+
+[node name="Barrel5" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 1, 0, 4.62)
+mesh = ExtResource("barrel")
+
+[node name="LoftBoards" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9997, 0, 0.02618, 0, 1, 0, -0.02618, 0, 0.9997, 2.95, 0, 4.72)
+mesh = ExtResource("loft_boards")
+
+[node name="CrateB4" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 2.35, 0.17, 4.7)
+mesh = ExtResource("crate_b")
+
+[node name="CrateC2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9986, 0, -0.05234, 0, 1, 0, 0.05234, 0, 0.9986, 4.6, 0, 4.7)
+mesh = ExtResource("crate_c")
+
+[node name="CrateA4" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9962, 0, 0.08716, 0, 1, 0, -0.08716, 0, 0.9962, 3.62, 0.18, 4.72)
+mesh = ExtResource("crate_a")
+
+[node name="CrateB5" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9135, 0, 0.4067, 0, 1, 0, -0.4067, 0, 0.9135, 0.98, 0.62, 4.66)
+mesh = ExtResource("crate_b")
+
+[node name="CrateB6" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 5.2, 0, 4.72)
+mesh = ExtResource("crate_b")
+
+[node name="Washing" type="MeshInstance3D" parent="Line"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.92, 2.72)
+mesh = ExtResource("clothes_cord")
+
+[node name="Pegs" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 1.5, 2.48)
+mesh = ExtResource("pegs_clothes")
+
+[node name="Shelf" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 1.4, 1.62)
+mesh = ExtResource("shelf_jars")
+
+[node name="Basin" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.36, 0.42, 3.3)
+mesh = ExtResource("washbasin")
+
+[node name="Boots" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 0.85, 0, 1.24)
+mesh = ExtResource("boots")
+
+[node name="Rug" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 1.52, 0, 1.45)
+mesh = ExtResource("rug")
+
+[node name="Bowl" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 2.42, 0.42, 2.52)
+mesh = ExtResource("bowl_set")
+
+[node name="Candle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.37, 1.72)
+mesh = ExtResource("candle_stub")
+
+[node name="Game" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, 2.76, 0.42, 2.46)
+mesh = ExtResource("game_board")
+
+[node name="Onions1" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.98, 0.98)
+mesh = ExtResource("onion_string")
+
+[node name="Herbs1" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.98, 0.98)
+mesh = ExtResource("herb_bundle_a")
+
+[node name="Herbs2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 3.5, 1.98, 0.98)
+mesh = ExtResource("herb_bundle_b")
+
+[node name="Onions2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 5.3, 1.98, 0.98)
+mesh = ExtResource("onion_string")
+
+[node name="Curtain" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 1.72, 1.62, 0.8)
+mesh = ExtResource("patched_curtain")
+
+[node name="DripPot" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3.4, 0, 0.32)
+mesh = ExtResource("drip_pot")
+
+[node name="Basket1" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 5.6, 1.24, 1.14)
+mesh = ExtResource("basket_a")
+
+[node name="Basket2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.36, 4.68)
+mesh = ExtResource("basket_b")
+
+[node name="Blanket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 5.72, 0.36, 2.02)
+mesh = ExtResource("blanket_folded")
+
+[node name="Toy" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0.3, 0.37, 1.32)
+mesh = ExtResource("carved_toy")
+
+[node name="Sewing" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 5.62, 0.74, 2.58)
+mesh = ExtResource("sewing_box")
+
+[node name="Rope" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 6, 1.45, 4.5)
+mesh = ExtResource("rope_coil")
+
+[node name="Broom" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(6.123e-17, 0.1564, -0.9877, 0, 0.9877, 0.1564, 1, -9.579e-18, 6.048e-17, 5.78, 0, 2.94)
+mesh = ExtResource("broom")
+
+[node name="Sack1" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 5.68, 0, 4.62)
+mesh = ExtResource("sack_a")
+
+[node name="Sack2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 1.62, 0, 4.66)
+mesh = ExtResource("sack_a")
+
+[node name="Sack3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 4.68, 0, 0.42)
+mesh = ExtResource("sack_a")
+
+[node name="Bottle1" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.72, 3.7)
+mesh = ExtResource("story/bottle")
+
+[node name="Bottle2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.14, 0.62, 0.36)
+mesh = ExtResource("story/bottle")
+
+[node name="Kettle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0.98, 0.94, 4.66)
+mesh = ExtResource("kettle")
+
+[node name="Blanket2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 2.94, 0.18, 4.72)
+mesh = ExtResource("blanket_folded")
+
+[node name="Blanket3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9945, 0, -0.1045, 0, 1, 0, 0.1045, 0, 0.9945, 2.92, 0.32, 4.71)
+mesh = ExtResource("blanket_folded")
+
+[node name="Blanket4" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 2.95, 0.46, 4.73)
+mesh = ExtResource("blanket_folded")
+
+[node name="Basket3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 3.62, 0.6, 4.72)
+mesh = ExtResource("basket_a")
+
+[node name="Drip" parent="wall_n" instance=ExtResource("bucket_drip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 1.325, 0.52)
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="HatchMark" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3.5)
+
+[node name="BedMark" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 1.45)
+
+[node name="WindowMark" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 3.4)
+
+[node name="SkylightBeam" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.983, -0.1058, 0.1501, 0, 0.8173, 0.5762, -0.1837, 0.5664, -0.8034, 3.27, 1.42, 0.62)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 11
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+light_cull_mask = 4294967293
+spot_range = 6
+spot_angle = 54
+spot_angle_attenuation = 0.8
+
+[node name="SkylightGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27, 1.4, 1.2)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 2
+light_specular = 0.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="WindowBeam" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(0.1644, 0.5313, -0.8311, 0, 0.8425, 0.5387, 0.9864, -0.08855, 0.1385, -0.7, 1.75, 3.45)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 14
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+light_cull_mask = 4294967293
+spot_range = 5
+spot_angle = 34
+spot_angle_attenuation = 0.8
+
+[node name="WindowGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.35, 2.9)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 1.7
+light_specular = 0.0
+omni_range = 3.8
+omni_attenuation = 1.2
+
+[node name="HatchLamp" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, -0.3, 3.6)
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 3.6
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 3.6
+omni_attenuation = 1.2
+
+[node name="Surround" type="Node3D" parent="."]
+
+[node name="Dark1" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.005, -30)
+mesh = SubResource("dark0")
+cast_shadow = 0
+
+[node name="Dark2" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.005, 35)
+mesh = SubResource("dark1")
+cast_shadow = 0
+
+[node name="Dark3" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -0.005, 2.5)
+mesh = SubResource("dark2")
+cast_shadow = 0
+
+[node name="Dark4" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -0.005, 2.5)
+mesh = SubResource("dark3")
+cast_shadow = 0
+
+[node name="RoomAmbient" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 2.5)
+blend_distance = 0.0
+intensity = 0.0
+size = Vector3(6.5, 5, 5.5)
+interior = true
+cull_mask = 0
+ambient_mode = 2
+ambient_color = Color(0.56, 0.57, 0.6, 1)
+ambient_color_energy = 1

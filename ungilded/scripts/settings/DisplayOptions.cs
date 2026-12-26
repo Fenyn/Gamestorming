@@ -24,6 +24,7 @@ public static class DisplayOptions
 
     private static void ApplyWindow()
     {
+        if (OutOfSight()) return;
         bool full = DisplayServer.WindowGetMode() is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
         if (full != UserSettings.Fullscreen)
             DisplayServer.WindowSetMode(UserSettings.Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
@@ -47,6 +48,14 @@ public static class DisplayOptions
         var screen = DisplayServer.ScreenGetUsableRect(DisplayServer.WindowGetCurrentScreen());
         // Keep the title bar on the screen when the window is as tall as it.
         DisplayServer.WindowSetPosition((screen.Position + (screen.Size - size) / 2).Max(screen.Position));
+    }
+
+    /// <summary>True for a window put clear of every screen, as a test run is. It stays there.</summary>
+    private static bool OutOfSight()
+    {
+        var window = new Rect2I(DisplayServer.WindowGetPosition(), DisplayServer.WindowGetSize());
+        return Enumerable.Range(0, DisplayServer.GetScreenCount())
+            .All(i => !window.Intersects(new Rect2I(DisplayServer.ScreenGetPosition(i), DisplayServer.ScreenGetSize(i))));
     }
 
     /// <summary>The window size the project starts with.</summary>

@@ -200,10 +200,27 @@ public partial class PrologueContentSpike : SpikeBase
         Check("Vicious Sewer Rat carries Vicious Bite (1d4 bleed on Jaws)",
             vicious.Features.FindFeatureAs<ViciousBiteFeature>() is { StrikeName: "Jaws", PersistentType: DamageType.Bleed } bite
             && bite.BleedDice.DieSize == 4 && rat.Features.FindFeatureAs<ViciousBiteFeature>() == null);
-        Check("Sewer Rat Jaws +7 1d6+1 agile finesse", Jaws(rat) is { AttackBonus: 7, IsAgile: true, IsFinesse: true } j1
-            && j1.DamageDice.DieSize == 6 && j1.DamageDice.Modifier == 1);
-        Check("Dire Sewer Rat Jaws +8 1d8+2 finesse", Jaws(dire) is { AttackBonus: 8, IsAgile: false, IsFinesse: true } j2
-            && j2.DamageDice.DieSize == 8 && j2.DamageDice.Modifier == 2);
+        Check("Sewer Rat Jaws +7 1d4 agile finesse", Jaws(rat) is { AttackBonus: 7, IsAgile: true, IsFinesse: true } j1
+            && j1.DamageDice.DieSize == 4 && j1.DamageDice.Modifier == 0);
+        Check("Dire Sewer Rat Jaws +8 1d4 finesse", Jaws(dire) is { AttackBonus: 8, IsAgile: false, IsFinesse: true } j2
+            && j2.DamageDice.DieSize == 4 && j2.DamageDice.Modifier == 0);
+        foreach (var (name, biter) in new[] { ("Sewer Rat", rat), ("Vicious Sewer Rat", vicious), ("Dire Sewer Rat", dire) })
+        {
+            var hits = Bites(biter, tyrant, critical: false);
+            var crits = Bites(biter, tyrant, critical: true);
+            Check($"{name} hits for 1 to 4 ({hits.Min()} to {hits.Max()}) and crits for 4 ({crits.Min()} to {crits.Max()})",
+                hits.Min() == 1 && hits.Max() == 4 && crits.All(d => d == 4));
+        }
+        var hill = HillUndead.Create(PrologueBestiary.ZombieId);
+        int[] hillHits = Bites(tyrant, hill, critical: false), hillCrits = Bites(tyrant, hill, critical: true);
+        int[] plainCrits = Bites(tyrant, PrologueBestiary.Create(PrologueBestiary.ZombieId), critical: true);
+        Check($"a crit on a Swing hill zombie deals a hit's damage ({hillCrits.Min()} to {hillCrits.Max()}), and twice that on a printed one ({plainCrits.Min()} to {plainCrits.Max()})",
+            hillCrits.SequenceEqual(hillHits) && plainCrits.SequenceEqual(hillHits.Select(d => d * 2)));
+        var card = UnitInspectFactory.KnowledgeRows(hill, null).Select(r => r.Text).ToArray();
+        GD.Print($"[Prologue] Swing hill zombie card: {string.Join(" | ", card)}");
+        Check("its card shows the resistance, then the immunity",
+            System.Array.IndexOf(card, "Immune critical hits") is > 0 and var row && card[row - 1] == $"Resistance physical {HillUndead.PhysicalResistance}");
+        Check("a Sewer Tyrant crit still doubles", Bites(tyrant, rat, critical: true).Max() > 13);
         Check("Sewer Tyrant Jaws +9 1d10+3", Jaws(tyrant) is { AttackBonus: 9, IsAgile: false, IsFinesse: false } j3
             && j3.DamageDice.DieSize == 10 && j3.DamageDice.Modifier == 3);
         Check("every creature has scent 30 ft and low-light vision", new[] { rat, dire, tyrant }.All(c =>
@@ -229,6 +246,10 @@ public partial class PrologueContentSpike : SpikeBase
 
     private static bool Block(PF2eCharacter c, int ac, int hp, int level)
         => StatsCalculator.CalculateAC(c) == ac && c.Health.MaxHP == hp && c.CreatureStats.Level == level;
+
+    private static int[] Bites(PF2eCharacter attacker, PF2eCharacter target, bool critical)
+        => new[] { false, true }.Select(maximum => PF2e.Utilities.DamageCalculator.CalculateDamage(
+            attacker, null, critical, target, false, 0, false, isPreview: true, previewMaximum: maximum).TotalDamage).ToArray();
 
     private static CreatureStrike Jaws(PF2eCharacter c) => c.CreatureStats.GetStrike(0)!.Value;
 

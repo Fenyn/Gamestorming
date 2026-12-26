@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/doe/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/doe/clips.json" id="3_travel"]
+
+[node name="Doe" instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 6.5
+FleeMetres = 4.5
+ShadowSize = Vector2(1, 0.5)

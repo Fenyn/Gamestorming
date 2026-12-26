@@ -64,6 +64,12 @@ public sealed record SkirtStyle
     /// meander is 0 at the first ring so the join with the board's own river is always straight.</summary>
     public float RiverMeander { get; init; }
 
+    /// <summary>Rings after which wide water ends at an uneven bank; 0 runs it to the rim.</summary>
+    public int BankRings { get; init; }
+
+    /// <summary>Enclosed halo only: floor that leaves the board to the west runs out to the rim, onto grass.</summary>
+    public bool OpenWest { get; init; }
+
     /// <summary>Surface for synthesized open ground where no board edge tile supplies one (the
     /// biome's <c>DefaultGroundSurface</c>).</summary>
     public SurfaceType GroundSurface { get; init; } = SurfaceType.Grass;

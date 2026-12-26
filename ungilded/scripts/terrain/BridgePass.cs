@@ -27,6 +27,12 @@ internal static class BridgePass
         var layout = ctx.Layout;
         float hs = ctx.HeightScale;
 
+        if (ctx.IsOpenCrossing(x, y))
+        {
+            RenderOpenWater(ctx, x, y, LayoutQueries.HighestWaterBeside(layout, x, y)!.Value, vSW, vSE, vNE, vNW);
+            return;
+        }
+
         var drop = new Vector3(0, TerrainMeshBuilder.BridgeSlabThickness * hs, 0);
         Vector3 uSW = vSW - drop;
         Vector3 uSE = vSE - drop;
@@ -61,6 +67,20 @@ internal static class BridgePass
             LayoutQueries.FindAdjacentWaterCornerHeight(layout, x, y),
             TerrainGeometry.RoundToInt(corners.CenterHeight) - TerrainMeshBuilder.BridgeSlabThickness);
         TerrainGeometry.AddFillQuad(ctx.Palette.Top(SurfaceType.Water), waterCornerH * hs, vSW, vSE, vNE, vNW);
+    }
+
+    /// <summary>The water under a grating, level with the higher side, with a fall down to any side that
+    /// lies lower.</summary>
+    private static void RenderOpenWater(TerrainBuildContext ctx, int x, int y, int water,
+        Vector3 vSW, Vector3 vSE, Vector3 vNE, Vector3 vNW)
+    {
+        TerrainGeometry.AddFillQuad(ctx.Palette.Top(SurfaceType.Water), water * ctx.HeightScale, vSW, vSE, vNE, vNW);
+        foreach (var dir in LayoutQueries.Cardinals)
+        {
+            (int nx, int ny) = LayoutQueries.Step(x, y, dir);
+            if (ctx.Layout.IsInBounds(nx, ny) && ctx.Layout.GetTile(nx, ny) == TileRole.Water)
+                WaterPass.AddFall(ctx, x, y, dir, water, water);
+        }
     }
 
     /// <summary>

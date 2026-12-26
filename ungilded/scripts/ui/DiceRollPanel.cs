@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 namespace Ungilded.UI;
 
 /// <summary>
-/// Shows each resolved d20 without rolling gameplay dice. A pixel die rolls across the panel and makes way for the
-/// result; a result the engine sent with no die fills the row directly; with the dice reveal off only the settled row
+/// Shows each resolved d20 without rolling gameplay dice. A pixel die rolls across the panel, takes in its modifiers
+/// and makes way for the result, and then the damage dice of a hit roll and make way for the damage; a result the engine sent with no die fills the row directly; with the dice reveal off only the settled row
 /// shows.
 /// One roll shows at a time: <see cref="Ungilded.Combat.RollDirector"/> hands each over as the board reaches it and
 /// awaits its outcome.
@@ -21,10 +21,14 @@ public partial class DiceRollPanel : PanelContainer
         public required CombatRoll Roll;
         public required string Context;
         public required TaskCompletionSource Result;
+        /// <summary>The damage dice have made way for the number, or there are none to roll.</summary>
+        public bool DiceDone;
         public RollDamage? Damage;
     }
 
     private RollDie _die = null!;
+    private DamageDice _dice = null!;
+    private RollModifiers _modifiers = null!;
     private RollFaceView _from = null!;
     private RollFaceView _to = null!;
     private Label _label = null!;
@@ -54,8 +58,11 @@ public partial class DiceRollPanel : PanelContainer
     /// <summary>The action the showing roll belongs to, as the log titled it.</summary>
     public string Context { get; private set; } = "";
 
-    /// <summary>The number the die shows, or 0 with no landed die on the panel.</summary>
+    /// <summary>The die's own number while it shows, or 0.</summary>
     public int DieNumber => _die.Number;
+
+    /// <summary>The total on the die once its modifiers have joined it.</summary>
+    public int? DieTotal => _die.Total;
 
     /// <summary>The roll on show, or null.</summary>
     public CombatRoll? Showing => _current?.Roll;
@@ -70,6 +77,8 @@ public partial class DiceRollPanel : PanelContainer
     public override void _Ready()
     {
         _die = GetNode<RollDie>("%Die");
+        _dice = GetNode<DamageDice>("%DamageDice");
+        _modifiers = GetNode<RollModifiers>("%Modifiers");
         _from = GetNode<RollFaceView>("%From");
         _to = GetNode<RollFaceView>("%To");
         _label = GetNode<Label>("%RollLabel");
@@ -84,7 +93,8 @@ public partial class DiceRollPanel : PanelContainer
     {
         _tween?.Kill();
         _tween = null;
-        _die.Clear();
+        ClearDie();
+        _dice.Clear();
         _current?.Result.TrySetResult();
         _current = null;
         _phase = Phase.Idle;
@@ -96,11 +106,17 @@ public partial class DiceRollPanel : PanelContainer
         Visible = false;
     }
 
+    private void ClearDie()
+    {
+        _die.Clear();
+        _modifiers.Clear();
+    }
+
     public override void _ExitTree() => ClearRoll();
 
-    /// <summary>Put a roll on the panel in place of the one there. The task ends at its outcome.</summary>
+    /// <summary>Put a roll on the panel in place of the one there. The task ends once its outcome and damage are up.</summary>
     /// <param name="damage">The damage the row prints.</param>
-    /// <param name="settled">Straight to the finished row, for a roll that has played already.</param>
+    /// <param name="settled">Straight to the result, for a roll that has played already.</param>
     public Task ShowRoll(CombatRoll roll, string context, RollDamage? damage = null, bool settled = false)
     {
         var result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -119,23 +135,37 @@ public partial class DiceRollPanel : PanelContainer
         _hold = HoldKind.None;
         Context = next.Context;
         ResultShowing = false;
-        _die.Clear();
+        ClearDie();
+        _dice.Clear();
+        next.DiceDone = !AnimationsEnabled || !(next.Damage?.Dice.Count > 0);
         FillRow(next.Roll, next.Damage);
         Modulate = Modulate with { A = 1 };
         Visible = true;
         _phase = Phase.Beat;
-        _tween = NewTween();
         if (settled)
         {
             ShowSettledRow();
-            Arrive();
+            AfterResult();
         }
         else if (next.Roll.HasDie) BuildDie(next.Roll);
         else BuildShort();
+    }
+
+    /// <summary>The result is up: roll the damage dice, or finish the row.</summary>
+    private void AfterResult()
+    {
+        if (_current is { DiceDone: false }) RollDamageDice(_current);
+        else Settle();
+    }
+
+    private void Settle()
+    {
+        Arrive();
+        _tween = NewTween();
         AppendHoldAndFade();
     }
 
-    /// <summary>The outcome has arrived: release the presenter.</summary>
+    /// <summary>The outcome and its damage have arrived: release the presenter.</summary>
     private void Arrive()
     {
         _phase = Phase.Settled;
@@ -158,11 +188,11 @@ public partial class DiceRollPanel : PanelContainer
     {
         if (_phase != Phase.Beat || _current == null) return;
         _tween?.Kill();
-        _die.Clear();
+        ClearDie();
+        _dice.Clear();
+        _current.DiceDone = true;
         ShowSettledRow();
         Modulate = Modulate with { A = 1 };
-        Arrive();
-        _tween = NewTween();
-        AppendHoldAndFade();
+        Settle();
     }
 }

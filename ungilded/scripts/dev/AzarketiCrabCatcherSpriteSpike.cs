@@ -63,7 +63,7 @@ public partial class AzarketiCrabCatcherSpriteSpike : SpikeBase
         if (compVisual == null || heroVisual == null) return;
         var body = compVisual.GetNode<BillboardSpriteAnimator>("%Sprite");
         Check("Azarketi Crab Catcher draws its own frame",
-            body.Texture?.ResourcePath.EndsWith("/azarketi_crab_catcher/base_dagger_cage.png") == true);
+            body.Texture?.ResourcePath.Contains("/azarketi_crab_catcher/idle_") == true);
         Check("Azarketi Crab Catcher rests at its ground anchor",
             Mathf.IsEqualApprox(body.Position.Y, 0.6f)
             && Mathf.IsEqualApprox(body.BodyHeight, 1.18f)

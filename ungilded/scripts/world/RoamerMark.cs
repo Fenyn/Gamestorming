@@ -8,7 +8,7 @@ namespace Ungilded.World;
 public partial class RoamerMark : Marker3D
 {
     /// <summary>The encounter table it rolls, as <see cref="Ungilded.Content.RoamerTables.Names"/> orders them.</summary>
-    [Export(PropertyHint.Enum, "Rats,Deep,First")] public int Table { get; set; }
+    [Export(PropertyHint.Enum, "Rats,Deep,First,Sprigjacks,Vipers,Wolf,Grindylow,Boar,Bat,DireWolf")] public int Table { get; set; }
 
     /// <summary>Tiles it wanders from its home tile, along x and y.</summary>
     [Export(PropertyHint.Range, "1,12,1")] public int Range { get; set; } = 3;

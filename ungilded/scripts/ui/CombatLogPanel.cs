@@ -62,7 +62,7 @@ public partial class CombatLogPanel : Control
     /// <summary>The logged actions, oldest first.</summary>
     public IReadOnlyList<CombatLogEntryView> Rows => _rows;
 
-    /// <summary>The drawn log: from the first face down to its last line.</summary>
+    /// <summary>The drawn log, from its first shown line to its last.</summary>
     public Rect2 ShownRect => _shell.Visible ? _shell.GetGlobalRect() : new Rect2(GlobalPosition, Vector2.Zero);
 
     public override void _Ready()
@@ -123,19 +123,23 @@ public partial class CombatLogPanel : Control
         var roll = CombatRoll.Parse(message);
         if (roll != null && breakdown != null)
             roll = bonusBeforeModifiers is { } before ? roll.WithEngineBreakdown(before, breakdown) : roll.WithBreakdown(breakdown);
+        // A save line keeps its own wording; the roll only names what is in its bonus.
+        if (roll == null && breakdown != null && bonusBeforeModifiers is { } plain)
+            spellRoll ??= CombatLogSentence.ReadSave(message)?.WithEngineBreakdown(plain, breakdown);
         var line = new LogDetail(message, severity, roll ?? spellRoll, dice);
         var row = under is { Row: var owner } && IsInstanceValid(owner) ? owner : _action;
         if (isDetail && row != null) row.Details.Add(line);
         else row = _action = AddRow(line);
         row.Render(_format, Expanded);
         var spot = new LogSpot(row, line);
-        if (showRoll && Staged(message, row.Title.Message, roll, enemyRoll) is { } staged) RollObserved?.Invoke(staged, row.Title.Message, spot);
+        if (showRoll && Staged(message, row.Title.Message, roll, enemyRoll, breakdown) is { } staged) RollObserved?.Invoke(staged, row.Title.Message, spot);
         Record();
         return spot;
     }
 
     /// <summary>A roll or save line as the dice panel shows it, or null for any other line.</summary>
-    public CombatRoll? Staged(string message, string title, CombatRoll? roll = null, bool? enemyRoll = null)
+    public CombatRoll? Staged(string message, string title, CombatRoll? roll = null, bool? enemyRoll = null,
+        RollBreakdown? breakdown = null)
     {
         // The log words a save from its line, so only the dice panel reads it as a roll.
         roll ??= CombatRoll.Parse(message);
@@ -143,10 +147,14 @@ public partial class CombatLogPanel : Control
         string? roller = _format.LeadingActor(shown.Prefix) ?? _format.LeadingActor(title);
         return shown with
         {
+            Breakdown = breakdown ?? shown.Breakdown,
             EnemyRoll = roll != null && enemyRoll is { } known ? known : _format.IsEnemy(roller),
             Card = Cards.Read(shown, title),
         };
     }
+
+    /// <summary>The title of the newest action.</summary>
+    public string LastTitle => _action?.Title.Message ?? "";
 
     /// <summary>Keep a line, and the lines after it in its action, out of the log until its die has landed.</summary>
     public void SetHeld(LogSpot spot, bool held)

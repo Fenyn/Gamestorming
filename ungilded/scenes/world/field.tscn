@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvp83iimbxlnu"]
 
+[ext_resource type="Script" path="res://scripts/audio/FieldSounds.cs" id="field_sounds"]
 [ext_resource type="Script" uid="uid://clqli0yovay1" path="res://scripts/world/FieldSegment.cs" id="1_segment"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/s1_drop_tunnel.tscn" id="2_s1"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/s2_ribbed_tunnel.tscn" id="3_s2"]
@@ -28,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/field_spill.tscn" id="25_spill"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_spill_fall.tscn" id="27_fall"]
 [ext_resource type="Material" path="res://assets/shaders/field_tide.tres" id="26_tide"]
+[ext_resource type="PackedScene" path="res://scenes/world/barred_gate.tscn" id="29_bars"]
 
 [node name="Field" type="Node3D" unique_id=362695314]
 script = ExtResource("1_segment")
@@ -40,6 +42,7 @@ WalkerScene = ExtResource("9_walker")
 FollowerScene = ExtResource("10_follower")
 CueScene = ExtResource("11_cue")
 GateScene = ExtResource("19_gate")
+BarsScene = ExtResource("29_bars")
 FloodScene = ExtResource("23_flood")
 SluiceScene = ExtResource("24_sluice")
 SpillScene = ExtResource("25_spill")
@@ -107,3 +110,7 @@ unique_name_in_owner = true
 [node name="PartyHp" parent="." node_paths=PackedStringArray("Roamers") unique_id=1500655268 instance=ExtResource("22_hp")]
 unique_name_in_owner = true
 Roamers = NodePath("../Roamers")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("field_sounds")
+Field = NodePath("..")

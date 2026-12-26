@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/headbutt_1.png" id="headbutt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/headbutt_2.png" id="headbutt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/headbutt_3.png" id="headbutt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/headbutt_4.png" id="headbutt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_1.png" id="out_of_cassisian_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_2.png" id="out_of_cassisian_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_3.png" id="out_of_cassisian_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_4.png" id="out_of_cassisian_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_5.png" id="out_of_cassisian_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/out_of_cassisian_6.png" id="out_of_cassisian_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_1.png" id="into_cassisian_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_2.png" id="into_cassisian_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_3.png" id="into_cassisian_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_4.png" id="into_cassisian_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_5.png" id="into_cassisian_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian_fish/into_cassisian_6.png" id="into_cassisian_6"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{"duration": 1.5, "texture": ExtResource("idle_1")},
+{"duration": 1.5, "texture": ExtResource("idle_2")},
+{"duration": 1.5, "texture": ExtResource("idle_3")},
+{"duration": 1.5, "texture": ExtResource("idle_4")},
+{"duration": 1.5, "texture": ExtResource("idle_5")},
+{"duration": 1.5, "texture": ExtResource("idle_6")},
+{"duration": 1.5, "texture": ExtResource("idle_7")},
+{"duration": 1.5, "texture": ExtResource("idle_8")}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.9, "texture": ExtResource("walk_1")},
+{"duration": 0.9, "texture": ExtResource("walk_2")},
+{"duration": 0.9, "texture": ExtResource("walk_3")},
+{"duration": 0.9, "texture": ExtResource("walk_4")},
+{"duration": 0.9, "texture": ExtResource("walk_5")},
+{"duration": 0.9, "texture": ExtResource("walk_6")},
+{"duration": 0.9, "texture": ExtResource("walk_7")},
+{"duration": 0.9, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.3, "texture": ExtResource("hurt_2")},
+{"duration": 1.1, "texture": ExtResource("hurt_3")},
+{"duration": 1, "texture": ExtResource("hurt_4")}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.2, "texture": ExtResource("headbutt_1")},
+{"duration": 0.9, "texture": ExtResource("headbutt_2")},
+{"duration": 1.8, "texture": ExtResource("headbutt_3")},
+{"duration": 2.4, "texture": ExtResource("headbutt_4")}],
+"loop": false,
+"name": &"headbutt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("out_of_cassisian_1")},
+{"duration": 1.4, "texture": ExtResource("out_of_cassisian_2")},
+{"duration": 1.2, "texture": ExtResource("out_of_cassisian_3")},
+{"duration": 1, "texture": ExtResource("out_of_cassisian_4")},
+{"duration": 2, "texture": ExtResource("out_of_cassisian_5")},
+{"duration": 3, "texture": ExtResource("out_of_cassisian_6")}],
+"loop": false,
+"name": &"out_of_cassisian",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.2, "texture": ExtResource("into_cassisian_1")},
+{"duration": 1.6, "texture": ExtResource("into_cassisian_2")},
+{"duration": 1, "texture": ExtResource("into_cassisian_3")},
+{"duration": 1.2, "texture": ExtResource("into_cassisian_4")},
+{"duration": 0.8, "texture": ExtResource("into_cassisian_5")},
+{"duration": 1, "texture": ExtResource("into_cassisian_6")}],
+"loop": false,
+"name": &"into_cassisian",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_headbutt"]
+script = ExtResource("clip_script")
+Keys = Array[String](["headbutt"])
+Animation = &"headbutt"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_out_of_cassisian"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/cassisian"])
+Animation = &"out_of_cassisian"
+
+[sub_resource type="Resource" id="Clip_into_cassisian"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/cassisian"])
+Animation = &"into_cassisian"
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_headbutt"), SubResource("Clip_out_of_cassisian"), SubResource("Clip_into_cassisian")])
+IdleAnimation = &"idle"
+MoveAnimation = &"walk"
+AttackAnimation = &"headbutt"
+AttackImpactFrame = 2
+HurtAnimation = &"hurt"
+PixelSize = 0.015
+FootMarginPixels = 4.0
+GroundAnchorX = 37.0
+FacesRight = true

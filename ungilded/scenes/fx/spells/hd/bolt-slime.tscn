@@ -414,82 +414,82 @@ _data = {
 &"play": SubResource("Animation_3uiuw")
 }
 
-[node name="SlimeBolt" type="Node3D" unique_id=38771177 node_paths=PackedStringArray("Animation")]
+[node name="SlimeBolt" type="Node3D" unique_id=1022812667 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_5m6nt")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1519057244]
+[node name="Effect" type="Node3D" parent="." unique_id=967709712]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=338052429]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=795768208]
 
-[node name="Head0Skin" type="MeshInstance3D" parent="Effect/Head0" unique_id=593910780]
+[node name="Head0Skin" type="MeshInstance3D" parent="Effect/Head0" unique_id=2016620820]
 material_override = SubResource("ShaderMaterial_8tn7l")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_vbnp8")
 
-[node name="Head0Wet" type="MeshInstance3D" parent="Effect/Head0" unique_id=431244068]
+[node name="Head0Wet" type="MeshInstance3D" parent="Effect/Head0" unique_id=2032797684]
 transform = Transform3D(1.3, 0, 0, 0, 0.8, 0, 0, 0, 1, -0.07, 0.16, -0.1)
 material_override = SubResource("ShaderMaterial_nx0dr")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_aibm2")
 
-[node name="Head0Clot0" type="MeshInstance3D" parent="Effect/Head0" unique_id=890329510]
+[node name="Head0Clot0" type="MeshInstance3D" parent="Effect/Head0" unique_id=327365741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, 0.17, 0, 0.05)
 material_override = SubResource("ShaderMaterial_2qc57")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_8nsbc")
 
-[node name="Head0Clot1" type="MeshInstance3D" parent="Effect/Head0" unique_id=23183639]
+[node name="Head0Clot1" type="MeshInstance3D" parent="Effect/Head0" unique_id=934910867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, 0.05253289, 0.16167961, 0.1)
 material_override = SubResource("ShaderMaterial_ndoby")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_gs0xt")
 
-[node name="Head0Clot2" type="MeshInstance3D" parent="Effect/Head0" unique_id=1619634845]
+[node name="Head0Clot2" type="MeshInstance3D" parent="Effect/Head0" unique_id=1698428838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, -0.13753289, 0.09992349, 0.15)
 material_override = SubResource("ShaderMaterial_rhc3f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_sr470")
 
-[node name="Head0Clot3" type="MeshInstance3D" parent="Effect/Head0" unique_id=580955682]
+[node name="Head0Clot3" type="MeshInstance3D" parent="Effect/Head0" unique_id=468983576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, -0.13753289, -0.09992349, 0.2)
 material_override = SubResource("ShaderMaterial_6pxco")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_f60e2")
 
-[node name="Head0Clot4" type="MeshInstance3D" parent="Effect/Head0" unique_id=460331521]
+[node name="Head0Clot4" type="MeshInstance3D" parent="Effect/Head0" unique_id=626995684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, 0.05253289, -0.16167961, 0.25)
 material_override = SubResource("ShaderMaterial_xomuk")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("SphereMesh_bxa7j")
 
-[node name="Head0String0" type="MeshInstance3D" parent="Effect/Head0" unique_id=2005107489]
+[node name="Head0String0" type="MeshInstance3D" parent="Effect/Head0" unique_id=2120288364]
 material_override = SubResource("ShaderMaterial_31t1g")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_d7pww")
 
-[node name="Head0String1" type="MeshInstance3D" parent="Effect/Head0" unique_id=1143483399]
+[node name="Head0String1" type="MeshInstance3D" parent="Effect/Head0" unique_id=1293787744]
 material_override = SubResource("ShaderMaterial_xli8r")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_57h6m")
 
-[node name="Head0String2" type="MeshInstance3D" parent="Effect/Head0" unique_id=1215939586]
+[node name="Head0String2" type="MeshInstance3D" parent="Effect/Head0" unique_id=1443663951]
 material_override = SubResource("ShaderMaterial_3oau2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_byh7m")
 
-[node name="Head0Drips" type="GPUParticles3D" parent="Effect/Head0" unique_id=523097725]
+[node name="Head0Drips" type="GPUParticles3D" parent="Effect/Head0" unique_id=1715286310]
 material_override = SubResource("ShaderMaterial_txqg8")
 emitting = false
 amount = 26
@@ -503,7 +503,7 @@ draw_pass_1 = SubResource("QuadMesh_r5bee")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head0Wake" type="GPUParticles3D" parent="Effect/Head0" unique_id=434785947]
+[node name="Head0Wake" type="GPUParticles3D" parent="Effect/Head0" unique_id=1095592460]
 material_override = SubResource("ShaderMaterial_wlbkt")
 emitting = false
 amount = 20
@@ -517,5 +517,5 @@ draw_pass_1 = SubResource("QuadMesh_h1u6i")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1747669094]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=352674489]
 libraries/ = SubResource("AnimationLibrary_7le3p")

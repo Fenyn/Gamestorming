@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/idle_1.png" id="idle_1"]
@@ -53,6 +53,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/shake_4.png" id="shake_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/shake_5.png" id="shake_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_1.png" id="heap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_2.png" id="heap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3.png" id="heap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_4.png" id="heap_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_5.png" id="heap_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -130,6 +135,17 @@ animations = [{
 "loop": false,
 "name": &"shake",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("heap_1")},
+{"duration": 1.4, "texture": ExtResource("heap_2")},
+{"duration": 1.9, "texture": ExtResource("heap_3")},
+{"duration": 1.6, "texture": ExtResource("heap_4")},
+{"duration": 0.4, "texture": ExtResource("heap_5")}
+],
+"loop": false,
+"name": &"heap",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_shake"]
@@ -139,10 +155,17 @@ Animation = &"shake"
 ImpactFrame = 2
 OneSwing = true
 
+[sub_resource type="Resource" id="Clip_heap"]
+script = ExtResource("clip_script")
+Keys = Array[String](["strike/shamble"])
+Animation = &"heap"
+ImpactFrame = 2
+Reveals = true
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shake")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_shake"), SubResource("Clip_heap")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

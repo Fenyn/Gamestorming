@@ -35,6 +35,8 @@ public sealed class FreeplayRun
     public int BankedExperience { get; set; }
     public List<FreeplayBuild> Party { get; set; } = new();
     public Dictionary<string, FreeplayResources> Resources { get; set; } = new();
+    /// <summary>The mount each hero owns, by hero id.</summary>
+    public Dictionary<string, FreeplayMount> Mounts { get; set; } = new();
     public List<FreeplayNode> Frontier { get; set; } = new();
     public List<FreeplayNode> History { get; set; } = new();
     public FreeplayNode? Current { get; set; }
@@ -43,7 +45,13 @@ public sealed class FreeplayRun
     public bool? PendingOutcome { get; set; }
     public List<FreeplayDraft> Drafts { get; set; } = new();
     public int Day => Hours / 24 + 1;
-    public int Threat => StartingLevel + Day - 1;
+    /// <summary>The dungeon of the run, or null for a run on the old route.</summary>
+    public DungeonRun? Dungeon { get; set; }
+
+    /// <summary>Rest points (<see cref="DungeonRun.RestPoints"/>) that raise the danger of a dungeon by one.</summary>
+    private const int RestsPerThreat = 4;
+
+    public int Threat => StartingLevel + (Dungeon is { } dungeon ? dungeon.Floor + dungeon.RestPoints / RestsPerThreat : Day - 1);
 
     public static FreeplayRun Start(FreeplayProgress progress, int seed)
     {
@@ -55,8 +63,18 @@ public sealed class FreeplayRun
         run.GenerateFrontier(); return run;
     }
 
+    /// <summary>A run through a generated dungeon.</summary>
+    public static FreeplayRun StartDungeon(FreeplayProgress progress, int seed, int floors, int rooms)
+    {
+        var run = Start(progress, seed);
+        run.Frontier.Clear();
+        run.Dungeon = DungeonRun.New(seed, floors, rooms, run.Party.Count);
+        return run;
+    }
+
     public void GenerateFrontier()
     {
+        if (Dungeon != null) return;
         var rng = new Random(Mix(Seed, Step, 7));
         var choices = new[] { FreeplayNodeKind.Battle, FreeplayNodeKind.Battle, FreeplayNodeKind.Boss,
             FreeplayNodeKind.Camp, FreeplayNodeKind.Merchant, FreeplayNodeKind.Treasure, FreeplayNodeKind.Retraining };
@@ -66,7 +84,7 @@ public sealed class FreeplayRun
             var kind = i == 0 ? FreeplayNodeKind.Battle : choices[rng.Next(choices.Length)];
             if (i == 2 && Step % 4 == 3) kind = FreeplayNodeKind.Exit;
             if (i == 1 && Step % 5 == 2) kind = FreeplayNodeKind.Boss;
-            Frontier.Add(new(Step * 3 + i, kind, rng.Next(3, 7), rng.Next(2) == 0 ? "sewer" : "forest", rng.Next(2) == 0 ? "iron" : "wild"));
+            Frontier.Add(new(Step * 3 + i, kind, rng.Next(3, 7), RoomChoice.Themes[rng.Next(RoomChoice.Themes.Length)], rng.Next(2) == 0 ? "iron" : "wild"));
         }
     }
 

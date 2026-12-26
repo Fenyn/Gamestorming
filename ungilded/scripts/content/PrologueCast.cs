@@ -9,6 +9,7 @@ using PF2e.Import;
 using PF2e.RuleEvents;
 using Ungilded.Characters;
 using Ungilded.Presets;
+using Ungilded.Rules;
 
 namespace Ungilded.Content;
 
@@ -61,6 +62,7 @@ public static class PrologueCast
             // Prerequisites read skills, so the pick is checked once skills are trained.
             GeneralFeat = c => generalPick.MeetsPrerequisites(c) ? generalPick : PrologueOrigins.IntimidatingGlare(),
         });
+        HealersToolkit.Give(player);
         // Sword and shield fill both hands, so the torch stays in the pack and no hand or roll changes.
         player.Equipment.CarryItem(LightItems.Create(LightItems.TorchId));
         return player;
@@ -102,6 +104,7 @@ public static class PrologueCast
                 AlchemicalItems.FrostVialLesserId,
                 AlchemicalItems.ElixirOfLifeMinorId),
         });
+        HealersToolkit.Give(character);
         PrepareFriendDay(character);
         return character;
     }

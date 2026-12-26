@@ -37,6 +37,8 @@ public sealed class GroundSheet
         return false;
     }
 
+    private string? Overlay => _theme.GroundOverlays.GetValueOrDefault(_layout.Name.Replace("_skirt", ""));
+
     /// <summary>Open every sheet the board draws from, yielding after each one.</summary>
     public IEnumerable<string> LoadSheets()
     {
@@ -47,6 +49,9 @@ public sealed class GroundSheet
             LoadWet(pick, wetness);
             yield return pick;
         }
+        if (Overlay is not { } overlay) yield break;
+        LoadTile(overlay);
+        yield return overlay;
     }
 
     /// <summary>Paint the board from the open sheets.</summary>
@@ -78,9 +83,20 @@ public sealed class GroundSheet
             landmarks.Paint(board, _layout, x, y, tilePx);
         }
 
-        GroundTextureTransitions.Blend(board, _layout, _surfaces, tilePx);
+        GroundTextureTransitions.Blend(board, _layout, _surfaces, tilePx, FieldAt);
+        // The skirt lies equally wide on every side of the map.
+        if (Overlay is { } overlay)
+        {
+            var dirt = _sources[overlay];
+            board.BlendRect(dirt, new Rect2I(Vector2I.Zero, dirt.GetSize()), (board.GetSize() - dirt.GetSize()) / 2);
+        }
         Board = board;
     }
+
+    /// <summary>The painting tile (x, y) draws a window of, or null when its sheet is one tile.</summary>
+    private Image? FieldAt(int x, int y) =>
+        Pick(x, y, out float wetness) is { } pick && _sources[Key(pick, wetness)] is { } sheet
+            && sheet.GetWidth() > _theme.TilePx && sheet.GetHeight() > _theme.TilePx ? sheet : null;
 
     /// <summary>The sheet tile (x, y) draws from, or null for a surface with no texture.</summary>
     private string? Pick(int x, int y, out float wetness)

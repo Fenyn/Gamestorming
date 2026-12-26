@@ -10,7 +10,7 @@ namespace Ungilded.Combat;
 /// <see cref="TurnTo(float)"/> eases the yaw for a room change. The field pose (pitch,
 /// distance, field of view) replaces the combat pose; drag orbit still works and yaw snaps come
 /// only from the rotate actions, never from releasing a drag. The zoom reads and writes the
-/// <see cref="CameraZoomSlot.Exploration"/> slot. The key pan and the board clamp are off, since the
+/// <see cref="FollowSlot"/> slot. The key pan and the board clamp are off, since the
 /// walk actions share those keys. <see cref="Unfollow"/> puts back everything follow mode changed.
 /// </summary>
 public partial class OrbitCameraRig
@@ -20,6 +20,9 @@ public partial class OrbitCameraRig
 
     /// <summary>Zoom distance, metres, while following when the player has not zoomed in exploration.</summary>
     [Export] public float FollowDistance { get; set; } = 18f;
+
+    /// <summary>Which remembered zoom the camera uses while following.</summary>
+    [Export] public CameraZoomSlot FollowSlot { get; set; } = CameraZoomSlot.Exploration;
 
     [Export] public float FollowPitchDegrees { get; set; } = 42f;
 
@@ -56,14 +59,14 @@ public partial class OrbitCameraRig
     /// pivot itself when not following.</summary>
     public Vector3 FollowPoint => _followTarget == null
         ? GlobalPosition
-        : _followTarget.GlobalPosition + Vector3.Up * FollowPivotHeight + new Vector3(_lead.X, 0f, _lead.Y);
+        : _room ?? _followTarget.GlobalPosition + Vector3.Up * FollowPivotHeight + new Vector3(_lead.X, 0f, _lead.Y);
 
     /// <summary>The eased lead on the ground plane (x along world X, y along world Z).</summary>
     public Vector2 Lead => _lead;
 
     /// <summary>The lead the eased one moves toward: the facing times <see cref="FollowLead"/> times the pace.</summary>
     private Vector2 LeadTarget =>
-        !DialogueFramed && _followTarget is IFollowFacing { Facing: var facing, Pace: var pace } && facing != Vector2.Zero
+        !DialogueFramed && _room == null && _followTarget is IFollowFacing { Facing: var facing, Pace: var pace } && facing != Vector2.Zero
             ? facing.Normalized() * FollowLead * pace
             : Vector2.Zero;
 
@@ -105,8 +108,10 @@ public partial class OrbitCameraRig
         if (_followTarget == null)
             _restore = new FollowRestore(ZoomSlot, _distance, _yaw, _pitch, _camera.Fov, SnapOnRelease, InitialYawDegrees);
         _followTarget = target;
+        _room = null;
+        _roomBox = null;
         _userPanned = false;
-        ZoomSlot = CameraZoomSlot.Exploration;
+        ZoomSlot = FollowSlot;
         SnapOnRelease = false;
         // Snaps land on the start yaw plus whole steps, so a field screen keeps its authored grid.
         InitialYawDegrees = startYawDegrees;
@@ -133,6 +138,7 @@ public partial class OrbitCameraRig
     {
         if (_followTarget == null) return;
         _followTarget = null;
+        _room = null;
         CompleteSnap();
         DropDialogue();
         ZoomSlot = _restore.Slot;
@@ -157,6 +163,7 @@ public partial class OrbitCameraRig
         }
         _lead = _lead.Lerp(LeadTarget, Ease(delta, FollowLeadHalfLifeSeconds));
         GlobalPosition = GlobalPosition.Lerp(FollowPoint, Ease(delta, FollowHalfLifeSeconds));
+        if (HoldsRoom) UpdateCameraPose();
         return true;
     }
 

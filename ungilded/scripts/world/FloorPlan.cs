@@ -6,13 +6,15 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.World;
 
 /// <summary>How an exit joins its target: walked across a shared edge, a cut to a placed exit
-/// elsewhere on the same floor, a climb to another floor, or out of the field.</summary>
+/// elsewhere on the same floor, a climb to another floor, out of the field, or walked through into a
+/// room that is built on its own (<see cref="IMadeRooms"/>).</summary>
 public enum SegmentLinkKind
 {
     Seam,
     Jump,
     Leave,
     Climb,
+    Doorway,
 }
 
 /// <summary>One exit of a segment screen and where it leads.</summary>

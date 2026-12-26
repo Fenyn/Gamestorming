@@ -25,6 +25,7 @@ internal static class SkirtFeatures
     private const int TreeSalt = 0x5B17;
     private const int PatchSalt = 0x2C4D;
     private const int DissolveSalt = 0x6E2B;
+    private const int GrassSalt = 0x47C5;
 
     /// <summary>Rings that copy the board edge faithfully before the dissolve starts. The first
     /// ring must join exactly; the second keeps the join from reading as a one-tile picture frame.</summary>
@@ -87,10 +88,11 @@ internal static class SkirtFeatures
                     (role, surface) = (TileRole.Ground, style.GroundSurface);
                 }
 
-                if (role != TileRole.Wall && Dissolved(sx, sy, d, margin, board.Seed))
+                if (role != TileRole.Wall && surface != SurfaceType.Ice && Dissolved(sx, sy, d, margin, board.Seed))
                     (role, surface) = (TileRole.Ground, style.GroundSurface);
 
                 Set(skirt, sx, sy, role, surface);
+                if (role == TileRole.Wall && board.Holds(bx, by, SquareFeature.Tree)) skirt.SetFeatures(sx, sy, SquareFeature.Tree);
             }
         }
     }
@@ -121,7 +123,7 @@ internal static class SkirtFeatures
             for (int sx = 0; sx < skirt.Width; sx++)
             {
                 if (SkirtLayout.TileRing(sx, sy, margin, board) == 0) continue;
-                if (skirt.GetTile(sx, sy) != TileRole.Ground) continue;
+                if (skirt.GetTile(sx, sy) != TileRole.Ground || skirt.GetSurface(sx, sy) == SurfaceType.Ice) continue;
 
                 float n = MapGenMath.PerlinNoise(sx / frequency + ox, sy / frequency + oy);
                 if (n > threshold) Set(skirt, sx, sy, TileRole.DifficultTerrain, style.DifficultSurface);
@@ -160,7 +162,7 @@ internal static class SkirtFeatures
 
                 var role = skirt.GetTile(sx, sy);
                 if (role is not (TileRole.Ground or TileRole.DifficultTerrain)) continue;
-                if (NearWater(skirt, sx, sy)) continue;
+                if (NearWater(skirt, sx, sy) || skirt.GetSurface(sx, sy) == SurfaceType.Ice) continue;
 
                 float t = (float)d / margin;
                 float chance = style.TreeDensityNear + (style.TreeDensityFar - style.TreeDensityNear) * t;
@@ -192,6 +194,14 @@ internal static class SkirtFeatures
             {
                 int d = SkirtLayout.TileRing(sx, sy, margin, board);
                 if (d == 0) continue;
+
+                if (style.OpenWest && sx < margin && SkirtLayout.OnStraightSide(sx, sy, margin, board)
+                    && board.GetTile(0, sy - margin) is TileRole.Ground)
+                {
+                    bool grass = d > 2 + (int)(MapHash.Hash01(sy, GrassSalt, board.Seed) * 2.99f);
+                    Set(skirt, sx, sy, TileRole.Ground, grass ? SurfaceType.Grass : board.GetSurface(0, sy - margin));
+                    continue;
+                }
 
                 if (d <= openRings && SkirtLayout.OnStraightSide(sx, sy, margin, board))
                 {

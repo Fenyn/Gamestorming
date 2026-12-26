@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; F6 here to walk the ward test maps. Its saves go to a file of its own.
+
+[ext_resource type="Script" path="res://scripts/dev/WardPlay.cs" id="WardPlay0"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/ward_test_prologue.tscn" id="ward_test_prologue1"]
+
+[node name="WardPlay" type="Node"]
+script = ExtResource("WardPlay0")
+PrologueScene = ExtResource("ward_test_prologue1")

@@ -16,6 +16,7 @@ public static class UserSettings
 {
     private const string Section = "options";
     private const int MinRenderScale = 25;
+    private const int DefaultMusicVolume = 80;
     private static bool _fullscreen;
     private static Vector2I _windowSize;
     private static bool _vSync = true;
@@ -27,6 +28,7 @@ public static class UserSettings
     private static bool _planOrders;
     private static CombatSpeed _combatSpeed = CombatSpeed.Normal;
     private static TextSpeed _textSpeed = TextSpeed.Normal;
+    private static int _masterVolume = 100, _musicVolume = DefaultMusicVolume, _effectsVolume = 100, _ambienceVolume = 100;
 
     /// <summary>Raised after any option changes.</summary>
     public static event Action? Changed;
@@ -63,6 +65,12 @@ public static class UserSettings
     public static CombatSpeed CombatSpeed { get => _combatSpeed; set => Set(ref _combatSpeed, value); }
 
     public static TextSpeed TextSpeed { get => _textSpeed; set => Set(ref _textSpeed, value); }
+
+    /// <summary>Volumes in percent, 0 to 100.</summary>
+    public static int MasterVolume { get => _masterVolume; set => Set(ref _masterVolume, value); }
+    public static int MusicVolume { get => _musicVolume; set => Set(ref _musicVolume, value); }
+    public static int EffectsVolume { get => _effectsVolume; set => Set(ref _effectsVolume, value); }
+    public static int AmbienceVolume { get => _ambienceVolume; set => Set(ref _ambienceVolume, value); }
 
     private static void Set<T>(ref T field, T value)
     {
@@ -102,7 +110,14 @@ public static class UserSettings
         _planOrders = file.GetValue(Section, nameof(PlanOrders), false).AsBool();
         _combatSpeed = ReadEnum(file, nameof(CombatSpeed), CombatSpeed.Normal);
         _textSpeed = ReadEnum(file, nameof(TextSpeed), TextSpeed.Normal);
+        _masterVolume = ReadVolume(file, nameof(MasterVolume), 100);
+        _musicVolume = ReadVolume(file, nameof(MusicVolume), DefaultMusicVolume);
+        _effectsVolume = ReadVolume(file, nameof(EffectsVolume), 100);
+        _ambienceVolume = ReadVolume(file, nameof(AmbienceVolume), 100);
     }
+
+    private static int ReadVolume(ConfigFile file, string key, int fallback)
+        => Mathf.Clamp(file.GetValue(Section, key, fallback).AsInt32(), 0, 100);
 
     private static T ReadEnum<T>(ConfigFile file, string key, T fallback) where T : struct, Enum
         => Enum.TryParse(file.GetValue(Section, key, fallback.ToString()).AsString(), out T value) && Enum.IsDefined(value)
@@ -126,6 +141,10 @@ public static class UserSettings
         file.SetValue(Section, nameof(PlanOrders), _planOrders);
         file.SetValue(Section, nameof(CombatSpeed), _combatSpeed.ToString());
         file.SetValue(Section, nameof(TextSpeed), _textSpeed.ToString());
+        file.SetValue(Section, nameof(MasterVolume), _masterVolume);
+        file.SetValue(Section, nameof(MusicVolume), _musicVolume);
+        file.SetValue(Section, nameof(EffectsVolume), _effectsVolume);
+        file.SetValue(Section, nameof(AmbienceVolume), _ambienceVolume);
         KeyBindings.Write(file);
         return file.Save(Path);
     }

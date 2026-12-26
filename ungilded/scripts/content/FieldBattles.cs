@@ -8,10 +8,11 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Content;
 
 /// <summary>
-/// The board of a <see cref="FieldEncounter"/>: a sewer layout from the biome generator at
-/// <see cref="Width"/> by <see cref="Height"/>, seeded by the encounter. The pack stands on the enemy
+/// The board of a <see cref="FieldEncounter"/>: a layout from the biome generator, a sewer at
+/// <see cref="Width"/> by <see cref="Height"/> or open woodland at <see cref="OpenSize"/> a side, seeded by the encounter,
+/// or the authored room of <see cref="RoamerTables.RoomOf"/>. The pack stands on the enemy
 /// zone. The heroes start <see cref="NearestStart"/> to <see cref="FarthestStart"/> steps from the
-/// nearest creature, on the side of the party zone, so both groups share the opening view. A brazier
+/// nearest creature, on the side of the party zone, so both groups share the opening view. In a sewer a brazier
 /// stands free on the plain floor tile nearest the ground between them, off the shortest walks
 /// between the two groups where the board allows. It blocks movement (not sight or effect), so its
 /// tile keeps the heroes' start band and leaves no floor cut off. The same seed gives the same board.
@@ -20,6 +21,9 @@ public static class FieldBattles
 {
     public const int Width = 14;
     public const int Height = 11;
+
+    /// <summary>Tiles on each side of a board under the open sky.</summary>
+    public const int OpenSize = 18;
 
     /// <summary>The heroes' start, in steps over walkable tiles from the nearest creature of the pack
     /// (a diagonal step counts one and may not cut a wall's corner). The straight distance, diagonals
@@ -35,14 +39,17 @@ public static class FieldBattles
 
     public static PrologueBattle Build(FieldEncounter encounter)
     {
-        var biome = MapGenRegistry.GetBiome(SewerBoard.BiomeId);
-        var layout = MapGenerator.GenerateValidated(SewerBoard.BiomeId, encounter.Seed, biome.DefaultParams.WithSize(Width, Height));
+        string biomeId = RoamerTables.BiomeOf(encounter.Table);
+        bool sewer = biomeId == SewerBoard.BiomeId;
+        var biome = MapGenRegistry.GetBiome(biomeId);
+        string room = RoamerTables.RoomOf(encounter.Table);
+        var layout = room.Length > 0 ? MapGenerator.GenerateRoom(room, encounter.Seed) : sewer ? MapGenerator.GenerateValidated(biomeId, encounter.Seed, biome.DefaultParams.WithSize(Width, Height)) : OpenBoard(biome, encounter.Seed);
         var party = DeploymentPlanner.GetAnchors(layout, 0, 2);
         var pack = DeploymentPlanner.GetAnchors(layout, 1, encounter.Creatures.Count);
         if (party.Count == 0 || pack.Count == 0)
         {
             // A board too small for its zones: take the biome's own size.
-            layout = MapGenerator.GenerateValidated(SewerBoard.BiomeId, encounter.Seed);
+            layout = MapGenerator.GenerateValidated(biomeId, encounter.Seed);
             party = DeploymentPlanner.GetAnchors(layout, 0, 2);
             pack = DeploymentPlanner.GetAnchors(layout, 1, encounter.Creatures.Count);
         }
@@ -64,10 +71,46 @@ public static class FieldBattles
             Id = $"field_{encounter.Id}",
             Layout = layout,
             Halo = null,
+            BiomeId = biomeId,
+            LookId = sewer ? "" : RoamerTables.OpenLook,
             Anchors = anchors,
             Enemies = spawns,
-            Braziers = BrazierBetween(layout, party, pack) is { } brazier ? new[] { brazier } : Array.Empty<PF2eVec>(),
+            Braziers = sewer && BrazierBetween(layout, party, pack) is { } brazier ? new[] { brazier } : Array.Empty<PF2eVec>(),
         };
+    }
+
+    /// <summary>Boards tried for one with <see cref="LevelStone"/>.</summary>
+    private const int OpenTries = 60;
+    private const int OpenSeedStep = 7919;
+
+    /// <summary>The first woodland board from the encounter's seed on whose stone lies level: on a slope the generator's walls
+    /// and ruins stretch into ramps. The first board of all when none does.</summary>
+    private static MapLayout OpenBoard(BiomeDefinition biome, int seed)
+    {
+        var size = biome.DefaultParams.WithSize(OpenSize, OpenSize);
+        MapLayout? first = null;
+        for (int i = 0; i < OpenTries; i++)
+        {
+            var board = MapGenerator.GenerateValidated(biome.Id, unchecked(seed + i * OpenSeedStep), size);
+            if (LevelStone(board)) return board;
+            first ??= board;
+        }
+        return first!;
+    }
+
+    /// <summary>True when every stone tile is flat and stands no more than a block over the tiles beside it.</summary>
+    private static bool LevelStone(MapLayout board)
+    {
+        for (int y = 0; y < board.Height; y++)
+            for (int x = 0; x < board.Width; x++)
+            {
+                if (board.GetSurface(x, y) != SurfaceType.Stone) continue;
+                var at = board.GetCornerHeights(x, y);
+                if (at.MinHeight != at.MaxHeight) return false;
+                foreach (var (nx, ny) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (board.IsInBounds(nx, ny) && at.MaxHeight - board.GetCornerHeights(nx, ny).MinHeight > PF2e.Grid.TileCornerHeights.UnitsPerElevation) return false;
+            }
+        return true;
     }
 
     /// <summary>Steps from <paramref name="from"/> over walkable tiles, none of

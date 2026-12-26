@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+; The old chapel. The origin is the map's north-west tile. People, things and talks go here, beside the room.
+; The room itself is written by tools/art/lower_ward/rooms/make_scenes.py. Its corner is 1 m west and 1 m north of the origin.
+; Aveline's statue is not here: it is the game's save point, on the map's save spot.
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/chapel_room.tscn" id="room"]
+
+[node name="Landmarks" type="Node3D"]
+
+[node name="Room" parent="." instance=ExtResource("room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, -1)

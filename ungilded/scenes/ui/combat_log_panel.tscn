@@ -1,7 +1,8 @@
 [gd_scene load_steps=8 format=3]
 
-; The combat log under the hero faces. The shell's dark field starts left of the text and fades
-; in, so the log has no frame. Closed it holds the last actions; opened it fills the panel.
+; The combat log at the lower right, over the target card. The shell's dark field starts left of the
+; text and fades in, so the log has no frame. Closed it holds the last actions and grows upwards;
+; opened it fills the panel, up to the hero faces.
 
 [ext_resource type="Script" path="res://scripts/ui/CombatLogPanel.cs" id="1_log"]
 [ext_resource type="PackedScene" path="res://scenes/ui/combat_log_entry.tscn" id="2_entry"]
@@ -52,6 +53,7 @@ offset_left = -48.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
+alignment = 2
 
 [node name="Shell" type="PanelContainer" parent="Col"]
 unique_name_in_owner = true

@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_1.png" id="work_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_2.png" id="work_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_3.png" id="work_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_4.png" id="work_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_5.png" id="work_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_6.png" id="work_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_7.png" id="work_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_8.png" id="work_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_9.png" id="work_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_10.png" id="work_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_11.png" id="work_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_12.png" id="work_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_13.png" id="work_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_14.png" id="work_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_15.png" id="work_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_16.png" id="work_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_17.png" id="work_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_18.png" id="work_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_cooper/work_19.png" id="work_19"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 3.00, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.80, "texture": ExtResource("stand_3")}, {"duration": 2.60, "texture": ExtResource("stand_4")}, {"duration": 1.10, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("work_1")}, {"duration": 2.20, "texture": ExtResource("work_2")}, {"duration": 0.45, "texture": ExtResource("work_3")}, {"duration": 0.85, "texture": ExtResource("work_4")}, {"duration": 0.90, "texture": ExtResource("work_5")}, {"duration": 0.90, "texture": ExtResource("work_6")}, {"duration": 1.50, "texture": ExtResource("work_7")}, {"duration": 0.45, "texture": ExtResource("work_8")}, {"duration": 0.85, "texture": ExtResource("work_9")}, {"duration": 0.90, "texture": ExtResource("work_10")}, {"duration": 0.90, "texture": ExtResource("work_11")}, {"duration": 1.50, "texture": ExtResource("work_12")}, {"duration": 0.45, "texture": ExtResource("work_13")}, {"duration": 0.85, "texture": ExtResource("work_14")}, {"duration": 0.90, "texture": ExtResource("work_15")}, {"duration": 1.80, "texture": ExtResource("work_16")}, {"duration": 2.00, "texture": ExtResource("work_17")}, {"duration": 2.40, "texture": ExtResource("work_18")}, {"duration": 2.40, "texture": ExtResource("work_19")}],
+"loop": true,
+"name": &"work",
+"speed": 10.0
+}]

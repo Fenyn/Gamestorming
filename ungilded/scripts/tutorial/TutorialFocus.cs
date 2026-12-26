@@ -65,6 +65,9 @@ public sealed record TutorialFocus(IReadOnlyList<FocusTarget> Targets)
     /// <summary>False draws the outline with no dim, and a step tip then lets every click through.</summary>
     public bool Dimmed { get; init; } = true;
 
+    /// <summary>True puts the box to the right or left of the target when there is room.</summary>
+    public bool Beside { get; init; }
+
     public static TutorialFocus ActionPips(ICharacter hero) => One(new(FocusPart.ActionPips, hero));
     public static TutorialFocus Reaction(ICharacter hero) => One(new(FocusPart.Reaction, hero));
     public static TutorialFocus HpBar(ICharacter hero) => One(new(FocusPart.HpBar, hero));
@@ -87,7 +90,7 @@ public sealed record TutorialFocus(IReadOnlyList<FocusTarget> Targets)
     public static TutorialFocus AttackPreview(ICharacter target) => One(new(FocusPart.AttackPreview, target));
 
     public static TutorialFocus operator +(TutorialFocus a, TutorialFocus b)
-        => new(a.Targets.Concat(b.Targets).ToArray()) { Dimmed = a.Dimmed && b.Dimmed };
+        => new(a.Targets.Concat(b.Targets).ToArray()) { Dimmed = a.Dimmed && b.Dimmed, Beside = a.Beside || b.Beside };
 
     /// <summary>The same targets as context: kept clear of the box, not cut out.</summary>
     public TutorialFocus AsContext() => this with { Targets = Targets.Select(t => t with { Context = true }).ToArray() };

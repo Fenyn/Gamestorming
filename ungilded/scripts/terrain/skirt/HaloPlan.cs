@@ -37,6 +37,9 @@ public sealed class HaloPlan
     /// edge, for a board whose floors all lie well above 0. Off, that mass stands on 0.</summary>
     public bool GroundFromEdge { get; init; }
 
+    /// <summary>The board's author marks its floor drains, so the dressing adds none by rule.</summary>
+    public bool FloorGratesMarkedOnly { get; set; }
+
     public void Set(int x, int y, HaloCell cell) => _cells[(x, y)] = cell;
 
     public void Mark(string kind, int x, int y) => _marks.Add(new HaloMark(kind, x, y));

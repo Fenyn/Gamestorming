@@ -38,7 +38,8 @@ public partial class SewerDressing
             var wall = faces.Where(f => f.Normal == normal && f.OpenRing == 0).OrderBy(SewerWalls.Along).ToList();
             if (wall.Count < WaterPipeMinWall) continue;
             var candidates = wall.Skip(2).Take(wall.Count - 4)
-                .Where(f => layout.GetTile(f.Open.x, f.Open.y) == TileRole.Ground && !pass.Reserved.Contains(f.Open))
+                .Where(f => layout.GetTile(f.Open.x, f.Open.y) == TileRole.Ground 
+                    && (!pass.Reserved.Contains(f.Open) || pass.UnderPipes.Contains(f.Open)))
                 .ToList();
             if (candidates.Count == 0) continue;
             int pick = (int)(MapHash.Hash01(normal.X, normal.Y, layout.Seed + SaltPipe) * candidates.Count) % candidates.Count;

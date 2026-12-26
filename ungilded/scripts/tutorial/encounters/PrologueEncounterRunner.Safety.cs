@@ -31,7 +31,7 @@ public partial class PrologueEncounterRunner
     private void ArmRescue(EncounterStage stage)
     {
         _rescue = null;
-        if (Safety == null) return;
+        if (Safety == null || _script?.Rescues == false) return;
         _rescue = new HeroRescue(stage, Safety, ClaimTip);
         _rescue.Done += (fallen, rescuer, healed) => HeroRescued?.Invoke(fallen, rescuer, healed);
         Hooks.AfterEventPresented(_rescue.OnEventPresented);

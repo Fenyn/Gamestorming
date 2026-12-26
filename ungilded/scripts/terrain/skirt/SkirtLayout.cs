@@ -12,7 +12,12 @@ namespace Ungilded.Terrain;
 /// spot with a billboard tree prop. Enclosed biomes return no spots. <see cref="Plan"/> is the
 /// authored halo the skirt was painted from, or null for a synthesized one.</summary>
 public readonly record struct SkirtResult(
-    MapLayout Layout, int Margin, IReadOnlyList<(int X, int Y)> Trees, HaloPlan? Plan = null);
+    MapLayout Layout, int Margin, IReadOnlyList<(int X, int Y)> Trees, HaloPlan? Plan = null)
+{
+    /// <summary>True for the deep land <see cref="FieldSkirt"/> makes round a walked map: its walls and water are painted as
+    /// the board's are.</summary>
+    public bool OpenLand { get; init; }
+}
 
 /// <summary>
 /// Grows a halo of synthesized terrain around a generated battle map and hands back ONE layout that
@@ -56,6 +61,9 @@ public static class SkirtLayout
             Name = board.Name + "_skirt",
             Seed = board.Seed,
             BorderWidth = board.BorderWidth + margin,
+            Snowfall = board.Snowfall,
+            RoomId = board.RoomId,
+            Mirrored = board.Mirrored,
         };
         skirt.Initialize(board.Width + 2 * margin, board.Height + 2 * margin);
 
@@ -114,24 +122,26 @@ public static class SkirtLayout
 
     /// <summary>Verbatim copy of every per-tile field into the centre of the skirt. Deployment zones
     /// stay null: they are board coordinates and the renderer does not read them.</summary>
-    private static void CopyBoard(MapLayout board, MapLayout skirt, int margin)
+    internal static void CopyBoard(MapLayout board, MapLayout skirt, int margin)
     {
         for (int y = 0; y < board.Height; y++)
-        {
             for (int x = 0; x < board.Width; x++)
-            {
-                int sx = x + margin, sy = y + margin;
-                skirt.SetTile(sx, sy, board.GetTile(x, y));
-                skirt.SetSurface(sx, sy, board.GetSurface(x, y));
-                skirt.SetElevation(sx, sy, board.GetElevation(x, y));
-                skirt.SetSlope(sx, sy, board.GetSlopeType(x, y), board.GetSlopeHeight(x, y));
-                skirt.SetCornerHeights(sx, sy, board.GetCornerHeights(x, y));
-                skirt.SetFeatureLabel(sx, sy, board.GetFeatureLabel(x, y));
-                skirt.SetPlantTerrain(sx, sy, board.GetPlantTerrain(x, y));
-                skirt.SetBalanceDC(sx, sy, board.GetBalanceDC(x, y));
-                skirt.SetTerrainDifficulty(sx, sy, board.GetTerrainDifficulty(x, y));
-            }
-        }
+                CopyTile(board, x, y, skirt, x + margin, y + margin);
+    }
+
+    /// <summary>Every per-tile field of (x, y) on <paramref name="from"/>, onto (sx, sy) of <paramref name="skirt"/>.</summary>
+    internal static void CopyTile(MapLayout from, int x, int y, MapLayout skirt, int sx, int sy)
+    {
+        skirt.SetTile(sx, sy, from.GetTile(x, y));
+        skirt.SetSurface(sx, sy, from.GetSurface(x, y));
+        skirt.SetElevation(sx, sy, from.GetElevation(x, y));
+        skirt.SetSlope(sx, sy, from.GetSlopeType(x, y), from.GetSlopeHeight(x, y));
+        skirt.SetCornerHeights(sx, sy, from.GetCornerHeights(x, y));
+        skirt.SetFeatureLabel(sx, sy, from.GetFeatureLabel(x, y));
+        skirt.SetPlantTerrain(sx, sy, from.GetPlantTerrain(x, y));
+        skirt.SetBalanceDC(sx, sy, from.GetBalanceDC(x, y));
+        skirt.SetTerrainDifficulty(sx, sy, from.GetTerrainDifficulty(x, y));
+        if (from.Features != null) skirt.SetFeatures(sx, sy, from.GetFeatures(x, y));
     }
 
     // ─────────────────────────── ring geometry ───────────────────────────

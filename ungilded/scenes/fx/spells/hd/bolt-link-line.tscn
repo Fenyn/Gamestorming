@@ -647,204 +647,204 @@ _data = {
 &"play": SubResource("Animation_22njs")
 }
 
-[node name="LineLink" type="Node3D" unique_id=1534205742 node_paths=PackedStringArray("Beam", "Animation")]
+[node name="LineLink" type="Node3D" unique_id=682339795 node_paths=PackedStringArray("Beam", "Animation")]
 script = ExtResource("1_ns1fm")
 Beam = NodePath("Effect/Beam")
 Animation = NodePath("Effect/LayersAnim")
 Lifetime = 0.55
 
-[node name="Effect" type="Node3D" parent="." unique_id=467355457]
+[node name="Effect" type="Node3D" parent="." unique_id=338549617]
 
-[node name="Beam" type="Node3D" parent="Effect" unique_id=1610291351]
+[node name="Beam" type="Node3D" parent="Effect" unique_id=467787810]
 
-[node name="Held" type="Node3D" parent="Effect/Beam" unique_id=2118246363]
+[node name="Held" type="Node3D" parent="Effect/Beam" unique_id=1372778337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.09090909, 0, 0, 0)
 
-[node name="Stroke0" type="Node3D" parent="Effect/Beam/Held" unique_id=1320639883]
+[node name="Stroke0" type="Node3D" parent="Effect/Beam/Held" unique_id=113022322]
 
-[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1935244001]
+[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=948216057]
 material_override = SubResource("ShaderMaterial_iw5lx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_b1nke")
 
-[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1122639785]
+[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1263434834]
 material_override = SubResource("ShaderMaterial_3qjrx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_0qvyi")
 
-[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=997715450]
+[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1421478205]
 material_override = SubResource("ShaderMaterial_cmw0b")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_w1gct")
 
-[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=843546790]
+[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1064844577]
 material_override = SubResource("ShaderMaterial_k8kcx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_dba7a")
 
-[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=813750425]
+[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=658330746]
 material_override = SubResource("ShaderMaterial_e8ysg")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_buv4d")
 
-[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1627173311]
+[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1442292368]
 material_override = SubResource("ShaderMaterial_24kbb")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_vwuof")
 
-[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=55313471]
+[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=629970514]
 material_override = SubResource("ShaderMaterial_sssd7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_1a21i")
 
-[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1625702536]
+[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=406948294]
 material_override = SubResource("ShaderMaterial_j04eo")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_mentg")
 
-[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1641324296]
+[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=386402504]
 material_override = SubResource("ShaderMaterial_fyend")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_hsjlr")
 
-[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1228962331]
+[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke0" unique_id=1538048954]
 material_override = SubResource("ShaderMaterial_o7ey2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_0g00y")
 
-[node name="Stroke1" type="Node3D" parent="Effect/Beam/Held" unique_id=1323826845]
+[node name="Stroke1" type="Node3D" parent="Effect/Beam/Held" unique_id=726930888]
 
-[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1515942541]
+[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1787470876]
 material_override = SubResource("ShaderMaterial_q6ul6")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_70s5q")
 
-[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1730594080]
+[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=772275822]
 material_override = SubResource("ShaderMaterial_7xm2b")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_rm448")
 
-[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=148797516]
+[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=699264381]
 material_override = SubResource("ShaderMaterial_dhitw")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_y444l")
 
-[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=262216506]
+[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1105839889]
 material_override = SubResource("ShaderMaterial_4vnaf")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_q2skx")
 
-[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1974062320]
+[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1349086142]
 material_override = SubResource("ShaderMaterial_anxmf")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_jjyev")
 
-[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=321988431]
+[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1420362421]
 material_override = SubResource("ShaderMaterial_kusfp")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_m2236")
 
-[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=849551430]
+[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=2069277068]
 material_override = SubResource("ShaderMaterial_06ra8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8ixdx")
 
-[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1444276027]
+[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1268028501]
 material_override = SubResource("ShaderMaterial_su6so")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_laikw")
 
-[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1406460235]
+[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=1251476108]
 material_override = SubResource("ShaderMaterial_eio5k")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_gkc0d")
 
-[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=98461497]
+[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke1" unique_id=782698859]
 material_override = SubResource("ShaderMaterial_bj3mu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_neqqt")
 
-[node name="Stroke2" type="Node3D" parent="Effect/Beam/Held" unique_id=1004878210]
+[node name="Stroke2" type="Node3D" parent="Effect/Beam/Held" unique_id=110823410]
 
-[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1975992186]
+[node name="Main" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1599595081]
 material_override = SubResource("ShaderMaterial_itj5h")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_gbh38")
 
-[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=301357055]
+[node name="Beside" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=628157974]
 material_override = SubResource("ShaderMaterial_5ihli")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_d7gp6")
 
-[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1168625385]
+[node name="Fork0" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=348419333]
 material_override = SubResource("ShaderMaterial_m7a8g")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_p3o6f")
 
-[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=911343716]
+[node name="Fork1" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=2058069774]
 material_override = SubResource("ShaderMaterial_kamsr")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_irfim")
 
-[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1653224259]
+[node name="Fork2" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1760318394]
 material_override = SubResource("ShaderMaterial_wby3d")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_dwgki")
 
-[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=2032964093]
+[node name="Fork3" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1608458769]
 material_override = SubResource("ShaderMaterial_m5hvm")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ai5tc")
 
-[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1096373939]
+[node name="Fork4" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=511907604]
 material_override = SubResource("ShaderMaterial_ydeuu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_qhd4a")
 
-[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1869943478]
+[node name="Fork5" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=938862321]
 material_override = SubResource("ShaderMaterial_wu2wa")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_c0fwq")
 
-[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1447346790]
+[node name="Fork6" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=588056708]
 material_override = SubResource("ShaderMaterial_n36ir")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_3sclx")
 
-[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=846686633]
+[node name="Fork7" type="MeshInstance3D" parent="Effect/Beam/Held/Stroke2" unique_id=1485852503]
 material_override = SubResource("ShaderMaterial_eh32i")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_cspgq")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1255396095]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=56692648]
 libraries/ = SubResource("AnimationLibrary_fi35r")

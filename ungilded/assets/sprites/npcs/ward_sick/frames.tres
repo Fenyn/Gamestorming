@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_sick/lie_1.png" id="lie_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_sick/lie_2.png" id="lie_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_sick/lie_3.png" id="lie_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_sick/lie_4.png" id="lie_4"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 9.00, "texture": ExtResource("lie_1")}, {"duration": 11.00, "texture": ExtResource("lie_2")}, {"duration": 3.00, "texture": ExtResource("lie_3")}, {"duration": 7.00, "texture": ExtResource("lie_4")}],
+"loop": true,
+"name": &"lie",
+"speed": 10.0
+}]

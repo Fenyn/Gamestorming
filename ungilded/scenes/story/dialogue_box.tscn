@@ -4,14 +4,23 @@
 [ext_resource type="Script" path="res://scripts/story/SpeakerPortraits.cs" id="2_portraits"]
 [ext_resource type="Resource" path="res://assets/portraits/player_prologue_portraits.tres" id="3_player"]
 [ext_resource type="Resource" path="res://assets/portraits/friend_portraits.tres" id="4_friend"]
+[ext_resource type="Resource" path="res://assets/portraits/glowing_woman_portraits.tres" id="8_woman"]
+[ext_resource type="Resource" path="res://assets/portraits/stranger_portraits.tres" id="p_stranger"]
+[ext_resource type="Resource" path="res://assets/portraits/guard_portraits.tres" id="p_guard"]
+[ext_resource type="Resource" path="res://assets/portraits/captain_portraits.tres" id="p_captain"]
+[ext_resource type="Resource" path="res://assets/portraits/cleric_portraits.tres" id="p_cleric"]
+[ext_resource type="Resource" path="res://assets/portraits/magistrate_portraits.tres" id="p_magistrate"]
+[ext_resource type="Resource" path="res://assets/portraits/mother_portraits.tres" id="p_mother"]
+[ext_resource type="Resource" path="res://assets/portraits/father_portraits.tres" id="p_father"]
 [ext_resource type="Theme" path="res://assets/story/story_theme.tres" id="5_theme"]
 [ext_resource type="PackedScene" path="res://scenes/story/advance_mark.tscn" id="6_mark"]
 [ext_resource type="Script" path="res://scripts/story/PortraitView.cs" id="7_view"]
+[ext_resource type="PackedScene" path="res://scenes/story/cinema_text_box.tscn" id="9_cinema"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 layer = 22
 script = ExtResource("1_box")
-Portraits = Array[ExtResource("2_portraits")]([ExtResource("3_player"), ExtResource("4_friend")])
+Portraits = Array[ExtResource("2_portraits")]([ExtResource("3_player"), ExtResource("4_friend"), ExtResource("8_woman"), ExtResource("p_stranger"), ExtResource("p_guard"), ExtResource("p_captain"), ExtResource("p_cleric"), ExtResource("p_magistrate"), ExtResource("p_mother"), ExtResource("p_father")])
 SpeechVariation = &"DialogueText"
 NarrationVariation = &"DialogueNarration"
 NarrationAlignment = 1
@@ -151,3 +160,7 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Cinema" parent="Root" instance=ExtResource("9_cinema")]
+unique_name_in_owner = true
+visible = false

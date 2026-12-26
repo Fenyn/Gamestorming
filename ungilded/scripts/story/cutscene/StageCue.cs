@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 
@@ -16,6 +17,18 @@ public partial class StageCue : Resource
 
     /// <summary>Seconds after the line starts before the cue plays.</summary>
     [Export] public float Delay { get; set; }
+
+    /// <summary>Seconds the cue takes on the walkable field, for <see cref="Wait"/>. Zero is over at once.</summary>
+    public virtual float FieldSeconds => 0f;
+
+    /// <summary>The same for a cue whose length the field knows.</summary>
+    public virtual float SecondsOn(IFieldCast cast) => FieldSeconds;
+
+    /// <summary>True for a moment that is over by the next line: a line skipped before the cue starts leaves it out.</summary>
+    public virtual bool Passing => false;
+
+    /// <summary>The actors the cue moves or poses. They finish what an earlier line left them before it plays.</summary>
+    public virtual IEnumerable<StringName> People => [];
 
     /// <summary>Start the cue on <paramref name="set"/>. The task ends when the cue does.</summary>
     public virtual Task Play(CutsceneSet set) => Task.CompletedTask;

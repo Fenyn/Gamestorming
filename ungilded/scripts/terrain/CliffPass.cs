@@ -36,7 +36,10 @@ internal static class CliffPass
     {
         var theme = ctx.Theme;
         bool cliffBands = theme.EnableCliffBands && theme.CliffBandThickness > 0f;
-        bool edgeStrips = theme.EnableCliffEdgeStrips && theme.CliffEdgeStripWidth > 0f;
+        // The grass drape already marks a ledge on an open field, and a strip along an edge whose face the camera cannot see
+        // reads as a pale line drawn on the grass.
+        bool openField = ctx.Field && theme.VoidColor == null;
+        bool edgeStrips = theme.EnableCliffEdgeStrips && theme.CliffEdgeStripWidth > 0f && !openField;
 
         var wallBuffer = ctx.Palette.Wall(surface);
         var bandBuffer = cliffBands ? ctx.Palette.Overlay(FaceKind.CliffBand) : null;
@@ -46,13 +49,17 @@ internal static class CliffPass
         foreach (var dir in LayoutQueries.Cardinals)
         {
             bool cliff = TryEdgeDrop(ctx, x, y, dir, corners, out var drop);
-            // In a theme with an unlit void, only a drop onto open ground gets a lip strip. A drop
+            // In a theme with an unlit void and in an authored room, only a drop onto open ground gets a lip strip. A drop
             // into the void or onto lower masonry reads against the dark already, and a pale line
             // there outlines the whole halo and every step of the fill between rooms.
             hasCliff[(int)dir] = cliff && !drop.NeighborIsWater
-                && (theme.VoidColor == null || !drop.NeighborIsVoid && !NeighborIsWall(ctx, x, y, dir))
+                && (theme.VoidColor == null && ctx.Layout.RoomId == null || !drop.NeighborIsVoid && !NeighborIsWall(ctx, x, y, dir))
                 && !MeetsBridgeDeck(ctx, x, y, dir, corners);
-            if (cliff)
+            if (cliff && FadesToVoid(ctx, x, y, dir))
+                AddRockStep(ctx, x, y, dir, corners, drop, ctx.Palette.RockStep(surface));
+            else if (cliff && openField && IsGrassStep(ctx, x, y, dir, corners, drop))
+                AddGrassStep(ctx, x, y, dir, corners, drop, ctx.Palette.Top(surface));
+            else if (cliff)
                 AddEdgeWall(ctx, x, y, dir, corners, drop, wallBuffer, bandBuffer, theme.CliffBandThickness);
         }
 
@@ -76,10 +83,58 @@ internal static class CliffPass
         if (w) AddEdgeStrip(ctx, x, y, CardinalDirection.West, vSW, vSE, vNE, vNW, width, stripBuffer, s, n);
     }
 
+    /// <summary>True for the last step of a cliff on open ground: level with its neighbour at one end and at most one
+    /// elevation above it at the other. As a cliff face it would be all grass drape, a bright wedge on the field.</summary>
+    private static bool IsGrassStep(
+        TerrainBuildContext ctx, int x, int y, CardinalDirection dir, TileCornerHeights corners, EdgeDrop drop)
+    {
+        if (drop.NeighborIsVoid || drop.NeighborIsWater || ctx.Layout.GetTile(x, y) != TileRole.Ground) return false;
+        (int thisA, int thisB) = corners.EdgeCorners(dir);
+        int a = thisA - drop.BottomA, b = thisB - drop.BottomB;
+        return Math.Min(a, b) == 0 && Math.Max(a, b) <= TileCornerHeights.UnitsPerElevation;
+    }
+
+    /// <summary>The face of such a step, painted and lit as the ground above it.</summary>
+    private static void AddGrassStep(
+        TerrainBuildContext ctx, int x, int y, CardinalDirection dir, TileCornerHeights corners, EdgeDrop drop, MeshBuffer buffer)
+    {
+        (int thisA, int thisB) = corners.EdgeCorners(dir);
+        var (topLeft, topRight, bottomLeft, bottomRight) = LayoutQueries.GetEdgeWorldPositions(
+            x, y, dir, thisA, thisB, drop.BottomA, drop.BottomB, ctx.HeightScale);
+        buffer.AddQuad(ctx.Collision, topLeft, topRight, bottomRight, bottomLeft, Vector3.Up,
+            Vector2.Zero, Vector2.Right, Vector2.One, Vector2.Down, Colors.White, Colors.White, Colors.White, Colors.White);
+        ctx.Debug?.Walls.Add(new TerrainDebugFaces.WallFace(
+            x, y, dir, thisA, thisB, drop.BottomA, drop.BottomB));
+    }
+
     private static bool NeighborIsWall(TerrainBuildContext ctx, int x, int y, CardinalDirection dir)
     {
         (int nx, int ny) = LayoutQueries.Step(x, y, dir);
         return ctx.Layout.IsInBounds(nx, ny) && ctx.Layout.GetTile(nx, ny) == TileRole.Wall;
+    }
+
+    /// <summary>True for a step between two rock tops on a field whose tops fade to the void.</summary>
+    private static bool FadesToVoid(TerrainBuildContext ctx, int x, int y, CardinalDirection dir) =>
+        ctx.Field && ctx.CornerMass != null && float.IsFinite(ctx.MassVoidFrom)
+        && ctx.Layout.GetTile(x, y) == TileRole.Wall && NeighborIsWall(ctx, x, y, dir);
+
+    /// <summary>The face of such a step. Its red and green run from 0 at floor to 1 a tile in, and
+    /// terrain_wall.gdshader fades it by that.</summary>
+    private static void AddRockStep(
+        TerrainBuildContext ctx, int x, int y, CardinalDirection dir, TileCornerHeights corners, EdgeDrop drop, MeshBuffer buffer)
+    {
+        (int thisA, int thisB) = corners.EdgeCorners(dir);
+        var (topLeft, topRight, bottomLeft, bottomRight) = LayoutQueries.GetEdgeWorldPositions(
+            x, y, dir, thisA, thisB, drop.BottomA, drop.BottomB, ctx.HeightScale);
+        TerrainGeometry.AddFadingWallQuad(buffer, ctx.Collision, topLeft, topRight, bottomRight, bottomLeft, Dark(topLeft), Dark(topRight));
+        ctx.Debug?.Walls.Add(new TerrainDebugFaces.WallFace(
+            x, y, dir, thisA, thisB, drop.BottomA, drop.BottomB));
+
+        Color Dark(Vector3 v)
+        {
+            float dark = Mathf.Min(1f, ctx.CornerMass![Mathf.RoundToInt(v.Z) * (ctx.Width + 1) + Mathf.RoundToInt(v.X)]);
+            return new Color(dark, dark, 0f);
+        }
     }
 
     /// <summary>True when this edge runs onto a bridge deck at its own height or higher. The cliff

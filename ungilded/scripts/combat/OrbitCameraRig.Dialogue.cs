@@ -20,6 +20,8 @@ public partial class OrbitCameraRig
 
     private float _distanceBeforeDialogue;
     private Vector2 _compositionBeforeDialogue;
+    private float? _pitchBeforeDialogue;
+    private Tween? _pitchTween;
 
     public bool DialogueFramed { get; private set; }
 
@@ -32,8 +34,17 @@ public partial class OrbitCameraRig
         CompleteSnap();
         _distanceBeforeDialogue = _distance;
         _compositionBeforeDialogue = _composition;
-        BlendDistance(DialogueDistance);
-        Compose(DialogueComposeShift, DialogueBlendSeconds);
+        if (!HoldsRoom) BlendDistance(DialogueDistance);
+        Compose(HoldsRoom ? RoomDialogueShift : DialogueComposeShift, DialogueBlendSeconds);
+    }
+
+    /// <summary>Ease the framed dialogue down to the rig's lowest pitch, so figures far ahead of the
+    /// party stay in the picture. The pitch goes back when the framing ends.</summary>
+    public void LowerDialogue()
+    {
+        if (!DialogueFramed) return;
+        _pitchBeforeDialogue ??= _pitch;
+        BlendPitch(PitchMinDegrees);
     }
 
     public void ReleaseDialogue()
@@ -42,6 +53,8 @@ public partial class OrbitCameraRig
         DialogueFramed = false;
         BlendDistance(_distanceBeforeDialogue);
         Compose(_compositionBeforeDialogue, DialogueBlendSeconds);
+        if (_pitchBeforeDialogue is { } pitch) BlendPitch(pitch);
+        _pitchBeforeDialogue = null;
     }
 
     /// <summary>End the framing at once, without the blend back, for a caller that sets the pose
@@ -53,6 +66,17 @@ public partial class OrbitCameraRig
         _distanceTween?.Kill();
         _distanceTween = null;
         Compose(_compositionBeforeDialogue, 0);
+        _pitchTween?.Kill();
+        _pitch = _pitchBeforeDialogue ?? _pitch;
+        _pitchBeforeDialogue = null;
+    }
+
+    private void BlendPitch(float to)
+    {
+        _pitchTween?.Kill();
+        _pitchTween = CreateTween();
+        _pitchTween.TweenMethod(Callable.From<float>(p => { _pitch = p; UpdateCameraPose(); }), _pitch, to, DialogueBlendSeconds)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
     }
 
     private void BlendDistance(float to)

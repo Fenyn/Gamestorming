@@ -23,6 +23,8 @@ public sealed class StorySave
 /// the way the leader faces.</summary>
 public sealed class PlaceSave
 {
+    /// <summary>The start screen of the Field beat, or empty in a save from before there were two.</summary>
+    public string Field { get; set; } = "";
     public string Screen { get; set; } = "";
     public string Exit { get; set; } = "";
     public int X { get; set; }
@@ -47,8 +49,11 @@ public sealed class FieldSave
     public List<string> DrainedExits { get; set; } = new();
     public List<string> UnlockedExits { get; set; } = new();
     public List<string> SaidGates { get; set; } = new();
+    public List<string> LeftBeats { get; set; } = new();
     public List<string> BeatenRoamers { get; set; } = new();
     public List<string> BeatenPacks { get; set; } = new();
+    /// <summary>The story steps done, or null in a save from before the lower ward and in a run that began past it: all are done then.</summary>
+    public List<string>? Steps { get; set; }
 
     public static FieldSave Of(WorldState world) => new()
     {
@@ -58,8 +63,10 @@ public sealed class FieldSave
         DrainedExits = Join(world.DrainedExits),
         UnlockedExits = Join(world.UnlockedExits),
         SaidGates = world.SaidGates.Order().ToList(),
+        LeftBeats = world.LeftBeats.Order().ToList(),
         BeatenRoamers = Join(world.BeatenRoamers),
         BeatenPacks = Join(world.BeatenPacks),
+        Steps = world.Steps?.Order().ToList(),
     };
 
     public WorldState ToWorld()
@@ -70,8 +77,10 @@ public sealed class FieldSave
         world.DrainedExits.UnionWith(Split(DrainedExits));
         world.UnlockedExits.UnionWith(Split(UnlockedExits));
         world.SaidGates.UnionWith(SaidGates);
+        world.LeftBeats.UnionWith(LeftBeats);
         world.BeatenRoamers.UnionWith(Split(BeatenRoamers));
         world.BeatenPacks.UnionWith(Split(BeatenPacks));
+        if (Steps != null) world.CountSteps(Steps);
         return world;
     }
 
@@ -94,8 +103,15 @@ public sealed class PartySave
 
 public sealed class HeroSave
 {
-    public int Hp { get; set; }
+    /// <summary>Null in a save that kept no HP. The hero then starts at full.</summary>
+    public int? Hp { get; set; }
     public int Wounded { get; set; }
+    /// <summary>The <see cref="PartySave.Minute"/> this hero's last Treat Wounds began, or null when they can be treated.</summary>
+    public long? TreatedAt { get; set; }
+    /// <summary>Null in a save from before the equipment page. The hero then keeps the starting gear.</summary>
+    public GearSave? Gear { get; set; }
+    /// <summary>Null in a save from before the level up page. The hero then stays at level 1.</summary>
+    public LevelSave? Levels { get; set; }
     public List<ItemSave> Items { get; set; } = new();
 }
 

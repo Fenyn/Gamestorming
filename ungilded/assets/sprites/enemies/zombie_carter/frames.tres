@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" load_steps=61 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/still.png" id="still"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_13.png" id="stand_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_14.png" id="stand_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_15.png" id="stand_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stand_16.png" id="stand_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_1.png" id="strike_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_2.png" id="strike_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_3.png" id="strike_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_4.png" id="strike_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_5.png" id="strike_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_6.png" id="strike_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_7.png" id="strike_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_8.png" id="strike_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_9.png" id="strike_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_10.png" id="strike_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_11.png" id="strike_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_12.png" id="strike_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_13.png" id="strike_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_14.png" id="strike_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_15.png" id="strike_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_16.png" id="strike_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_17.png" id="strike_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_18.png" id="strike_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_19.png" id="strike_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/strike_20.png" id="strike_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_1.png" id="stop_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_2.png" id="stop_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_3.png" id="stop_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_4.png" id="stop_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_5.png" id="stop_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_6.png" id="stop_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/zombie_carter/stop_7.png" id="stop_7"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("stop_1")}, {"duration": 1.0, "texture": ExtResource("stop_2")}, {"duration": 1.0, "texture": ExtResource("stop_3")}, {"duration": 1.0, "texture": ExtResource("stop_4")}, {"duration": 1.0, "texture": ExtResource("stop_5")}, {"duration": 1.0, "texture": ExtResource("stop_6")}, {"duration": 1.0, "texture": ExtResource("stop_7")}],
+"loop": false,
+"name": &"stop",
+"speed": 25.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("stand_1")}, {"duration": 1.0, "texture": ExtResource("stand_2")}, {"duration": 1.0, "texture": ExtResource("stand_3")}, {"duration": 1.0, "texture": ExtResource("stand_4")}, {"duration": 1.0, "texture": ExtResource("stand_5")}, {"duration": 1.0, "texture": ExtResource("stand_6")}, {"duration": 1.0, "texture": ExtResource("stand_7")}, {"duration": 1.0, "texture": ExtResource("stand_8")}, {"duration": 1.0, "texture": ExtResource("stand_9")}, {"duration": 1.0, "texture": ExtResource("stand_10")}, {"duration": 1.0, "texture": ExtResource("stand_11")}, {"duration": 1.0, "texture": ExtResource("stand_12")}, {"duration": 1.0, "texture": ExtResource("stand_13")}, {"duration": 1.0, "texture": ExtResource("stand_14")}, {"duration": 1.0, "texture": ExtResource("stand_15")}, {"duration": 1.0, "texture": ExtResource("stand_16")}],
+"loop": true,
+"name": &"stand",
+"speed": 7.1111
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("strike_1")}, {"duration": 1.0, "texture": ExtResource("strike_2")}, {"duration": 1.0, "texture": ExtResource("strike_3")}, {"duration": 1.0, "texture": ExtResource("strike_4")}, {"duration": 1.0, "texture": ExtResource("strike_5")}, {"duration": 1.0, "texture": ExtResource("strike_6")}, {"duration": 1.0, "texture": ExtResource("strike_7")}, {"duration": 1.0, "texture": ExtResource("strike_8")}, {"duration": 1.0, "texture": ExtResource("strike_9")}, {"duration": 1.0, "texture": ExtResource("strike_10")}, {"duration": 1.0, "texture": ExtResource("strike_11")}, {"duration": 1.0, "texture": ExtResource("strike_12")}, {"duration": 1.0, "texture": ExtResource("strike_13")}, {"duration": 1.0, "texture": ExtResource("strike_14")}, {"duration": 1.0, "texture": ExtResource("strike_15")}, {"duration": 1.0, "texture": ExtResource("strike_16")}, {"duration": 1.0, "texture": ExtResource("strike_17")}, {"duration": 1.0, "texture": ExtResource("strike_18")}, {"duration": 1.0, "texture": ExtResource("strike_19")}, {"duration": 1.0, "texture": ExtResource("strike_20")}],
+"loop": false,
+"name": &"strike",
+"speed": 25.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("hurt_1")}, {"duration": 1.1, "texture": ExtResource("hurt_2")}, {"duration": 0.9, "texture": ExtResource("hurt_3")}, {"duration": 0.8, "texture": ExtResource("hurt_4")}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("still")}],
+"loop": true,
+"name": &"shirt_grey",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("still")}],
+"loop": true,
+"name": &"shirt_blue",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("still")}],
+"loop": true,
+"name": &"bare",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("walk_1")}, {"duration": 0.75, "texture": ExtResource("walk_2")}, {"duration": 1.00, "texture": ExtResource("walk_3")}, {"duration": 0.75, "texture": ExtResource("walk_4")}, {"duration": 1.00, "texture": ExtResource("walk_5")}, {"duration": 0.75, "texture": ExtResource("walk_6")}, {"duration": 1.00, "texture": ExtResource("walk_7")}, {"duration": 0.75, "texture": ExtResource("walk_8")}, {"duration": 1.00, "texture": ExtResource("walk_9")}, {"duration": 0.75, "texture": ExtResource("walk_10")}, {"duration": 1.00, "texture": ExtResource("walk_11")}, {"duration": 0.75, "texture": ExtResource("walk_12")}],
+"loop": true,
+"name": &"walk",
+"speed": 15.0
+}]

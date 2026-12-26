@@ -93,6 +93,7 @@ public partial class FreeplayDirector
             _save.Write(progress);
         }
         catch { replacement.Dispose(); throw; }
+        CloseField();
         Session.Dispose();
         Session = replacement;
         _selectedHero = "player";

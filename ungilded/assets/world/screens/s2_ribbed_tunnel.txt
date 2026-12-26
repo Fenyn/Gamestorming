@@ -8,6 +8,11 @@ exit: B -> s4_junction:A
 exit: C -> s3_lower_walkway:A
 spot: 1 cross scene2_rat_encounter 2x1
 spot: 2 chest chest_s2_east
+prop: 8 4 sorting_place n
+prop: 14 4 old_bed n
+prop: 11 8 caught_rubbish
+prop: 13 5 lime_drip n
+prop: 22 5 rat_hole n
 roam: 6 6 first 1
 roam: 18 6 first 2
 pack: 7 9 sewer_rat 1

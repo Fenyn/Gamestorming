@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+; The tavern. The origin is the map's north-west tile, which is the room's own corner. People, things and talks go here, beside the room.
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/tavern_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+[ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="swap"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/mother/sprite.tres" id="who_mother"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/townsfolk_2/sprite.tres" id="who_townsfolk_2"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_goodwife/sprite.tres" id="who_ward_goodwife"]
+
+[node name="Landmarks" type="Node3D"]
+
+[node name="Room" parent="." instance=ExtResource("room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="People" type="Node3D" parent="."]
+
+[node name="mother" parent="People" instance=ExtResource("person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, 6.4)
+PersonId = &"mother"
+Definition = ExtResource("who_mother")
+IdleClip = &"wipe"
+Facing = Vector2(-1, 0)
+
+[node name="regular1" parent="People" instance=ExtResource("person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 3.2)
+PersonId = &"regular1"
+Definition = ExtResource("who_townsfolk_2")
+IdleClip = &"stand"
+Facing = Vector2(1, 0)
+
+[node name="regular2" parent="People" instance=ExtResource("person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 3.3)
+PersonId = &"regular2"
+Definition = ExtResource("who_ward_goodwife")
+IdleClip = &"stand"
+Facing = Vector2(-1, 0)
+
+[node name="Things" type="Node3D" parent="."]
+
+; The foot of the ladder. The Mother speaks as the Player comes down.
+[node name="ward_1" parent="Things" instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
+ReachSize = Vector3(2.6, 1, 2.6)
+
+; The loaf on the bar goes with the Player.
+[node name="Loaf" type="Node3D" parent="Things" node_paths=PackedStringArray("Before")]
+script = ExtResource("swap")
+Step = "ward_1_mother"
+Before = [NodePath("../../Room/Things/Bread")]

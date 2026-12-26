@@ -1,0 +1,13 @@
+screen: w5_store
+biome: ward
+seed: 72018
+start: A
+floor: 5
+exit: A -> w2_tavern:B door n
+
+ A,   
+,,,   
+,,,,, 
+,,,,, 
+  ,,, 
+  ,,  

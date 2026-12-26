@@ -118,7 +118,19 @@ public static class TerrainGeometry
     internal static void AddWallQuad(
         MeshBuffer buffer, MeshBuffer? collision,
         Vector3 topLeft, Vector3 topRight, Vector3 bottomRight, Vector3 bottomLeft,
-        Color topColor, Color bottomColor)
+        Color topColor, Color bottomColor) =>
+        AddWallQuad(buffer, collision, topLeft, topRight, bottomRight, bottomLeft, topColor, topColor, bottomColor, bottomColor);
+
+    /// <summary>A wall face with a colour at each end, which terrain_wall.gdshader fades it by.</summary>
+    internal static void AddFadingWallQuad(
+        MeshBuffer buffer, MeshBuffer? collision,
+        Vector3 topLeft, Vector3 topRight, Vector3 bottomRight, Vector3 bottomLeft, Color left, Color right) =>
+        AddWallQuad(buffer, collision, topLeft, topRight, bottomRight, bottomLeft, left, right, right, left);
+
+    private static void AddWallQuad(
+        MeshBuffer buffer, MeshBuffer? collision,
+        Vector3 topLeft, Vector3 topRight, Vector3 bottomRight, Vector3 bottomLeft,
+        Color colorTL, Color colorTR, Color colorBR, Color colorBL)
     {
         Vector3 normal = WallNormal(topLeft, topRight, bottomRight, bottomLeft) ?? Vector3.Up;
 
@@ -136,7 +148,7 @@ public static class TerrainGeometry
         buffer.AddQuad(collision, topLeft, topRight, bottomRight, bottomLeft, normal,
             new Vector2(uLeft, 0), new Vector2(uRight, 0),
             new Vector2(uRight, heightR), new Vector2(uLeft, heightL),
-            topColor, topColor, bottomColor, bottomColor);
+            colorTL, colorTR, colorBR, colorBL);
     }
 
     /// <summary>

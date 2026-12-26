@@ -20,7 +20,8 @@ internal sealed record PrologueLines(
     DialogueSequence? HalfHp,
     DialogueSequence? QuarterHp,
     DialogueSequence? Victory,
-    DialogueSequence? Closing);
+    DialogueSequence? Closing,
+    DialogueSequence? Resisted = null);
 
 /// <summary>The d20 and damage dice a forced roll queues.</summary>
 internal readonly record struct ForcedRoll(int D20, params int[] Dice);

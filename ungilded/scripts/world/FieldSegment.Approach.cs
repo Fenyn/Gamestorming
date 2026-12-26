@@ -4,7 +4,7 @@ using Ungilded.Story.Cutscene;
 
 namespace Ungilded.World;
 
-/// <summary>The party's walk up to a dead body while a scene holds it. A cue that turns or poses a hero
+/// <summary>The party's walk up to a dead body or a wall symbol while a scene holds it. A cue that turns or poses a hero
 /// still on the way puts it at the end of its walk first.</summary>
 public partial class FieldSegment
 {
@@ -14,31 +14,57 @@ public partial class FieldSegment
 
     /// <summary>Walk the hero <paramref name="id"/> straight to <paramref name="offset"/> from the body,
     /// then turn it to the body. False when there is no body or no floor within a step leads there.</summary>
-    public bool ApproachBody(StringName id, Vector2 offset)
+    public bool ApproachBody(StringName id, Vector2 offset) =>
+        Stage.Look?.Dressing?.BodyAt is { } body && ApproachPlace(id, body, offset);
+
+    public bool ApproachSigil(StringName id, Vector2 offset) => Sigil is { } sigil && ApproachPlace(id, sigil.GlobalTransform, offset);
+
+    private bool ApproachPlace(StringName id, Transform3D body, Vector2 offset)
     {
-        if (Walker == null || Stage.Look?.Dressing?.BodyAt is not { } body) return false;
+        if (Walker == null) return false;
         var hero = ActorNode(id);
         if (hero is not (PartyWalker or Follower)) return false;
-        FinishApproach(hero);
         var from = hero.GlobalPosition;
         var right = (body.Basis.X with { Y = 0f }).Normalized();
         var outward = (body.Basis.Z with { Y = 0f }).Normalized();
         var end = body.Origin + right * offset.X + outward * offset.Y;
+        return WalkTo(hero, end, Flat(body.Origin - end));
+    }
+
+    /// <summary>Walk a hero straight to <paramref name="end"/>, then turn it to <paramref name="facing"/>. Going
+    /// <paramref name="backwards"/> it has that facing all the way.</summary>
+    private bool WalkTo(Node3D hero, Vector3 end, Vector2 facing, float? speed = null, bool backwards = false, float eases = 0f)
+    {
+        FinishApproach(hero);
+        var from = hero.GlobalPosition;
         end.Y = from.Y;
-        if (!ClearFloor(from, end)) return false;
+        if (Walker == null || !ClearFloor(from, end)) return false;
         float metres = Flat(end - from).Length();
-        Turn(hero, Flat(end - from));
-        ActorOf(hero)?.Sprite.SetPace(true, Walker.WalkSpeed, Walker.ClipSpeed);
+        float pace = speed ?? Walker.WalkSpeed;
+        Turn(hero, backwards ? facing : Flat(end - from));
+        ActorOf(hero)?.Sprite.SetPace(true, pace, Walker.ClipSpeed, backwards);
+        var eased = new WalkPace(Mathf.Max(metres, 0.01f), pace, eases);
+        float rate = -1f;
         var tween = CreateTween();
-        _approaches[hero] = new Approach(tween, end, Flat(body.Origin - end));
+        _approaches[hero] = new Approach(tween, end, facing);
         tween.TweenMethod(Callable.From<float>(share =>
         {
             // The player took the party back early: the hero goes on from where it is.
-            if (!Held) { _approaches.Remove(hero); tween.Kill(); Place(hero, hero.GlobalPosition); return; }
-            var at = from.Lerp(end, share);
+            if (!Held) { _approaches.Remove(hero); _arrivals.Remove(hero); tween.Kill(); Place(hero, hero.GlobalPosition); return; }
+            float t = share * eased.Seconds;
+            var at = from.Lerp(end, eases > 0f ? eased.MetresAt(t) / eased.Metres : share);
+            if (eases > 0f && ActorOf(hero)?.Sprite is { } sprite)
+            {
+                if (rate < 0f) rate = sprite.AnimationSpeed;
+                sprite.AnimationSpeed = rate * eased.ShareAt(t);
+            }
             hero.GlobalPosition = at with { Y = Ground?.HeightAt(at) ?? at.Y };
-        }), 0f, 1f, Mathf.Max(metres / Walker.WalkSpeed, 0.01f));
-        tween.TweenCallback(Callable.From(() => FinishApproach(hero)));
+        }), 0f, 1f, Mathf.Max(eased.Seconds, 0.01f));
+        tween.TweenCallback(Callable.From(() =>
+        {
+            if (rate >= 0f && ActorOf(hero)?.Sprite is { } sprite) sprite.AnimationSpeed = 1f;
+            FinishApproach(hero);
+        }));
         return true;
     }
 
@@ -48,6 +74,7 @@ public partial class FieldSegment
         approach.Tween.Kill();
         Place(hero, approach.End);
         Turn(hero, approach.Facing);
+        Arrived(hero);
     }
 
     private static void Turn(Node3D hero, Vector2 facing)
@@ -60,6 +87,7 @@ public partial class FieldSegment
     {
         PartyWalker walker => walker.Actor,
         Follower follower => follower.Actor,
+        FieldFigure figure => figure.Actor,
         _ => null,
     };
 

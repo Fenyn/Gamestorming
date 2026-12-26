@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; meadow_night.tscn on a fight board with the great tree and its swing on it, over the four tiles round (9, 3). Its light is
+; that of meadow_night.tscn, so nothing jumps between the talk, the fight and the rescue.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_night.tscn" id="night"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_swing.tscn" id="tree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/tree_swing_limb.res" id="limb"]
+
+[node name="SwingNightLook" node_paths=PackedStringArray("OwnTrees") instance=ExtResource("night")]
+OwnTrees = [NodePath("GreatTree")]
+NoTrees = Array[Rect2i]([Rect2i(8, 14, 1, 1), Rect2i(10, 17, 3, 3)])
+
+[node name="GreatTree" parent="." instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+
+[node name="Limb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+mesh = ExtResource("limb")

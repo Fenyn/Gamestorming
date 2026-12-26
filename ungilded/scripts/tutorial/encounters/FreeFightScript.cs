@@ -29,7 +29,7 @@ internal sealed class FreeFightScript : EncounterScript
     /// <param name="claimTip">True the first time a tip id is asked for in a run.</param>
     public FreeFightScript(Func<string, bool> claimTip) => _claimTip = claimTip;
 
-    public override CombatSetup Configure(CombatSetup setup) => setup;
+    public override CombatSetup Configure(CombatSetup setup) => setup with { NoRecallKnowledge = true };
 
     public override bool LocksControl => false;
 

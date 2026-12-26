@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; Something the player can look at. It has no body and no picture: put the model in the landmark scene beside it.
+
+[ext_resource type="Script" path="res://scripts/world/WardPerson.cs" id="1_person"]
+[ext_resource type="Script" path="res://scripts/world/StorySpot.cs" id="2_spot"]
+
+[node name="WardThing" type="Node3D"]
+script = ExtResource("1_person")
+
+[node name="Reach" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+script = ExtResource("2_spot")
+Kind = 5
+
+[node name="ReachShape" type="CollisionShape3D" parent="Reach"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

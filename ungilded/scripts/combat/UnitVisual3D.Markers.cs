@@ -54,7 +54,7 @@ public partial class UnitVisual3D
     /// label ("3C"), so the two can never drift apart in a cluster.</summary>
     public void SetTimelineNumber(int number)
     {
-        _hpBar.SetNumber(number, _isHero ? "" : _letter);
+        _hpBar.SetNumber(number, _isHero ? "" : _letter, suffixAlone: Ridden);
         RefreshHiddenTag();
     }
 

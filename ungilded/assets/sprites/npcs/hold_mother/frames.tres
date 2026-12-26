@@ -1,0 +1,52 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_1.png" id="play_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_2.png" id="play_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_3.png" id="play_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_4.png" id="play_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_5.png" id="play_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/play_6.png" id="play_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/hold_1.png" id="hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/hold_2.png" id="hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/hold_3.png" id="hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/hold_4.png" id="hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/hold_5.png" id="hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_1.png" id="mother_falls_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_2.png" id="mother_falls_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_3.png" id="mother_falls_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_4.png" id="mother_falls_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_5.png" id="mother_falls_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_6.png" id="mother_falls_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_7.png" id="mother_falls_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_8.png" id="mother_falls_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_falls_9.png" id="mother_falls_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_1.png" id="mother_sobs_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_2.png" id="mother_sobs_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_3.png" id="mother_sobs_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_4.png" id="mother_sobs_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_5.png" id="mother_sobs_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_6.png" id="mother_sobs_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hold_mother/mother_sobs_7.png" id="mother_sobs_7"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.80, "texture": ExtResource("play_1")}, {"duration": 0.90, "texture": ExtResource("play_2")}, {"duration": 1.10, "texture": ExtResource("play_3")}, {"duration": 1.10, "texture": ExtResource("play_4")}, {"duration": 1.40, "texture": ExtResource("play_5")}, {"duration": 2.70, "texture": ExtResource("play_6")}],
+"loop": false,
+"name": &"play",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.80, "texture": ExtResource("hold_1")}, {"duration": 2.00, "texture": ExtResource("hold_2")}, {"duration": 3.20, "texture": ExtResource("hold_3")}, {"duration": 2.00, "texture": ExtResource("hold_4")}, {"duration": 2.60, "texture": ExtResource("hold_5")}],
+"loop": true,
+"name": &"hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("mother_falls_1")}, {"duration": 0.90, "texture": ExtResource("mother_falls_2")}, {"duration": 0.90, "texture": ExtResource("mother_falls_3")}, {"duration": 1.30, "texture": ExtResource("mother_falls_4")}, {"duration": 0.90, "texture": ExtResource("mother_falls_5")}, {"duration": 0.80, "texture": ExtResource("mother_falls_6")}, {"duration": 1.20, "texture": ExtResource("mother_falls_7")}, {"duration": 1.60, "texture": ExtResource("mother_falls_8")}, {"duration": 3.40, "texture": ExtResource("mother_falls_9")}],
+"loop": false,
+"name": &"mother_falls",
+"speed": 10.0
+}, {
+"frames": [{"duration": 5.20, "texture": ExtResource("mother_sobs_1")}, {"duration": 0.90, "texture": ExtResource("mother_sobs_2")}, {"duration": 1.30, "texture": ExtResource("mother_sobs_3")}, {"duration": 0.90, "texture": ExtResource("mother_sobs_4")}, {"duration": 4.20, "texture": ExtResource("mother_sobs_5")}, {"duration": 5.20, "texture": ExtResource("mother_sobs_6")}, {"duration": 2.30, "texture": ExtResource("mother_sobs_7")}],
+"loop": true,
+"name": &"mother_sobs",
+"speed": 10.0
+}]

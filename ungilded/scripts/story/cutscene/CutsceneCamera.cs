@@ -67,6 +67,21 @@ public partial class CutsceneCamera : Camera3D
 
     public override void _ExitTree() => EndBlend();
 
+    /// <summary>Metres over which the view goes from sharp to out of focus.</summary>
+    [Export] public float BlurTransition { get; set; } = 0.8f;
+
+    [Export(PropertyHint.Range, "0,1,0.01")] public float BlurAmount { get; set; } = 0.12f;
+
+    /// <summary>Put everything more than <paramref name="metres"/> away out of focus, or nothing with zero.</summary>
+    public void BlurPast(float metres)
+    {
+        if (Attributes is not CameraAttributesPractical lens || (metres <= 0f && !lens.DofBlurFarEnabled)) return;
+        lens.DofBlurFarEnabled = metres > 0f;
+        lens.DofBlurFarDistance = metres;
+        lens.DofBlurFarTransition = BlurTransition;
+        lens.DofBlurAmount = BlurAmount;
+    }
+
     /// <summary>Shake frequency, cycles per second.</summary>
     [Export] public float ShakeHertz { get; set; } = 18f;
 

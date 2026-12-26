@@ -8,7 +8,7 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Which creature a square means when a swarm shares it with another. The creature whose sprite the pointer is on wins, or
+/// Which creature a square means when a swarm shares it with another, or a rider sits on a mount. The creature whose sprite the pointer is on wins, or
 /// the one the switch key chose; an action that can only target one of them takes that one. A square with one creature
 /// answers as the grid does.
 /// </summary>
@@ -31,9 +31,13 @@ public sealed class SharedSquares
     /// <summary>The living creatures on the ground of a square that more than one shares; empty for any other square.</summary>
     public IReadOnlyList<ICharacter> On(PF2eVec tile)
     {
-        var living = _grid.OccupantsAt(tile).Where(c => c.Health?.IsDead != true).ToList();
+        var living = _grid.OccupantsAt(tile).SelectMany(WithRider).Where(c => c.Health?.IsDead != true).ToList();
         return living.Count > 1 ? living : Array.Empty<ICharacter>();
     }
+
+    /// <summary>A rider is off the grid and stands wherever its mount does.</summary>
+    private static IEnumerable<ICharacter> WithRider(ICharacter c)
+        => PF2e.Mounted.MountedRules.RiderOf(c) is { } rider ? new[] { rider, c } : new[] { c };
 
     /// <summary>The creature a square means. <paramref name="wanted"/> is what the chosen action can target; null for any creature.</summary>
     public ICharacter? At(PF2eVec tile, Func<ICharacter, bool>? wanted = null)

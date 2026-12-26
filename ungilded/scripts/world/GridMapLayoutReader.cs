@@ -54,6 +54,7 @@ public static class GridMapLayoutReader
 
         foreach (var ((x, z), cell) in columns)
             Paint(layout, biome, x - minX, z - minZ, cell);
+        if (OpenAir.Is(scene.BiomeId)) OpenAir.Soften(layout, biome.WallHeight);
 
         var spots = ReadSpots(scene, layout, origin);
         return new ScreenDefinition
@@ -99,9 +100,18 @@ public static class GridMapLayoutReader
                 TileCornerHeights.Flat(ground - ScreenPalette.ChannelRecessUnits)),
             ScreenPalette.Sludge => (TileRole.DifficultTerrain, biome.DefaultDifficultSurface, TileCornerHeights.Flat(ground)),
             ScreenPalette.Bridge => (TileRole.Bridge, SurfaceType.Stone, TileCornerHeights.Flat(ground)),
+            ScreenPalette.Road => (TileRole.Ground, SurfaceType.Dirt, TileCornerHeights.Flat(ground)),
+            ScreenPalette.Paving => (TileRole.Ground, SurfaceType.Stone, TileCornerHeights.Flat(ground)),
+            ScreenPalette.Flowers => (TileRole.Ground, biome.DefaultGroundSurface, TileCornerHeights.Flat(ground)),
+            ScreenPalette.Rock or ScreenPalette.Column => (TileRole.Wall, biome.DefaultGroundSurface, TileCornerHeights.Flat(ground + biome.WallHeight)),
             ScreenPalette.Ramp => (TileRole.Ground, biome.DefaultGroundSurface, RampCorners(ground, cell.Orientation, layout.Name, x, y)),
             _ => throw new InvalidOperationException($"Screen '{layout.Name}' tile ({x}, {y}): unknown palette item {cell.Item}."),
         };
+
+        if (cell.Item == ScreenPalette.Pillar && OpenAir.Is(biome.Id)) (role, surface) = (TileRole.Cover, SurfaceType.Stone);
+        if (cell.Item == ScreenPalette.Rock) layout.SetFeatures(x, y, SquareFeature.Object);
+        if (cell.Item == ScreenPalette.Column) layout.SetFeatures(x, y, SquareFeature.Object | SquareFeature.Tall);
+        if (cell.Item == ScreenPalette.Flowers) layout.SetFeatureLabel(x, y, OpenAir.FlowersLabel);
 
         layout.SetTile(x, y, role);
         layout.SetSurface(x, y, surface);
@@ -136,7 +146,7 @@ public static class GridMapLayoutReader
                     throw new InvalidOperationException(
                         $"Screen '{scene.ScreenId}': exit '{exit.Id}' has no target; write '{ScreenExit.LeaveTarget}' to leave the field.");
                 exits.Add(new ScreenExitData(exit.Id, TileOf(scene, exit, layout, origin), exit.TargetScreen, exit.TargetExit,
-                    exit.Stairs, GateOf(scene, exit, spots), exit.Keyed));
+                    exit.Stairs, GateOf(scene, exit, spots), exit.Keyed, Doorway: exit.Door.Length > 0));
             }
         return exits;
     }
@@ -174,7 +184,7 @@ public static class GridMapLayoutReader
             if (child is PropMark mark)
             {
                 var tile = TileOf(scene, mark, layout, origin);
-                props.Add(new PropSite(new Vector2I(tile.x, tile.y), (PropKind)mark.Kind, mark.Side));
+                props.Add(new PropSite(new Vector2I(tile.x, tile.y), (PropKind)mark.Kind, mark.Side, mark.Detail));
             }
         return props;
     }

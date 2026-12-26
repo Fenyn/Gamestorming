@@ -151,14 +151,16 @@ public partial class BoardRuleViews : Node3D
         foreach (var unit in units)
         {
             var c = unit.Character;
+            unit.FollowShape();
             unit.RefreshSize(_height);
             unit.RefreshTeam(_height);
-            unit.ShowForm(PolymorphForms.IsPolymorphed(c));
+            unit.ShowForm(PolymorphForms.IsPolymorphed(c) && !unit.DrawsItsForm);
             if (!PF2e.Utilities.DispersalRules.IsDispersed(c)) unit.SetSeenToDisperse(false);
             var presence = unit.Swallowed ? TokenPresence.Swallowed : unit.SeenToDisperse ? TokenPresence.Hidden : PresenceOf(c, observers);
             unit.SetPresence(presence);
+            unit.SetInMeld(PF2e.Utilities.MeldRules.IsMelded(c));
             // The death sweep puts out a dead creature's glow.
-            if (c.Health?.IsDead != true && unit.GlowComponent != null && c.Features?.ActiveFeatures.OfType<ShedLightFeature>().FirstOrDefault() is { } light)
+            if (c.Health?.IsDead != true && c.Features?.ActiveFeatures.OfType<ShedLightFeature>().FirstOrDefault() is { } light)
                 unit.FollowLight(light.IsLit(c), presence is TokenPresence.Shown or TokenPresence.Translucent);
             bool hovered = presence == TokenPresence.SquareOnly && _hoverTile is { } tile
                 && PF2e.Utilities.CreatureSizeHelper.GetOccupiedTiles(c.GridPosition, c.TileWidth).Contains(tile);
@@ -183,7 +185,7 @@ public partial class BoardRuleViews : Node3D
         {
             DetectionState.Hidden => TokenPresence.SquareOnly,
             DetectionState.Undetected or DetectionState.Unnoticed => TokenPresence.Hidden,
-            _ => TokenPresence.Shown,
+            _ => PF2e.Utilities.MeldRules.IsMelded(c) ? TokenPresence.Swallowed : TokenPresence.Shown,
         };
     }
 

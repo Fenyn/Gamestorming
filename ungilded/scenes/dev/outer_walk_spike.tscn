@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/OuterWalkSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/sewer_prologue.tscn" id="2_field"]
+
+[node name="OuterWalkSpike" type="Node"]
+script = ExtResource("1_spike")
+PrologueScene = ExtResource("2_field")
+ShotDirectory = "res://dev_shots"
+Stops = Dictionary[String, Array]({
+"o1_hollow": [Vector2i(24, 11), Vector2i(31, 11), Vector2i(36, 13)],
+"o2_meadows": [Vector2i(14, 36), Vector2i(33, 28), Vector2i(53, 20), Vector2i(60, 40)]
+})
+TrialStops = Dictionary[String, Vector3i]({
+"clearing": Vector3i(24, 11, 0),
+"meadow": Vector3i(53, 20, 1),
+"bridge": Vector3i(33, 28, 1)
+})
+SewerSave = "user://story_save.json"

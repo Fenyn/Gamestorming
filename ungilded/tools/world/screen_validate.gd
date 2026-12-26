@@ -93,12 +93,17 @@ static func _check_torches(rows: Array, width: int, torches: Array) -> Dictionar
 static func _check_props(rows: Array, width: int, props: Array) -> Dictionary:
 	var keys := {}
 	for p in props:
-		var key := "%d,%d,%d" % [p.x, p.y, p.kind]
-		var kind_name: String = ScreenText.PROP_KINDS[p.kind]
+		var kind_name := ScreenText.prop_word(p)
+		var key := "%d,%d,%s" % [p.x, p.y, kind_name]
 		if keys.has(key):
 			return ScreenText.fail(p.line, "prop %s at %d,%d is declared twice" % [kind_name, p.x, p.y])
 		keys[key] = true
-		if p.side >= 0:
+		if p.kind == ScreenText.DETAIL_KIND and p.side >= 0:
+			var wall: Vector2i = Vector2i(p.x, p.y) + ScreenText.FACE_STEP[p.side]
+			var wall_problem := ScreenText.wall_face_problem(rows, width, wall.x, wall.y, (p.side + 2) % 4, true)
+			if wall_problem != "":
+				return ScreenText.fail(p.line, "prop %s wall %s" % [kind_name, wall_problem])
+		elif p.side >= 0:
 			var problem := ScreenText.wall_face_problem(rows, width, p.x, p.y, p.side)
 			if problem != "":
 				return ScreenText.fail(p.line, "prop " + problem)

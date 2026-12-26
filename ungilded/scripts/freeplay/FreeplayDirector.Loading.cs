@@ -51,6 +51,7 @@ public partial class FreeplayDirector : ILoadsInSteps
         yield return null;
         if (Session.Progress.Run?.PendingOutcome is { } pending)
         { Session.ResolveCombat(pending); Session.Run.PendingOutcome = null; Save(); }
+        if (Dungeon != null && Session.ReturnOldRun()) Save();
         if (Session.Progress.Run == null)
         {
             var heroes = Session.Progress.Heroes.ToList();

@@ -7,6 +7,10 @@ floor: -1
 exit: A -> s7_cistern:B
 exit: B -> s9_hall:A stairs
 spot: 2 chest chest_s8_pocket
+prop: 1 4 old_stone w
+prop: 3 1 masons_leavings w
+prop: 8 5 drag_trail
+prop: 1 2 stair_webs w
 roam: 8 6 deep 1
 
 ##############

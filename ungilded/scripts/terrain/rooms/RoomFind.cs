@@ -1,0 +1,41 @@
+using Godot;
+using Godot.Collections;
+using PF2e.Data;
+
+namespace Ungilded.Terrain;
+
+/// <summary>How the party deals with a <see cref="RoomFind"/>.</summary>
+public enum RoomFindKind
+{
+    /// <summary>A hero says a line about it.</summary>
+    Look,
+    /// <summary>The party has to notice it first. Then it is free to take.</summary>
+    Search,
+    /// <summary>One hero tries a skill on it.</summary>
+    Use,
+}
+
+/// <summary>Something in a room the party can look at, search or use.</summary>
+[GlobalClass]
+public partial class RoomFind : Resource
+{
+    [Export] public string Id { get; set; } = "";
+    [Export] public string Name { get; set; } = "";
+    [Export] public RoomFindKind Kind { get; set; }
+    [Export] public Vector3 Place { get; set; }
+    [Export] public Vector3 MirroredPlace { get; set; }
+
+    /// <summary>What a hero says, for a <see cref="RoomFindKind.Look"/>.</summary>
+    [Export] public string Line { get; set; } = "";
+
+    /// <summary>The skills to choose from and what each does here, for a <see cref="RoomFindKind.Use"/>.</summary>
+    [Export] public Array<RoomFindWay> Ways { get; set; } = new();
+
+    /// <summary>The sound of success.</summary>
+    [Export] public string Sound { get; set; } = "pickup";
+
+    /// <summary>Metres above the floor the key cue floats, or 0 for the field's own height.</summary>
+    [Export] public float CueHeight { get; set; }
+
+    public Vector3 PlaceIn(bool mirrored) => mirrored ? MirroredPlace : Place;
+}

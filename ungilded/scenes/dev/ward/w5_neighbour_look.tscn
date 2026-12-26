@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; One look at the neighbour's room in the game: the party walks to each place and the view turns round at the table.
+
+[ext_resource type="Script" path="res://scripts/dev/WardMapSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/w5_neighbour_field.tscn" id="field"]
+
+[node name="WardNeighbourLook" type="Node"]
+script = ExtResource("spike")
+FieldScene = ExtResource("field")
+Places = PackedStringArray("home_hearth", "home_rug", "home_door", "home_table")
+PlaceTiles = Array[Vector2i]([Vector2i(162, 0), Vector2i(160, 1), Vector2i(161, 2), Vector2i(161, 1)])
+TurnedPlaces = PackedStringArray("home_table")
+ShotDirectory = "res://dev_shots"

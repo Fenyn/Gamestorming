@@ -7,8 +7,12 @@ exit: A -> s2_ribbed_tunnel:B
 exit: B -> s5_collector_walk:A gate s3_lower_walkway:3
 spot: 1 cross scene3b_rats_appear 1x3
 spot: 2 chest chest_s4_west
-prop: 3 1 grate
 prop: 6 12 grate
+prop: 1 11 drowned_barrow
+prop: 5 10 pillar_weed w
+prop: 9 7 rail_stumps
+prop: 1 3 tally w
+prop: 9 10 turning_scum
 roam: 2 3 rats 1
 pack: 6 6 sewer_rat 1
 pack: 5 7 sewer_rat 1

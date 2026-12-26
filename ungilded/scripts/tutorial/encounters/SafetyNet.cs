@@ -6,7 +6,7 @@ namespace Ungilded.Tutorial.Encounters;
 /// <summary>
 /// House rules that keep the heroes alive while the fights teach the rules (plan:
 /// design/onboarding/sewer_polish.md, A): the rescue at 0 HP, the dying cap, the Defeat banner
-/// before a restart, and full HP or Treat Wounds after a won fight. A new resource has every rule off, which is
+/// before a restart, and what a won fight gives back. A new resource has every rule off, which is
 /// the rule as written.
 /// </summary>
 [GlobalClass]
@@ -60,7 +60,8 @@ public partial class SafetyNet : Resource
 
     [ExportGroup("After a win")]
     /// <summary>After a won fight both heroes return to full HP, a hero at 0 HP included, with no
-    /// check. The Treat Wounds rules below then have no use.</summary>
+    /// check. The Treat Wounds rules below then have no use. With both off, HP carries over and a hero at 0 HP
+    /// gets up with 1.</summary>
     [Export] public bool HealToFullAfterWin { get; set; }
 
     [ExportGroup("Treat Wounds")]

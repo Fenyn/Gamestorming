@@ -10,7 +10,7 @@ namespace Ungilded.World;
 /// each <see cref="FieldSegment"/> it opens, and the segment reads and writes it in place, so a
 /// freed floor or segment loses nothing. Plain data.
 /// </summary>
-public sealed class WorldState
+public sealed partial class WorldState
 {
     public HashSet<(string Screen, string Spot)> PlayedSpots { get; } = new();
 
@@ -24,6 +24,9 @@ public sealed class WorldState
 
     /// <summary>Triggers of the one-time gate lines that have played.</summary>
     public HashSet<string> SaidGates { get; } = new();
+
+    /// <summary>The beats of the spots that played in a field the party has left for good.</summary>
+    public HashSet<string> LeftBeats { get; } = new();
 
     /// <summary>Roamers whose fight the party won. They do not come back this run.</summary>
     public HashSet<(string Screen, string Roamer)> BeatenRoamers { get; } = new();

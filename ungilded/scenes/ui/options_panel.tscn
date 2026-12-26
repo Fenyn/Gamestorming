@@ -15,6 +15,7 @@ script = ExtResource("1_panel")
 WindowSizes = Array[Vector2i]([Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160)])
 FrameLimits = PackedInt32Array(30, 60, 120, 144, 240, 0)
 RenderScales = PackedInt32Array(50, 75, 100)
+Volumes = PackedInt32Array(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
 
 [node name="Heading" type="Label" parent="."]
 layout_mode = 2
@@ -55,6 +56,14 @@ focus_mode = 0
 theme_type_variation = &"OptionTab"
 toggle_mode = true
 text = "Gameplay"
+
+[node name="SoundTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"OptionTab"
+toggle_mode = true
+text = "Sound"
 
 [node name="ControlsTab" type="Button" parent="Tabs"]
 unique_name_in_owner = true
@@ -169,6 +178,42 @@ unique_name_in_owner = true
 layout_mode = 2
 Caption = "Camera shake"
 Hint = "Jolts the camera on critical hits, deaths and quakes."
+
+[node name="SoundPage" type="ScrollContainer" parent="Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Pages/SoundPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="MasterVolume" parent="Pages/SoundPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Master volume"
+
+[node name="MusicVolume" parent="Pages/SoundPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Music"
+
+[node name="EffectsVolume" parent="Pages/SoundPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Sound effects"
+
+[node name="AmbienceVolume" parent="Pages/SoundPage/Rows" instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+Caption = "Ambience"
 
 [node name="KeysPage" type="ScrollContainer" parent="Pages"]
 unique_name_in_owner = true

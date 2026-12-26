@@ -9,6 +9,7 @@ public partial class CombatScene
     public void EndHostedEncounter()
     {
         ResetEncounter();
+        Audio.SoundBoard.Instance?.LeaveFight();
         SetPresentationVisible(false);
         ProcessMode = ProcessModeEnum.Disabled;
         _terrain.SetLookActive(false);
@@ -20,6 +21,7 @@ public partial class CombatScene
     {
         Ungilded.Settings.UserSettings.Changed -= ApplyUserSettings;
         _tutorial.StopListening();
+        Audio.SoundBoard.Instance?.LeaveFight();
         StopEncounter();
         _encounter.ReleaseSession();
     }

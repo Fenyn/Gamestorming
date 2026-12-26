@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_c.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_rooms.tres" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rag_heap.res" id="4"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_household.tres" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="6"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_street.tres" id="7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/iron_scrap.res" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/sieve.res" id="9"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/detail.tres" id="10"]
+
+[node name="SortingPlace" type="Node3D"]
+script = ExtResource("1")
+TilesWide = 2
+
+[node name="CrateC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.79805, 0, 0.055805, 0, 0.8, -0, -0.055805, 0, 0.79805, 0.75, 0, 0.32)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="RagHeap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.79805, 0, 0.055805, 0, 0.8, -0, -0.055805, 0, 0.79805, 0.75, 0, 0.32)
+mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Bucket" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.88633, 0, 0.15628, 0, 0.9, -0, -0.15628, 0, 0.88633, -0.22, 0, 0.3)
+mesh = ExtResource("6")
+surface_material_override/0 = ExtResource("7")
+
+[node name="IronScrap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.49513, -0, -0.069587, 0, 0.5, -0, 0.069587, 0, 0.49513, 1.24, 0, 0.08)
+mesh = ExtResource("8")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Sieve" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.90933, 0, 0.525, 0, 1.05, -0, -0.525, 0, 0.90933, 0.16, 0, 0.5)
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("10")

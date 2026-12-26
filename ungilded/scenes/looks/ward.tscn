@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+; The lower ward by day: a weak grey light through smoke, haze that thickens past the party, and lamps for the rest.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="forest"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.7, 0.69, 0.59, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.69, 0.71, 0.66, 1)
+ambient_light_energy = 2.7
+tonemap_mode = 4
+tonemap_exposure = 1.3
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 2.0
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.5
+glow_bloom = 0.0
+glow_hdr_threshold = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7, 0.69, 0.59, 1)
+fog_density = 0.95
+fog_depth_begin = 15.0
+fog_depth_end = 38.0
+fog_sky_affect = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.86
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0.03, 0.03, 0.02, 1)
+shader_parameter/vignette_strength = 0.35
+shader_parameter/vignette_radius = 0.6
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[node name="WardLook" node_paths=PackedStringArray("KeyLight") instance=ExtResource("forest")]
+HaloDesaturate = 0.0
+HaloDarken = 0.0
+SpriteTint = Color(0.72, 0.72, 0.71, 1)
+KeyLight = NodePath("KeyLight")
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("environment")
+
+[node name="KeyLight" parent="." index="1"]
+transform = Transform3D(0.669, 0.63, -0.394, 0, 0.53, 0.848, 0.743, -0.567, 0.355, 0, 12, 0)
+light_color = Color(0.8, 0.85, 0.78, 1)
+light_energy = 1.0
+shadow_opacity = 0.7
+shadow_blur = 3.0
+
+[node name="SkyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.17, 0.985, 0, -0.985, 0.17, 0, 12, 0)
+light_color = Color(0.82, 0.86, 0.8, 1)
+light_energy = 1.2
+light_specular = 0.0
+
+[node name="Overlay" parent="Post" index="0"]
+material = SubResource("post_material")

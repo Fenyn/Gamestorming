@@ -54,7 +54,15 @@ internal static class UnitInspectFactory
             var (field, label, wide) = CardRows[i];
             rows[i] = Row(field, label, wide, field == CreatureKnowledgeField.AC ? AcPair(c, ac)["AC ".Length..] : null);
         }
-        return rows;
+        // A resistance and an immunity to critical hits get a row under the weakness, only on a creature known to have them.
+        var full = new List<JournalFact>(rows);
+        int under = System.Array.FindIndex(CardRows, r => r.Field == CreatureKnowledgeField.Weaknesses) + 1;
+        const CreatureKnowledgeField resists = CreatureKnowledgeField.Resistances, immune = CreatureKnowledgeField.Immunities;
+        if (stats.SourceDefinition?.Resistances is { Length: > 0 } && BestiaryGate.Known(knowledge, c, resists))
+            full.Insert(under++, Row(resists, "Resistance", true));
+        if (c.DefenseProfile?.IsKindImmune(DamageKinds.CriticalHits) == true && BestiaryGate.Known(knowledge, c, immune))
+            full.Insert(under, Row(immune, "Immune", true, "critical hits"));
+        return full;
     }
 
     /// <summary>The card's knowledge rows in order, with their labels. Wide rows hold long values

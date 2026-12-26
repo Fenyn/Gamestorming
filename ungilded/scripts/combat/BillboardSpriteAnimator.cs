@@ -92,11 +92,13 @@ public partial class BillboardSpriteAnimator : Sprite3D
     {
         if (Lying != LyingPose.None) return LyingClip(definition);
         if (ViewsActive) return ViewClip(definition);
+        if (_atEase && !_moving && !_heldPose.IsEmpty && definition.Frames?.HasAnimation(_heldPose) == true) return _heldPose;
+        if (WalksByName) return WalkClip;
         var ease = _moving ? definition.EaseMoveAnimation : definition.EaseIdleAnimation;
         if (_atEase && definition.Frames?.HasAnimation(ease) == true) return ease;
         if (_moving && _moveClip != "") return _moveClip;
         if (_gripShown) return definition.HeldAnimation;
-        return _moving ? definition.MoveAnimation : definition.IdleAnimation;
+        return _moving && !_waiting ? WalkOf(definition) : definition.IdleAnimation;
     }
 
     /// <summary>World height (m) of a configured ENEMY body, from its texture. 0 until
@@ -104,11 +106,15 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// UnitVisual3D floats the HP bar and name off this, so a tall placeholder reads tall.</summary>
     public float BodyHeight { get; private set; }
 
+    /// <summary>The clip and frame a creature or townsperson shows now.</summary>
+    public (string Clip, int Frame) Showing => (_enemyAnimation.Animation, _enemyAnimation.FrameIndex);
+
     /// <summary>The free hand's pixel in the drawn frame, or null when the art does not place it.</summary>
     public Vector2I? HandPixel => _enemyDefinition?.HandPixel(_enemyAnimation.Animation, _enemyAnimation.FrameIndex);
 
     /// <summary>True while the drawn clip holds the free hand on the far side of the body.</summary>
-    public bool HandBehind => _enemyDefinition?.HandBehindAnimations.Contains(_enemyAnimation.Animation) == true;
+    public bool HandBehind => _enemyDefinition?.HandBehindAnimations.Contains(_enemyAnimation.Animation) == true
+        || _enemyDefinition?.HandBehindPictures.TryGetValue(_enemyAnimation.Animation, out var pictures) == true && System.Array.IndexOf(pictures, _enemyAnimation.FrameIndex) >= 0;
 
     /// <summary>Heroes play their walk cycle while true, else the static stand frame.</summary>
     public void SetMoving(bool moving) => SetMoving(moving, carries: false);
@@ -118,6 +124,9 @@ public partial class BillboardSpriteAnimator : Sprite3D
     {
         if (_moving == moving) return;
         _moving = moving;
+        if (moving && !Stowing) _torchWalk = HoldsLitTorch;
+        ClearSteps();
+        if (moving) { EndRise(); EndStop(); EndPlan(); }
         _landedFor = 0;
         if (moving) { _gripShown = carries; _moveClip = ""; }
         else
@@ -128,6 +137,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         }
         _animFrame = 0;
         _animTimer = 0f;
+        if (moving ? PutAway() : !_gripShown && PlayStop()) return;
         if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyActing)
             PlayEnemyAnimation(StanceClip(_enemyDefinition));
     }
@@ -141,11 +151,13 @@ public partial class BillboardSpriteAnimator : Sprite3D
 
     private const string SpriteTextureParameter = "sprite_tex";
     private const string FeetParameter = "feet_y";
+    private const string KeyRimParameter = "rim_key";
     private const string NormalTextureParameter = "normal_tex";
     private const string HasNormalParameter = "has_normal_tex";
     private ShaderMaterial? _lit;
     private Texture2D? _litTexture;
     private float _litFeet = float.NaN;
+    private float _litRim;
 
     /// <summary>The authored material override draws the sprite lit (lit_sprite.gdshader). A
     /// material override gets no texture from Sprite3D, so each sprite owns a copy and binds the
@@ -168,6 +180,18 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// <summary>Hide the drawing from the feet up; 0 shows all of it and 1 none.</summary>
     public void SetUnseen(float share) => SetLit("unseen", share);
 
+    private float _keyRimShare = 1f;
+
+    /// <summary>Hold pale colours back in a strong light by <paramref name="ease"/>, and take <paramref name="rimShare"/> of the look's rim. 0 and 1 draw it as authored.</summary>
+    public void SetPale(float ease, float rimShare)
+    {
+        SetLit("pale_ease", ease);
+        _keyRimShare = rimShare;
+    }
+
+    /// <summary>For a page of several bodies: each casts its shadow from its own feet.</summary>
+    public void CastInPlane() => SetLit("shadow_in_plane", true);
+
     private void RefreshLighting()
     {
         if (_lit == null) return;
@@ -183,6 +207,11 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             _litFeet = -Position.Y;
             _lit.SetShaderParameter(FeetParameter, _litFeet);
+        }
+        if (_litRim != Ungilded.Look.LookScene.ActiveKeyRim * _keyRimShare)
+        {
+            _litRim = Ungilded.Look.LookScene.ActiveKeyRim * _keyRimShare;
+            _lit.SetShaderParameter(KeyRimParameter, _litRim);
         }
     }
 
@@ -235,12 +264,14 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _enemyAnimation.Clear();
         _enemyActing = _gripShown = _holding = false;
         Lying = LyingPose.None;
+        _rising = false;
         _moveClip = "";
         _enemyDefinition = definition;
         Texture = null;
         Hframes = Vframes = 1;
         Frame = 0;
         BodyHeight = 0;
+        _measuredBack = null;
         ClearRows();
         if (definition != null) PixelSize = definition.PixelSize;
         if (definition == null || definition.PixelSize <= 0 || !PlayEnemyAnimation(StanceClip(definition)))
@@ -261,6 +292,8 @@ public partial class BillboardSpriteAnimator : Sprite3D
         ApplyFacing();
         BuildRows(definition);
         ConfigureCoat();
+        ConfigureUnlitColours();
+        StartSwayApart(definition);
     }
 
     /// <summary>Play any authored clip. Missing movement clips fall back to the authored idle.</summary>
@@ -271,7 +304,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (definition.Frames == null) return false;
         if (!_glowEnabled && (name == definition.IdleAnimation || name == definition.MoveAnimation)
             && !string.IsNullOrEmpty(definition.UnlitAnimation.ToString()))
-            name = definition.UnlitAnimation;
+            name = name == definition.MoveAnimation && !definition.UnlitMoveAnimation.IsEmpty ? definition.UnlitMoveAnimation : definition.UnlitAnimation;
         if (!definition.Frames.HasAnimation(name) || definition.Frames.GetFrameCount(name) == 0)
             name = definition.IdleAnimation;
         if (_enemyAnimation.Animation == name && _enemyAnimation.Playing) return true;
@@ -281,6 +314,9 @@ public partial class BillboardSpriteAnimator : Sprite3D
         else { Texture = _enemyAnimation.Texture; ApplyGroundAnchor(); }
         return true;
     }
+
+    /// <summary>False while the creature rests in its unlit picture.</summary>
+    public bool GlowEnabled => _glowEnabled;
 
     /// <summary>Select the authored unlit rest clip, if this creature has one. A running attack
     /// or hurt clip finishes first; its recovery then selects the correct resting clip.</summary>
@@ -308,7 +344,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (anchor >= 0f && _enemyAnimation.Animation is { } clip) anchor += _enemyDefinition!.LeftPixels(clip);
         float offset = Texture != null && anchor >= 0f ? Texture.GetWidth() * 0.5f - anchor : 0f;
         // Sprite3D.Offset is in billboard pixel coordinates; FlipH flips UVs, not this offset.
-        Offset = new Vector2(FlipH ? -offset : offset, 0f);
+        Offset = new Vector2(FlipH ? -offset : offset, RiseOffset);
     }
 
     // ------------------------------------------------------------------ Per-frame
@@ -321,20 +357,24 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             if (_enemyDefinition == null || WaitForLanding(delta) || WaitForBlow(delta)) return;
             WaitForGrip(delta);
+            TickSteps(delta);
             TickCoat(delta);
             var previous = _enemyAnimation.Texture;
-            _enemyAnimation.Tick(delta * (_enemyActing ? AnimationSpeed * _hurtSpeed : AnimationSpeed));
-            if (_enemyActing && !_enemyAnimation.Playing)
+            _enemyAnimation.Tick(TickEase(TickStow(delta)) * (_enemyActing ? AnimationSpeed * _hurtSpeed : AnimationSpeed * _stepRate));
+            if (_enemyActing && !_enemyAnimation.Playing && !HoldsEnd(delta))
             {
-                _enemyActing = false;
+                _enemyActing = _rising = false;
+                if (_actionClip is { PutsOutGlow: true } spent && spent.Animation == _enemyAnimation.Animation) _glowEnabled = false;
                 if (!LetGo()) PlayEnemyAnimation(StanceClip(_enemyDefinition));
             }
+            if (!_enemyActing && !_poseStays && !_enemyAnimation.Playing && _enemyAnimation.Animation == _heldPose) HeldPose = "";
             if (_enemyAnimation.Texture != previous)
             {
                 // Same-size frames must not cancel presenter position effects.
                 if (_enemyAnimation.Texture?.GetHeight() != previous?.GetHeight()) ApplyEnemyTexture();
                 else { Texture = _enemyAnimation.Texture; ApplyGroundAnchor(); }
             }
+            TickRise(delta);
             ApplyFacing();
             return;
         }
@@ -368,10 +408,11 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (!Frozen) ApplyFacing();
     }
 
-    /// <summary>The current 3D camera of the viewport, resolved on demand and kept until it goes away.</summary>
+    /// <summary>The current 3D camera of the viewport. It is kept only while it is the current one: a fight's camera outlives the
+    /// fight, and someone on the map who kept it would face the wrong way on screen.</summary>
     private Camera3D? ResolveCamera()
     {
-        if (_camera != null && IsInstanceValid(_camera)) return _camera;
+        if (_camera != null && IsInstanceValid(_camera) && _camera.IsCurrent()) return _camera;
         _camera = GetViewport()?.GetCamera3D();
         return _camera;
     }

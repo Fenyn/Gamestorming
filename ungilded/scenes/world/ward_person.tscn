@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+; Someone on a map whom the player can talk to. Place it in the map's landmark scene and fill PersonId, Definition and Talks.
+; design/world/lower_ward/CODE_HOWTO.md has the rest. Body keeps the party from walking through them.
+
+[ext_resource type="Script" path="res://scripts/world/WardPerson.cs" id="1_person"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
+[ext_resource type="Script" path="res://scripts/world/StorySpot.cs" id="4_spot"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.3
+height = 1.2
+
+[node name="WardPerson" type="Node3D"]
+script = ExtResource("1_person")
+ActorScene = ExtResource("2_actor")
+Look = ExtResource("3_look")
+
+[node name="Body" type="AnimatableBody3D" parent="."]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="Reach" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+script = ExtResource("4_spot")
+Kind = 5
+
+[node name="ReachShape" type="CollisionShape3D" parent="Reach"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

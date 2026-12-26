@@ -15,6 +15,22 @@ public partial class FieldSegment
     /// <summary>Seconds the camera takes to turn to a newly entered room's start yaw.</summary>
     [Export] public float RoomTurnSeconds { get; set; } = 0.8f;
 
+    /// <summary>The friend's lantern burns and lights the rooms. Off by day in the open.</summary>
+    [Export] public bool LanternLit { get; set; } = true;
+
+    /// <summary>The maps lie under the open sky: the party sheds no light of its own, and the friend's lantern burns only in a
+    /// look that calls for it (<see cref="Ungilded.Look.LookScene.OpenLantern"/>).</summary>
+    [Export] public bool UnderOpenSky { get; set; }
+
+    private Color? _openLantern;
+
+    private void KeepOpenLantern()
+    {
+        if (!UnderOpenSky || Stage.Look is not { } look || look.OpenLantern == _openLantern || Companion?.Actor is not { } bearer) return;
+        _openLantern = look.OpenLantern;
+        bearer.Lantern.BurnInOpen(look);
+    }
+
     /// <summary>The spawned leader, or null when <see cref="WalkerScene"/> is not set.</summary>
     public PartyWalker? Walker { get; private set; }
 
@@ -38,30 +54,28 @@ public partial class FieldSegment
         var (at, inward) = Arrival(StartScreen, StartExit);
 
         var walker = WalkerScene.Instantiate<PartyWalker>();
-        var follower = FollowerScene?.Instantiate<Follower>();
+        var follower = Together ? FollowerScene?.Instantiate<Follower>() : null;
+        if (HeroIds.Count > 0) walker.HeroId = HeroIds[0];
+        if (HeroIds.Count > 1 && follower != null) follower.HeroId = HeroIds[1];
         yield return HeroReady(walker.HeroId);
         walker.Ground = Ground;
         Party.AddChild(walker);
+        if (UnderOpenSky) foreach (var light in walker.PartyLights) light.Visible = false;
         walker.Teleport(at);
         Walker = walker;
 
         if (follower != null)
         {
             yield return HeroReady(follower.HeroId);
-            follower.Target = walker;
-            follower.Ground = Ground;
-            Party.AddChild(follower);
+            AddCompanion(follower, walker);
             follower.PlaceBehind(at, inward);
-            Companion = follower;
-            if (follower.Actor is { } bearer)
-            {
-                bearer.Lantern.LightsRoom = true;
-                bearer.Lantern.SpareHeroes();
-            }
         }
+        foreach (var step in SpawnFollowers(at)) yield return step;
         Leader = walker;
+        PlaceCrowd(inward);
         Camera.Follow(walker, Plan.Screens[StartScreen].StartYaw);
         _yawSet = Camera.Yaw;
+        SetRoomView();
     }
 
     private static Func<bool> HeroReady(StringName hero)
@@ -103,7 +117,8 @@ public partial class FieldSegment
     /// the wall or screen edge, or the exit tile itself when no such floor exists.</summary>
     public (Vector3 At, Vector2 Inward) Arrival(string screenId, string exitId)
     {
-        var (tile, inward) = Plan.ArrivalTile(screenId, exitId);
+        var (tile, inward) = MadeRooms != null ? DoorArrival(screenId, exitId)
+            : DoorLanding(screenId, exitId) ?? Plan.ArrivalTile(screenId, exitId);
         return (WorldCentre(tile), new Vector2(inward.x, inward.y));
     }
 

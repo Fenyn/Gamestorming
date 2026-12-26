@@ -184,7 +184,7 @@ _data = {
 &"play": SubResource("Animation_52jfh")
 }
 
-[node name="HandLight" type="Node3D" unique_id=1267899378 node_paths=PackedStringArray("Effect")]
+[node name="HandLight" type="Node3D" unique_id=84975144 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_plype")
 Family = "hand-light"
 Effect = NodePath("Effect")
@@ -192,15 +192,15 @@ TimelineEmitters = Array[NodePath]([NodePath("Effect/Star"), NodePath("Effect/Pu
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Lifetime = 0.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=1766601022]
+[node name="Effect" type="Node3D" parent="." unique_id=33506662]
 
-[node name="Gather" type="MeshInstance3D" parent="Effect" unique_id=1462932921]
+[node name="Gather" type="MeshInstance3D" parent="Effect" unique_id=1223775473]
 material_override = SubResource("ShaderMaterial_usyhx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_6nnr4")
 
-[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=1263944373]
+[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=1638614218]
 material_override = SubResource("ShaderMaterial_043dh")
 emitting = false
 amount = 1
@@ -216,7 +216,7 @@ draw_pass_1 = SubResource("QuadMesh_o4exu")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Pull" type="GPUParticles3D" parent="Effect" unique_id=1557356736]
+[node name="Pull" type="GPUParticles3D" parent="Effect" unique_id=1734607629]
 material_override = SubResource("ShaderMaterial_3nily")
 emitting = false
 amount = 14
@@ -233,7 +233,7 @@ draw_pass_1 = SubResource("QuadMesh_a8r11")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Release" type="GPUParticles3D" parent="Effect" unique_id=882416487]
+[node name="Release" type="GPUParticles3D" parent="Effect" unique_id=1202427396]
 material_override = SubResource("ShaderMaterial_352be")
 emitting = false
 amount = 14
@@ -250,5 +250,5 @@ draw_pass_1 = SubResource("QuadMesh_f7wqy")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1393240264]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1520113776]
 libraries/ = SubResource("AnimationLibrary_5ufhn")

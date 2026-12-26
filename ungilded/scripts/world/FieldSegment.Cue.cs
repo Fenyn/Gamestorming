@@ -1,12 +1,10 @@
 using System.Linq;
-using System.Linq;
 using Godot;
 
 namespace Ungilded.World;
 
 /// <summary>The key cue of a <see cref="FieldSegment"/>: the interact key over an interact exit or
-/// an examined spot the leader stands on, and, after a use with no system behind it yet (a spot's
-/// beat, a way out with no host), that use's id for a moment.</summary>
+/// an examined spot the leader stands on, and a short label after some uses ("Locked", an item's name).</summary>
 public partial class FieldSegment
 {
     /// <summary>The key cue shown over an interact exit or an examined spot the leader stands on.</summary>
@@ -15,12 +13,17 @@ public partial class FieldSegment
     /// <summary>Metres above the floor the cue floats.</summary>
     [Export] public float CueHeight { get; set; } = 1.6f;
 
-    /// <summary>The same over a save point, clear of its sun.</summary>
-    [Export] public float SaveCueHeight { get; set; } = 1.95f;
+    /// <summary>The same over a save point, clear of its statue.</summary>
+    [Export] public float SaveCueHeight { get; set; } = 2.15f;
 
-    private Vector3 CueRise(Node3D? area) => Vector3.Up * (area is StorySpot { Kind: StorySpotKind.Save } ? SaveCueHeight : CueHeight);
+    private Vector3 CueRise(Node3D? area) => Vector3.Up * area switch
+    {
+        StorySpot { CueHeight: > 0f } spot => spot.CueHeight,
+        StorySpot { Kind: StorySpotKind.Save } => SaveCueHeight,
+        _ => CueHeight,
+    };
 
-    /// <summary>Seconds a used spot's beat id stays over it.</summary>
+    /// <summary>Seconds a label stays.</summary>
     [Export] public float CueFlashSeconds { get; set; } = 1f;
 
     private InteractCue? _cue;
@@ -33,15 +36,20 @@ public partial class FieldSegment
     /// <summary>The text the cue shows, or "" while it is hidden.</summary>
     public string CueText => _cue?.Visible == true ? _cue.Text : "";
 
+    /// <summary>True while the key is on screen. It is not while the party is held, as for a line.</summary>
+    public bool KeyDrawn => _cue?.KeyDrawn == true;
+
     private void AddCue()
     {
         if (CueScene == null) return;
         _cue = CueScene.Instantiate<InteractCue>();
         AddChild(_cue);
+        _cue.Quiet = _held;
     }
 
     private void OnStanding(Node3D area, bool inside)
     {
+        if (inside) StartStanding();
         if (_cue == null) return;
         if (!inside)
         {
@@ -51,10 +59,11 @@ public partial class FieldSegment
         }
         if (area is StorySpot spot && !CanPlay(spot)) return;
         if (area is StorySpot { IsExamined: true } && NearestExamined() is { } near) area = near;
-        if (area is ScreenExit exit && LeaveShut(exit) && !ShutExitsSpeak) return;
+        if (area is ScreenExit exit && (LeaveShut(exit) && !ShutExitsSpeak || LeadsNowhere(exit))) return;
         _cueOver = area;
         _cueAt = CueFloor(area);
-        _cue.ShowKey(_cueAt + CueRise(area), area is StorySpot { Kind: StorySpotKind.Save } ? "Save" : "");
+        _cuePlace = 0;
+        _cue.ShowKey(_cueAt + CueRise(area), area is StorySpot { Kind: StorySpotKind.Save } ? "Save" : (area as StorySpot)?.Use ?? "");
     }
 
     private Vector3? ItemAt(StorySpot spot) => Stage.Look?.Dressing?.BodyItemAt(spot.BeatId);
@@ -85,19 +94,13 @@ public partial class FieldSegment
         if (area is ScreenExit && (Stage.Look?.Dressing as Props.SewerDressing)?.Interactables
                 .FirstOrDefault(p => p.Tile == new Vector2I(tile.x, tile.y)).Node?.FindChild(Props.SewerDressing.CueMarker, owned: false) is Node3D cue && cue.IsVisibleInTree())
             return cue.GlobalPosition;
+        if (area is StorySpot { Kind: StorySpotKind.Save } && area.GetChildren().OfType<SavePoint>().FirstOrDefault() is { } statue)
+            return statue.GlobalPosition;
         if (area is not StorySpot { Kind: StorySpotKind.Examine } spot) return at;
         if (ItemAt(spot) is { } item) return item with { Y = at.Y };
         return Stage.Look?.Dressing?.WallPropBy(new Vector2I(tile.x, tile.y)) is { } prop
             ? prop.GlobalPosition with { Y = at.Y }
             : at;
-    }
-
-    /// <summary>Show <paramref name="text"/> where the cue stands for <see cref="CueFlashSeconds"/>.
-    /// The text is an id for whoever is building the field, so a release build shows nothing.</summary>
-    private void FlashCue(string text)
-    {
-        if (!OS.IsDebugBuild() || _cue == null || _cueOver == null) return;
-        _cue.Flash(text, _cueAt + CueRise(_cueOver), CueFlashSeconds);
     }
 
     /// <summary>Show a short state label ("Locked") over the area the cue stands on, for

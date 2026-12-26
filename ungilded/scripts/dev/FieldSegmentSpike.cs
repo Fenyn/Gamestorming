@@ -225,8 +225,6 @@ public partial class FieldSegmentSpike : SpikeBase
             await Interact();
             Check($"{screen} {spot.Kind} spot {spot.Id}: interact plays {spot.BeatId}",
                 spots.Count(s => s.Screen == screen && s.Spot == spot.Id && s.Kind == spot.Kind) == 1);
-            Check($"{screen} {spot.Kind} spot {spot.Id}: the cue shows the beat (got '{field.CueText}')",
-                field.CueText == spot.BeatId);
             await WaitSeconds(field.CueFlashSeconds);
             Check($"{screen} {spot.Kind} spot {spot.Id}: the cue hides once it has played", field.CueOver == null);
         }

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/props/PropMotion.cs" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/drift_branch.res" id="3"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/deep.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/weed.res" id="5"]
+
+[node name="OutfallWeed" type="Node3D"]
+script = ExtResource("1")
+LeavesPipes = true
+
+[node name="Afloat" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0.3)
+script = ExtResource("2")
+Bob = 0.012
+BobSeconds = 2.8
+Sway = Vector3(3, 2, 2)
+SwaySeconds = 4.4
+
+[node name="DriftBranch" type="MeshInstance3D" parent="Afloat"]
+transform = Transform3D(0.91105, 0, 0.12804, 0, 0.92, -0, -0.12804, 0, 0.91105, 0, 0, 0)
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Afloat2" type="Node3D" parent="."]
+transform = Transform3D(0.99756, 0, 0.069756, 0, 1, -0, -0.069756, 0, 0.99756, -0.28, 0.03, -0.3)
+script = ExtResource("2")
+Sway = Vector3(1.5, 11, 0)
+SwaySeconds = 3.4
+Phase = 0.1
+
+[node name="Weed" type="MeshInstance3D" parent="Afloat2"]
+transform = Transform3D(1.15, -0, 0, 0, 0.040134, 1.1493, -0, -1.1493, 0.040134, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Weed2" type="MeshInstance3D" parent="Afloat2"]
+transform = Transform3D(0.89267, -0.22203, 0.015526, 0, 0.064176, 0.91776, -0.22257, -0.8905, 0.06227, 0.06, 0.012, 0.03)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Afloat3" type="Node3D" parent="."]
+transform = Transform3D(0.99619, -0, -0.087156, 0, 1, -0, 0.087156, 0, 0.99619, 0.05, 0.03, -0.36)
+script = ExtResource("2")
+Sway = Vector3(1.5, 11, 0)
+SwaySeconds = 3.4
+Phase = 0.45
+
+[node name="Weed3" type="MeshInstance3D" parent="Afloat3"]
+transform = Transform3D(1.25, -0, 0, 0, 0.043624, 1.2492, -0, -1.2492, 0.043624, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Weed4" type="MeshInstance3D" parent="Afloat3"]
+transform = Transform3D(0.9703, -0.24133, 0.016876, 0, 0.069756, 0.99756, -0.24192, -0.96793, 0.067684, 0.06, 0.012, 0.03)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Afloat4" type="Node3D" parent="."]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, -0, -0.052336, 0, 0.99863, 0.33, 0.03, -0.26)
+script = ExtResource("2")
+Sway = Vector3(1.5, 11, 0)
+SwaySeconds = 3.4
+Phase = 0.8
+
+[node name="Weed5" type="MeshInstance3D" parent="Afloat4"]
+transform = Transform3D(1.05, -0, 0, 0, 0.036644, 1.0494, -0, -1.0494, 0.036644, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Weed6" type="MeshInstance3D" parent="Afloat4"]
+transform = Transform3D(0.81505, -0.20272, 0.014176, 0, 0.058595, 0.83795, -0.20321, -0.81306, 0.056855, 0.06, 0.012, 0.03)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("4")

@@ -47,13 +47,20 @@ public enum PropKind
     /// <summary>A fire bowl standing free on its tile, lighting the rules from that tile as a
     /// torch does. Battle boards place it (<see cref="Ungilded.Combat.CombatSetup.Braziers"/>).</summary>
     Brazier = 5,
+
+    /// <summary>A save point's statue, which the field stands there itself. The dressing only keeps its tile clear.</summary>
+    Statue = 6,
+
+    /// <summary>A small arrangement the line names (<see cref="PropSite.Detail"/>), which nobody can use.</summary>
+    Detail = 7,
 }
 
 /// <summary>An authored interactable: its floor <see cref="Tile"/> in board coordinates, its
 /// <see cref="Kind"/>, and the <see cref="Side"/> of the tile its wall is on (as
 /// <see cref="ClimbSite.WallSide"/>), or <see cref="ClimbSite.NoWall"/>. A sigil or sluice line names
-/// its wall tile and the side that looks onto the floor, as <see cref="AuthoredTorch"/> does.</summary>
-public readonly record struct PropSite(Vector2I Tile, PropKind Kind, int Side)
+/// its wall tile and the side that looks onto the floor, as <see cref="AuthoredTorch"/> does.
+/// <paramref name="Detail"/> names the arrangement of a <see cref="PropKind.Detail"/>.</summary>
+public readonly record struct PropSite(Vector2I Tile, PropKind Kind, int Side, string Detail = "")
 {
     /// <summary>The step from the floor tile to its wall, or zero when it has none.</summary>
     public Vector2I ToWall => Side == ClimbSite.NoWall ? Vector2I.Zero : new AuthoredTorch(Tile, Side, 0f).Normal;

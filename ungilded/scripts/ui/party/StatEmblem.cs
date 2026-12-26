@@ -8,7 +8,7 @@ public partial class StatEmblem : VBoxContainer
     [Export] public string Caption { get; set; } = "";
     [Export] public Texture2D? Picture { get; set; }
 
-    public string Value { set => GetNode<Label>("%Value").Text = value; }
+    public void Show(string value, bool roll) => GetNode<RollLabel>("%Value").Set(value, roll);
 
     public override void _Ready()
     {

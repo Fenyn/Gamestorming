@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=88 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/idle_1.png" id="idle_1"]
@@ -58,9 +58,53 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/crack_3.png" id="crack_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/crack_4.png" id="crack_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/crack_5.png" id="crack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/into_shape_1.png" id="into_shape_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/into_shape_2.png" id="into_shape_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/into_shape_3.png" id="into_shape_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/into_shape_4.png" id="into_shape_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/into_shape_5.png" id="into_shape_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/out_of_shape_1.png" id="out_of_shape_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/out_of_shape_2.png" id="out_of_shape_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/out_of_shape_3.png" id="out_of_shape_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/out_of_shape_4.png" id="out_of_shape_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/out_of_shape_5.png" id="out_of_shape_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon/walk_14.png" id="walk_14"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 20.0000
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -146,6 +190,24 @@ animations = [{
 "loop": false,
 "name": &"crack",
 "speed": 10.0
+}, {
+"frames": [{"duration": 1.2, "texture": ExtResource("into_shape_1")},
+{"duration": 2.4, "texture": ExtResource("into_shape_2")},
+{"duration": 2.4, "texture": ExtResource("into_shape_3")},
+{"duration": 1.4, "texture": ExtResource("into_shape_4")},
+{"duration": 3, "texture": ExtResource("into_shape_5")}],
+"loop": false,
+"name": &"into_shape",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2, "texture": ExtResource("out_of_shape_1")},
+{"duration": 1.2, "texture": ExtResource("out_of_shape_2")},
+{"duration": 2.2, "texture": ExtResource("out_of_shape_3")},
+{"duration": 2.2, "texture": ExtResource("out_of_shape_4")},
+{"duration": 3, "texture": ExtResource("out_of_shape_5")}],
+"loop": false,
+"name": &"out_of_shape",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_swallow"]
@@ -160,11 +222,22 @@ Keys = Array[String](["eat-soul-gem"])
 Animation = &"crack"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_into_shape"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/cacodaemon_lizard", "into/cacodaemon_octopus", "into/cacodaemon_scorpion"])
+Animation = &"into_shape"
+
+[sub_resource type="Resource" id="Clip_out_of_shape"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/cacodaemon_lizard", "out-of/cacodaemon_octopus", "out-of/cacodaemon_scorpion"])
+Animation = &"out_of_shape"
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swallow"), SubResource("Clip_crack")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swallow"), SubResource("Clip_crack"), SubResource("Clip_into_shape"), SubResource("Clip_out_of_shape")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

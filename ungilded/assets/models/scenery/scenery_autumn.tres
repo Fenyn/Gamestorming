@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_s7yno"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_6goy3"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_autumn.res" id="3_kccsn"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s7yno")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_6goy3")
+shader_parameter/palette = ExtResource("3_kccsn")
+shader_parameter/shade_steps = null

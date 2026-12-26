@@ -24,7 +24,9 @@ public partial class CombatScene
             {
                 carried.Add((unit, rule.ToSource()));
                 lantern.LightsRoom = LanternOnly;
+                if (look != null && look.OpenLantern != Godot.Colors.Black) lantern.BurnInOpen(look);
             }
+        _session.DrawsPackLights = !LanternOnly;
         _session.InstallLighting(ambient, placed, carried);
         GetNode<BoardLightView>("%BoardLights").SetDrawnElsewhere(placed.Select(light => light.Item2).Concat(carried.Select(light => light.Item2)));
     }

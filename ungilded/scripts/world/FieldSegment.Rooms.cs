@@ -64,6 +64,7 @@ public partial class FieldSegment
         ShadeRoamers();
         if (from != "" && from != screenId) TurnForRoom(screenId);
         CutForRoom(screenId);
+        SetRoomView();
         if (from == "" || from == screenId) return;
         ActiveRoomChanged?.Invoke(from, screenId);
     }
@@ -90,10 +91,13 @@ public partial class FieldSegment
         RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal, rect);
     }
 
-    /// <summary>The segment's own dim values replace the look's halo values while it is up.</summary>
-    private void ApplyDim() =>
-        RenderingServer.GlobalShaderParameterSet(LookScene.HaloGlobal,
-            new Vector4(RoomDesaturate, RoomDarken, RoomFalloffMetres, 1f));
+    /// <summary>The segment's own dim values replace the look's halo values while it is up. A made room keeps the look's,
+    /// so a fight in it looks the same.</summary>
+    private void ApplyDim()
+    {
+        if (MadeRooms == null)
+            RenderingServer.GlobalShaderParameterSet(LookScene.HaloGlobal, new Vector4(RoomDesaturate, RoomDarken, RoomFalloffMetres, 1f));
+    }
 
     /// <summary>Give each torch the dressing placed the room of the floor tile in front of its wall.</summary>
     private void WireTorches()

@@ -1,0 +1,17 @@
+screen: w2_tavern
+biome: ward
+seed: 72018
+start: A
+floor: 2
+exit: A -> w1_ward:A door n
+exit: B -> w5_store:A door w
+exit: C -> w4_loft:A hatch w
+
+ A,,      
+,,,,,,,,, 
+C,,,      
+,,,,,,,,  
+B,,,,,    
+,,,,,,    
+   ,,,,,,,
+   ,,,   ,

@@ -1,0 +1,96 @@
+[gd_scene load_steps=20 format=3]
+
+; The forest look by day, for the outer world before the swing. The sun stands in the south-west, as in the view of
+; Aurenthal from the ridge (city.gd, sun). Swap it in outer_stage.tscn to change the time of day.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="forest"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+[ext_resource type="Script" path="res://scripts/props/OpenAirDressing.cs" id="dressing"]
+[ext_resource type="Script" path="res://scripts/props/DecorSprite.cs" id="sprite"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest.glb" id="chest"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest_open.glb" id="chest_open"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/forest/fireweed_a.png" id="fire_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/forest/fireweed_b.png" id="fire_b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.24, 0.47, 0.8, 1)
+sky_horizon_color = Color(0.72, 0.83, 0.92, 1)
+ground_bottom_color = Color(0.2, 0.3, 0.18, 1)
+ground_horizon_color = Color(0.72, 0.83, 0.92, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.74, 0.86, 1)
+ambient_light_energy = 1.0
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.4
+glow_bloom = 0.0
+glow_hdr_threshold = 1.4
+fog_enabled = true
+fog_light_color = Color(0.66, 0.77, 0.86, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.1
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.08
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0.05, 0.06, 0.04, 1)
+shader_parameter/vignette_strength = 0.25
+shader_parameter/vignette_radius = 0.65
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[sub_resource type="Resource" id="flower_a"]
+script = ExtResource("sprite")
+Texture = ExtResource("fire_a")
+Size = 0.55
+
+[sub_resource type="Resource" id="flower_b"]
+script = ExtResource("sprite")
+Texture = ExtResource("fire_b")
+Size = 0.5
+
+[node name="MeadowDayLook" node_paths=PackedStringArray("Dressing") instance=ExtResource("forest")]
+HaloDesaturate = 0.0
+HaloDarken = 0.0
+Dressing = NodePath("Dressing")
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("environment")
+
+[node name="KeyLight" parent="." index="1"]
+transform = Transform3D(0.912818, 0.273318, -0.303414, 0.000000, 0.742996, 0.669296, 0.408366, -0.610946, 0.678220, 0, 12, 0)
+light_color = Color(1, 0.96, 0.87, 1)
+light_energy = 2.4
+shadow_opacity = 1.0
+shadow_blur = 1.5
+
+[node name="Overlay" parent="Post" index="0"]
+material = SubResource("post_material")
+
+[node name="Dressing" type="Node3D" parent="." index="3"]
+script = ExtResource("dressing")
+ChestModel = ExtResource("chest")
+ChestOpenModel = ExtResource("chest_open")
+MeshShader = ExtResource("mesh")
+Flowers = [SubResource("flower_a"), SubResource("flower_b")]

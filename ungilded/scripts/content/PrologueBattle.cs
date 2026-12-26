@@ -9,8 +9,8 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Content;
 
 /// <summary>One enemy of an authored battle: the anchor it stands on, its bestiary id, and an
-/// optional max HP that replaces the stat block's.</summary>
-public sealed record PrologueSpawn(string Anchor, string CreatureId, int? MaxHp = null);
+/// optional max HP that replaces the stat block's. <paramref name="ArtName"/> is the creature whose sprite it wears, if not its own.</summary>
+public sealed record PrologueSpawn(string Anchor, string CreatureId, int? MaxHp = null, string ArtName = "");
 
 /// <summary>A torch hung by hand on a battle board: its <see cref="Wall"/> tile and the
 /// <see cref="Face"/> that looks onto floor (0 north, 1 east, 2 south, 3 west; north is -y).</summary>
@@ -43,6 +43,9 @@ public sealed record PrologueBattle
     public HaloPlan? Halo { get; init; }
 
     public string BiomeId { get; init; } = SewerBoard.BiomeId;
+
+    /// <summary>The time of day (<see cref="CombatSetup.LookId"/>).</summary>
+    public string LookId { get; init; } = "";
     public required IReadOnlyDictionary<string, PF2eVec> Anchors { get; init; }
     public required IReadOnlyList<PrologueSpawn> Enemies { get; init; }
 
@@ -58,12 +61,16 @@ public sealed record PrologueBattle
     public PF2eVec Anchor(string name) => Anchors.TryGetValue(name, out var tile) ? tile
         : throw new KeyNotFoundException($"[PrologueBattle] {Id} has no anchor '{name}'.");
 
+    /// <summary>Makes an enemy from its bestiary id and team, for a battle whose creatures differ from the bestiary's. Null uses
+    /// the bestiary.</summary>
+    public Func<string, int, PF2eCharacter>? Maker { get; init; }
+
     /// <summary>Fresh enemies in <see cref="Enemies"/> order.</summary>
     public List<PF2eCharacter> CreateEnemies(int teamId = 2)
     {
         var enemies = new List<PF2eCharacter>(Enemies.Count);
         foreach (var spawn in Enemies)
-            enemies.Add(PrologueBestiary.Create(spawn.CreatureId, teamId, spawn.MaxHp));
+            enemies.Add(Maker?.Invoke(spawn.CreatureId, teamId) ?? PrologueBestiary.Create(spawn.CreatureId, teamId, spawn.MaxHp));
         return enemies;
     }
 
@@ -73,12 +80,15 @@ public sealed record PrologueBattle
     {
         if (enemies.Count != Enemies.Count)
             throw new ArgumentException($"[PrologueBattle] {Id} expects {Enemies.Count} enemies, got {enemies.Count}.");
-        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, RngSeed = rngSeed,
+        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, LookId = LookId, RngSeed = rngSeed,
             MapKey = $"prologue/{Id}", Braziers = Braziers };
         setup.Party.Add((player, Anchor(PlayerAnchor)));
         setup.Party.Add((friend, Anchor(FriendAnchor)));
         for (int i = 0; i < enemies.Count; i++)
+        {
             setup.Enemies.Add((enemies[i], Anchor(Enemies[i].Anchor)));
+            if (Enemies[i].ArtName.Length > 0) setup.ArtNames[enemies[i]] = Enemies[i].ArtName;
+        }
         return setup;
     }
 

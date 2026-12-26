@@ -33,14 +33,18 @@ public static class TipPlacement
     /// <param name="keepOff">Rects the box must not cover besides the cutout: the panels the
     /// focused part sits in, and context targets.</param>
     /// <param name="aim">The point the pointer aims at: the cutout centre.</param>
+    /// <param name="beside">True takes a spot to the right or left of the cutout when one is free, before
+    /// any above or below it: for one row of a menu, where a box above would point at the whole menu.</param>
     public static TipLayout Place(TipSpace space, Rect2 cutout, IReadOnlyList<Rect2> keepOff, Vector2 aim, Vector2 box,
-        float pointerLength, float pointerInset)
+        float pointerLength, float pointerInset, bool beside = false)
     {
         var inner = space.Screen.Grow(-space.Margin);
         Rect2? best = null;
         var bestSide = TipSide.Right;
         float bestCost = float.PositiveInfinity;
         foreach (var side in new[] { TipSide.Right, TipSide.Left, TipSide.Above, TipSide.Below })
+        {
+            if (beside && best != null && side is (TipSide.Above or TipSide.Below)) break;
             for (int push = 0; push <= space.MaxPush; push++)
             {
                 float away = space.Gap + push * space.Step;
@@ -66,6 +70,7 @@ public static class TipPlacement
                     bestSide = side;
                 }
             }
+        }
         // No spot clears the cutout: below it, clamped on screen.
         var placed = best ?? new Rect2(new Vector2(
             Mathf.Clamp(aim.X - box.X / 2, inner.Position.X, Mathf.Max(inner.Position.X, inner.End.X - box.X)),

@@ -6,7 +6,7 @@ namespace Ungilded.World;
 
 /// <summary>
 /// Keeps the party in a room where a body still has something to take. Once every Cross spot of the
-/// screen has played, a bare <see cref="FieldGate"/> stands on its seams until the last item's spot has
+/// screen has played, a <see cref="FieldGate"/> stands on its seams until the last item's spot has
 /// played. A push on it raises <see cref="GateRefused"/>. What can be taken right now glints.
 /// </summary>
 public partial class FieldSegment
@@ -49,7 +49,6 @@ public partial class FieldSegment
         foreach (var tile in SeamRun(def, exit.Tile))
         {
             var gate = GateScene.Instantiate<FieldGate>();
-            gate.Bare = true;
             gate.ScreenId = id;
             gate.ExitId = exit.Id;
             gate.Leader = _leader;

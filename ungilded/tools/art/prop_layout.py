@@ -94,6 +94,29 @@ GATE_LOCK = (0.24, 0.30, 0.12)        # iron case: width, height, depth; centred
 GATE_LOCK_PLATE = (0.12, 0.12)        # brass plate on both faces
 GATE_KEYHOLE = (0.03, 0.06)
 
+# Barred gate (barred_gate.tscn): stone piers and lintel over a seam three tiles wide, a fixed grate
+# over the channel tile and two leaves over the walk. x = 0 is the centre of the exit tile, z = 0 the
+# seam's edge, -Z the side the party comes from, y = 0 the walk.
+BGATE_PIERS = [(-2.50, -2.28), (-1.66, -1.44), (0.44, 0.80)]   # x of each; barred_gate.tscn holds the masonry
+BGATE_BASE_Y = 0.375                  # CutawayMap.StubUnits: what stays while the walls are cut
+BGATE_LINTEL_Y = 1.76                 # underside of the lintel
+BGATE_IRON_Z = -0.12                  # plane of the grate and the shut leaves
+BGATE_GRATE_XS = [-2.17, -2.035, -1.90, -1.77]
+BGATE_GRATE_FOOT = -0.80
+BGATE_GRATE_RAILS = [0.30, 1.05, 1.62]
+BGATE_BAR = 0.05
+BGATE_RAIL = (0.08, 0.07)             # height, depth
+BGATE_HINGES = (-1.40, 0.40)          # x of the two hinge pins
+
+LEAF_W = 0.89                         # from the pin to the meeting edge
+LEAF_Y = (0.06, 1.73)
+LEAF_STILE = 0.07
+LEAF_RAILS = [0.16, 0.86, 1.63]       # rail centres
+LEAF_BARS = 5
+LEAF_STRAP = (0.42, 0.07, 0.09)       # strap hinge: length, height, depth over both faces
+LEAF_KNUCKLE = (0.10, 0.16)           # width, height
+LEAF_LOCK = (0.24, 0.30, 0.13)        # case: width, height, depth
+
 # Sluice board and frame, one tile wide, y = 0 at the high water it holds back.
 SLUICE_Y = (-0.75, 0.55)               # board foot and top, when down
 SLUICE_PLANKS = 8
@@ -102,6 +125,30 @@ SLUICE_STRAP_YS = [-0.12, 0.42]
 SLUICE_STRAP = (0.07, 0.09)           # height, depth
 SLUICE_POST = 0.10
 SLUICE_POST_Y = (-0.90, 1.50)
+
+# Culvert mouth: a stone headwall across the end of a channel three tiles wide. y = 0 is the walkway
+# beside the channel. The foot stands under the lowest water it meets.
+CULVERT_W, CULVERT_OPEN_W = 3.0, 2.4
+CULVERT_OUT = 0.60                    # headwall face, out from the wall
+CULVERT_Y = (-1.50, 0.55)             # foot, top of the stone under the coping
+CULVERT_SPRING, CULVERT_CROWN = 0.0, 0.35
+CULVERT_SEGS = 12
+CULVERT_RING = (0.14, 0.03)           # arch stones: height, how far they stand proud
+CULVERT_COPING = (0.09, 0.05)         # height, overhang
+CULVERT_BAR = 0.045
+CULVERT_BAR_XS = [-0.72, -0.24, 0.24, 0.72]   # wide apart: the camera looks almost along the wall
+CULVERT_BAR_Z = -0.48
+CULVERT_RAIL_Y = -0.12
+
+# Crossing grate: one tile of iron catwalk over a channel. y = 0 is the deck. The water lies at +-X,
+# the walk runs along Z; tiles stand end to end.
+CROSS_BEAM = (0.09, 0.16)             # edge beams over the water: width, height
+CROSS_SLAT = (0.045, 0.035)           # lattice bars both ways: width, height
+CROSS_SLAT_ZS = [i / 7 for i in range(-3, 4)]  # the floor drain's weave; even across tile joins
+CROSS_RIB_XS = [i * 0.82 / 6 for i in range(-2, 3)]
+CROSS_LEG = 0.07
+CROSS_LEG_ZS = [-0.42, 0.42]
+CROSS_LEG_Y = -1.10
 
 ARCH_W, ARCH_H = 1.20, 1.90
 ARCH_OPEN_W = 0.80
@@ -181,6 +228,7 @@ REGIONS = {
     "sw_iron": (208, 0, 32, 40),
     "bracket_plate": (242, 0, px(BRACKET_PLATE[0]), px(BRACKET_PLATE[1])),
     "sw_iron_dark": (208, 42, 16, 16),
+    "sw_grate_iron": (104, 196, 32, 40),  # the floor drain's colours, for the crossing grate
     "sw_brass": (226, 42, 8, 8),
     "sw_coals": (208, 60, 32, 32),
     "lever_plate": (242, 16, px(LEVER_PLATE[0]), px(LEVER_PLATE[1])),
@@ -201,4 +249,5 @@ PALETTE = {
     "H": "#d9c9a0", "D": "#1a1410",
     "S0": "#4a4a52", "S1": "#6a6a74", "S2": "#8c8c96",
     "B0": "#8a6a2a", "B1": "#c9a24a",
+    "G0": "#2d3440", "G1": "#424b55", "G2": "#526265",
 }

@@ -67,6 +67,16 @@ internal sealed class TerrainBuildContext
         return new Color(mass, keep, 1f, 1f);
     }
 
+    /// <summary>A walkable field build (<see cref="TerrainMeshOptions.Field"/>).</summary>
+    internal bool Field { get; init; }
+
+    /// <summary><see cref="TerrainMeshOptions.SlopedShores"/>.</summary>
+    internal bool SlopedShores { get; init; }
+
+    /// <summary>True for a crossing over water on a field. The terrain draws no deck there, only the water
+    /// under it: the dressing lays an iron grating the water shows through.</summary>
+    internal bool IsOpenCrossing(int x, int y) => Field && SurfaceAt(x, y) != SurfaceType.Wood && LayoutQueries.IsWaterCrossing(Layout, x, y);
+
     /// <summary>Effective surface of one tile.</summary>
     internal SurfaceType SurfaceAt(int x, int y) => EffectiveSurfaces[y * Width + x];
 

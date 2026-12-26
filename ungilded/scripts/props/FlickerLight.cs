@@ -40,6 +40,9 @@ public partial class FlickerLight : OmniLight3D
     /// <summary>Share of the light that burns, 0 to 1; an owner fades the flame out with it.</summary>
     public float Level { get; set; } = 1f;
 
+    /// <summary>The energy the light was authored with.</summary>
+    public float AuthoredEnergy => _energy;
+
     /// <summary>Share of the energy and glow left while the torch's room is not the lit one.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float UnlitShare { get; set; } = 0.3f;
 

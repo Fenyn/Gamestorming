@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_trainer/idle_16.png" id="idle_16"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.50, "texture": ExtResource("idle_1")}, {"duration": 1.50, "texture": ExtResource("idle_2")}, {"duration": 1.50, "texture": ExtResource("idle_3")}, {"duration": 1.50, "texture": ExtResource("idle_4")}, {"duration": 1.50, "texture": ExtResource("idle_5")}, {"duration": 1.50, "texture": ExtResource("idle_6")}, {"duration": 1.50, "texture": ExtResource("idle_7")}, {"duration": 1.50, "texture": ExtResource("idle_8")}, {"duration": 1.50, "texture": ExtResource("idle_9")}, {"duration": 1.50, "texture": ExtResource("idle_10")}, {"duration": 1.50, "texture": ExtResource("idle_11")}, {"duration": 1.50, "texture": ExtResource("idle_12")}, {"duration": 1.50, "texture": ExtResource("idle_13")}, {"duration": 1.50, "texture": ExtResource("idle_14")}, {"duration": 1.50, "texture": ExtResource("idle_15")}, {"duration": 1.50, "texture": ExtResource("idle_16")}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]

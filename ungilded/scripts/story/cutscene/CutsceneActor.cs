@@ -22,6 +22,9 @@ public partial class CutsceneActor : Node3D
     /// <summary>Walking pace when a cue gives none.</summary>
     [Export] public float SecondsPerTile { get; set; } = 0.5f;
 
+    /// <summary>Metres a second for an actor whose line was clicked on before the walk was over.</summary>
+    [Export] public float HurrySpeed { get; set; } = 2.4f;
+
     /// <summary>Metres above the feet of a carried accessory's glow: satchel height.</summary>
     [Export] public float CarriedGlowHeight { get; set; } = 0.5f;
 
@@ -38,6 +41,7 @@ public partial class CutsceneActor : Node3D
     private BillboardSpriteAnimator _sprite = null!;
     private EnemySpriteDefinition? _definition;
     private Tween? _walk;
+    private float _pace;
     private TaskCompletionSource? _walkDone;
 
     /// <summary>The board tile the actor stands on, or the one it walks to.</summary>
@@ -62,6 +66,9 @@ public partial class CutsceneActor : Node3D
     }
 
     public bool IsWalking => _walkDone != null;
+
+    /// <summary>Ends with the walk under way, or is over already.</summary>
+    public Task WalkOver => _walkDone?.Task ?? Task.CompletedTask;
 
     public Vector2 Facing => _sprite.Facing;
 
@@ -99,6 +106,14 @@ public partial class CutsceneActor : Node3D
         Lantern.Bind(_sprite, Name);
         _sprite.Modulate = LookScene.ActiveSpriteTint;
         Visible = false;
+    }
+
+    /// <summary>Change to another sprite.</summary>
+    public void Wear(EnemySpriteDefinition definition)
+    {
+        if (_definition == definition) return;
+        _definition = definition;
+        _sprite.ConfigureEnemy(definition);
     }
 
     public override void _ExitTree() => StopWalk();
@@ -144,8 +159,10 @@ public partial class CutsceneActor : Node3D
 
     /// <summary>Walk through <paramref name="steps"/> at <paramref name="secondsPerTile"/> (zero uses
     /// <see cref="SecondsPerTile"/>), then face <paramref name="endFacing"/> unless it is zero. With
-    /// <paramref name="keepFacing"/> the actor holds its current facing through the steps.</summary>
-    public Task Walk(IReadOnlyList<ActorStep> steps, Vector2 endFacing, float secondsPerTile, bool keepFacing = false)
+    /// <paramref name="keepFacing"/> the actor holds its current facing through the steps.
+    /// <paramref name="clip"/> names the clip to walk with, played as authored; none walks with the art's own.</summary>
+    public Task Walk(IReadOnlyList<ActorStep> steps, Vector2 endFacing, float secondsPerTile, bool keepFacing = false,
+        StringName? clip = null)
     {
         StopWalk();
         if (steps.Count == 0)
@@ -170,7 +187,9 @@ public partial class CutsceneActor : Node3D
         Tile = steps[^1].Tile;
         Destination = steps[^1].World;
         Visible = true;
-        _sprite.SetPace(true, 1f / pace, 1f / pace);
+        _sprite.WalkClip = clip ?? "";
+        _pace = 1f / pace;
+        _sprite.SetPace(true, _pace, _pace);
         tween.Finished += () =>
         {
             if (_walk != tween) return;
@@ -181,6 +200,15 @@ public partial class CutsceneActor : Node3D
             done.TrySetResult();
         };
         return done.Task;
+    }
+
+    /// <summary>Finish the walk under way at <see cref="HurrySpeed"/>, or at its own pace where that is faster.</summary>
+    public void Hurry()
+    {
+        if (_walk == null || _pace >= HurrySpeed) return;
+        _walk.SetSpeedScale(HurrySpeed / _pace);
+        _pace = HurrySpeed;
+        _sprite.SetPace(true, _pace, _pace);
     }
 
     private void StopWalk()

@@ -33,7 +33,7 @@ func show_look(columns: PackedStringArray, row: int, sheet: Image) -> void:
 	var area: String = columns[5]
 	var own: bool = area.begins_with("emanation") or area.begins_with("cone") or area.begins_with("line")
 	var at: Vector3 = Vector3(3.5, 0, 5.5) if own else Vector3(8.5, 0, 4.5)
-	var node: Node3D = spawn(("feat-" if option("file", "") == "abilities" else "") + columns[0].replace("+", "-2"), at)
+	var node: Node3D = spawn(("feat-" if option("file", "") == "abilities" else "") + columns[0].replace("+", "-2").replace(":", "-"), at)
 	if not own or area.begins_with("emanation"):
 		node.rotation.y = PI * 0.5 if columns[4] in ["hit", "hit2", "aim"] else 0.0
 	else:

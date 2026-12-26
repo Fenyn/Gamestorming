@@ -10,7 +10,8 @@ public partial class FreeplayDirector
 
     private RunStatTile _dayTile = null!, _timeTile = null!, _threatTile = null!;
     private RunStatTile _levelTile = null!, _goldTile = null!, _potionTile = null!;
-    private Control _stats = null!, _runMenu = null!, _abandonConfirm = null!, _rightColumn = null!;
+    private Control _stats = null!, _runMenu = null!, _abandonConfirm = null!, _rightColumn = null!, _leftColumn = null!;
+    private float _leftShare;
     private Button _menuButton = null!, _abandonButton = null!;
     private HBoxContainer _partyStrip = null!;
 
@@ -25,6 +26,8 @@ public partial class FreeplayDirector
         _potionTile = GetNode<RunStatTile>("%PotionTile");
         _partyStrip = GetNode<HBoxContainer>("%PartyStrip");
         _rightColumn = GetNode<Control>("%Right");
+        _leftColumn = GetNode<Control>("%Left");
+        _leftShare = _leftColumn.SizeFlagsStretchRatio;
         _runMenu = GetNode<Control>("%RunMenu");
         _abandonConfirm = GetNode<Control>("%AbandonConfirm");
         _menuButton = GetNode<Button>("%MenuButton");
@@ -82,6 +85,7 @@ public partial class FreeplayDirector
         _abandonButton.Disabled = !running || Session.Run.Defeated;
         _partyStrip.Visible = false;
         _rightColumn.Visible = true;
+        _leftColumn.SizeFlagsStretchRatio = _leftShare;
         foreach (var child in _partyStrip.GetChildren()) { _partyStrip.RemoveChild(child); child.QueueFree(); }
         _heroCards.Clear();
     }
@@ -95,7 +99,8 @@ public partial class FreeplayDirector
     {
         _dayTile.Present($"{run.Day}");
         _timeTile.Present($"{run.Hours % 24:00}:00");
-        _threatTile.Present($"{run.Threat}", null, "Threat rises each day. Travel and rest advance time.");
+        _threatTile.Present($"{run.Threat}", null, run.Dungeon == null ? "Threat rises each day. Travel and rest advance time."
+            : "The level of the monsters. It rises by 1 on each floor and with rest.");
         if (run.Level >= MaximumLevel) _levelTile.Present($"{run.Level}");
         else
         {

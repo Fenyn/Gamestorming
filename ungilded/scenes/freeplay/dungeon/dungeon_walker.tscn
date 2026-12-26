@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+; The party leader in a dungeon room. A fight board has corners that rise both ways, 0.25 m over half a foot's width,
+; so the step is higher than in the story. A ledge is 0.5 m and still stops the party.
+
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="1"]
+
+[node name="PartyWalker" instance=ExtResource("1")]
+MaxStepHeight = 0.3

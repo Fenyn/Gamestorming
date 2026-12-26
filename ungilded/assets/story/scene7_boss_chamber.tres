@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DialogueSequence" format=3]
 
-; grade_sigil tints the view #C7EBDB as the sigil wakes. grade_neutral takes it back to white
-; (#FFFFFF) when the Friend turns to the beasts.
+; grade_sigil tints the view #C7EBDB as the Tyrant shows. grade_neutral takes it back to white
+; (#FFFFFF) when the Friend speaks of the symbol.
 
 [ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
@@ -10,16 +10,8 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="5_shot"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/PlaceCue.cs" id="6_place"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/WalkCue.cs" id="7_walk"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="9_emote"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/SigilCue.cs" id="11_sigil"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/QuakeCue.cs" id="12_quake"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/GradeCue.cs" id="13_grade"]
-
-[sub_resource type="Resource" id="sigil_wake"]
-script = ExtResource("11_sigil")
-Delay = 1.0
-Seconds = 4.0
 
 [sub_resource type="Resource" id="grade_sigil"]
 script = ExtResource("13_grade")
@@ -30,11 +22,6 @@ Seconds = 4.0
 [sub_resource type="Resource" id="grade_neutral"]
 script = ExtResource("13_grade")
 Seconds = 2.5
-
-[sub_resource type="Resource" id="quake_tyrant"]
-script = ExtResource("12_quake")
-Delay = 3.2
-DustTile = Vector2(1.5, 5.5)
 
 [sub_resource type="Resource" id="emote_beasts"]
 script = ExtResource("9_emote")
@@ -140,11 +127,6 @@ Fov = 24.0
 Shift = Vector2(0, -0.55)
 Seconds = 2.0
 
-[sub_resource type="Resource" id="face_friend_player"]
-script = ExtResource("8_face")
-Actor = &"friend"
-Toward = &"player"
-
 [sub_resource type="Resource" id="shot_friend"]
 script = ExtResource("5_shot")
 Actors = Array[StringName]([&"friend"])
@@ -155,10 +137,6 @@ Distance = 7.0
 Fov = 24.0
 Shift = Vector2(0, -0.55)
 Seconds = 1.8
-
-[sub_resource type="Resource" id="face_friend_ahead"]
-script = ExtResource("8_face")
-Actor = &"friend"
 
 [sub_resource type="Resource" id="shot_blades"]
 script = ExtResource("5_shot")
@@ -173,34 +151,40 @@ Seconds = 2.0
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
-Text = "The passage opens into a vast, echoing chamber. A strange, ancient symbol is etched deeply into the far wall. As the boys approach the sigil, the shadows stir. Two enormous sewer-kin slink forward, flanked by a towering, grotesquely mutated rat."
+Text = "The passage opens into a great chamber. Three beasts stand beneath a symbol on the far wall."
 IsNarration = true
-StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("place_tyrant"), SubResource("place_dire_north"), SubResource("place_dire_south"), SubResource("shot_entry"), SubResource("walk_in_player"), SubResource("walk_in_friend"), SubResource("walk_tyrant"), SubResource("walk_dire_north"), SubResource("walk_dire_south"), SubResource("shot_hall"), SubResource("sigil_wake"), SubResource("grade_sigil"), SubResource("quake_tyrant")])
+StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("place_tyrant"), SubResource("place_dire_north"), SubResource("place_dire_south"), SubResource("shot_entry"), SubResource("walk_in_player"), SubResource("walk_in_friend"), SubResource("walk_tyrant"), SubResource("walk_dire_north"), SubResource("walk_dire_south"), SubResource("shot_hall"), SubResource("grade_sigil")])
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
-Speaker = "The Player"
-Text = "Father's sign, cut into the stone. The chamber is ahead."
-Emotion = 7
-StageCues = Array[ExtResource("4_cue")]([SubResource("shot_sigil")])
+Speaker = "The Friend"
+Text = "Aveline preserve us, it is as large as a pony. What does a rat eat, to grow so?"
+Emotion = 8
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_friend"), SubResource("emote_beasts")])
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
-Speaker = "The Friend"
-Text = "So this is what the gate was for."
-Emotion = 2
-StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("shot_friend"), SubResource("emote_beasts"), SubResource("grade_neutral")])
+Speaker = "The Player"
+Text = "Whoever came here before us, I would wager."
+Emotion = 14
 
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "The symbol is at its back. We shall get no closer while that thing draws breath."
+Emotion = 2
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_sigil"), SubResource("grade_neutral")])
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "They guard the path, and they shall answer for it. Blades ready. We avenge the fallen, and then we claim what they could not reach."
+Text = "Then we kill it first. Ready your flasks, and keep behind my shield."
 Emotion = 5
-StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_ahead"), SubResource("shot_blades")])
+StageCues = Array[ExtResource("4_cue")]([SubResource("shot_blades")])
 
 [resource]
 script = ExtResource("1_seq")
 Id = "tutorial_scene7_boss_chamber"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05")])
 Backdrop = 2
 CutsceneSet = ExtResource("3_set")

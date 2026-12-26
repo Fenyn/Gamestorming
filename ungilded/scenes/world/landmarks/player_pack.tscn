@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+; The Player's pack set down on the ground, with the map of the sewers beside it. tools/art/outer/build_pack.gd builds the pack.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_map.res" id="map"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/player_pack.res" id="pack"]
+
+[node name="PlayerPack" type="Node3D"]
+
+[node name="Pack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.955, 0, 0.296, 0, 1, 0, -0.296, 0, 0.955, 0, 0, 0)
+mesh = ExtResource("pack")
+
+[node name="Map" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.68, 0, 0.17, 0, 0.7, 0, -0.17, 0, 0.68, 0.46, 0.012, 0.08)
+mesh = ExtResource("map")

@@ -354,7 +354,7 @@ _data = {
 &"play": SubResource("Animation_ckhfg")
 }
 
-[node name="ForceShard" type="Node3D" unique_id=1161521907 node_paths=PackedStringArray("Effect")]
+[node name="ForceShard" type="Node3D" unique_id=2019676427 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_o7rlo")
 Family = "force-shard"
 Effect = NodePath("Effect")
@@ -369,23 +369,23 @@ FlashSeconds = 0.05
 Veil = 0.5
 Lifetime = 0.8
 
-[node name="Effect" type="Node3D" parent="." unique_id=593175401]
+[node name="Effect" type="Node3D" parent="." unique_id=1907412939]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=886077353]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=289503222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_l67qn")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_dg5ud")
 
-[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=704303813]
+[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=894179208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 material_override = SubResource("ShaderMaterial_fh41m")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_hu02w")
 
-[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=1947878335]
+[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=1678987175]
 material_override = SubResource("ShaderMaterial_sx7cd")
 emitting = false
 amount = 1
@@ -401,21 +401,21 @@ draw_pass_1 = SubResource("QuadMesh_3cu2g")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Hoop" type="MeshInstance3D" parent="Effect" unique_id=1457950143]
+[node name="Hoop" type="MeshInstance3D" parent="Effect" unique_id=1332012129]
 transform = Transform3D(0.6967067, 0.6036343, 0.38758913, 0, 0.5403023, -0.84147096, -0.7173561, 0.5862585, 0.3764322, 0, 0.8, 0)
 material_override = SubResource("ShaderMaterial_uf601")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ckxpo")
 
-[node name="CrossHoop" type="MeshInstance3D" parent="Effect" unique_id=856610328]
+[node name="CrossHoop" type="MeshInstance3D" parent="Effect" unique_id=1342054607]
 transform = Transform3D(0.6419212, -0.7461474, 0.17663863, 0.21746555, 0.398068, 0.8912074, -0.73528624, -0.5336721, 0.41778967, 0, 0.8, 0)
 material_override = SubResource("ShaderMaterial_d04js")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4eixh")
 
-[node name="Splinters" type="GPUParticles3D" parent="Effect" unique_id=1422729312]
+[node name="Splinters" type="GPUParticles3D" parent="Effect" unique_id=563548292]
 material_override = SubResource("ShaderMaterial_lkwrr")
 emitting = false
 amount = 40
@@ -431,7 +431,7 @@ draw_pass_1 = SubResource("QuadMesh_fy63w")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=2082767337]
+[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=1038766501]
 material_override = SubResource("ShaderMaterial_81wu1")
 emitting = false
 amount = 30
@@ -448,12 +448,12 @@ draw_pass_1 = SubResource("QuadMesh_8w1ad")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Pop" type="OmniLight3D" parent="Effect" unique_id=1640136363]
+[node name="Pop" type="OmniLight3D" parent="Effect" unique_id=224941903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.4)
 light_color = Color(0.6, 0.45, 1, 1)
 light_energy = 0.0
 omni_range = 3.0
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=363241983]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1597869335]
 libraries/ = SubResource("AnimationLibrary_n0lji")

@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_1.png" id="cough_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_2.png" id="cough_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_3.png" id="cough_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_4.png" id="cough_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_5.png" id="cough_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_6.png" id="cough_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_7.png" id="cough_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_8.png" id="cough_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_9.png" id="cough_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_10.png" id="cough_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_11.png" id="cough_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_12.png" id="cough_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_13.png" id="cough_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_14.png" id="cough_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_15.png" id="cough_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_16.png" id="cough_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_17.png" id="cough_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_18.png" id="cough_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_19.png" id="cough_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_20.png" id="cough_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_21.png" id="cough_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_22.png" id="cough_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_23.png" id="cough_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_24.png" id="cough_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_25.png" id="cough_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_26.png" id="cough_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_27.png" id="cough_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_28.png" id="cough_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_29.png" id="cough_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_30.png" id="cough_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_31.png" id="cough_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_32.png" id="cough_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_33.png" id="cough_33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_34.png" id="cough_34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_35.png" id="cough_35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_36.png" id="cough_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_37.png" id="cough_37"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_38.png" id="cough_38"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_39.png" id="cough_39"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_40.png" id="cough_40"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_41.png" id="cough_41"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_42.png" id="cough_42"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_foundry_2/cough_43.png" id="cough_43"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 3.60, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.80, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 1.10, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("cough_1")}, {"duration": 1.30, "texture": ExtResource("cough_2")}, {"duration": 1.70, "texture": ExtResource("cough_3")}, {"duration": 0.90, "texture": ExtResource("cough_4")}, {"duration": 0.70, "texture": ExtResource("cough_5")}, {"duration": 0.80, "texture": ExtResource("cough_6")}, {"duration": 0.90, "texture": ExtResource("cough_7")}, {"duration": 0.70, "texture": ExtResource("cough_8")}, {"duration": 1.00, "texture": ExtResource("cough_9")}, {"duration": 1.70, "texture": ExtResource("cough_10")}, {"duration": 0.70, "texture": ExtResource("cough_11")}, {"duration": 1.10, "texture": ExtResource("cough_12")}, {"duration": 0.90, "texture": ExtResource("cough_13")}, {"duration": 0.70, "texture": ExtResource("cough_14")}, {"duration": 1.10, "texture": ExtResource("cough_15")}, {"duration": 0.70, "texture": ExtResource("cough_16")}, {"duration": 2.60, "texture": ExtResource("cough_17")}, {"duration": 1.10, "texture": ExtResource("cough_18")}, {"duration": 2.40, "texture": ExtResource("cough_19")}, {"duration": 2.60, "texture": ExtResource("cough_20")}, {"duration": 3.00, "texture": ExtResource("cough_21")}, {"duration": 2.60, "texture": ExtResource("cough_22")}, {"duration": 2.80, "texture": ExtResource("cough_23")}, {"duration": 1.20, "texture": ExtResource("cough_24")}, {"duration": 1.10, "texture": ExtResource("cough_25")}, {"duration": 3.60, "texture": ExtResource("cough_26")}, {"duration": 2.60, "texture": ExtResource("cough_27")}, {"duration": 2.80, "texture": ExtResource("cough_28")}, {"duration": 2.00, "texture": ExtResource("cough_29")}, {"duration": 1.10, "texture": ExtResource("cough_30")}, {"duration": 2.40, "texture": ExtResource("cough_31")}, {"duration": 2.40, "texture": ExtResource("cough_32")}, {"duration": 3.60, "texture": ExtResource("cough_33")}, {"duration": 2.60, "texture": ExtResource("cough_34")}, {"duration": 2.80, "texture": ExtResource("cough_35")}, {"duration": 2.00, "texture": ExtResource("cough_36")}, {"duration": 1.10, "texture": ExtResource("cough_37")}, {"duration": 2.40, "texture": ExtResource("cough_38")}, {"duration": 2.40, "texture": ExtResource("cough_39")}, {"duration": 3.60, "texture": ExtResource("cough_40")}, {"duration": 2.60, "texture": ExtResource("cough_41")}, {"duration": 2.80, "texture": ExtResource("cough_42")}, {"duration": 2.00, "texture": ExtResource("cough_43")}],
+"loop": true,
+"name": &"cough",
+"speed": 10.0
+}]

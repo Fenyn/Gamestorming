@@ -137,10 +137,9 @@ public partial class FieldRoamSpike
         var outcome = await PlayAdvancing(director, runner.Run(4));
         string log = runner.Scene!.LogText;
         runner.Release(4);
-        bool half = runner.HalfHpLines?.Lines.All(l => _barkLines.Contains(l.Text)) == true;
-        bool quarter = runner.QuarterHpLines?.Lines.All(l => _barkLines.Contains(l.Text)) == true;
-        Check($"barks: Encounter 4 in the Prologue plays the half and quarter lines with their log rows (half {half}, quarter {quarter}, {outcome})",
-            half && quarter && log.Contains(Encounter4Script.HalfLog) && log.Contains(Encounter4Script.QuarterLog)
+        bool half = log.Contains(Encounter4Script.HalfLog), quarter = log.Contains(Encounter4Script.QuarterLog);
+        Check($"barks: Encounter 4 in the Prologue logs the Tyrant's half and quarter HP with no talk (half {half}, quarter {quarter}, {outcome})",
+            half && quarter && runner.HalfHpLines == null && runner.QuarterHpLines == null
             && outcome == EncounterOutcome.Victory);
     }
 

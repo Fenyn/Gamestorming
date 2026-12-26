@@ -11,7 +11,10 @@ uniform bool hovered = false;
 // Leave out the hover outline where something nearer covers it, for a body with others standing in it.
 uniform bool hover_behind_hidden = false;
 uniform vec4 hover_color : source_color = vec4(1.0);
+// World height of the water a swimmer stands in. Nothing of the outline is drawn under it.
+uniform float water_line = -100000.0;
 varying float body_depth;
+varying float world_y;
 
 void vertex() {
     // Match the token's full camera-facing billboard, including model scale and authored sprite offset.
@@ -26,6 +29,7 @@ void vertex() {
         vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0),
         vec4(0.0, 0.0, 0.0, 1.0));
     body_depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
+    world_y = (INV_VIEW_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).y;
 }
 
 void fragment() {
@@ -35,7 +39,7 @@ void fragment() {
     float right = texture(sprite_tex, UV + vec2(px.x, 0.0)).a;
     float above = texture(sprite_tex, UV - vec2(0.0, px.y)).a;
     float below = texture(sprite_tex, UV + vec2(0.0, px.y)).a;
-    if (body_alpha <= 0.0) discard;
+    if (body_alpha <= 0.0 || world_y < water_line) discard;
     float depth = texture(scene_depth, SCREEN_UV).r;
     #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
         vec3 ndc = vec3(SCREEN_UV, depth) * 2.0 - 1.0;

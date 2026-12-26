@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/npcs/garrison_falchion_2/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+Frames = ExtResource("2_frames")
+IdleAnimation = &"stand"
+MoveAnimation = &"run"
+EaseIdleAnimation = &"stand"
+EaseMoveAnimation = &"run"
+EaseMoveSpeed = 3.3
+AttackAnimation = &"attack"
+AttackImpactFrame = 2
+PixelSize = 0.02
+FootMarginPixels = 8.0
+GroundAnchorX = 72.0
+FacesRight = true

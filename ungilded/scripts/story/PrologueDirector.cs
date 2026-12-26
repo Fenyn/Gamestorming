@@ -33,6 +33,10 @@ public partial class PrologueDirector : Node
     /// <summary>Scene loaded after the last beat. Empty stays in this scene.</summary>
     [Export(PropertyHint.File, "*.tscn")] public string TitleScenePath { get; set; } = "";
 
+    /// <summary>On: a new Prologue starts in the loft over the tavern. Off: it starts in the sewer with the older first talk, as
+    /// before the lower ward was made. A save opens where it was made with either.</summary>
+    [Export] public bool StartsInLowerWard { get; set; } = true;
+
     /// <summary>Start <see cref="RunAsync"/> from _Ready.</summary>
     [Export] public bool AutoStart { get; set; } = true;
 
@@ -45,6 +49,12 @@ public partial class PrologueDirector : Node
 
     /// <summary>Board to black, after a fight or before a black-backdrop beat.</summary>
     [Export] public float BlackoutSeconds { get; set; } = 0.5f;
+
+    /// <summary>How long the screen stays black once a beat has ended its field, before the next scene opens.</summary>
+    [Export] public float FieldEndBlackSeconds { get; set; } = 0.4f;
+
+    /// <summary>A run that ends on white darkens to black over this before the title loads.</summary>
+    [Export] public float EndDarkenSeconds { get; set; } = 2f;
 
     /// <summary>Fires as beat <c>index</c> starts.</summary>
     public event Action<int, PrologueBeat>? BeatStarted;
@@ -60,6 +70,8 @@ public partial class PrologueDirector : Node
     public DialogueBox Dialogue { get; private set; } = null!;
     public TutorialPopup Popup { get; private set; } = null!;
     public Letterbox Letterbox { get; private set; } = null!;
+
+    public PictureView Picture { get; private set; } = null!;
 
     public bool IsRunning { get; private set; }
 
@@ -81,6 +93,7 @@ public partial class PrologueDirector : Node
         Dialogue = GetNode<DialogueBox>("%Dialogue");
         Popup = GetNode<TutorialPopup>("%Popup");
         Letterbox = GetNode<Letterbox>("%Letterbox");
+        Picture = GetNode<PictureView>("%Picture");
         Dialogue.Wardrobe = Wardrobe;
         Dialogue.WardrobeChanged += ShowWardrobe;
         Dialogue.BeforeLine = PlayCues;
@@ -95,6 +108,8 @@ public partial class PrologueDirector : Node
         }
 
         WirePartyMenu();
+        WireSaveMenu();
+        BeatStarted += (_, beat) => ScoreBeat(beat);
         if (AutoStart) _ = RunLogged();
     }
 
@@ -109,8 +124,15 @@ public partial class PrologueDirector : Node
         _prepared = 0;
         World = new() { Tutorial = Runner.Scripted };
         startBeat = Math.Clamp(startBeat, 0, Beats.Count);
+        _fromWard = save != null ? save.Field.Steps != null : StartSteps != null || StartsInLowerWard && !Runner.Scripted;
         if (save != null) startBeat = Restore(save);
-        else FastForward(startBeat);
+        else
+        {
+            FastForward(startBeat);
+            CountSteps(startBeat);
+            if (StartSteps != null) World.CountSteps(StartSteps);
+            _place = StartPlace;
+        }
         try
         {
             // A start inside a Field beat's triggered run opens that field and plays from there.
@@ -118,7 +140,17 @@ public partial class PrologueDirector : Node
             for (int i = field >= 0 ? field : startBeat; i < Beats.Count;)
             {
                 var beat = Beats[i];
+                if (OtherOpening(beat))
+                {
+                    i = beat.Kind == BeatKind.Field ? FieldRunEnd(i) : i + 1;
+                    continue;
+                }
                 BeatStarted?.Invoke(i, beat);
+                if (beat.OutsideWalls && Skips(beat))
+                {
+                    i++;
+                    continue;
+                }
                 if (beat.Kind == BeatKind.Field)
                 {
                     i = await PlayField(i, i == field ? startBeat : i + 1);
@@ -127,6 +159,7 @@ public partial class PrologueDirector : Node
                 await PlayBeat(i, beat);
                 i++;
             }
+            await Fade.Darken(EndDarkenSeconds);
         }
         finally
         {
@@ -178,6 +211,14 @@ public partial class PrologueDirector : Node
                 }
                 else await Fade.FadeIn(BlackoutSeconds);
                 await Dialogue.Play(sequence);
+                if (_set != null && sequence.EndCues.Count > 0) await _set.PlayEnd(sequence.EndCues);
+                break;
+            case BeatKind.Card when beat.Card != null:
+                await Fade.FadeIn(BlackoutSeconds);
+                var card = beat.Card.Instantiate<TitleCard>();
+                AddChild(card);
+                await card.Play();
+                card.QueueFree();
                 break;
             case BeatKind.Encounter:
                 await PlayEncounter(beat.Encounter);

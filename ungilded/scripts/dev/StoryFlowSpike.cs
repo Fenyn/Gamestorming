@@ -59,7 +59,8 @@ public partial class StoryFlowSpike : SpikeBase
         "dialogue::field",
         "dialogue:s6_dagger:field",
         "dialogue:tutorial_scene7_boss_chamber:field",
-        "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field close",
+        "encounter:4", "field suspend", "prepare 4", "run 4", "release 4", "field resume",
+        "dialogue:s9_symbol:field", "field close",
     };
 
     /// <summary>Record the scripted field's calls into <paramref name="trace"/>.</summary>
@@ -196,7 +197,7 @@ public partial class StoryFlowSpike : SpikeBase
         Check($"beat order and runner calls match the spec ({trace.Count} entries)", trace.SequenceEqual(ExpectedTrace));
         if (!trace.SequenceEqual(ExpectedTrace)) GD.Print("  trace: " + string.Join(" | ", trace));
         Check("each line showed over its backdrop (black, or clear over the board, set or field)", backdropsRight);
-        foreach (var b in director.Beats.Where(b => b is { Sequence: not null, TutorialOnly: false } && b.Kind != BeatKind.Gate))
+        foreach (var b in director.Beats.Where(b => b is { Sequence: not null, TutorialOnly: false } && b.Opening != PrologueOpening.LowerWard && b.Kind != BeatKind.Gate))
         {
             linesShown.TryGetValue(b.Sequence!.Id, out int shown);
             int want = b.Sequence.Lines.Count;

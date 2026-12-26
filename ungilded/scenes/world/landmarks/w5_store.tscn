@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; The tavern's back room. The origin is the map's north-west tile, which is the room's own corner. Things and talks go here, beside the room.
+
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/store_room.tscn" id="room"]
+
+[node name="Landmarks" type="Node3D"]
+
+[node name="Room" parent="." instance=ExtResource("room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

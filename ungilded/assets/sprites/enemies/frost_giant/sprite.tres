@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/idle_1.png" id="idle_1"]
@@ -63,9 +63,39 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/breath_3.png" id="breath_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/breath_4.png" id="breath_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/breath_5.png" id="breath_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/frost_giant/walk_12.png" id="walk_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 8.4714
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -176,6 +206,8 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_swing"), SubResource("Clip_breath")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.4951
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

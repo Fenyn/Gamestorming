@@ -29,7 +29,35 @@ public partial class TreeFader : Node
     /// board floor before it can enter the box. Any ray hitting fades the tree.</summary>
     private static readonly float[] TestPoints = { 0.15f, 0.5f, 0.85f };
 
+    /// <summary>A tree whose foot is this near the camera, in metres over the ground, is not drawn: it would fill the
+    /// screen, and the rays through its height miss the board from there.</summary>
+    private const float NearCamera = 9f;
+
+    /// <summary>A tree hidden for that comes back only from this far, so one at the edge does not flicker.</summary>
+    private const float ClearOfCamera = 10.5f;
+
+    /// <summary>Seconds a whole tree takes to fade out or in.</summary>
+    private const float FadeSeconds = 0.25f;
+
+    /// <summary>Metres the camera moves in one frame that count as a cut. Trees change at once on a cut.</summary>
+    private const float CutMetres = 3f;
+
+    /// <summary>Half a tree's width, as a share of its height, and how high on a unit the camera looks, for
+    /// <see cref="ClearSight"/>.</summary>
+    private const float CrownShare = 0.45f;
+    private const float UnitHeight = 0.6f;
+
     private readonly List<TreeProp> _trees = new();
+
+    /// <summary>Where a tracked tree stands, whether it is ghosted, whether it is out of the camera's way whole, and the share
+    /// of it drawn.</summary>
+    private record struct State(Vector3 Foot, bool Faded, bool Away, float Shown);
+
+    /// <summary>Kept so a pass over a large field asks the engine for none of it.</summary>
+    private readonly List<State> _states = new();
+    private readonly List<int> _fading = new();
+    private IReadOnlyList<Vector3>? _units;
+    private Camera3D? _camera;
     private Aabb _board;
     private bool _configured;
     private Transform3D _lastCamera;
@@ -40,17 +68,26 @@ public partial class TreeFader : Node
     {
         _board = board;
         _trees.Clear();
+        _states.Clear();
+        _fading.Clear();
+        _units = null;
+        _camera = null;
         _configured = true;
         _dirty = true;
     }
 
     /// <summary>Move the protected box and keep the tracked trees, for a crawl whose current room
     /// changes while its forest stays built.</summary>
-    public void Retarget(Aabb board)
+    /// <param name="ghostAlpha">Alpha of the ghosted canopy; null keeps each tree's own.</param>
+    public void Retarget(Aabb board, float? ghostAlpha = null)
     {
         _board = board;
         _dirty = true;
-        foreach (var tree in _trees) tree.SetBattlefield(board);
+        foreach (var tree in _trees)
+        {
+            if (ghostAlpha != null) tree.GhostAlpha = ghostAlpha;
+            tree.SetBattlefield(board);
+        }
     }
 
     public IReadOnlyList<TreeProp> Trees => _trees;
@@ -59,7 +96,16 @@ public partial class TreeFader : Node
     public void Track(TreeProp tree)
     {
         _trees.Add(tree);
+        _states.Add(new State(Vector3.Inf, false, false, 1f));
         _dirty = true;
+    }
+
+    /// <summary>Hide every tree that covers one of <paramref name="units"/> (their feet, world space), until called with null.</summary>
+    public void ClearSight(IReadOnlyList<Vector3>? units)
+    {
+        _units = units;
+        _dirty = true;
+        if (units != null) _camera = null;
     }
 
     public override void _Process(double delta)
@@ -67,22 +113,79 @@ public partial class TreeFader : Node
         if (!_configured || _trees.Count == 0) return;
         var camera = GetViewport()?.GetCamera3D();
         if (camera == null) return;
-        if (!_dirty && camera.GlobalTransform == _lastCamera) return;
+        if (_dirty || camera != _camera || camera.GlobalTransform != _lastCamera) Look(camera);
+        for (int i = _fading.Count - 1; i >= 0; i--)
+        {
+            var state = _states[_fading[i]];
+            float shown = Mathf.MoveToward(state.Shown, state.Away ? 0f : 1f, (float)delta / FadeSeconds);
+            Show(_fading[i], state, shown);
+            if (shown is 0f or 1f) _fading.RemoveAt(i);
+        }
+    }
 
+    private void Look(Camera3D camera)
+    {
         Vector3 eye = camera.GlobalPosition;
-        foreach (var tree in _trees)
-            tree.SetOccluding(Occludes(eye, tree));
+        bool cut = camera != _camera || eye.DistanceTo(_lastCamera.Origin) > CutMetres;
+        // A tree that hides the box lies nearer the camera than the far side of the box.
+        float reach = eye.DistanceTo(_board.GetCenter()) + _board.Size.Length();
+        for (int i = 0; i < _trees.Count; i++)
+        {
+            var state = _states[i];
+            // A tree is tracked before its wood enters the scene, so its place is read on the first pass.
+            if (!state.Foot.IsFinite()) _states[i] = state = state with { Foot = _trees[i].GlobalPosition };
+            bool hides = state.Foot.DistanceSquaredTo(eye) < reach * reach && Occludes(eye, state.Foot, _trees[i].Height);
+            if (hides != state.Faded)
+            {
+                _trees[i].SetOccluding(hides);
+                _states[i] = state = state with { Faded = hides };
+            }
+            float near = state.Away ? ClearOfCamera : NearCamera;
+            bool away = new Vector2(state.Foot.X - eye.X, state.Foot.Z - eye.Z).LengthSquared() < near * near
+                || CoversUnit(eye, state.Foot, _trees[i].Height);
+            if (away != state.Away)
+            {
+                _states[i] = state = state with { Away = away };
+                if (!cut && !_fading.Contains(i)) _fading.Add(i);
+            }
+            if (!cut || state.Shown == (away ? 0f : 1f)) continue;
+            Show(i, state, away ? 0f : 1f);
+            _fading.Remove(i);
+        }
 
+        _camera = camera;
         _lastCamera = camera.GlobalTransform;
         _dirty = false;
     }
 
+    private void Show(int i, State state, float shown)
+    {
+        _trees[i].SetShown(shown);
+        _states[i] = state with { Shown = shown };
+    }
+
+    private bool CoversUnit(Vector3 eye, Vector3 foot, float height)
+    {
+        if (_units == null) return false;
+        foreach (var feet in _units)
+        {
+            var sight = feet + Vector3.Up * UnitHeight - eye;
+            var flat = new Vector2(sight.X, sight.Z);
+            var tree = new Vector2(foot.X - eye.X, foot.Z - eye.Z);
+            float along = tree.Dot(flat) / flat.LengthSquared();
+            if (along is <= 0f or >= 1f || (tree - flat * along).Length() > height * CrownShare) continue;
+            float over = eye.Y + sight.Y * along - foot.Y;
+            if (over > 0f && over < height) return true;
+        }
+        return false;
+    }
+
     /// <summary>True when a ray from <paramref name="eye"/> through one of the tree's test points
     /// crosses at least <see cref="ClearDepth"/> of battlefield volume BEYOND the tree.</summary>
-    private bool Occludes(Vector3 eye, TreeProp tree)
+    private bool Occludes(Vector3 eye, Vector3 foot, float height)
     {
         foreach (float point in TestPoints)
-            if (OccludesThrough(eye, tree.GlobalPosition + Vector3.Up * (tree.Height * point)))
+            if (OccludesThrough(eye, foot + Vector3.Up * (height * point)))
                 return true;
         return false;
     }

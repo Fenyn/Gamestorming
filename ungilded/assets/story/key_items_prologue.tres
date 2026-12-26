@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="KeyItemCatalog" format=3]
+
+; What the boys carry in the Prologue, for the party menu. The map and the lantern are for a run that began in the lower ward. The strongbox piece goes into the book's spine
+; in s6_book. The accident at the symbol leaves the book dead. The iron key has done its work once the S5 gate opens.
+
+[ext_resource type="Script" path="res://scripts/story/KeyItemCatalog.cs" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/story/KeyItem.cs" id="2_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_piece.png" id="piece"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_letter.png" id="letter"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_book.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_dagger.png" id="dagger"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_key.png" id="key"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_map.png" id="map"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_lantern.png" id="lantern"]
+
+[sub_resource type="Resource" id="i_piece"]
+script = ExtResource("2_item")
+Name = "Strange Device"
+Fact = "It came from the Father's strongbox."
+Picture = ExtResource("piece")
+GoneAfter = "s6_book"
+
+[sub_resource type="Resource" id="i_map"]
+script = ExtResource("2_item")
+Name = "Map"
+Fact = "It shows the tunnels under the city."
+Picture = ExtResource("map")
+TakenBy = "ward_5_open"
+
+[sub_resource type="Resource" id="i_lantern"]
+script = ExtResource("2_item")
+Name = "Lantern"
+Fact = "It was the Cleric's."
+Picture = ExtResource("lantern")
+TakenBy = "ward_3_cleric"
+
+[sub_resource type="Resource" id="i_letter"]
+script = ExtResource("2_item")
+Name = "Folded Letter"
+Fact = "It lay on the dead truth-seeker."
+Picture = ExtResource("letter")
+Writing = "DO NOT OPEN THE GATE"
+TakenBy = "s6_body"
+
+[sub_resource type="Resource" id="i_book"]
+script = ExtResource("2_item")
+Name = "Book of Dark Glass"
+Fact = "The glass shows a map of the sewer."
+Picture = ExtResource("book")
+TakenBy = "s6_book"
+GoneAfter = "scene8_sigil"
+
+[sub_resource type="Resource" id="i_dead_book"]
+script = ExtResource("2_item")
+Name = "Book of Dark Glass"
+Fact = "The glass shows nothing."
+Picture = ExtResource("book")
+TakenBy = "scene8_sigil"
+
+[sub_resource type="Resource" id="i_dagger"]
+script = ExtResource("2_item")
+Name = "Dagger"
+Fact = "The Father made it."
+Picture = ExtResource("dagger")
+TakenBy = "s6_dagger"
+
+[sub_resource type="Resource" id="i_key"]
+script = ExtResource("2_item")
+Name = "Iron Key"
+Fact = "The dead truth-seeker held it."
+Picture = ExtResource("key")
+TakenBy = "s6_key"
+GoneAfter = "unlock:s5_collector_walk:B"
+
+[resource]
+script = ExtResource("1_catalog")
+Items = Array[ExtResource("2_item")]([SubResource("i_piece"), SubResource("i_map"), SubResource("i_lantern"), SubResource("i_letter"), SubResource("i_book"), SubResource("i_dead_book"), SubResource("i_dagger"), SubResource("i_key")])

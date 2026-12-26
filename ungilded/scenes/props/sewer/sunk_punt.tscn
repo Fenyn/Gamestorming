@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/props/PropMotion.cs" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/punt.res" id="3"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/deep.tres" id="4"]
+
+[node name="SunkPunt" type="Node3D"]
+script = ExtResource("1")
+LeavesPipes = true
+
+[node name="Afloat" type="Node3D" parent="."]
+transform = Transform3D(0.98163, -0.19081, 0, 0.19034, 0.97924, -0.069756, 0.01331, 0.068475, 0.99756, -0.8, -0.2, 0)
+script = ExtResource("2")
+Sway = Vector3(1, 0, 1.6)
+SwaySeconds = 5.5
+
+[node name="Punt" type="MeshInstance3D" parent="Afloat"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.8, 0, 0)
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("4")

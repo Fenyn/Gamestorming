@@ -4,8 +4,8 @@ using Godot;
 namespace Ungilded.Props;
 
 /// <summary>
-/// One HD-2D tree: a Y-billboarded pixel sprite standing on its own origin, ready to drop into any
-/// scene. Each tree KIND is a scene (scenes/props/tree_*.tscn) carrying this script plus that
+/// One tree, standing on its own origin, ready to drop into any scene. With <see cref="SceneryCatalog.On"/> it is one of
+/// <see cref="Models"/>; otherwise, or when its kind has none, it is a Y-billboarded pixel sprite. Each tree KIND is a scene (scenes/props/tree_*.tscn) carrying this script plus that
 /// kind's texture pool; which variant a given instance shows is hashed from its world position, so
 /// a hand-placed tree keeps its look between runs and a procedural scatter needs no extra state.
 /// Set <see cref="Variant"/> in the inspector to pin a specific texture instead.
@@ -18,6 +18,15 @@ public partial class TreeProp : Node3D
 {
     /// <summary>This kind's texture pool, wired in the scene file.</summary>
     [Export] public Texture2D[] Variants { get; set; } = System.Array.Empty<Texture2D>();
+
+    /// <summary>This kind's 3D models, drawn with assets/shaders/scenery.gdshader. Any tall scenery the camera must see
+    /// through belongs here, not only trees.</summary>
+    [Export] public Godot.Collections.Array<Mesh> Models { get; set; } = new();
+    [Export] public Material? ModelMaterial { get; set; }
+
+    /// <summary>Models with fewer triangles for the trees well outside the board, one for each of <see cref="Models"/> in the
+    /// same order. Empty: every tree uses <see cref="Models"/>.</summary>
+    [Export] public Godot.Collections.Array<Mesh> FarModels { get; set; } = new();
 
     /// <summary>Index into <see cref="Variants"/>, or -1 to hash one from the world position.</summary>
     [Export] public int Variant { get; set; } = -1;
@@ -43,6 +52,10 @@ public partial class TreeProp : Node3D
     /// transparent pipeline. Null disables fading entirely.</summary>
     [Export] public Shader? OccluderShader { get; set; }
 
+    /// <summary>Alpha of the ghosted canopy for this kind of tree; 0 leaves the shader's own. Pale trees need less, because
+    /// their layers add up to white.</summary>
+    [Export] public float KindGhostAlpha { get; set; }
+
     /// <summary>Brightness multiplier over <c>Tint</c>, set before the tree enters the tree. Halo
     /// trees darken with distance from the board so the fight reads as the lit stage.</summary>
     public float Shade { get; set; } = 1f;
@@ -50,6 +63,23 @@ public partial class TreeProp : Node3D
     private Sprite3D _sprite = null!;
     private ShaderMaterial? _occluderMaterial;
     private Aabb _battlefield;
+    private MeshInstance3D? _model;
+
+    /// <summary>How much a model's size varies from tree to tree, each way.</summary>
+    private const float ModelSizeSpread = 0.08f;
+
+    /// <summary>A tree darker than this stands two squares or more outside the board and takes its far model.</summary>
+    private const float FarShade = 0.75f;
+
+    /// <summary>The most dots left of a model that covers the fight. Its layers of leaves add up, so it needs fewer than a sprite.</summary>
+    [Export] public float ModelGhostShare { get; set; } = 0.06f;
+
+    /// <summary>A model that covers the fight thins out whole, trunk and all, not only where it covers it. For a thin tree,
+    /// whose bare trunk would stay behind.</summary>
+    [Export] public bool GhostWhole { get; set; }
+
+    /// <summary>How much of its own colour a model keeps on the side away from every light.</summary>
+    [Export] public float ModelFill { get; set; } = 0.4f;
 
     /// <summary>World height of the chosen sprite, for occlusion tests. Set in <see cref="_Ready"/>.</summary>
     public float Height { get; private set; }
@@ -71,6 +101,12 @@ public partial class TreeProp : Node3D
         int hx = Mathf.RoundToInt(p.X * 100f);
         int hz = Mathf.RoundToInt(p.Z * 100f);
 
+        if (SceneryCatalog.On && Models.Count > 0)
+        {
+            StandModel(MapHash.Hash01(hx, hz, 0x7E3A), MapHash.Hash01(hx, hz, 0x51C7), MapHash.Hash01(hz, hx, 0x51C7));
+            return;
+        }
+
         int index = Variant >= 0 && Variant < Variants.Length
             ? Variant
             : (int)(MapHash.Hash01(hx, hz, 0x7E3A) * Variants.Length) % Variants.Length;
@@ -90,6 +126,26 @@ public partial class TreeProp : Node3D
         Height = worldHeight;
     }
 
+    private void StandModel(float pick, float turn, float size)
+    {
+        int index = (int)(pick * Models.Count) % Models.Count;
+        var mesh = Shade < FarShade && FarModels.Count == Models.Count ? FarModels[index] : Models[index];
+        float scale = 1f + (size * 2f - 1f) * ModelSizeSpread;
+        _model = new MeshInstance3D
+        {
+            Mesh = mesh, MaterialOverride = ModelMaterial,
+            Basis = new Basis(Vector3.Up, turn * Mathf.Tau).Scaled(Vector3.One * scale),
+        };
+        _sprite.Visible = false;
+        AddChild(_model);
+        Height = mesh.GetAabb().End.Y * scale;
+        // The scatter sets these before the tree enters the scene.
+        SetBattlefield(_battlefield);
+        SetLight(_light);
+        _model.SetInstanceShaderParameter("fill", ModelFill);
+        Dress();
+    }
+
     // ─────────────────────────── occluder fading ───────────────────────────
 
     /// <summary>The battlefield box (world space) the partial-fade shader protects. Set once per
@@ -97,6 +153,8 @@ public partial class TreeProp : Node3D
     public void SetBattlefield(Aabb box)
     {
         _battlefield = box;
+        _model?.SetInstanceShaderParameter("box_min", box.Position);
+        _model?.SetInstanceShaderParameter("box_size", box.Size);
         if (_occluderMaterial == null) return;
         _occluderMaterial.SetShaderParameter("battlefield_min", box.Position);
         _occluderMaterial.SetShaderParameter("battlefield_size", box.Size);
@@ -108,7 +166,42 @@ public partial class TreeProp : Node3D
     /// sprite returns to its stock opaque billboard material.</summary>
     public void SetOccluding(bool occluding)
     {
-        if (!occluding)
+        _occluding = occluding;
+        Dress();
+    }
+
+    private bool _occluding;
+    private float _shown = 1f;
+
+    /// <summary>The share last set by <see cref="SetShown"/>.</summary>
+    public float Shown => _shown;
+
+    /// <summary>Share of the tree that is drawn, for one that fades out of the camera's way whole: 0 hides it.</summary>
+    public void SetShown(float share)
+    {
+        _shown = share;
+        if (_model != null)
+        {
+            // Its shadow stays on the ground, or the light would change as the camera passes.
+            _model.CastShadow = share > 0f ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.ShadowsOnly;
+            Dress();
+            return;
+        }
+        Visible = share > 0f;
+        Dress();
+        _occluderMaterial?.SetShaderParameter("shown", share);
+    }
+
+    private void Dress()
+    {
+        if (_model != null)
+        {
+            float ghost = _occluding ? Mathf.Min(GhostAlpha ?? 1f, ModelGhostShare) : 1f;
+            _model.SetInstanceShaderParameter("ghost", GhostWhole ? 1f : ghost);
+            _model.SetInstanceShaderParameter("shown", GhostWhole ? ghost * _shown : _shown);
+            return;
+        }
+        if (!_occluding && _shown >= 1f)
         {
             _sprite.MaterialOverride = null;
             return;
@@ -120,7 +213,7 @@ public partial class TreeProp : Node3D
             _occluderMaterial = new ShaderMaterial { Shader = OccluderShader };
             _occluderMaterial.SetShaderParameter("sprite_tex", _sprite.Texture);
             _occluderMaterial.SetShaderParameter("tint", _sprite.Modulate);
-            if (GhostAlpha is { } alpha) _occluderMaterial.SetShaderParameter("fade_alpha", alpha);
+            if ((GhostAlpha ?? (KindGhostAlpha > 0f ? KindGhostAlpha : null)) is { } alpha) _occluderMaterial.SetShaderParameter("fade_alpha", alpha);
             SetBattlefield(_battlefield);
         }
         _sprite.MaterialOverride = _occluderMaterial;
@@ -136,6 +229,7 @@ public partial class TreeProp : Node3D
     public void SetLight(float light)
     {
         _light = light;
+        _model?.SetInstanceShaderParameter("room_light", light * Shade);
         if (_sprite == null) return;
         _sprite.Modulate = LitTint;
         _occluderMaterial?.SetShaderParameter("tint", LitTint);

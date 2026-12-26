@@ -7,7 +7,7 @@
 //
 // COLOR.a gates the displacement per vertex. TerrainMeshBuilder writes 1 everywhere except the bottom
 // row of a skirt band, which gets 0 so the water/bedrock seam stays welded to the rock while the
-// surface above it moves. Nothing else in the mesh reads vertex colour.
+// surface above it moves. COLOR.rgb darkens deep water (GroundPass) and is white elsewhere.
 //
 // The wave only ever displaces DOWNWARD (sin - 1 is never positive): the mesh position is the rest
 // level, so the surface can dip away from a bank lip but never rise through it. Its amplitude must
@@ -43,7 +43,7 @@ void fragment() {
 	if (flow_strength > 0.0) {
 		color *= 1.0 + flow_strength * (water_ripple(world_pos.xz, TIME) * 2.0 - 0.35);
 	}
-	ALBEDO = look_halo_apply(color, world_pos);
+	ALBEDO = look_halo_apply(color * COLOR.rgb, world_pos);
 	ALPHA = water_color.a;
 	ROUGHNESS = 0.35;
 	METALLIC = 0.0;

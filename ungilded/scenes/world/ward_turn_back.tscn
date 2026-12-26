@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; A place where the party turns back: they say why, and walk a few steps the way they came. Nothing to see and no key cue.
+
+[ext_resource type="Script" path="res://scripts/world/TurnBack.cs" id="1_back"]
+[ext_resource type="Script" path="res://scripts/world/StorySpot.cs" id="2_spot"]
+[ext_resource type="Resource" path="res://assets/story/ward/turn_back_friend.tres" id="3_friend"]
+[ext_resource type="Resource" path="res://assets/story/ward/turn_back_alone.tres" id="4_alone"]
+
+[node name="WardTurnBack" type="Node3D"]
+script = ExtResource("1_back")
+TogetherLines = ExtResource("3_friend")
+AloneLines = ExtResource("4_alone")
+
+[node name="Reach" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+script = ExtResource("2_spot")
+Kind = 5
+
+[node name="ReachShape" type="CollisionShape3D" parent="Reach"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

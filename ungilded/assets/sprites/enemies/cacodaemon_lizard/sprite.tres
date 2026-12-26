@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/jaws_1.png" id="jaws_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/jaws_2.png" id="jaws_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/jaws_3.png" id="jaws_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/jaws_4.png" id="jaws_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_1.png" id="out_of_cacodaemon_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_2.png" id="out_of_cacodaemon_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_3.png" id="out_of_cacodaemon_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_4.png" id="out_of_cacodaemon_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_5.png" id="out_of_cacodaemon_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_6.png" id="out_of_cacodaemon_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/out_of_cacodaemon_7.png" id="out_of_cacodaemon_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_1.png" id="into_cacodaemon_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_2.png" id="into_cacodaemon_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_3.png" id="into_cacodaemon_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_4.png" id="into_cacodaemon_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_5.png" id="into_cacodaemon_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_6.png" id="into_cacodaemon_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cacodaemon_lizard/into_cacodaemon_7.png" id="into_cacodaemon_7"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{"duration": 1.5, "texture": ExtResource("idle_1")},
+{"duration": 1.5, "texture": ExtResource("idle_2")},
+{"duration": 1.5, "texture": ExtResource("idle_3")},
+{"duration": 1.5, "texture": ExtResource("idle_4")},
+{"duration": 1.5, "texture": ExtResource("idle_5")},
+{"duration": 1.5, "texture": ExtResource("idle_6")},
+{"duration": 1.5, "texture": ExtResource("idle_7")},
+{"duration": 1.5, "texture": ExtResource("idle_8")}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.3, "texture": ExtResource("hurt_2")},
+{"duration": 1.1, "texture": ExtResource("hurt_3")},
+{"duration": 1, "texture": ExtResource("hurt_4")}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2, "texture": ExtResource("jaws_1")},
+{"duration": 2.2, "texture": ExtResource("jaws_2")},
+{"duration": 0.8, "texture": ExtResource("jaws_3")},
+{"duration": 3.4, "texture": ExtResource("jaws_4")}],
+"loop": false,
+"name": &"jaws",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.6, "texture": ExtResource("out_of_cacodaemon_1")},
+{"duration": 1, "texture": ExtResource("out_of_cacodaemon_2")},
+{"duration": 0.8, "texture": ExtResource("out_of_cacodaemon_3")},
+{"duration": 0.9, "texture": ExtResource("out_of_cacodaemon_4")},
+{"duration": 0.9, "texture": ExtResource("out_of_cacodaemon_5")},
+{"duration": 0.9, "texture": ExtResource("out_of_cacodaemon_6")},
+{"duration": 3, "texture": ExtResource("out_of_cacodaemon_7")}],
+"loop": false,
+"name": &"out_of_cacodaemon",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.2, "texture": ExtResource("into_cacodaemon_1")},
+{"duration": 0.9, "texture": ExtResource("into_cacodaemon_2")},
+{"duration": 0.9, "texture": ExtResource("into_cacodaemon_3")},
+{"duration": 0.9, "texture": ExtResource("into_cacodaemon_4")},
+{"duration": 0.8, "texture": ExtResource("into_cacodaemon_5")},
+{"duration": 0.8, "texture": ExtResource("into_cacodaemon_6")},
+{"duration": 1, "texture": ExtResource("into_cacodaemon_7")}],
+"loop": false,
+"name": &"into_cacodaemon",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_jaws"]
+script = ExtResource("clip_script")
+Keys = Array[String](["jaws"])
+Animation = &"jaws"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_out_of_cacodaemon"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/cacodaemon"])
+Animation = &"out_of_cacodaemon"
+
+[sub_resource type="Resource" id="Clip_into_cacodaemon"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/cacodaemon"])
+Animation = &"into_cacodaemon"
+
+[resource]
+script = ExtResource("script")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_jaws"), SubResource("Clip_out_of_cacodaemon"), SubResource("Clip_into_cacodaemon")])
+IdleAnimation = &"idle"
+AttackAnimation = &"jaws"
+AttackImpactFrame = 2
+HurtAnimation = &"hurt"
+PixelSize = 0.015
+FootMarginPixels = 4.0
+GroundAnchorX = 45.0
+FacesRight = true

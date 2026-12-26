@@ -262,6 +262,7 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus, Terrain.ITurningCame
     {
         RestorePlanningView(true);
         _distanceTween?.Kill();
+        if (ZoomRoom(delta)) return;
         _distance = Mathf.Clamp(_distance + delta, ZoomMin, ZoomMax);
         ViewPreferences.SetCameraDistance(ZoomSlot, _distance);
         UpdateCameraPose();

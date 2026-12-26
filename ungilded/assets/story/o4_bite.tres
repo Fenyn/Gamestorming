@@ -1,0 +1,220 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The bite, the rescue and the arrest on Swing hill, straight after the lost fight.
+; Before l01: everyone stands where the fight left them (OverrunPlan.cs). The Friend gets away from the one that hit him, and it comes
+; after him. If the Player still stood, another one knocks the Player down. The view cuts close: it takes hold of the Friend, bites his
+; arm, and he falls. The lantern drops. The view cuts to the Player on the ground.
+; Between l01 and l02: three soldiers run in from the left, up the road, and cut down the undead one after another. The Captain takes the
+; one over the Friend. The red-haired soldier is The Guard. The Player gets up and goes to the Friend, who is on the ground, awake.
+; The scene sets the length of both steps itself; the Seconds below serve only if it can't.
+; Between l03 and l04: The Guard wipes the blade and puts it away. The Friend gets to his feet and holds his arm. The Captain sheathes too.
+; Between l04 and l05: The Guard walks over to the Friend, the other soldier, who never speaks, closes in behind.
+; Between l05 and l06: the boys look at each other. Neither answers.
+; Between l06 and l07: The Guard calls the Captain. Between l07 and l08: close on the arm.
+; Between l09 and l10: The Guard goes round to the Player's pack, kneels, searches it and holds up what was in it.
+; During l11: the Player's hands are tied out of the picture, and The Guard steps between the boys.
+; Between l11 and l12: the Player starts toward the Friend and The Guard pushes him back.
+; As l12 starts the other soldier puts the blade away and lays a hand on the Friend. It stays there until they go.
+; After l15: the Captain, the bound Player with The Guard, then the Friend with the other soldier go left to the road. Each boy looks back
+; once. The empty swing and the lantern on the grass stay in the picture, then it fades. The boys are split up for good.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/SceneStepCue.cs" id="step"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/VoiceCue.cs" id="voice"]
+
+[sub_resource type="Resource" id="c_bite"]
+script = ExtResource("step")
+Step = &"bite"
+Seconds = 5.4
+Wait = true
+
+[sub_resource type="Resource" id="c_rescue"]
+script = ExtResource("step")
+Step = &"rescue"
+Seconds = 10.8
+Wait = true
+
+[sub_resource type="Resource" id="c_captain"]
+script = ExtResource("step")
+Step = &"captain"
+Seconds = 4.4
+Wait = true
+
+[sub_resource type="Resource" id="v_captain"]
+script = ExtResource("voice")
+Speaker = "The Squad Captain"
+Actor = &"captain"
+
+[sub_resource type="Resource" id="c_arm"]
+script = ExtResource("step")
+Step = &"arm"
+Seconds = 2.0
+Wait = true
+
+[sub_resource type="Resource" id="c_doubt"]
+script = ExtResource("step")
+Step = &"doubt"
+Seconds = 2.3
+Wait = true
+
+[sub_resource type="Resource" id="c_call"]
+script = ExtResource("step")
+Step = &"call"
+Seconds = 0.7
+Wait = true
+
+[sub_resource type="Resource" id="v_one"]
+script = ExtResource("voice")
+Speaker = "The Guard"
+Actor = &"soldier_1"
+
+[sub_resource type="Resource" id="c_look"]
+script = ExtResource("step")
+Step = &"look"
+Seconds = 1.2
+Wait = true
+
+[sub_resource type="Resource" id="c_packs"]
+script = ExtResource("step")
+Step = &"packs"
+Seconds = 6.2
+Wait = true
+
+[sub_resource type="Resource" id="c_resist"]
+script = ExtResource("step")
+Step = &"resist"
+Seconds = 1.3
+Wait = true
+
+[sub_resource type="Resource" id="c_verdict"]
+script = ExtResource("step")
+Step = &"verdict"
+Seconds = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="c_sentence"]
+script = ExtResource("step")
+Step = &"sentence"
+Seconds = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="c_peace"]
+script = ExtResource("step")
+Step = &"peace"
+Seconds = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="c_swear"]
+script = ExtResource("step")
+Step = &"swear"
+Seconds = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="c_answer"]
+script = ExtResource("step")
+Step = &"answer"
+Seconds = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_bite")])
+Speaker = "The Player"
+Text = "No!"
+Emotion = 8
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_rescue")])
+Speaker = "The Player"
+Text = "Soldiers... out here?"
+Emotion = 8
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Those are Aurenthal's colours."
+Emotion = 15
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_captain"), SubResource("v_captain")])
+Speaker = "The Squad Captain"
+Text = "Easy, lads. It is over. Soldier, see to that arm."
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_arm")])
+Speaker = "The Squad Captain"
+Text = "You are no wildfolk. Where do you hail from?"
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_doubt")])
+Speaker = "The Squad Captain"
+Text = "Aurenthal, then. By the Royal Codes, you stand in breach of the Closing. Bind them."
+
+[sub_resource type="Resource" id="l07"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_call"), SubResource("v_one")])
+Speaker = "The Guard"
+Text = "Sir! A moment! Look at the boy's arm."
+
+[sub_resource type="Resource" id="l08"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_look")])
+Speaker = "The Guard"
+Text = "A foul affliction seems to be setting in. The guilds will want to see this."
+
+[sub_resource type="Resource" id="l09"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_verdict")])
+Speaker = "The Squad Captain"
+Text = "'Tis a corruption beyond the means of our treatments, to be certain."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_packs")])
+Speaker = "The Guard"
+Text = "And look here sir, a dagger with no guildmark, and a map of the city sewers."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_sentence")])
+Speaker = "The Squad Captain"
+Text = "The one with rot is to be taken to holding and kept under high guard. The other shall be brought before The Magistrate to fulfill the crown's justice."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_resist")])
+Speaker = "The Player"
+Text = "Unhand him! Where he goes, I go!"
+Emotion = 1
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_peace")])
+Speaker = "The Friend"
+Text = "Peace, give them no cause to draw steel."
+Emotion = 15
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_swear")])
+Speaker = "The Player"
+Text = "I will come for you. I swear it!"
+Emotion = 5
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("cue")]([SubResource("c_answer")])
+Speaker = "The Friend"
+Text = "See that you do."
+Emotion = 4
+
+[resource]
+script = ExtResource("1_seq")
+Id = "o4_bite"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08"), SubResource("l09"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15")])

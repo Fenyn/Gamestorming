@@ -145,8 +145,8 @@ public partial class CutsceneSpike
                 _propsExpected[prop.Id] = prop.Show;
                 break;
             case SigilCue sigil:
-                Check($"{tag}: the sigil wakes to {sigil.Strength:0.0}",
-                    set.Sigil != null && Mathf.IsEqualApprox(set.Sigil.Awakening, sigil.Strength));
+                Check($"{tag}: the symbol fills to {sigil.Strength:0.0}",
+                    set.Sigil != null && Mathf.IsEqualApprox(set.Sigil.FillTarget, sigil.Strength));
                 break;
             case QuakeCue:
                 Check($"{tag}: the camera shook ({set.Camera.Shakes} of {_shakesExpected})", set.Camera.Shakes == _shakesExpected);

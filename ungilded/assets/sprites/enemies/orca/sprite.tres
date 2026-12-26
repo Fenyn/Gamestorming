@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=66 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=90 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/idle_1.png" id="idle_1"]
@@ -61,9 +61,63 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/beach_4.png" id="beach_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/beach_5.png" id="beach_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/beach_6.png" id="beach_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_19.png" id="walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_20.png" id="walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_21.png" id="walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_22.png" id="walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_23.png" id="walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/orca/walk_24.png" id="walk_24"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")},
+{"duration": 1.0, "texture": ExtResource("walk_17")},
+{"duration": 1.0, "texture": ExtResource("walk_18")},
+{"duration": 1.0, "texture": ExtResource("walk_19")},
+{"duration": 1.0, "texture": ExtResource("walk_20")},
+{"duration": 1.0, "texture": ExtResource("walk_21")},
+{"duration": 1.0, "texture": ExtResource("walk_22")},
+{"duration": 1.0, "texture": ExtResource("walk_23")},
+{"duration": 1.0, "texture": ExtResource("walk_24")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 15.1515
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -184,6 +238,7 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_breach"), SubResource("Clip_run"), SubResource("Clip_beach")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

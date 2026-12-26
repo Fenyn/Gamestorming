@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/idle_1.png" id="idle_1"]
@@ -53,6 +53,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_3.png" id="blast_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_4.png" id="blast_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/blast_5.png" id="blast_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/reins_1.png" id="reins_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/reins_2.png" id="reins_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/reins_3.png" id="reins_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/reins_4.png" id="reins_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/graveknight/reins_5.png" id="reins_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -130,6 +135,17 @@ animations = [{
 "loop": false,
 "name": &"blast",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.5, "texture": ExtResource("reins_1")},
+{"duration": 1.4, "texture": ExtResource("reins_2")},
+{"duration": 2.2, "texture": ExtResource("reins_3")},
+{"duration": 2.0, "texture": ExtResource("reins_4")},
+{"duration": 0.4, "texture": ExtResource("reins_5")}
+],
+"loop": false,
+"name": &"reins",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_blast"]
@@ -138,10 +154,16 @@ Keys = Array[String](["devastating-blast"])
 Animation = &"blast"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_reins"]
+script = ExtResource("clip_script")
+Keys = Array[String](["phantom-mount"])
+Animation = &"reins"
+ImpactFrame = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_blast")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_blast"), SubResource("Clip_reins")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

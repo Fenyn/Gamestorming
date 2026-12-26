@@ -1304,7 +1304,7 @@ _data = {
 &"play": SubResource("Animation_kl0nb")
 }
 
-[node name="StoneHit" type="Node3D" unique_id=2138070729 node_paths=PackedStringArray("Effect")]
+[node name="StoneHit" type="Node3D" unique_id=1541589857 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_p0fvs")
 Family = "stone-hit"
 Effect = NodePath("Effect")
@@ -1319,127 +1319,127 @@ FlashSeconds = 0.05
 Veil = 0.45
 Lifetime = 2.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=277021965]
+[node name="Effect" type="Node3D" parent="." unique_id=2081015932]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=802437256]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1029883504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_y1qo2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_lfb5c")
 
-[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=225390258]
+[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=765235432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 material_override = SubResource("ShaderMaterial_pvnjs")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_l8hcg")
 
-[node name="Cracks" type="MeshInstance3D" parent="Effect" unique_id=1999714534]
+[node name="Cracks" type="MeshInstance3D" parent="Effect" unique_id=1971154709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_p43vv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_smn4m")
 
-[node name="DustRing" type="MeshInstance3D" parent="Effect" unique_id=1942541806]
+[node name="DustRing" type="MeshInstance3D" parent="Effect" unique_id=1702346306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 material_override = SubResource("ShaderMaterial_xfcyg")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_26hm2")
 
-[node name="Chunk0" type="MeshInstance3D" parent="Effect" unique_id=638778330]
+[node name="Chunk0" type="MeshInstance3D" parent="Effect" unique_id=2111241416]
 material_override = SubResource("ShaderMaterial_xfeox")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_dswt5")
 
-[node name="Chunk1" type="MeshInstance3D" parent="Effect" unique_id=1516050503]
+[node name="Chunk1" type="MeshInstance3D" parent="Effect" unique_id=333297677]
 material_override = SubResource("ShaderMaterial_blfnd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_pk7jy")
 
-[node name="Chunk2" type="MeshInstance3D" parent="Effect" unique_id=545582855]
+[node name="Chunk2" type="MeshInstance3D" parent="Effect" unique_id=1194023058]
 material_override = SubResource("ShaderMaterial_8st8r")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_no13o")
 
-[node name="Chunk3" type="MeshInstance3D" parent="Effect" unique_id=968046817]
+[node name="Chunk3" type="MeshInstance3D" parent="Effect" unique_id=878441445]
 material_override = SubResource("ShaderMaterial_rdgbh")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_15spy")
 
-[node name="Chunk4" type="MeshInstance3D" parent="Effect" unique_id=1149985574]
+[node name="Chunk4" type="MeshInstance3D" parent="Effect" unique_id=2107584427]
 material_override = SubResource("ShaderMaterial_opwm5")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ocsc0")
 
-[node name="Chunk5" type="MeshInstance3D" parent="Effect" unique_id=129288051]
+[node name="Chunk5" type="MeshInstance3D" parent="Effect" unique_id=1592553195]
 material_override = SubResource("ShaderMaterial_m2430")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_j7e2c")
 
-[node name="Chunk6" type="MeshInstance3D" parent="Effect" unique_id=954463636]
+[node name="Chunk6" type="MeshInstance3D" parent="Effect" unique_id=345441653]
 material_override = SubResource("ShaderMaterial_jbsrc")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_vffcq")
 
-[node name="Chunk7" type="MeshInstance3D" parent="Effect" unique_id=1765409833]
+[node name="Chunk7" type="MeshInstance3D" parent="Effect" unique_id=1590402075]
 material_override = SubResource("ShaderMaterial_fja7m")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_eubep")
 
-[node name="Chunk8" type="MeshInstance3D" parent="Effect" unique_id=1562892419]
+[node name="Chunk8" type="MeshInstance3D" parent="Effect" unique_id=625623164]
 material_override = SubResource("ShaderMaterial_kb51f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8ydqw")
 
-[node name="Chunk9" type="MeshInstance3D" parent="Effect" unique_id=1168094264]
+[node name="Chunk9" type="MeshInstance3D" parent="Effect" unique_id=202696806]
 material_override = SubResource("ShaderMaterial_0k7oq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_2tfg7")
 
-[node name="Chunk10" type="MeshInstance3D" parent="Effect" unique_id=306708580]
+[node name="Chunk10" type="MeshInstance3D" parent="Effect" unique_id=1175002871]
 material_override = SubResource("ShaderMaterial_ahf7f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_cv5ca")
 
-[node name="Chunk11" type="MeshInstance3D" parent="Effect" unique_id=1828805348]
+[node name="Chunk11" type="MeshInstance3D" parent="Effect" unique_id=450775723]
 material_override = SubResource("ShaderMaterial_x4vo2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_7rcst")
 
-[node name="Chunk12" type="MeshInstance3D" parent="Effect" unique_id=914790298]
+[node name="Chunk12" type="MeshInstance3D" parent="Effect" unique_id=2056135826]
 material_override = SubResource("ShaderMaterial_t5lsw")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_5t84t")
 
-[node name="Chunk13" type="MeshInstance3D" parent="Effect" unique_id=1397413830]
+[node name="Chunk13" type="MeshInstance3D" parent="Effect" unique_id=1994552879]
 material_override = SubResource("ShaderMaterial_yoe1e")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_gimdo")
 
-[node name="Chunk14" type="MeshInstance3D" parent="Effect" unique_id=785072509]
+[node name="Chunk14" type="MeshInstance3D" parent="Effect" unique_id=1519696484]
 material_override = SubResource("ShaderMaterial_kypvk")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_tau3t")
 
-[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=1548221065]
+[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=1143524295]
 material_override = SubResource("ShaderMaterial_c6ihe")
 emitting = false
 amount = 16
@@ -1455,7 +1455,7 @@ draw_pass_1 = SubResource("QuadMesh_ol53e")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="LowDust" type="GPUParticles3D" parent="Effect" unique_id=1490074201]
+[node name="LowDust" type="GPUParticles3D" parent="Effect" unique_id=1778688812]
 material_override = SubResource("ShaderMaterial_x12je")
 emitting = false
 amount = 12
@@ -1471,7 +1471,7 @@ draw_pass_1 = SubResource("QuadMesh_sendb")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Grit" type="GPUParticles3D" parent="Effect" unique_id=407018655]
+[node name="Grit" type="GPUParticles3D" parent="Effect" unique_id=925798840]
 material_override = SubResource("ShaderMaterial_riost")
 emitting = false
 amount = 26
@@ -1488,12 +1488,12 @@ draw_pass_1 = SubResource("QuadMesh_qrjf8")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Hit" type="OmniLight3D" parent="Effect" unique_id=1422747100]
+[node name="Hit" type="OmniLight3D" parent="Effect" unique_id=805236778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.4)
 light_color = Color(1, 0.7, 0.4, 1)
 light_energy = 0.0
 omni_range = 2.8
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=575072841]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=521827202]
 libraries/ = SubResource("AnimationLibrary_cpodk")

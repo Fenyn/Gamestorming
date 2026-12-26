@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_foot.res" id="1_kl8wk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_floor_0.res" id="2_sufg2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_c.res" id="3_ry605"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rag_heap.res" id="4_fwpc2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="5_tgvx1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sewing_box.res" id="6_rtl26"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rug.res" id="7_yu3a1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/clothes_cord.res" id="8_18bn6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_floor_1.res" id="9_p4wv1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_floor_2.res" id="10_4sr22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_floor_3.res" id="11_yfqtu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_g_roof.res" id="12_vi8d0"]
+
+[node name="HouseG" type="Node3D" unique_id=96375354]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=971859905]
+unique_name_in_owner = true
+mesh = ExtResource("1_kl8wk")
+
+[node name="floor_0" type="MeshInstance3D" parent="." unique_id=187026548]
+unique_name_in_owner = true
+mesh = ExtResource("2_sufg2")
+
+[node name="crate_c" type="MeshInstance3D" parent="floor_0" unique_id=372913096]
+unique_name_in_owner = true
+transform = Transform3D(0.99938756, 0, 0.034992855, 0, 1, 0, -0.034992855, 0, 0.99938756, 1.46, 0.02, 7.72)
+mesh = ExtResource("3_ry605")
+
+[node name="rag_heap" type="MeshInstance3D" parent="floor_0" unique_id=1513010844]
+unique_name_in_owner = true
+transform = Transform3D(0.99938756, 0, 0.034992855, 0, 1, 0, -0.034992855, 0, 0.99938756, 1.46, 0.02, 7.72)
+mesh = ExtResource("4_fwpc2")
+
+[node name="crate_b" type="MeshInstance3D" parent="floor_0" unique_id=900440672]
+unique_name_in_owner = true
+transform = Transform3D(0.9962179, 0, -0.08689029, 0, 1, 0, 0.08689029, 0, 0.9962179, 0.76, 0.02, 7.72)
+mesh = ExtResource("5_tgvx1")
+
+[node name="sewing_box" type="MeshInstance3D" parent="floor_0" unique_id=568754416]
+unique_name_in_owner = true
+transform = Transform3D(0.98472655, 0, -0.17410813, 0, 1, 0, 0.17410813, 0, 0.98472655, 0.76, 0.34, 7.72)
+mesh = ExtResource("6_rtl26")
+
+[node name="rug" type="MeshInstance3D" parent="floor_0" unique_id=867006161]
+unique_name_in_owner = true
+transform = Transform3D(0.9986483, 0, 0.05197657, 0, 1, 0, -0.05197657, 0, 0.9986483, 1.2, 0.02, 6.34)
+mesh = ExtResource("7_yu3a1")
+
+[node name="clothes_cord" type="MeshInstance3D" parent="floor_0" unique_id=2012419629]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.9, 6.6)
+mesh = ExtResource("8_18bn6")
+
+[node name="floor_1" type="MeshInstance3D" parent="." unique_id=1508884792]
+unique_name_in_owner = true
+mesh = ExtResource("9_p4wv1")
+
+[node name="floor_2" type="MeshInstance3D" parent="." unique_id=1927311185]
+unique_name_in_owner = true
+mesh = ExtResource("10_4sr22")
+
+[node name="floor_3" type="MeshInstance3D" parent="." unique_id=83638938]
+unique_name_in_owner = true
+mesh = ExtResource("11_yfqtu")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=1648194597]
+unique_name_in_owner = true
+mesh = ExtResource("12_vi8d0")

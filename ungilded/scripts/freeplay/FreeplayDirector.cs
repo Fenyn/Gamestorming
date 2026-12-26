@@ -51,6 +51,7 @@ public partial class FreeplayDirector : Node3D
 
     public override void _Ready()
     {
+        Ungilded.Audio.SoundBoard.Instance?.EnterScene("freeplay");
         _ui = GetNode<CanvasLayer>("%FreeplayUI");
         _left = GetNode<VBoxContainer>("%LeftRows"); _middle = GetNode<VBoxContainer>("%MiddleRows");
         _right = GetNode<VBoxContainer>("%RightRows"); _footer = GetNode<HBoxContainer>("%Footer");
@@ -101,6 +102,7 @@ public partial class FreeplayDirector : Node3D
         _map.Visible = false; _ui.Visible = true;
         _assembly.SetActive(false); _runScreen.Visible = true;
         _notice.Text = Session.Notice;
+        if (Session.Progress.Run == null) CloseField();
         ResetRunChrome();
     }
     private Label Text(Node parent, string text, string tooltip = "")
@@ -115,7 +117,9 @@ public partial class FreeplayDirector : Node3D
     }
     public void Embark()
     {
-        Session.Start(Random.Shared.Next()); Save(); ShowRun();
+        if (Dungeon == null) Session.Start(Random.Shared.Next());
+        else Session.StartDungeon(Random.Shared.Next(), Dungeon.Floors, Dungeon.RoomsPerFloor);
+        Save(); ShowRun();
     }
     public void Travel(int id) => Travel(id, overFrames: false);
     private void Travel(int id, bool overFrames) => Guard(() =>
@@ -151,7 +155,9 @@ public partial class FreeplayDirector : Node3D
         _combatFinished = false;
         _combat.Journal = Session.Journal;
         Session.ReleasePartyForCombat();
-        return FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes);
+        var setup = Session.Run.Dungeon is { } dungeon ? DungeonFight(dungeon)
+            : FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes, Session.FieldMounts());
+        return Session.Run.Current?.Kind == FreeplayNodeKind.Boss ? setup with { Music = "boss" } : setup;
     }
     private async System.Threading.Tasks.Task OpenOverFrames()
     {

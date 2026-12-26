@@ -1515,7 +1515,7 @@ _data = {
 &"play": SubResource("Animation_joiak")
 }
 
-[node name="TossWood" type="Node3D" unique_id=1642710562 node_paths=PackedStringArray("Effect")]
+[node name="TossWood" type="Node3D" unique_id=899178099 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_nmq2r")
 Family = "toss-wood"
 Effect = NodePath("Effect")
@@ -1530,144 +1530,144 @@ FlashSeconds = 0.05
 Veil = 0.45
 Lifetime = 2.4
 
-[node name="Effect" type="Node3D" parent="." unique_id=559976551]
+[node name="Effect" type="Node3D" parent="." unique_id=1292417548]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1455359943]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=637431802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_617mp")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_a4bw8")
 
-[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=1755385480]
+[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=1518818525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 material_override = SubResource("ShaderMaterial_abfcv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_yomn4")
 
-[node name="DustRing" type="MeshInstance3D" parent="Effect" unique_id=1043801340]
+[node name="DustRing" type="MeshInstance3D" parent="Effect" unique_id=1062623434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 material_override = SubResource("ShaderMaterial_8txjd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4o8e0")
 
-[node name="Half0" type="Node3D" parent="Effect" unique_id=783220242]
+[node name="Half0" type="Node3D" parent="Effect" unique_id=1648141259]
 
-[node name="Half0Bark" type="MeshInstance3D" parent="Effect/Half0" unique_id=215705138]
+[node name="Half0Bark" type="MeshInstance3D" parent="Effect/Half0" unique_id=1103704530]
 material_override = SubResource("ShaderMaterial_e71qc")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("CylinderMesh_slvxb")
 
-[node name="Half0Pith" type="MeshInstance3D" parent="Effect/Half0" unique_id=1580902106]
+[node name="Half0Pith" type="MeshInstance3D" parent="Effect/Half0" unique_id=605282274]
 sorting_offset = 0.2
 material_override = SubResource("ShaderMaterial_rn0jd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_t264a")
 
-[node name="Half1" type="Node3D" parent="Effect" unique_id=244722859]
+[node name="Half1" type="Node3D" parent="Effect" unique_id=2069157843]
 
-[node name="Half1Bark" type="MeshInstance3D" parent="Effect/Half1" unique_id=1124425901]
+[node name="Half1Bark" type="MeshInstance3D" parent="Effect/Half1" unique_id=289930230]
 material_override = SubResource("ShaderMaterial_6ky8a")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("CylinderMesh_xc88q")
 
-[node name="Half1Pith" type="MeshInstance3D" parent="Effect/Half1" unique_id=1159631127]
+[node name="Half1Pith" type="MeshInstance3D" parent="Effect/Half1" unique_id=1419773979]
 sorting_offset = 0.2
 material_override = SubResource("ShaderMaterial_tu1w2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_qibwx")
 
-[node name="Stave0" type="MeshInstance3D" parent="Effect" unique_id=1295277026]
+[node name="Stave0" type="MeshInstance3D" parent="Effect" unique_id=1851730281]
 material_override = SubResource("ShaderMaterial_e4mob")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_02m8s")
 
-[node name="Stave1" type="MeshInstance3D" parent="Effect" unique_id=1681762883]
+[node name="Stave1" type="MeshInstance3D" parent="Effect" unique_id=1182879992]
 material_override = SubResource("ShaderMaterial_l828w")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8mds4")
 
-[node name="Stave2" type="MeshInstance3D" parent="Effect" unique_id=1507307370]
+[node name="Stave2" type="MeshInstance3D" parent="Effect" unique_id=517265786]
 material_override = SubResource("ShaderMaterial_31w45")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_lm1fb")
 
-[node name="Stave3" type="MeshInstance3D" parent="Effect" unique_id=418462534]
+[node name="Stave3" type="MeshInstance3D" parent="Effect" unique_id=513473826]
 material_override = SubResource("ShaderMaterial_r3rvr")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_boyht")
 
-[node name="Stave4" type="MeshInstance3D" parent="Effect" unique_id=1960831520]
+[node name="Stave4" type="MeshInstance3D" parent="Effect" unique_id=631901102]
 material_override = SubResource("ShaderMaterial_cgh1c")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_luj1d")
 
-[node name="Stave5" type="MeshInstance3D" parent="Effect" unique_id=576253128]
+[node name="Stave5" type="MeshInstance3D" parent="Effect" unique_id=727835226]
 material_override = SubResource("ShaderMaterial_ub1oa")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_d2yl3")
 
-[node name="Stave6" type="MeshInstance3D" parent="Effect" unique_id=1073756]
+[node name="Stave6" type="MeshInstance3D" parent="Effect" unique_id=1569304100]
 material_override = SubResource("ShaderMaterial_kltn7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_osaio")
 
-[node name="Stave7" type="MeshInstance3D" parent="Effect" unique_id=191674374]
+[node name="Stave7" type="MeshInstance3D" parent="Effect" unique_id=25973265]
 material_override = SubResource("ShaderMaterial_ufob8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_7o0c5")
 
-[node name="Stave8" type="MeshInstance3D" parent="Effect" unique_id=1130955102]
+[node name="Stave8" type="MeshInstance3D" parent="Effect" unique_id=106801630]
 material_override = SubResource("ShaderMaterial_vygti")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_c1qd3")
 
-[node name="Stave9" type="MeshInstance3D" parent="Effect" unique_id=687048354]
+[node name="Stave9" type="MeshInstance3D" parent="Effect" unique_id=2124167827]
 material_override = SubResource("ShaderMaterial_g6e8q")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_loile")
 
-[node name="Stave10" type="MeshInstance3D" parent="Effect" unique_id=429373118]
+[node name="Stave10" type="MeshInstance3D" parent="Effect" unique_id=610369855]
 material_override = SubResource("ShaderMaterial_nau2b")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_46lpo")
 
-[node name="Stave11" type="MeshInstance3D" parent="Effect" unique_id=2042015356]
+[node name="Stave11" type="MeshInstance3D" parent="Effect" unique_id=1698897845]
 material_override = SubResource("ShaderMaterial_odtlx")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_pd0xn")
 
-[node name="Stave12" type="MeshInstance3D" parent="Effect" unique_id=699883568]
+[node name="Stave12" type="MeshInstance3D" parent="Effect" unique_id=531041325]
 material_override = SubResource("ShaderMaterial_d8og7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_yf4sk")
 
-[node name="Stave13" type="MeshInstance3D" parent="Effect" unique_id=2113323848]
+[node name="Stave13" type="MeshInstance3D" parent="Effect" unique_id=13124428]
 material_override = SubResource("ShaderMaterial_h017d")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_1igxi")
 
-[node name="Chips" type="GPUParticles3D" parent="Effect" unique_id=1315758731]
+[node name="Chips" type="GPUParticles3D" parent="Effect" unique_id=671759406]
 material_override = SubResource("ShaderMaterial_2te3g")
 emitting = false
 amount = 30
@@ -1683,7 +1683,7 @@ draw_pass_1 = SubResource("QuadMesh_vk78o")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Splinters" type="GPUParticles3D" parent="Effect" unique_id=584547023]
+[node name="Splinters" type="GPUParticles3D" parent="Effect" unique_id=1353531269]
 material_override = SubResource("ShaderMaterial_og1wt")
 emitting = false
 amount = 30
@@ -1700,7 +1700,7 @@ draw_pass_1 = SubResource("QuadMesh_l7wll")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=1395077447]
+[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=825358546]
 material_override = SubResource("ShaderMaterial_j2x7t")
 emitting = false
 amount = 14
@@ -1716,7 +1716,7 @@ draw_pass_1 = SubResource("QuadMesh_71xel")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="LowDust" type="GPUParticles3D" parent="Effect" unique_id=1543937012]
+[node name="LowDust" type="GPUParticles3D" parent="Effect" unique_id=1843095137]
 material_override = SubResource("ShaderMaterial_e0cgq")
 emitting = false
 amount = 12
@@ -1732,7 +1732,7 @@ draw_pass_1 = SubResource("QuadMesh_y683e")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Leaves" type="GPUParticles3D" parent="Effect" unique_id=1126943487]
+[node name="Leaves" type="GPUParticles3D" parent="Effect" unique_id=1170571283]
 material_override = SubResource("ShaderMaterial_x4fal")
 emitting = false
 amount = 16
@@ -1748,12 +1748,12 @@ draw_pass_1 = SubResource("QuadMesh_wajkj")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Hit" type="OmniLight3D" parent="Effect" unique_id=895459767]
+[node name="Hit" type="OmniLight3D" parent="Effect" unique_id=1531062774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.4)
 light_color = Color(1, 0.72, 0.36, 1)
 light_energy = 0.0
 omni_range = 2.8
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1108908363]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1243415402]
 libraries/ = SubResource("AnimationLibrary_3778o")

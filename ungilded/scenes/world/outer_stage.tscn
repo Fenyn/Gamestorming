@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; The ground of the outer world. The look under "forest" sets the time of day: meadow_day.tscn is noon. A look named after a
+; screen lights that screen instead, and one named "screen:beat" lights it once that beat's spot has played (FieldSegment.Figures.cs).
+
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="day"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_dusk.tscn" id="dusk"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_night.tscn" id="night"]
+
+[node name="Stage" instance=ExtResource("stage")]
+Looks = Dictionary[String, PackedScene]({
+"forest": ExtResource("day"),
+"o4_swing": ExtResource("dusk"),
+"o4_swing:outer_swing_woman": ExtResource("night")
+})
+HaloTreeWeights = PackedFloat32Array(5, 4, 3, 0.3, 1)
+HaloTreeMinRings = PackedFloat32Array(0, 0, 0, 0, 4)
+BoardTreeWeights = PackedFloat32Array(5, 3)

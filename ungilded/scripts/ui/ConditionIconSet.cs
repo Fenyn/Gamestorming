@@ -48,6 +48,8 @@ public partial class ConditionIconSet : Resource
     public bool Owns(Texture2D texture)
         => Textures.Contains(texture) || Tiles.Contains(texture) || texture is AtlasTexture atlas && _regions.ContainsValue(atlas);
 
+    public bool Has(string name) => IndexOf(name) >= 0;
+
     private int IndexOf(string name)
     {
         string key = name.Replace("-", "").Replace(" ", "").Replace("_", "").ToLowerInvariant();

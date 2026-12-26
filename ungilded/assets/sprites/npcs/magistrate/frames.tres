@@ -1,0 +1,244 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_1.png" id="drink_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_2.png" id="drink_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_3.png" id="drink_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_4.png" id="drink_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_5.png" id="drink_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_6.png" id="drink_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_7.png" id="drink_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_8.png" id="drink_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_9.png" id="drink_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_10.png" id="drink_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/drink_11.png" id="drink_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_1.png" id="cup_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_2.png" id="cup_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_3.png" id="cup_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_4.png" id="cup_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_5.png" id="cup_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_6.png" id="cup_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/blade_1.png" id="blade_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_1.png" id="toast_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_2.png" id="toast_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_3.png" id="toast_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_4.png" id="toast_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_5.png" id="toast_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_6.png" id="toast_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_7.png" id="toast_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_8.png" id="toast_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_9.png" id="toast_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_10.png" id="toast_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_11.png" id="toast_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/toast_12.png" id="toast_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_1.png" id="cup_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_2.png" id="cup_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_3.png" id="cup_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_4.png" id="cup_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_5.png" id="cup_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_6.png" id="cup_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_7.png" id="cup_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_up_8.png" id="cup_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_1.png" id="cup_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_2.png" id="cup_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_3.png" id="cup_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_4.png" id="cup_down_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_5.png" id="cup_down_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_6.png" id="cup_down_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_7.png" id="cup_down_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_down_8.png" id="cup_down_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_1.png" id="order_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_2.png" id="order_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_3.png" id="order_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_4.png" id="order_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_5.png" id="order_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/order_6.png" id="order_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_1.png" id="slam_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_2.png" id="slam_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_3.png" id="slam_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_4.png" id="slam_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_5.png" id="slam_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_6.png" id="slam_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_7.png" id="slam_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_8.png" id="slam_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/slam_9.png" id="slam_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_1.png" id="tremble_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_2.png" id="tremble_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_3.png" id="tremble_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_4.png" id="tremble_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_5.png" id="tremble_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_6.png" id="tremble_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_7.png" id="tremble_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_8.png" id="tremble_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_9.png" id="tremble_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_10.png" id="tremble_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_11.png" id="tremble_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_12.png" id="tremble_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_13.png" id="tremble_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_14.png" id="tremble_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_15.png" id="tremble_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/tremble_16.png" id="tremble_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_1.png" id="cup_tremble_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_2.png" id="cup_tremble_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_3.png" id="cup_tremble_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_4.png" id="cup_tremble_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_5.png" id="cup_tremble_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_6.png" id="cup_tremble_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_7.png" id="cup_tremble_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_8.png" id="cup_tremble_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_9.png" id="cup_tremble_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_10.png" id="cup_tremble_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_11.png" id="cup_tremble_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_12.png" id="cup_tremble_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_13.png" id="cup_tremble_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_14.png" id="cup_tremble_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_15.png" id="cup_tremble_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/cup_tremble_16.png" id="cup_tremble_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_1.png" id="take_blade_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_2.png" id="take_blade_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_3.png" id="take_blade_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_4.png" id="take_blade_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_5.png" id="take_blade_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_6.png" id="take_blade_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_7.png" id="take_blade_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_8.png" id="take_blade_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/take_blade_9.png" id="take_blade_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_1.png" id="throw_blade_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_2.png" id="throw_blade_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_3.png" id="throw_blade_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_4.png" id="throw_blade_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_5.png" id="throw_blade_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_6.png" id="throw_blade_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_7.png" id="throw_blade_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/throw_blade_8.png" id="throw_blade_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_3.png" id="stand_back_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_4.png" id="stand_back_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_5.png" id="stand_back_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_6.png" id="stand_back_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_7.png" id="stand_back_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_8.png" id="stand_back_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_9.png" id="stand_back_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/stand_back_10.png" id="stand_back_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_1.png" id="look_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_2.png" id="look_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_3.png" id="look_back_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_4.png" id="look_back_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_5.png" id="look_back_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_6.png" id="look_back_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_7.png" id="look_back_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_1.png" id="look_back_left_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_2.png" id="look_back_left_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_3.png" id="look_back_left_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_4.png" id="look_back_left_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_5.png" id="look_back_left_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_6.png" id="look_back_left_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/magistrate/look_back_left_7.png" id="look_back_left_7"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}, {"duration": 2.00, "texture": ExtResource("stand_9")}, {"duration": 2.00, "texture": ExtResource("stand_10")}, {"duration": 1.30, "texture": ExtResource("stand_11")}, {"duration": 2.00, "texture": ExtResource("stand_12")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("walk_1")}, {"duration": 1.85, "texture": ExtResource("walk_2")}, {"duration": 2.20, "texture": ExtResource("walk_3")}, {"duration": 1.35, "texture": ExtResource("walk_4")}, {"duration": 1.10, "texture": ExtResource("walk_5")}, {"duration": 1.90, "texture": ExtResource("walk_6")}, {"duration": 2.10, "texture": ExtResource("walk_7")}, {"duration": 1.30, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.60, "texture": ExtResource("drink_1")}, {"duration": 1.10, "texture": ExtResource("drink_2")}, {"duration": 1.10, "texture": ExtResource("drink_3")}, {"duration": 1.30, "texture": ExtResource("drink_4")}, {"duration": 1.30, "texture": ExtResource("drink_5")}, {"duration": 3.80, "texture": ExtResource("drink_6")}, {"duration": 1.20, "texture": ExtResource("drink_7")}, {"duration": 1.20, "texture": ExtResource("drink_8")}, {"duration": 1.10, "texture": ExtResource("drink_9")}, {"duration": 1.10, "texture": ExtResource("drink_10")}, {"duration": 2.20, "texture": ExtResource("drink_11")}],
+"loop": false,
+"name": &"drink",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.60, "texture": ExtResource("cup_1")}, {"duration": 2.60, "texture": ExtResource("cup_2")}, {"duration": 2.60, "texture": ExtResource("cup_3")}, {"duration": 2.60, "texture": ExtResource("cup_4")}, {"duration": 2.60, "texture": ExtResource("cup_5")}, {"duration": 2.60, "texture": ExtResource("cup_6")}],
+"loop": true,
+"name": &"cup",
+"speed": 10.0
+}, {
+"frames": [{"duration": 10.00, "texture": ExtResource("blade_1")}],
+"loop": true,
+"name": &"blade",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("toast_1")}, {"duration": 1.30, "texture": ExtResource("toast_2")}, {"duration": 0.80, "texture": ExtResource("toast_3")}, {"duration": 0.60, "texture": ExtResource("toast_4")}, {"duration": 0.90, "texture": ExtResource("toast_5")}, {"duration": 0.70, "texture": ExtResource("toast_6")}, {"duration": 0.80, "texture": ExtResource("toast_7")}, {"duration": 3.30, "texture": ExtResource("toast_8")}, {"duration": 1.10, "texture": ExtResource("toast_9")}, {"duration": 1.10, "texture": ExtResource("toast_10")}, {"duration": 1.20, "texture": ExtResource("toast_11")}, {"duration": 1.60, "texture": ExtResource("toast_12")}],
+"loop": false,
+"name": &"toast",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("cup_up_1")}, {"duration": 0.90, "texture": ExtResource("cup_up_2")}, {"duration": 0.90, "texture": ExtResource("cup_up_3")}, {"duration": 1.50, "texture": ExtResource("cup_up_4")}, {"duration": 1.00, "texture": ExtResource("cup_up_5")}, {"duration": 1.00, "texture": ExtResource("cup_up_6")}, {"duration": 1.10, "texture": ExtResource("cup_up_7")}, {"duration": 1.60, "texture": ExtResource("cup_up_8")}],
+"loop": false,
+"name": &"cup_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.60, "texture": ExtResource("cup_down_1")}, {"duration": 1.10, "texture": ExtResource("cup_down_2")}, {"duration": 1.00, "texture": ExtResource("cup_down_3")}, {"duration": 1.00, "texture": ExtResource("cup_down_4")}, {"duration": 1.50, "texture": ExtResource("cup_down_5")}, {"duration": 0.90, "texture": ExtResource("cup_down_6")}, {"duration": 0.90, "texture": ExtResource("cup_down_7")}, {"duration": 0.80, "texture": ExtResource("cup_down_8")}],
+"loop": false,
+"name": &"cup_down",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("order_1")}, {"duration": 1.20, "texture": ExtResource("order_2")}, {"duration": 2.70, "texture": ExtResource("order_3")}, {"duration": 1.90, "texture": ExtResource("order_4")}, {"duration": 0.90, "texture": ExtResource("order_5")}, {"duration": 2.40, "texture": ExtResource("order_6")}],
+"loop": false,
+"name": &"order",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("slam_1")}, {"duration": 0.60, "texture": ExtResource("slam_2")}, {"duration": 1.20, "texture": ExtResource("slam_3")}, {"duration": 0.35, "texture": ExtResource("slam_4")}, {"duration": 1.45, "texture": ExtResource("slam_5")}, {"duration": 0.60, "texture": ExtResource("slam_6")}, {"duration": 1.00, "texture": ExtResource("slam_7")}, {"duration": 0.70, "texture": ExtResource("slam_8")}, {"duration": 0.60, "texture": ExtResource("slam_9")}],
+"loop": false,
+"name": &"slam",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.60, "texture": ExtResource("tremble_1")}, {"duration": 0.70, "texture": ExtResource("tremble_2")}, {"duration": 0.80, "texture": ExtResource("tremble_3")}, {"duration": 0.60, "texture": ExtResource("tremble_4")}, {"duration": 1.10, "texture": ExtResource("tremble_5")}, {"duration": 2.60, "texture": ExtResource("tremble_6")}, {"duration": 0.60, "texture": ExtResource("tremble_7")}, {"duration": 0.70, "texture": ExtResource("tremble_8")}, {"duration": 0.60, "texture": ExtResource("tremble_9")}, {"duration": 0.80, "texture": ExtResource("tremble_10")}, {"duration": 0.70, "texture": ExtResource("tremble_11")}, {"duration": 1.00, "texture": ExtResource("tremble_12")}, {"duration": 0.90, "texture": ExtResource("tremble_13")}, {"duration": 7.20, "texture": ExtResource("tremble_14")}, {"duration": 1.30, "texture": ExtResource("tremble_15")}, {"duration": 3.80, "texture": ExtResource("tremble_16")}],
+"loop": true,
+"name": &"tremble",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.60, "texture": ExtResource("cup_tremble_1")}, {"duration": 0.70, "texture": ExtResource("cup_tremble_2")}, {"duration": 0.80, "texture": ExtResource("cup_tremble_3")}, {"duration": 0.60, "texture": ExtResource("cup_tremble_4")}, {"duration": 1.10, "texture": ExtResource("cup_tremble_5")}, {"duration": 2.60, "texture": ExtResource("cup_tremble_6")}, {"duration": 0.60, "texture": ExtResource("cup_tremble_7")}, {"duration": 0.70, "texture": ExtResource("cup_tremble_8")}, {"duration": 0.60, "texture": ExtResource("cup_tremble_9")}, {"duration": 0.80, "texture": ExtResource("cup_tremble_10")}, {"duration": 0.70, "texture": ExtResource("cup_tremble_11")}, {"duration": 1.00, "texture": ExtResource("cup_tremble_12")}, {"duration": 0.90, "texture": ExtResource("cup_tremble_13")}, {"duration": 7.20, "texture": ExtResource("cup_tremble_14")}, {"duration": 1.30, "texture": ExtResource("cup_tremble_15")}, {"duration": 3.80, "texture": ExtResource("cup_tremble_16")}],
+"loop": true,
+"name": &"cup_tremble",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("take_blade_1")}, {"duration": 0.80, "texture": ExtResource("take_blade_2")}, {"duration": 0.80, "texture": ExtResource("take_blade_3")}, {"duration": 1.10, "texture": ExtResource("take_blade_4")}, {"duration": 0.90, "texture": ExtResource("take_blade_5")}, {"duration": 0.70, "texture": ExtResource("take_blade_6")}, {"duration": 0.70, "texture": ExtResource("take_blade_7")}, {"duration": 0.90, "texture": ExtResource("take_blade_8")}, {"duration": 1.40, "texture": ExtResource("take_blade_9")}],
+"loop": false,
+"name": &"take_blade",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("throw_blade_1")}, {"duration": 0.90, "texture": ExtResource("throw_blade_2")}, {"duration": 0.50, "texture": ExtResource("throw_blade_3")}, {"duration": 0.50, "texture": ExtResource("throw_blade_4")}, {"duration": 1.10, "texture": ExtResource("throw_blade_5")}, {"duration": 0.90, "texture": ExtResource("throw_blade_6")}, {"duration": 0.70, "texture": ExtResource("throw_blade_7")}, {"duration": 0.80, "texture": ExtResource("throw_blade_8")}],
+"loop": false,
+"name": &"throw_blade",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_back_1")}, {"duration": 2.00, "texture": ExtResource("stand_back_2")}, {"duration": 2.00, "texture": ExtResource("stand_back_3")}, {"duration": 2.00, "texture": ExtResource("stand_back_4")}, {"duration": 2.00, "texture": ExtResource("stand_back_5")}, {"duration": 2.00, "texture": ExtResource("stand_back_6")}, {"duration": 2.00, "texture": ExtResource("stand_back_7")}, {"duration": 2.00, "texture": ExtResource("stand_back_8")}, {"duration": 2.00, "texture": ExtResource("stand_back_9")}, {"duration": 2.00, "texture": ExtResource("stand_back_10")}],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("look_back_1")}, {"duration": 0.90, "texture": ExtResource("look_back_2")}, {"duration": 4.80, "texture": ExtResource("look_back_3")}, {"duration": 0.90, "texture": ExtResource("look_back_4")}, {"duration": 2.60, "texture": ExtResource("look_back_5")}, {"duration": 1.00, "texture": ExtResource("look_back_6")}, {"duration": 2.80, "texture": ExtResource("look_back_7")}],
+"loop": false,
+"name": &"look_back",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("look_back_left_1")}, {"duration": 0.90, "texture": ExtResource("look_back_left_2")}, {"duration": 4.80, "texture": ExtResource("look_back_left_3")}, {"duration": 0.90, "texture": ExtResource("look_back_left_4")}, {"duration": 2.60, "texture": ExtResource("look_back_left_5")}, {"duration": 1.00, "texture": ExtResource("look_back_left_6")}, {"duration": 2.80, "texture": ExtResource("look_back_left_7")}],
+"loop": false,
+"name": &"look_back_left",
+"speed": 10.0
+}]

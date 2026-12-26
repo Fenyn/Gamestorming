@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/props/FloatsOnWater.cs" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/foam.res" id="3"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/film_afloat.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/foam_line.res" id="5"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/film.tres" id="6"]
+
+[node name="TurningScum" type="Node3D"]
+script = ExtResource("1")
+LeavesPipes = true
+
+[node name="Scum" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.02, 0)
+script = ExtResource("2")
+
+[node name="Foam" type="MeshInstance3D" parent="Scum"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, -0, 0, 0, 1.25, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="FoamLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, -0, 0, 0, 0.7, 1.1, 0, 1.38)
+cast_shadow = 0
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("6")

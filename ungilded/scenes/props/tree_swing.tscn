@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+; The great tree of Swing hill, built by tools/art/outer/build_swing_tree.gd.
+
+[ext_resource type="Script" path="res://scripts/props/TreeProp.cs" id="1_treeprop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/trees/tree_giant_a.png" id="2_giant_a"]
+[ext_resource type="Shader" path="res://assets/shaders/tree_occluder.gdshader" id="6_occluder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/tree_swing.res" id="m_tree"]
+[ext_resource type="Material" path="res://assets/models/scenery/scenery_summer.tres" id="m_mat"]
+
+[node name="TreeSwing" type="Node3D"]
+script = ExtResource("1_treeprop")
+Variants = [ExtResource("2_giant_a")]
+PixelsPerTile = 32.0
+OccluderShader = ExtResource("6_occluder")
+Models = Array[Mesh]([ExtResource("m_tree")])
+ModelMaterial = ExtResource("m_mat")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+unique_name_in_owner = true

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; One look at the loft in the game: the party walks to each place and the view turns round at the window.
+
+[ext_resource type="Script" path="res://scripts/dev/WardMapSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/w4_loft_field.tscn" id="field"]
+
+[node name="WardLoftLook" type="Node"]
+script = ExtResource("spike")
+FieldScene = ExtResource("field")
+Places = PackedStringArray("loft_bucket", "loft_post", "loft_window", "loft_hatch")
+PlaceTiles = Array[Vector2i]([Vector2i(82, 0), Vector2i(81, 0), Vector2i(80, 2), Vector2i(83, 2)])
+TurnedPlaces = PackedStringArray("loft_window")
+ShotDirectory = "res://dev_shots"

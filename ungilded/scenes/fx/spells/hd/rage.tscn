@@ -638,7 +638,7 @@ _data = {
 &"play": SubResource("Animation_esmwx")
 }
 
-[node name="Rage" type="Node3D" unique_id=1012057082 node_paths=PackedStringArray("Effect")]
+[node name="Rage" type="Node3D" unique_id=540062248 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_tp44a")
 Family = "rage"
 Effect = NodePath("Effect")
@@ -653,23 +653,23 @@ Veil = 0.6
 HoldAt = 0.23
 Lifetime = 2.6
 
-[node name="Effect" type="Node3D" parent="." unique_id=1681522633]
+[node name="Effect" type="Node3D" parent="." unique_id=1399839385]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=429008475]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1165459929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_tunm0")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_3cvil")
 
-[node name="Gather" type="MeshInstance3D" parent="Effect" unique_id=998022963]
+[node name="Gather" type="MeshInstance3D" parent="Effect" unique_id=1290817980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 material_override = SubResource("ShaderMaterial_j5lnd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_bfexr")
 
-[node name="Pull" type="GPUParticles3D" parent="Effect" unique_id=1068396041]
+[node name="Pull" type="GPUParticles3D" parent="Effect" unique_id=1828260555]
 material_override = SubResource("ShaderMaterial_8cnfx")
 emitting = false
 amount = 26
@@ -686,33 +686,33 @@ draw_pass_1 = SubResource("QuadMesh_t6ku1")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Burst" type="MeshInstance3D" parent="Effect" unique_id=1896657249]
+[node name="Burst" type="MeshInstance3D" parent="Effect" unique_id=392295044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 material_override = SubResource("ShaderMaterial_1m183")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_x3is3")
 
-[node name="Cracks" type="MeshInstance3D" parent="Effect" unique_id=1645280449]
+[node name="Cracks" type="MeshInstance3D" parent="Effect" unique_id=1100582009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_8y2rw")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_c2q6w")
 
-[node name="Aura" type="MeshInstance3D" parent="Effect" unique_id=1795214262]
+[node name="Aura" type="MeshInstance3D" parent="Effect" unique_id=160521066]
 material_override = SubResource("ShaderMaterial_v2t6p")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_ltyub")
 
-[node name="AuraFront" type="MeshInstance3D" parent="Effect" unique_id=1956934514]
+[node name="AuraFront" type="MeshInstance3D" parent="Effect" unique_id=602743329]
 material_override = SubResource("ShaderMaterial_ro5vd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_3pgh1")
 
-[node name="Rubble" type="GPUParticles3D" parent="Effect" unique_id=517725635]
+[node name="Rubble" type="GPUParticles3D" parent="Effect" unique_id=613580023]
 material_override = SubResource("ShaderMaterial_im15h")
 emitting = false
 amount = 16
@@ -728,7 +728,7 @@ draw_pass_1 = SubResource("QuadMesh_3dl3b")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=1309421411]
+[node name="Dust" type="GPUParticles3D" parent="Effect" unique_id=609697080]
 material_override = SubResource("ShaderMaterial_ycw36")
 emitting = false
 amount = 22
@@ -744,7 +744,7 @@ draw_pass_1 = SubResource("QuadMesh_wv5f3")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=1665173057]
+[node name="Embers" type="GPUParticles3D" parent="Effect" unique_id=546791966]
 material_override = SubResource("ShaderMaterial_43de2")
 emitting = false
 amount = 40
@@ -761,7 +761,7 @@ draw_pass_1 = SubResource("QuadMesh_uwfiw")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Steam" type="GPUParticles3D" parent="Effect" unique_id=1057031563]
+[node name="Steam" type="GPUParticles3D" parent="Effect" unique_id=428945534]
 material_override = SubResource("ShaderMaterial_1q3cv")
 emitting = false
 amount = 18
@@ -777,12 +777,12 @@ draw_pass_1 = SubResource("QuadMesh_at1xy")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Heat" type="OmniLight3D" parent="Effect" unique_id=1064812469]
+[node name="Heat" type="OmniLight3D" parent="Effect" unique_id=883721046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.4)
 light_color = Color(1, 0.1, 0.07, 1)
 light_energy = 0.0
 omni_range = 3.8
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=163785572]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=919855530]
 libraries/ = SubResource("AnimationLibrary_kr0m3")

@@ -20,8 +20,17 @@ public partial class DevJumpMenu : CanvasLayer
     [Export(PropertyHint.File, "*.tscn")] public string BrawlRoomScenePath { get; set; } = "";
     [Export] public Button BrawlRoomButton { get; set; } = null!;
 
+    /// <summary>Models or sprites for the scenery of the maps built from now on.</summary>
+    [Export] public Button SceneryButton { get; set; } = null!;
+
     /// <summary>A hidden button each beat's entry is copied from.</summary>
     [Export] public Button? BeatTemplate { get; set; }
+
+    /// <summary>The outer world's maps, by screen id, and the name on each one's button. The party starts at the map's exit A.</summary>
+    [Export] public Godot.Collections.Dictionary<string, string> OuterMaps { get; set; } = new();
+
+    /// <summary>Starts inside the lower ward, one for each story step.</summary>
+    [Export] public Godot.Collections.Array<WardJump> WardJumps { get; set; } = new();
 
     public bool IsOpen => Visible;
 
@@ -74,6 +83,8 @@ public partial class DevJumpMenu : CanvasLayer
         _title = GetNode<Button>("%Title");
         _title.Pressed += () => Jump(null);
         SpellRangeButton.Pressed += () => OpenScene(SpellRangeScenePath);
+        SceneryButton.ButtonPressed = Props.SceneryCatalog.On;
+        SceneryButton.Toggled += on => Props.SceneryCatalog.On = on;
         BrawlRoomButton.Pressed += () => OpenScene(BrawlRoomScenePath);
         Hide();
     }
@@ -145,23 +156,39 @@ public partial class DevJumpMenu : CanvasLayer
         for (int i = 0; i < director.Beats.Count; i++)
         {
             // The menu opens Story mode.
+            var opening = director.StartsInLowerWard ? PrologueOpening.LowerWard : PrologueOpening.Sewer;
             if (director.Beats[i].TutorialOnly) continue;
             int beat = i;
-            var button = (Button)BeatTemplate.Duplicate();
-            button.Text = $"{i}  {Label(director.Beats[i])}";
-            button.Visible = true;
-            button.Pressed += () => Jump(beat);
-            _entries.AddChild(button);
+            if (director.Beats[i].CountsSteps)
+            {
+                foreach (var start in WardJumps) AddEntry($"Ward  {start.Label}", () => Jump(beat, ward: start));
+                continue;
+            }
+            // The other start's beats, and the one that only ends the ward.
+            if (director.Beats[i].Opening != PrologueOpening.Either && (director.Beats[i].Opening != opening || director.Beats[i].EndsField)) continue;
+            AddEntry($"{i}  {Label(director.Beats[i])}", () => Jump(beat));
+            if (!director.Beats[i].OutsideWalls) continue;
+            foreach (var (screen, name) in OuterMaps) AddEntry($"Map  {name}", () => Jump(beat, screen));
         }
         director.Free();
         return true;
     }
 
-    private static string Label(PrologueBeat beat) =>
-        beat.Kind == BeatKind.Encounter ? $"Encounter {beat.Encounter}" : beat.Sequence?.Id ?? beat.Describe();
+    private void AddEntry(string text, System.Action pressed)
+    {
+        var button = (Button)BeatTemplate!.Duplicate();
+        button.Text = text;
+        button.Visible = true;
+        button.Pressed += pressed;
+        _entries.AddChild(button);
+    }
 
-    /// <summary>Load the title (null) or a fresh Prologue that starts at <paramref name="beat"/>.</summary>
-    private void Jump(int? beat)
+    private static string Label(PrologueBeat beat) =>
+        beat.OutsideWalls ? "Outer world" : beat.Picture != null ? "Ridge" : beat.Kind == BeatKind.Encounter ? $"Encounter {beat.Encounter}" : beat.Sequence?.Id ?? beat.Describe();
+
+    /// <summary>Load the title (null) or a fresh Prologue that starts at <paramref name="beat"/>, on the outer map
+    /// <paramref name="screen"/> when one is named, or at a step of the lower ward.</summary>
+    private void Jump(int? beat, string screen = "", WardJump? ward = null)
     {
         _pausedBefore = false;
         _focusBefore = null;
@@ -174,6 +201,14 @@ public partial class DevJumpMenu : CanvasLayer
         }
         var director = _prologue!.Instantiate<PrologueDirector>();
         director.StartBeat = start;
+        if (ward != null) (director.StartSteps, director.StartPlace) = (ward.Done, ward.Place(director.Beats[start].StartScreen));
+        if (screen.Length > 0)
+        {
+            var there = (PrologueBeat)director.Beats[start].Duplicate();
+            (there.StartScreen, there.StartExit, there.PartyAsleep) = (screen, "A", false);
+            director.Beats = director.Beats.Duplicate();
+            director.Beats[start] = there;
+        }
         GetTree().ChangeSceneToNode(director);
     }
 }

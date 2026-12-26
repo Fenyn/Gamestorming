@@ -91,8 +91,8 @@ public sealed partial class CombatLogSentence
             Save(saved.Groups["who"].Value, saved.Groups["result"].Value, detail.Roll);
             return;
         }
+        if (RolledSave(text, detail.Roll)) return;
         if (detail.Roll is { } roll) { Roll(roll); return; }
-        if (RolledSave(text)) return;
         if (Takes.Match(text) is { Success: true } takes)
         {
             Damage(takes.Groups["who"].Value, int.Parse(takes.Groups["amount"].Value), takes.Groups["type"].Value, detail.Damage);

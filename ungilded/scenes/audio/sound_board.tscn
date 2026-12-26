@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+; Autoload. The bank is written by tools/audio/build_sounds.py.
+
+[ext_resource type="Script" path="res://scripts/audio/SoundBoard.cs" id="1_board"]
+[ext_resource type="Script" path="res://scripts/audio/MusicDeck.cs" id="2_deck"]
+[ext_resource type="Script" path="res://scripts/audio/ButtonSounds.cs" id="3_buttons"]
+[ext_resource type="Resource" path="res://assets/audio/sound_bank.tres" id="4_bank"]
+
+[node name="SoundBoard" type="Node" node_paths=PackedStringArray("Scene", "Ambience", "Fight", "Jingle")]
+process_mode = 3
+script = ExtResource("1_board")
+Bank = ExtResource("4_bank")
+Scene = NodePath("Scene")
+Ambience = NodePath("Ambience")
+Fight = NodePath("Fight")
+Jingle = NodePath("Jingle")
+
+[node name="Scene" type="Node" parent="."]
+script = ExtResource("2_deck")
+
+[node name="Ambience" type="Node" parent="."]
+script = ExtResource("2_deck")
+Bus = &"Ambience"
+
+[node name="Fight" type="Node" parent="."]
+script = ExtResource("2_deck")
+
+[node name="Jingle" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Buttons" type="Node" parent="."]
+script = ExtResource("3_buttons")

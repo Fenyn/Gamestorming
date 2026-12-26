@@ -27,7 +27,7 @@ public partial class PrologueRunSpike
         _runner.HeroRescued += (fallen, rescuer, _) => _rescues.Add((_runner.CurrentEncounter, fallen, rescuer));
         _director.Dialogue.LineStarted += line =>
         {
-            if (_runner.ClosingLines?.Lines.LastOrDefault() is { } last && line.Text == last.Text) _hpAtClosing = _runner.Player!.Health.CurrentHP;
+            if (_runner.VictoryLines?.Lines.LastOrDefault() is { } last && line.Text == last.Text) _hpAtClosing = _runner.Player!.Health.CurrentHP;
         };
         _director.Finished += () => _hpAtEnd = _runner.Player!.Health.CurrentHP;
     }
@@ -53,7 +53,7 @@ public partial class PrologueRunSpike
         Check("both heroes carry the dying cap",
             _runner.Player?.Health.MaxDyingValue == _runner.Safety?.MaxDying && _runner.Friend?.Health.MaxDyingValue == _runner.Safety?.MaxDying
             && _runner.Safety?.MaxDying > 0);
-        Check($"Encounter 4's heal to full ran after the closing lines (HP {_hpAtClosing} at the last closing line, {_hpAtEnd} at the end)",
+        Check($"Encounter 4's heal to full ran after the victory lines (HP {_hpAtClosing} at the last victory line, {_hpAtEnd} at the end)",
             _hpAtClosing >= 0 && _hpAtClosing < _hpAtEnd && _hpAtEnd == _runner.Player?.Health.MaxHP);
     }
 }

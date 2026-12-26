@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Ungilded.World;
+
+/// <summary>The <see cref="WardMoment"/> that runs on the built floor of a <see cref="FieldSegment"/>, if any.</summary>
+public partial class FieldSegment
+{
+    private readonly List<WardMoment> _moments = new();
+    private WardMoment? _moment;
+
+    /// <summary>True while a moment runs in which the run cannot be saved.</summary>
+    public bool SavesBlocked => _moment is { BlocksSaves: true };
+
+    /// <summary>Start or end a moment as the steps say. With <paramref name="atOnce"/> everyone is in place already, as when a
+    /// save made in it is loaded.</summary>
+    private void RunMoment(bool atOnce)
+    {
+        var now = _moments.FirstOrDefault(moment => moment.IsOn(State));
+        if (now == _moment)
+        {
+            // Lines over the field put away what the follower holds.
+            Companion?.KeepPost();
+            return;
+        }
+        _moment = now;
+        foreach (var person in _people.Values) person.Unpose();
+        if (Companion is { Posted: true } back)
+        {
+            back.LeavePost();
+            back.CatchUp();
+        }
+        if (now == null) return;
+        foreach (var mark in now.Poses)
+            foreach (var person in _people.Values.Where(p => p.PersonId == mark.PersonId))
+                person.Pose(mark.GlobalPosition, mark.Facing, mark.Clip, atOnce);
+        PoseCompanion(atOnce);
+    }
+
+    private void PoseCompanion(bool atOnce)
+    {
+        if (Companion is { } friend && _moment?.Poses.FirstOrDefault(mark => mark.PersonId == friend.HeroId) is { } mark)
+            friend.Post(mark.GlobalPosition, mark.Facing, mark.Clip, atOnce);
+    }
+}

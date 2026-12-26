@@ -41,6 +41,7 @@ public partial class PrologueEncounterRunner
         Friend = PrologueCast.BuildFriend();
         Clock.Reset();
         _kitAtStart.Clear();
+        _levels.Clear();
         TreatWoundsResolver.ResetImmunities();
         BattleMedicineAction.ResetImmunities();
     }

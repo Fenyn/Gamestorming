@@ -160,50 +160,50 @@ _data = {
 &"play": SubResource("Animation_tuddi")
 }
 
-[node name="QuillBolt" type="Node3D" unique_id=1549594360 node_paths=PackedStringArray("Animation")]
+[node name="QuillBolt" type="Node3D" unique_id=980087728 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_yvmn3")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1967656668]
+[node name="Effect" type="Node3D" parent="." unique_id=861504090]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=321451257]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1336164503]
 
-[node name="Quill0" type="MeshInstance3D" parent="Effect/Head0" unique_id=712454738]
+[node name="Quill0" type="MeshInstance3D" parent="Effect/Head0" unique_id=1925496730]
 material_override = SubResource("ShaderMaterial_hb2p8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_ho4f4")
 
-[node name="Quill1" type="MeshInstance3D" parent="Effect/Head0" unique_id=478395206]
+[node name="Quill1" type="MeshInstance3D" parent="Effect/Head0" unique_id=415490412]
 material_override = SubResource("ShaderMaterial_0r4yn")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8mpbj")
 
-[node name="Quill2" type="MeshInstance3D" parent="Effect/Head0" unique_id=250727488]
+[node name="Quill2" type="MeshInstance3D" parent="Effect/Head0" unique_id=1472000608]
 material_override = SubResource("ShaderMaterial_6hdd3")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_u0qbg")
 
-[node name="Quill3" type="MeshInstance3D" parent="Effect/Head0" unique_id=305909080]
+[node name="Quill3" type="MeshInstance3D" parent="Effect/Head0" unique_id=1339417802]
 material_override = SubResource("ShaderMaterial_qbea8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_4sgml")
 
-[node name="Quill4" type="MeshInstance3D" parent="Effect/Head0" unique_id=1319384638]
+[node name="Quill4" type="MeshInstance3D" parent="Effect/Head0" unique_id=1381895696]
 material_override = SubResource("ShaderMaterial_1vku7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_naxpr")
 
-[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=1400173772]
+[node name="Head0Tail" type="MeshInstance3D" parent="Effect/Head0" unique_id=1169268921]
 material_override = SubResource("ShaderMaterial_q3nqq")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_2reyw")
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=862791929]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1343344680]
 libraries/ = SubResource("AnimationLibrary_3kdyn")

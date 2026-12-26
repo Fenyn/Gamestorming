@@ -89,6 +89,9 @@ public sealed record MapThemeDefinition
     /// <summary>Per-surface colours. Surfaces with no entry fall back to <see cref="FallbackTop"/>/<see cref="FallbackWall"/>.</summary>
     public required IReadOnlyDictionary<SurfaceType, MapSurfaceStyle> Surfaces { get; init; }
 
+    /// <summary>Dirt laid over the ground of one map, by the map's id: a picture of the whole map, <see cref="TilePx"/> pixels a tile.</summary>
+    public IReadOnlyDictionary<string, string> GroundOverlays { get; init; } = new Dictionary<string, string>();
+
     /// <summary>
     /// World Y units per corner-height unit. 0.125 puts one elevation
     /// (<see cref="PF2e.Grid.TileCornerHeights.UnitsPerElevation"/> = 4 units) at 0.5 m, which is the
@@ -169,6 +172,9 @@ public sealed record MapThemeDefinition
     /// <summary>Colour of the top-face lattice.</summary>
     public MapColor TopGridLineColor { get; init; } = new(0f, 0f, 0f, 0.4f);
 
+    /// <summary>Water of a walked field, thin at the shore and over deep ground; null uses the water style's own colour.</summary>
+    public (MapColor Shallow, MapColor Deep)? FieldWater { get; init; }
+
     /// <summary>The full style entry for a surface, or null when the theme has none (callers then
     /// fall back to <see cref="FallbackTop"/>/<see cref="FallbackWall"/> via the colour accessors).</summary>
     public MapSurfaceStyle? Style(SurfaceType surface) =>
@@ -197,6 +203,7 @@ public static class MapThemes
         BiomeId = "forest",
         DisplayName = "Woodland",
         TilePx = 64,
+        FieldWater = (new(0.16f, 0.4f, 0.42f), new(0.07f, 0.24f, 0.33f)),
         // FFT tiles carry no drawn lattice; a faint one keeps squares countable.
         TopGridLineColor = new(0f, 0f, 0f, 0.14f),
         // A faint warm lip on every ledge instead of a dark one, as on FFT's block tops. Stronger
@@ -309,6 +316,13 @@ public static class MapThemes
         {
             [Forest.BiomeId] = Forest,
             [Sewer.BiomeId] = Sewer,
+            [RoomThemes.Cave.BiomeId] = RoomThemes.Cave,
+            [RoomThemes.Snow.BiomeId] = RoomThemes.Snow,
+            [RoomThemes.Crypt.BiomeId] = RoomThemes.Crypt,
+            [RoomThemes.Swamp.BiomeId] = RoomThemes.Swamp,
+            [RoomThemes.Desert.BiomeId] = RoomThemes.Desert,
+            [RoomThemes.Tomb.BiomeId] = RoomThemes.Tomb,
+            [WardTheme.Ward.BiomeId] = WardTheme.Ward,
         };
 
     /// <summary>

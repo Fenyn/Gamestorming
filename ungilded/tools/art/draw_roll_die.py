@@ -1,6 +1,7 @@
 """Draws the roll panel's d20 (assets/ui/roll_die.png) from code: an icosahedron turned in 3D, one palette index per
 pixel, checked against the hex list. Each palette takes three rows of ten 40 px cells: the tumble, faces 1 to 10 and
-faces 11 to 20. RollDie reads the palettes in this order. python tools/art/draw_roll_die.py"""
+faces 11 to 20. An eleventh column holds the blank face and under it the digits 0 to 9 and a minus, five to a line, for
+a total. RollDie reads the palettes in this order. python tools/art/draw_roll_die.py"""
 import math, os
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -76,7 +77,7 @@ def stamp(img,num,cx,cy,font,ix,bold=0):
 def face(num,size,pal):
     img,S,own=render(REST,size); a,b,d=F[0]
     cx=sum(S[q][0] for q in(a,b,d))/3; cy=sum(S[q][1] for q in(a,b,d))/3
-    stamp(img,num,cx+.5,cy+.8,D57,8,1)
+    if num: stamp(img,num,cx+.5,cy+.8,D57,8,1)
     if num in(6,9):
         for i in range(5): img[round(cy+.8)+5][round(cx-2)+i]=8
     if pal=='cracked':
@@ -98,10 +99,13 @@ def paint(img,pal,im,ox,oy):
             if v:
                 h=PAL[pal][v]; im.putpixel((ox+x,oy+y),tuple(int(h[k:k+2],16) for k in(1,3,5))+(255,))
 if __name__=='__main__':
-    size=40; im=Image.new('RGBA',(size*10,size*3*len(PAL)))
+    size=40; im=Image.new('RGBA',(size*11,size*3*len(PAL)))
     for p,pal in enumerate(PAL):
         top=p*size*3
         for i in range(TUMBLE): paint(tumble(i,size),pal,im,i*size,top)
+        paint(face(None,size,pal),pal,im,size*10,top)
+        for d in range(11):
+            g=[[0]*8 for _ in range(8)]; stamp(g,0,3,3.5,[D57[d] if d<10 else '     |     |     |#####|     |     |     '],8,1); paint(g,pal,im,size*10+d%5*8,top+size+d//5*8)
         for n in range(1,21): paint(face(n,size,pal),pal,im,((n-1)%10)*size,top+size*(1+(n-1)//10))
     ok={tuple(int(h[k:k+2],16) for k in(1,3,5)) for pal in PAL.values() for h in pal[1:]}
     seen=set(im.get_flattened_data()); bad={p[:3] for p in seen if p[3]}-ok

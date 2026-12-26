@@ -12,6 +12,9 @@ public partial class CutsceneSet
     /// <summary>The actor that speaks each speaker's lines: "The Player" to "player".</summary>
     [Export] public Godot.Collections.Dictionary<string, StringName> Speakers { get; set; } = new();
 
+    /// <summary>The actors glow with the accessories their speakers carry or wear.</summary>
+    [Export] public bool ShowsAccessories { get; set; } = true;
+
     /// <summary>One-shot splash, spawned under a walking actor that steps onto a wet tile.</summary>
     [Export] public PackedScene? SplashScene { get; set; }
 

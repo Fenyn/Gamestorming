@@ -25,6 +25,11 @@ public partial class PartyFigure : Control
     [Export] public float PopGap { get; set; }
     [Export] public float PopRise { get; set; }
     [Export] public float PopSeconds { get; set; }
+    /// <summary>How long an outcome in words stays before it fades.</summary>
+    [Export] public float PopHoldSeconds { get; set; }
+    /// <summary>How high a change makes the figure hop, in sprite pixels, and how bright it flashes.</summary>
+    [Export] public float HopPixels { get; set; }
+    [Export] public float Flash { get; set; }
 
     public event Action? Hovered;
     public event Action? Clicked;
@@ -32,7 +37,7 @@ public partial class PartyFigure : Control
     private AnimatedSprite2D _body = null!;
     private Control _hit = null!;
     private Label _pop = null!;
-    private Tween? _swap, _popping;
+    private Tween? _swap, _popping, _entering, _reacting;
     private FigureSpot _spot;
 
     public ICharacter Hero { get; private set; } = null!;
@@ -85,6 +90,8 @@ public partial class PartyFigure : Control
     {
         _spot = spot;
         _swap?.Kill();
+        _entering?.Kill();
+        Modulate = Colors.White;
         float scale = spot.Scale * (Downed ? DownedScale : 1f);
         var reach = (Downed ? DownedPixels : StandingPixels) * scale;
         (_hit.Size, _hit.Position) = (reach, new Vector2(-reach.X / 2, -reach.Y));
@@ -106,10 +113,48 @@ public partial class PartyFigure : Control
         _swap.TweenProperty(Plate, "modulate", clear, SwapSeconds);
     }
 
+    /// <summary>Come in from the right, after <paramref name="turn"/> others.</summary>
+    public void Enter(int turn)
+    {
+        _entering?.Kill();
+        float seconds = MenuMotion.Seconds(this, "slide"), wait = turn * MenuMotion.Seconds(this, "stagger");
+        Position = _spot.Feet + new Vector2(MenuMotion.Pixels(this, "figure_pixels"), 0);
+        Modulate = Colors.Transparent;
+        _entering = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        _entering.TweenProperty(this, "position", _spot.Feet, seconds).SetDelay(wait);
+        _entering.TweenProperty(this, "modulate", Colors.White, seconds).SetDelay(wait);
+    }
+
+    /// <summary>A short hop and a flash, for a change to this hero.</summary>
+    public void React()
+    {
+        _reacting?.Kill();
+        float up = MenuMotion.Seconds(this, "hop_up"), down = MenuMotion.Seconds(this, "hop_down");
+        SelfFlash(Flash);
+        _reacting = CreateTween();
+        _reacting.TweenProperty(_body, "position:y", -HopPixels * _spot.Scale, up).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _reacting.TweenProperty(_body, "position:y", 0f, down).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        _reacting.Parallel().TweenMethod(Callable.From<float>(SelfFlash), Flash, 1f, down);
+    }
+
+    /// <summary>The hop, with motes of light rising around the hero.</summary>
+    public void Celebrate()
+    {
+        React();
+        var motes = GetNode<CpuParticles2D>("%Motes");
+        motes.Scale = _body.Scale;
+        motes.Restart();
+    }
+
+    private void SelfFlash(float light) => _body.SelfModulate = new Color(light, light, light);
+
     /// <summary>Raise <paramref name="text"/> above the figure's own head, inside the screen.</summary>
-    public void Pop(string text)
+    /// <param name="bad">Red, for HP lost or a check that failed.</param>
+    /// <param name="hold">Stay for <see cref="PopHoldSeconds"/>, or until <see cref="ClearPop"/>.</param>
+    public void Pop(string text, bool bad = false, bool hold = false)
     {
         _popping?.Kill();
+        _pop.ThemeTypeVariation = bad ? ThemeNames.PartyPopBad : ThemeNames.PartyPop;
         _pop.Text = text;
         _pop.Modulate = Colors.White;
         _pop.ResetSize();
@@ -120,7 +165,14 @@ public partial class PartyFigure : Control
         _pop.Show();
         _popping = CreateTween();
         _popping.TweenProperty(_pop, "position", above, PopSeconds).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+        if (hold) _popping.TweenInterval(PopHoldSeconds);
         _popping.TweenProperty(_pop, "modulate:a", 0f, PopSeconds / 2);
         _popping.TweenCallback(Callable.From(_pop.Hide));
+    }
+
+    public void ClearPop()
+    {
+        _popping?.Kill();
+        _pop.Hide();
     }
 }

@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using PF2e;
+using PF2e.MapGen;
+using PF2e.MapGen.Dungeons;
+using PF2e.Utilities;
+using Ungilded.Autoload;
+using Ungilded.Presets;
+
+namespace Ungilded.Freeplay;
+
+/// <summary>The rules of a run through a dungeon. Using a place in a room makes it the run's current node, so everything that
+/// asks for a shop, a camp or a fight works as it did on the route.</summary>
+public sealed partial class FreeplaySession
+{
+    /// <summary>Rest points of a long rest at a camp and anywhere else.</summary>
+    private const int CampRestPoints = 1, OpenRestPoints = 2;
+
+    public void StartDungeon(int seed, int floors, int rooms)
+    {
+        if (Progress.Run != null) throw new InvalidOperationException("An expedition is already active.");
+        PrepareBuilds();
+        Progress.Run = FreeplayRun.StartDungeon(Progress, seed, floors, rooms);
+        Rebuild();
+        Capture();
+        Notice = "";
+    }
+
+    /// <summary>A run that can't go on, from before the dungeons or from rooms that have changed since, ends as a return.</summary>
+    public bool ReturnOldRun()
+    {
+        if (Progress.Run is not { Defeated: false } run || run.Dungeon is { } dungeon && dungeon.Stands()) return false;
+        run.Drafts.Clear();
+        Bank(80, 2 + run.Gold / 25);
+        Close("Returned");
+        return true;
+    }
+
+    /// <summary>The party goes into a room by one of its exits.</summary>
+    public void EnterRoom(int floor, int room, string exit, DungeonKit kit)
+    {
+        var dungeon = Run.Dungeon!;
+        (dungeon.Floor, dungeon.Room, dungeon.Door) = (floor, room, exit);
+        var state = dungeon.Here;
+        var data = dungeon.CurrentRoom;
+        var rng = new Random(FreeplayRun.Mix(data.Seed, state.Visits, 31));
+        bool first = !state.Seen;
+        List<string> Roll(int budget, string boss)
+        {
+            var layout = data.Build();
+            bool deep = Enumerable.Range(0, layout.Width * layout.Height).Any(i => layout.Holds(i % layout.Width, i / layout.Width, SquareFeature.DeepWater));
+            return DungeonFights.Roll(DataManager.Instance, data.BiomeId, budget, Run.Threat, boss, rng, deep);
+        }
+        state.Seen = true;
+        state.Visits++;
+        if (first)
+        {
+            var time = TimeSpan.FromMinutes(kit.RoomMinutes);
+            AdvanceClock(time);
+            AdvanceEquipmentTime(time);
+            if (data.MonsterXp > 0)
+                state.Foes = Roll(data.MonsterXp, data.Role == DungeonRole.Boss ? BossOf(data) : "");
+        }
+        else if (state.Foes.Count == 0 && data.Role is DungeonRole.Fight or DungeonRole.Treasure && rng.NextDouble() < kit.WandererChance + dungeon.Noise * kit.NoiseChance)
+        {
+            state.Foes = Roll(EncounterXPCalculator.GetDifficultyBudget(PF2e.Data.EncounterDifficulty.Trivial, Heroes.Count), "");
+            dungeon.Noise = 0;
+        }
+        DealFinds();
+        Capture();
+    }
+
+    private static string BossOf(DungeonRoom room) => room.Seed % 2 == 0 ? "iron" : "wild";
+
+    /// <summary>Make a place in the room the run's current node.</summary>
+    public void Use(FreeplayNodeKind kind)
+    {
+        var dungeon = Run.Dungeon!;
+        var room = dungeon.CurrentRoom;
+        Run.Current = new(dungeon.NodeId, kind, 0, room.BiomeId, BossOf(room));
+        bool fight = kind is FreeplayNodeKind.Battle or FreeplayNodeKind.Boss;
+        Run.CurrentResolved = !fight;
+        Notice = string.Join(" · ", ArriveWithSpells());
+        Capture();
+    }
+
+    /// <summary>The party meets the monsters of the room.</summary>
+    public void Meet(Vector2Int party, Vector2Int foes)
+    {
+        var dungeon = Run.Dungeon!;
+        (dungeon.FightAt, dungeon.FoesAt) = (party, foes);
+        bool boss = dungeon.CurrentRoom.Role == DungeonRole.Boss && !dungeon.Here.Cleared;
+        Use(boss ? FreeplayNodeKind.Boss : FreeplayNodeKind.Battle);
+    }
+
+    /// <summary>The monsters of the room are gone for good.</summary>
+    private void ClearRoom()
+    {
+        if (Run.Dungeon is not { } dungeon) return;
+        var state = dungeon.Here;
+        state.Cleared = true;
+        state.Wins++;
+        state.Foes.Clear();
+    }
+
+    /// <summary>Open the room's treasure and return what was in it.</summary>
+    public string OpenTreasure()
+    {
+        var state = Run.Dungeon!.Here;
+        if (state.Looted) return "";
+        state.Looted = true;
+        Use(FreeplayNodeKind.Treasure);
+        int gold = 15 + Run.Threat * 5;
+        Run.Gold += gold;
+        Notice = $"{gold} gold";
+        UnlockBlueprint();
+        string found = Notice;
+        Continue();
+        Capture();
+        return found;
+    }
+
+    /// <summary>One look for a secret door. The best of the party's Perception checks counts.</summary>
+    public bool Search(int link, int dc)
+    {
+        var dungeon = Run.Dungeon!;
+        var rng = new Random(FreeplayRun.Mix(dungeon.CurrentRoom.Seed, dungeon.Here.Visits, link));
+        bool found = Heroes.Where(CanAct).ToList().Any(hero => rng.Next(1, 21) + StatsCalculator.CalculatePerception(hero) >= dc);
+        if (found) dungeon.Find(dungeon.Floor, link);
+        return found;
+    }
+
+    private void CountRest(bool campsite)
+    {
+        if (Run.Dungeon is { } dungeon) dungeon.RestPoints += campsite ? CampRestPoints : OpenRestPoints;
+    }
+}

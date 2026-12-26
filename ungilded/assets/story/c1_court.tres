@@ -1,0 +1,1847 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The court in Aurenthal, at night. Full length, to be judged for pacing in the game.
+; Before l01: the chamber is cold, lit only by dying embers. The Magistrate stands with his back to the room and looks out at the
+; smog. The guard brings the Player in, hands bound.
+; Between l02 and l03: the Player stays silent, head down. The Magistrate whirls around.
+; Between l09 and l10: the Magistrate turns on the Player. After l10 the Player shakes.
+; Between l14 and l15: the guard leaves. The Magistrate goes to a table with the Player's things on it, and picks up the blade. It is
+; the Father's dagger from the sewer, not the Player's sword.
+; Between l17 and l18: he throws the dagger back on the table and paces.
+; Between l20 and l21: guards come in behind the Player to take him out.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="stage_EmoteCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="stage_FaceCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/HideCue.cs" id="stage_HideCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PairCue.cs" id="stage_PairCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PieceCue.cs" id="stage_PieceCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PlaceCue.cs" id="stage_PlaceCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PoseCue.cs" id="stage_PoseCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PoseMark.cs" id="stage_PoseMark"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/QuakeCue.cs" id="stage_QuakeCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="stage_ShotCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/SoundCue.cs" id="stage_SoundCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="stage_StageCue"]
+[ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="stage_TextPlacement"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/WalkCue.cs" id="stage_WalkCue"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/rooms/court_room.tscn" id="stage_set"]
+[ext_resource type="AudioStream" path="res://assets/audio/cup_clink.tres" id="stage_clink"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_footstep_wood_001_20.ogg" id="stage_snd_kimpact_footstep_wood_001_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_footstep_wood_002_20.ogg" id="stage_snd_kimpact_footstep_wood_002_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_footstep_wood_003_20.ogg" id="stage_snd_kimpact_footstep_wood_003_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactmetal_light_000_20.ogg" id="stage_snd_kimpact_impactmetal_light_000_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactmetal_light_001_20.ogg" id="stage_snd_kimpact_impactmetal_light_001_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactmetal_light_003_20.ogg" id="stage_snd_kimpact_impactmetal_light_003_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactmetal_light_004_20.ogg" id="stage_snd_kimpact_impactmetal_light_004_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactmetal_medium_001_20.ogg" id="stage_snd_kimpact_impactmetal_medium_001_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactpunch_heavy_001_20.ogg" id="stage_snd_kimpact_impactpunch_heavy_001_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactsoft_heavy_001_20.ogg" id="stage_snd_kimpact_impactsoft_heavy_001_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/krpg_bookflip2_20.ogg" id="stage_snd_krpg_bookflip2_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/krpg_dooropen_1_20.ogg" id="stage_snd_krpg_dooropen_1_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lock_lockeddoorhandlejiggle_20.ogg" id="stage_snd_lock_lockeddoorhandlejiggle_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/metal_metal_slam_01_20.ogg" id="stage_snd_metal_metal_slam_01_20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/metal_wood_misc_08_12.ogg" id="stage_snd_metal_wood_misc_08_12"]
+
+[sub_resource type="Resource" id="place_0"]
+script = ExtResource("stage_TextPlacement")
+Spot = 7
+MaxWidth = 0.62
+ShowPortrait = true
+
+[sub_resource type="Resource" id="cue_l01_01"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"magistrate"
+Tile = Vector2i(6, 1)
+Facing = Vector2i(1, 0)
+Offset = Vector2(0, -0.5)
+
+[sub_resource type="Resource" id="cue_l01_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"stand_back"
+
+[sub_resource type="Resource" id="cue_l01_03"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"clerk"
+Tile = Vector2i(1, 5)
+Facing = Vector2i(1, 0)
+Offset = Vector2(0.3, -0.4)
+
+[sub_resource type="Resource" id="cue_l01_04"]
+script = ExtResource("stage_PoseCue")
+Actor = &"clerk"
+Clip = &"write"
+
+[sub_resource type="Resource" id="cue_l01_05"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Quill"
+Show = false
+
+[sub_resource type="Resource" id="cue_l01_06"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"post_one"
+Tile = Vector2i(4, 4)
+Facing = Vector2i(1, 0)
+Offset = Vector2(-0.2, 0.05)
+
+[sub_resource type="Resource" id="cue_l01_07"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"post_two"
+Tile = Vector2i(0, 5)
+Facing = Vector2i(1, 0)
+Offset = Vector2(0.25, 0.1)
+
+[sub_resource type="Resource" id="cue_l01_08"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"guard_two"
+Tile = Vector2i(-1, 6)
+Facing = Vector2i(1, 0)
+Offset = Vector2(-0.2, 0.3)
+
+[sub_resource type="Resource" id="cue_l01_09"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"player_bound"
+Tile = Vector2i(-2, 6)
+Facing = Vector2i(1, 0)
+Offset = Vector2(-0.025, 0.29)
+
+[sub_resource type="Resource" id="cue_l01_10"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"guard"
+Tile = Vector2i(-3, 6)
+Facing = Vector2i(1, 0)
+Offset = Vector2(-0.128, 0.29)
+
+[sub_resource type="Resource" id="cue_l01_11"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.2, 3.4)
+Height = 1.2
+Yaw = 0
+Pitch = 19
+Distance = 14.6
+Seconds = 0
+Shift = Vector2(0, -0.847)
+
+[sub_resource type="Resource" id="cue_l01_12"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.7, 3.5)
+Height = 1.2
+Yaw = 0
+Pitch = 19
+Distance = 13.8
+Seconds = 2.4
+Shift = Vector2(0, -0.8)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l01_13"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.1, 6)
+Height = 0.8
+Yaw = 40
+Pitch = 13
+Distance = 7.2
+Seconds = 0
+Shift = Vector2(0, -0.418)
+Delay = 1.8
+
+[sub_resource type="Resource" id="cue_l01_14"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorNorth"
+Turn = Vector3(0, -90, 0)
+Seconds = 0.3
+Delay = 2
+
+[sub_resource type="Resource" id="cue_l01_15"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorSouth"
+Turn = Vector3(0, 90, 0)
+Seconds = 0.3
+Delay = 2
+
+[sub_resource type="Resource" id="cue_l01_16"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorLight"
+Seconds = 0.3
+Delay = 2
+Energy = 9
+
+[sub_resource type="Resource" id="cue_l01_17"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_metal_metal_slam_01_20")
+Delay = 2
+
+[sub_resource type="Resource" id="cue_l01_18"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_metal_wood_misc_08_12")
+Delay = 2.12
+
+[sub_resource type="Resource" id="cue_l01_19"]
+script = ExtResource("stage_QuakeCue")
+Amplitude = 0.03
+Seconds = 0.35
+Dust = false
+Delay = 2.12
+
+[sub_resource type="Resource" id="cue_l01_20"]
+script = ExtResource("stage_PoseCue")
+Actor = &"clerk"
+Clip = &"stand"
+Delay = 2.2
+
+[sub_resource type="Resource" id="cue_l01_21"]
+script = ExtResource("stage_FaceCue")
+Actor = &"clerk"
+Delay = 2.3
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l01_22"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"clerk"
+Emote = 0
+Delay = 2.3
+
+[sub_resource type="Resource" id="cue_l01_23"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(1.2, 6.75), Vector2(3.6, 6.1), Vector2(8.2, 5.35), Vector2(8.9, 5)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.926
+Delay = 2.2
+
+[sub_resource type="Resource" id="cue_l01_24"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(1.86, 6.79)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.904
+Delay = 2.3
+
+[sub_resource type="Resource" id="cue_l01_25"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(1.18, 6.79)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.767
+Delay = 2.2
+
+[sub_resource type="Resource" id="cue_l01_26"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1, 6.1)
+Height = 0.8
+Yaw = 0
+Pitch = 14
+Distance = 5.4
+Seconds = 0
+Shift = Vector2(0, -0.313)
+Delay = 4.1
+
+[sub_resource type="Resource" id="cue_l01_27"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.4, 6.1)
+Height = 0.8
+Yaw = 0
+Pitch = 14
+Distance = 4.9
+Seconds = 1.6
+Shift = Vector2(0, -0.284)
+Delay = 4.15
+
+[sub_resource type="Resource" id="cue_l01_28"]
+script = ExtResource("stage_PairCue")
+Pair = &"shove_in"
+First = &"guard"
+Second = &"player_bound"
+Tile = Vector2i(1, 6)
+Offset = Vector2(-0.1, 0.29)
+Facing = Vector2i(1, 0)
+Seconds = 0.9
+Delay = 5
+
+[sub_resource type="Resource" id="cue_l01_29"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactsoft_heavy_001_20")
+Delay = 5.18
+
+[sub_resource type="Resource" id="cue_l01_30"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(3.2, 5.3)
+Height = 0.85
+Yaw = 8
+Pitch = 16
+Distance = 8.8
+Seconds = 0
+Shift = Vector2(0, -0.51)
+Delay = 6.05
+
+[sub_resource type="Resource" id="cue_l01_31"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.5, 5)
+Height = 0.85
+Yaw = -2
+Pitch = 17
+Distance = 9.4
+Seconds = 3.8
+Shift = Vector2(0, -0.545)
+Delay = 6.1
+
+[sub_resource type="Resource" id="cue_l01_32"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(3.2, 6.35), Vector2(6.5, 6)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1
+Delay = 5.97
+
+[sub_resource type="Resource" id="cue_l01_33"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(3.2, 6.45), Vector2(5.3, 6.35)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1
+Delay = 6.15
+
+[sub_resource type="Resource" id="cue_l01_34"]
+script = ExtResource("stage_StageCue")
+Delay = 9
+Wait = true
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_01"), SubResource("cue_l01_02"), SubResource("cue_l01_03"), SubResource("cue_l01_04"), SubResource("cue_l01_05"), SubResource("cue_l01_06"), SubResource("cue_l01_07"), SubResource("cue_l01_08"), SubResource("cue_l01_09"), SubResource("cue_l01_10"), SubResource("cue_l01_11"), SubResource("cue_l01_12"), SubResource("cue_l01_13"), SubResource("cue_l01_14"), SubResource("cue_l01_15"), SubResource("cue_l01_16"), SubResource("cue_l01_17"), SubResource("cue_l01_18"), SubResource("cue_l01_19"), SubResource("cue_l01_20"), SubResource("cue_l01_21"), SubResource("cue_l01_22"), SubResource("cue_l01_23"), SubResource("cue_l01_24"), SubResource("cue_l01_25"), SubResource("cue_l01_26"), SubResource("cue_l01_27"), SubResource("cue_l01_28"), SubResource("cue_l01_29"), SubResource("cue_l01_30"), SubResource("cue_l01_31"), SubResource("cue_l01_32"), SubResource("cue_l01_33"), SubResource("cue_l01_34")])
+Speaker = "The Guard"
+Text = "Sire, pray forgive the intrusion. We have a captive of interest. He was found wandering beyond the walls."
+
+[sub_resource type="Resource" id="cue_l02_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6, 1.6)
+Height = 1.42
+Yaw = 4
+Pitch = 13
+Distance = 6.2
+Seconds = 0
+Shift = Vector2(0, -0.15)
+
+[sub_resource type="Resource" id="cue_l02_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6, 1.5)
+Height = 1.42
+Yaw = 4
+Pitch = 13
+Distance = 5.6
+Seconds = 5
+Shift = Vector2(0, -0.15)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l02_03"]
+script = ExtResource("stage_FaceCue")
+Actor = &"clerk"
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="cue_l02_04"]
+script = ExtResource("stage_PoseCue")
+Actor = &"clerk"
+Clip = &"write"
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l02_01"), SubResource("cue_l02_02"), SubResource("cue_l02_03"), SubResource("cue_l02_04")])
+Speaker = "The Magistrate"
+Text = "By what dark path did you slip the Gates, whelp? Speak, or your silence shall be the ink that writes your sentence."
+
+[sub_resource type="Resource" id="cue_l03_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.05, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 6.2
+Seconds = 0
+Shift = Vector2(0, -0.36)
+
+[sub_resource type="Resource" id="cue_l03_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.05, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 5.9
+Seconds = 1.8
+Shift = Vector2(0, -0.342)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l03_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(6.36, 6.02)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.667
+KeepFacing = true
+Delay = 0.6
+
+[sub_resource type="Resource" id="cue_l03_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6, 1.8)
+Height = 1.4
+Yaw = 3
+Pitch = 12
+Distance = 6.6
+Seconds = 0
+Shift = Vector2(0, -0.15)
+Delay = 1.9
+
+[sub_resource type="Resource" id="cue_l03_05"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"stand"
+Delay = 2.2
+
+[sub_resource type="Resource" id="cue_l03_06"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Delay = 2.2
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l03_07"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(6.45, 1.35), Vector2(6.5, 1.95)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1
+Delay = 2.4
+
+[sub_resource type="Resource" id="cue_l03_08"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_footstep_wood_001_20")
+Delay = 3.3
+
+[sub_resource type="Resource" id="cue_l03_09"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"magistrate"
+Emote = 5
+Delay = 3.2
+
+[sub_resource type="Resource" id="cue_l03_10"]
+script = ExtResource("stage_StageCue")
+Delay = 3.5
+Wait = true
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l03_01"), SubResource("cue_l03_02"), SubResource("cue_l03_03"), SubResource("cue_l03_04"), SubResource("cue_l03_05"), SubResource("cue_l03_06"), SubResource("cue_l03_07"), SubResource("cue_l03_08"), SubResource("cue_l03_09"), SubResource("cue_l03_10")])
+Speaker = "The Magistrate"
+Text = "I command you, speak! Your silence serves only to sharpen the edge of my impatience."
+Emotion = 1
+
+[sub_resource type="Resource" id="cue_l04_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 6.1
+Seconds = 0
+Shift = Vector2(0, -0.354)
+
+[sub_resource type="Resource" id="cue_l04_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 5.8
+Seconds = 2
+Shift = Vector2(0, -0.336)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l04_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(9, 4.5)
+Height = 0.55
+Yaw = 4
+Pitch = 24
+Distance = 4.8
+Seconds = 0
+Shift = Vector2(0, -0.278)
+Delay = 2.1
+
+[sub_resource type="Resource" id="cue_l04_04o_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Map"
+Move = Vector3(-0.12, 0.3, 0)
+Turn = Vector3(0, -14, 0)
+Seconds = 0
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l04_04o_02"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Map"
+Seconds = 0.35
+Delay = 0.1
+
+[sub_resource type="Resource" id="cue_l04_04o_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_krpg_bookflip2_20")
+Delay = 0.15
+
+[sub_resource type="Resource" id="cue_l04_04m_01c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Map"
+Move = Vector3(0, 0.05, 0)
+Turn = Vector3(0, -6, 0)
+Seconds = 0
+
+[sub_resource type="Resource" id="cue_l04_04m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 2
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_04m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l04_04m_02c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Map"
+Seconds = 0.08
+
+[sub_resource type="Resource" id="cue_l04_04m_02c_02"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_krpg_bookflip2_20")
+
+[sub_resource type="Resource" id="cue_l04_04m_02"]
+script = ExtResource("stage_PoseMark")
+Frame = 3
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_04m_02c_01"), SubResource("cue_l04_04m_02c_02")])
+
+[sub_resource type="Resource" id="cue_l04_04"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard_two"
+Clip = &"lay"
+Delay = 2.2
+Otherwise = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_04o_01"), SubResource("cue_l04_04o_02"), SubResource("cue_l04_04o_03")])
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_04m_01"), SubResource("cue_l04_04m_02")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_01"), SubResource("cue_l04_02"), SubResource("cue_l04_03"), SubResource("cue_l04_04")])
+Speaker = "The Player"
+Text = "A map, my lord. We found a map and followed its paths."
+Emotion = 2
+
+[sub_resource type="Resource" id="cue_l05_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.85, 1.9)
+Height = 1.3
+Yaw = -2
+Pitch = 12
+Distance = 5.5
+Seconds = 0
+Shift = Vector2(0, -0.2)
+
+[sub_resource type="Resource" id="cue_l05_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.8, 1.9)
+Height = 1.3
+Yaw = -2
+Pitch = 12
+Distance = 5.2
+Seconds = 4
+Shift = Vector2(0, -0.2)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l05_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(6.1, 1.98)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.429
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l05_04"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"magistrate"
+Emote = 2
+Delay = 0.4
+
+[sub_resource type="Resource" id="cue_l05_05"]
+script = ExtResource("stage_StageCue")
+Delay = 0.7
+Wait = true
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l05_01"), SubResource("cue_l05_02"), SubResource("cue_l05_03"), SubResource("cue_l05_04"), SubResource("cue_l05_05")])
+Speaker = "The Magistrate"
+Text = "\"We\"? You traversed the wilds in the company of another?"
+Emotion = 13
+
+[sub_resource type="Resource" id="cue_l06_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.05, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 6
+Seconds = 0
+Shift = Vector2(0, -0.348)
+
+[sub_resource type="Resource" id="cue_l06_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.1, 5.6)
+Height = 0.72
+Yaw = -8
+Pitch = 14
+Distance = 5.7
+Seconds = 5
+Shift = Vector2(0, -0.331)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l06_01"), SubResource("cue_l06_02")])
+Speaker = "The Player"
+Text = "My friend, my lord. He was taken from me."
+Emotion = 4
+
+[sub_resource type="Resource" id="cue_l07_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(9.1, 4.4)
+Height = 0.6
+Yaw = 0
+Pitch = 22
+Distance = 4.6
+Seconds = 0
+Shift = Vector2(0, -0.267)
+
+[sub_resource type="Resource" id="cue_l07_02"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Map"
+
+[sub_resource type="Resource" id="cue_l07_03o_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Move = Vector3(0, 0.28, 0)
+Turn = Vector3(0, 20, 0)
+Seconds = 0
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l07_03o_02"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Seconds = 0.18
+Delay = 0.1
+
+[sub_resource type="Resource" id="cue_l07_03o_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_001_20")
+Delay = 0.24
+
+[sub_resource type="Resource" id="cue_l07_03m_01c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Move = Vector3(0, 0.05, 0)
+Turn = Vector3(0, 0, 0)
+Seconds = 0
+
+[sub_resource type="Resource" id="cue_l07_03m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 2
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l07_03m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l07_03m_02c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Seconds = 0.04
+
+[sub_resource type="Resource" id="cue_l07_03m_02c_02"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_001_20")
+Delay = 0.03
+
+[sub_resource type="Resource" id="cue_l07_03m_02"]
+script = ExtResource("stage_PoseMark")
+Frame = 3
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l07_03m_02c_01"), SubResource("cue_l07_03m_02c_02")])
+
+[sub_resource type="Resource" id="cue_l07_03"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard_two"
+Clip = &"lay"
+Delay = 0.5
+Otherwise = Array[ExtResource("stage_StageCue")]([SubResource("cue_l07_03o_01"), SubResource("cue_l07_03o_02"), SubResource("cue_l07_03o_03")])
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l07_03m_01"), SubResource("cue_l07_03m_02")])
+
+[sub_resource type="Resource" id="cue_l07_04"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Delay = 0.9
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="cue_l07_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.9, 1.9)
+Height = 1.25
+Yaw = 6
+Pitch = 11
+Distance = 5.6
+Seconds = 0
+Shift = Vector2(0, -0.325)
+Delay = 1.7
+
+[sub_resource type="Resource" id="cue_l07_06"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"magistrate"
+Emote = 3
+Delay = 1.9
+
+[sub_resource type="Resource" id="cue_l07_07"]
+script = ExtResource("stage_StageCue")
+Delay = 2.7
+Wait = true
+
+[sub_resource type="Resource" id="l07"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l07_01"), SubResource("cue_l07_02"), SubResource("cue_l07_03"), SubResource("cue_l07_04"), SubResource("cue_l07_05"), SubResource("cue_l07_06"), SubResource("cue_l07_07")])
+Speaker = "The Magistrate"
+Text = "And what of this companion?"
+
+[sub_resource type="Resource" id="cue_l08_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+
+[sub_resource type="Resource" id="cue_l08_02"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(5.45, 6.2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.02
+Delay = 0.3
+
+[sub_resource type="Resource" id="cue_l08_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(4.64, 1.98), Vector2(4.64, 2.75)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.111
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l08_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.25, 5.7)
+Height = 0.88
+Yaw = -8
+Pitch = 11
+Distance = 4.3
+Seconds = 0
+Shift = Vector2(0, -0.249)
+
+[sub_resource type="Resource" id="cue_l08_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.4, 5.7)
+Height = 0.93
+Yaw = -8
+Pitch = 10
+Distance = 3.6
+Seconds = 5
+Shift = Vector2(0, -0.209)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l08_06"]
+script = ExtResource("stage_StageCue")
+Delay = 0.6
+Wait = true
+
+[sub_resource type="Resource" id="l08"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l08_01"), SubResource("cue_l08_02"), SubResource("cue_l08_03"), SubResource("cue_l08_04"), SubResource("cue_l08_05"), SubResource("cue_l08_06")])
+Speaker = "The Guard"
+Text = "He lies in the lower dungeons, Sire. He bears a mark of corruption. The chirurgeons have taken great interest in him."
+
+[sub_resource type="Resource" id="cue_l09_01"]
+script = ExtResource("stage_FaceCue")
+Actor = &"player_bound"
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l09_02"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"player_bound"
+Emote = 1
+
+[sub_resource type="Resource" id="cue_l09_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(6.08, 6.12)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.909
+Delay = 0.25
+
+[sub_resource type="Resource" id="cue_l09_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.05, 5.6)
+Height = 0.85
+Yaw = 2
+Pitch = 14
+Distance = 5.7
+Seconds = 0
+Shift = Vector2(0, -0.331)
+
+[sub_resource type="Resource" id="cue_l09_05"]
+script = ExtResource("stage_StageCue")
+Delay = 0.8
+Wait = true
+
+[sub_resource type="Resource" id="cue_l09_06"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(5.7, 6.16)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.02
+Delay = 2.4
+
+[sub_resource type="Resource" id="cue_l09_07m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard"
+Clip = &"draw_raise"
+From = 2
+Still = true
+
+[sub_resource type="Resource" id="cue_l09_07m_01c_02"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_000_20")
+
+[sub_resource type="Resource" id="cue_l09_07m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 2
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l09_07m_01c_01"), SubResource("cue_l09_07m_01c_02")])
+
+[sub_resource type="Resource" id="cue_l09_07"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard"
+Clip = &"draw_raise"
+Delay = 2.75
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l09_07m_01")])
+
+[sub_resource type="Resource" id="cue_l09_08"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(6.5, 6.04)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.333
+KeepFacing = true
+Delay = 2.95
+
+[sub_resource type="Resource" id="l09"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l09_01"), SubResource("cue_l09_02"), SubResource("cue_l09_03"), SubResource("cue_l09_04"), SubResource("cue_l09_05"), SubResource("cue_l09_06"), SubResource("cue_l09_07"), SubResource("cue_l09_08")])
+Speaker = "The Player"
+Text = "Corruption? What have you done to him?"
+Emotion = 8
+
+[sub_resource type="Resource" id="cue_l10_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.8, 3.5)
+Height = 0.95
+Yaw = 0
+Pitch = 14
+Distance = 9.7
+Seconds = 0
+Shift = Vector2(0, -0.85)
+
+[sub_resource type="Resource" id="cue_l10_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"slam"
+Delay = 0.15
+
+[sub_resource type="Resource" id="cue_l10_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactpunch_heavy_001_20")
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_04"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_metal_wood_misc_08_12")
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_05"]
+script = ExtResource("stage_QuakeCue")
+Amplitude = 0.09
+Seconds = 0.55
+Dust = false
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_06"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.8, 3.4)
+Height = 0.95
+Yaw = 0
+Pitch = 14
+Distance = 9.1
+Seconds = 0.18
+Shift = Vector2(0, -0.8)
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_07"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DeskCandle"
+Move = Vector3(0.03, 0.09, 0)
+Turn = Vector3(0, 0, 9)
+Seconds = 0.07
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_08"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DeskCandle"
+Seconds = 0.3
+Delay = 0.525
+
+[sub_resource type="Resource" id="cue_l10_09"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DeskLight"
+Seconds = 0.05
+Delay = 0.425
+Energy = 0.5
+
+[sub_resource type="Resource" id="cue_l10_10"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DeskLight"
+Seconds = 1.3
+Delay = 0.775
+Energy = 2.4
+
+[sub_resource type="Resource" id="cue_l10_11"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Quill"
+Move = Vector3(-0.06, 0.2, 0)
+Turn = Vector3(0, 0, 20)
+Seconds = 0
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_12"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Quill"
+Move = Vector3(0.14, 0, 0.06)
+Turn = Vector3(0, 30, -70)
+Seconds = 0.2
+Delay = 0.455
+
+[sub_resource type="Resource" id="cue_l10_13"]
+script = ExtResource("stage_PoseCue")
+Actor = &"clerk"
+Clip = &"stand"
+Delay = 0.425
+
+[sub_resource type="Resource" id="cue_l10_14"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"magistrate"
+Emote = 5
+Delay = 0.475
+
+[sub_resource type="Resource" id="cue_l10_15"]
+script = ExtResource("stage_FaceCue")
+Actor = &"player_bound"
+Delay = 0.425
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l10_16"]
+script = ExtResource("stage_PoseCue")
+Actor = &"player_bound"
+Clip = &"flinch"
+Delay = 0.445
+
+[sub_resource type="Resource" id="cue_l10_17"]
+script = ExtResource("stage_StageCue")
+Delay = 0.545
+Wait = true
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l10_01"), SubResource("cue_l10_02"), SubResource("cue_l10_03"), SubResource("cue_l10_04"), SubResource("cue_l10_05"), SubResource("cue_l10_06"), SubResource("cue_l10_07"), SubResource("cue_l10_08"), SubResource("cue_l10_09"), SubResource("cue_l10_10"), SubResource("cue_l10_11"), SubResource("cue_l10_12"), SubResource("cue_l10_13"), SubResource("cue_l10_14"), SubResource("cue_l10_15"), SubResource("cue_l10_16"), SubResource("cue_l10_17")])
+Speaker = "The Magistrate"
+Text = "SILENCE!"
+Emotion = 1
+
+[sub_resource type="Resource" id="cue_l11_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.7, 5)
+Height = 0.85
+Yaw = -3
+Pitch = 16
+Distance = 8.9
+Seconds = 2.2
+Shift = Vector2(0, -0.516)
+Delay = 0.5
+
+[sub_resource type="Resource" id="cue_l11_02"]
+script = ExtResource("stage_StageCue")
+Delay = 1.6
+Wait = true
+
+[sub_resource type="Resource" id="cue_l11_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(4.75, 3.4), Vector2(6.1, 3.5)])
+EndFacing = Vector2i(0, 1)
+SecondsPerTile = 1.111
+Delay = 1.7
+
+[sub_resource type="Resource" id="cue_l11_04"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorNorth"
+Turn = Vector3(0, -90, 0)
+Seconds = 0.7
+Delay = 2.6
+
+[sub_resource type="Resource" id="cue_l11_05"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorSouth"
+Turn = Vector3(0, 90, 0)
+Seconds = 0.7
+Delay = 2.6
+
+[sub_resource type="Resource" id="cue_l11_06"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorLight"
+Seconds = 0.7
+Delay = 2.6
+Energy = 9
+
+[sub_resource type="Resource" id="cue_l11_07"]
+script = ExtResource("stage_WalkCue")
+Actor = &"clerk"
+Points = Array[Vector2]([Vector2(1.32, 5.25), Vector2(1.4, 6), Vector2(0.9, 6.75), Vector2(-0.6, 6.8), Vector2(-2.6, 6.4)])
+SecondsPerTile = 1
+Delay = 1.8
+
+[sub_resource type="Resource" id="cue_l11_08"]
+script = ExtResource("stage_WalkCue")
+Actor = &"post_one"
+Points = Array[Vector2]([Vector2(3.7, 5.75), Vector2(1.3, 6.6), Vector2(0.9, 6.75), Vector2(-0.6, 6.8), Vector2(-2.6, 7)])
+SecondsPerTile = 0.885
+Delay = 2.3
+
+[sub_resource type="Resource" id="cue_l11_09"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(7.9, 4.95), Vector2(5, 4.95), Vector2(3.5, 6.2), Vector2(1.6, 6.8), Vector2(0.9, 6.75), Vector2(-0.6, 6.8), Vector2(-1.3, 6.6)])
+SecondsPerTile = 0.741
+Delay = 2
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l11_01"), SubResource("cue_l11_02"), SubResource("cue_l11_03"), SubResource("cue_l11_04"), SubResource("cue_l11_05"), SubResource("cue_l11_06"), SubResource("cue_l11_07"), SubResource("cue_l11_08"), SubResource("cue_l11_09")])
+Speaker = "The Magistrate"
+Text = "GUARD, leave us. I would speak with this \"explorer\" alone."
+
+[sub_resource type="Resource" id="cue_l12_01"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(5.6, 5.85)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.02
+Delay = 0.1
+
+[sub_resource type="Resource" id="cue_l12_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard"
+Clip = &"protest"
+Delay = 0.7
+
+[sub_resource type="Resource" id="cue_l12_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.3, 4.7)
+Height = 0.9
+Yaw = -4
+Pitch = 15
+Distance = 7.4
+Seconds = 1.4
+Shift = Vector2(0, -0.429)
+
+[sub_resource type="Resource" id="cue_l12_04"]
+script = ExtResource("stage_StageCue")
+Delay = 0.7
+Wait = true
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l12_01"), SubResource("cue_l12_02"), SubResource("cue_l12_03"), SubResource("cue_l12_04")])
+Speaker = "The Guard"
+Text = "But Sire, the boy may be-"
+
+[sub_resource type="Resource" id="cue_l13_01"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l13_02"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"magistrate"
+Emote = 5
+
+[sub_resource type="Resource" id="cue_l13_03"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"order"
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l13_04"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_footstep_wood_002_20")
+
+[sub_resource type="Resource" id="cue_l13_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.45, 3.9)
+Height = 0.95
+Yaw = -3
+Pitch = 13
+Distance = 7.2
+Seconds = 0
+Shift = Vector2(0, -0.65)
+
+[sub_resource type="Resource" id="cue_l13_06"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.45, 3.9)
+Height = 0.95
+Yaw = -3
+Pitch = 13
+Distance = 6.8
+Seconds = 4
+Shift = Vector2(0, -0.6)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l13_01"), SubResource("cue_l13_02"), SubResource("cue_l13_03"), SubResource("cue_l13_04"), SubResource("cue_l13_05"), SubResource("cue_l13_06")])
+Speaker = "The Magistrate"
+Text = "Begone! Unless you wish to join the lad in his cell."
+Emotion = 1
+
+[sub_resource type="Resource" id="cue_l14_01"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(5.15, 6.1)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.111
+KeepFacing = true
+
+[sub_resource type="Resource" id="cue_l14_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(4.5, 5.5)
+Height = 0.8
+Yaw = -4
+Pitch = 15
+Distance = 6.6
+Seconds = 1.2
+Shift = Vector2(0, -0.383)
+
+[sub_resource type="Resource" id="cue_l14_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(4.2, 5.5)
+Height = 0.8
+Yaw = -4
+Pitch = 16
+Distance = 7.6
+Seconds = 2.4
+Shift = Vector2(0, -0.441)
+Delay = 1.5
+
+[sub_resource type="Resource" id="cue_l14_04"]
+script = ExtResource("stage_StageCue")
+Delay = 0.6
+Wait = true
+
+[sub_resource type="Resource" id="cue_l14_05"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(3.6, 6.5), Vector2(0.9, 6.75), Vector2(-0.6, 6.8), Vector2(-1.6, 7.15)])
+SecondsPerTile = 0.741
+Delay = 1.2
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l14_01"), SubResource("cue_l14_02"), SubResource("cue_l14_03"), SubResource("cue_l14_04"), SubResource("cue_l14_05")])
+Speaker = "The Guard"
+Text = "As you wish, sir."
+
+[sub_resource type="Resource" id="cue_l15_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(4.4, 3.9)
+Height = 1
+Yaw = -8
+Pitch = 19
+Distance = 13.6
+Seconds = 0
+Shift = Vector2(0, -0.789)
+
+[sub_resource type="Resource" id="cue_l15_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.5, 3.8)
+Height = 1.1
+Yaw = -8
+Pitch = 19
+Distance = 13
+Seconds = 5
+Shift = Vector2(0, -0.754)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l15_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"post_two"
+Points = Array[Vector2]([Vector2(0.95, 6.4), Vector2(-0.75, 6.4)])
+SecondsPerTile = 0.885
+Delay = 1.9
+
+[sub_resource type="Resource" id="cue_l15_04"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorNorth"
+Turn = Vector3(0, 0, 0)
+Seconds = 0.55
+Delay = 3.7
+
+[sub_resource type="Resource" id="cue_l15_05"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorSouth"
+Turn = Vector3(0, 0, 0)
+Seconds = 0.55
+Delay = 3.7
+
+[sub_resource type="Resource" id="cue_l15_06"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorLight"
+Seconds = 0.55
+Delay = 3.7
+Energy = 0
+
+[sub_resource type="Resource" id="cue_l15_07"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_metal_metal_slam_01_20")
+Delay = 4.2
+
+[sub_resource type="Resource" id="cue_l15_08"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(7.2, 4.2), Vector2(8.98, 5.1)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.111
+Delay = 3.2
+
+[sub_resource type="Resource" id="cue_l15_09"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(6.5, 6)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.493
+Delay = 4.8
+
+[sub_resource type="Resource" id="cue_l15_10"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(8.4, 4.5)
+Height = 0.8
+Yaw = 4
+Pitch = 16
+Distance = 6.2
+Seconds = 0
+Shift = Vector2(0, -0.36)
+Delay = 5.8
+
+[sub_resource type="Resource" id="cue_l15_11m_01c_01"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_003_20")
+
+[sub_resource type="Resource" id="cue_l15_11m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 3
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l15_11m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l15_11m_02c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Show = false
+
+[sub_resource type="Resource" id="cue_l15_11m_02"]
+script = ExtResource("stage_PoseMark")
+Frame = 4
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l15_11m_02c_01")])
+
+[sub_resource type="Resource" id="cue_l15_11m_03c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"blade"
+
+[sub_resource type="Resource" id="cue_l15_11m_03"]
+script = ExtResource("stage_PoseMark")
+Frame = -1
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l15_11m_03c_01")])
+
+[sub_resource type="Resource" id="cue_l15_11"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"take_blade"
+Delay = 7.8
+Stays = true
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l15_11m_01"), SubResource("cue_l15_11m_02"), SubResource("cue_l15_11m_03")])
+
+[sub_resource type="Resource" id="cue_l15_12"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(8.7, 4.5)
+Height = 0.9
+Yaw = 3
+Pitch = 14
+Distance = 4.6
+Seconds = 2.4
+Shift = Vector2(0, -0.267)
+Delay = 7.5
+
+[sub_resource type="Resource" id="cue_l15_13"]
+script = ExtResource("stage_StageCue")
+Delay = 8.8
+Wait = true
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l15_01"), SubResource("cue_l15_02"), SubResource("cue_l15_03"), SubResource("cue_l15_04"), SubResource("cue_l15_05"), SubResource("cue_l15_06"), SubResource("cue_l15_07"), SubResource("cue_l15_08"), SubResource("cue_l15_09"), SubResource("cue_l15_10"), SubResource("cue_l15_11"), SubResource("cue_l15_12"), SubResource("cue_l15_13")])
+Speaker = "The Magistrate"
+Text = "Tell me, this blade. Does the smith who forged this steel share your blood? Did he gift you this heresy, or did you steal it out from beneath him?"
+
+[sub_resource type="Resource" id="cue_l16_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Show = false
+
+[sub_resource type="Resource" id="cue_l16_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"blade"
+
+[sub_resource type="Resource" id="cue_l16_03"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"player_bound"
+Emote = 0
+
+[sub_resource type="Resource" id="cue_l16_04"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(7.3, 5.75)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.493
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l16_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.5, 5.5)
+Height = 0.87
+Yaw = -6
+Pitch = 14
+Distance = 5.8
+Seconds = 0
+Shift = Vector2(0, -0.336)
+
+[sub_resource type="Resource" id="cue_l16_06"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.7, 5.4)
+Height = 0.87
+Yaw = -6
+Pitch = 14
+Distance = 5.5
+Seconds = 2.2
+Shift = Vector2(0, -0.319)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l16_01"), SubResource("cue_l16_02"), SubResource("cue_l16_03"), SubResource("cue_l16_04"), SubResource("cue_l16_05"), SubResource("cue_l16_06")])
+Speaker = "The Player"
+Text = "What? What do you know of my father?"
+Emotion = 8
+
+[sub_resource type="Resource" id="cue_l17_01"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l17_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(7.7, 4.8)
+Height = 0.8
+Yaw = 8
+Pitch = 13
+Distance = 6.6
+Seconds = 0
+Shift = Vector2(0, -0.383)
+
+[sub_resource type="Resource" id="cue_l17_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(7.8, 4.8)
+Height = 0.8
+Yaw = 8
+Pitch = 13
+Distance = 6
+Seconds = 8
+Shift = Vector2(0, -0.348)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l17_01"), SubResource("cue_l17_02"), SubResource("cue_l17_03")])
+Speaker = "The Magistrate"
+Text = "Do not play the fool with me, boy. Unguilded steel is strictly forbidden, and your actions have left me with no choice. You do not yet grasp the weight of your trespass."
+
+[sub_resource type="Resource" id="cue_l18_01"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="cue_l18_02m_01c_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Move = Vector3(0.05, 0.23, 0)
+Turn = Vector3(0, 0, 8)
+Seconds = 0
+
+[sub_resource type="Resource" id="cue_l18_02m_01c_02"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Move = Vector3(0.17, 0, 0.05)
+Turn = Vector3(0, -20, 0)
+Seconds = 0.18
+Delay = 0.02
+
+[sub_resource type="Resource" id="cue_l18_02m_01c_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_medium_001_20")
+Delay = 0.18
+
+[sub_resource type="Resource" id="cue_l18_02m_01c_04"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(7.1, 5.78)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.429
+KeepFacing = true
+Delay = 0.25
+
+[sub_resource type="Resource" id="cue_l18_02m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 4
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l18_02m_01c_01"), SubResource("cue_l18_02m_01c_02"), SubResource("cue_l18_02m_01c_03"), SubResource("cue_l18_02m_01c_04")])
+
+[sub_resource type="Resource" id="cue_l18_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"throw_blade"
+Delay = 0.3
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l18_02m_01")])
+
+[sub_resource type="Resource" id="cue_l18_03"]
+script = ExtResource("stage_StageCue")
+Delay = 1.1
+Wait = true
+
+[sub_resource type="Resource" id="cue_l18_04"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(8.45, 4.85)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.25
+Delay = 1.1
+
+[sub_resource type="Resource" id="cue_l18_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(7.3, 4.7)
+Height = 0.85
+Yaw = 5
+Pitch = 14
+Distance = 7
+Seconds = 3.2
+Shift = Vector2(0, -0.406)
+Delay = 1
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l18_01"), SubResource("cue_l18_02"), SubResource("cue_l18_03"), SubResource("cue_l18_04"), SubResource("cue_l18_05")])
+Speaker = "The Magistrate"
+Text = "It is a thread that leads back to his very door. But so be it, the die is cast. The law must have its pound of flesh."
+
+[sub_resource type="Resource" id="cue_l19_01"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Dagger"
+Move = Vector3(0.17, 0, 0.05)
+Turn = Vector3(0, -20, 0)
+
+[sub_resource type="Resource" id="cue_l19_02"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(7.6, 4.3), Vector2(6.1, 3.5)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.053
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l19_03"]
+script = ExtResource("stage_FaceCue")
+Actor = &"player_bound"
+Delay = 1.4
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l19_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.5, 5.4)
+Height = 0.75
+Yaw = -8
+Pitch = 14
+Distance = 5.8
+Seconds = 0
+Shift = Vector2(0, -0.336)
+
+[sub_resource type="Resource" id="cue_l19_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.5, 5.4)
+Height = 0.75
+Yaw = -8
+Pitch = 14
+Distance = 5.4
+Seconds = 4
+Shift = Vector2(0, -0.313)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l19_01"), SubResource("cue_l19_02"), SubResource("cue_l19_03"), SubResource("cue_l19_04"), SubResource("cue_l19_05")])
+Speaker = "The Player"
+Text = "What mean you, my lord?"
+Emotion = 2
+
+[sub_resource type="Resource" id="cue_l20_01"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(5.25, 3.5)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.111
+Delay = 0.2
+
+[sub_resource type="Resource" id="cue_l20_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(4.5, 4.4)
+Height = 1
+Yaw = 4
+Pitch = 17
+Distance = 11.4
+Seconds = 0
+Shift = Vector2(0, -0.661)
+
+[sub_resource type="Resource" id="cue_l20_03"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorNorth"
+Turn = Vector3(0, -90, 0)
+Seconds = 0.3
+Delay = 1.3
+
+[sub_resource type="Resource" id="cue_l20_04"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorSouth"
+Turn = Vector3(0, 90, 0)
+Seconds = 0.3
+Delay = 1.3
+
+[sub_resource type="Resource" id="cue_l20_05"]
+script = ExtResource("stage_PieceCue")
+Piece = &"DoorLight"
+Seconds = 0.3
+Delay = 1.3
+Energy = 9
+
+[sub_resource type="Resource" id="cue_l20_06"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_krpg_dooropen_1_20")
+Delay = 1.2
+
+[sub_resource type="Resource" id="cue_l20_07"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(-0.6, 6.58), Vector2(0.9, 6.5), Vector2(4.6, 5.7)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.667
+Delay = 1.2
+
+[sub_resource type="Resource" id="cue_l20_08"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(-0.6, 7.1), Vector2(0.9, 7.1), Vector2(3.7, 6.35), Vector2(4.1, 4.75)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.741
+Delay = 2
+
+[sub_resource type="Resource" id="cue_l20_09"]
+script = ExtResource("stage_StageCue")
+Delay = 0.4
+Wait = true
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l20_01"), SubResource("cue_l20_02"), SubResource("cue_l20_03"), SubResource("cue_l20_04"), SubResource("cue_l20_05"), SubResource("cue_l20_06"), SubResource("cue_l20_07"), SubResource("cue_l20_08"), SubResource("cue_l20_09")])
+Speaker = "The Magistrate"
+Text = "Guard! Assemble a squad. We make for the tavern in the Lower Ward."
+
+[sub_resource type="Resource" id="cue_l21_01"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"player_bound"
+Emote = 1
+
+[sub_resource type="Resource" id="cue_l21_02"]
+script = ExtResource("stage_FaceCue")
+Actor = &"player_bound"
+Facing = Vector2i(-1, 0)
+
+[sub_resource type="Resource" id="cue_l21_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.5, 4.5)
+Height = 0.85
+Yaw = -5
+Pitch = 14
+Distance = 7.4
+Seconds = 0
+Shift = Vector2(0, -0.429)
+
+[sub_resource type="Resource" id="cue_l21_04"]
+script = ExtResource("stage_StageCue")
+Delay = 1
+Wait = true
+
+[sub_resource type="Resource" id="cue_l21_05"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(6.2, 5.2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.69
+Delay = 0.8
+
+[sub_resource type="Resource" id="cue_l21_06"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(7, 5.2)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.714
+Delay = 1.75
+
+[sub_resource type="Resource" id="cue_l21_07"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_footstep_wood_003_20")
+Delay = 1.95
+
+[sub_resource type="Resource" id="cue_l21_08"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_000_20")
+Delay = 2
+
+[sub_resource type="Resource" id="cue_l21_09"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"player_bound"
+Emote = 0
+Delay = 2.3
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l21_01"), SubResource("cue_l21_02"), SubResource("cue_l21_03"), SubResource("cue_l21_04"), SubResource("cue_l21_05"), SubResource("cue_l21_06"), SubResource("cue_l21_07"), SubResource("cue_l21_08"), SubResource("cue_l21_09")])
+Speaker = "The Player"
+Text = "Nay! Please, my father has done no-"
+Emotion = 8
+
+[sub_resource type="Resource" id="cue_l22_01"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_bound"
+Points = Array[Vector2]([Vector2(7, 5.2)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.714
+
+[sub_resource type="Resource" id="cue_l22_02"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(6.2, 5.2)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.69
+Wait = true
+
+[sub_resource type="Resource" id="cue_l22_03"]
+script = ExtResource("stage_FaceCue")
+Actor = &"magistrate"
+Facing = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="cue_l22_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.3, 4.1)
+Height = 1
+Yaw = -5
+Pitch = 12
+Distance = 7.4
+Seconds = 0
+Shift = Vector2(0, -0.429)
+
+[sub_resource type="Resource" id="cue_l22_05"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(5.3, 4)
+Height = 1.05
+Yaw = -5
+Pitch = 12
+Distance = 6.8
+Seconds = 5
+Shift = Vector2(0, -0.394)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l22_06"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(4.1, 4.75)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.741
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l22_01"), SubResource("cue_l22_02"), SubResource("cue_l22_03"), SubResource("cue_l22_04"), SubResource("cue_l22_05"), SubResource("cue_l22_06")])
+Speaker = "The Magistrate"
+Text = "Hold your tongue, boy. There is no choice in this matter."
+
+[sub_resource type="Resource" id="cue_end_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"magistrate"
+Clip = &"order"
+
+[sub_resource type="Resource" id="cue_end_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(6.1, 4.6)
+Height = 0.85
+Yaw = 0
+Pitch = 13
+Distance = 6
+Seconds = 1
+Shift = Vector2(0, -0.348)
+
+[sub_resource type="Resource" id="cue_end_03"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(6.4, 5.22)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 0.926
+
+[sub_resource type="Resource" id="cue_end_04o_01"]
+script = ExtResource("stage_HideCue")
+Actor = &"player_bound"
+
+[sub_resource type="Resource" id="cue_end_04o_02"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"player_chained"
+Tile = Vector2i(7, 5)
+Facing = Vector2i(-1, 0)
+Offset = Vector2(-0.5, -0.3)
+
+[sub_resource type="Resource" id="cue_end_04o_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_004_20")
+
+[sub_resource type="Resource" id="cue_end_04o_04"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_lock_lockeddoorhandlejiggle_20")
+Delay = 0.12
+
+[sub_resource type="Resource" id="cue_end_04m_01c_01"]
+script = ExtResource("stage_HideCue")
+Actor = &"player_bound"
+
+[sub_resource type="Resource" id="cue_end_04m_01c_02"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"player_chained"
+Tile = Vector2i(7, 5)
+Facing = Vector2i(-1, 0)
+Offset = Vector2(-0.5, -0.3)
+
+[sub_resource type="Resource" id="cue_end_04m_01c_03"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_kimpact_impactmetal_light_004_20")
+
+[sub_resource type="Resource" id="cue_end_04m_01c_04"]
+script = ExtResource("stage_SoundCue")
+Sound = ExtResource("stage_snd_lock_lockeddoorhandlejiggle_20")
+Delay = 0.12
+
+[sub_resource type="Resource" id="cue_end_04m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 3
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_end_04m_01c_01"), SubResource("cue_end_04m_01c_02"), SubResource("cue_end_04m_01c_03"), SubResource("cue_end_04m_01c_04")])
+
+[sub_resource type="Resource" id="cue_end_04"]
+script = ExtResource("stage_PoseCue")
+Actor = &"guard_two"
+Clip = &"fasten"
+Delay = 0.75
+Otherwise = Array[ExtResource("stage_StageCue")]([SubResource("cue_end_04o_01"), SubResource("cue_end_04o_02"), SubResource("cue_end_04o_03"), SubResource("cue_end_04o_04")])
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_end_04m_01")])
+
+[sub_resource type="Resource" id="cue_end_05"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(5.2, 4.5), Vector2(7.1, 4.45), Vector2(7.55, 5.55)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.769
+Delay = 0.3
+
+[sub_resource type="Resource" id="cue_end_06"]
+script = ExtResource("stage_WalkCue")
+Actor = &"magistrate"
+Points = Array[Vector2]([Vector2(5.2, 4.3), Vector2(4.6, 5.4), Vector2(3.6, 6.3), Vector2(0.9, 6.75), Vector2(-0.6, 6.8)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.163
+Delay = 1.5
+
+[sub_resource type="Resource" id="cue_end_07"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(6.9, 4.5), Vector2(8.2, 4.65)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.926
+Delay = 2.5
+
+[sub_resource type="Resource" id="cue_end_08"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(3.5, 4.5)
+Height = 0.95
+Yaw = 5
+Pitch = 18
+Distance = 12
+Seconds = 4.6
+Shift = Vector2(0, -0.3)
+Delay = 3
+
+[sub_resource type="Resource" id="cue_end_09"]
+script = ExtResource("stage_WalkCue")
+Actor = &"player_chained"
+Points = Array[Vector2]([Vector2(6.2, 5.75), Vector2(3.6, 6.4), Vector2(0.9, 6.75), Vector2(-0.6, 6.8)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.471
+Delay = 3.5
+
+[sub_resource type="Resource" id="cue_end_10"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard"
+Points = Array[Vector2]([Vector2(6.2, 5.8), Vector2(3.6, 6.45), Vector2(0.9, 6.75), Vector2(-0.6, 6.8)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.471
+Delay = 3.75
+
+[sub_resource type="Resource" id="cue_end_11"]
+script = ExtResource("stage_WalkCue")
+Actor = &"guard_two"
+Points = Array[Vector2]([Vector2(6.6, 5.6), Vector2(3.7, 6.4), Vector2(0.9, 6.75), Vector2(-0.6, 6.8)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 1.389
+Delay = 4.9
+
+[sub_resource type="Resource" id="cue_end_12"]
+script = ExtResource("stage_StageCue")
+Delay = 8.4
+Wait = true
+
+[resource]
+script = ExtResource("1_seq")
+Backdrop = 2
+CutsceneSet = ExtResource("stage_set")
+TextPlace = SubResource("place_0")
+EndCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_end_01"), SubResource("cue_end_02"), SubResource("cue_end_03"), SubResource("cue_end_04"), SubResource("cue_end_05"), SubResource("cue_end_06"), SubResource("cue_end_07"), SubResource("cue_end_08"), SubResource("cue_end_09"), SubResource("cue_end_10"), SubResource("cue_end_11"), SubResource("cue_end_12")])
+EndFadeSeconds = 1.2
+Id = "c1_court"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08"), SubResource("l09"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22")])

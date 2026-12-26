@@ -4,12 +4,24 @@ using System.Linq;
 
 namespace Ungilded.Content;
 
+/// <summary>What a roamer does about a party it has not fought: hunt it on sight, warn it first and charge only when it comes
+/// closer, or sleep until it comes close.</summary>
+public enum RoamerNature { Hunts, Warns, Sleeps }
+
+/// <param name="Pose">The clip of its art it warns with, or sleeps in. One asleep on the ground shows its first picture. Empty stands as usual.</param>
+/// <param name="Cries">Whether its voice sounds as it begins to warn or lets go of its perch.</param>
+/// <param name="Wake">For one that hangs from a perch: the clip from asleep to flying.</param>
+public sealed record RoamerTemper(RoamerNature Nature, string Pose = "", bool Cries = false, string Wake = "")
+{
+    public static readonly RoamerTemper Hunter = new(RoamerNature.Hunts);
+}
+
 /// <summary>
 /// The encounter tables a field roamer rolls. Each table is a weighted list of creature groups from
 /// <see cref="PrologueBestiary"/>. A roamer rolls its group once, at spawn, from its stable seed
 /// (<see cref="FieldEncounter.Roll"/>), and shows the group's <see cref="Strongest"/> creature on the
-/// field. Each kind of rat debuts in its story fight: the Vicious Sewer Rat in Encounter 3, so only
-/// <see cref="Deep"/> rolls one, and the Dire Sewer Rat in Encounter 4, so no table rolls one. The
+/// field. No table rolls a Vicious Sewer Rat, whose bleed breaks <see cref="PrologueBestiary.RatDamageDie"/>,
+/// or a Dire Sewer Rat, which first appears in Encounter 4. The
 /// order of <see cref="Names"/> is the order the screen tools and <c>RoamerMark.Table</c> use.
 /// Plain data, no Godot types.
 /// </summary>
@@ -19,18 +31,37 @@ public static class RoamerTables
     /// three Sewer Rats.</summary>
     public const string Rats = "rats";
 
-    /// <summary>The cistern and the approach, after Encounter 3: a vicious rat in most packs.</summary>
+    /// <summary>The approach: two or three Sewer Rats, three more often than in <see cref="Rats"/>.</summary>
     public const string Deep = "deep";
 
     /// <summary>The barrel and the sump, the first roamers: one or two Sewer Rats.</summary>
     public const string First = "first";
 
-    public static readonly IReadOnlyList<string> Names = new[] { Rats, Deep, First };
+    /// <summary>The Meadows by day, on a board of open woodland (<see cref="BiomeOf"/>).</summary>
+    public const string Sprigjacks = "sprigjacks";
+    public const string Vipers = "vipers";
+    public const string Wolf = "wolf";
+
+    /// <summary>The Old Road, the Beast den and the Old graveyard.</summary>
+    public const string Grindylow = "grindylow";
+    public const string Boar = "boar";
+    public const string Bat = "bat";
+    public const string DireWolf = "dire_wolf";
+
+    public static readonly IReadOnlyList<string> Names = new[] { Rats, Deep, First, Sprigjacks, Vipers, Wolf, Grindylow, Boar, Bat, DireWolf };
+
+    /// <summary>The time of day on those boards. The field's own is in scenes/world/outer_stage.tscn.</summary>
+    public const string OpenLook = "meadow_day";
+
+    /// <summary>The biome of the board a table's fights are on.</summary>
+    public static string BiomeOf(string table) => table is Rats or Deep or First ? SewerBoard.BiomeId : "forest";
+
+    /// <summary>The authored board (<see cref="PF2e.MapGen.RoomCatalog"/>) that a table's fights are on, or "" for one from the generator.</summary>
+    public static string RoomOf(string table) => table == Bat ? "old_graveyard" : "";
 
     private sealed record Group(int Weight, string[] Creatures);
 
     private const string Rat = PrologueBestiary.SewerRatId;
-    private const string Vicious = PrologueBestiary.ViciousSewerRatId;
 
     private static readonly Dictionary<string, Group[]> Tables = new()
     {
@@ -41,8 +72,7 @@ public static class RoamerTables
         },
         [Deep] = new[]
         {
-            new Group(2, new[] { Rat, Vicious }),
-            new Group(1, new[] { Rat, Rat, Vicious }),
+            new Group(1, new[] { Rat, Rat }),
             new Group(1, new[] { Rat, Rat, Rat }),
         },
         [First] = new[]
@@ -50,7 +80,24 @@ public static class RoamerTables
             new Group(3, new[] { Rat }),
             new Group(2, new[] { Rat, Rat }),
         },
+        [Sprigjacks] = new[] { new Group(1, new[] { PrologueBestiary.SprigjackId, PrologueBestiary.SprigjackId }) },
+        [Vipers] = new[] { new Group(1, new[] { PrologueBestiary.ViperId, PrologueBestiary.ViperId }) },
+        [Wolf] = new[] { new Group(1, new[] { PrologueBestiary.WolfId }) },
+        [Grindylow] = new[] { new Group(1, new[] { PrologueBestiary.GrindylowId }) },
+        [Boar] = new[] { new Group(1, new[] { PrologueBestiary.BoarId }) },
+        [Bat] = new[] { new Group(1, new[] { PrologueBestiary.GiantBatId }) },
+        [DireWolf] = new[] { new Group(1, new[] { PrologueBestiary.DireWolfId }) },
     };
+
+    private static readonly Dictionary<string, RoamerTemper> Tempers = new()
+    {
+        [Wolf] = new(RoamerNature.Warns, Cries: true),
+        [Boar] = new(RoamerNature.Warns, "refuse", Cries: true),
+        [Bat] = new(RoamerNature.Sleeps, "roost", Cries: true, Wake: "wake"),
+    };
+
+    /// <summary>How the creatures of <paramref name="table"/> take the party's coming. A table with no entry hunts.</summary>
+    public static RoamerTemper TemperOf(string table) => Tempers.TryGetValue(table, out var temper) ? temper : RoamerTemper.Hunter;
 
     /// <summary>The table name at <paramref name="index"/> of <see cref="Names"/>.</summary>
     public static string Name(int index) => index >= 0 && index < Names.Count ? Names[index]

@@ -48,6 +48,9 @@ public partial class UnitVisual3D : Node3D
 
     private ICharacter _character = null!;
     private string? _enemyFolder;
+
+    /// <summary>The art folder a creature's voice goes by, or null for a hero.</summary>
+    public string? VoiceFolder => _isHero ? null : _enemyFolder;
     private bool _isHero;
 
     private BillboardSpriteAnimator _sprite = null!;
@@ -86,6 +89,9 @@ public partial class UnitVisual3D : Node3D
     /// <summary>Metres per pixel of this unit's sprite, for effects drawn on the sprite's own grid.</summary>
     public float SpritePixelSize => _sprite.PixelSize;
 
+    /// <summary>Whether the art, drawn looking right, shows turned round.</summary>
+    public bool LooksLeft => _sprite.FlipH;
+
     public ICharacter Character => _character;
 
     /// <summary>Logical facing in grid space (x along world X, y along world Z). Set by the presenter.</summary>
@@ -105,6 +111,7 @@ public partial class UnitVisual3D : Node3D
     {
         if (_sprite == null) return;
         _walking = moving;
+        _sprite.StepByStep = moving;
         if (moving && ability != "") _sprite.SetAbilityMoving(ability);
         else _sprite.SetMoving(moving);
         // A tile-conforming footprint belongs to discrete occupied squares, not the sliding pose.
@@ -113,6 +120,12 @@ public partial class UnitVisual3D : Node3D
 
     /// <summary>Seconds to cross one square in the walk it plays now, or 0 for the usual pace.</summary>
     public float StepSeconds => _sprite?.StepSeconds ?? 0f;
+
+    /// <summary>See <see cref="BillboardSpriteAnimator.BeginStep"/>.</summary>
+    public void BeginStep(Vector2 ground) => _sprite?.BeginStep(ground);
+    public void EndStep() => _sprite?.EndStep();
+    /// <summary>See <see cref="BillboardSpriteAnimator.PlanWalk"/>.</summary>
+    public void PlanWalk(System.Collections.Generic.IEnumerable<Vector2> steps) => _sprite?.PlanWalk(steps);
 
     /// <summary>True while the unit walks, or moves in an ability.</summary>
     public bool Walking => _walking;
@@ -139,7 +152,13 @@ public partial class UnitVisual3D : Node3D
 
     /// <summary>The art's own clip for the named Strike, or the attack for art without one.</summary>
     public bool PlayStrike(string strike, bool ranged, out float impactDelay, string ability = "")
-        => _sprite.PlayStrikeClip(strike, ranged, out impactDelay, ability) || _sprite.PlayAttack(out impactDelay);
+    {
+        bool played = _sprite.PlayStrikeClip(strike, ranged, out impactDelay, ability)
+            || !_sprite.PlaysPlain(strike) && _sprite.PlayAttack(out impactDelay);
+        if (!played) _sprite.DrawAtOnce();
+        if (_sprite.ComingIntoView) ComeIntoView();
+        return played;
+    }
 
     private bool _holdPresented;
     private bool Holds => _character.Health?.IsAlive == true && (_shownInside > 0 || PF2e.Utilities.MonsterGrabRules.Held(_character).Count > 0);
@@ -230,7 +249,7 @@ public partial class UnitVisual3D : Node3D
         _ring.SetFootprint(_character.TileWidth);
         ConfigureSprite();
         _renderedWidth = _character.TileWidth;
-        _renderedSize = CurrentSize;
+        _renderedSize = _pictureSize = CurrentSize;
         ConfigureCreatureGlow();
         ConfigureLantern();
         _restTint = _lookTint = Ungilded.Look.LookScene.ActiveSpriteTint;
@@ -283,7 +302,7 @@ public partial class UnitVisual3D : Node3D
         }
         else
         {
-            _sprite.ConfigureEnemy(heroFolder ?? FamiliarFolder ?? _enemyFolder ?? EnemySpriteMap.DefaultFolder);
+            _sprite.ConfigureEnemy(heroFolder ?? FamiliarFolder ?? ShapeFolder ?? _enemyFolder ?? EnemySpriteMap.DefaultFolder);
             // Bar height follows the body, so a Large placeholder's bar sits above its head.
             _hpBarY = _sprite.BodyHeight > 0f
                 ? _sprite.BodyHeight + BodyHpBarLift

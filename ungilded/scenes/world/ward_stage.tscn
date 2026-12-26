@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+; The ground of the lower ward. No trees: the houses come from the map's landmark scene.
+
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward.tscn" id="ward"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_loft.tscn" id="loft"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_forge.tscn" id="forge"]
+
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_tavern.tscn" id="tavern"]
+
+[node name="Stage" instance=ExtResource("stage")]
+Looks = Dictionary[String, PackedScene]({
+"ward": ExtResource("ward"),
+"w4_loft": ExtResource("loft"),
+"w3_forge": ExtResource("forge"),
+"w2_tavern": ExtResource("tavern"),
+"w5_store": ExtResource("tavern"),
+"w5_neighbour": ExtResource("loft"),
+"w6_washhouse": ExtResource("loft"),
+"w7_chapel": ExtResource("loft")
+})
+HaloTreeScenes = []
+BoardTreeScenes = []
+HazeBeginMetres = 17.0
+HazeEndMetres = 48.0
+HazeShare = 0.9

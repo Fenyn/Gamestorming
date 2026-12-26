@@ -109,22 +109,22 @@ _data = {
 &"play": SubResource("Animation_rvjhk")
 }
 
-[node name="WaterBolt" type="Node3D" unique_id=204641445 node_paths=PackedStringArray("Animation")]
+[node name="WaterBolt" type="Node3D" unique_id=634242915 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_pg35q")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1491087524]
+[node name="Effect" type="Node3D" parent="." unique_id=72505641]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1110543122]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=1510115996]
 
-[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=1796342790]
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=736887499]
 material_override = SubResource("ShaderMaterial_htebh")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_ahyen")
 
-[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=900342824]
+[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=1084460055]
 material_override = SubResource("ShaderMaterial_bocv5")
 emitting = false
 amount = 36
@@ -138,5 +138,5 @@ draw_pass_1 = SubResource("QuadMesh_ypr78")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1348343661]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1291864513]
 libraries/ = SubResource("AnimationLibrary_whh3d")

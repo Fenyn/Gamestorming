@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/vault_roots.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/deep.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/props/PropMotion.cs" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/root_strand.res" id="5"]
+
+[node name="VaultRoots" type="Node3D" node_paths=PackedStringArray("OnWall")]
+script = ExtResource("1")
+OnWall = NodePath("OnWall")
+LeavesPipes = true
+
+[node name="OnWall" type="Node3D" parent="."]
+
+[node name="VaultRoots" type="MeshInstance3D" parent="OnWall"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat" type="Node3D" parent="OnWall"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.2, 1.3, 0.05)
+script = ExtResource("4")
+Sway = Vector3(4, 2, 4)
+SwaySeconds = 5.5
+
+[node name="RootStrand" type="MeshInstance3D" parent="OnWall/Afloat"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, -0, 0, 0, 1.2, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat2" type="Node3D" parent="OnWall"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.05, 1.6, 0.05)
+script = ExtResource("4")
+Sway = Vector3(5, 2, 4)
+SwaySeconds = 4.7
+Phase = 0.4
+
+[node name="RootStrand2" type="MeshInstance3D" parent="OnWall/Afloat2"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")

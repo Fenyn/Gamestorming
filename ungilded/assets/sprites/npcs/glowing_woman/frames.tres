@@ -1,0 +1,63 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_00.png" id="idle_00"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_01.png" id="idle_01"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_02.png" id="idle_02"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_03.png" id="idle_03"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_04.png" id="idle_04"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_05.png" id="idle_05"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_06.png" id="idle_06"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_07.png" id="idle_07"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_08.png" id="idle_08"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_09.png" id="idle_09"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_17.png" id="idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_18.png" id="idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_19.png" id="idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_20.png" id="idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_21.png" id="idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_22.png" id="idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/idle_23.png" id="idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_00.png" id="look_00"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_01.png" id="look_01"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_02.png" id="look_02"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_03.png" id="look_03"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_04.png" id="look_04"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_05.png" id="look_05"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_06.png" id="look_06"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_07.png" id="look_07"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_08.png" id="look_08"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_09.png" id="look_09"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_10.png" id="look_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_11.png" id="look_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_12.png" id="look_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_13.png" id="look_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_14.png" id="look_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_15.png" id="look_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_16.png" id="look_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_17.png" id="look_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_18.png" id="look_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_19.png" id="look_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_20.png" id="look_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_21.png" id="look_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_22.png" id="look_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/glowing_woman/look_23.png" id="look_23"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("idle_00")}, {"duration": 1.0, "texture": ExtResource("idle_01")}, {"duration": 1.0, "texture": ExtResource("idle_02")}, {"duration": 1.0, "texture": ExtResource("idle_03")}, {"duration": 1.0, "texture": ExtResource("idle_04")}, {"duration": 1.0, "texture": ExtResource("idle_05")}, {"duration": 1.0, "texture": ExtResource("idle_06")}, {"duration": 1.0, "texture": ExtResource("idle_07")}, {"duration": 1.0, "texture": ExtResource("idle_08")}, {"duration": 1.0, "texture": ExtResource("idle_09")}, {"duration": 1.0, "texture": ExtResource("idle_10")}, {"duration": 1.0, "texture": ExtResource("idle_11")}, {"duration": 1.0, "texture": ExtResource("idle_12")}, {"duration": 1.0, "texture": ExtResource("idle_13")}, {"duration": 1.0, "texture": ExtResource("idle_14")}, {"duration": 1.0, "texture": ExtResource("idle_15")}, {"duration": 1.0, "texture": ExtResource("idle_16")}, {"duration": 1.0, "texture": ExtResource("idle_17")}, {"duration": 1.0, "texture": ExtResource("idle_18")}, {"duration": 1.0, "texture": ExtResource("idle_19")}, {"duration": 1.0, "texture": ExtResource("idle_20")}, {"duration": 1.0, "texture": ExtResource("idle_21")}, {"duration": 1.0, "texture": ExtResource("idle_22")}, {"duration": 1.0, "texture": ExtResource("idle_23")}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("look_00")}, {"duration": 1.0, "texture": ExtResource("look_01")}, {"duration": 1.0, "texture": ExtResource("look_02")}, {"duration": 1.0, "texture": ExtResource("look_03")}, {"duration": 1.0, "texture": ExtResource("look_04")}, {"duration": 1.0, "texture": ExtResource("look_05")}, {"duration": 1.0, "texture": ExtResource("look_06")}, {"duration": 1.0, "texture": ExtResource("look_07")}, {"duration": 1.0, "texture": ExtResource("look_08")}, {"duration": 1.0, "texture": ExtResource("look_09")}, {"duration": 1.0, "texture": ExtResource("look_10")}, {"duration": 1.0, "texture": ExtResource("look_11")}, {"duration": 1.0, "texture": ExtResource("look_12")}, {"duration": 1.0, "texture": ExtResource("look_13")}, {"duration": 1.0, "texture": ExtResource("look_14")}, {"duration": 1.0, "texture": ExtResource("look_15")}, {"duration": 1.0, "texture": ExtResource("look_16")}, {"duration": 1.0, "texture": ExtResource("look_17")}, {"duration": 1.0, "texture": ExtResource("look_18")}, {"duration": 1.0, "texture": ExtResource("look_19")}, {"duration": 1.0, "texture": ExtResource("look_20")}, {"duration": 1.0, "texture": ExtResource("look_21")}, {"duration": 1.0, "texture": ExtResource("look_22")}, {"duration": 1.0, "texture": ExtResource("look_23")}],
+"loop": false,
+"name": &"look",
+"speed": 8.0
+}]

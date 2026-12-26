@@ -1,0 +1,101 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_13.png" id="stand_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_14.png" id="stand_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_15.png" id="stand_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_16.png" id="stand_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_17.png" id="stand_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_18.png" id="stand_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_19.png" id="stand_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_20.png" id="stand_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_21.png" id="stand_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_22.png" id="stand_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_23.png" id="stand_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_24.png" id="stand_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_25.png" id="stand_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_26.png" id="stand_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_27.png" id="stand_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/stand_28.png" id="stand_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_1.png" id="step_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_2.png" id="step_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_3.png" id="step_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_4.png" id="step_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_5.png" id="step_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_6.png" id="step_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_7.png" id="step_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_8.png" id="step_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_9.png" id="step_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_10.png" id="step_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_11.png" id="step_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_12.png" id="step_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_13.png" id="step_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_14.png" id="step_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_15.png" id="step_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_16.png" id="step_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_17.png" id="step_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_18.png" id="step_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_19.png" id="step_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/step_20.png" id="step_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_1.png" id="take_off_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_2.png" id="take_off_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_3.png" id="take_off_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_4.png" id="take_off_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_5.png" id="take_off_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_6.png" id="take_off_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_7.png" id="take_off_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_8.png" id="take_off_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_9.png" id="take_off_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_10.png" id="take_off_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_11.png" id="take_off_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_12.png" id="take_off_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_13.png" id="take_off_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_14.png" id="take_off_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_15.png" id="take_off_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/take_off_16.png" id="take_off_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_1.png" id="fly_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_2.png" id="fly_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_3.png" id="fly_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_4.png" id="fly_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_5.png" id="fly_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_6.png" id="fly_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_7.png" id="fly_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_8.png" id="fly_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_9.png" id="fly_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_10.png" id="fly_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_11.png" id="fly_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/heron/fly_12.png" id="fly_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.900, "texture": ExtResource("stand_1")}, {"duration": 0.900, "texture": ExtResource("stand_2")}, {"duration": 0.900, "texture": ExtResource("stand_3")}, {"duration": 0.900, "texture": ExtResource("stand_4")}, {"duration": 0.900, "texture": ExtResource("stand_5")}, {"duration": 0.900, "texture": ExtResource("stand_6")}, {"duration": 0.900, "texture": ExtResource("stand_7")}, {"duration": 0.900, "texture": ExtResource("stand_8")}, {"duration": 0.900, "texture": ExtResource("stand_9")}, {"duration": 0.900, "texture": ExtResource("stand_10")}, {"duration": 0.900, "texture": ExtResource("stand_11")}, {"duration": 0.900, "texture": ExtResource("stand_12")}, {"duration": 0.900, "texture": ExtResource("stand_13")}, {"duration": 0.900, "texture": ExtResource("stand_14")}, {"duration": 0.900, "texture": ExtResource("stand_15")}, {"duration": 0.900, "texture": ExtResource("stand_16")}, {"duration": 0.900, "texture": ExtResource("stand_17")}, {"duration": 0.900, "texture": ExtResource("stand_18")}, {"duration": 0.900, "texture": ExtResource("stand_19")}, {"duration": 0.900, "texture": ExtResource("stand_20")}, {"duration": 0.900, "texture": ExtResource("stand_21")}, {"duration": 0.900, "texture": ExtResource("stand_22")}, {"duration": 0.900, "texture": ExtResource("stand_23")}, {"duration": 0.900, "texture": ExtResource("stand_24")}, {"duration": 0.900, "texture": ExtResource("stand_25")}, {"duration": 0.900, "texture": ExtResource("stand_26")}, {"duration": 0.900, "texture": ExtResource("stand_27")}, {"duration": 0.900, "texture": ExtResource("stand_28")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.900, "texture": ExtResource("step_1")}, {"duration": 0.900, "texture": ExtResource("step_2")}, {"duration": 0.900, "texture": ExtResource("step_3")}, {"duration": 0.900, "texture": ExtResource("step_4")}, {"duration": 0.900, "texture": ExtResource("step_5")}, {"duration": 0.900, "texture": ExtResource("step_6")}, {"duration": 0.900, "texture": ExtResource("step_7")}, {"duration": 0.900, "texture": ExtResource("step_8")}, {"duration": 0.900, "texture": ExtResource("step_9")}, {"duration": 0.900, "texture": ExtResource("step_10")}, {"duration": 0.900, "texture": ExtResource("step_11")}, {"duration": 0.900, "texture": ExtResource("step_12")}, {"duration": 0.900, "texture": ExtResource("step_13")}, {"duration": 0.900, "texture": ExtResource("step_14")}, {"duration": 0.900, "texture": ExtResource("step_15")}, {"duration": 0.900, "texture": ExtResource("step_16")}, {"duration": 0.900, "texture": ExtResource("step_17")}, {"duration": 0.900, "texture": ExtResource("step_18")}, {"duration": 0.900, "texture": ExtResource("step_19")}, {"duration": 0.900, "texture": ExtResource("step_20")}],
+"loop": true,
+"name": &"step",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.600, "texture": ExtResource("take_off_1")}, {"duration": 0.600, "texture": ExtResource("take_off_2")}, {"duration": 0.600, "texture": ExtResource("take_off_3")}, {"duration": 0.500, "texture": ExtResource("take_off_4")}, {"duration": 0.400, "texture": ExtResource("take_off_5")}, {"duration": 0.400, "texture": ExtResource("take_off_6")}, {"duration": 0.400, "texture": ExtResource("take_off_7")}, {"duration": 0.400, "texture": ExtResource("take_off_8")}, {"duration": 0.370, "texture": ExtResource("take_off_9")}, {"duration": 0.370, "texture": ExtResource("take_off_10")}, {"duration": 0.370, "texture": ExtResource("take_off_11")}, {"duration": 0.370, "texture": ExtResource("take_off_12")}, {"duration": 0.360, "texture": ExtResource("take_off_13")}, {"duration": 0.360, "texture": ExtResource("take_off_14")}, {"duration": 0.360, "texture": ExtResource("take_off_15")}, {"duration": 0.360, "texture": ExtResource("take_off_16")}],
+"loop": false,
+"name": &"take_off",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.350, "texture": ExtResource("fly_1")}, {"duration": 0.350, "texture": ExtResource("fly_2")}, {"duration": 0.350, "texture": ExtResource("fly_3")}, {"duration": 0.350, "texture": ExtResource("fly_4")}, {"duration": 0.350, "texture": ExtResource("fly_5")}, {"duration": 0.350, "texture": ExtResource("fly_6")}, {"duration": 0.350, "texture": ExtResource("fly_7")}, {"duration": 0.350, "texture": ExtResource("fly_8")}, {"duration": 0.350, "texture": ExtResource("fly_9")}, {"duration": 0.350, "texture": ExtResource("fly_10")}, {"duration": 0.350, "texture": ExtResource("fly_11")}, {"duration": 0.350, "texture": ExtResource("fly_12")}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]

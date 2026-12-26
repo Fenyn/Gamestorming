@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=135 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/glow_on.png" id="2_on"]
@@ -8,9 +8,208 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_17.png" id="idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_18.png" id="idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_19.png" id="idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_20.png" id="idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_21.png" id="idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_22.png" id="idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_23.png" id="idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_24.png" id="idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_1.png" id="dark_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_2.png" id="dark_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_3.png" id="dark_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_4.png" id="dark_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_5.png" id="dark_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_6.png" id="dark_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_7.png" id="dark_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_8.png" id="dark_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_9.png" id="dark_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_10.png" id="dark_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_11.png" id="dark_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_12.png" id="dark_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_13.png" id="dark_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_14.png" id="dark_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_15.png" id="dark_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_16.png" id="dark_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_17.png" id="dark_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_18.png" id="dark_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_19.png" id="dark_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_20.png" id="dark_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_21.png" id="dark_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_22.png" id="dark_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_23.png" id="dark_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_24.png" id="dark_24"]
+[ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_1.png" id="bite_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_2.png" id="bite_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3.png" id="bite_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_4.png" id="bite_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_5.png" id="bite_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_1.png" id="flash_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_2.png" id="flash_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_3.png" id="flash_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_4.png" id="flash_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_19.png" id="walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_20.png" id="walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_21.png" id="walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_22.png" id="walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_23.png" id="walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_24.png" id="walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_25.png" id="walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_26.png" id="walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_27.png" id="walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_28.png" id="walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_29.png" id="walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_30.png" id="walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_31.png" id="walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/walk_32.png" id="walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_1.png" id="dark_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_2.png" id="dark_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_3.png" id="dark_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_4.png" id="dark_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_5.png" id="dark_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_6.png" id="dark_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_7.png" id="dark_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_8.png" id="dark_walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_9.png" id="dark_walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_10.png" id="dark_walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_11.png" id="dark_walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_12.png" id="dark_walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_13.png" id="dark_walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_14.png" id="dark_walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_15.png" id="dark_walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_16.png" id="dark_walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_17.png" id="dark_walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_18.png" id="dark_walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_19.png" id="dark_walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_20.png" id="dark_walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_21.png" id="dark_walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_22.png" id="dark_walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_23.png" id="dark_walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_24.png" id="dark_walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_25.png" id="dark_walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_26.png" id="dark_walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_27.png" id="dark_walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_28.png" id="dark_walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_29.png" id="dark_walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_30.png" id="dark_walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_31.png" id="dark_walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_32.png" id="dark_walk_32"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")},
+{"duration": 1.0, "texture": ExtResource("walk_17")},
+{"duration": 1.0, "texture": ExtResource("walk_18")},
+{"duration": 1.0, "texture": ExtResource("walk_19")},
+{"duration": 1.0, "texture": ExtResource("walk_20")},
+{"duration": 1.0, "texture": ExtResource("walk_21")},
+{"duration": 1.0, "texture": ExtResource("walk_22")},
+{"duration": 1.0, "texture": ExtResource("walk_23")},
+{"duration": 1.0, "texture": ExtResource("walk_24")},
+{"duration": 1.0, "texture": ExtResource("walk_25")},
+{"duration": 1.0, "texture": ExtResource("walk_26")},
+{"duration": 1.0, "texture": ExtResource("walk_27")},
+{"duration": 1.0, "texture": ExtResource("walk_28")},
+{"duration": 1.0, "texture": ExtResource("walk_29")},
+{"duration": 1.0, "texture": ExtResource("walk_30")},
+{"duration": 1.0, "texture": ExtResource("walk_31")},
+{"duration": 1.0, "texture": ExtResource("walk_32")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 28.5714
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("dark_walk_1")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_2")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_3")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_4")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_5")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_6")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_7")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_8")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_9")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_10")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_11")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_12")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_13")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_14")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_15")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_16")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_17")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_18")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_19")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_20")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_21")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_22")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_23")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_24")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_25")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_26")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_27")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_28")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_29")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_30")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_31")},
+{"duration": 1.0, "texture": ExtResource("dark_walk_32")}
+],
+"loop": true,
+"name": &"unlit_walk",
+"speed": 28.5714
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -21,23 +220,114 @@ animations = [{
 "name": &"hurt",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("2_on")}],
+"frames": [
+{"duration": 1.0, "texture": ExtResource("idle_1")},
+{"duration": 1.0, "texture": ExtResource("idle_2")},
+{"duration": 1.0, "texture": ExtResource("idle_3")},
+{"duration": 1.0, "texture": ExtResource("idle_4")},
+{"duration": 1.0, "texture": ExtResource("idle_5")},
+{"duration": 1.0, "texture": ExtResource("idle_6")},
+{"duration": 1.0, "texture": ExtResource("idle_7")},
+{"duration": 1.0, "texture": ExtResource("idle_8")},
+{"duration": 1.0, "texture": ExtResource("idle_9")},
+{"duration": 1.0, "texture": ExtResource("idle_10")},
+{"duration": 1.0, "texture": ExtResource("idle_11")},
+{"duration": 1.0, "texture": ExtResource("idle_12")},
+{"duration": 1.0, "texture": ExtResource("idle_13")},
+{"duration": 1.0, "texture": ExtResource("idle_14")},
+{"duration": 1.0, "texture": ExtResource("idle_15")},
+{"duration": 1.0, "texture": ExtResource("idle_16")},
+{"duration": 1.0, "texture": ExtResource("idle_17")},
+{"duration": 1.0, "texture": ExtResource("idle_18")},
+{"duration": 1.0, "texture": ExtResource("idle_19")},
+{"duration": 1.0, "texture": ExtResource("idle_20")},
+{"duration": 1.0, "texture": ExtResource("idle_21")},
+{"duration": 1.0, "texture": ExtResource("idle_22")},
+{"duration": 1.0, "texture": ExtResource("idle_23")},
+{"duration": 1.0, "texture": ExtResource("idle_24")}
+],
 "loop": true,
 "name": &"rest",
-"speed": 1.0
+"speed": 12.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("3_off")}],
+"frames": [
+{"duration": 1.0, "texture": ExtResource("dark_1")},
+{"duration": 1.0, "texture": ExtResource("dark_2")},
+{"duration": 1.0, "texture": ExtResource("dark_3")},
+{"duration": 1.0, "texture": ExtResource("dark_4")},
+{"duration": 1.0, "texture": ExtResource("dark_5")},
+{"duration": 1.0, "texture": ExtResource("dark_6")},
+{"duration": 1.0, "texture": ExtResource("dark_7")},
+{"duration": 1.0, "texture": ExtResource("dark_8")},
+{"duration": 1.0, "texture": ExtResource("dark_9")},
+{"duration": 1.0, "texture": ExtResource("dark_10")},
+{"duration": 1.0, "texture": ExtResource("dark_11")},
+{"duration": 1.0, "texture": ExtResource("dark_12")},
+{"duration": 1.0, "texture": ExtResource("dark_13")},
+{"duration": 1.0, "texture": ExtResource("dark_14")},
+{"duration": 1.0, "texture": ExtResource("dark_15")},
+{"duration": 1.0, "texture": ExtResource("dark_16")},
+{"duration": 1.0, "texture": ExtResource("dark_17")},
+{"duration": 1.0, "texture": ExtResource("dark_18")},
+{"duration": 1.0, "texture": ExtResource("dark_19")},
+{"duration": 1.0, "texture": ExtResource("dark_20")},
+{"duration": 1.0, "texture": ExtResource("dark_21")},
+{"duration": 1.0, "texture": ExtResource("dark_22")},
+{"duration": 1.0, "texture": ExtResource("dark_23")},
+{"duration": 1.0, "texture": ExtResource("dark_24")}
+],
 "loop": true,
 "name": &"unlit",
-"speed": 1.0
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.1, "texture": ExtResource("bite_1")},
+{"duration": 1.0, "texture": ExtResource("bite_2")},
+{"duration": 1.3, "texture": ExtResource("bite_3")},
+{"duration": 1.2, "texture": ExtResource("bite_4")},
+{"duration": 0.4, "texture": ExtResource("bite_5")}
+],
+"loop": false,
+"name": &"bite",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("flash_1")},
+{"duration": 2.6, "texture": ExtResource("flash_2")},
+{"duration": 1.8, "texture": ExtResource("flash_3")},
+{"duration": 1.8, "texture": ExtResource("flash_4")}
+],
+"loop": false,
+"name": &"flash",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_bite"]
+script = ExtResource("clip_script")
+Keys = Array[String](["mandibles"])
+Animation = &"bite"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_flash"]
+script = ExtResource("clip_script")
+Keys = Array[String](["light-flash"])
+Animation = &"flash"
+ImpactFrame = 1
+PutsOutGlow = true
 
 [resource]
 script = ExtResource("1_script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_bite"), SubResource("Clip_flash")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 1.2390
 UnlitAnimation = &"unlit"
+UnlitMoveAnimation = &"unlit_walk"
 GlowScene = ExtResource("4_glow")
+AttackAnimation = &"bite"
+AttackImpactFrame = 2
+AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 4.0

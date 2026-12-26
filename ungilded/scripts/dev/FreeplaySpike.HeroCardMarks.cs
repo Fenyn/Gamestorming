@@ -17,7 +17,9 @@ public partial class FreeplaySpike
     {
         var progress = new FreeplayProgress();
         var session = new FreeplaySession(progress, Rules);
-        session.Start(4242);
+        session.StartDungeon(4242, 3, 7);
+        // At a camp the hero cards stay on screen.
+        session.Use(FreeplayNodeKind.Camp);
         var marked = session.Heroes[0];
         using (session.Exploration.Enter())
         {

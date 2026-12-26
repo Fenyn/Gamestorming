@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/party/RollLabel.cs" id="roll"]
 [ext_resource type="Script" path="res://scripts/ui/party/StatEmblem.cs" id="1_emblem"]
 [ext_resource type="Texture2D" path="res://assets/ui/party/ac_shield.png" id="2_shield"]
 
@@ -42,6 +43,7 @@ grow_vertical = 2
 theme_type_variation = &"PartyShieldValue"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("roll")
 
 [node name="Caption" type="Label" parent="."]
 unique_name_in_owner = true

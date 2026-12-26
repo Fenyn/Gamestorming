@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_1.png" id="shovel_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_2.png" id="shovel_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_3.png" id="shovel_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_4.png" id="shovel_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_5.png" id="shovel_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_6.png" id="shovel_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_7.png" id="shovel_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_8.png" id="shovel_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_9.png" id="shovel_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_10.png" id="shovel_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_11.png" id="shovel_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_12.png" id="shovel_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_13.png" id="shovel_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_14.png" id="shovel_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_15.png" id="shovel_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_16.png" id="shovel_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_17.png" id="shovel_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_18.png" id="shovel_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_19.png" id="shovel_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_20.png" id="shovel_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_21.png" id="shovel_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_22.png" id="shovel_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_23.png" id="shovel_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_24.png" id="shovel_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_25.png" id="shovel_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_26.png" id="shovel_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_27.png" id="shovel_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_28.png" id="shovel_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_29.png" id="shovel_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_30.png" id="shovel_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_coalman/shovel_31.png" id="shovel_31"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 3.30, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.80, "texture": ExtResource("stand_3")}, {"duration": 2.20, "texture": ExtResource("stand_4")}, {"duration": 1.10, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("shovel_1")}, {"duration": 0.80, "texture": ExtResource("shovel_2")}, {"duration": 0.90, "texture": ExtResource("shovel_3")}, {"duration": 1.50, "texture": ExtResource("shovel_4")}, {"duration": 1.00, "texture": ExtResource("shovel_5")}, {"duration": 0.90, "texture": ExtResource("shovel_6")}, {"duration": 1.30, "texture": ExtResource("shovel_7")}, {"duration": 0.60, "texture": ExtResource("shovel_8")}, {"duration": 0.60, "texture": ExtResource("shovel_9")}, {"duration": 0.70, "texture": ExtResource("shovel_10")}, {"duration": 0.80, "texture": ExtResource("shovel_11")}, {"duration": 1.00, "texture": ExtResource("shovel_12")}, {"duration": 1.10, "texture": ExtResource("shovel_13")}, {"duration": 1.10, "texture": ExtResource("shovel_14")}, {"duration": 0.80, "texture": ExtResource("shovel_15")}, {"duration": 0.90, "texture": ExtResource("shovel_16")}, {"duration": 1.50, "texture": ExtResource("shovel_17")}, {"duration": 1.00, "texture": ExtResource("shovel_18")}, {"duration": 0.90, "texture": ExtResource("shovel_19")}, {"duration": 1.60, "texture": ExtResource("shovel_20")}, {"duration": 0.60, "texture": ExtResource("shovel_21")}, {"duration": 0.60, "texture": ExtResource("shovel_22")}, {"duration": 0.70, "texture": ExtResource("shovel_23")}, {"duration": 0.80, "texture": ExtResource("shovel_24")}, {"duration": 1.00, "texture": ExtResource("shovel_25")}, {"duration": 1.10, "texture": ExtResource("shovel_26")}, {"duration": 2.60, "texture": ExtResource("shovel_27")}, {"duration": 2.60, "texture": ExtResource("shovel_28")}, {"duration": 1.20, "texture": ExtResource("shovel_29")}, {"duration": 2.60, "texture": ExtResource("shovel_30")}, {"duration": 2.40, "texture": ExtResource("shovel_31")}],
+"loop": true,
+"name": &"shovel",
+"speed": 10.0
+}]

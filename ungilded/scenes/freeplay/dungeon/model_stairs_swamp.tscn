@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+; The way down in the swamp: steps under a slab of rock, front toward +Z.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/rock_door.res" id="door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_swamp_rock.res" id="rock_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fern_c.res" id="rock_b"]
+[ext_resource type="Material" path="res://assets/models/scenery/rooms/prop_swamp.tres" id="paint"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(2.8, 2, 1.5)
+
+[node name="Model" type="Node3D"]
+script = ExtResource("model")
+CueHeight = 2.3
+
+[node name="Door" type="MeshInstance3D" parent="."]
+material_override = ExtResource("paint")
+mesh = ExtResource("door")
+
+[node name="RockLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1.2, 0, 0.45)
+mesh = ExtResource("rock_a")
+
+[node name="RockRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, 1.25, 0, 0.3)
+mesh = ExtResource("rock_b")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.05)
+shape = SubResource("body")

@@ -618,6 +618,96 @@ def build_gate_lock(mat):
     return b.build(mat)
 
 
+def run(b, lo, hi, name, skip=()):
+    """A box longer than its swatch, cut into lengths the swatch covers. The joints inside are not built."""
+    w, h = (v / L.PPM for v in L.REGIONS[name][2:])
+    fit = (min(w, h), h, min(w, h))  # a level face maps x and z onto the swatch, an upright one x or z and y
+    cuts = []
+    for a in range(3):
+        n = max(1, math.ceil((hi[a] - lo[a]) / fit[a] - 1e-6))
+        cuts.append([lo[a] + (hi[a] - lo[a]) * k / n for k in range(n + 1)])
+    for i in range(len(cuts[0]) - 1):
+        for j in range(len(cuts[1]) - 1):
+            for k in range(len(cuts[2]) - 1):
+                at, inner = (i, j, k), set(skip)
+                for a, axis in enumerate("xyz"):
+                    if at[a] > 0:
+                        inner.add("-" + axis)
+                    elif "-" + axis in skip:
+                        inner.add("-" + axis)
+                    if at[a] < len(cuts[a]) - 2:
+                        inner.add("+" + axis)
+                box(b, [cuts[a][at[a]] for a in range(3)], [cuts[a][at[a] + 1] for a in range(3)], name, skip=inner)
+
+
+def grate_bars(b, y0, y1, skip):
+    h, z = L.BGATE_BAR / 2, L.BGATE_IRON_Z
+    for x in L.BGATE_GRATE_XS:
+        run(b, (x - h, y0, z - h), (x + h, y1, z + h), "sw_iron", skip=skip)
+
+
+def grate_rail(b, y):
+    h, d, z = L.BGATE_RAIL[0] / 2, L.BGATE_RAIL[1] / 2, L.BGATE_IRON_Z
+    run(b, (L.BGATE_PIERS[0][1], y - h, z - d), (L.BGATE_PIERS[1][0], y + h, z + d), "sw_iron", skip=("-x", "+x"))
+
+
+def build_gate_base(mat):
+    """The foot of the barred gate's grate, up to a cut wall's stub."""
+    b = MeshBuilder("GateBase")
+    grate_bars(b, L.BGATE_GRATE_FOOT, L.BGATE_BASE_Y, ("-y",))
+    grate_rail(b, L.BGATE_GRATE_RAILS[0])
+    return b.build(mat)
+
+
+def build_gate_frame(mat):
+    """The barred gate's fixed iron over its base: the rest of the grate and the hinge brackets."""
+    b = MeshBuilder("GateFrame")
+    under = L.BGATE_LINTEL_Y
+    grate_bars(b, L.BGATE_BASE_Y, under, ("-y", "+y"))
+    for y in L.BGATE_GRATE_RAILS[1:]:
+        grate_rail(b, y)
+    z, h = L.BGATE_IRON_Z, L.LEAF_KNUCKLE[1] / 2
+    for pin, (x0, x1) in zip(L.BGATE_HINGES, ((L.BGATE_PIERS[1][1], L.BGATE_HINGES[0]), (L.BGATE_HINGES[1], L.BGATE_PIERS[2][0]))):
+        for y in (L.LEAF_RAILS[0], L.LEAF_RAILS[-1]):  # the bracket each knuckle sits on
+            box(b, (x0, y - h - 0.04, z - 0.04), (x1, y - h, z + 0.04), "sw_iron_dark")
+    return b.build(mat)
+
+
+def build_gate_leaf(mat, name, lock):
+    """One leaf, hung on x = 0 and reaching to +X, the same on both faces. One leaf carries the lock."""
+    b = MeshBuilder(name)
+    y0, y1 = L.LEAF_Y
+    w, s, h, rd = L.LEAF_W, L.LEAF_STILE, L.BGATE_BAR / 2, L.BGATE_RAIL[1] / 2
+    left = 0.02
+    for x0 in (left, w - s):
+        run(b, (x0, y0, -rd), (x0 + s, y1, rd), "sw_iron")
+    rh = L.BGATE_RAIL[0] / 2
+    for y in L.LEAF_RAILS:
+        run(b, (left + s, y - rh, -rd), (w - s, y + rh, rd), "sw_iron", skip=("-x", "+x"))
+    gap = (w - 2 * s - left) / (L.LEAF_BARS + 1)
+    for k in range(L.LEAF_BARS):
+        x = left + s + gap * (k + 1)
+        for a, c in zip(L.LEAF_RAILS, L.LEAF_RAILS[1:]):
+            run(b, (x - h, a + rh, -h), (x + h, c - rh, h), "sw_iron", skip=("-y", "+y"))
+    sl, sh, sd = L.LEAF_STRAP
+    kw, kh = (v / 2 for v in L.LEAF_KNUCKLE)
+    for y in (L.LEAF_RAILS[0], L.LEAF_RAILS[-1]):
+        run(b, (0.0, y - sh / 2, -sd / 2), (sl, y + sh / 2, sd / 2), "sw_iron_dark")
+        box(b, (-kw, y - kh, -kw), (kw, y + kh, kw), "sw_iron_dark")
+    if lock:
+        lw, lh, ld = L.LEAF_LOCK
+        cx, cy = w - lw / 2, L.LEAF_RAILS[1]
+        box(b, (w - lw, cy - lh / 2, -ld / 2), (w + 0.02, cy + lh / 2, ld / 2), "sw_iron")
+        pw, ph = (v / 2 for v in L.GATE_LOCK_PLATE)
+        hw, hh = (v / 2 for v in L.GATE_KEYHOLE)
+        for side, back in ((-1, "+z"), (1, "-z")):
+            z0, z1 = sorted((side * ld / 2, side * (ld / 2 + 0.01)))
+            box(b, (cx - pw, cy - ph, z0), (cx + pw, cy + ph, z1), "sw_brass", skip=(back,))
+            z0, z1 = sorted((side * (ld / 2 + 0.01), side * (ld / 2 + 0.015)))
+            box(b, (cx - hw, cy - hh, z0), (cx + hw, cy + hh, z1), "sw_iron_dark", skip=(back,))
+    return b.build(mat)
+
+
 def build_sluice_board(mat):
     """Upright planks with two iron straps across, in the plane z = 0."""
     b = MeshBuilder("SluiceBoard")
@@ -649,6 +739,93 @@ def build_sluice_frame(mat):
             box(b, (x0, y0 + k * step, -p), (x1, y0 + (k + 1) * step, p), "sw_iron", skip=("-y",))
     for x0, x1 in ((-0.5, 0), (0, 0.5)):
         box(b, (x0, y1 - 2 * p, -p), (x1, y1, p), "sw_iron")
+    return b.build(mat)
+
+
+def build_culvert_mouth(mat):
+    """The headwall a channel runs into or out of: piers, a low arch, a coping and bars. Open at the
+    back, where scenes/props/culvert_mouth.tscn hangs the dark."""
+    b = MeshBuilder("CulvertMouth")
+    hw, ho, fz = L.CULVERT_W / 2, L.CULVERT_OPEN_W / 2, -L.CULVERT_OUT
+    y0, y1 = L.CULVERT_Y
+    spring, crown = L.CULVERT_SPRING, L.CULVERT_CROWN
+
+    def soffit(x):
+        return spring + (crown - spring) * math.sqrt(max(0.0, 1 - (x / ho) ** 2))
+
+    for sx in (-1, 1):
+        xa, xb = sorted((sx * hw, sx * ho))
+        for lo, hi in ((y0, 0.0), (0.0, y1)):
+            swatch(b, [(xa, lo, fz), (xb, lo, fz), (xb, hi, fz), (xa, hi, fz)], "sw_stone", (0, 0, -1))
+        swatch(b, [(sx * ho, y0, fz), (sx * ho, y0, 0), (sx * ho, spring, 0), (sx * ho, spring, fz)], "sw_stone_dark", (-sx, 0, 0))
+        for za, zb in ((fz, fz / 2), (fz / 2, 0)):  # the outer side, over the walkway
+            swatch(b, [(sx * hw, 0, za), (sx * hw, 0, zb), (sx * hw, y1, zb), (sx * hw, y1, za)], "sw_stone", (sx, 0, 0))
+
+    ring_h, ring_out = L.CULVERT_RING
+    # Even steps round the curve, so the arch stones are near one length.
+    xs = [-ho * math.cos(math.pi * k / L.CULVERT_SEGS) for k in range(L.CULVERT_SEGS + 1)]
+    for k in range(L.CULVERT_SEGS):
+        xa, xb = xs[k], xs[k + 1]
+        ya, yb = soffit(xa), soffit(xb)
+        swatch(b, [(xa, ya, fz), (xb, yb, fz), (xb, y1, fz), (xa, y1, fz)], "sw_stone", (0, 0, -1))
+        swatch(b, [(xa, ya, fz), (xb, yb, fz), (xb, yb, 0), (xa, ya, 0)], "sw_stone_dark", (0, -1, 0))
+        # The arch stone: outer edge follows the soffit's own normal.
+        out = []
+        for x in (xa, xb):
+            n = Vector((x * (crown - spring) ** 2, (soffit(x) - spring) * ho ** 2, 0)).normalized()
+            out.append((x + n.x * ring_h, soffit(x) + n.y * ring_h))
+        zf = fz - ring_out
+        front = [(xa, ya, zf), (xb, yb, zf), (*out[1], zf), (*out[0], zf)]
+        # One dressed stone of the swatch with its joints, whole on each arch stone.
+        x, y, _, _ = L.REGIONS["sw_stone"]
+        b.face(front, [(x, y + 15), (x + 19, y + 15), (x + 19, y), (x, y)], (0, 0, -1))
+        swatch(b, [(xa, ya, zf), (xb, yb, zf), (xb, yb, fz), (xa, ya, fz)], "sw_stone", (0, -1, 0))
+        swatch(b, [(*out[0], zf), (*out[1], zf), (*out[1], fz), (*out[0], fz)], "sw_stone", (0, 1, 0))
+
+    cope_h, over = L.CULVERT_COPING
+    parts = 7
+    for k in range(parts):
+        xa, xb = -hw + 2 * hw * k / parts, -hw + 2 * hw * (k + 1) / parts
+        skip = ["+z"] + (["-x"] if k else []) + (["+x"] if k < parts - 1 else [])
+        box(b, (xa, y1, fz / 2), (xb, y1 + cope_h, 0), "sw_stone", skip=skip + ["-y", "-z"])
+        box(b, (xa, y1, fz - over), (xb, y1 + cope_h, fz / 2), "sw_stone", skip=skip)
+
+    h = L.CULVERT_BAR / 2
+    for x in L.CULVERT_BAR_XS:
+        top = soffit(x) + 0.03
+        parts = math.ceil((top - y0) / 0.6)
+        for k in range(parts):
+            ya, yb = y0 + (top - y0) * k / parts, y0 + (top - y0) * (k + 1) / parts
+            box(b, (x - h, ya, L.CULVERT_BAR_Z - h), (x + h, yb, L.CULVERT_BAR_Z + h), "sw_iron", skip=("-y", "+y"))
+    for k in range(6):
+        xa, xb = -ho + 2 * ho * k / 6, -ho + 2 * ho * (k + 1) / 6
+        box(b, (xa, L.CULVERT_RAIL_Y - h, L.CULVERT_BAR_Z - h * 0.8), (xb, L.CULVERT_RAIL_Y + h, L.CULVERT_BAR_Z + h * 0.8),
+            "sw_iron", skip=("-x", "+x"))
+    return b.build(mat)
+
+
+def build_crossing_grate(mat):
+    """An open walkway: two iron beams on legs in the water, with the floor drain's square weave between them."""
+    b = MeshBuilder("CrossingGrate")
+    bw, bh = L.CROSS_BEAM
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * 0.5, sx * (0.5 - bw)))
+        for z0, z1 in ((-0.5, 0), (0, 0.5)):
+            box(b, (x0, -bh, z0), (x1, 0, z1), "sw_grate_iron", skip=("-z", "+z"))
+        m, h = (x0 + x1) / 2, L.CROSS_LEG / 2
+        for z in L.CROSS_LEG_ZS:
+            for y0, y1 in ((L.CROSS_LEG_Y, L.CROSS_LEG_Y / 2 - bh / 2), (L.CROSS_LEG_Y / 2 - bh / 2, -bh)):
+                box(b, (m - h, y0, z - h), (m + h, y1, z + h), "sw_grate_iron", skip=("-y", "+y"))
+    sw, sh = L.CROSS_SLAT
+    ho = 0.5 - bw
+    for z in L.CROSS_SLAT_ZS:
+        for x0, x1 in ((-ho, 0), (0, ho)):
+            box(b, (x0, -sh, z - sw / 2), (x1, 0, z + sw / 2), "sw_grate_iron", skip=("-x", "+x"))
+    # The long bars run in pieces between the slats, so no two tops share a plane.
+    edges = [-0.5] + [e for z in L.CROSS_SLAT_ZS for e in (z - sw / 2, z + sw / 2)] + [0.5]
+    for x in L.CROSS_RIB_XS:
+        for z0, z1 in zip(edges[::2], edges[1::2]):
+            box(b, (x - sw / 2, -sh, z0), (x + sw / 2, 0, z1), "sw_grate_iron", skip=("-z", "+z"))
     return b.build(mat)
 
 
@@ -786,7 +963,12 @@ def main():
               (build_pipe_outlet(mat, void), "pipe_outlet.glb"), (build_sluice_lever(mat), "sluice_lever.glb"),
               (build_stair_mouth(mat, void), "stair_mouth.glb"),
               (build_gate_bars(mat), "gate_bars.glb"), (build_gate_lock(mat), "gate_lock.glb"),
-              (build_sluice_board(mat), "sluice_board.glb"), (build_sluice_frame(mat), "sluice_frame.glb")]
+              (build_gate_base(mat), "gate_base.glb"), (build_gate_frame(mat), "gate_frame.glb"),
+              (build_gate_leaf(mat, "GateLeaf", False), "gate_leaf.glb"),
+              (build_gate_leaf(mat, "GateLeafLock", True), "gate_leaf_lock.glb"),
+              (build_sluice_board(mat), "sluice_board.glb"), (build_sluice_frame(mat), "sluice_frame.glb"),
+              (build_culvert_mouth(mat), "culvert_mouth.glb"),
+              (build_crossing_grate(mat), "crossing_grate.glb")]
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--only" in argv:  # comma-separated file names
         only = argv[argv.index("--only") + 1].split(",")

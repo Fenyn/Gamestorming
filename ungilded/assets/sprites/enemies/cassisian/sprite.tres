@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=76 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/idle_1.png" id="idle_1"]
@@ -53,9 +53,41 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/beam_4.png" id="beam_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/beam_5.png" id="beam_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/into_shape_1.png" id="into_shape_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/into_shape_2.png" id="into_shape_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/into_shape_3.png" id="into_shape_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/into_shape_4.png" id="into_shape_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/into_shape_5.png" id="into_shape_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/out_of_shape_1.png" id="out_of_shape_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/out_of_shape_2.png" id="out_of_shape_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/out_of_shape_3.png" id="out_of_shape_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/out_of_shape_4.png" id="out_of_shape_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/out_of_shape_5.png" id="out_of_shape_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cassisian/walk_8.png" id="walk_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 29.4118
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -130,6 +162,24 @@ animations = [{
 "loop": false,
 "name": &"beam",
 "speed": 10.0
+}, {
+"frames": [{"duration": 1.2, "texture": ExtResource("into_shape_1")},
+{"duration": 2, "texture": ExtResource("into_shape_2")},
+{"duration": 1.6, "texture": ExtResource("into_shape_3")},
+{"duration": 1.6, "texture": ExtResource("into_shape_4")},
+{"duration": 4, "texture": ExtResource("into_shape_5")}],
+"loop": false,
+"name": &"into_shape",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2, "texture": ExtResource("out_of_shape_1")},
+{"duration": 1.4, "texture": ExtResource("out_of_shape_2")},
+{"duration": 1.4, "texture": ExtResource("out_of_shape_3")},
+{"duration": 2, "texture": ExtResource("out_of_shape_4")},
+{"duration": 3, "texture": ExtResource("out_of_shape_5")}],
+"loop": false,
+"name": &"out_of_shape",
+"speed": 10.0
 }]
 
 [sub_resource type="Resource" id="Clip_beam"]
@@ -138,11 +188,22 @@ Keys = Array[String](["eye-beams"])
 Animation = &"beam"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_into_shape"]
+script = ExtResource("clip_script")
+Keys = Array[String](["into/cassisian_dog", "into/cassisian_fish"])
+Animation = &"into_shape"
+
+[sub_resource type="Resource" id="Clip_out_of_shape"]
+script = ExtResource("clip_script")
+Keys = Array[String](["out-of/cassisian_dog", "out-of/cassisian_fish"])
+Animation = &"out_of_shape"
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_beam")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_beam"), SubResource("Clip_into_shape"), SubResource("Clip_out_of_shape")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

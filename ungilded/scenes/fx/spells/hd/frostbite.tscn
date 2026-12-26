@@ -1270,7 +1270,7 @@ _data = {
 &"play": SubResource("Animation_r76l1")
 }
 
-[node name="Frostbite" type="Node3D" unique_id=1681563528 node_paths=PackedStringArray("Effect")]
+[node name="Frostbite" type="Node3D" unique_id=462270587 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_4eqea")
 Family = "frostbite"
 Effect = NodePath("Effect")
@@ -1283,23 +1283,23 @@ FlashSeconds = 0.72
 Veil = 0.55
 Lifetime = 2.3
 
-[node name="Effect" type="Node3D" parent="." unique_id=1062226391]
+[node name="Effect" type="Node3D" parent="." unique_id=528823890]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1645177073]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=739578200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_p0vyu")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_r8s0i")
 
-[node name="Rime" type="MeshInstance3D" parent="Effect" unique_id=1851279258]
+[node name="Rime" type="MeshInstance3D" parent="Effect" unique_id=952529144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 material_override = SubResource("ShaderMaterial_dh1h3")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_tuvfe")
 
-[node name="Gather" type="GPUParticles3D" parent="Effect" unique_id=1181997458]
+[node name="Gather" type="GPUParticles3D" parent="Effect" unique_id=1668551084]
 material_override = SubResource("ShaderMaterial_f0p00")
 emitting = false
 amount = 26
@@ -1316,105 +1316,105 @@ draw_pass_1 = SubResource("QuadMesh_l7mev")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="FrostEdge" type="MeshInstance3D" parent="Effect" unique_id=1000947722]
+[node name="FrostEdge" type="MeshInstance3D" parent="Effect" unique_id=2034862333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("ShaderMaterial_ftidl")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_awvc6")
 
-[node name="Ice0" type="MeshInstance3D" parent="Effect" unique_id=1887742089]
+[node name="Ice0" type="MeshInstance3D" parent="Effect" unique_id=955854445]
 transform = Transform3D(0.97133356, -0.23675415, -0.021414453, 0.23675415, 0.9553365, 0.17686063, -0.021414453, -0.17686063, 0.98400295, -0.3364803, 0, -0.25135827)
 material_override = SubResource("ShaderMaterial_yyjjj")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_qlrff")
 
-[node name="Ice1" type="MeshInstance3D" parent="Effect" unique_id=1152117743]
+[node name="Ice1" type="MeshInstance3D" parent="Effect" unique_id=1295933603]
 transform = Transform3D(0.9989935, -0.044180498, -0.0077463817, 0.044180498, 0.9393727, 0.3400397, -0.0077463817, -0.3400397, 0.9403792, -0.06442225, 0, -0.4958324)
 material_override = SubResource("ShaderMaterial_fmat0")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_r48jn")
 
-[node name="Ice2" type="MeshInstance3D" parent="Effect" unique_id=2082874895]
+[node name="Ice2" type="MeshInstance3D" parent="Effect" unique_id=2380841]
 transform = Transform3D(0.9244402, -0.380992, 0.015979229, 0.380992, 0.921061, -0.08057143, 0.015979229, 0.08057143, 0.9966208, -0.50874805, 0, 0.10758902)
 material_override = SubResource("ShaderMaterial_3hv5a")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_dx5w8")
 
-[node name="Ice3" type="MeshInstance3D" parent="Effect" unique_id=1930142240]
+[node name="Ice3" type="MeshInstance3D" parent="Effect" unique_id=254908447]
 transform = Transform3D(0.98488784, 0.17189911, 0.021132533, -0.17189911, 0.9553365, 0.24038073, 0.021132533, -0.24038073, 0.9704486, 0.3024752, 0, -0.42297605)
 material_override = SubResource("ShaderMaterial_oj45c")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_r5t8s")
 
-[node name="Ice4" type="MeshInstance3D" parent="Effect" unique_id=1034117902]
+[node name="Ice4" type="MeshInstance3D" parent="Effect" unique_id=1897998362]
 transform = Transform3D(0.97996736, -0.19710588, 0.02851697, 0.19710588, 0.9393727, -0.28058544, 0.02851697, 0.28058544, 0.9594053, -0.3161532, 0, 0.45005244)
 material_override = SubResource("ShaderMaterial_fm60f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_afwqu")
 
-[node name="Ice5" type="MeshInstance3D" parent="Effect" unique_id=1053396598]
+[node name="Ice5" type="MeshInstance3D" parent="Effect" unique_id=1060683732]
 transform = Transform3D(0.92184776, 0.38747287, -0.007841381, -0.38747287, 0.921061, -0.038876962, -0.007841381, 0.038876962, 0.9992132, 0.65670276, 0, 0.06589006)
 material_override = SubResource("ShaderMaterial_x7y8l")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_2t5bo")
 
-[node name="Ice6" type="MeshInstance3D" parent="Effect" unique_id=1426893605]
+[node name="Ice6" type="MeshInstance3D" parent="Effect" unique_id=1307631463]
 transform = Transform3D(0.9760885, 0.21622884, -0.022275804, -0.21622884, 0.9553365, -0.20143804, -0.022275804, 0.20143804, 0.9792479, 0.5414498, 0, 0.5044127)
 material_override = SubResource("ShaderMaterial_a4u01")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_remty")
 
-[node name="Ice7" type="MeshInstance3D" parent="Effect" unique_id=546004319]
+[node name="Ice7" type="MeshInstance3D" parent="Effect" unique_id=553380312]
 transform = Transform3D(0.9996966, 0.02425563, -0.004277861, -0.02425563, 0.9393727, -0.34203884, -0.004277861, 0.34203884, 0.9396761, 0.046686552, 0, 0.6583467)
 material_override = SubResource("ShaderMaterial_jgtm2")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_pwtpm")
 
-[node name="Ice8" type="MeshInstance3D" parent="Effect" unique_id=307193556]
+[node name="Ice8" type="MeshInstance3D" parent="Effect" unique_id=721291437]
 transform = Transform3D(0.9798808, -0.19659632, -0.034400668, 0.19659632, 0.921061, 0.33614954, -0.034400668, -0.33614954, 0.9411801, -0.37863457, 0, -0.64740705)
 material_override = SubResource("ShaderMaterial_30c8x")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_50t0p")
 
-[node name="Ice9" type="MeshInstance3D" parent="Effect" unique_id=1048798224]
+[node name="Ice9" type="MeshInstance3D" parent="Effect" unique_id=1544486736]
 transform = Transform3D(0.956226, -0.29256278, -0.006239835, 0.29256278, 0.9553365, 0.041703813, -0.006239835, -0.041703813, 0.9991105, -0.77219415, 0, -0.110073596)
 material_override = SubResource("ShaderMaterial_q2jxb")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_xdxgr")
 
-[node name="Ice10" type="MeshInstance3D" parent="Effect" unique_id=601354268]
+[node name="Ice10" type="MeshInstance3D" parent="Effect" unique_id=334757431]
 transform = Transform3D(0.9485667, 0.31582978, 0.021745674, -0.31582978, 0.9393727, 0.13353069, 0.021745674, -0.13353069, 0.9908061, 0.71842754, 0, -0.30374628)
 material_override = SubResource("ShaderMaterial_sk2pr")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_e3aay")
 
-[node name="Ice11" type="MeshInstance3D" parent="Effect" unique_id=493500561]
+[node name="Ice11" type="MeshInstance3D" parent="Effect" unique_id=821029872]
 transform = Transform3D(0.9863295, -0.16205522, 0.02987063, 0.16205522, 0.921061, -0.3540971, 0.02987063, 0.3540971, 0.9347315, -0.3162716, 0, 0.691066)
 material_override = SubResource("ShaderMaterial_firrd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_sawhl")
 
-[node name="Snap" type="MeshInstance3D" parent="Effect" unique_id=1282340452]
+[node name="Snap" type="MeshInstance3D" parent="Effect" unique_id=663895653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 material_override = SubResource("ShaderMaterial_0tnkv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_rr8wt")
 
-[node name="Mist" type="GPUParticles3D" parent="Effect" unique_id=1153659425]
+[node name="Mist" type="GPUParticles3D" parent="Effect" unique_id=1563065452]
 material_override = SubResource("ShaderMaterial_mqsth")
 emitting = false
 amount = 18
@@ -1430,7 +1430,7 @@ draw_pass_1 = SubResource("QuadMesh_fpjnx")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Chips" type="GPUParticles3D" parent="Effect" unique_id=712055277]
+[node name="Chips" type="GPUParticles3D" parent="Effect" unique_id=706136271]
 material_override = SubResource("ShaderMaterial_sdjch")
 emitting = false
 amount = 34
@@ -1446,7 +1446,7 @@ draw_pass_1 = SubResource("QuadMesh_m86fh")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Glint" type="GPUParticles3D" parent="Effect" unique_id=588267903]
+[node name="Glint" type="GPUParticles3D" parent="Effect" unique_id=944272636]
 material_override = SubResource("ShaderMaterial_4mpom")
 emitting = false
 amount = 9
@@ -1462,14 +1462,14 @@ draw_pass_1 = SubResource("QuadMesh_eyiwh")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Break" type="MeshInstance3D" parent="Effect" unique_id=1094463434]
+[node name="Break" type="MeshInstance3D" parent="Effect" unique_id=1519593197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 material_override = SubResource("ShaderMaterial_bmh78")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_7k3jx")
 
-[node name="Shards" type="GPUParticles3D" parent="Effect" unique_id=410631872]
+[node name="Shards" type="GPUParticles3D" parent="Effect" unique_id=928770625]
 material_override = SubResource("ShaderMaterial_1hlr8")
 emitting = false
 amount = 34
@@ -1486,7 +1486,7 @@ draw_pass_1 = SubResource("QuadMesh_nq4c5")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Slivers" type="GPUParticles3D" parent="Effect" unique_id=1048118254]
+[node name="Slivers" type="GPUParticles3D" parent="Effect" unique_id=1794387958]
 material_override = SubResource("ShaderMaterial_y6hmp")
 emitting = false
 amount = 20
@@ -1503,14 +1503,14 @@ draw_pass_1 = SubResource("QuadMesh_q3byr")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="BreakRing" type="MeshInstance3D" parent="Effect" unique_id=898842000]
+[node name="BreakRing" type="MeshInstance3D" parent="Effect" unique_id=1582584870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 material_override = SubResource("ShaderMaterial_xl8g8")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_xkx0v")
 
-[node name="Drift" type="GPUParticles3D" parent="Effect" unique_id=1782736156]
+[node name="Drift" type="GPUParticles3D" parent="Effect" unique_id=1168359617]
 material_override = SubResource("ShaderMaterial_biqu8")
 emitting = false
 amount = 20
@@ -1526,12 +1526,12 @@ draw_pass_1 = SubResource("QuadMesh_c80eu")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="ColdLight" type="OmniLight3D" parent="Effect" unique_id=30723056]
+[node name="ColdLight" type="OmniLight3D" parent="Effect" unique_id=757142054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.2)
 light_color = Color(0.35, 0.7, 1, 1)
 light_energy = 0.0
 omni_range = 3.6
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1638173734]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=658321114]
 libraries/ = SubResource("AnimationLibrary_h15pn")

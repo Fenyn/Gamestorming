@@ -92,8 +92,9 @@ public partial class BillboardSpriteAnimator
     /// <summary>How long the last pose of an ability's move waits for the Strike that ends it.</summary>
     [Export] public double LandingSeconds { get; set; } = 0.25;
 
-    /// <summary>Seconds to cross one square in the ability's own walk, or 0 for the usual pace.</summary>
-    public float StepSeconds => _moving && _moveClip != "" ? _stepSeconds : 0f;
+    /// <summary>Seconds to cross one square in the walk it plays now, an ability's or its own, or 0 for the usual pace.</summary>
+    public float StepSeconds => !_moving ? 0f : _moveClip != "" ? _stepSeconds
+        : !_isHero && _enemyDefinition is { MoveStepSeconds: > 0f } art && StanceClip(art) == WalkOf(art) ? art.MoveStepSeconds : 0f;
 
     /// <summary>Move inside an ability, with the art's own clip when it has one. The wind-up gives way to it.</summary>
     /// <returns>False when the art has none, or the creature drags who it holds, and it moves as usual.</returns>
@@ -180,12 +181,27 @@ public partial class BillboardSpriteAnimator
         return PlayStrike(_enemyDefinition!.ReleaseAnimation, 0, out _);
     }
 
+    /// <summary>True while a creature plays a clip of an act of its own.</summary>
+    public bool Acting => _enemyActing;
+    /// <summary>True while a clip plays in which the creature comes into view.</summary>
+    public bool ComingIntoView => _enemyActing && _actionClip is { Reveals: true };
+
+    /// <summary>See <see cref="EnemyActionClip.OutInFront"/>. 0 when no such clip plays.</summary>
+    public float OutInFront => _enemyActing && _actionClip is { } clip && clip.Animation == _enemyAnimation.Animation ? clip.OutInFront : 0f;
+
+    private double _endHeld;
+
+    /// <summary>See <see cref="EnemyActionClip.HoldSeconds"/>.</summary>
+    private bool HoldsEnd(double delta)
+        => _actionClip is { HoldSeconds: > 0f } clip && clip.Animation == _enemyAnimation.Animation && (_endHeld += delta) < clip.HoldSeconds;
+
     private bool PlayActionClip(out float impactDelay, params string[] keys)
     {
         impactDelay = 0;
         if (_isHero || Frozen || _enemyDefinition?.ActionClip(keys) is not { } clip
             || !PlayStrike(clip.Animation, clip.ImpactFrame, out impactDelay)) return false;
         _actionClip = clip;
+        _endHeld = 0;
         _blowWait = clip.WaitsForBlow ? BlowWaitSeconds : 0;
         return true;
     }
@@ -249,6 +265,9 @@ public partial class BillboardSpriteAnimator
         _actionClip = null;
         // A new strike restarts its wind-up, even if the previous recovery is still playing.
         _hurtSpeed = 1;
+        float ease = EaseInto(name);
+        delay += ease;
+        if (ease > 0f) return _enemyActing = true;
         _enemyActing = _enemyAnimation.Play(Pages(name), name);
         ApplyEnemyTexture();
         return _enemyActing;

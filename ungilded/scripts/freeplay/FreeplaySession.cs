@@ -74,7 +74,10 @@ public sealed partial class FreeplaySession
     }
     private readonly HashSet<string> _unsavedLogged = new(StringComparer.Ordinal);
     public void Capture()
-    { foreach (var h in Heroes) Run.Resources[h.Id] = FreeplayResources.Capture(h, _unsavedLogged); }
+    {
+        foreach (var h in Heroes) Run.Resources[h.Id] = FreeplayResources.Capture(h, _unsavedLogged);
+        CaptureMounts();
+    }
     public void Rebuild()
     {
         Heroes.Clear();
@@ -120,6 +123,7 @@ public sealed partial class FreeplaySession
         var reward = PreviewCombatReward(won);
         Run.CurrentResolved = true;
         if (!won) { LoseFight(); Capture(); return; }
+        ClearRoom();
         using (Exploration.Enter())
         {
             // Core's RAW end of a fight: encounter-scoped applications and holds whose holder is gone end; the rest
@@ -224,6 +228,7 @@ public sealed partial class FreeplaySession
         if (Run.Drafts.Count > 0 || Run.Defeated || (Run.Current != null && !Run.CurrentResolved)) return false;
         if (campsite && Run.Current?.Kind != FreeplayNodeKind.Camp) return false;
         Run.Hours += campsite ? Rules.CampRestHours : Rules.TravelRestHours;
+        CountRest(campsite);
         AdvanceEquipmentTime(TimeSpan.FromHours(campsite ? Rules.CampRestHours : Rules.TravelRestHours));
         if (Run.Defeated) { Capture(); Notice = "Party defeated"; return true; }
         DeliverDreams();
@@ -249,6 +254,7 @@ public sealed partial class FreeplaySession
             hero.CooldownTracker?.ResetDailyUses();
             PresetCharacters.RefreshFreeplayCasting(hero, Run.Party.First(b => b.HeroId == hero.Id));
         }
+        RestMounts();
         MarkDailyPreparations();
     }
     public bool BuyPotion()

@@ -7,7 +7,7 @@ using Ungilded.Settings;
 namespace Ungilded.UI;
 
 /// <summary>
-/// The options on three tabs: Display, Gameplay and Controls. The title and the pause menu share
+/// The options on four tabs: Display, Gameplay, Sound and Controls. The title and the pause menu share
 /// it. A change takes effect and saves at once. Q and E, or a click, change the tab. The owner
 /// calls <see cref="Open"/> as it shows the panel and handles <see cref="BackPressed"/>.
 /// </summary>
@@ -24,10 +24,14 @@ public partial class OptionsPanel : VBoxContainer
     /// <summary>3D resolutions offered, in percent, from low to high.</summary>
     [Export] public int[] RenderScales { get; set; } = Array.Empty<int>();
 
+    /// <summary>Volumes offered, in percent, from low to high.</summary>
+    [Export] public int[] Volumes { get; set; } = Array.Empty<int>();
+
     private Button[] _tabs = null!;
     private ScrollContainer[] _pages = null!;
     private OptionRow _fullscreen = null!, _windowSize = null!, _renderScale = null!, _vSync = null!, _frameLimit = null!;
     private OptionRow _textSpeed = null!, _combatSpeed = null!, _dice = null!, _shake = null!, _autoReactions = null!, _planOrders = null!;
+    private OptionRow _master = null!, _music = null!, _effects = null!, _ambience = null!;
     private KeyBindList _keys = null!;
     private Label _hint = null!;
     private Vector2I[] _sizes = Array.Empty<Vector2I>();
@@ -35,8 +39,8 @@ public partial class OptionsPanel : VBoxContainer
 
     public override void _Ready()
     {
-        _tabs = new[] { GetNode<Button>("%DisplayTab"), GetNode<Button>("%GameplayTab"), GetNode<Button>("%ControlsTab") };
-        _pages = new[] { GetNode<ScrollContainer>("%DisplayPage"), GetNode<ScrollContainer>("%GameplayPage"), GetNode<ScrollContainer>("%KeysPage") };
+        _tabs = new[] { GetNode<Button>("%DisplayTab"), GetNode<Button>("%GameplayTab"), GetNode<Button>("%SoundTab"), GetNode<Button>("%ControlsTab") };
+        _pages = new[] { GetNode<ScrollContainer>("%DisplayPage"), GetNode<ScrollContainer>("%GameplayPage"), GetNode<ScrollContainer>("%SoundPage"), GetNode<ScrollContainer>("%KeysPage") };
         _hint = GetNode<Label>("%Hint");
         _keys = GetNode<KeyBindList>("%KeyBinds");
         for (int i = 0; i < _tabs.Length; i++)
@@ -53,6 +57,10 @@ public partial class OptionsPanel : VBoxContainer
         _windowSize = Row("%WindowSize", i => UserSettings.WindowSize = _sizes[i]);
         _frameLimit = Row("%FrameLimit", i => UserSettings.FrameLimit = FrameLimits[i]);
         _renderScale = Row("%RenderScale", i => UserSettings.RenderScale = RenderScales[i]);
+        _master = Volume("%MasterVolume", percent => UserSettings.MasterVolume = percent);
+        _music = Volume("%MusicVolume", percent => UserSettings.MusicVolume = percent);
+        _effects = Volume("%EffectsVolume", percent => UserSettings.EffectsVolume = percent);
+        _ambience = Volume("%AmbienceVolume", percent => UserSettings.AmbienceVolume = percent);
         // The choices of these two are in the enums' order.
         _textSpeed = Row("%TextSpeed", i => UserSettings.TextSpeed = (TextSpeed)i);
         _combatSpeed = Row("%CombatSpeed", i => UserSettings.CombatSpeed = (CombatSpeed)i);
@@ -114,6 +122,13 @@ public partial class OptionsPanel : VBoxContainer
         return row;
     }
 
+    private OptionRow Volume(string path, Action<int> set)
+    {
+        var row = Row(path, i => set(Volumes[i]));
+        row.SetChoices(Volumes.Select(v => $"{v}%"));
+        return row;
+    }
+
     private OptionRow Row(string path, Action<int> set)
     {
         var row = GetNode<OptionRow>(path);
@@ -142,6 +157,10 @@ public partial class OptionsPanel : VBoxContainer
         _renderScale.Show(Array.IndexOf(RenderScales, UserSettings.RenderScale));
         _textSpeed.Show((int)UserSettings.TextSpeed);
         _combatSpeed.Show((int)UserSettings.CombatSpeed);
+        _master.Show(Array.IndexOf(Volumes, UserSettings.MasterVolume));
+        _music.Show(Array.IndexOf(Volumes, UserSettings.MusicVolume));
+        _effects.Show(Array.IndexOf(Volumes, UserSettings.EffectsVolume));
+        _ambience.Show(Array.IndexOf(Volumes, UserSettings.AmbienceVolume));
     }
 
     /// <summary>Fullscreen has no window to size, so the row hides.</summary>

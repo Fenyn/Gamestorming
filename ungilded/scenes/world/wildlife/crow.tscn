@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/crow/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/crow/clips.json" id="3_travel"]
+
+[node name="Crow" instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 7.0
+FleeMetres = 5.5
+Flies = true
+ShadowShrink = 0.25
+ShadowSize = Vector2(0.3, 0.16)
+FleeSound = "crow_leave"
+FeedClip = &"peck"
+LookUpClip = &"look_up"
+WatchClip = &"look_up_hold"
+StartClip = &"take_off"
+FleeClip = &"fly"

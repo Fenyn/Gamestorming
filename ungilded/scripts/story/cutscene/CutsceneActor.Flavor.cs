@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Godot;
+using Ungilded.Combat;
 using Ungilded.Look;
 
 namespace Ungilded.Story.Cutscene;
@@ -27,6 +28,9 @@ public partial class CutsceneActor
 
     /// <summary>Sprite pixels between the top of the body and the foot of an emote bubble.</summary>
     [Export] public int EmoteGapPixels { get; set; } = 2;
+
+    /// <summary>Seconds per step of a shiver.</summary>
+    [Export] public float ShiverStepSeconds { get; set; } = 0.05f;
 
     /// <summary>Fires as a hop starts.</summary>
     public event Action<CutsceneActor>? Hopped;
@@ -77,6 +81,51 @@ public partial class CutsceneActor
         }
         Hops++;
         Hopped?.Invoke(this);
+    }
+
+    private Tween? _shiver;
+
+    /// <summary>Shake from side to side, one sprite pixel each way, for <paramref name="seconds"/>.</summary>
+    public void Shiver(float seconds)
+    {
+        _shiver?.Kill();
+        var tween = CreateTween();
+        _shiver = tween;
+        for (int i = 0; i < Mathf.CeilToInt(seconds / ShiverStepSeconds); i++)
+        {
+            float side = i % 4 == 0 ? Pixel : i % 4 == 2 ? -Pixel : 0f;
+            tween.TweenCallback(Callable.From(() => Lean(side)));
+            tween.TweenInterval(ShiverStepSeconds);
+        }
+        tween.TweenCallback(Callable.From(() => Lean(0f)));
+    }
+
+    /// <summary>Play <paramref name="clip"/> where the actor stands. False when its art lacks the clip.
+    /// An actor on the floor goes straight into it. With <paramref name="stays"/> it keeps the last frame.</summary>
+    public bool Pose(StringName clip, bool stays = false, int from = 0, bool still = false)
+    {
+        if (_definition is not { Frames: { } frames } art) return false;
+        if (!frames.HasAnimation(clip) && !(art.EaseViews && frames.HasAnimation(art.ViewClip(clip, "_side")))) return false;
+        if (_sprite.Lying != LyingPose.None)
+        {
+            // Out of ease for the change, so that it does not get to its feet first.
+            _sprite.AtEase = false;
+            _sprite.SetLying(LyingPose.None);
+            _sprite.AtEase = true;
+        }
+        if (_sprite.HeldPose == clip) _sprite.HeldPose = "";
+        _sprite.HoldPose(clip, stays, from, still);
+        return true;
+    }
+
+    /// <summary>True while the actor plays or holds <paramref name="clip"/> as its pose.</summary>
+    public bool IsPosing(StringName clip) => _sprite.HeldPose == clip;
+
+    /// <summary>Set the sprite <paramref name="metres"/> along the camera's right.</summary>
+    private void Lean(float metres)
+    {
+        var right = GetViewport()?.GetCamera3D()?.GlobalBasis.X ?? Vector3.Right;
+        _body.Position = new Vector3(right.X * metres, _body.Position.Y, right.Z * metres);
     }
 
     /// <summary>Pop <paramref name="emote"/> above the head and hold it <paramref name="hold"/> seconds.</summary>

@@ -14,6 +14,12 @@ public partial class DiceRollPanel
     /// <summary>The top of the weapon and damage type lines in the row.</summary>
     [Export] public float TextTop { get; set; } = 53;
 
+    /// <summary>The result's sizes, largest first. The smaller ones serve a long result beside a damage number.</summary>
+    [Export] public int[] OutcomeFontSizes { get; set; } = { 45, 36, 27 };
+    [Export] public float OutcomeTop { get; set; } = 2;
+    /// <summary>The widest result beside a three-digit damage number that leaves the gap between the two sides open.</summary>
+    [Export] public float OutcomeWidth { get; set; } = 250;
+
     public RollFaceView From => _from;
     public RollFaceView To => _to;
 
@@ -32,6 +38,7 @@ public partial class DiceRollPanel
         _to.Render(roll.Card.To);
         _outcome.Text = roll.OutcomeWord;
         RollTone.Paint(_outcome, RollTone.ForRow(roll));
+        FitOutcome();
         _label.Text = roll.Card.Label;
         _label.Visible = _label.Text.Length > 0;
         FitText(_label);
@@ -41,15 +48,26 @@ public partial class DiceRollPanel
     /// same baseline at both sizes.</summary>
     private void FitText(Label label)
     {
-        var font = label.GetThemeFont("font");
-        bool Fits(int size) => font.GetStringSize(label.Text, HorizontalAlignment.Left, -1, size).X <= label.CustomMinimumSize.X;
-        int size = Fits(TextFontSize) ? TextFontSize : SmallTextFontSize;
-        bool oneLine = Fits(size);
+        float width = label.CustomMinimumSize.X;
+        int size = Fits(label, TextFontSize, width) ? TextFontSize : SmallTextFontSize;
+        bool oneLine = Fits(label, size, width);
         label.AddThemeFontSizeOverride("font_size", size);
         label.AutowrapMode = oneLine ? TextServer.AutowrapMode.Off : TextServer.AutowrapMode.WordSmart;
         label.OffsetTop = oneLine ? TextTop + TextFontSize - size : TextTop;
     }
 
+    /// <summary>The result keeps clear of the damage number, on one baseline at every size.</summary>
+    private void FitOutcome()
+    {
+        int size = _damage.Visible ? OutcomeFontSizes.FirstOrDefault(s => Fits(_outcome, s, OutcomeWidth), OutcomeFontSizes[^1]) : OutcomeFontSizes[0];
+        _outcome.AddThemeFontSizeOverride("font_size", size);
+        _outcome.OffsetTop = OutcomeTop + OutcomeFontSizes[0] - size;
+    }
+
+    private static bool Fits(Label label, int size, float width)
+        => label.GetThemeFont("font").GetStringSize(label.Text, HorizontalAlignment.Left, -1, size).X <= width;
+
+    /// <summary>The finished row, less a damage number whose dice are still to roll.</summary>
     private void ShowSettledRow()
     {
         SetResultAlpha(1);
@@ -59,6 +77,6 @@ public partial class DiceRollPanel
     private void SetResultAlpha(float alpha)
     {
         foreach (var node in new CanvasItem[] { _label, _outcome, _damage })
-            node.Modulate = node.Modulate with { A = alpha };
+            node.Modulate = node.Modulate with { A = node == _damage && _current is { DiceDone: false } ? 0 : alpha };
     }
 }

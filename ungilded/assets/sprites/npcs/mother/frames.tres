@@ -1,0 +1,86 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_9.png" id="stand_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_10.png" id="stand_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_11.png" id="stand_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/stand_12.png" id="stand_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_1.png" id="hand_to_mouth_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_2.png" id="hand_to_mouth_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_3.png" id="hand_to_mouth_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_4.png" id="hand_to_mouth_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_5.png" id="hand_to_mouth_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/hand_to_mouth_6.png" id="hand_to_mouth_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_1.png" id="sweep_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_2.png" id="sweep_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_3.png" id="sweep_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_4.png" id="sweep_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_5.png" id="sweep_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_6.png" id="sweep_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_7.png" id="sweep_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_8.png" id="sweep_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_9.png" id="sweep_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/sweep_10.png" id="sweep_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_1.png" id="wipe_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_2.png" id="wipe_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_3.png" id="wipe_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_4.png" id="wipe_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_5.png" id="wipe_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_6.png" id="wipe_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_7.png" id="wipe_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_8.png" id="wipe_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_9.png" id="wipe_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_10.png" id="wipe_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_11.png" id="wipe_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_12.png" id="wipe_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_in_1.png" id="wipe_in_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_in_2.png" id="wipe_in_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother/wipe_in_3.png" id="wipe_in_3"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}, {"duration": 2.00, "texture": ExtResource("stand_9")}, {"duration": 2.00, "texture": ExtResource("stand_10")}, {"duration": 1.30, "texture": ExtResource("stand_11")}, {"duration": 2.00, "texture": ExtResource("stand_12")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("walk_1")}, {"duration": 1.05, "texture": ExtResource("walk_2")}, {"duration": 1.40, "texture": ExtResource("walk_3")}, {"duration": 0.75, "texture": ExtResource("walk_4")}, {"duration": 0.60, "texture": ExtResource("walk_5")}, {"duration": 1.00, "texture": ExtResource("walk_6")}, {"duration": 1.35, "texture": ExtResource("walk_7")}, {"duration": 0.85, "texture": ExtResource("walk_8")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("hand_to_mouth_1")}, {"duration": 0.90, "texture": ExtResource("hand_to_mouth_2")}, {"duration": 0.90, "texture": ExtResource("hand_to_mouth_3")}, {"duration": 1.10, "texture": ExtResource("hand_to_mouth_4")}, {"duration": 2.30, "texture": ExtResource("hand_to_mouth_5")}, {"duration": 3.80, "texture": ExtResource("hand_to_mouth_6")}],
+"loop": false,
+"name": &"hand_to_mouth",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("sweep_1")}, {"duration": 0.80, "texture": ExtResource("sweep_2")}, {"duration": 0.70, "texture": ExtResource("sweep_3")}, {"duration": 0.80, "texture": ExtResource("sweep_4")}, {"duration": 1.70, "texture": ExtResource("sweep_5")}, {"duration": 0.90, "texture": ExtResource("sweep_6")}, {"duration": 0.90, "texture": ExtResource("sweep_7")}, {"duration": 0.90, "texture": ExtResource("sweep_8")}, {"duration": 0.90, "texture": ExtResource("sweep_9")}, {"duration": 1.70, "texture": ExtResource("sweep_10")}],
+"loop": true,
+"name": &"sweep",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.95, "texture": ExtResource("wipe_1")}, {"duration": 0.95, "texture": ExtResource("wipe_2")}, {"duration": 0.95, "texture": ExtResource("wipe_3")}, {"duration": 0.95, "texture": ExtResource("wipe_4")}, {"duration": 0.95, "texture": ExtResource("wipe_5")}, {"duration": 0.95, "texture": ExtResource("wipe_6")}, {"duration": 0.95, "texture": ExtResource("wipe_7")}, {"duration": 0.95, "texture": ExtResource("wipe_8")}, {"duration": 0.95, "texture": ExtResource("wipe_9")}, {"duration": 0.95, "texture": ExtResource("wipe_10")}, {"duration": 0.95, "texture": ExtResource("wipe_11")}, {"duration": 0.95, "texture": ExtResource("wipe_12")}],
+"loop": true,
+"name": &"wipe",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("wipe_in_1")}, {"duration": 1.00, "texture": ExtResource("wipe_in_2")}, {"duration": 1.00, "texture": ExtResource("wipe_in_3")}],
+"loop": false,
+"name": &"wipe_in",
+"speed": 10.0
+}]

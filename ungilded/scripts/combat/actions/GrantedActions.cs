@@ -133,7 +133,7 @@ internal sealed partial class GrantedActions
     internal List<PF2eVec> GetAreaTiles(ICharacter actor, string id, PF2eVec origin)
         => Offers(actor).FirstOrDefault(o => o.Id == id) switch
         {
-            { Aim: Targeting.Area, Action.Area: { } area } => AreaCalculator.GetAreaTiles(actor.GridPosition, origin, area, actor.TileWidth),
+            { Aim: Targeting.Area, Action.Area: { } area } => AreaCalculator.GetAreaTiles(actor.GridPosition, origin, area, PF2e.Mounted.MountedRules.OccupiedSpace(actor).Width),
             { Aim: Targeting.Tile } => new List<PF2eVec> { origin },
             _ => new List<PF2eVec>(),
         };
@@ -178,14 +178,19 @@ internal sealed partial class GrantedActions
 
     private AreaTargetResult AreaAt(ICharacter actor, AreaDefinition definition, PF2eVec origin)
     {
-        var tiles = AreaCalculator.GetAreaTiles(actor.GridPosition, origin, definition, actor.TileWidth);
+        var tiles = AreaCalculator.GetAreaTiles(actor.GridPosition, origin, definition, PF2e.Mounted.MountedRules.OccupiedSpace(actor).Width);
         var result = new AreaTargetResult { Origin = origin, AffectedTiles = tiles, AreaType = definition.Type };
         var seen = new HashSet<ICharacter>();
         foreach (var occupant in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
             if (occupant.Health?.IsDead == false && seen.Add(occupant))
                 result.AffectedCharacters.Add(occupant);
+        AddRiders(result, actor);
         return result;
     }
+
+    /// <summary>An area that covers a mount covers its rider. The actor counts when the area covers its own space.</summary>
+    internal static void AddRiders(AreaTargetResult area, ICharacter? actor)
+        => PF2e.Mounted.MountedRules.AddRiders(area.AffectedCharacters, actor != null && area.AffectedTiles.Contains(actor.GridPosition) ? null : actor);
 
     /// <summary>One picked square, with the creature standing on it.</summary>
     private AreaTargetResult TileAt(PF2eVec tile)

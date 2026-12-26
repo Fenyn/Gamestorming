@@ -61,6 +61,8 @@ public static class SegmentVoidFill
                 copy.SetTerrainDifficulty(x, y, source.GetTerrainDifficulty(x, y));
                 copy.SetElevation(x, y, source.GetElevation(x, y));
                 copy.SetCornerHeights(x, y, source.GetCornerHeights(x, y));
+                copy.SetFeatures(x, y, source.GetFeatures(x, y));
+                copy.SetFeatureLabel(x, y, source.GetFeatureLabel(x, y));
             }
         return copy;
     }

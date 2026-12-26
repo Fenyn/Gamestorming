@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shy_animal.tscn" id="1_shy"]
+[ext_resource type="Resource" path="res://assets/sprites/wildlife/frog/sprite.tres" id="2_art"]
+[ext_resource type="JSON" path="res://assets/sprites/wildlife/frog/clips.json" id="3_travel"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/water_ring.tscn" id="4_ring"]
+
+[node name="Frog" instance=ExtResource("1_shy")]
+Definition = ExtResource("2_art")
+Travel = ExtResource("3_travel")
+LookUpMetres = 3.0
+FleeMetres = 2.5
+CalmMetres = 0.5
+Leaps = true
+RingScene = ExtResource("4_ring")
+ShadowHighMetres = 0.12
+ShadowSize = Vector2(0.18, 0.1)
+FleeSound = ""
+GoneSound = "frog_plop"
+FeedClip = &"sit"
+LookUpClip = &""
+WatchClip = &"sit"
+StartClip = &""
+FleeClip = &"leap"

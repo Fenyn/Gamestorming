@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+; The outer world past the sewer, one map per floor: floor 0 the Hollow, 1 the Meadows, 2 the Old Road, 3 Swing hill, 6 the Beast den, 7 the old graveyard. A road off the edge of one
+; map leads to the next (FieldSegment.OpenAir.cs). The two exit tiles of a road must share global x and y, so each map's
+; offset follows from the road that leads to it.
+
+[ext_resource type="Script" path="res://scripts/audio/FieldSounds.cs" id="field_sounds"]
+[ext_resource type="Script" path="res://scripts/world/FieldSegment.cs" id="segment"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o1_hollow.tscn" id="o1"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o2_meadows.tscn" id="o2"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o3_ford.tscn" id="o3"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o4_swing.tscn" id="o4"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o7_den.tscn" id="o7"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/o8_graves.tscn" id="o8"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o1_hollow.tscn" id="mark1"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o3_ford.tscn" id="mark3"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o4_swing.tscn" id="mark4"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o7_den.tscn" id="mark7"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/o8_graves.tscn" id="mark8"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o1_hollow.tscn" id="detail1"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o2_meadows.tscn" id="detail2"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o3_ford.tscn" id="detail3"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o7_den.tscn" id="detail4"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o8_graves.tscn" id="detail5"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/details/o4_swing.tscn" id="detail6"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+[ext_resource type="PackedScene" path="res://scenes/world/outer_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
+[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="follower"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_roamer.tscn" id="roamer"]
+[ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="cut"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/road_mouth.tscn" id="mouth"]
+
+[node name="OuterField" type="Node3D"]
+script = ExtResource("segment")
+Screens = [ExtResource("o1"), ExtResource("o2"), ExtResource("o3"), ExtResource("o4"), ExtResource("o7"), ExtResource("o8")]
+Offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(39, -20), Vector2i(118, -8), Vector2i(140, -47), Vector2i(49, -39), Vector2i(48, 43)])
+BareGround = Dictionary[String, Rect2i]({
+"o4_swing": Rect2i(13, 11, 13, 7)
+})
+Landmarks = Dictionary[String, PackedScene]({
+"o1_hollow": ExtResource("mark1"),
+"o3_ford": ExtResource("mark3"),
+"o4_swing": ExtResource("mark4"),
+"o7_den": ExtResource("mark7"),
+"o8_graves": ExtResource("mark8")
+})
+Details = Dictionary[String, PackedScene]({
+"o1_hollow": ExtResource("detail1"),
+"o2_meadows": ExtResource("detail2"),
+"o3_ford": ExtResource("detail3"),
+"o4_swing": ExtResource("detail6"),
+"o7_den": ExtResource("detail4"),
+"o8_graves": ExtResource("detail5")
+})
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+RoadMouthScene = ExtResource("mouth")
+StartScreen = "o1_hollow"
+StartExit = "A"
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+FollowerScene = ExtResource("follower")
+CueScene = ExtResource("cue")
+RoamerScene = ExtResource("roamer")
+Perches = Dictionary[String, Vector3]({
+"o8_graves:R1": Vector3(5.1, 2.17, 14.6)
+})
+Speakers = Dictionary[String, StringName]({
+"The Friend": &"friend",
+"The Glowing Woman": &"glowing_woman",
+"The Player": &"player"
+})
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+LanternLit = false
+UnderOpenSky = true
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Party" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Roamers" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Packs" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Camera" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("camera")
+PitchMinDegrees = 24.0
+PitchMaxDegrees = 55.0
+ZoomMin = 14.0
+ZoomMax = 44.0
+InitialPitchDegrees = 36.0
+ZoomSlot = 2
+FollowSlot = 2
+FollowDistance = 26.0
+FollowPitchDegrees = 36.0
+FollowLead = 1.6
+FramingDistancePerTile = 2.4
+GroupDistancePerMetre = 3.0
+GroupDropPerMetre = 0.038
+
+[node name="ShakePivot" type="Node3D" parent="Camera"]
+unique_name_in_owner = true
+script = ExtResource("shake")
+
+[node name="Camera3D" type="Camera3D" parent="Camera/ShakePivot"]
+fov = 22.0
+
+[node name="Fade" parent="." instance=ExtResource("fade")]
+unique_name_in_owner = true
+StartOpaque = false
+
+[node name="BattleCut" parent="." instance=ExtResource("cut")]
+unique_name_in_owner = true
+
+[node name="PartyHp" parent="." node_paths=PackedStringArray("Roamers") instance=ExtResource("hp")]
+unique_name_in_owner = true
+Roamers = NodePath("../Roamers")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("field_sounds")
+Field = NodePath("..")
+AmbienceOf = Dictionary[String, String]({
+"o4_swing": "evening",
+"o7_den": "room:o2_meadows",
+"o8_graves": "room:o2_meadows"
+})

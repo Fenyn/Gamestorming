@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/zombie_smith/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+Frames = ExtResource("2_frames")
+IdleAnimation = &"stand"
+AttackAnimation = &"strike"
+AttackImpactFrame = 11
+StrikeEaseSeconds = 0.1
+SwaysApart = true
+PlainStrikes = PackedStringArray("jaws")
+HurtAnimation = &"hurt"
+MoveAnimation = &"walk"
+StopAnimation = &"stop"
+StopFrom = 1
+MoveStepSeconds = 0.6844
+EaseMoveSpeed = 1.035
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 44.0
+FacesRight = true

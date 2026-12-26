@@ -25,11 +25,15 @@ public partial class FieldSegment
         get => _held;
         set
         {
+            // Holding a held party again would stop the walk of whoever a scene still moves.
+            if (_held && value) return;
             _held = value;
+            if (_cue != null) _cue.Quiet = value;
             ApplyFrozen();
             SetGlints();
             if (value) return;
             OpenAfterLines();
+            SettleSteps();
             PlayDeferredSpots();
             CueStanding();
         }
@@ -122,6 +126,7 @@ public partial class FieldSegment
         Companion.PlaceBehind(lead, facing);
         if (Companion.GlobalPosition.DistanceTo(lead) < Companion.Gap * HalfGap && FreeTileBeside(lead) is { } beside)
             Companion.Teleport(beside);
+        PlaceCrowd(facing);
     }
 
     /// <summary>Share of the follower's gap under which it counts as standing on the leader.</summary>
@@ -149,7 +154,8 @@ public partial class FieldSegment
     {
         bool frozen = Blocked;
         if (Walker != null) Walker.Frozen = frozen;
-        if (Companion != null) Companion.Frozen = frozen;
+        foreach (var follower in _followers) follower.Frozen = frozen && Walker?.March == null;
+        foreach (var mouth in _mouths) mouth.Quiet = frozen;
         FreezeRoamers(frozen);
     }
 

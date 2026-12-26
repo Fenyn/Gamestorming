@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_1.png" id="play_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_2.png" id="play_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_3.png" id="play_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_4.png" id="play_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_5.png" id="play_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_6.png" id="play_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_7.png" id="play_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_8.png" id="play_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_9.png" id="play_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_1.png" id="hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_2.png" id="hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_3.png" id="hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_4.png" id="hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_5.png" id="hold_5"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.20, "texture": ExtResource("play_1")}, {"duration": 1.10, "texture": ExtResource("play_2")}, {"duration": 0.90, "texture": ExtResource("play_3")}, {"duration": 1.10, "texture": ExtResource("play_4")}, {"duration": 4.20, "texture": ExtResource("play_5")}, {"duration": 2.00, "texture": ExtResource("play_6")}, {"duration": 1.40, "texture": ExtResource("play_7")}, {"duration": 1.70, "texture": ExtResource("play_8")}, {"duration": 6.40, "texture": ExtResource("play_9")}],
+"loop": false,
+"name": &"play",
+"speed": 10.0
+}, {
+"frames": [{"duration": 6.20, "texture": ExtResource("hold_1")}, {"duration": 4.20, "texture": ExtResource("hold_2")}, {"duration": 7.60, "texture": ExtResource("hold_3")}, {"duration": 3.60, "texture": ExtResource("hold_4")}, {"duration": 6.40, "texture": ExtResource("hold_5")}],
+"loop": true,
+"name": &"hold",
+"speed": 10.0
+}]

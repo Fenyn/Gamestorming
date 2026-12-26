@@ -36,6 +36,12 @@ uniform float course_height = 0.0;
 uniform float course_lift = 1.7;
 uniform float course_shadow = 0.03;
 
+// The end faces a field cut adds, and the steps between rock tops: they fade to front_void with the
+// distance from floor (COLOR red, 1 darkest), like the tops beside them. An end face goes where the tiles on both sides
+// are cut. One that continues a room's wall (blue: tiles along it, from 128) fades by green while that wall stands.
+uniform bool front_fade = false;
+uniform vec4 front_void : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
 #include "res://assets/shaders/look_halo.gdshaderinc"
 #include "res://assets/shaders/cutaway.gdshaderinc"
 
@@ -51,6 +57,13 @@ void fragment() {
     if (cutaway_removes(world_pos, world_normal)) {
         discard;
     }
+    if (front_fade) {
+        float own = cutaway_limit(world_pos.xz - world_normal.xz * 0.05);
+        float beside = cutaway_limit(world_pos.xz + world_normal.xz * 0.05);
+        if (own < 1e5 && beside < 1e5 && abs(own - beside) < 0.3) {
+            discard;
+        }
+    }
     vec3 c = UV.y < drape_depth
         ? texture(top_texture, UV).rgb
         : texture(body_texture, vec2(UV.x, UV.y - drape_depth)).rgb;
@@ -64,4 +77,11 @@ void fragment() {
     ALBEDO = look_halo_apply(c * tint.rgb, world_pos);
     ROUGHNESS = 1.0;
     SPECULAR = 0.0;
+    if (front_fade) {
+        vec2 along = abs(world_normal.x) > 0.5 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
+        vec2 wall = world_pos.xz - world_normal.xz * 0.05 + along * (round(COLOR.b * 255.0) - 128.0);
+        float dark = smoothstep(0.25, 1.0, cutaway_limit(wall) > 1e5 ? COLOR.g : COLOR.r);
+        ALBEDO *= 1.0 - dark;
+        EMISSION = front_void.rgb * dark;
+    }
 }

@@ -1,6 +1,6 @@
 """The Prologue Player holding the open book: his standing frames with the forearms redrawn round it.
-python draw_hold.py SPRITE_DIR OUT_DIR   writes book_<side>_<n>.png and book_awake_<side>_<n>.png, 128x104, five sides, ten frames."""
-import sys,os
+python draw_hold.py SPRITE_DIR OUT_DIR   writes book_, book_awake_ and book_sign_<side>_<n>.png, 128x104, five sides, ten frames."""
+import sys,os,math
 from PIL import Image, ImageDraw
 SRC,OUT=sys.argv[1],sys.argv[2]; os.makedirs(OUT,exist_ok=True)
 H=lambda h: tuple(int(h[i:i+2],16) for i in (0,2,4))+(255,)
@@ -27,7 +27,11 @@ def book(Q,under,awake,turned):
         d.polygon([R(at(Q,l,.17)),R(at(Q,r,.17)),R(at(Q,r,.85)),R(at(Q,l,.85))],fill=n)
         if not awake and (not turned or l<.5): d.line([R(at(Q,l+.10,.75)),R(at(Q,l+.24,.25))],fill=A)
     d.line([R(at(Q,.5,0)),R(at(Q,.5,1))],fill=o if turned else O)
-    if awake and turned:
+    if awake==2:                                                      # the lines run together into the symbol: a ring round an eye
+        ring=[R(at(Q,.5+.42*math.sin(t*math.tau/24),.5-.36*math.cos(t*math.tau/24))) for t in range(25)]
+        d.line(ring,fill=w)
+        X,Y=R(at(Q,.5,.5)); d.line([(X-1,Y),(X+1,Y)],fill=W)
+    elif awake and turned:
         d.line([R(at(Q,.18,.45)),R(at(Q,.44,.45))],fill=w); d.line([R(at(Q,.58,.45)),R(at(Q,.72,.45))],fill=w)
         X,Y=R(at(Q,.8,.5)); d.rectangle([X-1,Y-1,X+1,Y],fill=W)
     elif awake:
@@ -82,4 +86,4 @@ def pose(vw,k,awake):
 if __name__=='__main__':
     for vw in V:
         for k in range(1,11):
-            for aw in (0,1): pose(vw,k,aw).save(f'{OUT}/book{"_awake" if aw else ""}_{vw}_{k}.png')
+            for aw in (0,1,2): pose(vw,k,aw).save(f'{OUT}/book{("","_awake","_sign")[aw]}_{vw}_{k}.png')

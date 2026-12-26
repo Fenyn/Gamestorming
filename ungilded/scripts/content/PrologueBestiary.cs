@@ -31,6 +31,10 @@ public static class PrologueBestiary
     /// their stat blocks, so they are easy to hit. The Sewer Tyrant keeps its AC.</summary>
     public const int RatAcReduction = 4;
 
+    /// <summary>House rule for the Prologue: a rat's bite rolls one die of this size with no bonus, and a
+    /// critical hit deals its highest face. The Sewer Tyrant keeps its damage.</summary>
+    public const int RatDamageDie = 4;
+
     /// <summary>The definition for a creature id above, or null for an unknown id.</summary>
     public static EnemyDefinition? Find(string creatureId) => creatureId switch
     {
@@ -39,6 +43,7 @@ public static class PrologueBestiary
         DireSewerRatId => DireSewerRat(),
         SewerTyrantId => SewerTyrant(),
         RatSwarmId => RatSwarm(),
+        SprigjackId or ViperId or WolfId or GrindylowId or BoarId or DireWolfId or GiantBatId or ZombieId => FromPack(creatureId),
         _ => null,
     };
 
@@ -62,14 +67,15 @@ public static class PrologueBestiary
             AC = 15 - RatAcReduction, FortSave = 6, RefSave = 7, WillSave = 3, MaxHP = 8,
             Str = 1, Dex = 3, Con = 2, Int = -4, Wis = 1, Cha = -3,
             Perception = 5,
-            Strikes = new[] { Jaws(7, 6, 1, agile: true, finesse: true) },
+            Strikes = new[] { Jaws(7, RatDamageDie, 0, agile: true, finesse: true) },
             SkillOverrides = Skills((Skill.Acrobatics, 5), (Skill.Athletics, 2), (Skill.Stealth, 5)),
-        });
+        }, RatCritical());
 
     /// <summary>The persistent bleed a Vicious Sewer Rat's Jaws hit deals.</summary>
     public static DiceFormula ViciousBleed => new(1, 4, 0);
 
-    /// <summary>The Sewer Rat block plus Vicious Bite (1d4 persistent bleed on a Jaws hit). It
+    /// <summary>The Sewer Rat block plus Vicious Bite (1d4 persistent bleed on a Jaws hit). Only the
+    /// parked Tutorial fields it: with the bleed, one bite deals more than <see cref="RatDamageDie"/>. It
     /// shares the Sewer Rat's name and creature knowledge, so neither the board nor the journal
     /// shows a difference (spec section 3, Encounter 3 Rat 4).</summary>
     public static EnemyDefinition ViciousSewerRat()
@@ -80,6 +86,7 @@ public static class PrologueBestiary
         def.Description = "A particularly aggressive sewer rat with a bite that causes persistent bleeding.";
         def.CreatureFeatures = new CharacterFeature[]
         {
+            RatCritical(),
             new ViciousBiteFeature
             {
                 FeatureId = "vicious-bite",
@@ -103,9 +110,29 @@ public static class PrologueBestiary
             AC = 16 - RatAcReduction, FortSave = 5, RefSave = 5, WillSave = 2, MaxHP = 16,
             Str = 2, Dex = 3, Con = 2, Int = -4, Wis = 1, Cha = -3,
             Perception = 5,
-            Strikes = new[] { Jaws(8, 8, 2, agile: false, finesse: true) },
+            Strikes = new[] { Jaws(8, RatDamageDie, 0, agile: false, finesse: true) },
             SkillOverrides = Skills((Skill.Acrobatics, 6), (Skill.Stealth, 6)),
-        });
+        }, RatCritical());
+
+    private static CharacterFeature RatCritical() => new FlatCriticalFeature(RatDamageDie);
+
+    /// <summary>The creatures of the outer world, as the rulebook has them.</summary>
+    public const string SprigjackId = "sprigjack";
+    public const string ViperId = "viper";
+    public const string WolfId = "wolf";
+    public const string GrindylowId = "grindylow";
+    public const string BoarId = "boar";
+    public const string DireWolfId = "dire-wolf";
+    public const string GiantBatId = "giant-bat";
+    public const string ZombieId = "zombie-shambler";
+
+    private static EnemyDefinition FromPack(string id)
+    {
+        var packs = PackLoader.Loaded ?? throw new System.InvalidOperationException($"[PrologueBestiary] '{id}' needs the packs loaded.");
+        var def = packs.LoadCreatureFile(RatSwarmPack, id);
+        def.CreatureId = id;
+        return def;
+    }
 
     /// <summary>The printed stat block, read from the pack, with <see cref="RatAcReduction"/>. Requires a finished <see cref="PackLoader.LoadAll"/>.</summary>
     public static EnemyDefinition RatSwarm()
@@ -140,7 +167,8 @@ public static class PrologueBestiary
     private const string JawsName = "Jaws";
     private const int ScentRangeFeet = 30;
 
-    private static EnemyDefinition Define(string id, string name, string description, CreatureStatBlockData stats)
+    private static EnemyDefinition Define(string id, string name, string description, CreatureStatBlockData stats,
+        params CharacterFeature[] features)
     {
         stats.Vision = VisionType.LowLight;
         stats.ScentRangeFeet = ScentRangeFeet;
@@ -155,6 +183,7 @@ public static class PrologueBestiary
                 new TraitDefinition { TraitId = "animal", DisplayName = "Animal", Category = TraitCategory.CreatureType },
             }),
             StatBlock = stats,
+            CreatureFeatures = features,
         };
     }
 

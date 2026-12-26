@@ -1,142 +1,38 @@
 [gd_scene format=3]
 
-; A save point: Aveline's sign, a weathered stone palm that holds up a small brass sun with a pale crystal in it
-; (tools/art/build_save_point.py), over one faint ring of light. Its colours stay near grey, so it suits a sewer, a wood or a town. FieldSegment stands it on every
-; Save spot and plays "saved" when the party saves. The body is narrow enough to walk round.
+; A save point: a worn shrine statue of Aveline, the Lady of Dawn (tools/art/build_save_point.py), with a
+; small light in her open hands. FieldSegment stands it on every Save spot and plays "saved" when the
+; party saves: the light swells once and sinks back.
 
-[ext_resource type="PackedScene" path="res://assets/models/props/save_hand.glb" id="1_hand"]
-[ext_resource type="PackedScene" path="res://assets/models/props/save_sun.glb" id="2_sun"]
-[ext_resource type="PackedScene" path="res://assets/models/props/save_heart.glb" id="3_heart"]
-[ext_resource type="Shader" path="res://assets/shaders/save_ring.gdshader" id="4_ring"]
-[ext_resource type="Shader" path="res://scenes/fx/auras/aura_mote.gdshader" id="6_mote"]
-[ext_resource type="Script" path="res://scripts/world/SavePoint.cs" id="7_script"]
+[ext_resource type="PackedScene" path="res://assets/models/props/save_statue.glb" id="1_statue"]
+[ext_resource type="Shader" path="res://assets/shaders/save_glow.gdshader" id="2_glow"]
+[ext_resource type="Script" path="res://scripts/world/SavePoint.cs" id="3_script"]
 
-[sub_resource type="ShaderMaterial" id="ring"]
+[sub_resource type="ShaderMaterial" id="glow"]
 render_priority = 1
-shader = ExtResource("4_ring")
-
-[sub_resource type="PlaneMesh" id="floor"]
-size = Vector2(3, 3)
-
-[sub_resource type="ShaderMaterial" id="mote"]
-shader = ExtResource("6_mote")
-shader_parameter/tint = Color(0.8, 0.9, 0.9, 1)
-shader_parameter/opacity = 0.5
-
-[sub_resource type="Gradient" id="life"]
-offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="life_texture"]
-gradient = SubResource("life")
-
-[sub_resource type="ParticleProcessMaterial" id="rise"]
-emission_shape = 6
-emission_ring_axis = Vector3(0, 1, 0)
-emission_ring_height = 0.05
-emission_ring_radius = 0.65
-emission_ring_inner_radius = 0.35
-direction = Vector3(0, 1, 0)
-spread = 4.0
-initial_velocity_min = 0.3
-initial_velocity_max = 0.6
-gravity = Vector3(0, 0, 0)
-orbit_velocity_min = 0.03
-orbit_velocity_max = 0.06
-scale_min = 0.035
-scale_max = 0.055
-color_ramp = SubResource("life_texture")
+shader = ExtResource("2_glow")
 
 [sub_resource type="QuadMesh" id="quad"]
+size = Vector2(0.45, 0.45)
 
 [sub_resource type="CylinderShape3D" id="body"]
-height = 1.4
-radius = 0.28
-
-[sub_resource type="Animation" id="turn"]
-resource_name = "turn"
-length = 12.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Float/Turn:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 12),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 6.28319, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Float:position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 3, 6, 9),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 1.22, 0), Vector3(0, 1.27, 0), Vector3(0, 1.22, 0), Vector3(0, 1.27, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="turning"]
-_data = {
-&"turn": SubResource("turn")
-}
+height = 1.6
+radius = 0.32
 
 [sub_resource type="Animation" id="saved"]
 resource_name = "saved"
-length = 1.1
+length = 1.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath(".:Flash")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.12, 1.1),
-"transitions": PackedFloat32Array(1, 0.5, 1),
+"times": PackedFloat32Array(0, 0.35, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:Burst")
-tracks/1/interp = 1
-tracks/1/loop_wrap = false
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.9, 0.95),
-"transitions": PackedFloat32Array(0.5, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Float/Turn/Spin:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = false
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.1),
-"transitions": PackedFloat32Array(0.35, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 6.28319, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Float/Turn/Spin:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = false
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.15, 1.1),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1), Vector3(1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="saving"]
@@ -145,56 +41,29 @@ _data = {
 }
 
 [node name="SavePoint" type="Node3D"]
-script = ExtResource("7_script")
+script = ExtResource("3_script")
 
-[node name="Ring" type="MeshInstance3D" parent="."]
+[node name="Statue" parent="." instance=ExtResource("1_statue")]
+
+[node name="Glow" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-material_override = SubResource("ring")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.29)
+material_override = SubResource("glow")
 cast_shadow = 0
-mesh = SubResource("floor")
-
-[node name="Hand" parent="." instance=ExtResource("1_hand")]
-
-[node name="Float" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
-
-[node name="Turn" type="Node3D" parent="Float"]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
-
-[node name="Spin" type="Node3D" parent="Float/Turn"]
-unique_name_in_owner = true
-
-[node name="Sun" parent="Float/Turn/Spin" instance=ExtResource("2_sun")]
-
-[node name="Heart" parent="Float/Turn/Spin" instance=ExtResource("3_heart")]
-
-[node name="Motes" type="GPUParticles3D" parent="."]
-material_override = SubResource("mote")
-cast_shadow = 0
-amount = 5
-lifetime = 3.0
-preprocess = 3.0
-visibility_aabb = AABB(-1.5, 0, -1.5, 3, 3, 3)
-process_material = SubResource("rise")
-draw_pass_1 = SubResource("quad")
+mesh = SubResource("quad")
 
 [node name="Light" type="OmniLight3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-light_color = Color(0.74, 0.88, 0.92, 1)
-light_energy = 0.55
-omni_range = 3.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.42)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.14
+omni_range = 1.8
 
 [node name="Body" type="StaticBody3D" parent="."]
 
 [node name="Shape" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("body")
-
-[node name="Turning" type="AnimationPlayer" parent="."]
-autoplay = &"turn"
-libraries/ = SubResource("turning")
 
 [node name="Saving" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true

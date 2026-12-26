@@ -12,10 +12,32 @@ public partial class InteractCue : Label3D
 {
     private string _key = "";
     private SceneTreeTimer? _flash;
+    private uint _layers;
+    private bool _quiet;
+
+    /// <summary>True while the party can't press the key. The key is not drawn then; a <see cref="Flash"/> still is.</summary>
+    public bool Quiet
+    {
+        get => _quiet;
+        set
+        {
+            _quiet = value;
+            Draw();
+        }
+    }
+
+    /// <summary>Metres across and up the text takes.</summary>
+    public Vector2 TextMetres => (Font ?? ThemeDB.FallbackFont).GetStringSize(Text, HorizontalAlignment.Left, -1, FontSize) * PixelSize;
+
+    /// <summary>True while the key is on screen.</summary>
+    public bool KeyDrawn => Visible && !Flashing && Layers != 0;
+
+    private void Draw() => Layers = _quiet && !Flashing ? 0 : _layers;
 
     public override void _Ready()
     {
         _key = Text;
+        _layers = Layers;
         if (InputMap.HasAction(InputNames.Interact)) KeyBindings.Watch(this, ReadKey);
         Visible = false;
     }
@@ -34,6 +56,7 @@ public partial class InteractCue : Label3D
         Text = use.Length > 0 ? $"{_key}  {use}" : _key;
         GlobalPosition = at;
         Visible = true;
+        Draw();
     }
 
     /// <summary>Show <paramref name="text"/> over <paramref name="at"/> for <paramref name="seconds"/>,
@@ -45,6 +68,7 @@ public partial class InteractCue : Label3D
         Visible = true;
         var timer = GetTree().CreateTimer(seconds);
         _flash = timer;
+        Draw();
         timer.Timeout += () =>
         {
             if (_flash != timer || !IsInstanceValid(this)) return;
@@ -59,6 +83,7 @@ public partial class InteractCue : Label3D
         _flash = null;
         Visible = false;
         Text = _key;
+        Draw();
     }
 
     /// <summary>True while a <see cref="Flash"/> shows.</summary>

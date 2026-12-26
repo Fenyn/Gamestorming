@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; One square of a shut door. The origin is the middle of the square's outer edge and +Z is the way out.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="PackedScene" path="res://assets/models/props/gate_bars.glb" id="bars"]
+
+[node name="Bars" type="Node3D"]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+
+[node name="Bars" parent="." instance=ExtResource("bars")]

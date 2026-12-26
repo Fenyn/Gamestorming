@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; One look at the forge in the game: the party walks to each place, and the view turns round at the strongbox and by the door.
+
+[ext_resource type="Script" path="res://scripts/dev/WardMapSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/w3_forge_field.tscn" id="field"]
+
+[node name="WardForgeLook" type="Node"]
+script = ExtResource("spike")
+FieldScene = ExtResource("field")
+Places = PackedStringArray("forge_talk", "forge_strongbox", "forge_notes", "forge_door", "forge_father")
+PlaceTiles = Array[Vector2i]([Vector2i(103, 3), Vector2i(105, 0), Vector2i(100, 4), Vector2i(104, 4), Vector2i(102, 3)])
+TurnedPlaces = PackedStringArray("forge_father")
+ShotDirectory = "res://dev_shots"

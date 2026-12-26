@@ -31,6 +31,8 @@ const REPLY_POLL_OFFLINE_SECONDS: float = 10.0
 @onready var _send_request: HTTPRequest = %SendRequest
 @onready var _poll_request: HTTPRequest = %PollRequest
 @onready var _poll_timer: Timer = %PollTimer
+@onready var _screen_colors: SubViewport = %ScreenColors
+@onready var _linear_frame: TextureRect = %LinearFrame
 
 var _providers: Dictionary = {}
 var _held: Array[String] = []
@@ -89,17 +91,31 @@ func is_open() -> bool:
 
 
 func open() -> void:
+	# A frame is already on its way to the panel.
+	if _shot != null:
+		return
 	# Grab the frame first so the panel is not in the shot.
 	_shot = get_viewport().get_texture().get_image()
-	# With hdr_2d the frame is linear. Store the sRGB picture the screen showed.
-	if get_viewport().use_hdr_2d:
-		_shot.convert(Image.FORMAT_RGBA8)
-		_shot.linear_to_srgb()
 	_was_paused = get_tree().paused
 	get_tree().paused = true
+	# With hdr_2d the frame is linear. Store the sRGB picture the screen showed.
+	if get_viewport().use_hdr_2d:
+		_shot = await _to_screen_colors(_shot)
 	_prev_mouse_mode = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_panel.open_with(_shot, _held.size())
+
+
+## Turns a linear frame into sRGB on the GPU at full precision. An 8-bit picture has too few dark
+## steps to be brightened afterwards, and Image.linear_to_srgb() only takes 8-bit pictures.
+func _to_screen_colors(linear: Image) -> Image:
+	_screen_colors.size = linear.get_size()
+	_linear_frame.texture = ImageTexture.create_from_image(linear)
+	_screen_colors.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	var screen: Image = _screen_colors.get_texture().get_image()
+	_linear_frame.texture = null
+	return screen
 
 
 func close() -> void:

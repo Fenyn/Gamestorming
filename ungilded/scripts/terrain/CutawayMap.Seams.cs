@@ -40,7 +40,9 @@ public sealed partial class CutawayMap
                     int i = y * Width + x, n = ny * Width + nx;
                     if (_masks[i] == _masks[n] && _deep[i] == _deep[n] && !CanReveal(x, y) && !CanReveal(nx, ny)) continue;
                     int top = Math.Min(layout.GetCornerHeights(x, y).MaxHeight, layout.GetCornerHeights(nx, ny).MaxHeight);
-                    int bottom = Math.Min(Foot(layout, x, y, wallHeightUnits), Foot(layout, nx, ny, wallHeightUnits));
+                    int foot = Foot(layout, x, y, wallHeightUnits);
+                    // Between two tiles that both drop away, a face below the higher foot would stay behind as a loose strip.
+                    int bottom = _deep[i] && _deep[n] ? foot : Math.Min(foot, Foot(layout, nx, ny, wallHeightUnits));
                     if (top > bottom) _seams.Add(new Seam(x, y, dir, top, bottom));
                 }
             }

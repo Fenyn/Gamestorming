@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/brick_stack.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/deep.tres" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/lime_tub.res" id="4"]
+
+[node name="MasonsLeavings" type="Node3D"]
+script = ExtResource("1")
+LeavesPipes = true
+
+[node name="BrickStack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99756, 0, 0.069756, 0, 1, -0, -0.069756, 0, 0.99756, 0.18, 0, 0.34)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LimeTub" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, -0, 0, 0, 0.95, -0.28, 0, 0.3)
+mesh = ExtResource("4")
+surface_material_override/0 = ExtResource("3")

@@ -51,6 +51,9 @@ public partial class TurnStripProjector : Node
         _shownConditions.Clear();
         _rows = System.Array.Empty<UnitView>();
         _pickIds.Clear();
+        // The next fight's intro shows the HUD before its first turn.
+        TurnBar.Render(_rows);
+        HeroFaces.Render(System.Array.Empty<HeroFaceView>());
     }
 
     public void Tick(double delta)
@@ -81,6 +84,10 @@ public partial class TurnStripProjector : Node
         {
             if (start > 0 && start + i == order.Count) wrapIndex = views.Count;
             var entry = order[(start + i) % order.Count];
+            // A ridden creature's own turn passes, so its rider's row stands for both.
+            if (PF2e.Mounted.MountedRules.KeepsOwnTurn(entry.Character)) continue;
+            // A creature lying in wait gives nothing away.
+            if (PF2e.Utilities.LurkRules.IsLurking(entry.Character)) continue;
             // A Delay returns after the next turn of a creature with two in the order.
             bool next = entry == current || seen.Add(entry.Character);
             var view = ViewFor(session, entry, current);
@@ -127,7 +134,7 @@ public partial class TurnStripProjector : Node
             Id = c.UniqueId,
             TeamId = c.TeamId,
             HeroId = c.CreatureStats == null ? c.Id : "",
-            SpriteFolder = CombatBoard.EnemyFolderFor(session, c) ?? "",
+            SpriteFolder = RowUnit(c.UniqueId)?.ShapeFolder ?? CombatBoard.EnemyFolderFor(session, c) ?? "",
             IsCurrent = entry == current,
             IsDead = c.Health != null && c.Health.IsDead,
             IsDelayed = delayed,
@@ -156,11 +163,13 @@ public partial class TurnStripProjector : Node
             var row = rows[i];
             if (RowUnit(row.Id) is not { } unit) continue;
             bool hpChanged = row.Hp != unit.ShownHp;
+            string folder = unit.Character.CreatureStats == null || Session is not { } fight ? row.SpriteFolder
+                : unit.ShapeFolder ?? CombatBoard.EnemyFolderFor(fight, unit.Character) ?? "";
             var conditions = _conditionsDirty ? _shownConditions.For(unit.Character) : row.Conditions;
             bool conditionsChanged = _conditionsDirty && !SameMarks(row.Conditions, conditions);
-            if (!hpChanged && !conditionsChanged) continue;
+            if (!hpChanged && !conditionsChanged && folder == row.SpriteFolder) continue;
             next ??= new List<UnitView>(rows);
-            next[i] = row with { Hp = unit.ShownHp, Conditions = conditions };
+            next[i] = row with { Hp = unit.ShownHp, Conditions = conditions, SpriteFolder = folder };
         }
         _conditionsDirty = false;
         if (next == null) return;

@@ -90,7 +90,7 @@ public partial class SewerDressing
 
     private IEnumerable<Func<bool>?> PlaceClimbs(Pass pass)
     {
-        InteractablesGiven = (pass.Context.Climbs?.Count ?? 0) + (pass.Context.Props?.Count ?? 0);
+        InteractablesGiven = (pass.Context.Climbs?.Count ?? 0) + (pass.Context.Props?.Count(p => p.Kind != PropKind.Detail) ?? 0);
         foreach (var climb in pass.Context.Climbs ?? System.Array.Empty<ClimbSite>())
         {
             var face = climb.WallSide == ClimbSite.NoWall ? null : FaceBeside(pass, climb.Tile, climb.ToWall);
@@ -198,6 +198,7 @@ public partial class SewerDressing
     {
         foreach (var prop in pass.Context.Props ?? System.Array.Empty<PropSite>())
         {
+            if (prop.Kind == PropKind.Detail) continue;
             var holder = Holder(pass, prop.Tile, prop.Kind.ToString().ToLowerInvariant());
             var props = new WallProps(holder, pass.Context.Cutaway, WallInset, _painter);
             var face = prop.Side == ClimbSite.NoWall ? null : FaceBeside(pass, prop.Tile, prop.ToWall);

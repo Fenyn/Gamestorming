@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/npcs/player_bound/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+Frames = ExtResource("2_frames")
+IdleAnimation = &"stand_side"
+MoveAnimation = &"walk_side"
+EaseIdleAnimation = &"stand"
+EaseMoveAnimation = &"walk"
+EaseViews = true
+EaseMoveSpeed = 0.67
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 52.0
+FacesRight = true

@@ -66,6 +66,7 @@ public sealed partial class CombatSession
         foreach (var link in _eidolons.ToArray()) clean(link.Dispose);
         _eidolons.Clear();
         clean(ReleaseFamiliars);
+        clean(ReleaseMounts);
     }
 
     private void UnsubscribeCharacter(ICharacter c, Action<Action> clean)

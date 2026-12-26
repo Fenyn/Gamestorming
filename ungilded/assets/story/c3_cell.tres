@@ -1,0 +1,377 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; A holding cell, somewhere unknown.
+; Before l01: the Friend sits in the dark. Light comes along the passage behind the barred gate and falls on him. The gate creaks open. He covers his eyes. A stranger
+; in a dark, hooded cloak comes in, no face showing except two pale eyes, and the Friend backs against the wall.
+; Between l02 and l03: the Friend slides down the wall.
+; After l04: fade to black, then the title card, UNGILDED.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/EmoteCue.cs" id="stage_EmoteCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/LieCue.cs" id="stage_LieCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PieceCue.cs" id="stage_PieceCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PlaceCue.cs" id="stage_PlaceCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PoseCue.cs" id="stage_PoseCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/PoseMark.cs" id="stage_PoseMark"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="stage_ShotCue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="stage_StageCue"]
+[ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="stage_TextPlacement"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/WalkCue.cs" id="stage_WalkCue"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/rooms/cell_room.tscn" id="stage_set"]
+
+[sub_resource type="Resource" id="place_0"]
+script = ExtResource("stage_TextPlacement")
+Spot = 7
+MaxWidth = 0.62
+ShowPortrait = true
+
+[sub_resource type="Resource" id="cue_l01_01"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"friend_captive"
+Tile = Vector2i(1, 1)
+Facing = Vector2i(1, 0)
+Offset = Vector2(0.2, 0.1)
+
+[sub_resource type="Resource" id="cue_l01_02"]
+script = ExtResource("stage_LieCue")
+Actor = &"friend_captive"
+Pose = 2
+
+[sub_resource type="Resource" id="cue_l01_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(2, 1)
+Height = 0.85
+Yaw = 0
+Pitch = 16
+Distance = 7.4
+Seconds = 0
+Shift = Vector2(0, -0.429)
+
+[sub_resource type="Resource" id="cue_l01_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(2.4, 1)
+Height = 0.85
+Yaw = -6
+Pitch = 16
+Distance = 7.8
+Seconds = 3.4
+Shift = Vector2(0, -0.452)
+Delay = 1.4
+
+[sub_resource type="Resource" id="cue_l01_05"]
+script = ExtResource("stage_PieceCue")
+Piece = &"GateLight"
+Seconds = 1.2
+Delay = 1.2
+Energy = 6
+
+[sub_resource type="Resource" id="cue_l01_06"]
+script = ExtResource("stage_PieceCue")
+Piece = &"FriendLight"
+Seconds = 1.2
+Delay = 1.2
+Energy = 3
+
+[sub_resource type="Resource" id="cue_l01_07"]
+script = ExtResource("stage_EmoteCue")
+Actor = &"friend_captive"
+Emote = 1
+Delay = 1.6
+
+[sub_resource type="Resource" id="cue_l01_08m_01c_01m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"cover_eyes"
+
+[sub_resource type="Resource" id="cue_l01_08m_01c_01m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = -1
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_08m_01c_01m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l01_08m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"sit_up"
+Stays = true
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_08m_01c_01m_01")])
+
+[sub_resource type="Resource" id="cue_l01_08m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 1
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_08m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l01_08"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"rise"
+Delay = 1.6
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_08m_01")])
+
+[sub_resource type="Resource" id="cue_l01_09"]
+script = ExtResource("stage_PlaceCue")
+Actor = &"stranger"
+Tile = Vector2i(6, -2)
+Facing = Vector2i(-1, 0)
+Offset = Vector2(0, 0.5)
+Delay = 1.7
+
+[sub_resource type="Resource" id="cue_l01_10"]
+script = ExtResource("stage_WalkCue")
+Actor = &"stranger"
+Path = Array[Vector2i]([Vector2i(4, -2)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.833
+EndOffset = Vector2(-0.35, 0.5)
+Delay = 1.75
+
+[sub_resource type="Resource" id="cue_l01_11"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Gate"
+Turn = Vector3(0, 96, 0)
+Seconds = 0.9
+Delay = 3.2
+
+[sub_resource type="Resource" id="cue_l01_12"]
+script = ExtResource("stage_PieceCue")
+Piece = &"FriendLight"
+Seconds = 0.8
+Delay = 3.25
+Energy = 6
+
+[sub_resource type="Resource" id="cue_l01_13m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"rise"
+From = 3
+
+[sub_resource type="Resource" id="cue_l01_13m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = -1
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_13m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l01_13"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"get_up"
+Delay = 4.1
+Stays = true
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_13m_01")])
+
+[sub_resource type="Resource" id="cue_l01_14"]
+script = ExtResource("stage_WalkCue")
+Actor = &"stranger"
+Path = Array[Vector2i]([Vector2i(4, 0)])
+SecondsPerTile = 0.833
+EndOffset = Vector2(-0.4, -0.3)
+Delay = 3.8
+
+[sub_resource type="Resource" id="cue_l01_15"]
+script = ExtResource("stage_WalkCue")
+Actor = &"stranger"
+Path = Array[Vector2i]([Vector2i(3, 1)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.833
+EndOffset = Vector2(-0.1, 0)
+Wait = true
+Delay = 4.8
+
+[sub_resource type="Resource" id="cue_l01_16"]
+script = ExtResource("stage_WalkCue")
+Actor = &"friend_captive"
+Path = Array[Vector2i]([Vector2i(1, 0)])
+EndFacing = Vector2i(1, 0)
+SecondsPerTile = 1.37
+KeepFacing = true
+EndOffset = Vector2(0.1, 0.3)
+Wait = true
+Delay = 5.63
+
+[sub_resource type="Resource" id="cue_l01_17"]
+script = ExtResource("stage_PieceCue")
+Piece = &"Gate"
+Seconds = 1.1
+Delay = 5.5
+
+[sub_resource type="Resource" id="cue_l01_18"]
+script = ExtResource("stage_PieceCue")
+Piece = &"FriendLight"
+Seconds = 0.9
+Delay = 5.6
+Energy = 4
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l01_01"), SubResource("cue_l01_02"), SubResource("cue_l01_03"), SubResource("cue_l01_04"), SubResource("cue_l01_05"), SubResource("cue_l01_06"), SubResource("cue_l01_07"), SubResource("cue_l01_08"), SubResource("cue_l01_09"), SubResource("cue_l01_10"), SubResource("cue_l01_11"), SubResource("cue_l01_12"), SubResource("cue_l01_13"), SubResource("cue_l01_14"), SubResource("cue_l01_15"), SubResource("cue_l01_16"), SubResource("cue_l01_17"), SubResource("cue_l01_18")])
+Speaker = "The Friend"
+Text = "Who... who are you? What happened to my... brother?"
+Emotion = 2
+
+[sub_resource type="Resource" id="cue_l02_01"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(2.65, 1.05)
+Height = 0.9
+Yaw = -12.5
+Pitch = 10
+Distance = 4
+Seconds = 0
+Shift = Vector2(0, -0.232)
+
+[sub_resource type="Resource" id="cue_l02_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(2.65, 1.05)
+Height = 0.9
+Yaw = -12.5
+Pitch = 10
+Distance = 3.8
+Seconds = 4
+Shift = Vector2(0, -0.22)
+Delay = 0.05
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l02_01"), SubResource("cue_l02_02")])
+Speaker = "The Stranger"
+Text = "Oh I assure you. He is unharmed. His father however... not quite."
+
+[sub_resource type="Resource" id="cue_l03_01m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"grief"
+
+[sub_resource type="Resource" id="cue_l03_01m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = -1
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l03_01m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l03_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"sink_down"
+Delay = 0.35
+Stays = true
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l03_01m_01")])
+
+[sub_resource type="Resource" id="cue_l03_02"]
+script = ExtResource("stage_StageCue")
+Delay = 1.7
+Wait = true
+
+[sub_resource type="Resource" id="cue_l03_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.65, 1)
+Height = 0.62
+Yaw = -4
+Pitch = 15
+Distance = 4.8
+Seconds = 0
+Shift = Vector2(0, -0.278)
+Delay = 0.1
+
+[sub_resource type="Resource" id="cue_l03_04"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.6, 1)
+Height = 0.62
+Yaw = -4
+Pitch = 15
+Distance = 4.5
+Seconds = 4
+Shift = Vector2(0, -0.261)
+Delay = 0.15
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l03_01"), SubResource("cue_l03_02"), SubResource("cue_l03_03"), SubResource("cue_l03_04")])
+Speaker = "The Friend"
+Text = "No..."
+Emotion = 4
+
+[sub_resource type="Resource" id="cue_l04_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"grief"
+
+[sub_resource type="Resource" id="cue_l04_02"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.85, 1.1)
+Height = 0.72
+Yaw = -28
+Pitch = 7
+Distance = 3.95
+Seconds = 0
+Shift = Vector2(0, -0.229)
+
+[sub_resource type="Resource" id="cue_l04_03"]
+script = ExtResource("stage_ShotCue")
+Tile = Vector2(1.85, 1.1)
+Height = 0.72
+Yaw = -28
+Pitch = 7
+Distance = 3.8
+Seconds = 9
+Shift = Vector2(0, -0.22)
+Delay = 0.05
+
+[sub_resource type="Resource" id="cue_l04_04"]
+script = ExtResource("stage_WalkCue")
+Actor = &"stranger"
+Path = Array[Vector2i]([Vector2i(2, 1)])
+EndFacing = Vector2i(-1, 0)
+SecondsPerTile = 0.833
+EndOffset = Vector2(0.3, 0.3)
+Delay = 0.1
+
+[sub_resource type="Resource" id="cue_l04_05m_01c_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"stranger"
+Clip = &"offer"
+From = 6
+Still = true
+
+[sub_resource type="Resource" id="cue_l04_05m_01"]
+script = ExtResource("stage_PoseMark")
+Frame = 6
+Cues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_05m_01c_01")])
+
+[sub_resource type="Resource" id="cue_l04_05"]
+script = ExtResource("stage_PoseCue")
+Actor = &"stranger"
+Clip = &"offer"
+Delay = 0.75
+Marks = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_05m_01")])
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l04_01"), SubResource("cue_l04_02"), SubResource("cue_l04_03"), SubResource("cue_l04_04"), SubResource("cue_l04_05")])
+Speaker = "The Stranger"
+Text = "I'm here to make you an offer, young alchemist. You can help me change this world. Or I'll let that rot consume you, and perhaps loose you on your friend and his mother. What do you say?"
+
+[sub_resource type="Resource" id="cue_end_01"]
+script = ExtResource("stage_PoseCue")
+Actor = &"stranger"
+Clip = &"offer"
+Delay = 0.1
+From = 6
+Still = true
+
+[sub_resource type="Resource" id="cue_end_02"]
+script = ExtResource("stage_PoseCue")
+Actor = &"friend_captive"
+Clip = &"look_up"
+Delay = 0.6
+Stays = true
+
+[sub_resource type="Resource" id="cue_end_03"]
+script = ExtResource("stage_StageCue")
+Delay = 3.8
+Wait = true
+
+[resource]
+script = ExtResource("1_seq")
+Backdrop = 2
+CutsceneSet = ExtResource("stage_set")
+TextPlace = SubResource("place_0")
+EndCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_end_01"), SubResource("cue_end_02"), SubResource("cue_end_03")])
+EndFadeSeconds = 2.6
+Id = "c3_cell"
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])

@@ -13,9 +13,9 @@ Eight kept from 48 candidates in `F:/UnityNVME/Art/Reference Material/`: Triangl
 5. Live casts (`spell_vfx_range.tscn -- --hd-vfx-test --spell=<id>`). Fireball sized to its 20 ft burst. Bolt tails grow from the hand.
 6. Rage flame covered the body. The `push` uniform in `puff.gdshader` now moves it behind the sprite from any camera side. Elemental Toss rock and dust brightened.
 
-7. Juice pass, asked for by Anthony on 2026-12-22 so these eight can act as anchors. Weight table, dimmed board, creature flash and shove, floor marks, and a new second layer on every effect. The veil first showed dark screen tiles near units, because it was shaded at the unit; it is now shaded at the lens. Rage and Force Barrage were faint on a bright floor, so bands now cover part of the floor.
+7. Juice pass, asked for by the designer on 2026-12-22 so these eight can act as anchors. Weight table, dimmed board, creature flash and shove, floor marks, and a new second layer on every effect. The veil first showed dark screen tiles near units, because it was shaded at the unit; it is now shaded at the lens. Rage and Force Barrage were faint on a bright floor, so bands now cover part of the floor.
 
-8. Rage rebuilt, asked for by Anthony on 2026-12-22 ("Rage needs a revision but the rest look good"). It was loose fire tufts in Fireball's orange and ended in about a second. Five references kept from 32 aura candidates (Unity Asset Store packs 314008 and 315384, the Unreal "Anime Aura VFX" thread) share one shape: a sheet that starts at the feet, wraps the whole body, stands above the head and leaves the body clear. `aura.gdshader` draws that sheet in dark red. Red pulls in for 0.18 s, the aura bursts, then a second swell at 0.80 s with steam. The sheet leans back with height so it never crosses the face, and it covers the floor so it reads on a bright one. Anthony approved it on 2026-12-22 with the flames 25% smaller, so the sheet is now 2.18 by 2.4 m.
+8. Rage rebuilt, asked for by the designer on 2026-12-22 ("Rage needs a revision but the rest look good"). It was loose fire tufts in Fireball's orange and ended in about a second. Five references kept from 32 aura candidates (Unity Asset Store packs 314008 and 315384, the Unreal "Anime Aura VFX" thread) share one shape: a sheet that starts at the feet, wraps the whole body, stands above the head and leaves the body clear. `aura.gdshader` draws that sheet in dark red. Red pulls in for 0.18 s, the aura bursts, then a second swell at 0.80 s with steam. The sheet leans back with height so it never crosses the face, and it covers the floor so it reads on a bright one. The designer approved it on 2026-12-22 with the flames 25% smaller, so the sheet is now 2.18 by 2.4 m.
 
 ## Anchor rules for new effects
 
@@ -42,11 +42,11 @@ Pick the closest anchor, copy its recipe, change the shapes and the palette, the
 
 A spell with no effect of its own gets one of four, chosen in `SpellVfxCatalog.For`: `boon` (no defense), `hex` (a defense, no damage), `strike` (damage or a spell attack), `circle` (an area). The colour and the floor sign come from the caster's tradition; a strike takes the colour of its damage type when that has one. They stay weaker than the seven anchors, because a spell that matters should get its own effect. The references are the same aura candidates as Rage (floor rings, light at the rim). `sigil.gdshader` keeps its line width and pixel grid at any size.
 
-Approved by Anthony on 2026-12-22 with one change: the arcane sign has eight points, one for each school of magic. The `hex` hoops were lost against a body, so there are now two instead of three, with a pale core and a dark edge (`edge` in `band.gdshader`). These looks are now the fallback for the 83 spells that nobody casts in a fight.
+Approved by the designer on 2026-12-22 with one change: the arcane sign has eight points, one for each school of magic. The `hex` hoops were lost against a body, so there are now two instead of three, with a pale core and a dark edge (`edge` in `band.gdshader`). These looks are now the fallback for the 83 spells that nobody casts in a fight.
 
 ## Parts palette
 
-`looks.txt` holds one line for each of the 214 combat spells: material, main shape, second part, arrival, area. `forms.gd` has the main shapes, `parts.gd` the second parts, `shapes.gd` the materials and the drawing helpers. Anthony approved eight samples on 2026-12-22 ("those all look great"): Paralyze, Grasping Vine, Cave Fangs, Resist Energy, Invisibility, Vampiric Feast, Summon Undead, Unexpected Windfall.
+`looks.txt` holds one line for each of the 214 combat spells: material, main shape, second part, arrival, area. `forms.gd` has the main shapes, `parts.gd` the second parts, `shapes.gd` the materials and the drawing helpers. The designer approved eight samples on 2026-12-22 ("those all look great"): Paralyze, Grasping Vine, Cave Fangs, Resist Energy, Invisibility, Vampiric Feast, Summon Undead, Unexpected Windfall.
 
 1. To change a spell, edit its line, run `build.gd`, then `../build_spell_effects.gd`. `build.gd` also writes `scripts/fx/SpellVfxLooks.cs`, so rebuild the C# too. `gallery.gd` renders the impacts alone.
 2. Do not add a line for a spell that has an anchor. Its scene would replace the approved one.
@@ -54,7 +54,7 @@ Approved by Anthony on 2026-12-22 with one change: the arcane sign has eight poi
 4. A summon plays on the square where the creature arrives (`PlaySummoning`), not on the caster.
 5. A sign over the head is for conditions that have no visible shape, such as fear, blindness or age.
 
-## More shapes, asked for by Anthony on 2026-12-22
+## More shapes, asked for by the designer on 2026-12-22
 
 He wrote "lets try and add even more patterns and effect styles and types to reduce repetition". Before this, 71 of the 214 spells used one of four shapes (orbit, waves, crest, coil) and almost every spell had the same round light on the floor.
 
@@ -84,7 +84,7 @@ References: 132 candidates (72 effect pack pictures, 60 pixel effect pictures fr
 - `GodotPresenter3D.Abilities.cs` plays them. Blows find their ability through the damage outcome. Other abilities use the id on `ActionUsed`, or the last action the creature paid for on autobattle and enemy turns.
 - A blow is over in a third of a second, so check it with `gallery.gd --file=abilities --blows`.
 - Plain movement, drawing, reloading, hiding, sneaking and sustaining have no effect. Rage, Lay on Hands and Battle Medicine keep their own.
-- Anthony on the first eight samples: "Pretty good for most of them but we could do one more revision pass". The revision was drawn on 2026-12-22. He then said "Courageous anthem was pretty good actually", so it has its first version back. Lingering Composition uses the `anthem` shape.
+- The designer on the first eight samples: "Pretty good for most of them but we could do one more revision pass". The revision was drawn on 2026-12-22. He then said "Courageous anthem was pretty good actually", so it has its first version back. Lingering Composition uses the `anthem` shape.
 
 ## Monster breaths, areas and roars
 
@@ -307,3 +307,8 @@ The scarecrow's light uses the lasting auras: `BalefulGlowFeature.IsLit` turns i
 - Phantasmal Minion shows the missing-sprite block. It has no creature art.
 - Not checked behind walls.
 - No sound.
+
+## Riding and lairs (installed 2026-12-24)
+
+- `lairs.gd`: buck_off, wing_stair, grave_steed, ice_shaped, undertow, web_line, heap_wakes, bark_closes, stone_closes. Rows are in `abilities.txt` under "Riding and lurking (set 77)".
+- `build.gd -- --only=` takes a list with commas.

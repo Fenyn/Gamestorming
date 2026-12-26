@@ -5,7 +5,7 @@ namespace Ungilded.Rules;
 
 /// <summary>
 /// Who carries a healer's toolkit. The engine models no gear inventory, so the game keeps the list.
-/// Battle Medicine needs the toolkit (battle-medicine.json). The Prologue pregens carry none.
+/// Treat Wounds and Battle Medicine need the toolkit (treat-wounds.json, battle-medicine.json).
 /// </summary>
 public static class HealersToolkit
 {

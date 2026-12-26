@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+; The Prologue with its start in the sewer, for the spikes that walk it.
+
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="1_prologue"]
+
+[node name="Prologue" instance=ExtResource("1_prologue")]
+StartsInLowerWard = false

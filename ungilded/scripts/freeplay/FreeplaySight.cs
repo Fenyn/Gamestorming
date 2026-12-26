@@ -4,7 +4,7 @@ using Ungilded.Presets;
 
 namespace Ungilded.Freeplay;
 
-/// <summary>The sight each Freeplay hero has from their ancestry or heritage. Nothing else of the ancestry is given.</summary>
+/// <summary>The sight each Freeplay hero has from their ancestry or heritage. <see cref="FreeplaySize"/> gives the size, and nothing else of the ancestry is given.</summary>
 public static class FreeplaySight
 {
     /// <summary>The founders' ancestries come from the Bulwark character roster; <see cref="WayfarerSpec"/> holds the others.</summary>

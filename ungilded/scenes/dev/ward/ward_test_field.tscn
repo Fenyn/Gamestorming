@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+; Two small maps that test the ward's people, things, doors and steps. ward_play.tscn plays them.
+
+[ext_resource type="Script" path="res://scripts/audio/FieldSounds.cs" id="field_sounds"]
+[ext_resource type="Script" path="res://scripts/world/FieldSegment.cs" id="segment"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/t1_yard.tscn" id="t1"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/t2_room.tscn" id="t2"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/t1_yard_marks.tscn" id="m1"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/t2_room_marks.tscn" id="m2"]
+[ext_resource type="PackedScene" path="res://scenes/world/outer_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
+[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="follower"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_roamer.tscn" id="roamer"]
+[ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="cut"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/road_mouth.tscn" id="mouth"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+
+[node name="WardTestField" type="Node3D"]
+script = ExtResource("segment")
+Screens = [ExtResource("t1"), ExtResource("t2")]
+Offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(40, 0)])
+Landmarks = Dictionary[String, PackedScene]({
+"t1_yard": ExtResource("m1"),
+"t2_room": ExtResource("m2")
+})
+PlainEdges = Array[String](["t1_yard"])
+FriendJoinsAfter = "test_friend"
+LanternAfter = "test_lantern"
+KeyItemsAfter = "test_open"
+RoadMouthScene = ExtResource("mouth")
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+StartScreen = "t1_yard"
+StartExit = "A"
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+FollowerScene = ExtResource("follower")
+CueScene = ExtResource("cue")
+RoamerScene = ExtResource("roamer")
+Speakers = Dictionary[String, StringName]({
+"The Cleric": &"cleric",
+"The Father": &"father",
+"The Friend": &"friend",
+"The Player": &"player",
+"The Warden": &"warden"
+})
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+LanternLit = false
+UnderOpenSky = true
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Party" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Roamers" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Packs" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Camera" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("camera")
+PitchMinDegrees = 24.0
+PitchMaxDegrees = 55.0
+ZoomMin = 14.0
+ZoomMax = 44.0
+InitialPitchDegrees = 36.0
+ZoomSlot = 2
+FollowSlot = 2
+FollowDistance = 26.0
+FollowPitchDegrees = 36.0
+FollowLead = 1.6
+FramingDistancePerTile = 2.4
+GroupDistancePerMetre = 3.0
+GroupDropPerMetre = 0.038
+
+[node name="ShakePivot" type="Node3D" parent="Camera"]
+unique_name_in_owner = true
+script = ExtResource("shake")
+
+[node name="Camera3D" type="Camera3D" parent="Camera/ShakePivot"]
+fov = 22.0
+
+[node name="Fade" parent="." instance=ExtResource("fade")]
+unique_name_in_owner = true
+StartOpaque = false
+
+[node name="BattleCut" parent="." instance=ExtResource("cut")]
+unique_name_in_owner = true
+
+[node name="PartyHp" parent="." node_paths=PackedStringArray("Roamers") instance=ExtResource("hp")]
+unique_name_in_owner = true
+Roamers = NodePath("../Roamers")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("field_sounds")
+Field = NodePath("..")
+RoomSteps = Dictionary[String, String]({
+"t2_room": "wood"
+})
+HearsPaving = true

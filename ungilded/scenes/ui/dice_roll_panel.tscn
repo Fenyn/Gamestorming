@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/DiceRollPanel.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_face.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_die.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/damage_dice.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/roll_modifiers.tscn" id="6"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 8.0
@@ -42,6 +44,9 @@ QueuedSaveSeconds = 0.6
 TextFontSize = 27
 SmallTextFontSize = 18
 TextTop = 53.0
+OutcomeFontSizes = PackedInt32Array(45, 36, 27)
+OutcomeTop = 2.0
+OutcomeWidth = 250.0
 
 [node name="Row" type="Control" parent="."]
 layout_mode = 2
@@ -86,7 +91,7 @@ max_lines_visible = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-offset_left = 316.0
+offset_left = 342.0
 offset_right = 490.0
 offset_bottom = 88.0
 mouse_filter = 2
@@ -95,7 +100,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 15.0
-offset_right = 174.0
+offset_right = 148.0
 offset_bottom = 59.0
 mouse_filter = 2
 theme_type_variation = &"CombatLogCaption"
@@ -105,10 +110,10 @@ horizontal_alignment = 1
 
 [node name="DamageTypes" type="Label" parent="Row/RollDamage"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(174, 0)
+custom_minimum_size = Vector2(148, 0)
 layout_mode = 0
 offset_top = 53.0
-offset_right = 174.0
+offset_right = 148.0
 offset_bottom = 95.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
@@ -117,6 +122,13 @@ theme_override_font_sizes/font_size = 27
 horizontal_alignment = 1
 text_overrun_behavior = 3
 max_lines_visible = 2
+
+[node name="DamageDice" parent="Row" instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 342.0
+offset_right = 490.0
+offset_bottom = 88.0
 
 [node name="To" parent="Row" instance=ExtResource("3")]
 unique_name_in_owner = true
@@ -133,6 +145,9 @@ offset_bottom = 40.0
 flip_h = true
 
 [node name="Die" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
+
+[node name="Modifiers" parent="." instance=ExtResource("6")]
 unique_name_in_owner = true
 
 [editable path="Row/To"]

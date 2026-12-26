@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+; The Prologue with one field: the ward test maps. The beat after it plays when the Friend's talk marks its step.
+
+[ext_resource type="Script" path="res://scripts/story/PrologueBeat.cs" id="PrologueBeat0"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/ward_test_field.tscn" id="ward_test_field1"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="DialogueLine2"]
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="DialogueSequence3"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="prologue4"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("PrologueBeat0")
+Kind = 3
+StartScreen = "t1_yard"
+StartExit = "A"
+FieldScene = ExtResource("ward_test_field1")
+CountsSteps = true
+FreeSaves = true
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("DialogueLine2")
+Speaker = "The Friend"
+Text = "[placeholder] A beat that a talk sets off."
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("DialogueSequence3")
+Backdrop = 3
+Lines = Array[ExtResource("DialogueLine2")]([SubResource("r1")])
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("PrologueBeat0")
+Kind = 1
+Sequence = SubResource("r2")
+Trigger = "test_friend"
+
+[node name="Prologue" instance=ExtResource("prologue4")]
+Beats = Array[ExtResource("PrologueBeat0")]([SubResource("r0"), SubResource("r3")])
+TitleScenePath = ""

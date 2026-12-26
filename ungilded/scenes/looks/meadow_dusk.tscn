@@ -1,0 +1,109 @@
+[gd_scene load_steps=20 format=3]
+
+; The meadow after sunset colours the sky: low warm light from the west. It blends into meadow_night.tscn (LookScene.BlendTo),
+; so both keep the same dressing, post layer and sprite tint.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="forest"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+[ext_resource type="Script" path="res://scripts/props/OpenAirDressing.cs" id="dressing"]
+[ext_resource type="Script" path="res://scripts/props/DecorSprite.cs" id="sprite"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest.glb" id="chest"]
+[ext_resource type="PackedScene" path="res://assets/models/props/chest_open.glb" id="chest_open"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/forest/fireweed_a.png" id="fire_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/forest/fireweed_b.png" id="fire_b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.3, 0.32, 0.6, 1)
+sky_horizon_color = Color(0.95, 0.6, 0.42, 1)
+ground_bottom_color = Color(0.2, 0.3, 0.18, 1)
+ground_horizon_color = Color(0.95, 0.6, 0.42, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.54, 0.68, 1)
+ambient_light_energy = 1.1
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.0
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.4
+glow_bloom = 0.0
+glow_hdr_threshold = 1.4
+fog_enabled = true
+fog_light_color = Color(0.5, 0.4, 0.5, 1)
+fog_density = 0.005
+fog_sky_affect = 0.1
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.06
+adjustment_saturation = 0.95
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0.05, 0.06, 0.04, 1)
+shader_parameter/vignette_strength = 0.35
+shader_parameter/vignette_radius = 0.65
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[sub_resource type="Resource" id="flower_a"]
+script = ExtResource("sprite")
+Texture = ExtResource("fire_a")
+Size = 0.55
+
+[sub_resource type="Resource" id="flower_b"]
+script = ExtResource("sprite")
+Texture = ExtResource("fire_b")
+Size = 0.5
+
+[node name="MeadowDuskLook" node_paths=PackedStringArray("Dressing", "KeyLight", "PostOverlay", "PeopleLight") instance=ExtResource("forest")]
+HaloDesaturate = 0.0
+HaloDarken = 0.0
+Dressing = NodePath("Dressing")
+KeyLight = NodePath("KeyLight")
+LanternKeyEnergy = 5.5
+PostOverlay = NodePath("Post/Overlay")
+PeopleLight = NodePath("PeopleLight")
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("environment")
+
+[node name="KeyLight" parent="." index="1"]
+transform = Transform3D(0.329, 0.387, -0.86, 0, 0.9105, 0.41, 0.944, -0.135, 0.30, 0, 12, 0)
+light_color = Color(1, 0.72, 0.43, 1)
+light_energy = 5.5
+light_angular_distance = 0.25
+shadow_opacity = 0.85
+shadow_blur = 2.0
+
+[node name="Overlay" parent="Post" index="0"]
+material = SubResource("post_material")
+
+[node name="Dressing" type="Node3D" parent="." index="3"]
+script = ExtResource("dressing")
+ChestModel = ExtResource("chest")
+ChestOpenModel = ExtResource("chest_open")
+MeshShader = ExtResource("mesh")
+Flowers = [SubResource("flower_a"), SubResource("flower_b")]
+
+[node name="PeopleLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.857493, -0.291043, 0.424264, 0.000000, 0.824621, 0.565685, -0.514496, -0.485071, 0.707107, 0, 12, 0)
+light_color = Color(0.62, 0.76, 1, 1)
+light_energy = 0.0
+light_cull_mask = 2
+sky_mode = 1

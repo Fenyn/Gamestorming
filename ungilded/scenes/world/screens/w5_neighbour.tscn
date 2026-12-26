@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ScreenScene.cs" id="1_hw1yt"]
+[ext_resource type="MeshLibrary" path="res://assets/world/screen_palette.tres" id="2_mctdu"]
+[ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="3_nfb7n"]
+[ext_resource type="Script" path="res://scripts/world/ScreenExit.cs" id="4_akuk6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kferm"]
+
+[node name="w5_neighbour" type="Node3D" unique_id=943428581]
+script = ExtResource("1_hw1yt")
+ScreenId = "w5_neighbour"
+BiomeId = "ward"
+Seed = 72018
+StartExit = "A"
+Floor = 1
+
+[node name="Cells" type="GridMap" parent="." unique_id=531351013]
+unique_name_in_owner = true
+mesh_library = ExtResource("2_mctdu")
+cell_size = Vector3(1, 0.25, 1)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(1, 0, 7, 2, 0, 7, 0, 1, 7, 1, 1, 7, 1, 2, 7)
+}
+
+[node name="Stage" parent="." unique_id=1122006713 instance=ExtResource("3_nfb7n")]
+unique_name_in_owner = true
+
+[node name="Exits" type="Node3D" parent="." unique_id=1527384105]
+unique_name_in_owner = true
+
+[node name="A" type="Area3D" parent="Exits" unique_id=1058752981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
+script = ExtResource("4_akuk6")
+Id = "A"
+TargetScreen = "w1_ward"
+TargetExit = "D"
+Door = "door"
+DoorSide = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=1847602225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_kferm")
+
+[node name="Spots" type="Node3D" parent="." unique_id=204568227]
+unique_name_in_owner = true

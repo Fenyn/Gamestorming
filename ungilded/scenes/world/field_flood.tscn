@@ -7,7 +7,7 @@
 [node name="FieldFlood" type="Node3D"]
 script = ExtResource("1_flood")
 
-[node name="Sheet" type="MeshInstance3D" parent="."]
+[node name="Sheet" type="MeshInstance3D" parent="." groups=["standing_water"]]
 unique_name_in_owner = true
 cast_shadow = 0
 

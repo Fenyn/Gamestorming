@@ -6,7 +6,8 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Props;
 
 /// <summary>Drain grates go where water drains: in the wall where a channel runs into it, in the
-/// floor two tiles down each passage and beside the end of a channel.</summary>
+/// floor two tiles down each passage and beside the end of a channel. A walkable field takes its floor
+/// grates only from its screens' grate props (<see cref="RuleFloorGrates"/>).</summary>
 public partial class SewerDressing
 {
     /// <summary>Drain grate set into a wall; its size is its width.</summary>
@@ -14,6 +15,9 @@ public partial class SewerDressing
 
     /// <summary>Drain grate laid in the floor.</summary>
     [Export] public DecorSprite? FloorGrate { get; set; }
+
+    /// <summary>Lay floor grates by the passage and channel end rules. Off, only authored ones lie.</summary>
+    [Export] public bool RuleFloorGrates { get; set; } = true;
 
     /// <summary>A passage's floor grate lies this many tiles off the board.</summary>
     [Export] public int PassageGrateRing { get; set; } = 2;
@@ -40,12 +44,12 @@ public partial class SewerDressing
                 if (face == default || !GrateFits(pass.Board(wall))) continue;
                 var at = face.Foot(pass.Margin) + WallProps.Out(face) * WallInset;
                 if (Crowded(at, pass.Taken)) continue;
-                SewerMarks.HangGrate(pass.Props, WallGrate, face, pass.Margin, pass.Shade(face.OpenRing));
+                if (!_mouthWalls.Contains(wall)) SewerMarks.HangGrate(pass.Props, WallGrate, face, pass.Margin, pass.Shade(face.OpenRing));
                 pass.Taken.Add(at);
                 _ledger.Add(new DressPlacement(DressKind.WallGrate, pass.Board(water), pass.Board(wall), new Vector2(at.X, at.Z), "channel end"));
             }
         }
-        if (FloorGrate == null) return;
+        if (FloorGrate == null || !FloorGratesByRule(pass)) return;
 
         // Two tiles down the passage, or further out while the tile is reserved or taken.
         foreach (var mouth in Openings.Where(o => o.Kind == OpeningKind.Passage))
@@ -61,11 +65,13 @@ public partial class SewerDressing
     /// <see cref="WallPropGap"/> from the torch at a culvert's jamb.</summary>
     private void PlaceChannelEndGrates(Pass pass)
     {
-        if (FloorGrate == null) return;
+        if (FloorGrate == null || !FloorGratesByRule(pass)) return;
         foreach (var (water, step) in SewerSites.ChannelEnds(pass.Context.Skirt, r => r == TileRole.Ground)
                      .OrderBy(e => (e.Water + e.Step).Y).ThenBy(e => (e.Water + e.Step).X))
             TryFloorGrate(pass, water + step, "channel end");
     }
+
+    private bool FloorGratesByRule(Pass pass) => RuleFloorGrates && !Tidy(pass) && pass.Context.Skirt.Plan is not { FloorGratesMarkedOnly: true };
 
     private bool GrateFits(Vector2I cell)
         => _ledger.OfKind(DressKind.WallGrate, DressKind.FloorGrate).All(g => SewerSites.Chebyshev(GrateCell(g), cell) >= GrateMinGap);

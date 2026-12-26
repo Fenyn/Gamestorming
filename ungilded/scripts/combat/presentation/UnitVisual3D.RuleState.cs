@@ -102,7 +102,7 @@ public partial class UnitVisual3D
         bool body = presence is TokenPresence.Shown or TokenPresence.Translucent;
         if (_lift != null) _lift.Visible = body || presence == TokenPresence.Swallowed;
         DrawBody(presence != TokenPresence.Swallowed);
-        if (_shadow != null) _shadow.Visible = body;
+        if (_shadow != null) _shadow.Visible = body && !Riding;
         _ring.Visible = body && !_walking && !_ringHidden;
         _sprite.Transparency = presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
         if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence is not (TokenPresence.Hidden or TokenPresence.Swallowed));
@@ -114,6 +114,49 @@ public partial class UnitVisual3D
         if (_revealBy == 0) return;
         _revealBy = 1;
         SetPresence(TokenPresence.Shown);
+    }
+
+    /// <summary>A Strike that begins out of sight has started: the rules may still count the creature as unseen.</summary>
+    private void ComeIntoView()
+    {
+        if (_dead || Presence is not (TokenPresence.Hidden or TokenPresence.SquareOnly)) return;
+        _revealBy = 1;
+        SetPresence(TokenPresence.Shown);
+    }
+
+    /// <summary>True while the creature is merged with a tree or an object.</summary>
+    public bool InMeld { get; private set; }
+
+    /// <summary>The key of the clip that steps out of a tree or an object, after <see cref="Ungilded.Data.EnemyActionClip.EndPrefix"/>.</summary>
+    private const string MeldPart = "meld";
+
+    public void SetInMeld(bool melded)
+    {
+        if (InMeld == melded) return;
+        InMeld = melded;
+        if (!melded && !_dead && Presence == TokenPresence.Shown) PlayAbility(Ungilded.Data.EnemyActionClip.EndPrefix + MeldPart, out _);
+    }
+
+    private bool _standsClear;
+    private Vector3 _clearScale, _clearSpot;
+    private float _clearMetres;
+
+    /// <summary>Draw the body in front of the tree or the object it leaves, at the same place and size on screen, until it walks off.</summary>
+    private void StandClear()
+    {
+        float metres = _dead ? 0f : _sprite.OutInFront;
+        if (metres > 0f) (_clearMetres, _clearSpot) = (metres, GlobalPosition);
+        else if (_standsClear && !_dead && !InMeld && GlobalPosition.IsEqualApprox(_clearSpot)) metres = _clearMetres;
+        if (metres <= 0f && !_standsClear) return;
+        if (!_standsClear) _clearScale = _sprite.Scale;
+        _standsClear = metres > 0f;
+        _sprite.Position = _spriteRest;
+        _sprite.Scale = _clearScale;
+        if (!_standsClear || GetViewport().GetCamera3D() is not { } camera) return;
+        bool flat = camera.Projection == Camera3D.ProjectionType.Orthogonal;
+        var way = flat ? camera.GlobalBasis.Z.Normalized() : camera.GlobalPosition - _sprite.GlobalPosition;
+        if (!flat) _sprite.Scale = _clearScale * (1f - metres / way.Length());
+        _sprite.GlobalPosition += way.Normalized() * metres;
     }
 
     /// <summary>True while the token is shown as inside a monster.</summary>
@@ -166,7 +209,7 @@ public partial class UnitVisual3D
     {
         if (_character == null || inForm == FormShown) return;
         FormShown = inForm;
-        _restTint = inForm ? _lookTint * FormTint : _lookTint;
+        _restTint = RestTint();
         if (_dead) return;
         _modulateTween?.Kill();
         _sprite.Modulate = _restTint;

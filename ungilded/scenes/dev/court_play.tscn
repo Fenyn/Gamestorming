@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+; F6 here to play the end of the Prologue: the court, the tavern, the back room, the cell and the title.
+; StartSequence starts it at another one: c2_tavern, c2_after or c3_cell.
+
+[ext_resource type="Script" path="res://scripts/dev/CourtPlay.cs" id="1_play"]
+[ext_resource type="PackedScene" path="res://scenes/dev/sewer_prologue.tscn" id="2_prologue"]
+
+[node name="CourtPlay" type="Node"]
+script = ExtResource("1_play")
+PrologueScene = ExtResource("2_prologue")
+StartSequence = "c1_court"

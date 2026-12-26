@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/DungeonWalkSpike.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/freeplay.tscn" id="2"]
+[ext_resource type="Resource" path="res://scenes/freeplay/dungeon/dungeon_kit.tres" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_hero_actor.tscn" id="4"]
+
+[node name="DungeonWalkSpike" type="Node"]
+script = ExtResource("1")
+FreeplayScene = ExtResource("2")
+ActorScene = ExtResource("4")
+Kit = ExtResource("3")
+SavePath = "res://.godot/dungeon_walk_spike.json"
+ShotDirectory = "res://dev_shots/dungeon"

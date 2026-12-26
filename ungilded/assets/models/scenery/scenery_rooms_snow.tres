@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_lffm2"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/rooms_atlas.res" id="2_sa5fi"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_rooms_snow.res" id="3_ep6lv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lffm2")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_sa5fi")
+shader_parameter/palette = ExtResource("3_ep6lv")
+shader_parameter/shade_steps = null

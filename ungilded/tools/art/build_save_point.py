@@ -1,11 +1,11 @@
-"""The save point: Aveline's sign, a weathered stone palm holding up a small brass sun with a pale crystal in it.
-save_hand.glb, save_sun.glb, save_heart.glb and their texture save_point.png.
+"""The save point: a shrine statue of Aveline, the Lady of Dawn, veiled, her open hands held out and a rising
+sun carved behind her head. save_statue.glb and its texture save_statue.png.
 
     python tools/art/build_save_point.py                                        (texture)
-    blender -b --factory-startup --python tools/art/build_save_point.py         (models)
+    blender -b --factory-startup --python tools/art/build_save_point.py         (model)
 
-Godot axes, metres. The hand's origin is the floor under its middle and its fingers stand toward -Z, so it is
-open toward +Z. The sun and the heart are centred on their own origins, the sun's face toward +Z.
+Godot axes, metres. The origin is the floor under the plinth's middle and she faces +Z. The hands' hollow is
+at HANDS; the scene puts the small light there.
 """
 import math
 import random
@@ -15,36 +15,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "models" / "props"
 SIZE = 128
-STONE = ["#26282b", "#3a3d40", "#53575a", "#6c7071", "#878a85", "#a5a69c"]
-GOLD = ["#3a3024", "#584732", "#7a6442", "#9c8459", "#bda97c"]
+HANDS = (0.0, 1.06, 0.27)
+STONE = ["#20252c", "#313941", "#414b55", "#525e69", "#66737d", "#7e8a92"]
 # name: x, y, w, h in texels
-REGIONS = {"plinth": (0, 0, 64, 32), "skin": (0, 32, 64, 32), "top": (64, 0, 64, 64), "gold": (0, 64, 64, 64)}
+REGIONS = {"robe": (0, 0, 64, 64), "veil": (64, 0, 64, 32), "face": (64, 32, 32, 32), "sun": (96, 32, 32, 32), "plinth": (0, 64, 64, 32), "top": (64, 64, 64, 64)}
+FOLDS = 14
 
 
 def draw():
     from PIL import Image
-    rng = random.Random(11)
-    pal = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in STONE + GOLD]
+    rng = random.Random(5)
+    pal = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in STONE]
     img = Image.new("RGB", (SIZE, SIZE), pal[0])
 
-    def fill(name, base, near, share):
+    def put(name, tone, share=0.02):
         x0, y0, w, h = REGIONS[name]
         for y in range(h):
             for x in range(w):
-                img.putpixel((x0 + x, y0 + y), pal[rng.choice(near) if rng.random() < share * 0.4 else base])
-    fill("plinth", 2, (1, 3), 0.14)
-    x0, y0, w, h = REGIONS["plinth"]
-    for x in range(w):
-        for y, c in ((0, 4), (1, 3), (h - 1, 0), (h - 2, 1)):
-            img.putpixel((x0 + x, y0 + y), pal[c])
-    fill("skin", 4, (3, 5), 0.10)
-    fill("top", 3, (2, 4), 0.14)
-    x0, y0, w, h = REGIONS["gold"]       # dark at the bottom, light at the top
-    for y in range(h):
-        for x in range(w):
-            f = (h - 1 - y) / h * 5
-            img.putpixel((x0 + x, y0 + y), pal[6 + min(4, int(f))])
-    img.save(OUT / "save_point.png")
+                t = tone(x, y, w, h) + (rng.choice((-1, 1)) if rng.random() < share else 0)
+                img.putpixel((x0 + x, y0 + y), pal[min(5, max(0, t))])
+
+    def cloth(x, y, w, h):
+        """Folds: a dark line in each valley of the robe's rings, a light one on each ridge; darker at the hem."""
+        f = (x / w * FOLDS) % 1
+        return (4 if 0.35 < f < 0.65 else 2 if f < 0.12 or f > 0.88 else 3) - (1 if y > h * 0.82 else 0)
+    put("robe", cloth)
+    put("veil", lambda x, y, w, h: 4 if y < h * 0.45 else 3 if x % 9 else 2)
+    put("face", lambda x, y, w, h: 5, 0.0)
+    put("sun", lambda x, y, w, h: 3 if y > 2 else 4)
+    put("plinth", lambda x, y, w, h: 4 if y < 2 else 1 if y > h - 3 else 3)
+    put("top", lambda x, y, w, h: 3)
+    img.save(OUT / "save_statue.png")
     assert {c for _, c in img.getcolors()} <= set(pal), "a colour off the list"
 
 
@@ -56,17 +57,18 @@ def build():
     B.AW = B.AH = SIZE
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
+    m = B.MeshBuilder("SaveStatue")
 
     def uv(name, u, v):
         x, y, w, h = REGIONS[name]
-        return (x + min(max(u, 0), 1) * w, y + min(max(v, 0), 1) * h)
+        return (x + min(max(u, 0.01), 0.99) * w, y + min(max(v, 0.01), 0.99) * h)
 
-    def loft(m, rings, name, caps=(None, None), v=(0.0, 1.0)):
+    def loft(rings, name, caps=(None, None)):
         """Skin a list of rings of points, first ring at the region's bottom."""
         n = len(rings[0])
         mids = [sum((Vector(p) for p in r), Vector()) / n for r in rings]
         for k, (a, b) in enumerate(zip(rings, rings[1:])):
-            v0, v1 = (v[1] + (v[0] - v[1]) * t / (len(rings) - 1) for t in (k, k + 1))
+            v0, v1 = (1.0 - t / (len(rings) - 1) for t in (k, k + 1))
             for i in range(n):
                 j = (i + 1) % n
                 face = [a[i], a[j], b[j], b[i]]
@@ -78,81 +80,77 @@ def build():
                 c = sum((Vector(p) for p in ring), Vector()) / n
                 m.face(ring, [uv(cap, 0.5 + (p[0] - c.x), 0.5 + (p[2] - c.z)) for p in ring], out)
 
-    def level(y, rx, rz, n=8, cx=0.0, cz=0.0, turn=0.5):
-        return [(cx + rx * math.cos(2 * math.pi * (i + turn) / n), y, cz + rz * math.sin(2 * math.pi * (i + turn) / n)) for i in range(n)]
+    def level(y, rx, rz, n=8, cz=0.0, fold=0.0, turn=0.5):
+        """A level ring; with `fold` every other point sits that share further in."""
+        return [((1 - fold * (i % 2)) * rx * math.cos(2 * math.pi * (i + turn) / n), y,
+                 cz + (1 - fold * (i % 2)) * rz * math.sin(2 * math.pi * (i + turn) / n)) for i in range(n)]
 
-    # --- the hand ---
-    m = B.MeshBuilder("SaveHand")
-    loft(m, [level(0.0, 0.34, 0.34), level(0.09, 0.34, 0.34), level(0.12, 0.30, 0.30)], "plinth", (None, "top"))
-    loft(m, [level(0.12, 0.17, 0.15), level(0.30, 0.095, 0.08), level(0.42, 0.10, 0.08), level(0.52, 0.20, 0.17), level(0.58, 0.235, 0.20)],
-         "skin", (None, "top"))
+    def tube(points, sizes, name, caps=(None, None)):
+        """Six-sided limb through the points; sizes are (across, upright) half widths."""
+        rings = []
+        for k, p in enumerate(points):
+            a, b = Vector(points[max(k - 1, 0)]), Vector(points[min(k + 1, len(points) - 1)])
+            along = (b - a).normalized()
+            side = along.cross(Vector((0, 1, 0)))
+            side = side.normalized() if side.length > 0.2 else Vector((1, 0, 0))
+            up = side.cross(along).normalized()
+            w, h = sizes[k]
+            rings.append([tuple(Vector(p) + side * (w * math.cos(t)) + up * (h * math.sin(t))) for t in (2 * math.pi * i / 6 for i in range(6))])
+        loft(rings, name, caps)
 
-    def finger(root, lean, lengths, curls, wide, taper=0.8):
-        """Square segments from the palm's edge: `lean` is the way it leans out, `curls` the pitch of each segment."""
-        side = Vector((-lean[1], 0, lean[0])).normalized()
-        out = Vector((lean[0], 0, lean[1])).normalized()
-        at, rings, w = Vector(root), [], wide
-        for k in range(len(lengths) + 1):
-            pitch = math.radians(curls[min(k, len(lengths) - 1)])
-            along = out * math.cos(pitch) + Vector((0, math.sin(pitch), 0))
-            across = along.cross(side)
-            rings.append([tuple(at + side * (sx * w) + across * (sy * w * 0.85)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-            if k < len(lengths):
-                at = at + along * lengths[k]
-                w *= taper if k else 0.95
-        loft(m, rings, "skin", (None, "skin"))
-    for x, z, lx, long in ((-0.165, -0.10, -0.55, 0.88), (-0.06, -0.155, -0.18, 1.0), (0.055, -0.155, 0.18, 0.97), (0.16, -0.10, 0.55, 0.78)):
-        finger((x, 0.545, z), (lx, -1.0), [0.15 * long, 0.13 * long, 0.10 * long], [28, 62, 88], 0.052)
-    finger((0.18, 0.53, 0.06), (1.0, 0.25), [0.13, 0.11], [30, 70], 0.056)
-    stone = bpy.data.materials.new("save_stone")
-    hand = m.build(stone)
-    B.export(hand, OUT / "save_hand.glb")
+    # Plinth: two worn steps.
+    square = lambda y, r: level(y, r * 1.414, r * 1.414, 4)
+    loft([square(0.0, 0.30), square(0.09, 0.30), square(0.11, 0.28)], "plinth", (None, "top"))
+    loft([square(0.11, 0.235), square(0.30, 0.225), square(0.32, 0.21)], "plinth", (None, "top"))
+    # The robe falls in one column and spreads at the hem.
+    n = FOLDS * 2
+    loft([level(0.32, 0.225, 0.195, n, 0, 0.16), level(0.38, 0.205, 0.175, n, 0, 0.16), level(0.68, 0.165, 0.140, n, 0, 0.13),
+          level(0.94, 0.130, 0.105, n, 0, 0.08), level(1.10, 0.160, 0.115, n, 0, 0.03), level(1.23, 0.165, 0.105, n, 0, 0.0),
+          level(1.29, 0.080, 0.075, n, 0, 0.0)], "robe")
+    # The veil: over the head, over the shoulders and down the back.
+    loft([level(1.17, 0.205, 0.145, 10, -0.02), level(1.27, 0.165, 0.125, 10, -0.02), level(1.35, 0.118, 0.118, 10, -0.02), level(1.46, 0.118, 0.125, 10, -0.02),
+          level(1.55, 0.090, 0.100, 10, -0.025), level(1.595, 0.040, 0.050, 10, -0.03)], "veil", (None, "veil"))
+    loft([level(0.46, 0.180, 0.055, 8, -0.150), level(0.85, 0.165, 0.050, 8, -0.105), level(1.22, 0.170, 0.060, 8, -0.070)], "veil", ("veil", None))
+    # The face, bowed a little, in the veil's opening.
+    loft([level(1.325, 0.030, 0.030, 8, 0.070), level(1.36, 0.062, 0.060, 8, 0.062), level(1.43, 0.074, 0.070, 8, 0.050), level(1.485, 0.066, 0.050, 8, 0.050)], "face", ("face", "face"))
+    # Arms in wide sleeves, held out together with the palms up.
+    hx, hy, hz = HANDS
+    for s in (-1, 1):
+        tube([(s * 0.140, 1.20, 0.0), (s * 0.205, 1.02, 0.045), (s * 0.150, 1.005, 0.13), (s * 0.085, 1.025, hz - 0.055)],
+             [(0.055, 0.055), (0.062, 0.070), (0.055, 0.075), (0.050, 0.088)], "veil", (None, "top"))
+        # A palm: a shallow slab, its outer edge and fingertips turned up.
+        x0, x1 = s * 0.006, s * 0.070
+        low, tip, back = hy - 0.030, hz + 0.075, hz - 0.060
+        top = [(x0, low, back), (x1, low + 0.022, back), (x1, low + 0.034, hz + 0.03), (s * 0.045, low + 0.040, tip), (x0, low + 0.026, tip)]
+        under = [(x, y - 0.026, z) for x, y, z in top]
+        loft([under, top], "face", ("face", "face"))
+    # The rising sun: a disc behind her head with rays over its upper half.
+    cy, cz, ro, seg = 1.44, -0.155, 0.215, 20
 
-    # --- the sun ---
-    m = B.MeshBuilder("SaveSun")
-
-    def ray(angle, r0, r1, half, thick):
-        """A flat spike with a ridge on both faces."""
-        d, s = Vector((math.cos(angle), math.sin(angle), 0)), Vector((-math.sin(angle), math.cos(angle), 0))
-        base, tip, waist = d * r0, d * r1, d * (r0 + (r1 - r0) * 0.12)
-        for sz in (1, -1):
-            ridge = waist + Vector((0, 0, sz * thick))
-            for ss in (1, -1):
-                edge = waist + s * (ss * half)
-                shade = 0.12 if ss * sz > 0 else 0.45
-                for tri in ((base, edge, ridge), (edge, tip, ridge)):
-                    m.face([tuple(p) for p in tri], [uv("gold", 0.3, shade + 0.12), uv("gold", 0.5, shade + 0.06), uv("gold", 0.4, shade - 0.05)], Vector((0, 0, sz)) + s * ss * 0.2)
-    for i in range(8):
-        ray(2 * math.pi * i / 8, 0.25, 0.37, 0.040, 0.022)
-    n = 16
-    for i in range(n):
-        a, b = 2 * math.pi * (i + 0.5) / n, 2 * math.pi * (i + 1.5) / n
-        def at(t, r, z): return (r * math.cos(t), r * math.sin(t), z)
-        ro, ri, z = 0.265, 0.225, 0.02
-        mid = Vector(at((a + b) / 2, 1, 0))
-        q = lambda c: [uv("gold", 0.2, c), uv("gold", 0.6, c), uv("gold", 0.6, c - 0.08), uv("gold", 0.2, c - 0.08)]
-        for sz in (1, -1):
-            m.face([at(a, ro, sz * z), at(b, ro, sz * z), at(b, ri, sz * z), at(a, ri, sz * z)], q(0.25), (0, 0, sz))
-        m.face([at(a, ro, z), at(b, ro, z), at(b, ro, -z), at(a, ro, -z)], q(0.5), mid)
-        m.face([at(a, ri, z), at(b, ri, z), at(b, ri, -z), at(a, ri, -z)], q(0.65), -mid)
-    gold = bpy.data.materials.new("save_gold")
-    sun = m.build(gold)
-    B.export(sun, OUT / "save_sun.glb")
-
-    # --- its heart: a cut crystal, longer than it is wide ---
-    m = B.MeshBuilder("SaveHeart")
-    rings = [level(-0.07, 0.055, 0.055, 6), level(-0.015, 0.095, 0.095, 6), level(0.035, 0.095, 0.095, 6), level(0.08, 0.055, 0.055, 6)]
-    for a, b in zip(rings, rings[1:]):
-        for i in range(6):
-            j = (i + 1) % 6
-            f = [a[i], a[j], b[j], b[i]]
-            m.face(f, [(0, 0)] * 4, sum((Vector(p) for p in f), Vector()))
-    for ring, tip in ((rings[0], (0, -0.135, 0)), (rings[-1], (0, 0.145, 0))):
-        for i in range(6):
-            m.face([ring[i], ring[(i + 1) % 6], tip], [(0, 0)] * 3, Vector(tip) + Vector(ring[i]))
-    heart = m.build(bpy.data.materials.new("save_heart"))
-    B.export(heart, OUT / "save_heart.glb")
-    print("[build] tris: hand", B.tri_count(hand), "sun", B.tri_count(sun), "heart", B.tri_count(heart))
+    def at(t, r, z):
+        return (r * math.cos(t), cy + r * math.sin(t), z)
+    disc = lambda z: [at(2 * math.pi * i / seg, ro, z) for i in range(seg)]
+    loft([disc(cz), disc(cz + 0.035)], "sun")
+    for z, out in ((cz, -1), (cz + 0.035, 1)):
+        for i in range(seg):
+            a, b = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
+            r0, r1, dz = ro * 0.80, ro, 0.0
+            m.face([at(a, r0, z), at(b, r0, z), at(b, r1, z), at(a, r1, z)], [uv("sun", 0.1, 0.03), uv("sun", 0.3, 0.03), uv("sun", 0.3, 0.0), uv("sun", 0.1, 0.0)], (0, 0, out))
+            inner = z - out * 0.010
+            m.face([at(a, r0, z), at(b, r0, z), at(b, r0, inner), at(a, r0, inner)], [uv("plinth", 0.1, 0.97)] * 4, (-math.cos(a), -math.sin(a), 0))
+            m.face([at(a, r0, inner), at(b, r0, inner), (0, cy, inner)], [uv("sun", 0.2, 0.8), uv("sun", 0.4, 0.8), uv("sun", 0.3, 0.3)], (0, 0, out))
+    for k in range(9):
+        t = math.radians(-10 + 25 * k)
+        long = 0.115 if k % 2 == 0 else 0.062
+        half = 0.150 if k % 2 == 0 else 0.110          # radians at the disc's edge
+        z0, z1 = cz + 0.004, cz + 0.031
+        pts = [(t - half, ro * 0.985), (t + half, ro * 0.985), (t, ro + long)]
+        front, rear = [at(a, r, z1) for a, r in pts], [at(a, r, z0) for a, r in pts]
+        loft([rear, front], "sun", ("sun", "sun"))
+    stone = bpy.data.materials.new("save_statue")
+    statue = m.build(stone)
+    B.export(statue, OUT / "save_statue.glb")
+    print("[build] tris", B.tri_count(statue))
 
 
 if __name__ == "__main__":

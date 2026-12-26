@@ -15,11 +15,14 @@ public partial class TerrainStage
     /// ground (a dungeon-hosted fight) turns it off so the other scene's look applies.</summary>
     public void SetLookActive(bool active) => _look?.SetActive(active);
 
+    /// <summary>The <see cref="Looks"/> entry for the builds from now on, in place of the biome's own; empty for that one.</summary>
+    public string LookId { get; set; } = "";
+
     /// <summary>Instance the biome's lighting setup, reusing the current one when the biome maps to
     /// the same scene, and fit its fog to the board.</summary>
     private void ApplyLook(string? biomeId, int width, int height)
     {
-        var source = biomeId != null && Looks.TryGetValue(biomeId, out var scene) ? scene : DefaultLook;
+        var source = biomeId != null && Looks.TryGetValue(LookId.Length > 0 ? LookId : biomeId, out var scene) ? scene : DefaultLook;
         if (source != _lookSource)
         {
             _look?.SetActive(false);
@@ -30,10 +33,26 @@ public partial class TerrainStage
         }
         _look?.SetActive(true);
         _look?.FitBoard(width, height);
+        if (Neighbours != null) _look?.HazeFrom(HazeBeginMetres, HazeEndMetres, HazeShare);
         // Board tile (0, 0) sits on this stage's own origin; the halo shading starts past the far edge.
         var at = WorldXZ;
-        RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal, new Vector4(at.X, at.Y, at.X + width, at.Y + height));
+        RenderingServer.GlobalShaderParameterSet(LookScene.BoardRectGlobal, new Vector4(at.X - (_look?.LitWestMetres ?? 0f), at.Y, at.X + width, at.Y + height));
     }
+
+    /// <summary>Move the light to the <see cref="Looks"/> entry <paramref name="id"/> over <paramref name="seconds"/>, with nothing
+    /// built again. The next build under that look starts from it.</summary>
+    public bool BlendLook(string id, float seconds)
+    {
+        if (_look == null || !Looks.TryGetValue(id, out var scene)) return false;
+        LookId = id;
+        if (scene == _lookSource) return true;
+        _look.BlendTo(scene, seconds);
+        _lookSource = scene;
+        return true;
+    }
+
+    /// <summary>Fade <paramref name="tree"/>, which the host placed, out of the camera's way like the scattered ones.</summary>
+    public void FadeWithOthers(Props.TreeProp tree) => _fader?.Track(tree);
 
     /// <summary>World XZ of this stage's origin. The terrain shaders read world positions, while the
     /// board is built in stage space, so every world-space value the build hands a shader adds this.
@@ -82,8 +101,11 @@ public partial class TerrainStage
             AddChild(_backdrop);
         }
         _backdrop.Apply(biomeId, Skirt, _skirtHeights, width, height, OutskirtsMistShader,
-            _look == null ? null : ring => _look.HaloShade(ring));
+            _look == null ? null : ring => _look.HaloShade(ring), bareRoads: FieldDressing, bare: FieldBareTiles, usedFinds: UsedFinds);
     }
+
+    /// <summary>Keep the drifting dust inside <paramref name="room"/> (world metres), for a room with black around it.</summary>
+    public void KeepMotesIn(Aabb room) => _backdrop?.KeepMotesIn(room);
 
     /// <summary>
     /// How far a tree or vault wall rises in the halo: the biome's own <c>WallHeight</c>, so the

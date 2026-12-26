@@ -61,6 +61,7 @@ public partial class BattleCut : CanvasLayer
     /// <paramref name="camera"/> sees it.</summary>
     public void Play(Camera3D camera, Vector3 point, float flash, float flashSeconds, float cutSeconds)
     {
+        Audio.SoundBoard.Instance?.Play("encounter");
         _camera = camera;
         _point = point;
         _rect.Visible = true;

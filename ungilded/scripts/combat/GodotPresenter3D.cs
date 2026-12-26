@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Ungilded.Fx;
@@ -209,13 +210,17 @@ public sealed partial class GodotPresenter3D
                 {
                     // Someone who gets out of a monster is seen on the way out.
                     if (Around(evt.Source) == null) moveUnit.SetSwallowedBy(null);
-                    _broughtAlong = evt.Path is { Count: >= 2 } && evt.Get(BattleEventKeys.ForcedMove, false)
+                    // An action that walked its mover step by step can report the whole move again when it ends.
+                    _broughtAlong = evt.Path is { Count: >= 2 } && (evt.Get(BattleEventKeys.ForcedMove, false) || evt.Path[0] != evt.Path[^1])
                         && moveUnit.Position.IsEqualApprox(BodyPlace(evt.Source, evt.Path[^1]));
                     if (_broughtAlong) break;
                     if (evt.Path is { Count: >= 2 })
                         await AnimateMovement(moveUnit, evt.Path, evt.Get(BattleEventKeys.ForcedMove, false));
                     else
+                    {
                         moveUnit.SetMoving(true, evt.Get(AbilityEventKeys.Id, ""));
+                        PlanWalk(moveUnit, evt.Get<List<PF2eVec>>(PlannedPathKey));
+                    }
                 }
                 break;
 
@@ -225,9 +230,11 @@ public sealed partial class GodotPresenter3D
                 // `from`); now walk the single tile. Walk state stays raised across the whole stride.
                 if (evt.Path is { Count: >= 2 } && TryGet(evt.Source, out var stepUnit))
                 {
+                    stepUnit.BeginStep(Ground(evt.Path[0], evt.Path[1]));
                     // A Fly or Burrow step carries the altitude it ends at; the lift rides the segment.
-                    if (evt.Extra?.ContainsKey(FlightRules.AltitudeEventKey) == true)
-                        stepUnit.ShowAltitude(evt.Get(FlightRules.AltitudeEventKey, 0), StepSeconds(stepUnit, evt.Path[0], evt.Path[1]));
+                    stepUnit.ShowStep(evt.Path[1], evt.Extra?.ContainsKey(FlightRules.AltitudeEventKey) == true ? evt.Get(FlightRules.AltitudeEventKey, 0) : null,
+                        StepSeconds(stepUnit, evt.Path[0], evt.Path[1]));
+                    SoundStep(evt);
                     var moves = new List<Task> { AnimateSegment(stepUnit, evt.Path[0], evt.Path[1]) };
                     // Who it holds goes along. Their own move events follow the step, already played.
                     foreach (var held in MonsterGrabRules.Held(evt.Source))
@@ -285,6 +292,7 @@ public sealed partial class GodotPresenter3D
                 if (TryGet(evt.Target, out var dodger)) dodger.BlowComes();
                 // The clip's STRIKE frame keeps the clip's own time, or the spark would trail the bite.
                 await Delay(gate, paced: !clipGate);
+                SoundSwing(evt, thrown);
                 // A bomb leaves the hand at the end of the lunge and the gate holds for its flight, so
                 // the miss reaction below and the DamageDealt splash both come as it lands.
                 if (TryGet(evt.Source, out var strikingUnit))
@@ -300,6 +308,7 @@ public sealed partial class GodotPresenter3D
                 if (evt.Degree.HasValue && evt.Degree.Value < DegreeOfSuccess.Success
                     && TryGet(evt.Target, out var missTarget))
                 {
+                    Sound("miss");
                     missTarget.PlayDodgeLean(HorizontalDirection(evt.Source, evt.Target));
                     SpawnPopup(DamagePopup3D.Create(0, null, evt.Degree), missTarget);
                 }
@@ -313,6 +322,7 @@ public sealed partial class GodotPresenter3D
                 {
                     bool crit = evt.Degree == DegreeOfSuccess.CriticalSuccess;
                     bool spellEffect = SpawnHitEffect(hitUnit, evt, crit);
+                    SoundHit(hitUnit, evt, crit, spellEffect);
                     bool reacted = evt.Damage != null && _spellStruck.Remove(evt.Damage);
                     if (!reacted) hitUnit.FlashHit();
                     // A killing blow skips the flinch: the CreatureDied that follows immediately owns
@@ -334,6 +344,7 @@ public sealed partial class GodotPresenter3D
                 {
                     bool spellEffect = ConsumeSpellHealing(evt) || HealedByShownAbility(evt);
                     if (!spellEffect) SpawnTreatWounds(healUnit, evt.Source);
+                    Sound("heal");
                     healUnit.UpdateHealthBar();
                     SpawnPopup(DamagePopup3D.CreateHeal(evt.IntValue ?? 0), healUnit, spellEffect);
                 }
@@ -351,6 +362,7 @@ public sealed partial class GodotPresenter3D
                     flash.BlockStrength = 0.45f;
                     SpawnFx(flash, shieldUnit, shieldUnit.Position);
                     shieldUnit.FlashShield();
+                    Sound("shield");
                 }
                 await Delay(PauseDuration);
                 break;
@@ -361,6 +373,8 @@ public sealed partial class GodotPresenter3D
                     // A death with no damage before it (a disease stage, a failed recovery check)
                     // still empties the bar.
                     deadUnit.UpdateHealthBar();
+                    deadUnit.ShowOwnShape();
+                    SoundDeath(deadUnit);
                     Shake?.AddTrauma(ShakePivot.DeathTrauma);
                     if (deadUnit.Disintegrates)
                     {
@@ -375,6 +389,7 @@ public sealed partial class GodotPresenter3D
                 break;
 
             case BattleEventType.SpellCast:
+                SoundCast(evt);
                 if (!await PlayCasting(evt)) await Delay(PauseDuration);
                 if (TryGet(evt.Target, out var struckBySpell)) struckBySpell.BlowComes();
                 break;
@@ -441,7 +456,11 @@ public sealed partial class GodotPresenter3D
         CancellationToken.ThrowIfCancellationRequested();
         if (!GodotObject.IsInstanceValid(unit) || !unit.IsInsideTree()) return;
         if (pushed) unit.SetPushed();
-        else unit.SetMoving(true);
+        else
+        {
+            unit.SetMoving(true);
+            PlanWalk(unit, path);
+        }
         try
         {
             for (int i = 1; i < path.Count; i++)
@@ -471,6 +490,7 @@ public sealed partial class GodotPresenter3D
         // a hop off a ledge cuts the corner diagonally. Accepted for v1 — a two-stage tween (out, then
         // down) is the polish pass if cliff hops read badly in play.
         var target = BodyPlace(unit.Character, to);
+        unit.BeginStep(Ground(from, to));
         float seconds = StepSeconds(unit, from, to);
         // The camera tracks the walker tile for tile at the same pace (strides, steps and slides all
         // pass through here), unless the player has taken the framing over this turn.
@@ -488,12 +508,26 @@ public sealed partial class GodotPresenter3D
             await tcs.Task;
         CancellationToken.ThrowIfCancellationRequested();
         if (!CancellationToken.IsCancellationRequested && GodotObject.IsInstanceValid(unit))
+        {
+            unit.EndStep();
             unit.PlaceOnGround(to, _height);
+        }
     }
+
+    /// <summary>The squares a Stride means to cross, on its MovementStarted event. A reaction can still end it early.</summary>
+    private const string PlannedPathKey = "Movement.PlannedPath";
+
+    private static void PlanWalk(UnitVisual3D unit, List<PF2eVec>? path)
+    {
+        if (path is not { Count: >= 2 }) return;
+        unit.PlanWalk(Enumerable.Range(1, path.Count - 1).Select(i => Ground(path[i - 1], path[i])));
+    }
+
+    private static Vector2 Ground(PF2eVec from, PF2eVec to) => new(to.x - from.x, to.y - from.y);
 
     /// <summary>The time one step takes. A walk with its own pace takes longer over a diagonal, so its feet stay in place.</summary>
     private static float StepSeconds(UnitVisual3D unit, PF2eVec from, PF2eVec to) =>
-        unit.StepSeconds is > 0f and var pace ? pace * new Vector2(to.x - from.x, to.y - from.y).Length() : MoveDuration;
+        from != to && unit.StepSeconds is > 0f and var pace ? pace * Ground(from, to).Length() : MoveDuration;
 
     private static void FaceToward(UnitVisual3D unit, ICharacter? from, ICharacter? target)
     {

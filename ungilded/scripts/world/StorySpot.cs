@@ -4,7 +4,8 @@ using Godot;
 namespace Ungilded.World;
 
 /// <summary>What sets off a story spot: entering the screen, stepping on the tile, examining it,
-/// opening the chest that stands on it, or using the save point there (both examined like an Examine spot).</summary>
+/// opening the chest that stands on it, using the save point there, or talking to a <see cref="WardPerson"/> (all three
+/// examined like an Examine spot).</summary>
 public enum StorySpotKind
 {
     Enter,
@@ -12,6 +13,7 @@ public enum StorySpotKind
     Examine,
     Chest,
     Save,
+    Talk,
 }
 
 /// <summary>
@@ -33,6 +35,12 @@ public partial class StorySpot : Area3D
     /// <summary>Tiles the spot covers, east by south from its north-west tile. The node stands at the
     /// centre of that area and its box is sized to it.</summary>
     [Export] public Vector2I Size { get; set; } = Vector2I.One;
+
+    /// <summary>Metres above the floor the key cue floats here, or 0 for the field's own height.</summary>
+    [Export] public float CueHeight { get; set; }
+
+    /// <summary>What the key cue names beside the key, or empty for the key alone.</summary>
+    public string Use { get; set; } = "";
 
     /// <summary>The screen this spot belongs to, set by the host.</summary>
     public string ScreenId { get; set; } = "";
@@ -60,7 +68,7 @@ public partial class StorySpot : Area3D
     }
 
     /// <summary>True for a spot the interact action sets off (Examine, Chest, Save) rather than contact.</summary>
-    public bool IsExamined => Kind is StorySpotKind.Examine or StorySpotKind.Chest or StorySpotKind.Save;
+    public bool IsExamined => Kind is StorySpotKind.Examine or StorySpotKind.Chest or StorySpotKind.Save or StorySpotKind.Talk;
 
     public override void _Process(double delta)
     {

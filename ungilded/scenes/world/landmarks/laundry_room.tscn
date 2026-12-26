@@ -1,0 +1,436 @@
+[gd_scene format=3]
+
+; The washhouse. Written by tools/art/lower_ward/rooms/make_scenes.py: change the table there.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_floor.res" id="laundry_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_step.res" id="laundry_step"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_north.res" id="laundry_north"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_west.res" id="laundry_west"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_east.res" id="laundry_east"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_south.res" id="laundry_south"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_copper.res" id="laundry_copper"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_tub.res" id="laundry_tub"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_arm.res" id="laundry_arm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/wall_lamp.res" id="wall_lamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_trough.res" id="laundry_trough"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/wall_peg.res" id="wall_peg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_ladder.res" id="laundry_ladder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_coal.res" id="laundry_coal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_mangle.res" id="laundry_mangle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_butt.res" id="laundry_butt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_heap.res" id="laundry_heap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_table.res" id="laundry_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_rack.res" id="laundry_rack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_lye.res" id="laundry_lye"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_bundle_a.res" id="laundry_bundle_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_bundle_b.res" id="laundry_bundle_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_basket_a.res" id="laundry_basket_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_basket_b.res" id="laundry_basket_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_basket_c.res" id="laundry_basket_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_soap.res" id="laundry_soap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_bats.res" id="laundry_bats"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_rail.res" id="laundry_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/laundry_cord.res" id="laundry_cord"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/clothes_cord.res" id="clothes_cord"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/pegs_apron.res" id="pegs_apron"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/pegs_clothes.res" id="pegs_clothes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boots.res" id="boots"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="bucket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/leak_bucket.res" id="leak_bucket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/jar_a.res" id="jar_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/jar_c.res" id="jar_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_b.res" id="basket_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="broom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washbasin.res" id="washbasin"]
+[ext_resource type="PackedScene" path="res://scenes/props/laundry_steam.tscn" id="laundry_steam"]
+[ext_resource type="PackedScene" path="res://scenes/props/laundry_haze.tscn" id="laundry_haze"]
+[ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]
+[ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
+
+[sub_resource type="BoxShape3D" id="inside"]
+size = Vector3(6.38, 3, 3.58)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="dark0"]
+material = SubResource("dark")
+size = Vector2(126.4, 60)
+
+[sub_resource type="PlaneMesh" id="dark1"]
+material = SubResource("dark")
+size = Vector2(126.4, 60)
+
+[sub_resource type="PlaneMesh" id="dark2"]
+material = SubResource("dark")
+size = Vector2(60, 3.6)
+
+[sub_resource type="PlaneMesh" id="dark3"]
+material = SubResource("dark")
+size = Vector2(60, 3.6)
+
+[node name="Laundry" type="Node3D"]
+
+[node name="wall_n" type="Node3D" parent="."]
+
+[node name="wall_e" type="Node3D" parent="."]
+
+[node name="wall_s" type="Node3D" parent="."]
+
+[node name="wall_w" type="Node3D" parent="."]
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Line" type="Node3D" parent="." groups=["overhead_part"]]
+
+[node name="Walls" type="Node3D" parent="." node_paths=PackedStringArray("Houses", "Zones")]
+script = ExtResource("cutaway")
+Houses = [NodePath("Cut_wall_n"), NodePath("Cut_wall_e"), NodePath("Cut_wall_s"), NodePath("Cut_wall_w")]
+Zones = [NodePath("../Inside")]
+Overhang = 0.0
+
+[node name="Cut_wall_n" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24)
+script = ExtResource("cut")
+Size = Vector3(6.4, 2.2, 0.24)
+Floors = [NodePath("Foot"), NodePath("../../wall_n")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_n"]
+
+[node name="Cut_wall_e" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 3.6)
+Floors = [NodePath("Foot"), NodePath("../../wall_e")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_e"]
+
+[node name="Cut_wall_s" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6)
+script = ExtResource("cut")
+Size = Vector3(6.4, 2.2, 0.24)
+Floors = [NodePath("Foot"), NodePath("../../wall_s")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_s"]
+
+[node name="Cut_wall_w" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 3.6)
+Floors = [NodePath("Foot"), NodePath("../../wall_w")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_w"]
+
+[node name="Inside" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1, 1.8)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Inside"]
+shape = SubResource("inside")
+
+[node name="LaundryFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_floor")
+
+[node name="LaundryStep" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_step")
+
+[node name="LaundryNorth" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_north")
+
+[node name="LaundryWest" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_west")
+
+[node name="LaundryEast" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_east")
+
+[node name="LaundrySouth" type="MeshInstance3D" parent="wall_s"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("laundry_south")
+
+[node name="LaundryCopper" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 5.86, 0, 1)
+mesh = ExtResource("laundry_copper")
+
+[node name="LaundryTub" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 4.92, 0, 1.12)
+mesh = ExtResource("laundry_tub")
+
+[node name="LaundryArm" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.88, 2.02, 0.34)
+mesh = ExtResource("laundry_arm")
+
+[node name="WallLamp" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.88, 2.02, 1)
+mesh = ExtResource("wall_lamp")
+
+[node name="LaundryTrough" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 0, 1.75)
+mesh = ExtResource("laundry_trough")
+
+[node name="WallLamp2" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.05, 1.85)
+mesh = ExtResource("wall_lamp")
+
+[node name="WallPeg" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.06, 2.05, 1.85)
+mesh = ExtResource("wall_peg")
+
+[node name="LaundryLadder" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, 0.6)
+mesh = ExtResource("laundry_ladder")
+
+[node name="LaundryCoal" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.38, 0, 0)
+mesh = ExtResource("laundry_coal")
+
+[node name="LaundryMangle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.72, 0, 0)
+mesh = ExtResource("laundry_mangle")
+
+[node name="LaundryButt" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.98, 0, 0.36)
+mesh = ExtResource("laundry_butt")
+
+[node name="LaundryHeap" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 1.28, 0, 3.2)
+mesh = ExtResource("laundry_heap")
+
+[node name="LaundryTable" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0, 3.27)
+mesh = ExtResource("laundry_table")
+
+[node name="LaundryRack" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, 4.3, 0, 3.56)
+mesh = ExtResource("laundry_rack")
+
+[node name="LaundryLye" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 5.98, 0, 3.24)
+mesh = ExtResource("laundry_lye")
+
+[node name="LaundryBundleA" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 2.2, 0.52, 3.24)
+mesh = ExtResource("laundry_bundle_a")
+
+[node name="LaundryBundleA2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9962, 0, -0.08716, 0, 1, 0, 0.08716, 0, 0.9962, 2.62, 0.525, 3.28)
+mesh = ExtResource("laundry_bundle_a")
+
+[node name="LaundryBundleB" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 3.06, 0.525, 3.24)
+mesh = ExtResource("laundry_bundle_b")
+
+[node name="LaundryBundleA3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9877, 0, 0.1564, 0, 1, 0, -0.1564, 0, 0.9877, 2.62, 0.75, 3.28)
+mesh = ExtResource("laundry_bundle_a")
+
+[node name="LaundryBasketA" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.1045, 0, -0.9945, 0, 1, 0, 0.9945, 0, 0.1045, 3.82, 0.52, 3.38)
+mesh = ExtResource("laundry_basket_a")
+
+[node name="LaundryBasketB" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, -0.1736, 4.3, 0.52, 3.38)
+mesh = ExtResource("laundry_basket_b")
+
+[node name="LaundryBasketC" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 4.78, 0.52, 3.38)
+mesh = ExtResource("laundry_basket_c")
+
+[node name="LaundryBasketB2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.1045, 0, -0.9945, 0, 1, 0, 0.9945, 0, -0.1045, 4.05, 0.22, 3.07)
+mesh = ExtResource("laundry_basket_b")
+
+[node name="LaundryBasketA2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.0349, 0, -0.9994, 0, 1, 0, 0.9994, 0, 0.0349, 4.56, 0.22, 3.07)
+mesh = ExtResource("laundry_basket_a")
+
+[node name="LaundrySoap" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.42, 0)
+mesh = ExtResource("laundry_soap")
+
+[node name="LaundryBats" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 1.5, 2.72)
+mesh = ExtResource("laundry_bats")
+
+[node name="LaundryRail" type="MeshInstance3D" parent="Line"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 4.4, 2, 0)
+mesh = ExtResource("laundry_rail")
+
+[node name="LaundryCord" type="MeshInstance3D" parent="Line"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0.92)
+mesh = ExtResource("laundry_cord")
+
+[node name="Washing1" type="MeshInstance3D" parent="Line"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.96, 0.92)
+mesh = ExtResource("clothes_cord")
+
+[node name="Apron" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.06, 1.62, 1.2)
+mesh = ExtResource("pegs_apron")
+
+[node name="Pegs" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0, 1.62, 0.62)
+mesh = ExtResource("pegs_clothes")
+
+[node name="Boots" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 5.36, 0, 3.42)
+mesh = ExtResource("boots")
+
+[node name="Bucket1" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.5, 0, 0.44)
+mesh = ExtResource("bucket")
+
+[node name="Bucket2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 1.7, 0, 0.5)
+mesh = ExtResource("bucket")
+
+[node name="Bucket3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.02)
+mesh = ExtResource("leak_bucket")
+
+[node name="Jar1" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.68, 1.08, 0.2)
+mesh = ExtResource("jar_a")
+
+[node name="Jar2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, 5.86, 1.08, 0.18)
+mesh = ExtResource("jar_c")
+
+[node name="MangleBasket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 3.44, 0, 0.42)
+mesh = ExtResource("basket_b")
+
+[node name="Broom" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 5.42, 0, 0.3)
+mesh = ExtResource("broom")
+
+[node name="Basin" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0, 3.4)
+mesh = ExtResource("washbasin")
+
+[node name="Steam" parent="Things" instance=ExtResource("laundry_steam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.86, 0.9, 1)
+
+[node name="Haze" parent="Things" instance=ExtResource("laundry_haze")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.75, 1.6)
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="DoorMark" type="Marker3D" parent="Marks"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 5.9, 0, 2.3)
+
+[node name="spot_trough_a" type="Marker3D" parent="Marks"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 1.24, 0, 1.15)
+
+[node name="spot_trough_b" type="Marker3D" parent="Marks"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 1.24, 0, 2.4)
+
+[node name="spot_tub" type="Marker3D" parent="Marks"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 4.1, 0, 1.2)
+
+[node name="LadderMark" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, 1.3)
+
+[node name="CopperFire" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0.5, 1)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 1.7
+light_specular = 0.0
+light_cull_mask = 4294967293
+omni_range = 3.4
+omni_attenuation = 1.2
+
+[node name="CopperLamp" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.45, 1.2)
+light_color = Color(1, 0.79, 0.57, 1)
+light_energy = 4.2
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 5.6
+omni_attenuation = 1.2
+
+[node name="TroughLamp" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.5, 1.85)
+light_color = Color(1, 0.79, 0.57, 1)
+light_energy = 2.6
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 4.4
+omni_attenuation = 1.2
+
+[node name="ArchDay" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.08082, -0.4541, 0.8873, 0, 0.8902, 0.4556, -0.9967, 0.03682, -0.07194, 6.9, 1.9, 1.9)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 8
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+spot_range = 7.5
+spot_angle = 40
+spot_angle_attenuation = 0.8
+
+[node name="Glow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.8, 2.2)
+light_color = Color(0.86, 0.86, 0.84, 1)
+light_energy = 1.6
+light_specular = 0.0
+omni_range = 4.6
+omni_attenuation = 1.2
+
+[node name="Surround" type="Node3D" parent="."]
+
+[node name="Dark1" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, -0.005, -30)
+mesh = SubResource("dark0")
+cast_shadow = 0
+
+[node name="Dark2" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, -0.005, 33.6)
+mesh = SubResource("dark1")
+cast_shadow = 0
+
+[node name="Dark3" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -0.005, 1.8)
+mesh = SubResource("dark2")
+cast_shadow = 0
+
+[node name="Dark4" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.4, -0.005, 1.8)
+mesh = SubResource("dark3")
+cast_shadow = 0
+
+[node name="RoomAmbient" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1, 1.8)
+blend_distance = 0.0
+intensity = 0.0
+size = Vector3(6.9, 5, 4.1)
+interior = true
+cull_mask = 0
+ambient_mode = 2
+ambient_color = Color(0.54, 0.58, 0.6, 1)
+ambient_color_energy = 1.1

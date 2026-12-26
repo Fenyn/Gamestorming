@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_1.png" id="play_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_2.png" id="play_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_3.png" id="play_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_4.png" id="play_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_5.png" id="play_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_6.png" id="play_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_7.png" id="play_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_8.png" id="play_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/shove_in/play_9.png" id="play_9"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.70, "texture": ExtResource("play_1")}, {"duration": 1.10, "texture": ExtResource("play_2")}, {"duration": 0.80, "texture": ExtResource("play_3")}, {"duration": 0.60, "texture": ExtResource("play_4")}, {"duration": 0.90, "texture": ExtResource("play_5")}, {"duration": 0.70, "texture": ExtResource("play_6")}, {"duration": 1.20, "texture": ExtResource("play_7")}, {"duration": 1.00, "texture": ExtResource("play_8")}, {"duration": 2.00, "texture": ExtResource("play_9")}],
+"loop": false,
+"name": &"play",
+"speed": 10.0
+}]

@@ -20,5 +20,5 @@ RoamerTablesByScreen = Dictionary[String, String]({
 "s9_hall": ""
 })
 MaxRoamersPerScreen = 2
-ViciousTable = "deep"
+ViciousTable = ""
 ViciousDebutSpot = "scene5_flanking"

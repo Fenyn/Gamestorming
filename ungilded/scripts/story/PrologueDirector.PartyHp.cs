@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 
 namespace Ungilded.Story;
@@ -15,12 +16,22 @@ public partial class PrologueDirector
     /// <summary>Hand <paramref name="stage"/> the heroes' HP; <paramref name="show"/> shows the rows.</summary>
     private void ShowParty(IFieldStage stage, bool show)
     {
-        if (PartyHealthNode is IPartyHealth party) stage.ShowParty(party.Heroes, show);
+        CountHeroes(stage);
+        if (PartyHealthNode is IPartyHealth party) stage.ShowParty(stage.Together ? party.Heroes : party.Heroes.Take(1).ToList(), show);
+    }
+
+    /// <summary>The party menu shows who is there now. True when that has changed.</summary>
+    private bool CountHeroes(IFieldStage stage)
+    {
+        if (EncounterRunnerNode is not IPartyOfOne party || party.Alone == !stage.Together) return false;
+        party.Alone = !stage.Together;
+        return true;
     }
 
     /// <summary>The party is free again: after a fight, show the rows with the HP the fight left.</summary>
     private void ShowPartyAfterFight(IFieldStage stage)
     {
+        if (CountHeroes(stage)) ShowParty(stage, false);
         if (!_partyAfterFight) return;
         _partyAfterFight = false;
         ShowParty(stage, true);

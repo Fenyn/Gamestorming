@@ -1,12 +1,138 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/azarketi_crab_catcher/frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_dagger_cage.png" id="1_equipped"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_unarmed.png" id="2_unarmed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_17.png" id="idle_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_18.png" id="idle_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_19.png" id="idle_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_20.png" id="idle_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_21.png" id="idle_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_22.png" id="idle_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_23.png" id="idle_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/idle_24.png" id="idle_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_1.png" id="stab_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_2.png" id="stab_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3.png" id="stab_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_4.png" id="stab_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_5.png" id="stab_5"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/shove_1.png" id="shove_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/shove_2.png" id="shove_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/shove_3.png" id="shove_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/shove_4.png" id="shove_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/shove_5.png" id="shove_5"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("hurt_1")},
+{"duration": 1.1, "texture": ExtResource("hurt_2")},
+{"duration": 0.9, "texture": ExtResource("hurt_3")},
+{"duration": 0.8, "texture": ExtResource("hurt_4")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("idle_1")},
+{"duration": 1.0, "texture": ExtResource("idle_2")},
+{"duration": 1.0, "texture": ExtResource("idle_3")},
+{"duration": 1.0, "texture": ExtResource("idle_4")},
+{"duration": 1.0, "texture": ExtResource("idle_5")},
+{"duration": 1.0, "texture": ExtResource("idle_6")},
+{"duration": 1.0, "texture": ExtResource("idle_7")},
+{"duration": 1.0, "texture": ExtResource("idle_8")},
+{"duration": 1.0, "texture": ExtResource("idle_9")},
+{"duration": 1.0, "texture": ExtResource("idle_10")},
+{"duration": 1.0, "texture": ExtResource("idle_11")},
+{"duration": 1.0, "texture": ExtResource("idle_12")},
+{"duration": 1.0, "texture": ExtResource("idle_13")},
+{"duration": 1.0, "texture": ExtResource("idle_14")},
+{"duration": 1.0, "texture": ExtResource("idle_15")},
+{"duration": 1.0, "texture": ExtResource("idle_16")},
+{"duration": 1.0, "texture": ExtResource("idle_17")},
+{"duration": 1.0, "texture": ExtResource("idle_18")},
+{"duration": 1.0, "texture": ExtResource("idle_19")},
+{"duration": 1.0, "texture": ExtResource("idle_20")},
+{"duration": 1.0, "texture": ExtResource("idle_21")},
+{"duration": 1.0, "texture": ExtResource("idle_22")},
+{"duration": 1.0, "texture": ExtResource("idle_23")},
+{"duration": 1.0, "texture": ExtResource("idle_24")}
+],
+"loop": true,
+"name": &"dagger_cage",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2_unarmed")}],
+"loop": true,
+"name": &"unarmed",
+"speed": 1.0
+}, {
+"frames": [
+{"duration": 1.1, "texture": ExtResource("stab_1")},
+{"duration": 1.0, "texture": ExtResource("stab_2")},
+{"duration": 1.4, "texture": ExtResource("stab_3")},
+{"duration": 1.2, "texture": ExtResource("stab_4")},
+{"duration": 0.4, "texture": ExtResource("stab_5")}
+],
+"loop": false,
+"name": &"stab",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.2, "texture": ExtResource("shove_1")},
+{"duration": 1.4, "texture": ExtResource("shove_2")},
+{"duration": 1.8, "texture": ExtResource("shove_3")},
+{"duration": 1.0, "texture": ExtResource("shove_4")},
+{"duration": 0.4, "texture": ExtResource("shove_5")}
+],
+"loop": false,
+"name": &"shove",
+"speed": 10.0
+}]
+
+[sub_resource type="Resource" id="Clip_stab"]
+script = ExtResource("clip_script")
+Keys = Array[String](["dagger"])
+Animation = &"stab"
+ImpactFrame = 2
+
+[sub_resource type="Resource" id="Clip_shove"]
+script = ExtResource("clip_script")
+Keys = Array[String](["swim-away"])
+Animation = &"shove"
+ImpactFrame = 0
+WaitsForBlow = true
 
 [resource]
 script = ExtResource("1_script")
-Frames = ExtResource("2_frames")
+Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_stab"), SubResource("Clip_shove")])
 IdleAnimation = &"dagger_cage"
+AttackAnimation = &"stab"
+AttackImpactFrame = 2
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 6.0

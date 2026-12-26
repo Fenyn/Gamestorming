@@ -28,7 +28,10 @@ internal sealed partial class CombatLogBridge : IDisposable
 
     /// <summary>A spell's result on one target: its save or the spell attack, with the damage it led to. The engine
     /// keeps no die for either.</summary>
-    internal event Action<CombatRoll, string, LogSpot, DamageResult?>? SpellRolled;
+    internal event Action<CombatRoll, string, LogSpot?, DamageResult?>? SpellRolled;
+
+    /// <summary>A spell's healing of one creature, with the caster first.</summary>
+    internal event Action<CombatRoll, string, ICharacter, ICharacter, RollDamage>? SpellHealed;
 
     /// <summary>The action a damage event belongs to, when that is not the newest one in the log.</summary>
     internal Func<BattleEvent, LogSpot?>? OwnerOf { get; set; }
@@ -193,8 +196,18 @@ internal sealed partial class CombatLogBridge : IDisposable
             || ctx.TargetResults == null) return;
         bool save = ctx.Spell.DefenseType is SpellDefenseType.BasicSave or SpellDefenseType.Save;
         bool attack = ctx.Spell.DefenseType == SpellDefenseType.SpellAttack;
-        if (!save && !attack) return;
         string cast = $"{evt.Caster.Name} casts {evt.Context.SourceAction?.ActionName}";
+        foreach (var target in ctx.TargetResults)
+        {
+            if (target.Target == null) continue;
+            var sides = new RollCard(_panel.Cards.Side(evt.Caster.Name), _panel.Cards.Side(target.Target.Name), ctx.SourceAction?.ActionName ?? "");
+            var sure = new CombatRoll("", 0, "", 0, "DC", 0, nameof(DegreeOfSuccess.Success)) { HasDie = false, EnemyRoll = evt.Caster.TeamId != 1, Card = sides };
+            if (target.HealingApplied > 0)
+                SpellHealed?.Invoke(sure with { Word = "Healed" }, cast, evt.Caster, target.Target, RollDamage.Healing(target.HealingApplied, ctx.SharedHealingRoll));
+            else if (!save && !attack && !target.IsSecondaryDamage && target.DamageResult is { TotalDamage: > 0 } sureHit)
+                SpellRolled?.Invoke(sure with { Word = "Hit" }, cast, null, sureHit);
+        }
+        if (!save && !attack) return;
         foreach (var target in ctx.TargetResults)
         {
             if (target.Target == null || target.HealingApplied > 0 || target.IsSecondaryDamage) continue;
@@ -213,6 +226,7 @@ internal sealed partial class CombatLogBridge : IDisposable
             var made = new CombatRoll(attack ? "Spell attack" : $"{saveName} save", die, $"{total - die:+0;-0;+0}", total, attack ? "AC" : "DC", 0,
                 (attack ? DegreeOfSuccess.CriticalSuccess - (int)target.Degree : target.Degree).ToString())
                 { IsSave = save, HasDie = target.RollKind != null, DcMasked = true, EnemyRoll = (attack ? evt.Caster : target.Target).TeamId != 1 };
+            if (made.HasDie && target.Breakdown is { } named) made = made.WithEngineBreakdown(named.BonusBeforeModifiers, ModifierBreakdown.FromLog(named));
             var spot = _panel.AppendEntry($"{target.Target.Name} {result}{(save ? $" ({saveName})" : "")}.", severity, true,
                 spellRoll: made.HasDie && !target.ConcealmentMiss ? made : null);
             if (target.ConcealmentMiss) continue;

@@ -61,6 +61,17 @@ public partial class BillboardSpriteAnimator
         foreach (var row in _rows) row.Follow(this, _enemyAnimation.Animation, _enemyAnimation.FrameIndex, ResolveCamera());
     }
 
+    private const string ShadowPushParameter = "shadow_push";
+    private float? _shadowPush;
+
+    /// <summary>Stand the shadow's caster this far behind the body, or at the authored distance for null.</summary>
+    public void SetShadowPush(float? metres)
+    {
+        if (_lit == null) return;
+        float authored = _shadowPush ??= _lit.GetShaderParameter(ShadowPushParameter).AsSingle();
+        SetLit(ShadowPushParameter, metres ?? authored);
+    }
+
     private void SetLit(StringName parameter, Variant value)
     {
         _lit?.SetShaderParameter(parameter, value);

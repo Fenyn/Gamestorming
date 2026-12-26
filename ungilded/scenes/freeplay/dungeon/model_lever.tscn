@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+; A lever on a stone post, since a room has no wall to hold one.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonModel.cs" id="model"]
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="mesh"]
+[ext_resource type="PackedScene" path="res://assets/models/props/sluice_lever.glb" id="lever"]
+[ext_resource type="Script" path="res://scripts/world/GateMasonry.cs" id="stone"]
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(0.4, 1.1, 0.4)
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After")]
+script = ExtResource("model")
+MeshShader = ExtResource("mesh")
+Before = NodePath("Before")
+After = NodePath("After")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+script = ExtResource("stone")
+Blocks = Array[AABB]([AABB(-0.22, 0, -0.17, 0.44, 1, 0.34), AABB(-0.27, 0, -0.22, 0.54, 0.12, 0.44)])
+Edged = true
+
+[node name="Before" parent="." instance=ExtResource("lever")]
+transform = Transform3D(-1.4, 0, 0, 0, 1.4, 0, 0, 0, -1.4, 0, 0.4, 0.17)
+
+[node name="After" parent="." instance=ExtResource("lever")]
+transform = Transform3D(-1.4, 0, 0, 0, 1.4, 0, 0, 0, -1.4, 0, 0.4, 0.17)
+
+[node name="Handle" parent="After/SluiceLever" index="0"]
+rotation = Vector3(0, 0, -1.05)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("body")
+
+[editable path="After"]

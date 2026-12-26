@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=64 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=73 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/idle_1.png" id="idle_1"]
@@ -60,9 +60,33 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_5.png" id="shake_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_6.png" id="shake_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/shake_7.png" id="shake_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/water_scamp/walk_9.png" id="walk_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 29.4118
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -170,6 +194,8 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_squirt"), SubResource("Clip_shake")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveRisePixels = 15
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

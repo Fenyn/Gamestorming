@@ -117,19 +117,21 @@ public partial class DialogueBox : CanvasLayer
         _name = GetNode<Label>("%Name");
         _text = GetNode<RichTextLabel>("%Text");
         _advanceMark = GetNode<Control>("%AdvanceMark");
+        ReadyBoxes();
         _root.Visible = false;
         _root.GuiInput += OnRootInput;
         SetProcess(false);
     }
 
     /// <summary>Play every line of <paramref name="sequence"/>. Completes after the last line is advanced.</summary>
-    public Task Play(DialogueSequence sequence) => Play(sequence.Lines);
+    public Task Play(DialogueSequence sequence) => Play(sequence.Lines, sequence.TextPlace);
 
     /// <summary>Play <paramref name="lines"/> in order, after anything already queued.</summary>
-    public Task Play(IReadOnlyList<DialogueLine> lines)
+    /// <param name="place">Where lines with no place of their own stand. None is the normal box.</param>
+    public Task Play(IReadOnlyList<DialogueLine> lines, TextPlacement? place = null)
     {
         _queued++;
-        var run = PlayAfter(_tail, lines);
+        var run = PlayAfter(_tail, lines, place);
         _tail = run;
         return run;
     }
@@ -149,6 +151,7 @@ public partial class DialogueBox : CanvasLayer
         var done = _lineDone;
         _lineDone = null;
         _advanceMark.Visible = false;
+        Audio.SoundBoard.Instance?.Play("page");
         done.TrySetResult();
     }
 
@@ -181,13 +184,13 @@ public partial class DialogueBox : CanvasLayer
         _root.AcceptEvent();
     }
 
-    private async Task PlayAfter(Task previous, IReadOnlyList<DialogueLine> lines)
+    private async Task PlayAfter(Task previous, IReadOnlyList<DialogueLine> lines, TextPlacement? place)
     {
         await previous;
         try
         {
             if (lines.Count > 0) Open();
-            foreach (var line in lines) await ShowLine(line);
+            foreach (var line in lines) await ShowLine(line, line.TextPlace ?? place);
         }
         finally
         {
@@ -196,7 +199,7 @@ public partial class DialogueBox : CanvasLayer
         }
     }
 
-    private async Task ShowLine(DialogueLine line)
+    private async Task ShowLine(DialogueLine line, TextPlacement? place)
     {
         foreach (var cue in line.AccessoryCues) Wardrobe.Apply(cue);
         if (line.AccessoryCues.Count > 0) WardrobeChanged?.Invoke();
@@ -209,17 +212,17 @@ public partial class DialogueBox : CanvasLayer
         CurrentLine = line;
         var speaker = line.IsNarration ? null : FindPortraits(line.Speaker);
         bool hasFace = speaker != null && speaker.Has(speaker.For(line.Emotion));
+        bool cinema = UseBox(place, hasFace);
+        hasFace &= !cinema || place!.ShowPortrait;
         bool left = speaker?.Side != PortraitSide.Right;
 
-        SetSlotShown(_leftFrame, hasFace && left);
-        SetSlotShown(_rightFrame, hasFace && !left);
+        SetSlotShown(_leftFrame, hasFace && !cinema && left);
+        SetSlotShown(_rightFrame, hasFace && !cinema && !left);
         _speaker = hasFace ? speaker : null;
-        _portrait = left ? _leftPortrait : _rightPortrait;
+        _portrait = cinema ? _cinema.Portrait : left ? _leftPortrait : _rightPortrait;
         _portrait.FlipH = speaker?.FlipH ?? false;
         _portrait.SetAccessory(hasFace ? WornFrames(speaker!) : null);
-        var other = left ? _rightPortrait : _leftPortrait;
-        other.SetAccessory(null);
-        other.Play(null, "");
+        ClearOtherPortraits();
         _talking = null;
 
         _name.Visible = !line.IsNarration && line.Speaker.Length > 0;
@@ -242,6 +245,7 @@ public partial class DialogueBox : CanvasLayer
         _length = _text.GetParsedText().Length;
         var done = new TaskCompletionSource();
         _lineDone = done;
+        if (_box == _cinema) _cinema.Fit();
         SetRevealed(0);
         return done.Task;
     }

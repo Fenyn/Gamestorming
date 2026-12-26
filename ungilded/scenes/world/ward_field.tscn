@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+; The lower ward, where a new Prologue starts (b_ward in scenes/story/prologue.tscn). The steps: design/world/lower_ward/STORY_STEPS.md.
+
+[ext_resource type="Script" path="res://scripts/audio/FieldSounds.cs" id="field_sounds"]
+[ext_resource type="Script" path="res://scripts/world/FieldSegment.cs" id="segment"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w1_ward.tscn" id="w1"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w1_ward.tscn" id="mark1"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w4_loft.tscn" id="w4"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w4_loft.tscn" id="mark4"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w3_forge.tscn" id="mark3"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w3_forge.tscn" id="w3"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w2_tavern.tscn" id="w2"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w2_tavern.tscn" id="mark2"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w5_store.tscn" id="w5"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w5_store.tscn" id="mark5"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w5_neighbour.tscn" id="w6"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w5_neighbour.tscn" id="mark6"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w6_washhouse.tscn" id="w7"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w6_washhouse.tscn" id="mark7"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/w7_chapel.tscn" id="w8"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/w7_chapel.tscn" id="mark8"]
+[ext_resource type="PackedScene" path="res://scenes/world/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
+[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="follower"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_roamer.tscn" id="roamer"]
+[ext_resource type="PackedScene" path="res://scenes/story/battle_cut.tscn" id="cut"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_party_hp.tscn" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/world/road_mouth.tscn" id="mouth"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_sounds.tscn" id="ward_sounds"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+
+[node name="WardField" type="Node3D"]
+script = ExtResource("segment")
+Screens = [ExtResource("w1"), ExtResource("w4"), ExtResource("w3"), ExtResource("w2"), ExtResource("w5"), ExtResource("w6"), ExtResource("w7"), ExtResource("w8")]
+Offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(80, 0), Vector2i(100, 0), Vector2i(120, 0), Vector2i(140, 0), Vector2i(160, 0), Vector2i(180, 0), Vector2i(200, 0)])
+Landmarks = Dictionary[String, PackedScene]({
+"w1_ward": ExtResource("mark1"),
+"w2_tavern": ExtResource("mark2"),
+"w5_store": ExtResource("mark5"),
+"w5_neighbour": ExtResource("mark6"),
+"w6_washhouse": ExtResource("mark7"),
+"w7_chapel": ExtResource("mark8"),
+"w4_loft": ExtResource("mark4"),
+"w3_forge": ExtResource("mark3")
+})
+RoomViews = Dictionary[String, Vector4]({
+"w2_tavern": Vector4(5.1, 0, 3.7, 18),
+"w5_store": Vector4(3.2, 0, 3, 14),
+"w5_neighbour": Vector4(1.18, 0, 0.53, 10.6),
+"w6_washhouse": Vector4(1.71, 0, 0.49, 11.2),
+"w7_chapel": Vector4(0.65, 0.33, 2.15, 13),
+"w3_forge": Vector4(3.17, 0, 2.51, 14.65),
+"w4_loft": Vector4(1.82, 0, 1.17, 12)
+})
+RoadMouthScene = ExtResource("mouth")
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+PartyLift = 1.1
+StartScreen = "w1_ward"
+WordsFolder = "res://assets/story/ward"
+StepsFolder = "res://assets/story/ward/steps"
+FriendJoinsAfter = "ward_4_friend"
+LanternAfter = "ward_3_cleric"
+KeyItemsAfter = "ward_5_open"
+OpenDrops = PackedStringArray("w1_ward")
+StartExit = "A"
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+FollowerScene = ExtResource("follower")
+CueScene = ExtResource("cue")
+SavePointScene = ExtResource("save")
+SavePointInset = -0.67
+SavePointLift = 0.45
+RoamerScene = ExtResource("roamer")
+Speakers = Dictionary[String, StringName]({
+"The Cleric": &"cleric",
+"The Father": &"father",
+"The Friend": &"friend",
+"The Mother": &"mother",
+"The Player": &"player",
+"Warden": &"warden"
+})
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+LanternLit = false
+StandsBeside = true
+UnderOpenSky = true
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Party" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Roamers" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Packs" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Camera" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("camera")
+PitchMinDegrees = 22.0
+PitchMaxDegrees = 55.0
+ZoomMin = 11.0
+ZoomMax = 20.0
+InitialPitchDegrees = 26.0
+ZoomSlot = 3
+FollowSlot = 3
+FollowDistance = 16.0
+FollowPitchDegrees = 26.0
+FollowFov = 37.0
+FollowPivotHeight = 1.8
+FollowLead = 1.6
+FramingDistancePerTile = 2.4
+GroupDistancePerMetre = 3.0
+GroupDropPerMetre = 0.038
+DofNearOffset = 6.0
+DofFarOffset = 9.0
+
+[node name="ShakePivot" type="Node3D" parent="Camera"]
+unique_name_in_owner = true
+script = ExtResource("shake")
+
+[node name="Camera3D" type="Camera3D" parent="Camera/ShakePivot"]
+fov = 37.0
+
+[node name="Fade" parent="." instance=ExtResource("fade")]
+unique_name_in_owner = true
+StartOpaque = false
+
+[node name="BattleCut" parent="." instance=ExtResource("cut")]
+unique_name_in_owner = true
+
+[node name="PartyHp" parent="." node_paths=PackedStringArray("Roamers") instance=ExtResource("hp")]
+unique_name_in_owner = true
+Roamers = NodePath("../Roamers")
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("field_sounds")
+Field = NodePath("..")
+RoomSteps = Dictionary[String, String]({
+"w2_tavern": "wood",
+"w5_store": "wood",
+"w5_neighbour": "wood",
+"w4_loft": "wood"
+})
+HearsPaving = true
+
+[node name="WardSounds" parent="." instance=ExtResource("ward_sounds")]

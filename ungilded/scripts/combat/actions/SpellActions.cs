@@ -142,6 +142,7 @@ internal sealed class SpellActions
         foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
             if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
+        GrantedActions.AddRiders(result, null);
         return result;
     }
 
@@ -220,8 +221,8 @@ internal sealed class SpellActions
         aim = AreaTemplates.DefaultAim(caster.GridPosition, caster.TileWidth,
             point is { } p && AreaTemplates.SquareOf(p).Equals(origin) ? p : AreaTemplates.CentreOf(origin), area);
         return aim is { } exact
-            ? AreaCalculator.GetAreaTiles(caster.GridPosition, exact, area, caster.TileWidth)
-            : AreaCalculator.GetAreaTiles(caster.GridPosition, origin, area, caster.TileWidth);
+            ? AreaCalculator.GetAreaTiles(caster.GridPosition, exact, area, PF2e.Mounted.MountedRules.OccupiedSpace(caster).Width)
+            : AreaCalculator.GetAreaTiles(caster.GridPosition, origin, area, PF2e.Mounted.MountedRules.OccupiedSpace(caster).Width);
     }
 
     /// <summary>True when the spell's area is a burst, so its aim point is a grid intersection rather than a square.</summary>
@@ -396,6 +397,7 @@ internal sealed class SpellActions
         foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
             if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
+        GrantedActions.AddRiders(result, null);
         return result;
     }
 
@@ -413,6 +415,7 @@ internal sealed class SpellActions
         foreach (var occ in tiles.SelectMany(tile => _grid.OccupantsAt(tile)))
             if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
+        GrantedActions.AddRiders(result, null);
         return result;
     }
 

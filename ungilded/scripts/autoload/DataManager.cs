@@ -49,6 +49,7 @@ public partial class DataManager : Node
     public override void _Ready()
     {
         Instance = this;
+        ScriptSetup.Run();
         CodeWarmup.Start();
         Ungilded.Fx.FxLibrary.RequestEncounterEffects();
         // Engine code resolves its services only through an entered encounter runtime. A rule read

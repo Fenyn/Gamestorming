@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/OuterMapSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/sewer_prologue.tscn" id="2_prologue"]
+[ext_resource type="PackedScene" path="res://scenes/world/outer_field.tscn" id="3_field"]
+
+[node name="OuterMapSpike" type="Node"]
+script = ExtResource("1_spike")
+PrologueScene = ExtResource("2_prologue")
+FieldScene = ExtResource("3_field")
+ShotDirectory = "res://dev_shots"
+ScreenFolder = "res://scenes/world/screens"
+LandmarkFolder = "res://scenes/world/landmarks"
+Joins = PackedStringArray("o1_hollow:B", "o2_meadows:C", "o7_den:A", "o2_meadows:D", "o8_graves:A", "o2_meadows:B", "o3_ford:B")
+YardScreen = "o3_ford"
+YardTiles = Array[Vector2i]([Vector2i(36, 32), Vector2i(37, 33), Vector2i(38, 34)])

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+; One look at the neighbour's door: the party stands before it in the street, goes in, crosses the room and comes out again. Run with "-- shots".
+
+[ext_resource type="Script" path="res://scripts/dev/WardFilmSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="field"]
+
+[node name="WardNeighbourDoorLook" type="Node"]
+script = ExtResource("spike")
+FieldScene = ExtResource("field")
+Walk = PackedStringArray("w1_ward 9 25 1", "w1_ward 6 25 1.5", "w1_ward -> w5_neighbour:A", "w5_neighbour 1 2 1", "w5_neighbour 2 0 1", "w5_neighbour 1 1 1", "w5_neighbour -> w1_ward:D", "w1_ward 5 23 1", "w1_ward 9 25 0.5")
+ShotDirectory = "res://dev_shots"

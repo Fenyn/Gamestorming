@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=310 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=459 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rest_1.png" id="rest_1"]
@@ -209,6 +209,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/run_back_12.png" id="run_back_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/downed_1.png" id="downed_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/awake_1.png" id="awake_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_1.png" id="rise_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_2.png" id="rise_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_3.png" id="rise_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_4.png" id="rise_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_5.png" id="rise_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_6.png" id="rise_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_7.png" id="rise_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rise_8.png" id="rise_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_front_1.png" id="book_front_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_front_2.png" id="book_front_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_front_3.png" id="book_front_3"]
@@ -309,6 +317,147 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_awake_back_8.png" id="book_awake_back_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_awake_back_9.png" id="book_awake_back_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_awake_back_10.png" id="book_awake_back_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_1.png" id="book_sign_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_2.png" id="book_sign_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_3.png" id="book_sign_front_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_4.png" id="book_sign_front_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_5.png" id="book_sign_front_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_6.png" id="book_sign_front_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_7.png" id="book_sign_front_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_8.png" id="book_sign_front_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_9.png" id="book_sign_front_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front_10.png" id="book_sign_front_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_1.png" id="book_sign_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_2.png" id="book_sign_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_3.png" id="book_sign_front34_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_4.png" id="book_sign_front34_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_5.png" id="book_sign_front34_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_6.png" id="book_sign_front34_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_7.png" id="book_sign_front34_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_8.png" id="book_sign_front34_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_9.png" id="book_sign_front34_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_front34_10.png" id="book_sign_front34_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_1.png" id="book_sign_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_2.png" id="book_sign_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_3.png" id="book_sign_side_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_4.png" id="book_sign_side_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_5.png" id="book_sign_side_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_6.png" id="book_sign_side_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_7.png" id="book_sign_side_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_8.png" id="book_sign_side_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_9.png" id="book_sign_side_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_side_10.png" id="book_sign_side_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_1.png" id="book_sign_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_2.png" id="book_sign_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_3.png" id="book_sign_back34_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_4.png" id="book_sign_back34_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_5.png" id="book_sign_back34_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_6.png" id="book_sign_back34_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_7.png" id="book_sign_back34_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_8.png" id="book_sign_back34_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_9.png" id="book_sign_back34_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back34_10.png" id="book_sign_back34_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_1.png" id="book_sign_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_2.png" id="book_sign_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_3.png" id="book_sign_back_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_4.png" id="book_sign_back_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_5.png" id="book_sign_back_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_6.png" id="book_sign_back_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_7.png" id="book_sign_back_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_8.png" id="book_sign_back_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_9.png" id="book_sign_back_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/book_sign_back_10.png" id="book_sign_back_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_1.png" id="reach_out_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_2.png" id="reach_out_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_3.png" id="reach_out_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_4.png" id="reach_out_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_5.png" id="reach_out_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_6.png" id="reach_out_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_7.png" id="reach_out_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_8.png" id="reach_out_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_9.png" id="reach_out_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_10.png" id="reach_out_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_11.png" id="reach_out_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_12.png" id="reach_out_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_13.png" id="reach_out_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_14.png" id="reach_out_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_15.png" id="reach_out_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_16.png" id="reach_out_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_17.png" id="reach_out_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_18.png" id="reach_out_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_19.png" id="reach_out_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/reach_out_20.png" id="reach_out_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_1.png" id="fall_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_2.png" id="fall_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_3.png" id="fall_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_4.png" id="fall_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_5.png" id="fall_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_6.png" id="fall_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_7.png" id="fall_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_8.png" id="fall_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_9.png" id="fall_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_10.png" id="fall_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_11.png" id="fall_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_12.png" id="fall_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_13.png" id="fall_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_14.png" id="fall_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_15.png" id="fall_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_16.png" id="fall_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_17.png" id="fall_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_18.png" id="fall_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_19.png" id="fall_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_20.png" id="fall_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_21.png" id="fall_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_22.png" id="fall_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_23.png" id="fall_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_24.png" id="fall_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_25.png" id="fall_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_26.png" id="fall_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/fall_27.png" id="fall_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/offer_loaf_1.png" id="offer_loaf_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/offer_loaf_2.png" id="offer_loaf_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/offer_loaf_3.png" id="offer_loaf_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/offer_loaf_4.png" id="offer_loaf_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/offer_loaf_5.png" id="offer_loaf_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_1.png" id="take_half_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_2.png" id="take_half_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_3.png" id="take_half_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_4.png" id="take_half_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_5.png" id="take_half_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_6.png" id="take_half_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_7.png" id="take_half_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_8.png" id="take_half_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_9.png" id="take_half_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_10.png" id="take_half_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_11.png" id="take_half_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_12.png" id="take_half_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_13.png" id="take_half_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_14.png" id="take_half_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_1.png" id="map_open_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_2.png" id="map_open_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_3.png" id="map_open_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_4.png" id="map_open_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_5.png" id="map_open_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_6.png" id="map_open_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_7.png" id="map_open_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_8.png" id="map_open_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_9.png" id="map_open_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_10.png" id="map_open_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_1.png" id="map_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_2.png" id="map_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_3.png" id="map_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_4.png" id="map_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_5.png" id="map_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_6.png" id="map_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_1.png" id="map_close_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_2.png" id="map_close_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_3.png" id="map_close_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_4.png" id="map_close_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_5.png" id="map_close_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_6.png" id="map_close_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_7.png" id="map_close_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_8.png" id="map_close_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_9.png" id="map_close_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -639,6 +788,20 @@ animations = [{
 "speed": 1.0
 }, {
 "frames": [
+{"duration": 1.8, "texture": ExtResource("rise_1")},
+{"duration": 1.7, "texture": ExtResource("rise_2")},
+{"duration": 2.0, "texture": ExtResource("rise_3")},
+{"duration": 2.0, "texture": ExtResource("rise_4")},
+{"duration": 1.5, "texture": ExtResource("rise_5")},
+{"duration": 1.5, "texture": ExtResource("rise_6")},
+{"duration": 2.3, "texture": ExtResource("rise_7")},
+{"duration": 1.3, "texture": ExtResource("rise_8")}
+],
+"loop": false,
+"name": &"rise",
+"speed": 10.0
+}, {
+"frames": [
 {"duration": 1.0, "texture": ExtResource("awake_1")}
 ],
 "loop": true,
@@ -804,6 +967,219 @@ animations = [{
 "loop": true,
 "name": &"book_awake_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_1")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_2")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_3")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_4")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_5")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_6")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_7")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_8")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_9")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front_10")}
+],
+"loop": true,
+"name": &"book_sign_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_1")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_2")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_3")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_4")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_5")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_6")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_7")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_8")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_9")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_front34_10")}
+],
+"loop": true,
+"name": &"book_sign_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_1")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_2")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_3")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_4")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_5")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_6")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_7")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_8")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_9")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_side_10")}
+],
+"loop": true,
+"name": &"book_sign_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_1")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_2")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_3")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_4")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_5")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_6")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_7")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_8")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_9")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back34_10")}
+],
+"loop": true,
+"name": &"book_sign_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_1")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_2")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_3")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_4")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_5")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_6")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_7")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_8")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_9")},
+{"duration": 2.0000, "texture": ExtResource("book_sign_back_10")}
+],
+"loop": true,
+"name": &"book_sign_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.50, "texture": ExtResource("reach_out_1")},
+{"duration": 0.50, "texture": ExtResource("reach_out_2")},
+{"duration": 0.50, "texture": ExtResource("reach_out_3")},
+{"duration": 0.50, "texture": ExtResource("reach_out_4")},
+{"duration": 0.50, "texture": ExtResource("reach_out_5")},
+{"duration": 0.50, "texture": ExtResource("reach_out_6")},
+{"duration": 0.50, "texture": ExtResource("reach_out_7")},
+{"duration": 0.50, "texture": ExtResource("reach_out_8")},
+{"duration": 0.50, "texture": ExtResource("reach_out_9")},
+{"duration": 0.50, "texture": ExtResource("reach_out_10")},
+{"duration": 0.50, "texture": ExtResource("reach_out_11")},
+{"duration": 0.50, "texture": ExtResource("reach_out_12")},
+{"duration": 0.50, "texture": ExtResource("reach_out_13")},
+{"duration": 0.50, "texture": ExtResource("reach_out_14")},
+{"duration": 0.50, "texture": ExtResource("reach_out_15")},
+{"duration": 0.50, "texture": ExtResource("reach_out_16")},
+{"duration": 0.50, "texture": ExtResource("reach_out_17")},
+{"duration": 0.50, "texture": ExtResource("reach_out_18")},
+{"duration": 0.50, "texture": ExtResource("reach_out_19")},
+{"duration": 0.50, "texture": ExtResource("reach_out_20")}
+],
+"loop": false,
+"name": &"reach_out",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.50, "texture": ExtResource("fall_1")},
+{"duration": 0.50, "texture": ExtResource("fall_2")},
+{"duration": 0.50, "texture": ExtResource("fall_3")},
+{"duration": 0.50, "texture": ExtResource("fall_4")},
+{"duration": 0.50, "texture": ExtResource("fall_5")},
+{"duration": 0.50, "texture": ExtResource("fall_6")},
+{"duration": 0.50, "texture": ExtResource("fall_7")},
+{"duration": 0.50, "texture": ExtResource("fall_8")},
+{"duration": 0.50, "texture": ExtResource("fall_9")},
+{"duration": 0.50, "texture": ExtResource("fall_10")},
+{"duration": 0.50, "texture": ExtResource("fall_11")},
+{"duration": 0.50, "texture": ExtResource("fall_12")},
+{"duration": 0.50, "texture": ExtResource("fall_13")},
+{"duration": 0.50, "texture": ExtResource("fall_14")},
+{"duration": 0.50, "texture": ExtResource("fall_15")},
+{"duration": 0.50, "texture": ExtResource("fall_16")},
+{"duration": 0.50, "texture": ExtResource("fall_17")},
+{"duration": 0.50, "texture": ExtResource("fall_18")},
+{"duration": 0.50, "texture": ExtResource("fall_19")},
+{"duration": 0.50, "texture": ExtResource("fall_20")},
+{"duration": 0.50, "texture": ExtResource("fall_21")},
+{"duration": 0.50, "texture": ExtResource("fall_22")},
+{"duration": 0.50, "texture": ExtResource("fall_23")},
+{"duration": 0.50, "texture": ExtResource("fall_24")},
+{"duration": 0.50, "texture": ExtResource("fall_25")},
+{"duration": 0.50, "texture": ExtResource("fall_26")},
+{"duration": 0.50, "texture": ExtResource("fall_27")}
+],
+"loop": false,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.80, "texture": ExtResource("offer_loaf_1")},
+{"duration": 0.90, "texture": ExtResource("offer_loaf_2")},
+{"duration": 1.00, "texture": ExtResource("offer_loaf_3")},
+{"duration": 1.00, "texture": ExtResource("offer_loaf_4")},
+{"duration": 4.00, "texture": ExtResource("offer_loaf_5")}
+],
+"loop": false,
+"name": &"offer_loaf",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 3.80, "texture": ExtResource("take_half_1")},
+{"duration": 1.10, "texture": ExtResource("take_half_2")},
+{"duration": 1.10, "texture": ExtResource("take_half_3")},
+{"duration": 1.10, "texture": ExtResource("take_half_4")},
+{"duration": 7.00, "texture": ExtResource("take_half_5")},
+{"duration": 0.90, "texture": ExtResource("take_half_6")},
+{"duration": 1.30, "texture": ExtResource("take_half_7")},
+{"duration": 0.90, "texture": ExtResource("take_half_8")},
+{"duration": 1.40, "texture": ExtResource("take_half_9")},
+{"duration": 1.10, "texture": ExtResource("take_half_10")},
+{"duration": 4.20, "texture": ExtResource("take_half_11")},
+{"duration": 1.10, "texture": ExtResource("take_half_12")},
+{"duration": 1.30, "texture": ExtResource("take_half_13")},
+{"duration": 1.50, "texture": ExtResource("take_half_14")}
+],
+"loop": false,
+"name": &"take_half",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.80, "texture": ExtResource("map_open_1")},
+{"duration": 1.20, "texture": ExtResource("map_open_2")},
+{"duration": 0.90, "texture": ExtResource("map_open_3")},
+{"duration": 1.00, "texture": ExtResource("map_open_4")},
+{"duration": 1.70, "texture": ExtResource("map_open_5")},
+{"duration": 1.30, "texture": ExtResource("map_open_6")},
+{"duration": 1.10, "texture": ExtResource("map_open_7")},
+{"duration": 0.90, "texture": ExtResource("map_open_8")},
+{"duration": 1.10, "texture": ExtResource("map_open_9")},
+{"duration": 2.00, "texture": ExtResource("map_open_10")}
+],
+"loop": false,
+"name": &"map_open",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5.00, "texture": ExtResource("map_1")},
+{"duration": 1.70, "texture": ExtResource("map_2")},
+{"duration": 5.00, "texture": ExtResource("map_3")},
+{"duration": 1.70, "texture": ExtResource("map_4")},
+{"duration": 2.60, "texture": ExtResource("map_5")},
+{"duration": 4.00, "texture": ExtResource("map_6")}
+],
+"loop": true,
+"name": &"map",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.10, "texture": ExtResource("map_close_1")},
+{"duration": 0.80, "texture": ExtResource("map_close_2")},
+{"duration": 1.00, "texture": ExtResource("map_close_3")},
+{"duration": 1.20, "texture": ExtResource("map_close_4")},
+{"duration": 1.60, "texture": ExtResource("map_close_5")},
+{"duration": 0.90, "texture": ExtResource("map_close_6")},
+{"duration": 0.80, "texture": ExtResource("map_close_7")},
+{"duration": 1.10, "texture": ExtResource("map_close_8")},
+{"duration": 1.20, "texture": ExtResource("map_close_9")}
+],
+"loop": false,
+"name": &"map_close",
+"speed": 10.0
 }]
 
 [resource]
@@ -822,6 +1198,7 @@ AttackImpactFrame = 3
 HurtAnimation = &"hurt"
 DownedAnimation = &"downed"
 DownedAwakeAnimation = &"awake"
+RiseAnimation = &"rise"
 PixelSize = 0.02
 FootMarginPixels = 6.0
 GroundAnchorX = 52.0

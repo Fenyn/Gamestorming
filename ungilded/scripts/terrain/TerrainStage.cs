@@ -104,6 +104,15 @@ public partial class TerrainStage : Node3D
     /// (<see cref="DressingContext.Field"/>). Set by the host before <see cref="Build"/>.</summary>
     public bool FieldDressing { get; set; }
 
+    /// <summary>The finds of an authored room (<see cref="RoomDressing"/>) the next builds show as used up.</summary>
+    public IReadOnlyCollection<string> UsedFinds { get; set; } = Array.Empty<string>();
+
+    /// <summary>Show a find of the room that stands now as used up.</summary>
+    public void UseFind(string find) => _backdrop?.Scenery?.Use(find);
+
+    /// <summary>Board tiles of the next builds where no grass, flowers or stones are strewn.</summary>
+    public IReadOnlySet<Vector2I>? FieldBareTiles { get; set; }
+
     /// <summary>Authored torches in board tiles for the next builds, or null to leave torches to the
     /// dressing (<see cref="DressingContext.Torches"/>).</summary>
     public IReadOnlyList<AuthoredTorch>? FieldTorches { get; set; }
@@ -203,7 +212,7 @@ public partial class TerrainStage : Node3D
         // halo the skirt style grows and the ground it runs out onto are always the same biome's.
         string id = biomeId ?? MapThemes.Forest.BiomeId;
         // First, so halo scenery below can take the look's shading.
-        ApplyLook(layout != null ? id : null, width, height);
+        ApplyLook(layout == null ? null : layout.RoomId != null && Looks.ContainsKey(layout.RoomId) ? layout.RoomId : id, width, height);
         yield return null;
 
         if (layout != null)
@@ -216,18 +225,27 @@ public partial class TerrainStage : Node3D
             // all keep board coordinates and never learn the halo exists.
             var backdrop = BackdropThemes.Get(id);
             int wallHeight = WallHeightFor(id);
-            var skirt = SkirtLayout.Build(layout, backdrop.Skirt, wallHeight, halo);
+            var skirt = Neighbours is { } joined
+                ? FieldSkirt.Build(layout, joined, wallHeight)
+                : SkirtLayout.Build(layout, RoomBackdrops.SkirtFor(backdrop.Skirt, layout.RoomId), wallHeight, halo);
 
             // A tree biome's Wall tiles become tree spots on the RENDER copy before the mesh is
             // built: the ground flattens, the crate-shaped block disappears, and a billboard tree
             // stands there instead. The gameplay layout keeps its Wall role untouched — the tile
             // still blocks movement and sight.
-            var treeWallSpots = backdrop.WallsAreTrees
-                ? TreeWalls.Convert(skirt.Layout)
-                : new List<(int X, int Y)>();
-
-            var origin = new Vector2(-skirt.Margin, -skirt.Margin);
             var boardRect = new TileRect(skirt.Margin, skirt.Margin, layout.Width, layout.Height);
+            var walked = skirt.OpenLand ? new TileRect(0, 0, skirt.Layout.Width, skirt.Layout.Height) : boardRect;
+            var treeWallSpots = backdrop.WallsAreTrees
+                ? TreeWalls.Convert(skirt.Layout, boardRect, FieldDressing ? walked : null, wallHeight)
+                : new List<(int X, int Y)>();
+            if (_look != null)
+            {
+                treeWallSpots.RemoveAll(t => _look.StandsAt(t.X - skirt.Margin, t.Y - skirt.Margin));
+                skirt = skirt with { Trees = skirt.Trees.Where(t => !_look.StaysClear(t.X - skirt.Margin, t.Y - skirt.Margin)).ToList() };
+            }
+
+            bool openField = FieldDressing && backdrop.WallsAreTrees;
+            var origin = new Vector2(-skirt.Margin, -skirt.Margin);
             // Board y runs along world z.
             var (fx, fy) = halo?.Flow ?? default;
             var flow = new Vector2(fx, fy);
@@ -236,12 +254,14 @@ public partial class TerrainStage : Node3D
             {
                 WorldOrigin = origin,
                 BakeOrigin = origin + WorldXZ,
-                GridLineRect = boardRect,
+                GridLineRect = openField ? default(TileRect) : boardRect,
+                SlopedShores = openField,
                 WaterFlow = flow * (_look?.WaterFlowSpeed ?? 0f),
                 SludgeFlow = flow * (_look?.SludgeFlowSpeed ?? 0f),
                 Field = FieldDressing,
             };
             var surfaces = EffectiveSurfaceGrid.Build(skirt.Layout);
+            if (openField) ShorePass.PaintBed(skirt.Layout, surfaces);
             var ground = GroundSheet.Paints(theme) ? new GroundSheet(skirt.Layout, theme, surfaces) : null;
             var (cutting, shaping) = (Task.Run(CutWalls(skirt, wallHeight, boardRect, backdrop)),
                 Task.Run(() => TerrainMeshBuilder.Shape(skirt.Layout, theme, options)));
@@ -268,19 +288,26 @@ public partial class TerrainStage : Node3D
 
             Layout = layout;
             Skirt = skirt;
+            UnitMetres = theme.HeightScale;
             HeightMap = new TerrainHeightMap(layout, theme.HeightScale);
             _skirtHeights = new TerrainHeightMap(skirt.Layout, theme.HeightScale);
 
             _fader ??= AddFader();
+            var woods = _look is { HaloTreeScenes.Length: > 0 } l ? new TreeMix(l.HaloTreeScenes, l.HaloTreeWeights, l.HaloTreeMinRings)
+                : new TreeMix(HaloTreeScenes, HaloTreeWeights, HaloTreeMinRings);
+            if (skirt.OpenLand) StartWoods(skirt.Margin);
             _trees = TreeScatter.Build(
                 skirt, _skirtHeights, theme.HeightScale, _fader,
-                new TreeMix(HaloTreeScenes, HaloTreeWeights, HaloTreeMinRings),
-                new TreeMix(BoardTreeScenes, BoardTreeWeights, Array.Empty<float>()),
+                woods,
+                _look is { BoardTreeScenes.Length: > 0 } b ? new TreeMix(b.BoardTreeScenes, Array.Empty<float>(), Array.Empty<float>())
+                    : new TreeMix(BoardTreeScenes, BoardTreeWeights, Array.Empty<float>()),
                 treeWallSpots,
-                _look == null ? null : ring => _look.HaloShade(ring));
+                skirt.OpenLand ? WoodShade : _look == null ? null : ring => _look.HaloShade(ring), _woods);
             if (_trees != null) AddChild(_trees);
+            if (skirt.OpenLand) RaiseHills(skirt, woods);
+            foreach (var tree in _look?.OwnTrees ?? Array.Empty<Props.TreeProp>()) _fader.Track(tree);
 
-            _look?.LightForLantern(TorchMode == TorchMode.RulesOnly);
+            _look?.LightForLantern(TorchMode == TorchMode.RulesOnly || RoomBackdrops.IsSewerRoom(id, layout.RoomId));
             yield return null;
             var dressing = new DressingContext(layout, skirt, _skirtHeights, theme.HeightScale,
                 cutaway != null ? _cutaway : null, FieldDressing, FieldTorches, FieldAuthoredRooms,
@@ -293,6 +320,23 @@ public partial class TerrainStage : Node3D
         ApplyFloor(width, height);
     }
 
+
+    /// <summary>Hide the trees that cover any of <paramref name="units"/> from the camera, or none again with null.</summary>
+    public void ClearSight(IReadOnlyList<Vector3>? units)
+    {
+        _fader?.ClearSight(units);
+        KeepClearOfWoods(units);
+    }
+
+    /// <summary>On a walked field, fade the trees that hide <paramref name="box"/> (world space) instead of those that hide the whole ground.</summary>
+    public void KeepInView(Aabb box)
+    {
+        _fader?.Retarget(box, FieldGhostAlpha);
+        _woods?.KeepInView(box);
+    }
+
+    /// <summary>Alpha a tree keeps where it hides the party on a walked field. Several trees often stand in one line.</summary>
+    [Export] public float FieldGhostAlpha { get; set; } = 0.06f;
 
     /// <summary>The wall cutaway of a build, ready to run on any thread; null for a biome with none.</summary>
     private Func<CutawayMap?> CutWalls(SkirtResult skirt, int wallHeight, TileRect board, BackdropThemeDefinition backdrop)
@@ -342,6 +386,7 @@ public partial class TerrainStage : Node3D
             _trees.QueueFree();
             _trees = null;
         }
+        ClearWoods();
         _fader?.Configure(default);
         _cutaway?.Clear();
         _look?.Undress();

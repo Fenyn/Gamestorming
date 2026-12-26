@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_1.png" id="sit_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_2.png" id="sit_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_3.png" id="sit_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_4.png" id="sit_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_5.png" id="sit_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_6.png" id="sit_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_7.png" id="sit_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_8.png" id="sit_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_9.png" id="sit_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_10.png" id="sit_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_11.png" id="sit_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_12.png" id="sit_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_13.png" id="sit_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_14.png" id="sit_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_15.png" id="sit_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_16.png" id="sit_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_17.png" id="sit_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_18.png" id="sit_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_19.png" id="sit_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_20.png" id="sit_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_21.png" id="sit_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_22.png" id="sit_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_23.png" id="sit_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/sit_24.png" id="sit_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_1.png" id="leap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_2.png" id="leap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_3.png" id="leap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_4.png" id="leap_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_5.png" id="leap_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_6.png" id="leap_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_7.png" id="leap_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_8.png" id="leap_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_9.png" id="leap_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_10.png" id="leap_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_11.png" id="leap_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_12.png" id="leap_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_13.png" id="leap_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_14.png" id="leap_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_15.png" id="leap_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_16.png" id="leap_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/frog/leap_17.png" id="leap_17"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.900, "texture": ExtResource("sit_1")}, {"duration": 0.900, "texture": ExtResource("sit_2")}, {"duration": 0.900, "texture": ExtResource("sit_3")}, {"duration": 0.900, "texture": ExtResource("sit_4")}, {"duration": 0.900, "texture": ExtResource("sit_5")}, {"duration": 0.900, "texture": ExtResource("sit_6")}, {"duration": 0.900, "texture": ExtResource("sit_7")}, {"duration": 0.900, "texture": ExtResource("sit_8")}, {"duration": 0.900, "texture": ExtResource("sit_9")}, {"duration": 0.900, "texture": ExtResource("sit_10")}, {"duration": 0.900, "texture": ExtResource("sit_11")}, {"duration": 0.900, "texture": ExtResource("sit_12")}, {"duration": 0.900, "texture": ExtResource("sit_13")}, {"duration": 0.900, "texture": ExtResource("sit_14")}, {"duration": 0.900, "texture": ExtResource("sit_15")}, {"duration": 0.900, "texture": ExtResource("sit_16")}, {"duration": 0.900, "texture": ExtResource("sit_17")}, {"duration": 0.900, "texture": ExtResource("sit_18")}, {"duration": 0.900, "texture": ExtResource("sit_19")}, {"duration": 0.900, "texture": ExtResource("sit_20")}, {"duration": 0.900, "texture": ExtResource("sit_21")}, {"duration": 0.900, "texture": ExtResource("sit_22")}, {"duration": 0.900, "texture": ExtResource("sit_23")}, {"duration": 0.900, "texture": ExtResource("sit_24")}],
+"loop": true,
+"name": &"sit",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.450, "texture": ExtResource("leap_1")}, {"duration": 0.400, "texture": ExtResource("leap_2")}, {"duration": 0.330, "texture": ExtResource("leap_3")}, {"duration": 0.330, "texture": ExtResource("leap_4")}, {"duration": 0.330, "texture": ExtResource("leap_5")}, {"duration": 0.330, "texture": ExtResource("leap_6")}, {"duration": 0.330, "texture": ExtResource("leap_7")}, {"duration": 0.330, "texture": ExtResource("leap_8")}, {"duration": 0.330, "texture": ExtResource("leap_9")}, {"duration": 0.330, "texture": ExtResource("leap_10")}, {"duration": 0.330, "texture": ExtResource("leap_11")}, {"duration": 0.330, "texture": ExtResource("leap_12")}, {"duration": 0.330, "texture": ExtResource("leap_13")}, {"duration": 0.350, "texture": ExtResource("leap_14")}, {"duration": 0.500, "texture": ExtResource("leap_15")}, {"duration": 0.600, "texture": ExtResource("leap_16")}, {"duration": 0.800, "texture": ExtResource("leap_17")}],
+"loop": true,
+"name": &"leap",
+"speed": 10.0
+}]

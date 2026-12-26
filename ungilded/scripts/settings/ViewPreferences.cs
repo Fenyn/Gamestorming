@@ -2,8 +2,8 @@ using System.Collections.Generic;
 
 namespace Ungilded.Settings;
 
-/// <summary>Which camera a remembered zoom belongs to: combat and exploration keep their own.</summary>
-public enum CameraZoomSlot { Combat, Exploration }
+/// <summary>Which camera a remembered zoom belongs to: combat, exploration, the outer world and the city streets keep their own.</summary>
+public enum CameraZoomSlot { Combat, Exploration, Outdoors, Streets }
 
 /// <summary>
 /// In-memory camera preference store. Each camera's zoom distance survives within a session;

@@ -88,6 +88,11 @@ public partial class FlashBeetleLightSpike : SpikeBase
             !visual.CreatureGlowEnabled && glow.Light.LightEnergy == 0f && !glow.Emission.Visible
             && body.Texture?.ResourcePath.EndsWith("/glow_off.png") == true);
         if (!Headless) Check("dark sewer capture saved", Capture("flash_beetle_sewer_off.png"));
+        body.PlayEnemyAnimation("walk");
+        await WaitSeconds(SettleSeconds);
+        Check("it walks in the dark walk", body.Texture?.ResourcePath.Contains("/dark_walk_") == true);
+        if (!Headless) Check("dark walk capture saved", Capture("flash_beetle_sewer_dark_walk.png"));
+        body.PlayEnemyAnimation("rest");
 
         visual.SetCreatureGlowEnabled(true);
         await WaitSeconds(SettleSeconds);

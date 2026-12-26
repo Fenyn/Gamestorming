@@ -12,7 +12,9 @@ public partial class SquadAssemblySpike
 {
     private async Task CheckOptionRun(FreeplayDirector screen, SquadAssembly ui, FreeplaySave store)
     {
-        screen.Embark();
+        // The victory notices below stand on the route's screen.
+        var dungeon = screen.Dungeon; screen.Dungeon = null;
+        screen.Embark(); screen.Dungeon = dungeon;
         var session = screen.Session; var run = session.Run; var progress = session.Progress;
         var left = screen.GetNode<Control>("%LeftRows"); var middle = screen.GetNode<Control>("%MiddleRows"); var right = screen.GetNode<Control>("%RightRows");
         foreach (var resolution in DetailResolutions)

@@ -10,7 +10,8 @@ public partial class PartyStatusPage : PanelContainer
     [Export] public PackedScene GearScene { get; set; } = null!;
     [Export] public ItemIconCatalog? Icons { get; set; }
 
-    private Label _class = null!, _level = null!, _hp = null!, _conditions = null!;
+    private Label _class = null!, _level = null!, _conditions = null!;
+    private RollLabel _hp = null!;
     private ProgressBar _bar = null!;
     private VBoxContainer _gear = null!;
 
@@ -22,28 +23,29 @@ public partial class PartyStatusPage : PanelContainer
         Header = GetNode<PartyHeader>("%SheetHeader");
         _class = GetNode<Label>("%Class");
         _level = GetNode<Label>("%Level");
-        _hp = GetNode<Label>("%Hp");
+        _hp = GetNode<RollLabel>("%Hp");
         _bar = GetNode<ProgressBar>("%HpBar");
         _conditions = GetNode<Label>("%Conditions");
         _gear = GetNode<VBoxContainer>("%Gear");
     }
 
-    public void Show(ICharacter hero)
+    /// <param name="roll">Count from the numbers on the page to the hero's.</param>
+    public void Show(ICharacter hero, bool roll)
     {
         var sheet = Sheet = HeroSheet.Of(hero);
         _class.Text = sheet.ClassName;
         _level.Text = $"Level {sheet.Level}";
-        _hp.Text = $"{sheet.Hp}/{sheet.MaxHp}";
+        _hp.Set($"{sheet.Hp}/{sheet.MaxHp}", roll);
         _bar.MaxValue = sheet.MaxHp;
-        _bar.Value = sheet.Hp;
+        MenuMotion.Fill(_bar, sheet.Hp, roll);
         _bar.ThemeTypeVariation = ThemeNames.HpBarFor(sheet.MaxHp > 0 ? sheet.Hp / (float)sheet.MaxHp : 0f);
         _conditions.Text = sheet.Conditions;
         _conditions.Visible = sheet.Conditions.Length > 0;
-        GetNode<StatEmblem>("%Ac").Value = sheet.Ac.ToString();
-        GetNode<StatEmblem>("%Fortitude").Value = HeroSheet.Signed(sheet.Fortitude);
-        GetNode<StatEmblem>("%Reflex").Value = HeroSheet.Signed(sheet.Reflex);
-        GetNode<StatEmblem>("%Will").Value = HeroSheet.Signed(sheet.Will);
-        GetNode<StatEmblem>("%Perception").Value = HeroSheet.Signed(sheet.Perception);
+        GetNode<StatEmblem>("%Ac").Show(sheet.Ac.ToString(), roll);
+        GetNode<StatEmblem>("%Fortitude").Show(HeroSheet.Signed(sheet.Fortitude), roll);
+        GetNode<StatEmblem>("%Reflex").Show(HeroSheet.Signed(sheet.Reflex), roll);
+        GetNode<StatEmblem>("%Will").Show(HeroSheet.Signed(sheet.Will), roll);
+        GetNode<StatEmblem>("%Perception").Show(HeroSheet.Signed(sheet.Perception), roll);
         ShowGear(sheet);
         // A shorter hero must not keep the last one's height.
         Size = new Vector2(Size.X, 0);

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/WardViewSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="2_field"]
+
+[node name="WardViewSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+Views = PackedStringArray("stair_street", "square_market_washhouse", "cartlane_store", "court_chapel_foundry", "drain_tannery", "cooper_forge_alley", "coalyard_wallfoot", "court_foundry_turned", "court_chapel_turned", "street")
+Leaders = PackedVector2Array(23.4, 11.6, 23.6, 26.9, 30.2, 23.2, 36.4, 17.8, 34.6, 31.4, 10.2, 13.85, 6.6, 25.6, 37.4, 17.6, 36.4, 18.0, 23.3, 12.9)
+Yaws = PackedFloat32Array(45, 45, 45, 45, 45, 45, 45, 0, -45, 0)
+PalaceView = "street"
+PalaceEye = Vector3(23.2, 1.8, 20.8)
+PalaceUpDegrees = 10.5
+PalacePicture = "res://design/world/lower_ward/refs/palace_clear.png"
+PalacePlace = Vector3(21.4, 16.5, -72)
+PalaceMetres = 34.0
+ShotDirectory = "G:/ug_ward_flood/draft/now"

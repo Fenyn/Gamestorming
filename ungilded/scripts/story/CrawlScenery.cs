@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 
@@ -34,7 +35,16 @@ public partial class CrawlScenery : Control
         Resized += Fit;
     }
 
-    public void Play()
+    /// <summary>Load ahead what the scenery only loads as it opens. It may run outside the tree.</summary>
+    public virtual void Prepare() { }
+
+    /// <summary>Completes when the scenery's own opening move ends. Most have none.</summary>
+    public virtual Task Arrive() => Task.CompletedTask;
+
+    /// <summary>Jump to the end of the opening move.</summary>
+    public virtual void SkipToEnd() { }
+
+    public virtual void Play()
     {
         var tween = CreateTween().SetIgnoreTimeScale()
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);

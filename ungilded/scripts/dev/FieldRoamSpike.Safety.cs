@@ -83,8 +83,8 @@ public partial class FieldRoamSpike
         }
         _net = real;
         WatchOpening(real);
-        Check("safety: the runner's net is the sewer's (rescue 1d6, dying cap 3, Defeat banner, full HP after a win, no Treat Wounds)",
-            real.Safety is { Rescue: true, RescueHealing: "1d6", MaxDying: 3, DefeatBanner: true, HealToFullAfterWin: true, TreatWoundsAfterWin: false });
+        Check("safety: the runner's net is the sewer's (rescue 1d6, dying cap 3, Defeat banner, HP carries over, no Treat Wounds)",
+            real.Safety is { Rescue: true, RescueHealing: "1d6", MaxDying: 3, DefeatBanner: true, HealToFullAfterWin: false, TreatWoundsAfterWin: false });
         Check($"safety: the rescue holds {RescueLead} s on the drop and the Defeat button keeps its text ({real.Safety?.RescueLeadSeconds} s, '{real.Safety?.DefeatButtonText}')",
             real.Safety != null && Mathf.IsEqualApprox(real.Safety.RescueLeadSeconds, RescueLead)
             && real.Safety.DefeatButtonText == "Continue");
@@ -100,8 +100,11 @@ public partial class FieldRoamSpike
             await WaivedImmunity();
             await CheckWakeAndTreat();
             CheckOpening();
-            real.Safety = sewer;
+            var full = (SafetyNet)sewer.Duplicate();
+            full.HealToFullAfterWin = true;
+            real.Safety = full;
             await CheckFullHeal();
+            real.Safety = sewer;
         }
         finally
         {
@@ -386,7 +389,7 @@ public partial class FieldRoamSpike
         await Shot(file);
     }
 
-    /// <summary>The sewer's rule after a won fight: both heroes at full HP with no Medicine check. The
+    /// <summary>A net that heals after a won fight: both heroes at full HP with no Medicine check. The
     /// fight is won with the Friend hurt and the Player at 0 HP after his one rescue.</summary>
     private async Task CheckFullHeal()
     {

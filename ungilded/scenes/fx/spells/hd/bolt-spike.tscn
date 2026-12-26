@@ -120,29 +120,29 @@ _data = {
 &"play": SubResource("Animation_g0l1t")
 }
 
-[node name="SpikeBolt" type="Node3D" unique_id=2027514131 node_paths=PackedStringArray("Animation")]
+[node name="SpikeBolt" type="Node3D" unique_id=974235267 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_2kwct")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=1929059368]
+[node name="Effect" type="Node3D" parent="." unique_id=1382236100]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1688315766]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=118574569]
 
-[node name="Head0Spike" type="MeshInstance3D" parent="Effect/Head0" unique_id=1926779349]
+[node name="Head0Spike" type="MeshInstance3D" parent="Effect/Head0" unique_id=2096753227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
 material_override = SubResource("ShaderMaterial_5egxm")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_8nfcv")
 
-[node name="Head0Streak" type="MeshInstance3D" parent="Effect/Head0" unique_id=1557316291]
+[node name="Head0Streak" type="MeshInstance3D" parent="Effect/Head0" unique_id=1879325133]
 material_override = SubResource("ShaderMaterial_jx4wm")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_rg62m")
 
-[node name="Head0Sparks" type="GPUParticles3D" parent="Effect/Head0" unique_id=359343603]
+[node name="Head0Sparks" type="GPUParticles3D" parent="Effect/Head0" unique_id=337558766]
 material_override = SubResource("ShaderMaterial_niptw")
 emitting = false
 amount = 22
@@ -157,5 +157,5 @@ draw_pass_1 = SubResource("QuadMesh_mjdon")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=133291333]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1928561833]
 libraries/ = SubResource("AnimationLibrary_7pnex")

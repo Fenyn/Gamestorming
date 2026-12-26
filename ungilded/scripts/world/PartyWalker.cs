@@ -46,6 +46,9 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
 
     [Export] public PackedScene? ActorScene { get; set; }
 
+    /// <summary>The light round the party in a dark place, which has no lamp of its own to show for it.</summary>
+    [Export] public Light3D[] PartyLights { get; set; } = System.Array.Empty<Light3D>();
+
     /// <summary>Largest floor change, metres, one move may cross: above a ramp's rise over the
     /// probe, below a field channel's 0.5 m drop, a pillar's 0.625 m and a wall's 2 m.</summary>
     [Export] public float MaxStepHeight { get; set; } = 0.2f;
@@ -62,6 +65,13 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
 
     /// <summary>Stands in for holding <see cref="InputNames.Run"/> while <see cref="DebugMove"/> is set.</summary>
     internal bool DebugRunHeld { get; set; }
+
+    /// <summary>A direction on the ground plane the body walks at its run pace whatever the input, frozen or not, as it does
+    /// down a road out of the map. Null for none.</summary>
+    public Vector2? March { get; set; }
+
+    /// <summary>The floor under a <see cref="March"/>, which may leave the map.</summary>
+    public System.Func<Vector3, float>? MarchFloor { get; set; }
 
     /// <summary>While true the body ignores input and stands still.</summary>
     public bool Frozen
@@ -135,6 +145,12 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
 
     public override void _PhysicsProcess(double delta)
     {
+        _actor?.Wade(Ground?.IsShallows(GlobalPosition) == true, (float)delta);
+        if (March is { } way)
+        {
+            Stride(way, (float)delta);
+            return;
+        }
         if (Frozen) return;
         var direction = MoveDirection();
         bool held = DebugMove != null ? DebugRunHeld : Input.IsActionPressed(InputNames.Run);
@@ -155,6 +171,14 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         SetMoving(moving, moving ? speed : 0f);
         // The ground speed actually made, so a body pushing into a wall counts as still.
         Speed = new Vector2(after.X - before.X, after.Z - before.Z).Length() / (float)delta;
+    }
+
+    private void Stride(Vector2 way, float delta)
+    {
+        var to = GlobalPosition + new Vector3(way.X, 0f, way.Y) * RunSpeed * delta;
+        GlobalPosition = MarchFloor == null ? to : to with { Y = MarchFloor(to) };
+        Face(way);
+        SetMoving(true, RunSpeed);
     }
 
     private void SetMoving(bool moving, float speed)
@@ -250,17 +274,23 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     private bool CanStand(Vector3 from, Vector3 to)
     {
         var step = to - from;
-        if (!Reachable(from.Y, to)) return false;
+        if (!Reachable(from.Y, from, to)) return false;
         float sx = Mathf.Sign(step.X), sz = Mathf.Sign(step.Z);
         foreach (float cx in new[] { -1f, 1f })
             foreach (float cz in new[] { -1f, 1f })
             {
                 bool leading = (sx != 0f && cx == sx) || (sz != 0f && cz == sz);
-                if (leading && !Reachable(from.Y, to + new Vector3(cx * FootRadius, 0f, cz * FootRadius))) return false;
+                if (leading && !Reachable(from.Y, from, to + new Vector3(cx * FootRadius, 0f, cz * FootRadius))) return false;
             }
         return true;
     }
 
-    private bool Reachable(float floor, Vector3 point) =>
-        Ground!.TryHeightAt(point, out float height) && Mathf.Abs(height - floor) <= MaxStepHeight;
+    private bool Reachable(float floor, Vector3 from, Vector3 point)
+    {
+        if (!Ground!.TryHeightAt(point, out float height)) return false;
+        if (Mathf.Abs(height - floor) <= MaxStepHeight) return true;
+        // A steep slope rises evenly over the probe. A ledge rises all in one half of it.
+        return Ground.WalksSlopes && Ground.TryHeightAt((from + point) / 2f, out float middle)
+            && Mathf.Abs(middle - floor) <= MaxStepHeight && Mathf.Abs(height - middle) <= MaxStepHeight;
+    }
 }

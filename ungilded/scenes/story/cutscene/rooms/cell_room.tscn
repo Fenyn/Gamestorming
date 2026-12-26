@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+; A cell underground. The gate in the bars is the only way in: hinges at x 4.75, lock at x 3.55, and it swings into the cell. The lamp on the passage's far wall shows
+; the Stranger's outline. GateLight is a door further along the passage, out of sight, that lets light in ahead of him. FriendLight is what comes through the gate:
+; it stands in the gate's mouth, low when the gate is shut and brighter when it is open. The Stranger is an outline: no lamp lights him.
+
+[ext_resource type="Script" path="res://scripts/story/cutscene/RoomSet.cs" id="set"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/CutsceneCamera.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/terrain/TerrainStage.cs" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="actor"]
+[ext_resource type="Resource" path="res://assets/story/story_cast.tres" id="cast"]
+[ext_resource type="Script" path="res://scripts/look/ScreenOverlay.cs" id="overlay"]
+[ext_resource type="Script" path="res://scripts/look/LookScene.cs" id="look"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/cell_room.res" id="cell_room"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/cell_straw.res" id="cell_straw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/cell_chains.res" id="cell_chains"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lamp.res" id="tavern_lamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/cell_gate.res" id="cell_gate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/cell_bucket.res" id="cell_bucket"]
+
+[sub_resource type="CameraAttributesPractical" id="camera_attributes"]
+
+[sub_resource type="CanvasItemMaterial" id="grade_material"]
+blend_mode = 3
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.008, 0.008, 0.012, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.424, 0.439, 0.471, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 0.95
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/vignette_strength = 0.5
+shader_parameter/vignette_radius = 0.42
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[node name="CellRoom" type="Node3D"]
+script = ExtResource("set")
+ActorScene = ExtResource("actor")
+Cast = ExtResource("cast")
+Speakers = Dictionary[String, StringName]({
+"The Player": &"player_chained",
+"The Friend": &"friend_captive",
+"The Magistrate": &"magistrate",
+"The Guard": &"guard",
+"The Father": &"father",
+"The Stranger": &"stranger"
+})
+ShowsAccessories = false
+ActorRim = 0.8
+Outlines = Array[StringName]([&"stranger"])
+
+[node name="Stage" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("terrain")
+
+[node name="Camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+attributes = SubResource("camera_attributes")
+fov = 26.0
+far = 120.0
+script = ExtResource("camera")
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("Environment", "Post")]
+script = ExtResource("look")
+Environment = NodePath("WorldEnvironment")
+SpriteTint = Color(1.000, 1.000, 1.000, 1)
+Post = NodePath("Post")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Look"]
+environment = SubResource("environment")
+
+[node name="Post" type="CanvasLayer" parent="Look"]
+layer = 0
+
+[node name="Overlay" type="Node2D" parent="Look/Post"]
+material = SubResource("post_material")
+script = ExtResource("overlay")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Pieces" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Actors" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Props" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="GradeLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Grade" type="Node2D" parent="GradeLayer"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("grade_material")
+script = ExtResource("overlay")
+
+[node name="GateLight" type="SpotLight3D" parent="Pieces"]
+position = Vector3(7.3, 1.7, -1.45)
+rotation_degrees = Vector3(-10, 112.4, 0)
+light_color = Color(1.000, 0.851, 0.627, 1)
+light_energy = 0
+light_specular = 0.0
+shadow_enabled = true
+light_cull_mask = 1048543
+spot_range = 12
+spot_angle = 16
+spot_angle_attenuation = 0.7
+
+[node name="FriendLight" type="SpotLight3D" parent="Pieces"]
+position = Vector3(3.55, 1.35, 0.05)
+rotation_degrees = Vector3(-17, 118, 0)
+light_color = Color(1.000, 0.784, 0.541, 1)
+light_energy = 1.2
+light_specular = 0.0
+shadow_enabled = true
+light_cull_mask = 1048543
+spot_range = 6
+spot_angle = 42
+spot_angle_attenuation = 0.7
+
+[node name="Walls" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("cell_room")
+
+[node name="Straw" type="MeshInstance3D" parent="Room"]
+position = Vector3(1.6, 0.01, 1.45)
+mesh = ExtResource("cell_straw")
+
+[node name="Chains" type="MeshInstance3D" parent="Room"]
+position = Vector3(2.12, 0.1, 0)
+mesh = ExtResource("cell_chains")
+
+[node name="PassageLamp" type="MeshInstance3D" parent="Room"]
+position = Vector3(3.75, 2.1, -2.32)
+mesh = ExtResource("tavern_lamp")
+
+[node name="Passage" type="OmniLight3D" parent="Lights"]
+position = Vector3(3.75, 1.45, -2.05)
+light_color = Color(1.000, 0.690, 0.400, 1)
+light_energy = 7
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+light_cull_mask = 1048543
+omni_range = 7
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.05
+Rate = 1.3
+
+[node name="Gate" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(4.75, 0, -0.15)
+mesh = ExtResource("cell_gate")
+
+[node name="Bucket" type="MeshInstance3D" parent="Room"]
+position = Vector3(0.5, 0, 3)
+mesh = ExtResource("cell_bucket")

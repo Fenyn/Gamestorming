@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+; The sounds of o3_ford, in its own metres: +X east, +Z south. scenes/world/landmarks/details/o3_ford.tscn holds this scene.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_stream.ogg" id="stream"]
+
+[node name="Sounds" type="Node3D"]
+
+[node name="Stream" type="Node3D" parent="."]
+script = ExtResource("sound")
+Loop = ExtResource("stream")
+Along = Array[Vector3]([Vector3(13.5, 0, 1.5), Vector3(12.5, 0, 7.5), Vector3(13, 0, 14.5), Vector3(14.5, 0, 20.5), Vector3(14.5, 0, 27)])
+NearMetres = 2.0
+FarMetres = 13.0
+VolumeDb = -4.0
+
+[node name="Ford" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 20.5)
+script = ExtResource("sound")
+Loop = ExtResource("stream")
+NearMetres = 1.5
+FarMetres = 9.0
+
+[node name="Gully" type="Node3D" parent="."]
+script = ExtResource("sound")
+Loop = ExtResource("stream")
+Along = Array[Vector3]([Vector3(67, 0, 0), Vector3(67, 0, 46)])
+NearMetres = 1.5
+FarMetres = 9.0
+VolumeDb = -11.0

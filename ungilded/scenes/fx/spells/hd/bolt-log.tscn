@@ -183,31 +183,31 @@ _data = {
 &"play": SubResource("Animation_ijekt")
 }
 
-[node name="LogBolt" type="Node3D" unique_id=726182333 node_paths=PackedStringArray("Animation")]
+[node name="LogBolt" type="Node3D" unique_id=1004459850 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_ayrmf")
 Heads = Array[NodePath]([NodePath("Effect/Head0")])
 Animation = NodePath("Effect/LayersAnim")
 
-[node name="Effect" type="Node3D" parent="." unique_id=2088118088]
+[node name="Effect" type="Node3D" parent="." unique_id=1165117834]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1699686950]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=202732325]
 
-[node name="Head0Log" type="Node3D" parent="Effect/Head0" unique_id=379154254]
+[node name="Head0Log" type="Node3D" parent="Effect/Head0" unique_id=1213921431]
 
-[node name="Head0LogBark" type="MeshInstance3D" parent="Effect/Head0/Head0Log" unique_id=1536254612]
+[node name="Head0LogBark" type="MeshInstance3D" parent="Effect/Head0/Head0Log" unique_id=1295571112]
 material_override = SubResource("ShaderMaterial_5orof")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("CylinderMesh_dxrh6")
 
-[node name="Head0LogPith" type="MeshInstance3D" parent="Effect/Head0/Head0Log" unique_id=28880816]
+[node name="Head0LogPith" type="MeshInstance3D" parent="Effect/Head0/Head0Log" unique_id=556793807]
 sorting_offset = 0.2
 material_override = SubResource("ShaderMaterial_t54s3")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_itwe8")
 
-[node name="Head0Bark" type="GPUParticles3D" parent="Effect/Head0" unique_id=1282223413]
+[node name="Head0Bark" type="GPUParticles3D" parent="Effect/Head0" unique_id=1766516962]
 material_override = SubResource("ShaderMaterial_osp1q")
 emitting = false
 amount = 22
@@ -221,7 +221,7 @@ draw_pass_1 = SubResource("QuadMesh_hg8nr")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head0Leaves" type="GPUParticles3D" parent="Effect/Head0" unique_id=1864273561]
+[node name="Head0Leaves" type="GPUParticles3D" parent="Effect/Head0" unique_id=45635735]
 material_override = SubResource("ShaderMaterial_aerq4")
 emitting = false
 lifetime = 0.8
@@ -234,5 +234,5 @@ draw_pass_1 = SubResource("QuadMesh_mbouj")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=450099667]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=309587714]
 libraries/ = SubResource("AnimationLibrary_p6ofb")

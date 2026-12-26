@@ -6,6 +6,7 @@
 !/README.md
 
 # --- Whole folders of ours ---
+!/audio/
 !/fx/
 /fx/*
 !/fx/acid_splash/
@@ -17,6 +18,8 @@
 !/models/
 /models/*
 !/models/props/
+!/models/scenery/
+!/rooms/
 !/shaders/
 !/world/
 
@@ -27,17 +30,22 @@
 !/portraits/
 /portraits/*
 !/portraits/*.tres
+!/portraits/stranger.png*
 !/story/
 /story/*
 !/story/*.tres
+!/story/ward/
 !/ui/
 /ui/*
 !/ui/*.tres
 !/ui/advance_mark.png*
 !/ui/roll_die.png*
+!/ui/damage_dice.png*
+!/ui/roll_icons.png*
 !/ui/hud_icons/
 !/ui/kenney/
 !/ui/map_icons/
+!/ui/party/
 !/ui/conditions/
 /ui/conditions/*
 !/ui/conditions/*.tres
@@ -45,6 +53,11 @@
 !/ui/conditions/tiles/
 /ui/conditions/tiles/*
 !/ui/conditions/tiles/brokenarmor.png*
+!/textures/
+/textures/*
+!/textures/terrain/
+/textures/terrain/*
+!/textures/terrain/ward/
 
 # --- Sprites ---
 !/sprites/
@@ -53,9 +66,11 @@
 /sprites/decor/*
 !/sprites/decor/lantern.png*
 !/sprites/decor/lantern_n.png*
+!/sprites/decor/lantern_out.png*
 !/sprites/decor/sewer/
 /sprites/decor/sewer/*
 !/sprites/decor/sewer/seeker_*.png*
+!/sprites/wildlife/
 
 # One line for each hero and creature folder, because the same folders hold bought heroes and rats.
 !/sprites/heroes/
@@ -83,6 +98,64 @@
 !/sprites/heroes/thistle/
 !/sprites/heroes/vasska/
 !/sprites/heroes/wynn/
+!/sprites/npcs/
+/sprites/npcs/*
+!/sprites/npcs/glowing_woman/
+!/sprites/npcs/ward_oven_woman/
+!/sprites/npcs/ward_idler/
+!/sprites/npcs/ward_coalman/
+!/sprites/npcs/ward_porter/
+!/sprites/npcs/ward_carrier/
+!/sprites/npcs/ward_raker/
+!/sprites/npcs/ward_tanner/
+!/sprites/npcs/ward_foundry_2/
+!/sprites/npcs/ward_foundry_1/
+!/sprites/npcs/ward_cooper_helper/
+!/sprites/npcs/ward_cooper/
+!/sprites/npcs/hold_back/
+!/sprites/npcs/lead_off/
+!/sprites/npcs/ward_sick/
+!/sprites/npcs/ward_blind/
+!/sprites/npcs/ward_girl/
+!/sprites/npcs/ward_laundress/
+!/sprites/npcs/ward_goodwife/
+!/sprites/npcs/ward_beggar/
+!/sprites/npcs/ward_child/
+!/sprites/npcs/ward_washer/
+!/sprites/npcs/ward_stallholder/
+!/sprites/npcs/help_up/
+!/sprites/npcs/mother_player/
+!/sprites/npcs/hold_player/
+!/sprites/npcs/tie/
+!/sprites/npcs/court_clerk/
+!/sprites/npcs/hold_mother/
+!/sprites/npcs/townsfolk_3/
+!/sprites/npcs/townsfolk_2/
+!/sprites/npcs/townsfolk_1/
+!/sprites/npcs/bite/
+!/sprites/npcs/shove_in/
+!/sprites/npcs/dungeon_trainer/
+!/sprites/npcs/dungeon_merchant/
+!/sprites/npcs/hug_player/
+!/sprites/npcs/hug_cleric/
+!/sprites/npcs/kiss/
+!/sprites/npcs/father_dead/
+!/sprites/npcs/stranger/
+!/sprites/npcs/friend_captive/
+!/sprites/npcs/cleric/
+!/sprites/npcs/player_chained/
+!/sprites/npcs/player_bound/
+!/sprites/npcs/magistrate/
+!/sprites/npcs/mother/
+!/sprites/npcs/father/
+!/sprites/npcs/garrison_axe_2/
+!/sprites/npcs/garrison_axe/
+!/sprites/npcs/garrison_halberd_2/
+!/sprites/npcs/garrison_halberd/
+!/sprites/npcs/one_armed/
+!/sprites/npcs/garrison_falchion_2/
+!/sprites/npcs/garrison_falchion/
+!/sprites/npcs/garrison_captain/
 !/sprites/enemies/
 /sprites/enemies/*
 !/sprites/enemies/aapoph_granitescale/
@@ -113,8 +186,13 @@
 !/sprites/enemies/bugbear_tormentor/
 !/sprites/enemies/bunyip/
 !/sprites/enemies/cacodaemon/
+!/sprites/enemies/cacodaemon_lizard/
+!/sprites/enemies/cacodaemon_octopus/
+!/sprites/enemies/cacodaemon_scorpion/
 !/sprites/enemies/caligni_skulker/
 !/sprites/enemies/cassisian/
+!/sprites/enemies/cassisian_dog/
+!/sprites/enemies/cassisian_fish/
 !/sprites/enemies/catfolk_pouncer/
 !/sprites/enemies/cauthooj/
 !/sprites/enemies/cave_bear/
@@ -377,6 +455,11 @@
 !/sprites/enemies/zephyr_hawk/
 !/sprites/enemies/zoaem/
 !/sprites/enemies/zombie_brute/
+!/sprites/enemies/zombie_farmer/
+!/sprites/enemies/zombie_smith/
+!/sprites/enemies/zombie_farmwife/
+!/sprites/enemies/zombie_shepherd/
+!/sprites/enemies/zombie_carter/
 !/sprites/enemies/zombie_shambler/
 
 # Backups, also inside the folders above.

@@ -52,7 +52,7 @@ public class SpellVfxPlanHostTests
     [TestCase("water", "hd-toss-water", "blob")]
     [TestCase("metal", "hd-toss-metal", "spike")]
     [TestCase("wood", "hd-toss-wood", "log")]
-    [TestCase("fire", "fire", "fire")]
+    [TestCase("fire", "hd-ignition", "fire")]
     public void ElementalTossTakesTheLookOfTheSorcerersElement(string element, string family, string bolt)
     {
         var build = new FreeplayBuild { HeroId = "flick", Bloodline = "elemental", BloodlineChoice = FreeplayBloodlines.Choice("elemental", element) };
@@ -160,6 +160,10 @@ public class SpellVfxPlanHostTests
             .SelectMany(type => type.GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic))
             .Select(field => field.GetValue(null)).OfType<System.Collections.IDictionary>()
             .SelectMany(list => list.Keys.OfType<string>()).ToHashSet();
+        // Some ids are written into the engine's code instead: reactions, spawn that rise, orders.
+        monsters.UnionWith(EngineStrings());
+        // One id with several shapes names the shape: "All-Made-One (Fire)", "Play the Pipes (Fear)". "-far" is an area set down away from its user.
+        var shapes = new[] { "air", "earth", "fire", "metal", "water", "wood", "charm", "fear", "sleep", "far" };
         // creature:ability is one creature's own look, and ability@strike the look of one of its Strikes. "strike" is a Strike on its own, and "hit-" an ordinary hit.
         var ids = SpellVfxCatalog.AbilityIds.Select(id => id[(id.IndexOf(':') + 1)..].Split('@')[0]).Where(id => id != "strike" && !id.StartsWith("hit-")).ToList();
         var unknown = ids.Where(id => !known.ContainsKey(id) && !monsters.Contains(id)
@@ -167,11 +171,21 @@ public class SpellVfxPlanHostTests
             && !(id.StartsWith("sustain-") && monsters.Contains(id["sustain-".Length..]))
             // The Strides an order gives the allies have the id of the order with this behind.
             && !(id.EndsWith("-stride") && monsters.Contains(id[..^"-stride".Length]))
+            && !(id.LastIndexOf('-') is > 0 and var shape && shapes.Contains(id[(shape + 1)..]) && monsters.Contains(id[..shape]))
             && !(id.LastIndexOf('-') is > 0 and var kind && System.Enum.TryParse<PF2e.Data.DamageType>(id[(kind + 1)..], true, out _) && monsters.Contains(id[..kind]))
             && id is not ("constrict" or "capturing-grab" or "knockdown" or "push" or "homunculus-poison")).ToList();
         var renamed = ids.Where(id => known.TryGetValue(id, out var name) && name != id).ToList();
         Assert.That(unknown, Is.Empty);
         Assert.That(renamed, Is.Empty, "the presenter would look these up under another id");
+    }
+
+    /// <summary>Every string the engine's code holds.</summary>
+    private static IEnumerable<string> EngineStrings()
+    {
+        using var file = new System.Reflection.PortableExecutable.PEReader(System.IO.File.OpenRead(typeof(PF2e.Core.CreatureFactory).Assembly.Location));
+        var reader = System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader(file);
+        for (var at = System.Reflection.Metadata.Ecma335.MetadataTokens.UserStringHandle(1); !at.IsNil; at = System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetNextHandle(reader, at))
+            yield return reader.GetUserString(at);
     }
 
     // Without a look of its own, damage falls back on the plain blunt hit. Acid splashes instead.
@@ -387,7 +401,7 @@ public class SpellVfxPlanHostTests
     {
         var context = Context("heal");
         context.TargetResults = new() { new() { Target = context.Caster, DamageResult = new() { TotalDamage = 4 } } };
-        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("vitality"));
+        Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("hd-vitality-lash"));
         context.TargetResults = new() { new() { Target = context.Caster, HealingApplied = 4 } };
         Assert.That(SpellVfxPlan.From(context).Single().Family, Is.EqualTo("hd-heal"));
         Assert.That(SpellVfxPlan.From(context).Single().Healing, Is.EqualTo(4));

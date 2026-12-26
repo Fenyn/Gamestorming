@@ -1,0 +1,9 @@
+screen: w6_washhouse
+biome: ward
+seed: 72018
+start: A
+floor: 6
+exit: A -> w1_ward:E door e
+
+,,,  
+,,,,A

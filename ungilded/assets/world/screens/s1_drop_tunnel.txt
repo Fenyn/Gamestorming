@@ -7,6 +7,11 @@ exit: A -> title
 exit: B -> s2_ribbed_tunnel:A
 spot: 1 enter scene1_sewer_banter 3x1
 spot: 2 chest chest_s1_alcove
+prop: 6 16 rakes n
+prop: 2 18 raked_muck s
+prop: 5 9 raker_pegs e
+prop: 1 13 street_gully w
+prop: 1 5 channel_snag
 
 #~B..####
 #~...####

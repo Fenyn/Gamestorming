@@ -80,6 +80,7 @@ public partial class FieldSegment
     /// <summary>Load the sprites of the floor's packs and roamers on worker threads while its terrain is built.</summary>
     private void RequestSprites()
     {
+        if (MadeRooms != null) return;
         foreach (var (id, def) in Plan.Screens)
         {
             foreach (var mark in PacksOf(def))

@@ -9,7 +9,7 @@ namespace Ungilded.World;
 /// spot that opens it (<see cref="Gate"/>, "screen:spot", or empty for an exit that is always open).
 /// A <see cref="Keyed"/> gate's spot holds its key, and the gate opens when the party brings it.</summary>
 public readonly record struct ScreenExitData(string Id, PF2eVec Tile, string TargetScreen, string TargetExit, bool Stairs = false, string Gate = "",
-    bool Keyed = false)
+    bool Keyed = false, bool Doorway = false)
 {
     /// <summary>The screen and spot of <see cref="Gate"/>, or null when the exit is always open.</summary>
     public (string Screen, string Spot)? GateSpot

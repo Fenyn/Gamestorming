@@ -40,7 +40,7 @@ internal static class SkirtHeights
         Target(h, frozen, gw, gh, board, style, margin);
         SkirtPins.Water(skirt, board, h, frozen, gw, margin, waterUnits);
         LimitSlopes(h, frozen, gw, gh);
-        WriteTiles(skirt, board, h, gw, margin, waterUnits, wallHeightUnits);
+        WriteTiles(skirt, board, style, h, gw, margin, waterUnits, wallHeightUnits);
     }
 
     // ─────────────────────────── the shape ───────────────────────────
@@ -147,7 +147,7 @@ internal static class SkirtHeights
     /// at the vertex between them.
     /// </summary>
     private static void WriteTiles(
-        MapLayout skirt, MapLayout board, int[] h, int gw, int margin, int[] waterUnits,
+        MapLayout skirt, MapLayout board, SkirtStyle style, int[] h, int gw, int margin, int[] waterUnits,
         int wallHeightUnits)
     {
         for (int sy = 0; sy < skirt.Height; sy++)
@@ -174,6 +174,12 @@ internal static class SkirtHeights
                 else if (role == TileRole.Wall)
                 {
                     int ground = Corners(h, gw, sx, sy).MaxHeight;
+                    // The rock round an authored room is level with the room's own walls.
+                    if (board.RoomId != null && style.WallRings > 0)
+                    {
+                        var (bx, by) = SkirtLayout.NearestBoardTile(sx, sy, margin, board);
+                        ground = SkirtLayout.GroundCorners(board, bx, by).MaxHeight;
+                    }
                     corners = TileCornerHeights.Flat(ground + wallHeightUnits);
                 }
                 else

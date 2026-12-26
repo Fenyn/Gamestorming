@@ -1,0 +1,120 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_1.png" id="nibble_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_2.png" id="nibble_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_3.png" id="nibble_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_4.png" id="nibble_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_5.png" id="nibble_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_6.png" id="nibble_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_7.png" id="nibble_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_8.png" id="nibble_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_9.png" id="nibble_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_10.png" id="nibble_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_11.png" id="nibble_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_12.png" id="nibble_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_13.png" id="nibble_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_14.png" id="nibble_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_15.png" id="nibble_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_16.png" id="nibble_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_17.png" id="nibble_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_18.png" id="nibble_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_19.png" id="nibble_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_20.png" id="nibble_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_21.png" id="nibble_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_22.png" id="nibble_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_23.png" id="nibble_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_24.png" id="nibble_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_25.png" id="nibble_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_26.png" id="nibble_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_27.png" id="nibble_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/nibble_28.png" id="nibble_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_1.png" id="sit_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_2.png" id="sit_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_3.png" id="sit_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_4.png" id="sit_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_5.png" id="sit_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_6.png" id="sit_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_7.png" id="sit_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_8.png" id="sit_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_1.png" id="sit_up_hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_2.png" id="sit_up_hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_3.png" id="sit_up_hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_4.png" id="sit_up_hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_5.png" id="sit_up_hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_6.png" id="sit_up_hold_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_7.png" id="sit_up_hold_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_8.png" id="sit_up_hold_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_9.png" id="sit_up_hold_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_10.png" id="sit_up_hold_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_11.png" id="sit_up_hold_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_12.png" id="sit_up_hold_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_13.png" id="sit_up_hold_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_14.png" id="sit_up_hold_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_15.png" id="sit_up_hold_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_16.png" id="sit_up_hold_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_17.png" id="sit_up_hold_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_18.png" id="sit_up_hold_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_19.png" id="sit_up_hold_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_20.png" id="sit_up_hold_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_21.png" id="sit_up_hold_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_22.png" id="sit_up_hold_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_23.png" id="sit_up_hold_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/sit_up_hold_24.png" id="sit_up_hold_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_1.png" id="hop_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_2.png" id="hop_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_3.png" id="hop_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_4.png" id="hop_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_5.png" id="hop_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_6.png" id="hop_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_7.png" id="hop_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_8.png" id="hop_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_9.png" id="hop_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_10.png" id="hop_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_11.png" id="hop_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/hop_12.png" id="hop_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_start_1.png" id="run_start_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_start_2.png" id="run_start_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_start_3.png" id="run_start_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_7.png" id="run_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_8.png" id="run_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_9.png" id="run_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/rabbit/run_10.png" id="run_10"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.800, "texture": ExtResource("nibble_1")}, {"duration": 0.800, "texture": ExtResource("nibble_2")}, {"duration": 0.800, "texture": ExtResource("nibble_3")}, {"duration": 0.800, "texture": ExtResource("nibble_4")}, {"duration": 0.800, "texture": ExtResource("nibble_5")}, {"duration": 0.800, "texture": ExtResource("nibble_6")}, {"duration": 0.800, "texture": ExtResource("nibble_7")}, {"duration": 0.800, "texture": ExtResource("nibble_8")}, {"duration": 0.800, "texture": ExtResource("nibble_9")}, {"duration": 0.800, "texture": ExtResource("nibble_10")}, {"duration": 0.800, "texture": ExtResource("nibble_11")}, {"duration": 0.800, "texture": ExtResource("nibble_12")}, {"duration": 0.800, "texture": ExtResource("nibble_13")}, {"duration": 0.800, "texture": ExtResource("nibble_14")}, {"duration": 0.800, "texture": ExtResource("nibble_15")}, {"duration": 0.800, "texture": ExtResource("nibble_16")}, {"duration": 0.800, "texture": ExtResource("nibble_17")}, {"duration": 0.800, "texture": ExtResource("nibble_18")}, {"duration": 0.800, "texture": ExtResource("nibble_19")}, {"duration": 0.800, "texture": ExtResource("nibble_20")}, {"duration": 0.800, "texture": ExtResource("nibble_21")}, {"duration": 0.800, "texture": ExtResource("nibble_22")}, {"duration": 0.800, "texture": ExtResource("nibble_23")}, {"duration": 0.800, "texture": ExtResource("nibble_24")}, {"duration": 0.800, "texture": ExtResource("nibble_25")}, {"duration": 0.800, "texture": ExtResource("nibble_26")}, {"duration": 0.800, "texture": ExtResource("nibble_27")}, {"duration": 0.800, "texture": ExtResource("nibble_28")}],
+"loop": true,
+"name": &"nibble",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.500, "texture": ExtResource("sit_up_1")}, {"duration": 0.600, "texture": ExtResource("sit_up_2")}, {"duration": 0.450, "texture": ExtResource("sit_up_3")}, {"duration": 0.450, "texture": ExtResource("sit_up_4")}, {"duration": 0.450, "texture": ExtResource("sit_up_5")}, {"duration": 0.450, "texture": ExtResource("sit_up_6")}, {"duration": 0.450, "texture": ExtResource("sit_up_7")}, {"duration": 0.500, "texture": ExtResource("sit_up_8")}],
+"loop": false,
+"name": &"sit_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.900, "texture": ExtResource("sit_up_hold_1")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_2")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_3")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_4")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_5")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_6")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_7")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_8")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_9")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_10")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_11")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_12")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_13")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_14")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_15")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_16")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_17")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_18")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_19")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_20")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_21")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_22")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_23")}, {"duration": 0.900, "texture": ExtResource("sit_up_hold_24")}],
+"loop": true,
+"name": &"sit_up_hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.360, "texture": ExtResource("hop_1")}, {"duration": 0.360, "texture": ExtResource("hop_2")}, {"duration": 0.360, "texture": ExtResource("hop_3")}, {"duration": 0.360, "texture": ExtResource("hop_4")}, {"duration": 0.360, "texture": ExtResource("hop_5")}, {"duration": 0.360, "texture": ExtResource("hop_6")}, {"duration": 0.360, "texture": ExtResource("hop_7")}, {"duration": 0.360, "texture": ExtResource("hop_8")}, {"duration": 0.360, "texture": ExtResource("hop_9")}, {"duration": 0.360, "texture": ExtResource("hop_10")}, {"duration": 0.360, "texture": ExtResource("hop_11")}, {"duration": 0.360, "texture": ExtResource("hop_12")}],
+"loop": true,
+"name": &"hop",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.600, "texture": ExtResource("run_start_1")}, {"duration": 0.400, "texture": ExtResource("run_start_2")}, {"duration": 0.260, "texture": ExtResource("run_start_3")}],
+"loop": false,
+"name": &"run_start",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.260, "texture": ExtResource("run_1")}, {"duration": 0.260, "texture": ExtResource("run_2")}, {"duration": 0.260, "texture": ExtResource("run_3")}, {"duration": 0.260, "texture": ExtResource("run_4")}, {"duration": 0.260, "texture": ExtResource("run_5")}, {"duration": 0.260, "texture": ExtResource("run_6")}, {"duration": 0.260, "texture": ExtResource("run_7")}, {"duration": 0.260, "texture": ExtResource("run_8")}, {"duration": 0.260, "texture": ExtResource("run_9")}, {"duration": 0.260, "texture": ExtResource("run_10")}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]

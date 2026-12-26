@@ -21,6 +21,10 @@ static func write(data: Dictionary) -> String:
 			target += " stairs"
 		if e.get("gate", "") != "":
 			target += (" key " if e.get("keyed", false) else " gate ") + e.gate
+		if e.get("door", "") != "":
+			target += " " + e.door
+			if e.get("door_side", -1) >= 0:
+				target += " " + ScreenText.FACES[e.door_side]
 		out.append("exit: %s -> %s" % [e.id, target])
 	for s in data.spots:
 		var size: Vector2i = s.get("size", Vector2i.ONE)
@@ -30,7 +34,7 @@ static func write(data: Dictionary) -> String:
 		out.append("torch: %d %d %s %s" % [t.x, t.y, ScreenText.FACES[t.face], ScreenText.format_number(t.height)])
 	for p in data.get("props", []):
 		var side_text: String = "" if p.side < 0 else " " + ScreenText.FACES[p.side]
-		out.append("prop: %d %d %s%s" % [p.x, p.y, ScreenText.PROP_KINDS[p.kind], side_text])
+		out.append("prop: %d %d %s%s" % [p.x, p.y, ScreenText.prop_word(p), side_text])
 	for r in data.get("roamers", []):
 		out.append("roam: %d %d %s %d" % [r.x, r.y, ScreenText.ROAM_TABLES[r.table], r.range])
 	for p in data.get("packs", []):

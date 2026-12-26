@@ -9,7 +9,8 @@ ENEMIES = set("""
 aapoph_granitescale aapoph_serpentfolk adamantine_dragon_young air_scamp alce animated_armor animated_broom
 animated_statue ankhrav arbiter arboreal_warden army_ant_swarm athamaru_hunter azarketi_crab_catcher
 azarketi_tide_tamer basilisk black_dragon_young bloodseeker boar_base boggard_scout boggard_warrior bogwid
-bottlenose_dolphin brine_shark bugbear_prowler bugbear_tormentor bunyip cacodaemon caligni_skulker cassisian
+bottlenose_dolphin brine_shark bugbear_prowler bugbear_tormentor bunyip cacodaemon
+cacodaemon_lizard cacodaemon_octopus cacodaemon_scorpion caligni_skulker cassisian cassisian_dog cassisian_fish
 catfolk_pouncer cauthooj cave_bear centaur centaur_herbalist centipede_swarm charnel_creation chimera chupacabra
 chuul cinder_rat clay_effigy cloaker cockatrice compsognathus crawling_hand crocodile cyclops daeodon deinonychus
 desert_drake dezullon dire_wolf_base draxie dromaar_mountaineer dryad dullahan duskwalker_ghost_hunter
@@ -39,7 +40,8 @@ stone_mauler string_slime tengu_sneak tidal_master tiger tomb_jelly tooth_fairy 
 troll_warleader twigjack unicorn vampire_bat_swarm vampire_servitor velociraptor vescavor_queen vescavor_swarm
 viper_base voidworm war_horse war_pony warg wasp_swarm water_scamp web_lurker werebear werewolf
 white_dragon_young wight winged_chupacabra witchwarg wolf_base woolly_rhinoceros wrathspawn wyvern xorn
-xulgath_leader xulgath_skulker xulgath_warrior yeti zecui zephyr_hawk zoaem zombie_brute zombie_shambler
+xulgath_leader xulgath_skulker xulgath_warrior yeti zecui zephyr_hawk zoaem zombie_brute zombie_carter zombie_farmer
+zombie_farmwife zombie_shambler zombie_shepherd zombie_smith
 """.split())
 
 HEROES = set("""
@@ -52,6 +54,7 @@ UNITS = ("models/props", "shaders/vfx", "ui/kenney", "world")
 
 # Single files and patterns: ours or openly licensed. Only the ones the game loads are moved.
 OURS = (
+    r"audio/((sfx|music)/[^/]+\.ogg|SOURCES\.md|[^/]+\.tres)",  # CC0, listed in audio/SOURCES.md by tools/audio/build_sounds.py
     r"shaders/.+",                                  # our shaders, and VFX Essential (MIT, licenses/vfx-essential.txt)
     r"fx/(acid_splash|death_dust|flask_throw|spider_net|thrown|treat_wounds)/.+",
     r"story/[^/]+\.tres",
@@ -61,7 +64,15 @@ OURS = (
     r"ui/conditions/((tiles/)?brokenarmor\.png|[^/]+\.tres)",  # tools/art/draw_broken_armor.py, and the icon table
     r"ui/advance_mark\.png",
     r"ui/roll_die\.png",                            # tools/art/draw_roll_die.py, drawn from code
+    r"ui/roll_icons\.png",                          # tools/art/draw_roll_icons.py, drawn from code
+    r"ui/damage_dice\.png",                         # tools/art/draw_damage_dice.py, drawn from code
     r"fonts/pixeloid/.+",                           # SIL OFL 1.1
+    # design/story-characters: painted from our own briefs and sprites, or drawn by our scripts from our own sprites.
+    r"sprites/npcs/(glowing_woman|one_armed|garrison_(captain|(falchion|halberd|axe)(_2)?))/.+",
+    r"sprites/npcs/(father|father_dead|mother|magistrate|cleric|stranger|friend_captive|player_bound|player_chained)/.+",
+    r"sprites/npcs/(kiss|hug_cleric|hug_player|dungeon_merchant|dungeon_trainer)/.+",
+    r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|rabbit)/.+",  # shy animals, drawn by our scripts
+    r"portraits/stranger\.png",                     # design/story-characters/portraits/hood_portrait.py, drawn from code
     r"sprites/decor/lantern(_n)?\.png",
     r"sprites/decor/sewer/seeker_\w+\.png",
 )

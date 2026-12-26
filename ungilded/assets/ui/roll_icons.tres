@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RollIcons" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/RollIcons.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/roll_icons.png" id="2"]
+[ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+Sheet = ExtResource("2")
+Conditions = ExtResource("3")
+Cell = 22

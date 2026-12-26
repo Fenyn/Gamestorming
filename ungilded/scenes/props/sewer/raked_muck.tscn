@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/refuse_heap.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_street.tres" id="3"]
+
+[node name="RakedMuck" type="Node3D"]
+script = ExtResource("1")
+
+[node name="RefuseHeap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.67658, 0, 0.24625, 0, 0.72, -0, -0.24625, 0, 0.67658, 0, 0, 0.4)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")

@@ -48,6 +48,9 @@ public partial class GodotPresenter3D
         else _openedAt = square;
     }
 
+    /// <summary>Fade in the newcomer that still waits for an effect.</summary>
+    public void ShowWaiting() => RevealArrival();
+
     private void RevealArrival(bool faded = true)
     {
         if (_waiting is not { } waiting) return;

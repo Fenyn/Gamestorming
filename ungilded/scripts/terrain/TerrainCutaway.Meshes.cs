@@ -22,16 +22,19 @@ public partial class TerrainCutaway
     {
         if (material == null || map.Seams.Count == 0) return;
         var buffer = new MeshBuffer();
+        var depth = Fades ? map.FloorDepth() : null;
+        var lit = depth != null ? LitEnds(map) : null;
         foreach (var seam in map.Seams)
         {
             var (topLeft, topRight, bottomLeft, bottomRight) = LayoutQueries.GetEdgeWorldPositions(
                 seam.X, seam.Y, seam.Toward, seam.Top, seam.Top, seam.Bottom, seam.Bottom, heightScale);
-            TerrainGeometry.AddWallQuad(buffer, null, topLeft, topRight, bottomRight, bottomLeft);
+            if (depth != null) AddEndFace(buffer, map, depth, lit!, seam, topLeft, topRight, bottomLeft, bottomRight);
+            else TerrainGeometry.AddWallQuad(buffer, null, topLeft, topRight, bottomRight, bottomLeft);
         }
         var mesh = new MeshInstance3D
         {
             Name = "CutawaySeams",
-            Mesh = buffer.ToArrayMesh("cutaway_seams", material),
+            Mesh = buffer.ToArrayMesh("cutaway_seams", FadingWall(material)),
             Position = new Vector3(origin.X, 0f, origin.Y),
         };
         AddChild(mesh);
@@ -46,16 +49,17 @@ public partial class TerrainCutaway
         System.Func<int, float> height)
     {
         if (material == null) return 0;
-        var buffer = new MeshBuffer(withUv: true, withColor: false);
+        var buffer = new MeshBuffer(withUv: true, withColor: Fades);
         int tiles = 0;
         for (int y = 0; y < map.Height; y++)
             for (int x = 0; x < map.Width; x++)
             {
                 if (!map.CanReveal(x, y) || map.IsDeep(x, y) != deep) continue;
                 float top = height(map.StubTop(x, y));
+                var flags = Fades ? FrontFlags(map, x, y) : Colors.White;
                 TerrainGeometry.AddQuad(buffer, null,
                     new Vector3(x, top, y), new Vector3(x + 1, top, y),
-                    new Vector3(x + 1, top, y + 1), new Vector3(x, top, y + 1));
+                    new Vector3(x + 1, top, y + 1), new Vector3(x, top, y + 1), flags, flags, flags, flags);
                 tiles++;
             }
         if (buffer.IsEmpty) return 0;

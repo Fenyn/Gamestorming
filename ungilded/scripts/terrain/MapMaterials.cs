@@ -78,7 +78,9 @@ public static class MapMaterials
     /// </summary>
     public static Material Top(MapThemeDefinition theme, SurfaceType surface, Vector2 waterFlow = default, bool field = false) =>
         surface == SurfaceType.Water
-            ? Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field)
+            ? field && theme.FieldWater is { } water
+                ? Water(water.Shallow, theme.Style(surface)?.FlowTexture, waterFlow, true, water.Deep)
+                : Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field)
             : Build(theme.TopColor(surface), $"terrain_top_{surface}");
 
     /// <summary>The lip-anchored cliff shader (see terrain_wall.gdshader).</summary>
@@ -179,18 +181,36 @@ public static class MapMaterials
 
     /// <summary>The cut wall top: <see cref="StoneTrim"/> drawn only while cut, rimmed. On a field its
     /// rim is the theme's fainter field rim (<see cref="MapThemeDefinition.FieldCapRimLift"/>), so
-    /// cut caps do not draw a pale outline round every pier.</summary>
+    /// cut caps do not draw a pale outline round every pier, and the stone fades to the theme's
+    /// <see cref="MapThemeDefinition.VoidColor"/> over a tile from floor.</summary>
     public static Material? CutawayCap(MapThemeDefinition theme, float shade, bool field)
     {
         if (!field || theme.FieldCapRimLift <= 0f) return StoneTrim(theme, "cutaway_cap", shade, always: false);
         if (StoneTrim(theme, "cutaway_cap_field", shade, always: false) is not ShaderMaterial cap) return null;
         cap.SetShaderParameter(RimLiftUniform, theme.FieldCapRimLift);
         cap.SetShaderParameter(RimWidthUniform, theme.FieldCapRimWidth);
+        if (theme.VoidColor is { } dark)
+        {
+            cap.SetShaderParameter(FrontFadeUniform, true);
+            cap.SetShaderParameter(FrontVoidUniform, ToGodot(dark));
+        }
         return cap;
     }
 
     private const string RimLiftUniform = "rim_lift";
     private const string RimWidthUniform = "rim_width";
+
+    /// <summary>A copy of a wall material whose faces fade to <paramref name="dark"/> by their vertex red.</summary>
+    internal static Material FadingWall(Material wall, Color dark)
+    {
+        if (wall is not ShaderMaterial || wall.Duplicate() is not ShaderMaterial fading) return wall;
+        fading.SetShaderParameter(FrontFadeUniform, true);
+        fading.SetShaderParameter(FrontVoidUniform, dark);
+        return fading;
+    }
+
+    /// <summary>The fade of a field's cut rock, in cutaway_cap.gdshader and terrain_wall.gdshader.</summary>
+    internal const string FrontFadeUniform = "front_fade", FrontVoidUniform = "front_void";
 
     /// <summary>The floor the cutaway draws where it drops masonry to its foot. On a field, the
     /// theme's unshaded <see cref="MapThemeDefinition.CutFloorColor"/> when it has one, so a cut
@@ -278,16 +298,17 @@ public static class MapMaterials
     /// missing, so a broken asset path costs the animation and not the map. <paramref name="flow"/>
     /// is the world XZ velocity the flow mask scrolls at; zero keeps the shader's default.
     /// </summary>
-    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false)
+    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false, MapColor? deep = null)
     {
         var shader = LoadShader(field ? DeepWaterShaderPath : WaterShaderPath);
         if (shader == null) return Build(color, "terrain_top_Water");
 
-        var key = new MaterialKey(field ? "deep_water" : "water", flowTexture ?? "terrain_water", color, flow);
+        var key = new MaterialKey(field ? $"deep_water{deep}" : "water", flowTexture ?? "terrain_water", color, flow);
         if (Cache.TryGetValue(key, out var shared)) return shared;
 
         var material = new ShaderMaterial { ResourceName = "terrain_water", Shader = shader };
         material.SetShaderParameter(WaterColorUniform, ToGodot(color));
+        if (deep is { } floor) material.SetShaderParameter(DeepColorUniform, ToGodot(floor));
         if (flow != Vector2.Zero) material.SetShaderParameter(FlowVelocityUniform, flow);
         if (flowTexture != null)
         {
@@ -304,6 +325,7 @@ public static class MapMaterials
         return material;
     }
 
+    private const string DeepColorUniform = "deep_color";
     private const string FlowTextureUniform = "flow_texture";
     private const string FlowStrengthUniform = "flow_strength";
     public const string FlowVelocityUniform = "flow_velocity";

@@ -34,6 +34,9 @@ public partial class ShotCue : StageCue
     /// sits higher in the frame, clear of the dialogue box.</summary>
     [Export] public Vector2 Shift { get; set; }
 
+    /// <summary>Metres from the camera past which the view is out of focus. Zero keeps all of it sharp.</summary>
+    [Export] public float BlurPast { get; set; }
+
     /// <summary>Blend time from the shot before. Zero cuts.</summary>
     [Export] public float Seconds { get; set; } = 1.5f;
 
@@ -41,7 +44,11 @@ public partial class ShotCue : StageCue
 
     [Export] public Tween.EaseType Ease { get; set; } = Tween.EaseType.InOut;
 
-    public override Task Play(CutsceneSet set) => set.Camera.Blend(ShotOn(set), Seconds, Transition, Ease);
+    public override Task Play(CutsceneSet set)
+    {
+        set.Camera.BlurPast(BlurPast);
+        return set.Camera.Blend(ShotOn(set), Seconds, Transition, Ease);
+    }
 
     /// <summary>The shot this cue frames on <paramref name="set"/>.</summary>
     public CameraShot ShotOn(CutsceneSet set)

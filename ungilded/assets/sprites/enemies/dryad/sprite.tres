@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=61 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/idle_1.png" id="idle_1"]
@@ -47,6 +47,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/hurt_8.png" id="hurt_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/oak_1.png" id="oak_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/oak_2.png" id="oak_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/oak_3.png" id="oak_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/oak_4.png" id="oak_4"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/unoak_1.png" id="unoak_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/unoak_2.png" id="unoak_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/unoak_3.png" id="unoak_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/unoak_4.png" id="unoak_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dryad/unoak_5.png" id="unoak_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -113,11 +123,48 @@ animations = [{
 "loop": true,
 "name": &"rest",
 "speed": 8.0
+}, {
+"frames": [
+{"duration": 1.4, "texture": ExtResource("oak_1")},
+{"duration": 1.4, "texture": ExtResource("oak_2")},
+{"duration": 1.6, "texture": ExtResource("oak_3")},
+{"duration": 2.0, "texture": ExtResource("oak_4")}
+],
+"loop": false,
+"name": &"oak",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.6, "texture": ExtResource("unoak_1")},
+{"duration": 1.2, "texture": ExtResource("unoak_2")},
+{"duration": 1.4, "texture": ExtResource("unoak_3")},
+{"duration": 1.2, "texture": ExtResource("unoak_4")},
+{"duration": 0.4, "texture": ExtResource("unoak_5")}
+],
+"loop": false,
+"name": &"unoak",
+"speed": 10.0
 }]
+
+[sub_resource type="Resource" id="Clip_oak"]
+script = ExtResource("clip_script")
+Keys = Array[String](["tree-meld"])
+Animation = &"oak"
+HoldSeconds = 1.5
+OutInFront = 1.0
+ImpactFrame = 3
+
+[sub_resource type="Resource" id="Clip_unoak"]
+script = ExtResource("clip_script")
+Keys = Array[String](["end/meld", "leave-tree"])
+Animation = &"unoak"
+OutInFront = 1.0
+ImpactFrame = 0
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_oak"), SubResource("Clip_unoak")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WardTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WardTalks.cs" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="2_entry"]
+[ext_resource type="Resource" path="res://assets/story/ward/mother_later.tres" id="mother_later"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_entry")
+After = "ward_5b_mended"
+Sequence = ExtResource("mother_later")
+
+[resource]
+script = ExtResource("1_talks")
+Entries = Array[ExtResource("2_entry")]([SubResource("e1")])

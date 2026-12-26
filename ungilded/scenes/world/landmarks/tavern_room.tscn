@@ -1,0 +1,460 @@
+[gd_scene format=3]
+
+; The Father's tavern by day, as a walking map. Written by tools/art/lower_ward/rooms/make_tavern.py: change the table there.
+
+[ext_resource type="PackedScene" path="res://assets/models/props/ladder.glb" id="ladder"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ladder_top.glb" id="ladder_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_in_floor.res" id="tavern_in_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_in_north.res" id="tavern_in_north"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_in_west.res" id="tavern_in_west"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_in_east.res" id="tavern_in_east"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tavern_in_beams.res" id="tavern_in_beams"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door_frame.res" id="story/tavern_door_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door_arch.res" id="story/tavern_door_arch"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door.res" id="story/tavern_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_window.res" id="story/tavern_window"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_bar.res" id="story/tavern_bar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_shelf.res" id="story/tavern_shelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_hearth.res" id="story/tavern_hearth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_table.res" id="story/tavern_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_bench.res" id="story/tavern_bench"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_stool.res" id="story/tavern_stool"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_barrel_table.res" id="story/tavern_barrel_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_barrel_stack.res" id="../room_cuts/rooms_rooms_barrel_stack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_crate.res" id="../room_cuts/rooms_rooms_crate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_barrel.res" id="../room_cuts/rooms_rooms_barrel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lantern.res" id="story/tavern_lantern"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lantern_short.res" id="story/tavern_lantern_short"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/candle.res" id="story/candle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/bottle.res" id="story/bottle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tankard.res" id="story/tankard"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loaf.res" id="loaf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bowl_set.res" id="bowl_set"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="basket_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/mug_a.res" id="mug_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="broom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/onion_string.res" id="onion_string"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/herb_bundle_a.res" id="herb_bundle_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="sack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/wood_stack.res" id="wood_stack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladle_bucket.res" id="ladle_bucket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="rope_coil"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/pegs_clothes.res" id="pegs_clothes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/kettle.res" id="kettle"]
+[ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]
+[ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
+
+[sub_resource type="BoxShape3D" id="inside"]
+size = Vector3(10, 3, 8)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="dark0"]
+material = SubResource("dark")
+size = Vector2(130, 60)
+
+[sub_resource type="PlaneMesh" id="dark1"]
+material = SubResource("dark")
+size = Vector2(130, 60)
+
+[sub_resource type="PlaneMesh" id="dark2"]
+material = SubResource("dark")
+size = Vector2(60, 8)
+
+[sub_resource type="PlaneMesh" id="dark3"]
+material = SubResource("dark")
+size = Vector2(60, 8)
+
+[node name="Tavern" type="Node3D"]
+
+[node name="wall_n" type="Node3D" parent="."]
+
+[node name="wall_e" type="Node3D" parent="."]
+
+[node name="wall_w" type="Node3D" parent="."]
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Walls" type="Node3D" parent="." node_paths=PackedStringArray("Houses", "Zones")]
+script = ExtResource("cutaway")
+Houses = [NodePath("Cut_wall_n"), NodePath("Cut_wall_e"), NodePath("Cut_wall_w")]
+Zones = [NodePath("../Inside")]
+Overhang = 0.0
+
+[node name="Cut_wall_n" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24)
+script = ExtResource("cut")
+Size = Vector3(10, 2.2, 0.24)
+Floors = [NodePath("Foot"), NodePath("../../wall_n")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_n"]
+
+[node name="Cut_wall_e" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 8)
+Floors = [NodePath("Foot"), NodePath("../../wall_e")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_e"]
+
+[node name="Cut_wall_w" type="Node3D" parent="Walls" node_paths=PackedStringArray("Floors", "Lids")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
+script = ExtResource("cut")
+Size = Vector3(0.24, 2.2, 8)
+Floors = [NodePath("Foot"), NodePath("../../wall_w")]
+Lids = [NodePath("Foot"), NodePath("Foot")]
+Tops = PackedFloat32Array(0, 2.2)
+
+[node name="Foot" type="Node3D" parent="Walls/Cut_wall_w"]
+
+[node name="Inside" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 4)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Inside"]
+shape = SubResource("inside")
+
+[node name="TavernInFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("tavern_in_floor")
+
+[node name="TavernInNorth" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("tavern_in_north")
+
+[node name="TavernInWest" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("tavern_in_west")
+
+[node name="TavernInEast" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("tavern_in_east")
+
+[node name="TavernInBeams" type="MeshInstance3D" parent="wall_n" groups=["overhead_part"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("tavern_in_beams")
+
+[node name="TavernDoorFrame" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 0)
+mesh = ExtResource("story/tavern_door_frame")
+
+[node name="TavernDoorArch" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, 1, 0, -0.02)
+mesh = ExtResource("story/tavern_door_arch")
+
+[node name="TavernDoorArch2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, 2.4, 0, -0.02)
+mesh = ExtResource("story/tavern_door_arch")
+
+[node name="TavernDoor" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -0.02, 0, 5.3)
+mesh = ExtResource("story/tavern_door")
+
+[node name="TavernWindow" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.8438, 0)
+mesh = ExtResource("story/tavern_window")
+
+[node name="TavernBar" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 2.3)
+mesh = ExtResource("story/tavern_bar")
+
+[node name="TavernShelf" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 0.02)
+mesh = ExtResource("story/tavern_shelf")
+
+[node name="TavernShelf2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, 0.02)
+mesh = ExtResource("story/tavern_shelf")
+
+[node name="TavernHearth" type="MeshInstance3D" parent="wall_e"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 4.6)
+mesh = ExtResource("story/tavern_hearth")
+
+[node name="TavernTable" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9986, 0, -0.05234, 0, 1, 0, 0.05234, 0, 0.9986, 7.9, 0, 4.8)
+mesh = ExtResource("story/tavern_table")
+
+[node name="TavernBench" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9994, 0, 0.0349, 0, 1, 0, -0.0349, 0, 0.9994, 7.9, 0, 4.2)
+mesh = ExtResource("story/tavern_bench")
+
+[node name="TavernBench2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9962, 0, -0.08716, 0, 1, 0, 0.08716, 0, 0.9962, 7.95, 0, 5.42)
+mesh = ExtResource("story/tavern_bench")
+
+[node name="TavernTable2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9925, 0, 0.1219, 0, 1, 0, -0.1219, 0, 0.9925, 1.55, 0, 6.9)
+mesh = ExtResource("story/tavern_table")
+
+[node name="TavernBench3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9976, 0, 0.06976, 0, 1, 0, -0.06976, 0, 0.9976, 1.5, 0, 6.3)
+mesh = ExtResource("story/tavern_bench")
+
+[node name="TavernStool" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 7.62)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernStool2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.81, 0, 4.8)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernStool3" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.99, 0, 4.85)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernBarrelTable" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7.2)
+mesh = ExtResource("story/tavern_barrel_table")
+
+[node name="TavernStool4" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0, 7.35)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernStool5" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 7)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernStool6" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2.98)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="TavernStool7" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 3)
+mesh = ExtResource("story/tavern_stool")
+
+[node name="RoomCutsRoomsRoomsBarrelStack" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, 1)
+mesh = ExtResource("../room_cuts/rooms_rooms_barrel_stack")
+
+[node name="RoomCutsRoomsRoomsCrate" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0.45, 0, 7.55)
+mesh = ExtResource("../room_cuts/rooms_rooms_crate")
+
+[node name="RoomCutsRoomsRoomsBarrel" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0.45)
+mesh = ExtResource("../room_cuts/rooms_rooms_barrel")
+
+[node name="TavernLantern" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 2.55, 2.55)
+mesh = ExtResource("story/tavern_lantern")
+
+[node name="TavernLantern2" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.55, 2.55)
+mesh = ExtResource("story/tavern_lantern")
+
+[node name="TavernLanternShort" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.51, 4.7)
+mesh = ExtResource("story/tavern_lantern_short")
+
+[node name="Candle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0.68, 2.45)
+mesh = ExtResource("story/candle")
+
+[node name="Candle2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62, 0.5, 7.24)
+mesh = ExtResource("story/candle")
+
+[node name="Bottle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99, 0.68, 2.04)
+mesh = ExtResource("story/bottle")
+
+[node name="Tankard" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 6.05, 0.68, 2.19)
+mesh = ExtResource("story/tankard")
+
+[node name="Tankard2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.5, 6.72)
+mesh = ExtResource("story/tankard")
+
+[node name="Bread" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 6.9, 0.68, 2.3)
+mesh = ExtResource("loaf")
+
+[node name="Bowls" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 8.1, 0.5, 4.75)
+mesh = ExtResource("bowl_set")
+
+[node name="Basket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 8.5, 0.68, 2.25)
+mesh = ExtResource("basket_a")
+
+[node name="Mug" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 7.5, 0.5, 4.9)
+mesh = ExtResource("mug_a")
+
+[node name="Broom" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, -0.1564, 0.9877, 0, 0.9877, 0.1564, -1, -9.579e-18, 6.048e-17, 0.12, 0, 3.6)
+mesh = ExtResource("broom")
+
+[node name="Onions" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 0.12)
+mesh = ExtResource("onion_string")
+
+[node name="Herbs" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 2, 0.12)
+mesh = ExtResource("herb_bundle_a")
+
+[node name="Sack1" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.4, 0, 6)
+mesh = ExtResource("sack_a")
+
+[node name="Wood" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 9.55, 0, 6.35)
+mesh = ExtResource("wood_stack")
+
+[node name="Bucket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 9, 0, 0.35)
+mesh = ExtResource("ladle_bucket")
+
+[node name="Rope" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.02, 1.5, 6.6)
+mesh = ExtResource("rope_coil")
+
+[node name="Pegs" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.02, 1.5, 3.7)
+mesh = ExtResource("pegs_clothes")
+
+[node name="Kettle" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 5.2, 0.62, 0.45)
+mesh = ExtResource("kettle")
+
+[node name="DoorBeam" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.9999, 0.005484, -0.01025, 0, 0.8818, 0.4716, 0.01163, 0.4716, -0.8817, 1.7, 2.3, -1.7)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 24
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+light_cull_mask = 4294967293
+spot_range = 9
+spot_angle = 34
+spot_angle_attenuation = 0.8
+
+[node name="DoorGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, 1)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 2.4
+light_specular = 0.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="WindowBeam" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.9986, 0.02804, -0.04446, 0, 0.8458, 0.5335, 0.05256, 0.5327, -0.8447, 3.5, 2.4, -1.4)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 16
+light_specular = 0.0
+light_cull_mask = 4294967293
+spot_range = 8
+spot_angle = 24
+spot_angle_attenuation = 0.8
+
+[node name="WindowGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.2, 0.7)
+light_color = Color(0.8, 0.84, 0.9, 1)
+light_energy = 1.6
+light_specular = 0.0
+omni_range = 4
+omni_attenuation = 1.2
+
+[node name="Lamp1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 2, 2.85)
+light_color = Color(1, 0.773, 0.549, 1)
+light_energy = 0.6
+light_specular = 0.0
+omni_range = 6
+omni_attenuation = 1.2
+
+[node name="Lamp2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2, 2.85)
+light_color = Color(1, 0.773, 0.549, 1)
+light_energy = 0.9
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 6
+omni_attenuation = 1.2
+
+[node name="Lamp3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.98, 4.7)
+light_color = Color(1, 0.773, 0.549, 1)
+light_energy = 1.3
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="Fire" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.6, 4.6)
+light_color = Color(1, 0.545, 0.275, 1)
+light_energy = 2.4
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="BarrelCandle" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62, 0.95, 7.2)
+light_color = Color(1, 0.773, 0.549, 1)
+light_energy = 1
+light_specular = 0.0
+omni_range = 3.4
+omni_attenuation = 1.2
+
+[node name="Surround" type="Node3D" parent="."]
+
+[node name="Dark1" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.005, -30)
+mesh = SubResource("dark0")
+cast_shadow = 0
+
+[node name="Dark2" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.005, 38)
+mesh = SubResource("dark1")
+cast_shadow = 0
+
+[node name="Dark3" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -0.005, 4)
+mesh = SubResource("dark2")
+cast_shadow = 0
+
+[node name="Dark4" type="MeshInstance3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.005, 4)
+mesh = SubResource("dark3")
+cast_shadow = 0
+
+[node name="RoomAmbient" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 4)
+blend_distance = 0.0
+intensity = 0.0
+size = Vector3(10.5, 5, 8.5)
+interior = true
+cull_mask = 0
+ambient_mode = 2
+ambient_color = Color(0.68, 0.63, 0.58, 1)
+ambient_color_energy = 1.05
+
+[node name="Ladder" parent="wall_w" instance=ExtResource("ladder")]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.03, 0, 2.5)
+
+[node name="Ladder_Top" parent="wall_w" instance=ExtResource("ladder_top")]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 0.03, 1.7, 2.5)

@@ -38,15 +38,16 @@ public sealed partial class CombatLogSentence
             int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value) with { IsSave = true, DcMasked = true };
 
     /// <summary>A creature's save against an ability: its roll, then the damage that follows on the same line.</summary>
-    private bool RolledSave(string text)
+    private bool RolledSave(string text, CombatRoll? named)
     {
         if (SaveRoll.Match(text) is not { Success: true } save || _format.Name(save.Groups["who"].Value) == null) return false;
         string who = save.Groups["who"].Value;
         var line = Line(who);
         line.Saved = true;
         Say(line.Units, who, "rolls");
-        line.Units.Add(RollUnit(CheckRoll($"{save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
-            int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value)));
+        var roll = CheckRoll($"{save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
+            int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value);
+        line.Units.Add(RollUnit(named == null ? roll : roll with { Modifiers = named.Modifiers, Breakdown = named.Breakdown }));
         return true;
     }
 }

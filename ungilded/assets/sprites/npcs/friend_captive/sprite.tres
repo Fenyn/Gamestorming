@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/npcs/friend_captive/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+Frames = ExtResource("2_frames")
+IdleAnimation = &"stand"
+MoveAnimation = &"walk"
+EaseIdleAnimation = &"stand"
+EaseMoveAnimation = &"walk"
+EaseMoveSpeed = 0.73
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 52.0
+FacesRight = true
+DownedAnimation = &"downed"
+DownedAwakeAnimation = &"awake"
+RiseAnimation = &"rise"
+FaceRect = Rect2i(50, 40, 19, 19)

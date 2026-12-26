@@ -135,6 +135,11 @@ const LOOK_WEIGHT: Dictionary = {
 	"spurt": {"beats": [[0.2, 0.3]], "flash_seconds": 0.05, "flash": 0.6, "hold": 0.05, "hold_at": 0.2},
 	"snakebites": {"beats": [[0.03, 0.15], [0.13, 0.15], [0.23, 0.2]], "flash_seconds": 0.04, "flash": 0.55},
 	"pus": {"beats": [[0.06, 0.3]], "flash_seconds": 0.05, "flash": 0.45},
+	# Mounts, lurkers and water beasts, from lairs.gd
+	"buck_off": {"beats": [[0.01, 0.28], [0.27, 0.34]]}, "wing_stair": {"veil": 0.25}, "grave_steed": {"beats": [[0.03, 0.08], [0.25, 0.14], [0.45, 0.28]], "veil": 0.55},
+	"ice_shaped": {"beats": [[0.28, 0.3], [0.42, 0.24]], "veil": 0.4}, "undertow": {"beats": [[0.1, 0.15], [1.0, 0.3]], "veil": 0.4}, "web_line": {},
+	"heap_wakes": {"beats": [[0.03, 0.35], [0.15, 0.2]], "veil": 0.3}, "bark_closes": {"veil": 0.25}, "stone_closes": {"beats": [[0.45, 0.12]]},
+	"tarantula_grip": {"beats": [[0.05, 0.4]], "flash_seconds": 0.07, "flash": 0.8, "veil": 0.35, "hold": 0.07, "hold_at": 0.06, "shove": 0.1},
 	"sidestep": {}, "insight": {"flash_seconds": 0.06, "flash": 0.3, "veil": 0.35}, "cover": {"flash_seconds": 0.05, "flash": 0.25},
 	"plating": {"beats": [[0.2, 0.35]], "flash_seconds": 0.05, "flash": 0.7, "hold": 0.07, "hold_at": 0.2},
 	"shed": {"beats": [[0.0, 0.3]], "flash_seconds": 0.05, "flash": 0.6, "hold": 0.05},
@@ -444,11 +449,11 @@ func _initialize() -> void:
 static func scene_name(name: String) -> String:
 	return name.replace("+", "-2").replace(":", "-").replace("@", "-")
 
-## --only=extra- writes just the scenes whose names start with that. The tables are always written whole.
+## --only=extra-,feat-buck writes just the scenes whose names start with one of those. The tables are always written whole.
 func wanted(name: String) -> bool:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--only="):
-			return name.begins_with(arg.get_slice("=", 1))
+			return Array(arg.get_slice("=", 1).split(",")).any(func(start: String) -> bool: return name.begins_with(start))
 	return true
 
 func save_look(name: String, look: Dictionary) -> void:

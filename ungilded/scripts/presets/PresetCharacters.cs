@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ungilded.Data;
+using Ungilded.Freeplay;
 using PF2e.CharacterComponents;
 using PF2e.Classes;
 using PF2e.Core;
@@ -360,6 +361,7 @@ public static partial class PresetCharacters
             TrainedSkills = spec.ExtraTrainedSkills ?? Array.Empty<Skill>(),
             ConfigureSpellcasting = spec.BeforeFeatures,
         });
+        FreeplaySize.Apply(character, spec.Id);
 
         // --- Level up (replays the combo's scripted choices, incl. Free Archetype feats) ---
         if (level >= 2)

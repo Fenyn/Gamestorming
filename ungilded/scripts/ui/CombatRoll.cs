@@ -61,6 +61,9 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
     /// <summary>False when the engine kept only the result: a save against a spell.</summary>
     public bool HasDie { get; init; } = true;
 
+    /// <summary>A spell that needs no roll, and what it did: "Healed".</summary>
+    public string? Word { get; init; }
+
     /// <summary>Who the roll is between and what it is for.</summary>
     public RollCard Card { get; init; } = RollCard.None;
 
@@ -122,7 +125,7 @@ public sealed record CombatRoll(string Prefix, int Die, string Modifiers, int To
     public string Outcome => DegreeWords.Full(Degree, IsAttack);
 
     /// <summary>The outcome word after a total in the log: "28 Crit", "17 Success".</summary>
-    public string OutcomeWord => DegreeWords.Short(Degree, IsAttack);
+    public string OutcomeWord => Word ?? DegreeWords.Short(Degree, IsAttack);
 
     public static CombatRoll? Parse(string message)
     {

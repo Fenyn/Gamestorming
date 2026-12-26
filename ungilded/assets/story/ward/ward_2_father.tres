@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="5_hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
+
+[sub_resource type="Resource" id="offer"]
+script = ExtResource("5_hold")
+Actor = &"player"
+Pose = &"offer_loaf"
+Stays = true
+
+[sub_resource type="Resource" id="to_him"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"loaf"
+Then = Array[ExtResource("3_cue")]([SubResource("offer")])
+Wait = true
+
+[sub_resource type="Resource" id="face_father_player"]
+script = ExtResource("4_face")
+Actor = &"father"
+Toward = &"player"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Good morning, Father. I have brought you some breakfast."
+StageCues = Array[ExtResource("3_cue")]([SubResource("to_him"), SubResource("face_father_player")])
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "Morning already?"
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Indeed, Father. You had best eat, before Mother comes down here herself."
+Emotion = 3
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "I suppose I could take a short rest. Come, join me."
+
+[sub_resource type="Resource" id="break"]
+script = ExtResource("5_hold")
+Actor = &"father"
+Pose = &"break_loaf"
+Seconds = 3.2
+Wait = true
+
+[sub_resource type="Resource" id="take"]
+script = ExtResource("5_hold")
+Actor = &"player"
+Pose = &"take_half"
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "You have given me the bigger half again."
+StageCues = Array[ExtResource("3_cue")]([SubResource("break"), SubResource("take")])
+
+[sub_resource type="Resource" id="l06"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "You are still growing. You need it."
+
+[sub_resource type="Resource" id="l07"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "I have just finished mending this lantern. Carry it to the Cleric for me, and tell him he owes me nothing."
+
+[sub_resource type="Resource" id="l08"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Gladly, Father."
+Emotion = 3
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_2_father"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08")])

@@ -131,7 +131,7 @@ Id = &"key"
 Sprite = SubResource("seeker_key")
 TakenBy = "s6_key"
 GlintAt = Vector2(-29.5, -23)
-Label = "Iron key"
+Label = "Iron Key"
 
 [sub_resource type="Resource" id="seeker_letter"]
 script = ExtResource("decor")

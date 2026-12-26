@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/npcs/bite/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+Frames = ExtResource("2_frames")
+IdleAnimation = &"lunge"
+MoveAnimation = &"lunge"
+EaseIdleAnimation = &"lunge"
+EaseMoveAnimation = &"lunge"
+EaseMoveSpeed = 1.6
+PixelSize = 0.02
+FootMarginPixels = 6.0
+GroundAnchorX = 80.0
+FacesRight = true
+HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"bite_run": PackedVector2Array(96, 58, 97, 58, 98, 59, 99, 60, 100, 62, 103, 65, 106, 68, 111, 72, 118, 74, 124, 75, 128, 75, 125, 75, 119, 75, 123, 73, 128, 71, 130, 70, 126, 73, 123, 74, 123, 74, 123, 73, 121, 73, 119, 73, 119, 74, 122, 73, 127, 68, 124, 70, 120, 72, 119, 73, 120, 74, 125, 74, 128, 67, 124, 66, 120, 72, 118, 74, 119, 75, 121, 75, 124, 75, 127, 75, 131, 72, 133, 68, 134, 65, 134, 64, 133, 65, 135, 66, 135, 69, 135, 71, 136, 73, 138, 74, 140, 75, 142, 76, 144, 76, 147, 75, 147, 74, 148, 72, 148, 69, 149, 69, 152, 69, 156, 70, 159, 70, 164, 71, 168, 72, 172, 71, 176, 70, 180, 69, 184, 68, 188, 67)
+})
+HandBehindPictures = Dictionary[StringName, PackedInt32Array]({
+&"bite_run": PackedInt32Array(56, 57)
+})

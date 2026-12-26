@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="StoryCast" format=3]
+
+; Who draws each person in the court, tavern, back room and cell, and the joined pictures (kiss, the two hugs, the three holds, help_up).
+; Folders: change a row to a new folder and every scene follows. While a folder has no sprite.tres, StandIns draws the person,
+; and a joined picture does not show. WalkSpeeds: people whose folder other scenes use too; here they walk with the clip "walk"
+; at that many metres per second once their folder has it. StandClips and WalkClips: the Guard comes in with the blade put away.
+
+[ext_resource type="Script" path="res://scripts/story/cutscene/StoryCast.cs" id="1_cast"]
+
+[resource]
+script = ExtResource("1_cast")
+Folders = Dictionary[StringName, String]({
+&"player_bound": "res://assets/sprites/npcs/player_bound",
+&"player_chained": "res://assets/sprites/npcs/player_chained",
+&"friend_captive": "res://assets/sprites/npcs/friend_captive",
+&"father": "res://assets/sprites/npcs/father",
+&"father_dead": "res://assets/sprites/npcs/father_dead",
+&"mother": "res://assets/sprites/npcs/mother",
+&"magistrate": "res://assets/sprites/npcs/magistrate",
+&"cleric": "res://assets/sprites/npcs/cleric",
+&"stranger": "res://assets/sprites/npcs/stranger",
+&"guard": "res://assets/sprites/npcs/garrison_falchion",
+&"guard_two": "res://assets/sprites/npcs/garrison_captain",
+&"patron_one": "res://assets/sprites/npcs/townsfolk_1",
+&"patron_two": "res://assets/sprites/npcs/townsfolk_2",
+&"patron_three": "res://assets/sprites/npcs/townsfolk_3",
+&"patron_four": "res://assets/sprites/npcs/townsfolk_1",
+&"patron_five": "res://assets/sprites/npcs/townsfolk_2",
+&"kiss": "res://assets/sprites/npcs/kiss",
+&"hug_cleric": "res://assets/sprites/npcs/hug_cleric",
+&"hug_player": "res://assets/sprites/npcs/hug_player",
+&"hold_mother": "res://assets/sprites/npcs/hold_mother",
+&"hold_player": "res://assets/sprites/npcs/hold_player",
+&"mother_player": "res://assets/sprites/npcs/mother_player",
+&"help_up": "res://assets/sprites/npcs/help_up",
+&"shove_in": "res://assets/sprites/npcs/shove_in",
+&"clerk": "res://assets/sprites/npcs/court_clerk",
+&"post_one": "res://assets/sprites/npcs/garrison_halberd",
+&"post_two": "res://assets/sprites/npcs/garrison_halberd_2"
+})
+StandIns = Dictionary[StringName, String]({
+&"player_bound": "res://assets/sprites/heroes/player_prologue",
+&"player_chained": "res://assets/sprites/heroes/player_prologue",
+&"friend_captive": "res://assets/sprites/heroes/friend_v3",
+&"father": "res://assets/sprites/heroes/josen",
+&"father_dead": "res://assets/sprites/heroes/josen",
+&"mother": "res://assets/sprites/heroes/hilde",
+&"magistrate": "res://assets/sprites/heroes/fenwick",
+&"cleric": "res://assets/sprites/heroes/oskar",
+&"stranger": "res://assets/sprites/heroes/raven",
+&"guard": "res://assets/sprites/heroes/garran",
+&"guard_two": "res://assets/sprites/heroes/garran",
+&"clerk": "res://assets/sprites/heroes/josen"
+})
+WalkSpeeds = Dictionary[StringName, float]({
+&"guard": 0.98,
+&"guard_two": 1.08,
+&"patron_one": 1.07,
+&"patron_two": 1.12,
+&"patron_three": 1.38,
+&"post_one": 1.13,
+&"post_two": 1.13
+})
+StandClips = Dictionary[StringName, StringName]({
+&"guard": &"stand_sheathed",
+&"guard_two": &"stand_sheathed"
+})
+WalkClips = Dictionary[StringName, StringName]({
+&"guard": &"walk_sheathed",
+&"guard_two": &"walk_sheathed"
+})

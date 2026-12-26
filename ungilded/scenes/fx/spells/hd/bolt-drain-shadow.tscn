@@ -493,7 +493,7 @@ _data = {
 &"play": SubResource("Animation_y4xow")
 }
 
-[node name="DrainShadowBolt" type="Node3D" unique_id=1284948503 node_paths=PackedStringArray("Animation")]
+[node name="DrainShadowBolt" type="Node3D" unique_id=425117889 node_paths=PackedStringArray("Animation")]
 script = ExtResource("1_gkemf")
 Heads = Array[NodePath]([NodePath("Effect/Head0"), NodePath("Effect/Head1"), NodePath("Effect/Head2"), NodePath("Effect/Head3"), NodePath("Effect/Head4")])
 Animation = NodePath("Effect/LayersAnim")
@@ -502,17 +502,17 @@ MetresPerSecond = 8.0
 MinSeconds = 0.35
 MaxSeconds = 0.7
 
-[node name="Effect" type="Node3D" parent="." unique_id=1717387193]
+[node name="Effect" type="Node3D" parent="." unique_id=1943679020]
 
-[node name="Head0" type="Node3D" parent="Effect" unique_id=1084943722]
+[node name="Head0" type="Node3D" parent="Effect" unique_id=251756097]
 
-[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=749694123]
+[node name="Head0Core" type="MeshInstance3D" parent="Effect/Head0" unique_id=951515699]
 material_override = SubResource("ShaderMaterial_dh1aj")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_hl7lj")
 
-[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=1146598287]
+[node name="Head0Clot" type="GPUParticles3D" parent="Effect/Head0" unique_id=580153613]
 material_override = SubResource("ShaderMaterial_jkqfk")
 emitting = false
 amount = 36
@@ -526,15 +526,15 @@ draw_pass_1 = SubResource("QuadMesh_vbaii")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head1" type="Node3D" parent="Effect" unique_id=682596277]
+[node name="Head1" type="Node3D" parent="Effect" unique_id=683668958]
 
-[node name="Head1Core" type="MeshInstance3D" parent="Effect/Head1" unique_id=1170287483]
+[node name="Head1Core" type="MeshInstance3D" parent="Effect/Head1" unique_id=1756675056]
 material_override = SubResource("ShaderMaterial_oghk7")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_2xskc")
 
-[node name="Head1Clot" type="GPUParticles3D" parent="Effect/Head1" unique_id=1264730246]
+[node name="Head1Clot" type="GPUParticles3D" parent="Effect/Head1" unique_id=894720259]
 material_override = SubResource("ShaderMaterial_3vh7b")
 emitting = false
 amount = 36
@@ -548,15 +548,15 @@ draw_pass_1 = SubResource("QuadMesh_qhwu1")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head2" type="Node3D" parent="Effect" unique_id=784204001]
+[node name="Head2" type="Node3D" parent="Effect" unique_id=2032663158]
 
-[node name="Head2Core" type="MeshInstance3D" parent="Effect/Head2" unique_id=605930243]
+[node name="Head2Core" type="MeshInstance3D" parent="Effect/Head2" unique_id=1116210841]
 material_override = SubResource("ShaderMaterial_ouf6d")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_sjrgk")
 
-[node name="Head2Clot" type="GPUParticles3D" parent="Effect/Head2" unique_id=414818194]
+[node name="Head2Clot" type="GPUParticles3D" parent="Effect/Head2" unique_id=192018978]
 material_override = SubResource("ShaderMaterial_urdq1")
 emitting = false
 amount = 36
@@ -570,15 +570,15 @@ draw_pass_1 = SubResource("QuadMesh_wkn5v")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head3" type="Node3D" parent="Effect" unique_id=340601491]
+[node name="Head3" type="Node3D" parent="Effect" unique_id=655217128]
 
-[node name="Head3Core" type="MeshInstance3D" parent="Effect/Head3" unique_id=1853833895]
+[node name="Head3Core" type="MeshInstance3D" parent="Effect/Head3" unique_id=774066390]
 material_override = SubResource("ShaderMaterial_m2jyd")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_0i7qq")
 
-[node name="Head3Clot" type="GPUParticles3D" parent="Effect/Head3" unique_id=1048442592]
+[node name="Head3Clot" type="GPUParticles3D" parent="Effect/Head3" unique_id=1407664405]
 material_override = SubResource("ShaderMaterial_x73am")
 emitting = false
 amount = 36
@@ -592,15 +592,15 @@ draw_pass_1 = SubResource("QuadMesh_spwv4")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="Head4" type="Node3D" parent="Effect" unique_id=231842728]
+[node name="Head4" type="Node3D" parent="Effect" unique_id=2071174177]
 
-[node name="Head4Core" type="MeshInstance3D" parent="Effect/Head4" unique_id=1105722245]
+[node name="Head4Core" type="MeshInstance3D" parent="Effect/Head4" unique_id=857324973]
 material_override = SubResource("ShaderMaterial_g46fk")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_xqlbr")
 
-[node name="Head4Clot" type="GPUParticles3D" parent="Effect/Head4" unique_id=1596673456]
+[node name="Head4Clot" type="GPUParticles3D" parent="Effect/Head4" unique_id=453360763]
 material_override = SubResource("ShaderMaterial_wtuiy")
 emitting = false
 amount = 36
@@ -614,5 +614,5 @@ draw_pass_1 = SubResource("QuadMesh_scxqs")
 metadata/timeline_emitter = true
 metadata/world = true
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=10491535]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2019320140]
 libraries/ = SubResource("AnimationLibrary_ovgqi")

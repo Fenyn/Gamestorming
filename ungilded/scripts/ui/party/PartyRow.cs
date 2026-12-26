@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using Godot;
 
 namespace Ungilded.UI;
@@ -10,24 +10,36 @@ public partial class PartyRow : Button
     /// <summary>Theme variation of the row; the lit, dim and lit dim looks add their own ending.</summary>
     [Export] public string Look { get; set; } = "";
 
-    private Label _count = null!;
-    private bool _lit, _dim;
+    private Label? _count;
+    private CanvasItem? _mark;
+    private bool _lit, _dim, _built;
 
     public bool Lit { get => _lit; set { _lit = value; Paint(); } }
     public bool Dim { get => _dim; set { _dim = value; Paint(); } }
-    public string CountText { get => _count.Text; set => _count.Text = value; }
+    public string CountText { get => _count?.Text ?? ""; set { if (_count != null) _count.Text = value; } }
+
+    /// <summary>The gold mark for something that waits on the page behind the row.</summary>
+    public bool Marked { get => _mark?.Visible == true; set { if (_mark != null) _mark.Visible = value; } }
+
+    /// <summary>The words that change colour with the row, and the look each starts from.</summary>
+    protected virtual IEnumerable<(Label Label, string Look)> Words
+    {
+        get { if (_count != null) yield return (_count, ThemeNames.PartyCount); }
+    }
 
     public override void _Ready()
     {
-        _count = GetNode<Label>("%Count");
+        _count = GetNodeOrNull<Label>("%Count");
+        _mark = GetNodeOrNull<CanvasItem>("%Mark");
+        _built = true;
         Paint();
     }
 
-    private void Paint()
+    protected virtual void Paint()
     {
-        if (_count == null) return;
+        if (!_built) return;
         string ending = (_lit ? "Lit" : "") + (_dim ? "Dim" : "");
         ThemeTypeVariation = Look + ending;
-        _count.ThemeTypeVariation = ThemeNames.PartyCount + ending;
+        foreach (var (label, look) in Words) label.ThemeTypeVariation = look + ending;
     }
 }

@@ -1,4 +1,5 @@
 using Godot;
+using Ungilded.Content;
 using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
 
@@ -15,7 +16,7 @@ namespace Ungilded.World;
 /// </summary>
 public partial class FieldRoamer
 {
-    private enum State { Rest, Walk, Alert, Chase }
+    private enum State { Rest, Walk, Alert, Chase, Watch, Sleep, Wake, Settle }
 
     private State _state = State.Rest;
     private float _rest;
@@ -39,13 +40,18 @@ public partial class FieldRoamer
             return;
         }
 
-        if (_state is (State.Rest or State.Walk) && _startle <= 0f && LeaderInSight(NoticeMetres)) BeginAlert();
+        if (_startle <= 0f) Notice();
 
         switch (_state)
         {
             case State.Rest:
                 Speed = 0f;
                 _rest -= dt;
+                if (Sleeps && _rest <= 0f)
+                {
+                    GoToSleep();
+                    break;
+                }
                 if (_rest <= 0f && PickWander(out _target)) _state = State.Walk;
                 else if (_rest <= 0f) _rest = RestSeconds * 0.5f;
                 break;
@@ -59,10 +65,14 @@ public partial class FieldRoamer
             case State.Chase:
                 if (Leader == null || !LeaderInSight(LoseMetres))
                 {
-                    BeginRest();
+                    if (Temper.Nature != RoamerNature.Hunts && LeaderNear(WarnMetres + CalmMetres)) BeginWatch();
+                    else BeginRest();
                     break;
                 }
                 StepToward(Leader.GlobalPosition, ChaseSpeed, dt);
+                break;
+            case State.Watch:
+                Watch(dt);
                 break;
         }
         SetMoving(_state is State.Walk or State.Chase);
@@ -71,11 +81,14 @@ public partial class FieldRoamer
     /// <summary>Stop where it stands, turn to the leader and show the alert emote.</summary>
     private void BeginAlert()
     {
+        bool hangs = Asleep && Perch != null;
         _state = State.Alert;
+        if (hangs) LetGo();
+        else Pose("");
         _alert = AlertSeconds;
         Speed = 0f;
         SetMoving(false);
-        if (Leader != null) Face(Leader.GlobalPosition - GlobalPosition);
+        if (Leader != null && !hangs) Face(Leader.GlobalPosition - GlobalPosition);
         _actor?.ShowEmote(AlertEmote, AlertEmoteHold);
         Alerts++;
         Alerted?.Invoke(this);
@@ -140,11 +153,14 @@ public partial class FieldRoamer
 
     private bool LeaderInSight(float within)
     {
+        return LeaderNear(within) && LineOpen(GlobalPosition, Leader!.GlobalPosition);
+    }
+
+    private bool LeaderNear(float within)
+    {
         if (Leader == null) return false;
-        var here = GlobalPosition;
-        var there = Leader.GlobalPosition;
-        float distance = new Vector2(there.X - here.X, there.Z - here.Z).Length();
-        return distance <= within && LineOpen(here, there);
+        var offset = Leader.GlobalPosition - GlobalPosition;
+        return new Vector2(offset.X, offset.Z).Length() <= within;
     }
 
     /// <summary>True when every <see cref="LineStep"/> sample from <paramref name="a"/> to

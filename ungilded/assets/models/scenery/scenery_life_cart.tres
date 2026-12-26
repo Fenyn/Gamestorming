@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_fgvyy"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_dqc83"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_cart.res" id="3_s8tb1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fgvyy")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_dqc83")
+shader_parameter/palette = ExtResource("3_s8tb1")
+shader_parameter/shade_steps = null

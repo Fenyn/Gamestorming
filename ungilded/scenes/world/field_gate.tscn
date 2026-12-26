@@ -1,13 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
-; One tile of a shut seam on the field: iron bars on the party's collision layer and a reach around
-; them on the party layers, so the leader is stopped and the bump is heard. The lock shows on the
-; exit's own tile of a gate that takes a key.
+; One tile of a shut seam on the field: a wall on the party's collision layer and a reach around it
+; on the party layers, so the leader is stopped and the bump is heard. barred_gate.tscn is what shows.
 
 [ext_resource type="Script" path="res://scripts/world/FieldGate.cs" id="1_gate"]
-[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="2_shader"]
-[ext_resource type="PackedScene" path="res://assets/models/props/gate_bars.glb" id="3_bars"]
-[ext_resource type="PackedScene" path="res://assets/models/props/gate_lock.glb" id="4_lock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
 size = Vector3(1, 2, 1)
@@ -19,7 +15,6 @@ size = Vector3(1.7, 2, 1.7)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("1_gate")
-MeshShader = ExtResource("2_shader")
 
 [node name="Wall" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true
@@ -35,14 +30,3 @@ monitorable = false
 [node name="Reach" type="CollisionShape3D" parent="Bump"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_reach")
-
-[node name="Bars" type="Node3D" parent="."]
-unique_name_in_owner = true
-
-[node name="Model" parent="Bars" instance=ExtResource("3_bars")]
-
-[node name="Lock" type="Node3D" parent="Bars"]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-
-[node name="Model" parent="Bars/Lock" instance=ExtResource("4_lock")]

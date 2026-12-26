@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/stand_8.png" id="stand_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_1.png" id="hang_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_2.png" id="hang_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_3.png" id="hang_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_4.png" id="hang_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_5.png" id="hang_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_6.png" id="hang_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_7.png" id="hang_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_8.png" id="hang_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_9.png" id="hang_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_10.png" id="hang_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_11.png" id="hang_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_12.png" id="hang_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_13.png" id="hang_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_laundress/hang_14.png" id="hang_14"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.60, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.40, "texture": ExtResource("stand_3")}, {"duration": 2.60, "texture": ExtResource("stand_4")}, {"duration": 2.40, "texture": ExtResource("stand_5")}, {"duration": 1.20, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}, {"duration": 2.20, "texture": ExtResource("stand_8")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.00, "texture": ExtResource("hang_1")}, {"duration": 1.10, "texture": ExtResource("hang_2")}, {"duration": 1.00, "texture": ExtResource("hang_3")}, {"duration": 1.20, "texture": ExtResource("hang_4")}, {"duration": 1.00, "texture": ExtResource("hang_5")}, {"duration": 1.60, "texture": ExtResource("hang_6")}, {"duration": 1.10, "texture": ExtResource("hang_7")}, {"duration": 1.10, "texture": ExtResource("hang_8")}, {"duration": 1.10, "texture": ExtResource("hang_9")}, {"duration": 1.80, "texture": ExtResource("hang_10")}, {"duration": 1.30, "texture": ExtResource("hang_11")}, {"duration": 1.30, "texture": ExtResource("hang_12")}, {"duration": 1.30, "texture": ExtResource("hang_13")}, {"duration": 1.30, "texture": ExtResource("hang_14")}],
+"loop": true,
+"name": &"hang",
+"speed": 10.0
+}]

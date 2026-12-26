@@ -1,0 +1,85 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_1.png" id="swim_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_2.png" id="swim_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_3.png" id="swim_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_4.png" id="swim_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_5.png" id="swim_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_6.png" id="swim_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_7.png" id="swim_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_8.png" id="swim_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_9.png" id="swim_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_10.png" id="swim_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_11.png" id="swim_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_12.png" id="swim_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_13.png" id="swim_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_14.png" id="swim_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_15.png" id="swim_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_16.png" id="swim_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_17.png" id="swim_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_18.png" id="swim_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_19.png" id="swim_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_20.png" id="swim_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_21.png" id="swim_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_22.png" id="swim_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_23.png" id="swim_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_24.png" id="swim_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_25.png" id="swim_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_26.png" id="swim_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_27.png" id="swim_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/swim_28.png" id="swim_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_1.png" id="take_off_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_2.png" id="take_off_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_3.png" id="take_off_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_4.png" id="take_off_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_5.png" id="take_off_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_6.png" id="take_off_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_7.png" id="take_off_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_8.png" id="take_off_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_9.png" id="take_off_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_10.png" id="take_off_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_11.png" id="take_off_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_12.png" id="take_off_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_13.png" id="take_off_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_14.png" id="take_off_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_15.png" id="take_off_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_16.png" id="take_off_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_17.png" id="take_off_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_18.png" id="take_off_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_19.png" id="take_off_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_20.png" id="take_off_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_21.png" id="take_off_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_22.png" id="take_off_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_23.png" id="take_off_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_24.png" id="take_off_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_25.png" id="take_off_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_26.png" id="take_off_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_27.png" id="take_off_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_28.png" id="take_off_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/take_off_29.png" id="take_off_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_1.png" id="fly_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_2.png" id="fly_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_3.png" id="fly_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_4.png" id="fly_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_5.png" id="fly_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_6.png" id="fly_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_7.png" id="fly_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/duck/fly_8.png" id="fly_8"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.900, "texture": ExtResource("swim_1")}, {"duration": 0.900, "texture": ExtResource("swim_2")}, {"duration": 0.900, "texture": ExtResource("swim_3")}, {"duration": 0.900, "texture": ExtResource("swim_4")}, {"duration": 0.900, "texture": ExtResource("swim_5")}, {"duration": 0.900, "texture": ExtResource("swim_6")}, {"duration": 0.900, "texture": ExtResource("swim_7")}, {"duration": 0.900, "texture": ExtResource("swim_8")}, {"duration": 0.900, "texture": ExtResource("swim_9")}, {"duration": 0.900, "texture": ExtResource("swim_10")}, {"duration": 0.900, "texture": ExtResource("swim_11")}, {"duration": 0.900, "texture": ExtResource("swim_12")}, {"duration": 0.900, "texture": ExtResource("swim_13")}, {"duration": 0.900, "texture": ExtResource("swim_14")}, {"duration": 0.900, "texture": ExtResource("swim_15")}, {"duration": 0.900, "texture": ExtResource("swim_16")}, {"duration": 0.900, "texture": ExtResource("swim_17")}, {"duration": 0.900, "texture": ExtResource("swim_18")}, {"duration": 0.900, "texture": ExtResource("swim_19")}, {"duration": 0.900, "texture": ExtResource("swim_20")}, {"duration": 0.900, "texture": ExtResource("swim_21")}, {"duration": 0.900, "texture": ExtResource("swim_22")}, {"duration": 0.900, "texture": ExtResource("swim_23")}, {"duration": 0.900, "texture": ExtResource("swim_24")}, {"duration": 0.900, "texture": ExtResource("swim_25")}, {"duration": 0.900, "texture": ExtResource("swim_26")}, {"duration": 0.900, "texture": ExtResource("swim_27")}, {"duration": 0.900, "texture": ExtResource("swim_28")}],
+"loop": true,
+"name": &"swim",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.600, "texture": ExtResource("take_off_1")}, {"duration": 0.600, "texture": ExtResource("take_off_2")}, {"duration": 0.500, "texture": ExtResource("take_off_3")}, {"duration": 0.400, "texture": ExtResource("take_off_4")}, {"duration": 0.340, "texture": ExtResource("take_off_5")}, {"duration": 0.300, "texture": ExtResource("take_off_6")}, {"duration": 0.240, "texture": ExtResource("take_off_7")}, {"duration": 0.240, "texture": ExtResource("take_off_8")}, {"duration": 0.240, "texture": ExtResource("take_off_9")}, {"duration": 0.240, "texture": ExtResource("take_off_10")}, {"duration": 0.240, "texture": ExtResource("take_off_11")}, {"duration": 0.240, "texture": ExtResource("take_off_12")}, {"duration": 0.240, "texture": ExtResource("take_off_13")}, {"duration": 0.240, "texture": ExtResource("take_off_14")}, {"duration": 0.220, "texture": ExtResource("take_off_15")}, {"duration": 0.220, "texture": ExtResource("take_off_16")}, {"duration": 0.220, "texture": ExtResource("take_off_17")}, {"duration": 0.220, "texture": ExtResource("take_off_18")}, {"duration": 0.220, "texture": ExtResource("take_off_19")}, {"duration": 0.220, "texture": ExtResource("take_off_20")}, {"duration": 0.220, "texture": ExtResource("take_off_21")}, {"duration": 0.220, "texture": ExtResource("take_off_22")}, {"duration": 0.220, "texture": ExtResource("take_off_23")}, {"duration": 0.220, "texture": ExtResource("take_off_24")}, {"duration": 0.220, "texture": ExtResource("take_off_25")}, {"duration": 0.220, "texture": ExtResource("take_off_26")}, {"duration": 0.220, "texture": ExtResource("take_off_27")}, {"duration": 0.220, "texture": ExtResource("take_off_28")}, {"duration": 0.200, "texture": ExtResource("take_off_29")}],
+"loop": false,
+"name": &"take_off",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.200, "texture": ExtResource("fly_1")}, {"duration": 0.200, "texture": ExtResource("fly_2")}, {"duration": 0.200, "texture": ExtResource("fly_3")}, {"duration": 0.200, "texture": ExtResource("fly_4")}, {"duration": 0.200, "texture": ExtResource("fly_5")}, {"duration": 0.200, "texture": ExtResource("fly_6")}, {"duration": 0.200, "texture": ExtResource("fly_7")}, {"duration": 0.200, "texture": ExtResource("fly_8")}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]

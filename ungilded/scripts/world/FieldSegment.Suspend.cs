@@ -46,6 +46,7 @@ public partial class FieldSegment
         _parked = null;
         Visible = true;
         SetProcess(true);
+        if (MadeRooms != null) PlanWorld();
         BuildFloor(parked.Floor);
         Walker?.SetCollisionEnabled(true);
 

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_b1mk4"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/life_atlas_low.res" id="2_2wbm3"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_birch.res" id="3_jij44"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b1mk4")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_2wbm3")
+shader_parameter/palette = ExtResource("3_jij44")
+shader_parameter/shade_steps = null

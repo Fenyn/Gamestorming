@@ -1,11 +1,22 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=45 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_1.png" id="idle_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_2.png" id="idle_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_3.png" id="idle_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_4.png" id="idle_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_1.png" id="hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_2.png" id="hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3.png" id="hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_1.png" id="attack_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_2.png" id="attack_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3.png" id="attack_3"]
@@ -14,10 +25,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_6.png" id="attack_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_7.png" id="attack_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_15.png" id="idle_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_16.png" id="idle_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_2.png" id="hold_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_3.png" id="hold_3"]
@@ -29,18 +52,29 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_9.png" id="hold_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_10.png" id="hold_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hold_11.png" id="hold_11"]
-[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_1.png" id="held_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_2.png" id="held_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_3.png" id="held_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_4.png" id="held_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_5.png" id="held_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_6.png" id="held_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_7.png" id="held_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_8.png" id="held_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_9.png" id="held_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_10.png" id="held_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_11.png" id="held_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_12.png" id="held_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_13.png" id="held_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_14.png" id="held_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_15.png" id="held_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/held_16.png" id="held_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/squeeze_1.png" id="squeeze_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/squeeze_2.png" id="squeeze_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/release_3.png" id="release_3"]
+[ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -69,11 +103,22 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 5, "texture": ExtResource("idle_1")},
-{"duration": 3, "texture": ExtResource("idle_2")},
-{"duration": 1, "texture": ExtResource("idle_3")},
-{"duration": 3, "texture": ExtResource("idle_4")},
-{"duration": 5, "texture": ExtResource("idle_5")}
+{"duration": 1.0625, "texture": ExtResource("idle_1")},
+{"duration": 1.0625, "texture": ExtResource("idle_2")},
+{"duration": 1.0625, "texture": ExtResource("idle_3")},
+{"duration": 1.0625, "texture": ExtResource("idle_4")},
+{"duration": 1.0625, "texture": ExtResource("idle_5")},
+{"duration": 1.0625, "texture": ExtResource("idle_6")},
+{"duration": 1.0625, "texture": ExtResource("idle_7")},
+{"duration": 1.0625, "texture": ExtResource("idle_8")},
+{"duration": 1.0625, "texture": ExtResource("idle_9")},
+{"duration": 1.0625, "texture": ExtResource("idle_10")},
+{"duration": 1.0625, "texture": ExtResource("idle_11")},
+{"duration": 1.0625, "texture": ExtResource("idle_12")},
+{"duration": 1.0625, "texture": ExtResource("idle_13")},
+{"duration": 1.0625, "texture": ExtResource("idle_14")},
+{"duration": 1.0625, "texture": ExtResource("idle_15")},
+{"duration": 1.0625, "texture": ExtResource("idle_16")}
 ],
 "loop": true,
 "name": &"rest",
@@ -97,11 +142,22 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 5, "texture": ExtResource("held_1")},
-{"duration": 3, "texture": ExtResource("held_2")},
-{"duration": 1, "texture": ExtResource("held_3")},
-{"duration": 3, "texture": ExtResource("held_4")},
-{"duration": 5, "texture": ExtResource("held_5")}
+{"duration": 1.0625, "texture": ExtResource("held_1")},
+{"duration": 1.0625, "texture": ExtResource("held_2")},
+{"duration": 1.0625, "texture": ExtResource("held_3")},
+{"duration": 1.0625, "texture": ExtResource("held_4")},
+{"duration": 1.0625, "texture": ExtResource("held_5")},
+{"duration": 1.0625, "texture": ExtResource("held_6")},
+{"duration": 1.0625, "texture": ExtResource("held_7")},
+{"duration": 1.0625, "texture": ExtResource("held_8")},
+{"duration": 1.0625, "texture": ExtResource("held_9")},
+{"duration": 1.0625, "texture": ExtResource("held_10")},
+{"duration": 1.0625, "texture": ExtResource("held_11")},
+{"duration": 1.0625, "texture": ExtResource("held_12")},
+{"duration": 1.0625, "texture": ExtResource("held_13")},
+{"duration": 1.0625, "texture": ExtResource("held_14")},
+{"duration": 1.0625, "texture": ExtResource("held_15")},
+{"duration": 1.0625, "texture": ExtResource("held_16")}
 ],
 "loop": true,
 "name": &"held",
@@ -123,6 +179,11 @@ animations = [{
 ],
 "loop": false,
 "name": &"release",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.72, "texture": ExtResource("walk_1")}, {"duration": 0.72, "texture": ExtResource("walk_2")}, {"duration": 0.72, "texture": ExtResource("walk_3")}, {"duration": 0.72, "texture": ExtResource("walk_4")}, {"duration": 0.72, "texture": ExtResource("walk_5")}, {"duration": 0.72, "texture": ExtResource("walk_6")}, {"duration": 0.72, "texture": ExtResource("walk_7")}, {"duration": 0.72, "texture": ExtResource("walk_8")}, {"duration": 0.72, "texture": ExtResource("walk_9")}, {"duration": 0.72, "texture": ExtResource("walk_10")}, {"duration": 0.72, "texture": ExtResource("walk_11")}, {"duration": 0.72, "texture": ExtResource("walk_12")}],
+"loop": true,
+"name": &"walk",
 "speed": 10.0
 }]
 
@@ -149,7 +210,10 @@ AttackAnimation = &"attack"
 AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.6372
+EaseMoveSpeed = 1.111
 PixelSize = 0.02
 FootMarginPixels = 6.0
-GroundAnchorX = 27.0
+GroundAnchorX = 50.0
 FacesRight = true

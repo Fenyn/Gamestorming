@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; One look at the old chapel in the game: from each side, a save at the statue, and that save opened again. It uses its own save file.
+
+[ext_resource type="Script" path="res://scripts/dev/ChapelLookSpike.cs" id="spike"]
+[ext_resource type="PackedScene" path="res://scenes/dev/ward/ward_save_prologue.tscn" id="prologue"]
+
+[node name="ChapelLook" type="Node"]
+script = ExtResource("spike")
+PrologueScene = ExtResource("prologue")

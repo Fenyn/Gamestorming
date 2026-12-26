@@ -189,6 +189,7 @@ public partial class NarrationScreen : CanvasLayer
             EndFade();
             return;
         }
+        Audio.SoundBoard.Instance?.Play("page");
         _pageDone.TrySetResult();
     }
 

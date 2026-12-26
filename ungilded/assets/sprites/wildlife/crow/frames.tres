@@ -1,0 +1,118 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_1.png" id="peck_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_2.png" id="peck_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_3.png" id="peck_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_4.png" id="peck_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_5.png" id="peck_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_6.png" id="peck_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_7.png" id="peck_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_8.png" id="peck_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_9.png" id="peck_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_10.png" id="peck_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_11.png" id="peck_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_12.png" id="peck_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_13.png" id="peck_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_14.png" id="peck_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_15.png" id="peck_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_16.png" id="peck_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_17.png" id="peck_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_18.png" id="peck_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_19.png" id="peck_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_20.png" id="peck_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_21.png" id="peck_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_22.png" id="peck_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_23.png" id="peck_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_24.png" id="peck_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_25.png" id="peck_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/peck_26.png" id="peck_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_1.png" id="look_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_2.png" id="look_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_3.png" id="look_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_4.png" id="look_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_1.png" id="look_up_hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_2.png" id="look_up_hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_3.png" id="look_up_hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_4.png" id="look_up_hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_5.png" id="look_up_hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_6.png" id="look_up_hold_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_7.png" id="look_up_hold_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_8.png" id="look_up_hold_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_9.png" id="look_up_hold_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_10.png" id="look_up_hold_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_11.png" id="look_up_hold_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_12.png" id="look_up_hold_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_13.png" id="look_up_hold_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_14.png" id="look_up_hold_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_15.png" id="look_up_hold_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_16.png" id="look_up_hold_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_17.png" id="look_up_hold_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_18.png" id="look_up_hold_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_19.png" id="look_up_hold_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_20.png" id="look_up_hold_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_21.png" id="look_up_hold_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_22.png" id="look_up_hold_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_23.png" id="look_up_hold_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/look_up_hold_24.png" id="look_up_hold_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_1.png" id="take_off_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_2.png" id="take_off_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_3.png" id="take_off_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_4.png" id="take_off_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_5.png" id="take_off_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_6.png" id="take_off_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_7.png" id="take_off_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_8.png" id="take_off_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_9.png" id="take_off_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_10.png" id="take_off_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_11.png" id="take_off_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_12.png" id="take_off_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_13.png" id="take_off_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_14.png" id="take_off_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_15.png" id="take_off_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_16.png" id="take_off_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_17.png" id="take_off_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_18.png" id="take_off_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_19.png" id="take_off_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_20.png" id="take_off_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_21.png" id="take_off_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_22.png" id="take_off_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_23.png" id="take_off_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/take_off_24.png" id="take_off_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_1.png" id="fly_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_2.png" id="fly_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_3.png" id="fly_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_4.png" id="fly_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_5.png" id="fly_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_6.png" id="fly_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_7.png" id="fly_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_8.png" id="fly_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_9.png" id="fly_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/crow/fly_10.png" id="fly_10"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.800, "texture": ExtResource("peck_1")}, {"duration": 0.800, "texture": ExtResource("peck_2")}, {"duration": 0.800, "texture": ExtResource("peck_3")}, {"duration": 0.800, "texture": ExtResource("peck_4")}, {"duration": 0.800, "texture": ExtResource("peck_5")}, {"duration": 0.800, "texture": ExtResource("peck_6")}, {"duration": 0.800, "texture": ExtResource("peck_7")}, {"duration": 0.800, "texture": ExtResource("peck_8")}, {"duration": 0.800, "texture": ExtResource("peck_9")}, {"duration": 0.800, "texture": ExtResource("peck_10")}, {"duration": 0.800, "texture": ExtResource("peck_11")}, {"duration": 0.800, "texture": ExtResource("peck_12")}, {"duration": 0.800, "texture": ExtResource("peck_13")}, {"duration": 0.800, "texture": ExtResource("peck_14")}, {"duration": 0.800, "texture": ExtResource("peck_15")}, {"duration": 0.800, "texture": ExtResource("peck_16")}, {"duration": 0.800, "texture": ExtResource("peck_17")}, {"duration": 0.800, "texture": ExtResource("peck_18")}, {"duration": 0.800, "texture": ExtResource("peck_19")}, {"duration": 0.800, "texture": ExtResource("peck_20")}, {"duration": 0.800, "texture": ExtResource("peck_21")}, {"duration": 0.800, "texture": ExtResource("peck_22")}, {"duration": 0.800, "texture": ExtResource("peck_23")}, {"duration": 0.800, "texture": ExtResource("peck_24")}, {"duration": 0.800, "texture": ExtResource("peck_25")}, {"duration": 0.800, "texture": ExtResource("peck_26")}],
+"loop": true,
+"name": &"peck",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.500, "texture": ExtResource("look_up_1")}, {"duration": 0.500, "texture": ExtResource("look_up_2")}, {"duration": 0.600, "texture": ExtResource("look_up_3")}, {"duration": 0.700, "texture": ExtResource("look_up_4")}],
+"loop": false,
+"name": &"look_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.900, "texture": ExtResource("look_up_hold_1")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_2")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_3")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_4")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_5")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_6")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_7")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_8")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_9")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_10")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_11")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_12")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_13")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_14")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_15")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_16")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_17")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_18")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_19")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_20")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_21")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_22")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_23")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_24")}],
+"loop": true,
+"name": &"look_up_hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.450, "texture": ExtResource("take_off_1")}, {"duration": 0.450, "texture": ExtResource("take_off_2")}, {"duration": 0.400, "texture": ExtResource("take_off_3")}, {"duration": 0.320, "texture": ExtResource("take_off_4")}, {"duration": 0.300, "texture": ExtResource("take_off_5")}, {"duration": 0.280, "texture": ExtResource("take_off_6")}, {"duration": 0.280, "texture": ExtResource("take_off_7")}, {"duration": 0.280, "texture": ExtResource("take_off_8")}, {"duration": 0.280, "texture": ExtResource("take_off_9")}, {"duration": 0.280, "texture": ExtResource("take_off_10")}, {"duration": 0.280, "texture": ExtResource("take_off_11")}, {"duration": 0.280, "texture": ExtResource("take_off_12")}, {"duration": 0.280, "texture": ExtResource("take_off_13")}, {"duration": 0.280, "texture": ExtResource("take_off_14")}, {"duration": 0.280, "texture": ExtResource("take_off_15")}, {"duration": 0.280, "texture": ExtResource("take_off_16")}, {"duration": 0.280, "texture": ExtResource("take_off_17")}, {"duration": 0.280, "texture": ExtResource("take_off_18")}, {"duration": 0.280, "texture": ExtResource("take_off_19")}, {"duration": 0.280, "texture": ExtResource("take_off_20")}, {"duration": 0.280, "texture": ExtResource("take_off_21")}, {"duration": 0.280, "texture": ExtResource("take_off_22")}, {"duration": 0.280, "texture": ExtResource("take_off_23")}, {"duration": 0.280, "texture": ExtResource("take_off_24")}],
+"loop": false,
+"name": &"take_off",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.280, "texture": ExtResource("fly_1")}, {"duration": 0.280, "texture": ExtResource("fly_2")}, {"duration": 0.280, "texture": ExtResource("fly_3")}, {"duration": 0.280, "texture": ExtResource("fly_4")}, {"duration": 0.280, "texture": ExtResource("fly_5")}, {"duration": 0.280, "texture": ExtResource("fly_6")}, {"duration": 0.280, "texture": ExtResource("fly_7")}, {"duration": 0.280, "texture": ExtResource("fly_8")}, {"duration": 0.280, "texture": ExtResource("fly_9")}, {"duration": 0.280, "texture": ExtResource("fly_10")}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]

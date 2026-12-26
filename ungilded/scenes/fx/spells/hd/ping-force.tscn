@@ -141,7 +141,7 @@ _data = {
 &"play": SubResource("Animation_w21n1")
 }
 
-[node name="PingForce" type="Node3D" unique_id=500257063 node_paths=PackedStringArray("Effect")]
+[node name="PingForce" type="Node3D" unique_id=1074323844 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_kytot")
 Family = "ping-force"
 Effect = NodePath("Effect")
@@ -151,16 +151,16 @@ Beats = Array[Vector2]([Vector2(0, 0.16)])
 Flash = Color(1.2, 1, 1.7, 0.6)
 Lifetime = 0.45
 
-[node name="Effect" type="Node3D" parent="." unique_id=367735302]
+[node name="Effect" type="Node3D" parent="." unique_id=893820752]
 
-[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=663780412]
+[node name="Flash" type="MeshInstance3D" parent="Effect" unique_id=733490514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 material_override = SubResource("ShaderMaterial_3m20f")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_inhet")
 
-[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=1483618376]
+[node name="Star" type="GPUParticles3D" parent="Effect" unique_id=898178026]
 material_override = SubResource("ShaderMaterial_tfapb")
 emitting = false
 amount = 1
@@ -176,7 +176,7 @@ draw_pass_1 = SubResource("QuadMesh_lp7xe")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=1832015257]
+[node name="Sparks" type="GPUParticles3D" parent="Effect" unique_id=423770199]
 material_override = SubResource("ShaderMaterial_aiwxp")
 emitting = false
 amount = 14
@@ -193,5 +193,5 @@ draw_pass_1 = SubResource("QuadMesh_db114")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=406449810]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=795375539]
 libraries/ = SubResource("AnimationLibrary_seahh")

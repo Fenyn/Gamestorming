@@ -1,5 +1,7 @@
 # Prop models
 
+The save point (`save_statue.glb`, `save_statue.png`, a statue of Aveline) has its own script, `tools/art/build_save_point.py`: run it with Python for the texture and in Blender for the models, then import.
+
 Low-poly replacements for the sewer sprite stamps in `assets/sprites/decor/sewer/`. Batch 1 covers the chest, ladder and ladder top. Batch 2 covers the torch bracket, brazier, pipe outlet, sluice lever and stair mouth.
 
 ## Rebuild
@@ -75,9 +77,11 @@ Review renders came from Blender 5.0.1 EEVEE: pitch 42 degrees, 18 m, vertical F
 - b01 (batch 2, wall with a hole behind the stair mouth): at 18 m the arch with its voussoirs and keystone, the pipe mouth with its dark inside, the lever with its brass knob, and the brazier's bowl and coals all read. The bracket is small (0.12 x 0.20), so at 18 m it shows only as a plate with a ring. At 3 m the stair treads show through the opening and the textures stay crisp. Connectivity audit: each batch-2 model is one connected cluster.
 - Godot (`scenes/dev/prop_model_spike.tscn`): 43 checks pass. Bounds match within 0.000 m, triangle counts are inside each budget, atlas surfaces use nearest filtering on an uncompressed texture with no mipmaps, and void surfaces are unshaded. Shots: `dev_shots/prop_models.png` (18 m, all eight with the Player and one `wall_torch.tscn`), `prop_models_close.png` (6 m), and `prop_bracket.png`, `prop_lever.png`, `prop_pipe.png`, `prop_brazier.png` (3 m) and `prop_stair.png` (5 m, so the 1.9 m frame fits). For each detail view the spike moves the Player and the torch beside the prop. The rings on the floor are banding in the test stage's plain floor, not the props.
 
-- Gate bars and lock (2026-12-21): `gate_bars.glb` (202 triangles, one tile wide) and `gate_lock.glb` (52), used by `scenes/world/field_gate.tscn`. Build with `build_props.py --only gate_bars.glb,gate_lock.glb`. Not in `prop_model_spike` yet.
+- Barred gate (2026-12-24): `gate_base.glb` (118 triangles), `gate_frame.glb` (260), `gate_leaf.glb` (288) and `gate_leaf_lock.glb` (340), used by `scenes/world/barred_gate.tscn`. The `BGATE_` and `LEAF_` lines of `prop_layout.py` hold the measurements. Each leaf's origin is its hinge pin. The models hold the iron only; the masonry is `GateMasonry` boxes in the scene, drawn with the walls' material. Build with `build_props.py --only gate_base.glb,gate_frame.glb,gate_leaf.glb,gate_leaf_lock.glb`. Not in `prop_model_spike`.
+- Gate bars and lock, replaced by the barred gate and no longer used (2026-12-21): `gate_bars.glb` (202 triangles, one tile wide) and `gate_lock.glb` (52). Build with `build_props.py --only gate_bars.glb,gate_lock.glb`. Not in `prop_model_spike` yet.
 - Sluice board and frame (2026-12-22): `sluice_board.glb` (380 triangles) and `sluice_frame.glb` (102), one tile wide, origin at the high water's surface, used by `scenes/world/field_sluice.tscn`. Not in `prop_model_spike` yet.
 - Sluice lever (2026-12-23): `sluice_lever.glb` holds two meshes, the plate with its hub and a child `Handle` whose origin is the hub. `scenes/props/sluice_lever.tscn` binds the handle, and `SluiceLever.Pull` turns only that.
+- Culvert mouth and crossing grate (2026-12-24): `culvert_mouth.glb` (380 triangles) is a stone headwall three tiles wide that stands 0.65 m out from a wall, with four iron bars; `scenes/props/culvert_mouth.tscn` adds the dark behind them. `crossing_grate.glb` (528) is one tile of open iron walkway in the floor drain's square weave (bars 4.5 cm wide, about 14 cm apart) and the drain's own colours (atlas region `sw_grate_iron`), origin at the deck, the water at its X sides. Build with `build_props.py --only culvert_mouth.glb,crossing_grate.glb`. Not in `prop_model_spike`.
 - The ladder top grew from 0.6 m to 1.1 m on 2026-12-22 so it stands out of half a metre of flood. The dressing draws the sluice lever at 1.8 times its built size.
 
 ## Open points

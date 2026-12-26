@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using PF2e.MapGen;
+using Ungilded.Props;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Terrain;
@@ -31,6 +32,9 @@ public static class TileDecor
     /// <summary>Chance an ordinary ground tile gets a decor sprite; a fraction get a second.</summary>
     private const float GroundChance = 0.32f;
     private const float GroundSecondChance = 0.10f;
+
+    /// <summary>Chance a water tile gets a sprite, in a biome whose water grows anything.</summary>
+    private const float WaterChance = 0.3f;
 
     /// <summary>Difficult terrain always gets two, half the time a third — the density IS the tell.</summary>
     private const float DifficultThirdChance = 0.5f;
@@ -64,7 +68,9 @@ public static class TileDecor
     /// <paramref name="gridHeight"/> its size and <paramref name="heightMap"/> its heights, all in
     /// SKIRT coordinates; <paramref name="margin"/> is the halo width, which both places the result
     /// back on the board's own origin and drives the outward density taper. A null layout (the flat
-    /// dev board) treats every tile as ordinary ground at a reduced density.
+    /// dev board) treats every tile as ordinary ground at a reduced density. <paramref name="bareRoads"/>
+    /// leaves dirt empty: on a walked field it is a road. <paramref name="bare"/> names board tiles that stay empty.
+    /// Without <paramref name="bones"/> none of the theme's bones lie about.
     /// </summary>
     public static DecorScatter? Build(
         BackdropThemeDefinition theme,
@@ -73,10 +79,14 @@ public static class TileDecor
         int gridHeight,
         TerrainHeightMap heightMap,
         int margin = 0,
-        System.Func<int, float>? haloShade = null)
+        System.Func<int, float>? haloShade = null,
+        bool bareRoads = false,
+        IReadOnlySet<Vector2I>? bare = null,
+        bool bones = true)
     {
         if (theme.Decor is not { } set)
             return null;
+        if (!bones) set = new DecorSet { Ground = NoBones(set.Ground), Difficult = NoBones(set.Difficult), Deep = set.Deep, Shallow = set.Shallow };
         float density = theme.DecorDensity;
 
         // The whole scatter is placed in layout tile space and then shifted like the terrain mesh,
@@ -84,12 +94,18 @@ public static class TileDecor
         var root = new DecorScatter { Name = "TileDecor", Position = new Vector3(-margin, 0f, -margin) };
         int seed = layout?.Seed ?? 0;
         var textures = new Dictionary<string, Texture2D>();
+        var models = new SceneryBatch();
 
         for (int y = 0; y < gridHeight; y++)
         for (int x = 0; x < gridWidth; x++)
         {
             TileRole role = layout?.GetTile(x, y) ?? TileRole.Ground;
-            if (layout?.GetSurface(x, y) is SurfaceType.Stone or SurfaceType.Wood) continue;
+            var surface = layout?.GetSurface(x, y);
+            if (surface == SurfaceType.Wood || surface == SurfaceType.Ice || surface == SurfaceType.Stone && !theme.DecorOnStone) continue;
+            if (bareRoads && surface == SurfaceType.Dirt) continue;
+            if (bare?.Contains(new Vector2I(x - margin, y - margin)) == true) continue;
+            if (layout?.Holds(x, y, SquareFeature.Object | SquareFeature.Refuse | SquareFeature.Web) == true) continue;
+            if (x < margin && RoomBackdrops.IsOpenWest(layout?.RoomId)) continue;
             float taper = Taper(x, y, gridWidth, gridHeight, margin);
             int count;
             DecorDef[] defs;
@@ -107,8 +123,14 @@ public static class TileDecor
                     count = roll < chance ? (MapHash.Hash01(x, y, seed + SaltPlace + 1) < GroundSecondChance * density ? 2 : 1) : 0;
                     break;
                 case TileRole.DifficultTerrain:
-                    defs = set.Difficult;
-                    count = MapHash.Hash01(x, y, seed + SaltPlace) < DifficultThirdChance ? 3 : 2;
+                    var thicket = margin > 0 && Ring(x, y, gridWidth, gridHeight, margin) == 0
+                        ? RoomBackdrops.Thicket(layout?.RoomId, gridHeight - margin - 1 - y) : null;
+                    defs = thicket ?? set.Difficult;
+                    count = thicket != null ? 3 : MapHash.Hash01(x, y, seed + SaltPlace) < DifficultThirdChance ? 3 : 2;
+                    break;
+                case TileRole.Water when set.Deep.Length + set.Shallow.Length > 0:
+                    defs = layout?.Holds(x, y, SquareFeature.DeepWater) == true ? set.Deep : set.Shallow;
+                    count = defs.Length > 0 && MapHash.Hash01(x, y, seed + SaltPlace) < WaterChance ? 1 : 0;
                     break;
                 default:
                     continue;
@@ -118,11 +140,14 @@ public static class TileDecor
             // Halo decor darkens with the terrain under it (look_halo.gdshaderinc), as halo trees do.
             float shade = haloShade?.Invoke(Ring(x, y, gridWidth, gridHeight, margin)) ?? 1f;
             for (int i = 0; i < count; i++)
-                PlaceOne(root, defs, textures, layout, heightMap, x, y, seed, i, shade);
+                PlaceOne(root, models, defs, textures, layout, heightMap, x, y, seed, i, shade, theme.LitProps, defs != set.Difficult && role == TileRole.DifficultTerrain);
         }
 
+        root.Models.AddRange(SceneryGlow.Light(models.Build(root)));
         return root;
     }
+
+    private static DecorDef[] NoBones(DecorDef[] defs) => System.Array.FindAll(defs, def => !def.Bones);
 
     /// <summary>
     /// Density multiplier for one tile: 1.0 anywhere on the board, falling linearly to
@@ -152,6 +177,7 @@ public static class TileDecor
 
     private static void PlaceOne(
         DecorScatter root,
+        SceneryBatch models,
         DecorDef[] defs,
         Dictionary<string, Texture2D> textures,
         MapLayout? layout,
@@ -160,7 +186,9 @@ public static class TileDecor
         int y,
         int seed,
         int index,
-        float shade)
+        float shade,
+        bool lit,
+        bool fill)
     {
         var def = PickWeighted(defs, MapHash.Hash01(x + index * 73, y, seed + SaltPick));
 
@@ -185,9 +213,10 @@ public static class TileDecor
         float halfWidth = def.Flat
             ? def.Height * 0.5f * 1.45f // rotated square: corners swing out to the half-diagonal
             : def.Height * tex.GetWidth() / tex.GetHeight() * 0.5f;
-        float maxRadius = Mathf.Min(OffsetMax, 0.5f - halfWidth - 0.04f);
+        // A thicket fills its square and leans over the edge.
+        float maxRadius = fill ? OffsetMax : Mathf.Min(OffsetMax, 0.5f - halfWidth - 0.04f);
         float minRadius = Mathf.Min(OffsetMin, Mathf.Max(0f, maxRadius));
-        float angle = MapHash.Hash01(x + index * 31, y, seed + SaltAngle) * Mathf.Tau;
+        float angle = (fill ? index / 3f + 0.3f * MapHash.Hash01(x, y, seed + SaltAngle) : MapHash.Hash01(x + index * 31, y, seed + SaltAngle)) * Mathf.Tau;
         float radius = minRadius
             + MapHash.Hash01(x, y + index * 57, seed + SaltOffset) * Mathf.Max(0f, maxRadius - minRadius);
         var tile = new PF2eVec(x, y);
@@ -195,6 +224,12 @@ public static class TileDecor
             + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
 
         pos.Y = heightMap.SampleY(tile, pos.X - x, pos.Z - y);
+
+        if (SceneryCatalog.For(def.Texture, layout?.RoomId != null) is { } model)
+        {
+            models.Add(model, pos, def.Height, MapHash.Hash01(x + index * 11, y, seed + SaltFlip), MapHash.Hash01(x, y + index * 19, seed + SaltAngle + 1));
+            return;
+        }
 
         var sprite = new Sprite3D
         {
@@ -205,6 +240,7 @@ public static class TileDecor
         };
         // Same pixel-art draw rules as the unit tokens (see PixelSprite).
         PixelSprite.Configure(sprite);
+        sprite.Shaded = lit;
 
         if (def.Flat)
         {

@@ -9,12 +9,14 @@ namespace Ungilded.Terrain;
 /// <summary>Pixel-sized, palette-matched encroachment where terrain surfaces physically meet.</summary>
 internal static class GroundTextureTransitions
 {
-    internal static void Blend(Image atlas, MapLayout layout, SurfaceType[] surfaces, int tilePixels)
+    /// <param name="fieldAt">The painting tile (x, y) draws from when it spans several tiles, else null. A tile that takes
+    /// in a neighbour's ground reads that painting at its own place, so the painting runs on across the edge.</param>
+    internal static void Blend(Image atlas, MapLayout layout, SurfaceType[] surfaces, int tilePixels, Func<int, int, Image?> fieldAt)
     {
         // Always sample the original paint: traversal order must not feed previous blends back in.
         using var original = (Image)atlas.Duplicate();
         int w = layout.Width, h = layout.Height;
-        var neighbors = new List<(int Dx, int Dy, int X, int Y, int Priority)>();
+        var neighbors = new List<(int Dx, int Dy, int X, int Y, int Priority, Image? Field)>();
         Span<float> coverage = stackalloc float[5];
         Span<int> donor = stackalloc int[5];
         for (int y = 0; y < h; y++)
@@ -30,7 +32,7 @@ internal static class GroundTextureTransitions
                 if (!layout.IsInBounds(nx, ny)) continue;
                 int other = Priority(surfaces[ny * w + nx]);
                 if (other <= priority || !Touches(layout, x, y, dx, dy)) continue;
-                neighbors.Add((dx, dy, nx, ny, other));
+                neighbors.Add((dx, dy, nx, ny, other, fieldAt(nx, ny)));
             }
             if (neighbors.Count == 0) continue;
             neighbors.Sort((a, b) => a.Priority.CompareTo(b.Priority));
@@ -59,7 +61,8 @@ internal static class GroundTextureTransitions
                 {
                     if (coverage[p] <= threshold || donor[p] < 0) continue;
                     var n = neighbors[donor[p]];
-                    color = original.GetPixel(n.X * tilePixels + px, n.Y * tilePixels + py);
+                    color = n.Field is { } field ? field.GetPixel(gx % field.GetWidth(), gy % field.GetHeight())
+                        : original.GetPixel(n.X * tilePixels + px, n.Y * tilePixels + py);
                 }
                 atlas.SetPixel(gx, gy, color);
             }

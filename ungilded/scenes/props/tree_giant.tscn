@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/props/TreeProp.cs" id="1_treeprop"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/trees/tree_giant_a.png" id="2_giant_a"]
@@ -6,12 +6,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/trees/tree_giant_c.png" id="4_giant_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/trees/tree_giant_dark.png" id="5_giant_dark"]
 [ext_resource type="Shader" path="res://assets/shaders/tree_occluder.gdshader" id="6_occluder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/tree_great.res" id="m_tree_great"]
+[ext_resource type="Material" path="res://assets/models/scenery/scenery_summer.tres" id="m_mat"]
 
 [node name="TreeGiant" type="Node3D"]
 script = ExtResource("1_treeprop")
 Variants = [ExtResource("2_giant_a"), ExtResource("3_giant_b"), ExtResource("4_giant_c"), ExtResource("5_giant_dark")]
 PixelsPerTile = 64.0
 OccluderShader = ExtResource("6_occluder")
+Models = Array[Mesh]([ExtResource("m_tree_great")])
+ModelMaterial = ExtResource("m_mat")
 
 [node name="Sprite" type="Sprite3D" parent="."]
 unique_name_in_owner = true

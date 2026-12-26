@@ -22,6 +22,12 @@ public partial class EnemyActionClip : Resource
     /// <summary>Starts the key of the clip that ends an ability's move, back to rest.</summary>
     public const string EndPrefix = "end/";
 
+    /// <summary>Starts the key of the first half of a change of shape, on the sprite it leaves. The folder it goes to follows: "into/wolf_base".</summary>
+    public const string IntoPrefix = "into/";
+
+    /// <summary>Starts the key of the second half, on the sprite it arrives in. The folder it left follows: "out-of/werewolf".</summary>
+    public const string OutOfPrefix = "out-of/";
+
     /// <summary>Strike names as slugs ("tail", "acid-spit", "ranged/spear", "held/jaws"), ability ids ("grab", "constrict")
     /// and the parts of an ability ("move/pounce", "strike/pounce", "end/devour-all").</summary>
     [Export] public Godot.Collections.Array<string> Keys { get; set; } = new();
@@ -32,8 +38,16 @@ public partial class EnemyActionClip : Resource
     [Export] public bool WaitsForBlow { get; set; }
     /// <summary>The creature comes into view in this clip, so an unseen one stays unseen until it starts.</summary>
     [Export] public bool Reveals { get; set; }
+    /// <summary>The creature's glow is spent in this clip, so it rests in its unlit picture afterwards.</summary>
+    [Export] public bool PutsOutGlow { get; set; }
+    /// <summary>For a clip that plays inside a tree or an object: metres the body comes toward the camera, out of the thing that hides it. It keeps its place on screen.</summary>
+    [Export] public float OutInFront { get; set; }
+    /// <summary>Seconds the last picture stays up after the clip, for a body that vanishes into what it became.</summary>
+    [Export] public float HoldSeconds { get; set; }
     /// <summary>For a move clip: seconds to cross one square, so a slow walk keeps its feet in place. 0 is the usual pace.</summary>
     [Export] public float StepSeconds { get; set; }
+    /// <summary>For a mount: how far the rider's seat is from its place on the rest page, in pixels, for each frame.</summary>
+    [Export] public Godot.Collections.Array<Vector2I> SaddleShift { get; set; } = new();
     /// <summary>One swing for all targets of the ability: only its first Strike plays the clip.</summary>
     [Export] public bool OneSwing { get; set; }
     [Export] public PackedScene? Effect { get; set; }

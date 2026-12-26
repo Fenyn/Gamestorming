@@ -23,9 +23,9 @@ public sealed partial class CombatSession
     /// <summary>The familiars on this board.</summary>
     public IReadOnlyList<FamiliarBond> Familiars => _familiarBonds;
 
-    /// <summary>True for a familiar or an eidolon: a team member with no initiative entry.</summary>
+    /// <summary>True for a familiar, an eidolon or an owned mount: a team member with no initiative entry.</summary>
     private bool IsCompanionToken(ICharacter c)
-        => _familiarBonds.Any(b => b.Creature == c) || _eidolons.Any(e => e.Eidolon == c);
+        => _familiarBonds.Any(b => b.Creature == c) || _eidolons.Any(e => e.Eidolon == c) || _ownedMounts.Any(m => m.Creature == c);
 
     /// <summary>True when <paramref name="c"/> fights in this encounter.</summary>
     public bool Fields(ICharacter? c) => c != null && (_team1.Contains(c) || _team2.Contains(c) || _summons.Contains(c));

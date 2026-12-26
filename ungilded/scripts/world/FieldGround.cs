@@ -14,12 +14,15 @@ public sealed class FieldGround
 {
     private readonly TerrainHeightMap _heights;
     private readonly MapLayout? _layout;
+    private readonly System.Func<PF2eVec, bool>? _shut;
 
     /// <param name="heights">The stage's height map.</param>
     /// <param name="layout">The stage's layout, for the void test. Null treats every tile as floor.</param>
     /// <param name="origin">World tile of the layout's tile (0, 0).</param>
-    public FieldGround(TerrainHeightMap heights, MapLayout? layout = null, Vector2I origin = default)
+    /// <param name="shut">Layout tiles that have a floor nobody can stand on, as deep water.</param>
+    public FieldGround(TerrainHeightMap heights, MapLayout? layout = null, Vector2I origin = default, System.Func<PF2eVec, bool>? shut = null)
     {
+        _shut = shut;
         _heights = heights;
         _layout = layout;
         Origin = origin;
@@ -27,6 +30,9 @@ public sealed class FieldGround
 
     /// <summary>World tile of the layout's tile (0, 0).</summary>
     public Vector2I Origin { get; }
+
+    /// <summary>True for a made room, where mounds can slope both ways at once and every slope can be walked.</summary>
+    public bool WalksSlopes => _shut != null;
 
     /// <summary>World Y of the terrain surface at <paramref name="world"/>'s XZ, on the tile's
     /// triangles, so a ramp rises smoothly and a channel drops at its edge. 0 over void.</summary>
@@ -42,7 +48,26 @@ public sealed class FieldGround
         height = HeightAt(world);
         if (_layout == null) return true;
         var tile = Tile(world);
-        return _layout.IsInBounds(tile.x, tile.y) && _layout.GetTile(tile.x, tile.y) != TileRole.Empty;
+        return _layout.IsInBounds(tile.x, tile.y) && _layout.GetTile(tile.x, tile.y) != TileRole.Empty && _shut?.Invoke(tile) != true;
+    }
+
+    /// <summary>What the tile under <paramref name="world"/> is. Ground without a layout, Empty over void.</summary>
+    public TileRole RoleAt(Vector3 world)
+    {
+        if (_layout == null) return TileRole.Ground;
+        var tile = Tile(world);
+        return _layout.IsInBounds(tile.x, tile.y) ? _layout.GetTile(tile.x, tile.y) : TileRole.Empty;
+    }
+
+    /// <summary>True in the shallows of a made room, where a walker stands in the water.</summary>
+    public bool IsShallows(Vector3 world) => _shut != null && RoleAt(world) == TileRole.Water;
+
+    /// <summary>True on laid stone.</summary>
+    public bool IsStone(Vector3 world)
+    {
+        if (_layout == null) return false;
+        var tile = Tile(world);
+        return _layout.IsInBounds(tile.x, tile.y) && _layout.GetSurface(tile.x, tile.y) == PF2e.MapGen.SurfaceType.Stone;
     }
 
     /// <summary>The layout tile under <paramref name="world"/>.</summary>

@@ -36,11 +36,13 @@ public partial class PartyMenu
         if (Page is not PartyPage.Items) EndPick();
         if (!AnyoneHelped) return;
         ShowPage(PartyPage.Use);
-        // The hero who has lost the largest share of HP is the likely drinker.
-        Stage.Point(Enumerable.Range(0, Party.Count).Where(Helps)
-            .MinBy(i => Party[i].Health.CurrentHP / (float)Party[i].Health.MaxHP));
+        PointAtWorstHurt(Helps);
         ShowPick();
     }
+
+    /// <summary>The hero who has lost the largest share of HP is the likely choice.</summary>
+    private void PointAtWorstHurt(Func<int, bool> helped)
+        => Stage.Point(Enumerable.Range(0, Party.Count).Where(helped).MinBy(i => Party[i].Health.CurrentHP / (float)Party[i].Health.MaxHP));
 
     private void BeginGive()
     {

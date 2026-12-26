@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; The boys see the city from the ridge in the Hollow. The lines play over the painting.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="3_place"]
+
+; The quiet sky at the upper right, clear of the boys and the palace.
+[sub_resource type="Resource" id="place"]
+script = ExtResource("3_place")
+Spot = 3
+MaxWidth = 0.43
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Aurenthal... its stain does not reach this far."
+Emotion = 5
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "We must go back. Every soul in the lower wards must know of this."
+Emotion = 2
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "The High Council, the guilds... they built a prison and called it the world. There are no monsters out here."
+Emotion = 14
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "I agree, but should we not see it for ourselves first?"
+Emotion = 7
+
+[sub_resource type="Resource" id="l05"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "Once again, your curiosity invites a reckoning. But very well. Lead on, explorer."
+Emotion = 6
+
+[resource]
+script = ExtResource("1_seq")
+Id = "o1_ridge"
+TextPlace = SubResource("place")
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05")])

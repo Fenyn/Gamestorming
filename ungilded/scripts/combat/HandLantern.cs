@@ -98,6 +98,72 @@ public partial class HandLantern : Sprite3D
     /// <summary>True where no other fire burns: the lantern lights the room.</summary>
     public bool LightsRoom { get; set; }
 
+    /// <summary>Burn as <paramref name="look"/> has it in the open (<see cref="Ungilded.Look.LookScene.OpenLantern"/>): out, or lit
+    /// with a far light of that colour. The far light casts no shadow there, so the moon draws the only one.</summary>
+    public void BurnInOpen(Ungilded.Look.LookScene look)
+    {
+        Lit = LightsRoom = look.OpenLantern != Colors.Black;
+        if (!Lit) return;
+        RoomLight.LightColor = look.OpenLantern;
+        RoomLight.ShadowEnabled = false;
+        SpareHeroes();
+    }
+
+    /// <summary>Be the lantern <paramref name="other"/> is: carried, and lit the same way.</summary>
+    public void Match(HandLantern other)
+    {
+        _scripted = other._scripted;
+        Lit = other.Lit;
+        LightsRoom = other.LightsRoom;
+        RoomLight.LightColor = other.RoomLight.LightColor;
+        RoomLight.ShadowEnabled = other.RoomLight.ShadowEnabled;
+        if (other.HeroFill.Visible) SpareHeroes();
+        _level = other._level;
+        _hung = null;
+        // One that has fallen lies where it is, whoever dropped it.
+        _dropped = other._dropped;
+        TopLevel = _dropped != null;
+        if (_dropped != null) (GlobalPosition, PixelSize, FlipH, Offset, RollSeconds, DepthPull) = (other.GlobalPosition, other.PixelSize, other.FlipH, other.Offset, other.RollSeconds, other.DepthPull);
+        else Position = Vector3.Zero;
+        if (_body != null) Show(Current());
+        // Its lights go to the place in this picture already.
+        if (_dropped != null) Follow();
+    }
+
+    /// <summary>Be in the hand and shed its light at once, for a carrier who appears somewhere new within one picture.</summary>
+    public void Follow()
+    {
+        _hung = null;
+        KeepUp();
+    }
+
+    private bool _keepsUp;
+
+    /// <summary>Go to the hand of the picture that shows now, before it is drawn. The body may change its picture after this node has had its turn.</summary>
+    public void KeepUpSoon()
+    {
+        if (_keepsUp || _shown == Held.None) return;
+        _keepsUp = true;
+        CallDeferred(MethodName.KeepUp);
+    }
+
+    private void KeepUp()
+    {
+        _keepsUp = false;
+        if (!IsInsideTree()) return;
+        _Process(0.0);
+        // Moved this late in a picture, they would reach the renderer one picture later.
+        foreach (var part in new Node3D[] { this, Glow, Light, RoomLight, HeroFill }) part.ForceUpdateTransform();
+    }
+
+    /// <summary>How fast the lantern follows the hand across the picture, per second, for art whose hand jumps between frames. 0 hangs it on the hand.</summary>
+    [Export] public float HandEase { get; set; }
+
+    private Vector2? _hung;
+
+    /// <summary>False puts the scripted lantern out, as by day under the open sky.</summary>
+    public bool Lit { get; set; } = true;
+
     /// <summary>The scripted lantern's rule radii. The combat rules move this light with its carrier.</summary>
     [Export] public RuleLight? Rule { get; set; }
 
@@ -125,10 +191,55 @@ public partial class HandLantern : Sprite3D
     }
 
     /// <summary>Bound to a body whose character carries the scripted lantern.</summary>
-    public bool IsCarried => _body != null && _scripted;
+    public bool IsCarried => _body != null && _scripted && _carried;
 
     /// <summary>What the body shows: nothing, the lantern or the torch.</summary>
     public string Shown => _shown switch { Held.Torch => "torch", Held.Lantern => "lantern", _ => "" };
+
+    /// <summary>Seconds a dropped lantern falls, and the share of its light left on the ground.</summary>
+    [Export] public float DropSeconds { get; set; } = 0.35f;
+    [Export(PropertyHint.Range, "0,1,0.05")] public float DroppedLight { get; set; } = 0.5f;
+
+    /// <summary>Seconds a dropped lantern rolls on.</summary>
+    [Export] public float RollSeconds { get; set; } = 0.7f;
+
+    /// <summary>The share of <see cref="LightLead"/> toward the camera that is left once it lies on the ground.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float DroppedLead { get; set; } = 0.3f;
+
+    /// <summary>The share of its light it gives while a bright body is close to it.</summary>
+    public float Strength { get; set; } = 1f;
+
+    /// <summary>Metres nearer to the camera that the body is drawn than it stands. The lantern stays with the picture, and comes to rest on the ground under it.</summary>
+    public float DepthPull { get; set; }
+
+    /// <summary>The middle of the bearer's picture and the height of the ground there; the lantern's foot in that picture as it leaves the hand, and
+    /// the ground's row, pixels from the middle.</summary>
+    private readonly record struct Fall(Vector3 Middle, float Floor, Vector2 Foot, float Ground, float Roll, float Time);
+
+    private Fall? _dropped;
+
+    /// <summary>The lantern leaves the hand, falls and rolls <paramref name="metres"/> on, the way the body faces.</summary>
+    public void Drop(float metres = 0f)
+    {
+        if (_dropped != null || _shown != Held.Lantern || _body == null || Texture == null) return;
+        // The bearer's sprite is lifted so that its feet stand at the parent's origin.
+        _dropped = new Fall(_body.GlobalPosition, _body.GlobalPosition.Y - _body.Position.Y, new Vector2(Offset.X, Offset.Y - Texture.GetHeight() * 0.5f),
+            -_body.Position.Y / _body.PixelSize, metres / _body.PixelSize * (_body.FlipH ? -1f : 1f), 0f);
+        TopLevel = true;
+    }
+
+    /// <summary>False while the carrier has not been given the scripted lantern yet: neither it nor its light shows.</summary>
+    public bool Carried
+    {
+        get => _carried;
+        set
+        {
+            _carried = value;
+            if (_body != null) Show(Current());
+        }
+    }
+
+    private bool _carried = true;
 
     private enum Held { None, Lantern, Torch }
 
@@ -156,7 +267,17 @@ public partial class HandLantern : Sprite3D
     /// dead) a scripted lantern's light and glow fade out; the sprite stays.</summary>
     public void Bind(Sprite3D body, string carrierId, Func<bool>? burning = null, Func<ItemInstance?>? heldLight = null)
     {
-        _body = body;
+        if (_body != body)
+        {
+            if (_body != null && IsInstanceValid(_body))
+            {
+                _body.TextureChanged -= KeepUpSoon;
+                _body.FrameChanged -= KeepUpSoon;
+            }
+            _body = body;
+            body.TextureChanged += KeepUpSoon;
+            body.FrameChanged += KeepUpSoon;
+        }
         _burning = burning;
         _heldLight = heldLight;
         _lanternTexture ??= Texture;
@@ -173,30 +294,40 @@ public partial class HandLantern : Sprite3D
         if (_body == null) return;
         float dt = Mathf.Max((float)delta, 0.0001f);
         var item = _heldLight?.Invoke();
-        Show(item != null ? KindOf(item) : _scripted ? Held.Lantern : Held.None);
+        Show(item != null ? KindOf(item) : _scripted && _carried ? Held.Lantern : Held.None);
         bool room = LightsRoom && _shown != Held.None && IsVisibleInTree();
         if (RoomLight.Visible != room)
         {
             RoomLight.Visible = room;
             _roomPlaced = false;
         }
-        if (_shown == Held.None) return;
+        if (_shown == Held.None)
+        {
+            if (_body is BillboardSpriteAnimator bare) bare.HoldsLitTorch = false;
+            return;
+        }
 
-        bool lit = item != null ? item.Light.Shedding : _burning?.Invoke() ?? true;
-        _level = Mathf.MoveToward(_level, lit ? 1f : 0f, dt / Mathf.Max(FadeSeconds, 0.01f));
+        bool lit = item != null ? item.Light.Shedding : Lit && (_burning?.Invoke() ?? true);
+        if (_body is BillboardSpriteAnimator walker) walker.HoldsLitTorch = lit && _shown == Held.Torch;
+        _level = Mathf.MoveToward(_level, !lit ? 0f : _dropped != null ? DroppedLight : Strength, dt / Mathf.Max(FadeSeconds, 0.01f));
         Light.Level = _level;
         RoomLight.Level = Mathf.Lerp(RoomLightDownShare, 1f, _level);
-        var position = GlobalPosition;
-        float speed = new Vector2(position.X - _lastPosition.X, position.Z - _lastPosition.Z).Length() / dt;
-        _lastPosition = position;
-        _sway = Mathf.Lerp(_sway, Mathf.Clamp(speed / FullSwaySpeed, 0f, 1f), 1f - Mathf.Exp(-SwayEase * dt));
+        if (delta > 0.0)
+        {
+            var position = GlobalPosition;
+            // Not the pull, which turns with the camera.
+            if (_dropped == null && _body != null) position = _body.GlobalPosition;
+            float speed = new Vector2(position.X - _lastPosition.X, position.Z - _lastPosition.Z).Length() / dt;
+            _lastPosition = position;
+            _sway = Mathf.Lerp(_sway, Mathf.Clamp(speed / FullSwaySpeed, 0f, 1f), 1f - Mathf.Exp(-SwayEase * dt));
+        }
         _phase += dt * SwayRate * Mathf.Tau * _sway;
         _clock += dt;
         _dt = dt;
 
         if (_body.Texture is not { } sheet) return;
         int bodyWidth = sheet.GetWidth() / _body.Hframes, bodyHeight = sheet.GetHeight() / _body.Vframes;
-        PickMaterials((_body as BillboardSpriteAnimator)?.HandBehind == true, item != null && !lit);
+        PickMaterials((_body as BillboardSpriteAnimator)?.HandBehind == true, (item != null || !Lit) && !lit);
         var hand = (_body as BillboardSpriteAnimator)?.HandPixel ?? _hand;
         int column = _body.FlipH ? bodyWidth - 1 - hand.X : hand.X;
         float hookUp = bodyHeight * 0.5f - hand.Y + _body.Offset.Y;
@@ -216,12 +347,47 @@ public partial class HandLantern : Sprite3D
             return;
         }
         if (Texture == null) return;
+        if (_dropped is { } fall)
+        {
+            _dropped = Falls(fall, dt);
+            PlaceLights(this, Texture.GetHeight() * 0.5f - FlameRow);
+            return;
+        }
         PixelSize = _body.PixelSize;
+        if (DepthPull > 0f || Position != Vector3.Zero) GlobalPosition = _body.GlobalPosition + TowardCamera(DepthPull);
+        // A body that turns takes the lantern to its other side at once.
+        if (FlipH != _body.FlipH) _hung = null;
         FlipH = _body.FlipH;
+        if (HandEase > 0f)
+        {
+            _hung = (_hung ?? new Vector2(hookX, hookUp)).Lerp(new Vector2(hookX, hookUp), 1f - Mathf.Exp(-HandEase * dt));
+            (hookX, hookUp) = (Mathf.Round(_hung.Value.X), Mathf.Round(_hung.Value.Y));
+        }
         float swing = Mathf.Round(SwayPixels * _sway * Mathf.Sin(_phase));
         Offset = new Vector2(hookX + swing, hookUp - Texture.GetHeight() * 0.5f);
         PlaceLights(this, Texture.GetHeight() * 0.5f - FlameRow);
     }
+
+    /// <summary>One step of the way from the hand to the ground. It stays in front of the body until it has rolled clear of the hands, and then goes back
+    /// along the view to the ground that shows under it, so that it stands there in every later picture too.</summary>
+    private Fall Falls(Fall fall, float dt)
+    {
+        float rolls = Mathf.Max(DropSeconds * 0.5f + RollSeconds, DropSeconds);
+        if (fall.Time >= rolls || GetViewport()?.GetCamera3D() is not { } camera) return fall;
+        fall = fall with { Time = fall.Time + dt };
+        float down = Mathf.Min(1f, fall.Time / Mathf.Max(DropSeconds, 0.01f)), rolled = Mathf.Min(1f, fall.Time / Mathf.Max(rolls, 0.01f));
+        var row = new Vector2(Mathf.Round(fall.Foot.X + fall.Roll * (1f - Mathf.Pow(1f - rolled, 1.5f))), Mathf.Lerp(fall.Foot.Y, Mathf.Min(fall.Foot.Y, fall.Ground), down * down));
+        var basis = camera.GlobalBasis;
+        var foot = fall.Middle + (basis.X * row.X + basis.Y * row.Y) * PixelSize;
+        var view = (foot - camera.GlobalPosition).Normalized();
+        var near = foot - (-basis.Z).Lerp(view, down) * DepthPull;
+        var rests = view.Y < -0.05f ? foot + view * ((fall.Floor - foot.Y) / view.Y) : foot;
+        GlobalPosition = near.Lerp(rests, Mathf.SmoothStep(0.6f, 1f, rolled));
+        Offset = new Vector2(0f, Texture!.GetHeight() * 0.5f);
+        return fall;
+    }
+
+    private Vector3 TowardCamera(float metres) => GetViewport()?.GetCamera3D() is { } camera ? camera.GlobalBasis.Z * metres : Vector3.Zero;
 
     private void PickMaterials(bool behind, bool dark)
     {
@@ -235,7 +401,7 @@ public partial class HandLantern : Sprite3D
     private Held Current()
     {
         var item = _heldLight?.Invoke();
-        return item != null ? KindOf(item) : _scripted ? Held.Lantern : Held.None;
+        return item != null ? KindOf(item) : _scripted && _carried ? Held.Lantern : Held.None;
     }
 
     /// <summary>A torch shows the torch sprite; every other light item shows the lantern.</summary>
@@ -259,7 +425,8 @@ public partial class HandLantern : Sprite3D
         var basis = camera.GlobalBasis;
         var flame = GlobalPosition + (basis.X * sprite.Offset.X + basis.Y * (sprite.Offset.Y + offsetToFlame)) * sprite.PixelSize;
         Glow.GlobalPosition = flame + basis.Z * (_behind ? GlowLeadBehind : GlowLead);
-        Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * LightLead.Y;
+        float lead = LightLead.Y * (_dropped is { } fall ? Mathf.Lerp(1f, DroppedLead, Mathf.Min(1f, fall.Time / Mathf.Max(DropSeconds, 0.01f))) : 1f);
+        Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * lead;
         if (!RoomLight.Visible) return;
         var above = flame + Vector3.Up * RoomLightLift;
         bool jump = !_roomPlaced || RoomLight.GlobalPosition.DistanceTo(above) > 3f;

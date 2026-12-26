@@ -1,0 +1,14 @@
+screen: w7_chapel
+biome: ward
+seed: 72018
+start: A
+floor: 7
+exit: A -> w1_ward:F door s
+spot: 1 save save_w7 2x1
+
+1,
+,,
+,,
+,,
+,,
+A,

@@ -53,7 +53,8 @@ public partial class FreeplayDebugSpike : SpikeBase
         Input.ParseInputEvent(new InputEventAction { Action = InputNames.UiCancel, Pressed = true });
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Check("Escape closes developer tools and resumes", !menu.IsOpen && !GetTree().Paused);
-        director.Session.Start(1701); director.Save(); director.ShowRun();
+        director.StartDungeon(1701); director.Save(); director.ShowRun();
+        Check("the dungeon opens", await director.FieldOpen());
         director.ExecuteDebugCommand(FreeplayDebugCommand.SetStartingLevel, 3);
         Check("starting-level edits leave the current expedition unchanged", director.Session.Run.Level == 1);
         director.ExecuteDebugCommand(FreeplayDebugCommand.AddGold, 51);
@@ -112,8 +113,7 @@ public partial class FreeplayDebugSpike : SpikeBase
         Check("invalid backup leaves live progress and save intact", result.StartsWith("Could not complete")
             && director.Session.Progress.Points == 37 && save.Load().Points == 37);
         File.WriteAllText(path + ".debug-reset-backup", backup);
-        director.Travel(director.Session.Run.Frontier.First(n => n.Kind == FreeplayNodeKind.Battle).Id);
-        Check("hosted combat disables progression edits", director.ActiveCombat != null && !director.DebugState().CanEdit);
+        Check("hosted combat disables progression edits", await director.MeetMonsters() && !director.DebugState().CanEdit);
         director.ExecuteDebugCommand(FreeplayDebugCommand.ResetProgress);
         Check("reset is rejected during combat", director.Session.Progress.Points == 37 && director.Session.Progress.Run != null);
         director.AbandonFromCombat();

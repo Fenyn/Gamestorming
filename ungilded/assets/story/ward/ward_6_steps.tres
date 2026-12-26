@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="4_mark"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="5_hold"]
+
+[sub_resource type="Resource" id="map_open"]
+script = ExtResource("5_hold")
+Actor = &"player"
+Pose = &"map_open"
+Stays = true
+
+[sub_resource type="Resource" id="player_place"]
+script = ExtResource("4_mark")
+Actor = &"player"
+Mark = &"map"
+Then = Array[ExtResource("3_cue")]([SubResource("map_open")])
+Wait = true
+
+[sub_resource type="Resource" id="friend_place"]
+script = ExtResource("4_mark")
+Actor = &"friend"
+Mark = &"map_friend"
+Wait = true
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "This is it, the very map we have been seeking. See, here are the steps we stand upon."
+Emotion = 10
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_place"), SubResource("friend_place")])
+
+[sub_resource type="Resource" id="map_held"]
+script = ExtResource("5_hold")
+Actor = &"player"
+Pose = &"map"
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "And what is that in your other hand?"
+Emotion = 13
+StageCues = Array[ExtResource("3_cue")]([SubResource("map_held")])
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "It lay in the box beside the map. I have never seen its like. Keep it safe for me, will you?"
+Emotion = 7
+
+[sub_resource type="Resource" id="map_away"]
+script = ExtResource("5_hold")
+Actor = &"player"
+Pose = &"map_close"
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "I will. But stay close, for I carry the only light."
+Emotion = 5
+StageCues = Array[ExtResource("3_cue")]([SubResource("map_away")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_6_steps"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])

@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+; Written by tools/art/sewer_details/make_scenes.py. Change the table there.
+
+[ext_resource type="Script" path="res://scripts/props/RoomDetail.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/branch.res" id="2"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/detail.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/props/PropMotion.cs" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/rubbish_wad.res" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_b.res" id="6"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_household.tres" id="7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/scrap_straw.res" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/scrap_bark.res" id="9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/scrap_rag.res" id="10"]
+
+[node name="ChannelSnag" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Branch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8155, -0.36308, 0.22257, 0.3742, 0.84046, -0, -0.20333, 0.090527, 0.89267, -0.02, 0.16, 0)
+mesh = ExtResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, -0, -0.34202, 0, 0.93969, -0.2, 0.03, 0.24)
+script = ExtResource("4")
+Bob = 0.018
+BobSeconds = 2.6
+Sway = Vector3(3, 5, 4)
+SwaySeconds = 3.7
+
+[node name="RubbishWad" type="MeshInstance3D" parent="Afloat"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, -0, 0, 0, 1.15, 0, 0, 0)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.26, 0.02, 0.58)
+script = ExtResource("4")
+Bob = 0.02
+BobSeconds = 3.1
+Sway = Vector3(4, 7, 4)
+SwaySeconds = 4.1
+Phase = 0.3
+
+[node name="BasketB" type="MeshInstance3D" parent="Afloat2"]
+transform = Transform3D(0.87126, 0.042009, 0.5845, 0.31101, 0.85449, -0.525, -0.49667, 0.60876, 0.69658, 0, -0.05, 0)
+mesh = ExtResource("6")
+surface_material_override/0 = ExtResource("7")
+
+[node name="Afloat3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.06, 0.012, -0.5)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.1
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 9.0
+Drift = Vector3(0, 0, -4.4)
+DriftSeconds = 34.0
+Phase = 0.0
+
+[node name="ScrapStraw" type="MeshInstance3D" parent="Afloat3"]
+transform = Transform3D(1.5035, 0, 0.54723, 0, 1.6, -0, -0.54723, 0, 1.5035, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("8")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.32, 0.012, -0.5)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.1
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 9.0
+Drift = Vector3(0, 0, -4.4)
+DriftSeconds = 34.0
+Phase = 0.27
+
+[node name="ScrapBark" type="MeshInstance3D" parent="Afloat4"]
+transform = Transform3D(0.41411, 0, 1.5455, 0, 1.6, -0, -1.5455, 0, 0.41411, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.14, 0.012, -0.5)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.1
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 9.0
+Drift = Vector3(0, 0, -4.4)
+DriftSeconds = 34.0
+Phase = 0.52
+
+[node name="ScrapRag" type="MeshInstance3D" parent="Afloat5"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, -0, 0, 0, 1.6, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("10")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.21, 0.012, -0.5)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.1
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 9.0
+Drift = Vector3(0, 0, -4.4)
+DriftSeconds = 34.0
+Phase = 0.77
+
+[node name="ScrapStraw2" type="MeshInstance3D" parent="Afloat6"]
+transform = Transform3D(-0.27784, 0, 1.5757, 0, 1.6, -0, -1.5757, 0, -0.27784, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("8")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.08, 1.012, 11.6)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.3
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 8.0
+Drift = Vector3(0, 0, -8.3)
+DriftSeconds = 50.0
+Phase = 0.1
+
+[node name="ScrapBark2" type="MeshInstance3D" parent="Afloat7"]
+transform = Transform3D(0.8, 0, 1.3856, 0, 1.6, -0, -1.3856, 0, 0.8, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.28, 1.012, 11.6)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.3
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 8.0
+Drift = Vector3(0, 0, -8.3)
+DriftSeconds = 50.0
+Phase = 0.35
+
+[node name="ScrapStraw3" type="MeshInstance3D" parent="Afloat8"]
+transform = Transform3D(1.5757, 0, 0.27784, 0, 1.6, -0, -0.27784, 0, 1.5757, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("8")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.14, 1.012, 11.6)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.3
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 8.0
+Drift = Vector3(0, 0, -8.3)
+DriftSeconds = 50.0
+Phase = 0.6
+
+[node name="ScrapStraw4" type="MeshInstance3D" parent="Afloat9"]
+transform = Transform3D(0.27784, 0, 1.5757, 0, 1.6, -0, -1.5757, 0, 0.27784, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("8")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Afloat10" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.2, 1.012, 11.6)
+script = ExtResource("4")
+Bob = 0.006
+BobSeconds = 2.3
+Sway = Vector3(0, 24, 3)
+SwaySeconds = 8.0
+Drift = Vector3(0, 0, -8.3)
+DriftSeconds = 50.0
+Phase = 0.85
+
+[node name="ScrapRag2" type="MeshInstance3D" parent="Afloat10"]
+transform = Transform3D(1.3856, 0, 0.8, 0, 1.6, -0, -0.8, 0, 1.3856, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("10")
+surface_material_override/0 = ExtResource("3")

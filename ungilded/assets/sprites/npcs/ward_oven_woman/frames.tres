@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_5.png" id="stand_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_6.png" id="stand_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/stand_7.png" id="stand_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/hold_1.png" id="hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/hold_2.png" id="hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_1.png" id="carry_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_2.png" id="carry_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_3.png" id="carry_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_4.png" id="carry_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_5.png" id="carry_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_6.png" id="carry_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_7.png" id="carry_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_8.png" id="carry_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_9.png" id="carry_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_10.png" id="carry_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_11.png" id="carry_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/carry_12.png" id="carry_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/ward_oven_woman/walk_12.png" id="walk_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 3.30, "texture": ExtResource("stand_1")}, {"duration": 2.60, "texture": ExtResource("stand_2")}, {"duration": 2.80, "texture": ExtResource("stand_3")}, {"duration": 2.20, "texture": ExtResource("stand_4")}, {"duration": 1.10, "texture": ExtResource("stand_5")}, {"duration": 2.40, "texture": ExtResource("stand_6")}, {"duration": 2.40, "texture": ExtResource("stand_7")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 6.20, "texture": ExtResource("hold_1")}, {"duration": 6.40, "texture": ExtResource("hold_2")}],
+"loop": true,
+"name": &"hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.72, "texture": ExtResource("carry_1")}, {"duration": 0.72, "texture": ExtResource("carry_2")}, {"duration": 0.72, "texture": ExtResource("carry_3")}, {"duration": 0.72, "texture": ExtResource("carry_4")}, {"duration": 0.72, "texture": ExtResource("carry_5")}, {"duration": 0.72, "texture": ExtResource("carry_6")}, {"duration": 0.72, "texture": ExtResource("carry_7")}, {"duration": 0.72, "texture": ExtResource("carry_8")}, {"duration": 0.72, "texture": ExtResource("carry_9")}, {"duration": 0.72, "texture": ExtResource("carry_10")}, {"duration": 0.72, "texture": ExtResource("carry_11")}, {"duration": 0.72, "texture": ExtResource("carry_12")}],
+"loop": true,
+"name": &"carry",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.64, "texture": ExtResource("walk_1")}, {"duration": 0.64, "texture": ExtResource("walk_2")}, {"duration": 0.64, "texture": ExtResource("walk_3")}, {"duration": 0.64, "texture": ExtResource("walk_4")}, {"duration": 0.64, "texture": ExtResource("walk_5")}, {"duration": 0.64, "texture": ExtResource("walk_6")}, {"duration": 0.64, "texture": ExtResource("walk_7")}, {"duration": 0.64, "texture": ExtResource("walk_8")}, {"duration": 0.64, "texture": ExtResource("walk_9")}, {"duration": 0.64, "texture": ExtResource("walk_10")}, {"duration": 0.64, "texture": ExtResource("walk_11")}, {"duration": 0.64, "texture": ExtResource("walk_12")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

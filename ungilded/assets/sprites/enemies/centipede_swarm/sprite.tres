@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=296 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=440 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -287,9 +287,195 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_23.png" id="back_great_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_24.png" id="back_great_24"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_25.png" id="back_great_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_1.png" id="front_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_2.png" id="front_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_3.png" id="front_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_4.png" id="front_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_5.png" id="front_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_6.png" id="front_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_7.png" id="front_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_8.png" id="front_walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_9.png" id="front_walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_10.png" id="front_walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_11.png" id="front_walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_12.png" id="front_walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_13.png" id="front_walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_14.png" id="front_walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_15.png" id="front_walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_16.png" id="front_walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_17.png" id="front_walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_18.png" id="front_walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_19.png" id="front_walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_20.png" id="front_walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_21.png" id="front_walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_22.png" id="front_walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_23.png" id="front_walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_24.png" id="front_walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_25.png" id="front_walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_26.png" id="front_walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_27.png" id="front_walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_28.png" id="front_walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_29.png" id="front_walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_30.png" id="front_walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_31.png" id="front_walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_32.png" id="front_walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_33.png" id="front_walk_33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_34.png" id="front_walk_34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_35.png" id="front_walk_35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_36.png" id="front_walk_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_1.png" id="middle_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_2.png" id="middle_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_3.png" id="middle_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_4.png" id="middle_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_5.png" id="middle_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_6.png" id="middle_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_7.png" id="middle_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_8.png" id="middle_walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_9.png" id="middle_walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_10.png" id="middle_walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_11.png" id="middle_walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_12.png" id="middle_walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_13.png" id="middle_walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_14.png" id="middle_walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_15.png" id="middle_walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_16.png" id="middle_walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_17.png" id="middle_walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_18.png" id="middle_walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_19.png" id="middle_walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_20.png" id="middle_walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_21.png" id="middle_walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_22.png" id="middle_walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_23.png" id="middle_walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_24.png" id="middle_walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_25.png" id="middle_walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_26.png" id="middle_walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_27.png" id="middle_walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_28.png" id="middle_walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_29.png" id="middle_walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_30.png" id="middle_walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_31.png" id="middle_walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_32.png" id="middle_walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_33.png" id="middle_walk_33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_34.png" id="middle_walk_34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_35.png" id="middle_walk_35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_walk_36.png" id="middle_walk_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_1.png" id="back_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_2.png" id="back_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_3.png" id="back_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_4.png" id="back_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_5.png" id="back_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_6.png" id="back_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_7.png" id="back_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_8.png" id="back_walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_9.png" id="back_walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_10.png" id="back_walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_11.png" id="back_walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_12.png" id="back_walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_13.png" id="back_walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_14.png" id="back_walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_15.png" id="back_walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_16.png" id="back_walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_17.png" id="back_walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_18.png" id="back_walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_19.png" id="back_walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_20.png" id="back_walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_21.png" id="back_walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_22.png" id="back_walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_23.png" id="back_walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_24.png" id="back_walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_25.png" id="back_walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_26.png" id="back_walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_27.png" id="back_walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_28.png" id="back_walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_29.png" id="back_walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_30.png" id="back_walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_31.png" id="back_walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_32.png" id="back_walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_33.png" id="back_walk_33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_34.png" id="back_walk_34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_35.png" id="back_walk_35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_walk_36.png" id="back_walk_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_19.png" id="walk_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_20.png" id="walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_21.png" id="walk_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_22.png" id="walk_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_23.png" id="walk_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_24.png" id="walk_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_25.png" id="walk_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_26.png" id="walk_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_27.png" id="walk_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_28.png" id="walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_29.png" id="walk_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_30.png" id="walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_31.png" id="walk_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_32.png" id="walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_33.png" id="walk_33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_34.png" id="walk_34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_35.png" id="walk_35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_36.png" id="walk_36"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")},
+{"duration": 1.0, "texture": ExtResource("walk_17")},
+{"duration": 1.0, "texture": ExtResource("walk_18")},
+{"duration": 1.0, "texture": ExtResource("walk_19")},
+{"duration": 1.0, "texture": ExtResource("walk_20")},
+{"duration": 1.0, "texture": ExtResource("walk_21")},
+{"duration": 1.0, "texture": ExtResource("walk_22")},
+{"duration": 1.0, "texture": ExtResource("walk_23")},
+{"duration": 1.0, "texture": ExtResource("walk_24")},
+{"duration": 1.0, "texture": ExtResource("walk_25")},
+{"duration": 1.0, "texture": ExtResource("walk_26")},
+{"duration": 1.0, "texture": ExtResource("walk_27")},
+{"duration": 1.0, "texture": ExtResource("walk_28")},
+{"duration": 1.0, "texture": ExtResource("walk_29")},
+{"duration": 1.0, "texture": ExtResource("walk_30")},
+{"duration": 1.0, "texture": ExtResource("walk_31")},
+{"duration": 1.0, "texture": ExtResource("walk_32")},
+{"duration": 1.0, "texture": ExtResource("walk_33")},
+{"duration": 1.0, "texture": ExtResource("walk_34")},
+{"duration": 1.0, "texture": ExtResource("walk_35")},
+{"duration": 1.0, "texture": ExtResource("walk_36")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.1818
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -389,6 +575,48 @@ animations = [{
 [sub_resource type="SpriteFrames" id="front_frames"]
 animations = [{
 "frames": [
+{"duration": 1.0, "texture": ExtResource("front_walk_1")},
+{"duration": 1.0, "texture": ExtResource("front_walk_2")},
+{"duration": 1.0, "texture": ExtResource("front_walk_3")},
+{"duration": 1.0, "texture": ExtResource("front_walk_4")},
+{"duration": 1.0, "texture": ExtResource("front_walk_5")},
+{"duration": 1.0, "texture": ExtResource("front_walk_6")},
+{"duration": 1.0, "texture": ExtResource("front_walk_7")},
+{"duration": 1.0, "texture": ExtResource("front_walk_8")},
+{"duration": 1.0, "texture": ExtResource("front_walk_9")},
+{"duration": 1.0, "texture": ExtResource("front_walk_10")},
+{"duration": 1.0, "texture": ExtResource("front_walk_11")},
+{"duration": 1.0, "texture": ExtResource("front_walk_12")},
+{"duration": 1.0, "texture": ExtResource("front_walk_13")},
+{"duration": 1.0, "texture": ExtResource("front_walk_14")},
+{"duration": 1.0, "texture": ExtResource("front_walk_15")},
+{"duration": 1.0, "texture": ExtResource("front_walk_16")},
+{"duration": 1.0, "texture": ExtResource("front_walk_17")},
+{"duration": 1.0, "texture": ExtResource("front_walk_18")},
+{"duration": 1.0, "texture": ExtResource("front_walk_19")},
+{"duration": 1.0, "texture": ExtResource("front_walk_20")},
+{"duration": 1.0, "texture": ExtResource("front_walk_21")},
+{"duration": 1.0, "texture": ExtResource("front_walk_22")},
+{"duration": 1.0, "texture": ExtResource("front_walk_23")},
+{"duration": 1.0, "texture": ExtResource("front_walk_24")},
+{"duration": 1.0, "texture": ExtResource("front_walk_25")},
+{"duration": 1.0, "texture": ExtResource("front_walk_26")},
+{"duration": 1.0, "texture": ExtResource("front_walk_27")},
+{"duration": 1.0, "texture": ExtResource("front_walk_28")},
+{"duration": 1.0, "texture": ExtResource("front_walk_29")},
+{"duration": 1.0, "texture": ExtResource("front_walk_30")},
+{"duration": 1.0, "texture": ExtResource("front_walk_31")},
+{"duration": 1.0, "texture": ExtResource("front_walk_32")},
+{"duration": 1.0, "texture": ExtResource("front_walk_33")},
+{"duration": 1.0, "texture": ExtResource("front_walk_34")},
+{"duration": 1.0, "texture": ExtResource("front_walk_35")},
+{"duration": 1.0, "texture": ExtResource("front_walk_36")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.1818
+}, {
+"frames": [
 {"duration": 0.55, "texture": ExtResource("front_hurt_1")},
 {"duration": 0.5, "texture": ExtResource("front_hurt_2")},
 {"duration": 0.5, "texture": ExtResource("front_hurt_3")},
@@ -487,6 +715,48 @@ animations = [{
 [sub_resource type="SpriteFrames" id="middle_frames"]
 animations = [{
 "frames": [
+{"duration": 1.0, "texture": ExtResource("middle_walk_1")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_2")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_3")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_4")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_5")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_6")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_7")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_8")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_9")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_10")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_11")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_12")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_13")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_14")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_15")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_16")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_17")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_18")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_19")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_20")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_21")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_22")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_23")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_24")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_25")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_26")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_27")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_28")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_29")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_30")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_31")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_32")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_33")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_34")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_35")},
+{"duration": 1.0, "texture": ExtResource("middle_walk_36")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.1818
+}, {
+"frames": [
 {"duration": 0.55, "texture": ExtResource("middle_hurt_1")},
 {"duration": 0.5, "texture": ExtResource("middle_hurt_2")},
 {"duration": 0.5, "texture": ExtResource("middle_hurt_3")},
@@ -584,6 +854,48 @@ animations = [{
 
 [sub_resource type="SpriteFrames" id="back_frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("back_walk_1")},
+{"duration": 1.0, "texture": ExtResource("back_walk_2")},
+{"duration": 1.0, "texture": ExtResource("back_walk_3")},
+{"duration": 1.0, "texture": ExtResource("back_walk_4")},
+{"duration": 1.0, "texture": ExtResource("back_walk_5")},
+{"duration": 1.0, "texture": ExtResource("back_walk_6")},
+{"duration": 1.0, "texture": ExtResource("back_walk_7")},
+{"duration": 1.0, "texture": ExtResource("back_walk_8")},
+{"duration": 1.0, "texture": ExtResource("back_walk_9")},
+{"duration": 1.0, "texture": ExtResource("back_walk_10")},
+{"duration": 1.0, "texture": ExtResource("back_walk_11")},
+{"duration": 1.0, "texture": ExtResource("back_walk_12")},
+{"duration": 1.0, "texture": ExtResource("back_walk_13")},
+{"duration": 1.0, "texture": ExtResource("back_walk_14")},
+{"duration": 1.0, "texture": ExtResource("back_walk_15")},
+{"duration": 1.0, "texture": ExtResource("back_walk_16")},
+{"duration": 1.0, "texture": ExtResource("back_walk_17")},
+{"duration": 1.0, "texture": ExtResource("back_walk_18")},
+{"duration": 1.0, "texture": ExtResource("back_walk_19")},
+{"duration": 1.0, "texture": ExtResource("back_walk_20")},
+{"duration": 1.0, "texture": ExtResource("back_walk_21")},
+{"duration": 1.0, "texture": ExtResource("back_walk_22")},
+{"duration": 1.0, "texture": ExtResource("back_walk_23")},
+{"duration": 1.0, "texture": ExtResource("back_walk_24")},
+{"duration": 1.0, "texture": ExtResource("back_walk_25")},
+{"duration": 1.0, "texture": ExtResource("back_walk_26")},
+{"duration": 1.0, "texture": ExtResource("back_walk_27")},
+{"duration": 1.0, "texture": ExtResource("back_walk_28")},
+{"duration": 1.0, "texture": ExtResource("back_walk_29")},
+{"duration": 1.0, "texture": ExtResource("back_walk_30")},
+{"duration": 1.0, "texture": ExtResource("back_walk_31")},
+{"duration": 1.0, "texture": ExtResource("back_walk_32")},
+{"duration": 1.0, "texture": ExtResource("back_walk_33")},
+{"duration": 1.0, "texture": ExtResource("back_walk_34")},
+{"duration": 1.0, "texture": ExtResource("back_walk_35")},
+{"duration": 1.0, "texture": ExtResource("back_walk_36")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.1818
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("back_hurt_1")},
 {"duration": 0.5, "texture": ExtResource("back_hurt_2")},
@@ -704,12 +1016,19 @@ Keys = Array[String](["swarming-bites"])
 Animation = &"great"
 ImpactFrame = 13
 
+[sub_resource type="Resource" id="Clip_walk"]
+script = ExtResource("clip_script")
+Animation = &"walk"
+LeftPixels = 4
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("whole_frames")
 Rows = [SubResource("front"), SubResource("middle"), SubResource("back")]
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_great")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_great"), SubResource("Clip_walk")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.9735
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

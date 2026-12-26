@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=90 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/idle_1.png" id="idle_1"]
@@ -53,9 +53,65 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_4.png" id="season_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_5.png" id="season_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_6.png" id="season_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_7.png" id="season_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_8.png" id="season_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_9.png" id="season_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_10.png" id="season_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_11.png" id="season_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_12.png" id="season_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_13.png" id="season_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_14.png" id="season_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_15.png" id="season_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_16.png" id="season_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_17.png" id="season_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_18.png" id="season_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_19.png" id="season_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_20.png" id="season_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_21.png" id="season_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_22.png" id="season_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/season_23.png" id="season_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pixie/walk_16.png" id="walk_16"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 25.0000
+}, {
 "frames": [
 {"duration": 0.55, "texture": ExtResource("hurt_1")},
 {"duration": 0.5, "texture": ExtResource("hurt_2")},
@@ -121,11 +177,29 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 2.0, "texture": ExtResource("season_1")},
-{"duration": 1.8, "texture": ExtResource("season_2")},
-{"duration": 3.8, "texture": ExtResource("season_3")},
-{"duration": 2.6, "texture": ExtResource("season_4")},
-{"duration": 0.4, "texture": ExtResource("season_5")}
+{"duration": 0.5, "texture": ExtResource("season_1")},
+{"duration": 0.5, "texture": ExtResource("season_2")},
+{"duration": 0.5, "texture": ExtResource("season_3")},
+{"duration": 0.5, "texture": ExtResource("season_4")},
+{"duration": 0.45, "texture": ExtResource("season_5")},
+{"duration": 0.45, "texture": ExtResource("season_6")},
+{"duration": 0.45, "texture": ExtResource("season_7")},
+{"duration": 0.45, "texture": ExtResource("season_8")},
+{"duration": 0.475, "texture": ExtResource("season_9")},
+{"duration": 0.475, "texture": ExtResource("season_10")},
+{"duration": 0.475, "texture": ExtResource("season_11")},
+{"duration": 0.475, "texture": ExtResource("season_12")},
+{"duration": 0.475, "texture": ExtResource("season_13")},
+{"duration": 0.475, "texture": ExtResource("season_14")},
+{"duration": 0.475, "texture": ExtResource("season_15")},
+{"duration": 0.475, "texture": ExtResource("season_16")},
+{"duration": 0.4333, "texture": ExtResource("season_17")},
+{"duration": 0.4333, "texture": ExtResource("season_18")},
+{"duration": 0.4333, "texture": ExtResource("season_19")},
+{"duration": 0.4333, "texture": ExtResource("season_20")},
+{"duration": 0.4333, "texture": ExtResource("season_21")},
+{"duration": 0.4333, "texture": ExtResource("season_22")},
+{"duration": 0.4, "texture": ExtResource("season_23")}
 ],
 "loop": false,
 "name": &"season",
@@ -136,13 +210,14 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["sprinkle-pixie-dust"])
 Animation = &"season"
-ImpactFrame = 2
+ImpactFrame = 8
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_season")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
 AttackAnimation = &"attack"
 AttackImpactFrame = 7
 HurtAnimation = &"hurt"

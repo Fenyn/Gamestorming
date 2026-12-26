@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=26 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=55 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/idle_1.png" id="idle_1"]
@@ -23,9 +23,77 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/run_3.png" id="run_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/run_4.png" id="run_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_1.png" id="swim_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_2.png" id="swim_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_3.png" id="swim_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_4.png" id="swim_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_5.png" id="swim_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_6.png" id="swim_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_7.png" id="swim_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_8.png" id="swim_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_9.png" id="swim_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_10.png" id="swim_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_11.png" id="swim_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_12.png" id="swim_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_13.png" id="swim_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_14.png" id="swim_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_15.png" id="swim_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/merfolk_warrior/swim_16.png" id="swim_16"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("swim_1")},
+{"duration": 1.0, "texture": ExtResource("swim_2")},
+{"duration": 1.0, "texture": ExtResource("swim_3")},
+{"duration": 1.0, "texture": ExtResource("swim_4")},
+{"duration": 1.0, "texture": ExtResource("swim_5")},
+{"duration": 1.0, "texture": ExtResource("swim_6")},
+{"duration": 1.0, "texture": ExtResource("swim_7")},
+{"duration": 1.0, "texture": ExtResource("swim_8")},
+{"duration": 1.0, "texture": ExtResource("swim_9")},
+{"duration": 1.0, "texture": ExtResource("swim_10")},
+{"duration": 1.0, "texture": ExtResource("swim_11")},
+{"duration": 1.0, "texture": ExtResource("swim_12")},
+{"duration": 1.0, "texture": ExtResource("swim_13")},
+{"duration": 1.0, "texture": ExtResource("swim_14")},
+{"duration": 1.0, "texture": ExtResource("swim_15")},
+{"duration": 1.0, "texture": ExtResource("swim_16")}
+],
+"loop": true,
+"name": &"swim",
+"speed": 16.6667
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 28.5714
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},
@@ -79,11 +147,24 @@ Animation = &"run"
 ImpactFrame = 0
 LeftPixels = 20
 
+[sub_resource type="Resource" id="Clip_walk"]
+script = ExtResource("clip_script")
+Animation = &"walk"
+LeftPixels = 2
+
+[sub_resource type="Resource" id="Clip_swim"]
+script = ExtResource("clip_script")
+Animation = &"swim"
+LeftPixels = 28
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_walk"), SubResource("Clip_swim")])
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+SwimAnimation = &"swim"
+MoveStepSeconds = 0.4956
 AttackAnimation = &"attack"
 AttackImpactFrame = 3
 

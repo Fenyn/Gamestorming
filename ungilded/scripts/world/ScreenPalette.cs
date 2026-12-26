@@ -17,8 +17,15 @@ public static class ScreenPalette
     public const int Bridge = 5;
     public const int Ramp = 6;
 
+    /// <summary>Open-air items: a worn dirt road, a stone floor, a rock, a stone column and a flower patch.</summary>
+    public const int Road = 7;
+    public const int Paving = 8;
+    public const int Rock = 9;
+    public const int Column = 10;
+    public const int Flowers = 11;
+
     /// <summary>Item names, index for index with the ids.</summary>
-    public static readonly string[] Names = { "floor", "wall", "pillar", "channel", "sludge", "bridge", "ramp" };
+    public static readonly string[] Names = { "floor", "wall", "pillar", "channel", "sludge", "bridge", "ramp", "road", "paving", "rock", "column", "flowers" };
 
     /// <summary>GridMap orientation of a ramp whose high edge faces north (−Z).</summary>
     public const int RampHighNorth = 0;

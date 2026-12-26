@@ -63,7 +63,8 @@ void fragment() {
 	float ripple = flow_strength > 0.0 ? water_ripple(world_pos.xz, TIME) : 0.0;
 	dash = glint_dash(world_pos.xz, normalize(INV_VIEW_MATRIX[0].xz), TIME);
 	vec3 color = mix(water_color.rgb, deep_color.rgb, deep) * (1.0 + flow_strength * (ripple * 2.0 - 0.35));
-	ALBEDO = look_halo_apply(color, world_pos);
+	// Vertex colour darkens the deep squares of a made room (GroundPass) and is white elsewhere.
+	ALBEDO = look_halo_apply(color * COLOR.rgb, world_pos);
 	ALPHA = mix(shallow_alpha, deep_color.a, deep) * fade;
 	ROUGHNESS = 0.35;
 	METALLIC = 0.0;

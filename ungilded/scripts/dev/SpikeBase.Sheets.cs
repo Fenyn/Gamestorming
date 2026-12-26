@@ -11,9 +11,8 @@ public abstract partial class SpikeBase
     /// <summary>The viewport as an sRGB image.</summary>
     protected Image Grab()
     {
-        var image = GetViewport().GetTexture().GetImage();
+        var image = ScreenPicture.Take(GetViewport());
         image.Convert(Image.Format.Rgba8);
-        if (GetViewport().UseHdr2D || ProjectSettings.GetSetting("rendering/viewport/hdr_2d").AsBool()) image.LinearToSrgb();
         return image;
     }
 

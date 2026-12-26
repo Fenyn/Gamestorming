@@ -65,6 +65,11 @@ uniform float feet_y = 0.0;
 uniform float feet_lift = 0.05;
 // Metres the shadow caster stands behind the sprite's axis, away from the light.
 uniform float shadow_push = 0.1;
+// For a page with several bodies side by side: the shadow caster keeps the picture's own plane, so that each shadow starts at
+// its body's feet. Turned to the light, a body off the middle of the page would cast from a place nobody stands on.
+uniform bool shadow_in_plane = false;
+// Dims the pale colours of the page more than the dark ones, so that skin keeps its steps in a strong light. 0 leaves all as drawn.
+uniform float pale_ease = 0.0;
 // Metres the quad moves toward the camera, so a sprite pinned to a body draws over it.
 uniform float toward_camera = 0.0;
 
@@ -94,6 +99,8 @@ uniform float death_edge_energy = 0.64;
 uniform float death_edge_lead = 0.1;
 
 uniform float rim_light = 0.0;
+// The same for a directional light, such as a moon behind the body. The look sets it (LookScene.KeyRim).
+uniform float rim_key = 0.0;
 // A spell's contact: its colour lies over the drawing by the alpha's share. Past half it also fills the darks, for a blow.
 uniform vec4 struck = vec4(0.0);
 // Share of the body gone from sight, from the feet up. For a spell that hides its target.
@@ -104,6 +111,9 @@ uniform float coat : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 coat_from[8];
 uniform vec3 coat_to[8];
 uniform int coat_count = 0;
+// Colours of the page that show as drawn without any light on them, such as eyes in a dark hood. Colours are linear.
+uniform vec3 unlit_colours[4];
+uniform int unlit_count = 0;
 // Metres above the feet below which no texel takes the rim, so the gaps between legs stay dark.
 uniform float rim_floor = 0.0;
 // A light lights the rim while the view-space z of the unit vector to it is under this: behind the
@@ -201,7 +211,12 @@ void vertex() {
 		if (dot(right, camera[0].xyz) < 0.0) {
 			right = -right;
 		}
-		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), vec4(origin - back * shadow_push, 1.0));
+		vec3 stands = origin - back * shadow_push;
+		if (shadow_in_plane) {
+			right = normalize(camera[0].xyz * vec3(1.0, 0.0, 1.0));
+			back = cross(right, up);
+		}
+		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), vec4(stands, 1.0));
 	} else {
 		// Full billboard to the camera, as BaseMaterial3D draws it.
 		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
@@ -249,12 +264,20 @@ void fragment() {
 			}
 		}
 	}
+	tex.rgb /= 1.0 + pale_ease * max(tex.r, max(tex.g, tex.b));
 	vec3 tint = srgb_to_linear(COLOR.rgb);
 	float struck_fill = smoothstep(0.5, 0.85, struck.a);
 	ALBEDO = tex.rgb * tint * (1.0 - struck.a * struck_fill);
 	EMISSION = struck.rgb * struck.a * (0.35 * struck_fill + 0.9 * dot(tex.rgb, vec3(0.3, 0.55, 0.15)));
 	ALPHA = tex.a * COLOR.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	for (int i = 0; i < unlit_count; i++) {
+		if (distance(tex.rgb, unlit_colours[i]) < 0.004) {
+			ALBEDO = vec3(0.0);
+			EMISSION = tex.rgb * tint;
+			break;
+		}
+	}
 	if (crowd_count > 0) {
 		ALBEDO *= crowd_light(VERTEX, VIEW_MATRIX);
 	}
@@ -284,7 +307,7 @@ void fragment() {
 	// The page's x points left on a flipped sprite. Read outside any branch, so the derivative is defined.
 	float screen_x = dFdx(UV.x) < 0.0 ? -1.0 : 1.0;
 	rim_edges = vec3(0.0);
-	if (rim_light > 0.0 && tex.a >= 0.5 && heights.x - heights.y + feet_lift >= rim_floor) {
+	if (rim_light + rim_key > 0.0 && tex.a >= 0.5 && heights.x - heights.y + feet_lift >= rim_floor) {
 		vec2 texel = 1.0 / vec2(textureSize(sprite_tex, 0));
 		float clear_right = step(texture(sprite_tex, UV + vec2(texel.x * screen_x, 0.0)).a, 0.5);
 		float clear_left = step(texture(sprite_tex, UV - vec2(texel.x * screen_x, 0.0)).a, 0.5);
@@ -321,14 +344,15 @@ void light() {
 		incoming *= held / peak;
 	}
 	DIFFUSE_LIGHT += clamp(facing, 0.0, 1.0) * incoming;
-	if (rim_light > 0.0 && !LIGHT_IS_DIRECTIONAL) {
+	float rim = LIGHT_IS_DIRECTIONAL ? rim_key : rim_light;
+	if (rim > 0.0) {
 		vec3 to_light = normalize(LIGHT);
 		float reach = length(to_light.xy);
 		if (to_light.z < rim_front_limit && reach >= rim_side_min) {
 			vec2 dir = to_light.xy / reach;
 			float edge = max(rim_edges.x * step(0.5, dir.x), max(rim_edges.y * step(0.5, -dir.x), rim_edges.z * step(0.5, dir.y)));
 			float aimed = length(rim_tilt) > 0.001 ? step(rim_aim, dot(normalize(rim_tilt), dir)) : 0.0;
-			DIFFUSE_LIGHT += incoming * rim_light * edge * aimed;
+			DIFFUSE_LIGHT += incoming * rim * edge * aimed;
 		}
 	}
 }

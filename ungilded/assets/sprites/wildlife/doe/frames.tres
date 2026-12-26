@@ -1,0 +1,108 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_1.png" id="graze_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_2.png" id="graze_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_3.png" id="graze_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_4.png" id="graze_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_5.png" id="graze_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_6.png" id="graze_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_7.png" id="graze_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_8.png" id="graze_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_9.png" id="graze_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_10.png" id="graze_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_11.png" id="graze_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_12.png" id="graze_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_13.png" id="graze_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_14.png" id="graze_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_15.png" id="graze_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_16.png" id="graze_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_17.png" id="graze_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_18.png" id="graze_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_19.png" id="graze_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_20.png" id="graze_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_21.png" id="graze_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_22.png" id="graze_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_23.png" id="graze_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_24.png" id="graze_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_25.png" id="graze_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_26.png" id="graze_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_27.png" id="graze_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/graze_28.png" id="graze_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_1.png" id="look_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_2.png" id="look_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_3.png" id="look_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_4.png" id="look_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_5.png" id="look_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_6.png" id="look_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_1.png" id="look_up_hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_2.png" id="look_up_hold_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_3.png" id="look_up_hold_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_4.png" id="look_up_hold_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_5.png" id="look_up_hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_6.png" id="look_up_hold_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_7.png" id="look_up_hold_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_8.png" id="look_up_hold_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_9.png" id="look_up_hold_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_10.png" id="look_up_hold_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_11.png" id="look_up_hold_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_12.png" id="look_up_hold_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_13.png" id="look_up_hold_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_14.png" id="look_up_hold_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_15.png" id="look_up_hold_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_16.png" id="look_up_hold_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_17.png" id="look_up_hold_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_18.png" id="look_up_hold_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_19.png" id="look_up_hold_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/look_up_hold_20.png" id="look_up_hold_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_1.png" id="push_off_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_2.png" id="push_off_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_3.png" id="push_off_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_4.png" id="push_off_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_5.png" id="push_off_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_6.png" id="push_off_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_7.png" id="push_off_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_8.png" id="push_off_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_9.png" id="push_off_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_10.png" id="push_off_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_11.png" id="push_off_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/push_off_12.png" id="push_off_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_1.png" id="bound_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_2.png" id="bound_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_3.png" id="bound_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_4.png" id="bound_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_5.png" id="bound_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_6.png" id="bound_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_7.png" id="bound_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_8.png" id="bound_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_9.png" id="bound_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_10.png" id="bound_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_11.png" id="bound_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/doe/bound_12.png" id="bound_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.900, "texture": ExtResource("graze_1")}, {"duration": 0.900, "texture": ExtResource("graze_2")}, {"duration": 0.900, "texture": ExtResource("graze_3")}, {"duration": 0.900, "texture": ExtResource("graze_4")}, {"duration": 0.900, "texture": ExtResource("graze_5")}, {"duration": 0.900, "texture": ExtResource("graze_6")}, {"duration": 0.900, "texture": ExtResource("graze_7")}, {"duration": 0.900, "texture": ExtResource("graze_8")}, {"duration": 0.900, "texture": ExtResource("graze_9")}, {"duration": 0.900, "texture": ExtResource("graze_10")}, {"duration": 0.900, "texture": ExtResource("graze_11")}, {"duration": 0.900, "texture": ExtResource("graze_12")}, {"duration": 0.900, "texture": ExtResource("graze_13")}, {"duration": 0.900, "texture": ExtResource("graze_14")}, {"duration": 0.900, "texture": ExtResource("graze_15")}, {"duration": 0.900, "texture": ExtResource("graze_16")}, {"duration": 0.900, "texture": ExtResource("graze_17")}, {"duration": 0.900, "texture": ExtResource("graze_18")}, {"duration": 0.900, "texture": ExtResource("graze_19")}, {"duration": 0.900, "texture": ExtResource("graze_20")}, {"duration": 0.900, "texture": ExtResource("graze_21")}, {"duration": 0.900, "texture": ExtResource("graze_22")}, {"duration": 0.900, "texture": ExtResource("graze_23")}, {"duration": 0.900, "texture": ExtResource("graze_24")}, {"duration": 0.900, "texture": ExtResource("graze_25")}, {"duration": 0.900, "texture": ExtResource("graze_26")}, {"duration": 0.900, "texture": ExtResource("graze_27")}, {"duration": 0.900, "texture": ExtResource("graze_28")}],
+"loop": true,
+"name": &"graze",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.500, "texture": ExtResource("look_up_1")}, {"duration": 0.400, "texture": ExtResource("look_up_2")}, {"duration": 0.400, "texture": ExtResource("look_up_3")}, {"duration": 0.400, "texture": ExtResource("look_up_4")}, {"duration": 0.500, "texture": ExtResource("look_up_5")}, {"duration": 0.700, "texture": ExtResource("look_up_6")}],
+"loop": false,
+"name": &"look_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.900, "texture": ExtResource("look_up_hold_1")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_2")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_3")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_4")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_5")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_6")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_7")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_8")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_9")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_10")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_11")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_12")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_13")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_14")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_15")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_16")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_17")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_18")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_19")}, {"duration": 0.900, "texture": ExtResource("look_up_hold_20")}],
+"loop": true,
+"name": &"look_up_hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.500, "texture": ExtResource("push_off_1")}, {"duration": 0.500, "texture": ExtResource("push_off_2")}, {"duration": 0.450, "texture": ExtResource("push_off_3")}, {"duration": 0.400, "texture": ExtResource("push_off_4")}, {"duration": 0.400, "texture": ExtResource("push_off_5")}, {"duration": 0.400, "texture": ExtResource("push_off_6")}, {"duration": 0.400, "texture": ExtResource("push_off_7")}, {"duration": 0.400, "texture": ExtResource("push_off_8")}, {"duration": 0.400, "texture": ExtResource("push_off_9")}, {"duration": 0.400, "texture": ExtResource("push_off_10")}, {"duration": 0.400, "texture": ExtResource("push_off_11")}, {"duration": 0.400, "texture": ExtResource("push_off_12")}],
+"loop": false,
+"name": &"push_off",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.277, "texture": ExtResource("bound_1")}, {"duration": 0.277, "texture": ExtResource("bound_2")}, {"duration": 0.277, "texture": ExtResource("bound_3")}, {"duration": 0.277, "texture": ExtResource("bound_4")}, {"duration": 0.277, "texture": ExtResource("bound_5")}, {"duration": 0.277, "texture": ExtResource("bound_6")}, {"duration": 0.277, "texture": ExtResource("bound_7")}, {"duration": 0.277, "texture": ExtResource("bound_8")}, {"duration": 0.277, "texture": ExtResource("bound_9")}, {"duration": 0.277, "texture": ExtResource("bound_10")}, {"duration": 0.277, "texture": ExtResource("bound_11")}, {"duration": 0.277, "texture": ExtResource("bound_12")}],
+"loop": true,
+"name": &"bound",
+"speed": 10.0
+}]

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+; A wild animal that feeds, looks up and runs from the party. The scenes in wildlife/ inherit it, one for each kind.
+; The area only notices the party leader's body (layer 2). The animal has no body of its own.
+
+[ext_resource type="Script" path="res://scripts/world/ShyAnimal.cs" id="1_shy"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="ShyAnimal" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_shy")
+ActorScene = ExtResource("2_actor")
+Look = ExtResource("3_look")
+
+[node name="Reach" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Shadow" type="Decal" parent="."]
+unique_name_in_owner = true
+size = Vector3(1, 1.2, 0.5)
+texture_albedo = SubResource("Shadow")
+modulate = Color(0, 0, 0, 1)
+upper_fade = 0.2
+lower_fade = 0.2
+cull_mask = 1

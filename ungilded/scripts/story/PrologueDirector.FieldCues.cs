@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Godot;
 using Ungilded.Story.Cutscene;
 
@@ -16,8 +17,9 @@ public partial class PrologueDirector
 {
     private readonly List<StageCue> _fieldDelayed = new();
 
-    /// <summary>Start <paramref name="line"/>'s cues on the field, then hop its speaker.</summary>
-    private void PlayFieldCues(DialogueLine line)
+    /// <summary>Start <paramref name="line"/>'s cues on the field, then hop its speaker once the cues marked
+    /// <see cref="StageCue.Wait"/> are over. The line waits for the same.</summary>
+    private async Task PlayFieldCues(DialogueLine line)
     {
         if (_fieldSequence is not { } sequence) return;
         FlushFieldCues();
@@ -31,11 +33,22 @@ public partial class PrologueDirector
             if (cue.Delay > 0f) PlayFieldCueLater(cue, sequence);
             else PlayFieldCue(cue, cast, sequence);
         }
+        float wait = line.StageCues.Where(c => c.Wait && c.SecondsOn(cast) > 0f).Select(c => c.Delay + c.SecondsOn(cast)).DefaultIfEmpty(0f).Max();
+        if (wait > 0f) await Pause(wait);
         if (!line.IsNarration) cast.Hop(line.Speaker);
     }
 
+    /// <summary>The white a cue is bringing up, or null.</summary>
+    private Task? _whiteOut;
+
     private void PlayFieldCue(StageCue cue, IFieldCast cast, DialogueSequence sequence)
     {
+        if (cue is WhiteOutCue white)
+        {
+            Fade.Tint(white.Color);
+            _whiteOut = Fade.FadeIn(white.Seconds);
+            return;
+        }
         if (!cue.PlayOnField(cast)) LogSkippedCues(sequence);
     }
 

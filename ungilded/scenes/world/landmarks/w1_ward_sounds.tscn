@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+; The sounds of the lower ward, louder as the party comes near. The origin is the map corner, 1 m a tile, +X east, +Z south.
+; One with a PersonId follows that person. tools/art/lower_ward/blocks/build_blocks.py puts this scene into the map and never writes it.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_market.ogg" id="market"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_foundry.ogg" id="foundry"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_tannery.ogg" id="tannery"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_forge.ogg" id="forge"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_copper.ogg" id="copper"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_hearth.ogg" id="hearth"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_water.ogg" id="water"]
+
+[node name="Sounds" type="Node3D"]
+
+[node name="Market" type="Node3D" parent="."]
+script = ExtResource("sound")
+Loop = ExtResource("market")
+PersonId = &"stallholder"
+NearMetres = 3.0
+FarMetres = 14.0
+
+[node name="Tannery" type="Node3D" parent="."]
+script = ExtResource("sound")
+Loop = ExtResource("tannery")
+PersonId = &"tanner2"
+NearMetres = 2.5
+FarMetres = 11.0
+
+[node name="Foundry" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.5, 6)
+script = ExtResource("sound")
+Loop = ExtResource("foundry")
+NearMetres = 4.0
+FarMetres = 17.0
+
+[node name="ForgeDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.2, 7.8)
+script = ExtResource("sound")
+Loop = ExtResource("forge")
+NearMetres = 2.0
+FarMetres = 13.0
+
+[node name="WashCopper" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 1, 26)
+script = ExtResource("sound")
+Loop = ExtResource("copper")
+NearMetres = 1.5
+FarMetres = 8.0
+
+[node name="CooperMallet" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "mallet"
+PersonId = &"cooper"
+Clip = &"work"
+StrikeFrames = PackedInt32Array(3, 8, 13)
+NearMetres = 2.5
+FarMetres = 13.0
+
+[node name="PumpHandle" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "pump_stroke"
+PersonId = &"pumpgirl"
+Clip = &"pump"
+StrikeFrames = PackedInt32Array(4)
+NearMetres = 2.5
+FarMetres = 11.0
+
+[node name="TannerKnife" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "hide_scrape"
+PersonId = &"tanner1"
+Clip = &"scrape"
+StrikeFrames = PackedInt32Array(2, 11)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="TannerPole" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "vat_stir"
+PersonId = &"tanner2"
+Clip = &"stir"
+StrikeFrames = PackedInt32Array(5)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="DrainRake" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "drain_rake"
+PersonId = &"raker"
+Clip = &"work"
+StrikeFrames = PackedInt32Array(2)
+NearMetres = 2.5
+FarMetres = 10.0
+
+[node name="Washer" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "wash"
+PersonId = &"washer"
+Clip = &"work"
+StrikeFrames = PackedInt32Array(1)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="Washer2" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "wash"
+PersonId = &"washer2"
+Clip = &"work"
+StrikeFrames = PackedInt32Array(1)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="CourtCough" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "cough"
+PersonId = &"waiting3"
+Clip = &"cough"
+StrikeFrames = PackedInt32Array(4, 10, 14)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="CrowdCough" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "cough"
+PersonId = &"crowd5"
+Clip = &"cough"
+StrikeFrames = PackedInt32Array(4, 10, 14)
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="Oven" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.6, 0.7, 30.5)
+script = ExtResource("sound")
+Loop = ExtResource("hearth")
+NearMetres = 1.5
+FarMetres = 7.0
+
+[node name="Drain" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 0, 33)
+script = ExtResource("sound")
+Loop = ExtResource("water")
+NearMetres = 2.5
+FarMetres = 9.0
+
+[node name="CoalScoop" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "coal_scoop"
+PersonId = &"coalman"
+Clip = &"shovel"
+StrikeFrames = PackedInt32Array(2, 15)
+FarMetres = 11.0
+
+[node name="CoalThrow" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "coal_throw"
+PersonId = &"coalman"
+Clip = &"shovel"
+StrikeFrames = PackedInt32Array(8, 22)
+FarMetres = 11.0

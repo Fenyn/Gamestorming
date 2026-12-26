@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+; The Prologue with one field, the lower ward, for WardSaveSpike.
+
+[ext_resource type="Script" path="res://scripts/story/PrologueBeat.cs" id="PrologueBeat0"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="ward_test_field1"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="prologue4"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("PrologueBeat0")
+Kind = 3
+StartScreen = "w1_ward"
+StartExit = "A"
+FieldScene = ExtResource("ward_test_field1")
+CountsSteps = true
+FreeSaves = true
+
+[node name="Prologue" instance=ExtResource("prologue4")]
+Beats = Array[ExtResource("PrologueBeat0")]([SubResource("r0")])
+TitleScenePath = ""

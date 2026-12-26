@@ -85,10 +85,7 @@ public abstract partial class SpikeBase : Node
         string directory = OS.GetEnvironment("UNGILDED_SHOT_DIRECTORY");
         if (!string.IsNullOrEmpty(directory)) path = directory.PathJoin(path.GetFile());
         DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(path.GetBaseDir()));
-        using var image = GetViewport().GetTexture().GetImage();
-        image.Convert(Image.Format.Rgba8);
-        if (GetViewport().UseHdr2D || ProjectSettings.GetSetting("rendering/viewport/hdr_2d").AsBool())
-            image.LinearToSrgb();
+        using var image = ScreenPicture.Take(GetViewport());
         if (size is { } target) image.Resize(target.X, target.Y, Image.Interpolation.Bilinear);
         Error error = image.SavePng(path);
         GD.Print($"[capture] {path.GetFile()}: {error} ({ProjectSettings.GlobalizePath(path)})");

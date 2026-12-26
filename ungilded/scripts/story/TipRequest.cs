@@ -25,6 +25,9 @@ public sealed record TipRequest(string Id, string Bbcode)
     /// <summary>False outlines the focus with no dim, and a step tip then lets every click through.</summary>
     public bool Dimmed { get; init; } = true;
 
+    /// <summary>True puts the box to the right or left of the focus when there is room.</summary>
+    public bool Beside { get; init; }
+
     /// <summary>A left click on a step tip's box closes it, and the click goes no further.</summary>
     public bool ClickCloses { get; init; }
 }

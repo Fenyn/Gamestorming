@@ -1,0 +1,413 @@
+[gd_scene format=3]
+
+; The Father's tavern in the Lower Ward, 10 x 8 m. The street door is in the north wall at x 1.0 to 2.4 and the back room's
+; door in the west wall at z 4.6 to 5.3. The bar runs from x 4.7 to 8.9 with the Father's side to the north. The lamp hangs over the
+; Father's mark at (4.6, 4.7), and nothing stands within 1.5 m of it. Seats 0.32 m, tables 0.50 m, bar 0.68 m high.
+
+[ext_resource type="Script" path="res://scripts/story/cutscene/RoomSet.cs" id="set"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/CutsceneCamera.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/terrain/TerrainStage.cs" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="actor"]
+[ext_resource type="Resource" path="res://assets/story/story_cast.tres" id="cast"]
+[ext_resource type="Script" path="res://scripts/look/ScreenOverlay.cs" id="overlay"]
+[ext_resource type="Script" path="res://scripts/look/LookScene.cs" id="look"]
+[ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lantern.res" id="tavern_lantern"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_lantern_short.res" id="tavern_lantern_short"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/candle.res" id="candle"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/torch_motes.tscn" id="motes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_room.res" id="tavern_room"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door_frame.res" id="tavern_door_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_window.res" id="tavern_window"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_bar.res" id="tavern_bar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_shelf.res" id="tavern_shelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_hearth.res" id="tavern_hearth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_table.res" id="tavern_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_bench.res" id="tavern_bench"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_stool.res" id="tavern_stool"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_barrel_table.res" id="tavern_barrel_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_barrel_stack.res" id="rooms_rooms_barrel_stack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_crate.res" id="rooms_rooms_crate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_barrel.res" id="rooms_rooms_barrel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door_arch.res" id="tavern_door_arch"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tavern_door.res" id="tavern_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/bottle.res" id="bottle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/tankard.res" id="tankard"]
+
+[sub_resource type="CameraAttributesPractical" id="camera_attributes"]
+
+[sub_resource type="CanvasItemMaterial" id="grade_material"]
+blend_mode = 3
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.024, 0.020, 0.020, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.659, 0.549, 0.471, 1)
+ambient_light_energy = 0.17
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 0.95
+
+[sub_resource type="ShaderMaterial" id="post_material"]
+shader = ExtResource("post")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/vignette_strength = 0.42
+shader_parameter/vignette_radius = 0.42
+shader_parameter/vignette_softness = 0.6
+shader_parameter/grain_strength = 0.0
+shader_parameter/grain_size = 1.5
+shader_parameter/grain_fps = 8.0
+
+[node name="TavernRoom" type="Node3D"]
+script = ExtResource("set")
+ActorScene = ExtResource("actor")
+Cast = ExtResource("cast")
+Speakers = Dictionary[String, StringName]({
+"The Player": &"player_chained",
+"The Friend": &"friend_captive",
+"The Magistrate": &"magistrate",
+"The Guard": &"guard",
+"The Father": &"father",
+"The Stranger": &"stranger"
+})
+ShowsAccessories = false
+ActorRim = 1
+
+[node name="Stage" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("terrain")
+
+[node name="Camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+attributes = SubResource("camera_attributes")
+fov = 26.0
+far = 120.0
+script = ExtResource("camera")
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("Environment", "Post")]
+script = ExtResource("look")
+Environment = NodePath("WorldEnvironment")
+SpriteTint = Color(1.000, 1.000, 1.000, 1)
+Post = NodePath("Post")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Look"]
+environment = SubResource("environment")
+
+[node name="Post" type="CanvasLayer" parent="Look"]
+layer = 0
+
+[node name="Overlay" type="Node2D" parent="Look/Post"]
+material = SubResource("post_material")
+script = ExtResource("overlay")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Pieces" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Actors" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Props" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="GradeLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Grade" type="Node2D" parent="GradeLayer"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("grade_material")
+script = ExtResource("overlay")
+
+[node name="Fill" type="DirectionalLight3D" parent="Lights"]
+rotation_degrees = Vector3(-42, -22, 0)
+light_color = Color(1.000, 0.851, 0.706, 1)
+light_energy = 0.1
+light_specular = 0.0
+
+[node name="Lamp1" type="MeshInstance3D" parent="Room"]
+position = Vector3(2.9, 2.55, 2.55)
+mesh = ExtResource("tavern_lantern")
+
+[node name="LampLight1" type="OmniLight3D" parent="Lights"]
+position = Vector3(2.9, 2, 2.85)
+light_color = Color(1.000, 0.773, 0.549, 1)
+light_energy = 0.55
+light_specular = 0.0
+omni_range = 6
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.07
+Rate = 1.3
+
+[node name="Lamp2" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.2, 2.55, 2.55)
+mesh = ExtResource("tavern_lantern")
+
+[node name="LampLight2" type="OmniLight3D" parent="Lights"]
+position = Vector3(7.2, 2, 2.85)
+light_color = Color(1.000, 0.773, 0.549, 1)
+light_energy = 0.55
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+omni_range = 6
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.07
+Rate = 1.3
+
+[node name="Lamp3" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(4.5, 2.51, 4.7)
+mesh = ExtResource("tavern_lantern_short")
+cast_shadow = 0
+
+[node name="LampLight3" type="OmniLight3D" parent="Pieces/Lamp3"]
+position = Vector3(0, -0.53, 0)
+light_color = Color(1.000, 0.773, 0.549, 1)
+light_energy = 2
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+light_size = 0.12
+omni_range = 5.5
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.07
+Rate = 1.3
+
+[node name="Fire" type="OmniLight3D" parent="Pieces"]
+position = Vector3(9, 0.6, 4.6)
+light_color = Color(1.000, 0.545, 0.275, 1)
+light_energy = 2.2
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+omni_range = 5.5
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.2
+Rate = 1.3
+
+[node name="BarCandle" type="MeshInstance3D" parent="Room"]
+position = Vector3(4.95, 0.68, 2.45)
+mesh = ExtResource("candle")
+
+[node name="BarCandleLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(4.95, 1.15, 2.35)
+light_color = Color(1.000, 0.769, 0.541, 1)
+light_energy = 1.2
+light_specular = 0.0
+omni_range = 3.8
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="TableCandleLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(1.6, 0.95, 6.85)
+light_color = Color(1.000, 0.769, 0.541, 1)
+light_energy = 0.7
+light_specular = 0.0
+omni_range = 2.6
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="Street" type="SpotLight3D" parent="Lights"]
+position = Vector3(1.7, 2.2, -1.9)
+rotation_degrees = Vector3(-28, 180, 0)
+light_color = Color(0.498, 0.604, 0.816, 1)
+light_energy = 9
+light_specular = 0.0
+shadow_enabled = true
+spot_range = 8
+spot_angle = 32
+spot_angle_attenuation = 0.7
+
+[node name="Dust" parent="Room" instance=ExtResource("motes")]
+position = Vector3(4.5, 1.1, 4.3)
+transparency = 0.6
+amount = 9
+
+[node name="WindowGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(3.5, 1.1, 0.4)
+light_color = Color(1.000, 0.722, 0.471, 1)
+light_energy = 0.3
+light_specular = 0.0
+omni_range = 1.8
+omni_attenuation = 1.2
+
+[node name="Walls" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("tavern_room")
+
+[node name="DoorFrame" type="MeshInstance3D" parent="Room"]
+position = Vector3(1.7, 0, 0)
+mesh = ExtResource("tavern_door_frame")
+
+[node name="Window" type="MeshInstance3D" parent="Room"]
+position = Vector3(3.5, 0.84375, 0)
+mesh = ExtResource("tavern_window")
+
+[node name="Bar" type="MeshInstance3D" parent="Room"]
+position = Vector3(6.8, 0, 2.3)
+mesh = ExtResource("tavern_bar")
+
+[node name="ShelfWest" type="MeshInstance3D" parent="Room"]
+position = Vector3(5.6, 0, 0.02)
+mesh = ExtResource("tavern_shelf")
+
+[node name="ShelfEast" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.75, 0, 0.02)
+mesh = ExtResource("tavern_shelf")
+
+[node name="Hearth" type="MeshInstance3D" parent="Room"]
+position = Vector3(10, 0, 4.6)
+mesh = ExtResource("tavern_hearth")
+
+[node name="TableEast" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.9, 0, 4.8)
+rotation_degrees = Vector3(0, -3, 0)
+mesh = ExtResource("tavern_table")
+
+[node name="BenchEastFar" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.9, 0, 4.2)
+rotation_degrees = Vector3(0, 2, 0)
+mesh = ExtResource("tavern_bench")
+
+[node name="BenchEastNear" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.95, 0, 5.42)
+rotation_degrees = Vector3(0, -5, 0)
+mesh = ExtResource("tavern_bench")
+
+[node name="TableWest" type="MeshInstance3D" parent="Room"]
+position = Vector3(1.55, 0, 6.9)
+rotation_degrees = Vector3(0, 7, 0)
+mesh = ExtResource("tavern_table")
+
+[node name="BenchWestFar" type="MeshInstance3D" parent="Room"]
+position = Vector3(1.5, 0, 6.3)
+rotation_degrees = Vector3(0, 4, 0)
+mesh = ExtResource("tavern_bench")
+
+[node name="StoolWest" type="MeshInstance3D" parent="Room"]
+position = Vector3(2.65, 0, 6.95)
+mesh = ExtResource("tavern_stool")
+
+[node name="StoolEast1" type="MeshInstance3D" parent="Room"]
+position = Vector3(6.81, 0, 4.8)
+mesh = ExtResource("tavern_stool")
+
+[node name="StoolEast2" type="MeshInstance3D" parent="Room"]
+position = Vector3(8.99, 0, 4.85)
+mesh = ExtResource("tavern_stool")
+
+[node name="BarrelSouth" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.5, 0, 7.2)
+mesh = ExtResource("tavern_barrel_table")
+
+[node name="BarrelCandle" type="MeshInstance3D" parent="Room"]
+position = Vector3(7.62, 0.5, 7.24)
+mesh = ExtResource("candle")
+
+[node name="BarrelCandleLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(7.62, 0.95, 7.2)
+light_color = Color(1.000, 0.769, 0.541, 1)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 3.4
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="StoolSouth1" type="MeshInstance3D" parent="Room"]
+position = Vector3(6.85, 0, 7.35)
+mesh = ExtResource("tavern_stool")
+
+[node name="StoolSouth2" type="MeshInstance3D" parent="Room"]
+position = Vector3(8.1, 0, 7)
+mesh = ExtResource("tavern_stool")
+
+[node name="BarStool1" type="MeshInstance3D" parent="Room"]
+position = Vector3(8, 0, 2.98)
+mesh = ExtResource("tavern_stool")
+
+[node name="BarStool2" type="MeshInstance3D" parent="Room"]
+position = Vector3(8.6, 0, 3)
+mesh = ExtResource("tavern_stool")
+
+[node name="Barrels" type="MeshInstance3D" parent="Room"]
+position = Vector3(9.4, 0, 1)
+mesh = ExtResource("rooms_rooms_barrel_stack")
+
+[node name="Crate" type="MeshInstance3D" parent="Room"]
+position = Vector3(0.45, 0, 7.55)
+rotation_degrees = Vector3(0, 12, 0)
+mesh = ExtResource("rooms_rooms_crate")
+
+[node name="Barrel" type="MeshInstance3D" parent="Room"]
+position = Vector3(5.2, 0, 0.45)
+mesh = ExtResource("rooms_rooms_barrel")
+
+[node name="DoorWest" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(1, 0, -0.02)
+mesh = ExtResource("tavern_door_arch")
+
+[node name="DoorEast" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(2.4, 0, -0.02)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = ExtResource("tavern_door_arch")
+
+[node name="BackDoor" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(-0.02, 0, 5.3)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = ExtResource("tavern_door")
+
+[node name="Bottle" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(5.99, 0.68, 2.04)
+mesh = ExtResource("bottle")
+
+[node name="CupFather" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(6.05, 0.68, 2.19)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = ExtResource("tankard")
+
+[node name="CupMagistrate" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(6.02, 0.68, 2.33)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = ExtResource("tankard")
+
+[node name="CupOne" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(2.29, 0.5, 6.95)
+mesh = ExtResource("tankard")
+visible = false
+
+[node name="CupTwo" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(7.18, 0.5, 4.8)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = ExtResource("tankard")
+visible = false
+
+[node name="CupThree" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(8.62, 0.5, 4.85)
+mesh = ExtResource("tankard")
+visible = false
+
+[node name="CupTable" type="MeshInstance3D" parent="Pieces"]
+position = Vector3(2.1, 0.5, 6.7)
+mesh = ExtResource("tankard")

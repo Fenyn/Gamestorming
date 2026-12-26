@@ -34,6 +34,7 @@ public partial class CombatScene
             if (EncounterIntroEnabled && DisplayServer.GetName() != "headless")
             {
                 var subjects = IntroFraming();
+                _terrain.ClearSight(subjects?.Units);
                 await PlayIntro(t => _cameraRig.PlayIntro(outgoingPose ?? _cameraRig.Camera.GlobalTransform, outgoingFov, t, subjects), token);
             }
             await session.RunAsync(token);
@@ -43,7 +44,12 @@ public partial class CombatScene
 
     /// <summary>Hold the camera on the intro's opening pose, which looks at the pack; the intro ends
     /// at the current yaw and pitch, framing every unit. Call once the first turn is held.</summary>
-    public void ParkIntro() => _cameraRig.ParkIntro(IntroFraming());
+    public void ParkIntro()
+    {
+        var subjects = IntroFraming();
+        _terrain.ClearSight(subjects?.Units);
+        _cameraRig.ParkIntro(subjects);
+    }
 
     /// <summary>The pack's centre and every unit's feet, from their tokens; null with no foe on the board.</summary>
     private IntroSubjects? IntroFraming()
@@ -96,6 +102,7 @@ public partial class CombatScene
     {
         _introFade?.Kill();
         _introFade = null;
+        _terrain.ClearSight(null);
         GetNodeOrNull<Control>("%EncounterIntro")?.Hide();
         if (_input != null) _input.ProcessMode = ProcessModeEnum.Inherit;
         if (!IntroPlaying) return;

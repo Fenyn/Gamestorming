@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/PartyKeyItemsPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/PartyRowList.cs" id="list"]
+[ext_resource type="Script" path="res://scripts/ui/party/AccentRule.cs" id="accent"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/party_row.tscn" id="row"]
+
+[node name="PartyKeyItemsPage" type="VBoxContainer"]
+theme_override_constants/separation = 24
+script = ExtResource("page")
+
+[node name="Bag" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Bag"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Bag/Rows"]
+layout_mode = 2
+theme_type_variation = &"PartyHeaderPanel"
+
+[node name="Title" type="Label" parent="Bag/Rows/Head"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"PartyName"
+text = "Key Items"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyAccent" type="Control" parent="Bag/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("accent")
+Accent = Color(0.85098, 0.396078, 0.333333, 1)
+
+[node name="KeyRows" type="VBoxContainer" parent="Bag/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+script = ExtResource("list")
+RowScene = ExtResource("row")
+
+[node name="KeyFact" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PartyFact"
+
+[node name="Sides" type="HBoxContainer" parent="KeyFact"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Slot" type="PanelContainer" parent="KeyFact/Sides"]
+custom_minimum_size = Vector2(128, 96)
+layout_mode = 2
+theme_type_variation = &"PartySlot"
+
+[node name="KeyPicture" type="TextureRect" parent="KeyFact/Sides/Slot"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(112, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+expand_mode = 1
+
+[node name="KeyFactText" type="Label" parent="KeyFact/Sides"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"PartyText"
+autowrap_mode = 2
+
+[node name="Sheet" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_type_variation = &"PartyLetter"
+
+[node name="Writing" type="Label" parent="Sheet"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PartyBlood"
+horizontal_alignment = 1
+autowrap_mode = 2

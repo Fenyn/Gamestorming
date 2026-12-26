@@ -20,7 +20,8 @@ public partial class FreeplayDirector
         Clear(); var run = Session.Run;
         _heading.Text = "Expedition";
         PresentRunStats(run);
-        ShowRoute(run);
+        if (run.Dungeon is { } dungeon) ShowDungeonFacts(run, dungeon);
+        else ShowRoute(run);
         ShowParty(run);
         if (run.Defeated)
         {
@@ -53,20 +54,23 @@ public partial class FreeplayDirector
             }
             return;
         }
+        if (ShowField(run)) return;
         if (run.Current == null)
         {
             ShowActiveSpells(_right);
             _rightColumn.Visible = Session.ExplorationRecords.Count > 0;
+            if (run.Dungeon is { } walked) { ShowDungeonMenu(walked); return; }
             _map.Visible = true; _map.Show(run, PF2e.Utilities.AnticipateAmbushRules.TravelTimeMultiplier(Session.Heroes));
             PrimaryButton($"Rest · {TravelRestHours} h", () => { Session.Rest(false); Save(); ShowRun(); },
                 "Restore HP, spells, focus, and equipment. Rest advances time and renews daily preparations.");
             return;
         }
         var node = run.Current;
-        CampHeading(_middle, NodeName(node.Kind));
+        CampHeading(_middle, node.Kind == FreeplayNodeKind.Exit && run.Dungeon is { Stairs.Length: > 0 } ? "Stairs" : NodeName(node.Kind));
         switch (node.Kind)
         {
             case FreeplayNodeKind.Exit:
+                if (run.Dungeon is { } stairs) ShowStairs(stairs);
                 Button(_middle, "Return", () => { Session.Finish(true); Save(); ShowCamp(); },
                     "Bank 80 roster XP and 2 points, plus 1 point per 25 gold. Run equipment and remaining gold expire."); break;
             case FreeplayNodeKind.Camp:
@@ -115,7 +119,8 @@ public partial class FreeplayDirector
                 string.Join("\n", diseases.Select(d => $"{d.Definition.Name}: {Ungilded.Combat.AfflictionLabels.Hover(d)}")));
             if (h.Spellcasting != null)
                 Button(card.Actions, "Spells", () => ShowExplorationSpells(h.Id),
-                    "Cast spells outside combat. Only on the map, before choosing the next node.",
+                    run.Dungeon == null ? "Cast spells outside combat. Only on the map, before choosing the next node."
+                        : "Cast spells outside combat. Not at a shop, a camp or stairs.",
                     !Session.CanCastExploration || Session.ExplorationOptions(h.Id).Count == 0);
             if (FreeplayPreparation.Applies(h))
                 Button(card.Actions, "Prepare", () => ShowPreparation(h.Id),

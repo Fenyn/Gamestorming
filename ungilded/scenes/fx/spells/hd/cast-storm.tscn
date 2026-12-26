@@ -286,7 +286,7 @@ _data = {
 &"play": SubResource("Animation_m3oq5")
 }
 
-[node name="CastStorm" type="Node3D" unique_id=2055473836 node_paths=PackedStringArray("Effect")]
+[node name="CastStorm" type="Node3D" unique_id=1225396074 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_fttjx")
 Family = "cast-storm"
 Effect = NodePath("Effect")
@@ -295,30 +295,30 @@ Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])
 Lights = Array[NodePath]([NodePath("Effect/CastLight")])
 Lifetime = 0.85
 
-[node name="Effect" type="Node3D" parent="." unique_id=863108918]
+[node name="Effect" type="Node3D" parent="." unique_id=1009442576]
 
-[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=267616574]
+[node name="FloorLight" type="MeshInstance3D" parent="Effect" unique_id=1208798292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 material_override = SubResource("ShaderMaterial_6w6vh")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("QuadMesh_elcse")
 
-[node name="Ring" type="MeshInstance3D" parent="Effect" unique_id=2010056083]
+[node name="Ring" type="MeshInstance3D" parent="Effect" unique_id=2125405397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = SubResource("ShaderMaterial_2p2gv")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_hnqeo")
 
-[node name="Marks" type="MeshInstance3D" parent="Effect" unique_id=392238369]
+[node name="Marks" type="MeshInstance3D" parent="Effect" unique_id=795305197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = SubResource("ShaderMaterial_v0acs")
 cast_shadow = 0
 extra_cull_margin = 4.0
 mesh = SubResource("ArrayMesh_env8e")
 
-[node name="Climb" type="GPUParticles3D" parent="Effect" unique_id=1715919048]
+[node name="Climb" type="GPUParticles3D" parent="Effect" unique_id=1828840664]
 material_override = SubResource("ShaderMaterial_0wolm")
 emitting = false
 amount = 26
@@ -335,7 +335,7 @@ draw_pass_1 = SubResource("QuadMesh_5e20w")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="Motes" type="GPUParticles3D" parent="Effect" unique_id=2094234081]
+[node name="Motes" type="GPUParticles3D" parent="Effect" unique_id=255821317]
 material_override = SubResource("ShaderMaterial_gkggr")
 emitting = false
 amount = 14
@@ -351,12 +351,12 @@ draw_pass_1 = SubResource("QuadMesh_x2nx4")
 metadata/timeline_emitter = true
 metadata/world = false
 
-[node name="CastLight" type="OmniLight3D" parent="Effect" unique_id=661207568]
+[node name="CastLight" type="OmniLight3D" parent="Effect" unique_id=299437205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
 light_color = Color(0.65, 0.734, 0.925, 1)
 light_energy = 0.0
 omni_range = 2.8
 omni_attenuation = 0.9
 
-[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=2135265989]
+[node name="LayersAnim" type="AnimationPlayer" parent="Effect" unique_id=1800512212]
 libraries/ = SubResource("AnimationLibrary_dsxhk")

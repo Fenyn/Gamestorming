@@ -15,7 +15,7 @@
 radius = 0.3
 height = 1.2
 
-[node name="PartyWalker" type="CharacterBody3D"]
+[node name="PartyWalker" type="CharacterBody3D" node_paths=PackedStringArray("PartyLights")]
 collision_layer = 2
 collision_mask = 1
 motion_mode = 1
@@ -27,6 +27,7 @@ HoldToWalk = true
 ClipSpeed = 2.0
 MaxStepHeight = 0.2
 ActorScene = ExtResource("2_actor")
+PartyLights = [NodePath("Lantern"), NodePath("CreatureLantern")]
 
 [node name="Body" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true

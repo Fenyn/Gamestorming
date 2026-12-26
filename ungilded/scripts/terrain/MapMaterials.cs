@@ -74,13 +74,14 @@ public static class MapMaterials
     /// so they displace together and never open a seam. Every other top face is a flat palette
     /// colour: a textured surface never reaches here, because <see cref="GroundTextureBaker"/> bakes
     /// all of them into one board-wide material. <paramref name="waterFlow"/> is the water's scroll
-    /// velocity (see <see cref="Water"/>); <paramref name="field"/> picks the depth-tinted shader.
+    /// velocity (see <see cref="Water"/>); <paramref name="field"/> picks the depth-tinted shader and
+    /// <paramref name="waded"/> clouds it enough to hide the legs of whoever stands in it.
     /// </summary>
-    public static Material Top(MapThemeDefinition theme, SurfaceType surface, Vector2 waterFlow = default, bool field = false) =>
+    public static Material Top(MapThemeDefinition theme, SurfaceType surface, Vector2 waterFlow = default, bool field = false, bool waded = false) =>
         surface == SurfaceType.Water
             ? field && theme.FieldWater is { } water
-                ? Water(water.Shallow, theme.Style(surface)?.FlowTexture, waterFlow, true, water.Deep)
-                : Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field)
+                ? Water(water.Shallow, theme.Style(surface)?.FlowTexture, waterFlow, true, water.Deep, waded)
+                : Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field, null, waded)
             : Build(theme.TopColor(surface), $"terrain_top_{surface}");
 
     /// <summary>The lip-anchored cliff shader (see terrain_wall.gdshader).</summary>
@@ -298,17 +299,22 @@ public static class MapMaterials
     /// missing, so a broken asset path costs the animation and not the map. <paramref name="flow"/>
     /// is the world XZ velocity the flow mask scrolls at; zero keeps the shader's default.
     /// </summary>
-    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false, MapColor? deep = null)
+    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false, MapColor? deep = null, bool waded = false)
     {
         var shader = LoadShader(field ? DeepWaterShaderPath : WaterShaderPath);
         if (shader == null) return Build(color, "terrain_top_Water");
 
-        var key = new MaterialKey(field ? $"deep_water{deep}" : "water", flowTexture ?? "terrain_water", color, flow);
+        var key = new MaterialKey(field ? $"deep_water{deep}{waded}" : "water", flowTexture ?? "terrain_water", color, flow);
         if (Cache.TryGetValue(key, out var shared)) return shared;
 
         var material = new ShaderMaterial { ResourceName = "terrain_water", Shader = shader };
         material.SetShaderParameter(WaterColorUniform, ToGodot(color));
         if (deep is { } floor) material.SetShaderParameter(DeepColorUniform, ToGodot(floor));
+        if (field && waded)
+        {
+            material.SetShaderParameter(DeepMetresUniform, WadedDeepMetres);
+            material.SetShaderParameter(ShallowAlphaUniform, WadedShallowAlpha);
+        }
         if (flow != Vector2.Zero) material.SetShaderParameter(FlowVelocityUniform, flow);
         if (flowTexture != null)
         {
@@ -326,6 +332,10 @@ public static class MapMaterials
     }
 
     private const string DeepColorUniform = "deep_color";
+    private const string DeepMetresUniform = "deep_metres";
+    private const string ShallowAlphaUniform = "shallow_alpha";
+    private const float WadedDeepMetres = 0.3f;
+    private const float WadedShallowAlpha = 0.6f;
     private const string FlowTextureUniform = "flow_texture";
     private const string FlowStrengthUniform = "flow_strength";
     public const string FlowVelocityUniform = "flow_velocity";

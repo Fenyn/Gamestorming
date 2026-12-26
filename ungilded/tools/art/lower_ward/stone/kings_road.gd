@@ -24,6 +24,8 @@ func body() -> void:
 			slab_row(X0 + k.rnd.randf_range(0.0, 0.4), X1, y, z, z - TREAD - 0.04, RISE, FACES[f])
 			z -= TREAD
 		paved(z, FLIGHTS[f + 1][0] if f + 1 < FLIGHTS.size() else END, y)
+	# Kerbs along the last two houses, up to the city wall.
+	for e in [[18.7, -21.0, -16.0], [26.58, -21.0, -14.5]]: k.block(Vector3(e[0], y - 0.1, e[1]), Vector3(e[0] + 0.32, y + 0.14, e[2]), ["ptrim"], "eswu")
 	# The side that shows beside the stair, down to the drop.
 	k.surf(Vector3(X0, 0, 0), RIGHT, Vector3.DOWN, box(0, X1 - X0, -0.2, FOOT), OUT, FOUL)
 

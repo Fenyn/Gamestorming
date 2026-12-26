@@ -26,7 +26,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_stool.res" id="r23"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/toolbox.res" id="r24"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boots.res" id="r25"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/hand_lantern.res" id="r26"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/lantern_out.res" id="r26"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="r27"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="r28"]
 [ext_resource type="ArrayMesh" path="res://assets/models/room_cuts/rooms_rooms_crate.res" id="r29"]
@@ -353,8 +353,8 @@ MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 
 script = ExtResource("r2")
 Place = Vector3(14, 1.9, 2.7)
 MirroredPlace = Vector3(14, 1.9, 2.7)
-Color = Color(1, 0.66, 0.32, 1)
-Energy = 2.6
+Color = Color(0.75, 0.9, 1, 1)
+Energy = 2
 Range = 6.5
 
 [sub_resource type="Resource" id="s47"]
@@ -369,16 +369,16 @@ Range = 4.5
 script = ExtResource("r2")
 Place = Vector3(3.4, 1.1, 11.9)
 MirroredPlace = Vector3(3.4, 1.1, 4.1)
-Color = Color(1, 0.66, 0.32, 1)
-Energy = 2.2
-Range = 5
+Color = Color(0.75, 0.9, 1, 1)
+Energy = 1
+Range = 4.5
 
 [sub_resource type="Resource" id="s49"]
 script = ExtResource("r2")
 Place = Vector3(18.4, 1.8, 4.6)
 MirroredPlace = Vector3(18.4, 1.8, 11.4)
-Color = Color(1, 0.66, 0.32, 1)
-Energy = 1.4
+Color = Color(0.75, 0.9, 1, 1)
+Energy = 1
 Range = 5
 
 [sub_resource type="Resource" id="s50"]

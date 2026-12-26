@@ -26,6 +26,8 @@
 [ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
 [ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
 [ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/carried_lantern_mended.tscn" id="carry_mended"]
+[ext_resource type="PackedScene" path="res://scenes/world/carried_lantern_old.tscn" id="carry_old"]
 [ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="follower"]
 [ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
 [ext_resource type="PackedScene" path="res://scenes/world/field_roamer.tscn" id="roamer"]
@@ -67,7 +69,8 @@ StartScreen = "w1_ward"
 WordsFolder = "res://assets/story/ward"
 StepsFolder = "res://assets/story/ward/steps"
 FriendJoinsAfter = "ward_4_friend"
-LanternAfter = "ward_3_cleric"
+LanternAfter = "ward_4_friend"
+Carries = Array[PackedScene]([ExtResource("carry_mended"), ExtResource("carry_old")])
 KeyItemsAfter = "ward_5_open"
 OpenDrops = PackedStringArray("w1_ward")
 StartExit = "A"

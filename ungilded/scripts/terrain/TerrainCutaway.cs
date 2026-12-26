@@ -14,7 +14,8 @@ namespace Ungilded.Terrain;
 /// unit stands behind (<see cref="SetOccupied"/>) and the section of wall that hides a figure from
 /// the camera (<see cref="SetFigures"/>, a field's party): a bay opens whole, the way the static
 /// rule would cut it, a pillar drops whole. A camera turn changes each
-/// wall at most once (TerrainCutaway.Turns.cs). <see cref="TerrainStage"/> configures it per build.
+/// wall at most once (TerrainCutaway.Turns.cs). All of that is the whole-tile rule. With <see cref="OpenRoom"/> on,
+/// the shaders cut per pixel instead (TerrainCutaway.OpenRoom.cs). <see cref="TerrainStage"/> configures it per build.
 /// </summary>
 [Tool]
 public partial class TerrainCutaway : Node3D
@@ -128,10 +129,16 @@ public partial class TerrainCutaway : Node3D
 
     /// <summary>Draw <paramref name="map"/>, a copy of the map in force that cuts for other floor
     /// (<see cref="CutawayMap.WithFloorInView"/>), until the next <see cref="Configure"/>.</summary>
-    public void Show(CutawayMap map)
+    /// <param name="atOnce">The open room is there at once, with no wave: the party has just been put there.</param>
+    public void Show(CutawayMap map, bool atOnce = false)
     {
         if (_map == null) return;
         _map = map;
+        if (_openRoom)
+        {
+            Want(atOnce);
+            return;
+        }
         ForgetWholeWalls();
         Reapply();
     }
@@ -155,6 +162,7 @@ public partial class TerrainCutaway : Node3D
         _openUntil.Clear();
         StandAll(map);
         WriteRect();
+        BuildOpen(map);
     }
 
     /// <summary>Switch the cut off and forget the tracked props.</summary>
@@ -174,6 +182,14 @@ public partial class TerrainCutaway : Node3D
         _revealed.Clear();
         _openings.Clear();
         _dug.Clear();
+        _roofed.Clear();
+        _arches.Clear();
+        _near.Clear();
+        _bays.Clear();
+        _fades.Clear();
+        _holes.Clear();
+        _open = System.Array.Empty<float>();
+        _fresh = true;
         CapTiles = 0;
         FreeMeshes();
         WriteState(Vector4.Zero);
@@ -199,7 +215,7 @@ public partial class TerrainCutaway : Node3D
     {
         var own = tiles.ToArray();
         _tracked.Add((node, own, keepLights));
-        if (_map != null && _view >= 0) SetCut(node, keepLights, Hides(node, own));
+        if (_map != null && _view >= 0 && !_openRoom) SetCut(node, keepLights, Hides(node, own));
     }
 
     /// <summary>Hide <paramref name="node"/> while layout tile (<paramref name="x"/>, <paramref name="y"/>) is
@@ -210,6 +226,18 @@ public partial class TerrainCutaway : Node3D
         Track(node, x, y);
     }
 
+    /// <summary>Hide an arch over <paramref name="mouth"/> whenever one of its <paramref name="jambs"/> is down. In the open
+    /// room its own shader cuts it, like the walls it springs from.</summary>
+    public void TrackArch(Node3D arch, IReadOnlyList<(int X, int Y)> mouth, IReadOnlyList<(int X, int Y)> jambs)
+    {
+        if (_map == null || jambs.Count == 0) return;
+        _arches.Add(arch);
+        Track(arch, jambs);
+        Roof(mouth, jambs.Min(j => _map.StubTop(j.X, j.Y)) * _heightScale);
+    }
+
+    private readonly HashSet<Node3D> _arches = new();
+
     private bool Hides(Node3D node, (int X, int Y)[] tiles)
         => AnyDown(tiles) && (!_overSunk.Contains(node) || System.Array.Exists(tiles, t => _map!.IsSunk(t.X, t.Y)));
 
@@ -217,6 +245,7 @@ public partial class TerrainCutaway : Node3D
     public bool IsShown(Node3D node)
     {
         if (_map == null || _view < 0) return true;
+        if (_openRoom) return !_fades.TryGetValue(node, out var fade) || !fade.Gone;
         foreach (var (tracked, tiles, _) in _tracked)
             if (tracked == node) return !Hides(node, tiles);
         return true;
@@ -249,8 +278,10 @@ public partial class TerrainCutaway : Node3D
     /// section of any wall that stands between one of them and the camera drops to its stub at
     /// once, and stands again <see cref="RevealHoldSeconds"/> after the last line left it.
     /// The field gives its party.</summary>
-    public void SetFigures(IEnumerable<Vector3> feet)
+    /// <param name="party">How many of the first ones are the party: the floor round each is in view, whichever room it is in.</param>
+    public void SetFigures(IEnumerable<Vector3> feet, int party = 0)
     {
+        _party = party;
         _figures.Clear();
         _figures.AddRange(feet);
     }
@@ -260,9 +291,10 @@ public partial class TerrainCutaway : Node3D
     public IReadOnlyCollection<(int X, int Y)> Revealed => _revealed;
 
     /// <summary>True while layout tile (x, y) is down: the map cuts it in the
-    /// camera's view, or a reveal does.</summary>
+    /// camera's view, or a reveal does. In the open room, while the middle of its top is cut away.</summary>
     public bool CutsNow(int x, int y)
-        => _map != null && _view >= 0 && x >= 0 && y >= 0 && x < _map.Width && y < _map.Height && _down[y * _map.Width + x];
+        => _map != null && _view >= 0 && x >= 0 && y >= 0 && x < _map.Width && y < _map.Height
+            && (_openRoom ? TopIsCut(x, y) : _down[y * _map.Width + x]);
 
     /// <summary>The height, local metres, layout tile (x, y) is drawn up to this frame while it is
     /// down: its stub top, or its foot where it drops away. Null while it stands at full height.</summary>
@@ -317,7 +349,8 @@ public partial class TerrainCutaway : Node3D
             WriteRect();
         _clock += delta;
         if (!_held && ViewNow() is { } view && view != _view) Apply(view);
-        else if (EndKeep() || _occupiedChanged || _figures.Count > 0 || _openUntil.Count > 0) Reveal();
+        else if (!_openRoom && (EndKeep() || _occupiedChanged || _figures.Count > 0 || _openUntil.Count > 0)) Reveal();
+        if (_openRoom) StepOpen((float)delta);
     }
 
     public override void _ExitTree() => Clear();
@@ -365,17 +398,34 @@ public partial class TerrainCutaway : Node3D
 
     private void Apply(int view)
     {
+        if (_openRoom)
+        {
+            // Only the mist and the backs of openings still go by the view.
+            bool turned = view != _view;
+            _view = view;
+            WriteState(SideOf(view) with { Z = _holes.Count, W = 2f });
+            if (!turned || _openings.Count == 0) return;
+            DigForView();
+            WriteTiles();
+            Want();
+            return;
+        }
         if (view != _view)
         {
             KeepForTurn();
             ForgetWholeWalls();
         }
         _view = view;
-        int quadrant = CutawayMap.QuadrantOf(view);
-        WriteState(new Vector4((quadrant & 1) != 0 ? -1f : 1f, (quadrant & 2) != 0 ? -1f : 1f, 0f, 1f));
+        WriteState(SideOf(view));
         DigForView();
         if (_map == null) return;
         Reveal();
+    }
+
+    private static Vector4 SideOf(int view)
+    {
+        int quadrant = CutawayMap.QuadrantOf(view);
+        return new Vector4((quadrant & 1) != 0 ? -1f : 1f, (quadrant & 2) != 0 ? -1f : 1f, 0f, 1f);
     }
 
     /// <summary>Find which tiles are wanted down: those the map cuts in this view, the pillars units

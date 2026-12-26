@@ -6,6 +6,10 @@ namespace Ungilded.Terrain;
 /// dropped masonry, and the masonry end faces where a cut wall meets a standing one.</summary>
 public partial class TerrainCutaway
 {
+    /// <summary>The end faces. A sight line through a wall cut by the open room rule ends in the room, never inside the
+    /// wall, so that rule shows none.</summary>
+    private const string SeamsName = "CutawaySeams";
+
     private void FreeMeshes()
     {
         foreach (var mesh in _meshes)
@@ -33,7 +37,8 @@ public partial class TerrainCutaway
         }
         var mesh = new MeshInstance3D
         {
-            Name = "CutawaySeams",
+            Name = SeamsName,
+            Visible = !_openRoom,
             Mesh = buffer.ToArrayMesh("cutaway_seams", FadingWall(material)),
             Position = new Vector3(origin.X, 0f, origin.Y),
         };

@@ -27,6 +27,18 @@ public interface IFieldCast
     /// usual when that is empty. With <paramref name="stays"/> a clip that does not loop keeps its last frame.</summary>
     bool Hold(StringName id, StringName pose, bool stays = false);
 
+    /// <summary>Play <paramref name="clips"/> on the actor for <paramref name="id"/> one after another, behind those it still plays,
+    /// then call <paramref name="then"/>. With <paramref name="stays"/> it keeps the last picture. With <paramref name="leavesOn"/>
+    /// they wait until the loop it holds comes to one of those pictures, counted from 0.</summary>
+    bool HoldRun(StringName id, StringName[] clips, bool stays, Action then, int[]? leavesOn = null);
+
+    /// <summary>Let <paramref name="clip"/> of the run <paramref name="id"/> still plays end on one of <paramref name="pictures"/>, counted from 0,
+    /// and go on with <paramref name="next"/> in place of the clips still to come. False when they play none.</summary>
+    bool CutShort(StringName id, StringName clip, int[] pictures, StringName[] next);
+
+    /// <summary>True once everyone has ended the walks and clips of the talk.</summary>
+    bool Settled { get; }
+
     /// <summary>Put the follower at the leader's side, to the right on screen, so neither hides the other.</summary>
     void StandAbreast();
 
@@ -41,8 +53,9 @@ public interface IFieldCast
     bool ApproachSigil(StringName id, Vector2 offset);
 
     /// <summary>Walk the hero for <paramref name="id"/> to the place <paramref name="mark"/> of the map, then call
-    /// <paramref name="arrived"/>. A hero with no clear floor to it stays, and it is called at once.</summary>
-    bool WalkToMark(StringName id, StringName mark, Action arrived);
+    /// <paramref name="arrived"/>. A hero with no clear floor to it stays, and it is called at once. A figure
+    /// of the map goes with <paramref name="walk"/>, whose feet keep their place at <paramref name="walkSpeed"/> metres per second.</summary>
+    bool WalkToMark(StringName id, StringName mark, Action arrived, StringName? walk = null, float walkSpeed = 0f);
 
     /// <summary>Seconds the hero for <paramref name="id"/> still walks in the talk, or 0.</summary>
     float WalkSeconds(StringName id);

@@ -124,6 +124,10 @@ public partial class TerrainStage : Node3D
     /// (<see cref="DressingContext.AuthoredRooms"/>), or null.</summary>
     public IReadOnlyList<Rect2I>? FieldAuthoredRooms { get; set; }
 
+    /// <summary>Cut walls per pixel, exactly where they cover the room in view (<see cref="TerrainCutaway.OpenRoom"/>).
+    /// Off, whole wall tiles drop by the camera's quadrant and slant.</summary>
+    [Export] public bool OpenRoomCut { get; set; } = true;
+
     /// <summary>On a field build, open floor in a bay shallower than this many tiles (a niche behind
     /// a pier, a chest alcove) does not cut the wall in front of it (<see cref="CutawayMap.Build"/>).
     /// The party drops that wall while it stands behind it.</summary>
@@ -236,7 +240,7 @@ public partial class TerrainStage : Node3D
             var boardRect = new TileRect(skirt.Margin, skirt.Margin, layout.Width, layout.Height);
             var walked = skirt.OpenLand ? new TileRect(0, 0, skirt.Layout.Width, skirt.Layout.Height) : boardRect;
             var treeWallSpots = backdrop.WallsAreTrees
-                ? TreeWalls.Convert(skirt.Layout, boardRect, FieldDressing ? walked : null, wallHeight)
+                ? TreeWalls.Convert(skirt.Layout, boardRect, FieldDressing ? walked : null, wallHeight, backdrop.ClosedGround)
                 : new List<(int X, int Y)>();
             if (_look != null)
             {
@@ -344,8 +348,9 @@ public partial class TerrainStage : Node3D
         if (!backdrop.Cutaway) return () => null;
         var mass = FieldMass(skirt);
         var (reveal, front, bay) = FieldDressing ? (FieldMinRevealDepth, FieldCutFrontDepth, FieldBayWidth) : (1, int.MaxValue, 1);
+        bool open = OpenRoomCut;
         return () => CutawayMap.Build(skirt.Layout, wallHeight, board, stubOnly: mass,
-            minRevealDepth: reveal, maxFrontDepth: front, maxBayWidth: bay);
+            minRevealDepth: reveal, maxFrontDepth: front, maxBayWidth: bay, blocksArePillars: open);
     }
 
     /// <summary>On a field build, the masonry the cut takes only down to its stub, never away, in skirt

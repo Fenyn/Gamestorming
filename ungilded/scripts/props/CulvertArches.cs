@@ -28,7 +28,7 @@ public static class CulvertArches
     {
         var layout = context.Skirt.Layout;
         int m = context.Skirt.Margin;
-        var arches = new List<(MeshInstance3D Arch, List<(int X, int Y)> Jambs)>();
+        var arches = new List<(MeshInstance3D Arch, List<(int X, int Y)> Mouth, List<(int X, int Y)> Jambs)>();
         var standing = new Dictionary<(int X, int Y), int>();
         foreach (var span in CulvertSpans.Find(context))
         {
@@ -49,11 +49,13 @@ public static class CulvertArches
                 .Where(t => layout.IsInBounds(t.X, t.Y) && layout.GetTile(t.X, t.Y) == TileRole.Wall).ToList();
             int inward = span.InwardQuadrants();
             foreach (var jamb in jambs) standing[jamb] = standing.GetValueOrDefault(jamb) | inward;
-            arches.Add((arch, jambs));
+            var (ox, oy) = span.AlongX ? (0, span.OutwardSign) : (span.OutwardSign, 0);
+            var mouth = Enumerable.Range(0, shape.Depth).SelectMany(d => span.Tiles.Select(t => (t.X + ox * d, t.Y + oy * d))).ToList();
+            arches.Add((arch, mouth, jambs));
         }
         if (context.Cutaway is not { } cutaway) return;
         if (standing.Count > 0) cutaway.KeepStanding(standing);
-        foreach (var (arch, jambs) in arches) cutaway.Track(arch, jambs);
+        foreach (var (arch, mouth, jambs) in arches) cutaway.TrackArch(arch, mouth, jambs);
     }
 
     private static ArrayMesh Build(CulvertSpan span, float floor, float top, ArchShape shape)

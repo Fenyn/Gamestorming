@@ -175,6 +175,7 @@ public partial class UnitVisual3D : Node3D
     /// <summary>See <see cref="BillboardSpriteAnimator.SetHolding"/>.</summary>
     public void RefreshHold()
     {
+        RefreshArms();
         if (_sprite.CoatEffect != "") _sprite.SetCoat(PF2e.Spellcasting.Effects.SpellEffects.Has(_character, _sprite.CoatEffect)
             || _sprite.CoatEffect == CoilEffect && PF2e.Utilities.CoilRules.IsCoiled(_character));
         if (!_sprite.HoldsArt) return;

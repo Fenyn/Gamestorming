@@ -7,6 +7,10 @@
 script = ExtResource("1_script")
 Frames = ExtResource("2_frames")
 IdleAnimation = &"pan"
+MoveAnimation = &"walk"
+MoveStepSeconds = 1.0
+StowAnimation = &"stow"
+StowTo = 6
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 6.0

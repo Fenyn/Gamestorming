@@ -122,6 +122,9 @@ public partial class WardPerson : FieldFigure
     /// <summary>True while they sit, until <see cref="RiseClip"/> has them up.</summary>
     public bool Seated => !RiseClip.IsEmpty && !_moved;
 
+    /// <summary>True while they do the work of <see cref="IdleClip"/>, seated or not.</summary>
+    public bool AtWork => !IdleClip.IsEmpty && Actor?.Sprite.HeldPose == IdleClip;
+
     /// <summary>True while they walk along <see cref="MovesAlong"/>.</summary>
     public bool Leaving => _moved && !_settled && _pose == null;
 
@@ -202,6 +205,7 @@ public partial class WardPerson : FieldFigure
     {
         if (!_talking) return;
         _talking = false;
+        if (GoHome()) return;
         if (Actor == null || !TurnsToTalk || Seated || _walking) return;
         if (_path.Length == 0 && _leg < 0) Face(_home.Facing);
         if (_pose == null && _path.Length > 0) StandOnPath(_pause > 0f ? _path[Before(_next)].Clip : "");
@@ -234,6 +238,11 @@ public partial class WardPerson : FieldFigure
 
     public override void _PhysicsProcess(double delta)
     {
+        if (_way is { } way)
+        {
+            if (StepToward(way.At, WalkSpeed, (float)delta)) FinishWay();
+            return;
+        }
         if (_talking || _settled) return;
         bool onPath = _pose == null && _path.Length > 0;
         if (onPath && (_allStill?.Invoke() == true || PartyInWay()))
@@ -311,9 +320,10 @@ public partial class WardPerson : FieldFigure
         }
         way = way.Normalized();
         GlobalPosition = OnGround(GlobalPosition + new Vector3(way.X, 0f, way.Y) * step);
-        Actor!.Sprite.WalkClip = GoesBackEmpty ? "" : WalkClip;
+        float own = OnWay ? _wayClipSpeed : WalkClipSpeed;
+        Actor!.Sprite.WalkClip = OnWay ? _wayClip : GoesBackEmpty ? "" : WalkClip;
         Actor.Face(way);
-        Actor.Sprite.SetPace(true, speed, WalkClipSpeed > 0f ? WalkClipSpeed : speed);
+        Actor.Sprite.SetPace(true, speed, own > 0f ? own : speed);
         _walking = true;
         return false;
     }

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Child"
-Text = "Aveline's sign is a sun above an open hand. If you see it, you can ask for help. Mother told me."
+Text = "My tooth fell out! Gran says to bury it under the doorstep, or the new one comes in crooked."
 
 [resource]
 script = ExtResource("1_seq")

@@ -6,12 +6,12 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Old Man"
-Text = "The nobles shut the gates only until the King was found."
+Text = "The nobles said the gates were to shut only until the King was found."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "Old Man"
-Text = "That was a hundred and fifty years ago. I suppose they are still looking."
+Text = "That was a hundred and fifty years ago... I suppose they are still looking."
 
 [resource]
 script = ExtResource("1_seq")

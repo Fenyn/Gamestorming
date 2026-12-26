@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Working Man"
-Text = "My father asked for a gate pass every spring until he died. I have his place in the line."
+Text = "My father asked for a gate pass every spring until he died. At least I got his place in the line."
 
 [resource]
 script = ExtResource("1_seq")

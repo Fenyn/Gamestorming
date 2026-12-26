@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=70 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=142 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/rest_1.png" id="rest_1"]
@@ -69,9 +69,200 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/run_back_10.png" id="run_back_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/run_back_11.png" id="run_back_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/run_back_12.png" id="run_back_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stow_1.png" id="stow_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stow_2.png" id="stow_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stow_3.png" id="stow_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_1.png" id="walk_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_2.png" id="walk_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_3.png" id="walk_torch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_4.png" id="walk_torch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_5.png" id="walk_torch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_6.png" id="walk_torch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_7.png" id="walk_torch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_8.png" id="walk_torch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_9.png" id="walk_torch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_10.png" id="walk_torch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_11.png" id="walk_torch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_torch_12.png" id="walk_torch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stow_torch_1.png" id="stow_torch_1"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_front_1.png" id="stand_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_front_2.png" id="stand_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_front34_1.png" id="stand_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_front34_2.png" id="stand_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_side_1.png" id="stand_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_side_2.png" id="stand_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_back34_1.png" id="stand_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_back34_2.png" id="stand_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/settle_front_1.png" id="settle_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/settle_front34_1.png" id="settle_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/settle_side_1.png" id="settle_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/settle_back34_1.png" id="settle_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/settle_back_1.png" id="settle_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/away_1.png" id="away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/away_2.png" id="away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_1.png" id="walk_ready_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_2.png" id="walk_ready_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_3.png" id="walk_ready_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_4.png" id="walk_ready_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_5.png" id="walk_ready_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_6.png" id="walk_ready_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_7.png" id="walk_ready_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_8.png" id="walk_ready_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_9.png" id="walk_ready_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_10.png" id="walk_ready_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_11.png" id="walk_ready_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_ready_12.png" id="walk_ready_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/link_1.png" id="link_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/lost_1.png" id="lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/lost_2.png" id="lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_1.png" id="walk_lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_2.png" id="walk_lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_3.png" id="walk_lost_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_4.png" id="walk_lost_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_5.png" id="walk_lost_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_6.png" id="walk_lost_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_7.png" id="walk_lost_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_8.png" id="walk_lost_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_9.png" id="walk_lost_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_10.png" id="walk_lost_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_11.png" id="walk_lost_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/grub/walk_lost_12.png" id="walk_lost_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_lost_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_12")}
+],
+"loop": true,
+"name": &"walk_lost",
+"speed": 19.8687
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("lost_1")},
+{"duration": 10.0000, "texture": ExtResource("lost_2")}
+],
+"loop": true,
+"name": &"lost",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6000, "texture": ExtResource("link_1")}
+],
+"loop": false,
+"name": &"link",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_ready_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_12")}
+],
+"loop": true,
+"name": &"walk_ready",
+"speed": 19.8687
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_1")},
+{"duration": 10.0000, "texture": ExtResource("away_2")}
+],
+"loop": true,
+"name": &"away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stow_torch",
+"speed": 6.6667
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stowed_torch",
+"speed": 1.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 19.8687
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_1")},
+{"duration": 1.0, "texture": ExtResource("stow_2")},
+{"duration": 1.0, "texture": ExtResource("stow_3")}
+],
+"loop": false,
+"name": &"stow",
+"speed": 20.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_torch_1")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_2")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_3")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_4")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_5")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_6")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_7")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_8")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_9")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_10")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_11")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_12")}
+],
+"loop": true,
+"name": &"walk_torch",
+"speed": 19.8687
+}, {
 "frames": [
 {"duration": 4.0, "texture": ExtResource("rest_1")},
 {"duration": 3.0, "texture": ExtResource("rest_2")},
@@ -186,12 +377,99 @@ animations = [{
 "loop": true,
 "name": &"run_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front_2")}
+],
+"loop": true,
+"name": &"stand_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front34_2")}
+],
+"loop": true,
+"name": &"stand_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_side_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_side_2")}
+],
+"loop": true,
+"name": &"stand_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back34_2")}
+],
+"loop": true,
+"name": &"stand_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back_2")}
+],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front_1")}
+],
+"loop": false,
+"name": &"settle_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front34_1")}
+],
+"loop": false,
+"name": &"settle_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_side_1")}
+],
+"loop": false,
+"name": &"settle_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back34_1")}
+],
+"loop": false,
+"name": &"settle_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back_1")}
+],
+"loop": false,
+"name": &"settle_back",
+"speed": 10.0
 }]
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.74
+LostMoveAnimation = &"walk_lost"
+LostAnimation = &"lost"
+ReadyLinkAnimation = &"link"
+ReadyMoveAnimation = &"walk_ready"
+AwayAnimation = &"away"
+StowAnimation = &"stow"
+StowTo = 6
+StowedAnimation = &"stowed"
+EaseIdleAnimation = &"stand"
+EaseSettleAnimation = &"settle"
 EaseRunAnimation = &"run"
 EaseViews = true
 EaseRunSpeed = 3.6
@@ -202,7 +480,18 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(33, 41, 39, 29)
+HandBehindAnimations = Array[StringName]([&"walk_lost", &"lost", &"walk_ready", &"away", &"walk", &"stow", &"walk_torch", &"stow_torch", &"stowed_torch"])
 HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"walk_lost": PackedVector2Array(67, 78, 65, 81, 62, 82, 60, 83, 58, 84, 58, 84, 58, 85, 60, 84, 63, 83, 66, 81, 68, 79, 68, 78),
+&"lost": PackedVector2Array(67, 78, 67, 78),
+&"link": PackedVector2Array(67, 78),
+&"walk_ready": PackedVector2Array(68, 79, 64, 81, 61, 83, 59, 82, 58, 83, 57, 84, 59, 84, 61, 83, 64, 82, 67, 79, 66, 78, 69, 77),
+&"away": PackedVector2Array(67, 78, 67, 78),
+&"stow_torch": PackedVector2Array(70, 82),
+&"stowed_torch": PackedVector2Array(70, 82),
+&"walk": PackedVector2Array(67, 78, 65, 81, 62, 82, 60, 83, 58, 84, 58, 84, 58, 85, 60, 84, 63, 83, 66, 81, 68, 79, 68, 78),
+&"stow": PackedVector2Array(58, 85, 58, 85, 58, 85),
+&"walk_torch": PackedVector2Array(71, 82, 70, 82, 70, 82, 70, 82, 71, 81, 72, 81, 72, 81, 72, 81, 71, 81, 72, 81, 72, 81, 72, 81),
 &"rest": PackedVector2Array(67, 78, 67, 78, 67, 78, 67, 78, 67, 78),
 &"downed": PackedVector2Array(67, 78),
 &"awake": PackedVector2Array(67, 78)

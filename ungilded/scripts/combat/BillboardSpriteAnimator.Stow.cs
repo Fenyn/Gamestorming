@@ -14,13 +14,23 @@ public partial class BillboardSpriteAnimator
     [Export] public double DrawSeconds { get; set; } = 0.05;
 
     /// <summary>True while the body holds a burning torch up. Its next walk plays with that arm raised, for art that has one.</summary>
-    public bool HoldsLitTorch { get; set; }
+    public bool HoldsLitTorch
+    {
+        get => _holdsLitTorch;
+        set
+        {
+            if (_holdsLitTorch == value) return;
+            _holdsLitTorch = value;
+            if (StandsAway && !Frozen && !_enemyActing) PlayEnemyAnimation(StanceClip(_enemyDefinition!));
+        }
+    }
+    private bool _holdsLitTorch;
     private bool _torchWalk;
 
     private StringName WalkOf(EnemySpriteDefinition art) => _swims && art.Frames?.HasAnimation(art.SwimAnimation) == true
-        ? art.SwimAnimation : WithTorch(art, art.MoveAnimation);
-    private StringName StowOf(EnemySpriteDefinition art) => WithTorch(art, art.StowAnimation);
-    private StringName StowedOf(EnemySpriteDefinition art) => WithTorch(art, art.StowedAnimation);
+        ? art.SwimAnimation : DryWalkOf(art);
+    private StringName StowOf(EnemySpriteDefinition art) => WalksReady(art) ? WithOffHand(art, art.ReadyLinkAnimation) : WithTorch(art, art.StowAnimation);
+    private StringName StowedOf(EnemySpriteDefinition art) => WalksReady(art) ? "" : WithTorch(art, art.StowedAnimation);
     private StringName WithTorch(EnemySpriteDefinition art, StringName clip) => _torchWalk ? art.TorchClip(clip) : clip;
 
     /// <summary>1 while the weapons go away, -1 while they come out.</summary>
@@ -30,8 +40,8 @@ public partial class BillboardSpriteAnimator
     /// <summary>The picture the walk goes on with once the weapons are away.</summary>
     private int _walkInto;
 
-    private EnemySpriteDefinition? StowArt => !_isHero && !_atEase && _enemyDefinition is { Frames: { } frames } art
-        && IsStrike(frames, art.StowAnimation, 0) && frames.HasAnimation(art.MoveAnimation) ? art : null;
+    private EnemySpriteDefinition? StowArt => !_isHero && !_atEase && !_handsEmpty && _enemyDefinition is { Frames: { } frames } art
+        && IsStrike(frames, StowOf(art), 0) && frames.HasAnimation(art.MoveAnimation) ? art : null;
 
     private bool Stowing => _stowWay != 0 && _enemyActing && _enemyDefinition is { } art
         && (_enemyAnimation.Animation == StowOf(art) || StandsStowed(art) && _enemyAnimation.Animation == StowedOf(art));
@@ -44,7 +54,7 @@ public partial class BillboardSpriteAnimator
     /// <summary>Start a walk by putting the weapons away. Weapons on their way out turn back.</summary>
     private bool PutAway()
     {
-        if (!WalksOwnClip || StowArt is not { } art || !CanStow) return false;
+        if (_away || !WalksOwnClip || StowArt is not { } art || !CanStow) return false;
         if (!Stowing) _stowAt = 0;
         _walkInto = (art.StowTo + 1) % PicturesIn(WalkOf(art));
         return ShowStow(art, 1);
@@ -53,8 +63,8 @@ public partial class BillboardSpriteAnimator
     /// <summary>End a walk by taking the weapons in hand.</summary>
     private bool TakeOut(EnemySpriteDefinition art)
     {
-        if (!CanStow || !Stowing && _enemyAnimation.Animation != WalkOf(art)) return false;
-        if (!Stowing) _stowAt = ClipSeconds(StowOf(art)) + StaysStowedSeconds;
+        if (_away || !CanStow || !Stowing && _enemyAnimation.Animation != WalkOf(art)) return false;
+        if (!Stowing) _stowAt = ClipSeconds(StowOf(art)) + (art.StowPauses && !WalksReady(art) ? StaysStowedSeconds : 0);
         return ShowStow(art, -1);
     }
 
@@ -112,6 +122,7 @@ public partial class BillboardSpriteAnimator
     /// <returns>The part of <paramref name="delta"/> left for the clip now playing.</returns>
     private double TickStow(double delta)
     {
+        TickSheathe();
         if (!Stowing)
         {
             _stowWay = 0;
@@ -129,6 +140,7 @@ public partial class BillboardSpriteAnimator
         bool walks = _stowWay > 0;
         _stowWay = 0;
         _enemyActing = false;
+        if (!walks) _sheathed = false;
         PlayEnemyAnimation(StanceClip(art));
         if (walks && _enemyAnimation.Animation == WalkOf(art)) _enemyAnimation.SkipTo(_walkInto, still: false);
         return Mathf.Min(over, delta);

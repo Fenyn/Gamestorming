@@ -32,7 +32,7 @@ room("junction", "Four drains meet here, and the rakers met here too, to share o
       ("rags caught at the bridges", "the current drops them where it slows")],
      ("Tally on the wall", "Four names and four shares. The last week has three."),
      [search("bricks", "Loose bricks"), use("box", "Rakers' box", ("Thievery", "Pick the lock"), ("Crafting", "Lift the hinges"), sound="strongbox")])
-room("smugglers_den", "Smugglers stored untaxed wine here and ran when the watch found the north door.",
+room("smugglers_den", "Smugglers stored untaxed wine here and ran an hour ago, when the watch found the north door.",
      [("table with a game on it", "the watch came during the game"), ("wine casks and crates", "stock they could not carry"), ("beds along the wall", "six people slept here"), ("ledger", "who owed what")],
      ("Unfinished game", "They left in the middle of a game. Red was winning."),
      [use("strongbox", "Strongbox", ("Thievery", "Pick the lock"), ("Athletics", "Force the lid"), sound="strongbox"), search("bricks", "Loose bricks"), use("ledger", "Ledger", ("Society", "Read the names"), ("Deception", "Break the code"), sound="page")])
@@ -171,7 +171,7 @@ room("ruined_shrine", "Villagers prayed here until the roof fell, and one of the
 room("beast_den", "A beast brings its kills down here to eat, and some of them carried purses.",
      [("den and bed", "where it sleeps"), ("bones and torn cloth", "its kills"), ("drag marks", "from the wood to the den")],
      ("Torn cloak", "Good cloth. This one didn't come here on foot."),
-     [search("cloak", "Torn cloak"), use("bed", "Beast's bed", ("Stealth", "Reach in without a sound"), ("Survival", "Rake it out"), sound="rustle"), search("bones", "Bone heap")])
+     [search("cloak", "Chewed pack"), use("bed", "Beast's bed", ("Stealth", "Reach in without a sound"), ("Survival", "Rake it out"), sound="rustle"), search("bones", "Bone heap")])
 room("sunken_lane", "Carts wore this lane down between its banks until one broke an axle and closed it.",
      [("broken cart", "it was cheaper to leave it"), ("ruts", "two hundred years of carts"), ("roots in the bank", "the lane cut them bare"), ("wayside shrine", "for a safe road")],
      ("Ruts", "Knee deep. Carts have used this lane for longer than there's been a map of it."),
@@ -181,9 +181,9 @@ room("woodcutters_yard", "The woodcutters stopped work at noon and hid the axes,
      ("Dinner", "Bread, cheese, two bites gone. They got up and ran."),
      [search("logs", "Log stack"), use("chest", "Tool chest", ("Thievery", "Pick the lock"), ("Crafting", "Lift the hinges"), sound="chest")])
 room("old_graveyard", "The village that buried its dead here is gone, but one grave is new.",
-     [("headstones in rows", "the village"), ("new grave with a spade", "someone was here this week"), ("mausoleum", "the one rich family"), ("yew and fallen wall", "nobody has cut or mended either")],
+     [("headstones in rows", "the village"), ("new grave with a spade", "someone was here this week"), ("mausoleum", "the one rich family"), ("fallen wall", "nobody has mended it")],
      ("New grave", "The village is gone. So who dug this?"),
-     [use("grave", "New grave", ("Religion", "Ask leave first"), ("Athletics", "Dig"), sound="mallet"), search("wall", "Fallen wall"), search("flowers", "Dead flowers")])
+     [use("grave", "Turned earth", ("Religion", "Ask leave first"), ("Athletics", "Dig"), sound="mallet"), search("wall", "Fallen wall"), search("flowers", "Dead flowers")])
 
 # Snow
 
@@ -198,7 +198,7 @@ room("snowfield", "A mail rider lost the road in a storm and marked the way back
 room("mountain_pass", "The pass has a stone hut for travellers, and this winter the snow took its roof.",
      [("walls of the hut", "the shelter"), ("sled and woodpile", "someone waited here"), ("rope along the ledge", "to hold in a wind")],
      ("Woodpile", "Half of it's burned. They waited a long time."),
-     [search("wood", "Woodpile"), use("box", "Shelter box", ("Crafting", "Thaw the lock"), ("Athletics", "Break the ice off"), sound="chest")])
+     [search("wood", "Loaded sled"), use("box", "Shelter box", ("Crafting", "Thaw the lock"), ("Athletics", "Break the ice off"), sound="chest")])
 room("snowbound_camp", "A trade party waited out the snow here and ate the horses first.",
      [("wagons in a ring", "a wall against the wind"), ("harness with no horses", "they ate them"), ("crates burned for heat", "the goods went next")],
      ("Empty harness", "Harness for six. I don't see any horses."),

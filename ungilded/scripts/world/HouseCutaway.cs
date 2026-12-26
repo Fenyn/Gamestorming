@@ -29,12 +29,17 @@ public partial class HouseCutaway : Node3D
     /// <summary>Degrees the camera turns or tilts before the cut is worked out again.</summary>
     [Export] public float TurnDegrees { get; set; } = 3f;
 
+    /// <summary>What goes or comes back does so in dots that spread outward from the party. False switches it in one frame.</summary>
+    [Export] public bool Dissolves { get; set; } = true;
+
     /// <summary>False shows every house whole.</summary>
     public bool Cutting { get; set; } = true;
 
     private readonly HashSet<CutHouse> _held = new();
     private readonly Dictionary<Area3D, int> _inside = new();
     private Vector3 _worked;
+    private List<Vector3>? _spreadOf;
+    private (Vector3 Middle, Vector3 Half) _spread;
     private bool _changed = true;
 
     public override void _Ready()
@@ -59,13 +64,29 @@ public partial class HouseCutaway : Node3D
     public override void _Process(double delta)
     {
         if (GetViewport().GetCamera3D() is not { } camera) return;
+        if (Dissolves && _overhead != null)
+        {
+            Dissolve(camera, (float)delta);
+            return;
+        }
         var back = camera.GlobalBasis.Z;
         if (!_changed && back.AngleTo(_worked) < Mathf.DegToRad(TurnDegrees)) return;
         _changed = false;
         _worked = back;
-        var points = _inside.Keys.SelectMany(Ground).ToList();
+        var points = KeptClear();
         foreach (var house in Houses.Where(h => !h.Hangs && !_held.Contains(h))) house.CutTo(Cutting ? Allowed(house, points, back) : float.PositiveInfinity);
         foreach (var thing in Houses.Where(h => h.Hangs)) thing.Visible = thing.Held;
+    }
+
+    private List<Vector3> KeptClear() => _inside.Keys.SelectMany(Ground).ToList();
+
+    /// <summary>The middle of the points and half their spread: most houses are told apart from all of them in one step.</summary>
+    private static (Vector3 Middle, Vector3 Half) Spread(List<Vector3> points)
+    {
+        if (points.Count == 0) return default;
+        var (low, high) = (points[0], points[0]);
+        foreach (var point in points) (low, high) = (low.Min(point), high.Max(point));
+        return ((low + high) * 0.5f, (high - low) * 0.5f);
     }
 
     private void Count(Area3D zone, int by)
@@ -93,25 +114,28 @@ public partial class HouseCutaway : Node3D
     private float Allowed(CutHouse house, List<Vector3> points, Vector3 back)
     {
         float least = float.PositiveInfinity;
-        var foot = house.Position;
+        // Read once: each read of a node's property is a call into the engine.
+        var (foot, size) = (house.Position, house.Size);
+        if (_spreadOf != points) (_spreadOf, _spread) = (points, Spread(points));
+        var (near, far) = Through(foot, size, _spread.Middle, back, Overhang + _spread.Half.X, Overhang + _spread.Half.Z);
+        if (near >= far) return least;
         foreach (var point in points)
         {
-            var (from, to) = Through(house, point, back, 0f);
+            var (from, to) = Through(foot, size, point, back, 0f, 0f);
             if (from < to) least = Mathf.Min(least, from * back.Y - foot.Y);
             // The floors above the first stand out over the street, and hide nothing lower than their own underside.
-            (from, to) = Through(house, point, back, Overhang);
+            (from, to) = Through(foot, size, point, back, Overhang, Overhang);
             if (from < to && to * back.Y - foot.Y > OverhangFrom) least = Mathf.Min(least, Mathf.Max(from * back.Y - foot.Y, OverhangFrom));
         }
         return least;
     }
 
     /// <summary>Where the line from <paramref name="point"/> to the camera goes into the house's footprint and out of it.</summary>
-    private static (float From, float To) Through(CutHouse house, Vector3 point, Vector3 back, float wider)
+    private static (float From, float To) Through(Vector3 foot, Vector3 size, Vector3 point, Vector3 back, float widerX, float widerZ)
     {
         float from = 0f, to = float.PositiveInfinity;
-        var foot = house.Position;
-        Clip(foot.X - wider - point.X, foot.X + house.Size.X + wider - point.X, back.X, ref from, ref to);
-        Clip(foot.Z - wider - point.Z, foot.Z + house.Size.Z + wider - point.Z, back.Z, ref from, ref to);
+        Clip(foot.X - widerX - point.X, foot.X + size.X + widerX - point.X, back.X, ref from, ref to);
+        Clip(foot.Z - widerZ - point.Z, foot.Z + size.Z + widerZ - point.Z, back.Z, ref from, ref to);
         return (from, to);
     }
 

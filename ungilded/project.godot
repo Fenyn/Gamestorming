@@ -242,6 +242,22 @@ cutaway_state={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+cutaway_tiles={
+"type": "sampler2D",
+"value": ""
+}
+cutaway_show={
+"type": "sampler2D",
+"value": ""
+}
+cutaway_eye={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+cutaway_holes={
+"type": "sampler2D",
+"value": ""
+}
 
 [ungilded]
 

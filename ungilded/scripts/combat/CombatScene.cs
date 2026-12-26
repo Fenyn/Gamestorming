@@ -191,6 +191,7 @@ public partial class CombatScene : Node3D
         _overlay.SetHeightMap(heights, _presenter.Cutaway);
         _moveBands.SetHeightMap(heights);
         ShowSpellZones(session, heights);
+        ShowHazards(setup, heights);
         WatchGroundItems(session.Runtime, heights);
 
         _cameraRig.FrameBoard(GridSpace.BoardCenter(setup.GridWidth, setup.GridHeight, heights),
@@ -304,6 +305,8 @@ public partial class CombatScene : Node3D
             AddStanding(_session.Team1);
             AddStanding(_session.Team2);
             cutaway.SetOccupied(_standing);
+            // The open room follows the tokens themselves, so a hole in a pillar glides with its unit.
+            if (cutaway.OpenRoom) cutaway.SetFigures(_board.Units.Values.Where(u => u.IsVisibleInTree()).Select(u => u.GlobalPosition));
         }
         _rolls?.Tick(delta);
         foreach (var unit in _board.Units.Values)

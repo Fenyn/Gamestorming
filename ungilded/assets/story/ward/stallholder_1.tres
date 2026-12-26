@@ -11,7 +11,7 @@ Text = "The Guild sets my price, then charges me a fee for keeping the market st
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "Stallholder"
-Text = "They do let me choose where the pots sit."
+Text = "At least I get to choose where the pots sit."
 
 [resource]
 script = ExtResource("1_seq")

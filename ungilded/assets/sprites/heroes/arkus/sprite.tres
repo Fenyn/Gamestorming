@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=99 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=143 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 
@@ -100,8 +100,112 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_torch_12.png" id="walk_torch_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stow_torch_1.png" id="stow_torch_1"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_front_1.png" id="stand_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_front_2.png" id="stand_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_front34_1.png" id="stand_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_front34_2.png" id="stand_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_side_1.png" id="stand_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_side_2.png" id="stand_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_back34_1.png" id="stand_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_back34_2.png" id="stand_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/settle_front_1.png" id="settle_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/settle_front34_1.png" id="settle_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/settle_side_1.png" id="settle_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/settle_back34_1.png" id="settle_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/settle_back_1.png" id="settle_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_1.png" id="walk_ready_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_2.png" id="walk_ready_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_3.png" id="walk_ready_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_4.png" id="walk_ready_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_5.png" id="walk_ready_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_6.png" id="walk_ready_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_7.png" id="walk_ready_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_8.png" id="walk_ready_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_9.png" id="walk_ready_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_10.png" id="walk_ready_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_11.png" id="walk_ready_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_ready_12.png" id="walk_ready_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/link_1.png" id="link_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/away_1.png" id="away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/away_2.png" id="away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/lost_1.png" id="lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/lost_2.png" id="lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_1.png" id="walk_lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_2.png" id="walk_lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_3.png" id="walk_lost_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_4.png" id="walk_lost_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_5.png" id="walk_lost_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_6.png" id="walk_lost_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_7.png" id="walk_lost_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_8.png" id="walk_lost_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_9.png" id="walk_lost_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_10.png" id="walk_lost_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_11.png" id="walk_lost_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/arkus/walk_lost_12.png" id="walk_lost_12"]
+
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_lost_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_12")}
+],
+"loop": true,
+"name": &"walk_lost",
+"speed": 15.5290
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("lost_1")},
+{"duration": 10.0000, "texture": ExtResource("lost_2")}
+],
+"loop": true,
+"name": &"lost",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_1")},
+{"duration": 10.0000, "texture": ExtResource("away_2")}
+],
+"loop": true,
+"name": &"away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6000, "texture": ExtResource("link_1")}
+],
+"loop": false,
+"name": &"link",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_ready_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_12")}
+],
+"loop": true,
+"name": &"walk_ready",
+"speed": 15.5290
+}, {
 "frames": [
 {"duration": 1.0, "texture": ExtResource("walk_1")},
 {"duration": 1.0, "texture": ExtResource("walk_2")},
@@ -282,6 +386,81 @@ animations = [{
 "loop": true,
 "name": &"run_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front_2")}
+],
+"loop": true,
+"name": &"stand_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front34_2")}
+],
+"loop": true,
+"name": &"stand_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_side_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_side_2")}
+],
+"loop": true,
+"name": &"stand_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back34_2")}
+],
+"loop": true,
+"name": &"stand_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back_2")}
+],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front_1")}
+],
+"loop": false,
+"name": &"settle_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front34_1")}
+],
+"loop": false,
+"name": &"settle_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_side_1")}
+],
+"loop": false,
+"name": &"settle_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back34_1")}
+],
+"loop": false,
+"name": &"settle_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back_1")}
+],
+"loop": false,
+"name": &"settle_back",
+"speed": 10.0
 }]
 
 [resource]
@@ -290,9 +469,16 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.84
+LostMoveAnimation = &"walk_lost"
+LostAnimation = &"lost"
+AwayAnimation = &"away"
+ReadyLinkAnimation = &"link"
+ReadyMoveAnimation = &"walk_ready"
 StowAnimation = &"stow"
 StowTo = 6
 StowedAnimation = &"stowed"
+EaseIdleAnimation = &"stand"
+EaseSettleAnimation = &"settle"
 EaseRunAnimation = &"run"
 EaseViews = true
 EaseRunSpeed = 3.6
@@ -303,11 +489,16 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(47, 38, 19, 22)
-HandBehindAnimations = Array[StringName]([&"walk", &"stow", &"stowed", &"walk_torch", &"stow_torch", &"stowed_torch"])
+HandBehindAnimations = Array[StringName]([&"walk_lost", &"lost", &"away", &"walk", &"stow", &"stowed", &"walk_torch", &"stow_torch", &"stowed_torch"])
 HandPixels = Dictionary[StringName, PackedVector2Array]({
-&"walk": PackedVector2Array(66, 76, 64, 76, 63, 76, 63, 76, 63, 76, 63, 76, 62, 76, 61, 77, 60, 77, 63, 76, 65, 76, 67, 76),
+&"walk_lost": PackedVector2Array(68, 78, 67, 79, 64, 80, 61, 80, 58, 80, 55, 79, 53, 78, 53, 79, 55, 79, 59, 80, 64, 79, 67, 78),
+&"lost": PackedVector2Array(61, 76, 61, 76),
+&"away": PackedVector2Array(61, 76, 61, 76),
+&"link": PackedVector2Array(59, 78),
+&"walk_ready": PackedVector2Array(70, 66, 69, 67, 69, 66, 68, 64, 67, 63, 63, 65, 62, 65, 62, 64, 62, 63, 63, 63, 64, 64, 69, 66),
+&"walk": PackedVector2Array(68, 78, 67, 79, 64, 80, 61, 80, 58, 80, 55, 79, 53, 78, 53, 79, 55, 79, 59, 80, 64, 79, 67, 78),
 &"stow": PackedVector2Array(59, 71, 61, 77, 61, 76),
-&"walk_torch": PackedVector2Array(69, 69, 69, 69, 70, 69, 68, 69, 69, 69, 69, 69, 68, 69, 68, 69, 68, 69, 69, 69, 69, 69, 70, 69),
+&"walk_torch": PackedVector2Array(69, 69, 69, 70, 70, 70, 68, 69, 69, 69, 69, 69, 68, 69, 68, 70, 68, 70, 69, 69, 69, 69, 70, 69),
 &"stow_torch": PackedVector2Array(65, 67),
 &"stowed_torch": PackedVector2Array(65, 67),
 &"stowed": PackedVector2Array(61, 76),

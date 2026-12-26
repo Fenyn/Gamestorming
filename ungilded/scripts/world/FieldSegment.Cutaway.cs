@@ -45,7 +45,7 @@ public partial class FieldSegment
         yield return null;
     }
 
-    private Dictionary<string, HashSet<(int X, int Y)>> RoomFloors() => Plan.Screens.Keys.ToDictionary(id => id, FloorInView);
+    private Dictionary<string, HashSet<(int X, int Y)>> RoomFloors() => Plan.Screens.Keys.ToDictionary(id => id, id => FloorInView(id, SeamViewTiles));
 
     /// <summary>The cut of the floor, rebuilt when <paramref name="flooded"/> is given, and of each room.
     /// Touches no node, so it may run off the main thread.</summary>
@@ -106,15 +106,41 @@ public partial class FieldSegment
         {
             if (build != _cutBuild) return;
             TakeCuts(cuts.GetAwaiter().GetResult(), redraw: true);
-            CutForRoom(ActiveScreen);
+            CutForRoom(ActiveScreen, atOnce: false);
         })).SetDelay(DrainSeconds);
     }
 
-    private void CutForRoom(string screenId)
+    private void CutForRoom(string screenId, bool atOnce)
     {
         _everyRoom = false;
-        if (_roomCuts.TryGetValue(screenId, out var map)) Stage.Cutaway?.Show(map);
+        if (Stage.Cutaway is { } cutaway && _roomCuts.TryGetValue(screenId, out var map))
+        {
+            cutaway.Beyond = FloorInView(screenId, SeamViewTiles).Except(FloorInView(screenId, 0)).Concat(GapsOf(screenId)).ToList();
+            cutaway.Show(map, atOnce);
+        }
         CutForSight(arrive: true);
+    }
+
+    /// <summary>The floor and channels of <paramref name="screenId"/> in a gap one tile wide that leads into another room, in the
+    /// tiles of the stage's skirt layout.</summary>
+    private IEnumerable<(int X, int Y)> GapsOf(string screenId)
+    {
+        int margin = Stage.Skirt?.Margin ?? 0;
+        var layout = Plan.Screens[screenId].Layout;
+        for (int y = 0; y < layout.Height; y++)
+            for (int x = 0; x < layout.Width; x++)
+            {
+                var tile = Plan.Global(screenId, new PF2eVec(x, y));
+                if (!Floor(0, 0) || !FloorPlan.Sides.Any(s => !layout.IsInBounds(x + s.x, y + s.y) && Floor(s.x, s.y) && !Floor(s.y, s.x) && !Floor(-s.y, -s.x))) continue;
+                var merged = Plan.Merged(tile);
+                yield return (merged.x + margin, merged.y + margin);
+
+                bool Floor(int dx, int dy)
+                {
+                    var at = Plan.Merged(new PF2eVec(tile.x + dx, tile.y + dy));
+                    return Plan.Layout.IsInBounds(at.x, at.y) && Plan.Layout.GetTile(at.x, at.y) is not (TileRole.Wall or TileRole.Empty or TileRole.Cover);
+                }
+            }
     }
 
     /// <summary>Every room is lit and cut for (<see cref="LightAll"/>).</summary>
@@ -123,12 +149,14 @@ public partial class FieldSegment
     private void CutForEveryRoom()
     {
         _everyRoom = true;
-        if (_floorCut != null) Stage.Cutaway?.Show(_floorCut);
+        if (_floorCut == null || Stage.Cutaway is not { } cutaway) return;
+        cutaway.Beyond = Array.Empty<(int X, int Y)>();
+        cutaway.Show(_floorCut);
     }
 
     /// <summary>The open tiles of <paramref name="screenId"/> and the floor within
-    /// <see cref="SeamViewTiles"/> steps of it, in the tiles of the stage's skirt layout.</summary>
-    private HashSet<(int X, int Y)> FloorInView(string screenId)
+    /// <paramref name="past"/> steps of it, in the tiles of the stage's skirt layout.</summary>
+    private HashSet<(int X, int Y)> FloorInView(string screenId, int past)
     {
         var tiles = new HashSet<(int X, int Y)>();
         var queue = new Queue<(PF2eVec Tile, int Steps)>();
@@ -151,7 +179,7 @@ public partial class FieldSegment
         while (queue.Count > 0)
         {
             var (tile, steps) = queue.Dequeue();
-            if (steps >= SeamViewTiles) continue;
+            if (steps >= past) continue;
             foreach (var side in FloorPlan.Sides)
             {
                 var next = new PF2eVec(tile.x + side.x, tile.y + side.y);

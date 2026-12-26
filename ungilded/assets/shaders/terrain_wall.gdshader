@@ -54,13 +54,13 @@ void vertex() {
 }
 
 void fragment() {
-    if (cutaway_removes(world_pos, world_normal)) {
+    if (cutaway_removes(world_pos, world_normal, VERTEX, INV_VIEW_MATRIX, FRAGCOORD.xy, IN_SHADOW_PASS)) {
         discard;
     }
     if (front_fade) {
         float own = cutaway_limit(world_pos.xz - world_normal.xz * 0.05);
         float beside = cutaway_limit(world_pos.xz + world_normal.xz * 0.05);
-        if (own < 1e5 && beside < 1e5 && abs(own - beside) < 0.3) {
+        if (cutaway_state.w < 1.5 && own < 1e5 && beside < 1e5 && abs(own - beside) < 0.3) {
             discard;
         }
     }
@@ -80,7 +80,7 @@ void fragment() {
     if (front_fade) {
         vec2 along = abs(world_normal.x) > 0.5 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
         vec2 wall = world_pos.xz - world_normal.xz * 0.05 + along * (round(COLOR.b * 255.0) - 128.0);
-        float dark = smoothstep(0.25, 1.0, cutaway_limit(wall) > 1e5 ? COLOR.g : COLOR.r);
+        float dark = smoothstep(0.25, 1.0, cutaway_state.w > 1.5 || cutaway_limit(wall) > 1e5 ? COLOR.g : COLOR.r);
         ALBEDO *= 1.0 - dark;
         EMISSION = front_void.rgb * dark;
     }

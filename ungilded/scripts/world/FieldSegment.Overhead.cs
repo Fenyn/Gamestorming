@@ -39,6 +39,12 @@ public partial class FieldSegment
 
     internal void WireOverhead()
     {
+        FindOverhead();
+        WireHouses();
+    }
+
+    private void FindOverhead()
+    {
         _overhead.Clear();
         _overheadSkins.Clear();
         var marked = OnMaps<Node3D>(OverheadGroup).Select(found => found.Node).ToList();

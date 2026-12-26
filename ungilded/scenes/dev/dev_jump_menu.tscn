@@ -26,7 +26,7 @@ Done = PackedStringArray("ward_1_mother")
 script = ExtResource("3_ward")
 Label = "3 The Cleric"
 Screen = "w1_ward"
-Tile = Vector2i(34, 18)
+Tile = Vector2i(33, 22)
 Facing = Vector2(0, -1)
 Done = PackedStringArray("ward_1_mother", "ward_2_father")
 

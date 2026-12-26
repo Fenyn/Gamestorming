@@ -170,6 +170,8 @@ internal sealed partial class RollDirector : IDisposable
             await PlayLoose(entry => entry.Step < _step || !entry.Roll.IsSave && entry.Roll.HasDie, wait: true);
             _dice.Pinned = false;
         }
+        // The check that pushed a column over shows before the column falls.
+        else if (evt.Type == BattleEventType.HazardTriggered) await PlayLoose(entry => !entry.Roll.IsSave && entry.Roll.HasDie, wait: true);
         else if (evt.Type == BattleEventType.DamageDealt && _onShow != null
             && (evt.Damage?.Cause == DamageCause.Persistent || evt.Source != _onShow.Source))
         {

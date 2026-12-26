@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HazardLibrary" format=3]
+
+[ext_resource type="Script" path="res://scripts/hazards/HazardLibrary.cs" id="lib"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/dart_plate.tscn" id="dart_plate"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/snare.tscn" id="snare"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/gas_pocket.tscn" id="gas_pocket"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/cracked_column.tscn" id="cracked_column"]
+
+[resource]
+script = ExtResource("lib")
+Models = Dictionary[String, PackedScene]({
+"dart_plate": ExtResource("dart_plate"),
+"snare": ExtResource("snare"),
+"gas_pocket": ExtResource("gas_pocket"),
+"cracked_column": ExtResource("cracked_column")
+})

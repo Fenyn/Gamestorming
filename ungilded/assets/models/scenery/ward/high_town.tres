@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ward_high_town.gdshader" id="1_od3bu"]
+[ext_resource type="Texture2DArray" path="res://assets/models/scenery/ward/high_town_tiles.res" id="2_0ykve"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_od3bu")
+shader_parameter/tiles = ExtResource("2_0ykve")
+shader_parameter/fog_colour = Color(0.7, 0.69, 0.59, 1)
+shader_parameter/sun = Vector3(0.76, 0.52, 0.34)
+shader_parameter/sun_colour = Vector3(1.3, 1.08, 0.78)
+shader_parameter/sky_light = Vector3(0.42, 0.47, 0.54)
+shader_parameter/ground_light = Vector3(0.24, 0.24, 0.25)
+shader_parameter/haze = 0.18
+shader_parameter/haze_low = 0.5
+shader_parameter/low = 66.0
+shader_parameter/high = 77.0
+shader_parameter/glow = 1.1

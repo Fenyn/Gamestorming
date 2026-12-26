@@ -14,12 +14,14 @@ const DEEP := 0.4
 ## The middle of each bay, and the half columns between them. The three windows to the east lie where the street shows them.
 const BAYS := [0.9, 3.48, 6.0]
 const PIERS := [2.19, 4.74]
+## The ragged top of the wall in hand: [from, to, height] along it.
+var crest := []
 
 
 func _initialize() -> void:
 	open_atlas()
 	for name in ["chapel_floor", "chapel_step", "chapel_dais", "chapel_runner", "chapel_north", "chapel_west", "chapel_east", "chapel_south", "chapel_post",
-			"chapel_pew_a", "chapel_pew_b", "chapel_pew_c", "chapel_pew_d", "chapel_rubble", "chapel_altar", "chapel_gifts", "chapel_lamp", "chapel_candles", "chapel_stand", "chapel_stand_b"]:
+			"chapel_pew_a", "chapel_pew_b", "chapel_pew_c", "chapel_pew_d", "chapel_pew_e", "chapel_pew_f", "chapel_fall", "chapel_ivy", "chapel_weeds", "chapel_rubble", "chapel_altar", "chapel_gifts", "chapel_lamp", "chapel_candles", "chapel_stand", "chapel_stand_b"]:
 		save(name, Callable(self, name))
 	quit()
 
@@ -33,9 +35,10 @@ func open_atlas() -> void:
 	lit = material(atlas, "chapel_solid.tres", false)
 	shining = material(atlas, "chapel_glow.tres", true)
 	# What a lamp outside a coloured window carries onto the floor.
-	var light := Image.load_from_file(ProjectSettings.globalize_path(HERE + "chapel_light.png"))
-	light.convert(Image.FORMAT_RGBA8)
-	ResourceSaver.save(ImageTexture.create_from_image(light), OUT + "chapel_light.res", ResourceSaver.FLAG_COMPRESS)
+	for name in ["chapel_light", "chapel_light_b"]:
+		var light := Image.load_from_file(ProjectSettings.globalize_path(HERE + name + ".png"))
+		light.convert(Image.FORMAT_RGBA8)
+		ResourceSaver.save(ImageTexture.create_from_image(light), OUT + name + ".res", ResourceSaver.FLAG_COMPRESS)
 
 
 # ---------------------------------------------------------------- the walls
@@ -101,11 +104,34 @@ func pointed(o: Array) -> void:
 	tint = 1.0
 
 
+## How high the wall in hand still stands at x.
+func top_at(x: float) -> float:
+	for c in crest:
+		if x < c[1]: return c[2]
+	return TALL
+
+
 ## A chapel wall: old white over the king's stone, a plinth, and a moulding under the ceiling.
-func royal(long: float, holes: Array) -> void:
-	grime = 1.3
-	tint = 0.8
-	wall(0, long, TALL, "limewash", holes, 0.0, DEEP)
+## gaps: [from, to, height] where the top has come down. whole: the height below which the wall is all there.
+func royal(long: float, holes: Array, gaps := [], whole := 2.5) -> void:
+	crest = []
+	var at := 0.0
+	while at < long - 0.001:
+		var w := rnd.randf_range(0.22, 0.46)
+		if at + w > long - 0.2: w = long - at
+		var h := TALL - (0.14 if rnd.randf() < 0.25 and at > 0.3 and at + w < long else 0.0)
+		for g in gaps:
+			if at + w * 0.5 > g[0] and at + w * 0.5 < g[1]: h = g[2] + rnd.randf_range(0.0, 0.2)
+		crest.append([at, at + w, maxf(whole, h)])
+		at += w
+	grime = 1.6
+	tint = 0.74
+	wall(0, long, whole, "limewash", holes, 0.0, DEEP)
+	for c in crest:
+		if c[2] <= whole + 0.01: continue
+		slab(c[0], c[1], whole, c[2], "limewash", DEEP)
+		# Where the wall has lost its top, the stones inside it show.
+		if c[2] < TALL - 0.13: box(Vector3(c[0] + 0.01, c[2] - 0.13, -DEEP + 0.03), Vector3(c[1] - 0.02, c[2] - 0.005, 0.02), "king_trim", "dark")
 	tint = 1.0
 	grime = 0.0
 	var from := 0.0
@@ -115,21 +141,41 @@ func royal(long: float, holes: Array) -> void:
 			box(Vector3(from, 0, 0), Vector3(o[0], 0.2, 0.06), "king_trim")
 			from = o[1]
 	tint = 1.35
-	box(Vector3(0, TALL - 0.12, 0), Vector3(long, TALL, 0.07), "king_trim", "dark")
+	for c in crest:
+		if c[2] == TALL: box(Vector3(c[0], TALL - 0.12, 0), Vector3(c[1] - 0.008, TALL, 0.07), "king_trim", "dark")
 	tint = 1.0
 
 
-## Where the white has come off: w by h of bare stones, ragged at the edge, from x, y up.
-func bare(x: float, y: float, w: float, h: float) -> void:
-	var n := roundi(w * 16)
-	for i in n:
-		var q := absf((i + 0.5) / n * 2 - 1)
-		var cut := h * 0.5 * q * q + 0.0625 * rnd.randi_range(0, 2)
-		var a := y + (cut if y > 0.3 else 0.0)
-		var b := y + h - cut
-		if b - a > 0.05:
-			tint = 1.15
-			face(Vector3(x + i * 0.0625, b, 0.005), Vector3(0.0625, 0, 0), Vector3(0, a - b, 0), Vector3.BACK, "king_wall", false, Vector2(x + i * 0.0625, -b) * PPM)
+## Where the white has come off a wall long metres long: big ragged fields of bare stone, most of it low down and under the ceiling. more: share that is bare, about 0 to 1.
+func shed(long: float, holes: Array, more: float) -> void:
+	const CELL := 0.0625
+	var noise := FastNoiseLite.new()
+	noise.seed = rnd.randi() % 1000
+	noise.frequency = 0.62
+	noise.fractal_octaves = 4
+	var wide := roundi(long / CELL)
+	var high := roundi((TALL - 0.12) / CELL)
+	var off := func(i: int, k: int) -> bool:
+		if i < 0 or i >= wide or k < 3 or k >= high or (k + 1) * CELL > top_at((i + 0.5) * CELL): return false
+		var x := (i + 0.5) * CELL
+		var y := (k + 0.5) * CELL
+		for o in holes:
+			if x > o[0] - 0.02 and x < o[1] + 0.02 and y > o[2] and y < o[3]: return false
+		var edge := 0.42 * smoothstep(1.3, 0.2, y) + 0.22 * smoothstep(2.3, 2.9, y)
+		return noise.get_noise_2d(x, y * 1.25) + edge > 0.42 - more * 0.6
+	for k in range(3, high):
+		var from := -1
+		for i in wide + 1:
+			var here: bool = off.call(i, k)
+			if here and from < 0: from = i
+			if not here and from >= 0:
+				tint = 1.15
+				face(Vector3(from * CELL, (k + 1) * CELL, 0.005), Vector3((i - from) * CELL, 0, 0), Vector3(0, -CELL, 0), Vector3.BACK, "king_wall", false, Vector2(from, -(k + 1)) * CELL * PPM)
+				from = -1
+			# The broken edge of the white throws a thin shadow.
+			if here and not off.call(i, k + 1):
+				tint = 0.55
+				face(Vector3(i * CELL, (k + 1) * CELL, 0.007), Vector3(CELL, 0, 0), Vector3(0, -0.016, 0), Vector3.BACK, "king_wall")
 	tint = 1.0
 
 
@@ -147,16 +193,16 @@ func stain(x: float, y: float, w: float, h: float, soot := false) -> void:
 	tint = 1.0
 
 
-## A half column. Three ribs spring from it toward the vault that is gone, and end where the ceiling is cut.
-func pier(x: float, ribs := [-1, 0, 1]) -> void:
+## A half column. Ribs spring from it toward the vault that is gone, and end where the ceiling is cut. ribs: how many stones of the left, middle and right one are left.
+func pier(x: float, ribs := [5, 5, 5]) -> void:
 	tint = 1.4
 	box(Vector3(x - 0.17, 0, 0), Vector3(x + 0.17, 0.3, 0.2), "king_trim")
 	turned(x, 0.04, [[0.3, 0.14], [0.36, 0.105], [1.46, 0.1]], "king_trim", "", 12)
 	turned(x, 0.04, [[1.46, 0.11], [1.5, 0.15], [1.54, 0.12], [1.66, 0.19]], "king_trim", "king_trim", 12)
 	box(Vector3(x - 0.2, 1.65, 0), Vector3(x + 0.2, 1.73, 0.23), "king_trim")
-	for s in ribs:
+	for s in [-1, 0, 1]:
 		var last := Vector3(x + s * 0.09, 1.7, 0.1)
-		for i in range(1, 6):
+		for i in range(1, ribs[s + 1] + 1):
 			var t := i / 5.0 * 0.72
 			var far := 2.1 * (1.0 - cos(t))
 			tint = 1.45 + rnd.randf_range(-0.1, 0.1)
@@ -203,7 +249,7 @@ const NICHE := [1.25, 2.75, 0.0, 2.72]
 
 func chapel_north() -> void:
 	var holes := [[0.32, 0.88, 1.0, 2.3], NICHE, [3.12, 3.68, 1.0, 2.3]]
-	royal(CW, holes)
+	royal(CW, holes, [[3.3, 3.75, 2.75]], 2.74)
 	for o in holes: pointed(o)
 	closed(holes[0], "glass_a")
 	closed(holes[2], "glass_b")
@@ -214,13 +260,11 @@ func chapel_north() -> void:
 	box(Vector3(NICHE[0], 0, -0.36), Vector3(NICHE[1], 0.14, 0), "king_trim", "king")
 	tint = 1.0
 	# Boards over the worst of the glass.
-	for q in [[1.32, 0.1], [1.52, -0.07]]: patch(3.4, q[0], 0.72, 0.13, q[1], 0.05)
-	stain(0.0, 0.2, 1.1, 0.75)
+	for q in [[1.14, 0.1], [1.33, -0.07], [1.52, 0.03], [1.73, -0.12]]: patch(3.4, q[0], 0.74, 0.15, q[1], 0.05)
 	stain(0.94, 1.45, 0.19, 0.9, true)
-	stain(2.9, 1.45, 0.19, 0.9, true)
-	stain(3.0, 0.5, 0.85, 0.42, true)
-	bare(0.05, 0.2, 0.9, 0.6)
-	bare(3.3, 0.2, 0.7, 0.4)
+	stain(2.95, 0.5, 0.95, 0.42, true)
+	stain(2.8, 2.1, 0.35, 0.75, true)
+	shed(CW, holes, 0.3)
 
 
 func chapel_west() -> void:
@@ -229,25 +273,27 @@ func chapel_west() -> void:
 	# x runs south to north here.
 	var holes := []
 	for z in [6.0, 3.48, 0.9]: holes.append([CD - z - 0.3, CD - z + 0.3, 0.98, 2.38])
-	royal(CD, holes)
+	royal(CD, holes, [[0.55, 1.15, 2.5], [3.6, 4.5, 2.5]])
 	for i in 3:
 		pointed(holes[i])
-		bay(CD - [6.0, 3.48, 0.9][i], [[4], [10, 11], []][i])
+		bay(CD - [6.0, 3.48, 0.9][i], [[4, 5, 11], [7, 8, 9, 10, 11], [3]][i])
 	closed(holes[0], "brick")
-	closed(holes[1], "glass_b", 0.3)
-	closed(holes[2], "glass_a")
-	for z in PIERS: pier(CD - z)
-	stain(2.5, 0.2, 1.7, 0.7)
-	stain(5.0, 0.2, 1.2, 0.6)
-	stain(1.0, 2.45, 0.35, 0.42, true)
-	stain(5.35, 1.9, 0.3, 0.6)
-	bare(0.0, 0.2, 1.2, 0.8)
-	bare(1.35, 1.35, 0.4, 0.7)
-	bare(2.8, 0.2, 0.7, 0.55)
-	bare(3.9, 1.2, 0.3, 0.75)
-	bare(4.1, 0.2, 0.6, 0.65)
-	bare(5.4, 0.2, 0.6, 0.6)
-	bare(6.45, 0.7, 0.5, 0.75)
+	closed(holes[1], "glass_c", 0.2)
+	closed(holes[2], "glass_b")
+	patch(CD - 0.9, 1.2, 0.78, 0.14, 0.09, 0.05)
+	pier(CD - PIERS[0], [2, 5, 5])
+	pier(CD - PIERS[1], [5, 1, 2])
+	# This one has split. Iron and rope hold it.
+	for y in [0.62, 1.0, 1.3]: turned(CD - PIERS[1], 0.04, [[y, 0.125], [y + 0.05, 0.125]], "iron" if y != 1.0 else "cord", "iron", 12)
+	stick(Vector3(CD - PIERS[1] - 0.03, 0.5, 0.142), Vector3(CD - PIERS[1] + 0.04, 1.42, 0.142), 0.012, "soot")
+	for q in [[1.75, 0.35, 1.3], [2.75, 0.3, 0.9], [5.2, 0.4, 1.4]]: stain(q[0], TALL - 0.12 - q[2], q[1], q[2], true)
+	# Rain runs in where the top is down.
+	stain(0.42, 0.2, 0.28, 2.3, true)
+	stain(3.95, 0.9, 0.3, 1.6, true)
+	# The ends of the beams that broke there.
+	stick(Vector3(3.85, 2.62, -0.3), Vector3(3.95, 2.3, 0.62), 0.13, "beam")
+	stick(Vector3(4.2, 2.6, -0.3), Vector3(4.18, 2.5, 0.3), 0.12, "beam")
+	shed(CD, holes, 0.36)
 
 
 func chapel_east() -> void:
@@ -255,26 +301,22 @@ func chapel_east() -> void:
 	ends(CD, 1)
 	var holes := []
 	for z in BAYS: holes.append([z - 0.25, z + 0.25, 0.75, 1.98])
-	royal(CD, holes)
+	royal(CD, holes, [[2.85, 3.45, 2.5], [6.1, 6.75, 2.5]])
 	for i in 3:
 		pointed(holes[i])
 		closed(holes[i], ["brick", "boards", "brick"][i])
-		bay(BAYS[i], [[], [3], [9, 10]][i])
-	for z in PIERS: pier(z)
-	stain(0.2, 0.2, 1.4, 0.6)
-	stain(3.0, 0.2, 1.5, 0.7)
-	bare(1.2, 0.2, 0.8, 0.6)
-	bare(3.78, 1.25, 0.4, 0.8)
-	bare(2.6, 0.2, 0.6, 0.5)
-	bare(5.2, 0.2, 0.6, 0.9)
-	bare(6.3, 1.3, 0.4, 0.6)
+		bay(BAYS[i], [[8], [2, 3, 4, 5], [9, 10, 11]][i])
+	pier(PIERS[0], [5, 3, 5])
+	pier(PIERS[1], [2, 5, 1])
+	for q in [[1.9, 0.35, 1.2], [4.5, 0.3, 1.5], [6.6, 0.3, 1.0]]: stain(q[0], TALL - 0.12 - q[2], q[1], q[2], true)
+	shed(CD, holes, 0.34)
 
 
 func chapel_south() -> void:
 	south()
 	# x runs east to west here: the two windows, then the door.
 	var holes := [[0.12, 0.58, 0.75, 1.98], [1.02, 1.48, 0.75, 1.98], [2.0, 3.0, 0.0, 2.02]]
-	royal(CW, holes)
+	royal(CW, holes, [[0.5, 1.2, 2.55]])
 	for i in 3: pointed(holes[i])
 	closed(holes[0], "brick")
 	closed(holes[1], "lit")
@@ -292,10 +334,8 @@ func chapel_south() -> void:
 			box(Vector3(minf(d * q, d * (q + 0.12)), 0.02, -0.03), Vector3(maxf(d * q, d * (q + 0.12)), top, 0.02), "boards" if i % 2 else "beam")
 		for y in [0.45, 1.15]: box(Vector3(minf(0, d * 0.44), y, 0.02), Vector3(maxf(0, d * 0.44), y + 0.08, 0.035), "iron")
 		xf = held
-	stain(0.6, 0.2, 1.1, 0.5)
-	bare(3.15, 0.2, 0.8, 0.8)
-	bare(0.2, 2.3, 1.0, 0.5)
-	bare(1.55, 1.0, 0.3, 0.8)
+	for q in [[0.7, 0.3, 0.8], [1.6, 0.35, 1.3]]: stain(q[0], TALL - 0.12 - q[2], q[1], q[2], true)
+	shed(CW, holes, 0.34)
 
 
 # ---------------------------------------------------------------- the ground
@@ -309,6 +349,19 @@ func chapel_floor() -> void:
 		while x < CW - 0.01:
 			var a := maxf(0.0, x)
 			var b := minf(CW, x + 0.9)
+			# Slabs that are gone leave earth. Some of the others have heaved.
+			if [r, k - r] in [[4, 2], [8, 3], [8, 1], [2, 3], [6, 1], [9, 4]]:
+				tint = 1.0
+				face(Vector3(a, -0.004, z), Vector3(b - a, 0, 0), Vector3(0, 0, 0.7), Vector3.UP, "earth")
+				for i in 7:
+					put(Vector3(rnd.randf_range(a + 0.1, b - 0.1), 0, rnd.randf_range(z + 0.1, z + 0.6)), rnd.randf() * TAU)
+					var s := rnd.randf_range(0.02, 0.07)
+					tint = rnd.randf_range(0.9, 1.3)
+					box(Vector3(-s, 0, -s * 0.8), Vector3(s, 0.02, s * 0.8), "king_trim")
+				north()
+				x += 0.9
+				k += 1
+				continue
 			var walked := 1.0 - clampf(absf((a + b) / 2 - 2.0) / 1.5, 0.0, 1.0)
 			tint = 0.88 + 0.45 * walked + rnd.randf_range(-0.14, 0.1)
 			face(Vector3(a + 0.012, 0, z + 0.012), Vector3(b - a - 0.024, 0, 0), Vector3(0, 0, 0.676), Vector3.UP, "king_trim" if k % 3 else "king", false, Vector2(rnd.randi_range(0, 3) * 16, rnd.randi_range(0, 3) * 16))
@@ -326,7 +379,7 @@ func chapel_floor() -> void:
 			quad([Vector3(p.x - side.x, 0.004, p.y - side.y), Vector3(p.x + d.x - side.x, 0.004, p.y + d.y - side.y), Vector3(p.x + d.x + side.x, 0.004, p.y + d.y + side.y), Vector3(p.x + side.x, 0.004, p.y + side.y)], Vector3.UP, "soot", Vector2.ZERO, Vector2.ONE * 4, 0.5, false)
 			p += d
 	# Grit and flakes of the white along the walls. The middle is swept.
-	for i in 150:
+	for i in 260:
 		var far := pow(rnd.randf(), 2.2) * 0.55
 		var z := rnd.randf_range(1.2, 6.95)
 		var at := Vector3(far + 0.07 if i % 2 else CW - far - 0.07, 0.025 if z > 1.75 and z < 5.75 else 0.0, z)
@@ -337,8 +390,17 @@ func chapel_floor() -> void:
 		box(Vector3(-s, 0, -s * 0.7), Vector3(s, s * 0.6, s * 0.7), "limewash" if i % 3 else "king_trim")
 	north()
 	tint = 1.0
-	# The pews stand on low floors of boards.
-	for x in [0.0, 2.95]: box(Vector3(x, 0, 1.75), Vector3(x + 1.05, 0.025, 5.75), "patch")
+	# The pews stand on low floors of boards. Some have rotted short, and one is gone.
+	for side in 2:
+		for i in 5:
+			var x := (0.0 if side == 0 else 2.95) + i * 0.21
+			for part in [[[1.75, 3.1], [3.12, 5.75]], [[1.75, 5.2]], [[1.75, 4.0], [4.45, 5.75]], [[1.95, 5.6]], [[1.75, 2.7], [3.3, 5.4]]][(i + side * 2) % 5]:
+				tint = rnd.randf_range(0.65, 1.0)
+				box(Vector3(x + 0.006, 0, part[0] + rnd.randf_range(-0.03, 0.03)), Vector3(x + 0.204, 0.025, part[1] + rnd.randf_range(-0.05, 0.05)), "patch")
+	tint = 1.0
+	# A pool of rain under the leak.
+	tint = 1.0
+	for q in [[0.5, 6.2, 0.36], [0.82, 6.38, 0.24], [0.4, 6.55, 0.22]]: pool(q[0], 0.006, q[1], q[2], "water")
 	# The cut edge of the ground.
 	box(Vector3(0, -0.18, CD), Vector3(CW, 0, CD + 0.06), "damp_a")
 	for x in [-0.06, CW]: box(Vector3(x, -0.18, 0), Vector3(x + 0.06, 0, CD), "damp_a")
@@ -374,13 +436,13 @@ func chapel_dais() -> void:
 ## A long threadbare cloth from the door to the step, 0.75 wide: ragged edges, two holes to the stone, its near end in strips.
 func chapel_runner() -> void:
 	const CELL := 0.0625
-	var holes := [[9.4, 21.0, 1.9, 2.6], [3.0, 54.0, 1.6, 2.2], [6.8, 70.0, 1.3, 1.7]]
+	var holes := [[9.4, 18.0, 3.4, 4.6], [1.0, 33.0, 3.6, 5.0], [11.0, 42.0, 5.5, 4.5], [3.0, 60.0, 2.6, 3.2], [9.5, 69.0, 3.2, 5.0], [6.0, 47.5, 8.0, 1.6], [0.0, 6.0, 1.8, 3.0]]
 	var left := 0
 	var right := 0
 	for r in 77:
 		if r % 2 == 0:
-			left = clampi(left + rnd.randi_range(-1, 1), 0, 1)
-			right = clampi(right + rnd.randi_range(-1, 1), 0, 1)
+			left = clampi(left + rnd.randi_range(-1, 1), 0, 2)
+			right = clampi(right + rnd.randi_range(-1, 1), 0, 2)
 		var from := -1
 		for i in 13:
 			var there := i >= left and i < 12 - right
@@ -461,6 +523,91 @@ func chapel_pew_d() -> void:
 	tint = 1.0
 
 
+## A pew that fell apart: one end still stands, the seat slopes down from it, and the back lies on the floor.
+func chapel_pew_e() -> void:
+	pew_end(-0.495)
+	tint = 1.3
+	xf = Transform3D(Basis(Vector3.BACK, -0.4), Vector3(-0.47, 0.42, 0))
+	box(Vector3(0, -0.04, -0.2), Vector3(0.98, 0.01, 0.14), "patch")
+	xf = Transform3D(Basis.from_euler(Vector3(-1.45, 0.25, 0)), Vector3(0.05, 0.05, 0.3))
+	tint = 1.0
+	for q in [[-0.5, -0.26], [-0.24, 0.02], [0.05, 0.3]]: box(Vector3(q[0], 0, -0.02), Vector3(q[1], 0.36, 0.02), "boards")
+	xf = Transform3D(Basis.from_euler(Vector3(0, 0.5, PI / 2)), Vector3(0.5, 0.05, -0.12))
+	pew_end(0)
+	north()
+
+
+## What stands in for a lost pew: a plank on two heaps of stones.
+func chapel_pew_f() -> void:
+	for x in [-0.34, 0.3]:
+		for i in 3:
+			tint = rnd.randf_range(1.1, 1.5)
+			var s := rnd.randf_range(-0.02, 0.02)
+			box(Vector3(x - 0.12 + s, i * 0.115, -0.13), Vector3(x + 0.12 + s, i * 0.115 + 0.11, 0.12), "king_trim")
+	tint = 1.15
+	xf = Transform3D(Basis(Vector3.UP, 0.06), Vector3(0, 0.345, 0))
+	box(Vector3(-0.52, 0, -0.14), Vector3(0.52, 0.045, 0.13), "floor_b")
+	tint = 1.0
+	north()
+
+
+## A fall from the vault, 0.95 by 0.9 and 0.5 high: blocks, pieces of rib and broken boards, with dust round it.
+func chapel_fall() -> void:
+	for i in 46:
+		var t := i / 45.0
+		var s := lerpf(0.17, 0.035, sqrt(t))
+		var a := rnd.randf() * TAU
+		var far := rnd.randf() * lerpf(0.16, 0.46, t)
+		xf = Transform3D(Basis.from_euler(Vector3(rnd.randf_range(-0.5, 0.5), rnd.randf() * TAU, rnd.randf_range(-0.5, 0.5))), Vector3(cos(a) * far, s * 0.5 + (0.46 - far) * 0.55 * rnd.randf() * (1.0 - t * 0.6), sin(a) * far))
+		tint = rnd.randf_range(1.1, 1.6)
+		box(Vector3(-s, -s * 0.6, -s * 0.75), Vector3(s, s * 0.6, s * 0.75), "king_trim" if i % 4 else "limewash")
+	for q in [[-0.2, 0.3, 0.1, 0.9, 1.1], [0.15, 0.36, -0.1, 2.4, 1.25]]:
+		xf = Transform3D(Basis.from_euler(Vector3(q[4], q[3], 0.2)), Vector3(q[0], q[1], q[2]))
+		tint = 1.5
+		box(Vector3(-0.06, -0.24, -0.06), Vector3(0.06, 0.24, 0.06), "king_trim")
+	for q in [[0.1, 0.24, 0.28, 0.5, 0.45], [-0.25, 0.16, -0.2, 2.0, -0.3]]:
+		xf = Transform3D(Basis.from_euler(Vector3(0, q[3], q[4])), Vector3(q[0], q[1], q[2]))
+		tint = 1.1
+		box(Vector3(-0.42, -0.015, -0.07), Vector3(0.38, 0.015, 0.07), "patch")
+	tint = 1.0
+	north()
+
+
+## Ivy that came in at the broken window of the west wall. It hangs with that wall.
+func chapel_ivy() -> void:
+	west(CD)
+	for stem in [[3.3, 2.3, 1.9, 34], [3.75, 2.1, 0.9, 30], [3.3, 1.25, -1.9, 17], [3.7, 1.3, -1.3, 20], [3.55, 2.35, 1.3, 14], [3.8, 1.8, 0.1, 18]]:
+		var p := Vector2(stem[0], stem[1])
+		var a: float = stem[2]
+		for i in int(stem[3]):
+			a += rnd.randf_range(-0.42, 0.42)
+			var q := p + Vector2(cos(a), sin(a)) * 0.055
+			if q.y > (2.46 if q.x > 3.5 and q.x < 4.6 else TALL - 0.16) or q.y < 0.15: break
+			tint = 0.8
+			stick(Vector3(p.x, p.y, 0.03), Vector3(q.x, q.y, 0.03), 0.014, "leaf")
+			for k in 2:
+				var s := rnd.randf_range(0.025, 0.045)
+				var held := xf
+				xf = xf * Transform3D(Basis.from_euler(Vector3(rnd.randf_range(-0.6, 0.6), rnd.randf_range(-0.6, 0.6), rnd.randf() * TAU)), Vector3(q.x + rnd.randf_range(-0.05, 0.05), q.y + rnd.randf_range(-0.05, 0.05), rnd.randf_range(0.04, 0.09)))
+				tint = rnd.randf_range(0.8, 1.35)
+				face(Vector3(-s, s, 0), Vector3(2 * s, 0, 0), Vector3(0, -2 * s, 0), Vector3.BACK, "leaf", false, Vector2(rnd.randi_range(0, 6) * 4, rnd.randi_range(0, 6) * 4))
+				xf = held
+			p = q
+	tint = 1.0
+
+
+## Weeds in the earth and along the walls.
+func chapel_weeds() -> void:
+	for q in [[1.15, 3.05], [3.05, 5.9], [1.0, 5.9], [2.6, 5.75], [0.2, 6.9], [3.85, 6.05], [3.8, 5.95], [0.15, 5.85], [1.1, 4.4], [2.9, 4.05], [3.9, 1.25], [0.1, 1.3], [0.9, 6.85], [2.2, 6.9]]:
+		for i in rnd.randi_range(9, 15):
+			var a := rnd.randf() * TAU
+			var d := Vector3(cos(a), 0, sin(a))
+			var at := Vector3(q[0], 0, q[1]) + d * rnd.randf() * 0.09
+			tint = rnd.randf_range(0.9, 1.5)
+			stick(at, at + d * rnd.randf_range(0.02, 0.09) + Vector3.UP * rnd.randf_range(0.06, 0.2), 0.014, "leaf")
+	tint = 1.0
+
+
 ## Fallen pieces of the vault, swept into a corner: 0.8 by 0.6. The corner is at +X, -Z.
 func chapel_rubble() -> void:
 	for i in 24:
@@ -478,24 +625,22 @@ func chapel_rubble() -> void:
 	north()
 
 
-## The table before her: 1.5 by 0.36, 0.72 high, under a white cloth that hangs down in front and at the ends. Two candle stubs stand on it.
+## The table before her: 1.5 by 0.36, 0.72 high, with what is left of a white cloth over its middle. Two candle stubs stand on it.
 func chapel_altar() -> void:
 	tint = 1.5
 	box(Vector3(-0.62, 0, -0.12), Vector3(0.62, 0.66, 0.1), "king_trim")
 	box(Vector3(-0.75, 0.66, -0.18), Vector3(0.75, 0.72, 0.18), "king_trim")
 	tint = 0.95
-	box(Vector3(-0.77, 0.715, -0.19), Vector3(0.77, 0.732, 0.19), "fine")
+	box(Vector3(-0.5, 0.715, -0.19), Vector3(0.51, 0.732, 0.19), "fine")
 	# The cloth is one piece: its hem is higher at one end.
-	for i in 12:
+	for i in range(2, 10):
 		var x := -0.77 + i * 1.54 / 12
 		# The hem is torn off in places.
-		var low: float = [0.4, 0.42, 0.41, 0.33, 0.37, 0.42, 0.4, 0.42, 0.36, 0.3, 0.38, 0.41][i]
+		var low: float = [0, 0, 0.22, 0.31, 0.4, 0.42, 0.36, 0.41, 0.27, 0.33][i]
 		tint = 0.92 if i % 2 else 1.02
 		# Strips of the cloth in an order that shows the mend and each stain once.
 		var u: int = [6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 6, 7][i] * 8
 		quad([Vector3(x, 0.732, 0.192), Vector3(x + 0.1284, 0.732, 0.192), Vector3(x + 0.1284, 0.732 - low, 0.2 + 0.012 * (i % 2)), Vector3(x, 0.732 - low, 0.2 + 0.012 * ((i + 1) % 2))], Vector3(0.2 if i % 2 else -0.2, 0, 1).normalized(), "altar", Vector2(u, 0), Vector2(u + 8, minf(40, low * 95)), tint, false)
-	tint = 0.9
-	for s in [-1, 1]: face(Vector3(s * 0.772, 0.732, 0.19 * -s if s < 0 else -0.19), Vector3(0, 0, -0.38 if s < 0 else 0.38), Vector3(0, -0.4, 0), Vector3(s, 0, 0), "altar")
 	tint = 1.0
 	for x in [-0.6, 0.6]:
 		turned(x, 0, [[0.732, 0.05], [0.75, 0.05], [0.76, 0.02], [0.86, 0.018], [0.87, 0.04]], "copper", "copper", 8)

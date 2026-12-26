@@ -60,6 +60,7 @@ public partial class FieldSegment
         yield return HeroReady(walker.HeroId);
         walker.Ground = Ground;
         Party.AddChild(walker);
+        GiveCarries(walker);
         if (UnderOpenSky) foreach (var light in walker.PartyLights) light.Visible = false;
         walker.Teleport(at);
         Walker = walker;

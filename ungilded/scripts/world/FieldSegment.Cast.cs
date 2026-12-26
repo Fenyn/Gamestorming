@@ -37,6 +37,7 @@ public partial class FieldSegment : IFieldCast
             case PartyWalker walker: FinishApproach(walker); walker.Face(facing); return true;
             case Follower follower: FinishApproach(follower); follower.Face(facing); return true;
             case FieldPack pack: pack.Face(facing); return true;
+            case WardPerson { AtWork: true } person: person.TalkTo(person.GlobalPosition + new Vector3(facing.X, 0f, facing.Y)); return true;
             case FieldFigure figure: figure.Face(facing); return true;
             default: return false;
         }
@@ -61,7 +62,7 @@ public partial class FieldSegment : IFieldCast
     {
         var hero = ActorNode(id);
         if (ActorOf(hero) is not { } actor) return false;
-        FinishApproach(hero);
+        FinishWalk(hero);
         actor.Sprite.HoldPose(pose, stays);
         return true;
     }

@@ -8,7 +8,7 @@ using Ungilded.Terrain;
 namespace Ungilded.Props;
 
 /// <summary>Drain pipes: one sludge pipe at the middle of each wall the sludge runs along, and one
-/// water pipe on each long far wall over board floor, with a puddle at its foot.</summary>
+/// water pipe on each long far wall over board floor, with a puddle at its foot. An authored room has its water pipes over water.</summary>
 public partial class SewerDressing
 {
     private IEnumerable<Func<bool>?> PlacePipes(Pass pass)
@@ -37,8 +37,10 @@ public partial class SewerDressing
         {
             var wall = faces.Where(f => f.Normal == normal && f.OpenRing == 0).OrderBy(SewerWalls.Along).ToList();
             if (wall.Count < WaterPipeMinWall) continue;
+            // In an authored room the water has to fall into water.
+            var under = layout.RoomId != null ? TileRole.Water : TileRole.Ground;
             var candidates = wall.Skip(2).Take(wall.Count - 4)
-                .Where(f => layout.GetTile(f.Open.x, f.Open.y) == TileRole.Ground 
+                .Where(f => layout.GetTile(f.Open.x, f.Open.y) == under
                     && (!pass.Reserved.Contains(f.Open) || pass.UnderPipes.Contains(f.Open)))
                 .ToList();
             if (candidates.Count == 0) continue;
@@ -49,7 +51,7 @@ public partial class SewerDressing
             // No slime stain behind a water pipe: a dark patch round the outlet reads as a doorway.
             pass.Props.AddScene(WaterPipeScene, face, at, pass.Shade(face.OpenRing));
             pass.Taken.Add(at);
-            if (PipePuddle != null)
+            if (PipePuddle != null && under == TileRole.Ground)
             {
                 var spot = face.Foot(margin) + WallProps.Out(face) * SewerMarks.PuddleOut;
                 FloorClutter.AddDecal(_props!, PipePuddle, spot, 0, pass.Shade(face.OpenRing), pass.Props.Painter);

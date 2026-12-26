@@ -57,9 +57,13 @@ public partial class FieldSegment
             CueStanding();
             return;
         }
-        if (area is StorySpot spot && !CanPlay(spot)) return;
-        if (area is StorySpot { IsExamined: true } && NearestExamined() is { } near) area = near;
-        if (area is ScreenExit exit && (LeaveShut(exit) && !ShutExitsSpeak || LeadsNowhere(exit))) return;
+        if (KeyTarget() == area) ShowCue(area);
+        else CueStanding();
+    }
+
+    private void ShowCue(Node3D area)
+    {
+        if (_cue == null) return;
         _cueOver = area;
         _cueAt = CueFloor(area);
         _cuePlace = 0;
@@ -77,12 +81,26 @@ public partial class FieldSegment
             .MinBy(s => Flat(ItemAt(s) ?? s.GlobalPosition).DistanceTo(at));
     }
 
-    /// <summary>Show the key for the nearest examined spot when no other cue shows, and move it as the leader
-    /// comes nearer to another.</summary>
+    /// <summary>What the interact key works now, and so what the cue shows over: the nearest of the examined spots and the
+    /// interact exits the leader stands in. A spot as near as an exit comes first. An exit that shows no cue does not count.</summary>
+    private Node3D? KeyTarget()
+    {
+        if (_leader == null) return null;
+        var at = Flat(_leader.GlobalPosition);
+        var spot = NearestExamined();
+        var exit = _exitScreen.Keys.Where(e => e.Trigger == ExitTrigger.Interact && e.LeaderInside && !Silent(e))
+            .MinBy(e => Flat(e.GlobalPosition).DistanceTo(at));
+        if (spot == null || exit == null) return (Node3D?)spot ?? exit;
+        return Flat(exit.GlobalPosition).DistanceTo(at) < Flat(ItemAt(spot) ?? spot.GlobalPosition).DistanceTo(at) ? exit : spot;
+    }
+
+    private bool Silent(ScreenExit exit) => LeaveShut(exit) && !ShutExitsSpeak || LeadsNowhere(exit);
+
+    /// <summary>Show the key for what it works now, and move it as the leader comes nearer to another.</summary>
     private void CueStanding()
     {
-        if (_cue == null || _cue.Visible && (_cue.Flashing || _cueOver is not StorySpot { IsExamined: true })) return;
-        if (NearestExamined() is { } spot && (!_cue.Visible || spot != _cueOver)) OnStanding(spot, true);
+        if (_cue == null || _cue.Visible && _cue.Flashing) return;
+        if (KeyTarget() is { } target && (!_cue.Visible || target != _cueOver)) ShowCue(target);
     }
 
     /// <summary>The floor point the cue floats over: the foot of the wall under the lever or sigil an

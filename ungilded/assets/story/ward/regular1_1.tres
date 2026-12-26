@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Young Woman"
-Text = "Every bard in the city needs a licence. Ask one for a song about the open gates and see how fast he leaves."
+Text = "I mop floors at the wizards' academy. Last week a student froze my bucket solid, just to show he could."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Young Woman"
+Text = "Took me all morning to get the mop out."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_regular1_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

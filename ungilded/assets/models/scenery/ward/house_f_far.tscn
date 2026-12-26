@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_f_foot.res" id="1_qqqkk"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/stone_solid_far.tres" id="2_hsqdp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_f_floor_0.res" id="3_qkghr"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/stone_glow_far.tres" id="4_yldul"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_f_floor_1.res" id="5_bufxu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_f_floor_2.res" id="6_gnv6b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_f_roof.res" id="7_wk5u5"]
+
+[node name="HouseFFar" type="Node3D" unique_id=1261630850]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=1979511379]
+unique_name_in_owner = true
+mesh = ExtResource("1_qqqkk")
+surface_material_override/0 = ExtResource("2_hsqdp")
+
+[node name="floor_0" type="MeshInstance3D" parent="." unique_id=570154075]
+unique_name_in_owner = true
+mesh = ExtResource("3_qkghr")
+surface_material_override/0 = ExtResource("2_hsqdp")
+surface_material_override/1 = ExtResource("4_yldul")
+
+[node name="floor_1" type="MeshInstance3D" parent="." unique_id=1187919252]
+unique_name_in_owner = true
+mesh = ExtResource("5_bufxu")
+surface_material_override/0 = ExtResource("2_hsqdp")
+surface_material_override/1 = ExtResource("4_yldul")
+
+[node name="floor_2" type="MeshInstance3D" parent="." unique_id=721772894]
+unique_name_in_owner = true
+mesh = ExtResource("6_gnv6b")
+surface_material_override/0 = ExtResource("2_hsqdp")
+surface_material_override/1 = ExtResource("4_yldul")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=766633947]
+unique_name_in_owner = true
+mesh = ExtResource("7_wk5u5")
+surface_material_override/0 = ExtResource("2_hsqdp")
+surface_material_override/1 = ExtResource("4_yldul")

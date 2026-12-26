@@ -54,6 +54,9 @@ public partial class SpellZoneMesh3D : Node3D
     /// <summary>Zones another view draws in their own way (<see cref="AuraFieldView"/>). They stay off this one.</summary>
     public System.Func<SpellZone, bool>? DrawnElsewhere { get; set; }
 
+    /// <summary>Zones with a look of their own, which only get their edge drawn.</summary>
+    public System.Func<SpellZone, bool>? EdgeOnly { get; set; }
+
     /// <summary>How many zone squares show. Dev spikes read it.</summary>
     public int TileCount => _fillUsed;
 
@@ -81,12 +84,16 @@ public partial class SpellZoneMesh3D : Node3D
     private void Draw(SpellZone zone)
     {
         var color = zone.Definition.Light?.Kind == SpellZoneLightKind.Bright ? LightColor : ColorFor(zone.AiInfo.Disposition);
+        bool filled = EdgeOnly?.Invoke(zone) != true;
         foreach (var tile in zone.Tiles)
         {
-            var fill = Rent(_fillPool, ref _fillUsed);
-            fill.MaterialOverride = FillFor(color);
-            _meshes.Place(fill, tile, MarkerShape.Fill, Lift);
-            fill.Visible = true;
+            if (filled)
+            {
+                var fill = Rent(_fillPool, ref _fillUsed);
+                fill.MaterialOverride = FillFor(color);
+                _meshes.Place(fill, tile, MarkerShape.Fill, Lift);
+                fill.Visible = true;
+            }
             foreach (var (dx, dy) in Cardinals)
             {
                 if (zone.Contains(new PF2eVec(tile.x + dx, tile.y + dy))) continue;

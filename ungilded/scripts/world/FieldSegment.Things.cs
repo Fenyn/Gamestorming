@@ -19,10 +19,17 @@ public partial class FieldSegment
         return found.Count > 0;
     }
 
-    public bool WalkToMark(StringName id, StringName mark, Action arrived)
+    public bool WalkToMark(StringName id, StringName mark, Action arrived, StringName? walk = null, float walkSpeed = 0f)
     {
-        if (ActorNode(id) is not (PartyWalker or Follower) || _marks.FirstOrDefault(m => m.MarkId == mark) is not { } place) return false;
+        if (_marks.FirstOrDefault(m => m.MarkId == mark) is not { } place) return false;
+        if (ActorNode(id) is WardPerson { Actor: not null } person)
+        {
+            person.WalkIn(place.GlobalPosition, place.Facing, arrived, walk ?? "", walkSpeed);
+            return true;
+        }
+        if (ActorNode(id) is not (PartyWalker or Follower)) return false;
         var hero = ActorNode(id)!;
+        if (hero is Follower { Posted: true } posted) posted.LeavePost();
         if (WalkTo(hero, place.GlobalPosition, place.Facing)) _arrivals[hero] = arrived;
         else
         {
@@ -33,7 +40,7 @@ public partial class FieldSegment
         return true;
     }
 
-    public float WalkSeconds(StringName id) =>
+    public float WalkSeconds(StringName id) => ActorNode(id) is WardPerson person ? person.WaySeconds :
         ActorNode(id) is { } hero && _approaches.TryGetValue(hero, out var approach) ? Flat(approach.End - hero.GlobalPosition).Length() / Walker!.WalkSpeed : 0f;
 
     public void PlayAfter(float seconds, Action then)
@@ -44,7 +51,13 @@ public partial class FieldSegment
             return;
         }
         var talk = _talk;
-        GetTree().CreateTimer(seconds).Timeout += () => { if (IsInstanceValid(this) && IsInsideTree() && talk == _talk) then(); };
+        _later++;
+        GetTree().CreateTimer(seconds).Timeout += () =>
+        {
+            if (!IsInstanceValid(this)) return;
+            _later--;
+            if (IsInsideTree() && talk == _talk) then();
+        };
     }
 
     private void Arrived(Node3D hero)
@@ -57,5 +70,6 @@ public partial class FieldSegment
         _things.Clear();
         _marks.Clear();
         _arrivals.Clear();
+        _runs.Clear();
     }
 }

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/HouseDissolveSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="2_field"]
+
+[node name="HouseDissolveSpike" type="Node"]
+script = ExtResource("1_spike")
+FieldScene = ExtResource("2_field")
+ShotDirectory = "G:/ug_walls/ward"
+Places = Dictionary[String, Vector3]({
+"tavern": Vector3(22.6, 12.4, 45),
+"alley": Vector3(9.5, 11, 45),
+"market": Vector3(22.4, 22.4, 45),
+"lane": Vector3(28, 33.1, -57.8)
+})
+WalkFrom = Vector3(23.4, 15, 45)
+WalkTo = Vector3(23, 23.5, 45)

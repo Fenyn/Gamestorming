@@ -3,31 +3,64 @@
 [ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="8_run"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="9_still"]
+
+[sub_resource type="Resource" id="gives"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_give"])
+Stays = true
 
 [sub_resource type="Resource" id="to_bench"]
 script = ExtResource("7_mark")
 Actor = &"friend"
 Mark = &"bench"
-Wait = true
 
-[sub_resource type="Resource" id="face_father_friend"]
-script = ExtResource("4_face")
+[sub_resource type="Resource" id="aside"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"buckle_player"
+
+[sub_resource type="Resource" id="aside_way"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"meal_player_way"
+Then = Array[ExtResource("3_cue")]([SubResource("aside")])
+
+[sub_resource type="Resource" id="father_comes"]
+script = ExtResource("7_mark")
 Actor = &"father"
-Toward = &"friend"
+Mark = &"buckle_father"
+Then = Array[ExtResource("3_cue")]([SubResource("gives")])
+Delay = 0.7
+
+[sub_resource type="Resource" id="still"]
+script = ExtResource("9_still")
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
 Text = "Might I trouble you to mend this? It snapped this morning."
 Emotion = 2
-StageCues = Array[ExtResource("3_cue")]([SubResource("to_bench"), SubResource("face_father_friend")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("aside_way"), SubResource("to_bench"), SubResource("father_comes"), SubResource("still")])
+
+[sub_resource type="Resource" id="takes"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"bag_take", &"bag_look"])
+
+[sub_resource type="Resource" id="lets"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_let", &"bag_wait"])
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "This is my own work. It ought to have lasted you ten years."
+StageCues = Array[ExtResource("3_cue")]([SubResource("takes"), SubResource("lets")])
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
@@ -35,13 +68,41 @@ Speaker = "The Friend"
 Text = "Oh, um, I fear I pulled it too hard."
 Emotion = 2
 
+[sub_resource type="Resource" id="works"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"bag_lay", &"buckle_tap"])
+
+[sub_resource type="Resource" id="to_anvil"]
+script = ExtResource("7_mark")
+Actor = &"father"
+Mark = &"buckle_anvil"
+Walk = &"bag_walk"
+WalkClipSpeed = 0.91
+Then = Array[ExtResource("3_cue")]([SubResource("works")])
+
+[sub_resource type="Resource" id="turns"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"bag_turn"])
+Stays = true
+Then = Array[ExtResource("3_cue")]([SubResource("to_anvil")])
+
+[sub_resource type="Resource" id="peeks"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_peek", &"bag_wait"])
+Delay = 2.6
+
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "Then I shall make it stronger. Give me a moment."
+StageCues = Array[ExtResource("3_cue")]([SubResource("turns"), SubResource("peeks")])
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_5_burner"
 Backdrop = 3
 Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])
+EndCues = Array[ExtResource("3_cue")]([SubResource("still")])

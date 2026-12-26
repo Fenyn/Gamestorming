@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/sticky-fire.tscn" id="e0"]
+[ext_resource type="Script" path="res://scripts/hazards/PatchHazard.cs" id="e1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/gas_vent.res" id="e2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/dead_weed.res" id="e3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/tuft.res" id="e4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/scorch.res" id="e5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/crack_0.res" id="e6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/gas_bubble.res" id="e7"]
+
+[sub_resource type="Animation" id="bubble"]
+resource_name = "bubble"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("At0/Dome:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.00, 1.00, 1.12, 1.16),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("At1/Dome:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.00, 0.41, 1.41, 1.53, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("At2/Dome:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.00, 0.82, 1.82, 1.94, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("At3/Dome:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.00, 1.23, 2.23, 2.35, 2.39),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("At4/Dome:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.00, 0.04, 1.04, 1.16, 1.20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("At5/Dome:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.00, 0.45, 1.45, 1.57, 1.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("At6/Dome:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.00, 0.86, 1.86, 1.98, 2.02),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("At7/Dome:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.00, 1.27, 2.27, 2.39, 2.43),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.35, 1.1, 1.35), Vector3(0.01, 0.01, 0.01)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"bubble": SubResource("bubble")
+}
+
+[sub_resource type="StandardMaterial3D" id="film"]
+transparency = 1
+albedo_color = Color(0.72, 0.82, 0.38, 0.72)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.42, 0.52, 0.16, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft"]
+gradient = SubResource("fade")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="life"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="lifemap"]
+gradient = SubResource("life")
+
+[sub_resource type="ParticleProcessMaterial" id="drift"]
+emission_shape = 3
+emission_box_extents = Vector3(1.3, 0.05, 1.3)
+direction = Vector3(0.3, 1, 0)
+spread = 40.0
+initial_velocity_min = 0.04
+initial_velocity_max = 0.12
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.6
+color_ramp = SubResource("lifemap")
+
+[sub_resource type="StandardMaterial3D" id="haze"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5, 0.58, 0.22, 0.34)
+albedo_texture = SubResource("soft")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("haze")
+size = Vector2(0.9, 0.6)
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After", "Struck", "Spread")]
+script = ExtResource("e1")
+Before = NodePath("Before")
+After = NodePath("After")
+Struck = NodePath("Struck")
+Spread = [NodePath("Marks"), NodePath("Before"), NodePath("Struck")]
+BlastScene = ExtResource("e0")
+BlastScale = 0.55
+RollSeconds = 0.13
+Sound = "spell_flame"
+HitSound = "spell_explosion"
+HitSeconds = 0.25
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="P0" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e2")
+transform = Transform3D(-0.8277, 0, -0.5612, 0, 1, 0, 0.5612, 0, -0.8277, 0, 0, 0)
+
+[node name="P1" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e3")
+transform = Transform3D(-0.2587, 0, -0.966, 0, 1, 0, 0.966, 0, -0.2587, -1.05, 0, 0.9)
+
+[node name="P2" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e3")
+transform = Transform3D(0.05874, 0, -0.9983, 0, 1, 0, 0.9983, 0, 0.05874, 0.95, 0, -0.85)
+
+[node name="P3" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e4")
+transform = Transform3D(0.8089, 0, -0.5879, 0, 1, 0, 0.5879, 0, 0.8089, 1.1, 0, 0.75)
+
+[node name="P4" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e3")
+transform = Transform3D(-0.2696, 0, -0.963, 0, 1, 0, 0.963, 0, -0.2696, -0.8, 0, -1.1)
+
+[node name="P5" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e4")
+transform = Transform3D(0.7322, 0, -0.6811, 0, 1, 0, 0.6811, 0, 0.7322, 0.2, 0, 1.15)
+
+[node name="P6" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e4")
+transform = Transform3D(0.9849, 0, 0.1732, 0, 1, 0, -0.1732, 0, 0.9849, -1.2, 0, -0.1)
+
+[node name="Scorch" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e5")
+transform = Transform3D(0.7368, 0, 0.3115, 0, 0.8, 0, -0.3115, 0, 0.7368, 0.55, 0.012, 0.35)
+cast_shadow = 0
+
+[node name="Crack" type="MeshInstance3D" parent="Marks"]
+mesh = ExtResource("e6")
+transform = Transform3D(0.5897, 0, 1.159, 0, 1.3, 0, -1.159, 0, 0.5897, -0.2, 0.013, 0.1)
+cast_shadow = 0
+
+[node name="Before" type="Node3D" parent="."]
+
+[node name="At0" type="Node3D" parent="Before"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.03, 0.05)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At0"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At1" type="Node3D" parent="Before"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.16, 0.02, -0.12)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At1"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At2" type="Node3D" parent="Before"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.17, 0.02, 0.1)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At2"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At3" type="Node3D" parent="Before"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -0.62, 0.0, 0.5)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At3"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At4" type="Node3D" parent="Before"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.7, 0.0, -0.45)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At4"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At5" type="Node3D" parent="Before"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.42, 0.0, 0.95)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At5"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At6" type="Node3D" parent="Before"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.95, 0.0, -0.6)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At6"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="At7" type="Node3D" parent="Before"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.0, 0.0, 0.3)
+
+[node name="Dome" type="MeshInstance3D" parent="Before/At7"]
+material_override = SubResource("film")
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Bubble" type="AnimationPlayer" parent="Before"]
+libraries = {
+&"": SubResource("lib")
+}
+autoplay = "bubble"
+
+[node name="After" type="Node3D" parent="."]
+
+[node name="Struck" type="Node3D" parent="."]
+
+[node name="S0" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e5")
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, -0.5, 0.014, -0.4)
+cast_shadow = 0
+
+[node name="S1" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e5")
+transform = Transform3D(0.321, 0, 1.156, 0, 1.2, 0, -1.156, 0, 0.321, 0.6, 0.015, 0.5)
+cast_shadow = 0
+
+[node name="S2" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e5")
+transform = Transform3D(-0.9426, 0, 0.5671, 0, 1.1, 0, -0.5671, 0, -0.9426, 0.45, 0.016, -0.7)
+cast_shadow = 0
+
+[node name="S3" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e5")
+transform = Transform3D(-0.8711, 0, -0.8253, 0, 1.2, 0, 0.8253, 0, -0.8711, -0.6, 0.017, 0.65)
+cast_shadow = 0
+
+[node name="S4" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e5")
+transform = Transform3D(0.7028, 0, -1.325, 0, 1.5, 0, 1.325, 0, 0.7028, 0, 0.018000000000000002, 0)
+cast_shadow = 0
+
+[node name="Haze" type="GPUParticles3D" parent="Before"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+amount = 14
+lifetime = 5.0
+preprocess = 5.0
+process_material = SubResource("drift")
+draw_pass_1 = SubResource("puff")
+visibility_aabb = AABB(-2, -0.5, -2, 4, 2.5, 4)

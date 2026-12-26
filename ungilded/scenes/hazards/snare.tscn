@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hazards/SnareHazard.cs" id="e0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/snare_floor.res" id="e1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/snare_bent.res" id="e2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/snare_up.res" id="e3"]
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After", "Sapling")]
+script = ExtResource("e0")
+Before = NodePath("Before")
+After = NodePath("After")
+Sapling = NodePath("After/Sapling")
+Sound = "rustle"
+HitSound = "spell_vine"
+HitSeconds = 0.18
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Before" type="Node3D" parent="."]
+
+[node name="Bent" type="MeshInstance3D" parent="Before"]
+mesh = ExtResource("e2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="After" type="Node3D" parent="."]
+
+[node name="Sapling" type="MeshInstance3D" parent="After"]
+mesh = ExtResource("e3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 0, -1.0)

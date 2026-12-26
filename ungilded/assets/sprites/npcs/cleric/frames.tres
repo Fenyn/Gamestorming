@@ -44,6 +44,31 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_4.png" id="tend_in_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_5.png" id="tend_in_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/tend_in_6.png" id="tend_in_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_1.png" id="lantern_take_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_2.png" id="lantern_take_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_3.png" id="lantern_take_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_4.png" id="lantern_take_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_5.png" id="lantern_take_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_6.png" id="lantern_take_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_take_7.png" id="lantern_take_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_1.png" id="lantern_swap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_2.png" id="lantern_swap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_3.png" id="lantern_swap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_4.png" id="lantern_swap_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_5.png" id="lantern_swap_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_6.png" id="lantern_swap_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_7.png" id="lantern_swap_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_8.png" id="lantern_swap_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_9.png" id="lantern_swap_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_10.png" id="lantern_swap_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_11.png" id="lantern_swap_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_12.png" id="lantern_swap_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_13.png" id="lantern_swap_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_14.png" id="lantern_swap_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_15.png" id="lantern_swap_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_16.png" id="lantern_swap_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_17.png" id="lantern_swap_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/cleric/lantern_swap_18.png" id="lantern_swap_18"]
 
 [resource]
 animations = [{
@@ -70,5 +95,15 @@ animations = [{
 "frames": [{"duration": 0.60, "texture": ExtResource("tend_in_1")}, {"duration": 1.20, "texture": ExtResource("tend_in_2")}, {"duration": 1.00, "texture": ExtResource("tend_in_3")}, {"duration": 1.00, "texture": ExtResource("tend_in_4")}, {"duration": 1.30, "texture": ExtResource("tend_in_5")}, {"duration": 0.60, "texture": ExtResource("tend_in_6")}],
 "loop": false,
 "name": &"tend_in",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.50, "texture": ExtResource("lantern_take_1")}, {"duration": 1.10, "texture": ExtResource("lantern_take_2")}, {"duration": 1.10, "texture": ExtResource("lantern_take_3")}, {"duration": 2.30, "texture": ExtResource("lantern_take_4")}, {"duration": 1.70, "texture": ExtResource("lantern_take_5")}, {"duration": 1.10, "texture": ExtResource("lantern_take_6")}, {"duration": 6.40, "texture": ExtResource("lantern_take_7")}],
+"loop": false,
+"name": &"lantern_take",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("lantern_swap_1")}, {"duration": 1.20, "texture": ExtResource("lantern_swap_2")}, {"duration": 0.90, "texture": ExtResource("lantern_swap_3")}, {"duration": 0.80, "texture": ExtResource("lantern_swap_4")}, {"duration": 0.80, "texture": ExtResource("lantern_swap_5")}, {"duration": 0.90, "texture": ExtResource("lantern_swap_6")}, {"duration": 1.70, "texture": ExtResource("lantern_swap_7")}, {"duration": 1.30, "texture": ExtResource("lantern_swap_8")}, {"duration": 1.20, "texture": ExtResource("lantern_swap_9")}, {"duration": 1.00, "texture": ExtResource("lantern_swap_10")}, {"duration": 0.80, "texture": ExtResource("lantern_swap_11")}, {"duration": 0.80, "texture": ExtResource("lantern_swap_12")}, {"duration": 0.90, "texture": ExtResource("lantern_swap_13")}, {"duration": 1.00, "texture": ExtResource("lantern_swap_14")}, {"duration": 3.30, "texture": ExtResource("lantern_swap_15")}, {"duration": 1.70, "texture": ExtResource("lantern_swap_16")}, {"duration": 1.20, "texture": ExtResource("lantern_swap_17")}, {"duration": 2.60, "texture": ExtResource("lantern_swap_18")}],
+"loop": false,
+"name": &"lantern_swap",
 "speed": 10.0
 }]

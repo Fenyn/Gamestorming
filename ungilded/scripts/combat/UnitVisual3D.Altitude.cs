@@ -9,7 +9,7 @@ namespace Ungilded.Combat;
 /// Altitude presentation: %Lift raises the body of a flyer and sinks a burrower's body under the
 /// ground, where the sprite's see-through outline shows it. The blob shadow stays on the ground,
 /// shrinking and fading with height, and %DropLine joins it to the body. A burrower's shadow turns
-/// the colour of turned earth. A swimmer at the surface stands in the water to the waist, with no shadow. The presenter drives the lift step by step during a move; between
+/// the colour of turned earth. A swimmer at the surface stands in the water to the waist, and a unit in shallow water to the shins, with no shadow. The presenter drives the lift step by step during a move; between
 /// moves the token follows the character's altitude on its own (a fall, a spell).
 /// </summary>
 public partial class UnitVisual3D
@@ -22,6 +22,9 @@ public partial class UnitVisual3D
 
     /// <summary>Share of the body height under water while the unit swims at the surface.</summary>
     [Export(PropertyHint.Range, "0,1,0.01")] public float SwimSinkFraction { get; set; } = 0.45f;
+
+    /// <summary>Share of the body height under water while the unit stands in shallow water.</summary>
+    [Export(PropertyHint.Range, "0,0.4,0.01")] public float WadeSinkFraction { get; set; } = 0.28f;
 
     /// <summary>Lift, metres, at which the airborne shadow reaches its smallest and faintest.</summary>
     [Export] public float AirShadowFadeMetres { get; set; } = 10f;
@@ -83,25 +86,34 @@ public partial class UnitVisual3D
     private void ShowAltitudeAt(PF2e.Vector2Int tile, int altitudeFeet, float seconds)
     {
         if (_lift == null) return;
-        if (InDeepWater(tile)) _inWater = true;
+        if (InDeepWater(tile) || InShallowWater(tile)) _inWater = true;
         else if (altitudeFeet != 0) _inWater = false;
         _lift.Show(altitudeFeet, seconds, SwimDepth(tile, altitudeFeet));
     }
 
     private bool InDeepWater(PF2e.Vector2Int tile) => DeepWaterRules.IsDeep(CharacterEncounter.GridOf(_character), tile, _character.TileWidth);
 
+    private bool InShallowWater(PF2e.Vector2Int tile)
+    {
+        if (CharacterEncounter.GridOf(_character) is not { } grid) return false;
+        foreach (var square in CreatureSizeHelper.GetOccupiedTiles(tile, Mathf.Max(1, _character.TileWidth)))
+            if (grid.GetTile(square) is not { Water: true }) return false;
+        return true;
+    }
+
     /// <summary>How deep the body stands in the water of <paramref name="tile"/>, in metres.</summary>
     private float SwimDepth(PF2e.Vector2Int tile, int altitudeFeet)
     {
-        if (altitudeFeet != 0 || !InDeepWater(tile)) return 0f;
+        float sinks = altitudeFeet != 0 ? 0f : InDeepWater(tile) ? SwimSinkFraction : InShallowWater(tile) ? WadeSinkFraction : 0f;
+        if (sinks == 0f) return 0f;
         using var binding = CharacterEncounter.RuntimeOf(_character)?.Enter();
-        return TerrainMovementRules.WalksOnWater(_character) ? 0f : _hpBarY * SwimSinkFraction;
+        return TerrainMovementRules.WalksOnWater(_character) ? 0f : _hpBarY * sinks;
     }
 
     private void OnLiftChanged(float metres)
     {
         _sprite.SetWaterLine(_inWater && metres < 0f && ShownAltitudeFeet == 0 ? GlobalPosition.Y : null);
-        _sprite.SetSwimming(_inWater && metres < -0.5f * _hpBarY * SwimSinkFraction && ShownAltitudeFeet == 0);
+        _sprite.SetSwimming(_inWater && metres < -0.5f * _hpBarY * (WadeSinkFraction + SwimSinkFraction) && ShownAltitudeFeet == 0);
         if (_shadow != null)
         {
             if (metres < 0f)

@@ -15,5 +15,5 @@ public partial class StepThing : Node3D
 
     public override void _Ready() => AddToGroup(Group);
 
-    public void Show(WorldState state) => Visible = state.StepDone(From) && !state.StepDone(Until);
+    public void Show(WorldState state) => Visible = state.StepDone(From) && (Until.Length == 0 || !state.StepDone(Until));
 }

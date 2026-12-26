@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Baker's Woman"
-Text = "The Provisions Guild sells its best flour up the hill. This is made of what they sent back."
+Text = "Every family cuts its own mark in the dough, so nobody goes home with the wrong loaf."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Baker's Woman"
+Text = "Not that people don't still try."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_doughcarrier_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

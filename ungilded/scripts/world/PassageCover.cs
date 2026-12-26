@@ -12,7 +12,8 @@ namespace Ungilded.World;
 /// <summary>
 /// The rock a passage lies under until a hero is in it. One slab over the passage's tiles, level with
 /// the masonry round each: the wall top, or the stub while the cutaway has a wall beside it down. The
-/// end at the passage's mouth is dark. The props under it hide with it.
+/// end at the passage's mouth is dark. The props under it hide with it. In the open room it is cut like a wall,
+/// down to a second slab at the stubs.
 /// </summary>
 public partial class PassageCover : MeshInstance3D
 {
@@ -25,21 +26,24 @@ public partial class PassageCover : MeshInstance3D
     private readonly Dictionary<(int X, int Y), float> _tops = new();
     private HashSet<(int X, int Y)> _tiles = new();
     private IReadOnlyList<Node3D> _props = Array.Empty<Node3D>();
+    private IReadOnlyList<(int X, int Y)> _passage = Array.Empty<(int X, int Y)>();
     private TerrainStage _stage = null!;
-    private Material? _stone, _dark;
+    private Material? _stone, _dark, _cutDark;
 
     /// <summary>The covered tiles, in the stage's skirt layout.</summary>
     public IReadOnlySet<(int X, int Y)> Tiles => _tiles;
 
     /// <param name="tiles">The tiles to cover, in the stage's skirt layout.</param>
     /// <param name="props">What stands on them.</param>
-    public void Build(TerrainStage stage, string biome, IEnumerable<(int X, int Y)> tiles, IReadOnlyList<Node3D> props)
+    /// <param name="passage">The whole passage, its open mouth with it: no wall is cut to show it while the cover is on.</param>
+    public void Build(TerrainStage stage, string biome, IEnumerable<(int X, int Y)> tiles, IReadOnlyList<Node3D> props, IEnumerable<(int X, int Y)> passage)
     {
-        (_stage, _tiles, _props) = (stage, tiles.ToHashSet(), props);
+        (_stage, _tiles, _props, _passage) = (stage, tiles.ToHashSet(), props, passage.ToList());
         MapThemes.TryGet(biome, out var theme);
         var backdrop = BackdropThemes.Get(biome);
         _stone = MapMaterials.StoneTrim(theme, "passage_cover", backdrop.CutawayCapShade, always: true);
         _dark = MapMaterials.CutawayFloor(theme, backdrop.GroundPlaneColor, field: true);
+        _cutDark = MapMaterials.StoneTrim(theme, "passage_dark", 0f, always: true);
         CastShadow = ShadowCastingSetting.Off;
         // After the cutaway has moved the walls this frame.
         ProcessPriority = 101;
@@ -51,6 +55,7 @@ public partial class PassageCover : MeshInstance3D
     {
         Visible = covered;
         foreach (var prop in _props) prop.Visible = !covered;
+        if (_tiles.Count > 0) _stage.Cutaway?.Roof(_tiles, _tiles.Min(StubAt), covered, _passage);
         if (covered) Draw();
     }
 
@@ -74,9 +79,16 @@ public partial class PassageCover : MeshInstance3D
         var stone = new MeshBuffer(withUv: true, withColor: false);
         var dark = new MeshBuffer(withUv: true, withColor: false);
         foreach (var tile in _tiles) AddTile(stone, dark, tile);
+        if (InOpenRoom)
+            foreach (var tile in _tiles)
+            {
+                float stub = StubAt(tile);
+                TerrainGeometry.AddQuad(stone, null, new Vector3(tile.X, stub, tile.Y), new Vector3(tile.X + 1, stub, tile.Y),
+                    new Vector3(tile.X + 1, stub, tile.Y + 1), new Vector3(tile.X, stub, tile.Y + 1));
+            }
         var mesh = new ArrayMesh();
         AddSurface(mesh, stone, _stone);
-        AddSurface(mesh, dark, _dark);
+        AddSurface(mesh, dark, InOpenRoom ? _cutDark ?? _dark : _dark);
         Mesh = mesh;
     }
 
@@ -106,6 +118,9 @@ public partial class PassageCover : MeshInstance3D
             float foot = _tiles.Contains(next) ? _tops[next] : IsWall(next) ? top : FloorAt(tile);
             if (foot >= top) continue;
             var (topLeft, topRight, bottomLeft, bottomRight) = LayoutQueries.GetEdgeWorldPositions(tile.X, tile.Y, toward, 0, 0, 0, 0, 1f);
+            // A hair inside the tile, so the cut reads the slab's own tile and not the one beside it.
+            var inside = new Vector3(-dx, 0f, -dy) * 0.01f;
+            (topLeft, topRight, bottomLeft, bottomRight) = (topLeft + inside, topRight + inside, bottomLeft + inside, bottomRight + inside);
             TerrainGeometry.AddWallQuad(dark, null, topLeft with { Y = top }, topRight with { Y = top }, bottomRight with { Y = foot }, bottomLeft with { Y = foot });
         }
     }
@@ -125,7 +140,20 @@ public partial class PassageCover : MeshInstance3D
     private bool IsWall((int X, int Y) tile) =>
         Layout.IsInBounds(tile.X, tile.Y) && Layout.GetTile(tile.X, tile.Y) is TileRole.Wall or TileRole.Empty;
 
-    private float MasonryAt((int X, int Y) tile) => _stage.Cutaway?.LimitNow(tile.X, tile.Y) ?? FloorAt(tile);
+    private float MasonryAt((int X, int Y) tile) => InOpenRoom ? FloorAt(tile) : _stage.Cutaway?.LimitNow(tile.X, tile.Y) ?? FloorAt(tile);
+
+    private bool InOpenRoom => _stage.Cutaway is { OpenRoom: true };
+
+    /// <summary>The lowest stub round the tile, metres, or its floor where no wall beside it can be cut.</summary>
+    private float StubAt((int X, int Y) tile)
+    {
+        if (_stage.Cutaway?.Map is not { } map) return FloorAt(tile);
+        var stubs = from dy in Enumerable.Range(-1, 3)
+            from dx in Enumerable.Range(-1, 3)
+            where map.CanReveal(tile.X + dx, tile.Y + dy)
+            select map.StubTop(tile.X + dx, tile.Y + dy) * _stage.HeightMap.HeightScale;
+        return stubs.DefaultIfEmpty(FloorAt(tile)).Min();
+    }
 
     /// <summary>The ground of a tile, metres; of a wall tile its top.</summary>
     private float FloorAt((int X, int Y) tile) => Layout.GetCornerHeights(tile.X, tile.Y).NW * _stage.HeightMap.HeightScale;

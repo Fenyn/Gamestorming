@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Washerwoman"
-Text = "We wash the sheets for houses up the hill. In thirty years I have not seen one of the beds."
+Text = "We wash the sheets for houses up the hill. Never seen inside but they must have nice large beds."
 
 [resource]
 script = ExtResource("1_seq")

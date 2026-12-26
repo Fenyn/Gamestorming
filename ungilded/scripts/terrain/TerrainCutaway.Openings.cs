@@ -32,7 +32,12 @@ public partial class TerrainCutaway
         _openings.Add(new Opening(built, heights, behind, built.GetChildren().OfType<Marker3D>().ToList()));
         if (_map == null || _view < 0) return;
         DigForView();
-        Reveal();
+        if (_openRoom)
+        {
+            WriteTiles();
+            Want();
+        }
+        else Reveal();
     }
 
     /// <summary>The camera counts as behind up to 67.5 degrees off the back's own axis.</summary>

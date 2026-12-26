@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fx/spells/earth.tscn" id="e0"]
+[ext_resource type="Script" path="res://scripts/hazards/ColumnHazard.cs" id="e1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/column_foot.res" id="e2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/column_shaft.res" id="e3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/column_fall_a.res" id="e4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/column_fall_b.res" id="e5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/column_fall_c.res" id="e6"]
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After", "Shaft", "Pieces")]
+script = ExtResource("e1")
+Before = NodePath("Shaft")
+After = NodePath("Pieces")
+Shaft = NodePath("Shaft")
+Pieces = NodePath("Pieces")
+BlastScene = ExtResource("e0")
+BlastScale = 0.55
+Sound = "spell_stone"
+HitSound = "spell_boulder"
+HitSeconds = 0.6
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Shaft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shaft"]
+mesh = ExtResource("e3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="A" type="MeshInstance3D" parent="Pieces"]
+mesh = ExtResource("e4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 1)
+
+[node name="B" type="MeshInstance3D" parent="Pieces"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2)
+
+[node name="C" type="MeshInstance3D" parent="Pieces"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 3)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=94 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=124 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/rest_1.png" id="rest_1"]
@@ -93,9 +93,87 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_torch_10.png" id="walk_torch_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_torch_11.png" id="walk_torch_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_torch_12.png" id="walk_torch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stow_torch_1.png" id="stow_torch_1"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_front_1.png" id="stand_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_front_2.png" id="stand_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_front34_1.png" id="stand_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_front34_2.png" id="stand_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_side_1.png" id="stand_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_side_2.png" id="stand_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_back34_1.png" id="stand_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_back34_2.png" id="stand_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/settle_front_1.png" id="settle_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/settle_front34_1.png" id="settle_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/settle_side_1.png" id="settle_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/settle_back34_1.png" id="settle_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/settle_back_1.png" id="settle_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/away_1.png" id="away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/away_2.png" id="away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_1.png" id="walk_away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_2.png" id="walk_away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_3.png" id="walk_away_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_4.png" id="walk_away_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_5.png" id="walk_away_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_6.png" id="walk_away_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_7.png" id="walk_away_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_8.png" id="walk_away_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_9.png" id="walk_away_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_10.png" id="walk_away_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_11.png" id="walk_away_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/wynn/walk_away_12.png" id="walk_away_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_away_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_12")}
+],
+"loop": true,
+"name": &"walk_away",
+"speed": 16.5176
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_1")},
+{"duration": 10.0000, "texture": ExtResource("away_2")}
+],
+"loop": true,
+"name": &"away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stow_torch",
+"speed": 6.6667
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stowed_torch",
+"speed": 1.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("rest_1")}
+],
+"loop": false,
+"name": &"stow",
+"speed": 60.0000
+}, {
 "frames": [
 {"duration": 1.0, "texture": ExtResource("walk_1")},
 {"duration": 1.0, "texture": ExtResource("walk_2")},
@@ -246,6 +324,81 @@ animations = [{
 "loop": true,
 "name": &"run_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front_2")}
+],
+"loop": true,
+"name": &"stand_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front34_2")}
+],
+"loop": true,
+"name": &"stand_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_side_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_side_2")}
+],
+"loop": true,
+"name": &"stand_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back34_2")}
+],
+"loop": true,
+"name": &"stand_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back_2")}
+],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front_1")}
+],
+"loop": false,
+"name": &"settle_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front34_1")}
+],
+"loop": false,
+"name": &"settle_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_side_1")}
+],
+"loop": false,
+"name": &"settle_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back34_1")}
+],
+"loop": false,
+"name": &"settle_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back_1")}
+],
+"loop": false,
+"name": &"settle_back",
+"speed": 10.0
 }]
 
 [resource]
@@ -254,6 +407,13 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.74
+AwayMoveAnimation = &"walk_away"
+AwayAnimation = &"away"
+StowAnimation = &"stow"
+StowTo = 3
+StowedAnimation = &"stowed"
+EaseIdleAnimation = &"stand"
+EaseSettleAnimation = &"settle"
 EaseRunAnimation = &"run"
 EaseViews = true
 EaseRunSpeed = 3.6
@@ -264,8 +424,13 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(46, 40, 18, 20)
-HandBehindAnimations = Array[StringName]([&"walk_torch"])
+HandBehindAnimations = Array[StringName]([&"walk_torch", &"stow_torch", &"stowed_torch"])
 HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"walk_away": PackedVector2Array(45, 78, 45, 78, 45, 77, 47, 76, 48, 76, 50, 75, 51, 75, 50, 76, 49, 76, 48, 76, 47, 77, 46, 78),
+&"away": PackedVector2Array(35, 74, 35, 74),
+&"stow_torch": PackedVector2Array(33, 58),
+&"stowed_torch": PackedVector2Array(33, 58),
+&"stow": PackedVector2Array(35, 74),
 &"walk": PackedVector2Array(45, 78, 45, 78, 45, 77, 47, 76, 48, 76, 50, 75, 51, 75, 50, 76, 49, 76, 48, 76, 47, 77, 46, 78),
 &"walk_torch": PackedVector2Array(35, 59, 33, 59, 33, 58, 33, 58, 33, 56, 33, 57, 33, 57, 34, 58, 34, 58, 33, 58, 33, 58, 33, 58),
 &"rest": PackedVector2Array(35, 74, 35, 74, 35, 74, 35, 74, 35, 74),

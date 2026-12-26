@@ -54,6 +54,8 @@ public partial class CutsceneSet : Node3D
     public override void _Ready()
     {
         Stage = GetNode<TerrainStage>("%Stage");
+        // Its shots were framed on the whole-tile cut, held through each camera move. The open room hides speakers from them.
+        Stage.OpenRoomCut = false;
         Camera = GetNode<CutsceneCamera>("%Camera");
         _actorLayer = GetNode<Node3D>("%Actors");
         _propLayer = GetNode<Node3D>("%Props");

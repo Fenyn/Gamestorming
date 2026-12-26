@@ -27,7 +27,7 @@ public partial class FieldSegment
     {
         Stage.Look?.LightForFlight(1f);
         var legs = path.Keys.Select(key => (PoseOf(key), (double)key.Seconds)).ToList();
-        Stage.Cutaway?.SetFigures(Figures());
+        Stage.Cutaway?.SetFigures(Figures(), Figures().Count());
         Stage.Cutaway?.HoldView(true);
         Camera.PoseFlyby(legs, path.HoldSeconds, path.LandSeconds);
     }

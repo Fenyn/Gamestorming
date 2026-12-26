@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Old Man"
-Text = "My mother warned me of the dead who walk. I am seventy, and every dead man I have met lay still."
+Text = "When I was a boy, I could cross this whole ward by the rooftops and never touch the street."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Old Man"
+Text = "The rooftops still work just fine, but my old knees wouldn't."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_idler_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

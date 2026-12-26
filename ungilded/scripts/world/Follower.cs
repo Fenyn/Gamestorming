@@ -46,6 +46,9 @@ public partial class Follower : Node3D
     /// <summary>The floor the follower stands on. Null keeps the current Y.</summary>
     public FieldGround? Ground { get; set; }
 
+    /// <summary>True for a place someone else stands on, which <see cref="PlaceBehind(Vector3, Vector2)"/> then leaves for the next.</summary>
+    public System.Func<Vector3, bool>? Taken { get; set; }
+
     /// <summary>While true the follower stands still and records no path.</summary>
     public bool Frozen
     {
@@ -107,8 +110,8 @@ public partial class Follower : Node3D
     /// every <see cref="CrumbSpacing"/>, must be floor that changes by no more than
     /// <see cref="PlaceStepHeight"/> per sample, as the walker's step allows (a wall top or a channel
     /// bed fails, and so does a corridor past a wall; a ramp passes);
-    /// failing that, the spot <see cref="Gap"/> to one side of the leader, then to the other; failing
-    /// all three, the leader's own spot.</summary>
+    /// failing that, the spot <see cref="Gap"/> to one side of the leader, then to the other. A spot
+    /// that is <see cref="Taken"/> comes after the free ones. Failing all three, the leader's own spot.</summary>
     public void PlaceBehind(Vector3 leader, Vector2 facing)
     {
         if (TakePost()) return;
@@ -116,13 +119,15 @@ public partial class Follower : Node3D
         if (facing != Vector2.Zero)
         {
             var back = -facing.Normalized() * Gap;
+            Vector3? shared = null, free = null;
             foreach (var offset in new[] { back, back.Orthogonal(), -back.Orthogonal() })
             {
                 var candidate = leader + new Vector3(offset.X, 0f, offset.Y);
                 if (!FloorAlong(leader, candidate)) continue;
-                spot = candidate;
-                break;
+                if (Taken?.Invoke(candidate) == true) shared ??= candidate;
+                else free ??= candidate;
             }
+            spot = free ?? shared ?? leader;
         }
         Teleport(spot);
         if (facing == Vector2.Zero) return;

@@ -5,6 +5,11 @@ extends "res://tools/art/lower_ward/stone/gate_parts.gd"
 const WEST := Vector3(-2.8, 0, -0.5)
 const EAST := Vector3(2.8, 0, -0.5)
 const R := 1.35
+## The city wall on both sides: how far it runs from the middle, its face, its walk and its thickness.
+const WALL_END := 15.0
+const WALL_Z := -0.75
+const WALK := 8.4
+const THICK := 1.4
 
 
 func body() -> void:
@@ -13,6 +18,7 @@ func body() -> void:
 	under(Transform3D(Basis.IDENTITY, Vector3(0, 0.34, 0)), arch_wall)
 	tower(WEST, R)
 	tower(EAST, R)
+	for s in [-1, 1]: city_wall(minf(s * 3.0, s * WALL_END), maxf(s * 3.0, s * WALL_END), s)
 
 
 func arch_wall() -> void:
@@ -39,6 +45,31 @@ func arch_wall() -> void:
 	for x in [-1.4, -0.3, 0.9]: smut(x, 6.65, 1.4, 1.2, 0.03)
 	k.block(Vector3(-2.3, 8.6, -0.4), Vector3(2.3, 8.95, 0.25), EDGE, "sud")
 	merlons(-2.2, 2.2, 8.95, 0.25)
+
+
+## The city wall from a tower outwards. The towers' two mouldings run on along it, and it stands on the same sooty foot.
+func city_wall(x0: float, x1: float, s: int) -> void:
+	var at := Vector3(0, 0, WALL_Z)
+	k.surf(at, RIGHT, Vector3.DOWN, box(x0, x1, 2.3, 6.2), OUT, PALE)
+	k.surf(at, RIGHT, Vector3.DOWN, box(x0, x1, 6.2, WALK), OUT, GRIME)
+	k.surf(at, RIGHT, Vector3.DOWN, box(x0, x1, 1.0, 2.3), OUT, FOUL)
+	k.block(Vector3(x0, -4.0, WALL_Z), Vector3(x1, 0.9, WALL_Z + 0.3), FOUL, "s")
+	k.patch(Vector3(x0, 1.1, WALL_Z), Vector3(x1, 1.1, WALL_Z), Vector3(x1, 0.9, WALL_Z + 0.3), Vector3(x0, 0.9, WALL_Z + 0.3), Vector3(0, 1, 1), FOUL)
+	for h in [[5.0, 5.35, 0.14], [6.2, 6.5, 0.14], [WALK, WALK + 0.28, 0.3]]: k.block(Vector3(x0, h[0], WALL_Z), Vector3(x1, h[1], WALL_Z + h[2]), EDGE, "sud")
+	k.block(Vector3(x0, WALK + 0.28, WALL_Z - THICK), Vector3(x1, WALK + 0.3, WALL_Z), ["step_a"], "u")
+	k.block(Vector3(x0, WALK + 0.28, WALL_Z - 0.15), Vector3(x1, WALK + 0.75, WALL_Z + 0.25), PALE, "nsu")
+	merlons(x0, x1, WALK + 0.75, WALL_Z + 0.25)
+	for i in 3: wall_pier(s * (6.6 + i * 3.6))
+	for i in 9:
+		var x := s * (3.9 + i * 1.25)
+		smut(x, [WALK, 5.0][i % 2], 1.3, [2.0, 1.4][i % 2], WALL_Z + 0.03)
+
+
+func wall_pier(x: float) -> void:
+	k.block(Vector3(x - 0.5, -4.0, WALL_Z), Vector3(x + 0.5, 2.3, WALL_Z + 0.85), FOUL, "esw")
+	k.block(Vector3(x - 0.5, 2.3, WALL_Z), Vector3(x + 0.5, 6.6, WALL_Z + 0.85), PALE, "esw")
+	k.patch(Vector3(x - 0.56, 7.4, WALL_Z), Vector3(x + 0.56, 7.4, WALL_Z), Vector3(x + 0.56, 6.55, WALL_Z + 0.95), Vector3(x - 0.56, 6.55, WALL_Z + 0.95), Vector3(0, 1, 1), EDGE)
+	for e in [-1, 1]: k.fan([Vector3(x + e * 0.5, 6.6, WALL_Z), Vector3(x + e * 0.5, 6.6, WALL_Z + 0.85), Vector3(x + e * 0.5, 7.35, WALL_Z)], [Vector2(0, 40), Vector2(54, 40), Vector2(0, 0)], Vector3(e, 0, 0), "pale_a")
 
 
 ## Two leaves of bronze plates. Plates that the round head cuts are cut with it.

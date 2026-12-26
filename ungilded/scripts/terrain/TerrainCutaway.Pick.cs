@@ -15,6 +15,9 @@ public partial class TerrainCutaway
     {
         if (_map == null) return null;
         var local = ToLayout(from);
+        if (_openRoom)
+            return _map.FirstDrawn((local.X, local.Y, local.Z), (direction.X, direction.Y, direction.Z), _heightScale,
+                (x, y, far) => CutAt(x, y, from + direction * far, from) > 0.5f);
         return _map.FirstMasonry((local.X, local.Y, local.Z), (direction.X, direction.Y, direction.Z), _heightScale, CutsNow)?.Distance;
     }
 

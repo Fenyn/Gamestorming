@@ -12,20 +12,26 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_south.res" id="chapel_south"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_altar.res" id="chapel_altar"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_a.res" id="chapel_pew_a"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_b.res" id="chapel_pew_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_d.res" id="chapel_pew_d"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_b.res" id="chapel_pew_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_e.res" id="chapel_pew_e"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_c.res" id="chapel_pew_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_pew_f.res" id="chapel_pew_f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_fall.res" id="chapel_fall"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_ivy.res" id="chapel_ivy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_weeds.res" id="chapel_weeds"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_post.res" id="chapel_post"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_rubble.res" id="chapel_rubble"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_gifts.res" id="chapel_gifts"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_lamp.res" id="chapel_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_candles.res" id="chapel_candles"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_stand.res" id="chapel_stand"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_stand_b.res" id="chapel_stand_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/carved_toy.res" id="carved_toy"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/candle_stub.res" id="candle_stub"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="bucket"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="broom"]
 [ext_resource type="Texture2D" path="res://assets/models/scenery/ward/chapel_light.res" id="chapel_light"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/chapel_light_b.res" id="chapel_light_b"]
 [ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]
 [ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
 
@@ -165,40 +171,52 @@ mesh = ExtResource("chapel_altar")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 2)
 mesh = ExtResource("chapel_pew_a")
 
-[node name="ChapelPewA2" type="MeshInstance3D" parent="Things"]
+[node name="ChapelPewD" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.025, 2)
-mesh = ExtResource("chapel_pew_a")
+mesh = ExtResource("chapel_pew_d")
 
-[node name="ChapelPewA3" type="MeshInstance3D" parent="Things"]
+[node name="ChapelPewD2" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 2.75)
-mesh = ExtResource("chapel_pew_a")
+mesh = ExtResource("chapel_pew_d")
 
 [node name="ChapelPewB" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 3.5)
 mesh = ExtResource("chapel_pew_b")
 
-[node name="ChapelPewD" type="MeshInstance3D" parent="Things"]
+[node name="ChapelPewA2" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.025, 3.5)
-mesh = ExtResource("chapel_pew_d")
+mesh = ExtResource("chapel_pew_a")
 
-[node name="ChapelPewD2" type="MeshInstance3D" parent="Things"]
+[node name="ChapelPewE" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 4.25)
-mesh = ExtResource("chapel_pew_d")
+mesh = ExtResource("chapel_pew_e")
+
+[node name="ChapelPewE2" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.025, 4.25)
+mesh = ExtResource("chapel_pew_e")
 
 [node name="ChapelPewC" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(0.9962, 0, 0.08716, 0, 1, 0, -0.08716, 0, 0.9962, 3.46, 0.025, 4.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 5)
 mesh = ExtResource("chapel_pew_c")
 
-[node name="ChapelPewA4" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.025, 5)
-mesh = ExtResource("chapel_pew_a")
-
-[node name="ChapelPewA5" type="MeshInstance3D" parent="Things"]
+[node name="ChapelPewF" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0.025, 5)
-mesh = ExtResource("chapel_pew_a")
+mesh = ExtResource("chapel_pew_f")
+
+[node name="ChapelFall" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.48, 0, 2.72)
+mesh = ExtResource("chapel_fall")
+
+[node name="ChapelIvy" type="MeshInstance3D" parent="wall_w"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("chapel_ivy")
+
+[node name="ChapelWeeds" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("chapel_weeds")
 
 [node name="ChapelPost" type="MeshInstance3D" parent="wall_w"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0, 6.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.025, 4.62)
 mesh = ExtResource("chapel_post")
 
 [node name="ChapelRubble" type="MeshInstance3D" parent="Things"]
@@ -221,10 +239,6 @@ mesh = ExtResource("chapel_candles")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.14, 0.82)
 mesh = ExtResource("chapel_stand")
 
-[node name="ChapelStandB" type="MeshInstance3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98, 0.14, 0.82)
-mesh = ExtResource("chapel_stand_b")
-
 [node name="Toy" type="MeshInstance3D" parent="Gifts"]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 3.76, 0.14, 0.62)
 mesh = ExtResource("carved_toy")
@@ -232,6 +246,10 @@ mesh = ExtResource("carved_toy")
 [node name="Stub" type="MeshInstance3D" parent="Gifts"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.872, 0.92)
 mesh = ExtResource("candle_stub")
+
+[node name="Bucket" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 0.42, 0, 6.12)
+mesh = ExtResource("bucket")
 
 [node name="Broom" type="MeshInstance3D" parent="wall_w"]
 transform = Transform3D(0.1736, -0.1371, 0.9752, 0, 0.9903, 0.1392, -0.9848, -0.02417, 0.172, 0.12, 0, 6.72)
@@ -263,7 +281,7 @@ light_projector = ExtResource("chapel_light")
 [node name="GlassMiddle" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-0.2895, 0.7142, -0.6373, 0, 0.6658, 0.7461, 0.9572, 0.216, -0.1927, 0.25, 2.4, 3.48)
 light_color = Color(0.85, 0.9, 1, 1)
-light_energy = 12
+light_energy = 8
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
@@ -273,7 +291,7 @@ light_cull_mask = 4294967293
 spot_range = 7
 spot_angle = 30
 spot_angle_attenuation = 0.8
-light_projector = ExtResource("chapel_light")
+light_projector = ExtResource("chapel_light_b")
 
 [node name="BoardDay" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(0.03476, -0.5938, 0.8039, 0, 0.8043, 0.5942, -0.9994, -0.02065, 0.02796, 3.9, 1.7, 3.48)
@@ -307,30 +325,30 @@ omni_attenuation = 1.2
 [node name="AltarLight" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.9, 1.6)
 light_color = Color(1, 0.78, 0.54, 1)
-light_energy = 2.8
+light_energy = 2.5
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 0.4
 shadow_blur = 1.5
 light_cull_mask = 4294967293
-omni_range = 4
+omni_range = 3.3
 omni_attenuation = 1.2
 
 [node name="StandLight" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.7, 0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.6, 0.95)
 light_color = Color(1, 0.7, 0.42, 1)
-light_energy = 0.9
+light_energy = 0.8
 light_specular = 0.0
-omni_range = 3
+omni_range = 2.3
 omni_attenuation = 1.2
 
 [node name="StandLight2" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98, 1.7, 0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.1, 0.6)
 light_color = Color(1, 0.7, 0.42, 1)
-light_energy = 0.9
+light_energy = 0.7
 light_specular = 0.0
-omni_range = 3
+omni_range = 2.2
 omni_attenuation = 1.2
 
 [node name="Surround" type="Node3D" parent="."]
@@ -363,5 +381,5 @@ size = Vector3(4.5, 5, 7.5)
 interior = true
 cull_mask = 0
 ambient_mode = 2
-ambient_color = Color(0.5, 0.55, 0.62, 1)
-ambient_color_energy = 0.7
+ambient_color = Color(0.47, 0.54, 0.63, 1)
+ambient_color_energy = 0.62

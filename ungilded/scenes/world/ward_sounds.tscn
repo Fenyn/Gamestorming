@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-; The Father's hammer in the forge. The street's sounds are in landmarks/w1_ward_sounds.tscn.
+; The Father's hammer in the forge, and his light taps on the buckle. The street's sounds are in landmarks/w1_ward_sounds.tscn.
 
 [ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
 
@@ -25,3 +25,12 @@ StrikeFrames = PackedInt32Array(7)
 NearMetres = 2.5
 FarMetres = 14.0
 VolumeDb = -15.0
+
+[node name="FatherBuckle" type="Node3D" parent="."]
+script = ExtResource("sound")
+SoundName = "forge_tap"
+PersonId = &"father"
+Clip = &"buckle_tap"
+StrikeFrames = PackedInt32Array(5, 11, 17, 27)
+NearMetres = 2.5
+FarMetres = 9.0

@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Sick Man"
-Text = "The Cleric asked no coin of me. The temple up the hill asked before it opened the door."
+Text = "I can't smell or taste a damn thing these days."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Sick Man"
+Text = "The Cleric says it's from my years at the tannery. And here I'd been blaming my wife's cooking."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_sick_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Coalman"
-Text = "Some of this coal goes up to the palace. They keep the halls ready for a king, and there has been none since Lanric."
+Text = "The cat's had her kittens in the coal again. Seven of them, all black."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Coalman"
+Text = "Well, suppose they might not be, under it all."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_coalman_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

@@ -90,7 +90,7 @@ public sealed class DungeonPlaces
     {
         var goods = at + Vector2Int.left;
         return IsPlain(layout, goods) && layout.GetElevation(goods.x, goods.y) == layout.GetElevation(at.x, at.y)
-            && Around(goods).All(near => !layout.IsInBounds(near.x, near.y) || (layout.GetFeatures(near.x, near.y) & ~SquareFeature.SolidRock) == SquareFeature.None);
+            && Around(goods).All(near => !layout.IsInBounds(near.x, near.y) || (layout.GetFeatures(near.x, near.y) & ~(SquareFeature.SolidRock | SquareFeature.ClosedExit)) == SquareFeature.None);
     }
 
     private static IEnumerable<Vector2Int> Around(Vector2Int at)
@@ -101,7 +101,7 @@ public sealed class DungeonPlaces
         => Toward.Count(step => layout.IsInBounds(at.x + step.x, at.y + step.y) && layout.GetTile(at.x + step.x, at.y + step.y) != TileRole.Wall);
 
     /// <summary>A boulder, a tree or the like on a square next to this one, which would look like the thing to use.</summary>
-    private static bool ByObject(MapLayout layout, Vector2Int at)
+    internal static bool ByObject(MapLayout layout, Vector2Int at)
         => Around(at).Any(near => layout.IsInBounds(near.x, near.y)
             && (layout.GetTile(near.x, near.y) == TileRole.Cover || (layout.GetFeatures(near.x, near.y) & (SquareFeature.Object | SquareFeature.Tree)) != SquareFeature.None));
 
@@ -110,7 +110,7 @@ public sealed class DungeonPlaces
     public static int Far(Vector2Int a, Vector2Int b) => Math.Max(Math.Abs(a.x - b.x), Math.Abs(a.y - b.y));
 
     /// <summary>Level ground with nothing on it.</summary>
-    private static bool IsPlain(MapLayout layout, Vector2Int at)
+    internal static bool IsPlain(MapLayout layout, Vector2Int at)
         => layout.IsInBounds(at.x, at.y) && layout.GetTile(at.x, at.y) is TileRole.Ground && (layout.GetFeatures(at.x, at.y) & ~SquareFeature.SolidRock) == SquareFeature.None
             && layout.GetCornerHeights(at.x, at.y).IsFlat;
 

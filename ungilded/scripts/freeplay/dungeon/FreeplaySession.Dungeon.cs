@@ -41,6 +41,7 @@ public sealed partial class FreeplaySession
     public void EnterRoom(int floor, int room, string exit, DungeonKit kit)
     {
         var dungeon = Run.Dungeon!;
+        if (dungeon.Here.Visits > 0 && (dungeon.Floor, dungeon.Room) != (floor, room) && WayOut(dungeon, floor, room, exit) != dungeon.Door) PassKnownHazards();
         (dungeon.Floor, dungeon.Room, dungeon.Door) = (floor, room, exit);
         var state = dungeon.Here;
         var data = dungeon.CurrentRoom;
@@ -68,7 +69,16 @@ public sealed partial class FreeplaySession
             dungeon.Noise = 0;
         }
         DealFinds();
+        DealHazards(kit);
         Capture();
+    }
+
+    /// <summary>The exit of the room the party is in that leads to another room's <paramref name="exit"/>.</summary>
+    private static string WayOut(DungeonRun dungeon, int floor, int room, string exit)
+    {
+        if (exit is DungeonRun.Up or DungeonRun.Down) return exit == DungeonRun.Up ? DungeonRun.Down : DungeonRun.Up;
+        int link = dungeon.Layout.Floors[floor].Rooms[room].Doors[int.Parse(exit[1..])].Link;
+        return link < 0 ? "" : DungeonRun.DoorId(dungeon.Beyond(floor, link, room).Door);
     }
 
     private static string BossOf(DungeonRoom room) => room.Seed % 2 == 0 ? "iron" : "wild";
@@ -100,6 +110,7 @@ public sealed partial class FreeplaySession
         if (Run.Dungeon is not { } dungeon) return;
         var state = dungeon.Here;
         state.Cleared = true;
+        PassKnownHazards();
         state.Wins++;
         state.Foes.Clear();
     }

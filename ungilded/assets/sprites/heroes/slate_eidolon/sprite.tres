@@ -37,7 +37,7 @@ animations = [{
 ],
 "loop": true,
 "name": &"walk",
-"speed": 18.3383
+"speed": 14.9449
 }, {
 "frames": [
 {"duration": 4.0, "texture": ExtResource("rest_1")},
@@ -56,7 +56,7 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
-MoveStepSeconds = 0.5000
+MoveStepSeconds = 0.98
 PixelSize = 0.02
 FootMarginPixels = 6.0
 GroundAnchorX = 40.0

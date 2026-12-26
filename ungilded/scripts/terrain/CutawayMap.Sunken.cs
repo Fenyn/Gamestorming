@@ -20,7 +20,7 @@ public sealed partial class CutawayMap
     /// <summary>This map rebuilt for water that stands over <paramref name="tiles"/> (layout
     /// coordinates), or over none. Stubs change height, so the meshes have to be drawn again.</summary>
     public CutawayMap WithFlood(IReadOnlySet<(int X, int Y)>? tiles)
-        => Build(_layout, _wallHeightUnits, _board, _standing, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView, tiles);
+        => Build(_layout, _wallHeightUnits, _board, _standing, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView, tiles, _blocksArePillars);
 
     /// <summary>Wall tile (x, y) cuts down to sunken floor, below its own foot.</summary>
     public bool IsSunk(int x, int y) => _sunkFloor[y * Width + x] != NotSunk;

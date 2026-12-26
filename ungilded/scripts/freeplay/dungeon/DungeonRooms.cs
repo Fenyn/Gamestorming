@@ -199,6 +199,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             if (find.Kind == RoomFindKind.Search) spot.Hang(_kit.GlintScene, place.Y, StateOf(floor, room, find.Id) is { Seen: true, Done: false });
             scene.Spots.AddChild(spot);
         }
+        StandHazards(scene, floor, room);
         return scene;
     }
 
@@ -233,7 +234,7 @@ public sealed partial class DungeonRooms : IMadeRooms
 
     /// <summary>The squares under the things and stairs of a room.</summary>
     public IReadOnlyCollection<PF2eVec> Taken(int floor, int room)
-        => Stairs(floor, room).Concat(Things(floor, room).Select(thing => thing.Id)).SelectMany(id => DungeonPlaces.Under(id, Places(floor, room).At[id])).ToHashSet();
+        => Stairs(floor, room).Concat(Things(floor, room).Select(thing => thing.Id)).SelectMany(id => DungeonPlaces.Under(id, Places(floor, room).At[id])).Concat(Columns(floor, room)).ToHashSet();
 
     public FieldEncounter FightOf(string room, ScreenRoamerData mark)
     {
@@ -260,5 +261,5 @@ public sealed partial class DungeonRooms : IMadeRooms
         return link < 0 ? null : (floor, link);
     }
 
-    public bool Repeats(string room, string spot) => spot is DungeonThing.Camp or DungeonThing.Shop or DungeonThing.Retraining || FindHere(room, spot) != null;
+    public bool Repeats(string room, string spot) => spot is DungeonThing.Camp or DungeonThing.Shop or DungeonThing.Retraining || FindHere(room, spot) != null || HazardHere(room, spot) != null;
 }

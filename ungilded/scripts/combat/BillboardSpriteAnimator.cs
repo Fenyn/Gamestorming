@@ -98,7 +98,8 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (_atEase && definition.Frames?.HasAnimation(ease) == true) return ease;
         if (_moving && _moveClip != "") return _moveClip;
         if (_gripShown) return definition.HeldAnimation;
-        return _moving && !_waiting ? WalkOf(definition) : definition.IdleAnimation;
+        if (StandsAway) return AwayStandOf(definition);
+        return _moving && !_waiting ? WalkOf(definition) : IdleOf(definition);
     }
 
     /// <summary>World height (m) of a configured ENEMY body, from its texture. 0 until
@@ -124,7 +125,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
     {
         if (_moving == moving) return;
         _moving = moving;
-        if (moving && !Stowing) _torchWalk = HoldsLitTorch;
+        if (moving && !Stowing) { _torchWalk = HoldsLitTorch; _sheathed = _away; }
         ClearSteps();
         if (moving) { EndRise(); EndStop(); EndPlan(); }
         _landedFor = 0;
@@ -266,6 +267,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         Lying = LyingPose.None;
         _rising = false;
         _moveClip = "";
+        ForgetSheathe();
         _enemyDefinition = definition;
         Texture = null;
         Hframes = Vframes = 1;
@@ -368,6 +370,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
                 if (!LetGo()) PlayEnemyAnimation(StanceClip(_enemyDefinition));
             }
             if (!_enemyActing && !_poseStays && !_enemyAnimation.Playing && _enemyAnimation.Animation == _heldPose) HeldPose = "";
+            EndSettle();
             if (_enemyAnimation.Texture != previous)
             {
                 // Same-size frames must not cancel presenter position effects.

@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Cooper's Hand"
-Text = "No guild will have me without a sponsor. Until then I am one of the ungilded, like my father."
+Text = "I'm two coppers up at Gutterfall this week."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Cooper's Hand"
+Text = "Don't tell the boss. He thinks I'm saving for a hammer."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_coopermate_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

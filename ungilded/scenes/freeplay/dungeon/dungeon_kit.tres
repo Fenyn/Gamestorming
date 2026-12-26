@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_snow.tscn" id="stairs_snow"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs_swamp.tscn" id="stairs_swamp"]
 [ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="place"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/hazard_spot.tscn" id="hazard_spot"]
+[ext_resource type="Resource" path="res://scenes/hazards/hazard_library.tres" id="hazards"]
 
 [sub_resource type="Resource" id="SpeechPlace"]
 script = ExtResource("place")
@@ -39,6 +41,8 @@ FindPanelScene = ExtResource("find")
 SpeechScene = ExtResource("speech")
 SpeechPlace = SubResource("SpeechPlace")
 GlintScene = ExtResource("glint")
+HazardSpotScene = ExtResource("hazard_spot")
+Hazards = ExtResource("hazards")
 Models = Dictionary[String, PackedScene]({
 "treasure": ExtResource("chest"),
 "key": ExtResource("chest"),

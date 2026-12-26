@@ -13,6 +13,18 @@ public partial class FieldSegment
     /// <summary>The step at which the scripted lantern shows. Empty: from the start.</summary>
     [Export] public string LanternAfter { get; set; } = "";
 
+    /// <summary>What the leader carries in the hand between two steps (<see cref="HandCarry"/>).</summary>
+    [Export] public Godot.Collections.Array<PackedScene> Carries { get; set; } = new();
+
+    private HandCarry[] _carries = [];
+
+    private void GiveCarries(PartyWalker walker)
+    {
+        if (walker.Actor?.Sprite is not { } body) return;
+        _carries = Carries.Select(scene => scene.Instantiate<HandCarry>()).ToArray();
+        foreach (var carry in _carries) carry.Bind(body, State);
+    }
+
     /// <summary>The step at which the menu lists the key items a run starts with. Empty: from the start.</summary>
     [Export] public string KeyItemsAfter { get; set; } = "";
 
@@ -27,11 +39,17 @@ public partial class FieldSegment
     /// <summary>True for a hero drawn on the map who walks with the party by now.</summary>
     private bool HasJoined(StringName hero) => !hero.IsEmpty && Together;
 
+    /// <summary>Metres the party keeps from the people on the map when it is set down.</summary>
+    [Export] public float ClearOfPeople { get; set; } = 0.8f;
+
+    private bool IsTaken(Vector3 at) => LiveFigures.Any(f => f.IsVisibleInTree() && Flat(f.GlobalPosition - at).Length() < ClearOfPeople);
+
     /// <summary>Take the follower into the party. The caller places it.</summary>
     private void AddCompanion(Follower follower, PartyWalker walker)
     {
         follower.Target = walker;
         follower.Ground = Ground;
+        follower.Taken = IsTaken;
         Party.AddChild(follower);
         Companion = follower;
         _followers.Add(follower);
@@ -48,10 +66,16 @@ public partial class FieldSegment
     {
         if (State.Steps == null) return;
         JoinCompanion();
-        foreach (var actor in _people.Values.Select(person => person.Actor).Append(Companion?.Actor))
-            if (actor != null) actor.Lantern.Carried = LanternGiven;
+        GiveLantern();
         foreach (var person in _people.Values) person.MoveOn(State, atOnce: false);
         RunMoment(atOnce: false);
+    }
+
+    private void GiveLantern()
+    {
+        foreach (var actor in _people.Values.Select(person => person.Actor).Append(Companion?.Actor))
+            if (actor != null) actor.Lantern.Carried = LanternGiven;
+        foreach (var carry in _carries.Where(IsInstanceValid)) carry.Follow(State);
     }
 
     /// <summary>The hero drawn on the map becomes the follower on the spot, and walks up to the leader.</summary>

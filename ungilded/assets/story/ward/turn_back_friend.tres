@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Not that way. They'll ask for a mark, and we have none."
+Text = "Not that way. We can't get through the gates without a pass."
 
 [resource]
 script = ExtResource("1_seq")

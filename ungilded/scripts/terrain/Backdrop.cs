@@ -76,7 +76,8 @@ public partial class Backdrop : Node3D
         System.Func<int, float>? haloShade = null,
         bool bareRoads = false,
         System.Collections.Generic.IReadOnlySet<Vector2I>? bare = null,
-        System.Collections.Generic.IReadOnlyCollection<string>? usedFinds = null)
+        System.Collections.Generic.IReadOnlyCollection<string>? usedFinds = null,
+        TerrainCutaway? cutaway = null)
     {
         var theme = BackdropThemes.Get(biomeId);
         _theme = theme;
@@ -89,7 +90,7 @@ public partial class Backdrop : Node3D
 
         var decorLayout = skirt?.Layout;
         var dressing = RoomDressing.For(decorLayout?.RoomId);
-        Scenery = dressing == null ? null : RoomScenery.Build(dressing, decorLayout!, skirtHeights, margin, usedFinds ?? System.Array.Empty<string>());
+        Scenery = dressing == null ? null : RoomScenery.Build(dressing, decorLayout!, skirtHeights, margin, usedFinds ?? System.Array.Empty<string>(), cutaway);
         if (Scenery != null) AddChild(Scenery);
         var own = dressing?.Own.Select(square => RoomDressing.Turned(square, decorLayout!.Mirrored, gridHeight)).ToHashSet();
         if (dressing != null) bare = dressing.Bare.Select(square => RoomDressing.Turned(square, decorLayout!.Mirrored, gridHeight)).Concat(bare ?? Enumerable.Empty<Vector2I>()).ToHashSet();
@@ -99,6 +100,7 @@ public partial class Backdrop : Node3D
             skirtHeights, margin, haloShade, bareRoads, bare, bones: dressing?.Tidy != true);
         if (decor != null) AddChild(decor);
         if (FeatureProps.Build(theme, decorLayout, skirtHeights, margin, own) is { } props) AddChild(props);
+        if (theme.WallsAreTrees && ClosedExits.Build(theme.BiomeId, decorLayout, skirtHeights, margin) is { } closed) AddChild(closed);
         if (decorLayout != null && RoomBackdrops.HasRopes(decorLayout.RoomId)) AddChild(RopeRails.Build(decorLayout, skirtHeights, margin));
         if (decorLayout != null && RoomBackdrops.HasFalls(decorLayout.RoomId)) AddChild(WaterFalls.Build(decorLayout, skirtHeights, margin));
         if (decorLayout != null && RoomBackdrops.HasLogBridge(decorLayout.RoomId)) AddChild(LogBridge.Build(decorLayout, skirtHeights, margin));

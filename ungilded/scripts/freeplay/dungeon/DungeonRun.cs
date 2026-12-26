@@ -21,6 +21,15 @@ public sealed class DungeonRoomState
     public List<string> Foes { get; set; } = new();
     /// <summary>The hidden finds dealt to the room, or null until the party first comes in.</summary>
     public List<DungeonFindState>? Finds { get; set; }
+    /// <summary>The hazards dealt to the room, or null until then.</summary>
+    public List<DungeonHazardState>? Hazards
+    {
+        get => _hazards;
+        // A save can name a kind the game no longer has.
+        set => _hazards = value?.Where(hazard => hazard.Find() != null).ToList();
+    }
+
+    private List<DungeonHazardState>? _hazards;
 }
 
 /// <summary>A dungeon in a run: its layout and everything the party did to it. Saved with the run.</summary>

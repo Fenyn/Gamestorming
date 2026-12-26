@@ -13,7 +13,9 @@ public partial class CombatScene
         if (_spellZones == null)
         {
             _spellZones = GetNode<SpellZoneMesh3D>("%SpellZones");
-            _spellZones.DrawnElsewhere = GetNode<AuraFieldView>("%AuraFields").Shows;
+            var auras = GetNode<AuraFieldView>("%AuraFields");
+            _spellZones.DrawnElsewhere = zone => auras.Shows(zone) || IsHazardDrawn(zone);
+            _spellZones.EdgeOnly = zone => _session?.Hazards?.HazardOf(zone) != null;
         }
         _spellZones.SetHeightMap(heights);
         _spellZones.Bridge = session.SpellZones;

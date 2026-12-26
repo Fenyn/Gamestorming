@@ -13,7 +13,16 @@
 [ext_resource type="Script" path="res://scripts/world/TalkMark.cs" id="talk_mark"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/strongbox_open.res" id="strongbox_open"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/lantern_mended.res" id="lantern_mended"]
+[ext_resource type="Script" path="res://scripts/world/HandTool.cs" id="hand_tool"]
+[ext_resource type="Script" path="res://scripts/world/HandFit.cs" id="hand_fit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/forge_hammer.res" id="forge_hammer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/log_seat.res" id="log_seat"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/low_stool.res" id="low_stool"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/father/sprite.tres" id="who_father"]
+
+[sub_resource type="CylinderShape3D" id="seat"]
+height = 0.25
+radius = 0.17
 
 [node name="Landmarks" type="Node3D"]
 
@@ -26,6 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 1.6)
 PersonId = &"father"
 Definition = ExtResource("who_father")
 IdleClip = &"hammer"
+WalkSpeed = 1.1
 Facing = Vector2(-1, 0)
 
 [node name="Things" type="Node3D" parent="."]
@@ -51,15 +61,34 @@ Before = [NodePath("../../Room/Things/Strongbox")]
 After = [NodePath("../StrongboxOpen")]
 Sound = "strongbox"
 
-; The Cleric's lantern waits on the bench until the Father sends the Player off with it.
+; The mended lantern waits on the bench until the Father takes it up for the Player. The clip lantern_lift fits it only here, from LanternMark.
 [node name="Lantern" type="Node3D" parent="Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62, 0.58, 2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.88, 0.58, 3.27)
 script = ExtResource("step_thing")
 ThingId = &"lantern"
 Until = "ward_2_father"
 
 [node name="Model" type="MeshInstance3D" parent="Things/Lantern"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0, 0, 0)
 mesh = ExtResource("lantern_mended")
+
+; The Father's hammer on the anvil, where the clip buckle_tap lays it down.
+[node name="Hammer" type="Node3D" parent="Things"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 1.861, 0.53, 1.973)
+script = ExtResource("hand_tool")
+PersonId = &"father"
+HeldIn = Array[StringName]([&"hammer", &"buckle_tap"])
+
+[node name="Model" type="MeshInstance3D" parent="Things/Hammer"]
+mesh = ExtResource("forge_hammer")
+
+; The near edge of the anvil's top, where the strap lies in the buckle clips.
+[node name="StrapOnAnvil" type="Node3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9325, 0.53, 1.959)
+script = ExtResource("hand_fit")
+PersonId = &"father"
+Clips = Array[StringName]([&"bag_lay", &"buckle_tap", &"buckle_tug"])
+Pixel = Vector2i(86, 70)
 
 ; The Player's place at the anvil, an arm's length from the Father, for the loaf.
 [node name="LoafMark" type="Marker3D" parent="Things"]
@@ -68,12 +97,91 @@ script = ExtResource("talk_mark")
 MarkId = &"loaf"
 Facing = Vector2(-1, 1)
 
-; The Friend's place at the bench, for the buckle. The clips set_down, mend and pick_up fit the bench only from these places.
+; Two low seats for the meal. The clips meal_sit to meal_up fit them only from the two meal marks.
+[node name="LogSeat" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.64, 0.01, 2.86)
+mesh = ExtResource("log_seat")
+
+[node name="Body" type="StaticBody3D" parent="Things/LogSeat"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Things/LogSeat/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("seat")
+
+[node name="LowStool" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.79, 0.01, 3.71)
+mesh = ExtResource("low_stool")
+
+[node name="Body" type="StaticBody3D" parent="Things/LowStool"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Things/LowStool/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("seat")
+
+; Where the two eat, and the corners they walk round the anvil by.
+[node name="MealFatherWay" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0, 2.9)
+script = ExtResource("talk_mark")
+MarkId = &"meal_father_way"
+Facing = Vector2(1, 0)
+
+[node name="MealFatherMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.44, 0, 3.06)
+script = ExtResource("talk_mark")
+MarkId = &"meal_father"
+Facing = Vector2(-1, 1)
+
+[node name="MealPlayerWay" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, 3.1)
+script = ExtResource("talk_mark")
+MarkId = &"meal_player_way"
+Facing = Vector2(1, 0)
+
+[node name="MealPlayerMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.96, 0, 3.54)
+script = ExtResource("talk_mark")
+MarkId = &"meal_player"
+Facing = Vector2(1, -1)
+
+; The Father at the bench by the lantern, and the Player before him.
+[node name="LanternMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 0, 3.2)
+script = ExtResource("talk_mark")
+MarkId = &"lantern"
+Facing = Vector2(-1, 1)
+
+[node name="LanternPlayerMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.57, 0, 2.72)
+script = ExtResource("talk_mark")
+MarkId = &"lantern_player"
+Facing = Vector2(-1, 1)
+
+; The buckle. The two hand the satchel over only from BenchMark and BuckleFatherMark, and the Father's work fits the anvil only from BuckleAnvilMark.
 [node name="BenchMark" type="Marker3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.89, 0, 4.15)
 script = ExtResource("talk_mark")
 MarkId = &"bench"
 Facing = Vector2(1, -1)
+
+[node name="BuckleFatherMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.47, 0, 3.57)
+script = ExtResource("talk_mark")
+MarkId = &"buckle_father"
+Facing = Vector2(-1, 1)
+
+[node name="BuckleAnvilMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 0, 1.75)
+script = ExtResource("talk_mark")
+MarkId = &"buckle_anvil"
+Facing = Vector2(-1, 1)
+
+[node name="BucklePlayerMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 3.28)
+script = ExtResource("talk_mark")
+MarkId = &"buckle_player"
+Facing = Vector2(-1, 0.4)
 
 ; Where the Player turns round on the way out, short of the door.
 [node name="DoorMark" type="Marker3D" parent="Things"]
@@ -82,7 +190,13 @@ script = ExtResource("talk_mark")
 MarkId = &"door"
 Facing = Vector2(-1, -0.4)
 
-; The Father mends the buckle at the bench with his back to the box, and the Friend stays across from him.
+[node name="DoorFriendMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 5.1)
+script = ExtResource("talk_mark")
+MarkId = &"door_friend"
+Facing = Vector2(-1, -0.4)
+
+; The Father mends the buckle at the anvil with his back to the box, and the Friend waits where he gave him the satchel.
 [node name="StrongboxMoment" type="Node3D" parent="." node_paths=PackedStringArray("Poses")]
 script = ExtResource("moment")
 From = "ward_5_burner"
@@ -90,14 +204,15 @@ Until = "ward_5b_mended"
 Poses = [NodePath("father"), NodePath("friend")]
 
 [node name="father" type="Marker3D" parent="StrongboxMoment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.52, 0, 3.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 0, 1.75)
 script = ExtResource("pose")
 PersonId = &"father"
-Clip = &"mend"
-Facing = Vector2(-1, 0)
+Clip = &"buckle_tap"
+Facing = Vector2(-1, 1)
 
 [node name="friend" type="Marker3D" parent="StrongboxMoment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.89, 0, 4.15)
 script = ExtResource("pose")
 PersonId = &"friend"
+Clip = &"bag_wait"
 Facing = Vector2(1, -1)

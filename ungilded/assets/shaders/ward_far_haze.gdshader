@@ -2,6 +2,11 @@ shader_type spatial;
 // Stone far up a ward street. The scene's fog would hide it, so it draws a thinner haze of its own in the same colour.
 render_mode specular_disabled, fog_disabled;
 
+// HouseSkins.cs defines DISSOLVES in the copy that a part of a cut house wears while it changes.
+#ifdef DISSOLVES
+#include "res://assets/shaders/house_dissolve.gdshaderinc"
+#endif
+
 uniform sampler2D atlas : source_color, filter_nearest;
 uniform vec3 fog_colour : source_color = vec3(0.7, 0.69, 0.59);
 /** Metres from the camera at which the haze begins. */
@@ -11,6 +16,8 @@ uniform float reach = 15.0;
 uniform float haze : hint_range(0.0, 0.6) = 0.47;
 /** How much the paint shines by itself, for flames and lantern glass. */
 uniform float shine = 0.0;
+/** Turns the paint down, for a window that is brighter than the street round it. */
+uniform float tone : hint_range(0.0, 1.0) = 1.0;
 /** Soot on a road along z: how dark it gets. It lies in broad patches over the steps and gathers at the sides. */
 uniform float soot : hint_range(0.0, 1.0) = 0.0;
 /** The middle of the road, x in the model's metres. */
@@ -43,8 +50,14 @@ void vertex() {
 }
 
 void fragment() {
+#ifdef DISSOLVES
+	if (house_dissolves((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD, FRAGCOORD.xy, IN_SHADOW_PASS)) {
+		discard;
+	}
+#endif
 	vec4 paint = texture(atlas, UV);
 	if (paint.a < 0.5) discard;
+	paint.rgb *= tone;
 	if (soot > 0.0) paint.rgb *= 1.0 - soot * grime(at);
 	float h = haze * clamp((far - from) / reach, 0.0, 1.6);
 	ALBEDO = paint.rgb * (1.0 - h);

@@ -75,7 +75,7 @@ public sealed class WorldPlan
     }
 
     /// <summary>No story spot may cover the tile the party lands on at an interact exit (a way out,
-    /// a jump, a climb), or the spot would play as the party arrives.</summary>
+    /// a jump, a climb), or the spot would play as the party arrives. One that waits for the key may.</summary>
     private static void CheckArrivals(FloorPlan plan)
     {
         foreach (var link in plan.Links)
@@ -83,7 +83,7 @@ public sealed class WorldPlan
             if (link.Kind == SegmentLinkKind.Seam) continue;
             var (tile, _) = plan.ArrivalTile(link.FromScreen, link.FromExit);
             foreach (var (id, screen) in plan.Screens)
-                foreach (var spot in screen.Spots)
+                foreach (var spot in screen.Spots.Where(s => s.Kind != StorySpotKind.Examine))
                 {
                     var corner = plan.Global(id, spot.Tile);
                     if (tile.x >= corner.x && tile.y >= corner.y && tile.x < corner.x + spot.Size.x && tile.y < corner.y + spot.Size.y)

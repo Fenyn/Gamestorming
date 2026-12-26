@@ -12,5 +12,6 @@ shader_parameter/from = null
 shader_parameter/reach = 23.0
 shader_parameter/haze = 0.56
 shader_parameter/shine = 0.0
+shader_parameter/tone = null
 shader_parameter/soot = 0.5
 shader_parameter/middle = null

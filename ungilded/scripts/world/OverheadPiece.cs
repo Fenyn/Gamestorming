@@ -18,7 +18,7 @@ public sealed class OverheadPiece
 
     private readonly List<Part> _parts = new();
     private float _shown = 1f, _kept = 1f;
-    private bool _dressed;
+    private bool _dressed, _dissolves;
     private double _clear = double.PositiveInfinity;
     private readonly float[] _open = new float[MostFigures];
     private readonly double[] _seen = new double[MostFigures];
@@ -56,7 +56,7 @@ public sealed class OverheadPiece
     /// <param name="wider">Metres the piece counts as wider, for the width of a body.</param>
     public bool Hides(Vector3 eye, IReadOnlyList<Vector3> points, float wider)
     {
-        if (!Root.IsVisibleInTree()) return false;
+        if (Off || !Root.IsVisibleInTree()) return false;
         foreach (var part in _parts)
         {
             var box = part.Mesh.Mesh.GetAabb().Grow(wider);
@@ -106,6 +106,20 @@ public sealed class OverheadPiece
         Draw();
     }
 
+    /// <summary>True while its <see cref="HousePart"/> runs its own dots over it, so that it wears its copies.</summary>
+    public bool Dissolves
+    {
+        set
+        {
+            if (value == _dissolves) return;
+            _dissolves = value;
+            Draw();
+        }
+    }
+
+    /// <summary>True while its <see cref="HousePart"/> has taken it off. It hides nobody then.</summary>
+    public bool Off { get; set; }
+
     /// <summary>Draw no more than <paramref name="share"/> of it, whoever it hides. 1 ends that.</summary>
     public void Keep(float share)
     {
@@ -116,7 +130,7 @@ public sealed class OverheadPiece
 
     private void Draw()
     {
-        bool fades = ShownShare < 1f;
+        bool fades = ShownShare < 1f || _dissolves;
         if (fades && !_dressed) Dress(true);
         foreach (var part in _parts) part.Mesh.SetInstanceShaderParameter(Shown, OpensInPart ? _kept : ShownShare);
         if (!fades && _dressed) Dress(false);

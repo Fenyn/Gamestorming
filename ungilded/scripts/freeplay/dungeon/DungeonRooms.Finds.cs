@@ -46,8 +46,9 @@ public sealed partial class DungeonRooms
     /// <summary>Nobody searches a room while monsters stand in it.</summary>
     public bool IsOpen(string room, string spot)
     {
-        if (FindHere(room, spot) is not { } find) return true;
         var (floor, index) = DungeonRun.Parse(room);
+        if (HazardHere(room, spot) is { } hazard) return IsOpen(hazard, floor, index);
+        if (FindHere(room, spot) is not { } find) return true;
         if (_run.State(floor, index).Foes.Count > 0) return false;
         if (find.Kind == RoomFindKind.Look) return true;
         return StateOf(floor, index, spot) is { Done: false } state && (find.Kind == RoomFindKind.Use || state.Seen);

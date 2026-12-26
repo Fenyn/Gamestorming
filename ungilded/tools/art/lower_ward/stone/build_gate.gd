@@ -15,7 +15,7 @@ const LowStair := preload("low_stair.gd")
 const PROPS := [["handcart", Vector3(20.35, 2.7, -5.9), 70], ["barrel_a", Vector3(25.75, 2.7, -5.2), 0], ["barrel_b", Vector3(26.1, 2.7, -5.95), 40], ["crate_a", Vector3(25.5, 2.7, -6.2), 15],
 	["sack_a", Vector3(20.0, 1.5, -0.8), 20], ["sack_b", Vector3(19.7, 3.9, -12.3), 0], ["barrel_a", Vector3(19.2, 3.9, -12.9), 80],
 	["street_lamp", Vector3(20.2, 2.7, -4.95), 0], ["street_lamp", Vector3(25.9, 3.9, -11.7), 180],
-	["washing_line_5a", Vector3(20.0, 11.6, -6.4), 0], ["washing_line_5b", Vector3(19.3, 9.2, -8.6), 104]]
+	["washing_line_5a", Vector3(20.0, 13.4, -6.4), 0], ["washing_line_5b", Vector3(19.3, 9.2, -8.6), 104]]
 ## The lantern of a street lamp, from its post.
 const LAMP := Vector3(0.54, 1.4, 0)
 
@@ -45,6 +45,8 @@ func _initialize() -> void:
 		var turn := Basis(Vector3.UP, deg_to_rad(p[2]))
 		parts.append(["%s_%d" % [p[0], parts.size()], load(OUT + p[0] + ".res"), Transform3D(turn, p[1])])
 		if p[0] == "street_lamp": lamps["kings_road"] = lamps.get("kings_road", []) + [point(p[1] + turn * LAMP)]
+	# The high town far behind the gate, from high_town.gd.
+	for part in ["high_town", "high_sky"]: parts.append([part, load(OUT + part + ".res"), Transform3D.IDENTITY])
 	scene("kings_road", parts)
 	var file := FileAccess.open(OUT + "lamps_gate.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(lamps, "\t"))
@@ -88,6 +90,7 @@ func scene(name: String, parts: Array) -> void:
 		node.name = p[0]
 		node.mesh = p[1]
 		node.transform = p[2]
+		if p[0].begins_with("high_"): node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(node)
 		node.owner = root
 		node.unique_name_in_owner = true

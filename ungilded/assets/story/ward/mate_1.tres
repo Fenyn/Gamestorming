@@ -6,12 +6,12 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Young Woman"
-Text = "He believes every word the criers shout. They say there is no air to breathe out there."
+Text = "He believes every word the criers shout. They say no one lasts a night beyond the walls."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "Young Woman"
-Text = "Then how do the guild caravans come home?"
+Text = "But then how do the guild caravans come home?"
 
 [resource]
 script = ExtResource("1_seq")

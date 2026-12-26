@@ -222,7 +222,7 @@ CHAPEL = {
     "root": "Chapel",
     "size": (4, 7),
     "tall": 3.0,
-    "ambient": (0.50, 0.55, 0.62, 0.7),
+    "ambient": (0.47, 0.54, 0.63, 0.62),
     # Aveline's statue is the game's save point. The field stands it at x 2, z 0.33, 0.45 up, from the map's save spot and SavePointInset and SavePointLift in ward_field.tscn.
     # Each part is one thing the room says about the people who come here. Take a part's name out and its things and lights go with it.
     "parts": ["Gifts", "Lamps"],
@@ -236,22 +236,23 @@ CHAPEL = {
         ("chapel_floor", ".", (0, 0, 0)), ("chapel_step", ".", (0, 0, 0)), ("chapel_dais", ".", (0, 0, 0)), ("chapel_runner", ".", (0, 0, 0)),
         ("chapel_north", N, (0, 0, 0)), ("chapel_west", W, (0, 0, 0)), ("chapel_east", E, (0, 0, 0)), ("chapel_south", S, (0, 0, 0)),
         ("chapel_altar", T, (2.0, 0.14, 0.86)),
-        # Five rows. In the second row one pew is gone, in the fourth one has lost its back. Two have a board out and a stone under one end.
-        ("chapel_pew_a", T, (0.54, 0.025, 2)), ("chapel_pew_a", T, (3.46, 0.025, 2), 0), ("chapel_pew_a", T, (0.54, 0.025, 2.75)),
-        ("chapel_pew_b", T, (0.54, 0.025, 3.5)), ("chapel_pew_d", T, (3.46, 0.025, 3.5), 0), ("chapel_pew_d", T, (0.54, 0.025, 4.25)),
-        ("chapel_pew_c", T, (3.46, 0.025, 4.25), 5), ("chapel_pew_a", T, (0.54, 0.025, 5)), ("chapel_pew_a", T, (3.46, 0.025, 5), 0),
-        ("chapel_post", W, (0.32, 0, 6.3)), ("chapel_rubble", T, (3.55, 0, 6.5), 180),
+        # Five rows. No two pews are as they were made: propped, mended, without a back, fallen apart. A fall from the vault took the second one on the east side.
+        ("chapel_pew_a", T, (0.54, 0.025, 2)), ("chapel_pew_d", T, (3.46, 0.025, 2)), ("chapel_pew_d", T, (0.54, 0.025, 2.75)),
+        ("chapel_pew_b", T, (0.54, 0.025, 3.5)), ("chapel_pew_a", T, (3.46, 0.025, 3.5)), ("chapel_pew_e", T, (0.54, 0.025, 4.25)),
+        ("chapel_pew_e", T, (3.46, 0.025, 4.25)), ("chapel_pew_c", T, (0.54, 0.025, 5)), ("chapel_pew_f", T, (3.46, 0.025, 5)),
+        ("chapel_fall", T, (3.48, 0, 2.72)), ("chapel_ivy", W, (0, 0, 0)), ("chapel_weeds", ".", (0, 0, 0)),
+        ("chapel_post", W, (0.36, 0.025, 4.62)), ("chapel_rubble", T, (3.55, 0, 6.5), 180),
         ("chapel_gifts", "Gifts", (3.42, 0.14, 0.74), 8),
-        ("chapel_lamp", "Lamps", (2.0, 0.872, 0.86)), ("chapel_candles", "Lamps", (3.35, 0.14, 0.3)), ("chapel_stand", "Lamps", (1.02, 0.14, 0.82)), ("chapel_stand_b", "Lamps", (2.98, 0.14, 0.82)),
+        ("chapel_lamp", "Lamps", (2.0, 0.872, 0.86)), ("chapel_candles", "Lamps", (3.35, 0.14, 0.3)), ("chapel_stand", "Lamps", (1.02, 0.14, 0.82)),
     ],
-    "items": [("carved_toy", "Toy", "Gifts", (3.76, 0.14, 0.62), 30), ("candle_stub", "Stub", "Gifts", (2.25, 0.872, 0.92)), ("broom", "Broom", W, (0.12, 0, 6.72), 80, 8)],
+    "items": [("carved_toy", "Toy", "Gifts", (3.76, 0.14, 0.62), 30), ("candle_stub", "Stub", "Gifts", (2.25, 0.872, 0.92)), ("bucket", "Bucket", T, (0.42, 0, 6.12), 40), ("broom", "Broom", W, (0.12, 0, 6.72), 80, 8)],
     "lights": [
         # The old glass on the west side lays its colours across the pews and the aisle. Grey day comes between the boards on the east side and past the door.
-        ("GlassNear", ".", (0.25, 2.3, 0.95), (0.85, 0.9, 1.0), 17, 7, True, (2.3, 0, 2.2), 30, "chapel_light"), ("GlassMiddle", ".", (0.25, 2.4, 3.48), (0.85, 0.9, 1.0), 12, 7, True, (2.3, 0, 4.1), 30, "chapel_light"),
+        ("GlassNear", ".", (0.25, 2.3, 0.95), (0.85, 0.9, 1.0), 17, 7, True, (2.3, 0, 2.2), 30, "chapel_light"), ("GlassMiddle", ".", (0.25, 2.4, 3.48), (0.85, 0.9, 1.0), 8, 7, True, (2.3, 0, 4.1), 30, "chapel_light_b"),
         ("BoardDay", ".", (3.9, 1.7, 3.48), (0.72, 0.8, 0.9), 3, 5, True, (1.6, 0, 3.4), 30), ("DoorDay", ".", (1.5, 1.6, 7.5), (0.72, 0.8, 0.9), 2.2, 4.2, False), ("Fill", ".", (2.0, 2.4, 3.6), (0.7, 0.78, 0.88), 0.9, 5.5, False),
-        ("AltarLight", "Lamps", (2.0, 1.9, 1.6), (1, 0.78, 0.54), 2.8, 4.0, True), ("StandLight", "Lamps", (1.02, 1.7, 0.95), (1, 0.7, 0.42), 0.9, 3.0, False), ("StandLight2", "Lamps", (2.98, 1.7, 0.95), (1, 0.7, 0.42), 0.9, 3.0, False),
+        ("AltarLight", "Lamps", (2.0, 1.9, 1.6), (1, 0.78, 0.54), 2.5, 3.3, True), ("StandLight", "Lamps", (1.02, 1.6, 0.95), (1, 0.7, 0.42), 0.8, 2.3, False), ("StandLight2", "Lamps", (3.3, 1.1, 0.6), (1, 0.7, 0.42), 0.7, 2.2, False),
     ],
-    "solids": [((2.0, 0.6, 0.45), (4.0, 1.2, 1.1)), ((0.5, 0.4, 3.5), (1.0, 0.8, 3.6)), ((3.5, 0.4, 3.5), (1.0, 0.8, 3.6)), ((0.32, 1.5, 6.3), (0.4, 3.0, 0.3)), ((3.55, 0.3, 6.5), (0.9, 0.6, 0.8))],
+    "solids": [((2.0, 0.6, 0.45), (4.0, 1.2, 1.1)), ((0.5, 0.4, 3.5), (1.0, 0.8, 3.6)), ((3.5, 0.4, 3.5), (1.0, 0.8, 3.6)), ((0.36, 1.5, 4.62), (0.4, 3.0, 0.3)), ((3.55, 0.3, 6.5), (0.9, 0.6, 0.8))],
 }
 
 

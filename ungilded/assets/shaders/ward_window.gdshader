@@ -1,6 +1,11 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled;
 
+// HouseSkins.cs defines DISSOLVES in the copy that a part of a cut house wears while it changes.
+#ifdef DISSOLVES
+#include "res://assets/shaders/house_dissolve.gdshaderinc"
+#endif
+
 // A window that looks across an alley: the wall opposite, and smoke that drifts between.
 uniform sampler2D neighbour : source_color, filter_nearest, repeat_enable;
 // Metres from the glass to the wall opposite and to the smoke.
@@ -33,6 +38,11 @@ float noise(vec2 p) {
 }
 
 void fragment() {
+#ifdef DISSOLVES
+	if (house_dissolves((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD, FRAGCOORD.xy, IN_SHADOW_PASS)) {
+		discard;
+	}
+#endif
 	vec3 ray = on_glass - eye;
 	if (ray.z > -0.001) discard;
 	vec2 at = eye.xy + ray.xy * ((-wall_depth - eye.z) / ray.z) - corner;

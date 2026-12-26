@@ -10,6 +10,13 @@ public partial class MarkCue : StageCue
 {
     [Export] public StringName Actor { get; set; } = "";
     [Export] public StringName Mark { get; set; } = "";
+
+    /// <summary>The clip a figure of the map walks with, for one who carries something. Empty: the usual walk.</summary>
+    [Export] public StringName Walk { get; set; } = "";
+
+    /// <summary>Metres per second at which the feet of <see cref="Walk"/> keep their place.</summary>
+    [Export] public float WalkClipSpeed { get; set; }
+
     [Export] public StageCue[] Then { get; set; } = [];
 
     public override IEnumerable<StringName> People => [Actor];
@@ -20,5 +27,5 @@ public partial class MarkCue : StageCue
     public override bool PlayOnField(IFieldCast cast) => cast.WalkToMark(Actor, Mark, () =>
     {
         foreach (var cue in Then) cast.PlayAfter(cue.Delay, () => cue.PlayOnField(cast));
-    });
+    }, Walk, WalkClipSpeed);
 }

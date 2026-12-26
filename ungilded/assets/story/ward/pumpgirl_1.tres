@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Woman at the Pump"
-Text = "Since dawn I've stood here, and it still runs brown."
+Text = "Let it run a while before you drink any. It clears up... mostly."
 
 [resource]
 script = ExtResource("1_seq")

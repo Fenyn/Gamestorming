@@ -87,6 +87,9 @@ public sealed partial class CutawayMap
     private int _maxFrontDepth = int.MaxValue;
     private int _maxBayWidth = 1;
 
+    /// <summary>Free-standing blocks inside a battle board count as pillars, as they do on a field.</summary>
+    private bool _blocksArePillars;
+
     private CutawayMap(MapLayout layout, int wallHeightUnits, TileRect board)
     {
         int width = layout.Width, height = layout.Height;
@@ -133,6 +136,7 @@ public sealed partial class CutawayMap
         _maxFrontDepth = other._maxFrontDepth;
         _maxBayWidth = other._maxBayWidth;
         _flooded = other._flooded;
+        _blocksArePillars = other._blocksArePillars;
     }
 
     public int Width { get; }
@@ -190,7 +194,7 @@ public sealed partial class CutawayMap
     /// in the quadrants its bits name, so the masonry in front of it stands too unless its own
     /// faces cut it.</summary>
     public CutawayMap WithStanding(IReadOnlyDictionary<(int X, int Y), int> quadrantsByTile)
-        => Build(_layout, _wallHeightUnits, _board, quadrantsByTile, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView, _flooded);
+        => Build(_layout, _wallHeightUnits, _board, quadrantsByTile, _stubOnly, _minRevealDepth, _maxFrontDepth, _maxBayWidth, _floorInView, _flooded, _blocksArePillars);
 
     /// <summary>This map with its cuts found again so that only walls in front of
     /// <paramref name="tiles"/> (layout coordinates) are cut. Any other floor hides behind its walls.
@@ -302,17 +306,19 @@ public sealed partial class CutawayMap
     /// <param name="floorInView">The open floor walls are cut for, or null for all of it
     /// (<see cref="WithFloorInView"/>).</param>
     /// <param name="flooded">Floor under standing water (<see cref="WithFlood"/>).</param>
+    /// <param name="blocksArePillars">Free-standing full-height blocks count as pillars on a battle board too.</param>
     public static CutawayMap Build(MapLayout layout, int wallHeightUnits, TileRect board,
         IReadOnlyDictionary<(int X, int Y), int>? standing = null, IReadOnlySet<(int X, int Y)>? stubOnly = null,
         int minRevealDepth = 1, int maxFrontDepth = int.MaxValue, int maxBayWidth = 1,
-        IReadOnlySet<(int X, int Y)>? floorInView = null, IReadOnlySet<(int X, int Y)>? flooded = null)
+        IReadOnlySet<(int X, int Y)>? floorInView = null, IReadOnlySet<(int X, int Y)>? flooded = null,
+        bool blocksArePillars = false)
     {
         ArgumentNullException.ThrowIfNull(layout);
         int w = layout.Width, h = layout.Height;
         var map = new CutawayMap(layout, wallHeightUnits, board)
         {
             _standing = standing, _stubOnly = stubOnly, _minRevealDepth = minRevealDepth, _maxFrontDepth = maxFrontDepth,
-            _maxBayWidth = maxBayWidth, _floorInView = floorInView, _flooded = flooded,
+            _maxBayWidth = maxBayWidth, _floorInView = floorInView, _flooded = flooded, _blocksArePillars = blocksArePillars,
         };
         var outline = Outline(layout, board);
         map.FindLowWalls(layout, wallHeightUnits, outline);
@@ -637,7 +643,7 @@ public sealed partial class CutawayMap
         {
             if (!layout.IsInBounds(x, y) || layout.GetTile(x, y) != TileRole.Wall || LowestOpenBeside(layout, x, y) is not { } ground) return false;
             if (layout.GetCornerHeights(x, y).MaxHeight - ground < wallHeightUnits * 3 / 4) return true;
-            return _block[y * w + x] = LimitedDepth && !outline[y * w + x];
+            return _block[y * w + x] = (LimitedDepth || _blocksArePillars) && !outline[y * w + x];
         }
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)

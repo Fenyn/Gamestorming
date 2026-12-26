@@ -12,6 +12,8 @@ def rows(cx, cz, count, wide, seed):
     return [(cx + (i % wide - (wide - 1) / 2) * .36 + rnd.uniform(-.04, .04), cz + (i // wide) * .32 + rnd.uniform(-.04, .04), rnd.randrange(360), 1.0 + i / count * .35) for i in range(count)]
 
 
+DIM = (0.66, 0.76, 0.86)
+
 dress("flooded_grotto",
       # Where the hermits sat, out on the island.
       p("r/boulder_a", 11.5, 7.55, 20, 1.1), p("w/blanket_folded", 10.5, 7.7, 20, 1.2), p("w/bowl_a", 10.0, 7.35, 0, 1.4), many("w/candle", [(10.9, 8.4, 0, 1.4), (11.6, 8.5, 60, 1.1)]),
@@ -38,7 +40,7 @@ dress("cliff_hall",
       # The one who fell.
       p("cairn", 6.05, 2.5, 0, 0.92), p("w/candle_stub", 5.1, 3.25, 0, 1.5), p("w/boots", 7.3, 3.2, 20), p("wreath_flat", 6.2, 3.3, 0, 0.7, 0.02),
       p("c/rooms_cave_slab_a", 19.5, 4.5, 80, find="crack"), p("c/rooms_cave_slab_a", 19.6, 3.6, 150, find="crack", after=True), p("s/rat_hole", 20.0, 4.5, 270, 1.0, find="crack", after=True),
-      many("r/rooms_glow_shroom_a", [(1.4, 11.4), (18.6, 2.5, 40)]), p("r/rooms_glow_shroom_b", 1.8, 11.8, 30), scatter("cliff_hall", ["chips", "r/pebble"], 14), scatter("cliff_hall", ["moss_patch_0", "moss_patch_1"], 6, y=0.012),
+      many("r/rooms_glow_shroom_a", [(1.4, 11.4), (17.4, 2.5, 40)]), p("r/rooms_glow_shroom_b", 1.8, 11.8, 30), scatter("cliff_hall", ["chips", "r/pebble"], 14), scatter("cliff_hall", ["moss_patch_0", "moss_patch_1"], 6, y=0.012),
       lamps=[(6.0, 3.4, 1.1, EMBER, 1.0, 3.5), (12.4, 7.4, 2.0, DAY, 1.4, 5.0, dict(mz=15.0)), (10.2, 12.2, 1.4, EMBER, 1.0, 4.5)],
       finds=dict(look=(6.0, 2.6), pack=(11.6, 12.2), ledge=(12.4, 6.5, dict(mz=14.4)), crack=(19.5, 4.5)))
 
@@ -46,14 +48,14 @@ dress("dig_site",
       p("dug", 14.9, 10.5, 0, 1.65, 0.014, mt=0), p("dug", 4.4, 12.3, 0, 1.05, 0.014, mt=0), p("dug", 5.2, 2.4, 0, 1.15, 0.014, mt=0),
       # The scholar's grid.
       many("stakes", [(13.7, 11.75), (16.0, 11.75), (13.7, 9.25), (16.0, 9.25), (12.6, 10.5, 90), (17.2, 10.5, 90), (3.4, 13.1), (5.5, 13.1), (3.9, 3.4), (6.1, 3.4), (7.0, 2.4, 90)]),
-      p("w/plank_walk", 14.9, 10.5, 0, (0.8, 1, 1.15), 0.03), p("w/loft_boards", 11.6, 8.6, 12), p("s/shovel", 16.6, 11.2, 20), p("w/rope_coil", 12.3, 11.9, 0, 1.1), p("w/hand_lantern", 13.4, 11.95, 0, 1.3),
+      p("w/plank_walk", 14.9, 10.5, 0, (0.8, 1, 1.15), 0.03), p("w/loft_boards", 11.6, 8.6, 12), p("s/shovel", 16.6, 11.2, 20), p("w/rope_coil", 12.3, 11.9, 0, 1.1), p("lantern_out", 13.4, 11.95, 0, 1.3),
       # Where the earth went.
       p("s/old_barrow", 12.95, 14.4, 8), many("spoil", [(9.2, 3.7, 20, 0.85), (6.6, 6.0, 80, 0.72)]), p("s/shovel", 10.0, 4.3, 200), p("s/sieve", 8.2, 3.2, 20, 1.2), p("w/bucket", 7.6, 4.4), scatter("dig_site", ["chips", "r/pebble"], 14, ":"),
       # The scholar's table.
       p("w/notes_table", 12.4, 1.45), p("w/loft_stool", 12.5, 2.2, 10), many("w/bowl_a", [(12.1, 1.35, 0, 1.2, 0.53)]), p("w/pot_a", 12.75, 1.35, 0, 0.9, 0.53), p("bone_a", 12.4, 1.65, 20, 0.8, 0.53), p("w/basket_b", 13.3, 2.3), p("w/paper_rolls", 11.6, 2.2, 40),
       p("c/rooms_rooms_crate", 10.5, 1.5, 6, 0.95, find="crate"), p("w/crate_a", 10.5, 1.5, 6, 1.1, find="crate", after=True), p("w/plank_walk", 9.6, 2.3, 60, (0.4, 1, 0.4), find="crate", after=True),
       p("r/outer_grave_slab", 6.7, 12.4, 75), p("s/scrap_rag", 6.2, 11.6),
-      lamps=[(13.6, 12.0, 1.2, EMBER, 1.8, 5.5), (12.4, 2.3, 1.5, EMBER, 1.5, 5.0), (5.4, 12.6, 1.4, DAY, 0.8, 4.0)],
+      lamps=[(13.6, 12.0, 1.2, DIM, 1.8, 5.5), (12.4, 2.3, 1.5, DIM, 1.5, 5.0), (5.4, 12.6, 1.4, DAY, 0.8, 4.0)],
       finds=dict(look=(14.9, 11.0), sieve=(8.0, 3.6), crate=(10.5, 1.5), stone=(6.7, 12.4)))
 
 dress("webbed_cavern",
@@ -75,13 +77,13 @@ dress("mine",
       # Props nobody mended.
       p("w/prop_beam", 9.5, 0.1, back=True, size=(0.75, 0.72, 0.8)), p("c/rooms_cave_fallen_beam", 14.5, 10.5, 30), p("w/loft_boards", 13.4, 9.6, 50, 0.9), p("chips", 13.7, 10.3, 0, 1.3),
       # The crew room.
-      p("w/notes_table", 23.5, 11.5), p("w/strongbox", 23.5, 11.45, 0, 0.8, 0.53, find="paybox"), p("w/strongbox_open", 23.5, 11.45, 0, 0.8, 0.53, find="paybox", after=True), p("w/loft_stool", 23.6, 12.4, 0, 1.1), p("w/coal_bin", 21.5, 12.45), many("w/hand_lantern", [(20.4, 11.6, 0, 1.2), (20.65, 12.0, 60, 1.2), (22.7, 11.3, 0, 1.2)]),
+      p("w/notes_table", 23.5, 11.5), p("w/strongbox", 23.5, 11.45, 0, 0.8, 0.53, find="paybox"), p("w/strongbox_open", 23.5, 11.45, 0, 0.8, 0.53, find="paybox", after=True), p("w/loft_stool", 23.6, 12.4, 0, 1.1), p("w/coal_bin", 21.5, 12.45), many("lantern_out", [(20.4, 11.6, 0, 1.2), (20.65, 12.0, 60, 1.2), (22.7, 11.3, 0, 1.2)]),
       p("w/boots", 20.4, 9.2, 80, 1.1), p("w/bucket", 19.6, 9.9), p("w/bowl_set", 21.3, 11.5, 30, 1.2),
       p("w/crate_c", 22.5, 4.5, 80), p("s/shovel", 22.2, 5.3, 160), p("w/rope_coil", 22.5, 4.5, 0, 1.2, 0.36),
       # The one vein they left.
       p("c/rooms_cave_crystals", 18.5, 2.4, 0, 0.9, find="vein"), p("c/rooms_cave_crystals", 18.5, 2.4, 0, 0.55, find="vein", after=True), p("chips", 18.0, 3.0, 0, 1.2, find="vein", after=True),
       scatter("mine", ["chips", "r/pebble"], 16),
-      lamps=[(23.2, 12.0, 1.4, EMBER, 2.4, 5.5), (5.6, 3.2, 1.6, EMBER, 1.0, 4.0), (18.5, 2.9, 0.9, (0.45, 0.75, 1.0), 1.6, 4.0), (10.6, 8.8, 1.5, EMBER, 1.2, 4.0)],
+      lamps=[(23.2, 12.0, 1.4, DIM, 2.4, 5.5), (5.6, 3.2, 1.6, DIM, 1.0, 4.0), (18.5, 2.9, 0.9, (0.45, 0.75, 1.0), 1.6, 4.0), (10.6, 8.8, 1.5, DIM, 1.2, 4.0)],
       finds=dict(look=(5.5, 2.7), paybox=(23.5, 11.6), cart=(10.5, 8.6), vein=(18.5, 2.7)), own=[(5, 2), (10, 8), (14, 10), (21, 12), (23, 11), (22, 4), (18, 2)])
 
 RING = [(-.5, -.2, 0), (-.32, .42, 70), (.45, .28, 120), (.42, -.33, 200), (0, -.52, 20), (.08, .55, 160)]
@@ -91,7 +93,7 @@ dress("cave_mouth",
       p("r/life_log_pile", 12.45, 3.5, 90, 0.56), p("c/rooms_forest_firewood", 11.5, 2.6, 20, 0.85, solid=False), many("s/scrap_bark", [(11.7, 4.3, 0, 1.6), (12.6, 4.5, 70, 1.5)]), p("w/basket_b", 11.6, 4.6, 0, 1.2),
       p("w/straw_bed_b", 10.6, 9.3, 8, 1.1, find="bed"), p("w/straw_bed_b", 10.6, 9.3, 8, (1.1, 0.5, 1.2), find="bed", after=True), p("r/life_leaf_drift", 10.5, 9.0, 10, 0.8), p("w/blanket_folded", 11.2, 9.1, 60, 1.1),
       # One hard winter.
-      p("c/rooms_desert_bones_b", 7.4, 1.6, 20, 1.0), p("c/rooms_desert_bones_a", 8.4, 2.4, 100, 0.9),
+      p("c/rooms_desert_bones_b", 5.9, 1.7, 20, 1.0), p("c/rooms_desert_bones_a", 8.4, 2.4, 100, 0.9),
       p("cairn", 5.5, 3.5, 0, 0.72, find="cairn"), p("cairn", 5.5, 3.5, 0, (0.72, 0.4, 0.8), find="cairn", after=True),
       # What the wind brings in.
       many("r/life_leaf_drift", [(3.2, 1.5, 0, 0.9), (2.6, 10.9, 180, 1.0), (5.6, 11.4, 170, 0.9), (4.2, 8.2, 60, 0.7)]), many("r/grass_low_a", [(1.4, 1.5, 0), (2.1, 2.2, 60, 0.9), (1.5, 10.6, 20), (2.4, 11.5, 90, 0.9), (1.2, 4.3, 10, 0.8)]), many("r/grass_low_b", [(2.9, 1.3, 30), (1.3, 9.6, 0, 0.9), (3.5, 11.5, 40, 0.9)]),
@@ -101,13 +103,13 @@ dress("cave_mouth",
 
 dress("rope_bridge",
       # The toll keeper's post.
-      p("w/notes_table", 9.5, 11.5, 0, 1.0), p("w/strongbox", 9.6, 11.45, 0, 0.75, 0.53, find="toll"), p("w/strongbox_open", 9.6, 11.45, 0, 0.75, 0.53, find="toll", after=True), p("w/loft_stool", 9.5, 12.35, 0, 1.1), p("w/hand_lantern", 8.6, 11.5, 0, 1.3), p("w/mug_a", 9.2, 11.6, 0, 1.5, 0.53), p("bedroll", 7.0, 12.4, 10),
+      p("w/notes_table", 9.5, 11.5, 0, 1.0), p("w/strongbox", 9.6, 11.45, 0, 0.75, 0.53, find="toll"), p("w/strongbox_open", 9.6, 11.45, 0, 0.75, 0.53, find="toll", after=True), p("w/loft_stool", 9.5, 12.35, 0, 1.1), p("lantern_out", 8.6, 11.5, 0, 1.3), p("w/mug_a", 9.2, 11.6, 0, 1.5, 0.53), p("bedroll", 7.0, 12.4, 10),
       p("scorch", 7.6, 10.6, 0, 0.8, 0.012), p("ash", 7.6, 10.6, 30, 0.8, 0.014), many("r/rock", [(7.6 + a * .8, 10.6 + b * .8, t, 0.6) for a, b, t in RING]), p("w/kettle", 8.3, 10.3),
       # For the next mending.
       p("w/crate_c", 6.5, 5.5, 90), p("w/rope_coil", 6.5, 5.4, 20, 1.5, 0.36, find="rope"), p("w/rope_coil", 6.9, 6.3, 80, 1.5, find="rope", after=True), many("w/loft_boards", [(7.9, 4.6, 10), (8.0, 4.9, 4, 1.0, 0.02), (7.95, 4.7, 16, 0.9, 0.17)]), p("w/rope_coil", 7.4, 5.7, 120, 1.3), p("w/tool_roll", 5.7, 6.3, 20, 1.3),
-      many("w/rope_coil", [(11.5, 6.68, 0, 1.0, 0.55), (11.5, 9.72, 0, 1.0, 0.55), (16.5, 6.7, 10, 1.0, 0.5)]), p("w/hand_lantern", 11.1, 7.1, 0, 1.3),
+      many("w/rope_coil", [(11.5, 6.68, 0, 1.0, 0.55), (11.5, 9.72, 0, 1.0, 0.55), (16.5, 6.7, 10, 1.0, 0.5)]), p("lantern_out", 11.1, 7.1, 0, 1.3),
       p("s/worn_path", 1.0, 7.6, 0, (1.0, 1, 1.5), 0.008, paint="sewer/film"), scatter("rope_bridge", ["chips", "r/pebble"], 16), many("r/rooms_glow_shroom_a", [(20.6, 10.4), (19.4, 3.5, 40)]),
-      lamps=[(8.7, 11.6, 1.2, EMBER, 2.4, 5.5), (11.2, 7.2, 1.2, EMBER, 1.6, 4.5), (6.8, 5.4, 1.4, EMBER, 0.8, 3.5), (20.4, 10.2, 0.6, GLOW, 0.8, 3.0)],
+      lamps=[(8.7, 11.6, 1.2, DIM, 2.4, 5.5), (11.2, 7.2, 1.2, DIM, 1.6, 4.5), (6.8, 5.4, 1.4, DIM, 0.8, 3.5), (20.4, 10.2, 0.6, GLOW, 0.8, 3.0)],
       finds=dict(look=(11.5, 6.8), toll=(9.5, 11.6), rope=(6.6, 5.6)), own=[(9, 11), (6, 5)])
 
 dress("squeeze",
@@ -119,5 +121,5 @@ dress("squeeze",
       p("scorch", 21.0, 4.3, 0, 0.9, 0.012), p("ash", 21.0, 4.3, 0, 0.9, 0.014), many("r/rock", [(21.0 + a * .8, 4.3 + b * .8, t, 0.6) for a, b, t in RING]), p("w/bottles_a", 22.6, 3.4, 0, 1.2), p("bedroll", 23.2, 7.6, 10), p("w/crate_c", 25.5, 7.5, 10), p("w/game_board", 25.5, 7.5, 0, 1.0, 0.36), p("w/loft_stool", 24.7, 8.2, 0, 1.1),
       many("bone_a", [(23.6, 2.5, 20), (24.1, 2.9, 100, 0.9)]), p("bone_b", 23.3, 2.9, 60), p("r/rooms_skull", 23.7, 2.9, 200), p("r/rooms_skull_ribs", 24.2, 2.4, 120),
       scatter("squeeze", ["chips", "r/pebble"], 14), many("r/rooms_glow_shroom_a", [(14.5, 9.5), (3.4, 5.6, 40)]),
-      lamps=[(21.2, 4.2, 1.3, EMBER, 1.6, 5.0), (14.4, 9.2, 0.7, GLOW, 1.0, 3.5), (4.6, 5.0, 1.3, DAY, 0.8, 3.5)],
+      lamps=[(21.2, 4.2, 1.3, EMBER, 2.2, 6.0), (14.4, 9.2, 0.7, GLOW, 1.0, 3.5), (4.6, 4.4, 1.6, DAY, 1.6, 5.5), (10.4, 5.0, 1.4, DAY, 0.9, 4.0)],
       finds=dict(look=(7.4, 5.5), pack=(4.4, 5.2), gap=(13.4, 6.7)), own=[(25, 7)])

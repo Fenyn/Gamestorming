@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Porter"
-Text = "The pass is for the sack. I am let through the gate so long as I am under it."
+Text = "I carried a trunk for a duke once. His name was so long, I had to put the trunk down till they'd finished saying it."
 
 [resource]
 script = ExtResource("1_seq")

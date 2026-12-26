@@ -11,12 +11,20 @@ public partial class SoundCue : StageCue
 
     public override bool Passing => true;
 
+    public override float FieldSeconds => (float)(Sound?.GetLength() ?? 0.0);
+
     public override Task Play(CutsceneSet set)
     {
+        PlayUnder(set);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Play the sound on a player of its own under <paramref name="host"/>.</summary>
+    public void PlayUnder(Node host)
+    {
         var player = new AudioStreamPlayer { Stream = Sound, Bus = "Effects" };
-        set.AddChild(player);
+        host.AddChild(player);
         player.Finished += player.QueueFree;
         player.Play();
-        return Task.CompletedTask;
     }
 }

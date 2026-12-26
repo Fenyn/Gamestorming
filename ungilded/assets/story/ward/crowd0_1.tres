@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Blind Man"
-Text = "Is it true there are statues of King Lanric up the hill? No one down here has been to look."
+Text = "Forty steps to the pump, sixty to the tavern."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Blind Man"
+Text = "It's the walk home from there I usually lose count of."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_crowd0_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

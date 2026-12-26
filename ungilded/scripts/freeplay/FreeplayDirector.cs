@@ -147,6 +147,8 @@ public partial class FreeplayDirector : Node3D
                 _combatFinished = true;
                 SetPauseAbandon(false);
                 Session.Run.PendingOutcome = result == BattleResult.Team1Wins;
+                Session.KeepHazards(_fightHazards);
+                _fightHazards = Array.Empty<Ungilded.Hazards.HazardSite>();
                 Session.Capture(); Save();
                 _combat.ShowRewards(CombatRewards(Session.Run.PendingOutcome == true));
             };

@@ -338,6 +338,7 @@ public partial class PrologueDirector
         try
         {
             await Dialogue.Play(sequence);
+            await PlayFieldEnd(sequence);
             if (_whiteOut is { } white) await white;
             await stage.PlayOutAsync();
         }

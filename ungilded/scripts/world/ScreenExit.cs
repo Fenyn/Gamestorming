@@ -64,6 +64,9 @@ public partial class ScreenExit : Area3D
 
     private bool _leaderInside;
 
+    /// <summary>True while the leader's body is inside the exit.</summary>
+    public bool LeaderInside => _leaderInside;
+
     public override void _Ready()
     {
         BodyEntered += OnBodyEntered;

@@ -27,8 +27,28 @@ public partial class EnemySpriteDefinition : Resource
     /// <see cref="StowTo"/> of <see cref="MoveAnimation"/>, counted from 0, and runs backwards when the walk ends.</summary>
     [Export] public StringName StowAnimation { get; set; } = "";
     [Export] public int StowTo { get; set; }
+    /// <summary>False for a body without weapons, which goes from the walk straight into <see cref="StowAnimation"/> backwards.</summary>
+    [Export] public bool StowPauses { get; set; } = true;
     /// <summary>Optional clip of the body standing with its weapons away, shown for a moment after a walk before they come out.</summary>
     [Export] public StringName StowedAnimation { get; set; } = "";
+
+    /// <summary>Optional walk with the weapons in hand, for a body in a fight. Its pictures keep the step of
+    /// <see cref="MoveAnimation"/>, and the weapons then stay out on every walk.</summary>
+    [Export] public StringName ReadyMoveAnimation { get; set; } = "";
+    /// <summary>Non-looping clip from the idle into <see cref="ReadyMoveAnimation"/>, used as <see cref="StowAnimation"/> is.</summary>
+    [Export] public StringName ReadyLinkAnimation { get; set; } = "";
+    /// <summary>Optional idle in a fight with the weapons away, or with empty hands for a body that has no place for its weapon.</summary>
+    [Export] public StringName AwayAnimation { get; set; } = "";
+    /// <summary>Optional walk that goes with <see cref="AwayAnimation"/>. Empty uses <see cref="MoveAnimation"/>.</summary>
+    [Export] public StringName AwayMoveAnimation { get; set; } = "";
+    /// <summary>Optional idle after the main weapon is gone from the body. What the other hand holds stays in it.</summary>
+    [Export] public StringName LostAnimation { get; set; } = "";
+    /// <summary>Optional walk that goes with <see cref="LostAnimation"/>.</summary>
+    [Export] public StringName LostMoveAnimation { get; set; } = "";
+    /// <summary>Optional idle with the main weapon gone and no weapon or shield in the other hand. Empty uses <see cref="LostAnimation"/>.</summary>
+    [Export] public StringName BareAnimation { get; set; } = "";
+    /// <summary>Optional walk that goes with <see cref="BareAnimation"/>.</summary>
+    [Export] public StringName BareMoveAnimation { get; set; } = "";
 
     /// <summary>Ending of the walk, stow and stowed clips drawn with a torch arm raised, such as walk_torch.</summary>
     private const string TorchSuffix = "_torch";
@@ -36,9 +56,16 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary><paramref name="clip"/> drawn with a torch arm raised, or the clip itself where the art has none.</summary>
     public StringName TorchClip(StringName clip)
         => !clip.IsEmpty && ViewClip(clip, TorchSuffix) is var torch && Frames?.HasAnimation(torch) == true ? torch : clip;
+    /// <summary>Ending of the idle, <see cref="ReadyMoveAnimation"/> and <see cref="ReadyLinkAnimation"/> clips drawn without the shield or second weapon.</summary>
+    [Export] public string OffHandEmptySuffix { get; set; } = "_offlost";
+    /// <summary>The same clip with nothing in the off hand, or the clip itself without that art.</summary>
+    public StringName OffHandEmptyClip(StringName clip)
+        => !clip.IsEmpty && ViewClip(clip, OffHandEmptySuffix) is var empty && Frames?.HasAnimation(empty) == true ? empty : clip;
     /// <summary>Optional idle and walk with the weapons put away, for a body outside combat. Missing art uses
     /// the idle and move clips.</summary>
     [Export] public StringName EaseIdleAnimation { get; set; } = "";
+    /// <summary>Optional clip between the last step at ease and <see cref="EaseIdleAnimation"/>. It does not loop.</summary>
+    [Export] public StringName EaseSettleAnimation { get; set; } = "";
     [Export] public StringName EaseMoveAnimation { get; set; } = "";
     /// <summary>Optional run with the weapons put away. Missing art plays the walk faster.</summary>
     [Export] public StringName EaseRunAnimation { get; set; } = "";

@@ -29,7 +29,8 @@ public static class TreeWalls
     /// it a wall keeps the slope of the ground it stands on, which lies <paramref name="wallHeight"/> under its top, and a
     /// wall that holds an object is that object on open ground, with no tree. Water rises to its drawn surface.</param>
     /// <param name="board">The board inside <paramref name="layout"/>, with the halo round it.</param>
-    public static List<(int X, int Y)> Convert(MapLayout layout, TileRect board, TileRect? field = null, int wallHeight = 0)
+    /// <param name="closed">The ground of a closed exit, or null for the room's own.</param>
+    public static List<(int X, int Y)> Convert(MapLayout layout, TileRect board, TileRect? field = null, int wallHeight = 0, SurfaceType? closed = null)
     {
         var spots = new List<(int X, int Y)>();
 
@@ -47,6 +48,14 @@ public static class TreeWalls
                     layout.SetCornerHeights(x, y, new TileCornerHeights { NW = top.NW - wallHeight, NE = top.NE - wallHeight, SE = top.SE - wallHeight, SW = top.SW - wallHeight });
                     if (layout.Holds(x, y, SquareFeature.Object)) layout.SetTile(x, y, TileRole.Ground);
                     else spots.Add((x, y));
+                    continue;
+                }
+
+                // A closed exit is open ground that the props of ClosedExits fill.
+                if (layout.Holds(x, y, SquareFeature.ClosedExit))
+                {
+                    layout.SetCornerHeights(x, y, TileCornerHeights.Flat(layout.GetCornerHeights(x, y).MinHeight - wallHeight));
+                    if (closed is { } ground) layout.SetSurface(x, y, ground);
                     continue;
                 }
 

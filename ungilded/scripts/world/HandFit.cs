@@ -1,0 +1,52 @@
+using System;
+using System.Linq;
+using Godot;
+using Ungilded.Story.Cutscene;
+
+namespace Ungilded.World;
+
+/// <summary>A point of the map that someone's drawn hands rest on. A picture is flat and always faces the camera, so its hands slide off a
+/// model as the view changes. While one of <see cref="Clips"/> plays, the figure stands where <see cref="Pixel"/> meets this point on screen.</summary>
+public partial class HandFit : Node3D
+{
+    [Export] public StringName PersonId { get; set; } = "";
+    [Export] public StringName[] Clips { get; set; } = Array.Empty<StringName>();
+
+    /// <summary>The pixel of the picture that lies on this point, from the top left, unflipped.</summary>
+    [Export] public Vector2I Pixel { get; set; }
+
+    /// <summary>Seconds the figure takes to its place, and back to its own.</summary>
+    [Export] public float Seconds { get; set; } = 0.35f;
+
+    private const int BeforeTheTools = 900;
+
+    private WardPerson? _owner;
+    private float _share;
+    private Vector3 _shift;
+
+    public override void _Ready() => ProcessPriority = BeforeTheTools;
+
+    public override void _Process(double delta)
+    {
+        if (!IsInstanceValid(_owner))
+            _owner = GetTree().GetNodesInGroup(WardPerson.Group).OfType<WardPerson>().FirstOrDefault(p => p.PersonId == PersonId);
+        if (_owner?.Actor is not { } actor || GetViewport()?.GetCamera3D() is not { } camera) return;
+        bool rests = Clips.Contains(actor.Sprite.DrawnClip);
+        if (!rests && _share == 0f) return;
+        _share = Mathf.MoveToward(_share, rests ? 1f : 0f, (float)delta / Mathf.Max(Seconds, 0.01f));
+        if (rests) _shift = ShiftFor(actor, camera);
+        actor.Position = _shift * Mathf.SmoothStep(0f, 1f, _share);
+    }
+
+    /// <summary>Metres along the floor that bring the pixel onto the line from the camera through this point.</summary>
+    private Vector3 ShiftFor(CutsceneActor actor, Camera3D camera)
+    {
+        var basis = camera.GlobalBasis;
+        var from = camera.GlobalPosition;
+        var drawn = _owner!.GlobalPosition + actor.Sprite.PointOf(Pixel);
+        var view = GlobalPosition - from;
+        var gap = from + view * ((drawn - from).Dot(basis.Z) / view.Dot(basis.Z)) - drawn;
+        var away = (-basis.Z with { Y = 0f }).Normalized();
+        return basis.X * gap.Dot(basis.X) + away * (gap.Dot(basis.Y) / Mathf.Max(basis.Z.Y, 0.1f));
+    }
+}

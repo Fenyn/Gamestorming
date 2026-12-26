@@ -168,7 +168,7 @@ public partial class FieldSegment
         if (trigger != TalkTrigger || _talk is not { } talk) return null;
         if (talk.Person is { } person && Walker != null && (person.Actor != null || !talk.Entry.StartsByItself))
         {
-            person.TalkTo(Walker.GlobalPosition);
+            if (!talk.Entry.Overheard) person.TalkTo(Walker.GlobalPosition);
             Walker.Face(new Vector2(person.GlobalPosition.X - Walker.GlobalPosition.X, person.GlobalPosition.Z - Walker.GlobalPosition.Z));
         }
         return talk.Entry;
@@ -177,8 +177,11 @@ public partial class FieldSegment
     public void EndTalk()
     {
         CloseView();
-        if (_talk?.Person is { } person && IsInstanceValid(person)) person.TalkOver();
+        _runs.Clear();
+        foreach (var person in _people.Values.Where(IsInstanceValid)) person.TalkOver();
         _talk = null;
+        // Before anyone sets out for home from the place where the moment wants them.
+        if (_moments.FirstOrDefault(moment => moment.IsOn(State)) is { } next && next != _moment) RunMoment(atOnce: false);
     }
 
     /// <summary>The one talked to, for the dialogue camera. A thing does not widen the view.</summary>
@@ -190,7 +193,9 @@ public partial class FieldSegment
     /// <summary>Count a step as done. What it swaps changes at once; the rest follows once the party is free (<see cref="SettleSteps"/>).</summary>
     public void MarkStep(string step)
     {
-        if (State.MarkStep(step)) ShowSwaps();
+        if (!State.MarkStep(step)) return;
+        ShowSwaps();
+        GiveLantern();
     }
 
     private void ShowSwaps()

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Drinker"
-Text = "Last week the crier told of three wolves beyond the walls. Today he called them a ravening horde."
+Text = "Last month the crier told of three wolves beyond the walls. Today he called them a ravening horde."
 
 [resource]
 script = ExtResource("1_seq")

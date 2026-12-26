@@ -63,7 +63,7 @@ public partial class FieldSegment
         LightTorches();
         ShadeRoamers();
         if (from != "" && from != screenId) TurnForRoom(screenId);
-        CutForRoom(screenId);
+        CutForRoom(screenId, atOnce: !tween);
         SetRoomView();
         if (from == "" || from == screenId) return;
         ActiveRoomChanged?.Invoke(from, screenId);

@@ -183,15 +183,15 @@ public static class TerrainMeshBuilder
         foreach (var (key, buffer) in ctx.Palette.Buffers)
         {
             if (buffer.IsEmpty) continue;
-            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, options.WaterFlow, options.Field));
+            buffer.AppendTo(visual, MaterialFor(ctx.Theme, key, bakedGround, options.WaterFlow, options.Field, ctx.Layout.RoomId != null));
             yield return visual.GetSurfaceCount();
         }
     }
 
-    private static Material MaterialFor(MapThemeDefinition theme, PaletteKey key, Material? bakedGround, Vector2 waterFlow, bool field) => key.Kind switch
+    private static Material MaterialFor(MapThemeDefinition theme, PaletteKey key, Material? bakedGround, Vector2 waterFlow, bool field, bool waded) => key.Kind switch
     {
         FaceKind.Top when key.Surface != SurfaceType.Water && bakedGround != null => bakedGround,
-        FaceKind.Top => MapMaterials.Top(theme, key.Surface, waterFlow, field),
+        FaceKind.Top => MapMaterials.Top(theme, key.Surface, waterFlow, field, waded),
         FaceKind.Wall => MapMaterials.Wall(theme, key.Surface),
         FaceKind.RockStep => MapMaterials.FadingWall(MapMaterials.Wall(theme, key.Surface), MapMaterials.ToGodot(theme.VoidColor ?? default)),
         FaceKind.Void when theme.VoidColor is { } dark => MapMaterials.Void(dark),

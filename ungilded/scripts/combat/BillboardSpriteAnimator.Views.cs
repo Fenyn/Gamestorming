@@ -22,6 +22,8 @@ public partial class BillboardSpriteAnimator
     private int _view = 2;
     private bool _viewLeft;
     private bool _running;
+    /// <summary>True from the last step at ease to the end of the settling clip.</summary>
+    private bool _settles;
 
     /// <summary>The creature clip now drawn.</summary>
     public StringName? DrawnClip => _enemyAnimation.Animation;
@@ -139,6 +141,7 @@ public partial class BillboardSpriteAnimator
         _running = running;
         if (moving) _heldPose = "";
         bool wasMoving = _moving;
+        _settles = !moving && (_settles || wasMoving && ViewsActive);
         SetMoving(moving);
         if (gaitChanged && wasMoving && moving && ViewsActive) PlayEnemyAnimation(ViewClip(_enemyDefinition!));
         bool runs = art is { EaseViews: true } ? Gait(art) == art.EaseRunAnimation : running;
@@ -155,8 +158,15 @@ public partial class BillboardSpriteAnimator
             if (definition.Frames?.HasAnimation(held) == true) return held;
             if (definition.Frames?.HasAnimation(_heldPose) == true) return _heldPose;
         }
-        return (_moving ? Drawn(definition, Gait(definition)) : null)
+        return (_moving ? Drawn(definition, Gait(definition)) : _settles ? Drawn(definition, definition.EaseSettleAnimation) : null)
             ?? Drawn(definition, definition.EaseIdleAnimation) ?? definition.IdleAnimation;
+    }
+
+    private void EndSettle()
+    {
+        if (!_settles || _enemyActing || _enemyAnimation.Playing) return;
+        _settles = false;
+        PlayEnemyAnimation(StanceClip(_enemyDefinition!));
     }
 
     /// <summary>The walk or the run. Art with only one of them plays it for both.</summary>

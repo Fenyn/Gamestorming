@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/HazardSpot.cs" id="spot"]
+[ext_resource type="Script" path="res://scripts/hazards/HazardMark.cs" id="mark"]
+[ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="glow"]
+
+[node name="Spot" type="Area3D" node_paths=PackedStringArray("Shape", "Mark")]
+script = ExtResource("spot")
+Shape = NodePath("Shape")
+Mark = NodePath("Mark")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Mark" type="Node3D" parent="."]
+script = ExtResource("mark")
+TileShader = ExtResource("glow")

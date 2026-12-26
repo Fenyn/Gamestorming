@@ -19,7 +19,7 @@ void vertex() {
 }
 
 void fragment() {
-    if (cutaway_removes(world_pos, world_normal)) {
+    if (cutaway_removes(world_pos, world_normal, VERTEX, INV_VIEW_MATRIX, FRAGCOORD.xy, IN_SHADOW_PASS)) {
         discard;
     }
     ALBEDO = look_halo_apply(overlay_color.rgb, world_pos);

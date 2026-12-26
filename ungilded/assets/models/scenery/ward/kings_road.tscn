@@ -1,73 +1,85 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/kings_road.res" id="1_saa6i"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/handcart.res" id="2_644qr"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="3_3flbl"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_b.res" id="4_1v0ud"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="5_inbgv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="6_3qg5n"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="7_aodnk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/street_lamp.res" id="8_8kwg5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_5a.res" id="9_d51pw"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_5b.res" id="10_hxr4j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/kings_road.res" id="1_3flbl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/handcart.res" id="2_1v0ud"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="3_inbgv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_b.res" id="4_3qg5n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="5_aodnk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="6_8kwg5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="7_d51pw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/street_lamp.res" id="8_hxr4j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_5a.res" id="9_p5ur3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/washing_line_5b.res" id="10_1fmb0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/high_town.res" id="11_xyb71"]
+[ext_resource type="QuadMesh" path="res://assets/models/scenery/ward/high_sky.res" id="12_j4pds"]
 
-[node name="KingsRoad" type="Node3D" unique_id=839788187]
+[node name="KingsRoad" type="Node3D" unique_id=630956150]
 
-[node name="road" type="MeshInstance3D" parent="." unique_id=2102396508]
+[node name="road" type="MeshInstance3D" parent="." unique_id=2025761759]
 unique_name_in_owner = true
-mesh = ExtResource("1_saa6i")
+mesh = ExtResource("1_3flbl")
 
-[node name="handcart_1" type="MeshInstance3D" parent="." unique_id=1594277087]
+[node name="handcart_1" type="MeshInstance3D" parent="." unique_id=572769843]
 unique_name_in_owner = true
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 20.35, 2.7, -5.9)
-mesh = ExtResource("2_644qr")
+mesh = ExtResource("2_1v0ud")
 
-[node name="barrel_a_2" type="MeshInstance3D" parent="." unique_id=1368321151]
+[node name="barrel_a_2" type="MeshInstance3D" parent="." unique_id=1294909541]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 2.7, -5.2)
-mesh = ExtResource("3_3flbl")
+mesh = ExtResource("3_inbgv")
 
-[node name="barrel_b_3" type="MeshInstance3D" parent="." unique_id=1084518885]
+[node name="barrel_b_3" type="MeshInstance3D" parent="." unique_id=1277719250]
 unique_name_in_owner = true
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 26.1, 2.7, -5.95)
-mesh = ExtResource("4_1v0ud")
+mesh = ExtResource("4_3qg5n")
 
-[node name="crate_a_4" type="MeshInstance3D" parent="." unique_id=632797076]
+[node name="crate_a_4" type="MeshInstance3D" parent="." unique_id=557013564]
 unique_name_in_owner = true
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 25.5, 2.7, -6.2)
-mesh = ExtResource("5_inbgv")
+mesh = ExtResource("5_aodnk")
 
-[node name="sack_a_5" type="MeshInstance3D" parent="." unique_id=1460318664]
+[node name="sack_a_5" type="MeshInstance3D" parent="." unique_id=260634421]
 unique_name_in_owner = true
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 20, 1.5, -0.8)
-mesh = ExtResource("6_3qg5n")
+mesh = ExtResource("6_8kwg5")
 
-[node name="sack_b_6" type="MeshInstance3D" parent="." unique_id=2111059777]
+[node name="sack_b_6" type="MeshInstance3D" parent="." unique_id=918806468]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 3.9, -12.3)
-mesh = ExtResource("7_aodnk")
+mesh = ExtResource("7_d51pw")
 
-[node name="barrel_a_7" type="MeshInstance3D" parent="." unique_id=1673677766]
+[node name="barrel_a_7" type="MeshInstance3D" parent="." unique_id=207664426]
 unique_name_in_owner = true
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 19.2, 3.9, -12.9)
-mesh = ExtResource("3_3flbl")
+mesh = ExtResource("3_inbgv")
 
-[node name="street_lamp_8" type="MeshInstance3D" parent="." unique_id=1104235586]
+[node name="street_lamp_8" type="MeshInstance3D" parent="." unique_id=1787180233]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 2.7, -4.95)
-mesh = ExtResource("8_8kwg5")
+mesh = ExtResource("8_hxr4j")
 
-[node name="street_lamp_9" type="MeshInstance3D" parent="." unique_id=1632662287]
+[node name="street_lamp_9" type="MeshInstance3D" parent="." unique_id=1356960730]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.9, 3.9, -11.7)
-mesh = ExtResource("8_8kwg5")
+mesh = ExtResource("8_hxr4j")
 
-[node name="washing_line_5a_10" type="MeshInstance3D" parent="." unique_id=1847229001]
+[node name="washing_line_5a_10" type="MeshInstance3D" parent="." unique_id=1934292326]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 11.6, -6.4)
-mesh = ExtResource("9_d51pw")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 13.4, -6.4)
+mesh = ExtResource("9_p5ur3")
 
-[node name="washing_line_5b_11" type="MeshInstance3D" parent="." unique_id=1194197773]
+[node name="washing_line_5b_11" type="MeshInstance3D" parent="." unique_id=858590246]
 unique_name_in_owner = true
 transform = Transform3D(-0.24192187, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, -0.24192187, 19.3, 9.2, -8.6)
-mesh = ExtResource("10_hxr4j")
+mesh = ExtResource("10_1fmb0")
+
+[node name="high_town" type="MeshInstance3D" parent="." unique_id=1814156028]
+unique_name_in_owner = true
+cast_shadow = 0
+mesh = ExtResource("11_xyb71")
+
+[node name="high_sky" type="MeshInstance3D" parent="." unique_id=2133611597]
+unique_name_in_owner = true
+cast_shadow = 0
+mesh = ExtResource("12_j4pds")

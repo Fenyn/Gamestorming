@@ -167,17 +167,20 @@ public partial class FieldSegment : Node3D
     public override void _Process(double delta)
     {
         KeepOpenLantern();
+        KeepRuns();
         if (_leader == null) return;
         KeepTints();
         if (_moving)
         {
             // Behind the black after a door, so that nothing fades once the picture is back.
             FadeOverhead(delta);
+            KeepHouses();
             return;
         }
-        Stage.Cutaway?.SetFigures(Figures().Concat(PackFigures()));
+        Stage.Cutaway?.SetFigures(Figures().Concat(PackFigures()), Figures().Count());
         KeepPartyInView();
         FadeOverhead(delta);
+        KeepHouses();
         var room = Plan.RoomAt(GridSpace.WorldToGrid(_leader.GlobalPosition));
         if (room != null && room != ActiveScreen) SetActiveRoom(room, true);
         else if (!_everyRoom) CutForSight(arrive: false, delta);

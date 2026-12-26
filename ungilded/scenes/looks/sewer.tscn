@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bq4q8f4qv2bxl" path="res://assets/sprites/decor/sewer/grate.png" id="tex_grate"]
 [ext_resource type="Texture2D" uid="uid://b27bookev20gu" path="res://assets/sprites/decor/sewer/puddle_large.png" id="tex_puddle_large"]
 [ext_resource type="Texture2D" uid="uid://cg17l7qb8prb0" path="res://assets/sprites/decor/sewer/puddle_small.png" id="tex_puddle_small"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/sewer/pipe_wet.png" id="tex_pipe_wet"]
 [ext_resource type="Texture2D" uid="uid://o53cmtrim28n" path="res://assets/sprites/decor/sewer/rubble_pile.png" id="tex_rubble"]
 [ext_resource type="PackedScene" path="res://assets/models/props/chest_open.glb" id="chest_open_model"]
 [ext_resource type="Script" path="res://scripts/props/BodyItem.cs" id="body_item"]
@@ -114,9 +115,9 @@ shader_parameter/grain_fps = 8.0
 
 [sub_resource type="Resource" id="pipe_puddle"]
 script = ExtResource("decor")
-Texture = ExtResource("tex_puddle_large")
-Tint = Color(0.55, 0.6, 0.4, 0.7)
-Size = 0.8
+Texture = ExtResource("tex_pipe_wet")
+Tint = Color(1, 1, 1, 0.62)
+Size = 1.05
 Flat = true
 Wet = true
 

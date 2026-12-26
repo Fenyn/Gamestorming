@@ -35,6 +35,8 @@ public partial class PrologueDirector
             bool known = World.StepCounted(talk.Marks);
             stage.MarkStep(talk.Marks);
             bool beats = !known && talk.Marks.Length > 0 && Enumerable.Range(field + 1, end - field - 1).Any(i => Beats[i].Trigger == talk.Marks && !played.Contains(i));
+            // The last cue of a talk can leave the screen black. A beat that follows clears it itself.
+            if (!beats && !Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
             return beats && await PlayTrigger(stage, talk.Marks, field, end, played);
         }
         finally

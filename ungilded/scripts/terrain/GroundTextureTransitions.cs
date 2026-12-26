@@ -17,8 +17,8 @@ internal static class GroundTextureTransitions
         using var original = (Image)atlas.Duplicate();
         int w = layout.Width, h = layout.Height;
         var neighbors = new List<(int Dx, int Dy, int X, int Y, int Priority, Image? Field)>();
-        Span<float> coverage = stackalloc float[5];
-        Span<int> donor = stackalloc int[5];
+        Span<float> coverage = stackalloc float[6];
+        Span<int> donor = stackalloc int[6];
         for (int y = 0; y < h; y++)
         for (int x = 0; x < w; x++)
         {
@@ -57,7 +57,7 @@ internal static class GroundTextureTransitions
                     if (weight > 0) donor[n.Priority] = i;
                 }
                 Color color = original.GetPixel(gx, gy);
-                for (int p = priority + 1; p <= 4; p++)
+                for (int p = priority + 1; p <= 5; p++)
                 {
                     if (coverage[p] <= threshold || donor[p] < 0) continue;
                     var n = neighbors[donor[p]];
@@ -71,7 +71,7 @@ internal static class GroundTextureTransitions
 
     private static int Priority(SurfaceType surface) => surface switch
     {
-        SurfaceType.Grass => 4, SurfaceType.Dirt => 3,
+        SurfaceType.Grass => 5, SurfaceType.Sand => 4, SurfaceType.Dirt => 3,
         SurfaceType.Mud => 2, SurfaceType.Stone => 1, _ => 0
     };
 

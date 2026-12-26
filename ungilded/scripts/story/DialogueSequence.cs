@@ -33,7 +33,7 @@ public partial class DialogueSequence : Resource
     /// <summary>Puts the lines in the small cinema box at a place on the screen. Empty keeps the normal box.</summary>
     [Export] public TextPlacement? TextPlace { get; set; }
 
-    /// <summary>Staging on the cutscene set after the last line, with the dialogue box closed.</summary>
+    /// <summary>Staging on the cutscene set or the field after the last line, with the dialogue box closed.</summary>
     [Export] public Array<Cutscene.StageCue> EndCues { get; set; } = new();
 
     /// <summary>Seconds the set takes to go to black after the last cue. Zero uses the director's own.</summary>

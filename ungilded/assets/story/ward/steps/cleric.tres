@@ -10,6 +10,7 @@ script = ExtResource("2_entry")
 After = "ward_2_father"
 Sequence = ExtResource("ward_3_cleric")
 Marks = "ward_3_cleric"
+Overheard = true
 Bars = true
 With = &"cleric"
 

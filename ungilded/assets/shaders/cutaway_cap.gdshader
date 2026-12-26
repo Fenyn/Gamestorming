@@ -6,6 +6,8 @@
 // where the cut ends: along cap edges that meet floor, the dark beyond, or a standing wall. Caps
 // that run on into a neighbouring cap (even a step higher, along a rising passage) join without
 // an edge, so a run of cut wall has one top.
+//
+// In the open room every stub keeps its cap: the wall over it hides it where it stands.
 shader_type spatial;
 render_mode cull_back;
 
@@ -70,6 +72,9 @@ bool cap_continues(vec2 xz, vec2 offset, float own) {
 void fragment() {
     float own = cutaway_limit(world_pos.xz);
     if (own > 1e5 && !always_drawn) {
+        discard;
+    }
+    if (always_drawn && cutaway_removes(world_pos, vec3(0.0), VERTEX, INV_VIEW_MATRIX, FRAGCOORD.xy, IN_SHADOW_PASS)) {
         discard;
     }
     vec2 cell = fract(world_pos.xz - cutaway_rect.xy);

@@ -169,6 +169,7 @@ public partial class CombatScene
         _projector.Finish();
         bool won = result == PF2e.Core.BattleResult.Team1Wins;
         Audio.SoundBoard.Instance?.EndFight(won);
+        if (won) foreach (var hero in Heroes()) hero.SheatheWeapons();
         if (ResultBannerEnabled && (won ? VictoryBannerEnabled : DefeatBannerEnabled))
             _victoryBanner.ShowResult(text, color, new CombatResultsView
             {

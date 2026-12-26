@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Stallkeeper"
-Text = "Three coppers for a sound turnip. One for the other kind."
+Text = "Three coppers for a good turnip, one for a soft one."
 
 [resource]
 script = ExtResource("1_seq")

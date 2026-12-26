@@ -12,7 +12,7 @@ ROOT = HERE.parents[2]
 OUT = ROOT / "assets/rooms"
 SIZES = json.loads((HERE / "sizes.json").read_text())
 FOLDERS = {"w": "scenery/ward/", "s": "scenery/sewer/", "r": "scenery/", "c": "room_cuts/", "t": "scenery/story/", "": "scenery/rooms/"}
-FILMS = ("moss_", "stain", "crack_", "dust", "ash", "gap", "scorch", "tideline", "rust_run", "ice_", "dug", "s/foam", "s/web", "s/worn", "s/rag_crumbs", "s/scrap", "s/grease",
+FILMS = ("moss_", "stain", "crack_", "dust", "ash", "gap", "scorch", "tideline", "rust_run", "ice_", "dug", "mural", "prints", "carpet", "s/foam", "s/web", "s/worn", "s/rag_crumbs", "s/scrap", "s/grease",
          "s/tally", "s/lime_floor", "s/lime_wall", "s/lye", "s/drag", "w/puddle", "w/mud_track", "w/paving", "w/grime", "r/life_ruts", "r/life_lily", "r/life_foam", "r/life_road_grass", "r/rooms_drift", "w/rug")
 SOFT = ("r/life_rush", "r/life_reed", "r/life_iris", "r/life_fern", "r/life_nettle", "r/bush_low", "r/grass", "r/life_bramble", "c/rooms_swamp_reed", "c/rooms_swamp_fern", "tuft", "dead_weed")
 SOLID_HIGH, SOLID_WIDE = 0.42, 0.5
@@ -102,6 +102,7 @@ def check(key, data, pieces, finds):
         room, side = Room(data, mirrored), " mirrored" if mirrored else ""
         for piece in pieces:
             at = place(piece, room, mirrored, room.h)
+            if room.at(math.floor(at[0] + .1 * math.sin(math.radians(at[2]))), math.floor(at[1] + .1 * math.cos(math.radians(at[2])))) == "#": bad.append(f"{piece['model']} at {at[0]:.1f},{at[1]:.1f}{side} is inside a wall")
             for q in covers(piece, *at):
                 if room.walk(*q): bad.append(f"{piece['model']} at {at[0]:.1f},{at[1]:.1f}{side} stands on open square {q} '{room.at(*q)}'")
         for name, spot in finds.items():

@@ -33,12 +33,33 @@ public partial class PrologueDirector
             if (cue.Delay > 0f) PlayFieldCueLater(cue, sequence);
             else PlayFieldCue(cue, cast, sequence);
         }
-        float wait = line.StageCues.Where(c => c.Wait && c.SecondsOn(cast) > 0f).Select(c => c.Delay + c.SecondsOn(cast)).DefaultIfEmpty(0f).Max();
-        if (wait > 0f) await Pause(wait);
+        await WaitForCues(line.StageCues, cast);
         if (!line.IsNarration) cast.Hop(line.Speaker);
     }
 
-    /// <summary>The white a cue is bringing up, or null.</summary>
+    private async Task WaitForCues(IEnumerable<StageCue> cues, IFieldCast cast)
+    {
+        float wait = cues.Where(c => c.Wait && c.SecondsOn(cast) > 0f).Select(c => c.Delay + c.SecondsOn(cast)).DefaultIfEmpty(0f).Max();
+        if (wait > 0f) await Pause(wait);
+        if (cues.OfType<StillCue>().FirstOrDefault() is not { } still) return;
+        for (double waited = 0; waited < still.AtMost && IsInstanceValid(this) && LiveField?.Cast == cast && (!cast.Settled || _fieldDelayed.Count > 0); waited += GetProcessDeltaTime())
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    /// <summary>Play the cues <paramref name="sequence"/> has after its last line, with the dialogue box closed.</summary>
+    private async Task PlayFieldEnd(DialogueSequence sequence)
+    {
+        if (sequence.EndCues.Count == 0 || LiveField?.Cast is not { } cast) return;
+        FlushFieldCues();
+        foreach (var cue in sequence.EndCues)
+        {
+            if (cue.Delay > 0f) PlayFieldCueLater(cue, sequence);
+            else PlayFieldCue(cue, cast, sequence);
+        }
+        await WaitForCues(sequence.EndCues, cast);
+    }
+
+    /// <summary>The colour a cue is bringing up over the screen, or null.</summary>
     private Task? _whiteOut;
 
     private void PlayFieldCue(StageCue cue, IFieldCast cast, DialogueSequence sequence)
@@ -47,6 +68,11 @@ public partial class PrologueDirector
         {
             Fade.Tint(white.Color);
             _whiteOut = Fade.FadeIn(white.Seconds);
+            return;
+        }
+        if (cue is SoundCue sound)
+        {
+            sound.PlayUnder(this);
             return;
         }
         if (!cue.PlayOnField(cast)) LogSkippedCues(sequence);

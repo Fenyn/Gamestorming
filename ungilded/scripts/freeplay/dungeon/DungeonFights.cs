@@ -73,7 +73,10 @@ public static class DungeonFights
         var dungeon = run.Dungeon!;
         var foes = dungeon.Here.Foes.Select(name => Find(data, name)).OfType<EnemyDefinition>().ToArray();
         if (foes.Length == 0) throw new InvalidOperationException("The room has no monsters.");
-        var steps = RoomWalk.Steps(layout, dungeon.FightAt);
+        // Nobody starts on a trap or in a column.
+        var shut = (dungeon.Here.Hazards ?? new()).Where(hazard => !hazard.Done && hazard.Find().Spring != PF2e.Hazards.HazardSpring.Flame)
+            .SelectMany(hazard => hazard.Tiles).Where(at => at != dungeon.FightAt).ToHashSet();
+        var steps = RoomWalk.Steps(layout, shut, dungeon.FightAt);
         var near = steps.OrderBy(pair => pair.Value).ThenBy(pair => pair.Key.y).ThenBy(pair => pair.Key.x).Select(pair => pair.Key).ToList();
         var allies = near.Take(party.Count).ToList();
         if (allies.Count == 0) allies.Add(dungeon.FightAt);

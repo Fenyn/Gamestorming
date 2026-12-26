@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hazards/HazardBoardView.cs" id="view"]
+[ext_resource type="Resource" path="res://scenes/hazards/hazard_library.tres" id="lib"]
+
+[node name="RoomHazards" type="Node3D"]
+script = ExtResource("view")
+Library = ExtResource("lib")

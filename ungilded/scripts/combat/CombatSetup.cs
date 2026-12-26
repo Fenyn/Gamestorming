@@ -51,6 +51,9 @@ public sealed record CombatSetup
     /// <summary>The finds of the room the fight is in that show as used up.</summary>
     public IReadOnlyCollection<string> UsedFinds { get; init; } = System.Array.Empty<string>();
 
+    /// <summary>The hazards of the room. Core marks what becomes of them.</summary>
+    public IReadOnlyList<Ungilded.Hazards.HazardSite> Hazards { get; init; } = Array.Empty<Ungilded.Hazards.HazardSite>();
+
     /// <summary>How carefully the units in <see cref="Allies"/> fight.</summary>
     public AllyAiRules AllyAi { get; init; } = AllyAiRules.Default;
 
@@ -195,7 +198,8 @@ public sealed record CombatSetup
     }
 
     /// <summary>In-bounds tiles are all standable on a flat board; a layout also has to call it walkable.</summary>
-    private bool IsStandable(PF2eVec p) => (Layout == null || Layout.IsWalkable(p.x, p.y)) && !Braziers.Contains(p);
+    private bool IsStandable(PF2eVec p) => (Layout == null || Layout.IsWalkable(p.x, p.y)) && !Braziers.Contains(p)
+        && !Hazards.Any(site => site.Hazard is { Spent: false } hazard && hazard.Kind.Spring != PF2e.Hazards.HazardSpring.Flame && hazard.Tiles.Contains(p));
 
     private string? FootprintProblem(PF2eVec anchor, int width, HashSet<PF2eVec> occupied)
     {

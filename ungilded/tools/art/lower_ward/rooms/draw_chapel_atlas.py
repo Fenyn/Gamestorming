@@ -117,14 +117,37 @@ def glass(lost, rags=()):
             pic.putpixel((u, v), c)
     return pic
 lay("glass_a", glass({(2, 0, 0), (5, True, 9)}, {(-3, 2, 0)}), (320, 384), GLASS)
-lay("glass_b", glass({(0, 0, 0), (1, 0, 0), (0, -1, 0), (-2, 1, 0), (3, -3, 0), (2, -3, 0), (6, True, 9), (2, False, 9), (-1, -1, 0)}, {(-1, 2, 0), (1, -2, 0), (3, False, 9)}), (360, 384), GLASS)
+lay("glass_b", glass({(0, 0, 0), (1, 0, 0), (0, -1, 0), (1, -1, 0), (2, -2, 0), (2, -1, 0), (4, -4, 0), (4, False, 9), (5, False, 9), (-2, 1, 0), (3, -3, 0), (2, -3, 0), (6, True, 9), (2, False, 9), (-1, -1, 0)}, {(-1, 2, 0), (1, -2, 0), (3, False, 9)}), (360, 384), GLASS)
+# c: most of it is out. Grey sky stands where the panes were, with the lead bent and shards left at the edge and the top.
+SKY_GREY = tuple(bytes.fromhex("8b949a")) + (255,)
+ruined = glass(set())
+for v in range(96):
+    for u in range(40):
+        if v > 26 + 9 * math.sin(u / 5) + (u * 7) % 5 and 5 + 3 * math.sin(v / 7) < u < 33 + 4 * math.sin(v / 5): ruined.putpixel((u, v), SKY_GREY)
+        if v > 40 and (abs(u - 13 - 3 * math.sin(v / 11)) < 0.6 or abs(v - 66 - u * 0.2) < 0.6): ruined.putpixel((u, v), LEAD)
+lay("glass_c", ruined, (128, 416), GLASS + [SKY_GREY])
+
+# Weeds and ivy: small leaves over dark. And the bare earth under the slabs.
+LEAF = hexes("1d2a1c 2c3f27 3f5631 566c3a")
+leaf = Image.new("RGBA", (32, 32), LEAF[0])
+for i in range(70):
+    a, b, c = dice.randrange(32), dice.randrange(32), LEAF[1 + i % 3]
+    for du, dv in ((0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2)): leaf.putpixel(((a + du) % 32, (b + dv) % 32), c)
+lay("leaf", leaf, (168, 416), LEAF)
+EARTH = hexes("2a231d 352c24 40362b 5a5148")
+earth = Image.new("RGBA", (32, 32), EARTH[1])
+for i in range(160): earth.putpixel((dice.randrange(32), dice.randrange(32)), EARTH[(0, 0, 2, 2, 2, 3)[i % 6]])
+lay("earth", earth, (200, 416), EARTH)
+
 # What the sun carries through it: the panes without the lead, on black, with room round the edge for the lamp's soft rim.
 light = Image.new("RGB", (128, 128), "black")
-light.paste(out.crop((320, 384, 360, 480)).convert("RGB"), (44, 16))
+light.paste(out.crop((360, 384, 400, 480)).convert("RGB"), (44, 16))
 light.save(HERE / "chapel_light.png")
+light.paste(out.crop((128, 416, 168, 512)).convert("RGB"), (44, 16))
+light.save(HERE / "chapel_light_b.png")
 
 # A runner, once red: worn grey down the middle, a narrow edge, two patches. 48 wide.
-CLOTH = hexes("64383a 583134 472a2c 6b4a42 645a50 78694e 382022")
+CLOTH = hexes("553a37 4a3231 3b2829 5d4a40 5b534a 6a5f4b 2e2020")
 run = Image.new("RGBA", (48, 96), CLOTH[1])
 for v in range(96):
     for u in range(48):
@@ -141,7 +164,7 @@ for x, y, w, h in ((9, 58, 13, 16),):
 lay("runner", run, (400, 384), CLOTH)
 
 # The cloth on her table: old white linen with a plain red band above the hem. 64 x 40, the hem at the foot.
-LINEN = hexes("c0b294 ac9e80 92856b 756a54 7f4d42 693d36 a3906a 85754f")
+LINEN = hexes("a89a7c 95876b 7c705a 61573f 6c463b 583830 877552 6a5b3d")
 cloth = Image.new("RGBA", (64, 40), LINEN[0])
 for v in range(40):
     for u in range(64):

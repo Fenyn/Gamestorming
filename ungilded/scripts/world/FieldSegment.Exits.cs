@@ -93,8 +93,8 @@ public partial class FieldSegment
     private void OnSpotEntered(StorySpot spot, StorySpotKind kind, string beat)
     {
         if (!CanPlay(spot)) return;
-        // One press plays one spot, the nearest, where examined spots overlap.
-        if (spot.IsExamined && (_examineFrame == Engine.GetProcessFrames() || NearestExamined() != spot)) return;
+        // One press works one thing, the one the cue shows over.
+        if (spot.IsExamined && (_examineFrame == Engine.GetProcessFrames() || KeyTarget() != spot)) return;
         if (Blocked)
         {
             // An examine press while blocked is dropped; a spot walked onto plays once the party is free.
@@ -154,6 +154,11 @@ public partial class FieldSegment
     private void OnExitUsed(ScreenExit exit)
     {
         if (Blocked || _talk != null) return;
+        if (exit.Trigger == ExitTrigger.Interact)
+        {
+            if (_examineFrame == Engine.GetProcessFrames() || KeyTarget() is { } target && target != exit) return;
+            _examineFrame = Engine.GetProcessFrames();
+        }
         string screen = _exitScreen[exit];
         if (!_links.TryGetValue((screen, exit.Id), out var link))
         {

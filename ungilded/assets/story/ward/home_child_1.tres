@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Child"
-Text = "Da has the bed by day. We have it by night."
+Text = "I'm going to be a wizard. I can already make a candle go out!"
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Child"
+Text = "You have to blow really hard, though."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_home_child_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

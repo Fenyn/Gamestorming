@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hazards/DartHazard.cs" id="e0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/plate_up.res" id="e1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/plate_down.res" id="e2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/darts_spent.res" id="e3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/dart_holes.res" id="e4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/darts.res" id="e5"]
+
+[node name="Model" type="Node3D" node_paths=PackedStringArray("Before", "After", "Struck", "Holes", "Darts")]
+script = ExtResource("e0")
+Before = NodePath("Before")
+After = NodePath("After")
+Struck = NodePath("Struck")
+Holes = NodePath("Holes")
+Darts = NodePath("Darts")
+Sound = "lever"
+HitSound = "shot"
+HitSeconds = 0.42
+
+[node name="Before" type="Node3D" parent="."]
+
+[node name="Plate" type="MeshInstance3D" parent="Before"]
+mesh = ExtResource("e1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="After" type="Node3D" parent="."]
+
+[node name="Plate" type="MeshInstance3D" parent="After"]
+mesh = ExtResource("e2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Struck" type="Node3D" parent="."]
+
+[node name="Spent" type="MeshInstance3D" parent="Struck"]
+mesh = ExtResource("e3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Holes" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Darts" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e5")
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, -0, 0, 1.7, 0, -0.6, 0)

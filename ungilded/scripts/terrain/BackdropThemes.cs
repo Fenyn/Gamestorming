@@ -104,6 +104,9 @@ public sealed record BackdropThemeDefinition
     /// the difference — the tile keeps its Wall role and still blocks movement and sight.</summary>
     public bool WallsAreTrees { get; init; }
 
+    /// <summary>The ground of an exit nobody can use, under the props of <see cref="ClosedExits"/>, or null for the room's own.</summary>
+    public SurfaceType? ClosedGround { get; init; }
+
     /// <summary>True when the camera cuts walls down to a stub wherever open floor lies behind
     /// them (<see cref="CutawayMap"/>), so a full-height wall never hides a unit.</summary>
     public bool Cutaway { get; init; }

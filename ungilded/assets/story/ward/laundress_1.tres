@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Laundress"
-Text = "I hang it out white and take it in grey. They say the great houses keep gardens, only to look at."
+Text = "No use trying to keep white clothes down here. They always end up a light brown at best."
 
 [resource]
 script = ExtResource("1_seq")

@@ -81,6 +81,7 @@ public partial class CombatScene
 
         FreeChildren(_unitLayer);
         FreeChildren(_popupLayer);
+        GetNode<Ungilded.Hazards.HazardBoardView>("%RoomHazards").Clear();
 
         // Terrain last, after the loop is released and the session is unwired: nothing may still be
         // resolving a position against the map when its meshes and collider go away. Clear also shows

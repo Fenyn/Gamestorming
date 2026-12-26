@@ -49,6 +49,107 @@ arkus elara fenwick flick friend_v2 friend_v3 garran grub hazel hilde josen oska
 player_v3 raven sera slate_eidolon spore tharr thistle vasska wynn
 """.split())
 
+# Models our own scripts build, by folder under models/scenery. Code draws their textures too, in an atlas.png
+# beside the script or in the script itself. The models cut from bought sprites are in models/room_cuts, which git hides.
+# One name per model, so that a strange file in these folders is still reported.
+SCENERY = {
+    # build_scenery.gd, build_room_nature.gd, build_room_trees.gd, save_rooms.gd in tools/art/scenery, and tools/art/outer
+    "": """
+atlas boulder_[ab] bush bush_low conifer_[ab] den_crag den_mouth fireweed flowers_mixed flowers_red grass_low_[ab]
+grass_tall_[ab] life_apple_[abc] life_atlas_low life_beams life_bench life_birch_[ab] life_bough_shelter
+life_bramble_[ab] life_bridge_foot life_cart life_deer_bones life_den_apron life_den_bed life_den_bramble
+life_den_drag life_den_roots life_den_snag life_driftwood life_eel_trap life_farm_low_[123] life_farm_north_[ab]
+life_farm_west life_fence_[ab] life_fern_[abc] life_field_wall_[abc] life_foam life_foam_ring life_gate_leaf
+life_gate_pier_[ab] life_hearth life_iris_[ab] life_ivy_[ab] life_leaf_drift life_lily_[abc] life_log_old
+life_log_pile life_nettle_[ab] life_oak_dead life_oak_fallen life_puddle_[ab] life_reed_[abc] life_ring_post
+life_road_grass_[ab] life_rush_[abc] life_ruts_[ab] life_ruts_stone life_sapling_[ab] life_shells life_shrine
+life_slabs_lifted life_slabs_loose life_stage life_stone_fallen life_thicket life_thorn_[ab] life_tile_heap life_tiles
+life_trough life_turf_dug_[ab] life_wallow life_well life_willow life_windfalls life_yew mushroom outer_banner_cloth
+outer_banner_pole outer_bridge_east outer_bridge_fallen outer_bridge_west outer_cart outer_column outer_column_broken
+outer_crypt outer_grave_[abc] outer_grave_cross outer_grave_slab outer_road_arrow outer_road_marker outer_rubble
+outer_run_back_[ab] outer_run_cross_a outer_run_low_[235] outer_run_side_[ab] outer_step_stone pebble rock rooms_atlas
+rooms_block rooms_cave_web_[ab] rooms_cave_web_strand rooms_cave_web_tuft rooms_coffin rooms_coffin_broken
+rooms_coffin_open rooms_column rooms_column_broken rooms_dead_bare rooms_dead_snag_[ab] rooms_desert_bare
+rooms_desert_dry_[ab] rooms_desert_grass_[abc] rooms_desert_red_flower rooms_desert_rock_[ab] rooms_desert_stone_[ab]
+rooms_drift_[abc] rooms_embalming_table rooms_glow_shroom_[ab] rooms_nature_atlas rooms_rubble rooms_sand_rubble
+rooms_sewer_skulls rooms_skull rooms_skull_pile rooms_skull_ribs rooms_snow_bare_[ab] rooms_snow_barrel
+rooms_snow_barrels rooms_snow_bush_[ab] rooms_snow_crate rooms_snow_crate_low rooms_snow_pine_[abc]
+rooms_snow_pine_far_[abc] rooms_snow_rock_[abc] rooms_snow_rock_low rooms_snow_round_[ab] rooms_snow_wagon
+rooms_snow_woodpile rooms_swamp_dead_[abc] rooms_swamp_rock rooms_urns standing_stone tree_great tree_round_[ab]
+tree_swing tree_swing_limb
+""",
+    # tools/art/room_life
+    "rooms/": """
+ash atlas bale bale_open beaver_dam bedroll bell_cord bier bone_[ab] bone_shelf broken_axle cairn canopic carpet_[ab]
+carpet_end catch chips clawed_trunk climb_rope cloth_rolls cocoon cocoon_small coffin_burst column_cracked
+column_fall_[abc] column_foot column_shaft crack_[01] dart_holes darts darts_spent dead_weed decoy doll dug dust
+earth_fall fence_post film film_afloat fire_ring gap gap_dry gas_bubble gas_plug gas_vent gauge_post gifts_small
+grave_new harness_rail ice_crack_[01] ice_hole ice_rim kerb_[abc] lantern_out lid_thrown litter long_pole mail_bag
+marker_staff marker_stones monument moss_edge_[012] moss_patch_[01] mural niche niche_bars niche_bars_up niche_casket
+offering_table paint_pots plate_down plate_up prints prop prop_desert prop_snow prop_swamp rails reed_knot rock_door
+roof_ice rope_line rule_stone rust_run salt_heap sand_heap scaffold scorch skull_row sled sluice snare_bent
+snare_floor snare_up spoil spoil_sand stain_[ab] stakes stook strong_niche stubs tea_mat tent_cloth tideline toolbox
+tuft urn_round urn_shelf urn_smashed urn_tall wreath wreath_flat
+""",
+    # tools/art/sewer_details, and draw_pipe_wet.py in tools/art/room_life
+    "sewer/": """
+atlas branch brick_fall brick_stack cask_half deep deep_atlas depth_post detail drag_shreds drift_branch film
+film_afloat foam foam_line gilt_corner grease lime_floor lime_tub lime_wall loose_bricks lye_stain nest old_barrow
+old_wall old_wall_b pier_chunk pipe_wet punt rag_crumbs rail_stumps rat_hole root_strand rubbish_wad scoops scrap_bark
+scrap_rag scrap_straw shoring shovel sieve silt_bar silt_heap stop_boards tally vault_roots ward_dried ward_household
+ward_rooms ward_street web_corner web_strand weed worn_path
+""",
+    # tools/art/story_sets
+    "story/": """
+atlas belongings bottle candle cell_bucket cell_chains cell_gate cell_room cell_straw court_bench court_candlestick
+court_chair court_clerk_desk court_door court_hearth court_map court_pew court_quill court_rail court_room court_table
+dagger jug player_pack store_room store_shelf story_glow story_set tankard tavern_bar tavern_barrel_table tavern_bench
+tavern_door tavern_door_arch tavern_door_frame tavern_hearth tavern_lamp tavern_lamp_short tavern_lantern
+tavern_lantern_short tavern_room tavern_shelf tavern_stool tavern_table tavern_window
+""",
+    # tools/art/lower_ward. forge_hammer, forge_things*, log_seat and low_stool come from a script beside the reference work, outside the repo
+    "ward/": """
+anvil ash_heap atlas_chapel atlas_dirt atlas_forge_ground atlas_forge_things atlas_gate atlas_household atlas_laundry
+atlas_opening atlas_rooms atlas_stone atlas_street atlas_timber atlas_trades awning_[ab] bank_edge barrel barrel_[abc]
+barrow basket_[ab] bellows blanket_folded blanket_thrown boots bottles_[ab] bowl_[ab] bowl_set bread_board broom
+bucket burner_cracked burner_mended cable_[35] candle candle_rack candle_stub cart_wheel carved_toy chain_[35ab]
+chamber_pot chapel_altar chapel_candles chapel_dais chapel_east chapel_fall chapel_floor chapel_gifts chapel_glow
+chapel_ivy chapel_lamp chapel_light chapel_light_b chapel_north chapel_pew_[abcdef] chapel_post chapel_rubble
+chapel_runner chapel_solid chapel_south chapel_stand chapel_stand_b chapel_step chapel_weeds chapel_west chimney_vent
+cleric_lantern_old clothes_cord coal_bin coal_hatch coal_heap coal_sack_[ab] cooper copper covered_bridge crate_[abc]
+dirt_gap dirt_grime dirt_puddle dirt_solid dirt_soot dirt_track drain_mouth drip_pot drop_face edge_bar_gate edge_cart
+edge_drop_rail edge_fallen_stair_lower edge_fallen_stair_upper edge_rope_rail edge_stair_gate far_gate file_tray
+foot_shade forge_bench forge_door forge_east forge_floor forge_ground forge_hammer forge_hood forge_north
+forge_shelves forge_step forge_things forge_things_glow forge_west foundry_gate game_board garden_wall gate_glow
+gate_solid grime_edge grime_edge_corner grime_edge_corner_out grindstone gutter gutter_run hand_lantern handcart
+hang_rope harness herb_bundle_[ab] hide_beam hide_frame high_sky high_town high_town_tiles hoist home_bed home_bench
+home_chain home_coal home_cord home_drying home_east home_floor home_north home_south home_step home_table home_west
+hoop_fire hoops horseshoe horseshoe_heap household_solid iron_bars iron_plates iron_scrap jar_[abc] junk_pile_[ab]
+kerb_[ab] kerb_corner kettle key_on_nail kings_road ladder ladle_bucket lamps_gate lamps_stone lamps_street
+lamps_timber lantern lantern_mended laundry_arm laundry_basket_[abc] laundry_bats laundry_bundle_[ab] laundry_butt
+laundry_coal laundry_copper laundry_cord laundry_east laundry_floor laundry_glow laundry_heap laundry_ladder
+laundry_lye laundry_mangle laundry_north laundry_rack laundry_rail laundry_soap laundry_solid laundry_south
+laundry_step laundry_table laundry_trough laundry_tub laundry_west leak_bucket lean_shed loaf loft_bed loft_boards
+loft_box loft_cord loft_east loft_floor loft_hatch_lid loft_north loft_planks loft_stool loft_table loft_ties
+loft_view loft_west log_seat loose_board low_rack low_stair low_stool lower_roofs meal mending_pot_[abcde] mud_track
+mug_[ab] neighbour notes_table old_road onion_string opening_solid oven pan paper_rolls patched_curtain
+paving_gap_[ab] pegs_apron pegs_clothes pipe_thick_elbow pipe_thick_straight pipe_thick_valve pipe_thick_vent
+pipe_thin_elbow pipe_thin_straight pipe_thin_valve pipe_thin_vent plank_bridge plank_walk plank_walk_drain porch
+porch_small post_barrel post_bed post_bottle post_candle post_hide post_lamp post_loaf post_sack post_seal post_shirt
+pot_[ab] privy prop_beam puddle_[abc] pump pump_bare quench_tub rag_heap raker_gate rakes refuse_heap road_solid
+rooms_glow rooms_solid rope_coil rubbish_sack_[abc] rug runoff_gutter runoff_gutter_corner runoff_gutter_drain
+sack_[ab] sewing_box shave_horse sheets shelf_goods_[abc] shelf_jars sick_bench sign_barrel sign_bed sign_bottle
+sign_candle sign_hide sign_lamp sign_loaf sign_sack sign_seal sign_shirt slats small_forge soot_streak_[ab] stack
+stair_pipe stall_[ab] stone_glow stone_glow_far stone_solid stone_solid_far store_in_beams store_in_east
+store_in_floor store_in_north store_in_west straw_bed_b street street_glow street_lamp strongbox strongbox_open tavern
+tavern_board tavern_board_text tavern_door_street tavern_floor_[0123] tavern_foot tavern_in_beams tavern_in_east
+tavern_in_floor tavern_in_north tavern_in_west tavern_roof tavern_sign tavern_window_street timber_glow
+timber_glow_far timber_solid timber_solid_far tip tool_rack tool_roll trades trestle_[ab] vat_[abc] wall_lamp
+wall_lantern wall_peg wall_pegs wall_shelf wall_stub wall_vent ward_oven wash_trough washbasin washing_line_4a
+washing_line_4b washing_line_4c washing_line_5a washing_line_5b washing_line_5c wide_stair wood_stack
+""",
+}
+
 # Whole folders that build scripts write as one set. Moved with the parts the game does not load.
 UNITS = ("models/props", "shaders/vfx", "ui/kenney", "world")
 
@@ -71,10 +172,22 @@ OURS = (
     r"sprites/npcs/(glowing_woman|one_armed|garrison_(captain|(falchion|halberd|axe)(_2)?))/.+",
     r"sprites/npcs/(father|father_dead|mother|magistrate|cleric|stranger|friend_captive|player_bound|player_chained)/.+",
     r"sprites/npcs/(kiss|hug_cleric|hug_player|dungeon_merchant|dungeon_trainer)/.+",
+    r"sprites/npcs/(bite|tie|shove_in|lead_off|hold_back|hold_mother|hold_player|mother_player|help_up|court_clerk|townsfolk_[123])/.+",
+    r"sprites/npcs/ward_(beggar|blind|carrier|child|coalman|cooper|cooper_helper|foundry_[12]|girl|goodwife|idler)/.+",
+    r"sprites/npcs/ward_(laundress|oven_woman|porter|raker|sick|stallholder|tanner|washer)/.+",
     r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|rabbit)/.+",  # shy animals, drawn by our scripts
     r"portraits/stranger\.png",                     # design/story-characters/portraits/hood_portrait.py, drawn from code
-    r"sprites/decor/lantern(_n)?\.png",
+    r"sprites/decor/lantern(_mended|_out)?(_n)?\.png",  # tools/art/draw_lantern.py and draw_mended_lantern.py
     r"sprites/decor/sewer/seeker_\w+\.png",
+    *(rf"models/scenery/{folder}({'|'.join(names.split())})\.(res|tres|tscn|json|png)" for folder, names in SCENERY.items()),
+    r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
+    r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
+    r"rooms/[a-z_]+\.tres",                         # tools/world/room_life, text only
+    r"story/ward/(steps/)?[^/]+\.tres",             # the ward's talks, text only
+    # tools/art/lower_ward/ground/paint_ground.py, painted by code from the map
+    r"textures/terrain/ward/(SOURCES\.md|(cobble_field|cut_planks|drain_scum|fill_stone|mud_field|smoke_puff|w1_dirt|w1_reach)\.png)",
+    # design/ui/party-menu: pixel grids in status/icons.py and key_items/icons.py. key_dagger, key_key and key_letter are cut from the seeker's props
+    r"ui/party/(ac_shield|fortitude|reflex|will|perception|key_(book|dagger|key|lantern|letter|map|piece))\.png",
 )
 
 # Ours but replaced by later art, and notes about the folder. Stays in assets.

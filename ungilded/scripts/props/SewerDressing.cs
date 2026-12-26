@@ -206,6 +206,7 @@ public partial class SewerDressing : LookDressing
         if (faces.Count == 0) yield break;
         _painter ??= new DecorPainter(DecorShader, DecorBlendShader, DecorMeshShader);
         var pass = new Pass(context, faces, new WallProps(_props, context.Cutaway, WallInset, _painter), new List<Vector3>(), reserved, haloShade);
+        KeepOffPieces(pass);
         var culverts = CulvertSpans.Find(context).ToList();
         Openings = SewerSites.Openings(skirt, PassageDepth);
         yield return null;

@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=36 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=59 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/base.png" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/hurt_1.png" id="hurt_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/hurt_3.png" id="hurt_3"]
@@ -34,6 +33,30 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/walk_26.png" id="walk_26"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/walk_27.png" id="walk_27"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/walk_28.png" id="walk_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_8.png" id="idle_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_9.png" id="idle_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_10.png" id="idle_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_11.png" id="idle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_12.png" id="idle_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_13.png" id="idle_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/idle_14.png" id="idle_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_1.png" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_2.png" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_3.png" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_4.png" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_5.png" id="attack_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_6.png" id="attack_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_9.png" id="attack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_centipede/attack_10.png" id="attack_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -81,10 +104,41 @@ animations = [{
 "name": &"hurt",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("2_base")}],
+"frames": [
+{"duration": 3, "texture": ExtResource("idle_1")},
+{"duration": 1.7, "texture": ExtResource("idle_2")},
+{"duration": 1.7, "texture": ExtResource("idle_3")},
+{"duration": 1.7, "texture": ExtResource("idle_4")},
+{"duration": 1.7, "texture": ExtResource("idle_5")},
+{"duration": 1.7, "texture": ExtResource("idle_6")},
+{"duration": 1.7, "texture": ExtResource("idle_7")},
+{"duration": 1.7, "texture": ExtResource("idle_8")},
+{"duration": 1.7, "texture": ExtResource("idle_9")},
+{"duration": 1.7, "texture": ExtResource("idle_10")},
+{"duration": 1.7, "texture": ExtResource("idle_11")},
+{"duration": 1.7, "texture": ExtResource("idle_12")},
+{"duration": 1.7, "texture": ExtResource("idle_13")},
+{"duration": 1.7, "texture": ExtResource("idle_14")}
+],
 "loop": true,
 "name": &"rest",
-"speed": 1.0
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.4, "texture": ExtResource("attack_1")},
+{"duration": 0.4, "texture": ExtResource("attack_2")},
+{"duration": 0.5, "texture": ExtResource("attack_3")},
+{"duration": 0.5, "texture": ExtResource("attack_4")},
+{"duration": 0.8, "texture": ExtResource("attack_5")},
+{"duration": 0.5, "texture": ExtResource("attack_6")},
+{"duration": 0.5, "texture": ExtResource("attack_7")},
+{"duration": 0.6, "texture": ExtResource("attack_8")},
+{"duration": 0.6, "texture": ExtResource("attack_9")},
+{"duration": 1.0, "texture": ExtResource("attack_10")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
 }]
 
 [resource]
@@ -93,6 +147,8 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 1.5004
+AttackAnimation = &"attack"
+AttackImpactFrame = 4
 HurtAnimation = &"hurt"
 PixelSize = 0.0151
 FootMarginPixels = 4.0

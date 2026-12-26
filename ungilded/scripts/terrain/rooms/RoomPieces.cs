@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
 
@@ -7,6 +8,19 @@ namespace Ungilded.Terrain;
 [GlobalClass]
 public partial class RoomPieces : Resource
 {
+    /// <summary>One draw of the model at every place.</summary>
+    public MultiMeshInstance3D Draw(IReadOnlyList<Transform3D> places)
+    {
+        var multi = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = Mesh, InstanceCount = places.Count };
+        for (int i = 0; i < places.Count; i++) multi.SetInstanceTransform(i, places[i]);
+        return new MultiMeshInstance3D
+        {
+            Multimesh = multi,
+            MaterialOverride = Paint,
+            CastShadow = Shadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+        };
+    }
+
     [Export] public Mesh Mesh { get; set; } = null!;
 
     /// <summary>Null keeps the mesh's own.</summary>

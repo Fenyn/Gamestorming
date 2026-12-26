@@ -34,6 +34,7 @@ public partial class CombatScene
             if (EncounterIntroEnabled && DisplayServer.GetName() != "headless")
             {
                 var subjects = IntroFraming();
+                foreach (var hero in Heroes()) hero.StandAway();
                 _terrain.ClearSight(subjects?.Units);
                 await PlayIntro(t => _cameraRig.PlayIntro(outgoingPose ?? _cameraRig.Camera.GlobalTransform, outgoingFov, t, subjects), token);
             }
@@ -47,6 +48,7 @@ public partial class CombatScene
     public void ParkIntro()
     {
         var subjects = IntroFraming();
+        foreach (var hero in Heroes()) hero.StandAway();
         _terrain.ClearSight(subjects?.Units);
         _cameraRig.ParkIntro(subjects);
     }
@@ -107,6 +109,7 @@ public partial class CombatScene
         if (_input != null) _input.ProcessMode = ProcessModeEnum.Inherit;
         if (!IntroPlaying) return;
         _projector.SetIntroPlaying(false);
+        foreach (var hero in Heroes()) hero.DrawWeapons();
     }
 
     /// <summary>A click, confirm or decline skips the intro and is used up. A rotate key skips it and

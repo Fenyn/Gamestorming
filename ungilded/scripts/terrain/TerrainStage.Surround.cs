@@ -84,6 +84,7 @@ public partial class TerrainStage
         }
         var cap = MapMaterials.CutawayCap(theme, backdrop.CutawayCapShade, FieldDressing);
         yield return null;
+        _cutaway.OpenRoom = OpenRoomCut;
         _cutaway.Configure(map, origin, theme.HeightScale, cap,
             MapMaterials.CutawayFloor(theme, backdrop.GroundPlaneColor, FieldDressing),
             MapMaterials.Wall(theme, backdrop.Skirt.WallSurface));
@@ -101,7 +102,7 @@ public partial class TerrainStage
             AddChild(_backdrop);
         }
         _backdrop.Apply(biomeId, Skirt, _skirtHeights, width, height, OutskirtsMistShader,
-            _look == null ? null : ring => _look.HaloShade(ring), bareRoads: FieldDressing, bare: FieldBareTiles, usedFinds: UsedFinds);
+            _look == null ? null : ring => _look.HaloShade(ring), bareRoads: FieldDressing, bare: FieldBareTiles, usedFinds: UsedFinds, cutaway: _cutaway);
     }
 
     /// <summary>Keep the drifting dust inside <paramref name="room"/> (world metres), for a room with black around it.</summary>

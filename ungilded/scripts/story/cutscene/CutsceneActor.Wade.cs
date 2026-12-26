@@ -7,7 +7,7 @@ namespace Ungilded.Story.Cutscene;
 public partial class CutsceneActor
 {
     /// <summary>Metres of the legs under the surface.</summary>
-    [Export] public float WadeDepth { get; set; } = 0.3f;
+    [Export] public float WadeDepth { get; set; } = 0.5f;
 
     /// <summary>Metres a second it sinks and rises.</summary>
     [Export] public float WadeSpeed { get; set; } = 1.8f;

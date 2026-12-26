@@ -83,6 +83,7 @@ public partial class FreeplayDirector
         var dungeon = Session.Run.Dungeon!;
         if (dungeon.Here.Visits == 0) Session.EnterRoom(dungeon.Floor, dungeon.Room, dungeon.Door, Dungeon!);
         Session.DealFinds();
+        Session.DealHazards(Dungeon!);
         Save();
         var walkers = Walkers();
         _fieldParty = string.Join(",", walkers);
@@ -154,6 +155,11 @@ public partial class FreeplayDirector
         if (rooms.FindHere(field.ActiveScreen, spot) is { } find)
         {
             UseFind(find);
+            return;
+        }
+        if (rooms.HazardHere(field.ActiveScreen, spot) is { } hazard)
+        {
+            OfferHazard(hazard);
             return;
         }
         var dungeon = Session.Run.Dungeon!;
@@ -252,9 +258,13 @@ public partial class FreeplayDirector
     }
 
     /// <summary>The setup of the fight the party is in, on the room it stands in.</summary>
-    private CombatSetup DungeonFight(DungeonRun dungeon) => DungeonFights.Build(DataManager.Instance, Session.Run,
-        new DungeonRooms(dungeon, Dungeon!).Layout(dungeon.Floor, dungeon.Room), Session.Heroes, Session.FieldMounts())
-        with { UsedFinds = new DungeonRooms(dungeon, Dungeon!).UsedFinds(DungeonRun.RoomId(dungeon.Floor, dungeon.Room)) };
+    private CombatSetup DungeonFight(DungeonRun dungeon)
+    {
+        var rooms = new DungeonRooms(dungeon, Dungeon!);
+        _fightHazards = (dungeon.Here.Hazards ?? new()).Select(hazard => hazard.Site()).ToList();
+        return DungeonFights.Build(DataManager.Instance, Session.Run, rooms.Layout(dungeon.Floor, dungeon.Room), Session.Heroes, Session.FieldMounts())
+            with { UsedFinds = rooms.UsedFinds(DungeonRun.RoomId(dungeon.Floor, dungeon.Room)), Hazards = _fightHazards };
+    }
 
     /// <summary>The floor map, a rest and the way back, on the expedition screen.</summary>
     private void ShowDungeonMenu(DungeonRun dungeon)
@@ -306,6 +316,8 @@ public partial class FreeplayDirector
         if (!FieldIsFree || Field is not { Walker: { } walker } field || Session.Progress.Run?.Dungeon is not { } dungeon) return;
         var at = GridSpace.WorldToGrid(walker.GlobalPosition);
         LookForFinds(new Vector2(walker.GlobalPosition.X, walker.GlobalPosition.Z));
+        WatchHazards(dungeon, walker.GlobalPosition);
+        if (!FieldIsFree) return;
         var room = dungeon.CurrentRoom;
         foreach (var door in room.Doors)
         {

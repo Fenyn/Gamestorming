@@ -16,7 +16,7 @@ internal sealed partial class GrantedActions
 {
     private IEnumerable<Offer> Offers(ICharacter actor)
         => SustainOffers(actor).Concat(LightOffers(actor)).Concat(DismissOffers(actor)).Concat(GrantOffers(actor))
-            .Concat(ReactionOffers(actor)).Concat(CompanionOffers(actor)).Concat(MountOffers(actor)).Concat(WaterOffers(actor));
+            .Concat(ReactionOffers(actor)).Concat(CompanionOffers(actor)).Concat(MountOffers(actor)).Concat(WaterOffers(actor)).Concat(RoomOffers(actor));
 
     /// <summary>Sustain, once per sustained spell not yet sustained this turn.</summary>
     private IEnumerable<Offer> SustainOffers(ICharacter actor)

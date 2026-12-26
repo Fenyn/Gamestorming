@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+; The Cleric's old lantern, until the Friend takes it, in the Player's near hand.
+
+[ext_resource type="Script" path="res://scripts/world/HandCarry.cs" id="carry"]
+[ext_resource type="Shader" path="res://assets/shaders/lit_sprite.gdshader" id="lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern.png" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_n.png" id="normal"]
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("lit")
+shader_parameter/sprite_tex = ExtResource("tex")
+shader_parameter/normal_tex = ExtResource("normal")
+shader_parameter/has_normal_tex = true
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = 0.04
+
+[node name="CarriedLantern" type="Sprite3D"]
+visible = false
+layers = 2
+material_override = SubResource("Lit")
+cast_shadow = 0
+pixel_size = 0.02
+billboard = 1
+texture_filter = 0
+texture = ExtResource("tex")
+script = ExtResource("carry")
+From = "ward_3_cleric"
+Until = "ward_4_friend"

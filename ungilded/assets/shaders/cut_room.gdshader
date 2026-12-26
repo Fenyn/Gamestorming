@@ -2,9 +2,18 @@
 shader_type spatial;
 render_mode specular_disabled, fog_disabled;
 
+// HouseSkins.cs defines DISSOLVES in the copy that a part of a cut house wears while it changes.
+#ifdef DISSOLVES
+#include "res://assets/shaders/house_dissolve.gdshaderinc"
+#endif
+
 uniform vec3 albedo : source_color = vec3(0.1);
 uniform vec3 far_colour : source_color = vec3(0.012, 0.012, 0.011);
 uniform sampler2D planks : source_color, filter_nearest, repeat_enable;
+
+// The closed top of a cut house (CutHouse.ClosedTops.cs): this colour alone, with no planks and no fall-off.
+uniform bool closed = false;
+uniform vec3 closed_colour : source_color = vec3(0.105, 0.102, 0.096);
 
 // Below 1 the albedo colour itself shows, with this much of the plank streaks on it.
 uniform float grain = 1.0;
@@ -36,6 +45,11 @@ void vertex() {
 }
 
 void fragment() {
+#ifdef DISSOLVES
+	if (house_dissolves((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD, FRAGCOORD.xy, IN_SHADOW_PASS)) {
+		discard;
+	}
+#endif
 	vec2 at = spot.xz / map_metres;
 	bool on_map = at == clamp(at, vec2(0.0), vec2(1.0));
 	float away = on_map ? texture(reach, at).r * reach_most : reach_most;
@@ -52,6 +66,6 @@ void fragment() {
 		boards = mix(vec3(1.0), vec3(boards.g * 40.0), grain);
 	}
 	float seen = mix(1.0, dim_part, smoothstep(dark_from, dark_at, away)) * mix(1.0, far_part / dim_part, smoothstep(dark_at, reach_most, away));
-	ALBEDO = mix(far_colour, albedo * boards, seen);
+	ALBEDO = closed ? closed_colour : mix(far_colour, albedo * boards, seen);
 	ROUGHNESS = 1.0;
 }

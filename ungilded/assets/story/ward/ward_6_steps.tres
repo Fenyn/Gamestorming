@@ -5,11 +5,13 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="4_mark"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="5_hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="6_run"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="7_still"]
 
 [sub_resource type="Resource" id="map_open"]
-script = ExtResource("5_hold")
+script = ExtResource("6_run")
 Actor = &"player"
-Pose = &"map_open"
+Clips = Array[StringName]([&"map_open", &"piece_out", &"map_piece"])
 Stays = true
 
 [sub_resource type="Resource" id="player_place"]
@@ -32,28 +34,38 @@ Text = "This is it, the very map we have been seeking. See, here are the steps w
 Emotion = 10
 StageCues = Array[ExtResource("3_cue")]([SubResource("player_place"), SubResource("friend_place")])
 
-[sub_resource type="Resource" id="map_held"]
-script = ExtResource("5_hold")
-Actor = &"player"
-Pose = &"map"
+[sub_resource type="Resource" id="still"]
+script = ExtResource("7_still")
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
 Text = "And what is that in your other hand?"
 Emotion = 13
-StageCues = Array[ExtResource("3_cue")]([SubResource("map_held")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("still")])
+
+[sub_resource type="Resource" id="gives_piece"]
+script = ExtResource("6_run")
+Actor = &"player"
+Clips = Array[StringName]([&"piece_give", &"map"])
+Stays = true
+
+[sub_resource type="Resource" id="takes_piece"]
+script = ExtResource("6_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"piece_take"])
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
 Text = "It lay in the box beside the map. I have never seen its like. Keep it safe for me, will you?"
 Emotion = 7
+StageCues = Array[ExtResource("3_cue")]([SubResource("gives_piece"), SubResource("takes_piece")])
 
 [sub_resource type="Resource" id="map_away"]
-script = ExtResource("5_hold")
+script = ExtResource("6_run")
 Actor = &"player"
-Pose = &"map_close"
+Clips = Array[StringName]([&"map_close"])
 
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")

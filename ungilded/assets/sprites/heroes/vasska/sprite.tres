@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=70 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=124 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/rest_1.png" id="rest_1"]
@@ -69,9 +69,147 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/run_back_10.png" id="run_back_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/run_back_11.png" id="run_back_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/run_back_12.png" id="run_back_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_1.png" id="walk_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_2.png" id="walk_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_3.png" id="walk_torch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_4.png" id="walk_torch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_5.png" id="walk_torch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_6.png" id="walk_torch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_7.png" id="walk_torch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_8.png" id="walk_torch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_9.png" id="walk_torch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_10.png" id="walk_torch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_11.png" id="walk_torch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_torch_12.png" id="walk_torch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stow_torch_1.png" id="stow_torch_1"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_front_1.png" id="stand_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_front_2.png" id="stand_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_front34_1.png" id="stand_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_front34_2.png" id="stand_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_side_1.png" id="stand_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_side_2.png" id="stand_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_back34_1.png" id="stand_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_back34_2.png" id="stand_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/settle_front_1.png" id="settle_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/settle_front34_1.png" id="settle_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/settle_side_1.png" id="settle_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/settle_back34_1.png" id="settle_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/settle_back_1.png" id="settle_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/away_1.png" id="away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/away_2.png" id="away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_1.png" id="walk_away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_2.png" id="walk_away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_3.png" id="walk_away_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_4.png" id="walk_away_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_5.png" id="walk_away_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_6.png" id="walk_away_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_7.png" id="walk_away_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_8.png" id="walk_away_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_9.png" id="walk_away_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_10.png" id="walk_away_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_11.png" id="walk_away_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/vasska/walk_away_12.png" id="walk_away_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_away_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_away_12")}
+],
+"loop": true,
+"name": &"walk_away",
+"speed": 15.0176
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_1")},
+{"duration": 10.0000, "texture": ExtResource("away_2")}
+],
+"loop": true,
+"name": &"away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stow_torch",
+"speed": 6.6667
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stowed_torch",
+"speed": 1.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("rest_1")}
+],
+"loop": false,
+"name": &"stow",
+"speed": 60.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")}
+],
+"loop": true,
+"name": &"walk",
+"speed": 15.0176
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_torch_1")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_2")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_3")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_4")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_5")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_6")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_7")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_8")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_9")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_10")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_11")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_12")}
+],
+"loop": true,
+"name": &"walk_torch",
+"speed": 15.0176
+}, {
 "frames": [
 {"duration": 4.0, "texture": ExtResource("rest_1")},
 {"duration": 3.0, "texture": ExtResource("rest_2")},
@@ -186,12 +324,96 @@ animations = [{
 "loop": true,
 "name": &"run_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front_2")}
+],
+"loop": true,
+"name": &"stand_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front34_2")}
+],
+"loop": true,
+"name": &"stand_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_side_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_side_2")}
+],
+"loop": true,
+"name": &"stand_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back34_2")}
+],
+"loop": true,
+"name": &"stand_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back_2")}
+],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front_1")}
+],
+"loop": false,
+"name": &"settle_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front34_1")}
+],
+"loop": false,
+"name": &"settle_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_side_1")}
+],
+"loop": false,
+"name": &"settle_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back34_1")}
+],
+"loop": false,
+"name": &"settle_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back_1")}
+],
+"loop": false,
+"name": &"settle_back",
+"speed": 10.0
 }]
 
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
 IdleAnimation = &"rest"
+MoveAnimation = &"walk"
+MoveStepSeconds = 0.78
+AwayMoveAnimation = &"walk_away"
+AwayAnimation = &"away"
+StowAnimation = &"stow"
+StowTo = 3
+StowedAnimation = &"stowed"
+EaseIdleAnimation = &"stand"
+EaseSettleAnimation = &"settle"
 EaseRunAnimation = &"run"
 EaseViews = true
 EaseRunSpeed = 3.6
@@ -202,7 +424,15 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(43, 41, 23, 21)
+HandBehindAnimations = Array[StringName]([&"walk_torch", &"stow_torch", &"stowed_torch"])
 HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"walk_away": PackedVector2Array(49, 76, 49, 75, 50, 74, 51, 74, 52, 74, 53, 73, 55, 72, 55, 71, 54, 71, 51, 73, 50, 75, 49, 76),
+&"away": PackedVector2Array(67, 78, 67, 78),
+&"stow_torch": PackedVector2Array(33, 56),
+&"stowed_torch": PackedVector2Array(33, 56),
+&"stow": PackedVector2Array(67, 78),
+&"walk": PackedVector2Array(49, 76, 49, 75, 50, 74, 51, 74, 52, 74, 53, 73, 55, 72, 55, 71, 54, 71, 51, 73, 50, 75, 49, 76),
+&"walk_torch": PackedVector2Array(32, 56, 32, 56, 32, 55, 33, 56, 32, 55, 32, 56, 32, 56, 32, 56, 32, 56, 32, 56, 32, 56, 32, 57),
 &"rest": PackedVector2Array(67, 78, 67, 78, 67, 78, 67, 78, 67, 78),
 &"downed": PackedVector2Array(67, 78),
 &"awake": PackedVector2Array(67, 78)

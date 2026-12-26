@@ -37,7 +37,7 @@ float wander(float x, float per_metre, float salt) {
 void fragment() {
 	vec2 at = floor(UV * pixels_per_metre) / pixels_per_metre;
 	float top = wander(at.x, 2.3, 3.0) * 0.05;
-	if (at.y < top || cutaway_removes(world_pos, world_normal)) {
+	if (at.y < top || cutaway_removes(world_pos, world_normal, VERTEX, INV_VIEW_MATRIX, FRAGCOORD.xy, IN_SHADOW_PASS)) {
 		discard;
 	}
 	float strand = weed_metres * (0.25 + 0.75 * wander(at.x, 5.0, 17.0)) * (0.55 + 0.45 * hash(floor(at.x * 24.0)));

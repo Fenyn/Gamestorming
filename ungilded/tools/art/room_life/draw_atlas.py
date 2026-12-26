@@ -2,6 +2,7 @@
 import json, math, random
 from pathlib import Path
 from PIL import Image
+import land_regions
 HERE = Path(__file__).parent
 DEEP = HERE.parent / "sewer_details"
 R = {"crypt": "232b2d 3b4749 566362 6a7f7f 879c99 a5b5b2", "stone": "20272a 313b3f 465256 5d6a6d 748082", "moss": "141f19 1d3025 2a4432 3c5b40 55724a",
@@ -9,7 +10,9 @@ R = {"crypt": "232b2d 3b4749 566362 6a7f7f 879c99 a5b5b2", "stone": "20272a 313b
      "soot": "060607 0e0e10 1a1a1c", "ash": "4a4a4b 6a6967 8c8a85 aaa79f", "wet": "0f1617 172122 222f30", "tide": "5d6d60 7e8c78 a3ab93", "clay": "2f1f1b 4d3229 6e4a3a 8d6550 a88468",
      "gold": "4f3a1c 7d5f2a ad8a3f d6b869", "blue": "17202f 24344b 35506e", "red": "331519 54202a 7a3037", "leaf": "17261b 274130 3c5d3f 5b7d50", "earth": "19130f 2a1f18 3e2e23 543f30",
      "void": "050506 0b0b0d", "cloth": "3a322c 5a4e43 7b6d5d 9a8b77", "bone": "6b6552 938b72 b9b196", "reed": "3b3026 5d5148 7e7668 9a8d6a b5a87e", "ice": "3f6470 5f8b96 85b4b4 aad3d5 d3ebec", "deep": "0b171c 10232b 18333d", "slate": "1f2629 2e383b 414d50 5a686a",
-     "drab": "4a4136 6b5f4d 8a7a60", "fish": "3a4a50 5f747a 93a7a8 c4d0cc", "snow": "98c8cb b7dcdd d8eeef eef8f8"}
+     "drab": "4a4136 6b5f4d 8a7a60", "fish": "3a4a50 5f747a 93a7a8 c4d0cc", "snow": "98c8cb b7dcdd d8eeef eef8f8",
+     "linen": "6f6654 95896f b8ac8e d2c8ad", "sand": "6b4f33 8d6a43 ad8858 c9a672", "bark": "1c1815 2f2822 463b30 5e5040", "leather": "2a1a12 45291a 64402a 805a3c", "salt": "8f9490 b4b8b2 d3d6cf e8e9e3",
+     "dye": "4a1c1c 78302a a04a38 bc6a4c", "paintblue": "1f3d5c 2f5f86 4b86ad"}
 R = {k: [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in v.split()] for k, v in R.items()}
 W, H = 512, 1024
 img = Image.new("RGBA", (W, H)); px = img.load(); REG = {}; shelf = [0, 0, 0]
@@ -200,6 +203,7 @@ for n in ("rope", "roots", "sawn"):
     x, y, w, h = deep[n]; img.paste(src.crop((x, y, x + w, y + h)), room(n, w, h))
 paint("dead", 32, 40, lambda x, y: None if abs(x % 8 - 3.5 - math.sin(y / 7 + x // 8 * 2)) > (3 - y / 40 * 2.3) * (.6 + .5 * n4(x // 8 * 13, y)) else ("dead", .4 + n4(x, y // 3) * 2.8))
 paint("soil", 96, 64, lambda x, y: ("earth", 3) if n2(x + 5, y + 3) > .8 else ("drab", n8(x, y) * 1.5 + n2(x, y) * 1.1 - .2))
+land_regions.paint_all(paint, n2, n4, n8, n16)
 img.save(HERE / "atlas.png"); (HERE / "regions.json").write_text(json.dumps(REG))
 allowed = {c for v in R.values() for c in v}; new = [k for k in REG if k not in ("rope", "roots", "sawn")]
 bad = sum(1 for k in new for y in range(REG[k][3]) for x in range(REG[k][2]) if (p := px[REG[k][0] + x, REG[k][1] + y])[3] and p[:3] not in allowed)

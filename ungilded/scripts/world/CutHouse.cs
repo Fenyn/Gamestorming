@@ -14,7 +14,8 @@ public partial class CutHouse : Node3D
     /// <summary>From the ground up. The first is the low foot that always stays.</summary>
     [Export] public Node3D[] Floors { get; set; } = System.Array.Empty<Node3D>();
 
-    /// <summary>The rooms each floor shows once everything above it is off.</summary>
+    /// <summary>What closes each floor once everything above it is off. <see cref="CloseTops"/> puts a plain top in place of the rooms
+    /// the scene has there.</summary>
     [Export] public Node3D[] Lids { get; set; } = System.Array.Empty<Node3D>();
 
     /// <summary>Metres above the origin at which each floor ends.</summary>
@@ -49,6 +50,7 @@ public partial class CutHouse : Node3D
     /// goes on casting its shadow, so the light in the street does not change.</summary>
     public void CutTo(float height)
     {
+        CloseTops();
         bool whole = height >= Size.Y;
         int top = Floors.Length - 1;
         while (!whole && top > 0 && Tops[top] > height) top--;

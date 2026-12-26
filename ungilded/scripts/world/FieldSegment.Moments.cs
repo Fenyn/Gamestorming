@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Godot;
 
 namespace Ungilded.World;
 
@@ -36,6 +37,10 @@ public partial class FieldSegment
                 person.Pose(mark.GlobalPosition, mark.Facing, mark.Clip, atOnce);
         PoseCompanion(atOnce);
     }
+
+    /// <summary>True for the clip a moment of this floor gives the follower. A talk that leads into it leaves the clip running.</summary>
+    private bool HeldInMoment(StringName clip) =>
+        !clip.IsEmpty && _moments.Any(moment => moment.Poses.Any(mark => mark.PersonId == Companion?.HeroId && mark.Clip == clip));
 
     private void PoseCompanion(bool atOnce)
     {

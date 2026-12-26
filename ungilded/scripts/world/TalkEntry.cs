@@ -31,6 +31,9 @@ public partial class TalkEntry : Resource
     /// waits until they are done with their <see cref="WardPerson.MovesAlong"/>.</summary>
     [Export] public StringName With { get; set; } = "";
 
+    /// <summary>The party comes upon others who talk. Nobody turns to it until a cue of the lines does so.</summary>
+    [Export] public bool Overheard { get; set; }
+
     /// <summary>Seconds before the first line, for what <see cref="MarksFirst"/> changes.</summary>
     [Export] public float LeadSeconds { get; set; }
 

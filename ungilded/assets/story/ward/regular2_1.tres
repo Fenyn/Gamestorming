@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Old Woman"
-Text = "I drink to the King's return, as my mother did. She was not certain of it either."
+Text = "Ask three people how this tavern got its name and you'll get four answers."
 
 [resource]
 script = ExtResource("1_seq")

@@ -15,7 +15,7 @@ dress("cistern",
       # The keepers' corner.
       p("w/straw_bed_b", 2.62, 11.75, 90), p("bedroll", 2.6, 11.25, 8, y=0.17, find="bedding"), p("w/blanket_thrown", 3.0, 11.2, 40, find="bedding", after=True),
       p("w/crate_b", 3.45, 12.55, 12), p("w/mug_a", 3.4, 12.5, 0, 1.4, 0.3), p("w/paper_rolls", 3.55, 12.6, 40, 0.9, 0.3), p("w/loft_stool", 3.95, 11.75, 20, 1.1), p("toolbox", 4.6, 12.6, -10), p("w/boots", 3.2, 11.0, 30, 1.1),
-      p("w/hand_lantern", 3.25, 12.75, 0, 1.2, 0.3), p("w/bucket", 5.35, 12.75, 0, 0.9), p("w/basket_a", 4.2, 12.8, 0, 0.9),
+      p("lantern_out", 3.25, 12.75, 0, 1.2, 0.3), p("w/bucket", 5.35, 12.75, 0, 0.9), p("w/basket_a", 4.2, 12.8, 0, 0.9),
       # The landing.
       p("c/rooms_rooms_crate", 18.5, 3.5, 6), p("c/rooms_rooms_crate", 19.4, 3.5, -4, 0.9), p("w/crate_b", 18.55, 3.45, 22, 1.0, 0.7), p("c/rooms_rooms_crate_turned", 17.5, 2.5, 10, 0.9), p("c/rooms_rooms_barrel", 19.45, 4.45, 30, 0.85),
       p("w/rope_coil", 17.4, 3.6, 30, 1.1), p("w/bottles_a", 18.2, 4.3),
@@ -25,7 +25,7 @@ dress("cistern",
       many("s/foam", [(5.9, 4.7, 30, 0.8, 0.02), (14.9, 12.0, 100, 0.9, 0.02), (6.2, 11.9, 200, 0.7, 0.02)], paint="sewer/film_afloat"), p("s/drift_branch", 12.4, 11.7, 30, 0.8),
       many("gap", [(17.5, 11.5, 0, 1, 0.011), (11.5, 14.45, 90, 1, 0.011)]), many("chips", [(17.2, 12.2, 0, 0.9), (11.9, 13.9, 90, 0.8)]), cracks("cistern", 7, ".="),
       many("tideline", [(2.02, 3.9, 90, 0.9, 0.42), (2.02, 11.9, 90, 0.9, 0.42)]), many("tideline", [(9.0, 0.02, 0, 0.9, 0.42), (18.9, 0.02, 0, 0.9, 0.42), (6.0, 0.02, 0, 0.9, 0.42)], back=True),
-      lamps=[(14.0, 1.7, 1.9, WARM, 2.6, 6.5, dict(back=True)), (4.9, 1.6, 1.8, PALE, 1.4, 4.5, dict(back=True)), (3.4, 11.9, 1.1, WARM, 2.2, 5.0), (18.4, 4.6, 1.8, WARM, 1.4, 5.0)],
+      lamps=[(14.0, 1.7, 1.9, PALE, 2.0, 6.5, dict(back=True)), (4.9, 1.6, 1.8, PALE, 1.4, 4.5, dict(back=True)), (3.4, 11.9, 1.1, PALE, 1.0, 4.5), (18.4, 4.6, 1.8, PALE, 1.0, 5.0)],
       finds=dict(look=(4.5, 0.5, dict(back=True)), wheel=(14.3, 0.5, dict(back=True)), bedding=(2.6, 11.4), hole=(2.4, 3.9)), tidy=True)
 
 AFLOAT = "sewer/film_afloat"
@@ -34,7 +34,7 @@ dress("dump",
       # Where the rakers sorted: a table, and a basket each for metal, bone and rag.
       p("w/home_table", 7.5, 2.5, 90), p("s/sieve", 7.35, 2.5, 20, 1.0, 0.46), p("w/horseshoe", 7.8, 2.45, 40, 1.2, 0.46), p("bone_b", 7.7, 2.7, 10, 0.7, 0.46),
       p("w/basket_a", 6.35, 1.45, 0, 1.25), many("w/horseshoe", [(6.33, 1.42, 20, 1.2, 0.3), (6.4, 1.5, 100, 1.1, 0.32)]), p("w/basket_a", 6.4, 2.1, 30, 1.25), many("bone_a", [(6.38, 2.1, 20, 0.8, 0.32), (6.45, 2.12, 100, 0.8, 0.34)]),
-      p("w/basket_b", 6.4, 2.75, 10, 1.3), p("s/rubbish_wad", 6.4, 2.75, 10, 0.6, 0.26), p("w/loft_stool", 8.4, 2.75, 30, 1.1), p("w/hand_lantern", 7.2, 2.7, 0, 1.0, 0.46),
+      p("w/basket_b", 6.4, 2.75, 10, 1.3), p("s/rubbish_wad", 6.4, 2.75, 10, 0.6, 0.26), p("w/loft_stool", 8.4, 2.75, 30, 1.1), p("lantern_out", 7.2, 2.7, 0, 1.0, 0.46),
       # The load nobody tipped, on the way from the gate.
       p("s/old_barrow", 4.3, 5.5, 12), p("s/shovel", 3.55, 4.9, 30), p("w/mud_track", 3.7, 6.7, 90, 0.8, 0.012), p("w/rubbish_sack_b", 3.5, 5.4, 60, 0.9),
       # Rags, sold by weight.
@@ -46,13 +46,13 @@ dress("dump",
       p("w/junk_pile_a", 11.5, 7.5, 20, 0.7), p("w/refuse_heap", 16.5, 8.5, 60), p("w/crate_c", 16.5, 12.5, 10), p("w/cart_wheel", 16.45, 12.55, 20, 1.0, 0.36, tip=78), p("w/iron_scrap", 16.4, 7.9, 200, 0.55, solid=False),
       moss("dump", ".", "#", 0.3), many("s/scrap_rag", [(8.8, 6.3, 0, 1.3), (12.6, 9.0, 70, 1.4), (6.7, 10.9, 120, 1.3)]), many("s/scrap_bark", [(11.2, 11.9, 0, 1.5), (13.3, 5.6, 60, 1.5)]), cracks("dump", 6),
       many("tideline", [(2.02, 12.0, 90, 0.8, 0.42)]), p("gap", 13.5, 7.5, 0, 1, 0.011),
-      lamps=[(7.3, 2.9, 1.3, WARM, 2.4, 5.5), (14.4, 4.0, 1.3, WARM, 1.0, 4.0), (9.2, 12.6, 1.4, PALE, 1.0, 4.0)],
+      lamps=[(7.3, 2.9, 1.6, PALE, 1.6, 5.5), (14.4, 4.0, 1.3, PALE, 0.9, 4.0), (9.2, 12.6, 1.4, PALE, 1.0, 4.0)],
       finds=dict(look=(6.4, 2.1), rags=(9.4, 13.4), box=(14.5, 3.5), nest=(3.4, 12.6)), own=[(7, 2), (4, 5), (9, 13), (3, 11), (14, 3), (11, 7), (16, 8), (16, 12)], tidy=True)
 
 dress("junction",
       # Where each crew's take was counted.
       p("s/tally", 2.4, 0.01, size=1.15, y=-0.35, back=True), p("w/rakes", 3.7, 0.06, back=True), p("w/bucket", 4.4, 0.4, 20, back=True), p("w/loft_stool", 1.6, 0.6, 30, 1.1, back=True), p("w/rubbish_sack_a", 1.4, 0.35, 0, 0.8, back=True, solid=False),
-      p("w/crate_c", 6.5, 9.5, 90), p("w/strongbox", 6.5, 9.5, 80, 0.9, 0.36, find="box"), p("w/strongbox_open", 6.5, 9.5, 80, 0.9, 0.36, find="box", after=True), p("w/loft_stool", 5.6, 9.9, 0, 1.1), p("w/loft_stool", 5.7, 8.9, 50, 1.1), p("w/hand_lantern", 5.2, 9.4, 0, 1.2),
+      p("w/crate_c", 6.5, 9.5, 90), p("w/strongbox", 6.5, 9.5, 80, 0.9, 0.36, find="box"), p("w/strongbox_open", 6.5, 9.5, 80, 0.9, 0.36, find="box", after=True), p("w/loft_stool", 5.6, 9.9, 0, 1.1), p("w/loft_stool", 5.7, 8.9, 50, 1.1), p("lantern_out", 5.2, 9.4, 0, 1.2),
       p("w/barrel_a", 6.5, 12.5), p("w/mug_a", 6.4, 12.45, 0, 1.4, 0.84), p("w/mug_b", 6.65, 12.6, 90, 1.4, 0.84),
       p("w/refuse_heap", 15.5, 9.5, 40, 0.95), p("w/rag_heap", 15.5, 12.5, 10, 1.15), p("w/rubbish_sack_b", 15.6, 12.7, 60, 0.9), p("w/basket_b", 16.4, 12.9, 0, 1.2),
       # A wall that somebody opened and closed again.
@@ -63,7 +63,7 @@ dress("junction",
       many("tideline", [(2.5, 0.02, 0, 1.4, 0.42), (18.6, 0.02, 0, 1.4, 0.42), (6.1, 0.02, 0, 0.9, 0.42), (15.9, 0.02, 0, 0.9, 0.42)], back=True), p("s/grease", 19.8, 0.01, 0, 0.9, -0.3, back=True), p("s/grease", 6.2, 0.01, 0, 0.9, -0.3, back=True),
       kerbs("junction"), moss("junction", share=0.4), moss("junction", ".", "#", 0.25), cracks("junction", 8),
       many("s/weed", [(9.95, 5.4, 90, 0.9, -0.12), (12.05, 16.4, 270, 0.9, -0.12), (8.05, 9.4, 90, 0.9, -0.12), (13.95, 12.6, 270, 0.9, -0.12), (5.6, 11.95, 0, 0.9, -0.12), (17.7, 9.95, 0, 0.9, -0.12)]),
-      lamps=[(3.0, 0.9, 1.8, WARM, 2.0, 5.5, dict(back=True)), (5.6, 9.4, 1.2, WARM, 1.8, 4.5), (18.4, 1.0, 1.6, PALE, 1.1, 4.5, dict(back=True))],
+      lamps=[(3.0, 0.9, 1.8, PALE, 1.4, 5.5, dict(back=True)), (5.6, 9.4, 1.4, PALE, 1.0, 4.5), (18.4, 1.0, 1.6, PALE, 1.1, 4.5, dict(back=True))],
       finds=dict(look=(2.4, 0.3, dict(back=True)), bricks=(18.6, 0.3, dict(back=True)), box=(6.5, 9.5)), own=[(6, 9), (6, 12), (15, 9), (15, 12)], tidy=True)
 
 dress("smugglers_den",
@@ -107,11 +107,11 @@ dress("spillway",
       many("s/drift_branch", [(6.4, 13.2, 80, 0.9), (13.6, 15.4, 10, 0.9)]), many("s/scrap_rag", [(5.4, 12.0, 20, 1.5), (14.6, 15.8, 70, 1.4)]),
       p("s/pier_chunk", 2.0, 16.5, 10, 1.05), p("c/rooms_rooms_barrel_broken", 3.5, 15.5, 40), p("s/drift_branch", 2.9, 14.6, 50), p("s/silt_heap", 4.4, 16.2, 0, 0.8), p("c/rooms_rooms_barrel_broken", 20.5, 16.5, 100, 0.95),
       # The inspector's way in, and what stands beside it.
-      p("w/coal_hatch", 16.5, 0.45, back=True, size=0.95, find="hatch"), p("w/coal_hatch", 16.5, 0.45, back=True, size=0.95, find="hatch", after=True), p("w/crate_c", 19.5, 1.5, 0), p("w/paper_rolls", 19.4, 1.5, 20, 1.1, 0.36), p("w/hand_lantern", 19.75, 1.45, 0, 1.0, 0.36), p("w/barrel_a", 20.5, 1.5), p("w/loft_stool", 19.3, 2.4, 0, 1.1),
+      p("w/coal_hatch", 16.5, 0.45, back=True, size=0.95, find="hatch"), p("w/coal_hatch", 16.5, 0.45, back=True, size=0.95, find="hatch", after=True), p("w/crate_c", 19.5, 1.5, 0), p("w/paper_rolls", 19.4, 1.5, 20, 1.1, 0.36), p("lantern_out", 19.75, 1.45, 0, 1.0, 0.36), p("w/barrel_a", 20.5, 1.5), p("w/loft_stool", 19.3, 2.4, 0, 1.1),
       p("w/crate_c", 1.5, 9.5, 90), p("w/rope_coil", 1.5, 9.5, 30, 1.2, 0.36), p("w/barrel_a", 20.5, 5.4),
       kerbs("spillway"), moss("spillway", share=0.4), moss("spillway", ".", "#", 0.2), cracks("spillway", 6), many("s/foam", [(8.7, 8.6, 0, 1.0, 0.02), (12.6, 8.5, 60, 1.0, 0.02), (11.0, 9.4, 120, 0.8, 0.02)], paint=AFLOAT),
       many("tideline", [(1.02, 12.0, 90, 1.3, 0.5), (1.02, 14.5, 90, 1.2, 0.5)]),
-      lamps=[(19.2, 2.3, 1.3, WARM, 2.0, 5.5), (16.6, 9.2, 1.4, PALE, 0.9, 4.0)],
+      lamps=[(19.2, 2.3, 1.5, PALE, 1.3, 5.5), (16.6, 9.2, 1.4, PALE, 0.9, 4.0)],
       finds=dict(look=(6.6, 10.5), hatch=(16.5, 1.5), silt=(16.5, 9.0)), own=[(1, 16), (2, 16), (3, 15), (20, 16), (19, 1), (20, 1), (1, 9), (20, 5)], tidy=True)
 
 BEDS = "filter_beds"

@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Foundry Worker"
-Text = "The Guild owns the foundry, the tools and the coal. The cough is mine."
+Text = "We melted down an old statue last week. Nobody on shift knew who it was."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Foundry Worker"
+Text = "Fine big nose on him, though."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_waiting3_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

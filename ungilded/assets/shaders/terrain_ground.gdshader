@@ -53,7 +53,7 @@ void vertex() {
 }
 
 void fragment() {
-    if (cutaway_removes(world_pos, world_normal)) {
+    if (cutaway_removes(world_pos, world_normal, VERTEX, INV_VIEW_MATRIX, FRAGCOORD.xy, IN_SHADOW_PASS)) {
         discard;
     }
     vec4 ground = texture(ground_texture, ground_uv);

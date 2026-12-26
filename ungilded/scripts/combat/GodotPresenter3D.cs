@@ -406,6 +406,10 @@ public sealed partial class GodotPresenter3D
                 SettlePresence(evt.Source);
                 break;
 
+            case BattleEventType.HazardTriggered:
+                await ShowHazard(evt);
+                break;
+
             case BattleEventType.ActionUsed:
                 await Delay(PlayAbilityEffect(evt) ? AbilityEffectSeconds : PauseDuration);
                 if (TryGet(evt.Source, out var user)) user.GrabResolved();

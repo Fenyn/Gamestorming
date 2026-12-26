@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=86 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=185 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 
@@ -86,9 +86,260 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stow_2.png" id="stow_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stow_3.png" id="stow_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stowed_1.png" id="stowed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_1.png" id="walk_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_2.png" id="walk_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_3.png" id="walk_torch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_4.png" id="walk_torch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_5.png" id="walk_torch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_6.png" id="walk_torch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_7.png" id="walk_torch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_8.png" id="walk_torch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_9.png" id="walk_torch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_10.png" id="walk_torch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_11.png" id="walk_torch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_torch_12.png" id="walk_torch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stow_torch_1.png" id="stow_torch_1"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_front_1.png" id="stand_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_front_2.png" id="stand_front_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_front34_1.png" id="stand_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_front34_2.png" id="stand_front34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_side_1.png" id="stand_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_side_2.png" id="stand_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_back34_1.png" id="stand_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_back34_2.png" id="stand_back34_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_back_1.png" id="stand_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/stand_back_2.png" id="stand_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/settle_front_1.png" id="settle_front_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/settle_front34_1.png" id="settle_front34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/settle_side_1.png" id="settle_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/settle_back34_1.png" id="settle_back34_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/settle_back_1.png" id="settle_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/away_1.png" id="away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/away_2.png" id="away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_1.png" id="walk_ready_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_2.png" id="walk_ready_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_3.png" id="walk_ready_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_4.png" id="walk_ready_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_5.png" id="walk_ready_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_6.png" id="walk_ready_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_7.png" id="walk_ready_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_8.png" id="walk_ready_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_9.png" id="walk_ready_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_10.png" id="walk_ready_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_11.png" id="walk_ready_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_12.png" id="walk_ready_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/link_1.png" id="link_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/lost_1.png" id="lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/lost_2.png" id="lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_1.png" id="walk_lost_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_2.png" id="walk_lost_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_3.png" id="walk_lost_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_4.png" id="walk_lost_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_5.png" id="walk_lost_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_6.png" id="walk_lost_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_7.png" id="walk_lost_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_8.png" id="walk_lost_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_9.png" id="walk_lost_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_10.png" id="walk_lost_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_11.png" id="walk_lost_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_lost_12.png" id="walk_lost_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/bare_1.png" id="bare_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/bare_2.png" id="bare_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_1.png" id="walk_bare_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_2.png" id="walk_bare_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_3.png" id="walk_bare_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_4.png" id="walk_bare_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_5.png" id="walk_bare_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_6.png" id="walk_bare_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_7.png" id="walk_bare_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_8.png" id="walk_bare_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_9.png" id="walk_bare_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_10.png" id="walk_bare_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_11.png" id="walk_bare_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_12.png" id="walk_bare_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/away_torch_1.png" id="away_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/away_torch_2.png" id="away_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_1.png" id="walk_ready_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_2.png" id="walk_ready_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_3.png" id="walk_ready_torch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_4.png" id="walk_ready_torch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_5.png" id="walk_ready_torch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_6.png" id="walk_ready_torch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_7.png" id="walk_ready_torch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_8.png" id="walk_ready_torch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_9.png" id="walk_ready_torch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_10.png" id="walk_ready_torch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_11.png" id="walk_ready_torch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_ready_torch_12.png" id="walk_ready_torch_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/bare_torch_1.png" id="bare_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/bare_torch_2.png" id="bare_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_1.png" id="walk_bare_torch_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_2.png" id="walk_bare_torch_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_3.png" id="walk_bare_torch_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_4.png" id="walk_bare_torch_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_5.png" id="walk_bare_torch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_6.png" id="walk_bare_torch_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_7.png" id="walk_bare_torch_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_8.png" id="walk_bare_torch_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_9.png" id="walk_bare_torch_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_10.png" id="walk_bare_torch_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_11.png" id="walk_bare_torch_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/elara/walk_bare_torch_12.png" id="walk_bare_torch_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_torch_12")}
+],
+"loop": true,
+"name": &"walk_bare_torch",
+"speed": 17.4085
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("bare_torch_1")},
+{"duration": 10.0000, "texture": ExtResource("bare_torch_2")}
+],
+"loop": true,
+"name": &"bare_torch",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_torch_12")}
+],
+"loop": true,
+"name": &"walk_ready_torch",
+"speed": 17.4085
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_torch_1")},
+{"duration": 10.0000, "texture": ExtResource("away_torch_2")}
+],
+"loop": true,
+"name": &"away_torch",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_bare_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_bare_12")}
+],
+"loop": true,
+"name": &"walk_bare",
+"speed": 17.4085
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("bare_1")},
+{"duration": 10.0000, "texture": ExtResource("bare_2")}
+],
+"loop": true,
+"name": &"bare",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_lost_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_lost_12")}
+],
+"loop": true,
+"name": &"walk_lost",
+"speed": 17.4085
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("lost_1")},
+{"duration": 10.0000, "texture": ExtResource("lost_2")}
+],
+"loop": true,
+"name": &"lost",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6000, "texture": ExtResource("link_1")}
+],
+"loop": false,
+"name": &"link",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0000, "texture": ExtResource("walk_ready_1")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_2")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_3")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_4")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_5")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_6")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_7")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_8")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_9")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_10")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_11")},
+{"duration": 1.0000, "texture": ExtResource("walk_ready_12")}
+],
+"loop": true,
+"name": &"walk_ready",
+"speed": 17.4085
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("away_1")},
+{"duration": 10.0000, "texture": ExtResource("away_2")}
+],
+"loop": true,
+"name": &"away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stow_torch",
+"speed": 6.6667
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stow_torch_1")}
+],
+"loop": false,
+"name": &"stowed_torch",
+"speed": 1.0000
+}, {
 "frames": [
 {"duration": 1.0, "texture": ExtResource("walk_1")},
 {"duration": 1.0, "texture": ExtResource("walk_2")},
@@ -122,6 +373,24 @@ animations = [{
 "loop": false,
 "name": &"stowed",
 "speed": 1.0000
+}, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_torch_1")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_2")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_3")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_4")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_5")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_6")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_7")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_8")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_9")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_10")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_11")},
+{"duration": 1.0, "texture": ExtResource("walk_torch_12")}
+],
+"loop": true,
+"name": &"walk_torch",
+"speed": 17.4085
 }, {
 "frames": [
 {"duration": 4.0, "texture": ExtResource("rest_1")},
@@ -237,6 +506,81 @@ animations = [{
 "loop": true,
 "name": &"run_back",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front_2")}
+],
+"loop": true,
+"name": &"stand_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_front34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_front34_2")}
+],
+"loop": true,
+"name": &"stand_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_side_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_side_2")}
+],
+"loop": true,
+"name": &"stand_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back34_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back34_2")}
+],
+"loop": true,
+"name": &"stand_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.0000, "texture": ExtResource("stand_back_1")},
+{"duration": 10.0000, "texture": ExtResource("stand_back_2")}
+],
+"loop": true,
+"name": &"stand_back",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front_1")}
+],
+"loop": false,
+"name": &"settle_front",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_front34_1")}
+],
+"loop": false,
+"name": &"settle_front34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_side_1")}
+],
+"loop": false,
+"name": &"settle_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back34_1")}
+],
+"loop": false,
+"name": &"settle_back34",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.8000, "texture": ExtResource("settle_back_1")}
+],
+"loop": false,
+"name": &"settle_back",
+"speed": 10.0
 }]
 
 [resource]
@@ -245,9 +589,18 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.7
+BareMoveAnimation = &"walk_bare"
+BareAnimation = &"bare"
+LostMoveAnimation = &"walk_lost"
+LostAnimation = &"lost"
+ReadyLinkAnimation = &"link"
+ReadyMoveAnimation = &"walk_ready"
+AwayAnimation = &"away"
 StowAnimation = &"stow"
 StowTo = 6
 StowedAnimation = &"stowed"
+EaseIdleAnimation = &"stand"
+EaseSettleAnimation = &"settle"
 EaseRunAnimation = &"run"
 EaseViews = true
 EaseRunSpeed = 3.6
@@ -258,10 +611,24 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(45, 38, 20, 20)
-HandBehindAnimations = Array[StringName]([&"walk", &"stow", &"stowed"])
+HandBehindAnimations = Array[StringName]([&"walk_bare_torch", &"bare_torch", &"walk_ready_torch", &"away_torch", &"walk_bare", &"bare", &"walk_lost", &"lost", &"walk_ready", &"away", &"walk", &"stow", &"stowed", &"walk_torch", &"stow_torch", &"stowed_torch"])
 HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"walk_bare_torch": PackedVector2Array(67, 65, 67, 65, 67, 65, 67, 65, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64),
+&"bare_torch": PackedVector2Array(64, 62, 64, 62),
+&"walk_ready_torch": PackedVector2Array(67, 65, 67, 65, 67, 65, 67, 65, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64),
+&"away_torch": PackedVector2Array(64, 62, 64, 62),
+&"walk_bare": PackedVector2Array(68, 70, 66, 71, 62, 74, 58, 77, 53, 78, 50, 77, 49, 77, 51, 77, 56, 77, 62, 75, 66, 74, 69, 71),
+&"bare": PackedVector2Array(49, 71, 49, 71),
+&"walk_lost": PackedVector2Array(68, 70, 66, 71, 62, 74, 58, 77, 53, 78, 50, 77, 49, 77, 51, 77, 56, 77, 62, 75, 66, 74, 69, 71),
+&"lost": PackedVector2Array(49, 71, 49, 71),
+&"link": PackedVector2Array(67, 78),
+&"walk_ready": PackedVector2Array(65, 75, 64, 75, 65, 76, 65, 75, 64, 75, 64, 76, 63, 76, 63, 77, 63, 76, 63, 75, 64, 75, 64, 75),
+&"away": PackedVector2Array(49, 71, 49, 71),
+&"stow_torch": PackedVector2Array(67, 65),
+&"stowed_torch": PackedVector2Array(67, 65),
 &"walk": PackedVector2Array(68, 70, 66, 71, 62, 74, 58, 77, 53, 78, 50, 77, 49, 77, 51, 77, 56, 77, 62, 75, 66, 74, 69, 71),
 &"stow": PackedVector2Array(62, 76, 53, 67, 49, 71),
+&"walk_torch": PackedVector2Array(67, 65, 67, 65, 67, 65, 67, 65, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64, 67, 64),
 &"stowed": PackedVector2Array(49, 71),
 &"rest": PackedVector2Array(67, 78, 67, 78, 67, 78, 67, 78, 67, 78),
 &"downed": PackedVector2Array(67, 78),

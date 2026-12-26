@@ -98,18 +98,12 @@ Text = "Two boys pause to catch their breath in the dripping dark."
 IsNarration = true
 StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResource("place_friend"), SubResource("shot_establish"), SubResource("walk_in_player"), SubResource("walk_in_friend")])
 
-[sub_resource type="Resource" id="l02"]
-script = ExtResource("2_line")
-Speaker = "The Friend"
-Text = "*sigh* Must every one of your \"grand designs\" find its end in a sewer?"
-Emotion = 9
-StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("face_player_friend"), SubResource("shot_two")])
-
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Peace, friend. A little damp never soured a man's spirit. 'Tis not far now, Father's map stops at the junction ahead."
+Text = "Not far now, Father's map stops at the junction ahead."
 Emotion = 6
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_player"), SubResource("face_player_friend"), SubResource("shot_two")])
 
 [sub_resource type="Resource" id="l10"]
 script = ExtResource("2_line")
@@ -134,6 +128,6 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_ahead"), SubRe
 [resource]
 script = ExtResource("1_seq")
 Id = "tutorial_scene1_sewer_banter"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l10"), SubResource("l11"), SubResource("l12")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l03"), SubResource("l10"), SubResource("l11"), SubResource("l12")])
 Backdrop = 2
 CutsceneSet = ExtResource("3_set")

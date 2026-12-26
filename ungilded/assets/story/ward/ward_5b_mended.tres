@@ -4,25 +4,67 @@
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="5_hold"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="8_run"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="9_still"]
 
-[sub_resource type="Resource" id="hammer_down"]
-script = ExtResource("5_hold")
+[sub_resource type="Resource" id="gets_it"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_receive"])
+
+[sub_resource type="Resource" id="lets_go"]
+script = ExtResource("8_run")
 Actor = &"father"
-Pose = &"mend_out"
+Clips = Array[StringName]([&"bag_let_go"])
+
+[sub_resource type="Resource" id="holds_it_out"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"bag_back"])
+Stays = true
+Then = Array[ExtResource("3_cue")]([SubResource("gets_it"), SubResource("lets_go")])
+
+[sub_resource type="Resource" id="comes_back"]
+script = ExtResource("7_mark")
+Actor = &"father"
+Mark = &"buckle_father"
+Walk = &"bag_walk_mended"
+WalkClipSpeed = 0.91
+Then = Array[ExtResource("3_cue")]([SubResource("holds_it_out")])
+
+[sub_resource type="Resource" id="reaches"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_reach"])
+Stays = true
+Delay = 1.15
+
+[sub_resource type="Resource" id="tugs"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"buckle_tug"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 20, 22, 30)
+Then = Array[ExtResource("3_cue")]([SubResource("comes_back"), SubResource("reaches")])
+Seconds = 1.0
+Wait = true
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "There. It will not break again."
-StageCues = Array[ExtResource("3_cue")]([SubResource("hammer_down")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("tugs")])
+
+[sub_resource type="Resource" id="still"]
+script = ExtResource("9_still")
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
 Text = "Thank you. It looks good as new!"
 Emotion = 3
+StageCues = Array[ExtResource("3_cue")]([SubResource("still")])
 
 [sub_resource type="Resource" id="player_to_door"]
 script = ExtResource("7_mark")
@@ -30,11 +72,17 @@ Actor = &"player"
 Mark = &"door"
 Wait = true
 
+[sub_resource type="Resource" id="friend_to_door"]
+script = ExtResource("7_mark")
+Actor = &"friend"
+Mark = &"door_friend"
+Wait = true
+
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
 Text = "Do get some sleep, Father."
-StageCues = Array[ExtResource("3_cue")]([SubResource("player_to_door")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_to_door"), SubResource("friend_to_door")])
 
 [sub_resource type="Resource" id="face_father_player"]
 script = ExtResource("4_face")

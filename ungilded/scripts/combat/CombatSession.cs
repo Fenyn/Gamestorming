@@ -193,6 +193,9 @@ public sealed partial class CombatSession
         }
     }
 
+    /// <summary>The hazards of the room, or null when it has none.</summary>
+    public PF2e.Hazards.EncounterHazards? Hazards { get; private set; }
+
     private void SetupCore(CombatSetup setup)
     {
         _mapKey = setup.MapKey;
@@ -225,6 +228,7 @@ public sealed partial class CombatSession
             Grid, IsPlayerControlled, DecidePlayerReaction, ValidateStepDestination, ShapeAiProfile,
             movementGate: Tutorial != null ? TutorialMovementGate : null, knowledge: _knowledge);
         _runtime = _scope.Runtime;
+        Hazards = PF2e.Hazards.EncounterHazards.Place(_runtime, Grid, setup.Hazards.Select(site => site.Hazard));
         _runtime.Choices.UtilityCastsInEncounter = hero => hero.TeamId == 1;
         using var binding = _runtime.Enter();
         if (setup.RngSeed.HasValue) _runtime.Random.Seed(setup.RngSeed.Value);
@@ -415,6 +419,8 @@ public sealed partial class CombatSession
             if (Lighting is { } lighting) PF2e.Spellcasting.Zones.Light.SpellLights.Rejoin(lighting, all.Concat(companions));
             // Held torches and lanterns shed from their holders; a creature that needs light lights its own.
             if (Lighting is { } carried) PF2e.Utilities.CarriedLights.Register(carried, all.Concat(companions), DrawsPackLights);
+
+            Hazards?.Begin();
 
             while (_turnManager.IsEncounterActive && !_finished)
             {

@@ -73,7 +73,7 @@ public partial class FieldSegment
     {
         if (_scene != null) return;
         foreach (var hero in new[] { ActorOf(Walker), ActorOf(Companion) })
-            if (hero != null) hero.Sprite.HeldPose = "";
+            if (hero != null && !HeldInMoment(hero.Sprite.HeldPose)) hero.Sprite.HeldPose = "";
         if (PartyHp is { } rows) rows.Quiet = false;
         Camera.ReleaseHold();
         Camera.ReleaseDialogue();

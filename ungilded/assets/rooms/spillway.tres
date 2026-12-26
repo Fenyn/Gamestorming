@@ -19,7 +19,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/coal_hatch.res" id="r16"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_c.res" id="r17"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/paper_rolls.res" id="r18"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/hand_lantern.res" id="r19"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/lantern_out.res" id="r19"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="r20"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_stool.res" id="r21"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="r22"]
@@ -210,10 +210,10 @@ Places = Array[Transform3D]([Transform3D(0, 0, 1.3, 0, 1.3, 0, -1.3, 0, 0, 1.02,
 
 [sub_resource type="Resource" id="s31"]
 script = ExtResource("r2")
-Place = Vector3(19.2, 1.3, 2.3)
-MirroredPlace = Vector3(19.2, 1.3, 2.3)
-Color = Color(1, 0.66, 0.32, 1)
-Energy = 2
+Place = Vector3(19.2, 1.5, 2.3)
+MirroredPlace = Vector3(19.2, 1.5, 2.3)
+Color = Color(0.75, 0.9, 1, 1)
+Energy = 1.3
 Range = 5.5
 
 [sub_resource type="Resource" id="s32"]

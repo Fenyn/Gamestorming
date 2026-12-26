@@ -525,6 +525,11 @@ script = ExtResource("SoundSet")
 Takes = Array[AudioStream]([ExtResource("t205")])
 VolumeDb = -4.0
 
+[sub_resource type="Resource" id="s_forge_tap"]
+script = ExtResource("SoundSet")
+Takes = Array[AudioStream]([ExtResource("t153"), ExtResource("t154"), ExtResource("t155"), ExtResource("t156"), ExtResource("t157")])
+VolumeDb = -20.0
+
 [sub_resource type="Resource" id="s_forge_hammer"]
 script = ExtResource("SoundSet")
 Takes = Array[AudioStream]([ExtResource("t292")])
@@ -1944,6 +1949,7 @@ Sounds = Dictionary[String, ExtResource("SoundSet")]({
 "door_shut": SubResource("s_door_shut"),
 "hatch": SubResource("s_hatch"),
 "forge_hammer": SubResource("s_forge_hammer"),
+"forge_tap": SubResource("s_forge_tap"),
 "pump": SubResource("s_pump"),
 "pump_stroke": SubResource("s_pump_stroke"),
 "mallet": SubResource("s_mallet"),

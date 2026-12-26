@@ -1,0 +1,216 @@
+[gd_resource type="Resource" script_class="RoomDressing" format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomDressing.cs" id="r0"]
+[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomPieces.cs" id="r1"]
+[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomLamp.cs" id="r2"]
+[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomFind.cs" id="r3"]
+[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomFindWay.cs" id="r4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="r5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/salt_heap.res" id="r6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="r7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/shovel.res" id="r8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="r9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/blanket_folded.res" id="r10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bottles_b.res" id="r11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/lime_floor.res" id="r12"]
+[ext_resource type="Material" path="res://assets/models/scenery/sewer/film.tres" id="r13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/long_pole.res" id="r14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="r15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/ice_crack_0.res" id="r16"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/ice_crack_1.res" id="r17"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/ice_hole.res" id="r18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boots.res" id="r19"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/mail_bag.res" id="r20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/ice_rim.res" id="r21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_drift_a.res" id="r22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_drift_c.res" id="r23"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_drift_b.res" id="r24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/pebble.res" id="r25"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/prints.res" id="r26"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("r1")
+Mesh = ExtResource("r5")
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 8.5)])
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("r1")
+Mesh = ExtResource("r6")
+Places = Array[Transform3D]([Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 7.4, 0, 8.9)])
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("r1")
+Mesh = ExtResource("r7")
+Places = Array[Transform3D]([Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 7.9, 0, 8.1)])
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("r1")
+Mesh = ExtResource("r8")
+Places = Array[Transform3D]([Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 6.7, 0, 9.3)])
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("r1")
+Mesh = ExtResource("r9")
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 8.6)])
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("r1")
+Mesh = ExtResource("r10")
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9.4)])
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("r1")
+Mesh = ExtResource("r11")
+Find = "barrel"
+Places = Array[Transform3D]([Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 9.1, 0, 9.3)])
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("r1")
+Mesh = ExtResource("r12")
+Paint = ExtResource("r13")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(1.5035, 0, 0.5472, 0, 1.6, 0, -0.5472, 0, 1.5035, 9.6, 0.013, 7.4), Transform3D(0.2952, 0, 1.6742, 0, 1.7, 0, -1.6742, 0, 0.2952, 11.4, 0.013, 6.8), Transform3D(1.5757, 0, 0.2778, 0, 1.6, 0, -0.2778, 0, 1.5757, 13.2, 0.013, 7.3), Transform3D(0.8, 0, 1.3856, 0, 1.6, 0, -1.3856, 0, 0.8, 15, 0.013, 6.7), Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 16.4, 0.013, 7.2), Transform3D(1.3789, 0, 1.157, 0, 1.8, 0, -1.157, 0, 1.3789, 7.6, 0.013, 7.6)])
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("r1")
+Mesh = ExtResource("r14")
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 5.25)])
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("r1")
+Mesh = ExtResource("r15")
+Places = Array[Transform3D]([Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 4.4, 0, 5.6), Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 8.3, 0, 5.7)])
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("r1")
+Mesh = ExtResource("r16")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 11, 0.014, 4.6), Transform3D(-0.191, 0, 1.0833, 0, 1.1, 0, -1.0833, 0, -0.191, 12.6, 0.014, 11.3), Transform3D(0.8426, 0, 0.7071, 0, 1.1, 0, -0.7071, 0, 0.8426, 14.5, 0.014, 8.8)])
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("r1")
+Mesh = ExtResource("r17")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(0.55, 0, 0.9526, 0, 1.1, 0, -0.9526, 0, 0.55, 15.2, 0.014, 4.3), Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 10.4, 0.014, 9.4)])
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("r1")
+Mesh = ExtResource("r18")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(0.7794, 0, 0.45, 0, 0.9, 0, -0.45, 0, 0.7794, 15.4, 0.013, 9.4)])
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("r1")
+Mesh = ExtResource("r19")
+Places = Array[Transform3D]([Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 14.5, 0, 9.7)])
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("r1")
+Mesh = ExtResource("r20")
+Find = "ice"
+Places = Array[Transform3D]([Transform3D(0.866, 0, 0.5, 0, 0.7, 0, -0.5, 0, 0.866, 13.5, -0.05, 4.6)])
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("r1")
+Mesh = ExtResource("r21")
+Shadow = false
+Find = "ice"
+Places = Array[Transform3D]([Transform3D(0.433, 0, 0.25, 0, 0.5, 0, -0.25, 0, 0.433, 13.5, 0.013, 4.6)])
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("r1")
+Mesh = ExtResource("r18")
+Shadow = false
+Find = "ice"
+After = true
+Places = Array[Transform3D]([Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 13.5, 0.013, 4.6)])
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("r1")
+Mesh = ExtResource("r20")
+Find = "ice"
+After = true
+Places = Array[Transform3D]([Transform3D(0.1563, 0, 0.8863, 0, 0.9, 0, -0.8863, 0, 0.1563, 14.4, 0, 4.9)])
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("r1")
+Mesh = ExtResource("r22")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(0.057, 0, 1.0868, 0, 1.0883, 0, -1.0868, 0, 0.057, 11.6175, 0.0063, 13.5006), Transform3D(0.6247, 0, -0.6938, 0, 0.9337, 0, 0.6938, 0, 0.6247, 13.6485, 0.0046, 2.5685), Transform3D(1.0337, 0, 0.1823, 0, 1.0496, 0, -0.1823, 0, 1.0337, 10.4186, 0.0048, 4.5087), Transform3D(0.9258, 0, -0.4717, 0, 1.039, 0, 0.4717, 0, 0.9258, 11.4298, 0.0052, 8.3057), Transform3D(0.8814, 0, 0.1554, 0, 0.895, 0, -0.1554, 0, 0.8814, 23.3623, 0.0051, 3.6689), Transform3D(-0.3358, 0, 0.8313, 0, 0.8965, 0, -0.8313, 0, -0.3358, 23.471, 0.0058, 13.6818), Transform3D(-1.0056, 0, 0.2507, 0, 1.0364, 0, -0.2507, 0, -1.0056, 22.5569, 0.0067, 8.2927)])
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("r1")
+Mesh = ExtResource("r23")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(0.8863, 0, -0.2375, 0, 0.9175, 0, 0.2375, 0, 0.8863, 14.6652, 0.0043, 10.3957), Transform3D(-0.6201, 0, -0.5988, 0, 0.862, 0, 0.5988, 0, -0.6201, 18.5019, 0.0064, 9.4458)])
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("r1")
+Mesh = ExtResource("r24")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(-0.274, 0, -1.0227, 0, 1.0588, 0, 1.0227, 0, -0.274, 16.4789, 0.0043, 4.4226), Transform3D(0.8234, 0, -0.4564, 0, 0.9414, 0, 0.4564, 0, 0.8234, 10.4474, 0.0046, 2.4901), Transform3D(0.141, 0, 0.8901, 0, 0.9012, 0, -0.8901, 0, 0.141, 9.4083, 0.0062, 5.3589), Transform3D(0.9242, 0, -0.2134, 0, 0.9486, 0, 0.2134, 0, 0.9242, 13.3879, 0.0065, 1.3364), Transform3D(0.8906, 0, -0.6236, 0, 1.0872, 0, 0.6236, 0, 0.8906, 14.5298, 0.0049, 8.6557), Transform3D(0.0606, 0, 0.8673, 0, 0.8694, 0, -0.8673, 0, 0.0606, 18.6612, 0.0064, 12.2838), Transform3D(-0.7992, 0, 0.084, 0, 0.8036, 0, -0.084, 0, -0.7992, 22.3953, 0.0065, 12.265), Transform3D(0.3289, 0, 0.7748, 0, 0.8417, 0, -0.7748, 0, 0.3289, 6.6208, 0.0041, 13.5202), Transform3D(-0.6536, 0, 0.6095, 0, 0.8938, 0, -0.6095, 0, -0.6536, 1.5423, 0.0062, 13.6762), Transform3D(-0.7826, 0, 0.7047, 0, 1.0532, 0, -0.7047, 0, -0.7826, 5.6898, 0.0054, 7.5275), Transform3D(-0.3573, 0, 1.0376, 0, 1.0974, 0, -1.0376, 0, -0.3573, 20.6501, 0.0052, 4.3511)])
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("r1")
+Mesh = ExtResource("r25")
+Places = Array[Transform3D]([Transform3D(-1.0246, 0, -0.0537, 0, 1.026, 0, 0.0537, 0, -1.0246, 22.3506, 0, 2.5492), Transform3D(-0.6148, 0, 0.7592, 0, 0.9768, 0, -0.7592, 0, -0.6148, 3.5181, 0, 10.3733), Transform3D(0.4479, 0, 0.808, 0, 0.9238, 0, -0.808, 0, 0.4479, 4.3579, 0, 4.2602), Transform3D(0.4696, 0, 0.6706, 0, 0.8187, 0, -0.6706, 0, 0.4696, 2.4567, 0, 3.7167), Transform3D(-0.862, 0, -0.518, 0, 1.0057, 0, 0.518, 0, -0.862, 7.7361, 0, 3.2627), Transform3D(-0.5644, 0, -0.9032, 0, 1.0651, 0, 0.9032, 0, -0.5644, 7.4292, 0, 11.6366), Transform3D(-0.7954, 0, 0.6215, 0, 1.0094, 0, -0.6215, 0, -0.7954, 21.5042, 0, 4.7075), Transform3D(0.348, 0, 0.956, 0, 1.0174, 0, -0.956, 0, 0.348, 1.2795, 0, 12.7132)])
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("r1")
+Mesh = ExtResource("r26")
+Shadow = false
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.012, 7), Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, 19.6, 0.012, 6.9)])
+
+[sub_resource type="Resource" id="s23"]
+script = ExtResource("r2")
+Place = Vector3(8, 1.8, 8)
+MirroredPlace = Vector3(8, 1.8, 8)
+Color = Color(0.7, 0.88, 1, 1)
+Energy = 0.8
+Range = 4.5
+
+[sub_resource type="Resource" id="s24"]
+script = ExtResource("r3")
+Id = "look"
+Name = "Long pole"
+Kind = 0
+Place = Vector3(6.4, 0, 5.7)
+MirroredPlace = Vector3(6.4, 0, 5.7)
+Line = "To pull people out. The end's been gripped a lot."
+
+[sub_resource type="Resource" id="s25"]
+script = ExtResource("r3")
+Id = "barrel"
+Name = "Salt barrel"
+Kind = 1
+Place = Vector3(8.8, 0, 9.2)
+MirroredPlace = Vector3(8.8, 0, 9.2)
+Sound = "pickup"
+
+[sub_resource type="Resource" id="s26"]
+script = ExtResource("r4")
+Skill = 2
+Verb = "Break it out"
+
+[sub_resource type="Resource" id="s27"]
+script = ExtResource("r4")
+Skill = 14
+Verb = "Chip it free"
+
+[sub_resource type="Resource" id="s28"]
+script = ExtResource("r3")
+Id = "ice"
+Name = "Bag in the ice"
+Kind = 2
+Place = Vector3(13.5, 0, 4.9)
+MirroredPlace = Vector3(13.5, 0, 4.9)
+Ways = Array[ExtResource("r4")]([SubResource("s26"), SubResource("s27")])
+Sound = "mallet"
+
+[resource]
+script = ExtResource("r0")
+Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22")])
+Lamps = Array[ExtResource("r2")]([SubResource("s23")])
+Finds = Array[ExtResource("r3")]([SubResource("s24"), SubResource("s25"), SubResource("s28")])
+Bare = Array[Vector2i]([Vector2i(1, 12), Vector2i(2, 3), Vector2i(3, 10), Vector2i(4, 3), Vector2i(4, 4), Vector2i(4, 5), Vector2i(4, 6), Vector2i(5, 3), Vector2i(5, 4), Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 9), Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5), Vector2i(6, 6), Vector2i(6, 8), Vector2i(6, 9), Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6), Vector2i(7, 8), Vector2i(7, 9), Vector2i(7, 11), Vector2i(8, 5), Vector2i(8, 8), Vector2i(8, 9), Vector2i(9, 9), Vector2i(13, 4), Vector2i(13, 5), Vector2i(14, 4), Vector2i(14, 5), Vector2i(14, 9), Vector2i(21, 4), Vector2i(22, 2)])
+Own = Array[Vector2i]([])

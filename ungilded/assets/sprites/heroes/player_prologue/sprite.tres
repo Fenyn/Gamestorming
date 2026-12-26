@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=459 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=573 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rest_1.png" id="rest_1"]
@@ -458,6 +458,120 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_7.png" id="map_close_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_8.png" id="map_close_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_close_9.png" id="map_close_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_1.png" id="meal_sit_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_2.png" id="meal_sit_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_3.png" id="meal_sit_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_4.png" id="meal_sit_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_5.png" id="meal_sit_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_6.png" id="meal_sit_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_sit_7.png" id="meal_sit_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_1.png" id="meal_eat_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_2.png" id="meal_eat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_3.png" id="meal_eat_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_4.png" id="meal_eat_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_5.png" id="meal_eat_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_6.png" id="meal_eat_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_7.png" id="meal_eat_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_8.png" id="meal_eat_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_9.png" id="meal_eat_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_10.png" id="meal_eat_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_11.png" id="meal_eat_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_12.png" id="meal_eat_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_13.png" id="meal_eat_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_14.png" id="meal_eat_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_15.png" id="meal_eat_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_16.png" id="meal_eat_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_17.png" id="meal_eat_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_18.png" id="meal_eat_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_19.png" id="meal_eat_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_20.png" id="meal_eat_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_21.png" id="meal_eat_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_eat_22.png" id="meal_eat_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_1.png" id="meal_last_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_2.png" id="meal_last_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_3.png" id="meal_last_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_4.png" id="meal_last_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_5.png" id="meal_last_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_6.png" id="meal_last_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_last_7.png" id="meal_last_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_1.png" id="meal_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_2.png" id="meal_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_3.png" id="meal_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_4.png" id="meal_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_5.png" id="meal_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_up_6.png" id="meal_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_1.png" id="lantern_take_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_2.png" id="lantern_take_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_3.png" id="lantern_take_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_4.png" id="lantern_take_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_5.png" id="lantern_take_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_6.png" id="lantern_take_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_7.png" id="lantern_take_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_8.png" id="lantern_take_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_9.png" id="lantern_take_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_10.png" id="lantern_take_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_take_11.png" id="lantern_take_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_1.png" id="lantern_give_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_2.png" id="lantern_give_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_3.png" id="lantern_give_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_4.png" id="lantern_give_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_5.png" id="lantern_give_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_6.png" id="lantern_give_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_7.png" id="lantern_give_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_8.png" id="lantern_give_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_give_9.png" id="lantern_give_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_1.png" id="lantern_old_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_2.png" id="lantern_old_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_3.png" id="lantern_old_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_4.png" id="lantern_old_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_5.png" id="lantern_old_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_6.png" id="lantern_old_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_7.png" id="lantern_old_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_8.png" id="lantern_old_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_9.png" id="lantern_old_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_10.png" id="lantern_old_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_old_11.png" id="lantern_old_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_1.png" id="piece_out_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_2.png" id="piece_out_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_3.png" id="piece_out_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_4.png" id="piece_out_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_5.png" id="piece_out_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_6.png" id="piece_out_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_out_7.png" id="piece_out_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_piece_1.png" id="map_piece_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_piece_2.png" id="map_piece_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_piece_3.png" id="map_piece_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_piece_4.png" id="map_piece_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_piece_5.png" id="map_piece_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_1.png" id="piece_give_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_2.png" id="piece_give_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_3.png" id="piece_give_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_4.png" id="piece_give_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_5.png" id="piece_give_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_6.png" id="piece_give_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_7.png" id="piece_give_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_8.png" id="piece_give_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_9.png" id="piece_give_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/piece_give_10.png" id="piece_give_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/lantern_hold_1.png" id="lantern_hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_1.png" id="loaf_away_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_2.png" id="loaf_away_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_3.png" id="loaf_away_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_4.png" id="loaf_away_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_5.png" id="loaf_away_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/loaf_away_6.png" id="loaf_away_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_1.png" id="meal_quick_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_2.png" id="meal_quick_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_3.png" id="meal_quick_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_4.png" id="meal_quick_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_5.png" id="meal_quick_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_quick_6.png" id="meal_quick_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_1.png" id="meal_gulp_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_2.png" id="meal_gulp_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_3.png" id="meal_gulp_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_4.png" id="meal_gulp_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_5.png" id="meal_gulp_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/meal_gulp_6.png" id="meal_gulp_6"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -1129,10 +1243,7 @@ animations = [{
 {"duration": 0.90, "texture": ExtResource("take_half_8")},
 {"duration": 1.40, "texture": ExtResource("take_half_9")},
 {"duration": 1.10, "texture": ExtResource("take_half_10")},
-{"duration": 4.20, "texture": ExtResource("take_half_11")},
-{"duration": 1.10, "texture": ExtResource("take_half_12")},
-{"duration": 1.30, "texture": ExtResource("take_half_13")},
-{"duration": 1.50, "texture": ExtResource("take_half_14")}
+{"duration": 4.20, "texture": ExtResource("take_half_11")}
 ],
 "loop": false,
 "name": &"take_half",
@@ -1180,6 +1291,204 @@ animations = [{
 "loop": false,
 "name": &"map_close",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 1.40, "texture": ExtResource("meal_sit_1")},
+{"duration": 1.10, "texture": ExtResource("meal_sit_2")},
+{"duration": 1.00, "texture": ExtResource("meal_sit_3")},
+{"duration": 1.00, "texture": ExtResource("meal_sit_4")},
+{"duration": 1.10, "texture": ExtResource("meal_sit_5")},
+{"duration": 1.30, "texture": ExtResource("meal_sit_6")},
+{"duration": 2.20, "texture": ExtResource("meal_sit_7")}
+],
+"loop": false,
+"name": &"meal_sit",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5.00, "texture": ExtResource("meal_eat_1")},
+{"duration": 1.10, "texture": ExtResource("meal_eat_2")},
+{"duration": 1.00, "texture": ExtResource("meal_eat_3")},
+{"duration": 1.70, "texture": ExtResource("meal_eat_4")},
+{"duration": 1.20, "texture": ExtResource("meal_eat_5")},
+{"duration": 1.10, "texture": ExtResource("meal_eat_6")},
+{"duration": 1.70, "texture": ExtResource("meal_eat_7")},
+{"duration": 1.70, "texture": ExtResource("meal_eat_8")},
+{"duration": 1.80, "texture": ExtResource("meal_eat_9")},
+{"duration": 1.90, "texture": ExtResource("meal_eat_10")},
+{"duration": 2.00, "texture": ExtResource("meal_eat_11")},
+{"duration": 7.20, "texture": ExtResource("meal_eat_12")},
+{"duration": 8.20, "texture": ExtResource("meal_eat_13")},
+{"duration": 2.60, "texture": ExtResource("meal_eat_14")},
+{"duration": 3.80, "texture": ExtResource("meal_eat_15")},
+{"duration": 1.10, "texture": ExtResource("meal_eat_16")},
+{"duration": 1.00, "texture": ExtResource("meal_eat_17")},
+{"duration": 1.70, "texture": ExtResource("meal_eat_18")},
+{"duration": 1.20, "texture": ExtResource("meal_eat_19")},
+{"duration": 1.10, "texture": ExtResource("meal_eat_20")},
+{"duration": 1.70, "texture": ExtResource("meal_eat_21")},
+{"duration": 5.00, "texture": ExtResource("meal_eat_22")}
+],
+"loop": false,
+"name": &"meal_eat",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.10, "texture": ExtResource("meal_last_1")},
+{"duration": 1.00, "texture": ExtResource("meal_last_2")},
+{"duration": 1.70, "texture": ExtResource("meal_last_3")},
+{"duration": 1.20, "texture": ExtResource("meal_last_4")},
+{"duration": 1.10, "texture": ExtResource("meal_last_5")},
+{"duration": 1.80, "texture": ExtResource("meal_last_6")},
+{"duration": 2.60, "texture": ExtResource("meal_last_7")}
+],
+"loop": false,
+"name": &"meal_last",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.10, "texture": ExtResource("meal_up_1")},
+{"duration": 1.10, "texture": ExtResource("meal_up_2")},
+{"duration": 1.00, "texture": ExtResource("meal_up_3")},
+{"duration": 0.90, "texture": ExtResource("meal_up_4")},
+{"duration": 1.10, "texture": ExtResource("meal_up_5")},
+{"duration": 2.00, "texture": ExtResource("meal_up_6")}
+],
+"loop": false,
+"name": &"meal_up",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.50, "texture": ExtResource("lantern_take_1")},
+{"duration": 1.10, "texture": ExtResource("lantern_take_2")},
+{"duration": 1.10, "texture": ExtResource("lantern_take_3")},
+{"duration": 1.20, "texture": ExtResource("lantern_take_4")},
+{"duration": 2.00, "texture": ExtResource("lantern_take_5")},
+{"duration": 1.70, "texture": ExtResource("lantern_take_6")},
+{"duration": 1.10, "texture": ExtResource("lantern_take_7")},
+{"duration": 3.80, "texture": ExtResource("lantern_take_8")},
+{"duration": 1.10, "texture": ExtResource("lantern_take_9")},
+{"duration": 1.10, "texture": ExtResource("lantern_take_10")},
+{"duration": 2.60, "texture": ExtResource("lantern_take_11")}
+],
+"loop": false,
+"name": &"lantern_take",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.20, "texture": ExtResource("lantern_give_1")},
+{"duration": 1.00, "texture": ExtResource("lantern_give_2")},
+{"duration": 1.00, "texture": ExtResource("lantern_give_3")},
+{"duration": 1.10, "texture": ExtResource("lantern_give_4")},
+{"duration": 2.90, "texture": ExtResource("lantern_give_5")},
+{"duration": 1.70, "texture": ExtResource("lantern_give_6")},
+{"duration": 1.10, "texture": ExtResource("lantern_give_7")},
+{"duration": 1.10, "texture": ExtResource("lantern_give_8")},
+{"duration": 5.30, "texture": ExtResource("lantern_give_9")}
+],
+"loop": false,
+"name": &"lantern_give",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 12.00, "texture": ExtResource("lantern_old_1")},
+{"duration": 1.10, "texture": ExtResource("lantern_old_2")},
+{"duration": 1.10, "texture": ExtResource("lantern_old_3")},
+{"duration": 1.20, "texture": ExtResource("lantern_old_4")},
+{"duration": 2.00, "texture": ExtResource("lantern_old_5")},
+{"duration": 1.70, "texture": ExtResource("lantern_old_6")},
+{"duration": 1.10, "texture": ExtResource("lantern_old_7")},
+{"duration": 4.20, "texture": ExtResource("lantern_old_8")},
+{"duration": 1.10, "texture": ExtResource("lantern_old_9")},
+{"duration": 1.10, "texture": ExtResource("lantern_old_10")},
+{"duration": 2.60, "texture": ExtResource("lantern_old_11")}
+],
+"loop": false,
+"name": &"lantern_old",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.20, "texture": ExtResource("piece_out_1")},
+{"duration": 0.90, "texture": ExtResource("piece_out_2")},
+{"duration": 1.00, "texture": ExtResource("piece_out_3")},
+{"duration": 1.10, "texture": ExtResource("piece_out_4")},
+{"duration": 1.70, "texture": ExtResource("piece_out_5")},
+{"duration": 1.00, "texture": ExtResource("piece_out_6")},
+{"duration": 1.60, "texture": ExtResource("piece_out_7")}
+],
+"loop": false,
+"name": &"piece_out",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 5.00, "texture": ExtResource("map_piece_1")},
+{"duration": 1.90, "texture": ExtResource("map_piece_2")},
+{"duration": 5.20, "texture": ExtResource("map_piece_3")},
+{"duration": 1.90, "texture": ExtResource("map_piece_4")},
+{"duration": 4.20, "texture": ExtResource("map_piece_5")}
+],
+"loop": true,
+"name": &"map_piece",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.10, "texture": ExtResource("piece_give_1")},
+{"duration": 1.00, "texture": ExtResource("piece_give_2")},
+{"duration": 0.90, "texture": ExtResource("piece_give_3")},
+{"duration": 1.10, "texture": ExtResource("piece_give_4")},
+{"duration": 2.60, "texture": ExtResource("piece_give_5")},
+{"duration": 1.60, "texture": ExtResource("piece_give_6")},
+{"duration": 1.00, "texture": ExtResource("piece_give_7")},
+{"duration": 1.00, "texture": ExtResource("piece_give_8")},
+{"duration": 1.10, "texture": ExtResource("piece_give_9")},
+{"duration": 2.00, "texture": ExtResource("piece_give_10")}
+],
+"loop": false,
+"name": &"piece_give",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 10.00, "texture": ExtResource("lantern_hold_1")}
+],
+"loop": true,
+"name": &"lantern_hold",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.10, "texture": ExtResource("loaf_away_1")},
+{"duration": 1.00, "texture": ExtResource("loaf_away_2")},
+{"duration": 1.00, "texture": ExtResource("loaf_away_3")},
+{"duration": 0.90, "texture": ExtResource("loaf_away_4")},
+{"duration": 0.80, "texture": ExtResource("loaf_away_5")},
+{"duration": 0.60, "texture": ExtResource("loaf_away_6")}
+],
+"loop": false,
+"name": &"loaf_away",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.00, "texture": ExtResource("meal_quick_1")},
+{"duration": 0.90, "texture": ExtResource("meal_quick_2")},
+{"duration": 1.30, "texture": ExtResource("meal_quick_3")},
+{"duration": 1.00, "texture": ExtResource("meal_quick_4")},
+{"duration": 1.00, "texture": ExtResource("meal_quick_5")},
+{"duration": 1.50, "texture": ExtResource("meal_quick_6")}
+],
+"loop": false,
+"name": &"meal_quick",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.00, "texture": ExtResource("meal_gulp_1")},
+{"duration": 0.90, "texture": ExtResource("meal_gulp_2")},
+{"duration": 1.50, "texture": ExtResource("meal_gulp_3")},
+{"duration": 1.10, "texture": ExtResource("meal_gulp_4")},
+{"duration": 1.00, "texture": ExtResource("meal_gulp_5")},
+{"duration": 1.70, "texture": ExtResource("meal_gulp_6")}
+],
+"loop": false,
+"name": &"meal_gulp",
+"speed": 10.0
 }]
 
 [resource]
@@ -1204,3 +1513,20 @@ FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true
 FaceRect = Rect2i(47, 38, 19, 19)
+HandPixels = Dictionary[StringName, PackedVector2Array]({
+&"stand_front": PackedVector2Array(43, 73, 43, 73, 43, 73, 43, 73, 43, 73, 43, 73, 43, 73, 43, 73, 43, 73, 43, 73),
+&"stand_front34": PackedVector2Array(44, 74, 44, 74, 44, 74, 44, 74, 44, 74, 44, 74, 44, 74, 44, 74, 44, 74, 44, 74),
+&"stand_side": PackedVector2Array(50, 73, 50, 73, 50, 73, 50, 73, 50, 73, 50, 73, 50, 73, 50, 73, 50, 73, 50, 73),
+&"stand_back34": PackedVector2Array(60, 73, 60, 73, 60, 73, 60, 73, 60, 73, 60, 73, 60, 73, 60, 73, 60, 73, 60, 73),
+&"stand_back": PackedVector2Array(61, 73, 61, 73, 61, 73, 61, 73, 61, 73, 61, 73, 61, 73, 61, 73, 61, 73, 61, 73),
+&"walk_front": PackedVector2Array(40, 72, 40, 72, 41, 71, 41, 70, 41, 70, 42, 70, 42, 70, 42, 70, 41, 70, 41, 69, 41, 70, 40, 71),
+&"walk_front34": PackedVector2Array(48, 73, 48, 73, 46, 73, 44, 72, 43, 72, 43, 72, 42, 72, 42, 72, 42, 72, 43, 72, 45, 73, 46, 73),
+&"walk_side": PackedVector2Array(58, 73, 58, 73, 56, 73, 52, 73, 50, 73, 49, 73, 48, 74, 48, 74, 49, 74, 50, 73, 53, 73, 56, 73),
+&"walk_back34": PackedVector2Array(64, 71, 64, 71, 62, 72, 60, 72, 58, 73, 57, 74, 56, 74, 56, 74, 57, 74, 58, 73, 61, 72, 63, 72),
+&"walk_back": PackedVector2Array(63, 70, 63, 70, 63, 70, 62, 70, 62, 71, 62, 71, 62, 72, 62, 72, 62, 72, 63, 71, 63, 70, 63, 69),
+&"run_front": PackedVector2Array(46, 70, 43, 73, 39, 70, 40, 64, 41, 62, 42, 63, 41, 66, 40, 71, 41, 72, 43, 71, 45, 69, 46, 70),
+&"run_front34": PackedVector2Array(55, 70, 52, 73, 45, 72, 41, 68, 40, 65, 39, 66, 39, 69, 43, 73, 47, 74, 52, 71, 53, 69, 55, 69),
+&"run_side": PackedVector2Array(64, 68, 62, 71, 55, 72, 49, 69, 45, 67, 45, 69, 45, 71, 51, 75, 57, 74, 60, 70, 63, 68, 64, 67),
+&"run_back34": PackedVector2Array(67, 62, 66, 66, 61, 71, 56, 69, 55, 68, 54, 70, 54, 72, 57, 74, 62, 72, 65, 66, 67, 63, 67, 61),
+&"run_back": PackedVector2Array(62, 70, 62, 70, 62, 70, 62, 66, 62, 66, 62, 67, 63, 69, 62, 72, 61, 70, 61, 70, 61, 70, 62, 70)
+})

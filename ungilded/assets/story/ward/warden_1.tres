@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Warden"
-Text = "Show your mark."
+Text = "Show your pass."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")

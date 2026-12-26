@@ -26,6 +26,13 @@ public sealed class WholeHouse
     /// <summary>Draw <paramref name="share"/> of what is cut off, 0 to 1.</summary>
     public void Show(float share)
     {
+        if (_house.Dissolves)
+        {
+            if (share > 0f) _cutaway.Hold(_house);
+            _house.ShowWhole(share);
+            if (share <= 0f) _cutaway.Release(_house);
+            return;
+        }
         if (share <= 0f)
         {
             Release();

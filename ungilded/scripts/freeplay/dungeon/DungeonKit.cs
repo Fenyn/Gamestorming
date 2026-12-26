@@ -29,6 +29,12 @@ public partial class DungeonKit : Resource
     /// <summary>Winks over a hidden find once the party has noticed it.</summary>
     [Export] public PackedScene GlintScene { get; set; } = null!;
 
+    /// <summary>A <see cref="HazardSpot"/>.</summary>
+    [Export] public PackedScene HazardSpotScene { get; set; } = null!;
+    [Export] public Ungilded.Hazards.HazardLibrary Hazards { get; set; } = null!;
+    /// <summary>Metres from which the party can notice a hazard.</summary>
+    [Export] public float HazardReach { get; set; } = 4.5f;
+
     [Export] public int Floors { get; set; } = 3;
     [Export] public int RoomsPerFloor { get; set; } = 7;
     /// <summary>Minutes a room takes the first time.</summary>

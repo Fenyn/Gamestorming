@@ -23,8 +23,9 @@ HOUSES = [
 ]
 STANDINS = {"a": "Z", "g": "P", "i": "B", "j": "E", "k": "Z", "l": "P", "m": "P"}  # fillers that borrow another house's model. None borrows a house with a trade on its front
 # Both sides of the king's road above the stair: the house whose model stands there, x, the height of its foot, z. Nobody walks there.
-ROAD = [("west_C", 15.7, 1.4, -5.6), ("west_E", 12.4, 2.6, -12.8), ("west_D", 11.9, 3.4, -18.0), ("west_R", 11.4, 3.7, -24.2),
-        ("east_O", 26.2, 1.4, -7.2), ("east_B", 27.0, 2.6, -14.4), ("east_F", 27.9, 3.6, -21.6), ("east_R", 28.4, 3.7, -27.8)]
+ROAD = [("west_C", 15.7, 1.4, -5.6), ("west_E", 12.4, 2.6, -12.8), ("west_S", 14.2, 3.8, -16.0), ("west_D", 12.8, 3.8, -21.1),
+        ("east_O", 26.2, 1.4, -7.2), ("east_B", 27.0, 2.6, -14.4), ("east_F", 26.8, 3.8, -21.4)]
+NEAR = ("west_C", "east_O")  # in the ward's fog. The others wear the road's thinner haze, or they would be paler than the gate behind them: stone/far_houses.gd
 GATE = (22.75, 3.9, -20.5)
 # Levels of 0.25 m on the stair's rows 0 to 6: a landing 2 m deep, then the slope. low_stair.gd has its steps on it.
 CLIMB = (6, 6, 6, 5, 3, 1, 0)
@@ -132,11 +133,11 @@ PEOPLE = [
     # The cooper, the wall foot and the coal yard's gate.
     ("cooper", "ward_cooper", "work", 8.5, 12.85, 1), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_laundress", "stand", 7.3, 23.85, 1), ("home_child", "ward_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, -1),
     # The Cleric's court.
-    ("cleric", "cleric", "tend", 35.43, 16.67, 1), ("sick", "ward_sick", "lie", 36.12, 15.98, 1), ("waiting1", "ward_laundress", "stand", 37.45, 14.95, -1), ("waiting2", "ward_child", "stand", 39.05, 15.0, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.95, -1), ("waiting4", "ward_beggar", "work", 32.75, 17.5, 1),
+    ("cleric", "cleric", "tend", 35.43, 16.67, 1), ("sick", "ward_sick", "lie", 36.12, 15.98, 1), ("waiting1", "ward_laundress", "stand", 37.7, 15.1, -1), ("waiting2", "ward_child", "stand", 39.05, 15.0, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.95, -1), ("waiting4", "ward_beggar", "work", 32.75, 17.5, 1),
     # By what is left of the king's garden wall.
     ("stone_woman", "ward_goodwife", "stand", 36.3, 21.35, -1),
     # The drain raker, and two tanners over the water.
-    ("raker", "ward_raker", "work", 35.4, 30.8, 1), ("tanner1", "ward_tanner", "scrape", 43.4, 31.1, 1), ("tanner2", "ward_tanner", "stir", 40.95, 31.5, -1)]
+    ("raker", "ward_raker", "work", 39.5, 32.2, -1), ("tanner1", "ward_tanner", "scrape", 43.4, 31.1, 1), ("tanner2", "ward_tanner", "stir", 40.95, 31.5, -1)]
 # Before the trades had clips of their own, until Anthony has said yes to the new looks:
 #   ("laundress", "ward_laundress", "stand", 20.75, 23.9, 1), ("pumpgirl", "ward_girl", "stand", 23.75, 25.0, 1), ("porter", "townsfolk_3", "stand", 32.1, 21.9, -1),
 #   ("cooper", "ward_stallholder", "work", 9.3, 11.2, -1), ("coopermate", "townsfolk_3", "stand", 9.2, 12.5, -1), ("waiting3", "townsfolk_3", "stand", 39.55, 14.95, -1),
@@ -218,14 +219,14 @@ ThereAndBack = true
 PauseSeconds = 4.0
 """
 # Those who stand behind their goods or the rope, and how wide the box is in which the party can talk to them.
-FAR = {"waiting1": (0.9, 2.9), "crowd0": (0.9, 2.8), "waiting2": (0.7, 2.8), "waiting3": (1.4, 2.9), "buyer": (1, 1), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2)}
+FAR = {"waiting1": (0.9, 2.9), "crowd0": (0.9, 2.8), "waiting2": (0.7, 2.8), "waiting3": (1.4, 2.9), "buyer": (1, 1), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2), "warden": (4, 7)}
 # Things the player can look at: name, x, z, and the box in which the key works. WARD_HOOKS.md says how each gets its words.
 EXAMINED = [("look_tavern", 21.4, 14.4, 2, 2), ("look_hatch", 21.4, 8.3, 1.4, 1.2), ("look_stair", 24.0, 7.4, 1.6, 1.4), ("look_fallen_stair", 26, 15, 2, 2), ("look_gutter", 23.7, 19, 1.4, 2), ("look_pump", 24.4, 26.1, 1.6, 1.4),
          ("look_oven", 23.8, 30.6, 1.6, 2), ("look_store", 27.4, 21.3, 1.8, 1.6), ("look_hoist", 30.2, 21.2, 1.4, 1.4), ("look_cooper", 9.2, 10.6, 1.8, 2), ("look_candles", 11.2, 22.9, 2, 1.6), ("look_wall_tip", 4.7, 26.0, 1.6, 2), ("look_coal_gate", 5.6, 27.9, 2, 1.4),
          ("look_chapel", 33.55, 15.9, 2, 1.6), ("look_privies", 30.6, 31.4, 2, 1.4), ("look_yard_tip", 32.9, 32.3, 1.2, 1), ("look_drain", 35.7, 32, 1.6, 1.8), ("look_cart", 38.9, 22, 1.6, 2)]
 # The story's own nodes, named and set as STORY_STEPS.md asks. The field gives them their words and their steps by name.
-TRIGGERS = [("ward_4", 34, 21.2, 3, 1.4), ("ward_6", 34.5, 33.5, 2.6, 1.2), ("outer_wall", 4.0, 24.2, 1.8, 1.5)]
-WAY_OUT = [(36.4, 17.7), (35.0, 18.6), (33.9, 19.2), (33.5, 19.7)]
+TRIGGERS = [("ward_3", 34, 19.55, 3, 0.9), ("ward_4", 34, 21.2, 3, 1.4), ("ward_6", 34.5, 33.5, 2.6, 1.2), ("outer_wall", 4.0, 24.2, 1.8, 1.5)]
+WAY_OUT = [(36.4, 17.7), (35.0, 18.6), (33.9, 19.2), (33.5, 19.7), (33.3, 20.6), (33.3, 21.7)]
 FRIEND = "".join(f"""[node name="FriendWay{i}" type="Marker3D" parent="People"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, 0, {z})
 
@@ -237,12 +238,12 @@ IdleClip = &"sit"
 RiseClip = &"get_up"
 MovesAfter = "ward_3_cleric"
 MovesAlong = [{", ".join(f'NodePath("../FriendWay{i}")' for i in range(len(WAY_OUT)))}]
-MovedFacing = Vector2(0, 1)
+MovedFacing = Vector2(1, -1)
 MoveSpeed = 2.4
 Facing = Vector2(-1, 0)
 """
-# Where the boys stand for the map at the sewer steps, clear of the rakers' gate for the street camera: name, id, x, z, facing.
-TALK_MARKS = [("MapMark", "map", 34.93, 31.67, (-1, 1)), ("MapFriendMark", "map_friend", 34.22, 32.38, (1, -1))]
+# Where the Player stands beside the Cleric, where they meet the Friend outside the court, and where the boys stand for the map at the sewer steps, clear of the rakers' gate for the street camera: name, id, x, z, facing.
+TALK_MARKS = [("ClericMark", "cleric_side", 34.81, 17.29, (1, -1)), ("CourtMark", "court_player", 34.4, 20.6, (-1, 1)), ("MapMark", "map", 34.93, 31.67, (-1, 1)), ("MapFriendMark", "map_friend", 34.22, 32.38, (1, -1))]
 # The dough carrier comes along the back lane to the common oven and goes back without the board.
 DOUGH = """[node name="DoughLane" type="Marker3D" parent="People"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 0, 33.2)
@@ -482,8 +483,9 @@ def landmark():
             else: s.mesh("Boards", f"{path}/Lid{i}", (w - 0.4, 0.05, d - 0.4), (w / 2, (FOOT if i == 0 else i * FLOOR) + 0.02, d / 2), s.look("room_floor"))
         if name.isupper(): s.body("Body", path, (w, 3, d), (w / 2, 1.5, d / 2))
         if made:
-            s.ext(made[0], "PackedScene", ".tscn")
-            s.nodes.append(f'[node name="Model" parent="{path}" instance=ExtResource("{made[0]}")]\n' + (f"transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, {w}, 0, {d})\n" if name in "ag" or name[0] == "r" and z < 0 and name[-1] in "RTXZ" else ""))
+            scene = made[0] + ("_far" if name in {h[0] for h in ROAD} - set(NEAR) else "")
+            s.ext(scene, "PackedScene", ".tscn")
+            s.nodes.append(f'[node name="Model" parent="{path}" instance=ExtResource("{scene}")]\n' + (f"transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, {w}, 0, {d})\n" if name in "ag" or name[0] == "r" and z < 0 and name[-1] in "RTXZ" else ""))
             continue
         mat, lean = plain if name == "c" else s.look(look), 0.0
         for i in range(floors + 1):
@@ -600,15 +602,15 @@ def landmark():
     for k, (x, z, t) in enumerate(POSTS):
         s.piece(f"Lamp{k}", "Lamps", "street_lamp", (x, 0, z), t)
         s.nodes.append(f'[node name="Light" type="OmniLight3D" parent="Lamps/Lamp{k}"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.4, 0)\nlight_color = Color(1, 0.66, 0.34, 1)\nlight_energy = 1.3\nlight_specular = 0.15\nomni_range = 5.0\n')
-    # The Cleric's lantern on the ground by the sick, the brightest light of the court: the old one, then the one the Father mended.
-    s.exts.append('[ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="swap"]\n[ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]\n')
-    s.nodes.append('[node name="swap_lantern" type="Node3D" parent="Things" node_paths=PackedStringArray("Before", "After")]\nscript = ExtResource("swap")\nStep = "ward_3_cleric"\nBefore = [NodePath("cleric_lantern_old")]\nAfter = [NodePath("lantern_mended")]\n')
-    s.piece("cleric_lantern_old", "Things/swap_lantern", "cleric_lantern_old", (36.05, 0, 17.05), 0)
-    s.piece("lantern_mended", "Things/swap_lantern", "lantern_mended", (36.05, 0, 17.05), 0)
-    s.nodes[-1] += "visible = false\n"
-    s.nodes.append('[node name="ClericLight" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1, 0.75, 17.1)\nlight_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 4.0\nlight_specular = 0.0\nlight_cull_mask = 4294967293\nomni_range = 5.5\nshadow_enabled = true\n')
+    # The two lanterns on the ground between the Cleric and the Player's place, the brightest light of the court: the old one until their talk, then the one the Father mended.
+    # The clips that swap them fit only these places, and show each lantern square to the camera.
+    s.exts.append('[ext_resource type="Script" path="res://scripts/world/StepThing.cs" id="step_thing"]\n[ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]\n')
+    for name, thing, x, z, when in (("cleric_lantern_old", "cleric_lantern", 35.15, 16.95, "Until"), ("lantern_mended", "mended_lantern", 35.29, 16.81, "From")):
+        s.nodes.append(f'[node name="{thing}" type="Node3D" parent="Things"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, 0, {z})\n{"visible = false" + chr(10) if when == "From" else ""}script = ExtResource("step_thing")\nThingId = &"{thing}"\n{when} = "ward_3_cleric"\n')
+        s.piece("Model", f"Things/{thing}", name, (0, 0, 0), 4)
+    s.nodes.append('[node name="ClericLight" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 0.75, 17.15)\nlight_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 4.0\nlight_specular = 0.0\nlight_cull_mask = 4294967293\nomni_range = 5.5\nshadow_enabled = true\n')
     # The people are on render layer 2. Their share of the lantern is weak, or their shirts burn out.
-    s.nodes.append('[node name="ClericGlow" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1, 0.75, 17.1)\nlight_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 0.5\nlight_specular = 0.0\nlight_cull_mask = 2\nomni_range = 4.0\n')
+    s.nodes.append('[node name="ClericGlow" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.6, 0.75, 17.15)\nlight_color = Color(1, 0.72, 0.42, 1)\nlight_energy = 0.5\nlight_specular = 0.0\nlight_cull_mask = 2\nomni_range = 4.0\n')
     # Black ground past the map, so that no pale empty land shows behind a cut house.
     dark = s.look("room_floor")
     # None lies east of the map: no view looks down there, and through the lane behind the cart it would show black in the haze.
@@ -658,7 +660,7 @@ def landmark():
         if name == "child":
             s.nodes.append(CHILD)
             continue
-        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
+        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else ""}{"CueHeight = 1.15" + chr(10) if name == "cleric" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
     s.nodes.append(CARRIER)
     s.nodes.append(DOUGH)
     s.nodes.append(FRIEND)
@@ -666,7 +668,7 @@ def landmark():
     for name, mark, x, z, (fx, fz) in TALK_MARKS: s.nodes.append(f'[node name="{name}" type="Marker3D" parent="Marks"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nscript = ExtResource("talk_mark")\nMarkId = &"{mark}"\nFacing = Vector2({fx}, {fz})\n')
     # Where the boys turn back. The camera looks up the king's road from over the street.
     s.exts.append('[ext_resource type="PackedScene" path="res://scenes/world/ward_turn_back.tscn" id="turn_back"]\n')
-    down = math.radians(4)
+    down = math.radians(1)
     s.nodes.append(f'[node name="TurnBackView" type="Marker3D" parent="People"]\ntransform = Transform3D(1, 0, 0, 0, {math.cos(down):.5g}, {math.sin(down):.5g}, 0, {-math.sin(down):.5g}, {math.cos(down):.5g}, 22.75, 3.54, 9.752)\n')
     hides = ["ClerkSign", "StairPipe"] + [f"Over{k}_{o[0]}" for k, o in enumerate(OVERHEAD) if o[1] == 21 and not o[0].startswith("cable")]
     paths = lambda nodes: ", ".join(f'NodePath("../../Houses/{n}")' for n in nodes)

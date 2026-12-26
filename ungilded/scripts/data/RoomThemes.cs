@@ -130,17 +130,17 @@ public static class RoomThemes
             [SurfaceType.Grass] = new()
             {
                 Top = new(0.27f, 0.38f, 0.2f), Wall = new(0.2f, 0.18f, 0.12f),
-                TopTextures = [Tex("swamp/grass_field")], WallTexture = Tex("swamp/bank_side"),
+                TopTextures = [Tex("swamp/grass_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_turf"),
             },
             [SurfaceType.Dirt] = new()
             {
                 Top = new(0.32f, 0.27f, 0.18f), Wall = new(0.2f, 0.17f, 0.11f),
-                TopTextures = [Tex("swamp/earth_field")], WallTexture = Tex("swamp/bank_side"),
+                TopTextures = [Tex("swamp/earth_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_top"),
             },
             [SurfaceType.Mud] = new()
             {
                 Top = new(0.22f, 0.2f, 0.13f), Wall = new(0.16f, 0.14f, 0.09f),
-                TopTextures = [Tex("swamp/mud_field")], WallTexture = Tex("swamp/bank_side"), Wetness = 0.4f,
+                TopTextures = [Tex("swamp/mud_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_top"), Wetness = 0.4f,
             },
             [SurfaceType.Stone] = new()
             {
@@ -171,12 +171,12 @@ public static class RoomThemes
             [SurfaceType.Sand] = new()
             {
                 Top = new(0.8f, 0.67f, 0.47f), Wall = new(0.42f, 0.34f, 0.22f),
-                TopTextures = [Tex("desert/sand_field")], WallTexture = Tex("desert/cliff_side"),
+                TopTextures = [Tex("desert/sand_field")], WallTexture = Tex("desert/bank_rock"), WallTopTexture = Tex("desert/bank_rock_top"),
             },
             [SurfaceType.Dirt] = new()
             {
                 Top = new(0.67f, 0.53f, 0.36f), Wall = new(0.42f, 0.34f, 0.22f),
-                TopTextures = [Tex("desert/road_field")], WallTexture = Tex("desert/cliff_side"),
+                TopTextures = [Tex("desert/road_field")], WallTexture = Tex("desert/bank_rock"), WallTopTexture = Tex("desert/bank_rock_top"),
             },
             [SurfaceType.Stone] = new()
             {

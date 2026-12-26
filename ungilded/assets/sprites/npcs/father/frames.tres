@@ -166,25 +166,172 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_12.png" id="break_loaf_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_13.png" id="break_loaf_13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_14.png" id="break_loaf_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_15.png" id="break_loaf_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_16.png" id="break_loaf_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/break_loaf_17.png" id="break_loaf_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_1.png" id="mend_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_2.png" id="mend_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_3.png" id="mend_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_4.png" id="mend_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_5.png" id="mend_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_6.png" id="mend_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_7.png" id="mend_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_8.png" id="mend_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_9.png" id="mend_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_10.png" id="mend_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_1.png" id="mend_in_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_2.png" id="mend_in_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_in_3.png" id="mend_in_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_1.png" id="mend_out_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_2.png" id="mend_out_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/mend_out_3.png" id="mend_out_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_1.png" id="meal_sit_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_2.png" id="meal_sit_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_3.png" id="meal_sit_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_4.png" id="meal_sit_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_5.png" id="meal_sit_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_6.png" id="meal_sit_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_sit_7.png" id="meal_sit_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_1.png" id="meal_eat_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_2.png" id="meal_eat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_3.png" id="meal_eat_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_4.png" id="meal_eat_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_5.png" id="meal_eat_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_6.png" id="meal_eat_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_7.png" id="meal_eat_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_8.png" id="meal_eat_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_9.png" id="meal_eat_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_10.png" id="meal_eat_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_11.png" id="meal_eat_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_12.png" id="meal_eat_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_13.png" id="meal_eat_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_14.png" id="meal_eat_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_15.png" id="meal_eat_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_16.png" id="meal_eat_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_17.png" id="meal_eat_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_18.png" id="meal_eat_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_19.png" id="meal_eat_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_20.png" id="meal_eat_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_21.png" id="meal_eat_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_22.png" id="meal_eat_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_eat_23.png" id="meal_eat_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_1.png" id="meal_last_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_2.png" id="meal_last_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_3.png" id="meal_last_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_4.png" id="meal_last_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_5.png" id="meal_last_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_6.png" id="meal_last_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_7.png" id="meal_last_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_8.png" id="meal_last_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_9.png" id="meal_last_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_10.png" id="meal_last_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_11.png" id="meal_last_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_12.png" id="meal_last_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_last_13.png" id="meal_last_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_1.png" id="meal_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_2.png" id="meal_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_3.png" id="meal_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_4.png" id="meal_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_5.png" id="meal_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_up_6.png" id="meal_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_1.png" id="lantern_lift_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_2.png" id="lantern_lift_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_3.png" id="lantern_lift_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_4.png" id="lantern_lift_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_5.png" id="lantern_lift_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_lift_6.png" id="lantern_lift_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_1.png" id="lantern_give_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_2.png" id="lantern_give_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_3.png" id="lantern_give_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_4.png" id="lantern_give_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_5.png" id="lantern_give_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_6.png" id="lantern_give_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_7.png" id="lantern_give_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_give_8.png" id="lantern_give_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/turn_lantern_1.png" id="turn_lantern_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/lantern_hold_1.png" id="lantern_hold_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_take_1.png" id="bag_take_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_take_2.png" id="bag_take_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_take_3.png" id="bag_take_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_take_4.png" id="bag_take_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_take_5.png" id="bag_take_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_look_1.png" id="bag_look_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_look_2.png" id="bag_look_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_1.png" id="bag_turn_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_2.png" id="bag_turn_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_3.png" id="bag_turn_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_4.png" id="bag_turn_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_5.png" id="bag_turn_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_turn_6.png" id="bag_turn_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_1.png" id="bag_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_2.png" id="bag_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_3.png" id="bag_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_4.png" id="bag_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_5.png" id="bag_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_6.png" id="bag_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_7.png" id="bag_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_8.png" id="bag_walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_1.png" id="bag_walk_mended_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_2.png" id="bag_walk_mended_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_3.png" id="bag_walk_mended_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_4.png" id="bag_walk_mended_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_5.png" id="bag_walk_mended_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_6.png" id="bag_walk_mended_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_7.png" id="bag_walk_mended_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_walk_mended_8.png" id="bag_walk_mended_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_1.png" id="bag_lay_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_2.png" id="bag_lay_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_3.png" id="bag_lay_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_4.png" id="bag_lay_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_5.png" id="bag_lay_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_6.png" id="bag_lay_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_7.png" id="bag_lay_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_8.png" id="bag_lay_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_9.png" id="bag_lay_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_10.png" id="bag_lay_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_lay_11.png" id="bag_lay_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_1.png" id="buckle_tap_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_2.png" id="buckle_tap_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_3.png" id="buckle_tap_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_4.png" id="buckle_tap_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_5.png" id="buckle_tap_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_6.png" id="buckle_tap_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_7.png" id="buckle_tap_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_8.png" id="buckle_tap_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_9.png" id="buckle_tap_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_10.png" id="buckle_tap_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_11.png" id="buckle_tap_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_12.png" id="buckle_tap_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_13.png" id="buckle_tap_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_14.png" id="buckle_tap_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_15.png" id="buckle_tap_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_16.png" id="buckle_tap_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_17.png" id="buckle_tap_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_18.png" id="buckle_tap_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_19.png" id="buckle_tap_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_20.png" id="buckle_tap_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_21.png" id="buckle_tap_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_22.png" id="buckle_tap_22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_23.png" id="buckle_tap_23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_24.png" id="buckle_tap_24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_25.png" id="buckle_tap_25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_26.png" id="buckle_tap_26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_27.png" id="buckle_tap_27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_28.png" id="buckle_tap_28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_29.png" id="buckle_tap_29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_30.png" id="buckle_tap_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tap_31.png" id="buckle_tap_31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_1.png" id="buckle_tug_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_2.png" id="buckle_tug_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_3.png" id="buckle_tug_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_4.png" id="buckle_tug_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_5.png" id="buckle_tug_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_6.png" id="buckle_tug_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_7.png" id="buckle_tug_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_8.png" id="buckle_tug_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_9.png" id="buckle_tug_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_10.png" id="buckle_tug_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_11.png" id="buckle_tug_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_12.png" id="buckle_tug_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/buckle_tug_13.png" id="buckle_tug_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_back_1.png" id="bag_back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_back_2.png" id="bag_back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_back_3.png" id="bag_back_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_let_go_1.png" id="bag_let_go_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/bag_let_go_2.png" id="bag_let_go_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_1.png" id="meal_quick_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_2.png" id="meal_quick_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_3.png" id="meal_quick_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_4.png" id="meal_quick_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_5.png" id="meal_quick_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_quick_6.png" id="meal_quick_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_1.png" id="meal_gulp_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_2.png" id="meal_gulp_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_3.png" id="meal_gulp_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_4.png" id="meal_gulp_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_5.png" id="meal_gulp_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/father/meal_gulp_6.png" id="meal_gulp_6"]
 
 [resource]
 animations = [{
@@ -258,23 +405,108 @@ animations = [{
 "name": &"hammer",
 "speed": 10.0
 }, {
-"frames": [{"duration": 0.90, "texture": ExtResource("break_loaf_1")}, {"duration": 1.10, "texture": ExtResource("break_loaf_2")}, {"duration": 1.80, "texture": ExtResource("break_loaf_3")}, {"duration": 1.10, "texture": ExtResource("break_loaf_4")}, {"duration": 1.10, "texture": ExtResource("break_loaf_5")}, {"duration": 2.70, "texture": ExtResource("break_loaf_6")}, {"duration": 1.70, "texture": ExtResource("break_loaf_7")}, {"duration": 0.60, "texture": ExtResource("break_loaf_8")}, {"duration": 2.00, "texture": ExtResource("break_loaf_9")}, {"duration": 1.20, "texture": ExtResource("break_loaf_10")}, {"duration": 3.00, "texture": ExtResource("break_loaf_11")}, {"duration": 2.80, "texture": ExtResource("break_loaf_12")}, {"duration": 1.20, "texture": ExtResource("break_loaf_13")}, {"duration": 2.60, "texture": ExtResource("break_loaf_14")}, {"duration": 1.50, "texture": ExtResource("break_loaf_15")}, {"duration": 1.10, "texture": ExtResource("break_loaf_16")}, {"duration": 2.00, "texture": ExtResource("break_loaf_17")}],
+"frames": [{"duration": 0.90, "texture": ExtResource("break_loaf_1")}, {"duration": 1.10, "texture": ExtResource("break_loaf_2")}, {"duration": 1.80, "texture": ExtResource("break_loaf_3")}, {"duration": 1.10, "texture": ExtResource("break_loaf_4")}, {"duration": 1.10, "texture": ExtResource("break_loaf_5")}, {"duration": 2.70, "texture": ExtResource("break_loaf_6")}, {"duration": 1.70, "texture": ExtResource("break_loaf_7")}, {"duration": 0.60, "texture": ExtResource("break_loaf_8")}, {"duration": 2.00, "texture": ExtResource("break_loaf_9")}, {"duration": 1.20, "texture": ExtResource("break_loaf_10")}, {"duration": 3.00, "texture": ExtResource("break_loaf_11")}, {"duration": 2.80, "texture": ExtResource("break_loaf_12")}, {"duration": 1.20, "texture": ExtResource("break_loaf_13")}, {"duration": 2.60, "texture": ExtResource("break_loaf_14")}],
 "loop": false,
 "name": &"break_loaf",
 "speed": 10.0
 }, {
-"frames": [{"duration": 0.90, "texture": ExtResource("mend_1")}, {"duration": 1.30, "texture": ExtResource("mend_2")}, {"duration": 0.80, "texture": ExtResource("mend_3")}, {"duration": 0.80, "texture": ExtResource("mend_4")}, {"duration": 1.10, "texture": ExtResource("mend_5")}, {"duration": 0.90, "texture": ExtResource("mend_6")}, {"duration": 1.20, "texture": ExtResource("mend_7")}, {"duration": 2.00, "texture": ExtResource("mend_8")}, {"duration": 6.20, "texture": ExtResource("mend_9")}, {"duration": 1.30, "texture": ExtResource("mend_10")}],
+"frames": [{"duration": 1.80, "texture": ExtResource("meal_sit_1")}, {"duration": 1.20, "texture": ExtResource("meal_sit_2")}, {"duration": 1.10, "texture": ExtResource("meal_sit_3")}, {"duration": 1.10, "texture": ExtResource("meal_sit_4")}, {"duration": 1.20, "texture": ExtResource("meal_sit_5")}, {"duration": 1.30, "texture": ExtResource("meal_sit_6")}, {"duration": 2.00, "texture": ExtResource("meal_sit_7")}],
+"loop": false,
+"name": &"meal_sit",
+"speed": 10.0
+}, {
+"frames": [{"duration": 9.00, "texture": ExtResource("meal_eat_1")}, {"duration": 1.20, "texture": ExtResource("meal_eat_2")}, {"duration": 1.10, "texture": ExtResource("meal_eat_3")}, {"duration": 1.90, "texture": ExtResource("meal_eat_4")}, {"duration": 1.30, "texture": ExtResource("meal_eat_5")}, {"duration": 1.20, "texture": ExtResource("meal_eat_6")}, {"duration": 1.90, "texture": ExtResource("meal_eat_7")}, {"duration": 1.90, "texture": ExtResource("meal_eat_8")}, {"duration": 2.00, "texture": ExtResource("meal_eat_9")}, {"duration": 2.10, "texture": ExtResource("meal_eat_10")}, {"duration": 2.30, "texture": ExtResource("meal_eat_11")}, {"duration": 2.30, "texture": ExtResource("meal_eat_12")}, {"duration": 2.80, "texture": ExtResource("meal_eat_13")}, {"duration": 1.40, "texture": ExtResource("meal_eat_14")}, {"duration": 7.60, "texture": ExtResource("meal_eat_15")}, {"duration": 4.20, "texture": ExtResource("meal_eat_16")}, {"duration": 1.20, "texture": ExtResource("meal_eat_17")}, {"duration": 1.10, "texture": ExtResource("meal_eat_18")}, {"duration": 1.90, "texture": ExtResource("meal_eat_19")}, {"duration": 1.30, "texture": ExtResource("meal_eat_20")}, {"duration": 1.20, "texture": ExtResource("meal_eat_21")}, {"duration": 1.90, "texture": ExtResource("meal_eat_22")}, {"duration": 2.60, "texture": ExtResource("meal_eat_23")}],
+"loop": false,
+"name": &"meal_eat",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("meal_last_1")}, {"duration": 2.00, "texture": ExtResource("meal_last_2")}, {"duration": 1.30, "texture": ExtResource("meal_last_3")}, {"duration": 1.20, "texture": ExtResource("meal_last_4")}, {"duration": 2.00, "texture": ExtResource("meal_last_5")}, {"duration": 3.30, "texture": ExtResource("meal_last_6")}, {"duration": 1.60, "texture": ExtResource("meal_last_7")}, {"duration": 1.10, "texture": ExtResource("meal_last_8")}, {"duration": 1.30, "texture": ExtResource("meal_last_9")}, {"duration": 1.70, "texture": ExtResource("meal_last_10")}, {"duration": 1.10, "texture": ExtResource("meal_last_11")}, {"duration": 1.50, "texture": ExtResource("meal_last_12")}, {"duration": 1.90, "texture": ExtResource("meal_last_13")}],
+"loop": false,
+"name": &"meal_last",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.30, "texture": ExtResource("meal_up_1")}, {"duration": 1.30, "texture": ExtResource("meal_up_2")}, {"duration": 1.10, "texture": ExtResource("meal_up_3")}, {"duration": 1.10, "texture": ExtResource("meal_up_4")}, {"duration": 1.20, "texture": ExtResource("meal_up_5")}, {"duration": 2.20, "texture": ExtResource("meal_up_6")}],
+"loop": false,
+"name": &"meal_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("lantern_lift_1")}, {"duration": 1.20, "texture": ExtResource("lantern_lift_2")}, {"duration": 1.40, "texture": ExtResource("lantern_lift_3")}, {"duration": 1.10, "texture": ExtResource("lantern_lift_4")}, {"duration": 1.10, "texture": ExtResource("lantern_lift_5")}, {"duration": 4.20, "texture": ExtResource("lantern_lift_6")}],
+"loop": false,
+"name": &"lantern_lift",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.40, "texture": ExtResource("lantern_give_1")}, {"duration": 1.10, "texture": ExtResource("lantern_give_2")}, {"duration": 2.60, "texture": ExtResource("lantern_give_3")}, {"duration": 2.00, "texture": ExtResource("lantern_give_4")}, {"duration": 1.70, "texture": ExtResource("lantern_give_5")}, {"duration": 1.10, "texture": ExtResource("lantern_give_6")}, {"duration": 1.10, "texture": ExtResource("lantern_give_7")}, {"duration": 2.60, "texture": ExtResource("lantern_give_8")}],
+"loop": false,
+"name": &"lantern_give",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("turn_lantern_1")}],
+"loop": false,
+"name": &"turn_lantern",
+"speed": 10.0
+}, {
+"frames": [{"duration": 10.00, "texture": ExtResource("lantern_hold_1")}],
 "loop": true,
-"name": &"mend",
+"name": &"lantern_hold",
 "speed": 10.0
 }, {
-"frames": [{"duration": 0.60, "texture": ExtResource("mend_in_1")}, {"duration": 1.10, "texture": ExtResource("mend_in_2")}, {"duration": 1.10, "texture": ExtResource("mend_in_3")}],
+"frames": [{"duration": 1.10, "texture": ExtResource("bag_take_1")}, {"duration": 1.50, "texture": ExtResource("bag_take_2")}, {"duration": 1.30, "texture": ExtResource("bag_take_3")}, {"duration": 1.20, "texture": ExtResource("bag_take_4")}, {"duration": 1.10, "texture": ExtResource("bag_take_5")}],
 "loop": false,
-"name": &"mend_in",
+"name": &"bag_take",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.10, "texture": ExtResource("mend_out_1")}, {"duration": 1.10, "texture": ExtResource("mend_out_2")}, {"duration": 0.60, "texture": ExtResource("mend_out_3")}],
+"frames": [{"duration": 11.00, "texture": ExtResource("bag_look_1")}, {"duration": 8.00, "texture": ExtResource("bag_look_2")}],
+"loop": true,
+"name": &"bag_look",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("bag_turn_1")}, {"duration": 0.90, "texture": ExtResource("bag_turn_2")}, {"duration": 0.90, "texture": ExtResource("bag_turn_3")}, {"duration": 0.90, "texture": ExtResource("bag_turn_4")}, {"duration": 0.90, "texture": ExtResource("bag_turn_5")}, {"duration": 0.70, "texture": ExtResource("bag_turn_6")}],
 "loop": false,
-"name": &"mend_out",
+"name": &"bag_turn",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("bag_walk_1")}, {"duration": 1.60, "texture": ExtResource("bag_walk_2")}, {"duration": 1.60, "texture": ExtResource("bag_walk_3")}, {"duration": 1.20, "texture": ExtResource("bag_walk_4")}, {"duration": 1.00, "texture": ExtResource("bag_walk_5")}, {"duration": 1.70, "texture": ExtResource("bag_walk_6")}, {"duration": 1.80, "texture": ExtResource("bag_walk_7")}, {"duration": 1.10, "texture": ExtResource("bag_walk_8")}],
+"loop": true,
+"name": &"bag_walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("bag_walk_mended_1")}, {"duration": 1.60, "texture": ExtResource("bag_walk_mended_2")}, {"duration": 1.60, "texture": ExtResource("bag_walk_mended_3")}, {"duration": 1.20, "texture": ExtResource("bag_walk_mended_4")}, {"duration": 1.00, "texture": ExtResource("bag_walk_mended_5")}, {"duration": 1.70, "texture": ExtResource("bag_walk_mended_6")}, {"duration": 1.80, "texture": ExtResource("bag_walk_mended_7")}, {"duration": 1.10, "texture": ExtResource("bag_walk_mended_8")}],
+"loop": true,
+"name": &"bag_walk_mended",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("bag_lay_1")}, {"duration": 0.90, "texture": ExtResource("bag_lay_2")}, {"duration": 0.90, "texture": ExtResource("bag_lay_3")}, {"duration": 1.10, "texture": ExtResource("bag_lay_4")}, {"duration": 1.00, "texture": ExtResource("bag_lay_5")}, {"duration": 1.00, "texture": ExtResource("bag_lay_6")}, {"duration": 1.30, "texture": ExtResource("bag_lay_7")}, {"duration": 0.90, "texture": ExtResource("bag_lay_8")}, {"duration": 0.90, "texture": ExtResource("bag_lay_9")}, {"duration": 2.00, "texture": ExtResource("bag_lay_10")}, {"duration": 0.90, "texture": ExtResource("bag_lay_11")}],
+"loop": false,
+"name": &"bag_lay",
+"speed": 10.0
+}, {
+"frames": [{"duration": 4.20, "texture": ExtResource("buckle_tap_1")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_2")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_3")}, {"duration": 1.50, "texture": ExtResource("buckle_tap_4")}, {"duration": 0.45, "texture": ExtResource("buckle_tap_5")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_6")}, {"duration": 1.20, "texture": ExtResource("buckle_tap_7")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_8")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_9")}, {"duration": 1.10, "texture": ExtResource("buckle_tap_10")}, {"duration": 0.45, "texture": ExtResource("buckle_tap_11")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_12")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_13")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_14")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_15")}, {"duration": 2.30, "texture": ExtResource("buckle_tap_16")}, {"duration": 0.45, "texture": ExtResource("buckle_tap_17")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_18")}, {"duration": 2.00, "texture": ExtResource("buckle_tap_19")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_20")}, {"duration": 1.10, "texture": ExtResource("buckle_tap_21")}, {"duration": 9.00, "texture": ExtResource("buckle_tap_22")}, {"duration": 1.10, "texture": ExtResource("buckle_tap_23")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_24")}, {"duration": 0.70, "texture": ExtResource("buckle_tap_25")}, {"duration": 1.80, "texture": ExtResource("buckle_tap_26")}, {"duration": 0.45, "texture": ExtResource("buckle_tap_27")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_28")}, {"duration": 2.60, "texture": ExtResource("buckle_tap_29")}, {"duration": 0.90, "texture": ExtResource("buckle_tap_30")}, {"duration": 3.00, "texture": ExtResource("buckle_tap_31")}],
+"loop": true,
+"name": &"buckle_tap",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("buckle_tug_1")}, {"duration": 0.80, "texture": ExtResource("buckle_tug_2")}, {"duration": 1.50, "texture": ExtResource("buckle_tug_3")}, {"duration": 0.90, "texture": ExtResource("buckle_tug_4")}, {"duration": 0.90, "texture": ExtResource("buckle_tug_5")}, {"duration": 2.40, "texture": ExtResource("buckle_tug_6")}, {"duration": 0.90, "texture": ExtResource("buckle_tug_7")}, {"duration": 0.90, "texture": ExtResource("buckle_tug_8")}, {"duration": 1.20, "texture": ExtResource("buckle_tug_9")}, {"duration": 1.10, "texture": ExtResource("buckle_tug_10")}, {"duration": 1.00, "texture": ExtResource("buckle_tug_11")}, {"duration": 0.90, "texture": ExtResource("buckle_tug_12")}, {"duration": 0.80, "texture": ExtResource("buckle_tug_13")}],
+"loop": false,
+"name": &"buckle_tug",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("bag_back_1")}, {"duration": 1.10, "texture": ExtResource("bag_back_2")}, {"duration": 3.30, "texture": ExtResource("bag_back_3")}],
+"loop": false,
+"name": &"bag_back",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.30, "texture": ExtResource("bag_let_go_1")}, {"duration": 1.20, "texture": ExtResource("bag_let_go_2")}],
+"loop": false,
+"name": &"bag_let_go",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("meal_quick_1")}, {"duration": 1.00, "texture": ExtResource("meal_quick_2")}, {"duration": 1.40, "texture": ExtResource("meal_quick_3")}, {"duration": 1.00, "texture": ExtResource("meal_quick_4")}, {"duration": 1.10, "texture": ExtResource("meal_quick_5")}, {"duration": 1.50, "texture": ExtResource("meal_quick_6")}],
+"loop": false,
+"name": &"meal_quick",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("meal_gulp_1")}, {"duration": 0.90, "texture": ExtResource("meal_gulp_2")}, {"duration": 1.50, "texture": ExtResource("meal_gulp_3")}, {"duration": 1.10, "texture": ExtResource("meal_gulp_4")}, {"duration": 1.10, "texture": ExtResource("meal_gulp_5")}, {"duration": 1.70, "texture": ExtResource("meal_gulp_6")}],
+"loop": false,
+"name": &"meal_gulp",
 "speed": 10.0
 }]

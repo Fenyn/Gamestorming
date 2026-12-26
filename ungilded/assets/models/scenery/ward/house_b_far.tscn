@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_foot.res" id="1_qb8dc"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/timber_solid_far.tres" id="2_iklce"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_0.res" id="3_61j85"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/timber_glow_far.tres" id="4_cp42x"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_1.res" id="5_vhjjt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_2.res" id="6_4ad28"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_3.res" id="7_mimy6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_roof.res" id="8_8lo4k"]
+
+[node name="HouseBFar" type="Node3D" unique_id=913474998]
+
+[node name="foot" type="MeshInstance3D" parent="." unique_id=2080222593]
+unique_name_in_owner = true
+mesh = ExtResource("1_qb8dc")
+surface_material_override/0 = ExtResource("2_iklce")
+
+[node name="floor_0" type="MeshInstance3D" parent="." unique_id=511996503]
+unique_name_in_owner = true
+mesh = ExtResource("3_61j85")
+surface_material_override/0 = ExtResource("2_iklce")
+surface_material_override/1 = ExtResource("4_cp42x")
+
+[node name="floor_1" type="MeshInstance3D" parent="." unique_id=1418681993]
+unique_name_in_owner = true
+mesh = ExtResource("5_vhjjt")
+surface_material_override/0 = ExtResource("2_iklce")
+surface_material_override/1 = ExtResource("4_cp42x")
+
+[node name="floor_2" type="MeshInstance3D" parent="." unique_id=1076815499]
+unique_name_in_owner = true
+mesh = ExtResource("6_4ad28")
+surface_material_override/0 = ExtResource("2_iklce")
+
+[node name="floor_3" type="MeshInstance3D" parent="." unique_id=525157794]
+unique_name_in_owner = true
+mesh = ExtResource("7_mimy6")
+surface_material_override/0 = ExtResource("2_iklce")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=884976163]
+unique_name_in_owner = true
+mesh = ExtResource("8_8lo4k")
+surface_material_override/0 = ExtResource("2_iklce")
+surface_material_override/1 = ExtResource("4_cp42x")

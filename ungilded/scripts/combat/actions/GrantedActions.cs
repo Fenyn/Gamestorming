@@ -38,6 +38,8 @@ internal sealed partial class GrantedActions
         public Func<ICharacter, bool> TargetOk { get; init; } = _ => false;
         /// <summary>Tile offers: the squares the player may pick.</summary>
         public Func<IEnumerable<PF2eVec>> Tiles { get; init; } = Array.Empty<PF2eVec>;
+        /// <summary>Tile offers: the squares the action takes in wherever it is aimed. Null for the picked square alone.</summary>
+        public Func<List<PF2eVec>>? Covers { get; init; }
         /// <summary>True for a menu command that is not an action in the fight; it adds no log line.</summary>
         public bool Quiet { get; init; }
         /// <summary>Why the offer cannot be used now, before targets are counted. Null when it can.</summary>
@@ -134,6 +136,7 @@ internal sealed partial class GrantedActions
         => Offers(actor).FirstOrDefault(o => o.Id == id) switch
         {
             { Aim: Targeting.Area, Action.Area: { } area } => AreaCalculator.GetAreaTiles(actor.GridPosition, origin, area, PF2e.Mounted.MountedRules.OccupiedSpace(actor).Width),
+            { Aim: Targeting.Tile, Covers: { } covers } => covers(),
             { Aim: Targeting.Tile } => new List<PF2eVec> { origin },
             _ => new List<PF2eVec>(),
         };

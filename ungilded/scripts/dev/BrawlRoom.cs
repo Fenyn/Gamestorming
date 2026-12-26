@@ -73,13 +73,16 @@ public partial class BrawlRoom : Node
     private bool CanAct => !_playing && _combat is { IsPlayerTurn: true, ReactionPromptOpen: false, IntroPlaying: false }
         && _combat.Controller is { Busy: false } && _combat.Session!.PlayerTurnActive;
 
+    /// <summary>Open the fight with the encounter intro.</summary>
+    [Export] public bool PlaysIntro { get; set; }
+
     public void StartFight(BrawlLineup lineup)
     {
         _lineup = lineup;
         if (_roster.Build(lineup, Seed) is not { } setup) { GD.PushError($"[Brawl] no '{lineup.Biome}' map for seed {Seed}."); return; }
         CloseFight();
         _combat = CombatScene.Instantiate<CombatScene>();
-        _combat.EncounterIntroEnabled = false;
+        _combat.EncounterIntroEnabled = PlaysIntro;
         _combat.ResultBannerEnabled = false;
         _combat.AutoEndTurn = false;
         _combat.Tutorial = _hooks = new TutorialHooks();

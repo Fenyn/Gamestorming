@@ -6,7 +6,7 @@
 ; together.
 ; The light reaches 6.5 m and falls off steeply, so it stops short of the floor drawn under Empty
 ; tiles 5 m down. The rule light's dim band does not depend on the render light's reach.
-; The torch keeps its height and its light while the camera cuts its wall.
+; While the open room cuts its wall the torch fades out and its light stays (SewerDressing.TryHang).
 
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_flame_0.png" id="1_t0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/torch_flame_1.png" id="2_t1"]

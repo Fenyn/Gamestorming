@@ -6,10 +6,15 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Storeman"
-Text = "These sacks belong to the Merchants' Consortium. I may count them, guard them and sweep under them."
+Text = "Someone on this street keeps stealing the guild's lamp oil."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Storeman"
+Text = "I'd report it, but then we'd all be sitting in the dark."
 
 [resource]
 script = ExtResource("1_seq")
 Id = "ward_storeman_1"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02")])

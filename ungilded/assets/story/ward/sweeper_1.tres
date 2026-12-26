@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Sweeper"
-Text = "I sweep the soot at dawn, and by noon it has come down again. They say the palace roof stands clear of it."
+Text = "I sweep the soot at dawn, and by noon it has come down again. Suppose you could call that steady work."
 
 [resource]
 script = ExtResource("1_seq")

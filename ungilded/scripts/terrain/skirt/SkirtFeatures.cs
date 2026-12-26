@@ -75,7 +75,7 @@ internal static class SkirtFeatures
                 {
                     (role, surface) = (TileRole.DifficultTerrain, board.GetSurface(bx, by));
                 }
-                else if (source == TileRole.Wall && d == 1)
+                else if (source == TileRole.Wall && d == 1 && (style.WallRings > 0 || !board.Holds(bx, by, SquareFeature.ClosedExit)))
                 {
                     (role, surface) = (TileRole.Wall, board.GetSurface(bx, by));
                 }

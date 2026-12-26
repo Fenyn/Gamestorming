@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,9 +21,12 @@ public partial class CombatScene
     /// <summary>Death dust still drifting on the board.</summary>
     public int DeathDustLeft => _popupLayer.GetChildren().Count(c => c is DeathDust && !c.IsQueuedForDeletion());
 
+    private IEnumerable<UnitVisual3D> Heroes() => _session.Team1.Select(UnitVisual).OfType<UnitVisual3D>();
+
     /// <summary>Wait for the death dust to finish, then show the Victory banner briefly. Ends when it is gone.</summary>
     public async Task CelebrateVictory(CancellationToken token)
     {
+        foreach (var hero in Heroes()) hero.SheatheWeapons();
         while (DeathDustLeft > 0)
         {
             token.ThrowIfCancellationRequested();

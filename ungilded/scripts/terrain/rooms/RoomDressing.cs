@@ -24,9 +24,17 @@ public partial class RoomDressing : Resource
     /// <summary>No random slime, bones, puddles or floor grates.</summary>
     [Export] public bool Tidy { get; set; }
 
+    // Loading a dressing again while the garbage collector takes the last one can give one with empty finds.
+    private static readonly System.Collections.Generic.Dictionary<string, RoomDressing?> Kept = new();
+
     /// <summary>The dressing of a room, or null for a room that has none.</summary>
     public static RoomDressing? For(string? roomId)
-        => roomId != null && ResourceLoader.Exists($"{Folder}{roomId}.tres") ? ResourceLoader.Load<RoomDressing>($"{Folder}{roomId}.tres") : null;
+    {
+        if (roomId == null) return null;
+        if (Kept.TryGetValue(roomId, out var kept)) return kept;
+        string path = $"{Folder}{roomId}.tres";
+        return Kept[roomId] = ResourceLoader.Exists(path) ? ResourceLoader.Load<RoomDressing>(path) : null;
+    }
 
     /// <summary>A square as it lies in a layout of the room.</summary>
     public static Vector2I Turned(Vector2I square, bool mirrored, int height) => mirrored ? new Vector2I(square.X, height - 1 - square.Y) : square;

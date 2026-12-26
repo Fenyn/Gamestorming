@@ -13,7 +13,8 @@ namespace Ungilded.World;
 
 /// <summary>
 /// The cutaway of the lit room, narrowed to what the party can see (<see cref="RoomSight"/>). Walls that
-/// hide only floor round a corner stand until a hero comes into line with it.
+/// hide only floor round a corner stand until a hero comes into line with it. The open room rule
+/// (<see cref="TerrainCutaway.OpenRoom"/>) keeps the whole room in view and uses none of it.
 /// </summary>
 public partial class FieldSegment
 {
@@ -64,6 +65,7 @@ public partial class FieldSegment
     {
         ForgetSights();
         var (map, sights, cuts, enter, kept) = (found.Floor, _sights = found.Sights, _sightCuts, SeenShare, KeptShare);
+        if (Stage.OpenRoomCut) return;
         Task.Run(() =>
         {
             var wanted = sights.SelectMany(s => s.Value.Views(enter).Union(s.Value.Views(kept)).Select(view => (Room: s.Key, View: view))).ToList();
@@ -82,7 +84,7 @@ public partial class FieldSegment
             _inView = 0;
             _lost.Clear();
         }
-        if (!CutOnlySeen || Stage.Cutaway is not { Map: { } map } cutaway || !_sights.TryGetValue(ActiveScreen, out var sight)) return;
+        if (!CutOnlySeen || Stage.Cutaway is not { OpenRoom: false, Map: { } map } cutaway || !_sights.TryGetValue(ActiveScreen, out var sight)) return;
         int margin = Stage.Skirt?.Margin ?? 0;
         var tiles = Figures().Select(at => GridSpace.WorldToGrid(at)).Select(t => Plan.Merged(t)).Select(t => (t.x + margin, t.y + margin));
         ulong view = sight.InView(tiles, _inView, arrive ? KeptShare : SeenShare, KeptShare);

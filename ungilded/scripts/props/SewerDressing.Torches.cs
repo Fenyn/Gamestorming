@@ -238,8 +238,8 @@ public partial class SewerDressing
     /// within <see cref="WallPropGap"/>, another torch within <see cref="TorchMinGap"/>. An
     /// <paramref name="authored"/> torch keeps no gap from other torches or wall props. A procedural
     /// torch refuses a wall every view that shows it cuts, so the next wall is tried; an authored one
-    /// becomes a brazier on the floor in front of it (<see cref="BrazierScene"/>). A torch keeps its
-    /// height and its light while a view cuts its wall.</summary>
+    /// becomes a brazier on the floor in front of it (<see cref="BrazierScene"/>). In the open room a
+    /// torch fades out with its wall and keeps its light; under the whole-tile cut it stays in sight.</summary>
     private string? TryHang(Pass pass, WallFace face, WallFace? sigil, string reason, bool authored = false, float height = 0f)
     {
         if (sigil is { } s && face.Normal == s.Normal && SewerWalls.Line(face) == SewerWalls.Line(s)) return "sigil wall";
@@ -263,13 +263,14 @@ public partial class SewerDressing
         if (!authored && Crowded(at, pass.Taken)) return "beside a pipe, grate or the sigil";
         var spot = new Vector2(foot.X, foot.Z);
         if (!authored && _ledger.OfKind(DressKind.Torch).Any(t => t.At.DistanceTo(spot) < TorchMinGap)) return "near another torch";
-        // A torch keeps its height over a stub at the foot of its wall, but over a wall cut down to
+        // Under the whole-tile cut a torch keeps its height over a stub at the foot of its wall, but over a wall cut down to
         // sunken floor its flame would hang in the air: it goes with the wall, light and all.
         var lit = pass.Board(face.Open);
         if (pass.Context.TorchMode == TorchMode.RulesOnly) AddRuleLight(brazier ? BrazierScene! : TorchScene!, new PF2e.Vector2Int(lit.X, lit.Y));
         else if (pass.Props.AddScene(brazier ? BrazierScene! : TorchScene!, face, at, 1f, track: false) is { } torch)
         {
-            if (!brazier && map?.IsSunk(face.Wall.x, face.Wall.y) == true) pass.Context.Cutaway!.TrackOverSunk(torch, face.Wall.x, face.Wall.y);
+            if (shown && pass.Context.Cutaway is { OpenRoom: true } open) open.Track(torch, face.Wall.x, face.Wall.y, keepLights: true);
+            else if (!brazier && map?.IsSunk(face.Wall.x, face.Wall.y) == true) pass.Context.Cutaway!.TrackOverSunk(torch, face.Wall.x, face.Wall.y);
             if (!brazier) AddBracket(torch);
             _torches.Add(torch);
             if (torch.GetNodeOrNull<RuleLight>("%RuleLight") is { } rule)

@@ -13,8 +13,6 @@ func extra(list: Dictionary) -> void:
 	list["bottles_a"] = bottles.bind(4)
 	list["bottles_b"] = bottles.bind(2)
 	for i in 3: list["rubbish_sack_%s" % "abc"[i]] = rubbish_sack.bind([0.5, 0.6, 0.7][i])
-	list["cleric_lantern_old"] = box_lantern.bind(false)
-	list["lantern_mended"] = box_lantern.bind(true)
 	list["chimney_vent"] = chimney_vent
 	list["wall_vent"] = wall_vent
 	list["ash_heap"] = ash_heap

@@ -11,6 +11,7 @@ layer = 20
 script = ExtResource("panel")
 CellScene = ExtResource("cell")
 HeadScene = ExtResource("head")
+HazardHelp = "A hero has to be trained in the skill. A failure can be tried again. A critical failure sets it off."
 
 [node name="Root" type="Control" parent="."]
 anchors_preset = 15
@@ -57,6 +58,14 @@ theme_override_font_sizes/font_size = 22
 unique_name_in_owner = true
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 6
+
+[node name="SetOff" type="Button" parent="Root/Box/Margin/Rows"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 42)
+tooltip_text = "From a distance, so nobody is hurt. A loud one makes wandering monsters more likely."
+theme_override_font_sizes/font_size = 18
+text = "Set it off"
 
 [node name="Leave" type="Button" parent="Root/Box/Margin/Rows"]
 unique_name_in_owner = true

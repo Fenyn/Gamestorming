@@ -39,7 +39,7 @@ public partial class FieldSegment
                 .Where(p => passage.Unseen.Contains((p.Tile.X + margin, p.Tile.Y + margin))).Select(p => p.Node).ToList();
             var cover = new PassageCover { Name = $"Cover_{parts[0]}_{parts[1]}" };
             RoomLayer.AddChild(cover);
-            cover.Build(Stage, Biome(), passage.Unseen, props ?? new List<Node3D>());
+            cover.Build(Stage, Biome(), passage.Unseen, props ?? new List<Node3D>(), passage.Area);
             _covers.Add((cover, passage.Area));
         }
     }

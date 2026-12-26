@@ -154,6 +154,7 @@ public static class RoomBackdrops
         HasGroundPlane = true,
         GroundPlaneColor = new(0.09f, 0.13f, 0.08f),
         WallsAreTrees = true,
+        ClosedGround = SurfaceType.Mud,
         Particles = BackdropParticleKind.Motes,
         MoteColor = new(0.72f, 0.95f, 0.45f, 0.3f),
         MoteCount = 30,
@@ -327,7 +328,7 @@ public static class RoomBackdrops
         {
             [SquareFeature.Object] = new()
             {
-                Pieces = [new("forest/axe_stump.png", 2f, 1.25f), new("forest/sawn_log.png", 2f, 0.7f), new("forest/firewood.png", 2f, 0.85f),
+                Pieces = [new("forest/stump.png", 2f, 1.05f), new("forest/sawn_log.png", 2f, 0.7f), new("forest/firewood.png", 2f, 0.85f),
                     new("forest/logs_upright.png", 1f, 0.95f)],
             },
             [SquareFeature.Tall] = new()
@@ -453,6 +454,14 @@ public static class RoomBackdrops
         "long_drain" => (3, 5),
         "spillway" => (2, 4),
         "filter_beds" => (2, 4),
+        "cistern" => (1, 3),
+        "dump" => (2, 4),
+        "junction" => (2, 3),
+        "smugglers_den" => (1, 4),
+        "squeeze" => (0, 5),
+        "dig_site" => (0, 3),
+        "mine" => (0, 4),
+        "rope_bridge" => (0, 3),
         _ => null,
     };
 

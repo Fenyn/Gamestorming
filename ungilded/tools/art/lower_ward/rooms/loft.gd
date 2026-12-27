@@ -20,7 +20,7 @@ const WINDOW := [3.35, 0.72, 0.9, 0.72]
 
 func _initialize() -> void:
 	start()
-	for name in ["loft_floor", "loft_north", "loft_west", "loft_east", "loft_hatch_lid", "loft_bed", "loft_box", "loft_stool",
+	for name in ["loft_floor", "loft_ladder", "loft_north", "loft_west", "loft_east", "loft_hatch_lid", "loft_bed", "loft_box", "loft_stool",
 			"loft_boards", "loft_table", "loft_cord", "loft_planks", "loft_ties", "leak_bucket", "barrel", "crate_a", "crate_b", "crate_c"]:
 		save(name, Callable(self, name))
 	view()
@@ -80,7 +80,13 @@ func hatch() -> void:
 	box(Vector3(x1 + 0.01, -0.74, z0 - 0.05), Vector3(HATCH.x + 1.0, -0.16, z1 + 0.05), "dark")
 	box(Vector3(x0 - 0.05, -0.74, z1 + 0.01), Vector3(HATCH.x + 1.0, -0.16, z1 + 0.05), "dark")
 	face(Vector3(x0, -0.72, z0), Vector3(x1 - x0, 0, 0), Vector3(0, 0, z1 - z0), Vector3.UP, "floor_a")
-	# The ladder stands against the north edge and leans a little.
+
+
+## The ladder in the hatch, against its north edge. A model of its own, so that the key cue can light it.
+func loft_ladder() -> void:
+	var x0 := HATCH.x + 0.06
+	var z0 := HATCH.y + 0.06
+	var x1 := HATCH.x + 0.86
 	for x in [x0 + 0.17, x1 - 0.17]:
 		box(Vector3(x - 0.03, -0.72, z0 + 0.03), Vector3(x + 0.03, 0.62, z0 + 0.09), "patch")
 	for i in 5:

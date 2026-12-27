@@ -46,8 +46,11 @@ public partial class TalkEntry : Resource
     [Export] public StringName MeetAt { get; set; } = "";
     [Export] public float MeetWithin { get; set; } = 1.5f;
 
-    /// <summary>Its lines, or those that follow at once, swing the camera themselves.</summary>
-    public bool SetsView => Sequence?.SetsView == true || Then?.SetsView == true;
+    /// <summary>A story talk without the bars: the camera closes in on those who talk.</summary>
+    [Export] public bool ClosesIn { get; set; }
+
+    /// <summary>The camera closes in on those who talk: a story talk, or one whose lines, or those that follow at once, move it themselves.</summary>
+    public bool FramesClose => Bars || ClosesIn || Sequence?.SetsView == true || Then?.FramesClose == true;
 
     /// <summary>False for an entry with nothing in it, which keeps a person or a thing silent from its step on.</summary>
     public bool Speaks => Sequence != null || Marks.Length > 0 || MarksFirst.Length > 0;

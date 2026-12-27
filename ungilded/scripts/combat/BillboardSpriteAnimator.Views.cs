@@ -160,9 +160,17 @@ public partial class BillboardSpriteAnimator
             if (definition.Frames?.HasAnimation(held) == true) return held;
             if (definition.Frames?.HasAnimation(_heldPose) == true) return _heldPose;
         }
-        return (_moving ? Drawn(definition, Gait(definition)) : _settles ? Drawn(definition, definition.EaseSettleAnimation) : null)
+        return (_moving ? EmptyWalk(definition) ?? Drawn(definition, Gait(definition)) : _settles ? Drawn(definition, definition.EaseSettleAnimation) : null)
+            ?? (!_moving && !HoldsLight ? Drawn(definition, definition.EaseEmptyAnimation) : null)
             ?? Drawn(definition, definition.EaseIdleAnimation) ?? definition.IdleAnimation;
     }
+
+    /// <summary>True while a lantern or a torch shows in the hand. Set by <see cref="HandLantern"/>. A body at ease changes
+    /// its stand and walk with it (<see cref="EnemySpriteDefinition.EaseEmptyAnimation"/>).</summary>
+    public bool HoldsLight { get; set; } = true;
+
+    private StringName? EmptyWalk(EnemySpriteDefinition definition)
+        => HoldsLight || Gait(definition) != definition.EaseMoveAnimation ? null : Drawn(definition, definition.EaseEmptyMoveAnimation);
 
     private void EndSettle()
     {

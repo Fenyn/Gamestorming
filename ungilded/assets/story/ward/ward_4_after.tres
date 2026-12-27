@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="4_run"]
+
+[sub_resource type="Resource" id="looks_down"]
+script = ExtResource("4_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_sad"])
+Stays = true
+Seconds = 0.9
+Wait = true
+
+[sub_resource type="Resource" id="puts_away"]
+script = ExtResource("4_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_away"])
+Seconds = 0.46
+Wait = true
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Friend"
+Text = "...I was fond of that buckle. Very well. Let us be done with it."
+Emotion = 4
+StageCues = Array[ExtResource("3_cue")]([SubResource("looks_down")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_4_after"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])
+EndCues = Array[ExtResource("3_cue")]([SubResource("puts_away")])

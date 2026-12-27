@@ -37,9 +37,7 @@ public partial class PartyWalker
         float speed = _coastFrom * Mathf.Lerp(CoastEndShare, 1f, Mathf.Max(0f, _coastLeft / _coastSpan));
         var before = GlobalPosition;
         Velocity = new Vector3(Facing.X, 0f, Facing.Y).Normalized() * speed;
-        MoveAndSlide();
-        var after = Ground == null ? GlobalPosition : KeepFooting(before, GlobalPosition);
-        if (Ground != null) after.Y = Ground.HeightAt(after);
+        var after = Step(before, delta);
         GlobalPosition = after;
         bool blocked = new Vector2(after.X - before.X, after.Z - before.Z).Length() < speed * delta * 0.2f;
         if (Coasting && !blocked)

@@ -78,14 +78,22 @@ public partial class FieldSegment
     private static bool IsModel(MeshInstance3D thing) =>
         thing.Mesh is not (null or QuadMesh or PlaneMesh) && WorldBox(thing).Size.Y > FlatThing;
 
-    /// <summary>The model nearest to a place whose name holds one of <paramref name="names"/>.</summary>
-    private IReadOnlyList<GeometryInstance3D> Named(string screen, Vector3 at, params string[] names) =>
-        !_screens.TryGetValue(screen, out var map) ? Array.Empty<GeometryInstance3D>()
-        : Under(map).OfType<MeshInstance3D>()
+    /// <summary>The model nearest to a place whose name holds one of <paramref name="names"/>, and any that stands on it, as the
+    /// upper half of a ladder.</summary>
+    private IReadOnlyList<GeometryInstance3D> Named(string screen, Vector3 at, params string[] names)
+    {
+        if (!_screens.TryGetValue(screen, out var map)) return Array.Empty<GeometryInstance3D>();
+        var found = Under(map).OfType<MeshInstance3D>()
             .Where(thing => names.Any(name => thing.Name.ToString().Contains(name, StringComparison.OrdinalIgnoreCase)) && thing.IsVisibleInTree() && IsModel(thing))
             .Select(thing => (Thing: thing, Box: WorldBox(thing)))
             .Where(found => found.Box.Size.Length() <= CueNameSize && Beyond(found.Box, at) <= CueNameReach)
-            .OrderBy(found => Beyond(found.Box, at)).Take(1).Select(found => found.Thing).ToList();
+            .OrderBy(found => Beyond(found.Box, at)).ThenBy(found => found.Box.Position.Y).ToList();
+        return found.Where((next, i) => i == 0 || StandsOn(next.Box, found[0].Box)).Select(next => next.Thing).ToList();
+    }
+
+    private static bool StandsOn(Aabb upper, Aabb lower) =>
+        upper.Position.Y > lower.GetCenter().Y && upper.Position.Y <= lower.End.Y
+        && Flat(upper.GetCenter() - lower.GetCenter()).Length() < Flat(lower.Size).Length() * 0.5f;
 
     /// <summary>Metres along the floor from a place to the side of a box.</summary>
     private static float Beyond(Aabb box, Vector3 at) => Flat(at.Clamp(box.Position, box.End) - at).Length();

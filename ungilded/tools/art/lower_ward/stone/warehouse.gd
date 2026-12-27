@@ -104,7 +104,7 @@ func jamb_top(b: float) -> void: k.block(Vector3(b, 1.465, 0), Vector3(b + 0.4, 
 
 func floor_1() -> void:
 	south(func() -> void:
-		var list := [hole(1.0, 0.85, 0.62, 1.05, "boarded"), hole(2.28, 0.7, 0.56, 1.15, "lit", true), hole(DOOR_X, 0.32, 1.1, 1.7, "none")]
+		var list := [hole(1.0, 0.85, 0.62, 1.05, "boarded"), hole(2.28, 0.7, 0.56, 1.15, "lit", true), hole(DOOR_X, 0.32, 1.1, 1.7, "room")]
 		stone_wall(W, 0, F, HALL, [], list)
 		loading_door(DOOR_X, 0.32, 1.1, 1.7)
 		piers(W, F, 0.25, false, "lr", [2.76])

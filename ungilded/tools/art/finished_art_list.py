@@ -130,7 +130,7 @@ lamps_timber lantern lantern_mended laundry_arm laundry_basket_[abc] laundry_bat
 laundry_coal laundry_copper laundry_cord laundry_east laundry_floor laundry_glow laundry_heap laundry_ladder
 laundry_lye laundry_mangle laundry_north laundry_rack laundry_rail laundry_soap laundry_solid laundry_south
 laundry_step laundry_table laundry_trough laundry_tub laundry_west leak_bucket lean_shed loaf loft_bed loft_boards
-loft_box loft_cord loft_east loft_floor loft_hatch_lid loft_north loft_planks loft_stool loft_table loft_ties
+loft_box loft_cord loft_east loft_floor loft_hatch_lid loft_ladder loft_north loft_planks loft_stool loft_table loft_ties
 loft_view loft_west log_seat loose_board low_rack low_stair low_stool lower_roofs meal mending_pot_[abcde] mud_track
 mug_[ab] neighbour notes_table old_road onion_string opening_solid oven pan paper_rolls patched_curtain
 paving_gap_[ab] pegs_apron pegs_clothes pipe_thick_elbow pipe_thick_straight pipe_thick_valve pipe_thick_vent

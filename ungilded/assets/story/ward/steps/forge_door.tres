@@ -8,6 +8,7 @@
 script = ExtResource("2_entry")
 After = "ward_5b_mended"
 Sequence = ExtResource("forge_door")
+ClosesIn = true
 
 [resource]
 script = ExtResource("1_talks")

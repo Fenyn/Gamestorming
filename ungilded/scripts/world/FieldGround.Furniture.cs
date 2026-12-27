@@ -26,7 +26,9 @@ public sealed partial class FieldGround
         foreach (var node in root.FindChildren("*", nameof(StaticBody3D), owned: false))
         {
             if (!node.IsInGroup(FurnitureGroup)) continue;
-            foreach (var shape in node.GetChildren().OfType<CollisionShape3D>())
+            var shapes = node.GetChildren().OfType<CollisionShape3D>().ToList();
+            if (shapes.All(shape => shape.Shape is ConvexPolygonShape3D)) OutlinedBodies.Add((StaticBody3D)node);
+            foreach (var shape in shapes)
             {
                 if (shape.Shape is not ConvexPolygonShape3D solid) continue;
                 if (solid.Points.Max(point => point.Y) < Low) continue;

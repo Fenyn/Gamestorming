@@ -38,8 +38,14 @@ public partial class PictureView : CanvasLayer
         _scenery.Play();
     }
 
-    /// <summary>Wait for the picture's opening camera move. The advance input skips it. Returns at once for a picture with none.</summary>
+    /// <summary>Wait for the picture's opening camera move. Returns at once for a picture with none.</summary>
     public Task Arrive() => _scenery?.Arrive() ?? Task.CompletedTask;
+
+    /// <summary>Bring the camera to its rest sooner, without a jump.</summary>
+    public void Hurry() => _scenery?.Hurry();
+
+    /// <summary>The left and right edge of <paramref name="speaker"/> on the picture, as shares of its width, or null.</summary>
+    public Vector2? SpanOf(string speaker) => _scenery?.SpanOf(speaker);
 
     public async Task WaitForAdvance()
     {
@@ -60,12 +66,6 @@ public partial class PictureView : CanvasLayer
 
     public override void _Input(InputEvent @event)
     {
-        if (_scenery is { } scenery && !scenery.Arrive().IsCompleted && (StoryInput.IsAdvanceKey(@event) || StoryInput.IsAdvanceClick(@event)))
-        {
-            GetViewport().SetInputAsHandled();
-            scenery.SkipToEnd();
-            return;
-        }
         if (_advance == null || !StoryInput.IsAdvanceKey(@event) && !StoryInput.IsAdvanceClick(@event)) return;
         GetViewport().SetInputAsHandled();
         _advance.TrySetResult();

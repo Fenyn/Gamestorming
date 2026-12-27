@@ -12,7 +12,7 @@ public partial class FieldSegment
         if (Flat(person.GlobalPosition - leader.GlobalPosition).Length() <= talk.Entry.MeetWithin) return;
         bool there = false;
         _meets = true;
-        FrameTalk(talk.Entry.SetsView);
+        FrameTalk(talk.Entry.FramesClose);
         _meets = false;
         if (!WalkToMark(leader.HeroId, talk.Entry.MeetAt, () => there = true)) return;
         while (!there && _approaches.ContainsKey(leader))

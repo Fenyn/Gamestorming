@@ -41,8 +41,11 @@ public partial class CrawlScenery : Control
     /// <summary>Completes when the scenery's own opening move ends. Most have none.</summary>
     public virtual Task Arrive() => Task.CompletedTask;
 
-    /// <summary>Jump to the end of the opening move.</summary>
-    public virtual void SkipToEnd() { }
+    /// <summary>Bring the rest of the opening move to its end sooner, without a jump.</summary>
+    public virtual void Hurry() { }
+
+    /// <summary>The left and right edge of <paramref name="speaker"/> on the picture, as shares of its width. Null when they are not on it.</summary>
+    public virtual Vector2? SpanOf(string speaker) => null;
 
     public virtual void Play()
     {

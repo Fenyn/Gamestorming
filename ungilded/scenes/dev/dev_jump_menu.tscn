@@ -10,7 +10,7 @@
 script = ExtResource("3_ward")
 Label = "1 The Mother"
 Screen = "w4_loft"
-Tile = Vector2i(2, 2)
+Tile = Vector2i(3, 3)
 Facing = Vector2(-1, 0)
 Done = PackedStringArray()
 
@@ -18,7 +18,7 @@ Done = PackedStringArray()
 script = ExtResource("3_ward")
 Label = "2 The Father"
 Screen = "w3_forge"
-Tile = Vector2i(4, 4)
+Tile = Vector2i(5, 5)
 Facing = Vector2(0, -1)
 Done = PackedStringArray("ward_1_mother")
 
@@ -42,7 +42,7 @@ Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric")
 script = ExtResource("3_ward")
 Label = "5 The strongbox"
 Screen = "w3_forge"
-Tile = Vector2i(4, 4)
+Tile = Vector2i(5, 5)
 Facing = Vector2(0, -1)
 Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric", "ward_4_friend")
 

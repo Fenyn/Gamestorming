@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=423 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=435 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_1.png" id="rest_1"]
@@ -371,6 +371,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_give_3.png" id="bag_give_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_give_4.png" id="bag_give_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_give_5.png" id="bag_give_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_sad_1.png" id="bag_sad_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_give_6.png" id="bag_give_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_let_1.png" id="bag_let_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_let_2.png" id="bag_let_2"]
@@ -422,6 +423,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_3.png" id="bag_show_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_4.png" id="bag_show_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_5.png" id="bag_show_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_1.png" id="easy_walk_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_2.png" id="easy_walk_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_3.png" id="easy_walk_side_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_4.png" id="easy_walk_side_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_5.png" id="easy_walk_side_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_6.png" id="easy_walk_side_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_7.png" id="easy_walk_side_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_8.png" id="easy_walk_side_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_9.png" id="easy_walk_side_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_10.png" id="easy_walk_side_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_11.png" id="easy_walk_side_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_walk_side_12.png" id="easy_walk_side_12"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -1024,6 +1037,23 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
+{"duration": 10.00, "texture": ExtResource("bag_sad_1")}
+],
+"loop": false,
+"name": &"bag_sad",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.30, "texture": ExtResource("bag_give_5")},
+{"duration": 1.10, "texture": ExtResource("bag_give_4")},
+{"duration": 1.00, "texture": ExtResource("bag_give_3")},
+{"duration": 1.20, "texture": ExtResource("bag_give_2")}
+],
+"loop": false,
+"name": &"bag_away",
+"speed": 10.0
+}, {
+"frames": [
 {"duration": 3.90, "texture": ExtResource("bag_let_1")},
 {"duration": 0.90, "texture": ExtResource("bag_let_2")},
 {"duration": 0.90, "texture": ExtResource("bag_let_3")},
@@ -1135,6 +1165,24 @@ animations = [{
 "loop": true,
 "name": &"bag_held",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_1")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_2")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_3")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_4")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_5")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_6")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_7")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_8")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_9")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_10")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_11")},
+{"duration": 0.5000, "texture": ExtResource("easy_walk_side_12")}
+],
+"loop": true,
+"name": &"easy_walk_side",
+"speed": 10.0
 }]
 
 [resource]
@@ -1144,6 +1192,8 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 HandBehindAnimations = Array[StringName]([&"stand_front34", &"stand_side", &"stand_back34", &"walk_front34", &"walk_side", &"walk_back34", &"run_front34", &"run_side", &"run_back34"])
 EaseIdleAnimation = &"stand"
+EaseEmptyAnimation = &"easy"
+EaseEmptyMoveAnimation = &"easy_walk"
 EaseMoveAnimation = &"walk"
 EaseRunAnimation = &"run"
 EaseViews = true
@@ -1194,7 +1244,7 @@ HandPixels = Dictionary[StringName, PackedVector2Array]({
 &"back_away": PackedVector2Array(62, 58, 62, 58, 62, 58, 62, 58, 62, 58, 62, 57, 62, 57, 62, 57, 62, 57, 62, 56, 62, 56, 62, 56, 62, 57, 62, 57, 62, 57, 62, 57, 62, 58, 62, 58, 62, 58, 62, 58, 62, 58, 62, 57, 62, 57, 62, 57, 62, 57, 62, 56, 62, 56, 62, 56, 62, 57, 62, 57, 62, 57, 62, 57),
 &"back_away_start": PackedVector2Array(64, 64, 63, 64, 63, 64, 62, 63, 62, 61, 62, 58),
 &"fall": PackedVector2Array(53, 72, 36, 78, 36, 83, 64, 91, 78, 95, 72, 95),
-&"get_up": PackedVector2Array(58, 79, 61, 78, 64, 76, 66, 73, 66, 69, 65, 66, 65, 65),
+&"get_up": PackedVector2Array(58, 79, 61, 78, 64, 76, 66, 73, 62, 73, 61, 73, 60, 73),
 &"show_piece": PackedVector2Array(65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 66, 65, 66, 65),
 &"stow_piece": PackedVector2Array(66, 65, 65, 65, 65, 65, 65, 65, 65, 65),
 &"piece_take": PackedVector2Array(65, 65, 65, 65, 66, 65, 68, 65, 68, 65, 69, 65, 69, 65, 67, 65, 66, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65),

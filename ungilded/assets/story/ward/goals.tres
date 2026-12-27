@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StoryGoals" format=3]
+
+; The line under the title of the lower ward's map (scenes/ui/ward_map.tscn), one for each story step in assets/story/ward/steps/.
+; After is the step that has just been done. An empty Text shows no line.
+
+[ext_resource type="Script" path="res://scripts/story/StoryGoals.cs" id="1_goals"]
+[ext_resource type="Script" path="res://scripts/story/StoryGoal.cs" id="2_goal"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("2_goal")
+Text = "Talk to Mother in the tavern"
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("2_goal")
+After = "ward_1_mother"
+Text = "Deliver the bread to Father's Forge"
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("2_goal")
+After = "ward_2_father"
+Text = "Deliver the lantern to The Cleric"
+
+[sub_resource type="Resource" id="g3"]
+script = ExtResource("2_goal")
+After = "ward_3_cleric"
+Text = "Follow your friend out of the court"
+
+[sub_resource type="Resource" id="g4"]
+script = ExtResource("2_goal")
+After = "ward_4_friend"
+Text = "Bring the broken buckle to Father's Forge"
+
+[sub_resource type="Resource" id="g5"]
+script = ExtResource("2_goal")
+After = "ward_5_burner"
+
+[sub_resource type="Resource" id="g6"]
+script = ExtResource("2_goal")
+After = "ward_5b_mended"
+Text = "Go down the Sewer Steps"
+
+[sub_resource type="Resource" id="g7"]
+script = ExtResource("2_goal")
+After = "ward_6_steps"
+
+[resource]
+script = ExtResource("1_goals")
+Goals = Array[ExtResource("2_goal")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("g3"), SubResource("g4"), SubResource("g5"), SubResource("g6"), SubResource("g7")])

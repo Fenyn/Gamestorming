@@ -414,6 +414,7 @@ public partial class HandLantern : Sprite3D
         Visible = held != Held.None;
         Texture = held == Held.Lantern ? _lanternTexture : null;
         Torch.Visible = held == Held.Torch;
+        if (_body is BillboardSpriteAnimator bearer) bearer.HoldsLight = held != Held.None;
     }
 
     /// <summary>The sprite is a billboard, so its offset lies in the camera's plane; the light and

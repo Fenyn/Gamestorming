@@ -64,6 +64,10 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Optional idle and walk with the weapons put away, for a body outside combat. Missing art uses
     /// the idle and move clips.</summary>
     [Export] public StringName EaseIdleAnimation { get; set; } = "";
+    /// <summary>Optional stand and walk in place of <see cref="EaseIdleAnimation"/> and <see cref="EaseMoveAnimation"/> while no
+    /// light is in the hand that carries one. A side without them keeps the usual clip.</summary>
+    [Export] public StringName EaseEmptyAnimation { get; set; } = "";
+    [Export] public StringName EaseEmptyMoveAnimation { get; set; } = "";
     /// <summary>Optional clip between the last step at ease and <see cref="EaseIdleAnimation"/>. It does not loop.</summary>
     [Export] public StringName EaseSettleAnimation { get; set; } = "";
     [Export] public StringName EaseMoveAnimation { get; set; } = "";

@@ -3961,132 +3961,38 @@ size = Vector3(1.06, 0.2, 3)
 material = SubResource("sta_407")
 size = Vector3(2, 1, 0.3)
 
-[sub_resource type="BoxShape3D" id="box_933"]
+[sub_resource type="BoxShape3D" id="box_932"]
 size = Vector3(0.9, 2, 4.5)
 
-[sub_resource type="BoxShape3D" id="box_942"]
+[sub_resource type="BoxShape3D" id="box_933"]
 size = Vector3(1.64, 2, 1.3)
 
-[sub_resource type="BoxShape3D" id="box_944"]
+[sub_resource type="BoxShape3D" id="box_934"]
 size = Vector3(0.4, 2, 2)
 
-[sub_resource type="BoxShape3D" id="box_948"]
+[sub_resource type="BoxShape3D" id="box_935"]
 size = Vector3(2.8, 2, 0.6)
 
-[sub_resource type="BoxShape3D" id="box_949"]
+[sub_resource type="BoxShape3D" id="box_936"]
 size = Vector3(0.3, 2, 1.5)
 
-[sub_resource type="BoxShape3D" id="box_954"]
+[sub_resource type="BoxShape3D" id="box_937"]
+size = Vector3(0.4, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_938"]
 size = Vector3(1.8, 2, 1.7)
 
-[sub_resource type="BoxShape3D" id="box_956"]
+[sub_resource type="BoxShape3D" id="box_939"]
 size = Vector3(2.2, 2, 1)
 
-[sub_resource type="BoxShape3D" id="box_957"]
+[sub_resource type="BoxShape3D" id="box_940"]
 size = Vector3(3, 2, 6)
 
-[sub_resource type="BoxShape3D" id="box_959"]
+[sub_resource type="BoxShape3D" id="box_941"]
 size = Vector3(7.6, 2, 2.8)
 
-[sub_resource type="BoxShape3D" id="box_962"]
+[sub_resource type="BoxShape3D" id="box_942"]
 size = Vector3(0.5, 2, 0.5)
-
-[sub_resource type="ShaderMaterial" id="sha_963"]
-shader = ExtResource("scum")
-shader_parameter/skin = ExtResource("scum_skin")
-
-[sub_resource type="PlaneMesh" id="pla_964"]
-material = SubResource("sha_963")
-size = Vector2(3, 6)
-
-[sub_resource type="PlaneMesh" id="pla_965"]
-material = SubResource("sha_1")
-size = Vector2(47, 40)
-
-[sub_resource type="PlaneMesh" id="pla_966"]
-material = SubResource("sha_1")
-size = Vector2(6, 2)
-
-[sub_resource type="PlaneMesh" id="pla_967"]
-material = SubResource("sha_1")
-size = Vector2(48, 100)
-
-[sub_resource type="PlaneMesh" id="pla_968"]
-material = SubResource("sha_1")
-size = Vector2(29.7, 30)
-
-[sub_resource type="PlaneMesh" id="pla_969"]
-material = SubResource("sha_1")
-size = Vector2(23.7, 30)
-
-[sub_resource type="ShaderMaterial" id="sha_970"]
-shader = ExtResource("far_haze")
-shader_parameter/atlas = ExtResource("cobbles")
-shader_parameter/reach = 23.0
-shader_parameter/haze = 0.45
-shader_parameter/tone = 0.8
-
-[sub_resource type="PlaneMesh" id="pla_971"]
-material = SubResource("sha_970")
-size = Vector2(4.3, 4.25)
-
-[sub_resource type="StandardMaterial3D" id="sta_972"]
-shading_mode = 0
-albedo_color = Color(0.178, 0.178, 0.153, 1)
-disable_fog = true
-
-[sub_resource type="PlaneMesh" id="pla_973"]
-material = SubResource("sta_972")
-size = Vector2(17, 100)
-
-[sub_resource type="PlaneMesh" id="pla_974"]
-material = SubResource("sha_1")
-size = Vector2(28, 24)
-
-[sub_resource type="BoxShape3D" id="box_975"]
-size = Vector3(5, 5, 21)
-
-[sub_resource type="BoxShape3D" id="box_976"]
-size = Vector3(9, 3, 8)
-
-[sub_resource type="BoxShape3D" id="box_977"]
-size = Vector3(6, 3, 3)
-
-[sub_resource type="BoxShape3D" id="box_978"]
-size = Vector3(3, 3, 7)
-
-[sub_resource type="BoxShape3D" id="box_979"]
-size = Vector3(3, 3, 6)
-
-[sub_resource type="BoxShape3D" id="box_980"]
-size = Vector3(7, 3, 5)
-
-[sub_resource type="BoxShape3D" id="box_981"]
-size = Vector3(6, 3, 4)
-
-[sub_resource type="BoxShape3D" id="box_982"]
-size = Vector3(8, 3, 6)
-
-[sub_resource type="BoxShape3D" id="box_983"]
-size = Vector3(2, 3, 6)
-
-[sub_resource type="BoxShape3D" id="box_984"]
-size = Vector3(2, 3, 5)
-
-[sub_resource type="BoxShape3D" id="box_985"]
-size = Vector3(7, 3, 2)
-
-[sub_resource type="BoxShape3D" id="box_986"]
-size = Vector3(7.05, 3, 2.75)
-
-[sub_resource type="BoxShape3D" id="box_987"]
-size = Vector3(7, 3, 6)
-
-[sub_resource type="BoxShape3D" id="box_988"]
-size = Vector3(3.6, 3, 0.75)
-
-[sub_resource type="BoxShape3D" id="box_989"]
-size = Vector3(1, 3, 1.75)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces0"]
 points = PackedVector3Array(24.09, 0, 24.93, 24.11, 0, 24.1, 24.96, 0, 24.09, 25.46, 0, 24.15, 25.67, 0, 24.48, 25.81, 0, 25.1, 25.81, 0, 25.75, 25.34, 0, 25.9, 24.49, 0, 25.87, 24.18, 0, 25.78, 24.09, 1.2, 24.93, 24.11, 1.2, 24.1, 24.96, 1.2, 24.09, 25.46, 1.2, 24.15, 25.67, 1.2, 24.48, 25.81, 1.2, 25.1, 25.81, 1.2, 25.75, 25.34, 1.2, 25.9, 24.49, 1.2, 25.87, 24.18, 1.2, 25.78)
@@ -4101,13 +4007,13 @@ points = PackedVector3Array(28.42, 0, 26.28, 28.48, 0, 26.19, 28.56, 0, 26.16, 2
 points = PackedVector3Array(28.05, 0, 28.6, 28.17, 0, 28.64, 28.24, 0, 28.76, 28.21, 0, 28.91, 28.11, 0, 29.01, 27.99, 0, 29, 27.9, 0, 28.9, 27.86, 0, 28.78, 27.88, 0, 28.66, 27.93, 0, 28.63, 28.05, 1.2, 28.6, 28.17, 1.2, 28.64, 28.24, 1.2, 28.76, 28.21, 1.2, 28.91, 28.11, 1.2, 29.01, 27.99, 1.2, 29, 27.9, 1.2, 28.9, 27.86, 1.2, 28.78, 27.88, 1.2, 28.66, 27.93, 1.2, 28.63)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces4"]
-points = PackedVector3Array(20.16, 0, 25.7, 21.07, 0, 25.7, 21.14, 0, 26.2, 21.14, 0, 28.2, 21.12, 0, 28.64, 21.07, 0, 28.7, 20.16, 0, 28.71, 20.13, 0, 28.64, 20.06, 0, 27.63, 20.12, 0, 25.74, 20.16, 1.2, 25.7, 21.07, 1.2, 25.7, 21.14, 1.2, 26.2, 21.14, 1.2, 28.2, 21.12, 1.2, 28.64, 21.07, 1.2, 28.7, 20.16, 1.2, 28.71, 20.13, 1.2, 28.64, 20.06, 1.2, 27.63, 20.12, 1.2, 25.74)
+points = PackedVector3Array(20.16, 0, 23.45, 20.93, 0, 23.45, 20.99, 0, 23.87, 20.99, 0, 25.57, 20.98, 0, 25.94, 20.93, 0, 25.99, 20.16, 0, 26, 20.13, 0, 25.94, 20.07, 0, 25.09, 20.13, 0, 23.48, 20.16, 1.2, 23.45, 20.93, 1.2, 23.45, 20.99, 1.2, 23.87, 20.99, 1.2, 25.57, 20.98, 1.2, 25.94, 20.93, 1.2, 25.99, 20.16, 1.2, 26, 20.13, 1.2, 25.94, 20.07, 1.2, 25.09, 20.13, 1.2, 23.48)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces5"]
-points = PackedVector3Array(21.08, 0, 24.93, 21.21, 0, 24.79, 21.33, 0, 24.77, 21.44, 0, 24.83, 21.51, 0, 24.93, 21.52, 0, 24.97, 21.44, 0, 25.07, 21.33, 0, 25.13, 21.21, 0, 25.11, 21.08, 0, 24.97, 21.08, 1.2, 24.93, 21.21, 1.2, 24.79, 21.33, 1.2, 24.77, 21.44, 1.2, 24.83, 21.51, 1.2, 24.93, 21.52, 1.2, 24.97, 21.44, 1.2, 25.07, 21.33, 1.2, 25.13, 21.21, 1.2, 25.11, 21.08, 1.2, 24.97)
+points = PackedVector3Array(20.23, 0, 23.18, 20.36, 0, 23.04, 20.48, 0, 23.02, 20.59, 0, 23.08, 20.66, 0, 23.18, 20.67, 0, 23.22, 20.59, 0, 23.32, 20.48, 0, 23.38, 20.36, 0, 23.36, 20.23, 0, 23.22, 20.23, 1.2, 23.18, 20.36, 1.2, 23.04, 20.48, 1.2, 23.02, 20.59, 1.2, 23.08, 20.66, 1.2, 23.18, 20.67, 1.2, 23.22, 20.59, 1.2, 23.32, 20.48, 1.2, 23.38, 20.36, 1.2, 23.36, 20.23, 1.2, 23.22)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces6"]
-points = PackedVector3Array(21.54, 0, 24.67, 21.67, 0, 24.56, 21.78, 0, 24.55, 21.87, 0, 24.59, 21.96, 0, 24.67, 21.96, 0, 24.73, 21.87, 0, 24.81, 21.78, 0, 24.85, 21.67, 0, 24.84, 21.54, 0, 24.73, 21.54, 1.2, 24.67, 21.67, 1.2, 24.56, 21.78, 1.2, 24.55, 21.87, 1.2, 24.59, 21.96, 1.2, 24.67, 21.96, 1.2, 24.73, 21.87, 1.2, 24.81, 21.78, 1.2, 24.85, 21.67, 1.2, 24.84, 21.54, 1.2, 24.73)
+points = PackedVector3Array(21.09, 0, 28.72, 21.22, 0, 28.61, 21.33, 0, 28.6, 21.42, 0, 28.64, 21.51, 0, 28.72, 21.51, 0, 28.78, 21.42, 0, 28.86, 21.33, 0, 28.9, 21.22, 0, 28.89, 21.09, 0, 28.78, 21.09, 1.2, 28.72, 21.22, 1.2, 28.61, 21.33, 1.2, 28.6, 21.42, 1.2, 28.64, 21.51, 1.2, 28.72, 21.51, 1.2, 28.78, 21.42, 1.2, 28.86, 21.33, 1.2, 28.9, 21.22, 1.2, 28.89, 21.09, 1.2, 28.78)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces7"]
 points = PackedVector3Array(16.31, 0, 23.25, 16.29, 0, 23.94, 16.27, 0, 23.99, 15.59, 0, 23.99, 14.93, 0, 23.98, 14.89, 0, 23.94, 14.9, 0, 23.26, 14.91, 0, 23.2, 14.94, 0, 23.17, 16.24, 0, 23.16, 16.31, 1.2, 23.25, 16.29, 1.2, 23.94, 16.27, 1.2, 23.99, 15.59, 1.2, 23.99, 14.93, 1.2, 23.98, 14.89, 1.2, 23.94, 14.9, 1.2, 23.26, 14.91, 1.2, 23.2, 14.94, 1.2, 23.17, 16.24, 1.2, 23.16)
@@ -4134,7 +4040,7 @@ points = PackedVector3Array(27.44, 0, 28.34, 27.59, 0, 28.35, 27.59, 0, 29.15, 2
 points = PackedVector3Array(26.81, 0, 28.88, 26.81, 0, 28.86, 26.88, 0, 28.74, 26.91, 0, 28.73, 27.04, 0, 28.71, 27.07, 0, 28.71, 27.08, 0, 28.74, 27.06, 0, 28.76, 26.85, 0, 28.88, 26.83, 0, 28.89, 26.81, 1.2, 28.88, 26.81, 1.2, 28.86, 26.88, 1.2, 28.74, 26.91, 1.2, 28.73, 27.04, 1.2, 28.71, 27.07, 1.2, 28.71, 27.08, 1.2, 28.74, 27.06, 1.2, 28.76, 26.85, 1.2, 28.88, 26.83, 1.2, 28.89)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces15"]
-points = PackedVector3Array(28.34, 0, 22.47, 28.45, 0, 21.59, 28.64, 0, 21.47, 29.05, 0, 21.43, 29.34, 0, 21.47, 30.12, 0, 21.59, 30.12, 0, 22.33, 28.95, 0, 22.59, 28.43, 0, 22.59, 28.34, 0, 22.53, 28.34, 1.2, 22.47, 28.45, 1.2, 21.59, 28.64, 1.2, 21.47, 29.05, 1.2, 21.43, 29.34, 1.2, 21.47, 30.12, 1.2, 21.59, 30.12, 1.2, 22.33, 28.95, 1.2, 22.59, 28.43, 1.2, 22.59, 28.34, 1.2, 22.53)
+points = PackedVector3Array(29.44, 0, 22.1, 29.55, 0, 21.22, 29.74, 0, 21.1, 30.15, 0, 21.06, 30.44, 0, 21.1, 31.22, 0, 21.22, 31.22, 0, 21.96, 30.05, 0, 22.22, 29.53, 0, 22.22, 29.44, 0, 22.16, 29.44, 1.2, 22.1, 29.55, 1.2, 21.22, 29.74, 1.2, 21.1, 30.15, 1.2, 21.06, 30.44, 1.2, 21.1, 31.22, 1.2, 21.22, 31.22, 1.2, 21.96, 30.05, 1.2, 22.22, 29.53, 1.2, 22.22, 29.44, 1.2, 22.16)
 
 [sub_resource type="ConvexPolygonShape3D" id="pieces16"]
 points = PackedVector3Array(25.89, 0, 21.62, 25.96, 0, 21.41, 26.14, 0, 21.27, 26.36, 0, 21.27, 26.54, 0, 21.41, 26.61, 0, 21.62, 26.54, 0, 21.83, 26.36, 0, 21.97, 26.14, 0, 21.97, 25.96, 0, 21.83, 25.89, 1.2, 21.62, 25.96, 1.2, 21.41, 26.14, 1.2, 21.27, 26.36, 1.2, 21.27, 26.54, 1.2, 21.41, 26.61, 1.2, 21.62, 26.54, 1.2, 21.83, 26.36, 1.2, 21.97, 26.14, 1.2, 21.97, 25.96, 1.2, 21.83)
@@ -4256,11 +4162,108 @@ points = PackedVector3Array(46.13, 0, 31.6, 46.2, 0, 31.38, 46.38, 0, 31.25, 46.
 [sub_resource type="ConvexPolygonShape3D" id="pieces55"]
 points = PackedVector3Array(25.49, 0, 11.06, 25.59, 0, 11.15, 25.59, 0, 11.65, 25.5, 0, 11.74, 25.47, 0, 11.74, 25.17, 0, 11.71, 25.16, 0, 11.7, 25.16, 0, 11.16, 25.17, 0, 11.1, 25.18, 0, 11.09, 25.49, 1.2, 11.06, 25.59, 1.2, 11.15, 25.59, 1.2, 11.65, 25.5, 1.2, 11.74, 25.47, 1.2, 11.74, 25.17, 1.2, 11.71, 25.16, 1.2, 11.7, 25.16, 1.2, 11.16, 25.17, 1.2, 11.1, 25.18, 1.2, 11.09)
 
+[sub_resource type="ShaderMaterial" id="sha_943"]
+shader = ExtResource("scum")
+shader_parameter/skin = ExtResource("scum_skin")
+
+[sub_resource type="PlaneMesh" id="pla_944"]
+material = SubResource("sha_943")
+size = Vector2(3, 6)
+
+[sub_resource type="PlaneMesh" id="pla_945"]
+material = SubResource("sha_1")
+size = Vector2(47, 40)
+
+[sub_resource type="PlaneMesh" id="pla_946"]
+material = SubResource("sha_1")
+size = Vector2(6, 2)
+
+[sub_resource type="PlaneMesh" id="pla_947"]
+material = SubResource("sha_1")
+size = Vector2(48, 100)
+
+[sub_resource type="PlaneMesh" id="pla_948"]
+material = SubResource("sha_1")
+size = Vector2(29.7, 30)
+
+[sub_resource type="PlaneMesh" id="pla_949"]
+material = SubResource("sha_1")
+size = Vector2(23.7, 30)
+
+[sub_resource type="ShaderMaterial" id="sha_950"]
+shader = ExtResource("far_haze")
+shader_parameter/atlas = ExtResource("cobbles")
+shader_parameter/reach = 23.0
+shader_parameter/haze = 0.45
+shader_parameter/tone = 0.8
+
+[sub_resource type="PlaneMesh" id="pla_951"]
+material = SubResource("sha_950")
+size = Vector2(4.3, 4.25)
+
+[sub_resource type="StandardMaterial3D" id="sta_952"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.05, 0.068, 1)
+disable_fog = true
+
+[sub_resource type="PlaneMesh" id="pla_953"]
+material = SubResource("sta_952")
+size = Vector2(17, 100)
+
+[sub_resource type="PlaneMesh" id="pla_954"]
+material = SubResource("sha_1")
+size = Vector2(28, 24)
+
+[sub_resource type="BoxShape3D" id="box_955"]
+size = Vector3(5, 5, 21)
+
+[sub_resource type="BoxShape3D" id="box_956"]
+size = Vector3(9, 3, 8)
+
+[sub_resource type="BoxShape3D" id="box_957"]
+size = Vector3(6, 3, 3)
+
+[sub_resource type="BoxShape3D" id="box_958"]
+size = Vector3(3, 3, 7)
+
+[sub_resource type="BoxShape3D" id="box_959"]
+size = Vector3(3, 3, 6)
+
+[sub_resource type="BoxShape3D" id="box_960"]
+size = Vector3(7, 3, 5)
+
+[sub_resource type="BoxShape3D" id="box_961"]
+size = Vector3(6, 3, 4)
+
+[sub_resource type="BoxShape3D" id="box_962"]
+size = Vector3(8, 3, 6)
+
+[sub_resource type="BoxShape3D" id="box_963"]
+size = Vector3(2, 3, 6)
+
+[sub_resource type="BoxShape3D" id="box_964"]
+size = Vector3(2, 3, 5)
+
+[sub_resource type="BoxShape3D" id="box_965"]
+size = Vector3(7, 3, 2)
+
+[sub_resource type="BoxShape3D" id="box_966"]
+size = Vector3(7.05, 3, 2.75)
+
+[sub_resource type="BoxShape3D" id="box_967"]
+size = Vector3(7, 3, 6)
+
+[sub_resource type="BoxShape3D" id="box_968"]
+size = Vector3(3.6, 3, 0.75)
+
+[sub_resource type="BoxShape3D" id="box_969"]
+size = Vector3(1, 3, 1.75)
+
 [node name="Ward" type="Node3D"]
 
 [node name="Houses" type="Node3D" parent="." node_paths=PackedStringArray("Houses", "Zones")]
 script = ExtResource("cutaway")
-Houses = [NodePath("HouseA"), NodePath("HouseB"), NodePath("HouseC"), NodePath("HouseJ"), NodePath("HouseK"), NodePath("HouseG"), NodePath("HouseD"), NodePath("HouseE"), NodePath("HouseL"), NodePath("HouseM"), NodePath("HouseN"), NodePath("HouseF"), NodePath("HouseO"), NodePath("HouseP"), NodePath("HouseQ"), NodePath("HouseR"), NodePath("HouseS"), NodePath("HouseT"), NodePath("HouseU"), NodePath("HouseV"), NodePath("HouseX"), NodePath("HouseY"), NodePath("HouseZ"), NodePath("HouseW"), NodePath("HouseFillA"), NodePath("HouseFillC"), NodePath("HouseFillG"), NodePath("HouseFillI"), NodePath("HouseFillJ"), NodePath("HouseFillL"), NodePath("HouseFillM"), NodePath("Houserim0_P"), NodePath("Houserim3_O"), NodePath("Houserim4_Z"), NodePath("Houserim10_Z"), NodePath("Houserim11_P"), NodePath("Houserim12_B"), NodePath("Houserim13_U"), NodePath("Houserim14_E"), NodePath("Houserim15_X"), NodePath("Housefar0"), NodePath("Housefar4"), NodePath("Housefar5"), NodePath("Housefar6"), NodePath("Housefar7"), NodePath("Housefar8"), NodePath("Housefar9"), NodePath("Housefar10"), NodePath("Housefar11"), NodePath("Housefar15"), NodePath("Housefar16"), NodePath("Housefar17"), NodePath("Housefar18"), NodePath("Housefar19"), NodePath("Housefar20"), NodePath("Housefar21"), NodePath("Housefar22"), NodePath("Housefar23"), NodePath("Housefar24"), NodePath("Housefar29"), NodePath("Housefar30"), NodePath("Housefar31"), NodePath("Housefar32"), NodePath("Housefar33"), NodePath("Housefar34"), NodePath("Housefar35"), NodePath("Housefar36"), NodePath("Housefar37"), NodePath("Housefar38"), NodePath("Housefar39"), NodePath("Housefar40"), NodePath("Housefar41"), NodePath("Housefar42"), NodePath("Housefar43"), NodePath("Housefar44"), NodePath("Housefar45"), NodePath("Housefar46"), NodePath("Housefar47"), NodePath("Housefar48"), NodePath("Housefar49"), NodePath("Housefar50"), NodePath("Housefar51"), NodePath("Housefar52"), NodePath("Housefar53"), NodePath("Housefar54"), NodePath("Housefar55"), NodePath("Housefar56"), NodePath("Housefar57"), NodePath("Housefar58"), NodePath("Housewest_C"), NodePath("Housewest_E"), NodePath("Housewest_S"), NodePath("Housewest_D"), NodePath("Houseeast_O"), NodePath("Houseeast_B"), NodePath("Houseeast_F"), NodePath("Housesouth1_N"), NodePath("Housesouth2_O"), NodePath("Housesouth3_Q"), NodePath("Housesouth4_U"), NodePath("Housesouth5_N"), NodePath("Housesouth6_E"), NodePath("OuterWall0"), NodePath("OuterWall1"), NodePath("OuterWall2"), NodePath("OuterWall3"), NodePath("OuterWall4"), NodePath("OuterWall5"), NodePath("OuterWall6"), NodePath("OuterWall7"), NodePath("OuterWall8"), NodePath("OuterWall9"), NodePath("OuterWall10"), NodePath("SlitWall"), NodePath("StairLanding"), NodePath("Vent0"), NodePath("Vent1"), NodePath("Vent2"), NodePath("Vent3"), NodePath("Vent4"), NodePath("Front0"), NodePath("Front1"), NodePath("Front2"), NodePath("Front3"), NodePath("Front4"), NodePath("Front5"), NodePath("Front6"), NodePath("Front7"), NodePath("Front8"), NodePath("Front9"), NodePath("Front10"), NodePath("Front11"), NodePath("Front12"), NodePath("Front13"), NodePath("Front14"), NodePath("Front15"), NodePath("Front16"), NodePath("ClerkSign"), NodePath("Front18"), NodePath("Front19"), NodePath("StairPipe"), NodePath("Smoke0"), NodePath("Smoke1"), NodePath("Smoke4"), NodePath("Over0_covered_bridge"), NodePath("Over1_plank_bridge"), NodePath("Over2_washing_line_5a"), NodePath("Over3_washing_line_5b"), NodePath("Over4_cable_5"), NodePath("Over5_cable_5"), NodePath("Over6_washing_line_4a"), NodePath("Over7_washing_line_4c"), NodePath("Over8_cable_3"), NodePath("Over9_washing_line_4b"), NodePath("Over10_cable_3"), NodePath("Over11_washing_line_4a"), NodePath("Over12_cable_3"), NodePath("Over13_washing_line_4c"), NodePath("Over14_washing_line_5c"), NodePath("Over15_washing_line_4a"), NodePath("Over16_washing_line_4c"), NodePath("Over17_washing_line_4b"), NodePath("Lantern0"), NodePath("Lantern1"), NodePath("Lantern4"), NodePath("Lantern5"), NodePath("Lantern6"), NodePath("Lantern7"), NodePath("Lantern8"), NodePath("Lantern9"), NodePath("Lantern10")]
+Houses = [NodePath("HouseA"), NodePath("HouseB"), NodePath("HouseC"), NodePath("HouseJ"), NodePath("HouseK"), NodePath("HouseG"), NodePath("HouseD"), NodePath("HouseE"), NodePath("HouseL"), NodePath("HouseM"), NodePath("HouseN"), NodePath("HouseF"), NodePath("HouseO"), NodePath("HouseP"), NodePath("HouseQ"), NodePath("HouseR"), NodePath("HouseS"), NodePath("HouseT"), NodePath("HouseU"), NodePath("HouseV"), NodePath("HouseX"), NodePath("HouseY"), NodePath("HouseZ"), NodePath("HouseW"), NodePath("HouseFillA"), NodePath("HouseFillC"), NodePath("HouseFillG"), NodePath("HouseFillI"), NodePath("HouseFillJ"), NodePath("HouseFillL"), NodePath("HouseFillM"), NodePath("Houserim0_P"), NodePath("Houserim3_O"), NodePath("Houserim4_Z"), NodePath("Houserim10_Z"), NodePath("Houserim11_P"), NodePath("Houserim12_B"), NodePath("Houserim13_U"), NodePath("Houserim14_E"), NodePath("Houserim15_X"), NodePath("Housefar0"), NodePath("Housefar4"), NodePath("Housefar5"), NodePath("Housefar6"), NodePath("Housefar7"), NodePath("Housefar8"), NodePath("Housefar9"), NodePath("Housefar10"), NodePath("Housefar11"), NodePath("Housefar15"), NodePath("Housefar16"), NodePath("Housefar17"), NodePath("Housefar18"), NodePath("Housefar19"), NodePath("Housefar20"), NodePath("Housefar21"), NodePath("Housefar22"), NodePath("Housefar23"), NodePath("Housefar24"), NodePath("Housefar29"), NodePath("Housefar30"), NodePath("Housefar31"), NodePath("Housefar32"), NodePath("Housefar33"), NodePath("Housefar34"), NodePath("Housefar35"), NodePath("Housefar36"), NodePath("Housefar37"), NodePath("Housefar38"), NodePath("Housefar39"), NodePath("Housefar40"), NodePath("Housefar41"), NodePath("Housefar42"), NodePath("Housefar43"), NodePath("Housefar44"), NodePath("Housefar45"), NodePath("Housefar46"), NodePath("Housefar47"), NodePath("Housefar48"), NodePath("Housefar49"), NodePath("Housefar50"), NodePath("Housefar51"), NodePath("Housefar52"), NodePath("Housefar53"), NodePath("Housefar54"), NodePath("Housefar55"), NodePath("Housefar56"), NodePath("Housefar57"), NodePath("Housefar58"), NodePath("Housewest_C"), NodePath("Housewest_E"), NodePath("Housewest_S"), NodePath("Housewest_D"), NodePath("Houseeast_O"), NodePath("Houseeast_B"), NodePath("Houseeast_F"), NodePath("Housesouth1_N"), NodePath("Housesouth2_O"), NodePath("Housesouth3_Q"), NodePath("Housesouth4_U"), NodePath("Housesouth5_N"), NodePath("Housesouth6_E"), NodePath("OuterWall0"), NodePath("OuterWall1"), NodePath("OuterWall2"), NodePath("OuterWall3"), NodePath("OuterWall4"), NodePath("OuterWall5"), NodePath("OuterWall6"), NodePath("OuterWall7"), NodePath("OuterWall8"), NodePath("OuterWall9"), NodePath("OuterWall10"), NodePath("SlitWall"), NodePath("StairLanding"), NodePath("Vent0"), NodePath("Vent1"), NodePath("Vent2"), NodePath("Vent3"), NodePath("Vent4"), NodePath("Front0"), NodePath("Front1"), NodePath("Front2"), NodePath("Front3"), NodePath("Front4"), NodePath("Front5"), NodePath("Front6"), NodePath("Front7"), NodePath("Front8"), NodePath("Front9"), NodePath("Front10"), NodePath("Front11"), NodePath("Front12"), NodePath("Front13"), NodePath("Front14"), NodePath("Front15"), NodePath("Front16"), NodePath("ClerkSign"), NodePath("Front18"), NodePath("Front19"), NodePath("StairPipe"), NodePath("Smoke0"), NodePath("Smoke1"), NodePath("Smoke4"), NodePath("Smoke6"), NodePath("Over0_covered_bridge"), NodePath("Over1_plank_bridge"), NodePath("Over2_washing_line_5a"), NodePath("Over3_washing_line_5b"), NodePath("Over4_cable_5"), NodePath("Over5_cable_5"), NodePath("Over6_washing_line_4a"), NodePath("Over7_washing_line_4c"), NodePath("Over8_cable_3"), NodePath("Over9_washing_line_4b"), NodePath("Over10_cable_3"), NodePath("Over11_washing_line_4a"), NodePath("Over12_cable_3"), NodePath("Over13_washing_line_4c"), NodePath("Over14_washing_line_5c"), NodePath("Over15_washing_line_4a"), NodePath("Over16_washing_line_4c"), NodePath("Over17_washing_line_4b"), NodePath("Lantern0"), NodePath("Lantern1"), NodePath("Lantern4"), NodePath("Lantern5"), NodePath("Lantern6"), NodePath("Lantern7"), NodePath("Lantern8"), NodePath("Lantern9"), NodePath("Lantern10")]
 Zones = [NodePath("../Zones/Street"), NodePath("../Zones/Square"), NodePath("../Zones/LaneWest"), NodePath("../Zones/LaneWestEnd"), NodePath("../Zones/AlleySouth"), NodePath("../Zones/AlleyNorth"), NodePath("../Zones/WallFoot"), NodePath("../Zones/LaneEast"), NodePath("../Zones/LaneEastEnd"), NodePath("../Zones/Court"), NodePath("../Zones/SewerLane"), NodePath("../Zones/BackLane"), NodePath("../Zones/BackLaneEnd"), NodePath("../Zones/Yard"), NodePath("../Zones/YardSouth"), NodePath("../Zones/YardStep")]
 
 [node name="Edges" type="Node3D" parent="."]
@@ -32148,70 +32151,77 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.1, 1, 26.35)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/StallsBody"]
-shape = SubResource("box_933")
+shape = SubResource("box_932")
 
 [node name="PorchBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.55, 1, 14.75)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/PorchBody"]
-shape = SubResource("box_942")
+shape = SubResource("box_933")
 
 [node name="OvenBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.3, 1, 30.5)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/OvenBody"]
-shape = SubResource("box_944")
+shape = SubResource("box_934")
 
 [node name="AlleyStopBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 1, 15.45)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/AlleyStopBody"]
-shape = SubResource("box_948")
+shape = SubResource("box_935")
 
 [node name="AlleySideBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.15, 1, 14.65)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/AlleySideBody"]
-shape = SubResource("box_949")
+shape = SubResource("box_936")
+
+[node name="WashLeafBody" type="StaticBody3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 1, 27.7)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Things/WashLeafBody"]
+shape = SubResource("box_937")
 
 [node name="SewerPitBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1, 35.05)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/SewerPitBody"]
-shape = SubResource("box_954")
+shape = SubResource("box_938")
 
 [node name="PriviesBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 1, 30.6)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/PriviesBody"]
-shape = SubResource("box_956")
+shape = SubResource("box_939")
 
 [node name="DrainBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 1, 33)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/DrainBody"]
-shape = SubResource("box_957")
+shape = SubResource("box_940")
 
 [node name="TanneryBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.1, 1, 31.5)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/TanneryBody"]
-shape = SubResource("box_959")
+shape = SubResource("box_941")
 
 [node name="LampPostBody" type="StaticBody3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.42, 1, 20.6)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Things/LampPostBody"]
-shape = SubResource("box_962")
+shape = SubResource("box_942")
 
 [node name="Pieces" type="StaticBody3D" parent="Things"]
 collision_mask = 0
@@ -32417,19 +32427,19 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28.05, 0, 28.8)
 mesh = ExtResource("sack_a")
 
 [node name="Piece8_wash_trough" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.62, 0, 27.2)
+transform = Transform3D(0, 0, -0.85, 0, 0.85, 0, 0.85, 0, 0, 20.55, 0, 24.72)
 mesh = ExtResource("wash_trough")
 
 [node name="Piece9_bucket" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 0, 24.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.45, 0, 23.2)
 mesh = ExtResource("bucket")
 
 [node name="Piece10_basket_b" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 24.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 0, 28.75)
 mesh = ExtResource("basket_b")
 
 [node name="Piece11_hang_rope" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 20.85, 0, 24.25)
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 20.7, 0, 28.35)
 mesh = ExtResource("hang_rope")
 
 [node name="Piece12_coal_hatch" type="MeshInstance3D" parent="Things"]
@@ -32465,7 +32475,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 28.8)
 mesh = ExtResource("bottles_a")
 
 [node name="Piece20_handcart" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.05, 0, 21.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.15, 0, 21.58)
 mesh = ExtResource("handcart")
 
 [node name="Piece21_barrel_a" type="MeshInstance3D" parent="Things"]
@@ -32838,17 +32848,17 @@ mesh = ExtResource("wall_vent")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.2, 0)
 
 [node name="Vent1" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 27.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 1, 24)
 script = ExtResource("house")
 Hangs = true
 HeldBy = [NodePath("../HouseT")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Vent1"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 mesh = ExtResource("wall_vent")
 
 [node name="Smoke" parent="Houses/Vent1" instance=ExtResource("smoke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="Vent2" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1, 18.8)
@@ -32930,7 +32940,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 mesh = ExtResource("soot_streak_a")
 
 [node name="Front4" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 25.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 25.25)
 script = ExtResource("house")
 Hangs = true
 HeldBy = [NodePath("../HouseT")]
@@ -33141,10 +33151,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="Smoke" parent="Things/Smoke5" instance=ExtResource("smoke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.2, 0.9, 52.5)
 
+[node name="Smoke6" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.5, 26.7)
+script = ExtResource("house")
+Hangs = true
+HeldBy = [NodePath("../HouseT")]
+
+[node name="Smoke" parent="Houses/Smoke6" instance=ExtResource("smoke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
 [node name="DrainSkin" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.09, 33)
 cast_shadow = 0
-mesh = SubResource("pla_964")
+mesh = SubResource("pla_944")
 
 [node name="Lip0" type="MeshInstance3D" parent="Things"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 36.05, 0, 30.5)
@@ -33374,10 +33393,10 @@ mesh = ExtResource("street_lamp")
 
 [node name="Light" type="OmniLight3D" parent="Lamps/Lamp0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.4, 0)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.3
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 4.8
 light_specular = 0.15
-omni_range = 5.0
+omni_range = 6.0
 
 [node name="cleric_lantern" type="Node3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.15, 0, 16.95)
@@ -33420,27 +33439,27 @@ omni_range = 4.0
 [node name="Dark0" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 0.98769, -0.15643, 0, 0.15643, 0.98769, -6.5, 3.249, -20)
 cast_shadow = 0
-mesh = SubResource("pla_965")
+mesh = SubResource("pla_945")
 
 [node name="Dark2" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.44, 1)
 cast_shadow = 0
-mesh = SubResource("pla_966")
+mesh = SubResource("pla_946")
 
 [node name="DarkSide0" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(0.98769, 0.15643, 0, -0.15643, 0.98769, 0, 0, 0, 1, -21, 3.8744, 20)
 cast_shadow = 0
-mesh = SubResource("pla_967")
+mesh = SubResource("pla_947")
 
 [node name="DarkSide1" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 0.98769, 0.15643, 0, -0.15643, 0.98769, 16.85, 2.4665, 55)
 cast_shadow = 0
-mesh = SubResource("pla_968")
+mesh = SubResource("pla_948")
 
 [node name="DarkSide2" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 0.98769, 0.15643, 0, -0.15643, 0.98769, 48.15, 2.4665, 55)
 cast_shadow = 0
-mesh = SubResource("pla_969")
+mesh = SubResource("pla_949")
 
 [node name="SouthStreet" type="Node3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 0.99827, 0.058722, 0, -0.058722, 0.99827, 34, 0.43, 40)
@@ -33448,22 +33467,22 @@ transform = Transform3D(1, 0, 0, 0, 0.99827, 0.058722, 0, -0.058722, 0.99827, 34
 [node name="Ground0" type="MeshInstance3D" parent="Edges/SouthStreet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.125)
 cast_shadow = 0
-mesh = SubResource("pla_971")
+mesh = SubResource("pla_951")
 
 [node name="Ground1" type="MeshInstance3D" parent="Edges/SouthStreet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.375)
 cast_shadow = 0
-mesh = SubResource("pla_971")
+mesh = SubResource("pla_951")
 
 [node name="Ground2" type="MeshInstance3D" parent="Edges/SouthStreet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.625)
 cast_shadow = 0
-mesh = SubResource("pla_971")
+mesh = SubResource("pla_951")
 
 [node name="Ground3" type="MeshInstance3D" parent="Edges/SouthStreet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.875)
 cast_shadow = 0
-mesh = SubResource("pla_971")
+mesh = SubResource("pla_951")
 
 [node name="Piece0_refuse_heap" type="MeshInstance3D" parent="Edges/SouthStreet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, 3.4)
@@ -33508,12 +33527,12 @@ mesh = ExtResource("grime_edge")
 [node name="DarkWest" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4, 8.5, 20)
 cast_shadow = 0
-mesh = SubResource("pla_973")
+mesh = SubResource("pla_953")
 
 [node name="DropDark" type="MeshInstance3D" parent="Edges"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -5.2, 48)
 cast_shadow = 0
-mesh = SubResource("pla_974")
+mesh = SubResource("pla_954")
 
 [node name="Lantern0" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.1, 18.4)
@@ -33527,10 +33546,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.75, 18.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern1" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.1, 21)
@@ -33544,10 +33563,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1.75, 21.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern4" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2.1, 30.6)
@@ -33561,10 +33580,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight4" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 1.75, 30.6)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern5" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2.1, 14)
@@ -33578,10 +33597,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight5" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.75, 14.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern6" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 2.1, 14)
@@ -33595,10 +33614,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight6" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 1.75, 14.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 light_cull_mask = 4294967293
 
 [node name="Lantern7" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
@@ -33613,10 +33632,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight7" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.4, 1.75, 17.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern8" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2.1, 17.8)
@@ -33630,10 +33649,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight8" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 1.75, 17.8)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern9" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.1, 25.4)
@@ -33647,10 +33666,10 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight9" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 1.75, 25.4)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="Lantern10" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.1, 32.5)
@@ -33664,45 +33683,45 @@ mesh = ExtResource("wall_lantern")
 
 [node name="WallLight10" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.75, 32.5)
-light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 1.2
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4.6
+omni_range = 4.4
 
 [node name="HouseB0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.84, 1.99, 8.45)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseC0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 1.78, 7.9)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseC0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.18, 1.95, 7.47)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseG0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 1.47, 22.25)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseG0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 1.55, 23.18)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseJ0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.6, 8.35)
@@ -33713,158 +33732,165 @@ omni_range = 3
 
 [node name="HouseK0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.98, 1.87, 9.55)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseK0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 1.65, 11.45)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseM0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.27, 1.7, 15.6)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseT0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.18, 1.77, 25.2)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
+
+[node name="HouseT0_1" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.24, 1.9, 26.14)
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
+light_specular = 0.15
+omni_range = 4.4
 
 [node name="HouseD0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, 1.73, 19.4)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseD1_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.38, 4.53, 19.42)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseE0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, 1.58, 10.66)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseF0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 1.52, 17.72)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 light_cull_mask = 4294967293
 
 [node name="HouseF0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 1.52, 21.2)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseP0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.2, 1.52, 27.05)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseR0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.62, 1.41, 29.5)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseR0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.65, 1.47, 23.8)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseW0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.05, 1.1, 5.25)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseX0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.52, 32.95)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseX0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 1.42, 27.8)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseRoadd_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.74, 4.1, -4.95)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseRoadd_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.36, 5.3, -11.7)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.4
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseStairr_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.28, 1.05, 7.24)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.0
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="HouseStairr_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.72, 1.05, 7.24)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 1.4
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.0
 light_specular = 0.15
-omni_range = 4
+omni_range = 4.4
 
 [node name="FarGate0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.1, 7.8, -19.12)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 0.8
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.6
 light_specular = 0.15
-omni_range = 6
+omni_range = 7
 
 [node name="FarGate1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.31, 7.8, -19.18)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 0.8
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 2.6
 light_specular = 0.15
-omni_range = 6
+omni_range = 7
 
 [node name="FarGate2" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 5.46, -18.5)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 2.2
+light_color = Color(1, 0.68, 0.4, 1)
+light_energy = 3.4
 light_specular = 0.15
-omni_range = 5
+omni_range = 6
 script = ExtResource("flicker")
 EnergySwing = 0.28
 RangeSwing = 0.05
@@ -33873,10 +33899,10 @@ GutterInterval = Vector2(2, 5)
 
 [node name="FarGate3" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.75, 5.46, -18.5)
-light_color = Color(1, 0.64, 0.34, 1)
-light_energy = 2.2
+light_color = Color(1, 0.68, 0.4, 1)
+light_energy = 3.4
 light_specular = 0.15
-omni_range = 5
+omni_range = 6
 script = ExtResource("flicker")
 EnergySwing = 0.28
 RangeSwing = 0.05
@@ -33885,41 +33911,48 @@ GutterInterval = Vector2(2, 5)
 
 [node name="Tavern0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 13.6)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.3
-omni_range = 3.6
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 2.0
+omni_range = 4.4
 
 [node name="Tavern1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 14.7)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.3
-omni_range = 3.6
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 2.0
+omni_range = 4.4
 
 [node name="Tavern2" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 15.8)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.3
-omni_range = 3.6
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 2.0
+omni_range = 4.4
 
 [node name="Tavern3" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 11.7)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.3
-omni_range = 3.6
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 2.0
+omni_range = 4.4
 
 [node name="GlowWashRoom" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 1.3, 25.5)
-light_color = Color(1, 0.62, 0.26, 1)
-light_energy = 2.2
+light_color = Color(1, 0.66, 0.28, 1)
+light_energy = 3.0
 light_specular = 0.1
-omni_range = 3.6
+omni_range = 4.8
+
+[node name="GlowWashDoor" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 1.4, 26.7)
+light_color = Color(1, 0.62, 0.26, 1)
+light_energy = 3.0
+light_specular = 0.1
+omni_range = 2.8
 
 [node name="GlowHoops" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.1, 9.8)
-light_color = Color(1, 0.55, 0.23, 1)
-light_energy = 1.7
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 3.0
 light_specular = 0.1
-omni_range = 3.4
+omni_range = 4.8
 
 [node name="GlowFoundry" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.8, 6.4)
@@ -33930,24 +33963,52 @@ omni_range = 7.0
 
 [node name="GlowOven" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.85, 0.72, 30.5)
-light_color = Color(1, 0.55, 0.23, 1)
-light_energy = 1.6
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 3.0
 light_specular = 0.1
-omni_range = 3.2
+omni_range = 4.8
 
 [node name="GlowCooperShop" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.8, 11.2)
-light_color = Color(1, 0.64, 0.27, 1)
-light_energy = 2.2
+light_color = Color(1, 0.68, 0.29, 1)
+light_energy = 2.8
 light_specular = 0.1
-omni_range = 3.0
+omni_range = 4.6
 
 [node name="GlowTanners" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5, 1.6, 30.9)
 light_color = Color(1, 0.66, 0.28, 1)
-light_energy = 0.6
+light_energy = 1.4
 light_specular = 0.1
-omni_range = 3.5
+omni_range = 4.5
+
+[node name="GlowWindowD" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6, 2.2, 21.9)
+light_color = Color(1, 0.72, 0.30, 1)
+light_energy = 2.0
+light_specular = 0.1
+omni_range = 4.6
+
+[node name="GlowWindowA" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 2.0, 18.6)
+light_color = Color(1, 0.74, 0.31, 1)
+light_energy = 1.6
+light_specular = 0.1
+omni_range = 4.5
+
+[node name="GlowWindowQ" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 1.7, 30.8)
+light_color = Color(1, 0.74, 0.31, 1)
+light_energy = 3.2
+light_specular = 0.1
+omni_range = 5.5
+
+[node name="GlowWindowZ" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 1.7, 35.0)
+light_color = Color(1, 0.74, 0.31, 1)
+light_energy = 3.0
+light_specular = 0.1
+omni_range = 5.5
 
 [node name="warden" parent="People" instance=ExtResource("person")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 0.4)
@@ -34058,7 +34119,7 @@ StartFrame = 4
 Facing = Vector2(-1, 1)
 
 [node name="washer" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.45, 0, 26.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.32, 0, 24.15)
 PersonId = &"washer"
 Definition = ExtResource("who_ward_washer")
 IdleClip = &"work"
@@ -34068,7 +34129,7 @@ TurnsToTalk = false
 Facing = Vector2(-1, 0)
 
 [node name="washer2" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.45, 0, 27.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.32, 0, 25.05)
 PersonId = &"washer2"
 Definition = ExtResource("who_ward_washer_2")
 IdleClip = &"work"
@@ -34077,7 +34138,7 @@ TurnsToTalk = false
 Facing = Vector2(-1, 0)
 
 [node name="laundress" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.85, 0, 24.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 0, 28.35)
 PersonId = &"laundress"
 Definition = ExtResource("who_ward_laundress")
 IdleClip = &"hang"
@@ -34137,7 +34198,7 @@ StartFrame = 3
 Facing = Vector2(1, 0)
 
 [node name="porter2" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0, 22.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.65, 0, 22.05)
 PersonId = &"porter2"
 Definition = ExtResource("who_ward_porter_2")
 IdleClip = &"stand"
@@ -34261,13 +34322,13 @@ StartFrame = 4
 Facing = Vector2(-1, 0)
 
 [node name="raker" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.1, 0, 32.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 0, 34.25)
 PersonId = &"raker"
 Definition = ExtResource("who_ward_raker")
 IdleClip = &"work"
 StartFrame = 9
-ReachSize = Vector3(6, 1, 3)
-Lift = 0.59
+ReachSize = Vector3(6, 1, 5)
+Lift = 0.84
 TurnsToTalk = false
 Facing = Vector2(-0.3, 1)
 
@@ -34412,7 +34473,7 @@ Seconds = 0.01
 AcrossOnly = true
 
 [node name="Hands_washer" type="Node3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.04, 0.48, 26.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.91, 0.48, 24.15)
 script = ExtResource("hand_fit")
 PersonId = &"washer"
 Clips = [&"work"]
@@ -34421,7 +34482,7 @@ Seconds = 0.01
 AcrossOnly = true
 
 [node name="Hands_washer2" type="Node3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.04, 0.48, 27.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.91, 0.48, 25.05)
 script = ExtResource("hand_fit")
 PersonId = &"washer2"
 Clips = [&"work"]
@@ -34430,7 +34491,7 @@ Seconds = 0.01
 AcrossOnly = true
 
 [node name="Hands_laundress" type="Node3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0833, 0.76, 24.0167)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.9333, 0.76, 28.1167)
 script = ExtResource("hand_fit")
 PersonId = &"laundress"
 Clips = [&"hang"]
@@ -34510,7 +34571,7 @@ Degrees = PackedFloat32Array(-22, -28, -40, -54, -62, -58, -46, -32, -24)
 Axis = Vector3(0, 0, 1)
 
 [node name="HangSheet" type="MeshInstance3D" parent="People"]
-transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 20.85, 0.955, 24.25)
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 20.7, 0.955, 28.35)
 mesh = ExtResource("hang_sheet")
 script = ExtResource("clip_part")
 PersonId = &"laundress"
@@ -34522,7 +34583,7 @@ Axis = Vector3(1, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 0, 25.4)
 
 [node name="CarryWash" type="Marker3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 0, 25.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, 25.8)
 
 [node name="carrier" parent="People" node_paths=PackedStringArray("Path") instance=ExtResource("person")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 0, 25.4)
@@ -34767,6 +34828,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, 33.5)
 PersonId = &"ward_6"
 ReachSize = Vector3(2.6, 1, 1.2)
 
+[node name="drain_arch" parent="People" instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, 33.5)
+PersonId = &"drain_arch"
+ReachSize = Vector3(2.6, 1, 1.6)
+
 [node name="outer_wall" parent="People" instance=ExtResource("thing")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 24.2)
 PersonId = &"outer_wall"
@@ -34817,7 +34883,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Street"]
-shape = SubResource("box_975")
+shape = SubResource("box_955")
 
 [node name="Square" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 1, 25)
@@ -34826,7 +34892,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Square"]
-shape = SubResource("box_976")
+shape = SubResource("box_956")
 
 [node name="LaneWest" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 22.5)
@@ -34835,7 +34901,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/LaneWest"]
-shape = SubResource("box_977")
+shape = SubResource("box_957")
 
 [node name="LaneWestEnd" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 22.5)
@@ -34844,7 +34910,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/LaneWestEnd"]
-shape = SubResource("box_977")
+shape = SubResource("box_957")
 
 [node name="AlleySouth" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, 17.5)
@@ -34853,7 +34919,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/AlleySouth"]
-shape = SubResource("box_978")
+shape = SubResource("box_958")
 
 [node name="AlleyNorth" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, 11)
@@ -34862,7 +34928,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/AlleyNorth"]
-shape = SubResource("box_979")
+shape = SubResource("box_959")
 
 [node name="WallFoot" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 25.5)
@@ -34871,7 +34937,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/WallFoot"]
-shape = SubResource("box_980")
+shape = SubResource("box_960")
 
 [node name="LaneEast" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1, 22.5)
@@ -34889,7 +34955,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/LaneEastEnd"]
-shape = SubResource("box_981")
+shape = SubResource("box_961")
 
 [node name="Court" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1, 17)
@@ -34898,7 +34964,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Court"]
-shape = SubResource("box_982")
+shape = SubResource("box_962")
 
 [node name="SewerLane" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1, 27)
@@ -34907,7 +34973,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/SewerLane"]
-shape = SubResource("box_983")
+shape = SubResource("box_963")
 
 [node name="BackLane" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 31.5)
@@ -34916,7 +34982,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/BackLane"]
-shape = SubResource("box_984")
+shape = SubResource("box_964")
 
 [node name="BackLaneEnd" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 1, 33)
@@ -34925,7 +34991,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/BackLaneEnd"]
-shape = SubResource("box_985")
+shape = SubResource("box_965")
 
 [node name="Yard" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.525, 1, 31.625)
@@ -34934,11 +35000,11 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Yard"]
-shape = SubResource("box_986")
+shape = SubResource("box_966")
 
 [node name="Reach" type="CollisionShape3D" parent="Zones/Yard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0, 1.375)
-shape = SubResource("box_987")
+shape = SubResource("box_967")
 
 [node name="YardSouth" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.45, 1, 33.475)
@@ -34947,11 +35013,11 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/YardSouth"]
-shape = SubResource("box_988")
+shape = SubResource("box_968")
 
 [node name="Reach" type="CollisionShape3D" parent="Zones/YardSouth"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, -0.475)
-shape = SubResource("box_987")
+shape = SubResource("box_967")
 
 [node name="YardStep" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.45, 1, 35.175)
@@ -34960,4 +35026,4 @@ collision_mask = 2
 monitorable = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/YardStep"]
-shape = SubResource("box_989")
+shape = SubResource("box_969")

@@ -108,7 +108,7 @@ public partial class FieldSegment
         var (target, inward) = Arrival(screen, exitId);
         PlaceParty(target, inward);
         SetActiveRoom(screen, false);
-        if (turn) TurnCamera(Plan.Screens[screen].StartYaw);
+        if (turn) TurnCamera(StartYawOf(screen));
         Camera.SnapToFollowTarget();
     }
 
@@ -118,7 +118,7 @@ public partial class FieldSegment
     /// so it never stands on the leader.</summary>
     private void PlaceParty(Vector3 at, Vector2 facing)
     {
-        at = Ground.ClearBeside(at, Follower.PlaceRoom);
+        at = OpenFloor(at);
         if (Leader != null) Place(Leader, at);
         foreach (var child in Party.GetChildren())
             if (child is Node3D member && member != Leader) Place(member, at);
@@ -128,6 +128,14 @@ public partial class FieldSegment
         if ((Companion.GlobalPosition.DistanceTo(lead) < Companion.Gap * HalfGap || IsTaken(Companion.GlobalPosition)) && FreeTileBeside(lead) is { } beside)
             Companion.Teleport(beside);
         PlaceCrowd(facing);
+    }
+
+    /// <summary>The nearest floor to <paramref name="at"/> where the leader stands clear and can walk to the room's exits.</summary>
+    private Vector3 OpenFloor(Vector3 at)
+    {
+        if (Plan.RoomAt(GridSpace.WorldToGrid(at)) is not { } screen || Plan.Screens[screen].Exits is not { Count: > 0 } exits)
+            return Ground.ClearBeside(at, PartyWalker.BodyRadius);
+        return Ground.OpenBeside(at, Arrival(screen, exits[0].Id).At, PartyWalker.BodyRadius);
     }
 
     /// <summary>Share of the follower's gap under which it counts as standing on the leader.</summary>

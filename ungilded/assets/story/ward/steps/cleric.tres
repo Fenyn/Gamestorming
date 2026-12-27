@@ -22,6 +22,7 @@ After = "ward_3_cleric"
 script = ExtResource("2_entry")
 After = "ward_5b_mended"
 Sequence = ExtResource("cleric_later")
+ClosesIn = true
 
 [resource]
 script = ExtResource("1_talks")

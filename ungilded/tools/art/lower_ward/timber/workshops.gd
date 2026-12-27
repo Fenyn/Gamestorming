@@ -215,8 +215,14 @@ func cooper_shop(a: float, b: float, h: float) -> void:
 
 # ---------------------------------------------------------------- the washhouse
 
-## A wide door under a low arch, a to b and h high at the crown. The room behind is lit, and wet.
-func wash_door(w: float, h: float, a: float, b: float, top: float) -> void:
+## The washhouse door, in the wall's own metres: its middle, width and height. The leaf hangs on the left and is thrown back against the wall, so that the lit room shows from the street.
+const WASH_DOOR := [1.21, 0.9, 1.85]
+const WASH_LEAF_OUT := 0.12
+const WASH_LEAF_OPEN := 162.0
+
+
+## The people's door on the left, and beside it a low arch from x a to b, h high at the crown, where the copper stands. The room behind both is lit, and wet.
+func wash_front(w: float, h: float, a: float, b: float, top: float) -> void:
 	var mid := (a + b) / 2
 	var r := (b - a) / 2
 	var line := [Vector2(-r, 0)]
@@ -227,33 +233,65 @@ func wash_door(w: float, h: float, a: float, b: float, top: float) -> void:
 		outer.append(Vector2(cos(t) * (r + 0.26), top - 0.42 + sin(t) * 0.66))
 	line.append(Vector2(r, 0))
 	outer.append(Vector2(r + 0.26, 0))
-	k.sheet(a, 0, h, STONE, STONE_FOOT)
+	var c: float = WASH_DOOR[0]
+	var half: float = WASH_DOOR[1] / 2
+	var way := Kit.arch(WASH_DOOR[1], WASH_DOOR[2], 6)
+	k.sheet(c - half, 0, h, STONE, STONE_FOOT)
+	k.sheet(a - c - half, 0, h, STONE, STONE_FOOT, 0, c + half)
 	k.sheet(w - b, 0, h, STONE, STONE_FOOT, 0, b)
-	for i in range(1, line.size() - 2):
-		var p: Vector2 = line[i]
-		var q: Vector2 = line[i + 1]
-		k.surf(Vector3(mid, 0, 0), RIGHT, Vector3.DOWN, [Vector2(p.x, -h), Vector2(q.x, -h), Vector2(q.x, -q.y), Vector2(p.x, -p.y)], OUT, STONE)
+	for q in [[mid, line], [c, way]]:
+		for i in range(1, q[1].size() - 2):
+			var p: Vector2 = q[1][i]
+			var n: Vector2 = q[1][i + 1]
+			k.surf(Vector3(q[0], 0, 0), RIGHT, Vector3.DOWN, [Vector2(p.x, -h), Vector2(n.x, -h), Vector2(n.x, -n.y), Vector2(p.x, -p.y)], OUT, STONE)
 	surround_stones(Vector2(mid, 0), line, outer, 0.1, 0.12, ["stone_c"])
-	# The room is 4 mm wider each way than the opening, so that its walls lie behind the stones at the door.
-	recess(a - 0.004, b + 0.004, 0, top, 2.5, ["plaster_a"], ["stone_c"], true)
+	surround_stones(Vector2(c, 0), way, Kit.arch(WASH_DOOR[1] + 0.34, WASH_DOOR[2] + 0.17, 6), 0.09, 0.22, ["stone_b"])
+	# The room is 4 mm wider each way than the openings, so that its walls lie behind the stones.
+	recess(c - half - 0.004, b + 0.004, 0, top, 2.5, ["plaster_a"], ["stone_c"])
 	# What stands inside stands where the room w6_washhouse has it: the copper on its fire, the tub, and two sheets on the rail.
-	turned(Vector3(b - 0.4, 0, -0.82), [[0, 0.52], [0.5, 0.5]], BRICK, "coal")
-	bowl(Vector3(b - 0.4, 0.46, -0.82), [[0.0, 0.38, 19], [0.12, 0.47, 14], [0.24, 0.49, 8], [0.35, 0.46, 3], [0.38, 0.52, 2], [0.41, 0.5, 0]])
-	wash_top(Vector3(b - 0.4, 0.87, -0.82), 0.5, "kettle", true)
-	k.picture(Vector3(b - 0.58, 0.42, -0.32), RIGHT * 0.36, Vector3.DOWN * 0.3, "lamp", true)
-	for x in [b - 0.58, b - 0.4, b - 0.22]: k.beam(Vector3(x, 0.08, -0.31), Vector3(x, 0.46, -0.31), 0.04, 0.03, "iron", OUT, "sou")
-	k.beam(Vector3(b - 0.55, 0.7, -0.7), Vector3(b - 0.27, 1.35, -0.5), 0.06, 0.05, "edge", OUT, "sou")
-	var tub := Vector3(b - 0.52, 0, -1.78)
+	var pot := 2.8
+	turned(Vector3(pot, 0, -0.82), [[0, 0.52], [0.5, 0.5]], BRICK, "coal")
+	bowl(Vector3(pot, 0.46, -0.82), [[0.0, 0.38, 19], [0.12, 0.47, 14], [0.24, 0.49, 8], [0.35, 0.46, 3], [0.38, 0.52, 2], [0.41, 0.5, 0]])
+	wash_top(Vector3(pot, 0.87, -0.82), 0.5, "kettle", true)
+	k.picture(Vector3(pot - 0.18, 0.42, -0.32), RIGHT * 0.36, Vector3.DOWN * 0.3, "lamp", true)
+	for x in [pot - 0.18, pot, pot + 0.18]: k.beam(Vector3(x, 0.08, -0.31), Vector3(x, 0.46, -0.31), 0.04, 0.03, "iron", OUT, "sou")
+	k.beam(Vector3(pot - 0.15, 0.7, -0.7), Vector3(pot + 0.13, 1.35, -0.5), 0.06, 0.05, "edge", OUT, "sou")
+	var tub := Vector3(pot - 0.12, 0, -1.78)
 	turned(tub, [[0, 0.3], [0.5, 0.4]], ["boards_c"])
 	wash_top(tub + UP * 0.5, 0.4, "edge")
 	for y in [0.12, 0.38]: turned(tub, [[y - 0.03, 0.325 + y * 0.2], [y + 0.03, 0.335 + y * 0.2]], ["iron"], "", 0.0)
-	k.beam(Vector3(a, 1.96, -2.3), Vector3(b, 1.96, -2.3), 0.05, 0.05, "beam", UP, "sod")
-	linen(a + 0.12, 1.98, 0.8, 0.54, -2.25)
-	linen(a + 0.95, 1.98, 0.5, 0.46, -2.25)
-	k.lantern(Vector3(b - 0.4, 2.02, -0.82))
-	# The sill, worn and wet, and the water that runs off it.
-	k.block(Vector3(a - 0.2, 0, 0), Vector3(b + 0.2, 0.09, 0.29), ["stone_shade_a"], "esuw", ["stone_b"])
-	k.block(Vector3(mid - 0.5, 0.03, 0.28), Vector3(mid + 0.35, 0.092, 0.295), ["slate_a"], "su")
+	k.beam(Vector3(c - half, 1.96, -2.3), Vector3(b, 1.96, -2.3), 0.05, 0.05, "beam", UP, "sod")
+	linen(1.12, 1.98, 0.8, 0.54, -2.25)
+	linen(1.95, 1.98, 0.5, 0.46, -2.25)
+	k.lantern(Vector3(pot, 2.02, -0.82))
+	# The lamp for the door, on an arm between the two.
+	k.beam(Vector3(1.86, 2.2, 0), Vector3(1.86, 2.17, 0.27), 0.03, 0.04, "iron", UP, "soud")
+	k.lantern(Vector3(1.86, 2.15, 0.24))
+	# The arch's sill, worn and wet, and the water that runs off it.
+	k.block(Vector3(a + 0.02, 0, 0), Vector3(b + 0.2, 0.09, 0.29), ["stone_shade_a"], "esuw", ["stone_b"])
+	k.block(Vector3(mid - 0.45, 0.03, 0.28), Vector3(mid + 0.3, 0.092, 0.295), ["slate_a"], "su")
+	# The doorstep, hollow in the middle where people tread.
+	k.block(Vector3(c - half - 0.17, 0, 0), Vector3(c - 0.24, 0.11, 0.36), ["stone_c"], "esuw")
+	k.block(Vector3(c - 0.24, 0, 0), Vector3(c + 0.2, 0.085, 0.345), ["stone_c"], "su")
+	k.block(Vector3(c + 0.2, 0, 0), Vector3(c + half + 0.17, 0.11, 0.36), ["stone_c"], "esuw")
+
+
+## The leaf of that door. Origin: the foot of its hinge, and it reaches to the right when it is shut.
+func wash_leaf() -> void:
+	var w: float = WASH_DOOR[1] - 0.02
+	var line := Kit.arch(w, WASH_DOOR[2] - 0.02, 6)
+	var shape := line.map(func(q: Vector2) -> Vector2: return Vector2(q.x + w / 2, -maxf(q.y, 0.03)))
+	k.surf(Vector3(0, 0, 0.025), RIGHT, Vector3.DOWN, shape, OUT, ["boards_b"])
+	k.surf(Vector3(0, 0, -0.025), RIGHT, Vector3.DOWN, shape, -OUT, ["boards_b"])
+	for i in shape.size() - 1:
+		var p := Vector3(shape[i].x, -shape[i].y, 0.025)
+		var q := Vector3(shape[i + 1].x, -shape[i + 1].y, 0.025)
+		k.patch(p, q, q - OUT * 0.05, p - OUT * 0.05, (p + q) / 2 - Vector3(w / 2, 0.9, 0), ["edge"])
+	for y in [0.36, 1.2]:
+		k.strip(Vector3(0.02, y, 0.031), Vector3(w - 0.12, y, 0.031), UP, 0.085, OUT, "iron")
+		k.beam(Vector3(0.06, y, -0.04), Vector3(w - 0.06, y, -0.04), 0.13, 0.035, "beam", -OUT, "soude")
+	k.beam(Vector3(0.08, 0.42, -0.04), Vector3(w - 0.1, 1.14, -0.04), 0.11, 0.03, "beam", -OUT, "soude")
+	for z in [0.05, -0.06]: k.beam(Vector3(w - 0.1, 0.8, z), Vector3(w - 0.1, 0.96, z), 0.04, 0.05, "iron", OUT if z > 0 else -OUT, "soude")
 
 
 # ---------------------------------------------------------------- the drying lofts

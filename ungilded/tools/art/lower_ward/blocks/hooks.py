@@ -8,7 +8,7 @@ DOES = {
     "beggar": "sits at the end of the cooper's alley", "blind": "sits under the lantern of house E, across from the tavern", "idler": "old man, warms his hands at the oven", "dough": "girl at the barrow", "storeman": "by the guild store's door", "porter2": "rests by the hoist",
     "cooper": "drives a hoop onto a barrel", "coopermate": "the cooper's helper, stands", "neighbour": "by house G's door", "home_child": "child by house G's door", "tipgirl": "at the rubbish tip", "coalman": "shovels coal at the guild coal gate", "stone_woman": "old woman by the old garden wall of the king's time",
     "friend": "the Friend, for the story steps", "cleric": "the Cleric, tends the sick man", "sick": "lies on the bench", "waiting1": "at the rope", "waiting2": "child at the rope", "waiting3": "foundry hand at the rope, coughs", "waiting4": "sits by the straw bed",
-    "raker": "stands on the plank and rakes the drain", "tanner1": "scrapes a hide", "tanner2": "stirs a vat", "carrier": "carries water from the pump to the washhouse", "porter": "carries sacks from the guild store to the wide stair", "doughcarrier": "carries dough along the back lane to the oven"}
+    "raker": "stands in the drain and rakes it", "tanner1": "scrapes a hide", "tanner2": "stirs a vat", "carrier": "carries water from the pump to the washhouse", "porter": "carries sacks from the guild store to the wide stair", "doughcarrier": "carries dough along the back lane to the oven"}
 SILENT = {"tanner1", "tanner2"}
 
 

@@ -11,7 +11,7 @@ Text = "When I was a boy, I could cross this whole ward by the rooftops and neve
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "Old Man"
-Text = "The rooftops still work just fine, but my old knees wouldn't."
+Text = "The roofs are even taller now, and my knees are too bad for the climb."
 
 [resource]
 script = ExtResource("1_seq")

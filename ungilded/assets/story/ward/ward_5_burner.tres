@@ -59,7 +59,7 @@ Clips = Array[StringName]([&"bag_let", &"bag_wait"])
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Father"
-Text = "This is my own work. It ought to have lasted you ten years."
+Text = "I made this for you but a few months ago. It should have lasted you ten years."
 StageCues = Array[ExtResource("3_cue")]([SubResource("takes"), SubResource("lets")])
 
 [sub_resource type="Resource" id="l03"]
@@ -97,7 +97,7 @@ Delay = 2.6
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
 Speaker = "The Father"
-Text = "Then I shall make it stronger. Give me a moment."
+Text = "Perhaps the iron was at fault. It was poor scrap when I came by it. Give me a moment, and I shall make it anew, and better."
 StageCues = Array[ExtResource("3_cue")]([SubResource("turns"), SubResource("peeks")])
 
 [resource]

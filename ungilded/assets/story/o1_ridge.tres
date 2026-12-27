@@ -6,19 +6,15 @@
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
 [ext_resource type="Script" path="res://scripts/story/TextPlacement.cs" id="3_place"]
 
-; Along the bottom, the Player's to the left of the boys and the Friend's to the right.
+; Along the bottom, the Player's box on his left and the Friend's on his right.
 [sub_resource type="Resource" id="place_player"]
 script = ExtResource("3_place")
-Spot = 9
-At = Vector2(0.35, 1)
-Pivot = Vector2(1, 1)
+Spot = 6
 MaxWidth = 0.32
 
 [sub_resource type="Resource" id="place_friend"]
 script = ExtResource("3_place")
-Spot = 9
-At = Vector2(0.478, 1)
-Pivot = Vector2(0, 1)
+Spot = 8
 MaxWidth = 0.4
 
 [sub_resource type="Resource" id="l01"]
@@ -38,7 +34,7 @@ TextPlace = SubResource("place_friend")
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "The High Council, the guilds... they built a prison and called it the world. There are no monsters out here."
+Text = "The High Council, the guilds... At last we have a path beyond their reach."
 Emotion = 14
 TextPlace = SubResource("place_friend")
 

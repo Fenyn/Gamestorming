@@ -48,7 +48,7 @@ public partial class CinemaTextBox : PanelContainer
     {
         if (_place == null || !Visible) return;
         var screen = GetViewportRect().Size;
-        float room = Mathf.Min(screen.X * _place.MaxWidth, screen.X - ScreenMargin.X * 2f) - WidthBesideText() - WidthSlack;
+        float room = screen.X * _place.MaxWidth - WidthBesideText() - WidthSlack;
         var font = Text.GetThemeFont("normal_font");
         int size = Text.GetThemeFontSize("normal_font_size");
         string text = Text.GetParsedText();
@@ -78,7 +78,7 @@ public partial class CinemaTextBox : PanelContainer
         var size = GetCombinedMinimumSize();
         var last = (screen - ScreenMargin - size).Max(ScreenMargin);
         var at = _place.Spot == TextSpot.Free
-            ? (screen * _place.At - size * _place.Pivot).Clamp(ScreenMargin, last)
+            ? (screen * _place.At - size * 0.5f).Clamp(ScreenMargin, last)
             : ScreenMargin + (last - ScreenMargin) * _place.Share;
         Size = size;
         Position = at.Round();

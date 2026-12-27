@@ -254,7 +254,7 @@ Toward = &"player"
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
 Speaker = "The Father"
-Text = "When the work is done. Stay out of trouble, both of you."
+Text = "As soon as this job is done, son. Stay out of trouble, both of you."
 StageCues = Array[ExtResource("3_cue")]([SubResource("face_father_player")])
 
 [resource]

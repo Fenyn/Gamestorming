@@ -91,8 +91,7 @@ public partial class CourtPlay : Node
         if (OS.GetCmdlineUserArgs().Contains("plainbox")) lines.TextPlace = null;
         _director.Picture.Open(picture);
         _director.Fade.SetOpaque(false);
-        await _director.Picture.Arrive();
-        await _director.Dialogue.Play(lines);
+        await _director.TalkOverPicture(lines);
         await _director.PlayOverPicture(beat);
     }
 

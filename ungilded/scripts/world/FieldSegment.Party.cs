@@ -59,6 +59,7 @@ public partial class FieldSegment
         if (HeroIds.Count > 1 && follower != null) follower.HeroId = HeroIds[1];
         yield return HeroReady(walker.HeroId);
         walker.Ground = Ground;
+        walker.OpenFloor = OpenFloor;
         Party.AddChild(walker);
         GiveCarries(walker);
         if (UnderOpenSky) foreach (var light in walker.PartyLights) light.Visible = false;
@@ -74,7 +75,7 @@ public partial class FieldSegment
         foreach (var step in SpawnFollowers(at)) yield return step;
         Leader = walker;
         PlaceCrowd(inward);
-        Camera.Follow(walker, Plan.Screens[StartScreen].StartYaw);
+        Camera.Follow(walker, StartYawOf(StartScreen));
         _yawSet = Camera.Yaw;
         SetRoomView();
     }
@@ -131,7 +132,7 @@ public partial class FieldSegment
     private void TurnForRoom(string screenId)
     {
         if (Walker == null || !Camera.Following || !SameYaw(Camera.Yaw, _yawSet)) return;
-        float yaw = Plan.Screens[screenId].StartYaw;
+        float yaw = StartYawOf(screenId);
         if (SameYaw(yaw, _yawSet)) return;
         Camera.TurnTo(yaw, RoomTurnSeconds);
         _yawSet = yaw;

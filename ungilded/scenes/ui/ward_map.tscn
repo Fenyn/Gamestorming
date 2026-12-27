@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
 [ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
 [ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+[ext_resource type="Resource" path="res://assets/story/ward/goals.tres" id="goals"]
 [ext_resource type="Texture2D" path="res://assets/ui/party/ward_map.png" id="picture"]
 [ext_resource type="Texture2D" path="res://assets/ui/party/ward_map_lit.png" id="lit"]
 
@@ -168,6 +169,7 @@ LabelStyle = &"PartyMuted"
 [node name="WardMap" type="Node"]
 process_mode = 3
 script = ExtResource("map")
+Goals = ExtResource("goals")
 
 [node name="Hint" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
@@ -272,13 +274,24 @@ polygon = PackedVector2Array(0, -7, 6, 6, 0, 3, -6, 6)
 [node name="Title" type="Label" parent="Screen/Root/Panel"]
 layout_mode = 1
 offset_left = 96.0
-offset_top = 24.0
+offset_top = 9.0
 offset_right = 420.0
-offset_bottom = 84.0
+offset_bottom = 57.0
 theme_override_colors/font_outline_color = Color(0.054902, 0.070588, 0.082353, 1)
 theme_override_constants/outline_size = 12
 theme_type_variation = &"PartyTitle"
 text = "Lower Ward"
+
+[node name="Goal" type="Label" parent="Screen/Root/Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 96.0
+offset_top = 54.0
+offset_right = 720.0
+offset_bottom = 84.0
+theme_override_colors/font_outline_color = Color(0.054902, 0.070588, 0.082353, 1)
+theme_override_constants/outline_size = 9
+theme_type_variation = &"PartyText"
 
 [node name="HintPanel" type="PanelContainer" parent="Screen/Root"]
 layout_mode = 1

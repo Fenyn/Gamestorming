@@ -12,7 +12,7 @@ const PIER := ["pier"]
 const DEEP := 0.17
 
 
-## x is the middle, y the sill, w and h the size. kind: lit, dim, dark, boarded, door, gate, none, or open for a hole that the caller fills.
+## x is the middle, y the sill, w and h the size. kind: lit, dim, dark, boarded, door, gate, none, room for a hole with no pane, or open for a hole that the caller fills.
 func hole(x: float, y: float, w: float, h: float, kind := "dark", arched_head := false) -> Dictionary:
 	return {"x": x, "y": y, "w": w, "h": h, "kind": kind, "arch": arched_head}
 
@@ -60,7 +60,7 @@ func opening(o: Dictionary, tiles: Array, foot: Array, edge: Array) -> void:
 	k.patch(at + Vector3(-o.w / 2, 0, 0), at + Vector3(o.w / 2, 0, 0), at + Vector3(o.w / 2, 0, 0) + back, at + Vector3(-o.w / 2, 0, 0) + back, UP, edge)
 	var region: String = {"lit": ["lit_arch_a", "lit_arch_b"][k.rnd.randi() % 2], "dim": "dim_arch", "door": "door", "gate": "boards_ab"}.get(o.kind, "dark_arch")
 	var r: Array = k.regions[region]
-	k.fan(line.map(func(q: Vector2) -> Vector3: return at + back + Vector3(q.x, q.y, 0)), line.map(func(q: Vector2) -> Vector2: return Vector2((q.x / o.w + 0.5) * r[2], (1.0 - q.y / o.h) * r[3])), OUT, region, o.kind in ["lit", "dim"])
+	if o.kind != "room": k.fan(line.map(func(q: Vector2) -> Vector3: return at + back + Vector3(q.x, q.y, 0)), line.map(func(q: Vector2) -> Vector2: return Vector2((q.x / o.w + 0.5) * r[2], (1.0 - q.y / o.h) * r[3])), OUT, region, o.kind in ["lit", "dim"])
 	if not o.kind in ["door", "gate"]: k.block(at + Vector3(-o.w / 2 - 0.12, -0.12, 0), at + Vector3(o.w / 2 + 0.12, 0.0, 0.13), edge, "eswud")
 	if o.arch: ring(at + UP * (o.h - o.w / 2), o.w / 2, edge)
 	elif edge == TRIM: k.block(at + Vector3(-o.w / 2 - 0.16, o.h, 0), at + Vector3(o.w / 2 + 0.16, o.h + 0.2, 0.07), edge, "eswud")
@@ -163,14 +163,14 @@ func wheel(c: Vector3, r: float, thick: float, spokes: int, rim := "copper", arm
 	k.collar(c + OUT * thick, OUT, 0.09, 0.12, arms, 6)
 
 
-## Double loading doors in a stone wall; one leaf stands open. x is the middle, y the sill.
+## Double loading doors in a stone wall; one leaf stands open. x is the middle, y the sill. The hole behind an open pair is of kind room.
 func loading_door(x: float, y: float, w: float, h: float, open := true) -> void:
 	var back := -DEEP * 0.6
 	for s in [-1, 1]:
 		if s == 1 and open: continue
 		k.picture(Vector3(x + (0.0 if s == 1 else -w / 2), y + h, back), RIGHT * w / 2, Vector3.DOWN * h, "door")
 	if open:
-		k.picture(Vector3(x, y + h, -DEEP), RIGHT * w / 2, Vector3.DOWN * h, "dark")
+		k.picture(Vector3(x - w / 2, y + h, -DEEP), RIGHT * w, Vector3.DOWN * h, "dark")
 		under(Transform3D(Basis(UP, -0.5), Vector3(x + w / 2 + 0.02, y, 0.06)), func() -> void:
 			k.picture(Vector3(0, h - 0.04, 0.0), RIGHT * w / 2, Vector3.DOWN * (h - 0.06), "door")
 			k.block(Vector3(0, 0.02, -0.05), Vector3(w / 2, h - 0.04, -0.002), ["beam_dark"], "ewun"))

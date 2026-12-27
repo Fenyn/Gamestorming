@@ -7,7 +7,7 @@ namespace Ungilded.Combat;
 /// A view held on a small room while following: the pivot stays on one point of the room instead of
 /// moving with the party. <see cref="HoldRoom"/> sets it at once, for a caller that enters the room
 /// behind a fade, and <see cref="ReleaseRoom"/> goes back to the follow pose. Turning still works.
-/// The wheel moves the camera within <see cref="RoomZoomShare"/> of the room's distance, and the
+/// The wheel moves the camera within <see cref="RoomZoomShare"/> of the room's distance, or closer where the room starts closer, and the
 /// remembered zoom of <see cref="FollowSlot"/> stays as it was. A dialogue keeps the room's distance. In a window too narrow
 /// for the room, or from a side it is longer on, the camera stands farther off.
 /// </summary>
@@ -15,6 +15,9 @@ public partial class OrbitCameraRig
 {
     /// <summary>How far the wheel may move the camera in or out of a held room, as a share of the room's distance.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float RoomZoomShare { get; set; } = 0.25f;
+
+    /// <summary>How much closer than its start the wheel may always come in a room with a start distance of its own, as a share of that distance.</summary>
+    [Export(PropertyHint.Range, "0,0.5,0.05")] public float RoomCloserShare { get; set; } = 0.1f;
 
     /// <summary>The share of the window's height and width a held room may fill before the camera backs off.</summary>
     [Export(PropertyHint.Range, "0.5,1,0.01")] public float RoomScreenShare { get; set; } = 0.96f;
@@ -25,6 +28,7 @@ public partial class OrbitCameraRig
     private Vector3? _room;
     private Aabb? _roomBox;
     private float _roomDistance;
+    private float _roomNearest;
 
     /// <summary>True while the pivot stays on a room.</summary>
     public bool HoldsRoom => _room != null;
@@ -32,15 +36,22 @@ public partial class OrbitCameraRig
     /// <summary>Hold the pivot on <paramref name="at"/> from <paramref name="distance"/> metres and
     /// <paramref name="pitchDegrees"/> up. Only while following.</summary>
     /// <param name="box">The room, which must stay in the picture whole. Null checks nothing.</param>
-    public void HoldRoom(Vector3 at, float distance, float pitchDegrees, Aabb? box = null)
+    /// <param name="startDistance">Metres the view starts from. Null starts at <paramref name="distance"/>.</param>
+    /// <param name="fov">Field of view in degrees. Null keeps <see cref="FollowFov"/>.</param>
+    public void HoldRoom(Vector3 at, float distance, float pitchDegrees, Aabb? box = null, float? startDistance = null, float? fov = null)
     {
         if (!Following) return;
         DropDialogue();
         _distanceTween?.Kill();
         _room = at;
         _roomBox = box;
-        _distance = _roomDistance = distance;
+        _drift = null;
+        _roomDistance = distance;
+        _roomNearest = distance * (1f - RoomZoomShare);
+        if (startDistance is { } start) _roomNearest = Mathf.Min(_roomNearest, start * (1f - RoomCloserShare));
+        _distance = RoomReach(startDistance ?? distance);
         _pitch = Mathf.Clamp(pitchDegrees, PitchMinDegrees, PitchMaxDegrees);
+        _camera.Fov = fov ?? FollowFov;
         SnapToFollowTarget();
     }
 
@@ -55,6 +66,7 @@ public partial class OrbitCameraRig
         _distanceTween?.Kill();
         _distance = Mathf.Clamp(ViewPreferences.TryGetCameraDistance(FollowSlot, out float stored) ? stored : FollowDistance, ZoomMin, ZoomMax);
         _pitch = Mathf.Clamp(FollowPitchDegrees, PitchMinDegrees, PitchMaxDegrees);
+        _camera.Fov = FollowFov;
         SnapToFollowTarget();
     }
 
@@ -83,8 +95,11 @@ public partial class OrbitCameraRig
     private bool ZoomRoom(float delta)
     {
         if (_room == null) return false;
-        _distance = Mathf.Clamp(_distance + delta, _roomDistance * (1f - RoomZoomShare), _roomDistance * (1f + RoomZoomShare));
+        _distance = RoomReach(_distance + delta);
         UpdateCameraPose();
         return true;
     }
+
+    private float RoomReach(float distance) =>
+        Mathf.Clamp(distance, _roomNearest, _roomDistance * (1f + RoomZoomShare));
 }

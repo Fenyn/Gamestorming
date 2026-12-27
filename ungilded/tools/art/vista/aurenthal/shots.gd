@@ -43,7 +43,7 @@ const ALL := {
 		birds = [[Vector3(-90, 150, -2300), 110.0, 40, 8.0]],
 		things = [["tree_round_b", Vector3(-10.4, -0.5, -1.0), Vector3(0.05, 0.6, -0.26), 1.75], ["boulder_a", Vector3(6.4, 0, -1.6), Vector3(0, 0.4, 0), 1.5], ["boulder_b", Vector3(8.2, 0, -0.6), Vector3(0, 1.4, 0), 1.3]]},
 	# Finalist 2: leaving Midgar. The road from their feet to the gate, over stripped ground.
-	"road": {at = Vector3(-330, -75, -2350), eye = Vector3(0.2, 3.7, 19), look = Vector3(30, 166, -2350), fov = 31.0, lip = 7.0, fall = 900.0, slope = 620.0, valley = 1000.0,
+	"road": {at = Vector3(-330, -75, -2350), eye = Vector3(0.2, 3.7, 19), look = Vector3(-223, 166, -2350), fov = 31.0, lip = 7.0, fall = 900.0, slope = 620.0, valley = 1000.0,
 		road = Vector2(-2.6, 60), river = Vector2(1700, -900), bend = 60.0, boys = [Vector3(-1.9, 0, -1.8), Vector3(-0.65, 0, -1.4)], boy_tone = Color(0.95, 0.95, 0.95), key = 0.8, carts_from = 260.0, path = -1.6, grass = 420, spread = 1.7, ruins = true,
 		veils = [
 			{ring = 1.17, arc = Vector2(0.2, 2.95), foot = -22.0, tall = 62.0, tint = Color(0.36, 0.3, 0.23, 0.5)},
@@ -101,3 +101,40 @@ const ALL := {
 		land = {blight = 1180.0, farm_from = 99999.0}, air = {haze_range = 9500.0, smog = 0.5, wear = 1.0, smog_high = 45.0, gloom = 0.6, rim = 0.85, fore = 0.45, beam_power = 1.22, embers = 1.7, gloom_reach = 1650.0},
 		sky = {stain = Vector4(4, 24, 9, 46), cover = 0.72, storm = 0.95}},
 }
+
+
+## The names of the two boys' sprites, from left to right. The text box looks for the one who speaks by name.
+const SPEAKERS := ["The Player", "The Friend"]
+
+## The move that opens the view, in seconds. It starts low behind the boys and draws back and up until the crown stands clear.
+## The talk runs meanwhile.
+const LENGTH := 19.0
+## Seconds the last framing stands before the view counts as arrived.
+const STAND := 0.5
+
+static func move(shot: Dictionary, seconds: float) -> Transform3D:
+	var t := clampf((seconds - 0.35) / (LENGTH - 0.9), 0.0, 1.0)
+	t = t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
+	var a: Vector3 = shot.from[0]
+	var b: Vector3 = shot.eye
+	# Draw back by ratio, so the boys shrink at an even rate.
+	var boys: float = shot.boys[0].z
+	var far := (a.z - boys) * pow((b.z - boys) / (a.z - boys), t)
+	var k := (far + boys - a.z) / (b.z - a.z)
+	var way: Vector3 = (shot.from[1] - a).normalized().slerp((shot.look - b).normalized(), t)
+	return Transform3D(Basis.looking_at(way), a.lerp(b, k))
+
+
+## The same move for an AnimationPlayer beside a node named Camera.
+static func arrive(shot: Dictionary) -> Animation:
+	var path := Animation.new()
+	path.length = LENGTH + STAND
+	var at := path.add_track(Animation.TYPE_POSITION_3D)
+	var turn := path.add_track(Animation.TYPE_ROTATION_3D)
+	for k in [at, turn]:
+		path.track_set_path(k, "Camera")
+	for k in int(LENGTH * 15) + 1:
+		var place := move(shot, k / 15.0)
+		path.position_track_insert_key(at, k / 15.0, place.origin)
+		path.rotation_track_insert_key(turn, k / 15.0, place.basis.get_rotation_quaternion())
+	return path

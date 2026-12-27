@@ -67,14 +67,14 @@ PIECES = [
    
     # Market against house P: food, pots, a barrow.
     ("trestle_a", 28.05, 25.05, 1), ("trestle_b", 28.05, 27.5, 1), ("barrow", 26.3, 28.35, 0), ("basket_a", 28.6, 26.28, 0), ("sack_a", 28.05, 28.8, 1),
-    # Washhouse T: trough, baskets, its coal hatch on the lane.
-    ("wash_trough", 20.62, 27.2, 1), ("bucket", 21.3, 24.95, 0), ("basket_b", 21.75, 24.7, 0), ("hang_rope", 20.85, 24.25, 4), ("coal_hatch", 15.6, 23.57, 2), ("coal_sack_a", 16.8, 23.7, 1),
+    # Washhouse T: the trough before the copper's arch, the low rope south of the door, its coal hatch on the lane. The square before the door, z 26.2 to 27.4, stays clear, and nobody stands within 0.8 m of 21.5, 28.1, where the Friend comes out.
+    ("wash_trough", 20.55, 24.72, 1, 0.85), ("bucket", 20.45, 23.2, 0), ("basket_b", 21.3, 28.75, 0), ("hang_rope", 20.7, 28.35, 4), ("coal_hatch", 15.6, 23.57, 2), ("coal_sack_a", 16.8, 23.7, 1),
     # Bakehouse U: oven wood in the nook, flour at the door.
     ("wood_stack", 18.5, 28.45, 0), ("wood_stack", 19.4, 28.4, 0), ("sack_b", 25.5, 28.75, 0),
     # Rag and bottle shop S.
     ("post_bottle", 28.75, 28.6, 0), ("rag_heap", 27.4, 28.75, 1), ("bottles_a", 27.0, 28.8, 0),
-    # Guild store D: a cart is unloaded beside its goods door, x 26.6 to 28.3. The old cut stones at x 30 to 31.5 stay clear.
-    ("handcart", 29.05, 21.95, 0), ("barrel_a", 26.25, 21.62, 0), ("sack_a", 26.3, 22.1, 0), ("coal_sack_b", 31.75, 21.54, 1),
+    # Guild store D: the cart stands along the wall under the hoist, clear of the goods door at x 26.6 to 28.3. Its porter is at the handles.
+    ("handcart", 30.15, 21.58, 0), ("barrel_a", 26.25, 21.62, 0), ("sack_a", 26.3, 22.1, 0), ("coal_sack_b", 31.75, 21.54, 1),
     # Sacks set down at the foot of the stair, for the high town.
     ("sack_a", 24.75, 8.2, 0), ("sack_a", 25.2, 8.4, 1), ("sack_b", 25.0, 8.05, 0),
     # The tavern's barrels and coal.
@@ -97,9 +97,9 @@ PIECES = [
     # The old chapel's front door, which is not seen: the key's line of light goes round it.
     ("chapel_door", 33.55, 15.46, 0)]
 # Smoking vents on the house fronts: x, z, quarter turns and the house, which takes both away when it is cut.
-VENTS = [(21, 19.6, 3, "A"), (20, 27.6, 3, "T"), (32, 18.8, 3, "D"), (33, 28.6, 3, "P"), (23, 32.6, 3, "U")]
+VENTS = [(21, 19.6, 3, "A"), (18.6, 24, 2, "T"), (32, 18.8, 3, "D"), (33, 28.6, 3, "P"), (23, 32.6, 3, "U")]
 # Other smoke, from the chimneys and yards: x, height, z and the house that takes it away.
-SMOKE = [(20.8, 1.2, 24.75, "T"), (6, 5.2, 4, "J"), (8.85, 0.9, 9.7, ""), (38, 6.5, 5.6, ""), (23.5, 15.3, 30.5, "U"), (33.2, 0.9, 52.5, "")]
+SMOKE = [(20.8, 1.2, 24.75, "T"), (6, 5.2, 4, "J"), (8.85, 0.9, 9.7, ""), (38, 6.5, 5.6, ""), (23.5, 15.3, 30.5, "U"), (33.2, 0.9, 52.5, ""), (18.4, 0.5, 26.7, "T")]
 # Flat dirt on the paving: name, x, z, quarter turns.
 DIRT = [("puddle_a", 24.7, 14.1, 0), ("puddle_b", 21.9, 16.6, 1), ("puddle_a", 22.2, 24.9, 0), ("puddle_a", 26.3, 26.6, 2), ("puddle_a", 17, 22.9, 2), ("puddle_a", 30.6, 22.9, 0), ("puddle_b", 36.9, 17.9, 0), ("puddle_b", 33.6, 26.6, 1), ("puddle_c", 9.7, 19.2, 1),
         ("grime_edge", 26, 8.4, 1), ("grime_edge", 26, 11.2, 1), ("grime_edge", 26, 18.6, 1), ("grime_edge", 12.5, 21, 0), ("grime_edge", 16.5, 21, 0), ("grime_edge", 14.5, 24, 2), ("grime_edge", 18, 24, 2), ("grime_edge", 29, 26.6, 1), ("grime_edge", 30.8, 21, 0),
@@ -108,7 +108,7 @@ DIRT = [("puddle_a", 24.7, 14.1, 0), ("puddle_b", 21.9, 16.6, 1), ("puddle_a", 2
         ("paving_gap_a", 22.6, 10.4, 0), ("paving_gap_b", 24.3, 19.2, 1), ("paving_gap_a", 26.8, 24.2, 2), ("paving_gap_b", 33.4, 18.6, 0), ("paving_gap_a", 38.2, 19.4, 1), ("paving_gap_b", 16.4, 21.9, 0)]
 # Soot, awnings and ladders on the house fronts: name, x, height, z, quarter turns and the house that takes them away.
 # The privies lean on house P.
-FRONTS = [("privy", 30.0, 0, 30.55, 0, "P"), ("privy", 31.15, 0, 30.55, 0, "P"), ("soot_streak_a", 21, 2.35, 17.6, 3, "A"), ("soot_streak_a", 26, 2.3, 19.4, 1, "D"), ("soot_streak_a", 20, 2.3, 25.9, 3, "T"), ("soot_streak_a", 29, 2.3, 27.2, 1, "P"), ("soot_streak_a", 34.2, 2.35, 14, 0, "M"), ("soot_streak_a", 8, 2.3, 18.2, 3, "G"),
+FRONTS = [("privy", 30.0, 0, 30.55, 0, "P"), ("privy", 31.15, 0, 30.55, 0, "P"), ("soot_streak_a", 21, 2.35, 17.6, 3, "A"), ("soot_streak_a", 26, 2.3, 19.4, 1, "D"), ("soot_streak_a", 20, 2.3, 25.25, 3, "T"), ("soot_streak_a", 29, 2.3, 27.2, 1, "P"), ("soot_streak_a", 34.2, 2.35, 14, 0, "M"), ("soot_streak_a", 8, 2.3, 18.2, 3, "G"),
           ("soot_streak_a", 11, 2.3, 16.5, 1, "A"), ("soot_streak_a", 35, 2.3, 27.6, 1, "Q"), ("soot_streak_a", 32, 2.3, 17.2, 3, "D"), ("soot_streak_b", 28.2, 4.4, 21, 0, "D"),
           ("ladder", 26, 0, 11.4, 1, "E"),
           # Trade signs without words,.
@@ -126,14 +126,16 @@ SOUTH_THINGS = [("refuse_heap", -1.45, 3.4, 0), ("barrel_a", 1.55, 7.2, 0), ("ba
 # What stands in the way beside the pieces: name, corner x, z, width, depth and height.
 THINGS = [("Stalls", 27.55, 24, 1.1, 4.7, 1), ("Porch", 32.63, 14, 1.84, 1.5, 2), ("Oven", 23, 29.4, 0.6, 2.2, 1.5), 
           ("AlleyStop", 37, 15.05, 3, 0.8, 0.7), ("AlleySide", 36.9, 13.8, 0.5, 1.7, 0.7), 
-          ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("Tannery", 39.2, 30, 7.8, 3, 1), ("LampPost", 21.07, 20.25, 0.7, 0.7, 1)]
+          ("WashLeaf", 19.95, 27.2, 0.6, 1.0, 2), ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("Tannery", 39.2, 30, 7.8, 3, 1), ("LampPost", 21.07, 20.25, 0.7, 0.7, 1)]
 # Pieces nobody bumps into: flat, over the head, on another piece, or inside a box of THINGS. All others get a collider cut to their outline.
 WALKED_OVER = {"old_road", "gutter_run", "garden_wall", "bank_edge", "drain_mouth", "plank_walk_drain", "raker_gate", "chapel_door", "ward_oven", "sick_blanket", "loose_board", "hang_rope",
                "trestle_a", "trestle_b", "vat_a", "vat_b", "vat_c", "hide_frame", "hide_beam"}
 # Metres across under which a piece stops nobody. A sign's post is 0.1 m.
 SMALL = 0.08
 # Small fires and lamps at work: name, x, height, z, reach, strength and how yellow.
-GLOWS = [("WashRoom", 19.4, 1.3, 25.5, 3.6, 2.2, 0.62), ("Hoops", 9.1, 1.1, 9.8, 3.4, 1.7, 0.55), ("Foundry", 38, 1.8, 6.4, 7.0, 2.0, 0.45), ("Oven", 23.85, 0.72, 30.5, 3.2, 1.6, 0.55), ("CooperShop", 8.4, 1.8, 11.2, 3.0, 2.2, 0.64), ("Tanners", 42.5, 1.6, 30.9, 3.5, 0.6, 0.66)]
+GLOWS = [("WashRoom", 19.4, 1.3, 25.5, 4.8, 3.0, 0.66), ("WashDoor", 19.1, 1.4, 26.7, 2.8, 3.0, 0.62), ("Hoops", 9.1, 1.1, 9.8, 4.8, 3.0, 0.6), ("Foundry", 38, 1.8, 6.4, 7.0, 2.0, 0.45), ("Oven", 23.85, 0.72, 30.5, 4.8, 3.0, 0.6), ("CooperShop", 8.4, 1.8, 11.2, 4.6, 2.8, 0.68), ("Tanners", 42.5, 1.6, 30.9, 4.5, 1.4, 0.66),
+         # Lit windows that light the street before them: the corn store, the tavern's corner, and both sides of the sewer yard.
+         ("WindowD", 29.6, 2.2, 21.9, 4.6, 2.0, 0.72), ("WindowA", 22.3, 2.0, 18.6, 4.5, 1.6, 0.74), ("WindowQ", 36.8, 1.7, 30.8, 5.5, 3.2, 0.74), ("WindowZ", 32.8, 1.7, 35.0, 5.5, 3.0, 0.74)]
 
 
 # How the light of an open fire moves.
@@ -150,26 +152,26 @@ PEOPLE = [
     ("warden", "garrison_halberd", "stand", 22.0, 0.4, (0, 1)), ("pass1", "ward_pass_man", "stand", 21.55, 9.1, -1), ("pass2", "ward_pass_gran", "stand", 21.6, 9.72, -1), ("pass3", "ward_pass_elder", "stand", 21.55, 10.35, -1), ("drinker", "townsfolk_3", "stand", 25.0, 12.3, -1), ("mate", "ward_mate", "stand", 24.4, 13.1, 1), ("sweeper", "townsfolk_1", "sweep", 22.1, 16.9, 1),
     # The square: market, pump and washhouse.
     ("child", "ward_child", "work", 22.5, 24.4, 1), ("stallholder", "ward_stallholder", "work", 28.78, 27.35, -1), ("foodseller", "ward_foodseller", "stand", 28.78, 25.2, -1), ("buyer", "ward_customer", "stand", 11.95, 22.95, (-1, 1)),
-    ("washer", "ward_washer", "work", 21.45, 26.55, -1), ("washer2", "ward_washer_2", "work", 21.45, 27.4, -1), ("laundress", "ward_laundress", "hang", 20.85, 24.25, (1, -1)), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, (-1, 1)),
+    ("washer", "ward_washer", "work", 21.32, 24.15, -1), ("washer2", "ward_washer_2", "work", 21.32, 25.05, -1), ("laundress", "ward_laundress", "hang", 20.7, 28.35, (1, -1)), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, (-1, 1)),
     # At the bakehouse's door and its warm wall. The beggars sit away from the square: at the end of the cooper's alley, and under house E's lantern.
     ("beggar", "ward_beggar", "work", 8.85, 19.75, 1), ("blind", "ward_blind", "stand", 25.1, 10.0, -1), ("dough", "ward_dough_girl", "stand", 25.3, 28.1, 1), ("idler", "ward_idler", "warm", 23.6, 28.75, -1),
     # The guild store.
-    ("storeman", "ward_storeman", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter_2", "stand", 29.2, 22.5, -1),
+    ("storeman", "ward_storeman", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter_2", "stand", 31.65, 22.05, -1),
     # The cooper, the wall foot and the coal yard's gate.
     ("cooper", "ward_cooper", "work", 8.5, 12.85, (1, -1)), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_neighbour", "stand", 7.3, 23.85, 1), ("home_child", "ward_home_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_tip_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, (-1, 1)),
     # The Cleric's court.
     ("cleric", "cleric", "tend", 35.43, 16.67, (1, -1)), ("sick", "ward_sick", "lie", 36.12, 15.98, (1, -1)), ("waiting1", "ward_bride", "stand", 37.85, 14.65, -1), ("waiting2", "ward_tooth_child", "stand", 39.05, 14.62, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.58, -1), ("waiting4", "ward_rope_beggar", "work", 32.85, 18.0, 1),
     # By what is left of the king's garden wall.
     ("stone_woman", "ward_goodwife", "stand", 37.9, 21.2, -1),
-    # The drain raker on the plank, so that his rake comes down in the water from every side but due south and north. Two tanners over the water.
-    ("raker", "ward_raker", "work", 38.1, 32.82, (-0.3, 1)), ("tanner1", "ward_tanner", "scrape", 43.55, 31.5, (1, -1)), ("tanner2", "ward_tanner_2", "stir", 40.95, 31.5, (-1, 1))]
+    # The drain raker wades below the planks, in the middle of the drain, so that his rake meets nothing but water from any side. Two tanners over the water.
+    ("raker", "ward_raker", "work", 37.6, 34.25, (-0.3, 1)), ("tanner1", "ward_tanner", "scrape", 43.55, 31.5, (1, -1)), ("tanner2", "ward_tanner_2", "stir", 40.95, 31.5, (-1, 1))]
 # They lie, sit or have both hands on a thing, so they do not turn to the one who talks to them.
 STAY_AT = {"lie", "work", "hang", "pump", "shovel", "scrape", "stir", "tend"}
 # The pixel of their picture where the hands are on the work, with its row: the thing is on the ground, so they keep to it as the view turns (HandFit.cs). The sick man's is his head on the bolster.
 WORKS = {"laundress": (80, 60), "pumpgirl": (78, 58), "washer": (84, 74), "washer2": (84, 74), "stallholder": (82, 62), "cooper": (83, 66), "tanner1": (88, 66), "tanner2": (92, 66), "coalman": (102, 88), "cleric": (86, 70), "sick": (36, 90)}
 # What moves with a clip: node, model, whose clip, x, height, z, quarter, axis and the degrees in each picture.
 CLIP_PARTS = [("PumpLever", "pump_lever", "pumpgirl", 25.257, 1.12, 24.323, 4, (0, 0, 1), (-22, -28, -40, -54, -62, -58, -46, -32, -24)),
-              ("HangSheet", "hang_sheet", "laundress", 20.85, 0.955, 24.25, 4, (1, 0, 0), (0, 2, -3, 2.5, -3.5, 2, 1, -1, -2, -2.5, 2, 3.5, -2, 1))]
+              ("HangSheet", "hang_sheet", "laundress", 20.7, 0.955, 28.35, 4, (1, 0, 0), (0, 2, -3, 2.5, -3.5, 2, 1, -1, -2, -2.5, 2, 3.5, -2, 1))]
 # Before the trades had clips of their own, until Anthony has said yes to the new looks:
 #   ("laundress", "ward_laundress", "stand", 20.75, 23.9, 1), ("pumpgirl", "ward_girl", "stand", 23.75, 25.0, 1), ("porter", "townsfolk_3", "stand", 32.1, 21.9, -1),
 #   ("cooper", "ward_stallholder", "work", 9.3, 11.2, -1), ("coopermate", "townsfolk_3", "stand", 9.2, 12.5, -1), ("waiting3", "townsfolk_3", "stand", 39.55, 14.95, -1),
@@ -206,7 +208,7 @@ CARRIER = """[node name="CarryPump" type="Marker3D" parent="People"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 0, 25.4)
 
 [node name="CarryWash" type="Marker3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 0, 25.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, 25.8)
 
 [node name="carrier" parent="People" node_paths=PackedStringArray("Path") instance=ExtResource("person")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 0, 25.4)
@@ -251,13 +253,13 @@ ThereAndBack = true
 PauseSeconds = 4.0
 """
 # Those who stand behind their goods or the rope, and how wide the box is in which the party can talk to them.
-FAR = {"waiting1": (0.9, 3.7), "crowd0": (0.9, 3.5), "waiting2": (0.7, 3.5), "waiting3": (1.4, 3.6), "raker": (6, 3), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2), "warden": (4, 7)}
+FAR = {"waiting1": (0.9, 3.7), "crowd0": (0.9, 3.5), "waiting2": (0.7, 3.5), "waiting3": (1.4, 3.6), "raker": (6, 5), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2), "warden": (4, 7)}
 # Things the player can look at: name, x, z, and the box in which the key works. WARD_HOOKS.md says how each gets its words.
 EXAMINED = [("look_tavern", 21.4, 14.4, 2, 2), ("look_hatch", 21.4, 8.3, 1.4, 1.2), ("look_stair", 24.0, 7.4, 1.6, 1.4), ("look_fallen_stair", 26, 15, 2, 2), ("look_gutter", 23.7, 19, 1.4, 2), ("look_pump", 24.4, 26.1, 1.6, 1.4),
          ("look_oven", 23.8, 30.6, 1.6, 2), ("look_store", 27.4, 21.3, 1.8, 1.6), ("look_hoist", 30.2, 21.2, 1.4, 1.4), ("look_cooper", 9.2, 10.6, 1.8, 2), ("look_candles", 11.2, 22.9, 2, 1.6), ("look_wall_tip", 4.7, 26.0, 1.6, 2), ("look_coal_gate", 5.6, 27.9, 2, 1.4),
          ("look_chapel", 33.55, 15.9, 2, 1.6), ("look_privies", 30.6, 31.4, 2, 1.4), ("look_yard_tip", 32.9, 32.3, 1.2, 1), ("look_drain", 35.7, 32, 1.6, 1.8), ("look_cart", 38.9, 22, 1.6, 2)]
 # The story's own nodes, named and set as STORY_STEPS.md asks. The field gives them their words and their steps by name.
-TRIGGERS = [("ward_3", 34, 19.55, 3, 0.9), ("ward_4", 34, 21.2, 3, 1.4), ("ward_6", 34.5, 33.5, 2.6, 1.2), ("outer_wall", 4.0, 24.2, 1.8, 1.5)]
+TRIGGERS = [("ward_3", 34, 19.55, 3, 0.9), ("ward_4", 34, 21.2, 3, 1.4), ("ward_6", 34.5, 33.5, 2.6, 1.2), ("drain_arch", 34.5, 33.5, 2.6, 1.6), ("outer_wall", 4.0, 24.2, 1.8, 1.5)]
 WAY_OUT = [(36.4, 17.7), (35.0, 18.6), (33.9, 19.2), (33.5, 19.7), (33.3, 20.6), (33.3, 21.7)]
 FRIEND = "".join(f"""[node name="FriendWay{i}" type="Marker3D" parent="People"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, 0, {z})
@@ -654,7 +656,7 @@ def landmark():
         s.piece("Mesh", f"Houses/{node}", n, (0, 0, 0), t)
     for k, (x, z, t) in enumerate(POSTS):
         s.piece(f"Lamp{k}", "Lamps", "street_lamp", (x, 0, z), t)
-        s.nodes.append(f'[node name="Light" type="OmniLight3D" parent="Lamps/Lamp{k}"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.4, 0)\nlight_color = Color(1, 0.66, 0.34, 1)\nlight_energy = 1.3\nlight_specular = 0.15\nomni_range = 5.0\n')
+        s.nodes.append(f'[node name="Light" type="OmniLight3D" parent="Lamps/Lamp{k}"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.4, 0)\nlight_color = Color(1, 0.77, 0.52, 1)\nlight_energy = 4.8\nlight_specular = 0.15\nomni_range = 6.0\n')
     # The two lanterns on the ground between the Cleric and the Player's place, the brightest light of the court: the old one until their talk, then the one the Father mended.
     # The clips that swap them fit only these places, and show each lantern square to the camera.
     s.exts.append('[ext_resource type="Script" path="res://scripts/world/StepThing.cs" id="step_thing"]\n[ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]\n')
@@ -684,7 +686,7 @@ def landmark():
     for k in range(4): s.nodes.append(f'[node name="Ground{k}" type="MeshInstance3D" parent="Edges/SouthStreet"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, {4.25 * k + 2.125:g})\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "south_ground", f"material = {paving}{chr(10)}size = Vector2(4.3, 4.25)")}\n')
     for k, (n, x, z, t) in enumerate(SOUTH_THINGS): s.piece(f"Piece{k}_{n}", "Edges/SouthStreet", n, (x, 0, z), t)
     # Upright beyond the city wall, where the sky would show over the dark ground beside a cut length. It has no back, so the camera sees through it from outside.
-    night = s.res("StandardMaterial3D", "night", 'shading_mode = 0\nalbedo_color = Color(0.178, 0.178, 0.153, 1)\ndisable_fog = true')
+    night = s.res("StandardMaterial3D", "night", 'shading_mode = 0\nalbedo_color = Color(0.05, 0.05, 0.068, 1)\ndisable_fog = true')
     s.nodes.append(f'[node name="DarkWest" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4, 8.5, 20)\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "darkwest", f"material = {night}{chr(10)}size = Vector2(17, 100)")}\n')
     # Darkness at the foot of the drop, where the walls of the houses below end.
     s.nodes.append(f'[node name="DropDark" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -5.2, 48)\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "dropdark", f"material = {dark}{chr(10)}size = Vector2(28, 24)")}\n')
@@ -702,22 +704,23 @@ def landmark():
         node = f"Lantern{k}"; names.append(node)
         s.nodes.append(f'[node name="{node}" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, 2.1, {z})\nscript = ExtResource("house")\nHangs = true\nHeldBy = [NodePath("../House{back if back.isupper() else "Fill" + back.upper()}")]\n')
         s.piece("Mesh", f"Houses/{node}", "wall_lantern", (0, 0, 0), t)
-        s.nodes.append(f'[node name="WallLight{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x + (0.4 if t == 3 else -0.4 if t == 1 else 0):g}, 1.75, {z + (0.4 if t == 0 else 0):g})\nlight_color = Color(1, 0.66, 0.34, 1)\nlight_energy = 1.2\nlight_specular = 0.15\nomni_range = 4.6\n')
+        s.nodes.append(f'[node name="WallLight{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x + (0.4 if t == 3 else -0.4 if t == 1 else 0):g}, 1.75, {z + (0.4 if t == 0 else 0):g})\nlight_color = Color(1, 0.77, 0.52, 1)\nlight_energy = 2.4\nlight_specular = 0.15\nomni_range = 4.4\n')
     # The forge's lamp is its fire, and weaker.
     for part, spots in lamps.items():
         h = where.get(part.split("_floor")[0])
         if part == "house_m_floor_1": continue  # the same lamp as in floor_0
         for k, (x, y, z) in enumerate(spots if h else []):
             low = h[0] == "J"
-            s.nodes.append(f'[node name="House{h[0]}{part[-1]}_{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {h[1] + x:g}, {y:g}, {h[2] + z:g})\nlight_color = Color(1, {0.5 if low else 0.64}, {0.2 if low else 0.34}, 1)\nlight_energy = {0.7 if low else 1.4}\nlight_specular = 0.15\nomni_range = {3 if low else 4}\n')
+            power, reach = (0.7, 3) if low else (2.0 if h[0] == "Stair" else 2.4, 4.4)
+            s.nodes.append(f'[node name="House{h[0]}{part[-1]}_{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {h[1] + x:g}, {y:g}, {h[2] + z:g})\nlight_color = Color(1, {0.5 if low else 0.77}, {0.2 if low else 0.52}, 1)\nlight_energy = {power}\nlight_specular = 0.15\nomni_range = {reach}\n')
     # The last two are the fires in the bowls beside the gate.
     s.exts.append('[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]\n')
     for k, (x, y, z) in enumerate(lamps["far_gate"]):
         fire = k >= len(lamps["far_gate"]) - 2
-        s.nodes.append(f'[node name="FarGate{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {GATE[0] + x:g}, {GATE[1] + y:g}, {GATE[2] + z:g})\nlight_color = Color(1, 0.64, 0.34, 1)\nlight_energy = {2.2 if fire else 0.8}\nlight_specular = 0.15\nomni_range = {5 if fire else 6}\n{FIRELIGHT if fire else ""}')
+        s.nodes.append(f'[node name="FarGate{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {GATE[0] + x:g}, {GATE[1] + y:g}, {GATE[2] + z:g})\nlight_color = Color(1, {0.68 if fire else 0.77}, {0.4 if fire else 0.52}, 1)\nlight_energy = {3.4 if fire else 2.6}\nlight_specular = 0.15\nomni_range = {6 if fire else 7}\n{FIRELIGHT if fire else ""}')
     # The tavern's own glow: three along the big window and one at the door, close to the wall.
     for k, z in enumerate((4.6, 5.7, 6.8, 2.7)):
-        s.nodes.append(f'[node name="Tavern{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, {9 + z:g})\nlight_color = Color(1, 0.62, 0.32, 1)\nlight_energy = 1.3\nomni_range = 3.6\n')
+        s.nodes.append(f'[node name="Tavern{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, {9 + z:g})\nlight_color = Color(1, 0.75, 0.5, 1)\nlight_energy = 2.0\nomni_range = 4.4\n')
     for n, x, y, z, reach, power, tint in GLOWS: s.nodes.append(f'[node name="Glow{n}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, {y}, {z})\nlight_color = Color(1, {tint}, {tint * 0.42:.2f}, 1)\nlight_energy = {power}\nlight_specular = 0.1\nomni_range = {reach}\n')
     s.exts.append('[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]\n')
     for who in sorted({p[1] for p in PEOPLE} | {"ward_carrier", "ward_porter", "ward_oven_woman"}): s.exts.append(f'[ext_resource type="Resource" path="res://assets/sprites/npcs/{who}/sprite.tres" id="who_{who}"]\n')
@@ -726,7 +729,7 @@ def landmark():
         if name == "child":
             s.nodes.append(CHILD)
             continue
-        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else "Lift = 0.59" + chr(10) if name == "raker" else ""}{"CueHeight = 1.15" + chr(10) if name == "cleric" else ""}{"TurnsToTalk = false" + chr(10) if clip in STAY_AT or name == "waiting4" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
+        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else "Lift = 0.84" + chr(10) if name == "raker" else ""}{"CueHeight = 1.15" + chr(10) if name == "cleric" else ""}{"TurnsToTalk = false" + chr(10) if clip in STAY_AT or name == "waiting4" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
     s.exts.append('[ext_resource type="Script" path="res://scripts/world/HandFit.cs" id="hand_fit"]\n[ext_resource type="Script" path="res://scripts/world/ClipPart.cs" id="clip_part"]\n')
     for name, who, clip, x, z, way in PEOPLE:
         if name not in WORKS: continue

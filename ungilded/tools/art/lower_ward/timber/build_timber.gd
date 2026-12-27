@@ -122,6 +122,8 @@ func house(id: String) -> void:
 	var parts := [["foot", model(name + "_foot", h, h.ground, -1.0, 0.45)], ["floor_0", model(name + "_floor_0", h, h.ground, 0.45, top)]]
 	for i in range(1, h.storeys): parts.append(["floor_%d" % i, model("%s_floor_%d" % [name, i], h, h.upper.bind(i), -INF, (i + 1) * 2.5)])
 	parts.append(["roof", model(name + "_roof", h, h.roof)])
+	# The washhouse door by itself, so that the interact key can light it.
+	if h.row.ground == "wash": parts.append(["door", model(name + "_door", h, h.wash_leaf), "floor_0", Transform3D(Basis(Vector3.UP, PI / 2 - deg_to_rad(h.WASH_LEAF_OPEN)), Vector3(h.size.x + h.WASH_LEAF_OUT, 0, h.size.y - h.WASH_DOOR[0] + h.WASH_DOOR[1] / 2 - 0.01))])
 	# The household worker's things in the one-room home.
 	for q in h.row.get("inside", []): parts.append([q[0], load(OUT + q[0] + ".res"), "floor_0", Transform3D(Basis(Vector3.UP, q[2]), q[1])])
 	scene(name, parts)

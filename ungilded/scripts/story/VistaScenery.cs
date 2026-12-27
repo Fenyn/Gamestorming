@@ -20,9 +20,17 @@ public partial class VistaScenery : CrawlScenery
 
     [Export] public float CoverSeconds { get; set; } = 0.6f;
 
+    /// <summary>The most seconds the camera still takes once <see cref="Hurry"/> is called.</summary>
+    [Export] public float HurrySeconds { get; set; } = 4f;
+
+    /// <summary>Seconds in which it comes up to that speed.</summary>
+    [Export] public float HurryEaseSeconds { get; set; } = 1.2f;
+
     private readonly TaskCompletionSource _arrived = new();
     private Viewport _game = null!;
     private Control _cover = null!;
+    private SubViewport _view = null!;
+    private Node _set = null!;
     private AnimationPlayer? _anim;
 
     /// <summary>Start loading the view on another thread, so that opening it does not stall.</summary>
@@ -39,9 +47,10 @@ public partial class VistaScenery : CrawlScenery
         _cover = GetNode<Control>("%Cover");
         _game = GetViewport();
         _game.Disable3D = true;
-        var view = TakeView().Instantiate();
-        GetNode<SubViewport>("%View").AddChild(view);
-        _anim = view.GetNodeOrNull<AnimationPlayer>("Anim");
+        _view = GetNode<SubViewport>("%View");
+        _set = TakeView().Instantiate();
+        _view.AddChild(_set);
+        _anim = _set.GetNodeOrNull<AnimationPlayer>("Anim");
         if (_anim == null) return;
         _anim.Play(ArriveAnimation);
         _anim.Advance(0);
@@ -60,13 +69,23 @@ public partial class VistaScenery : CrawlScenery
 
     public override Task Arrive() => _anim == null ? Task.CompletedTask : _arrived.Task;
 
-    public override void SkipToEnd()
+    /// <summary>Speed the camera up gently, so that it rests within <see cref="HurrySeconds"/>.</summary>
+    public override void Hurry()
     {
         if (_anim == null || _arrived.Task.IsCompleted) return;
-        _anim.Play(ArriveAnimation);
-        _anim.Seek(_anim.CurrentAnimationLength, true);
-        _anim.Pause();
-        _arrived.TrySetResult();
+        float left = (float)(_anim.CurrentAnimationLength - _anim.CurrentAnimationPosition);
+        if (left <= HurrySeconds) return;
+        float pace = (left - HurryEaseSeconds * 0.5f) / (HurrySeconds - HurryEaseSeconds * 0.5f);
+        CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut)
+            .TweenProperty(_anim, "speed_scale", pace, HurryEaseSeconds);
+    }
+
+    /// <summary>The view names the sprites of those who stand in it after the speakers.</summary>
+    public override Vector2? SpanOf(string speaker)
+    {
+        if (_view.GetCamera3D() is not { } camera || _set.GetNodeOrNull<Sprite3D>(speaker) is not { } body) return null;
+        var half = camera.GlobalBasis.X * body.Texture.GetWidth() * body.PixelSize * 0.5f;
+        return new Vector2(camera.UnprojectPosition(body.GlobalPosition - half).X, camera.UnprojectPosition(body.GlobalPosition + half).X) / _view.Size.X;
     }
 
     public override void _ExitTree()

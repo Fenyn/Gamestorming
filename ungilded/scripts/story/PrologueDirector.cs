@@ -110,6 +110,7 @@ public partial class PrologueDirector : Node
         WirePartyMenu();
         WireSaveMenu();
         BeatStarted += (_, beat) => ScoreBeat(beat);
+        BeatStarted += (_, beat) => _startedBeat = beat;
         if (AutoStart) _ = RunLogged();
     }
 

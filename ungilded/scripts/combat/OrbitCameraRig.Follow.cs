@@ -59,7 +59,8 @@ public partial class OrbitCameraRig
     /// pivot itself when not following.</summary>
     public Vector3 FollowPoint => _followTarget == null
         ? GlobalPosition
-        : _room ?? _followTarget.GlobalPosition + Vector3.Up * FollowPivotHeight + new Vector3(_lead.X, 0f, _lead.Y);
+        : _room is { } room ? RoomPivot(room, _followTarget.GlobalPosition)
+        : _followTarget.GlobalPosition + Vector3.Up * FollowPivotHeight + new Vector3(_lead.X, 0f, _lead.Y);
 
     /// <summary>The eased lead on the ground plane (x along world X, y along world Z).</summary>
     public Vector2 Lead => _lead;
@@ -164,7 +165,7 @@ public partial class OrbitCameraRig
         }
         _lead = _lead.Lerp(LeadTarget, Ease(delta, FollowLeadHalfLifeSeconds));
         if (WayBackStep(delta)) return true;
-        GlobalPosition = GlobalPosition.Lerp(FollowPoint, Ease(delta, FollowHalfLifeSeconds));
+        GlobalPosition = GlobalPosition.Lerp(FollowPoint, Ease(delta, PivotHalfLife));
         if (HoldsRoom) UpdateCameraPose();
         return true;
     }

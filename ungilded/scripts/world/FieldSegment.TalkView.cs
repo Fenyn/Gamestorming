@@ -14,14 +14,14 @@ public partial class FieldSegment
 
     private bool _talkView;
 
-    /// <summary>The camera is close to those who talk: from the first line when the talk swings it, or since a cue that goes closer.</summary>
+    /// <summary>The camera is close to those who talk: from the first line of a story talk, or since a cue that goes closer.</summary>
     private bool _closeTalk;
 
     /// <summary>The leader is still on the way to the one they talk to. The view is that of the two together.</summary>
     private bool _meets;
 
     /// <summary>Show those in the talk under way clear of the text box. The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
-    /// <param name="close">The talk sets a view of its own (<see cref="TalkEntry.SetsView"/>).</param>
+    /// <param name="close">A story talk (<see cref="TalkEntry.FramesClose"/>): the camera closes in on them.</param>
     public void FrameTalk(bool close = false)
     {
         if (PartyHp is { } rows) rows.Quiet = true;

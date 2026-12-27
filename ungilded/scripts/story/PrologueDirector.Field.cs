@@ -272,9 +272,7 @@ public partial class PrologueDirector
                 await Fade.FadeIn(BlackoutSeconds);
                 Picture.Open(picture);
                 await Fade.FadeOut(BlackoutSeconds);
-                await Picture.Arrive();
-                if (beat.Sequence is { } over) await Dialogue.Play(over);
-                else await Picture.WaitForAdvance();
+                await TalkOverPicture(beat.Sequence);
                 var title = await PlayOverPicture(beat);
                 await Fade.FadeIn(BlackoutSeconds);
                 title?.QueueFree();
@@ -304,6 +302,18 @@ public partial class PrologueDirector
                 await PlayBeat(index, beat);
                 break;
         }
+    }
+
+    /// <summary>Play <paramref name="lines"/> while the open picture's camera moves, then wait for its last framing. With no lines, wait there for the player.</summary>
+    public async Task TalkOverPicture(DialogueSequence? lines)
+    {
+        if (lines != null)
+        {
+            await Dialogue.Play(lines);
+            Picture.Hurry();
+        }
+        await Picture.Arrive();
+        if (lines == null) await Picture.WaitForAdvance();
     }
 
     /// <summary>Show <paramref name="beat"/>'s card over the open picture. It stays up for the caller to free under the black.</summary>

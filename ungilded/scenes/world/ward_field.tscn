@@ -53,13 +53,21 @@ Landmarks = Dictionary[String, PackedScene]({
 "w3_forge": ExtResource("mark3")
 })
 RoomViews = Dictionary[String, Vector4]({
-"w2_tavern": Vector4(5.1, 0, 3.7, 18),
+"w2_tavern": Vector4(4.8, 0, 2.9, 18),
 "w5_store": Vector4(3.2, 0, 3, 14),
 "w5_neighbour": Vector4(1.18, 0, 0.53, 10.6),
 "w6_washhouse": Vector4(1.71, 0, 0.49, 11.2),
 "w7_chapel": Vector4(0.65, 0.33, 2.15, 13),
 "w3_forge": Vector4(3.17, 0, 2.51, 14.65),
 "w4_loft": Vector4(1.82, 0, 1.17, 12)
+})
+RoomStarts = Dictionary[String, Vector4]({
+"w7_chapel": Vector4(15.4, 22, 37, 9.75),
+"w4_loft": Vector4(43.4, 28.4, 37, 9),
+"w2_tavern": Vector4(11.4, 27.2, 37, 9.6)
+})
+RoomDrifts = Dictionary[String, Vector4]({
+"w2_tavern": Vector4(3.6, 2.2, 6.2, 4.6)
 })
 RoadMouthScene = ExtResource("mouth")
 OverheadShader = ExtResource("overhead")
@@ -120,13 +128,13 @@ unique_name_in_owner = true
 script = ExtResource("camera")
 PitchMinDegrees = 22.0
 PitchMaxDegrees = 55.0
-ZoomMin = 11.0
-TalkDistance = 11.0
+ZoomMin = 9.0
+TalkDistance = 9.5
 ZoomMax = 20.0
 InitialPitchDegrees = 26.0
 ZoomSlot = 3
 FollowSlot = 3
-FollowDistance = 16.0
+FollowDistance = 11.0
 FollowPitchDegrees = 26.0
 FollowFov = 37.0
 FollowPivotHeight = 1.8

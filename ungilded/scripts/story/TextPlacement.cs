@@ -15,7 +15,7 @@ public enum TextSpot
     BottomLeft,
     Bottom,
     BottomRight,
-    /// <summary>The box is at <see cref="TextPlacement.At"/>.</summary>
+    /// <summary>The middle of the box is at <see cref="TextPlacement.At"/>.</summary>
     Free,
 }
 
@@ -26,13 +26,9 @@ public partial class TextPlacement : Resource
 {
     [Export] public TextSpot Spot { get; set; } = TextSpot.Top;
 
-    /// <summary>For <see cref="TextSpot.Free"/>: where the box's <see cref="Pivot"/> is, as a share of the screen, (0, 0) top left
+    /// <summary>For <see cref="TextSpot.Free"/>: the middle of the box as a share of the screen, (0, 0) top left
     /// and (1, 1) bottom right. The box stays on the screen and off the black bars.</summary>
     [Export] public Vector2 At { get; set; } = new(0.5f, 0.5f);
-
-    /// <summary>For <see cref="TextSpot.Free"/>: the point of the box that stands at <see cref="At"/>, as a share of its size. (1, 1) is the
-    /// bottom right corner, so lines of any length end beside the one who speaks.</summary>
-    [Export] public Vector2 Pivot { get; set; } = new(0.5f, 0.5f);
 
     /// <summary>The widest the box grows, as a share of the screen's width. Short lines make it smaller.</summary>
     [Export(PropertyHint.Range, "0.15,0.95,0.01")] public float MaxWidth { get; set; } = 0.4f;

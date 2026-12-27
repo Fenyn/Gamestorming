@@ -17,6 +17,20 @@ public partial class FieldSegment
     /// <summary>The same over a save point, clear of its statue.</summary>
     [Export] public float SaveCueHeight { get; set; } = 2.15f;
 
+    /// <summary>Metres above the floor the words stand where there is nothing to light.</summary>
+    [Export] public float PlainCueHeight { get; set; } = 1.1f;
+
+    /// <summary>Metres from the middle of a doorway's tile to the words, toward its door.</summary>
+    [Export] public float DoorCueReach { get; set; } = 0.5f;
+
+    /// <summary>The point the words belong to where there is nothing to light: the door of a doorway, or the middle of the area.</summary>
+    private Vector3 PlainCueAt(Node3D area)
+    {
+        var rise = area is StorySpot { CueHeight: > 0f } or StorySpot { Kind: StorySpotKind.Save } ? CueRise(area) : Vector3.Up * PlainCueHeight;
+        var toDoor = area is ScreenExit exit && exit.DoorSide >= 0 && exit.DoorSide < DoorWays.Length ? DoorWays[exit.DoorSide] : default;
+        return CueFloor(area) + rise + new Vector3(toDoor.x, 0f, toDoor.y) * DoorCueReach;
+    }
+
     private Vector3 CueRise(Node3D? area) => Vector3.Up * area switch
     {
         StorySpot { CueHeight: > 0f } spot => spot.CueHeight,
@@ -70,8 +84,8 @@ public partial class FieldSegment
     {
         if (_cue == null) return;
         _cueOver = area;
-        _cueAt = CueFloor(area) + CueRise(area);
         _cueThings = CueThings(area);
+        _cueAt = _cueThings.Count > 0 ? CueFloor(area) + CueRise(area) : PlainCueAt(area);
         PlaceAnew();
         _cue.ShowKey(area, _cueThings, CueVerb(area));
     }

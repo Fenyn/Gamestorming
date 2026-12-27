@@ -26,6 +26,12 @@ public partial class HandFit : Node3D
     /// <summary>How far across the picture the one faces, 0 to 1, for no shift and for the whole of it.</summary>
     private const float SeenFromFront = 0.1f, SeenFromSide = 0.35f;
 
+    /// <summary>Metres before the camera under which the shift stays as it was: level with the camera the line through this point runs off without limit.</summary>
+    private const float Near = 1f;
+
+    /// <summary>The most metres they move.</summary>
+    private const float Farthest = 1.5f;
+
     private WardPerson? _owner;
     private float _share;
     private Vector3 _shift;
@@ -40,7 +46,7 @@ public partial class HandFit : Node3D
         bool rests = Clips.Contains(actor.Sprite.DrawnClip);
         if (!rests && _share == 0f) return;
         _share = Mathf.MoveToward(_share, rests ? 1f : 0f, (float)delta / Mathf.Max(Seconds, 0.01f));
-        if (rests) _shift = ShiftFor(actor, camera);
+        if (rests && -camera.ToLocal(GlobalPosition).Z > Near) _shift = ShiftFor(actor, camera).LimitLength(Farthest);
         actor.Position = _shift * Mathf.SmoothStep(0f, 1f, _share);
     }
 

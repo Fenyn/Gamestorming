@@ -3,6 +3,7 @@
 ; The Player's loft over the tavern. Written by tools/art/lower_ward/rooms/make_scenes.py: change the table there.
 
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_floor.res" id="loft_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_ladder.res" id="loft_ladder"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_north.res" id="loft_north"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_west.res" id="loft_west"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_east.res" id="loft_east"]
@@ -224,6 +225,10 @@ shape = SubResource("inside")
 [node name="LoftFloor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = ExtResource("loft_floor")
+
+[node name="LoftLadder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("loft_ladder")
 
 [node name="LoftNorth" type="MeshInstance3D" parent="wall_n"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

@@ -34,7 +34,7 @@ func _initialize() -> void:
 	var t := Time.get_ticks_msec()
 	for name in args.slice(2):
 		if name.begins_with("clip"):
-			clip = int(LENGTH * 24)
+			clip = int(Shots.LENGTH * 24)
 			continue
 		if name.begins_with("save"):
 			keep = true
@@ -73,30 +73,12 @@ func _process(_delta: float) -> bool:
 	return true
 
 
-## The move that opens the view, in seconds. It starts low behind the boys and draws back and up until the crown stands clear.
-const LENGTH := 10.5
-## Seconds the last framing stands before the view counts as arrived.
-const STAND := 2.0
-
-func move(shot: Dictionary, seconds: float) -> Transform3D:
-	var t := clampf((seconds - 0.35) / (LENGTH - 0.9), 0.0, 1.0)
-	t = t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
-	var a: Vector3 = shot.from[0]
-	var b: Vector3 = shot.eye
-	# Draw back by ratio, so the boys shrink at an even rate.
-	var boys: float = shot.boys[0].z
-	var far := (a.z - boys) * pow((b.z - boys) / (a.z - boys), t)
-	var k := (far + boys - a.z) / (b.z - a.z)
-	var way: Vector3 = (shot.from[1] - a).normalized().slerp((shot.look - b).normalized(), t)
-	return Transform3D(Basis.looking_at(way), a.lerp(b, k))
-
-
 func film() -> bool:
 	var port: SubViewport = ports[0][0]
 	var k := frame - 12
 	if k > 0:
 		port.get_texture().get_image().save_jpg("%s/clip/%04d.jpg" % [folder, k], 0.93)
-	port.get_camera_3d().transform = move(Shots.ALL[ports[0][1]], k / 24.0)
+	port.get_camera_3d().transform = Shots.move(Shots.ALL[ports[0][1]], k / 24.0)
 	return k >= clip
 
 
@@ -115,18 +97,8 @@ func ship(port: SubViewport, set_node: Node3D, shot: Dictionary) -> void:
 		if node is Camera3D:
 			set_node.add_child(node)
 			node.name = "Camera"
-	var path := Animation.new()
-	path.length = LENGTH + STAND
-	var at := path.add_track(Animation.TYPE_POSITION_3D)
-	var turn := path.add_track(Animation.TYPE_ROTATION_3D)
-	for k in [at, turn]:
-		path.track_set_path(k, "Camera")
-	for k in int(LENGTH * 15) + 1:
-		var place := move(shot, k / 15.0)
-		path.position_track_insert_key(at, k / 15.0, place.origin)
-		path.rotation_track_insert_key(turn, k / 15.0, place.basis.get_rotation_quaternion())
 	var shelf := AnimationLibrary.new()
-	shelf.add_animation("arrive", path)
+	shelf.add_animation("arrive", Shots.arrive(shot))
 	var player := AnimationPlayer.new()
 	player.name = "Anim"
 	set_node.add_child(player)
@@ -444,6 +416,7 @@ func ridge(all: Node3D, shot: Dictionary, land: Land) -> void:
 		put(all, broken_arch(), far, shot.arch).rotation.y = shot.get("arch_turn", 0.0)
 	for i in 2:
 		var sprite := Sprite3D.new()
+		sprite.name = Shots.SPEAKERS[i]
 		var image := Image.load_from_file(ProjectSettings.globalize_path("res://assets/sprites/heroes/%s/stand_back_1.png" % ["player_v3", "friend_v3"][i]))
 		image = image.get_region(image.get_used_rect())
 		sprite.texture = ImageTexture.create_from_image(image)

@@ -56,11 +56,18 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     /// <summary>Half the side of the foot square whose corners are probed, metres.</summary>
     [Export] public float FootRadius { get; set; } = 0.25f;
 
-    /// <summary>Metres from the middle of the body to furniture under which it stands inside it. Its own radius keeps it farther off.</summary>
-    private const float StuckRoom = 0.15f;
-
     /// <summary>The floor the body stands on. Null keeps the current Y.</summary>
-    public FieldGround? Ground { get; set; }
+    public FieldGround? Ground
+    {
+        get => _ground;
+        set
+        {
+            _ground = value;
+            PassOutlined();
+        }
+    }
+
+    private FieldGround? _ground;
 
     /// <summary>Input to use instead of the walk actions, in the same camera-relative terms
     /// (x screen right, y screen down). Lets a headless spike walk without the input map.</summary>
@@ -147,6 +154,7 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     {
         Velocity = Vector3.Zero;
         _coastLeft = 0f;
+        _trail.Clear();
         GlobalPosition = Ground == null ? position : position with { Y = Ground.HeightAt(position) };
         SetMoving(false, 0f);
     }
@@ -166,12 +174,10 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         float speed = held == HoldToWalk ? WalkSpeed : RunSpeed;
         var before = GlobalPosition;
         Velocity = direction * speed;
-        // A scene can leave the body inside a piece of furniture. It walks out of it any way it likes.
-        if (Ground?.Clearance(before) < StuckRoom) GlobalPosition += Velocity * (float)delta;
-        else MoveAndSlide();
-        var after = Ground == null ? GlobalPosition : KeepFooting(before, GlobalPosition);
-        if (Ground != null) after.Y = Ground.HeightAt(after);
-        GlobalPosition = after;
+        var wanted = Velocity;
+        var after = Step(before, (float)delta);
+        Velocity = wanted;
+        GlobalPosition = after = WorkFree(before, after, (float)delta);
 
         bool moving = direction != Vector3.Zero;
         if (moving)
@@ -274,7 +280,7 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     private Vector3 KeepFooting(Vector3 before, Vector3 after)
     {
         foreach (var candidate in new[] { after, after with { Z = before.Z }, after with { X = before.X } })
-            if (CanStand(before, candidate)) return candidate;
+            if (CanStand(before, candidate) && (candidate == after || Ground!.Slide(before, candidate, BodyRadius) == candidate)) return candidate;
         return before;
     }
 

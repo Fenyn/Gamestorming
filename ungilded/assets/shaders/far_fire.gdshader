@@ -8,7 +8,7 @@ uniform vec3 low : source_color = vec3(0.918, 0.427, 0.047);
 uniform vec3 mid : source_color = vec3(1.0, 0.565, 0.106);
 uniform vec3 high : source_color = vec3(1.0, 0.733, 0.18);
 uniform vec3 hot : source_color = vec3(1.0, 0.878, 0.478);
-uniform vec3 fog_colour : source_color = vec3(0.7, 0.69, 0.59);
+uniform vec3 fog_colour : source_color = vec3(0.13, 0.13, 0.18);
 uniform float haze : hint_range(0.0, 0.6) = 0.2;
 uniform float shine = 1.25;
 /** The card in metres, and pixels a metre. */

@@ -35,7 +35,7 @@ Toward = &"player"
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Good morning, Father. I have brought you some breakfast."
+Text = "Good morning, Father. I brought you some breakfast."
 StageCues = Array[ExtResource("3_cue")]([SubResource("to_him"), SubResource("face_father_player")])
 
 [sub_resource type="Resource" id="l02"]
@@ -46,7 +46,7 @@ Text = "Morning already?"
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Indeed, Father. You had best eat, before Mother comes down here herself."
+Text = "Indeed, Father. You best eat, before Mother comes down here herself."
 Emotion = 3
 
 [sub_resource type="Resource" id="l04"]
@@ -108,7 +108,7 @@ Seconds = 3.0
 [sub_resource type="Resource" id="l05"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "You have given me the bigger half again."
+Text = "This is more than half, Father. You have kept the small piece for yourself again."
 StageCues = Array[ExtResource("3_cue")]([SubResource("to_the_meal"), SubResource("father_way"), SubResource("player_way"), SubResource("still")])
 
 [sub_resource type="Resource" id="player_before_him"]
@@ -257,7 +257,7 @@ Wait = true
 [sub_resource type="Resource" id="player_back"]
 script = ExtResource("8_run")
 Actor = &"player"
-Clips = Array[StringName]([&"meal_three"])
+Clips = Array[StringName]([&"meal_back", &"meal_three"])
 Stays = true
 LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
 
@@ -308,7 +308,7 @@ StageCues = Array[ExtResource("3_cue")]([SubResource("steps"), SubResource("play
 [sub_resource type="Resource" id="m06"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "I only want people to know whose work it is."
+Text = "You should be proud to put your name to your work, Father. It isn't right that you have to hide it."
 StageCues = Array[ExtResource("3_cue")]([SubResource("player_back"), SubResource("father_last")])
 
 [sub_resource type="Resource" id="m07"]
@@ -329,7 +329,7 @@ script = ExtResource("11_cut")
 Actor = &"player"
 Clip = &"meal_door"
 Pictures = PackedInt32Array(0)
-Next = Array[StringName]([&"meal_last", &"meal_up"])
+Next = Array[StringName]([&"meal_back", &"meal_last", &"meal_up"])
 
 [sub_resource type="Resource" id="player_ends_fourth"]
 script = ExtResource("11_cut")

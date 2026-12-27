@@ -31,7 +31,7 @@ public partial class PrologueDirector
             {
                 stage.MarkStep(talk.MarksFirst);
                 if (talk.LeadSeconds > 0f) await Pause(talk.LeadSeconds);
-                if (talk.Sequence is { } lines) await PlayFieldLines(stage, lines, story: talk.Bars, near: true, goesOn: talk.Then != null, close: talk.SetsView);
+                if (talk.Sequence is { } lines) await PlayFieldLines(stage, lines, story: talk.Bars, near: true, goesOn: talk.Then != null, close: talk.FramesClose);
                 if (talk.Then is not { } next) break;
                 stage.MarkStep(talk.Marks);
                 talk = next;

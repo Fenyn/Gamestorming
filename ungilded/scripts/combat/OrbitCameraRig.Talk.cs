@@ -5,7 +5,7 @@ namespace Ungilded.Combat;
 
 /// <summary>
 /// The view of a talk the player starts on the field. The camera keeps the player's turn, height and distance, and the picture
-/// only shifts as far as it must for those who talk to stand clear of the text box. A talk with a view of its own
+/// only shifts as far as it must for those who talk to stand clear of the text box. A story talk
 /// (<see cref="FrameTalkClose"/>) closes in on the point between them instead, never farther off than before; in a held room it
 /// leaves the room's middle for them. The way there and back is slow at both ends. A talk that starts during the way back
 /// returns to the view from before the first one.
@@ -33,6 +33,10 @@ public partial class OrbitCameraRig
     /// <summary>The same in a held room.</summary>
     [Export] public float RoomTalkDistance { get; set; } = 7.5f;
 
+    /// <summary>The share of the picture's width that those who talk may take in a close view, and the metres added at their sides.</summary>
+    [Export] public float TalkWidthShare { get; set; } = 0.6f;
+    [Export] public float TalkSideMetres { get; set; } = 1.6f;
+
     /// <summary>Metres above the floor of the point the camera looks at.</summary>
     [Export] public float TalkPivotHeight { get; set; } = 0.75f;
 
@@ -52,6 +56,8 @@ public partial class OrbitCameraRig
     private IReadOnlyList<Vector3>? _talkFeet;
     private Vector2 _talkShift, _talkShiftVelocity;
     private Vector3? _talkPoint;
+    private float? _composedFor;
+    private float _closeDistance;
     private Vector3 _talkVelocity;
     private double _talkBlend;
     private Vector3 _wayBack;
@@ -84,18 +90,43 @@ public partial class OrbitCameraRig
         if (_talkPoint != null)
         {
             _talkPoint = point;
+            if (TextTop != null && _composedFor == null) ComposeTalk();
             return;
         }
         if (DialogueFramed && _talkFeet == null || !Following) return;
         if (!DialogueFramed) TakeDialogue();
         _talkFeet = null;
         float near = HoldsRoom ? RoomTalkDistance / RoomFit() : TalkDistance;
-        BlendDistance(Mathf.Min(_distanceBeforeDialogue, Mathf.Max(near, spread * GroupDistancePerMetre)), TalkBlendSeconds);
-        Compose(HoldsRoom ? RoomTalkComposeShift : TalkComposeShift, TalkBlendSeconds);
+        _closeDistance = Mathf.Min(_distanceBeforeDialogue, Mathf.Max(near, DistanceFor(spread) / RoomFit()));
+        BlendDistance(_closeDistance, TalkBlendSeconds);
+        ComposeTalk();
         _talkPoint = point;
         _talkBlend = TalkBlendSeconds;
         _talkVelocity = Vector3.Zero;
         _wayBackLeft = 0;
+    }
+
+    /// <summary>Metres from which a group <paramref name="spread"/> metres apart fits between the top edge and the text box, and into its share of the width.</summary>
+    private float DistanceFor(float spread)
+    {
+        var window = _camera.GetViewport().GetVisibleRect().Size;
+        float tan = 2f * Mathf.Tan(Mathf.DegToRad(_camera.Fov) * 0.5f), pitch = Mathf.DegToRad(_pitch);
+        float wide = (spread + TalkSideMetres) / (TalkWidthShare * tan * window.X / Mathf.Max(1f, window.Y));
+        float high = (TalkHeadHeight * Mathf.Cos(pitch) + spread * Mathf.Sin(pitch)) / ((LowestFeet + 0.5f - TalkEdge) * tan);
+        return Mathf.Max(wide, high);
+    }
+
+    /// <summary>The lowest place for feet, in viewport heights below the centre.</summary>
+    private float LowestFeet => TextTop is { } edge ? edge - 0.5f - TalkFeetGap : TalkFeetAt;
+
+    /// <summary>Put the middle of those who talk in the middle of what the text box leaves free.</summary>
+    private void ComposeTalk()
+    {
+        _composedFor = TextTop;
+        float tan = 2f * Mathf.Tan(Mathf.DegToRad(_camera.Fov) * 0.5f);
+        float middle = (TalkEdge - 0.5f + LowestFeet) * 0.5f;
+        float below = (TalkHeadHeight * 0.5f - TalkPivotHeight) * Mathf.Cos(Mathf.DegToRad(_pitch)) / (_closeDistance * _dolly * RoomFit() * tan);
+        Compose(new Vector2(0f, middle + below), TalkBlendSeconds);
     }
 
     /// <summary>During a talk in a held room, a quiet view from <paramref name="metres"/> with nothing under it. 0 goes back to the talk's own.</summary>
@@ -135,7 +166,7 @@ public partial class OrbitCameraRig
     {
         var window = _camera.GetViewport().GetVisibleRect().Size;
         float side = window.X / Mathf.Max(1f, window.Y) * 0.5f - TalkEdge, distance = ViewDistance;
-        float lowest = TextTop is { } edge ? edge - 0.5f - TalkFeetGap : TalkFeetAt;
+        float lowest = LowestFeet;
         float tan = 2f * Mathf.Tan(Mathf.DegToRad(_camera.Fov) * 0.5f);
         float yaw = Mathf.DegToRad(_yaw), pitch = Mathf.DegToRad(_pitch);
         var back = new Vector3(Mathf.Sin(yaw) * Mathf.Cos(pitch), Mathf.Sin(pitch), Mathf.Cos(yaw) * Mathf.Cos(pitch));
@@ -183,7 +214,7 @@ public partial class OrbitCameraRig
     /// <summary>Let go of the talk's point. The pivot goes back to the party over the blend, also while the party walks.</summary>
     private void LeaveTalk()
     {
-        TextTop = null;
+        TextTop = _composedFor = null;
         _talkFeet = null;
         if (_talkPoint == null) return;
         _talkPoint = null;

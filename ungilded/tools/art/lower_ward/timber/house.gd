@@ -186,8 +186,8 @@ func cooper_e(w: float, h: float) -> void:
 
 ## House T, the washhouse.
 func wash_e(w: float, h: float) -> void:
-	wash_door(w, h, 1.0, 3.2, 2.1)
-	for q in [[0.0, 0.75], [3.45, w]]: k.block(Vector3(q[0], 0, 0), Vector3(q[1], 0.3, 0.1), STONE_FOOT, "esuw", ["stone_b"])
+	wash_front(w, h, 2.1, 3.45, 2.1)
+	for q in [[0.0, 0.58], [3.7, w]]: k.block(Vector3(q[0], 0, 0), Vector3(q[1], 0.3, 0.1), STONE_FOOT, "esuw", ["stone_b"])
 	timber(Vector2(0, h - 0.13), Vector2(w, h - 0.13), 0.25, 0.07)
 
 

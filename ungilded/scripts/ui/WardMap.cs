@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Ungilded.Autoload;
+using Ungilded.Story;
 using Ungilded.World;
 
 namespace Ungilded.UI;
@@ -12,8 +13,12 @@ public partial class WardMap : Node
     /// <summary>The hint on the field was clicked.</summary>
     public event Action? Asked;
 
+    /// <summary>The line under the title, by story step.</summary>
+    [Export] public StoryGoals? Goals { get; set; }
+
     private CanvasLayer _screen = null!, _hint = null!;
     private Control _backdrop = null!, _panel = null!;
+    private Label _goal = null!;
     private WardMapView _view = null!;
 
     public bool IsOpen => _screen.Visible;
@@ -33,6 +38,7 @@ public partial class WardMap : Node
         _hint = GetNode<CanvasLayer>("%Hint");
         _backdrop = GetNode<Control>("%Backdrop");
         _panel = GetNode<Control>("%Panel");
+        _goal = GetNode<Label>("%Goal");
         _view = GetNode<WardMapView>("%View");
         GetNode<KeyButton>("%Open").Clicked += _ => Asked?.Invoke();
         GetNode<KeyButton>("%Back").Clicked += _ => Close();
@@ -56,6 +62,7 @@ public partial class WardMap : Node
         HintShown = false;
         _screen.Show();
         _view.Show(field, walker);
+        _goal.Text = Goals?.Now(field.State.Steps) ?? "";
         MenuMotion.FadeIn(_backdrop);
         MenuMotion.FadeIn(_panel);
     }

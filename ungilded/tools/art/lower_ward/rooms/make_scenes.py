@@ -34,7 +34,7 @@ LOFT = {
     "marks": {"HatchMark": ((4.5, 0, 3.5), 0), "BedMark": ((1.4, 0, 1.45), 0), "WindowMark": ((1.4, 0, 3.4), 0)},
     "routes": [("hatch to bed", (4.4, 3.5), (1.5, 1.6)), ("hatch to window", (4.4, 3.5), (1.5, 3.5)), ("hatch to bucket", (4.4, 3.5), (3.6, 1.6))],
     "things": [
-        ("loft_floor", ".", (0, 0, 0)), ("loft_north", N, (0, 0, 0)), ("loft_west", W, (0, 0, 0)), ("loft_east", E, (0, 0, 0)),
+        ("loft_floor", ".", (0, 0, 0)), ("loft_ladder", ".", (0, 0, 0)), ("loft_north", N, (0, 0, 0)), ("loft_west", W, (0, 0, 0)), ("loft_east", E, (0, 0, 0)),
         ("loft_view", W, (-0.13, 1.08, 3.35), 90), ("loft_ties", N, (0, 0, 0)),
         ("loft_bed", T, (0.88, 0, 0.56), 90), ("loft_box", T, (0.38, 0, 1.52), 90), ("leak_bucket", T, (3.95, 0, 0.5)), ("loft_hatch_lid", E, (5.8, 0, 3.5), -90),
         # The middle: table, stool and the washing over them.

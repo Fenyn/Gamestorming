@@ -22,6 +22,6 @@ Looks = Dictionary[String, PackedScene]({
 })
 HaloTreeScenes = []
 BoardTreeScenes = []
-HazeBeginMetres = 17.0
-HazeEndMetres = 48.0
+HazeBeginMetres = 10.0
+HazeEndMetres = 31.0
 HazeShare = 0.9

@@ -37,7 +37,7 @@ public partial class FieldSegment
         }
         else
         {
-            FrameTalk();
+            FrameTalk(close: true);
             _softSeconds = Camera.TalkBlendSeconds;
         }
         return true;

@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/feedback/FeedbackForm.cs" id="1_form"]
+
+[sub_resource type="StyleBoxFlat" id="note_box"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.054902, 0.070588, 0.082353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.352941, 0.411765, 0.439216, 1)
+
+[node name="FeedbackForm" type="Node"]
+process_mode = 3
+script = ExtResource("1_form")
+
+[node name="Window" type="Window" parent="."]
+unique_name_in_owner = true
+transparent_bg = true
+size = Vector2i(1920, 1080)
+visible = false
+transient = true
+exclusive = true
+unresizable = true
+borderless = true
+transparent = true
+
+[node name="Dim" type="Panel" parent="Window"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ModalDim"
+
+[node name="Center" type="CenterContainer" parent="Window"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="PanelContainer" parent="Window/Center"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_type_variation = &"ModalPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Window/Center/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Window/Center/Frame/Rows"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Feedback"
+horizontal_alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Window/Center/Frame/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+texture_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Note" type="TextEdit" parent="Window/Center/Frame/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/normal = SubResource("note_box")
+theme_override_styles/focus = SubResource("note_box")
+theme_override_styles/read_only = SubResource("note_box")
+placeholder_text = "What happened?"
+wrap_mode = 1
+
+[node name="Goes" type="Label" parent="Window/Center/Frame/Rows"]
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Sent with your note: this picture, your place in the game, the game log and basic PC details."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Problem" type="Label" parent="Window/Center/Frame/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Window/Center/Frame/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Send" type="Button" parent="Window/Center/Frame/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"AccentButton"
+disabled = true
+text = "Send"
+
+[node name="Cancel" type="Button" parent="Window/Center/Frame/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel  [Esc]"
+
+[node name="Notices" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="NoticeBox" type="PanelContainer" parent="Notices"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudInset"
+
+[node name="Notice" type="Label" parent="Notices/NoticeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="NoticeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

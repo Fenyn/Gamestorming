@@ -23,6 +23,7 @@ ModalStack="*res://scripts/autoload/ModalStack.cs"
 PauseMenu="*res://scenes/ui/pause_menu.tscn"
 DevJumpMenu="*res://scenes/dev/dev_jump_menu.tscn"
 BugReporter="*res://addons/bug_reporter/bug_reporter.tscn"
+FeedbackForm="*res://scenes/ui/feedback_form.tscn"
 
 [bug_reporter]
 
@@ -41,7 +42,7 @@ project/assembly_name="Ungilded"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg")
+enabled=PackedStringArray("res://addons/bug_reporter/plugin.cfg", "res://addons/tester_export/plugin.cfg")
 
 [gui]
 

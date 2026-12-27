@@ -40,7 +40,7 @@ public partial class FieldSegment
 
     /// <summary>Frame a dialogue on the party and on the pack that stepped out last, if it still stands.
     /// With <paramref name="waiting"/>, a pack that still waits in the lit room is framed too, from a
-    /// lower camera. The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
+    /// lower camera, and with none the camera closes in on the party. The party HP rows are off until <see cref="ReleaseDialogue"/>.</summary>
     public void FrameDialogue(bool waiting = false)
     {
         if (PartyHp is { } rows) rows.Quiet = true;
@@ -57,7 +57,9 @@ public partial class FieldSegment
             var ahead = waiting ? PackFigures().ToList() : new List<Vector3>();
             if (ahead.Count == 0)
             {
-                Camera.FrameDialogue();
+                // Someone who comes in later widens the view.
+                if (waiting && !LiveFigures.Any(f => f.InFrame && _screens.Keys.Any(id => BeatPlayed(id, f.Beat)))) FrameTalk(close: true);
+                else Camera.FrameDialogue();
                 return;
             }
             Camera.FrameDialogue(Figures().Concat(ahead).ToList());

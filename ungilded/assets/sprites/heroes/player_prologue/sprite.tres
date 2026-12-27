@@ -1961,6 +1961,14 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
+{"duration": 1.00, "texture": ExtResource("meal_turn_2")},
+{"duration": 1.20, "texture": ExtResource("meal_turn_1")}
+],
+"loop": false,
+"name": &"meal_back",
+"speed": 10.0
+}, {
+"frames": [
 {"duration": 13.00, "texture": ExtResource("meal_none_1")},
 {"duration": 19.00, "texture": ExtResource("meal_none_2")},
 {"duration": 8.00, "texture": ExtResource("meal_none_3")},

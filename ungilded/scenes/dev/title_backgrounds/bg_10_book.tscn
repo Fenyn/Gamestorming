@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/title_backgrounds/bg_10_book.gd" id="1"]
+
+[node name="bg_10_book" type="Node3D"]
+script = ExtResource("1")
+title_at = Vector2(40, 60)
+menu_at = Vector2(356, 500)
+shades = Array[Rect2]([Rect2(-60, -80, 1080, 900)])
+shade_strength = 0.75

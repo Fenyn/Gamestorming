@@ -57,6 +57,23 @@ public interface IFieldStage
     /// a story pack still waiting in the room is framed too.</summary>
     void FrameDialogue(bool waiting = false);
 
+    /// <summary>Frame a story's lines for a party caught in the middle of a run: it walks the run out while the camera eases to
+    /// it. False, with nothing done, for any other start; <see cref="FrameDialogue"/> is for those.</summary>
+    bool FrameSoftly() => false;
+
+    /// <summary>Completes when the party stands and the camera rests after <see cref="FrameSoftly"/>.</summary>
+    Task SettleSoftlyAsync() => Task.CompletedTask;
+
+    /// <summary>Keep those who talk clear of the text box, for lines the player started. With <paramref name="close"/> the camera closes
+    /// in on them, for lines that move it themselves.</summary>
+    void FrameTalk(bool close) => FrameDialogue();
+
+    /// <summary>During a talk in a small room, a view from <paramref name="metres"/> while no text box is open. 0 ends it.</summary>
+    void FrameQuiet(float metres) { }
+
+    /// <summary>Go closer to those who talk, <paramref name="metres"/> from the camera, until <see cref="ReleaseDialogue"/>.</summary>
+    void FrameClose(float metres, double seconds) { }
+
     /// <summary>Give the camera back to the player after a dialogue or a contact.</summary>
     void ReleaseDialogue();
 
@@ -90,8 +107,12 @@ public interface IFieldStage
     /// <summary>The field actors a dialogue line's stage cues play on, or null when there are none.</summary>
     IFieldCast? Cast { get; }
 
-    /// <summary>Take the field down for a fight and keep where the party stands.</summary>
-    Task SuspendAsync();
+    /// <summary>Where the people of <paramref name="trigger"/>'s talk stand who fight next, by their place in the fight: metres on the map.</summary>
+    IReadOnlyDictionary<int, (float X, float Z)> FightPlaces(string trigger) => new Dictionary<int, (float X, float Z)>();
+
+    /// <summary>Take the field down for a fight and keep where the party stands. With <paramref name="keep"/> it stays built, out of sight, so
+    /// that <see cref="ResumeAsync"/> takes no time.</summary>
+    Task SuspendAsync(bool keep = false);
 
     /// <summary>Build the field again after a fight, with the party where it stood.</summary>
     Task ResumeAsync();

@@ -14,7 +14,9 @@ public static class WaveFights
         Encounter = 5,
         CreatureId = PrologueBestiary.ZombieId,
         Maker = HillUndead.Create,
-        GrabStrike = "Fist",
+        BiteStrike = "Jaws",
+        OtherStrike = "Fist",
+        Music = "hill_fight",
         LookId = "swing_night",
         Seed = 71005,
         FriendSafeRounds = 1,
@@ -26,7 +28,6 @@ public static class WaveFights
         StartArt = new Dictionary<int, string> { [0] = Farmer, [1] = OneArmedArt, [2] = "zombie-smith", [3] = "zombie-shepherd", [4] = "zombie-farmwife" },
         Looks = new[] { "zombie-carter", "zombie-smith", "zombie-shepherd", "zombie-farmwife", Farmer },
         Biter = Farmer,
-        FriendInReach = 20,
         Entries = new PF2eVec[] { new(15, 4), new(3, 4), new(14, 10), new(2, 10), new(9, 12), new(16, 7), new(5, 3) },
         Ground = new[]
         {

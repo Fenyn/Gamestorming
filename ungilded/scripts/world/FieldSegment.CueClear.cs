@@ -1,31 +1,84 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
 namespace Ungilded.World;
 
-/// <summary>Keeps the key cue of a made room off the party: it stands over its thing, or beside it while a hero is in the way.</summary>
+/// <summary>Puts the words of the key cue by their target on screen: over it, or beside it while someone's body is in the way.</summary>
 public partial class FieldSegment
 {
-    /// <summary>Metres of a hero across and up that the cue stays off.</summary>
-    [Export] public Vector2 CueClearOfHero { get; set; } = new(1.1f, 1.5f);
+    /// <summary>Metres of a body across and up that the words stay off.</summary>
+    [Export] public Vector2 CueClearOfHero { get; set; } = new(0.55f, 1.5f);
 
-    /// <summary>Metres between the thing and a cue beside it.</summary>
-    [Export] public float CueSideGap { get; set; } = 0.5f;
+    /// <summary>Pixels between the target and the words.</summary>
+    [Export] public float CueGap { get; set; } = 10f;
+
+    /// <summary>The tallest target the words stand over, metres. By a taller one they float at the cue height.</summary>
+    [Export] public float CueTallest { get; set; } = 2.4f;
+
+    private const float SlimBody = 0.6f;
+
+    /// <summary>How far to one side the words stand over their target, as a share of half their width.</summary>
+    private const float AsideShare = 0.9f;
+
+    /// <summary>How fast the words slide to another side of their target, per second.</summary>
+    [Export] public float CueSlide { get; set; } = 14f;
 
     private int _cuePlace;
+    private Vector2? _cueOffset;
 
-    private void KeepCueClear()
+    /// <summary>The next words go straight to their place.</summary>
+    private void PlaceAnew() => (_cuePlace, _cueOffset) = (0, null);
+
+    private void PlaceWords()
     {
-        if (MadeRooms == null || _cue is not { Visible: true, Flashing: false } cue || _cueOver is not StorySpot { IsExamined: true } spot
-            || GetViewport().GetCamera3D() is not { } camera) return;
-        var right = camera.GlobalBasis.X;
-        var rise = CueRise(spot);
-        float side = cue.TextMetres.X * 0.5f + CueSideGap;
-        var places = new[] { rise, rise * 0.5f + right * side, rise * 0.5f - right * side, rise + Vector3.Up * 0.9f, Vector3.Down * 0.6f };
-        var heroes = Figures().Select(at => ScreenRect(camera, at + Vector3.Up * CueClearOfHero.Y * 0.5f, CueClearOfHero)).ToList();
-        float Covered(Vector3 place) => heroes.Sum(hero => hero.Intersection(ScreenRect(camera, _cueAt + place, cue.TextMetres)).Area);
+        if (_cue is not { Showing: true } cue || GetViewport().GetCamera3D() is not { } camera) return;
+        var target = CueRect(camera);
+        var half = cue.TextSize * 0.5f;
+        var middle = target.GetCenter();
+        float over = target.Position.Y - CueGap - half.Y;
+        var places = new[]
+        {
+            new Vector2(middle.X, over),
+            new Vector2(middle.X + half.X * AsideShare, over),
+            new Vector2(middle.X - half.X * AsideShare, over),
+            new Vector2(target.End.X + CueGap + half.X, middle.Y),
+            new Vector2(target.Position.X - CueGap - half.X, middle.Y),
+            new Vector2(middle.X, over - half.Y * 3f),
+            new Vector2(middle.X, target.End.Y + CueGap + half.Y),
+        };
+        var bodies = CueBodies().Select(at => ScreenRect(camera, at + Vector3.Up * CueClearOfHero.Y * 0.5f, CueClearOfHero)).ToList();
+        var view = GetViewport().GetVisibleRect();
+        float Covered(Vector2 place)
+        {
+            var words = new Rect2(place - half, half * 2f);
+            return bodies.Sum(body => body.Intersection(words).Area) + words.Area - view.Intersection(words).Area;
+        }
         if (Covered(places[_cuePlace]) > 0f) _cuePlace = Enumerable.Range(0, places.Length).MinBy(i => Covered(places[i]));
-        cue.GlobalPosition = _cueAt + places[_cuePlace];
+        var offset = places[_cuePlace] - middle;
+        _cueOffset = _cueOffset is { } last ? last.Lerp(offset, 1f - Mathf.Exp(-CueSlide * (float)GetProcessDeltaTime())) : offset;
+        cue.PlaceAt(middle + _cueOffset.Value);
+    }
+
+    /// <summary>Everyone the words must not cover: the party and the people of the map, but not the one they are for.</summary>
+    private IEnumerable<Vector3> CueBodies() => Figures().Concat(_people
+        .Where(person => person.Key != _cueOver && person.Value.Actor != null && person.Value.IsVisibleInTree())
+        .Select(person => person.Value.GlobalPosition));
+
+    /// <summary>Where the target shows on screen. A label with no target, and one with nothing to light, has a point.</summary>
+    private Rect2 CueRect(Camera3D camera)
+    {
+        if (_cue!.Flashing || _cueThings.Count == 0 || !_cueThings.All(IsInstanceValid)) return new Rect2(camera.UnprojectPosition(_cueAt), Vector2.Zero);
+        if (_cueThings[0] is Combat.BillboardSpriteAnimator sprite)
+        {
+            var feet = sprite.GetParent<Node3D>().GlobalPosition;
+            return ScreenRect(camera, feet + camera.GlobalBasis.Y * sprite.BodyHeight * 0.5f, new Vector2(SlimBody, sprite.BodyHeight));
+        }
+        var box = _cueThings.Select(WorldBox).Aggregate((all, next) => all.Merge(next));
+        if (box.Size.Y > CueTallest) return new Rect2(camera.UnprojectPosition(_cueAt), Vector2.Zero);
+        // Each box as the model is turned, since a box along the axes of the world is larger.
+        var corners = _cueThings.SelectMany(thing => Enumerable.Range(0, 8).Select(i => camera.UnprojectPosition(thing.GlobalTransform * thing.GetAabb().GetEndpoint(i)))).ToList();
+        return corners.Aggregate(new Rect2(corners[0], Vector2.Zero), (rect, corner) => rect.Expand(corner));
     }
 
     private static Rect2 ScreenRect(Camera3D camera, Vector3 middle, Vector2 metres)

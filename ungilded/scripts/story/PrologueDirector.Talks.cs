@@ -27,9 +27,15 @@ public partial class PrologueDirector
     {
         try
         {
-            stage.MarkStep(talk.MarksFirst);
-            if (talk.LeadSeconds > 0f) await Pause(talk.LeadSeconds);
-            if (talk.Sequence is { } lines) await PlayFieldLines(stage, lines, story: talk.Bars);
+            while (true)
+            {
+                stage.MarkStep(talk.MarksFirst);
+                if (talk.LeadSeconds > 0f) await Pause(talk.LeadSeconds);
+                if (talk.Sequence is { } lines) await PlayFieldLines(stage, lines, story: talk.Bars, near: true, goesOn: talk.Then != null, close: talk.SetsView);
+                if (talk.Then is not { } next) break;
+                stage.MarkStep(talk.Marks);
+                talk = next;
+            }
             await stage.TurnBackAsync();
             // A loaded run knows its steps but not which beats have played.
             bool known = World.StepCounted(talk.Marks);

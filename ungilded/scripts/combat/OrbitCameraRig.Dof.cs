@@ -28,6 +28,16 @@ public partial class OrbitCameraRig
 
     private float _dofDepth = -1f;
 
+    /// <summary>The ground, in world metres, that stays in focus with its figures and their name plates at any angle and zoom.
+    /// Null keeps only the band round <see cref="FocusPoint"/>.</summary>
+    public Aabb? KeepSharp { get; set; }
+
+    /// <summary>Metres over the ground a figure and its plate reach, and metres of slack on the near side for a plate at its feet.</summary>
+    private const float SharpHeight = 3f, SharpSlack = 1f;
+
+    /// <summary>The most metres past the far edge that stay sharp. A plate leaves no depth, so it blurs with the ground behind it.</summary>
+    private const float SharpPast = 8f;
+
     private void UpdateDof(double delta)
     {
         if (!_camera.Current) return;
@@ -45,7 +55,32 @@ public partial class OrbitCameraRig
             ? depth
             : Mathf.Lerp(_dofDepth, depth, Mathf.Min(1f, (float)delta / DofFollowSeconds));
         float band = DofDepthFraction * _dofDepth;
-        attributes.DofBlurNearDistance = Mathf.Max(0.1f, _dofDepth - Mathf.Max(DofNearOffset, band));
-        attributes.DofBlurFarDistance = _dofDepth + Mathf.Max(DofFarOffset, band);
+        float near = _dofDepth - Mathf.Max(DofNearOffset, band), far = _dofDepth + Mathf.Max(DofFarOffset, band);
+        if (KeepSharp is { } ground)
+        {
+            var (least, most) = SharpDepths(ground);
+            (near, far) = (Mathf.Min(near, least), Mathf.Max(far, most));
+        }
+        attributes.DofBlurNearDistance = Mathf.Max(0.1f, near);
+        attributes.DofBlurFarDistance = far;
+    }
+
+    /// <summary>Depth from the camera of the nearest and farthest things to keep sharp on <paramref name="ground"/>.</summary>
+    private (float Near, float Far) SharpDepths(Aabb ground)
+    {
+        var eye = _camera.GlobalPosition;
+        var ahead = -_camera.GlobalBasis.Z;
+        float near = float.MaxValue, far = float.MinValue;
+        var air = ground with { Size = ground.Size + Vector3.Up * SharpHeight };
+        for (int i = 0; i < 8; i++)
+        {
+            var ray = air.GetEndpoint(i) - eye;
+            float depth = ray.Dot(ahead);
+            near = Mathf.Min(near, depth - SharpSlack);
+            // Where the eye ray over a head at the far edge meets the ground.
+            float past = ray.Y < -0.01f ? depth * Mathf.Max(1f, (ground.Position.Y - eye.Y) / ray.Y) : float.MaxValue;
+            far = Mathf.Max(far, Mathf.Min(past, depth + SharpPast));
+        }
+        return (near, far);
     }
 }

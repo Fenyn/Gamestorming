@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living/lamp_shaft.gdshader" id="shader"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/colour = Color(0.43, 0.285, 0.155, 1)
+shader_parameter/turns = true

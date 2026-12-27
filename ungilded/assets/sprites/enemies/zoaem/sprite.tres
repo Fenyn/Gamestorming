@@ -232,6 +232,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["light-of-truth"])
 Animation = &"scope"
+ReleasePixel = Vector2i(66, 42)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_disc"]
@@ -257,6 +258,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(41, 41)
+CastPixel = Vector2i(41, 41)
 FootMarginPixels = 4.0
 GroundAnchorX = 37.0
 FacesRight = true

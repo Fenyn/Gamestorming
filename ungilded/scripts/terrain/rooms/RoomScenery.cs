@@ -75,6 +75,9 @@ public partial class RoomScenery : Node3D
         foreach (var (pieces, drawn) in _changing.Where(c => c.Pieces.Find == find)) drawn.Visible = pieces.After;
     }
 
+    public GeometryInstance3D? Shown(string find) =>
+        _changing.Where(c => c.Pieces.Find == find && c.Drawn.Visible).Select(c => c.Drawn).OfType<GeometryInstance3D>().FirstOrDefault();
+
     internal static Vector3 Grounded(Vector3 place, TerrainHeightMap heights, int margin)
     {
         var tile = new PF2eVec(Mathf.FloorToInt(place.X), Mathf.FloorToInt(place.Z));

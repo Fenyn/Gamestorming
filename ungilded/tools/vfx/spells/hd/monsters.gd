@@ -125,14 +125,14 @@ static func even(k: Kit, label: String, parent: Node3D = null) -> Node3D:
 	(parent if parent != null else k.root).add_child(node)
 	return node
 
-## A boulder drops in, rolls the length of the line and breaks at its end.
+## A boulder grows out of the floor, rolls the length of the line and breaks at its end.
 static func boulder(k: Kit, m: Dictionary, look: Dictionary) -> void:
 	var length: float = look["length"]
 	var big: float = 0.72
 	var roll: float = 0.95
 	var grey: Array = [Color(0.36, 0.3, 0.25), Color(0.78, 0.68, 0.55)]
 	var way: Node3D = Styles.pivot(k, "Way")
-	k.curve(way, "position", [[0, Vector3(0, big + 1.4, 0.4), 2.0], [0.1, Vector3(0, big, 1.0)], [0.26, Vector3(0, big + 0.4, length * 0.2)], [0.38, Vector3(0, big, length * 0.35)], [0.5, Vector3(0, big + 0.2, length * 0.52)], [0.62, Vector3(0, big, length * 0.67)], [roll, Vector3(0, big, length - 0.5)]])
+	k.curve(way, "position", [[0, Vector3(0, big * 0.2, 1.0), 0.4], [0.08, Vector3(0, big * 1.1, 1.0)], [0.14, Vector3(0, big, 1.2)], [0.26, Vector3(0, big + 0.4, length * 0.2)], [0.38, Vector3(0, big, length * 0.35)], [0.5, Vector3(0, big + 0.2, length * 0.52)], [0.62, Vector3(0, big, length * 0.67)], [roll, Vector3(0, big, length - 0.5)]])
 	var held: Node3D = even(k, "Ball", way)
 	var ball: MeshInstance3D = rock(k, "Ball", big, 41, held)
 	k.curve(ball, "rotation", [[0, Vector3.ZERO], [roll, Vector3(length * 0.8 / big, 0, 0)]])

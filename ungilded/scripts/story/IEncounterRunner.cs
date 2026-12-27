@@ -39,6 +39,12 @@ public interface IEncounterRunner
     /// <summary>Where the encounter last released left everyone, when the story goes on from there.</summary>
     Ungilded.Content.WaveFightEnd? FightEnd => null;
 
+    /// <summary>True when the story goes on from the picture encounter <paramref name="index"/> stops in, with no black between.</summary>
+    bool GoesOnInPlace(int index) => false;
+
+    /// <summary>Where the enemies of the next encounter stand as its lead-in ends, by their place in the fight: metres on the map.</summary>
+    void StartFrom(System.Collections.Generic.IReadOnlyDictionary<int, (float X, float Z)> places) { }
+
     /// <summary>Leave the state a won encounter <paramref name="index"/> leaves, without playing it.
     /// The director calls this for each encounter before its start beat, in order.</summary>
     void Skip(int index) { }

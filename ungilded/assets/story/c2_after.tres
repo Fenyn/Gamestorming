@@ -315,7 +315,7 @@ Delay = 7.1
 script = ExtResource("stage_PoseCue")
 Actor = &"mother_player"
 Clip = &"hold"
-Delay = 9.1
+Delay = 9.24
 
 [sub_resource type="Resource" id="cue_end_08"]
 script = ExtResource("stage_ShotCue")
@@ -367,7 +367,7 @@ Delay = 6.2
 
 [sub_resource type="Resource" id="cue_end_14"]
 script = ExtResource("stage_StageCue")
-Delay = 12
+Delay = 13.5
 Wait = true
 
 [resource]

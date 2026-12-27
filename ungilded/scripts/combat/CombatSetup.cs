@@ -78,6 +78,12 @@ public sealed record CombatSetup
     /// <summary>The look the board is lit by (<see cref="Ungilded.Terrain.TerrainStage.LookId"/>), or empty for the biome's own.</summary>
     public string LookId { get; init; } = "";
 
+    /// <summary>The time of day on an open board, 0 noon to 1 dusk (<see cref="Ungilded.Terrain.TerrainStage.DayShare"/>).</summary>
+    public float DayShare { get; init; }
+
+    /// <summary>True for a story fight in the open: trees are cut cleanly off the board, and the whole board stays in focus.</summary>
+    public bool KeepsBoardClear { get; init; }
+
     /// <summary>The fight's music, a score of the sound bank.</summary>
     public string Music { get; init; } = "battle";
 

@@ -199,6 +199,7 @@ OneSwing = true
 script = ExtResource("clip_script")
 Keys = Array[String](["chill-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(123, 107)
 ImpactFrame = 2
 
 [resource]
@@ -213,6 +214,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(99, 87)
 FootMarginPixels = 6.0
 GroundAnchorX = 89.0
 FacesRight = true

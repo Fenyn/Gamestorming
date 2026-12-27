@@ -74,7 +74,7 @@ public partial class GodotPresenter3D
             on.Facing = new Vector2(way.X, way.Z);
             at += way * look.Ahead;
         }
-        var played = PlayStock(scene, on, at, look.Ahead > 0 ? 1f : null, yaw);
+        var played = PlayStock(scene, on, at, look.Ahead > 0 ? 1f : null, yaw, source: look.Moment == AbilityVfxMoment.Aim ? SourceOf(on, mouth: true) : null);
         DrawVeil(look.Family, at, VeilImpactSeconds);
         Weigh(played);
         if (played.Flash.A > 0) on.TakeSpell(played.Flash, played.FlashSeconds, Vector3.Zero, 0, hurt: false);
@@ -138,7 +138,7 @@ public partial class GodotPresenter3D
             if (aimed is not { } corner) return;
             at = new Vector3(corner.x, _height.CenterY(corner), corner.y);
             // Nothing flies to a corner of its own space.
-            if (HorizontalGap(by.Position, at) > width * 0.75f) await FlyMonsterBolt(by, at, look.Bolt);
+            if (HorizontalGap(by.Position, at) > width * 0.75f) await FlyMonsterBolt(by, at, look.Bolt, mouth: true);
             if (!GodotObject.IsInstanceValid(by) || !GodotObject.IsInstanceValid(_popupLayer)) return;
         }
         else
@@ -161,7 +161,7 @@ public partial class GodotPresenter3D
         // The party hears a creature it has not found, and must not see from where.
         if (by.Presence != TokenPresence.Hidden)
         {
-            var played = PlayStock(scene, by, at, scale, yaw, stretch);
+            var played = PlayStock(scene, by, at, scale, yaw, stretch, SourceOf(by, mouth: true));
             DrawVeil(look.Family, at, VeilImpactSeconds);
             Weigh(played);
             SpellEffectPlayed?.Invoke(played);
@@ -172,7 +172,7 @@ public partial class GodotPresenter3D
                 if (TryGetUnit(caught.UniqueId, out var struck))
                     by.GetTree().CreateTimer(AnswerDelaySeconds + struck.Position.DistanceTo(by.Position) / FearSpeedMetres).Timeout += () => Answer(answer, struck);
         if (SpellVfxCatalog.Drinks(id))
-            foreach (var bitten in evt.Get<List<ICharacter>>(AbilityEventKeys.Targets) ?? new()) DrawOut(BloodDrain, bitten, evt.Source);
+            foreach (var bitten in evt.Get<List<ICharacter>>(AbilityEventKeys.Targets) ?? new()) DrawOut(BloodDrain, bitten, evt.Source, mouth: true);
         await Delay(AbilityEffectSeconds);
     }
 
@@ -221,13 +221,13 @@ public partial class GodotPresenter3D
         struck.TakeSpell(shown.Flash, shown.FlashSeconds, Vector3.Zero, 0, hurt: false);
     }
 
-    private async Task FlyMonsterBolt(UnitVisual3D by, Vector3 to, string element)
+    private async Task FlyMonsterBolt(UnitVisual3D by, Vector3 to, string element, bool mouth)
     {
         if (_spellLibrary?.LinkFor(MonsterBolt + element) is not { } bolt) return;
-        var mouth = by.Position + Vector3.Up * by.GlowBodyHeight * HandHeightFraction;
+        var from = SourceOf(by, mouth) ?? BodySource(by);
         var shot = bolt.Instantiate<SpellBoltFx>();
-        shot.EndOffset = to + Vector3.Up * BoltGroundClearance - mouth;
-        shot.Position = mouth;
+        shot.EndOffset = to + Vector3.Up * BoltGroundClearance - from;
+        shot.Position = from;
         _popupLayer.AddChild(shot);
         await Delay(shot.ArrivalSeconds, paced: false);
     }
@@ -238,7 +238,7 @@ public partial class GodotPresenter3D
         string? id = evt.Get<string>(AbilityEventKeys.Id);
         if (!TryGet(evt.Target, out var on)) return;
         if (by.Projectile == null && SpellVfxCatalog.AbilityLook(id, evt.Source)?.Flies is { } thing)
-            await FlyMonsterBolt(by, on.Position + Vector3.Up * on.HpBarHeight * ImpactHeightFraction, thing);
+            await FlyMonsterBolt(by, on.Position + Vector3.Up * on.HpBarHeight * ImpactHeightFraction, thing, mouth: false);
         if (id == SpellVfxCatalog.SicknessBomb && _bombKind == null && _spellLibrary?.For(SpellVfxCatalog.AbilityLook(id)!.Family) is { } reek
             && GodotObject.IsInstanceValid(_popupLayer) && GodotObject.IsInstanceValid(on))
         {

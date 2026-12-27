@@ -184,6 +184,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["warbling-song"])
 Animation = &"shout"
+ReleasePixel = Vector2i(130, 27)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_call"]

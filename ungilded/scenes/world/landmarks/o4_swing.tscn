@@ -24,30 +24,25 @@
 [ext_resource type="Resource" path="res://assets/sprites/npcs/garrison_falchion/sprite.tres" id="soldier_1"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/garrison_falchion_2/sprite.tres" id="soldier_2"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/bite/sprite.tres" id="bite"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/player_bound/sprite.tres" id="player_bound"]
 [ext_resource type="Script" path="res://scripts/world/scenes/HeldThing.cs" id="held"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/dagger.res" id="dagger"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/tie/sprite.tres" id="tie"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/player_pack.tscn" id="player_pack"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/hold_back/sprite.tres" id="hold"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/hold_player_rope/sprite.tres" id="hold"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/lead_off/sprite.tres" id="lead"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/court_map.res" id="map"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/story/player_pack.res" id="pack_mesh"]
 [ext_resource type="PackedScene" path="res://scenes/fx/spells/hd/feat-hit-bludgeoning.tscn" id="hit_fx"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/kneel_rope/sprite.tres" id="kneel"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/kneel_watch/sprite.tres" id="kneel_watch"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/hand_over/sprite.tres" id="hand_over"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/garrison_axe/sprite.tres" id="watch_axe"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/garrison_halberd/sprite.tres" id="watch_halberd"]
 
 [sub_resource type="CylinderShape3D" id="trunk"]
 radius = 0.95
 height = 4.0
 
-[sub_resource type="StandardMaterial3D" id="dagger_shine"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(0.3, 0.33, 0.38, 1)
-
 [node name="SwingHill" type="Node3D" node_paths=PackedStringArray("Figures", "Stands", "Scenes", "Trees")]
 script = ExtResource("landmark")
-Figures = [NodePath("GlowingWoman"), NodePath("OneArmed"), NodePath("DeadNorth"), NodePath("DeadNorthEast"), NodePath("DeadSouthEast"), NodePath("DeadWest"), NodePath("Dead1"), NodePath("Dead2"), NodePath("Dead3"), NodePath("Dead4"), NodePath("Dead5"), NodePath("Dead6"), NodePath("Dead7"), NodePath("Dead8"), NodePath("Dead9"), NodePath("Dead10"), NodePath("Limper"), NodePath("Pair"), NodePath("Tie"), NodePath("Hold"), NodePath("Lead"), NodePath("SoldierOne"), NodePath("SoldierTwo"), NodePath("CaptainFigure"), NodePath("BoundPlayer")]
+Figures = [NodePath("GlowingWoman"), NodePath("OneArmed"), NodePath("DeadNorth"), NodePath("DeadNorthEast"), NodePath("DeadSouthEast"), NodePath("DeadWest"), NodePath("Dead1"), NodePath("Dead2"), NodePath("Dead3"), NodePath("Dead4"), NodePath("Dead5"), NodePath("Dead6"), NodePath("Dead7"), NodePath("Dead8"), NodePath("Dead9"), NodePath("Dead10"), NodePath("Limper"), NodePath("Pair"), NodePath("Kneel"), NodePath("KneelWatch"), NodePath("HandOver"), NodePath("Hold"), NodePath("Lead"), NodePath("WatchAxe"), NodePath("WatchHalberd"), NodePath("SoldierOne"), NodePath("SoldierTwo"), NodePath("CaptainFigure")]
 Stands = [NodePath("Marks/TalkPlayer"), NodePath("Marks/TalkFriend"), NodePath("Marks/DeadPlayer"), NodePath("Marks/DeadFriend")]
 Scenes = [NodePath("Rescue")]
 Trees = [NodePath("GreatTree")]
@@ -98,11 +93,15 @@ ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 Facing = Vector2(-1, 0)
 EnterDelay = 0
+EnterSpeed = 0.175
+EnterHitch = 0
+FightPlace = 1
+ShowSeconds = 0.1
 InFrame = true
 From = NodePath("From")
 
 [node name="From" type="Marker3D" parent="OneArmed"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
 
 [node name="DeadNorth" type="Node3D" parent="." node_paths=PackedStringArray("From")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.6, 8.5)
@@ -113,12 +112,15 @@ Definition = ExtResource("smith")
 ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 Facing = Vector2(0.3, 1)
-EnterDelay = 0.4
+EnterDelay = 0.8
+EnterSpeed = 0.4
+EnterHitch = 0.45
+FightPlace = 2
 InFrame = false
 From = NodePath("From")
 
 [node name="From" type="Marker3D" parent="DeadNorth"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -4.3)
 
 [node name="DeadNorthEast" type="Node3D" parent="." node_paths=PackedStringArray("From")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, 3.5, 8.6)
@@ -130,11 +132,14 @@ ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 Facing = Vector2(-1, 0.6)
 EnterDelay = 0
+EnterSpeed = 0.4
+EnterHitch = 0.3
+FightPlace = 3
 InFrame = true
 From = NodePath("From")
 
 [node name="From" type="Marker3D" parent="DeadNorthEast"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 0.7)
 
 [node name="DeadSouthEast" type="Node3D" parent="." node_paths=PackedStringArray("From")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.5, 15.4)
@@ -145,12 +150,15 @@ Definition = ExtResource("farmwife")
 ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 Facing = Vector2(-1, -0.4)
-EnterDelay = 0.8
+EnterDelay = 1.2
+EnterSpeed = 0.52
+EnterHitch = 0.35
+FightPlace = 4
 InFrame = true
 From = NodePath("From")
 
 [node name="From" type="Marker3D" parent="DeadSouthEast"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, 1.8)
 
 [node name="DeadWest" type="Node3D" parent="." node_paths=PackedStringArray("From")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8, 3.5, 13.6)
@@ -161,12 +169,15 @@ Definition = ExtResource("zombie")
 ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 Facing = Vector2(1, -0.1)
-EnterDelay = 0.2
+EnterDelay = 0
+EnterSpeed = 0.5
+EnterHitch = 0.5
+FightPlace = 0
 InFrame = false
 From = NodePath("From")
 
 [node name="From" type="Marker3D" parent="DeadWest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 0.4)
 
 [node name="Marks" type="Node3D" parent="."]
 
@@ -356,12 +367,32 @@ ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 InFrame = false
 
-[node name="Tie" type="Node3D" parent="."]
+[node name="Kneel" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
 script = ExtResource("figure")
-ActorId = &"tie"
+ActorId = &"kneel"
 Beat = "outer_swing_undead:after"
-Definition = ExtResource("tie")
+Definition = ExtResource("kneel")
+ActorScene = ExtResource("actor")
+Look = ExtResource("look")
+InFrame = false
+
+[node name="KneelWatch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
+script = ExtResource("figure")
+ActorId = &"kneel_watch"
+Beat = "outer_swing_undead:after"
+Definition = ExtResource("kneel_watch")
+ActorScene = ExtResource("actor")
+Look = ExtResource("look")
+InFrame = false
+
+[node name="HandOver" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
+script = ExtResource("figure")
+ActorId = &"hand_over"
+Beat = "outer_swing_undead:after"
+Definition = ExtResource("hand_over")
 ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 InFrame = false
@@ -382,6 +413,26 @@ script = ExtResource("figure")
 ActorId = &"lead"
 Beat = "outer_swing_undead:after"
 Definition = ExtResource("lead")
+ActorScene = ExtResource("actor")
+Look = ExtResource("look")
+InFrame = false
+
+[node name="WatchAxe" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
+script = ExtResource("figure")
+ActorId = &"watch_axe"
+Beat = "outer_swing_undead:after"
+Definition = ExtResource("watch_axe")
+ActorScene = ExtResource("actor")
+Look = ExtResource("look")
+InFrame = false
+
+[node name="WatchHalberd" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
+script = ExtResource("figure")
+ActorId = &"watch_halberd"
+Beat = "outer_swing_undead:after"
+Definition = ExtResource("watch_halberd")
 ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 InFrame = false
@@ -416,45 +467,12 @@ ActorScene = ExtResource("actor")
 Look = ExtResource("look")
 InFrame = false
 
-[node name="BoundPlayer" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, 13)
-script = ExtResource("figure")
-ActorId = &"bound"
-Beat = "outer_swing_undead:after"
-Definition = ExtResource("player_bound")
-ActorScene = ExtResource("actor")
-Look = ExtResource("look")
-InFrame = false
-
-[node name="HeldDagger" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]
-visible = false
-material_overlay = SubResource("dagger_shine")
-mesh = ExtResource("dagger")
-script = ExtResource("held")
-Bearer = NodePath("../SoldierOne")
-Clip = &"search_pack"
-Fist = PackedVector2Array(77, 80, 78, 68, 79, 66, 82, 62, 85, 56)
-
-[node name="HeldMap" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]
-visible = false
-material_overlay = SubResource("dagger_shine")
-mesh = ExtResource("map")
-script = ExtResource("held")
-Bearer = NodePath("../SoldierOne")
-Clip = &"search_pack"
-Fist = PackedVector2Array(60, 82, 62, 83, 62, 80, 62, 80)
-Lean = 80.0
-Along = 0.0
-Tip = 12.0
-Lead = 0.62
-Size = 0.62
-
 [node name="HeldPack" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]
 visible = false
 mesh = ExtResource("pack_mesh")
 script = ExtResource("held")
 Bearer = NodePath("../Lead")
-Fists = {&"take": PackedVector2Array(52, 74), &"walk": PackedVector2Array(52, 74, 52, 75, 52, 75, 52, 75, 52, 75, 52, 74, 52, 74, 52, 75, 52, 75, 52, 75, 52, 75, 52, 74)}
+Fists = {&"wait": PackedVector2Array(52, 74, 52, 74, 52, 74, 52, 74), &"walk": PackedVector2Array(52, 74, 52, 75, 52, 75, 52, 75, 52, 75, 52, 74, 52, 74, 52, 75, 52, 75, 52, 75, 52, 75, 52, 74)}
 InHand = false
 Lean = 0.0
 Along = 0.0
@@ -463,12 +481,13 @@ Lead = -0.14
 Shift = Vector3(0, -0.2, 0)
 Turn = 25.0
 
-[node name="Rescue" type="Node3D" parent="." node_paths=PackedStringArray("BiteStep", "RescueStep", "Pool", "OneArmed", "Pair", "Steps", "Opening", "Closing")]
+[node name="Rescue" type="Node3D" parent="." node_paths=PackedStringArray("BiteStep", "RescueStep", "Pool", "OneArmed", "Pair", "Steps", "Opening", "Closing", "ClosingTurned")]
 script = ExtResource("mapscene")
 Beat = "outer_swing_undead:after"
-Steps = [NodePath("open"), NodePath("bite"), NodePath("rescue"), NodePath("captain"), NodePath("arm"), NodePath("doubt"), NodePath("call"), NodePath("look"), NodePath("verdict"), NodePath("packs"), NodePath("sentence"), NodePath("resist"), NodePath("peace"), NodePath("swear"), NodePath("answer"), NodePath("led_off")]
+Steps = [NodePath("open"), NodePath("bite"), NodePath("rescue"), NodePath("captain"), NodePath("arm"), NodePath("doubt"), NodePath("bind"), NodePath("look"), NodePath("verdict"), NodePath("packs"), NodePath("sentence"), NodePath("resist"), NodePath("peace"), NodePath("swear"), NodePath("answer"), NodePath("led_off"), NodePath("led_off_turned")]
 Opening = NodePath("open")
 Closing = NodePath("led_off")
+ClosingTurned = NodePath("led_off_turned")
 BiteStep = NodePath("bite")
 RescueStep = NodePath("rescue")
 Pool = [NodePath("../Dead1"), NodePath("../Dead2"), NodePath("../Dead3"), NodePath("../Dead4"), NodePath("../Dead5"), NodePath("../Dead6"), NodePath("../Dead7"), NodePath("../Dead8"), NodePath("../Dead9"), NodePath("../Dead10")]
@@ -476,7 +495,9 @@ OneArmed = NodePath("../Limper")
 Pair = NodePath("../Pair")
 Soldiers = Array[StringName]([&"soldier_1", &"soldier_2", &"captain"])
 SoldierSpeeds = PackedFloat32Array(3.3, 3.3, 3.5)
-SoldierMarks = PackedVector2Array(21.95, 12.95, 23.0, 12.2, 17.2, 12.7)
+SoldierMarks = PackedVector2Array(20.87, 13.2, 22.75, 13.15, 18.0, 12.3)
+WrittenFor = Vector2(21.95, 13.15)
+PlayerMark = Vector2(19.57, 13.5)
 PairFists = {&"lunge": PackedVector2Array(96, 58, 97, 66, 119, 73, 130, 70, 133, 66, 128, 70, 124, 72, 121, 70, 118, 70, 118, 68, 120, 64, 116, 70, 121, 66), &"gnaw": PackedVector2Array(117, 70, 119, 70, 124, 66, 127, 60, 126, 64, 121, 68), &"tear": PackedVector2Array(128, 62, 120, 72, 113, 70, 120, 70, 127, 70, 140, 71, 153, 72)}
 PairHides = {&"tear": PackedInt32Array(2, 3, 4, 5)}
 RestPictures = Dictionary[String, int]({"zombie-farmer": 7, "zombie-smith": 1, "zombie-shepherd": 1, "zombie-farmwife": 1, "zombie-carter": 1})
@@ -484,9 +505,9 @@ PairBody = "zombie-farmer"
 HitFx = ExtResource("hit_fx")
 Reach = 1.03
 KnockSeconds = 0.5
-SwingFromMiddle = 4.6
+SwingFromMiddle = 5.6
 LanternRolls = 1.7
-ClosingSeconds = 12.2
+ClosingSeconds = 13.2
 PaleEase = 1.8
 KeyRimShare = 0.15
 
@@ -508,510 +529,593 @@ Moves = []
 [node name="captain" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"captain"
-Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_1_pose"), NodePath("03_soldier_1_face"), NodePath("04_camera_cut"), NodePath("05_friend_pose"), NodePath("06_captain_pose"), NodePath("07_captain_face"), NodePath("08_player_face"), NodePath("09_captain_go"), NodePath("10_camera_cut")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_captain_go"), NodePath("03_soldier_1_pose"), NodePath("04_soldier_1_go"), NodePath("05_friend_stand"), NodePath("06_watch_axe_stand"), NodePath("07_watch_halberd_stand"), NodePath("08_camera_cut"), NodePath("09_soldier_1_hide"), NodePath("10_player_hide"), NodePath("11_kneel_stand"), NodePath("12_kneel_pose")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/captain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.95, 4.45, 12.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.1, 13)
 script = ExtResource("move")
 Act = 8
-Distance = 3.4
-Pitch = 8
-PushIn = 0.12
+Distance = 6.7
+Pitch = 6
 
-[node name="02_soldier_1_pose" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 10
-At = 0.15
-Clip = &"wipe_sheathe"
-Then = &"stand_sheathed"
-
-[node name="03_soldier_1_face" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 2
-Toward = &"friend"
-
-[node name="04_camera_cut" type="Marker3D" parent="Rescue/captain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 4.25, 13.1)
-script = ExtResource("move")
-Act = 8
-Distance = 8
-Pitch = 12
-PushIn = 0.08
-At = 1.9
-
-[node name="05_friend_pose" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"friend"
-Act = 10
-At = 2.1
-Clip = &"get_up_hurt"
-Then = &"hold_arm"
-
-[node name="06_captain_pose" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"captain"
-Act = 10
-At = 2.3
-Clip = &"sheathe"
-Then = &"stand_sheathed"
-
-[node name="07_captain_face" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"captain"
-Act = 2
-Toward = &"friend"
-
-[node name="08_player_face" type="Marker3D" parent="Rescue/captain"]
-script = ExtResource("move")
-Actor = &"player"
-Act = 2
-At = 2.9
-Toward = &"captain"
-
-[node name="09_captain_go" type="Marker3D" parent="Rescue/captain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 3.5, 12.8)
+[node name="02_captain_go" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.85, 3.5, 12.6)
 script = ExtResource("move")
 Actor = &"captain"
 Act = 1
-At = 3.3
+At = 0.1
 Speed = 1.08
-Toward = &"friend"
+Toward = &"player"
 Clip = &"walk_sheathed"
 Then = &"stand_sheathed"
 
-[node name="10_camera_cut" type="Marker3D" parent="Rescue/captain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 4.45, 12.8)
+[node name="03_soldier_1_pose" type="Marker3D" parent="Rescue/captain"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 10
+Clip = &"wipe_sheathe"
+Then = &"stand_sheathed"
+
+[node name="04_soldier_1_go" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 3.5, 13.1)
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 1
+At = 1.5
+Speed = 0.98
+Toward = &"player"
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="05_friend_stand" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21.95, 3.5, 13.15)
+script = ExtResource("move")
+Actor = &"friend"
+
+[node name="06_watch_axe_stand" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24.5, 3.5, 11.8)
+script = ExtResource("move")
+Actor = &"watch_axe"
+
+[node name="07_watch_halberd_stand" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.1, 3.5, 11.9)
+script = ExtResource("move")
+Actor = &"watch_halberd"
+
+[node name="08_camera_cut" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.2, 13.1)
 script = ExtResource("move")
 Act = 8
-Distance = 4.4
-Pitch = 3
-PushIn = 0.1
-At = 3.7
+Distance = 8.7
+Pitch = 10
+At = 3.2
+
+[node name="09_soldier_1_hide" type="Marker3D" parent="Rescue/captain"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 12
+At = 3.2
+
+[node name="10_player_hide" type="Marker3D" parent="Rescue/captain"]
+script = ExtResource("move")
+Actor = &"player"
+Act = 12
+At = 3.2
+
+[node name="11_kneel_stand" type="Marker3D" parent="Rescue/captain"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.25, 3.5, 13.5)
+script = ExtResource("move")
+Actor = &"kneel"
+At = 3.2
+
+[node name="12_kneel_pose" type="Marker3D" parent="Rescue/captain"]
+script = ExtResource("move")
+Actor = &"kneel"
+Act = 10
+At = 3.22
+Clip = &"pull_up"
+Then = &"free"
 
 [node name="arm" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"arm"
-Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_1_go"), NodePath("03_soldier_2_go"), NodePath("04_friend_face"), NodePath("05_captain_face")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_friend_stand"), NodePath("03_soldier_2_hide"), NodePath("04_lead_stand"), NodePath("05_lead_pose"), NodePath("06_captain_face"), NodePath("07_captain_face")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/arm"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.05, 4.25, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.85, 4.2, 13.1)
 script = ExtResource("move")
 Act = 8
-Distance = 8.2
-Pitch = 12
-PushIn = 0.06
+Distance = 7.8
+Pitch = 9
 
-[node name="02_soldier_1_go" type="Marker3D" parent="Rescue/arm"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 3.5, 12.85)
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-At = 0.1
-Speed = 0.98
-Toward = &"friend"
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="03_soldier_2_go" type="Marker3D" parent="Rescue/arm"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 3.5, 12.3)
-script = ExtResource("move")
-Actor = &"soldier_2"
-Act = 1
-At = 0.4
-Speed = 0.98
-Toward = &"friend"
-Clip = &"walk"
-
-[node name="04_friend_face" type="Marker3D" parent="Rescue/arm"]
+[node name="02_friend_stand" type="Marker3D" parent="Rescue/arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3.5, 13)
 script = ExtResource("move")
 Actor = &"friend"
-Act = 2
-At = 0.5
-Toward = &"soldier_1"
 
-[node name="05_captain_face" type="Marker3D" parent="Rescue/arm"]
+[node name="03_soldier_2_hide" type="Marker3D" parent="Rescue/arm"]
+script = ExtResource("move")
+Actor = &"soldier_2"
+Act = 12
+
+[node name="04_lead_stand" type="Marker3D" parent="Rescue/arm"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.23, 3.5, 13.15)
+script = ExtResource("move")
+Actor = &"lead"
+
+[node name="05_lead_pose" type="Marker3D" parent="Rescue/arm"]
+script = ExtResource("move")
+Actor = &"lead"
+Act = 10
+At = 0.02
+Clip = &"help_up"
+Then = &"stand"
+
+[node name="06_captain_face" type="Marker3D" parent="Rescue/arm"]
 script = ExtResource("move")
 Actor = &"captain"
 Act = 2
-At = 1.3
+At = 0.2
+Toward = &"lead"
+
+[node name="07_captain_face" type="Marker3D" parent="Rescue/arm"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 1.5
 Toward = &"player"
 
 [node name="doubt" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"doubt"
-Moves = [NodePath("01_camera_cut"), NodePath("02_player_face"), NodePath("03_friend_face"), NodePath("04_player_face"), NodePath("05_camera_cut")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_camera_cut")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/doubt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.4, 13.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.2, 13.35)
 script = ExtResource("move")
 Act = 8
-Distance = 4
+Distance = 7.6
 Pitch = 8
-PushIn = 0.1
 
-[node name="02_player_face" type="Marker3D" parent="Rescue/doubt"]
-script = ExtResource("move")
-Actor = &"player"
-Act = 2
-At = 0.2
-Toward = &"friend"
-
-[node name="03_friend_face" type="Marker3D" parent="Rescue/doubt"]
-script = ExtResource("move")
-Actor = &"friend"
-Act = 2
-At = 0.55
-Toward = &"player"
-
-[node name="04_player_face" type="Marker3D" parent="Rescue/doubt"]
-script = ExtResource("move")
-Actor = &"player"
-Act = 2
-At = 1.5
-Toward = &"captain"
-
-[node name="05_camera_cut" type="Marker3D" parent="Rescue/doubt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 4.45, 12.8)
+[node name="02_camera_cut" type="Marker3D" parent="Rescue/doubt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.35, 12.6)
 script = ExtResource("move")
 Act = 8
-Distance = 4.4
-Pitch = 3
-PushIn = 0.1
+Distance = 7.4
+Pitch = 5
 At = 1.9
 
-[node name="call" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
+[node name="bind" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
-Id = &"call"
-Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_1_face"), NodePath("03_captain_face")]
+Id = &"bind"
+Moves = [NodePath("01_camera_cut"), NodePath("02_captain_face"), NodePath("03_camera_cut"), NodePath("04_lead_stand"), NodePath("05_lead_pose"), NodePath("06_captain_go"), NodePath("07_kneel_hide"), NodePath("08_camera_cut"), NodePath("09_kneel_stand"), NodePath("10_kneel_pose"), NodePath("11_camera_show"), NodePath("12_camera_cut"), NodePath("13_kneel_pose"), NodePath("14_captain_face"), NodePath("15_captain_face")]
 
-[node name="01_camera_cut" type="Marker3D" parent="Rescue/call"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.95, 4.2, 13.1)
+[node name="01_camera_cut" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.35, 12.6)
 script = ExtResource("move")
 Act = 8
-Distance = 4.2
-Pitch = 8
+Distance = 7.4
+Pitch = 5
 
-[node name="02_soldier_1_face" type="Marker3D" parent="Rescue/call"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 2
-At = 0.1
-Toward = &"captain"
-
-[node name="03_captain_face" type="Marker3D" parent="Rescue/call"]
+[node name="02_captain_face" type="Marker3D" parent="Rescue/bind"]
 script = ExtResource("move")
 Actor = &"captain"
 Act = 2
-At = 0.3
-Toward = &"soldier_1"
+At = 0.1
+Toward = &"player"
+
+[node name="03_camera_cut" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 4.25, 13.15)
+script = ExtResource("move")
+Act = 8
+Distance = 5.4
+Pitch = 6
+At = 1.2
+
+[node name="04_lead_stand" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.23, 3.5, 13.15)
+script = ExtResource("move")
+Actor = &"lead"
+At = 1.2
+
+[node name="05_lead_pose" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"lead"
+Act = 10
+At = 1.22
+Clip = &"wait"
+
+[node name="06_captain_go" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.11, 3.5, 12.6)
+script = ExtResource("move")
+Actor = &"captain"
+Act = 1
+At = 1.3
+Speed = 1.08
+Toward = &"lead"
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="07_kneel_hide" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"kneel"
+Act = 12
+At = 1.25
+
+[node name="08_camera_cut" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 4.1, 13.5)
+script = ExtResource("move")
+Act = 8
+Distance = 5.7
+Pitch = 7
+At = 2.5
+
+[node name="09_kneel_stand" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.25, 3.5, 13.5)
+script = ExtResource("move")
+Actor = &"kneel"
+At = 2.5
+
+[node name="10_kneel_pose" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"kneel"
+Act = 10
+At = 2.52
+Clip = &"tie"
+
+[node name="11_camera_show" type="Marker3D" parent="Rescue/bind" node_paths=PackedStringArray("Thing")]
+script = ExtResource("move")
+Act = 19
+At = 2.5
+Thing = NodePath("../../bind/Pack")
+
+[node name="12_camera_cut" type="Marker3D" parent="Rescue/bind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.2, 13.1)
+script = ExtResource("move")
+Act = 8
+Distance = 7.9
+Pitch = 10
+At = 4.2
+
+[node name="13_kneel_pose" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"kneel"
+Act = 10
+At = 4.2
+Clip = &"back"
+Then = &"tied"
+
+[node name="14_captain_face" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 4.55
+Toward = &"player"
+
+[node name="15_captain_face" type="Marker3D" parent="Rescue/bind"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 5.4
+Toward = &"lead"
 
 [node name="look" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"look"
-Moves = [NodePath("01_friend_face"), NodePath("02_soldier_1_face"), NodePath("03_camera_cut"), NodePath("04_player_face")]
+Moves = [NodePath("01_captain_face"), NodePath("02_camera_cut")]
 
-[node name="01_friend_face" type="Marker3D" parent="Rescue/look"]
+[node name="01_captain_face" type="Marker3D" parent="Rescue/look"]
 script = ExtResource("move")
-Actor = &"friend"
+Actor = &"captain"
 Act = 2
-Toward = &"soldier_1"
+Toward = &"lead"
 
-[node name="02_soldier_1_face" type="Marker3D" parent="Rescue/look"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 2
-Toward = &"friend"
-
-[node name="03_camera_cut" type="Marker3D" parent="Rescue/look"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.85, 4.25, 13.2)
+[node name="02_camera_cut" type="Marker3D" parent="Rescue/look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1, 4.25, 13.15)
 script = ExtResource("move")
 Act = 8
-Distance = 3.5
+Distance = 5
 Pitch = 6
-PushIn = 0.1
-
-[node name="04_player_face" type="Marker3D" parent="Rescue/look"]
-script = ExtResource("move")
-Actor = &"player"
-Act = 2
-Toward = &"friend"
 
 [node name="verdict" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"verdict"
-Moves = [NodePath("01_camera_cut"), NodePath("02_captain_go")]
+Moves = [NodePath("01_captain_face"), NodePath("02_camera_cut")]
 
-[node name="01_camera_cut" type="Marker3D" parent="Rescue/verdict"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 4.45, 12.8)
-script = ExtResource("move")
-Act = 8
-Distance = 4.4
-Pitch = 3
-PushIn = 0.1
-
-[node name="02_captain_go" type="Marker3D" parent="Rescue/verdict"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.35, 3.5, 12.75)
+[node name="01_captain_face" type="Marker3D" parent="Rescue/verdict"]
 script = ExtResource("move")
 Actor = &"captain"
-Act = 1
-At = 0.1
-Speed = 1.08
-Toward = &"player"
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
+Act = 2
+Toward = &"lead"
+
+[node name="02_camera_cut" type="Marker3D" parent="Rescue/verdict"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 4.45, 12.8)
+script = ExtResource("move")
+Act = 8
+Distance = 5.4
+Pitch = 4
 
 [node name="packs" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"packs"
-Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_2_go"), NodePath("03_friend_go"), NodePath("04_soldier_1_go"), NodePath("05_soldier_1_go"), NodePath("06_player_face"), NodePath("07_camera_cut"), NodePath("08_bound_takeplace"), NodePath("09_bound_stand"), NodePath("10_bound_hide"), NodePath("11_soldier_1_hide"), NodePath("12_tie_stand"), NodePath("13_tie_pose"), NodePath("14_camera_sound"), NodePath("15_camera_show"), NodePath("16_bound_stand"), NodePath("17_soldier_1_stand"), NodePath("18_soldier_1_pose"), NodePath("19_tie_hide"), NodePath("20_camera_cut"), NodePath("21_soldier_1_face"), NodePath("22_soldier_1_pose"), NodePath("23_camera_clear")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_watch_halberd_go"), NodePath("03_camera_cut"), NodePath("04_kneel_hide"), NodePath("05_watch_halberd_hide"), NodePath("06_kneel_watch_stand"), NodePath("07_kneel_watch_pose"), NodePath("08_soldier_1_stand"), NodePath("09_soldier_1_pose"), NodePath("10_camera_clear"), NodePath("11_camera_cut"), NodePath("12_soldier_1_stand"), NodePath("13_soldier_1_go"), NodePath("14_captain_go"), NodePath("15_camera_cut"), NodePath("16_soldier_1_pose"), NodePath("17_soldier_1_pose"), NodePath("18_soldier_1_hide"), NodePath("19_captain_hide"), NodePath("20_hand_over_stand"), NodePath("21_hand_over_pose")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 4.25, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.2, 13.1)
 script = ExtResource("move")
 Act = 8
-Distance = 7.4
-Pitch = 12
+Distance = 8.3
+Pitch = 10
 
-[node name="02_soldier_2_go" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.89, 3.5, 13.15)
+[node name="02_watch_halberd_go" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 3.5, 13)
 script = ExtResource("move")
-Actor = &"soldier_2"
+Actor = &"watch_halberd"
 Act = 1
-At = 0.1
-Speed = 0.98
-Toward = &"friend"
+Speed = 1.13
+Toward = &"player"
 Clip = &"walk"
 
-[node name="03_friend_go" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.25, 3.5, 13.15)
-script = ExtResource("move")
-Actor = &"friend"
-Act = 1
-At = 0.3
-Speed = 0.62
-ClipSpeed = 0.62
-Toward = &"player"
-Clip = &"walk_hold_arm"
-Then = &"hold_arm"
-
-[node name="04_soldier_1_go" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 3.5, 12.6)
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-Speed = 0.98
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="05_soldier_1_go" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-At = 0.95
-Speed = 0.98
-Toward = &"player"
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="06_player_face" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"player"
-Act = 2
-At = 0.6
-Toward = &"friend"
-
-[node name="07_camera_cut" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.77, 4.28, 13.5)
+[node name="03_camera_cut" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 4.2, 13.5)
 script = ExtResource("move")
 Act = 8
-Distance = 4.1
-Pitch = 7
-PushIn = 0.06
-At = 2.05
-
-[node name="08_bound_takeplace" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"bound"
-Act = 18
-At = 2.05
-Other = &"player"
-
-[node name="09_bound_stand" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.35, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"bound"
-At = 2.05
-
-[node name="10_bound_hide" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"bound"
-Act = 12
-At = 2.07
-
-[node name="11_soldier_1_hide" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 12
-At = 2.05
-
-[node name="12_tie_stand" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.67, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"tie"
-At = 2.05
-
-[node name="13_tie_pose" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"tie"
-Act = 10
-At = 2.07
-Clip = &"play"
-
-[node name="14_camera_sound" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Act = 15
-At = 2.79
-Clip = &"step_grass"
-
-[node name="15_camera_show" type="Marker3D" parent="Rescue/packs" node_paths=PackedStringArray("Thing")]
-script = ExtResource("move")
-Act = 19
-At = 2.05
-Thing = NodePath("../../packs/Packs")
-
-[node name="16_bound_stand" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.35, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"bound"
-At = 3.55
-
-[node name="17_soldier_1_stand" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.99, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"soldier_1"
-At = 3.55
-
-[node name="18_soldier_1_pose" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 10
-At = 3.55
-Clip = &"stand_sheathed"
-
-[node name="19_tie_hide" type="Marker3D" parent="Rescue/packs"]
-script = ExtResource("move")
-Actor = &"tie"
-Act = 12
-At = 3.55
-
-[node name="20_camera_cut" type="Marker3D" parent="Rescue/packs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 4.12, 13.3)
-script = ExtResource("move")
-Act = 8
-Distance = 5
+Distance = 5.8
 Pitch = 8
-PushIn = 0.05
-At = 3.9
+At = 1.4
 
-[node name="21_soldier_1_face" type="Marker3D" parent="Rescue/packs"]
+[node name="04_kneel_hide" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"kneel"
+Act = 12
+At = 1.4
+
+[node name="05_watch_halberd_hide" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"watch_halberd"
+Act = 12
+At = 1.4
+
+[node name="06_kneel_watch_stand" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.25, 3.5, 13.5)
+script = ExtResource("move")
+Actor = &"kneel_watch"
+At = 1.4
+
+[node name="07_kneel_watch_pose" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"kneel_watch"
+Act = 10
+At = 1.42
+Clip = &"take"
+Then = &"hold"
+
+[node name="08_soldier_1_stand" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.03, 3.5, 13.6)
 script = ExtResource("move")
 Actor = &"soldier_1"
-Act = 2
-At = 3.9
-Toward = &"friend"
+At = 1.4
 
-[node name="22_soldier_1_pose" type="Marker3D" parent="Rescue/packs"]
+[node name="09_soldier_1_pose" type="Marker3D" parent="Rescue/packs"]
 script = ExtResource("move")
 Actor = &"soldier_1"
 Act = 10
-At = 4.15
-Clip = &"search_pack"
+At = 1.5
+Clip = &"search_bag"
 
-[node name="23_camera_clear" type="Marker3D" parent="Rescue/packs" node_paths=PackedStringArray("Thing")]
+[node name="10_camera_clear" type="Marker3D" parent="Rescue/packs" node_paths=PackedStringArray("Thing")]
 script = ExtResource("move")
 Act = 20
-At = 5.15
-Thing = NodePath("../../packs/Packs/Map")
+At = 2.5
+Thing = NodePath("../../bind/Pack/Map")
+
+[node name="11_camera_cut" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1, 4.3, 13)
+script = ExtResource("move")
+Act = 8
+Distance = 5.2
+Pitch = 5
+At = 4.7
+
+[node name="12_soldier_1_stand" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.6, 3.5, 12.85)
+script = ExtResource("move")
+Actor = &"soldier_1"
+At = 4.7
+
+[node name="13_soldier_1_go" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.11, 3.5, 12.85)
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 1
+At = 4.75
+Speed = 0.98
+Toward = &"captain"
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="14_captain_go" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.11, 3.5, 12.85)
+script = ExtResource("move")
+Actor = &"captain"
+Act = 1
+At = 4.9
+Speed = 1.08
+Toward = &"soldier_1"
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="15_camera_cut" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 4.25, 13)
+script = ExtResource("move")
+Act = 8
+Distance = 6.8
+Pitch = 8
+At = 6
+
+[node name="16_soldier_1_pose" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 10
+At = 6.4
+Clip = &"show_dagger"
+
+[node name="17_soldier_1_pose" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 10
+At = 8.05
+Clip = &"show_map"
+
+[node name="18_soldier_1_hide" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 12
+At = 9.6
+
+[node name="19_captain_hide" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 12
+At = 9.6
+
+[node name="20_hand_over_stand" type="Marker3D" parent="Rescue/packs"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.59, 3.5, 12.85)
+script = ExtResource("move")
+Actor = &"hand_over"
+At = 9.6
+
+[node name="21_hand_over_pose" type="Marker3D" parent="Rescue/packs"]
+script = ExtResource("move")
+Actor = &"hand_over"
+Act = 10
+At = 9.62
+Clip = &"give"
 
 [node name="sentence" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"sentence"
-Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_1_pose"), NodePath("03_soldier_1_go"), NodePath("04_soldier_1_go")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_hand_over_hide"), NodePath("03_captain_stand"), NodePath("04_soldier_1_stand"), NodePath("05_soldier_1_go"), NodePath("06_camera_cut"), NodePath("07_captain_face"), NodePath("08_kneel_watch_hide"), NodePath("09_soldier_1_hide"), NodePath("10_hold_stand"), NodePath("11_hold_pose"), NodePath("12_watch_halberd_stand")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/sentence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.35, 4.45, 12.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.15, 4.35, 12.95)
 script = ExtResource("move")
 Act = 8
-Distance = 4
-Pitch = 3
-PushIn = 0.05
+Distance = 5.2
+Pitch = 5
 
-[node name="02_soldier_1_pose" type="Marker3D" parent="Rescue/sentence"]
+[node name="02_hand_over_hide" type="Marker3D" parent="Rescue/sentence"]
+script = ExtResource("move")
+Actor = &"hand_over"
+Act = 12
+
+[node name="03_captain_stand" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21.11, 3.5, 12.85)
+script = ExtResource("move")
+Actor = &"captain"
+
+[node name="04_soldier_1_stand" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20.11, 3.5, 12.85)
 script = ExtResource("move")
 Actor = &"soldier_1"
-Act = 10
-At = 0.3
-Clip = &"stand_sheathed"
 
-[node name="03_soldier_1_go" type="Marker3D" parent="Rescue/sentence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 3.5, 12.75)
+[node name="05_soldier_1_go" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 3.5, 12.9)
 script = ExtResource("move")
 Actor = &"soldier_1"
 Act = 1
-At = 0.5
+At = 0.02
 Speed = 0.98
 Clip = &"walk_sheathed"
 Then = &"stand_sheathed"
 
-[node name="04_soldier_1_go" type="Marker3D" parent="Rescue/sentence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.99, 3.5, 13.5)
+[node name="06_camera_cut" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 4.2, 13.1)
 script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-At = 1.6
-Speed = 0.98
+Act = 8
+Distance = 8.2
+Pitch = 10
+At = 2.4
+
+[node name="07_captain_face" type="Marker3D" parent="Rescue/sentence"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 2.4
 Toward = &"player"
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
+
+[node name="08_kneel_watch_hide" type="Marker3D" parent="Rescue/sentence"]
+script = ExtResource("move")
+Actor = &"kneel_watch"
+Act = 12
+At = 2.4
+
+[node name="09_soldier_1_hide" type="Marker3D" parent="Rescue/sentence"]
+script = ExtResource("move")
+Actor = &"soldier_1"
+Act = 12
+At = 2.4
+
+[node name="10_hold_stand" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.25, 3.5, 13.5)
+script = ExtResource("move")
+Actor = &"hold"
+At = 2.4
+
+[node name="11_hold_pose" type="Marker3D" parent="Rescue/sentence"]
+script = ExtResource("move")
+Actor = &"hold"
+Act = 10
+At = 2.42
+Clip = &"hold"
+
+[node name="12_watch_halberd_stand" type="Marker3D" parent="Rescue/sentence"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.1, 3.5, 11.9)
+script = ExtResource("move")
+Actor = &"watch_halberd"
+At = 2.4
 
 [node name="resist" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"resist"
-Moves = [NodePath("01_camera_cut"), NodePath("02_camera_clear"), NodePath("03_camera_show"), NodePath("04_friend_stand"), NodePath("05_soldier_2_hide"), NodePath("06_lead_stand"), NodePath("07_lead_pose"), NodePath("08_bound_stand"), NodePath("09_soldier_1_stand"), NodePath("10_soldier_1_pose"), NodePath("11_hold_stand"), NodePath("12_hold_pose"), NodePath("13_player_hide"), NodePath("14_soldier_1_hide"), NodePath("15_camera_sound"), NodePath("16_bound_stand"), NodePath("17_soldier_1_stand"), NodePath("18_soldier_1_pose"), NodePath("19_hold_hide")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_soldier_1_hide"), NodePath("03_kneel_watch_hide"), NodePath("04_hold_stand"), NodePath("05_captain_back"), NodePath("06_lead_stand"), NodePath("07_lead_pose"), NodePath("08_lead_go"), NodePath("09_hold_pose"), NodePath("10_watch_halberd_stand")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.35, 4.25, 13.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 4.25, 13.3)
 script = ExtResource("move")
 Act = 8
-Distance = 5.6
+Distance = 8.2
 Pitch = 9
-PushIn = 0.05
 
-[node name="02_camera_clear" type="Marker3D" parent="Rescue/resist" node_paths=PackedStringArray("Thing")]
+[node name="02_soldier_1_hide" type="Marker3D" parent="Rescue/resist"]
 script = ExtResource("move")
-Act = 20
-Thing = NodePath("../../packs/Packs")
-
-[node name="03_camera_show" type="Marker3D" parent="Rescue/resist" node_paths=PackedStringArray("Thing")]
-script = ExtResource("move")
-Act = 19
-Thing = NodePath("../../resist/PackBySoldier")
-
-[node name="04_friend_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3.5, 13)
-script = ExtResource("move")
-Actor = &"friend"
-
-[node name="05_soldier_2_hide" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Actor = &"soldier_2"
+Actor = &"soldier_1"
 Act = 12
 
+[node name="03_kneel_watch_hide" type="Marker3D" parent="Rescue/resist"]
+script = ExtResource("move")
+Actor = &"kneel_watch"
+Act = 12
+
+[node name="04_hold_stand" type="Marker3D" parent="Rescue/resist"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.25, 3.5, 13.5)
+script = ExtResource("move")
+Actor = &"hold"
+
+[node name="05_captain_back" type="Marker3D" parent="Rescue/resist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 3.5, 12)
+script = ExtResource("move")
+Actor = &"captain"
+Act = 9
+Speed = 0.9
+ClipSpeed = 1.08
+Eases = 0.2
+Toward = &"player"
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
 [node name="06_lead_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.41, 3.5, 13.15)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.23, 3.5, 13.15)
 script = ExtResource("move")
 Actor = &"lead"
 
@@ -1019,221 +1123,266 @@ Actor = &"lead"
 script = ExtResource("move")
 Actor = &"lead"
 Act = 10
-Clip = &"take"
+At = 0.02
+Clip = &"pull"
 
-[node name="08_bound_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.35, 3.5, 13.5)
+[node name="08_lead_go" type="Marker3D" parent="Rescue/resist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.83, 3.5, 13.15)
 script = ExtResource("move")
-Actor = &"bound"
+Actor = &"lead"
+Act = 1
+At = 0.02
+Speed = 0.45
+Clip = &"pull"
+Then = &"tug"
 
-[node name="09_soldier_1_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.99, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"soldier_1"
-
-[node name="10_soldier_1_pose" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 10
-Clip = &"stand_sheathed"
-
-[node name="11_hold_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.27, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"hold"
-At = 0.9
-
-[node name="12_hold_pose" type="Marker3D" parent="Rescue/resist"]
+[node name="09_hold_pose" type="Marker3D" parent="Rescue/resist"]
 script = ExtResource("move")
 Actor = &"hold"
 Act = 10
-At = 0.92
-Clip = &"play"
+At = 0.2
+Clip = &"strain"
+Then = &"struggle"
 
-[node name="13_player_hide" type="Marker3D" parent="Rescue/resist"]
+[node name="10_watch_halberd_stand" type="Marker3D" parent="Rescue/resist"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.1, 3.5, 11.9)
 script = ExtResource("move")
-Actor = &"player"
-Act = 12
-At = 0.9
-
-[node name="14_soldier_1_hide" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 12
-At = 0.9
-
-[node name="15_camera_sound" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Act = 15
-At = 1.11
-Clip = &"step_grass"
-
-[node name="16_bound_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.35, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"bound"
-At = 2.08
-
-[node name="17_soldier_1_stand" type="Marker3D" parent="Rescue/resist"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.99, 3.5, 13.5)
-script = ExtResource("move")
-Actor = &"soldier_1"
-At = 2.08
-
-[node name="18_soldier_1_pose" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 10
-At = 2.08
-Clip = &"stand_sheathed"
-
-[node name="19_hold_hide" type="Marker3D" parent="Rescue/resist"]
-script = ExtResource("move")
-Actor = &"hold"
-Act = 12
-At = 2.08
+Actor = &"watch_halberd"
 
 [node name="peace" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"peace"
-Moves = [NodePath("01_camera_cut")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_lead_pose"), NodePath("03_hold_pose")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/peace"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.25, 4.3, 13.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55, 4.3, 13.15)
 script = ExtResource("move")
 Act = 8
-Distance = 4.7
+Distance = 5.5
 Pitch = 7
-PushIn = 0.06
+
+[node name="02_lead_pose" type="Marker3D" parent="Rescue/peace"]
+script = ExtResource("move")
+Actor = &"lead"
+Act = 10
+AfterLoop = true
+Clip = &"give_in"
+Then = &"given"
+
+[node name="03_hold_pose" type="Marker3D" parent="Rescue/peace"]
+script = ExtResource("move")
+Actor = &"hold"
+Act = 10
+AfterLoop = true
+Clip = &"sag"
+Then = &"hold"
 
 [node name="swear" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"swear"
-Moves = [NodePath("01_camera_cut"), NodePath("02_player_face"), NodePath("03_camera_clear"), NodePath("04_camera_show")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_hold_pose")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/swear"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 4.3, 13.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 4.3, 13.4)
 script = ExtResource("move")
 Act = 8
-Distance = 4.7
+Distance = 5.7
 Pitch = 7
-PushIn = 0.06
 
-[node name="02_player_face" type="Marker3D" parent="Rescue/swear"]
+[node name="02_hold_pose" type="Marker3D" parent="Rescue/swear"]
 script = ExtResource("move")
-Actor = &"player"
-Act = 2
-Toward = &"lead"
-
-[node name="03_camera_clear" type="Marker3D" parent="Rescue/swear" node_paths=PackedStringArray("Thing")]
-script = ExtResource("move")
-Act = 20
-At = 0.5
-Thing = NodePath("../../resist/PackBySoldier")
-
-[node name="04_camera_show" type="Marker3D" parent="Rescue/swear" node_paths=PackedStringArray("Thing")]
-script = ExtResource("move")
-Act = 19
-At = 0.5
-Thing = NodePath("../../../HeldPack")
+Actor = &"hold"
+Act = 10
+Clip = &"hold"
 
 [node name="answer" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"answer"
-Moves = [NodePath("01_camera_cut"), NodePath("02_camera_clear"), NodePath("03_camera_show")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_camera_clear"), NodePath("03_camera_show"), NodePath("04_lead_stand"), NodePath("05_lead_pose"), NodePath("06_captain_face")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/answer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 4.25, 13.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 4.25, 13.15)
 script = ExtResource("move")
 Act = 8
-Distance = 4.6
+Distance = 5.4
 Pitch = 7
-PushIn = 0.05
 
 [node name="02_camera_clear" type="Marker3D" parent="Rescue/answer" node_paths=PackedStringArray("Thing")]
 script = ExtResource("move")
 Act = 20
-Thing = NodePath("../../resist/PackBySoldier")
+Thing = NodePath("../../bind/Pack")
 
 [node name="03_camera_show" type="Marker3D" parent="Rescue/answer" node_paths=PackedStringArray("Thing")]
 script = ExtResource("move")
 Act = 19
 Thing = NodePath("../../../HeldPack")
 
+[node name="04_lead_stand" type="Marker3D" parent="Rescue/answer"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.83, 3.5, 13.15)
+script = ExtResource("move")
+Actor = &"lead"
+
+[node name="05_lead_pose" type="Marker3D" parent="Rescue/answer"]
+script = ExtResource("move")
+Actor = &"lead"
+Act = 10
+At = 0.02
+Clip = &"wait"
+
+[node name="06_captain_face" type="Marker3D" parent="Rescue/answer"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 0.05
+Toward = &"lead"
+
 [node name="led_off" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
 script = ExtResource("step")
 Id = &"led_off"
-Moves = [NodePath("01_camera_cut"), NodePath("02_captain_go"), NodePath("03_soldier_1_go"), NodePath("04_player_go"), NodePath("05_player_go"), NodePath("06_soldier_1_go"), NodePath("07_lead_go")]
+Moves = [NodePath("01_camera_cut"), NodePath("02_hold_go"), NodePath("03_watch_halberd_go"), NodePath("04_lead_go"), NodePath("05_watch_axe_go"), NodePath("06_captain_face"), NodePath("07_captain_go")]
 
 [node name="01_camera_cut" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 4.5, 11.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 4.5, 11.6)
 script = ExtResource("move")
 Act = 8
-Distance = 13
+Distance = 16
 Pitch = 11
 
-[node name="02_captain_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3.5, 12.6)
+[node name="02_hold_go" type="Marker3D" parent="Rescue/led_off"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 3.5, 13.3)
 script = ExtResource("move")
-Actor = &"captain"
+Actor = &"hold"
 Act = 1
-At = 0.1
-Speed = 1.08
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="03_soldier_1_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.15, 3.5, 12.75)
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-At = 0.1
-Speed = 0.98
-Toward = &"player"
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="04_player_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 3.5, 13.4)
-script = ExtResource("move")
-Actor = &"player"
-Act = 1
-At = 0.5
-Speed = 0.67
-Toward = &"lead"
-
-[node name="05_player_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 3.5, 13.2)
-script = ExtResource("move")
-Actor = &"player"
-Act = 1
-At = 2.7
-Speed = 0.8
-
-[node name="06_soldier_1_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 3.5, 12.9)
-script = ExtResource("move")
-Actor = &"soldier_1"
-Act = 1
-At = 1.9
-Speed = 0.98
-Clip = &"walk_sheathed"
-Then = &"stand_sheathed"
-
-[node name="07_lead_go" type="Marker3D" parent="Rescue/led_off"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 3.5, 13)
-script = ExtResource("move")
-Actor = &"lead"
-Act = 1
-At = 2.7
+At = 0.2
 Speed = 0.8
 Clip = &"walk"
 
-[node name="Packs" parent="Rescue/packs" instance=ExtResource("player_pack")]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 20.32, 3.5, 13.42)
-visible = false
+[node name="03_watch_halberd_go" type="Marker3D" parent="Rescue/led_off"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.5, 12.4)
+script = ExtResource("move")
+Actor = &"watch_halberd"
+Act = 1
+At = 0.1
+Speed = 1.13
+Clip = &"walk"
 
-[node name="PackBySoldier" type="MeshInstance3D" parent="Rescue/resist"]
-transform = Transform3D(0.94, 0, -0.342, 0, 1, 0, 0.342, 0, 0.94, 22.35, 3.5, 13.3)
+[node name="04_lead_go" type="Marker3D" parent="Rescue/led_off"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 3.5, 13)
+script = ExtResource("move")
+Actor = &"lead"
+Act = 1
+At = 1.3
+Speed = 0.8
+Clip = &"walk"
+
+[node name="05_watch_axe_go" type="Marker3D" parent="Rescue/led_off"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 3.5, 12.4)
+script = ExtResource("move")
+Actor = &"watch_axe"
+Act = 1
+At = 2.8
+Speed = 0.89
+ClipSpeed = 0.89
+Eases = 0.2
+Clip = &"walk"
+
+[node name="06_captain_face" type="Marker3D" parent="Rescue/led_off"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 1.2
+Toward = &"lead"
+
+[node name="07_captain_go" type="Marker3D" parent="Rescue/led_off"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 3.5, 11.9)
+script = ExtResource("move")
+Actor = &"captain"
+Act = 1
+At = 9
+Speed = 0.9
+ClipSpeed = 1.08
+Eases = 0.2
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="led_off_turned" type="Node3D" parent="Rescue" node_paths=PackedStringArray("Moves")]
+script = ExtResource("step")
+Id = &"led_off_turned"
+Moves = [NodePath("01_camera_cut"), NodePath("02_watch_axe_go"), NodePath("03_lead_go"), NodePath("04_hold_go"), NodePath("05_watch_halberd_go"), NodePath("06_captain_face"), NodePath("07_captain_face"), NodePath("08_captain_go")]
+
+[node name="01_camera_cut" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 4.5, 11.6)
+script = ExtResource("move")
+Act = 8
+Distance = 16
+Pitch = 11
+
+[node name="02_watch_axe_go" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.5, 12.4)
+script = ExtResource("move")
+Actor = &"watch_axe"
+Act = 1
+At = 0.1
+Speed = 0.89
+ClipSpeed = 0.89
+Eases = 0.2
+Clip = &"walk"
+
+[node name="03_lead_go" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 3.5, 13)
+script = ExtResource("move")
+Actor = &"lead"
+Act = 1
+At = 0.2
+Speed = 0.8
+Clip = &"walk"
+
+[node name="04_hold_go" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.5, 13.3)
+script = ExtResource("move")
+Actor = &"hold"
+Act = 1
+At = 0.5
+Speed = 0.8
+Clip = &"walk"
+
+[node name="05_watch_halberd_go" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 12.4)
+script = ExtResource("move")
+Actor = &"watch_halberd"
+Act = 1
+At = 1.6
+Speed = 0.9
+ClipSpeed = 1.13
+Eases = 0.2
+Clip = &"walk"
+
+[node name="06_captain_face" type="Marker3D" parent="Rescue/led_off_turned"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 1.2
+Toward = &"lead"
+
+[node name="07_captain_face" type="Marker3D" parent="Rescue/led_off_turned"]
+script = ExtResource("move")
+Actor = &"captain"
+Act = 2
+At = 5
+Toward = &"hold"
+
+[node name="08_captain_go" type="Marker3D" parent="Rescue/led_off_turned"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 11.9)
+script = ExtResource("move")
+Actor = &"captain"
+Act = 1
+At = 9
+Speed = 0.9
+ClipSpeed = 1.08
+Eases = 0.2
+Clip = &"walk_sheathed"
+Then = &"stand_sheathed"
+
+[node name="Pack" parent="Rescue/bind" instance=ExtResource("player_pack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 3.5, 13.75)
 visible = false
-mesh = ExtResource("pack_mesh")

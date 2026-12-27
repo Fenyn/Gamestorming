@@ -50,6 +50,9 @@ internal sealed partial class OverrunPlan
     private readonly List<Undead> _undead = new();
     private readonly Undead? _biter;
     private readonly bool _paired;
+
+    /// <summary>How the fight stopped: on the hit of the biter's strike, with the Friend on the ground, and whether the camera comes from its picture.</summary>
+    private readonly bool _bitten, _friendFell, _joins;
     private Vector2 _player, _friend;
     private List<PlannedMove> _step;
 
@@ -99,6 +102,8 @@ internal sealed partial class OverrunPlan
         // The picture of the bite shows one body, so the one who wears it bites.
         if (_biter == null || !Fits(_biter)) _biter = _undead.Where(Fits).MinBy(u => u.At.DistanceTo(_friend)) ?? _biter ?? _undead.MinBy(u => u.At.DistanceTo(_friend));
         _paired = _biter != null && Fits(_biter);
+        _bitten = end.Bitten && end.Attacker >= 0 && end.Attacker < _undead.Count && _biter == _undead[end.Attacker] && Has(_biter.Frames, OverrunScene.Strikes);
+        (_friendFell, _joins) = (end.FriendFell, end.View != null);
         FriendFrames = friend;
         PlayerFrames = player;
         // The same end of a fight always gives the same scene.
@@ -129,8 +134,8 @@ internal sealed partial class OverrunPlan
                 if (!open.HasPoint(at) || !_clear(_friend, at) || !_clear(at, at - new Vector2(side * (FallAt - FriendAt), 0f))) continue;
                 var grip = at + new Vector2(side * PairGap, 0f);
                 float walk = at.DistanceTo(_friend);
-                float cost = 3f * walk + 1.5f * Mathf.Abs(dz) + 25f * WrongWay(walk) + 6f * Mathf.Max(0f, 0.3f + dx * side) + 0.5f * grip.DistanceTo(biter.At) + (dx * side > 0f ? 8f + 10f * dx * side : 0f)
-                    + (end.PlayerFell ? 0f : 3f * BacksFor(at, side)) + Crowds(at, grip, _player, 10f) + (Before(grip, _player, 1.7f) ? 12f : 0f) + 25f * Mathf.Max(0f, (grip.X - biter.At.X) * side) + _undead.Where(u => u != biter).Sum(u => Crowds(at, grip, u.At, 6f));
+                float cost = (Overlaps ? 6f : 3f) * walk + 1.5f * Mathf.Abs(dz) + 25f * WrongWay(walk) + 6f * Mathf.Max(0f, 0.3f + dx * side) + (Overlaps ? 6f : 0.5f) * grip.DistanceTo(biter.At) + (dx * side > 0f ? 8f + 10f * dx * side : 0f)
+                    + (end.PlayerFell ? 0f : 3f * BacksFor(at, side)) + Crowds(at, grip, _player, 10f) + (Before(grip, _player, 1.7f) ? 12f : 0f) + 25f * Mathf.Max(0f, (grip.X - biter.At.X) * side) + _undead.Where(u => u != biter).Sum(u => Crowds(at, grip, u.At, Overlaps ? 1f : 6f));
                 if (cost >= least) continue;
                 least = cost;
                 best = (at, side);
@@ -156,7 +161,7 @@ internal sealed partial class OverrunPlan
     private float PairGap => FriendAt - BiterAt;
 
     /// <summary>Metres past either end of the way the Friend goes in the bite at which the two do not hide the Player on the ground.</summary>
-    private const float PastFall = 0.9f, PastGrip = 1.5f;
+    private const float PastFall = 2.2f, PastGrip = 1.5f;
 
     /// <summary>1 where the Player is on the right of the way the Friend goes from <paramref name="bitten"/>, -1 on the left. The Player
     /// watches him, so a blow from behind fells the Player the other way.</summary>
@@ -182,7 +187,9 @@ internal sealed partial class OverrunPlan
         Stand(Friend, _friend, Facing(end.Friend));
         Stand(Player, _player, Facing(end.Player));
         if (end.PlayerFell) Do(Player, SceneAct.Lie);
+        if (_friendFell) Do(Friend, SceneAct.Lie);
         foreach (var one in _undead) Stand(one.Id, one.At, one.Facing != Vector2.Zero ? one.Facing : _friend - one.At);
+        if (_bitten) Do(_biter!.Id, SceneAct.Pose, clip: OverrunScene.Strikes, endsOn: _scene.StrikeLandsOn);
         var seen = new List<Vector2> { _friend, _player, FriendFalls };
         if (_biter != null) seen.Add(_biter.At);
         if (!end.PlayerFell) seen.Add(_player + new Vector2(Off(FriendFalls, _side) * (BacksFor(FriendFalls, _side) + 0.6f), 0f));

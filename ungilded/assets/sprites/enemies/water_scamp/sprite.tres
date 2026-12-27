@@ -180,6 +180,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["acid-breath"])
 Animation = &"squirt"
+ReleasePixel = Vector2i(69, 37)
 ImpactFrame = 2
 LeftPixels = 4
 
@@ -201,6 +202,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.017
+MouthPixel = Vector2i(69, 50)
+CastPixel = Vector2i(69, 50)
 FootMarginPixels = 4.0
 GroundAnchorX = 40.0
 FacesRight = true

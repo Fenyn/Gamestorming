@@ -954,6 +954,8 @@ _data = {
 
 [node name="DizzyingColors" type="Node3D" unique_id=1273531260 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_7bb42")
+Source = Vector3(0, 1.15, -1.5)
+Reach = 3
 Family = "dizzying-colors"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stars0"), NodePath("Effect/Stars1"), NodePath("Effect/Stars2"), NodePath("Effect/Stars3"), NodePath("Effect/Stars4"), NodePath("Effect/Stars5")])

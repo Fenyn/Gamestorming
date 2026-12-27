@@ -48,7 +48,7 @@ public partial class TerrainStage
 
     private void StartWoods(int margin)
     {
-        _woods = new WoodsBatch { Name = "Woods", Position = new Vector3(-margin, 0f, -margin) };
+        _woods = new WoodsBatch { Name = "Woods", Cut = _fader?.Cut, Position = new Vector3(-margin, 0f, -margin) };
         AddChild(_woods);
     }
 

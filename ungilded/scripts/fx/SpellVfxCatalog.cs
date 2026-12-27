@@ -99,6 +99,9 @@ public static partial class SpellVfxCatalog
     /// <summary>Every look one creature's hits can leave behind. creature is its slug and a colon.</summary>
     public static IEnumerable<string> ExtraFamilies(string creature) => ExtraLooks.Where(look => look.Key.StartsWith(creature)).Select(look => look.Value);
 
+    /// <summary>True for a spell that leaves the caster's mouth. The rest leave the hand.</summary>
+    public static bool FromMouth(string? spellId) => spellId is "breathe-fire" or "dragon-breath" or "vomit-swarm" or "haunting-hymn" or "cry-of-destruction";
+
     /// <summary>Effects for abilities that are not spells, by action id.</summary>
     public static string? AbilityFamily(string? actionId) => actionId switch
     {

@@ -580,6 +580,8 @@ _data = {
 
 [node name="FeatTapIntoBloodDemoralize" type="Node3D" unique_id=2016761568 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_gf88r")
+Source = Vector3(0, 1.2, 0)
+Reach = 4.6
 Family = "feat-tap-into-blood-demoralize"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Haze"), NodePath("Effect/Spit")])

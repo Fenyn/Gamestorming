@@ -16,6 +16,8 @@ var glows := 0
 var low := -INF
 var high := INF
 var lamps := []
+## The flat pieces laid on walls so far, see lift.
+var laid := []
 var xf := Transform3D.IDENTITY
 var rnd := RandomNumberGenerator.new()
 
@@ -35,6 +37,41 @@ func mesh(lit: Material, shining: Material) -> ArrayMesh:
 		m.surface_set_name(m.get_surface_count() - 1, "glow" if part[2] == shining else "solid")
 		m.surface_set_material(m.get_surface_count() - 1, part[2])
 	return m
+
+
+## How far a flat piece must come forward so that it does not lie in one plane with a piece it covers, which would flicker.
+## p: its corners, n: the way it faces. The later piece goes on top. Call it once for each piece.
+func lift(p: Array, n: Vector3) -> float:
+	var q := PackedVector3Array()
+	for c in p: q.append(xf * (c as Vector3))
+	var way := xf.basis * n
+	# In a leaning house the wall's own out is not square to the wall.
+	var face := (q[1] - q[0]).cross(q[2] - q[0]).normalized()
+	if face.dot(way) < 0.0: face = -face
+	var by := 0.0
+	var i := 0
+	while i < laid.size():
+		if laid[i][1].dot(face) > 0.9999 and absf((laid[i][0][0] - q[0]).dot(face)) < 0.0019 and covers(laid[i][0], q, face):
+			by += 0.002
+			for c in q.size(): q[c] += way * 0.002
+			i = -1
+		i += 1
+	laid.append([q, face])
+	return by
+
+
+## Whether two convex shapes in one plane overlap by more than 4 mm.
+static func covers(a: PackedVector3Array, b: PackedVector3Array, n: Vector3) -> bool:
+	for shape in [a, b]:
+		for i in shape.size():
+			var axis: Vector3 = (shape[(i + 1) % shape.size()] - shape[i]).cross(n).normalized()
+			var spans := [Vector2(INF, -INF), Vector2(INF, -INF)]
+			for k in 2:
+				for c in [a, b][k]:
+					var d: float = axis.dot(c)
+					spans[k] = Vector2(minf(spans[k].x, d), maxf(spans[k].y, d))
+			if minf(spans[0].y, spans[1].y) - maxf(spans[0].x, spans[1].x) < 0.004: return false
+	return true
 
 
 ## A flat convex shape. uv in pixels of the region. n says which side is the outside.

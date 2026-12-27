@@ -1404,6 +1404,8 @@ _data = {
 
 [node name="FeatLightOfTruth" type="Node3D" unique_id=737048738 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_jo1mw")
+Source = Vector3(0, 1.1, 0.05)
+Reach = 12
 Family = "feat-light-of-truth"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/EvenLit0/Motes0"), NodePath("Effect/EvenLit1/Motes1"), NodePath("Effect/EvenLit2/Motes2"), NodePath("Effect/EvenLit3/Motes3"), NodePath("Effect/EvenLit4/Motes4"), NodePath("Effect/EvenLit5/Motes5"), NodePath("Effect/EvenLit6/Motes6"), NodePath("Effect/EvenLit7/Motes7"), NodePath("Effect/EvenLit8/Motes8")])

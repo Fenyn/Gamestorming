@@ -34,7 +34,7 @@ TAVERN = {
     ],
     # By day the household's things lie about.
     "items": [
-        ("loaf", "Bread", T, (6.9, 0.68, 2.3), 10), ("bowl_set", "Bowls", T, (8.1, 0.5, 4.75), 20), ("basket_a", "Basket", T, (8.5, 0.68, 2.25), 15), ("mug_a", "Mug", T, (7.5, 0.5, 4.9), 40), ("broom", "Broom", W, (0.12, 0, 3.6), 90, 9),
+        ("loaf", "Bread", T, (5.42, 0.68, 2.5), 10), ("bowl_set", "Bowls", T, (8.1, 0.5, 4.75), 20), ("basket_a", "Basket", T, (8.5, 0.68, 2.25), 15), ("mug_a", "Mug", T, (7.5, 0.5, 4.9), 40), ("broom", "Broom", W, (0.12, 0, 3.6), 90, 9),
         ("onion_string", "Onions", N, (9.0, 2.0, 0.12)), ("herb_bundle_a", "Herbs", N, (6.65, 2.0, 0.12)), ("sack_a", "Sack1", T, (0.4, 0, 6.0), 20), ("wood_stack", "Wood", T, (9.55, 0, 6.35), -90), ("ladle_bucket", "Bucket", T, (9.0, 0, 0.35), 30),
         ("rope_coil", "Rope", W, (0.02, 1.5, 6.6), 90), ("pegs_clothes", "Pegs", W, (0.02, 1.5, 3.7), 90), ("kettle", "Kettle", T, (5.2, 0.62, 0.45), 40),
     ],

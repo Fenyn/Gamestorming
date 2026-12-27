@@ -68,6 +68,9 @@ public partial class DialogueBox : CanvasLayer
     /// <summary>True while the caret that asks for a click shows.</summary>
     public bool ShowsAdvanceMark => _advanceMark.Visible;
 
+    /// <summary>The player asked to go on while the box waits for the staging before a line.</summary>
+    public event Action? PressedEarly;
+
     /// <summary>True when the current page's text fits the text area without clipping.</summary>
     public bool PageFits => PageOverflow <= 0f;
 
@@ -142,7 +145,12 @@ public partial class DialogueBox : CanvasLayer
     /// <summary>Complete the reveal of the current line, or advance past it when it is fully shown.</summary>
     public void Advance()
     {
-        if (!IsShowing || _lineDone == null) return;
+        if (!IsShowing) return;
+        if (_lineDone == null)
+        {
+            PressedEarly?.Invoke();
+            return;
+        }
         if (IsRevealing)
         {
             SetRevealed(_length);
@@ -169,7 +177,7 @@ public partial class DialogueBox : CanvasLayer
 
     public override void _Input(InputEvent @event)
     {
-        if (!IsShowing || !StoryInput.IsAdvanceKey(@event)) return;
+        if (!IsShowing || !StoryInput.IsAdvanceKey(@event) && (_root.Visible || !StoryInput.IsAdvanceClick(@event))) return;
         Advance();
         GetViewport().SetInputAsHandled();
     }

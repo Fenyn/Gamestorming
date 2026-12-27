@@ -152,6 +152,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["devastating-blast"])
 Animation = &"blast"
+ReleasePixel = Vector2i(139, 72)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_reins"]
@@ -170,6 +171,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0186
+MouthPixel = Vector2i(92, 74)
 FootMarginPixels = 6.0
 GroundAnchorX = 85.0
 FacesRight = true

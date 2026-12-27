@@ -5,18 +5,19 @@
 ; after him. If the Player still stood, another one knocks the Player down. The view cuts close: it takes hold of the Friend, bites his
 ; arm, and he falls. The lantern drops. The view cuts to the Player on the ground.
 ; Between l01 and l02: three soldiers run in from the left, up the road, and cut down the undead one after another. The Captain takes the
-; one over the Friend. The red-haired soldier is The Guard. The Player gets up and goes to the Friend, who is on the ground, awake.
+; one over the Friend. The red-haired soldier is The Guard. The Player stays on the ground with the arm out, the Friend lies awake.
 ; The scene sets the length of both steps itself; the Seconds below serve only if it can't.
-; Between l03 and l04: The Guard wipes the blade and puts it away. The Friend gets to his feet and holds his arm. The Captain sheathes too.
-; Between l04 and l05: The Guard walks over to the Friend, the other soldier, who never speaks, closes in behind.
-; Between l05 and l06: the boys look at each other. Neither answers.
-; Between l06 and l07: The Guard calls the Captain. Between l07 and l08: close on the arm.
-; Between l09 and l10: The Guard goes round to the Player's pack, kneels, searches it and holds up what was in it.
-; During l11: the Player's hands are tied out of the picture, and The Guard steps between the boys.
-; Between l11 and l12: the Player starts toward the Friend and The Guard pushes him back.
-; As l12 starts the other soldier puts the blade away and lays a hand on the Friend. It stays there until they go.
-; After l15: the Captain, the bound Player with The Guard, then the Friend with the other soldier go left to the road. Each boy looks back
-; once. The empty swing and the lantern on the grass stay in the picture, then it fades. The boys are split up for good.
+; Between l03 and l04: the Captain comes in between the boys. The Guard cleans the blade, goes round behind the Player and has him up on his knees.
+; Between l04 and l05: the other soldier, who never speaks, helps the Friend up and keeps hold of him.
+; Between l05 and l06: the boys do not answer.
+; Between l06 and l07: the Friend and his soldier hear the order. The Guard ties the Player's hands. Then she goes round behind him and
+; calls the Captain. Between l07 and l08: close on the arm. Between l08 and l09: the Captain judges the wound.
+; Between l09 and l10: a third soldier takes hold of the Player, and The Guard goes through the Player's pack.
+; During l10: the Captain turns to her, she holds up the dagger and the map and hands both to the Captain.
+; Between l10 and l11: the Player is on his feet and The Guard has him by the arm.
+; Between l11 and l12: the other soldier hauls the Friend away to the right, and the Player strains after him. In l13 both give in.
+; After l15: all go left to the road, one soldier in front, the Player with The Guard, the Friend with his soldier, another soldier, the Captain last. The
+; empty swing and the lantern on the grass stay in the picture, then it fades. The boys are split up for good.
 
 [ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
@@ -39,7 +40,7 @@ Wait = true
 [sub_resource type="Resource" id="c_captain"]
 script = ExtResource("step")
 Step = &"captain"
-Seconds = 4.4
+Seconds = 5.4
 Wait = true
 
 [sub_resource type="Resource" id="v_captain"]
@@ -50,7 +51,7 @@ Actor = &"captain"
 [sub_resource type="Resource" id="c_arm"]
 script = ExtResource("step")
 Step = &"arm"
-Seconds = 2.0
+Seconds = 2.6
 Wait = true
 
 [sub_resource type="Resource" id="c_doubt"]
@@ -59,10 +60,10 @@ Step = &"doubt"
 Seconds = 2.3
 Wait = true
 
-[sub_resource type="Resource" id="c_call"]
+[sub_resource type="Resource" id="c_bind"]
 script = ExtResource("step")
-Step = &"call"
-Seconds = 0.7
+Step = &"bind"
+Seconds = 4.9
 Wait = true
 
 [sub_resource type="Resource" id="v_one"]
@@ -79,13 +80,13 @@ Wait = true
 [sub_resource type="Resource" id="c_packs"]
 script = ExtResource("step")
 Step = &"packs"
-Seconds = 6.2
+Seconds = 5
 Wait = true
 
 [sub_resource type="Resource" id="c_resist"]
 script = ExtResource("step")
 Step = &"resist"
-Seconds = 1.3
+Seconds = 0.6
 Wait = true
 
 [sub_resource type="Resource" id="c_verdict"]
@@ -158,7 +159,7 @@ Text = "Aurenthal, then. By the Royal Codes, you stand in breach of the Closing.
 
 [sub_resource type="Resource" id="l07"]
 script = ExtResource("2_line")
-StageCues = Array[ExtResource("cue")]([SubResource("c_call"), SubResource("v_one")])
+StageCues = Array[ExtResource("cue")]([SubResource("c_bind"), SubResource("v_one")])
 Speaker = "The Guard"
 Text = "Sir! A moment! Look at the boy's arm."
 

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; The thread of smoke over a candle. The look puts it at the tip of a flame; the instance parameter flame is the number of its flame. Written by tools/vfx/living_room/build.py.
+
+[ext_resource type="Material" path="res://assets/fx/living/smoke.tres" id="smoke"]
+
+[sub_resource type="QuadMesh" id="sheet"]
+size = Vector2(0.6, 0.85)
+center_offset = Vector3(0, 0.425, 0)
+
+[node name="SmokeWisp" type="MeshInstance3D"]
+material_override = ExtResource("smoke")
+cast_shadow = 0
+mesh = SubResource("sheet")

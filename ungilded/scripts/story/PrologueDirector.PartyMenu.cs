@@ -21,6 +21,12 @@ public partial class PrologueDirector
     /// <summary>The badge that shows while a hero has a level waiting and the menu can open.</summary>
     [Export] public LevelBadge? LevelBadge { get; set; }
 
+    /// <summary>The map in the corner while the party is free on the field.</summary>
+    [Export] public Minimap? Minimap { get; set; }
+
+    /// <summary>The large map, which the party can open in the lower ward. Empty leaves its key alone.</summary>
+    [Export] public WardMap? WardMap { get; set; }
+
     private bool PartyMenuOpen => PartyMenu is { IsOpen: true };
 
     /// <summary>The heroes the menu shows. The scene's own runner carries them, also when a test wraps it.</summary>
@@ -32,10 +38,20 @@ public partial class PrologueDirector
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (e.IsActionPressed(InputNames.Map) && MappedField is { } field)
+        {
+            GetViewport().SetInputAsHandled();
+            WardMap!.Open(field);
+            return;
+        }
         if (!e.IsActionPressed(InputNames.UiCancel) || !CanOpenPartyMenu) return;
         GetViewport().SetInputAsHandled();
         OpenPartyMenu();
     }
+
+    /// <summary>The field while the large map can open over it: when the party menu can, in the lower ward.</summary>
+    private FieldSegment? MappedField =>
+        CanOpenPartyMenu && LiveField is FieldStage { Segment: { } ward } && WardMap?.Covers(ward) == true ? ward : null;
 
     public void OpenPartyMenu() => PartyMenu!.Open(PartySource!, HeldKeyItems(), canSave: SavesAnywhere);
 
@@ -48,6 +64,8 @@ public partial class PrologueDirector
     public override void _Process(double delta)
     {
         if (LevelBadge != null) LevelBadge.Visible = CanOpenPartyMenu && LevelWaits;
+        if (WardMap != null) WardMap.HintShown = MappedField != null;
+        Minimap?.Track(CanOpenPartyMenu ? (LiveField as FieldStage)?.Segment : null, delta);
     }
 
     /// <summary>Read from the played spots and gate lines, which a save already keeps.</summary>
@@ -67,6 +85,7 @@ public partial class PrologueDirector
     {
         if (PartyMenu == null) return;
         if (LevelBadge != null) LevelBadge.Clicked += () => { if (CanOpenPartyMenu) OpenPartyMenu(); };
+        if (WardMap != null) WardMap.Asked += () => { if (MappedField is { } field) WardMap.Open(field); };
         PartyMenu.PartyChanged += () => { if (LiveField != null) ShowParty(LiveField, false); };
         PartyMenu.SaveChosen += () => SaveMenu?.OpenToSave(StorySaves.SlotToSave());
         PartyMenu.QuitConfirmed += () => { if (TitleScenePath.Length > 0) GetTree().ChangeSceneToFile(TitleScenePath); };

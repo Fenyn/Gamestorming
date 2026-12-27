@@ -1,9 +1,10 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 ; The forest look by day, for the outer world before the swing. The sun stands in the south-west, as in the view of
 ; Aurenthal from the ridge (city.gd, sun). Swap it in outer_stage.tscn to change the time of day.
 
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="forest"]
+[ext_resource type="PackedScene" path="res://scenes/looks/meadow_dusk.tscn" id="later"]
 [ext_resource type="Shader" path="res://assets/shaders/post_grain_vignette.gdshader" id="post"]
 [ext_resource type="Script" path="res://scripts/props/OpenAirDressing.cs" id="dressing"]
 [ext_resource type="Script" path="res://scripts/props/DecorSprite.cs" id="sprite"]
@@ -70,10 +71,15 @@ script = ExtResource("sprite")
 Texture = ExtResource("fire_b")
 Size = 0.5
 
-[node name="MeadowDayLook" node_paths=PackedStringArray("Dressing") instance=ExtResource("forest")]
+[node name="MeadowDayLook" node_paths=PackedStringArray("Dressing", "KeyLight", "PostOverlay") instance=ExtResource("forest")]
 HaloDesaturate = 0.0
 HaloDarken = 0.0
 Dressing = NodePath("Dressing")
+LaterLook = ExtResource("later")
+KeyLight = NodePath("KeyLight")
+LanternKeyEnergy = 2.4
+FlightKeyEnergy = 2.4
+PostOverlay = NodePath("Post/Overlay")
 
 [node name="WorldEnvironment" parent="." index="0"]
 environment = SubResource("environment")

@@ -69,7 +69,7 @@ public partial class FieldSegment
         var all = LiveFigures.Where(f => f.ActorId == id).ToList();
         foreach (var figure in all) figure.Enter(seconds);
         // The view widens to whoever comes in.
-        if (_scene == null && Camera.DialogueFramed && all.Any(f => f.InFrame)) Camera.FrameDialogue(Figures().Concat(FiguresInFrame()).ToList());
+        if (_scene == null && !_talkView && Camera.DialogueFramed && all.Any(f => f.InFrame)) Camera.FrameDialogue(Figures().Concat(FiguresInFrame()).ToList());
         return all.Count > 0;
     }
 

@@ -15,8 +15,28 @@ public partial class TerrainStage
     /// ground (a dungeon-hosted fight) turns it off so the other scene's look applies.</summary>
     public void SetLookActive(bool active) => _look?.SetActive(active);
 
+    /// <summary>Draw this stage again as it was, after another one in the same world has been up: its look and its cut.</summary>
+    public void TakeBack()
+    {
+        SetLookActive(true);
+        _cutaway?.TakeBack();
+    }
+
     /// <summary>The <see cref="Looks"/> entry for the builds from now on, in place of the biome's own; empty for that one.</summary>
     public string LookId { get; set; } = "";
+
+    /// <summary>The time of day, 0 noon to 1 dusk, for a look that passes into a later one (<see cref="LookScene.LaterLook"/>).</summary>
+    public float DayShare
+    {
+        get => _dayShare;
+        set
+        {
+            _dayShare = value;
+            _look?.SetDay(value, fresh: false);
+        }
+    }
+
+    private float _dayShare;
 
     /// <summary>Instance the biome's lighting setup, reusing the current one when the biome maps to
     /// the same scene, and fit its fog to the board.</summary>
@@ -32,6 +52,7 @@ public partial class TerrainStage
             if (_look != null) AddChild(_look);
         }
         _look?.SetActive(true);
+        _look?.SetDay(_dayShare, fresh: true);
         _look?.FitBoard(width, height);
         if (Neighbours != null) _look?.HazeFrom(HazeBeginMetres, HazeEndMetres, HazeShare);
         // Board tile (0, 0) sits on this stage's own origin; the halo shading starts past the far edge.
@@ -52,7 +73,7 @@ public partial class TerrainStage
     }
 
     /// <summary>Fade <paramref name="tree"/>, which the host placed, out of the camera's way like the scattered ones.</summary>
-    public void FadeWithOthers(Props.TreeProp tree) => _fader?.Track(tree);
+    public void FadeWithOthers(Props.TreeProp tree) => _fader?.TrackPlaced(tree);
 
     /// <summary>World XZ of this stage's origin. The terrain shaders read world positions, while the
     /// board is built in stage space, so every world-space value the build hands a shader adds this.

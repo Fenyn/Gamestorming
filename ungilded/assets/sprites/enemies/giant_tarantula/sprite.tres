@@ -204,6 +204,7 @@ ImpactFrame = 5
 script = ExtResource("clip_script")
 Keys = Array[String](["hair-barrage"])
 Animation = &"blast"
+ReleasePixel = Vector2i(60, 75)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_walk"]

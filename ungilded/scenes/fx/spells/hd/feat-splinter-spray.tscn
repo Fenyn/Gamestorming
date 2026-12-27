@@ -2143,6 +2143,8 @@ _data = {
 
 [node name="FeatSplinterSpray" type="Node3D" unique_id=1492552124 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_5odjo")
+Source = Vector3(0, 0.6, -1.3)
+Reach = 3
 Family = "feat-splinter-spray"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Trail0"), NodePath("Effect/Trail1"), NodePath("Effect/Trail2"), NodePath("Effect/Bark"), NodePath("Effect/Shed")])

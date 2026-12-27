@@ -3,6 +3,19 @@
 [ext_resource type="Script" path="res://scripts/world/WardTalks.cs" id="1_talks"]
 [ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="2_entry"]
 [ext_resource type="Resource" path="res://assets/story/ward/mother_later.tres" id="mother_later"]
+[ext_resource type="Resource" path="res://assets/story/ward/ward_1_mother.tres" id="ward_1_mother"]
+
+[sub_resource type="Resource" id="first"]
+script = ExtResource("2_entry")
+Sequence = ExtResource("ward_1_mother")
+Marks = "ward_1_mother"
+Bars = true
+MeetAt = &"mother_side"
+LeadSeconds = 0.35
+
+[sub_resource type="Resource" id="silent"]
+script = ExtResource("2_entry")
+After = "ward_1_mother"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("2_entry")
@@ -11,4 +24,4 @@ Sequence = ExtResource("mother_later")
 
 [resource]
 script = ExtResource("1_talks")
-Entries = Array[ExtResource("2_entry")]([SubResource("e1")])
+Entries = Array[ExtResource("2_entry")]([SubResource("first"), SubResource("silent"), SubResource("e1")])

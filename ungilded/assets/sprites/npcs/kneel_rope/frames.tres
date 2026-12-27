@@ -1,0 +1,129 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_1.png" id="pull_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_2.png" id="pull_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_3.png" id="pull_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_4.png" id="pull_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_5.png" id="pull_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_6.png" id="pull_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_7.png" id="pull_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_8.png" id="pull_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_9.png" id="pull_up_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_10.png" id="pull_up_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_11.png" id="pull_up_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/pull_up_12.png" id="pull_up_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/free_1.png" id="free_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/free_2.png" id="free_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/free_3.png" id="free_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/free_4.png" id="free_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/free_5.png" id="free_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_1.png" id="tie_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_2.png" id="tie_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_3.png" id="tie_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_4.png" id="tie_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_5.png" id="tie_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_6.png" id="tie_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tie_7.png" id="tie_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_1.png" id="back_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_2.png" id="back_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_3.png" id="back_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_4.png" id="back_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_5.png" id="back_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_6.png" id="back_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_7.png" id="back_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_8.png" id="back_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_9.png" id="back_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_10.png" id="back_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_11.png" id="back_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_12.png" id="back_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_13.png" id="back_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_14.png" id="back_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_15.png" id="back_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_16.png" id="back_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_17.png" id="back_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/back_18.png" id="back_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tied_1.png" id="tied_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tied_2.png" id="tied_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tied_3.png" id="tied_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/tied_4.png" id="tied_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_1.png" id="press_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_2.png" id="press_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_3.png" id="press_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_4.png" id="press_down_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_5.png" id="press_down_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_6.png" id="press_down_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_7.png" id="press_down_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_8.png" id="press_down_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_9.png" id="press_down_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/press_down_10.png" id="press_down_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_1.png" id="let_go_kneeling_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_2.png" id="let_go_kneeling_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_3.png" id="let_go_kneeling_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_4.png" id="let_go_kneeling_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_5.png" id="let_go_kneeling_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/let_go_kneeling_6.png" id="let_go_kneeling_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_1.png" id="take_kneeling_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_2.png" id="take_kneeling_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_3.png" id="take_kneeling_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_4.png" id="take_kneeling_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_5.png" id="take_kneeling_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/take_kneeling_6.png" id="take_kneeling_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_1.png" id="haul_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_2.png" id="haul_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_3.png" id="haul_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_4.png" id="haul_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_5.png" id="haul_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_6.png" id="haul_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_7.png" id="haul_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_8.png" id="haul_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_9.png" id="haul_up_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_10.png" id="haul_up_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/kneel_rope/haul_up_11.png" id="haul_up_11"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.90, "texture": ExtResource("pull_up_1")}, {"duration": 0.80, "texture": ExtResource("pull_up_2")}, {"duration": 1.30, "texture": ExtResource("pull_up_3")}, {"duration": 0.90, "texture": ExtResource("pull_up_4")}, {"duration": 0.90, "texture": ExtResource("pull_up_5")}, {"duration": 1.00, "texture": ExtResource("pull_up_6")}, {"duration": 1.00, "texture": ExtResource("pull_up_7")}, {"duration": 0.90, "texture": ExtResource("pull_up_8")}, {"duration": 0.90, "texture": ExtResource("pull_up_9")}, {"duration": 0.80, "texture": ExtResource("pull_up_10")}, {"duration": 0.90, "texture": ExtResource("pull_up_11")}, {"duration": 1.20, "texture": ExtResource("pull_up_12")}],
+"loop": false,
+"name": &"pull_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 4.20, "texture": ExtResource("free_1")}, {"duration": 3.00, "texture": ExtResource("free_2")}, {"duration": 5.20, "texture": ExtResource("free_3")}, {"duration": 3.00, "texture": ExtResource("free_4")}, {"duration": 3.80, "texture": ExtResource("free_5")}],
+"loop": true,
+"name": &"free",
+"speed": 10.0
+}, {
+"frames": [{"duration": 2.60, "texture": ExtResource("tie_1")}, {"duration": 1.20, "texture": ExtResource("tie_2")}, {"duration": 1.10, "texture": ExtResource("tie_3")}, {"duration": 1.10, "texture": ExtResource("tie_4")}, {"duration": 0.90, "texture": ExtResource("tie_5")}, {"duration": 1.50, "texture": ExtResource("tie_6")}, {"duration": 1.60, "texture": ExtResource("tie_7")}],
+"loop": false,
+"name": &"tie",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("back_1")}, {"duration": 0.90, "texture": ExtResource("back_2")}, {"duration": 0.90, "texture": ExtResource("back_3")}, {"duration": 0.90, "texture": ExtResource("back_4")}, {"duration": 1.00, "texture": ExtResource("back_5")}, {"duration": 1.15, "texture": ExtResource("back_6")}, {"duration": 1.15, "texture": ExtResource("back_7")}, {"duration": 1.15, "texture": ExtResource("back_8")}, {"duration": 1.15, "texture": ExtResource("back_9")}, {"duration": 1.15, "texture": ExtResource("back_10")}, {"duration": 1.15, "texture": ExtResource("back_11")}, {"duration": 1.15, "texture": ExtResource("back_12")}, {"duration": 1.15, "texture": ExtResource("back_13")}, {"duration": 1.10, "texture": ExtResource("back_14")}, {"duration": 0.80, "texture": ExtResource("back_15")}, {"duration": 0.80, "texture": ExtResource("back_16")}, {"duration": 1.00, "texture": ExtResource("back_17")}, {"duration": 1.40, "texture": ExtResource("back_18")}],
+"loop": false,
+"name": &"back",
+"speed": 10.0
+}, {
+"frames": [{"duration": 5.20, "texture": ExtResource("tied_1")}, {"duration": 4.20, "texture": ExtResource("tied_2")}, {"duration": 5.60, "texture": ExtResource("tied_3")}, {"duration": 4.20, "texture": ExtResource("tied_4")}],
+"loop": true,
+"name": &"tied",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("press_down_1")}, {"duration": 0.80, "texture": ExtResource("press_down_2")}, {"duration": 1.10, "texture": ExtResource("press_down_3")}, {"duration": 1.00, "texture": ExtResource("press_down_4")}, {"duration": 0.90, "texture": ExtResource("press_down_5")}, {"duration": 1.00, "texture": ExtResource("press_down_6")}, {"duration": 0.90, "texture": ExtResource("press_down_7")}, {"duration": 1.00, "texture": ExtResource("press_down_8")}, {"duration": 0.90, "texture": ExtResource("press_down_9")}, {"duration": 1.40, "texture": ExtResource("press_down_10")}],
+"loop": false,
+"name": &"press_down",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.10, "texture": ExtResource("let_go_kneeling_1")}, {"duration": 0.80, "texture": ExtResource("let_go_kneeling_2")}, {"duration": 0.80, "texture": ExtResource("let_go_kneeling_3")}, {"duration": 0.80, "texture": ExtResource("let_go_kneeling_4")}, {"duration": 0.80, "texture": ExtResource("let_go_kneeling_5")}, {"duration": 1.70, "texture": ExtResource("let_go_kneeling_6")}],
+"loop": false,
+"name": &"let_go_kneeling",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("take_kneeling_1")}, {"duration": 0.70, "texture": ExtResource("take_kneeling_2")}, {"duration": 0.80, "texture": ExtResource("take_kneeling_3")}, {"duration": 0.80, "texture": ExtResource("take_kneeling_4")}, {"duration": 0.80, "texture": ExtResource("take_kneeling_5")}, {"duration": 1.50, "texture": ExtResource("take_kneeling_6")}],
+"loop": false,
+"name": &"take_kneeling",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("haul_up_1")}, {"duration": 0.80, "texture": ExtResource("haul_up_2")}, {"duration": 1.20, "texture": ExtResource("haul_up_3")}, {"duration": 0.90, "texture": ExtResource("haul_up_4")}, {"duration": 0.90, "texture": ExtResource("haul_up_5")}, {"duration": 0.90, "texture": ExtResource("haul_up_6")}, {"duration": 0.90, "texture": ExtResource("haul_up_7")}, {"duration": 1.00, "texture": ExtResource("haul_up_8")}, {"duration": 1.00, "texture": ExtResource("haul_up_9")}, {"duration": 0.90, "texture": ExtResource("haul_up_10")}, {"duration": 1.50, "texture": ExtResource("haul_up_11")}],
+"loop": false,
+"name": &"haul_up",
+"speed": 10.0
+}]

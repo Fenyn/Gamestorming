@@ -39,6 +39,8 @@ public partial class BillboardSpriteAnimator
             _poseStays = false;
             if (_heldPose == value) return;
             _heldPose = value;
+            // The end of a held clip is not the end of the settling step before it.
+            if (!value.IsEmpty) _settles = false;
             if (!_isHero && _enemyDefinition != null && !Frozen && !_enemyActing) PlayEnemyAnimation(StanceClip(_enemyDefinition));
         }
     }

@@ -1305,6 +1305,8 @@ _data = {
 
 [node name="FeatTagTeam" type="Node3D" unique_id=1280246640 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_xoxq2")
+Source = Vector3(0, 0.95, 0)
+Reach = 6
 Family = "feat-tag-team"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/EvenDrip0/Blob0"), NodePath("Effect/EvenDrip0/Drops"), NodePath("Effect/EvenDrip1/Blob1"), NodePath("Effect/EvenDrip1/Drops"), NodePath("Effect/EvenDrip2/Blob2"), NodePath("Effect/EvenDrip2/Drops"), NodePath("Effect/EvenDrip3/Blob3"), NodePath("Effect/EvenDrip3/Drops"), NodePath("Effect/EvenDrip4/Blob4"), NodePath("Effect/EvenDrip4/Drops"), NodePath("Effect/EvenDrip5/Blob5"), NodePath("Effect/EvenDrip5/Drops")])

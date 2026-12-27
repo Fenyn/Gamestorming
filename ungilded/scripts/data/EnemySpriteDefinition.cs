@@ -179,6 +179,12 @@ public partial class EnemySpriteDefinition : Resource
     /// <summary>Whole-figure crop of the first idle frame for party chips. Empty uses the figure's
     /// opaque bounds.</summary>
     [Export] public Rect2I PortraitRect { get; set; }
+    /// <summary>The mouth in the first idle frame (from the top left, unflipped), where a breath or a shout leaves a body that
+    /// has no clip of its own for it. Zero uses a share of the body's height.</summary>
+    [Export] public Vector2I MouthPixel { get; set; }
+    /// <summary>The hand, staff or horn a spell leaves, in the first idle frame. Zero uses <see cref="HandPixels"/>, then a
+    /// share of the body's height.</summary>
+    [Export] public Vector2I CastPixel { get; set; }
     /// <summary>The free hand's pixel (from the top left, unflipped) in each frame of a clip, for a light
     /// the body carries. A clip left out has no hand of its own.</summary>
     [Export] public Godot.Collections.Dictionary<StringName, Vector2[]> HandPixels { get; set; } = new();

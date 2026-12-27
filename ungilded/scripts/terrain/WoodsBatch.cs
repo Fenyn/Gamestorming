@@ -23,6 +23,9 @@ public partial class WoodsBatch : Node3D
     private readonly Dictionary<(Mesh Mesh, Material? Skin, float Fill, float Ghost, float Shade, Vector2I Patch), List<Transform3D>> _places = new();
     private readonly List<MultiMeshInstance3D> _drawn = new();
 
+    /// <summary>The clean cut the trees wear, set before <see cref="Build"/>; while it is on, <see cref="KeepInView"/> has no part.</summary>
+    public TreeCut? Cut { get; set; }
+
     /// <summary>Stand one tree with its foot at <paramref name="at"/>. False for a kind that has no model.</summary>
     /// <param name="far">Take the model with fewer triangles, where the kind has one.</param>
     public bool Add(PackedScene scene, Vector3 at, float shade, bool far)
@@ -46,7 +49,7 @@ public partial class WoodsBatch : Node3D
         {
             var multi = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = key.Mesh, InstanceCount = places.Count };
             for (int i = 0; i < places.Count; i++) multi.SetInstanceTransform(i, places[i]);
-            var node = new MultiMeshInstance3D { Multimesh = multi, MaterialOverride = key.Skin };
+            var node = new MultiMeshInstance3D { Multimesh = multi, MaterialOverride = Cut?.Skin(key.Skin) ?? key.Skin };
             AddChild(node);
             node.SetInstanceShaderParameter("fill", key.Fill);
             node.SetInstanceShaderParameter("ghost", key.Ghost);
@@ -60,6 +63,7 @@ public partial class WoodsBatch : Node3D
     /// <summary>Thin the leaves that hide <paramref name="box"/> (world space) from the camera.</summary>
     public void KeepInView(Aabb box)
     {
+        if (Cut is { On: true }) return;
         foreach (var node in _drawn)
         {
             node.SetInstanceShaderParameter("box_min", box.Position);

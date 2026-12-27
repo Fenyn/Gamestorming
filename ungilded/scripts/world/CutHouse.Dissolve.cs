@@ -104,6 +104,9 @@ public partial class CutHouse
         KeepRooms();
     }
 
+    /// <summary>How far the first thing that goes, over the foot, has gone at a spot of the world: 0 it stands, 1 it is off.</summary>
+    public float GoneAt(Vector3 spot) => _parts.Count == 0 ? 0f : _parts[0].GoneAt(new Vector2(spot.X, spot.Z));
+
     private int LevelAt(float height)
     {
         if (height >= Size.Y) return Floors.Length;

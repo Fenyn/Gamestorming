@@ -379,17 +379,16 @@ rotation_degrees = Vector3(0, 90, 0)
 mesh = ExtResource("tavern_door")
 
 [node name="Bottle" type="MeshInstance3D" parent="Pieces"]
-position = Vector3(5.99, 0.68, 2.04)
+position = Vector3(6.2, 0.68, 2.34)
 mesh = ExtResource("bottle")
 
 [node name="CupFather" type="MeshInstance3D" parent="Pieces"]
-position = Vector3(6.05, 0.68, 2.19)
-rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(6.05, 0.68, 2.34)
 mesh = ExtResource("tankard")
 
 [node name="CupMagistrate" type="MeshInstance3D" parent="Pieces"]
-position = Vector3(6.02, 0.68, 2.33)
-rotation_degrees = Vector3(0, -90, 0)
+position = Vector3(5.91, 0.68, 2.34)
+rotation_degrees = Vector3(0, 180, 0)
 mesh = ExtResource("tankard")
 
 [node name="CupOne" type="MeshInstance3D" parent="Pieces"]

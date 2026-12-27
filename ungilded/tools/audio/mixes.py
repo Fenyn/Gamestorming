@@ -105,11 +105,23 @@ MIXES = {
     ]),
     "broom_a": dict(seconds=0.6, swell=True, hits=[("gear:arrow-feathers-01", -6, 0.55, 5000, 0.0, [(0.0, 0)])]),
     "broom_b": dict(seconds=0.75, swell=True, hits=[("gear:arrow-grab-from-quiver-05", -6, 0.8, 5000, 0.0, [(0.0, 0)])]),
+    # Boots go by outside a shut door: they come near, pass and fade.
+    "steps_outside": dict(seconds=3.7, hits=[
+        (f"kimpact:footstep_concrete_00{k % 5}", db, 0.78 + 0.03 * (k % 3), hz, 0.45, [(0.02 + 0.5 * k + (0.03 if k % 2 else 0), 0.0)])
+        for k, (db, hz) in enumerate(((-23, 380), (-17, 480), (-12, 620), (-9, 760), (-12, 620), (-18, 460), (-25, 340)))]),
     # A lock turns, then a heavy lid.
-    "strongbox": dict(seconds=2.0, hits=[
-        ("lock:UnlockDoor", -10, 0.8, 9000, 0.0, [(0.0, 0)]),
-        ("metal:metal_open_01", -6, 0.8, 6000, 0.1, [(0.65, 0)]),
-    ]),
+    # A brick drawn from its place, or pushed back.
+    "box_brick": dict(seconds=0.42, swell=True, hits=[("scrape:scrape-1", -8, 1.3, 2600, 0.0, [(0.0, 0)])]),
+    # A buckle knocked apart: the snap, and a dull thud under it.
+    "buckle_break": dict(seconds=0.75, hits=[
+        ("metal:wood_cracking_01", -9, 1.0, 9000, 0.0, [(0.0, 0)]), ("kimpact:impactPunch_heavy_001", -7, 0.6, 420, 0.0, [(0.0, 0)]), ("kimpact:impactSoft_heavy_002", -9, 0.55, 260, 0.05, [(0.01, 0)])]),
+    # The key goes in, then the bolt gives.
+    "box_unlock": dict(seconds=0.9, hits=[
+        ("obj:key_open_02", -12, 0.95, 6000, 0.0, [(0.0, 0)]), ("krpg:metalLatch", -9, 0.75, 4500, 0.05, [(0.42, 0)])]),
+    # A lid raised slowly on old hinges, and let down by hand.
+    "box_open": dict(seconds=1.1, hits=[("krpg:creak2", -10, 0.85, 2600, 0.05, [(0.0, 0)])]),
+    "box_shut": dict(seconds=0.6, hits=[
+        ("metal:wood_close_01", -9, 0.9, 1800, 0.05, [(0.0, 0)]), ("krpg:metalLatch", -22, 0.7, 3500, 0.0, [(0.03, 0)])]),
 }
 
 

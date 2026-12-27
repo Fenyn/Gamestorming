@@ -133,6 +133,7 @@ public partial class FieldSegment
             return;
         }
         var fight = roamer.Fight ?? FieldEncounter.Roll(roamer.ScreenId, roamer.Id, roamer.Table, State.SeedFor(roamer.ScreenId, roamer.Id));
+        fight = fight with { DayShare = DayShown };
         PendingFight = fight;
         _roamerOfFight[fight.Id] = roamer;
         GD.Print($"[FieldSegment] roamer {fight.Id} -> {string.Join(", ", fight.Creatures)} (seed {fight.Seed})");

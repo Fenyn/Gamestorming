@@ -39,8 +39,11 @@ public partial class StorySpot : Area3D
     /// <summary>Metres above the floor the key cue floats here, or 0 for the field's own height.</summary>
     [Export] public float CueHeight { get; set; }
 
-    /// <summary>What the key cue names beside the key, or empty for the key alone.</summary>
-    public string Use { get; set; } = "";
+    /// <summary>What the key does here, for the key cue. Empty: the word for its kind (<see cref="CueVerbs"/>).</summary>
+    [Export] public string Verb { get; set; } = "";
+
+    /// <summary>The models the key cue lights up. Empty: the field finds what stands here.</summary>
+    [Export] public GeometryInstance3D[] LitThings { get; set; } = Array.Empty<GeometryInstance3D>();
 
     /// <summary>The screen this spot belongs to, set by the host.</summary>
     public string ScreenId { get; set; } = "";

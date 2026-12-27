@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+; The buckle breaks: black in one frame, one blunt burst where the buckle was on screen, a snap over a thud. The burst is about
+; 0.6 times as long as the slash in execution_cut.tscn, and gone in 0.35 s. BlackCutCue plays it in ward_4_friend.tres.
+; Its pictures come from tools/vfx/buckle_blow/draw.py. Under the letterbox and the fade.
+
+[ext_resource type="Script" path="res://scripts/story/cutscene/BlackCut.cs" id="1_cut"]
+[ext_resource type="Texture2D" path="res://assets/fx/buckle_blow/blow.png" id="2_blow"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/mix_buckle_break_8.ogg" id="3_break"]
+
+[sub_resource type="Animation" id="strike"]
+resource_name = "strike"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cover/Mark/Blow:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.085, 0.12, 0.16, 0.205, 0.255, 0.305),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cover/Mark/Blow:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.065),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(5, 5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cover/Mark/Blow:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Break")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_break")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/3/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"strike": SubResource("strike")
+}
+
+[node name="BuckleCut" type="CanvasLayer" node_paths=PackedStringArray("Anim", "Cover", "Mark")]
+layer = 17
+script = ExtResource("1_cut")
+Anim = NodePath("Anim")
+Cover = NodePath("Cover")
+Hushes = false
+Mark = NodePath("Cover/Mark")
+
+[node name="Cover" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Mark" type="Node2D" parent="Cover"]
+position = Vector2(960, 500)
+
+[node name="Blow" type="Sprite2D" parent="Cover/Mark"]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("2_blow")
+hframes = 8
+
+[node name="Break" type="AudioStreamPlayer" parent="."]
+volume_db = -1.0
+bus = &"Effects"
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}

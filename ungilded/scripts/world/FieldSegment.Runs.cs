@@ -30,7 +30,7 @@ public partial class FieldSegment
     private int _later;
 
     /// <summary>True once nobody walks, no clip that ends is under way and no cue is still to come.</summary>
-    public bool Settled => _later == 0 && _arrivals.Count == 0 && _runs.Values.All(run => run.Loops && run.Next.Count == 0)
+    public bool Settled => _later == 0 && _pictureWaits.Count == 0 && _arrivals.Count == 0 && _runs.Values.All(run => run.Loops && run.Next.Count == 0)
         && !_people.Values.Any(person => IsInstanceValid(person) && person.OnWay);
 
     public bool HoldRun(StringName id, StringName[] clips, bool stays, Action then, int[]? leavesOn = null)
@@ -39,10 +39,10 @@ public partial class FieldSegment
         if (ActorOf(node)?.Sprite is not { } sprite) return false;
         var known = clips.Where(clip => sprite.PicturesIn(clip) > 0).ToList();
         if (known.Count == 0) return false;
-        ClipRun? run;
-        if (leavesOn is { Length: > 0 } && sprite.PicturesIn(sprite.HeldPose) > 0 && sprite.Pictures!.GetAnimationLoop(sprite.HeldPose))
+        bool queued = _runs.TryGetValue(node!, out var run) && run.Next.Count > 0 && sprite.HeldPose == run.Now;
+        if (!queued && leavesOn is { Length: > 0 } && sprite.PicturesIn(sprite.HeldPose) > 0 && sprite.Pictures!.GetAnimationLoop(sprite.HeldPose))
             _runs[node!] = run = new ClipRun { Now = sprite.HeldPose, Loops = true, LeavesOn = leavesOn };
-        else if (!_runs.TryGetValue(node!, out run) || run.Loops || sprite.HeldPose != run.Now)
+        else if (run == null || run.Loops && !(queued && leavesOn is { Length: > 0 }) || sprite.HeldPose != run.Now)
         {
             FinishWalk(node);
             _runs[node!] = run = new ClipRun();
@@ -50,6 +50,7 @@ public partial class FieldSegment
             known.RemoveAt(0);
         }
         foreach (var clip in known) run.Next.Enqueue(clip);
+        if (leavesOn is { Length: > 0 }) run.LeavesOn = leavesOn;
         run.Then.Add(then);
         run.Stays = stays;
         return true;

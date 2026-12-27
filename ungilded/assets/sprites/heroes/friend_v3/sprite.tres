@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=403 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=423 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_1.png" id="rest_1"]
@@ -402,6 +402,26 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_receive_5.png" id="bag_receive_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_receive_6.png" id="bag_receive_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_receive_7.png" id="bag_receive_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_1.png" id="easy_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_2.png" id="easy_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_3.png" id="easy_side_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_4.png" id="easy_side_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_5.png" id="easy_side_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_6.png" id="easy_side_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_7.png" id="easy_side_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_8.png" id="easy_side_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_9.png" id="easy_side_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/easy_side_10.png" id="easy_side_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_turn_1.png" id="bag_turn_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_turn_2.png" id="bag_turn_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_turn_3.png" id="bag_turn_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_turn_4.png" id="bag_turn_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_turn_5.png" id="bag_turn_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_1.png" id="bag_show_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_2.png" id="bag_show_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_3.png" id="bag_show_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_4.png" id="bag_show_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/bag_show_5.png" id="bag_show_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -1062,6 +1082,59 @@ animations = [{
 "loop": false,
 "name": &"bag_receive",
 "speed": 10.0
+}, {
+"frames": [
+{"duration": 2.00, "texture": ExtResource("easy_side_1")},
+{"duration": 2.00, "texture": ExtResource("easy_side_2")},
+{"duration": 2.00, "texture": ExtResource("easy_side_3")},
+{"duration": 2.00, "texture": ExtResource("easy_side_4")},
+{"duration": 2.00, "texture": ExtResource("easy_side_5")},
+{"duration": 2.00, "texture": ExtResource("easy_side_6")},
+{"duration": 2.00, "texture": ExtResource("easy_side_7")},
+{"duration": 2.00, "texture": ExtResource("easy_side_8")},
+{"duration": 2.00, "texture": ExtResource("easy_side_9")},
+{"duration": 2.00, "texture": ExtResource("easy_side_10")}
+],
+"loop": true,
+"name": &"easy_side",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.90, "texture": ExtResource("bag_turn_1")},
+{"duration": 1.30, "texture": ExtResource("bag_turn_2")},
+{"duration": 1.10, "texture": ExtResource("bag_turn_3")},
+{"duration": 1.30, "texture": ExtResource("bag_turn_4")},
+{"duration": 1.60, "texture": ExtResource("bag_turn_5")}
+],
+"loop": false,
+"name": &"bag_turn",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 4.20, "texture": ExtResource("bag_show_1")},
+{"duration": 4.20, "texture": ExtResource("bag_show_2")},
+{"duration": 2.60, "texture": ExtResource("bag_show_1")},
+{"duration": 1.60, "texture": ExtResource("bag_show_3")},
+{"duration": 1.50, "texture": ExtResource("bag_show_4")},
+{"duration": 1.10, "texture": ExtResource("bag_show_5")},
+{"duration": 1.30, "texture": ExtResource("bag_show_4")},
+{"duration": 1.10, "texture": ExtResource("bag_show_5")},
+{"duration": 4.20, "texture": ExtResource("bag_show_4")},
+{"duration": 1.40, "texture": ExtResource("bag_show_3")},
+{"duration": 4.20, "texture": ExtResource("bag_show_1")},
+{"duration": 4.20, "texture": ExtResource("bag_show_2")}
+],
+"loop": true,
+"name": &"bag_show",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 4.20, "texture": ExtResource("bag_show_1")},
+{"duration": 4.20, "texture": ExtResource("bag_show_2")}
+],
+"loop": true,
+"name": &"bag_held",
+"speed": 10.0
 }]
 
 [resource]
@@ -1086,6 +1159,8 @@ DownedAnimation = &"downed"
 DownedAwakeAnimation = &"awake"
 RiseAnimation = &"rise"
 PixelSize = 0.02
+MouthPixel = Vector2i(66, 55)
+CastPixel = Vector2i(75, 75)
 FootMarginPixels = 6.0
 GroundAnchorX = 52.0
 FacesRight = true

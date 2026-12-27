@@ -225,6 +225,7 @@ LeftPixels = 8
 script = ExtResource("clip_script")
 Keys = Array[String](["winter-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(143, 70)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_buck"]
@@ -246,6 +247,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(135, 69)
 FootMarginPixels = 4.0
 GroundAnchorX = 77.0
 FacesRight = true

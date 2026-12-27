@@ -85,7 +85,11 @@ public partial class FieldSegment
 
     private void KeepPartyInView()
     {
-        if (_leader == null || !OpenAir.Is(Biome()) || _viewKept.DistanceTo(_leader.GlobalPosition) < ClearViewStep) return;
+        if (_leader == null || !OpenAir.Is(Biome())) return;
+        var round = new Vector3(ClearViewMetres, 0f, ClearViewMetres);
+        Camera.KeepSharp = new Aabb(_leader.GlobalPosition - round, round * 2f);
+        Stage.SetTreeFigures(Figures());
+        if (Stage.KeepRoundInView(_leader.GlobalPosition, ClearViewMetres) || _viewKept.DistanceTo(_leader.GlobalPosition) < ClearViewStep) return;
         _viewKept = _leader.GlobalPosition;
         var half = new Vector3(ClearViewMetres, 0f, ClearViewMetres);
         Stage.KeepInView(new Aabb(_viewKept - half, half * 2f + Vector3.Up * ClearViewHeight));

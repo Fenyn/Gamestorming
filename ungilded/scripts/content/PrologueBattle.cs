@@ -46,6 +46,9 @@ public sealed record PrologueBattle
 
     /// <summary>The time of day (<see cref="CombatSetup.LookId"/>).</summary>
     public string LookId { get; init; } = "";
+
+    /// <summary>How far the day has passed (<see cref="CombatSetup.DayShare"/>).</summary>
+    public float DayShare { get; init; }
     public required IReadOnlyDictionary<string, PF2eVec> Anchors { get; init; }
     public required IReadOnlyList<PrologueSpawn> Enemies { get; init; }
 
@@ -80,8 +83,8 @@ public sealed record PrologueBattle
     {
         if (enemies.Count != Enemies.Count)
             throw new ArgumentException($"[PrologueBattle] {Id} expects {Enemies.Count} enemies, got {enemies.Count}.");
-        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, LookId = LookId, RngSeed = rngSeed,
-            MapKey = $"prologue/{Id}", Braziers = Braziers };
+        var setup = new CombatSetup { Layout = Layout, Halo = Halo, BiomeId = BiomeId, LookId = LookId, DayShare = DayShare, RngSeed = rngSeed,
+            MapKey = $"prologue/{Id}", Braziers = Braziers, KeepsBoardClear = World.OpenAir.Is(BiomeId) };
         setup.Party.Add((player, Anchor(PlayerAnchor)));
         setup.Party.Add((friend, Anchor(FriendAnchor)));
         for (int i = 0; i < enemies.Count; i++)

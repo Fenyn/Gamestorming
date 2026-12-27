@@ -260,6 +260,14 @@ public partial class SewerDressing
         return null;
     }
 
+    public override Node3D? ThingAt(Vector2I tile) => Site(tile, 0, ChestWhat) ?? WallPropBy(tile) ?? Site(tile, 1, SkeletonWhat);
+
+    public override Node3D? ClimbAt(Vector2I tile) => Site(tile, 0, "ladder", "stairs", "hatch");
+
+    private Node3D? Site(Vector2I tile, int reach, params string[] kinds) =>
+        _interactables.FirstOrDefault(site => kinds.Contains(site.What) && SewerSites.Chebyshev(site.Tile, tile) <= reach && site.Node.GetChildCount() > 0).Node;
+
+    private static readonly string SkeletonWhat = PropKind.Skeleton.ToString().ToLowerInvariant();
     private static readonly string SluiceWhat = PropKind.Sluice.ToString().ToLowerInvariant();
     private static readonly string SigilWhat = PropKind.Sigil.ToString().ToLowerInvariant();
 

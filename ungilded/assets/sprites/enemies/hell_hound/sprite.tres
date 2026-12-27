@@ -105,6 +105,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["hellfire-breath"])
 Animation = &"inhale"
+ReleasePixel = Vector2i(92, 41)
 ImpactFrame = 2
 
 [resource]

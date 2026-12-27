@@ -18,6 +18,9 @@ public partial class PlacedSound : Node3D
     /// <summary>Added to the loop, or to the bank's own loudness.</summary>
     [Export] public float VolumeDb { get; set; }
 
+    /// <summary>Added to <see cref="SoundName"/> while a talk or a menu is open.</summary>
+    [Export] public float TalkDb { get; set; }
+
     /// <summary>Full volume up to here.</summary>
     [Export] public float NearMetres { get; set; } = 2.5f;
 
@@ -101,7 +104,7 @@ public partial class PlacedSound : Node3D
 
     public void Play()
     {
-        if (Heard(out float quieter)) SoundBoard.Instance!.Play(SoundName, VolumeDb + quieter);
+        if (Heard(out float quieter)) SoundBoard.Instance!.Play(SoundName, VolumeDb + quieter + (Autoload.ModalStack.Instance?.IsOpen == true ? TalkDb : 0f));
     }
 
     private bool Heard(out float quieter)

@@ -456,6 +456,30 @@ func wanted(name: String) -> bool:
 			return Array(arg.get_slice("=", 1).split(",")).any(func(start: String) -> bool: return name.begins_with(start))
 	return true
 
+## Where a breath, ray or shout leaves its user: height, and metres from the near end of its area. The game moves that start to
+## the mouth or hand on screen (StockSpellFx.Source.cs). A shape that starts all over the body has no line here.
+const SOURCES: Dictionary = {"blizzard": Vector2(1.1, 0.3), "rime": Vector2(1.1, 0.3), "avalanche": Vector2(1.3, 0.2), "jet": Vector2(0.95, -0.35), "ruin": Vector2(1.1, 0.35), "dragonfire": Vector2(1.0, 0.3), "bat_flames": Vector2(1.0, 0.3), "spew": Vector2(1.15, 0.4), "splinters": Vector2(0.6, 0.2), "sandblast": Vector2(1.15, 0.3), "bristles": Vector2(0.8, 0.15), "pierce": Vector2(1.25, 0.3), "breath": Vector2(0.75, 0), "cloud_cut": Vector2(0.95, 0.2), "scree_spill": Vector2(0.85, 0.2), "acid_spit": Vector2(0.95, 0.2), "wing_dust": Vector2(0.85, 0.15), "prismfan": Vector2(1.15, 0), "galeway": Vector2(0.85, 0.2), "shout": Vector2(1.2, 0), "strand": Vector2(0.95, 0), "twin_beams": Vector2(1.05, 0.1), "truth_beam": Vector2(1.1, 0.05), "whirl_line": Vector2(0.95, 0), "boulder": Vector2(0.14, 1), "roar": Vector2(1.25, 0), "wail": Vector2(1.25, 0), "bellow": Vector2(1.25, 0), "jangle": Vector2(1.1, 0), "warble": Vector2(1.3, 0), "undertone": Vector2(1.0, 0), "lament": Vector2(1.3, 0), "raven_song": Vector2(1.1, 0), "ghost_lament": Vector2(1.2, 0), "pan_pipes": Vector2(1.2, 0), "stare": Vector2(1.4, 0)}
+const SHOUT_REACH: float = 4.6
+## Shapes whose drawn wind lines open out from the mouth or hand.
+const GATHERED: Array = ["blizzard", "rime", "sandblast", "galeway"]
+const BOULDER_REACH: float = 6.0
+const BOULDER_CLEARANCE: float = 0.9
+
+static func source_of(look: Dictionary, weight: Dictionary) -> void:
+	if not SOURCES.has(look["shape"]):
+		return
+	var start: Vector2 = SOURCES[look["shape"]]
+	var area: float = look.get("area", 0.0)
+	var length: float = look.get("length", 0.0)
+	var centred: bool = String(look.get("footprint", "")).begins_with("cone") or look["shape"] == "galeway"
+	weight["source"] = Vector3(0, start.x, start.y - (area if centred else 0.0))
+	weight["reach"] = area * 2.0 if centred else length if length > 0.0 else area if area > 0.0 else SHOUT_REACH
+	if look["shape"] in GATHERED:
+		weight["gather"] = minf(1.5, weight["reach"] * 0.25)
+	if look["shape"] == "boulder":
+		weight["reach"] = BOULDER_REACH
+		weight["clearance"] = BOULDER_CLEARANCE
+
 func save_look(name: String, look: Dictionary) -> void:
 	if not wanted(name):
 		return
@@ -467,6 +491,7 @@ func save_look(name: String, look: Dictionary) -> void:
 		tint.a = weight["flash"]
 		weight["flash"] = tint
 	weight["toward_viewer"] = Shapes.faces_viewer(look["shape"])
+	source_of(look, weight)
 	save_effect(name, kit, float(SECONDS.get(look["shape"], 1.95)), weight)
 
 ## A line becomes {material, shape, parts, icon, area}. A cone is always a breath; a line spell runs its length.
@@ -642,6 +667,10 @@ func save_effect(name: String, kit: Kit, seconds: float, own_weight: Dictionary 
 	wrapper.set("Vanish", weight.get("vanish", 0.0))
 	wrapper.set("Veil", weight.get("veil", 0.0))
 	wrapper.set("TowardViewer", weight.get("toward_viewer", false))
+	wrapper.set("Source", weight.get("source", Vector3.ZERO))
+	wrapper.set("Reach", weight.get("reach", 1.0))
+	wrapper.set("Clearance", weight.get("clearance", 0.0))
+	wrapper.set("Gather", weight.get("gather", 0.0))
 	var effect: Node3D = kit.finish()
 	wrapper.add_child(effect)
 	own(effect, wrapper)

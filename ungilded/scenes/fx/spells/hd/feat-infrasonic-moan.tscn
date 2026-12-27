@@ -1077,6 +1077,8 @@ _data = {
 
 [node name="FeatInfrasonicMoan" type="Node3D" unique_id=1834765166 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_xti1a")
+Source = Vector3(0, 1, 0)
+Reach = 6.5
 Family = "feat-infrasonic-moan"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Tremble0"), NodePath("Effect/Tremble1"), NodePath("Effect/Tremble2"), NodePath("Effect/Tremble3"), NodePath("Effect/Tremble4"), NodePath("Effect/Dust")])

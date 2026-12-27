@@ -573,6 +573,8 @@ _data = {
 
 [node name="ElementalAnnihilationWave" type="Node3D" unique_id=1102381018 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_kv6sg")
+Source = Vector3(0, 0.75, -3)
+Reach = 6
 Family = "elemental-annihilation-wave"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Shed"), NodePath("Effect/Dirt")])

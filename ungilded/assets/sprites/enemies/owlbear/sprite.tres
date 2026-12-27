@@ -134,6 +134,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["bloodcurdling-screech", "screeching-advance"])
 Animation = &"shout"
+ReleasePixel = Vector2i(88, 45)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_run"]
@@ -161,6 +162,7 @@ AttackImpactFrame = 2
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(112, 46)
 FootMarginPixels = 4.0
 GroundAnchorX = 64.0
 FacesRight = true

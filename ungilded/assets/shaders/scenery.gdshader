@@ -25,11 +25,18 @@ instance uniform float clears_eye = 0.0;
 
 #include "res://assets/shaders/look_halo.gdshaderinc"
 #include "res://assets/shaders/occluder_fade.gdshaderinc"
+#include "res://assets/shaders/tree_cut.gdshaderinc"
 
 varying vec3 world_pos;
 
 // The palette row of fir needles. Only the drooping boughs and the cone inside them use it, never the trunk.
 const int NEEDLE_ROW = 1;
+
+// The bark region of the atlas, in pixels (tools/art/scenery/build_scenery.gd).
+bool is_bark(vec2 uv) {
+	vec2 at = uv * vec2(textureSize(atlas, 0));
+	return indexed && at.x < 64.0 && at.y >= 64.0 && at.y < 128.0;
+}
 
 const vec3 GHOST_SNOW = vec3(0.62, 0.76, 0.8);
 
@@ -60,6 +67,9 @@ void vertex() {
 void fragment() {
 	vec4 texel = indexed ? texture(atlas, UV) : texture(colour_atlas, UV);
 	if (texel.a < 0.5) {
+		discard;
+	}
+	if (!IN_SHADOW_PASS && tree_cuts && tree_cut_removes(world_pos, CAMERA_POSITION_WORLD, FRAGCOORD.xy, is_bark(UV))) {
 		discard;
 	}
 	float paled = 0.0;

@@ -210,6 +210,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["dragon-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(172, 123)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_heads1"]

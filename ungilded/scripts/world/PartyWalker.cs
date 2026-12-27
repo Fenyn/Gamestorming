@@ -79,7 +79,11 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         get => _frozen;
         set
         {
+            if (value && !_frozen) KeepStride();
             _frozen = value;
+            // A body that walks out its run stops by itself.
+            if (value && Coasting) return;
+            _coastLeft = 0f;
             if (!value) return;
             Velocity = Vector3.Zero;
             _held = false;
@@ -139,6 +143,7 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     public void Teleport(Vector3 position)
     {
         Velocity = Vector3.Zero;
+        _coastLeft = 0f;
         GlobalPosition = Ground == null ? position : position with { Y = Ground.HeightAt(position) };
         SetMoving(false, 0f);
     }
@@ -151,6 +156,7 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
             Stride(way, (float)delta);
             return;
         }
+        if (Coasting) CoastStep((float)delta);
         if (Frozen) return;
         var direction = MoveDirection();
         bool held = DebugMove != null ? DebugRunHeld : Input.IsActionPressed(InputNames.Run);

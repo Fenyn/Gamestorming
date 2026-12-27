@@ -14,7 +14,7 @@ public partial class MarkCue : StageCue
     /// <summary>The clip a figure of the map walks with, for one who carries something. Empty: the usual walk.</summary>
     [Export] public StringName Walk { get; set; } = "";
 
-    /// <summary>Metres per second at which the feet of <see cref="Walk"/> keep their place.</summary>
+    /// <summary>Metres per second at which the feet of <see cref="Walk"/> keep their place. For one of the party, the pace of this walk; 0 is the usual one.</summary>
     [Export] public float WalkClipSpeed { get; set; }
 
     [Export] public StageCue[] Then { get; set; } = [];

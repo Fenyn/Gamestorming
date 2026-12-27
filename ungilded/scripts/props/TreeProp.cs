@@ -78,6 +78,9 @@ public partial class TreeProp : Node3D
     /// whose bare trunk would stay behind.</summary>
     [Export] public bool GhostWhole { get; set; }
 
+    /// <summary>The end of a great bough, from the foot. The clean cut keeps the bough and the trunk under it whole. Zero for none.</summary>
+    [Export] public Vector3 Bough { get; set; }
+
     /// <summary>How much of its own colour a model keeps on the side away from every light.</summary>
     [Export] public float ModelFill { get; set; } = 0.4f;
 
@@ -133,7 +136,7 @@ public partial class TreeProp : Node3D
         float scale = 1f + (size * 2f - 1f) * ModelSizeSpread;
         _model = new MeshInstance3D
         {
-            Mesh = mesh, MaterialOverride = ModelMaterial,
+            Mesh = mesh, MaterialOverride = _cutSkin ?? ModelMaterial,
             Basis = new Basis(Vector3.Up, turn * Mathf.Tau).Scaled(Vector3.One * scale),
         };
         _sprite.Visible = false;
@@ -170,6 +173,20 @@ public partial class TreeProp : Node3D
         Dress();
     }
 
+    private Material? _cutSkin;
+
+    /// <summary>True for a model whose shader cuts it off the ground it covers, so it needs no ghost.</summary>
+    public bool Cuts => _cutSkin != null && _model != null;
+
+    /// <summary>Wear a copy of <see cref="ModelMaterial"/> with the clean cut (<see cref="TreeCut"/>), or the plain one again with null.</summary>
+    public void CutWith(Material? skin)
+    {
+        _cutSkin = skin;
+        if (_model == null) return;
+        _model.MaterialOverride = skin ?? ModelMaterial;
+        Dress();
+    }
+
     private bool _occluding;
     private float _shown = 1f;
 
@@ -196,7 +213,7 @@ public partial class TreeProp : Node3D
     {
         if (_model != null)
         {
-            float ghost = _occluding ? Mathf.Min(GhostAlpha ?? 1f, ModelGhostShare) : 1f;
+            float ghost = _occluding && !Cuts ? Mathf.Min(GhostAlpha ?? 1f, ModelGhostShare) : 1f;
             _model.SetInstanceShaderParameter("ghost", GhostWhole ? 1f : ghost);
             _model.SetInstanceShaderParameter("shown", GhostWhole ? ghost * _shown : _shown);
             return;

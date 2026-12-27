@@ -186,6 +186,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0173
+MouthPixel = Vector2i(90, 54)
 FootMarginPixels = 6.0
 GroundAnchorX = 54.0
 FacesRight = true

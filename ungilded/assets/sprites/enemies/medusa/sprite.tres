@@ -196,6 +196,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["focus-gaze"])
 Animation = &"stare"
+ReleasePixel = Vector2i(42, 31)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_lapdog"]

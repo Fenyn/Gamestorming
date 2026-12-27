@@ -41,7 +41,7 @@ public partial class PrologueBeat : Resource
     /// <summary>A triggered Dialogue beat: the painting (a <see cref="CrawlScenery"/>) its lines play over. With no lines it shows until the player advances.</summary>
     [Export] public PackedScene? Picture { get; set; }
 
-    /// <summary>A Card beat's <see cref="TitleCard"/>.</summary>
+    /// <summary>A Card beat's <see cref="TitleCard"/>. On a beat with a <see cref="Picture"/>, the card that shows over it after the lines.</summary>
     [Export] public PackedScene? Card { get; set; }
 
     /// <summary>Only the Tutorial plays this beat. Story mode skips it, and its story spot does nothing there.</summary>

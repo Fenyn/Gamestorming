@@ -131,6 +131,42 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/stumble_5.png" id="stumble_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/stumble_6.png" id="stumble_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/stumble_7.png" id="stumble_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_alone_1.png" id="kneel_alone_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_alone_2.png" id="kneel_alone_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_alone_3.png" id="kneel_alone_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_alone_4.png" id="kneel_alone_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_1.png" id="get_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_2.png" id="get_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_3.png" id="get_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_4.png" id="get_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_5.png" id="get_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_6.png" id="get_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_7.png" id="get_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_8.png" id="get_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_9.png" id="get_up_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_10.png" id="get_up_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/get_up_11.png" id="get_up_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_look_up_1.png" id="kneel_look_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_look_up_2.png" id="kneel_look_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_look_up_3.png" id="kneel_look_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_look_up_4.png" id="kneel_look_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_look_up_5.png" id="kneel_look_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_up_1.png" id="kneel_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_up_2.png" id="kneel_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_up_3.png" id="kneel_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_up_4.png" id="kneel_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_sink_1.png" id="kneel_sink_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_sink_2.png" id="kneel_sink_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_sink_3.png" id="kneel_sink_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_sink_4.png" id="kneel_sink_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_sink_5.png" id="kneel_sink_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_1.png" id="kneel_turn_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_2.png" id="kneel_turn_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_3.png" id="kneel_turn_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_4.png" id="kneel_turn_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_5.png" id="kneel_turn_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_6.png" id="kneel_turn_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/player_bound/kneel_turn_7.png" id="kneel_turn_7"]
 
 [resource]
 animations = [{
@@ -197,5 +233,35 @@ animations = [{
 "frames": [{"duration": 0.60, "texture": ExtResource("stumble_1")}, {"duration": 0.90, "texture": ExtResource("stumble_2")}, {"duration": 1.10, "texture": ExtResource("stumble_3")}, {"duration": 0.80, "texture": ExtResource("stumble_4")}, {"duration": 1.40, "texture": ExtResource("stumble_5")}, {"duration": 1.00, "texture": ExtResource("stumble_6")}, {"duration": 1.20, "texture": ExtResource("stumble_7")}],
 "loop": false,
 "name": &"stumble",
+"speed": 10.0
+}, {
+"frames": [{"duration": 6.40, "texture": ExtResource("kneel_alone_1")}, {"duration": 5.20, "texture": ExtResource("kneel_alone_2")}, {"duration": 7.00, "texture": ExtResource("kneel_alone_3")}, {"duration": 5.40, "texture": ExtResource("kneel_alone_4")}],
+"loop": true,
+"name": &"kneel_alone",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.20, "texture": ExtResource("get_up_1")}, {"duration": 1.00, "texture": ExtResource("get_up_2")}, {"duration": 1.00, "texture": ExtResource("get_up_3")}, {"duration": 0.90, "texture": ExtResource("get_up_4")}, {"duration": 1.30, "texture": ExtResource("get_up_5")}, {"duration": 1.00, "texture": ExtResource("get_up_6")}, {"duration": 0.90, "texture": ExtResource("get_up_7")}, {"duration": 0.90, "texture": ExtResource("get_up_8")}, {"duration": 1.30, "texture": ExtResource("get_up_9")}, {"duration": 1.00, "texture": ExtResource("get_up_10")}, {"duration": 1.50, "texture": ExtResource("get_up_11")}],
+"loop": false,
+"name": &"get_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("kneel_look_up_1")}, {"duration": 0.60, "texture": ExtResource("kneel_look_up_2")}, {"duration": 0.70, "texture": ExtResource("kneel_look_up_3")}, {"duration": 0.90, "texture": ExtResource("kneel_look_up_4")}, {"duration": 1.20, "texture": ExtResource("kneel_look_up_5")}],
+"loop": false,
+"name": &"kneel_look_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 6.80, "texture": ExtResource("kneel_up_1")}, {"duration": 4.80, "texture": ExtResource("kneel_up_2")}, {"duration": 7.00, "texture": ExtResource("kneel_up_3")}, {"duration": 5.40, "texture": ExtResource("kneel_up_4")}],
+"loop": true,
+"name": &"kneel_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("kneel_sink_1")}, {"duration": 1.10, "texture": ExtResource("kneel_sink_2")}, {"duration": 1.00, "texture": ExtResource("kneel_sink_3")}, {"duration": 0.90, "texture": ExtResource("kneel_sink_4")}, {"duration": 1.20, "texture": ExtResource("kneel_sink_5")}],
+"loop": false,
+"name": &"kneel_sink",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.60, "texture": ExtResource("kneel_turn_1")}, {"duration": 0.80, "texture": ExtResource("kneel_turn_2")}, {"duration": 0.90, "texture": ExtResource("kneel_turn_3")}, {"duration": 0.90, "texture": ExtResource("kneel_turn_4")}, {"duration": 0.90, "texture": ExtResource("kneel_turn_5")}, {"duration": 0.70, "texture": ExtResource("kneel_turn_6")}, {"duration": 1.20, "texture": ExtResource("kneel_turn_7")}],
+"loop": false,
+"name": &"kneel_turn",
 "speed": 10.0
 }]

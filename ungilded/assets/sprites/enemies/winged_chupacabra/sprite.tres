@@ -193,6 +193,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["constrict", "suck-blood", "held/jaws"])
 Animation = &"squeeze"
+ReleasePixel = Vector2i(80, 42)
 ImpactFrame = 1
 
 [sub_resource type="Resource" id="Clip_rake"]

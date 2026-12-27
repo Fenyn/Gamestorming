@@ -150,7 +150,7 @@ public partial class PrologueDirector
                 if (refused)
                 {
                     refused = false;
-                    await PlayFieldLines(stage, shut!);
+                    await PlayFieldLines(stage, shut!, near: true);
                     continue;
                 }
                 if (gate != null)
@@ -215,6 +215,7 @@ public partial class PrologueDirector
             any = true;
             BeatStarted?.Invoke(i, beat);
             await PlayFieldBeat(stage, i, beat);
+            if (beat.Kind != BeatKind.Encounter) Fade.DropStill(StillFadeSeconds);
             if (!beat.EndsField) continue;
             stage.OpenLeave();
             return true;
@@ -225,7 +226,7 @@ public partial class PrologueDirector
         if (ChestLoots.TryGet(trigger, out var loot))
         {
             Runner.Grant(loot);
-            await PlayFieldLines(stage, FoundLines(loot));
+            await PlayFieldLines(stage, FoundLines(loot), near: true);
             return false;
         }
         GD.Print($"[Prologue] spot beat {trigger} plays no unplayed beat.");
@@ -249,7 +250,7 @@ public partial class PrologueDirector
             return;
         }
         if (beat.Once && !World.SaidGates.Add(trigger)) return;
-        await PlayFieldLines(stage, beat.Sequence, story: trigger.StartsWith("unlock:"));
+        await PlayFieldLines(stage, beat.Sequence, story: trigger.StartsWith("unlock:"), near: true);
     }
 
     /// <summary>One narration line over the field for what a chest held.</summary>
@@ -274,7 +275,9 @@ public partial class PrologueDirector
                 await Picture.Arrive();
                 if (beat.Sequence is { } over) await Dialogue.Play(over);
                 else await Picture.WaitForAdvance();
+                var title = await PlayOverPicture(beat);
                 await Fade.FadeIn(BlackoutSeconds);
+                title?.QueueFree();
                 Picture.Close();
                 await Fade.FadeOut(BlackoutSeconds);
                 break;
@@ -286,8 +289,10 @@ public partial class PrologueDirector
                 break;
             case BeatKind.Encounter:
                 await LeadIn(stage, stage.ContactAsync(beat.Trigger));
-                await stage.SuspendAsync();
-                await PlayEncounter(beat.Encounter);
+                string next = !beat.EndsField && Runner.GoesOnInPlace(beat.Encounter) ? SceneAfter(index) : "";
+                Runner.StartFrom(stage.FightPlaces(beat.Trigger));
+                await stage.SuspendAsync(keep: next.Length > 0);
+                await PlayEncounter(beat.Encounter, next);
                 stage.StoryFightWon(beat.Trigger, Runner.FightEnd);
                 if (beat.EndsField) break;
                 await stage.ResumeAsync();
@@ -299,6 +304,16 @@ public partial class PrologueDirector
                 await PlayBeat(index, beat);
                 break;
         }
+    }
+
+    /// <summary>Show <paramref name="beat"/>'s card over the open picture. It stays up for the caller to free under the black.</summary>
+    public async Task<TitleCard?> PlayOverPicture(PrologueBeat beat)
+    {
+        if (beat.Card == null) return null;
+        var card = beat.Card.Instantiate<TitleCard>();
+        AddChild(card);
+        await card.Play();
+        return card;
     }
 
     /// <summary>A roamer fight: park the field behind the black, run <paramref name="fight"/> on the
@@ -328,15 +343,20 @@ public partial class PrologueDirector
     /// <summary>Play <paramref name="sequence"/> in the dialogue box over the live field, with the
     /// camera framed on the party and any story pack that stepped out, or for a story beat still waits. A <paramref name="story"/>
     /// beat shows the letterbox from its first line to its last; chest, gate and shut-exit lines show
-    /// none. With <paramref name="holdFrame"/> the framing stays for the fight's lead-in.</summary>
-    private async Task PlayFieldLines(IFieldStage stage, DialogueSequence sequence, bool story = false, bool holdFrame = false)
+    /// none. With <paramref name="holdFrame"/> the framing stays for the fight's lead-in. With <paramref name="near"/>, for lines the player
+    /// started, the camera keeps its place. <paramref name="close"/>: lines that follow move it themselves. With <paramref name="goesOn"/> other lines follow at once, and the bars and the view stay.</summary>
+    private async Task PlayFieldLines(IFieldStage stage, DialogueSequence sequence, bool story = false, bool holdFrame = false, bool near = false, bool goesOn = false, bool close = false)
     {
         if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
+        Fade.DropStill(StillFadeSeconds);
         _fieldSequence = sequence;
-        stage.FrameDialogue(waiting: story);
+        bool soft = story && !near && stage.FrameSoftly();
+        if (near) stage.FrameTalk(close || sequence.SetsView);
+        else if (!soft) stage.FrameDialogue(waiting: story);
         if (story) Letterbox.ShowBars();
         try
         {
+            if (soft) await stage.SettleSoftlyAsync();
             await Dialogue.Play(sequence);
             await PlayFieldEnd(sequence);
             if (_whiteOut is { } white) await white;
@@ -346,11 +366,20 @@ public partial class PrologueDirector
         {
             _whiteOut = null;
             FlushFieldCues();
+            FadeFieldSounds();
             _fieldSequence = null;
-            if (story) Letterbox.HideBars();
-            if (!holdFrame) stage.ReleaseDialogue();
+            if (story && !goesOn) Letterbox.HideBars();
+            if (!holdFrame && !goesOn) stage.ReleaseDialogue();
         }
     }
+
+    /// <summary>Seconds in which the last picture of a fight, with its panels, melts into the scene that goes on from it.</summary>
+    [Export] public float StillFadeSeconds { get; set; } = 0.35f;
+
+    /// <summary>The score of the scene that follows beat <paramref name="index"/> under the same trigger, or empty.</summary>
+    private string SceneAfter(int index)
+        => index + 1 < Beats.Count && Beats[index + 1] is { Kind: BeatKind.Dialogue, Sequence: not null, Picture: null } next && next.Trigger == Beats[index].Trigger && !Skips(next)
+            ? ScoreOf(next) : "";
 
     /// <summary>True when the next beat of beat <paramref name="index"/>'s trigger is an encounter.</summary>
     private bool FightFollows(int index)

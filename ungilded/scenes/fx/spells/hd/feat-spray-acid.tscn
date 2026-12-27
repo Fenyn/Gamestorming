@@ -1177,6 +1177,8 @@ _data = {
 
 [node name="FeatSprayAcid" type="Node3D" unique_id=105134270 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_swkqv")
+Source = Vector3(0, 1.15, -2.6)
+Reach = 6
 Family = "feat-spray-acid"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Gout0"), NodePath("Effect/Drops0"), NodePath("Effect/Gout1"), NodePath("Effect/Drops1"), NodePath("Effect/Gout2"), NodePath("Effect/Drops2"), NodePath("Effect/Jet"), NodePath("Effect/Fizz"), NodePath("Effect/Fume")])

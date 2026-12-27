@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/looks/meadow_night.tscn" id="night"]
 
 [node name="Stage" instance=ExtResource("stage")]
+CutsTrees = true
 Looks = Dictionary[String, PackedScene]({
 "forest": ExtResource("day"),
 "o4_swing": ExtResource("dusk"),

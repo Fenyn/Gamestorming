@@ -186,6 +186,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["eye-beams"])
 Animation = &"beam"
+ReleasePixel = Vector2i(42, 30)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_into_shape"]
@@ -209,6 +210,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.015
+MouthPixel = Vector2i(55, 36)
+CastPixel = Vector2i(55, 34)
 FootMarginPixels = 4.0
 GroundAnchorX = 42.0
 FacesRight = true

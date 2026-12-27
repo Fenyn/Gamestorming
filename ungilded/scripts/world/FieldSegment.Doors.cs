@@ -46,12 +46,20 @@ public partial class FieldSegment
         {
             var hours = _hours.Where(found => found.Screen == screen && found.Hours.Exit == exit.Id).Select(found => found.Hours).ToList();
             if (hours.Count == 0 || hours.Any(span => span.IsOpen(State))) return false;
+            if (hours.Select(span => CalledBy(span.Calls)).FirstOrDefault(person => person != null) is { } caller)
+            {
+                StartTalk(screen, TalkOf(caller)!, caller);
+                return true;
+            }
             lines = TalkEntry.Now(hours.SelectMany(span => span.ShutTalks.Length > 0 ? span.ShutTalks : TalksOf(span.Name)), State);
         }
         if (lines != null) StartTalk(screen, lines, null);
         else ShowLabel(LockedText, exit.GlobalPosition);
         return true;
     }
+
+    private WardPerson? CalledBy(StringName id) =>
+        id.IsEmpty ? null : _people.Values.FirstOrDefault(person => person.PersonId == id && TalkOf(person) != null);
 
     /// <summary>A door has a sound for each way, door_open and door_shut. A hatch has the one, as it opens.</summary>
     private static void PlayDoor(string door, string what)

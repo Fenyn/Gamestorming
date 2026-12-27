@@ -224,6 +224,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["freezing-mist-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(184, 86)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_frenzy"]
@@ -260,6 +261,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0183
+MouthPixel = Vector2i(172, 97)
 FootMarginPixels = 4.0
 GroundAnchorX = 118.0
 FacesRight = true

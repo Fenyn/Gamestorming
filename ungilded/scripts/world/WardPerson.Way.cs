@@ -42,6 +42,13 @@ public partial class WardPerson
         arrived?.Invoke();
     }
 
+    /// <summary>The same, with nothing that was to follow the walk.</summary>
+    public void DropWay()
+    {
+        _arrived = null;
+        FinishWay();
+    }
+
     /// <summary>After a talk that moved them they walk home. False when none did.</summary>
     private bool GoHome()
     {

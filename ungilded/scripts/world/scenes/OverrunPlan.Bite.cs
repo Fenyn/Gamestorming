@@ -92,7 +92,7 @@ internal sealed partial class OverrunPlan
     /// <summary>Each sways from the start, out of step with the others, and is back on its first picture when it first moves.</summary>
     private void Sway()
     {
-        foreach (var one in _undead.Where(u => Has(u.Frames, OverrunScene.Sways)))
+        foreach (var one in _undead.Where(u => Has(u.Frames, OverrunScene.Sways) && !(_bitten && u == _biter)))
         {
             int pictures = one.Frames!.GetFrameCount(OverrunScene.Sways);
             float sway = BillboardSpriteAnimator.ClipSeconds(one.Frames, OverrunScene.Sways), each = sway / pictures;
@@ -135,10 +135,14 @@ internal sealed partial class OverrunPlan
         _step = Bite;
         if (_biter == null) return;
         float ready = 0f, blow = 0f;
+        // The strike the fight stopped in plays to its end.
+        float struck = _bitten ? BillboardSpriteAnimator.ClipSeconds(_biter.Frames, OverrunScene.Strikes) - BillboardSpriteAnimator.ClipSeconds(_biter.Frames, OverrunScene.Strikes, _scene.StrikeLandsOn) : 0f;
+        if (_bitten) Do(_biter!.Id, SceneAct.Pose, clip: OverrunScene.Strikes, endsOn: _scene.StrikeLandsOn);
+        if (_friendFell) Do(Friend, SceneAct.Rise, 0.25f);
         var from = _biter.At;
         var grip = FriendFalls + new Vector2(_side * PairGap, 0f);
         // The one with one arm has no blow of its own, so it strikes only when the others are far off.
-        float off = Off(FriendFalls, _side), backs = playerFell ? 0f : ClearBack(off, Mathf.Min(BacksFor(FriendFalls, _side), _scene.PlayerBacksMost));
+        float off = Off(FriendFalls, _side), backs = playerFell ? 0f : ClearBack(off, Mathf.Min(BacksFor(FriendFalls, _side), Overlaps ? _scene.PlayerBacksOnBite : _scene.PlayerBacksMost));
         var stops = _player + new Vector2(off * backs, 0f);
         _biter.At = grip;
         var striker = playerFell ? null : _undead.Where(u => u != _biter).MinBy(u => StrikesFrom(u, stops, off).Cost + (u.Limps || !Has(u.Frames, OverrunScene.Strikes) ? OneArmLast : 0f));
@@ -159,7 +163,7 @@ internal sealed partial class OverrunPlan
             var mark = StrikesFrom(striker, _player, off).Mark;
             _biter.At = from;
             // It strikes as the Player stops.
-            float strikes = Mathf.Max(_scene.BlowAt, stands) - _scene.StrikeLandsAt, stopped = BillboardSpriteAnimator.ClipSeconds(striker.Frames, OverrunScene.Stops);
+            float strikes = Mathf.Max(Overlaps ? _scene.BlowOnBite : _joins ? _scene.BlowSoon : _scene.BlowAt, stands) - _scene.StrikeLandsAt, stopped = BillboardSpriteAnimator.ClipSeconds(striker.Frames, OverrunScene.Stops);
             float share = Hurry(striker, mark, strikes - 0.45f - 2f * stopped, 1.8f);
             blow = PlayerFalls(striker, Walk(striker, mark, Mathf.Max(0.1f, strikes - stopped - WalkTakes(striker, mark, share)), share, Player), -off, strikes);
         }
@@ -168,26 +172,35 @@ internal sealed partial class OverrunPlan
         foreach (var one in _undead.Where(u => u != _biter && u != striker && InTheWay(u.At)).ToList())
         {
             var clear = Aside(one);
+            if (Overlaps && clear == one.At) clear = SlipsAside(one);
             // One that covers only the Player goes once the Player is down, not across the blow.
-            bool later = !playerFell && !OnTheRun(one.At);
-            float there = Walk(one, clear, later ? blow + 0.5f : Rnd(0.1f, 0.3f), Hurry(one, clear, 1.8f), Nearer(one));
-            if (!later) ready = Mathf.Max(ready, there - 0.3f);
+            bool later = !Overlaps && !playerFell && !OnTheRun(one.At);
+            float there = Walk(one, clear, later ? blow + 0.5f : Overlaps ? 0f : Rnd(0.1f, 0.3f), Hurry(one, clear, Overlaps ? 0.5f : 1.8f, Overlaps ? 1.9f : 1.5f), Nearer(one));
+            if (!later && !Overlaps) ready = Mathf.Max(ready, there - 0.3f);
         }
+        foreach (var one in _undead.Where(u => u != _biter && u != striker && u.Free <= 0f).ToList())
+            if (BesideHeads(one) is { } clear) Walk(one, clear, Overlaps ? 0f : Rnd(0.1f, 0.3f), Hurry(one, clear, Overlaps ? 0.5f : 1.8f, Overlaps ? 1.9f : 1.5f), Nearer(one));
         _biter.At = from;
         // It walks up while the Friend backs off, and both stop together. Where its way leads before the Player, it waits for the blow.
         int ends = _paired ? _scene.BiterEndsOn : -1;
-        bool crosses = !playerFell && Enumerable.Range(0, 9).Any(i => Before(from.Lerp(grip, i / 8f), _player, 0.9f));
+        bool crosses = !Overlaps && !playerFell && Enumerable.Range(0, 9).Any(i => Before(from.Lerp(grip, i / 8f), _player, 0.9f));
         float earliest = crosses ? blow + 0.1f : 0.1f;
-        ready = Mathf.Max(ready, Mathf.Max(blow + _scene.SeesFor + BackTakes, earliest + WalkTakes(_biter, grip, 1.5f, ends)));
+        if (_joins) ready = Mathf.Min(ready, _scene.WaitsMost);
+        earliest = Mathf.Max(earliest, struck);
+        // Hit already, he does not wait to see the Player go down.
+        float free = _friendFell ? _scene.FriendUpAt + BackTakes : Overlaps ? 0.1f + BackTakes : _bitten ? Mathf.Max(0.1f + BackTakes, blow + 0.15f) : blow + _scene.SeesFor + BackTakes;
+        ready = Mathf.Max(ready, Mathf.Max(free, earliest + WalkTakes(_biter, grip, 1.5f, ends)));
         float pace = Hurry(_biter, grip, Mathf.Min(2f, ready - earliest - 0.6f));
         Walk(_biter, grip, Mathf.Max(earliest, ready - WalkTakes(_biter, grip, pace, ends)), pace, Friend, ends);
         ready = BacksOff(ready, blow);
 
+        GD.Print($"[Overrun] {(Overlaps ? "bitten" : "other")}: blow {blow:0.00}, both together {ready:0.00}, teeth {ready + _scene.RunBitesAt:0.00}; Friend {BackTakes:0.00} s back, biter {from.DistanceTo(grip):0.00} m from {earliest:0.00}");
         var away = new Vector2(-_side, 0f);
         var middle = FriendFalls - away * FriendAt;
         // One move in, from the Player going down to the teeth.
         float closes = Mathf.Min(blow + 0.35f, ready - 0.5f);
-        if (_paired && _scene.HasRun) Glide(middle + away * 0.15f, closes, ready + _scene.RunBitesAt - closes, 4.4f, 10f);
+        if (_joins) closes = Mathf.Max(closes, _scene.JoinSeconds);
+        if (_paired && _scene.HasRun) Glide(middle + away * 0.15f, closes, ready + _scene.RunBitesAt - closes, Overlaps ? _scene.BiteDistance : 4.4f, 10f);
         else if (_paired) Glide(middle + away * 0.2f, closes, ready - closes, 6.5f, 12f);
         float hand = ToFriend;
         float seen = !_paired ? Lean(ready) + 0.7f : _scene.HasRun ? Run(ready, middle, away) : Grabs(ready) + 0.7f;
@@ -201,6 +214,46 @@ internal sealed partial class OverrunPlan
         Gather(seen + 0.6f);
         foreach (var one in _undead.Where(u => u != _biter && u.Free <= 0f)) Shuffle(one, Closer(one), seen + 0.6f);
         Sway();
+    }
+
+    /// <summary>The fight stopped on the bite itself: the Friend is bitten as the Player goes down, and nothing waits.</summary>
+    private bool Overlaps => _bitten && _joins && _paired && _scene.HasRun;
+
+    /// <summary>The nearest place out of the way for one that has no good one: it may go any way but through somebody.</summary>
+    private Vector2 SlipsAside(Undead one)
+    {
+        var best = one.At;
+        float least = float.MaxValue;
+        for (float dx = -4f; dx <= 4f; dx += 0.25f)
+            for (float dz = -3f; dz <= 1f; dz += 0.25f)
+            {
+                var to = one.At + new Vector2(dx, dz);
+                if (to.DistanceTo(one.At) >= least || InTheWay(to) || !_clear(one.At, to)) continue;
+                if (_undead.Where(u => u != one).Select(u => u.At).Append(_player).Append(_friend).Append(FriendFalls)
+                    .Any(o => Geometry2D.GetClosestPointToSegment(o, one.At, to).DistanceTo(o) < Mathf.Min(0.5f, one.At.DistanceTo(o) - 0.05f))) continue;
+                least = to.DistanceTo(one.At);
+                best = to;
+            }
+        return best;
+    }
+
+    /// <summary>For one behind the two in the bite, the nearest place where its head does not show beside theirs.</summary>
+    private Vector2? BesideHeads(Undead one)
+    {
+        float left = Mathf.Min(FriendFalls.X, _biter!.At.X) - _scene.HeadRoom, right = Mathf.Max(FriendFalls.X, _biter.At.X) + _scene.HeadRoom;
+        bool Shows(Vector2 at) => at.X > left && at.X < right && FriendFalls.Y - at.Y is > 0.25f and < 3f;
+        if (!Shows(one.At)) return null;
+        Vector2? best = null;
+        float least = 1.25f;
+        for (float dx = -1.2f; dx <= 1.2f; dx += 0.1f)
+            for (float dz = -0.4f; dz <= 0.4f; dz += 0.2f)
+            {
+                var to = one.At + new Vector2(dx, dz);
+                float way = to.DistanceTo(one.At);
+                if (way >= least || Shows(to) || InTheWay(to) || !_clear(one.At, to) || !Ahead(one, to) || _undead.Any(u => u != one && u.At.DistanceTo(to) < 0.8f)) continue;
+                (least, best) = (way, to);
+            }
+        return best;
     }
 
     /// <summary>As much of <paramref name="metres"/> back as the ground and the undead leave the Player.</summary>
@@ -254,7 +307,7 @@ internal sealed partial class OverrunPlan
         {
             // Slowly on a short way, and as fast as he can step backwards on a longer one.
             float metres = Mathf.Max(0.01f, _friend.DistanceTo(FriendFalls) - (BackStarts ? _scene.BackStartMetres : 0f));
-            return new(metres, Mathf.Clamp(metres / 0.75f, _scene.BackSpeed, _scene.BackFastest), BackStarts ? 0f : 0.2f);
+            return new(metres, Mathf.Clamp(metres / (Overlaps ? _scene.FriendBacksIn : 0.75f), _scene.BackSpeed, _scene.BackFastest), BackStarts ? 0f : 0.2f);
         }
     }
 
@@ -269,8 +322,9 @@ internal sealed partial class OverrunPlan
         float backs = ends - BackTakes;
         // To the side only: from the side view to his back and round again would be a jump each way.
         float to = _player.X - _friend.X;
-        if (blow > 0f && Mathf.Abs(to) > 0.3f) Do(Friend, SceneAct.Face, Mathf.Max(0.3f, blow - 0.6f), facing: new Vector2(Mathf.Sign(to), 0f), eases: 0.25f);
-        Do(Friend, SceneAct.Face, Mathf.Max(0.05f, Mathf.Min(blow + 0.2f, backs - 0.3f)), toward: _paired ? "" : _biter!.Id, facing: new Vector2(_side, 0f), eases: 0.2f);
+        bool looks = blow > 0f && !_bitten && !_friendFell;
+        if (looks && Mathf.Abs(to) > 0.3f) Do(Friend, SceneAct.Face, Mathf.Max(0.3f, blow - 0.6f), facing: new Vector2(Mathf.Sign(to), 0f), eases: 0.25f);
+        Do(Friend, SceneAct.Face, Mathf.Max(0.05f, Mathf.Min(looks ? blow + 0.2f : 0f, backs - 0.3f)), toward: _paired ? "" : _biter!.Id, facing: new Vector2(_side, 0f), eases: 0.2f);
         if (_friend.DistanceTo(FriendFalls) >= 0.05f)
         {
             if (_paired)

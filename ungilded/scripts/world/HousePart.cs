@@ -171,7 +171,7 @@ public sealed class HousePart
     }
 
     /// <summary>How far the dots have gone at a spot, as the shader has it.</summary>
-    private float GoneAt(Vector2 spot)
+    public float GoneAt(Vector2 spot)
     {
         float share = Mathf.Clamp((_sweep.Z - Mathf.Min(spot.DistanceTo(_from), Far) / Speed) / Mathf.Abs(_sweep.W), 0f, 1f);
         if (_sweep.W < 0f) share = 1f - share;

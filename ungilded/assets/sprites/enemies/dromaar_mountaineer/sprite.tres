@@ -153,6 +153,7 @@ LeftPixels = 4
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/tangle-prey"])
 Animation = &"goat"
+ReleasePixel = Vector2i(112, 69)
 ImpactFrame = 7
 
 [resource]

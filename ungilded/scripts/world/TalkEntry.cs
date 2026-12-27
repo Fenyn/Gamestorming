@@ -21,6 +21,10 @@ public partial class TalkEntry : Resource
     /// <summary>The step done once the lines are over. A Prologue beat with this trigger plays next.</summary>
     [Export] public string Marks { get; set; } = "";
 
+    /// <summary>Played straight after this one, before the player has the party back. Its <see cref="After"/> does not count. No Prologue beat
+    /// starts from <see cref="Marks"/> then.</summary>
+    [Export] public TalkEntry? Then { get; set; }
+
     /// <summary>Show the black bars, as a story beat does.</summary>
     [Export] public bool Bars { get; set; }
 
@@ -36,6 +40,14 @@ public partial class TalkEntry : Resource
 
     /// <summary>Seconds before the first line, for what <see cref="MarksFirst"/> changes.</summary>
     [Export] public float LeadSeconds { get; set; }
+
+    /// <summary>The <see cref="TalkMark"/> the leader walks to first, if they start farther than <see cref="MeetWithin"/> metres from the one
+    /// they talk to. Empty: they stay where they are.</summary>
+    [Export] public StringName MeetAt { get; set; } = "";
+    [Export] public float MeetWithin { get; set; } = 1.5f;
+
+    /// <summary>Its lines, or those that follow at once, swing the camera themselves.</summary>
+    public bool SetsView => Sequence?.SetsView == true || Then?.SetsView == true;
 
     /// <summary>False for an entry with nothing in it, which keeps a person or a thing silent from its step on.</summary>
     public bool Speaks => Sequence != null || Marks.Length > 0 || MarksFirst.Length > 0;

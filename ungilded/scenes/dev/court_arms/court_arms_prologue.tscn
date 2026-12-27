@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+; The Prologue with nothing but the court, played from c1_court_arms.tres. A try-out: the game does not use it.
+
+[ext_resource type="PackedScene" path="res://scenes/dev/sewer_prologue.tscn" id="1_prologue"]
+[ext_resource type="Script" path="res://scripts/story/PrologueBeat.cs" id="2_beat"]
+[ext_resource type="Resource" path="res://scenes/dev/court_arms/c1_court_arms.tres" id="3_court"]
+
+[sub_resource type="Resource" id="b_court"]
+script = ExtResource("2_beat")
+Kind = 1
+Sequence = ExtResource("3_court")
+
+[node name="Prologue" instance=ExtResource("1_prologue")]
+Beats = Array[ExtResource("2_beat")]([SubResource("b_court")])

@@ -54,6 +54,10 @@ public sealed class FieldSave
     public List<string> BeatenPacks { get; set; } = new();
     /// <summary>The story steps done, or null in a save from before the lower ward and in a run that began past it: all are done then.</summary>
     public List<string>? Steps { get; set; }
+    /// <summary>The time of day outside. A save from before it has 0, and the field moves it on to the maps the party has been to.</summary>
+    public float DayShare { get; set; }
+    /// <summary>What the minimap shows of each screen (<see cref="ExploredTiles.Write"/>). A save from before it has none.</summary>
+    public Dictionary<string, string> Explored { get; set; } = new();
 
     public static FieldSave Of(WorldState world) => new()
     {
@@ -67,6 +71,8 @@ public sealed class FieldSave
         BeatenRoamers = Join(world.BeatenRoamers),
         BeatenPacks = Join(world.BeatenPacks),
         Steps = world.Steps?.Order().ToList(),
+        DayShare = world.DayShare,
+        Explored = world.Explored.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value.Write()),
     };
 
     public WorldState ToWorld()
@@ -81,6 +87,9 @@ public sealed class FieldSave
         world.BeatenRoamers.UnionWith(Split(BeatenRoamers));
         world.BeatenPacks.UnionWith(Split(BeatenPacks));
         if (Steps != null) world.CountSteps(Steps);
+        world.PassDayTo(DayShare);
+        foreach (var (screen, tiles) in Explored)
+            if (ExploredTiles.Read(tiles) is { } read) world.Explored[screen] = read;
         return world;
     }
 

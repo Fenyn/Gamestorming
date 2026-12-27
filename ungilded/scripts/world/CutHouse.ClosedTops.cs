@@ -31,7 +31,10 @@ public partial class CutHouse
             var walls = Meshes(Floors[i]).OfType<MeshInstance3D>().Where(mesh => mesh.Mesh != null).Select(mesh => (mesh.Mesh, into * mesh.GlobalTransform));
             // The scene's low blocks under the houses of the road wear the same material, and change with it.
             boards.SetShaderParameter(Closed, true);
-            var top = HouseTop.Build(walls, height, new Vector2(Size.X, Size.Z), boards);
+            // The town wall is a facing with one plain lid, and has nothing behind it at any height.
+            bool open = i == 0 || lid is MeshInstance3D;
+            var corner = into * GlobalPosition;
+            var top = HouseTop.Build(walls, height, new Rect2(corner.X, corner.Z, Size.X, Size.Z), boards, open ? corner.Y : null);
             foreach (var child in lid.GetChildren())
             {
                 lid.RemoveChild(child);

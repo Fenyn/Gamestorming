@@ -82,32 +82,34 @@ FORGE = {
         ("forge_door", S, (5.5, 0, 7.02), 180),
         ("small_forge", T, (0, 0, 2.0), 90), ("forge_hood", W, (0, 0, 2.0), 90), ("bellows", T, (1.45, 0, 0.72), -140), ("coal_bin", T, (0.52, 0, 0.03)), ("anvil", T, (2.82, 0, 2.88), -54), ("forge_bench", T, (2.67, 0, 4.13)),
         ("quench_tub", T, (0.42, 0, 3.35)), ("tool_rack", N, (2.5, 0, 0.02)), ("notes_table", T, (0.36, 0, 6.42), 90), ("loft_stool", T, (0.86, 0, 6.05), 30),
-        ("crate_a", T, (2.5, 0, 0.36), -4), ("crate_b", T, (2.52, 0.42, 0.36), 14), ("horseshoe_heap", T, (3.95, 0, 0.32), 3), ("barrel", T, (4.65, 0, 0.36), 40),
-        ("handcart", T, (3.88, 0, 1.42), 3), ("grindstone", T, (4.45, 0, 3.3), -20),
+        ("crate_a", T, (2.5, 0, 0.36), -4), ("crate_b", T, (2.52, 0.42, 0.36), 14), ("horseshoe_heap", T, (4.72, 0, 0.28), 3), ("barrel", T, (3.06, 0, 0.36), 40),
+        ("handcart", T, (3.88, 0, 1.6), 3), ("grindstone", T, (4.45, 0, 3.3), -20),
         ("wall_peg", N, (1.7, 1.24, 0.1)), ("wall_peg", W, (0.02, 1.98, 4.75), 90), ("wall_peg", W, (0.06, 1.86, 5.42), 90), ("wall_peg", E, (7.98, 1.8, 3.95), -90), ("crate_a", T, (4.5, 0, 2.48), 6),
-        ("strongbox", T, (6.0, 0, 0.32)), ("key_on_nail", N, (6.8, 1.16, 0.0)),
-        ("wall_lamp", N, (5.3, 1.95, 0.76)), ("lantern", T, (7.5, 0.72, 6.18), 30), ("wall_lamp", N, (2.2, 1.95, 0.62)),
-        ("crate_a", T, (7.62, 0, 0.45), -90), ("crate_b", T, (7.64, 0.42, 0.42), -80), ("barrel", T, (7.36, 0, 1.12), 15), ("forge_shelves", E, (7.98, 0, 2.3), -90),
+        ("strongbox", T, (6.0, 0, 0.32)),
+        # The key to it, in a hole in the brick, and the brick before the hole: see loose_brick.gd. Nothing stands or hangs between them and the camera of the strongbox scene.
+        ("loose_brick", N, (6.621, 0.93, 0.0)), ("hidden_key", N, (6.605, 0.878, -0.045), 24),
+        ("wall_lamp", N, (5.86, 1.95, 0.76)), ("lantern", T, (7.5, 0.72, 6.18), 30), ("wall_lamp", N, (2.2, 1.95, 0.62)),
+        ("crate_a", T, (7.62, 0, 0.45), -90), ("crate_b", T, (7.64, 0.42, 0.42), -80), ("barrel", T, (7.36, 0, 1.72), 15), ("forge_shelves", E, (7.98, 0, 2.3), -90),
         ("crate_c", T, (7.36, 0, 2.6), -92), ("barrel", T, (7.32, 0, 3.55), 60), ("crate_a", T, (7.4, 0, 4.4), -84), ("crate_b", T, (7.4, 0.42, 4.42), -100),
         ("iron_bars", E, (8.0, 1.42, 5.15), -90), ("iron_scrap", E, (7.98, 0, 5.1), -90), ("iron_plates", E, (7.98, 0, 5.7), -90),
         ("crate_c", T, (7.55, 0, 6.3), -88), ("crate_b", T, (7.6, 0.36, 6.2), -70), ("barrel", T, (7.28, 0, 5.4), 0),
         ("crate_a", T, (1.4, 0, 6.66), 3), ("crate_b", T, (1.42, 0.42, 6.68), -14), ("crate_c", T, (2.3, 0, 6.7), 2), ("iron_scrap", W, (0.02, 0, 4.65), 90), ("low_rack", T, (3.48, 0, 6.72), -4),
     ],
     "items": [
-        # On the beam's hooks. None hangs before the key.
-        ("mending_pot_e", "Mend1", N, (0.75, 1.96, 0.61), 70), ("mending_pot_c", "Mend2", N, (1.35, 1.96, 0.61), 20), ("chain_a", "Chain1", N, (3.08, 1.96, 0.61)), ("mending_pot_a", "Mend3", N, (3.8, 1.96, 0.61), 30), ("chain_b", "Chain2", N, (4.15, 1.96, 0.61), 20),
-        ("mending_pot_d", "Mend4", N, (4.5, 1.96, 0.61), 140), ("mending_pot_b", "Mend5", N, (4.9, 1.96, 0.61), 35), ("mending_pot_c", "Mend6", N, (5.9, 1.96, 0.61), 200), ("chain_a", "Chain3", N, (6.4, 1.96, 0.61), 40),
+        # On the beam's hooks. None hangs before the loose brick.
+        ("mending_pot_e", "Mend1", N, (0.75, 1.96, 0.61), 70), ("mending_pot_c", "Mend2", N, (1.35, 1.96, 0.61), 20), ("chain_a", "Chain1", N, (3.08, 1.96, 0.61)), ("mending_pot_a", "Mend3", N, (2.55, 1.96, 0.61), 30), ("chain_b", "Chain2", N, (4.15, 1.96, 0.61), 20),
+        ("mending_pot_d", "Mend4", N, (4.5, 1.96, 0.61), 140), ("mending_pot_b", "Mend5", N, (7.65, 1.96, 0.61), 35), ("mending_pot_c", "Mend6", N, (5.9, 1.96, 0.61), 200), ("chain_a", "Chain3", N, (6.4, 1.96, 0.61), 40),
         # On pegs.
         ("pegs_apron", "Apron", N, (1.7, 1.24, 0.1)), ("hoops", "Hoops", W, (0.02, 1.98, 4.75), 90), ("harness", "Harness", W, (0.06, 1.86, 5.42), 90), ("rope_coil", "Rope", E, (7.98, 1.6, 6.3), -90), ("hoops", "Hoops2", E, (7.98, 1.8, 3.95), -90),
         ("wall_shelf", "NotesShelf", W, (0.0, 1.3, 6.42), 90), ("shelf_goods_c", "NotesGoods", W, (0.1, 1.24, 6.42), 90),
         # West: fuel and water.
         ("ladle_bucket", "Ladle", T, (0.8, 0, 3.7), 30), ("coal_sack_a", "Coal1", T, (0.3, 0, 3.86), 80), ("coal_sack_b", "Coal2", T, (0.66, 0, 4.2), 20), ("wood_stack", "Wood", T, (0.42, 0, 5.3), 90), ("broom", "Broom", W, (0.2, 0, 5.85), 90, 9), ("pot_a", "HearthPot", T, (0.86, 0.66, 1.24), 40),
         # North.
-        ("coal_sack_a", "Coal3", T, (1.97, 0, 0.3), -10), ("coal_sack_b", "Coal4", T, (7.02, 0, 0.36), -20), ("tool_roll", "Rolls", T, (2.52, 0.74, 0.36), 25), ("story/bottle", "Bottle", T, (4.65, 0.62, 0.36)), ("pan", "PanCrate", T, (7.64, 0.74, 0.42), 60),
-        ("kettle", "CartKettle", T, (4.2, 0.5, 1.4), 70), ("pot_b", "CratePot", T, (4.42, 0.42, 2.5), 30), ("mug_b", "CrateMug", T, (4.66, 0.42, 2.38), 0),
+        ("coal_sack_a", "Coal3", T, (1.97, 0, 0.3), -10), ("coal_sack_b", "Coal4", T, (3.85, 0, 0.32), -20), ("tool_roll", "Rolls", T, (2.52, 0.74, 0.36), 25), ("story/bottle", "Bottle", T, (3.06, 0.62, 0.36)), ("pan", "PanCrate", T, (7.64, 0.74, 0.42), 60),
+        ("kettle", "CartKettle", T, (4.2, 0.5, 1.58), 70), ("pot_b", "CratePot", T, (4.42, 0.42, 2.5), 30), ("mug_b", "CrateMug", T, (4.66, 0.42, 2.38), 0),
         # East.
         ("shelf_goods_a", "Shelf1", E, (7.82, 1.3, 1.98), -90), ("shelf_goods_b", "Shelf2", E, (7.82, 0.86, 2.62), -90), ("shelf_goods_c", "Shelf3", E, (7.82, 0.42, 1.98), -90), ("basket_a", "Shelf4", E, (7.82, 0.86, 1.86), -90), ("sewing_box", "Shelf5", E, (7.82, 1.3, 2.72), -90), ("pot_a", "Shelf6", E, (7.82, 0.42, 2.75), -60),
-        ("sack_b", "Sack1", T, (7.32, 0, 1.76), -40), ("rag_heap", "Rags", T, (7.36, 0, 2.6), -92), ("cart_wheel", "Wheel", E, (7.86, 0, 3.55), -90), ("jar_b", "BarrelJar", T, (7.3, 0.62, 3.5)), ("jar_a", "BarrelJar2", T, (7.4, 0.62, 3.64), 50),
+        ("sack_b", "Sack1", T, (7.5, 0, 1.03), -40), ("rag_heap", "Rags", T, (7.36, 0, 2.6), -92), ("cart_wheel", "Wheel", E, (7.86, 0, 3.55), -90), ("jar_b", "BarrelJar", T, (7.3, 0.62, 3.5)), ("jar_a", "BarrelJar2", T, (7.4, 0.62, 3.64), 50),
         ("pot_b", "FloorPot", T, (7.2, 0, 3.94), -50), ("bread_board", "Bread", T, (7.4, 0.74, 4.42), -80), ("coal_sack_a", "Coal5", T, (7.32, 0, 4.93), -70), ("mug_a", "BarrelMug", T, (7.22, 0.62, 5.36), 120),
         # South.
         ("meal", "Meal", T, (0.32, 0.52, 6.72), 90), ("candle", "Candle", T, (0.24, 0.52, 6.05)), ("paper_rolls", "Papers", T, (0.16, 0.52, 6.36), 90), ("basket_b", "SouthBasket", T, (1.42, 0.74, 6.68), 20), ("coal_sack_b", "Coal6", T, (1.95, 0, 6.32), 10), ("sack_a", "Sack2", T, (1.24, 0, 6.26), 30), ("blanket_folded", "Sacking", T, (2.36, 0.34, 6.72), 8),
@@ -117,16 +119,16 @@ FORGE = {
     ],
     "ground_rise": 3,
     "lights": [
-        ("Fire", ".", (1.05, 0.95, 2.0), (1, 0.62, 0.34), 5.0, 7.0, True), ("NorthLamp", ".", (5.3, 1.45, 0.95), (1, 0.89, 0.77), 1.6, 5.5, True), ("DoorLamp", ".", (7.2, 1.15, 6.05), (1, 0.89, 0.77), 2.0, 5.5, True),
+        ("Fire", ".", (1.05, 0.95, 2.0), (1, 0.62, 0.34), 5.0, 7.0, True), ("NorthLamp", ".", (5.86, 1.45, 0.95), (1, 0.89, 0.77), 1.6, 5.5, True), ("DoorLamp", ".", (7.2, 1.15, 6.05), (1, 0.89, 0.77), 2.0, 5.5, True),
         ("BenchLamp", ".", (2.2, 1.45, 0.95), (1, 0.79, 0.57), 1.8, 4.0, False), ("NotesCandle", ".", (0.85, 1.2, 5.95), (1, 0.79, 0.58), 1.9, 4.8, False),
-        # The hung lantern on the key.
-        ("KeyBeam", ".", (5.75, 1.5, 1.15), (1, 0.89, 0.77), 7, 2.6, False, (6.8, 1.2, 0), 17),
+        # The hung lantern on the strongbox.
+        ("BoxBeam", ".", (5.86, 1.5, 1.15), (1, 0.89, 0.77), 3, 2.6, False, (6.0, 0.35, 0.32), 24),
     ],
     # Every solid lies inside the tiles it blocks.
     "solids": [((0.5, 0.5, 2.0), (1.0, 1.0, 1.75)), ((1.45, 0.3, 0.6), (1.0, 0.7, 0.8)), ((0.5, 0.2, 0.34), (1.0, 0.5, 0.68)), ((2.7, 0.3, 2.86), (0.58, 0.6, 0.5)), ((2.67, 0.3, 4.13), (0.66, 0.6, 1.73)),
-               ((0.45, 0.25, 3.5), (0.9, 0.5, 0.9)), ((0.45, 0.4, 4.9), (0.9, 0.8, 1.9)), ((0.45, 0.3, 6.45), (0.9, 0.6, 1.0)), ((1.97, 0.3, 6.5), (1.94, 0.8, 0.96)), ((4.5, 0.25, 2.48), (0.68, 0.5, 0.56)), ((1.97, 0.25, 0.3), (0.46, 0.5, 0.42)), ((6.9, 0.25, 0.36), (0.36, 0.5, 0.5)), ((3.49, 0.45, 6.72), (0.98, 0.9, 0.5)),
-               ((2.5, 0.4, 0.36), (0.75, 0.8, 0.6)), ((4.3, 0.4, 0.4), (1.3, 0.8, 0.7)), ((3.4, 0.8, 0.61), (0.24, 1.6, 0.26)), ((5.3, 0.8, 0.61), (0.24, 1.6, 0.26)), ((6.0, 0.3, 0.3), (0.75, 0.6, 0.52)),
-               ((4.05, 0.4, 1.45), (1.75, 0.8, 1.08)), ((4.45, 0.4, 3.3), (0.85, 0.8, 0.6)), ((7.5, 0.6, 3.5), (0.98, 1.2, 7.0))],
+               ((0.45, 0.25, 3.5), (0.9, 0.5, 0.9)), ((0.45, 0.4, 4.9), (0.9, 0.8, 1.9)), ((0.45, 0.3, 6.45), (0.9, 0.6, 1.0)), ((1.97, 0.3, 6.5), (1.94, 0.8, 0.96)), ((4.5, 0.25, 2.48), (0.68, 0.5, 0.56)), ((1.97, 0.25, 0.3), (0.46, 0.5, 0.42)), ((3.8, 0.25, 0.32), (0.36, 0.5, 0.5)), ((3.49, 0.45, 6.72), (0.98, 0.9, 0.5)),
+               ((2.5, 0.4, 0.36), (0.75, 0.8, 0.6)), ((4.72, 0.15, 0.28), (0.72, 0.3, 0.52)), ((3.06, 0.3, 0.36), (0.5, 0.62, 0.5)), ((3.4, 0.8, 0.61), (0.24, 1.6, 0.26)), ((5.3, 0.8, 0.61), (0.24, 1.6, 0.26)), ((6.0, 0.3, 0.3), (0.75, 0.6, 0.52)),
+               ((4.05, 0.4, 1.63), (1.75, 0.8, 1.08)), ((4.45, 0.4, 3.3), (0.85, 0.8, 0.6)), ((7.5, 0.6, 3.5), (0.98, 1.2, 7.0))],
 }
 
 
@@ -223,7 +225,7 @@ CHAPEL = {
     "size": (4, 7),
     "tall": 3.0,
     "ambient": (0.47, 0.54, 0.63, 0.62),
-    # Aveline's statue is the game's save point. The field stands it at x 2, z 0.33, 0.45 up, from the map's save spot and SavePointInset and SavePointLift in ward_field.tscn.
+    # Aveline's statue is the game's save point. The field stands it on its block behind the altar, at x 2, z 0.33, 0.45 up, from the map's save spot and SavePointInset and SavePointLift in ward_field.tscn.
     # Each part is one thing the room says about the people who come here. Take a part's name out and its things and lights go with it.
     "parts": ["Gifts", "Lamps"],
     # Two tiles wide from the door to the step. The ends of the pews reach 7 cm into them.

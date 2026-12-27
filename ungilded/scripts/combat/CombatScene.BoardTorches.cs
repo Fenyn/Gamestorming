@@ -26,6 +26,8 @@ public partial class CombatScene
         var torches = BoardTorches is { Count: > 0 } list ? list : null;
         _terrain.FieldTorches = torches;
         _terrain.LookId = setup.LookId;
+        _terrain.DayShare = setup.DayShare;
+        _terrain.CutsTrees = setup.KeepsBoardClear;
         _terrain.UsedFinds = setup.UsedFinds;
         _terrain.TorchMode = LanternOnly ? TorchMode.RulesOnly : TorchMode.All;
         _terrain.FieldAuthoredRooms = torches?.Select(t => new Rect2I(t.Tile + t.Normal, Vector2I.One)).ToList();

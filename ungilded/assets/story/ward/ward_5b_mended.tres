@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="8_run"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="9_still"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/SwingViewCue.cs" id="12_swing"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/WhenPictureCue.cs" id="13_when"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StandAtCue.cs" id="14_stand"]
 
 [sub_resource type="Resource" id="gets_it"]
 script = ExtResource("8_run")
@@ -50,11 +53,170 @@ Then = Array[ExtResource("3_cue")]([SubResource("comes_back"), SubResource("reac
 Seconds = 1.0
 Wait = true
 
+[sub_resource type="Resource" id="box_10_home"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"buckle_player"
+WalkClipSpeed = 2.4
+
+[sub_resource type="Resource" id="box_10_way"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_way"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_10_home")])
+
+[sub_resource type="Resource" id="box_10_back"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_gap"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_10_way")])
+
+[sub_resource type="Resource" id="box_10_view"]
+script = ExtResource("12_swing")
+Seconds = 1.8
+
+[sub_resource type="Resource" id="box_9_hangs"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"box_hang"])
+Then = Array[ExtResource("3_cue")]([SubResource("box_10_view"), SubResource("box_10_back")])
+
+[sub_resource type="Resource" id="box_8_to_brick"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_key"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_9_hangs")])
+
+[sub_resource type="Resource" id="box_8_gap"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_gap"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_8_to_brick")])
+
+[sub_resource type="Resource" id="box_7_takes"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"box_look", &"box_out", &"box_put", &"box_shut", &"box_rise"])
+Then = Array[ExtResource("3_cue")]([SubResource("box_8_gap")])
+
+[sub_resource type="Resource" id="box_6_blow"]
+script = ExtResource("13_when")
+Actor = &"father"
+Clip = &"buckle_tap"
+Pictures = PackedInt32Array(5, 11, 17, 27)
+AtMost = 4.0
+Then = Array[ExtResource("3_cue")]([SubResource("box_7_takes")])
+Delay = 0.5
+
+[sub_resource type="Resource" id="box_5_searches"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"box_search"])
+Stays = true
+
+[sub_resource type="Resource" id="box_4_opens"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"box_kneel", &"box_turn", &"box_lift"])
+Stays = true
+Then = Array[ExtResource("3_cue")]([SubResource("box_5_searches"), SubResource("box_6_blow")])
+
+[sub_resource type="Resource" id="box_3_kneels"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_kneel"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_4_opens")])
+
+[sub_resource type="Resource" id="box_3_gap"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_gap"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_3_kneels")])
+
+[sub_resource type="Resource" id="box_2_key"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"box_key"])
+Then = Array[ExtResource("3_cue")]([SubResource("box_3_gap")])
+
+[sub_resource type="Resource" id="box_1_to_brick"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_key"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_2_key")])
+
+[sub_resource type="Resource" id="box_1_gap"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_gap"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_1_to_brick")])
+
+[sub_resource type="Resource" id="box_1_goes"]
+script = ExtResource("7_mark")
+Actor = &"player"
+Mark = &"box_way"
+WalkClipSpeed = 2.4
+Then = Array[ExtResource("3_cue")]([SubResource("box_1_gap")])
+Delay = 1.0
+
+[sub_resource type="Resource" id="box_0_looks"]
+script = ExtResource("4_face")
+Actor = &"player"
+Toward = &"father"
+Delay = 0.4
+
+[sub_resource type="Resource" id="box_0_view"]
+script = ExtResource("12_swing")
+Mark = &"box_view"
+Yaw = 64.0
+Pitch = 24.0
+Metres = 7.5
+Seconds = 1.8
+Delay = 0.8
+
+[sub_resource type="Resource" id="cut_view"]
+script = ExtResource("12_swing")
+Seconds = 0.0
+
+[sub_resource type="Resource" id="cut_player"]
+script = ExtResource("14_stand")
+Actor = &"player"
+Mark = &"buckle_player"
+
+[sub_resource type="Resource" id="cut_father"]
+script = ExtResource("14_stand")
+Actor = &"father"
+Mark = &"buckle_anvil"
+
+[sub_resource type="Resource" id="cut_taps"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"buckle_tap"])
+
+[sub_resource type="Resource" id="cut_waits"]
+script = ExtResource("8_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_wait"])
+
+[sub_resource type="Resource" id="box_scene"]
+script = ExtResource("9_still")
+AtMost = 30.0
+CutTo = Array[ExtResource("3_cue")]([SubResource("cut_view"), SubResource("cut_player"), SubResource("cut_father"), SubResource("cut_taps"), SubResource("cut_waits")])
+Then = Array[ExtResource("3_cue")]([SubResource("tugs")])
+
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "There. It will not break again."
-StageCues = Array[ExtResource("3_cue")]([SubResource("tugs")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("box_0_looks"), SubResource("box_0_view"), SubResource("box_1_goes"), SubResource("box_scene")])
 
 [sub_resource type="Resource" id="still"]
 script = ExtResource("9_still")

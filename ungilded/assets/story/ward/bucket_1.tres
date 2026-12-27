@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "The roof leaks. Now the bucket does too."
+Text = "Still leaking. I pray we can put by coin enough to mend this roof before the next rains."
 
 [resource]
 script = ExtResource("1_seq")

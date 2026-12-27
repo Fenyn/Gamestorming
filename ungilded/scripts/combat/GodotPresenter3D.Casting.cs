@@ -31,8 +31,7 @@ public sealed partial class GodotPresenter3D
         if (_spellLibrary?.For("hd-cast-" + profile.Cast) is not { } gather) return false;
 
         FaceToward(caster, evt.Source, evt.Target);
-        var hand = caster.Position + Vector3.Up * caster.GlowBodyHeight * HandHeightFraction;
-        if (caster.ThrowReleasePoint is { } drawn && _popupLayer.IsInsideTree()) hand = _popupLayer.ToLocal(drawn);
+        var hand = SourceOf(caster, SpellVfxCatalog.FromMouth(spell.SpellId)) ?? BodySource(caster);
         PlayStock(gather, caster, caster.Position);
         var ends = BoltEnds(evt, spell, profile).ToArray();
         DrawVeil(profile.Family, ends.Length > 0 ? (caster.Position + ends[0].End) * 0.5f : caster.Position, CastReleaseSeconds + VeilImpactSeconds
@@ -77,7 +76,14 @@ public sealed partial class GodotPresenter3D
                     chosen.Count == 1 ? shards : group.Count(), struck);
     }
 
-    private StockSpellFx PlayStock(PackedScene scene, UnitVisual3D on, Vector3 at, float? scale = null, float yaw = 0, float stretch = 1)
+    /// <summary>The mouth or casting hand drawn on screen, in the effects' own space, or null when the art marks none.</summary>
+    private Vector3? SourceOf(UnitVisual3D unit, bool mouth)
+        => GodotObject.IsInstanceValid(_popupLayer) && _popupLayer.IsInsideTree() && unit.SourcePoint(mouth) is { } drawn ? _popupLayer.ToLocal(drawn) : null;
+
+    /// <summary>The usual height of a hand, for art that marks no point.</summary>
+    private static Vector3 BodySource(UnitVisual3D unit) => unit.Position + Vector3.Up * unit.GlowBodyHeight * HandHeightFraction;
+
+    private StockSpellFx PlayStock(PackedScene scene, UnitVisual3D on, Vector3 at, float? scale = null, float yaw = 0, float stretch = 1, Vector3? source = null)
     {
         var effect = scene.Instantiate<StockSpellFx>();
         effect.FxScale = scale ?? UnitSizeFactor(on);
@@ -85,6 +91,7 @@ public sealed partial class GodotPresenter3D
         effect.Stretch = stretch;
         effect.Position = at;
         effect.GroundPosition = at;
+        effect.Origin = source;
         _popupLayer.AddChild(effect);
         return effect;
     }
@@ -145,14 +152,14 @@ public sealed partial class GodotPresenter3D
     private const float DrainDelaySeconds = 0.16f;
 
     /// <summary>Carries what a spell tore out of its target back to the caster.</summary>
-    private void DrawOut(string family, ICharacter from, ICharacter to)
+    private void DrawOut(string family, ICharacter from, ICharacter to, bool mouth = false)
     {
         if (_spellLibrary?.LinkFor("hd-bolt-" + family) is not { } packed || from.UniqueId == to.UniqueId
             || !TryGetUnit(from.UniqueId, out var source) || !TryGetUnit(to.UniqueId, out var caster)) return;
         var start = source.Position + Vector3.Up * source.HpBarHeight * ImpactHeightFraction;
         var stream = packed.Instantiate<SpellBoltFx>();
         stream.Position = start;
-        stream.EndOffset = caster.Position + Vector3.Up * caster.GlowBodyHeight * HandHeightFraction - start;
+        stream.EndOffset = (SourceOf(caster, mouth) ?? BodySource(caster)) - start;
         stream.Count = stream.Heads.Count;
         stream.PlaybackDelay = DrainDelaySeconds;
         if (_spellLibrary.For("hd-ping-" + family) is { } ping)

@@ -105,6 +105,12 @@ public static class UiColors
     public static Color ParchmentLine => Get("parchment_line");
     public static Color ParchmentDim => Get("parchment_dim");
 
+    /// <summary>The minimap on the field.</summary>
+    public static Color MinimapGround => Get("minimap_ground");
+    public static Color MinimapRoad => Get("minimap_road");
+    public static Color MinimapWater => Get("minimap_water");
+    public static Color MinimapExit => Get("minimap_exit");
+
     /// <summary>Standard translucent panel field.</summary>
     public static Color Surface => Get("surface");
 

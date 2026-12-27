@@ -216,12 +216,14 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["soul-scream"])
 Animation = &"shout"
+ReleasePixel = Vector2i(109, 72)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_sustain"]
 script = ExtResource("clip_script")
 Keys = Array[String](["sustain-soul-scream"])
 Animation = &"sustain"
+ReleasePixel = Vector2i(109, 72)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_ribbon"]

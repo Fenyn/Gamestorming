@@ -8,13 +8,16 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="7_mark"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="8_run"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="9_still"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/CloseViewCue.cs" id="20_close"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/ThingCue.cs" id="10_thing"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/CutShortCue.cs" id="11_cut"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/SoundCue.cs" id="12_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/mix_steps_outside_38.ogg" id="13_steps"]
 
 [sub_resource type="Resource" id="offer"]
 script = ExtResource("5_hold")
 Actor = &"player"
-Pose = &"offer_loaf"
+Pose = &"loaf_ready"
 Stays = true
 
 [sub_resource type="Resource" id="to_him"]
@@ -35,17 +38,10 @@ Speaker = "The Player"
 Text = "Good morning, Father. I have brought you some breakfast."
 StageCues = Array[ExtResource("3_cue")]([SubResource("to_him"), SubResource("face_father_player")])
 
-[sub_resource type="Resource" id="loaf_away"]
-script = ExtResource("8_run")
-Actor = &"player"
-Clips = Array[StringName]([&"loaf_away"])
-Delay = 0.6
-
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "Morning already?"
-StageCues = Array[ExtResource("3_cue")]([SubResource("loaf_away")])
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
@@ -76,7 +72,7 @@ Stays = true
 [sub_resource type="Resource" id="offer_there"]
 script = ExtResource("8_run")
 Actor = &"player"
-Clips = Array[StringName]([&"offer_loaf"])
+Clips = Array[StringName]([&"loaf_out"])
 Stays = true
 Then = Array[ExtResource("3_cue")]([SubResource("break"), SubResource("take")])
 
@@ -104,11 +100,16 @@ Actor = &"father"
 Mark = &"meal_father_way"
 Then = Array[ExtResource("3_cue")]([SubResource("father_seat")])
 
+[sub_resource type="Resource" id="to_the_meal"]
+script = ExtResource("20_close")
+Metres = 7.5
+Seconds = 3.0
+
 [sub_resource type="Resource" id="l05"]
 script = ExtResource("2_line")
 Speaker = "The Player"
 Text = "You have given me the bigger half again."
-StageCues = Array[ExtResource("3_cue")]([SubResource("father_way"), SubResource("player_way"), SubResource("still")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("to_the_meal"), SubResource("father_way"), SubResource("player_way"), SubResource("still")])
 
 [sub_resource type="Resource" id="player_before_him"]
 script = ExtResource("7_mark")
@@ -119,8 +120,8 @@ Delay = 2.6
 [sub_resource type="Resource" id="player_meal"]
 script = ExtResource("8_run")
 Actor = &"player"
-Clips = Array[StringName]([&"meal_sit", &"meal_eat", &"meal_last", &"meal_up"])
-Then = Array[ExtResource("3_cue")]([SubResource("player_before_him")])
+Clips = Array[StringName]([&"meal_sit", &"meal_open", &"meal_three"])
+Stays = true
 
 [sub_resource type="Resource" id="face_with_it"]
 script = ExtResource("4_face")
@@ -155,8 +156,8 @@ Then = Array[ExtResource("3_cue")]([SubResource("lifts_it"), SubResource("off_th
 [sub_resource type="Resource" id="father_meal"]
 script = ExtResource("8_run")
 Actor = &"father"
-Clips = Array[StringName]([&"meal_sit", &"meal_eat", &"meal_last", &"meal_up"])
-Then = Array[ExtResource("3_cue")]([SubResource("to_the_bench")])
+Clips = Array[StringName]([&"meal_sit", &"meal_open", &"meal_three"])
+Stays = true
 Seconds = 1.0
 Wait = true
 
@@ -166,48 +167,6 @@ Speaker = "The Father"
 Text = "You are still growing. You need it."
 StageCues = Array[ExtResource("3_cue")]([SubResource("player_meal"), SubResource("father_meal")])
 
-[sub_resource type="Resource" id="player_first"]
-script = ExtResource("11_cut")
-Actor = &"player"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(0)
-Next = Array[StringName]([&"meal_quick", &"meal_gulp", &"meal_up"])
-
-[sub_resource type="Resource" id="player_bitten"]
-script = ExtResource("11_cut")
-Actor = &"player"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(6, 7, 8, 9, 10, 11, 12, 13, 14)
-Next = Array[StringName]([&"meal_gulp", &"meal_up"])
-
-[sub_resource type="Resource" id="player_end"]
-script = ExtResource("11_cut")
-Actor = &"player"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(20, 21)
-Next = Array[StringName]([&"meal_last", &"meal_up"])
-
-[sub_resource type="Resource" id="father_first"]
-script = ExtResource("11_cut")
-Actor = &"father"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(0)
-Next = Array[StringName]([&"meal_quick", &"meal_gulp", &"meal_up"])
-
-[sub_resource type="Resource" id="father_bitten"]
-script = ExtResource("11_cut")
-Actor = &"father"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
-Next = Array[StringName]([&"meal_gulp", &"meal_up"])
-
-[sub_resource type="Resource" id="father_end"]
-script = ExtResource("11_cut")
-Actor = &"father"
-Clip = &"meal_eat"
-Pictures = PackedInt32Array(21, 22)
-Next = Array[StringName]([&"meal_last", &"meal_up"])
-
 [sub_resource type="Resource" id="father_brush"]
 script = ExtResource("11_cut")
 Actor = &"father"
@@ -215,11 +174,228 @@ Clip = &"meal_last"
 Pictures = PackedInt32Array(4, 5)
 Next = Array[StringName]([&"meal_up"])
 
+[sub_resource type="Resource" id="player_open_0"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(0)
+Next = Array[StringName]([&"meal_quick", &"meal_third", &"meal_three"])
+
+[sub_resource type="Resource" id="player_open_1"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(6, 7, 8, 9, 10, 11, 13)
+Next = Array[StringName]([&"meal_rush", &"meal_three"])
+
+[sub_resource type="Resource" id="player_open_2"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(19, 20, 21, 22, 23, 24, 25, 27, 28, 29)
+Next = Array[StringName]([&"meal_third", &"meal_three"])
+
+[sub_resource type="Resource" id="father_open_0"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(0)
+Next = Array[StringName]([&"meal_quick", &"meal_third", &"meal_three"])
+
+[sub_resource type="Resource" id="father_open_1"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(6, 7, 8, 9, 10, 11)
+Next = Array[StringName]([&"meal_rush", &"meal_three"])
+
+[sub_resource type="Resource" id="father_open_2"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_open"
+Pictures = PackedInt32Array(18, 19, 20, 21, 22, 23, 24, 26, 27, 28)
+Next = Array[StringName]([&"meal_third", &"meal_three"])
+
+[sub_resource type="Resource" id="first_bites"]
+script = ExtResource("9_still")
+AtMost = 30.0
+ViewDistance = 6.5
+Hurry = Array[ExtResource("3_cue")]([SubResource("player_open_0"), SubResource("player_open_1"), SubResource("player_open_2"), SubResource("father_open_0"), SubResource("father_open_1"), SubResource("father_open_2")])
+
+[sub_resource type="Resource" id="father_fourth"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"meal_fourth", &"meal_chat"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Delay = 0.6
+
+[sub_resource type="Resource" id="steps"]
+script = ExtResource("12_sound")
+Sound = ExtResource("13_steps")
+VolumeDb = -9.0
+FadeSeconds = 0.3
+
+[sub_resource type="Resource" id="player_door"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"meal_turn", &"meal_door"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Delay = 0.35
+
+[sub_resource type="Resource" id="father_door"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"meal_turn", &"meal_door"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Delay = 0.25
+Seconds = 0.65
+Wait = true
+
+[sub_resource type="Resource" id="player_back"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"meal_three"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+[sub_resource type="Resource" id="father_last"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"meal_last", &"meal_none"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Delay = 0.7
+
+[sub_resource type="Resource" id="player_last"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"meal_fourth", &"meal_last", &"meal_none"])
+Stays = true
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Delay = 0.4
+
+[sub_resource type="Resource" id="m01"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "You will be eighteen before long. What do you mean to do then?"
+StageCues = Array[ExtResource("3_cue")]([SubResource("first_bites")])
+
+[sub_resource type="Resource" id="m02"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Work here with you. We could have a door on the street, and a sign above it."
+StageCues = Array[ExtResource("3_cue")]([SubResource("father_fourth")])
+
+[sub_resource type="Resource" id="m03"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "A sign would bring the Smithing Guild to our door. I have no license, son. If they find this forge, they will take it, and me with it."
+
+[sub_resource type="Resource" id="m04"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "Then let us buy one! We can't hide down here forever."
+
+[sub_resource type="Resource" id="m05"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "Keep your voice down. Their fee is more than I have earned in ten years."
+StageCues = Array[ExtResource("3_cue")]([SubResource("steps"), SubResource("player_door"), SubResource("father_door")])
+
+[sub_resource type="Resource" id="m06"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "I only want people to know whose work it is."
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_back"), SubResource("father_last")])
+
+[sub_resource type="Resource" id="m07"]
+script = ExtResource("2_line")
+Speaker = "The Father"
+Text = "I know. I would have liked that sign too."
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_last")])
+
+[sub_resource type="Resource" id="player_ends_three"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_three"
+Pictures = PackedInt32Array(0, 1, 2, 3, 4, 5)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="player_ends_door"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_door"
+Pictures = PackedInt32Array(0)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="player_ends_fourth"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_fourth"
+Pictures = PackedInt32Array(5, 6, 7, 8)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="player_ends_chat"]
+script = ExtResource("11_cut")
+Actor = &"player"
+Clip = &"meal_chat"
+Pictures = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="father_ends_three"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_three"
+Pictures = PackedInt32Array(0, 1, 2, 3, 4, 5)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="father_ends_door"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_door"
+Pictures = PackedInt32Array(0)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="father_ends_fourth"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_fourth"
+Pictures = PackedInt32Array(5, 6, 7, 8)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="father_ends_chat"]
+script = ExtResource("11_cut")
+Actor = &"father"
+Clip = &"meal_chat"
+Pictures = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Next = Array[StringName]([&"meal_last", &"meal_up"])
+
+[sub_resource type="Resource" id="player_done"]
+script = ExtResource("8_run")
+Actor = &"player"
+Clips = Array[StringName]([&"meal_up"])
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Then = Array[ExtResource("3_cue")]([SubResource("player_before_him")])
+
+[sub_resource type="Resource" id="father_done"]
+script = ExtResource("8_run")
+Actor = &"father"
+Clips = Array[StringName]([&"meal_up"])
+LeavesLoopOn = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+Then = Array[ExtResource("3_cue")]([SubResource("to_the_bench")])
+
+[sub_resource type="Resource" id="quiet"]
+script = ExtResource("9_still")
+AtMost = 45.0
+
 [sub_resource type="Resource" id="l07"]
 script = ExtResource("2_line")
 Speaker = "The Father"
 Text = "I have just finished mending this lantern. Carry it to the Cleric for me, and tell him he owes me nothing."
-StageCues = Array[ExtResource("3_cue")]([SubResource("player_first"), SubResource("player_bitten"), SubResource("player_end"), SubResource("father_first"), SubResource("father_bitten"), SubResource("father_end"), SubResource("father_brush"), SubResource("still")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_done"), SubResource("father_done"), SubResource("player_ends_three"), SubResource("player_ends_door"), SubResource("player_ends_fourth"), SubResource("player_ends_chat"), SubResource("father_ends_three"), SubResource("father_ends_door"), SubResource("father_ends_fourth"), SubResource("father_ends_chat"), SubResource("father_brush"), SubResource("quiet")])
 
 [sub_resource type="Resource" id="gives_it"]
 script = ExtResource("8_run")
@@ -245,4 +421,4 @@ StageCues = Array[ExtResource("3_cue")]([SubResource("gives_it"), SubResource("t
 script = ExtResource("1_seq")
 Id = "ward_2_father"
 Backdrop = 3
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("m01"), SubResource("m02"), SubResource("m03"), SubResource("m04"), SubResource("m05"), SubResource("m06"), SubResource("m07"), SubResource("l07"), SubResource("l08")])

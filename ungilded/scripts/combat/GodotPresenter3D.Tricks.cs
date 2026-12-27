@@ -37,6 +37,6 @@ public partial class GodotPresenter3D
         Weigh(played);
         if (played.Flash.A > 0 && look.Moment != AbilityVfxMoment.Tile) on.TakeSpell(played.Flash, played.FlashSeconds, Vector3.Zero, 0, hurt: false);
         SpellEffectPlayed?.Invoke(played);
-        if (SpellVfxCatalog.Drinks(id) && evt.Target != null) DrawOut(BloodDrain, evt.Target, evt.Source!);
+        if (SpellVfxCatalog.Drinks(id) && evt.Target != null) DrawOut(BloodDrain, evt.Target, evt.Source!, mouth: true);
     }
 }

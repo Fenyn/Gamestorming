@@ -90,6 +90,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["challenging-shriek"])
 Animation = &"shout"
+ReleasePixel = Vector2i(84, 46)
 ImpactFrame = 3
 
 [resource]
@@ -102,6 +103,7 @@ AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
 PixelSize = 0.0186
+MouthPixel = Vector2i(93, 32)
 FootMarginPixels = 6.0
 GroundAnchorX = 62.0
 FacesRight = true

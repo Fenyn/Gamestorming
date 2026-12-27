@@ -1331,6 +1331,9 @@ _data = {
 
 [node name="FeatSandstormWrath" type="Node3D" unique_id=1896127352 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_f84ns")
+Source = Vector3(0, 1.15, -5.7)
+Reach = 12
+Gather = 1.5
 Family = "feat-sandstorm-wrath"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Wall0"), NodePath("Effect/Wall1"), NodePath("Effect/Wall2"), NodePath("Effect/Wall3"), NodePath("Effect/Grit"), NodePath("Effect/Embers")])

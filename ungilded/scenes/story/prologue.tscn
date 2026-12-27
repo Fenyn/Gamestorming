@@ -47,6 +47,7 @@
 [ext_resource type="Resource" path="res://assets/story/c2_after.tres" id="s_c2_after"]
 [ext_resource type="Resource" path="res://assets/story/c3_cell.tres" id="s_c3_cell"]
 [ext_resource type="PackedScene" path="res://scenes/story/title_card.tscn" id="21_title_card"]
+[ext_resource type="PackedScene" path="res://scenes/story/title_drop.tscn" id="21_title_drop"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter.tres" id="s_1"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter_short.tres" id="s_1_short"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_field.tscn" id="22_ward"]
@@ -74,6 +75,8 @@
 [ext_resource type="Resource" path="res://assets/story/key_items_prologue.tres" id="15_key_items"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/save_menu.tscn" id="16_save_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/level_badge.tscn" id="20_level_badge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minimap.tscn" id="23_minimap"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ward_map.tscn" id="24_ward_map"]
 
 [sub_resource type="Resource" id="safety"]
 script = ExtResource("11_safety")
@@ -277,6 +280,7 @@ Kind = 1
 Sequence = ExtResource("s_ridge")
 Trigger = "outer2_ridge"
 Picture = ExtResource("19_ridge")
+Card = ExtResource("21_title_drop")
 
 [sub_resource type="Resource" id="b_dead_book"]
 script = ExtResource("2_beat")
@@ -340,7 +344,7 @@ script = ExtResource("2_beat")
 Kind = 5
 Card = ExtResource("21_title_card")
 
-[node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode", "PartyMenu", "SaveMenu", "LevelBadge")]
+[node name="Prologue" type="Node" node_paths=PackedStringArray("EncounterRunnerNode", "PartyHealthNode", "PartyMenu", "SaveMenu", "LevelBadge", "Minimap", "WardMap")]
 script = ExtResource("1_director")
 StartsInLowerWard = true
 Beats = Array[ExtResource("2_beat")]([SubResource("b01"), SubResource("b_ward"), SubResource("b_ward_end"), SubResource("b_field"), SubResource("b02"), SubResource("b02_short"), SubResource("b03"), SubResource("b04"), SubResource("b07"), SubResource("b_sluice"), SubResource("b08"), SubResource("b_body"), SubResource("b_book"), SubResource("b_key"), SubResource("b_dagger"), SubResource("b09"), SubResource("b10"), SubResource("b12"), SubResource("b13"), SubResource("b14"), SubResource("b_hatch"), SubResource("b_gate"), SubResource("b_gate_key"), SubResource("b_stay"), SubResource("b_outer"), SubResource("b_ridge"), SubResource("b_dead_book"), SubResource("b_wolf"), SubResource("b_woman"), SubResource("b_undead"), SubResource("b_undead_fight"), SubResource("b_bite"), SubResource("b_court"), SubResource("b_tavern"), SubResource("b_after"), SubResource("b_cell"), SubResource("b_title_card")])
@@ -349,6 +353,8 @@ PartyHealthNode = NodePath("PartyHealth")
 PartyMenu = NodePath("PartyMenu")
 SaveMenu = NodePath("SaveMenu")
 LevelBadge = NodePath("LevelBadge")
+Minimap = NodePath("Minimap")
+WardMap = NodePath("WardMap")
 KeyItems = ExtResource("15_key_items")
 TitleScenePath = "res://scenes/story/title.tscn"
 FieldScene = ExtResource("10_field")
@@ -390,3 +396,7 @@ unique_name_in_owner = true
 [node name="SaveMenu" parent="." instance=ExtResource("16_save_menu")]
 
 [node name="LevelBadge" parent="." instance=ExtResource("20_level_badge")]
+
+[node name="Minimap" parent="." instance=ExtResource("23_minimap")]
+
+[node name="WardMap" parent="." instance=ExtResource("24_ward_map")]

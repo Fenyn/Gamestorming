@@ -61,6 +61,9 @@ uniform float body_half_width = 0.4;
 uniform bool light_on_axis = false;
 // Height of the feet in the sprite's own space, metres.
 uniform float feet_y = 0.0;
+// Shift of the drawing in its own plane, metres, that puts the feet on their point of the ground from a high camera
+// (BillboardSpriteAnimator.Feet.cs). The shadow and the light on the body leave it out.
+uniform vec2 drawn_shift = vec2(0.0);
 // Metres above the feet of the lowest point the sprite takes its light at, clear of the floor's depth.
 uniform float feet_lift = 0.05;
 // Metres the shadow caster stands behind the sprite's axis, away from the light.
@@ -189,17 +192,18 @@ bool erosion_gone(vec2 texel, vec2 frame) {
 }
 
 void vertex() {
-	across = VERTEX.x;
+	across = VERTEX.x - drawn_shift.x;
 	mat4 camera = MAIN_CAM_INV_VIEW_MATRIX;
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 scale = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
-	heights = vec2(VERTEX.y * scale.y, feet_y * scale.y + feet_lift);
+	heights = vec2((VERTEX.y - drawn_shift.y) * scale.y, feet_y * scale.y + feet_lift);
 	anchor = (VIEW_MATRIX * vec4(origin, 1.0)).xyz;
 	bool shadow_pass = distance(INV_VIEW_MATRIX[3].xyz, camera[3].xyz) > 0.001
 		|| distance(INV_VIEW_MATRIX[2].xyz, camera[2].xyz) > 0.001;
 	// An orthographic (directional) pass looks down -Z; a perspective (omni) one from its origin.
 	bool directional = PROJECTION_MATRIX[3][3] > 0.5;
 	if (shadow_pass) {
+		VERTEX.xy -= drawn_shift;
 		vec3 to_light = directional ? INV_VIEW_MATRIX[2].xyz : INV_VIEW_MATRIX[3].xyz - origin;
 		to_light.y = 0.0;
 		vec3 back = length(to_light) > 0.001 ? normalize(to_light) : normalize(camera[2].xyz * vec3(1.0, 0.0, 1.0));

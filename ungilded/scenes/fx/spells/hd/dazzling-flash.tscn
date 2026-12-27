@@ -515,6 +515,8 @@ _data = {
 
 [node name="DazzlingFlash" type="Node3D" unique_id=726783553 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_nopwm")
+Source = Vector3(0, 0.75, -1.5)
+Reach = 3
 Family = "dazzling-flash"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Shed")])

@@ -9,7 +9,7 @@ namespace Ungilded.Tutorial.Encounters;
 /// <summary>Writes down where everyone stands as the fight stops.</summary>
 internal sealed partial class WaveFightScript
 {
-    private void Record(ICharacter? attacker)
+    private void Record(ICharacter? attacker, bool bitten)
     {
         var standing = Standing();
         var friend = Body(S.Friend);
@@ -22,6 +22,8 @@ internal sealed partial class WaveFightScript
             Player = Body(S.Player),
             Friend = friend,
             PlayerFell = !Conscious(S.Player),
+            FriendFell = !Conscious(S.Friend),
+            Bitten = bitten && attacker != null && nearest == standing.IndexOf(attacker),
             Standing = bodies,
             Attacker = nearest,
         };

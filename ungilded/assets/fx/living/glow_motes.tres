@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living/glow_motes.gdshader" id="shader"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/rise = 0.5
+shader_parameter/seconds = 20
+shader_parameter/size = 0.009

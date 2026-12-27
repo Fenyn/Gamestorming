@@ -103,6 +103,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["goblin-song"])
 Animation = &"song"
+ReleasePixel = Vector2i(43, 32)
 ImpactFrame = 3
 LeftPixels = 4
 
@@ -119,6 +120,8 @@ ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_song"), SubRe
 IdleAnimation = &"rest"
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(42, 25)
+CastPixel = Vector2i(41, 43)
 FootMarginPixels = 6.0
 FacesRight = true
 AttackEffect = ExtResource("attack_effect")

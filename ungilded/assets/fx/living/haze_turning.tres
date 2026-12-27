@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living/floor_haze.gdshader" id="shader"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/thick = 0.05
+shader_parameter/warm_at = Vector4(2, 0.8, 0.9, 1.8)
+shader_parameter/turns = true
+shader_parameter/inside = Vector4(0.02, 0.02, 3.98, 6.98)

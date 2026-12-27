@@ -14,7 +14,7 @@ Emotion = 11
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "It could bite clean through your shield and through the arm behind it. We should not go near."
+Text = "It could bite clean through your shield and the arm behind it. We should not go near."
 Emotion = 2
 
 [resource]

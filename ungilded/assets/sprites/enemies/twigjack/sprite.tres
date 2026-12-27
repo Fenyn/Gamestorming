@@ -99,6 +99,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["splinter-spray"])
 Animation = &"splinter"
+ReleasePixel = Vector2i(31, 16)
 ImpactFrame = 2
 
 [resource]

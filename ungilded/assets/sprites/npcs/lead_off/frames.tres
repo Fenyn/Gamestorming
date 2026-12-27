@@ -23,6 +23,60 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_1.png" id="help_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_2.png" id="help_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_3.png" id="help_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_4.png" id="help_up_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_5.png" id="help_up_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_6.png" id="help_up_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_7.png" id="help_up_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_8.png" id="help_up_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_9.png" id="help_up_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_10.png" id="help_up_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_11.png" id="help_up_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_12.png" id="help_up_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_13.png" id="help_up_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_14.png" id="help_up_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_15.png" id="help_up_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_16.png" id="help_up_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/help_up_17.png" id="help_up_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/stand_1.png" id="stand_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/stand_2.png" id="stand_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/stand_3.png" id="stand_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/stand_4.png" id="stand_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_1.png" id="pull_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_2.png" id="pull_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_3.png" id="pull_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_4.png" id="pull_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_5.png" id="pull_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_6.png" id="pull_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_7.png" id="pull_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_8.png" id="pull_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_9.png" id="pull_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/pull_10.png" id="pull_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_1.png" id="tug_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_2.png" id="tug_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_3.png" id="tug_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_4.png" id="tug_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_5.png" id="tug_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_6.png" id="tug_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_7.png" id="tug_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/tug_8.png" id="tug_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_1.png" id="give_in_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_2.png" id="give_in_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_3.png" id="give_in_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_4.png" id="give_in_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_5.png" id="give_in_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_6.png" id="give_in_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/give_in_7.png" id="give_in_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/given_1.png" id="given_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/given_2.png" id="given_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/given_3.png" id="given_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/given_4.png" id="given_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/wait_1.png" id="wait_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/wait_2.png" id="wait_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/wait_3.png" id="wait_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/lead_off/wait_4.png" id="wait_4"]
 
 [resource]
 animations = [{
@@ -34,5 +88,40 @@ animations = [{
 "frames": [{"duration": 0.85, "texture": ExtResource("walk_1")}, {"duration": 0.85, "texture": ExtResource("walk_2")}, {"duration": 0.85, "texture": ExtResource("walk_3")}, {"duration": 0.85, "texture": ExtResource("walk_4")}, {"duration": 0.85, "texture": ExtResource("walk_5")}, {"duration": 0.85, "texture": ExtResource("walk_6")}, {"duration": 0.85, "texture": ExtResource("walk_7")}, {"duration": 0.85, "texture": ExtResource("walk_8")}, {"duration": 0.85, "texture": ExtResource("walk_9")}, {"duration": 0.85, "texture": ExtResource("walk_10")}, {"duration": 0.85, "texture": ExtResource("walk_11")}, {"duration": 0.85, "texture": ExtResource("walk_12")}],
 "loop": true,
 "name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.00, "texture": ExtResource("help_up_1")}, {"duration": 0.80, "texture": ExtResource("help_up_2")}, {"duration": 0.80, "texture": ExtResource("help_up_3")}, {"duration": 1.30, "texture": ExtResource("help_up_4")}, {"duration": 1.00, "texture": ExtResource("help_up_5")}, {"duration": 0.90, "texture": ExtResource("help_up_6")}, {"duration": 1.10, "texture": ExtResource("help_up_7")}, {"duration": 0.90, "texture": ExtResource("help_up_8")}, {"duration": 0.90, "texture": ExtResource("help_up_9")}, {"duration": 1.00, "texture": ExtResource("help_up_10")}, {"duration": 1.00, "texture": ExtResource("help_up_11")}, {"duration": 1.20, "texture": ExtResource("help_up_12")}, {"duration": 1.00, "texture": ExtResource("help_up_13")}, {"duration": 0.90, "texture": ExtResource("help_up_14")}, {"duration": 0.90, "texture": ExtResource("help_up_15")}, {"duration": 1.00, "texture": ExtResource("help_up_16")}, {"duration": 1.40, "texture": ExtResource("help_up_17")}],
+"loop": false,
+"name": &"help_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 5.20, "texture": ExtResource("stand_1")}, {"duration": 4.20, "texture": ExtResource("stand_2")}, {"duration": 5.60, "texture": ExtResource("stand_3")}, {"duration": 4.20, "texture": ExtResource("stand_4")}],
+"loop": true,
+"name": &"stand",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.95, "texture": ExtResource("pull_1")}, {"duration": 0.95, "texture": ExtResource("pull_2")}, {"duration": 0.95, "texture": ExtResource("pull_3")}, {"duration": 0.95, "texture": ExtResource("pull_4")}, {"duration": 0.95, "texture": ExtResource("pull_5")}, {"duration": 0.95, "texture": ExtResource("pull_6")}, {"duration": 0.95, "texture": ExtResource("pull_7")}, {"duration": 0.95, "texture": ExtResource("pull_8")}, {"duration": 0.95, "texture": ExtResource("pull_9")}, {"duration": 0.95, "texture": ExtResource("pull_10")}],
+"loop": true,
+"name": &"pull",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.80, "texture": ExtResource("tug_1")}, {"duration": 1.30, "texture": ExtResource("tug_2")}, {"duration": 1.70, "texture": ExtResource("tug_3")}, {"duration": 2.30, "texture": ExtResource("tug_4")}, {"duration": 2.00, "texture": ExtResource("tug_5")}, {"duration": 2.30, "texture": ExtResource("tug_6")}, {"duration": 2.60, "texture": ExtResource("tug_7")}, {"duration": 2.00, "texture": ExtResource("tug_8")}],
+"loop": true,
+"name": &"tug",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.90, "texture": ExtResource("give_in_1")}, {"duration": 1.00, "texture": ExtResource("give_in_2")}, {"duration": 1.00, "texture": ExtResource("give_in_3")}, {"duration": 1.00, "texture": ExtResource("give_in_4")}, {"duration": 1.30, "texture": ExtResource("give_in_5")}, {"duration": 1.60, "texture": ExtResource("give_in_6")}, {"duration": 2.00, "texture": ExtResource("give_in_7")}],
+"loop": false,
+"name": &"give_in",
+"speed": 10.0
+}, {
+"frames": [{"duration": 6.00, "texture": ExtResource("given_1")}, {"duration": 4.50, "texture": ExtResource("given_2")}, {"duration": 5.00, "texture": ExtResource("given_3")}, {"duration": 4.50, "texture": ExtResource("given_4")}],
+"loop": true,
+"name": &"given",
+"speed": 10.0
+}, {
+"frames": [{"duration": 5.60, "texture": ExtResource("wait_1")}, {"duration": 4.20, "texture": ExtResource("wait_2")}, {"duration": 6.20, "texture": ExtResource("wait_3")}, {"duration": 4.20, "texture": ExtResource("wait_4")}],
+"loop": true,
+"name": &"wait",
 "speed": 10.0
 }]

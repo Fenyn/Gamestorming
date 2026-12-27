@@ -73,6 +73,7 @@ public static class FieldBattles
             Halo = null,
             BiomeId = biomeId,
             LookId = sewer ? "" : RoamerTables.OpenLook,
+            DayShare = encounter.DayShare,
             Anchors = anchors,
             Enemies = spawns,
             Braziers = sewer && BrazierBetween(layout, party, pack) is { } brazier ? new[] { brazier } : Array.Empty<PF2eVec>(),

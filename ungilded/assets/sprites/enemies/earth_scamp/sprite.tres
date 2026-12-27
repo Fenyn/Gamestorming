@@ -166,6 +166,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["scree-breath"])
 Animation = &"spit"
+ReleasePixel = Vector2i(79, 45)
 ImpactFrame = 2
 
 [resource]
@@ -180,6 +181,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.018
+MouthPixel = Vector2i(62, 48)
+CastPixel = Vector2i(62, 48)
 FootMarginPixels = 4.0
 GroundAnchorX = 37.0
 FacesRight = true

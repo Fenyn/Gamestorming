@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/title_backgrounds/bg_01_aurenthal_night.gd" id="1"]
+
+[node name="bg_01_aurenthal_night" type="Node3D"]
+script = ExtResource("1")
+title_at = Vector2(74, 378)
+menu_at = Vector2(1420, 640)
+letters_only = true

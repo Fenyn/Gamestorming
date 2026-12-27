@@ -106,6 +106,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["tag-team"])
 Animation = &"rope"
+ReleasePixel = Vector2i(62, 55)
 ImpactFrame = 2
 
 [resource]

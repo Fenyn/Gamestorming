@@ -129,6 +129,7 @@ public partial class OrbitCameraRig
     {
         if (_followTarget == null) return;
         _lead = LeadTarget;
+        _wayBackLeft = 0;
         GlobalPosition = FollowPoint;
         UpdateCameraPose();
     }
@@ -162,6 +163,7 @@ public partial class OrbitCameraRig
             return false;
         }
         _lead = _lead.Lerp(LeadTarget, Ease(delta, FollowLeadHalfLifeSeconds));
+        if (WayBackStep(delta)) return true;
         GlobalPosition = GlobalPosition.Lerp(FollowPoint, Ease(delta, FollowHalfLifeSeconds));
         if (HoldsRoom) UpdateCameraPose();
         return true;

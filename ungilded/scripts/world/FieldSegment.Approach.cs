@@ -33,12 +33,14 @@ public partial class FieldSegment
 
     /// <summary>Walk a hero straight to <paramref name="end"/>, then turn it to <paramref name="facing"/>. Going
     /// <paramref name="backwards"/> it has that facing all the way.</summary>
-    private bool WalkTo(Node3D hero, Vector3 end, Vector2 facing, float? speed = null, bool backwards = false, float eases = 0f)
+    private bool WalkTo(Node3D hero, Vector3 end, Vector2 facing, float? speed = null, bool backwards = false, float eases = 0f, bool offFloor = false)
     {
         FinishApproach(hero);
         var from = hero.GlobalPosition;
         end.Y = from.Y;
-        if (Walker == null || !ClearFloor(from, end)) return false;
+        // Someone who stands off the floor walks back onto it.
+        offFloor |= Ground?.TryHeightAt(from, out _) == false;
+        if (Walker == null || !offFloor && !ClearFloor(from, end)) return false;
         float metres = Flat(end - from).Length();
         float pace = speed ?? Walker.WalkSpeed;
         Turn(hero, backwards ? facing : Flat(end - from));

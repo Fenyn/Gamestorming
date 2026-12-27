@@ -502,6 +502,8 @@ _data = {
 
 [node name="VomitSwarm" type="Node3D" unique_id=372818641 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_mh47g")
+Source = Vector3(0, 0.75, -3)
+Reach = 6
 Family = "vomit-swarm"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Shed"), NodePath("Effect/Swarm")])

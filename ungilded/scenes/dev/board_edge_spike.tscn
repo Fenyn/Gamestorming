@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/BoardEdgeSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2_combat"]
+
+[node name="BoardEdgeSpike" type="Node"]
+script = ExtResource("1_spike")
+CombatScene = ExtResource("2_combat")
+ShotDirectory = "res://dev_shots"
+Views = PackedVector3Array(45, 40, 20, 225, 40, 20, 45, 40, 9, 135, 30, 32)

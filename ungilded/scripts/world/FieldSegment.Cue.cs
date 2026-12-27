@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
 namespace Ungilded.World;
 
-/// <summary>The key cue of a <see cref="FieldSegment"/>: the interact key over an interact exit or
-/// an examined spot the leader stands on, and a short label after some uses ("Locked", an item's name).</summary>
+/// <summary>The key cue of a <see cref="FieldSegment"/>: the light round what the interact key works on and the words by it,
+/// and a short label after some uses ("Locked", an item's name).</summary>
 public partial class FieldSegment
 {
     /// <summary>The key cue shown over an interact exit or an examined spot the leader stands on.</summary>
@@ -28,13 +29,16 @@ public partial class FieldSegment
 
     private InteractCue? _cue;
     private Node3D? _cueOver;
+    private IReadOnlyList<GeometryInstance3D> _cueThings = System.Array.Empty<GeometryInstance3D>();
+
+    /// <summary>The point the words stand over where nothing is lit.</summary>
     private Vector3 _cueAt;
 
     /// <summary>The area the cue shows over, or null while it is hidden.</summary>
-    public Node3D? CueOver => _cue?.Visible == true ? _cueOver : null;
+    public Node3D? CueOver => _cue?.Showing == true ? _cueOver : null;
 
     /// <summary>The text the cue shows, or "" while it is hidden.</summary>
-    public string CueText => _cue?.Visible == true ? _cue.Text : "";
+    public string CueText => _cue?.Showing == true ? _cue.Text : "";
 
     /// <summary>True while the key is on screen. It is not while the party is held, as for a line.</summary>
     public bool KeyDrawn => _cue?.KeyDrawn == true;
@@ -45,6 +49,7 @@ public partial class FieldSegment
         _cue = CueScene.Instantiate<InteractCue>();
         AddChild(_cue);
         _cue.Quiet = _held;
+        _cue.Placing += PlaceWords;
     }
 
     private void OnStanding(Node3D area, bool inside)
@@ -65,20 +70,22 @@ public partial class FieldSegment
     {
         if (_cue == null) return;
         _cueOver = area;
-        _cueAt = CueFloor(area);
-        _cuePlace = 0;
-        _cue.ShowKey(_cueAt + CueRise(area), area is StorySpot { Kind: StorySpotKind.Save } ? "Save" : (area as StorySpot)?.Use ?? "");
+        _cueAt = CueFloor(area) + CueRise(area);
+        _cueThings = CueThings(area);
+        PlaceAnew();
+        _cue.ShowKey(area, _cueThings, CueVerb(area));
     }
 
     private Vector3? ItemAt(StorySpot spot) => Stage.Look?.Dressing?.BodyItemAt(spot.BeatId);
 
     /// <summary>Of the examined spots the leader stands in that can play now, the one whose item is nearest.</summary>
+    /// <remarks>The one the cue is over counts as nearer by <see cref="CueKeepMetres"/>.</remarks>
     private StorySpot? NearestExamined()
     {
         if (_leader == null) return null;
         var at = Flat(_leader.GlobalPosition);
         return _spots.Where(s => s.IsExamined && s.LeaderInside && CanPlay(s))
-            .MinBy(s => Flat(ItemAt(s) ?? s.GlobalPosition).DistanceTo(at));
+            .MinBy(s => CueDistance(s, at));
     }
 
     /// <summary>What the interact key works now, and so what the cue shows over: the nearest of the examined spots and the
@@ -89,18 +96,27 @@ public partial class FieldSegment
         var at = Flat(_leader.GlobalPosition);
         var spot = NearestExamined();
         var exit = _exitScreen.Keys.Where(e => e.Trigger == ExitTrigger.Interact && e.LeaderInside && !Silent(e))
-            .MinBy(e => Flat(e.GlobalPosition).DistanceTo(at));
+            .MinBy(e => CueDistance(e, at));
         if (spot == null || exit == null) return (Node3D?)spot ?? exit;
-        return Flat(exit.GlobalPosition).DistanceTo(at) < Flat(ItemAt(spot) ?? spot.GlobalPosition).DistanceTo(at) ? exit : spot;
+        return CueDistance(exit, at) < CueDistance(spot, at) ? exit : spot;
     }
+
+    /// <summary>Metres by which another target has to be nearer before the cue leaves the one it is over, so that it does not
+    /// jump to and fro between two people who walk by.</summary>
+    [Export] public float CueKeepMetres { get; set; } = 0.3f;
+
+    private float CueDistance(Node3D area, Vector2 from) =>
+        Flat((area is StorySpot spot ? ItemAt(spot) : null) ?? area.GlobalPosition).DistanceTo(from) - (area == CueOver ? CueKeepMetres : 0f);
 
     private bool Silent(ScreenExit exit) => LeaveShut(exit) && !ShutExitsSpeak || LeadsNowhere(exit);
 
     /// <summary>Show the key for what it works now, and move it as the leader comes nearer to another.</summary>
     private void CueStanding()
     {
-        if (_cue == null || _cue.Visible && _cue.Flashing) return;
-        if (KeyTarget() is { } target && (!_cue.Visible || target != _cueOver)) ShowCue(target);
+        if (_cue == null || _cue.Flashing) return;
+        var target = KeyTarget();
+        if (target == null) _cue.Dismiss();
+        else if (!_cue.Showing || target != _cueOver) ShowCue(target);
     }
 
     /// <summary>The floor point the cue floats over: the foot of the wall under the lever or sigil an
@@ -125,11 +141,15 @@ public partial class FieldSegment
     /// <see cref="CueFlashSeconds"/>.</summary>
     private void ShowLabel(string text)
     {
-        if (_cueOver != null) ShowLabel(text, _cueAt + CueRise(_cueOver) - CueRise(null));
+        if (_cueOver != null) ShowLabel(text, CueFloor(_cueOver) + CueRise(_cueOver) - CueRise(null));
     }
 
-    private void ShowLabel(string text, Vector3 floor) =>
-        _cue?.Flash(text, floor + Vector3.Up * CueHeight, CueFlashSeconds);
+    private void ShowLabel(string text, Vector3 floor)
+    {
+        _cueAt = floor + CueRise(null);
+        PlaceAnew();
+        _cue?.Flash(text, CueFlashSeconds);
+    }
 
     private void HideCue() => _cue?.Dismiss();
 
@@ -138,5 +158,6 @@ public partial class FieldSegment
     {
         HideCue();
         _cueOver = null;
+        _cueThings = System.Array.Empty<GeometryInstance3D>();
     }
 }

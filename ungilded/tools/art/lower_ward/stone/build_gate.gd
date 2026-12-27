@@ -16,6 +16,9 @@ const PROPS := [["handcart", Vector3(20.35, 2.7, -5.9), 70], ["barrel_a", Vector
 	["sack_a", Vector3(20.0, 1.5, -0.8), 20], ["sack_b", Vector3(19.7, 3.9, -12.3), 0], ["barrel_a", Vector3(19.2, 3.9, -12.9), 80],
 	["street_lamp", Vector3(20.2, 2.7, -4.95), 0], ["street_lamp", Vector3(25.9, 3.9, -11.7), 180],
 	["washing_line_5a", Vector3(20.0, 13.4, -6.4), 0], ["washing_line_5b", Vector3(19.3, 9.2, -8.6), 104]]
+## The fires in the two bowls beside the gate: their places. They burn on the coals of the bowls that far_gate.gd stands at x -2 and 2.
+const FIRE := "res://scenes/props/far_gate_fire.tscn"
+const FIRES := [Vector3(20.75, 4.72, -18.5), Vector3(24.75, 4.72, -18.5)]
 ## The lantern of a street lamp, from its post.
 const LAMP := Vector3(0.54, 1.4, 0)
 
@@ -94,6 +97,13 @@ func scene(name: String, parts: Array) -> void:
 		root.add_child(node)
 		node.owner = root
 		node.unique_name_in_owner = true
+	if name == "kings_road":
+		for i in FIRES.size():
+			var fire: Node3D = load(FIRE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+			fire.name = "fire_%d" % i
+			fire.position = FIRES[i]
+			root.add_child(fire)
+			fire.owner = root
 	var packed := PackedScene.new()
 	packed.pack(root)
 	ResourceSaver.save(packed, OUT + name + ".tscn")

@@ -62,6 +62,8 @@ public partial class OpenAirDressing : LookDressing
         _props = null;
     }
 
+    public override Node3D? ThingAt(Vector2I tile) => _chests.GetValueOrDefault(tile);
+
     public override void OpenChest(Vector2I tile)
     {
         if (ChestOpenModel == null || !_chests.Remove(tile, out var closed)) return;

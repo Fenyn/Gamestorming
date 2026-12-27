@@ -124,6 +124,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["boulder-roll"])
 Animation = &"bowl"
+ReleasePixel = Vector2i(99, 69)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_knock"]

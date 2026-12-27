@@ -19,6 +19,7 @@ public partial class OrbitCameraRig
     [Export] public double DialogueBlendSeconds { get; set; } = 0.5;
 
     private float _distanceBeforeDialogue;
+    private bool _goesBack;
     private Vector2 _compositionBeforeDialogue;
     private float? _pitchBeforeDialogue;
     private Tween? _pitchTween;
@@ -28,14 +29,21 @@ public partial class OrbitCameraRig
     public void FrameDialogue()
     {
         if (DialogueFramed) return;
+        TakeDialogue();
+        if (!HoldsRoom) BlendDistance(DialogueDistance, DialogueBlendSeconds);
+        Compose(HoldsRoom ? RoomDialogueShift : DialogueComposeShift, DialogueBlendSeconds);
+    }
+
+    /// <summary>Take the camera from the player. On its way back from a framing it keeps the pose that way ends in.</summary>
+    private void TakeDialogue()
+    {
         DialogueFramed = true;
         _middleDragging = false;
         _rightHeld = false;
         CompleteSnap();
+        if (_goesBack && _distanceTween?.IsValid() == true) return;
         _distanceBeforeDialogue = _distance;
         _compositionBeforeDialogue = _composition;
-        if (!HoldsRoom) BlendDistance(DialogueDistance);
-        Compose(HoldsRoom ? RoomDialogueShift : DialogueComposeShift, DialogueBlendSeconds);
     }
 
     /// <summary>Ease the framed dialogue down to the rig's lowest pitch, so figures far ahead of the
@@ -50,9 +58,13 @@ public partial class OrbitCameraRig
     public void ReleaseDialogue()
     {
         if (!DialogueFramed) return;
+        DropSwing();
         DialogueFramed = false;
-        BlendDistance(_distanceBeforeDialogue);
-        Compose(_compositionBeforeDialogue, DialogueBlendSeconds);
+        double seconds = TalkFramed ? TalkBlendSeconds : DialogueBlendSeconds;
+        LeaveTalk();
+        BlendDistance(_distanceBeforeDialogue, seconds);
+        _goesBack = true;
+        Compose(_compositionBeforeDialogue, seconds);
         if (_pitchBeforeDialogue is { } pitch) BlendPitch(pitch);
         _pitchBeforeDialogue = null;
     }
@@ -62,7 +74,10 @@ public partial class OrbitCameraRig
     private void DropDialogue()
     {
         if (!DialogueFramed) return;
+        DropSwing();
         DialogueFramed = false;
+        _talkPoint = null;
+        _talkFeet = null;
         _distanceTween?.Kill();
         _distanceTween = null;
         Compose(_compositionBeforeDialogue, 0);
@@ -79,11 +94,12 @@ public partial class OrbitCameraRig
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
     }
 
-    private void BlendDistance(float to)
+    private void BlendDistance(float to, double seconds)
     {
+        _goesBack = false;
         _distanceTween?.Kill();
         _distanceTween = CreateTween();
-        _distanceTween.TweenMethod(Callable.From<float>(SetDistance), _distance, to, DialogueBlendSeconds)
+        _distanceTween.TweenMethod(Callable.From<float>(SetDistance), _distance, to, seconds)
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
     }
 }

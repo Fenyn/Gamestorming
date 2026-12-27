@@ -110,6 +110,9 @@ public partial class TerrainStage : Node3D
     /// <summary>Show a find of the room that stands now as used up.</summary>
     public void UseFind(string find) => _backdrop?.Scenery?.Use(find);
 
+    /// <summary>What shows of a find of the room that stands now, or null.</summary>
+    public GeometryInstance3D? FindDrawn(string find) => _backdrop?.Scenery?.Shown(find);
+
     /// <summary>Board tiles of the next builds where no grass, flowers or stones are strewn.</summary>
     public IReadOnlySet<Vector2I>? FieldBareTiles { get; set; }
 
@@ -299,6 +302,8 @@ public partial class TerrainStage : Node3D
             _fader ??= AddFader();
             var woods = _look is { HaloTreeScenes.Length: > 0 } l ? new TreeMix(l.HaloTreeScenes, l.HaloTreeWeights, l.HaloTreeMinRings)
                 : new TreeMix(HaloTreeScenes, HaloTreeWeights, HaloTreeMinRings);
+            if (CutsTrees && backdrop.WallsAreTrees) _fader.Cut.Fit(skirt, layout, _skirtHeights, origin + WorldXZ, IsInsideTree() ? GlobalPosition.Y : Position.Y);
+            else _fader.Cut.Off();
             if (skirt.OpenLand) StartWoods(skirt.Margin);
             _trees = TreeScatter.Build(
                 skirt, _skirtHeights, theme.HeightScale, _fader,
@@ -309,7 +314,7 @@ public partial class TerrainStage : Node3D
                 skirt.OpenLand ? WoodShade : _look == null ? null : ring => _look.HaloShade(ring), _woods);
             if (_trees != null) AddChild(_trees);
             if (skirt.OpenLand) RaiseHills(skirt, woods);
-            foreach (var tree in _look?.OwnTrees ?? Array.Empty<Props.TreeProp>()) _fader.Track(tree);
+            foreach (var tree in _look?.OwnTrees ?? Array.Empty<Props.TreeProp>()) _fader.TrackPlaced(tree);
 
             _look?.LightForLantern(TorchMode == TorchMode.RulesOnly || RoomBackdrops.IsSewerRoom(id, layout.RoomId));
             yield return null;
@@ -337,6 +342,22 @@ public partial class TerrainStage : Node3D
     {
         _fader?.Retarget(box, FieldGhostAlpha);
         _woods?.KeepInView(box);
+    }
+
+    /// <summary>In the open, cut trees cleanly off every square someone can stand on (<see cref="TreeCut"/>). Off, they thin to
+    /// a ghost. Set before the build.</summary>
+    [Export] public bool CutsTrees { get; set; }
+
+    /// <summary>The feet of everyone the cut trees must leave in sight, each frame.</summary>
+    public void SetTreeFigures(IEnumerable<Vector3> feet) => _fader?.Cut.SetFigures(feet);
+
+    /// <summary>On a walked field with <see cref="CutsTrees"/>, cut only what covers the ground within <paramref name="radius"/>
+    /// metres of <paramref name="centre"/>. False without the cut.</summary>
+    public bool KeepRoundInView(Vector3 centre, float radius)
+    {
+        if (_fader is not { Cut: { On: true } cut }) return false;
+        cut.Round(centre, radius);
+        return true;
     }
 
     /// <summary>Alpha a tree keeps where it hides the party on a walked field. Several trees often stand in one line.</summary>

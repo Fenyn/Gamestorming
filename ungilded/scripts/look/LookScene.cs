@@ -167,6 +167,8 @@ public partial class LookScene : Node3D
     public override void _Ready()
     {
         _authored = Environment.Environment;
+        // The camera rig moves the blur at run time, so it gets a copy: the scene's own resource is shared.
+        if (Environment.CameraAttributes is { } shared && !Ungilded.Terrain.EditorAuthoring.IsAuthored(this)) Environment.CameraAttributes = (CameraAttributes)shared.Duplicate();
         _authoredAttributes = Environment.CameraAttributes;
         _authoredFogDensity = _authored?.FogDensity ?? 0f;
         if (_authored != null && VolumetricFog && !Ungilded.Terrain.EditorAuthoring.IsAuthored(this))

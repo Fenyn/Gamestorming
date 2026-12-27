@@ -45,7 +45,7 @@ public partial class OrbitCameraRig
             for (int j = i + 1; j < figures.Count; j++)
                 spread = Mathf.Max(spread, new Vector2(figures[i].X - figures[j].X, figures[i].Z - figures[j].Z).Length());
         float wanted = Mathf.Min(spread * GroupDistancePerMetre, ZoomMax);
-        if (wanted > DialogueDistance) BlendDistance(wanted);
+        if (wanted > DialogueDistance) BlendDistance(wanted, DialogueBlendSeconds);
         float distance = Mathf.Max(wanted, DialogueDistance) * _dolly;
         var down = -_camera.GlobalBasis.Y;
         _hold = centre + Vector3.Up * FollowPivotHeight + down * (GroupDropPerMetre * distance);
@@ -56,7 +56,7 @@ public partial class OrbitCameraRig
     public void FrameDialogue(Vector3 point, float distance)
     {
         FrameDialogue();
-        BlendDistance(distance);
+        BlendDistance(distance, DialogueBlendSeconds);
         _pushIn = 0f;
         _hold = point;
         _holdEases = true;

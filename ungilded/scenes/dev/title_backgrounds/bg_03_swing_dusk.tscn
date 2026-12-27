@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/title_backgrounds/bg_03_swing_dusk.gd" id="1"]
+
+[node name="bg_03_swing_dusk" type="Node3D"]
+script = ExtResource("1")
+title_at = Vector2(40, 200)
+menu_at = Vector2(74, 380)
+letters_only = true

@@ -1,7 +1,10 @@
+using System;
+using System.Threading.Tasks;
 using Godot;
 using Ungilded.Story;
 using Ungilded.UI;
 using Ungilded.Freeplay;
+using Ungilded.Terrain;
 
 namespace Ungilded.Dev;
 
@@ -37,6 +40,10 @@ public partial class DevJumpMenu : CanvasLayer
     private Container _entries = null!;
     private Button _title = null!;
     private PackedScene? _prologue;
+    private bool _loading;
+
+    /// <summary>Milliseconds of a frame after which no further file of the Prologue loads.</summary>
+    private const double FileFrameMs = 25;
     private bool _pausedBefore;
     private Control? _focusBefore;
     private FreeplayDebugPanel _freeplayPanel = null!;
@@ -121,7 +128,6 @@ public partial class DevJumpMenu : CanvasLayer
     public void Open()
     {
         if (Visible) return;
-        if (_prologue == null) LoadBeats();
         RefreshFreeplay();
         _tabs.CurrentTab = 0;
         // Two pause overlays must not compete for Escape or unpause each other's scenes.
@@ -131,6 +137,7 @@ public partial class DevJumpMenu : CanvasLayer
         GetTree().Paused = true;
         Show();
         UiFocus.Grab(GetNode<Button>("%CloseDebug"));
+        if (_prologue == null && !_loading) _ = LoadBeats();
     }
 
     public void Close()
@@ -143,16 +150,38 @@ public partial class DevJumpMenu : CanvasLayer
         _focusBefore = null;
     }
 
-    /// <summary>Load the Prologue scene and add one button per beat. False when it does not load.</summary>
-    private bool LoadBeats()
+    /// <summary>Load the Prologue scene over the coming frames, then add one button per beat. Loaded at once,
+    /// it held the title screen for over 5 seconds.</summary>
+    private async Task LoadBeats()
     {
-        _prologue = ResourceLoader.Load<PackedScene>(PrologueScenePath);
-        if (BeatTemplate == null || _prologue?.Instantiate() is not PrologueDirector director)
+        _loading = true;
+        var status = AddEntry("Loading");
+        status.Disabled = true;
+        try
+        {
+            var files = new SceneFiles(PrologueScenePath);
+            await new StagedWork(files.Steps()).OverFrames(this, FileFrameMs, () => status.Text = $"Loading  {files.Share:P0}");
+            if (IsInsideTree()) AddBeats(files.Scene);
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[DevJump] {PrologueScenePath}: {e}");
+        }
+        finally
+        {
+            _loading = false;
+            if (IsInstanceValid(status)) status.QueueFree();
+        }
+    }
+
+    private void AddBeats(PackedScene? prologue)
+    {
+        if (BeatTemplate == null || prologue?.Instantiate() is not PrologueDirector director)
         {
             GD.PushError($"[DevJump] BeatTemplate is not set or {PrologueScenePath} has no PrologueDirector root.");
-            _prologue = null;
-            return false;
+            return;
         }
+        _prologue = prologue;
         for (int i = 0; i < director.Beats.Count; i++)
         {
             // The menu opens Story mode.
@@ -171,16 +200,16 @@ public partial class DevJumpMenu : CanvasLayer
             foreach (var (screen, name) in OuterMaps) AddEntry($"Map  {name}", () => Jump(beat, screen));
         }
         director.Free();
-        return true;
     }
 
-    private void AddEntry(string text, System.Action pressed)
+    private Button AddEntry(string text, Action? pressed = null)
     {
         var button = (Button)BeatTemplate!.Duplicate();
         button.Text = text;
         button.Visible = true;
-        button.Pressed += pressed;
+        if (pressed != null) button.Pressed += pressed;
         _entries.AddChild(button);
+        return button;
     }
 
     private static string Label(PrologueBeat beat) =>

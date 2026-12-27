@@ -453,6 +453,7 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["avalanche-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(184, 121)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_toss"]
@@ -523,6 +524,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0187
+MouthPixel = Vector2i(180, 101)
 FootMarginPixels = 4.0
 GroundAnchorX = 119.0
 FacesRight = true

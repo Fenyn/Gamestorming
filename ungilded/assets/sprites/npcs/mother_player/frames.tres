@@ -9,20 +9,36 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_7.png" id="play_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_8.png" id="play_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_9.png" id="play_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/play_10.png" id="play_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_2.png" id="hold_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_3.png" id="hold_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_4.png" id="hold_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_5.png" id="hold_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_6.png" id="hold_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_7.png" id="hold_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_8.png" id="hold_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_9.png" id="hold_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_10.png" id="hold_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_11.png" id="hold_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_12.png" id="hold_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_13.png" id="hold_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_14.png" id="hold_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_15.png" id="hold_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_16.png" id="hold_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_17.png" id="hold_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_18.png" id="hold_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_19.png" id="hold_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/mother_player/hold_20.png" id="hold_20"]
 
 [resource]
 animations = [{
-"frames": [{"duration": 1.20, "texture": ExtResource("play_1")}, {"duration": 1.10, "texture": ExtResource("play_2")}, {"duration": 0.90, "texture": ExtResource("play_3")}, {"duration": 1.10, "texture": ExtResource("play_4")}, {"duration": 4.20, "texture": ExtResource("play_5")}, {"duration": 2.00, "texture": ExtResource("play_6")}, {"duration": 1.40, "texture": ExtResource("play_7")}, {"duration": 1.70, "texture": ExtResource("play_8")}, {"duration": 6.40, "texture": ExtResource("play_9")}],
+"frames": [{"duration": 1.20, "texture": ExtResource("play_1")}, {"duration": 1.10, "texture": ExtResource("play_2")}, {"duration": 1.00, "texture": ExtResource("play_3")}, {"duration": 1.20, "texture": ExtResource("play_4")}, {"duration": 3.20, "texture": ExtResource("play_5")}, {"duration": 1.60, "texture": ExtResource("play_6")}, {"duration": 1.60, "texture": ExtResource("play_7")}, {"duration": 3.20, "texture": ExtResource("play_8")}, {"duration": 1.30, "texture": ExtResource("play_9")}, {"duration": 6.00, "texture": ExtResource("play_10")}],
 "loop": false,
 "name": &"play",
 "speed": 10.0
 }, {
-"frames": [{"duration": 6.20, "texture": ExtResource("hold_1")}, {"duration": 4.20, "texture": ExtResource("hold_2")}, {"duration": 7.60, "texture": ExtResource("hold_3")}, {"duration": 3.60, "texture": ExtResource("hold_4")}, {"duration": 6.40, "texture": ExtResource("hold_5")}],
+"frames": [{"duration": 4.20, "texture": ExtResource("hold_1")}, {"duration": 3.00, "texture": ExtResource("hold_2")}, {"duration": 3.20, "texture": ExtResource("hold_3")}, {"duration": 3.00, "texture": ExtResource("hold_4")}, {"duration": 0.90, "texture": ExtResource("hold_5")}, {"duration": 0.80, "texture": ExtResource("hold_6")}, {"duration": 0.80, "texture": ExtResource("hold_7")}, {"duration": 1.20, "texture": ExtResource("hold_8")}, {"duration": 1.00, "texture": ExtResource("hold_9")}, {"duration": 4.60, "texture": ExtResource("hold_10")}, {"duration": 2.40, "texture": ExtResource("hold_11")}, {"duration": 3.20, "texture": ExtResource("hold_12")}, {"duration": 3.20, "texture": ExtResource("hold_13")}, {"duration": 3.20, "texture": ExtResource("hold_14")}, {"duration": 2.40, "texture": ExtResource("hold_15")}, {"duration": 4.20, "texture": ExtResource("hold_16")}, {"duration": 3.80, "texture": ExtResource("hold_17")}, {"duration": 0.90, "texture": ExtResource("hold_18")}, {"duration": 1.70, "texture": ExtResource("hold_19")}, {"duration": 4.40, "texture": ExtResource("hold_20")}],
 "loop": true,
 "name": &"hold",
 "speed": 10.0

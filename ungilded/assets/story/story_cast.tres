@@ -33,6 +33,14 @@ Folders = Dictionary[StringName, String]({
 &"hold_player": "res://assets/sprites/npcs/hold_player",
 &"mother_player": "res://assets/sprites/npcs/mother_player",
 &"help_up": "res://assets/sprites/npcs/help_up",
+&"hold_back": "res://assets/sprites/npcs/hold_back",
+&"hold_back_again": "res://assets/sprites/npcs/hold_back",
+&"held_rope": "res://assets/sprites/npcs/hold_player_rope",
+&"kneeling": "res://assets/sprites/npcs/kneel_rope",
+&"player_kneeling": "res://assets/sprites/npcs/player_kneeling",
+&"player_pleading": "res://assets/sprites/npcs/player_kneeling",
+&"lifted": "res://assets/sprites/npcs/kneel_lift",
+&"held_irons": "res://assets/sprites/npcs/hold_player_irons",
 &"shove_in": "res://assets/sprites/npcs/shove_in",
 &"clerk": "res://assets/sprites/npcs/court_clerk",
 &"post_one": "res://assets/sprites/npcs/garrison_halberd",
@@ -63,7 +71,9 @@ WalkSpeeds = Dictionary[StringName, float]({
 })
 StandClips = Dictionary[StringName, StringName]({
 &"guard": &"stand_sheathed",
-&"guard_two": &"stand_sheathed"
+&"guard_two": &"stand_sheathed",
+&"kneeling": &"tied",
+&"player_pleading": &"kneel_up"
 })
 WalkClips = Dictionary[StringName, StringName]({
 &"guard": &"walk_sheathed",

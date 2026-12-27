@@ -19,12 +19,15 @@ HOUSES = [
     # Fillers between them.
     ("a", 39, 33, 9, 6, 4, 14.5, "timber"), ("c", 32, 5, 5, 1, 4, 12, "stone"),
     ("g", 7.7, -6.4, 4, 6, 4, 13, "brick"),
-    ("i", 13, 36.2, 6, 7, 4, 14.5, "plaster"), ("j", 3, 36.2, 6, 7, 6, 20, "brick"), ("k", 23, 40.2, 9, 6, 4, 14.5, "timber"), ("l", 9, 36.2, 4, 6, 4, 13, "brick"), ("m", 19, 36.2, 4, 6, 4, 13, "brick"),
+    ("i", 13, 36.2, 6, 7, 4, 14.5, "plaster"), ("j", 3, 36.2, 6, 7, 6, 20, "brick"), ("l", 9, 36.2, 4, 6, 4, 13, "brick"), ("m", 19, 36.2, 4, 6, 4, 13, "brick"),
 ]
-STANDINS = {"a": "Z", "g": "P", "i": "B", "j": "E", "k": "Z", "l": "P", "m": "P"}  # fillers that borrow another house's model. None borrows a house with a trade on its front
+STANDINS = {"a": "Z", "g": "P", "i": "B", "j": "E", "l": "P", "m": "P"}  # fillers that borrow another house's model. None borrows a house with a trade on its front
 # Both sides of the king's road above the stair: the house whose model stands there, x, the height of its foot, z. Nobody walks there.
 ROAD = [("west_C", 15.7, 1.4, -5.6), ("west_E", 12.4, 2.6, -12.8), ("west_S", 14.2, 3.8, -16.0), ("west_D", 12.8, 3.8, -21.1),
         ("east_O", 26.2, 1.4, -7.2), ("east_B", 27.0, 2.6, -14.4), ("east_F", 26.8, 3.8, -21.4)]
+# The street that runs on south behind the bank of the sewer steps, x 32 to 36: the same for its houses. Nobody walks there.
+SOUTH = [("south1_N", 24, 0.42, 40.2), ("south2_O", 25, 0.95, 49.6), ("south3_Q", 36, 0.42, 40.1), ("south4_U", 42.3, 0.42, 40.1), ("south5_N", 36, 0.95, 46.6), ("south6_E", 31, 1.2, 53)]
+TURNED = ("a", "g", "south1_N", "south2_O", "south6_E")  # turned half round, for the detailed front to face the player
 NEAR = ("west_C", "east_O")  # in the ward's fog. The others wear the road's thinner haze, or they would be paler than the gate behind them: stone/far_houses.gd
 GATE = (22.75, 3.9, -20.5)
 # Levels of 0.25 m on the stair's rows 0 to 6: a landing 2 m deep, then the slope. low_stair.gd has its steps on it.
@@ -41,14 +44,18 @@ LOOKS = {"plaster": (0.21, 0.185, 0.15), "blue": (0.085, 0.105, 0.14), "boards":
          "foot": (0.12, 0.125, 0.12), "pane": (0.07, 0.09, 0.105), "far": (0.16, 0.17, 0.17)}
 SEEN = [(21, 0, 5, 21, "Street"), (20, 21, 9, 8, "Square"), (14, 21, 6, 3, "LaneWest"), (8, 21, 6, 3, "LaneWestEnd"), (8, 14, 3, 7, "AlleySouth"), (8, 8, 3, 6, "AlleyNorth"),
         (3, 23, 7, 5, "WallFoot"), (29, 21, 4, 3, "LaneEast"), (33, 20, 6, 4, "LaneEastEnd"), (32, 14, 8, 6, "Court"), (33, 24, 2, 6, "SewerLane"), (23, 29, 2, 5, "BackLane"),
-        (25, 32, 7, 2, "BackLaneEnd"), (32, 30, 7, 6, "Yard")]
+        (25, 32, 7, 2, "BackLaneEnd"), (32, 30.25, 7.05, 2.75, "Yard"),
+        # The yard is kept clear in two boxes that leave out the ground under the upper floors of the houses on both sides of the bank, or those would be cut to the foot whenever the camera looks south.
+        (32.65, 33.1, 3.6, 0.75, "YardSouth"), (34.95, 34.3, 1, 1.75, "YardStep")]
+# Zones that count while the party is anywhere in this box, and not only in their own.
+REACH = {"Yard": (32, 30, 7, 6), "YardSouth": (32, 30, 7, 6)}
 MARKS = {"TavernDoor": (21.5, 11.5), "ForgeDoor": (9.5, 8.5), "SickBench": (36.6, 17.35), "BoysTalk": (34.5, 22.5), "PalaceView": (23.5, 20.5), "Warden": (23.5, 7.5), "SewerSteps": (34.5, 33.5),
          "Pump": (24.6, 26.5), "Stall": (26.8, 26.45), "OneRoomHome": (5.5, 23.5), "OuterWall": (5.6, 26.3), "OldStonework": (30.5, 21.5)}
 
 
 WARD = os.path.join(ROOT, "assets", "models", "scenery", "ward")
 # Lamp posts: x, z, and the way the arm points in quarter turns from east (1 is south).
-POSTS = [(20.4, 22.2, 0)]
+POSTS = [(21.42, 20.6, 0)]
 # Wall lanterns: x, z on the wall, and the way they face in quarter turns from south (3 is east).
 WALL_LAMPS = [(8, 18.4, 3), (15.5, 21, 0), (5.2, 23, 0), (33, 27.5, 3), (23, 30.6, 3), (35, 14, 0), (39.6, 14, 0), (32, 17.4, 3), (26, 17.8, 1), (29, 25.4, 1), (5, 32.5, 3)]
 # Finished pieces that stand on the ground: name, x, z, quarter turns (4 is an eighth, level across the default view, and 5 has its front to the right of that view), and the size if it is not 1.
@@ -59,36 +66,38 @@ PIECES = [
     # Market against house P: food, pots, a barrow.
     ("trestle_a", 28.05, 25.05, 1), ("trestle_b", 28.05, 27.5, 1), ("barrow", 26.3, 28.35, 0), ("basket_a", 28.6, 26.28, 0), ("sack_a", 28.05, 28.8, 1),
     # Washhouse T: trough, baskets, its coal hatch on the lane.
-    ("wash_trough", 20.62, 28.0, 1), ("bucket", 21.3, 24.95, 0), ("basket_b", 21.75, 24.7, 0), ("hang_rope", 20.85, 24.25, 4), ("coal_hatch", 15.6, 23.57, 2), ("coal_sack_a", 16.8, 23.7, 1),
+    ("wash_trough", 20.62, 27.2, 1), ("bucket", 21.3, 24.95, 0), ("basket_b", 21.75, 24.7, 0), ("hang_rope", 20.85, 24.25, 4), ("coal_hatch", 15.6, 23.57, 2), ("coal_sack_a", 16.8, 23.7, 1),
     # Bakehouse U: oven wood in the nook, flour at the door.
     ("wood_stack", 18.5, 28.45, 0), ("wood_stack", 19.4, 28.4, 0), ("sack_b", 25.5, 28.75, 0),
     # Rag and bottle shop S.
-    ("post_bottle", 28.75, 28.8, 0), ("rag_heap", 27.4, 28.75, 1), ("bottles_a", 27.0, 28.8, 0),
+    ("post_bottle", 28.75, 28.6, 0), ("rag_heap", 27.4, 28.75, 1), ("bottles_a", 27.0, 28.8, 0),
     # Guild store D: a cart is unloaded beside its goods door, x 26.6 to 28.3. The old cut stones at x 30 to 31.5 stay clear.
-    ("handcart", 29.05, 21.95, 0), ("barrel_a", 26.25, 21.3, 0), ("sack_a", 26.3, 21.85, 0), ("coal_sack_b", 31.75, 21.4, 1),
+    ("handcart", 29.05, 21.95, 0), ("barrel_a", 26.25, 21.62, 0), ("sack_a", 26.3, 22.1, 0), ("coal_sack_b", 31.75, 21.54, 1),
     # Sacks set down at the foot of the stair, for the high town.
     ("sack_a", 24.75, 8.2, 0), ("sack_a", 25.2, 8.4, 1), ("sack_b", 25.0, 8.05, 0),
     # The tavern's barrels and coal.
     ("barrel_a", 21.45, 18.1, 0), ("barrel_c", 21.5, 18.95, 1), ("coal_hatch", 18.6, 21.43, 0),
     # Candle maker V.
-    ("candle_rack", 10.75, 23.45, 0), ("post_candle", 12.6, 23.75, 0),
+    ("candle_rack", 10.75, 23.45, 0), ("post_candle", 12.6, 23.58, 0),
     # The Cleric's court.
-    ("sick_bench", 36.16, 15.94, 4), ("loose_board", 34.5, 14.5, 3), ("straw_bed_b", 39, 18.6, 1), ("straw_bed_b", 32.42, 16.35, 1), ("garden_wall", 35, 20, 0), ("barrel_b", 32.5, 18.5, 0), ("basket_a", 32.4, 19.3, 0), ("bucket", 32.5, 19.7, 1),
+    ("sick_bench", 36.16, 15.94, 4), ("sick_blanket", 36.14, 15.96, 4), ("loose_board", 34.5, 14.5, 3), ("straw_bed_b", 39, 18.6, 1), ("straw_bed_b", 32.72, 16.68, 1), ("garden_wall", 35, 20, 0), ("barrel_b", 32.52, 19.45, 0), ("basket_a", 32.35, 20.1, 0), ("bucket", 32.5, 20.5, 1),
     # Forge alley: the cooper's work, and the forge's own coal and wood.
     ("hoop_fire", 8.8, 9.75, 0), ("shave_horse", 8.7, 11.1, 1), ("barrel_a", 8.95, 12.3, 0), ("barrel_a", 8.45, 14.95, 0), ("barrel_c", 8.55, 15.75, 1), ("barrel_b", 8.45, 16.65, 0), ("barrel_a", 8.5, 17.4, 2), ("coal_sack_a", 10.6, 9.4, 0), ("coal_sack_b", 8.4, 8.9, 1),
     # Wall foot: the west tip, G's wood and bucket, coal spilt at the yard's gate and heaped behind it.
     ("tip", 3.7, 26.2, 3), ("ash_heap", 3.8, 27.7, 0), ("bucket", 6.7, 23.35, 0), ("wood_stack", 4.2, 23.4, 0), ("coal_heap", 6.98, 27.4, 0, 0.5), ("coal_heap", 6.0, 30.6, 0), ("coal_heap", 6.1, 34.0, 2),
     # Sewer yard: the drain rakers' steps and rakes, the south tip. Privies in the bay behind P. Lodging house Z.
-    ("raker_gate", 34, 34.05, 0), ("rakes", 35.0, 30.02, 0), ("tip", 32.65, 34.5, 3), ("drain_mouth", 37.6, 30, 0), ("plank_walk_drain", 37.5, 32.6, 0),
+    ("raker_gate", 34, 34.05, 0), ("rakes", 35.0, 30.02, 0), ("tip", 32.65, 34.5, 3), ("drain_mouth", 37.6, 30, 0), ("plank_walk_drain", 37.5, 32.6, 0), ("muck_heap", 35.5, 30.9, 0),
     ("ash_heap", 29.4, 30.5, 0), ("post_bed", 30.6, 33.8, 0),
     # The tanners' bank over the drain.
-    ("bank_edge", 0, 0, 0), ("vat_a", 40.3, 32.15, 0), ("vat_b", 42.8, 32.2, 0), ("vat_c", 45.1, 32.15, 0), ("hide_frame", 40.3, 30.55, 0), ("hide_frame", 42.05, 30.55, 0), ("hide_beam", 43.51, 30.63, 5), ("barrel_b", 46.5, 31.6, 0),
+    ("bank_edge", 0, 0, 0), ("vat_a", 40.3, 32.15, 0), ("vat_b", 42.8, 32.2, 0), ("vat_c", 45.1, 32.15, 0), ("hide_frame", 40.3, 31.0, 0), ("hide_frame", 42.05, 31.0, 0), ("hide_beam", 43.66, 31.05, 5), ("barrel_b", 46.5, 31.6, 0),
     # The common oven's back in house U. It stays when U is cut.
-    ("ward_oven", 23, 30.5, 3)]
+    ("ward_oven", 23, 30.5, 3),
+    # The old chapel's front door, which is not seen: the key's line of light goes round it.
+    ("chapel_door", 33.55, 15.46, 0)]
 # Smoking vents on the house fronts: x, z, quarter turns and the house, which takes both away when it is cut.
 VENTS = [(21, 19.6, 3, "A"), (20, 27.6, 3, "T"), (32, 18.8, 3, "D"), (33, 28.6, 3, "P"), (23, 32.6, 3, "U")]
 # Other smoke, from the chimneys and yards: x, height, z and the house that takes it away.
-SMOKE = [(20.8, 1.2, 24.75, "T"), (6, 5.2, 4, "J"), (8.85, 0.9, 9.7, ""), (38, 6.5, 5.6, ""), (23.5, 15.3, 30.5, "U")]
+SMOKE = [(20.8, 1.2, 24.75, "T"), (6, 5.2, 4, "J"), (8.85, 0.9, 9.7, ""), (38, 6.5, 5.6, ""), (23.5, 15.3, 30.5, "U"), (33.2, 0.9, 52.5, "")]
 # Flat dirt on the paving: name, x, z, quarter turns.
 DIRT = [("puddle_a", 24.7, 14.1, 0), ("puddle_b", 21.9, 16.6, 1), ("puddle_a", 22.2, 24.9, 0), ("puddle_a", 26.3, 26.6, 2), ("puddle_a", 17, 22.9, 2), ("puddle_a", 30.6, 22.9, 0), ("puddle_b", 36.9, 17.9, 0), ("puddle_b", 33.6, 26.6, 1), ("puddle_c", 9.7, 19.2, 1),
         ("grime_edge", 26, 8.4, 1), ("grime_edge", 26, 11.2, 1), ("grime_edge", 26, 18.6, 1), ("grime_edge", 12.5, 21, 0), ("grime_edge", 16.5, 21, 0), ("grime_edge", 14.5, 24, 2), ("grime_edge", 18, 24, 2), ("grime_edge", 29, 26.6, 1), ("grime_edge", 30.8, 21, 0),
@@ -102,17 +111,26 @@ FRONTS = [("privy", 30.0, 0, 30.55, 0, "P"), ("privy", 31.15, 0, 30.55, 0, "P"),
           ("ladder", 26, 0, 11.4, 1, "E"),
           # Trade signs without words,.
           ("sign_barrel", 8, 3.8, 10.9, 3, "K"), ("sign_shirt", 20, 3.1, 24.3, 3, "T"), ("sign_loaf", 23, 3.1, 29.35, 3, "U"), ("sign_sack", 31.6, 3.4, 21, 0, "D"), ("sign_seal", 21, 3.0, 7.5, 3, "C"), ("sign_hide", 41.6, 3.2, 30, 0, "R"), ("sign_hide", 35.6, 3.2, 30, 0, "Q")]
+SOUTH_FRONT, SOUTH_BACK = ("south1_N", "south3_Q"), ("south2_O", "south5_N")
 # Pieces over the street: name, x, height, z, quarter turns, the houses that hold them, and whether they fade over the party.
 OVERHEAD = [("covered_bridge", 21, 7.6, 7.95, 0, "CE", True), ("plank_bridge", 21, 5.4, 12.9, 0, "AE", True), ("washing_line_5a", 21, 6.2, 16.4, 0, "AD", True), ("washing_line_5b", 21, 8.4, 10.6, 0, "AE", True),
             ("cable_5", 21, 7.6, 14.4, 0, "AE", False), ("cable_5", 21, 9.2, 18.6, 0, "AD", False), ("washing_line_4a", 16.5, 5.8, 20.5, 1, "AT", True), ("washing_line_4c", 11.6, 6.6, 20.5, 1, "AV", True),
             ("cable_3", 13.8, 5.2, 21, 1, "AT", False), ("washing_line_4b", 30.5, 5.8, 20.5, 1, "DP", True), ("cable_3", 8, 5.6, 13.5, 0, "KA", False), ("washing_line_4a", 7.5, 6.4, 17, 0, "GA", True),
-            ("cable_3", 8, 7.2, 10.4, 0, "KA", False), ("washing_line_4c", 32, 5.6, 26, 0, "PQ", True), ("washing_line_5c", 20, 5.7, 26.6, 0, "TP", True)]
+            ("cable_3", 8, 7.2, 10.4, 0, "KA", False), ("washing_line_4c", 32, 5.6, 26, 0, "PQ", True), ("washing_line_5c", 20, 5.7, 26.6, 0, "TP", True),
+            # Over the south street.
+            ("washing_line_4a", 32, 6.4, 43, 0, SOUTH_FRONT, True), ("washing_line_4c", 32, 9.2, 45.2, 0, SOUTH_FRONT, True), ("washing_line_4b", 32, 7.2, 50.5, 0, SOUTH_BACK, True)]
+# On the south street, from its middle and its north end: name, x, z, quarter turns.
+SOUTH_THINGS = [("refuse_heap", -1.45, 3.4, 0), ("barrel_a", 1.55, 7.2, 0), ("barrel_c", 1.6, 8.0, 1), ("crate_a", -1.6, 9.4, 1), ("puddle_a", 0.3, 4.4, 0), ("puddle_b", -0.3, 11.5, 1), ("grime_edge", 2, 2, 1), ("grime_edge", 2, 8, 1), ("grime_edge", -2, 5, 3), ("grime_edge", -2, 11, 3)]
 # What stands in the way: name, corner x, z, width, depth and height.
-THINGS = [("Pump", 24, 24, 2, 2, 1.1), ("Stalls", 27.55, 24, 1.1, 4.7, 1), ("BottleSign", 28.5, 27.9, 1, 1.1, 1), ("CandleSign", 12.4, 22.9, 1.1, 1.1, 1), ("BedSign", 30.4, 32.95, 1.1, 1.05, 1), ("Barrow", 25.6, 27.9, 1.8, 0.9, 0.8), ("Wash", 20, 26.95, 1.35, 2.1, 0.8), ("Nook", 18, 28, 2, 1, 1), ("Store", 25.95, 21, 0.7, 1.1, 1), ("Handcart", 28.1, 21.4, 1.9, 1.1, 1), ("Porch", 32.63, 14, 1.84, 1.5, 2), ("StairSacks", 24.4, 7.75, 1.15, 0.95, 0.6), ("Oven", 23, 29.4, 0.6, 2.2, 1.5), ("BenchShort", 35.45, 15.55, 1.6, 1, 0.4),
-          ("CotWest", 32, 15.6, 0.9, 1.5, 0.4), ("CourtCrates", 32, 18, 1, 2, 0.8), ("Cot", 38, 18, 2, 2, 0.4), ("AlleyStop", 37, 15.05, 3, 0.8, 0.7), ("AlleySide", 36.9, 13.8, 0.5, 1.7, 0.7), ("Cooper", 8, 9.3, 1.3, 8.5, 1), ("WallHeap", 2.9, 24.75, 1.55, 3.2, 0.9), ("HatchA", 18, 21, 1.2, 1, 0.6), ("HatchT", 15, 23, 1.2, 1, 0.6), ("Candles", 9.9, 23.1, 1.7, 0.9, 1),
-          ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Tip", 32, 33.1, 1.3, 2.8, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("CoalSpill", 6.2, 27, 0.85, 1, 0.5), ("Tannery", 39.2, 30, 7.8, 3, 1), ("Rakes", 34.8, 30, 1.05, 0.45, 1)]
+THINGS = [("Pump", 24, 24, 2, 2, 1.1), ("Stalls", 27.55, 24, 1.1, 4.7, 1), ("BottleSign", 28.5, 27.9, 1, 1.1, 1), ("CandleSign", 12.4, 22.9, 1.1, 1.1, 1), ("BedSign", 30.4, 32.95, 1.1, 1.05, 1), ("Barrow", 25.6, 27.9, 1.8, 0.9, 0.8), ("Wash", 20, 25.7, 1.35, 3.0, 0.8), ("Nook", 18, 28, 2, 1, 1), ("Store", 25.95, 21, 0.7, 1.25, 1), ("Handcart", 28.1, 21.4, 1.9, 1.1, 1), ("Porch", 32.63, 14, 1.84, 1.5, 2), ("StairSacks", 24.4, 7.75, 1.15, 0.95, 0.6), ("Oven", 23, 29.4, 0.6, 2.2, 1.5), ("BenchShort", 35.45, 15.55, 1.6, 1, 0.4),
+          ("CotWest", 32.1, 15.96, 1.0, 1.42, 0.4), ("CourtCrates", 32, 19, 1, 1, 0.8), ("Cot", 38, 18, 2, 2, 0.4), ("AlleyStop", 37, 15.05, 3, 0.8, 0.7), ("AlleySide", 36.9, 13.8, 0.5, 1.7, 0.7), ("Cooper", 8, 9.3, 1.3, 8.5, 1), ("WallHeap", 2.9, 24.75, 1.55, 3.2, 0.9), ("HatchA", 18, 21, 1.2, 1, 0.6), ("HatchT", 15, 23, 1.2, 1, 0.6), ("Candles", 9.9, 23.1, 1.7, 0.9, 1),
+          ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Tip", 32, 33.1, 1.3, 2.8, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("CoalSpill", 6.2, 27, 0.85, 1, 0.5), ("Tannery", 39.2, 30, 7.8, 3, 1), ("Rakes", 34.8, 30, 1.05, 0.45, 1), ("Muck", 35.05, 30.45, 0.95, 0.95, 0.4), ("LampPost", 21.07, 20.25, 0.7, 0.7, 1)]
 # Small fires and lamps at work: name, x, height, z, reach, strength and how yellow.
 GLOWS = [("WashRoom", 19.4, 1.3, 25.5, 3.6, 2.2, 0.62), ("Hoops", 9.1, 1.1, 9.8, 3.4, 1.7, 0.55), ("Foundry", 38, 1.8, 6.4, 7.0, 2.0, 0.45), ("Oven", 23.85, 0.72, 30.5, 3.2, 1.6, 0.55), ("CooperShop", 8.4, 1.8, 11.2, 3.0, 2.2, 0.64), ("Tanners", 42.5, 1.6, 30.9, 3.5, 0.6, 0.66)]
+
+
+# How the light of an open fire moves.
+FIRELIGHT = 'script = ExtResource("flicker")\nEnergySwing = 0.28\nRangeSwing = 0.05\nRate = 1.9\nGutterInterval = Vector2(2, 5)\n'
 
 
 # When each house was built: tint and houses. The chapel is the ground floor of M, with timber floors built on later. The tavern has its own colours.
@@ -124,20 +142,27 @@ PEOPLE = [
     # Tavern street: a queue along the wall south of the pass clerk's hatch, two outside the tavern.
     ("warden", "garrison_halberd", "stand", 22.0, 0.4, (0, 1)), ("pass1", "townsfolk_3", "stand", 21.55, 9.1, -1), ("pass2", "ward_goodwife", "stand", 21.6, 9.72, -1), ("pass3", "townsfolk_1", "stand", 21.55, 10.35, -1), ("drinker", "townsfolk_3", "stand", 25.0, 12.3, -1), ("mate", "ward_laundress", "stand", 24.4, 13.1, 1), ("sweeper", "townsfolk_1", "sweep", 22.1, 16.9, 1),
     # The square: market, pump and washhouse.
-    ("child", "ward_child", "work", 22.5, 24.4, 1), ("stallholder", "ward_stallholder", "work", 28.78, 27.35, -1), ("foodseller", "ward_goodwife", "stand", 28.78, 25.2, -1), ("buyer", "townsfolk_3", "stand", 27.2, 26.25, 1),
-    ("washer", "ward_washer", "work", 21.45, 27.35, -1), ("washer2", "ward_washer", "work", 21.45, 28.2, -1), ("laundress", "ward_laundress", "hang", 20.85, 24.25, 1), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, -1),
-    # By the bakehouse's warm wall and at its door, and the blind one by the tavern's south wall.
-    ("beggar", "ward_beggar", "work", 22.5, 27.45, 1), ("blind", "ward_blind", "stand", 20.3, 21.42, 1), ("dough", "ward_girl", "stand", 25.3, 28.1, 1), ("idler", "ward_idler", "warm", 23.6, 28.75, -1),
+    ("child", "ward_child", "work", 22.5, 24.4, 1), ("stallholder", "ward_stallholder", "work", 28.78, 27.35, -1), ("foodseller", "ward_goodwife", "stand", 28.78, 25.2, -1), ("buyer", "townsfolk_3", "stand", 11.95, 22.95, (-1, 1)),
+    ("washer", "ward_washer", "work", 21.45, 26.55, -1), ("washer2", "ward_washer", "work", 21.45, 27.4, -1), ("laundress", "ward_laundress", "hang", 20.85, 24.25, (1, -1)), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, (-1, 1)),
+    # At the bakehouse's door and its warm wall. The beggars sit away from the square: at the end of the cooper's alley, and under house E's lantern.
+    ("beggar", "ward_beggar", "work", 8.85, 19.75, 1), ("blind", "ward_blind", "stand", 25.1, 10.0, -1), ("dough", "ward_girl", "stand", 25.3, 28.1, 1), ("idler", "ward_idler", "warm", 23.6, 28.75, -1),
     # The guild store.
-    ("storeman", "townsfolk_1", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter", "stand", 32.1, 21.9, -1),
+    ("storeman", "townsfolk_1", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter", "stand", 29.2, 22.5, -1),
     # The cooper, the wall foot and the coal yard's gate.
-    ("cooper", "ward_cooper", "work", 8.5, 12.85, 1), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_laundress", "stand", 7.3, 23.85, 1), ("home_child", "ward_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, -1),
+    ("cooper", "ward_cooper", "work", 8.5, 12.85, (1, -1)), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_laundress", "stand", 7.3, 23.85, 1), ("home_child", "ward_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, (-1, 1)),
     # The Cleric's court.
-    ("cleric", "cleric", "tend", 35.43, 16.67, 1), ("sick", "ward_sick", "lie", 36.12, 15.98, 1), ("waiting1", "ward_laundress", "stand", 37.7, 15.1, -1), ("waiting2", "ward_child", "stand", 39.05, 15.0, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.95, -1), ("waiting4", "ward_beggar", "work", 32.75, 17.5, 1),
+    ("cleric", "cleric", "tend", 35.43, 16.67, (1, -1)), ("sick", "ward_sick", "lie", 36.12, 15.98, (1, -1)), ("waiting1", "ward_laundress", "stand", 37.85, 14.65, -1), ("waiting2", "ward_child", "stand", 39.05, 14.62, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.58, -1), ("waiting4", "ward_beggar", "work", 32.85, 18.0, 1),
     # By what is left of the king's garden wall.
-    ("stone_woman", "ward_goodwife", "stand", 36.3, 21.35, -1),
-    # The drain raker, and two tanners over the water.
-    ("raker", "ward_raker", "work", 39.5, 32.2, -1), ("tanner1", "ward_tanner", "scrape", 43.4, 31.1, 1), ("tanner2", "ward_tanner", "stir", 40.95, 31.5, -1)]
+    ("stone_woman", "ward_goodwife", "stand", 37.9, 21.2, -1),
+    # The drain raker on the plank, so that his rake comes down in the water from every side but due south and north. Two tanners over the water.
+    ("raker", "ward_raker", "work", 38.1, 32.82, (-0.3, 1)), ("tanner1", "ward_tanner", "scrape", 43.55, 31.5, (1, -1)), ("tanner2", "ward_tanner", "stir", 40.95, 31.5, (-1, 1))]
+# They lie, sit or have both hands on a thing, so they do not turn to the one who talks to them.
+STAY_AT = {"lie", "work", "hang", "pump", "shovel", "scrape", "stir", "tend"}
+# The pixel of their picture where the hands are on the work, with its row: the thing is on the ground, so they keep to it as the view turns (HandFit.cs). The sick man's is his head on the bolster.
+WORKS = {"laundress": (80, 60), "pumpgirl": (78, 58), "washer": (84, 74), "washer2": (84, 74), "stallholder": (82, 62), "cooper": (83, 66), "tanner1": (88, 66), "tanner2": (92, 66), "coalman": (102, 88), "cleric": (86, 70), "sick": (36, 90)}
+# What moves with a clip: node, model, whose clip, x, height, z, quarter, axis and the degrees in each picture.
+CLIP_PARTS = [("PumpLever", "pump_lever", "pumpgirl", 25.257, 1.12, 24.323, 4, (0, 0, 1), (-22, -28, -40, -54, -62, -58, -46, -32, -24)),
+              ("HangSheet", "hang_sheet", "laundress", 20.85, 0.955, 24.25, 4, (1, 0, 0), (0, 2, -3, 2.5, -3.5, 2, 1, -1, -2, -2.5, 2, 3.5, -2, 1))]
 # Before the trades had clips of their own, until Anthony has said yes to the new looks:
 #   ("laundress", "ward_laundress", "stand", 20.75, 23.9, 1), ("pumpgirl", "ward_girl", "stand", 23.75, 25.0, 1), ("porter", "townsfolk_3", "stand", 32.1, 21.9, -1),
 #   ("cooper", "ward_stallholder", "work", 9.3, 11.2, -1), ("coopermate", "townsfolk_3", "stand", 9.2, 12.5, -1), ("waiting3", "townsfolk_3", "stand", 39.55, 14.95, -1),
@@ -219,7 +244,7 @@ ThereAndBack = true
 PauseSeconds = 4.0
 """
 # Those who stand behind their goods or the rope, and how wide the box is in which the party can talk to them.
-FAR = {"waiting1": (0.9, 2.9), "crowd0": (0.9, 2.8), "waiting2": (0.7, 2.8), "waiting3": (1.4, 2.9), "buyer": (1, 1), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2), "warden": (4, 7)}
+FAR = {"waiting1": (0.9, 3.7), "crowd0": (0.9, 3.5), "waiting2": (0.7, 3.5), "waiting3": (1.4, 3.6), "raker": (6, 3), "cleric": (2.6, 3), "pumpgirl": (1.4, 2), "washer": (2, 0.5), "stallholder": (4, 2), "foodseller": (4, 2), "cooper": (3.4, 2), "warden": (4, 7)}
 # Things the player can look at: name, x, z, and the box in which the key works. WARD_HOOKS.md says how each gets its words.
 EXAMINED = [("look_tavern", 21.4, 14.4, 2, 2), ("look_hatch", 21.4, 8.3, 1.4, 1.2), ("look_stair", 24.0, 7.4, 1.6, 1.4), ("look_fallen_stair", 26, 15, 2, 2), ("look_gutter", 23.7, 19, 1.4, 2), ("look_pump", 24.4, 26.1, 1.6, 1.4),
          ("look_oven", 23.8, 30.6, 1.6, 2), ("look_store", 27.4, 21.3, 1.8, 1.6), ("look_hoist", 30.2, 21.2, 1.4, 1.4), ("look_cooper", 9.2, 10.6, 1.8, 2), ("look_candles", 11.2, 22.9, 2, 1.6), ("look_wall_tip", 4.7, 26.0, 1.6, 2), ("look_coal_gate", 5.6, 27.9, 2, 1.4),
@@ -243,7 +268,7 @@ MoveSpeed = 2.4
 Facing = Vector2(-1, 0)
 """
 # Where the Player stands beside the Cleric, where they meet the Friend outside the court, and where the boys stand for the map at the sewer steps, clear of the rakers' gate for the street camera: name, id, x, z, facing.
-TALK_MARKS = [("ClericMark", "cleric_side", 34.81, 17.29, (1, -1)), ("CourtMark", "court_player", 34.4, 20.6, (-1, 1)), ("MapMark", "map", 34.93, 31.67, (-1, 1)), ("MapFriendMark", "map_friend", 34.22, 32.38, (1, -1))]
+TALK_MARKS = [("ClericMark", "cleric_side", 34.81, 17.29, (1, -1)), ("CourtMark", "court_player", 34.0, 21.0, (-1, 1)), ("MapMark", "map", 34.93, 31.67, (-1, 1)), ("MapFriendMark", "map_friend", 34.22, 32.38, (1, -1))]
 # The dough carrier comes along the back lane to the common oven and goes back without the board.
 DOUGH = """[node name="DoughLane" type="Marker3D" parent="People"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 0, 33.2)
@@ -272,7 +297,7 @@ PauseSeconds = 5.0
 # Foundry hands stand among them.
 CROWD = [("ward_blind", "townsfolk_3"), ("ward_girl", "townsfolk_1"), ("ward_laundress", "townsfolk_3"), ("ward_child", "ward_washer"), ("townsfolk_2", "ward_blind"), ("ward_goodwife", "ward_stallholder"), ("ward_girl", "ward_laundress")]
 # The first rows stand at the rope, where the default camera sees them. The rest fill the lane behind.
-ROWS = [(38.35, 15.0), (37.8, 14.15), (38.55, 14.2), (39.15, 14.3)] + [(37.5 + 0.95 * (i % 2) + 0.1 * (i // 2 % 2), 13.15 - 1.05 * (i // 2) - 0.4 * (i % 2)) for i in range(10)]
+ROWS = [(38.35, 14.62), (37.8, 13.8), (38.55, 13.82), (39.15, 13.9)] + [(37.5 + 0.95 * (i % 2) + 0.1 * (i // 2 % 2), 13.15 - 1.05 * (i // 2) - 0.4 * (i % 2)) for i in range(10)]
 FOUNDRY = {1: ("ward_foundry_2", "stand"), 3: ("ward_foundry_1", "stand"), 5: ("ward_foundry_2", "cough")}
 PEOPLE += [(f"crowd{i}", *FOUNDRY.get(i, (who, "stand")), x, z, -1 if i < 4 else (1, -1)[(i // 2 + i) % 2]) for i, (who, (x, z)) in enumerate(zip([w for pair in CROWD for w in pair], ROWS))]
 
@@ -296,8 +321,8 @@ def picture():
     for r in ((21, 0, 4, 7), (21, 7, 5, 14), (20, 21, 9, 8), (8, 21, 12, 3), (29, 21, 10, 3), (32, 14, 8, 6), (33, 20, 2, 1)): rect(*r, ":")
     for r in ((39, 30, 7, 3), (29, 30, 3, 2), (8, 8, 3, 13), (3, 23, 7, 5), (33, 24, 2, 6), (23, 29, 2, 5), (25, 32, 7, 2), (32, 30, 7, 6), (37, 6, 2, 8)): rect(*r, ",")
     rect(36, 30, 3, 6, "~"); rect(32, 36, 7, 4, " "); rect(33, 34, 2, 2, " ")
-    g[11][21], g[8][9], g[33][34], g[23][5], g[26][20], g[14][35] = "A", "B", "C", "D", "E", "F"
-    head = "screen: w1_ward\nbiome: ward\nseed: 72001\nstart: A\nfloor: 0\nexit: A -> w2_tavern:A door w\nexit: B -> w3_forge:A door n\nexit: C -> title hatch s\nexit: D -> w5_neighbour:A door n\nexit: E -> w6_washhouse:A door w\nexit: F -> w7_chapel:A door w\n\n"
+    g[11][21], g[8][9], g[33][34], g[23][5], g[26][20], g[15][33] = "A", "B", "C", "D", "E", "F"
+    head = "screen: w1_ward\nbiome: ward\nseed: 72001\nstart: A\nfloor: 0\nexit: A -> w2_tavern:A door w\nexit: B -> w3_forge:A door n\nexit: C -> title hatch s\nexit: D -> w5_neighbour:A door n\nexit: E -> w6_washhouse:A door w\nexit: F -> w7_chapel:A door n\n\n"
     level = lambda x, z: str(CLIMB[z]) if z < len(CLIMB) and 21 <= x < 25 and CLIMB[z] else "."
     return head + "\n".join("".join(r).rstrip() for r in g) + "\n\n" + "\n".join("".join(level(x, z) for x in range(W)) for z in range(H)) + "\n"
 
@@ -386,12 +411,20 @@ def rim():
 
 
 def road():
-    """The houses along the king's road. No other house past the map stands in their way."""
+    """The houses along the king's road and the south street. No other house past the map stands in their way."""
     like = {h[0]: h for h in HOUSES}
-    return [(n, x, z, *like[n[-1]][3:]) for n, x, _, z in ROAD]
+    return [(n, x, z, *like[n[-1]][3:]) for n, x, _, z in ROAD + SOUTH]
 
 
-ALL = HOUSES + [h for h in rim() if not (8 < h[1] < 34 and -40 < h[2] < -4)] + road()
+def past():
+    """The houses past the map, less those in the way of the king's road and the south street."""
+    south = [h for h in road() if h[0].startswith("south")]
+    meets = lambda a, b: a[1] < b[1] + b[3] and b[1] < a[1] + a[3] and a[2] < b[2] + b[4] and b[2] < a[2] + a[4]
+    street = ("", 32, 40, 4, 17)
+    return [h for h in rim() if not (8 < h[1] < 34 and -40 < h[2] < -4) and not any(meets(h, o) for o in south + [street])]
+
+
+ALL = HOUSES + past() + road()
 
 
 def walled(name, side):
@@ -469,7 +502,7 @@ def landmark():
     s, names, r = Scene(), [], random.Random(3)
     plain = s.res("StandardMaterial3D", "fill", 'albedo_color = Color(0.8, 0.8, 0.8, 1)\nalbedo_texture = ExtResource("fill_stone")\nroughness = 1.0\nmetallic_specular = 0.0\nuv1_scale = Vector3(0.5, 0.5, 0.5)\nuv1_triplanar = true\nuv1_world_triplanar = true\ntexture_filter = 0')
     for name, x, z, w, d, floors, ridge, look in ALL:
-        base = next((h[2] for h in ROAD if h[0] == name), 3.5 if z < -10 else 2.0 if z < -0.5 else 0.0)
+        base = next((h[2] for h in ROAD + SOUTH if h[0] == name), 3.5 if z < -10 else 2.0 if z < -0.5 else 0.0)
         node = "House" + (name if name.isupper() or len(name) > 1 else "Fill" + name.upper()); path = "Houses/" + node; names.append(node)
         eaves = 3.0 if name == "J" else floors * FLOOR
         made = model(name)
@@ -483,9 +516,9 @@ def landmark():
             else: s.mesh("Boards", f"{path}/Lid{i}", (w - 0.4, 0.05, d - 0.4), (w / 2, (FOOT if i == 0 else i * FLOOR) + 0.02, d / 2), s.look("room_floor"))
         if name.isupper(): s.body("Body", path, (w, 3, d), (w / 2, 1.5, d / 2))
         if made:
-            scene = made[0] + ("_far" if name in {h[0] for h in ROAD} - set(NEAR) else "")
+            scene = made[0] + ("_far" if name in {h[0] for h in ROAD} - set(NEAR) | {"south6_E"} else "")
             s.ext(scene, "PackedScene", ".tscn")
-            s.nodes.append(f'[node name="Model" parent="{path}" instance=ExtResource("{scene}")]\n' + (f"transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, {w}, 0, {d})\n" if name in "ag" or name[0] == "r" and z < 0 and name[-1] in "RTXZ" else ""))
+            s.nodes.append(f'[node name="Model" parent="{path}" instance=ExtResource("{scene}")]\n' + (f"transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, {w}, 0, {d})\n" if name in TURNED or name[0] == "r" and z < 0 and name[-1] in "RTXZ" else ""))
             continue
         mat, lean = plain if name == "c" else s.look(look), 0.0
         for i in range(floors + 1):
@@ -519,20 +552,24 @@ def landmark():
         parts = [f"{c}/Model" for c in letters] + [q.replace("M/", "M/Model/") for q in {"OldStone": m[:2], "OldTimber": m[2:] + ["M/roof"]}.get(age, [])]
         s.nodes.append(f'[node name="{age}" type="Node" parent="Ages" node_paths=PackedStringArray("Parts")]\nscript = ExtResource("tint")\nParts = [' + ", ".join(f'NodePath("../../Houses/House{q}")' for q in parts) + f']\nTint = Color({", ".join(map(str, tint))}, 1)\n')
     # Outer wall, cut down like a house when the view turns to look over it.
-    names.append("OuterWall")
-    s.nodes.append('[node name="OuterWall" type="Node3D" parent="Houses" node_paths=PackedStringArray("Floors", "Lids")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)\nscript = ExtResource("house")\nSize = Vector3(3, 18, 90)\nFloors = [NodePath("Low"), NodePath("Mid"), NodePath("High")]\nLids = [NodePath("Lid0"), NodePath("Lid1"), NodePath("Lid2")]\nTops = PackedFloat32Array(0.45, 5.2, 18)\n')
-    for i, (n, part, top) in enumerate((("Low", "foot", FOOT), ("Mid", "low", 5.2), ("High", "high", 18))):
-        s.nodes.append(f'[node name="{n}" type="Node3D" parent="Houses/OuterWall"]\n')
-        # A buttress every 8 m, with two plainer lengths between them in turn.
-        for k in range(22): s.piece(f"Part{k}", f"Houses/OuterWall/{n}", f"outer_wall_{'abac'[k % 4]}_{part}", (0, 0, 2 + 4 * k), 0)
-        s.mesh(f"Lid{i}", "Houses/OuterWall", (2.6, 0.04, 90), (1.5, top + 0.02, 45), s.look("room_floor"), extra="visible = false\n")
+    # In lengths of 8 m, a buttress in each, so that the rest of it still closes the view.
+    # Each is measured 5 m longer at both ends, so that it is cut too when it would stand at the side of the picture.
+    for j in range(11):
+        node = f"OuterWall{j}"; names.append(node)
+        s.nodes.append(f'[node name="{node}" type="Node3D" parent="Houses" node_paths=PackedStringArray("Floors", "Lids")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, {8 * j - 33})\nscript = ExtResource("house")\nSize = Vector3(3, 18, 18)\nFloors = [NodePath("Low"), NodePath("Mid"), NodePath("High")]\nLids = [NodePath("Lid0"), NodePath("Lid1"), NodePath("Lid2")]\nTops = PackedFloat32Array(0.45, 5.2, 18)\n')
+        for i, (n, part, low, top) in enumerate((("Low", "foot", 0, FOOT), ("Mid", "low", FOOT, 5.2), ("High", "high", 5.2, 18))):
+            s.nodes.append(f'[node name="{n}" type="Node3D" parent="Houses/{node}"]\n')
+            for k in range(2): s.piece(f"Part{k}", f"Houses/{node}/{n}", f"outer_wall_{'abac'[(2 * j + k) % 4]}_{part}", (0, 0, 5 + 4 * k), 0)
+            # The stone inside it shows at the end of a length that stands beside a cut one.
+            if i: s.mesh("Core", f"Houses/{node}/{n}", (2.9, round(top - low - (0.9 if i == 2 else 0), 2), 7.96), (1.5, round((top + low - (0.9 if i == 2 else 0)) / 2, 2), 9), plain)
+            s.mesh(f"Lid{i}", f"Houses/{node}", (2.6, 0.04, 8), (1.5, top + 0.02, 9), s.look("room_floor"), extra="visible = false\n")
     # 1 the low stair, clear of the ground where its middle is worn, the king's road and the gate at its head.
     for node, scene, at in (("LowStair", "low_stair", (21, 0.05, 0)), ("KingsRoad", "kings_road", (0, 0, 0))):
         s.ext(scene, "PackedScene", ".tscn")
         s.nodes.append(f'[node name="{node}" parent="Edges" instance=ExtResource("{scene}")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {at[0]:g}, {at[1]:g}, {at[2]:g})\n')
     s.piece("FarGate", "Edges", "far_gate", GATE)
     # The road runs on under its houses. A cut one shows this low block with a dark top in its place.
-    for n, x, z, w, d, *_ in road():
+    for n, x, z, w, d, *_ in road()[:len(ROAD)]:
         top = 2.8 if n[-1] in "CO" else 4.0
         s.mesh(f"Under_{n}", "Edges", (w - 0.3, top, d - 0.3), (x + w / 2, top / 2, z + d / 2), plain)
         s.mesh(f"UnderTop_{n}", "Edges", (w - 0.3, 0.04, d - 0.3), (x + w / 2, top + 0.02, z + d / 2), s.look("room_floor"))
@@ -561,10 +598,10 @@ def landmark():
     for k in range(7):
         for i in range(2): s.piece(f"Step{k}_{i}", "Edges", ("kerb_a", "kerb_b")[(k + i) % 2], (33.5 + i, -0.24 * (k + 1), 34.15 + 0.28 * k))
         s.mesh(f"Tread{k}", "Edges", (2, 1, 0.3), (34, -0.24 * (k + 1) - 0.4, 34.1 + 0.28 * k), s.look("foot"))
-    # The drop behind the rail, its face, and the roofs of the next street down.
-    s.piece("DropRail", "Edges", "edge_drop_rail", (34, 0, 35.85))
-    s.piece("LowerRoofs", "Edges", "lower_roofs", (32, 0, 36))
-    s.piece("DropFace", "Edges", "drop_face", (32, 0, 36))
+    # The steps go under the street by a stone arch, the drain by a barred one. Behind it is a bank of earth, 0.42 m up.
+    s.piece("SewerMouth", "Edges", "sewer_mouth", (32, 0, 36))
+    for i, (n, x, z, t) in enumerate((("barrel_b", 38.2, 37.6, 0), ("barrel_a", 37.5, 38.1, 1), ("wood_stack", 33.4, 39.0, 0), ("ash_heap", 35.7, 38.6, 0))):
+        s.piece(f"Bank{i}_{n}", "Edges", n, (x, 0.42, z), t)
     # Things that stand in the way.
     for n, x, z, w, d, h in THINGS:
         s.body(n + "Body", "Things", (w - 0.2, 2, d - 0.2), (x + w / 2, 1, z + d / 2))
@@ -621,8 +658,18 @@ def landmark():
         rise = 0.44 if k else 0.12 + n * (z1 - z0) / 2
         s.nodes.append(f'[node name="Dark{2 * k}" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D({", ".join(f"{v:.5g}" for v in turn)}, {(x0 + x1) / 2:g}, {rise:.4g}, {(z0 + z1) / 2:g})\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", f"dark{k}", f"material = {dark}{chr(10)}size = Vector2({x1 - x0:g}, {z1 - z0:g})")}\n')
     # The same to the west and the south, for the turned views and past the lower roofs.
-    for k, (turn, at, size) in enumerate((((c, n, 0, -n, c, 0, 0, 0, 1), (-21, 0.12 + 24 * n, 20), (48, 100)), ((1, 0, 0, 0, c, n, 0, -n, c), (31, 0.12 + 15 * n, 55), (58, 30)))):
+    for k, (turn, at, size) in enumerate((((c, n, 0, -n, c, 0, 0, 0, 1), (-21, 0.12 + 24 * n, 20), (48, 100)), ((1, 0, 0, 0, c, n, 0, -n, c), (16.85, 0.12 + 15 * n, 55), (29.7, 30)), ((1, 0, 0, 0, c, n, 0, -n, c), (48.15, 0.12 + 15 * n, 55), (23.7, 30)))):
         s.nodes.append(f'[node name="DarkSide{k}" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D({", ".join(f"{v:.5g}" for v in turn + at)})\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", f"darkside{k}", f"material = {dark}{chr(10)}size = Vector2({size[0]:g}, {size[1]:g})")}\n')
+    # The south street climbs from the bank between its houses.
+    up = math.atan2(1.0, 17)
+    # It wears the thin haze of the house at its end. That shader does not repeat its picture, so the ground lies in four lengths.
+    paving = s.res("ShaderMaterial", "south_street", 'shader = ExtResource("far_haze")\nshader_parameter/atlas = ExtResource("cobbles")\nshader_parameter/reach = 23.0\nshader_parameter/haze = 0.45\nshader_parameter/tone = 0.8')
+    s.nodes.append(f'[node name="SouthStreet" type="Node3D" parent="Edges"]\ntransform = Transform3D(1, 0, 0, 0, {math.cos(up):.5g}, {math.sin(up):.5g}, 0, {-math.sin(up):.5g}, {math.cos(up):.5g}, 34, 0.43, 40)\n')
+    for k in range(4): s.nodes.append(f'[node name="Ground{k}" type="MeshInstance3D" parent="Edges/SouthStreet"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, {4.25 * k + 2.125:g})\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "south_ground", f"material = {paving}{chr(10)}size = Vector2(4.3, 4.25)")}\n')
+    for k, (n, x, z, t) in enumerate(SOUTH_THINGS): s.piece(f"Piece{k}_{n}", "Edges/SouthStreet", n, (x, 0, z), t)
+    # Upright beyond the city wall, where the sky would show over the dark ground beside a cut length. It has no back, so the camera sees through it from outside.
+    night = s.res("StandardMaterial3D", "night", 'shading_mode = 0\nalbedo_color = Color(0.178, 0.178, 0.153, 1)\ndisable_fog = true')
+    s.nodes.append(f'[node name="DarkWest" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4, 8.5, 20)\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "darkwest", f"material = {night}{chr(10)}size = Vector2(17, 100)")}\n')
     # Darkness at the foot of the drop, where the walls of the houses below end.
     s.nodes.append(f'[node name="DropDark" type="MeshInstance3D" parent="Edges"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -5.2, 48)\ncast_shadow = 0\nmesh = {s.res("PlaneMesh", "dropdark", f"material = {dark}{chr(10)}size = Vector2(28, 24)")}\n')
     # Lamps on the house fronts, where their makers put them. The map's own wall lantern gives way to one of them.
@@ -647,8 +694,11 @@ def landmark():
         for k, (x, y, z) in enumerate(spots if h else []):
             low = h[0] == "J"
             s.nodes.append(f'[node name="House{h[0]}{part[-1]}_{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {h[1] + x:g}, {y:g}, {h[2] + z:g})\nlight_color = Color(1, {0.5 if low else 0.64}, {0.2 if low else 0.34}, 1)\nlight_energy = {0.7 if low else 1.4}\nlight_specular = 0.15\nomni_range = {3 if low else 4}\n')
+    # The last two are the fires in the bowls beside the gate.
+    s.exts.append('[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]\n')
     for k, (x, y, z) in enumerate(lamps["far_gate"]):
-        s.nodes.append(f'[node name="FarGate{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {GATE[0] + x:g}, {GATE[1] + y:g}, {GATE[2] + z:g})\nlight_color = Color(1, 0.64, 0.34, 1)\nlight_energy = 0.8\nlight_specular = 0.15\nomni_range = 6\n')
+        fire = k >= len(lamps["far_gate"]) - 2
+        s.nodes.append(f'[node name="FarGate{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {GATE[0] + x:g}, {GATE[1] + y:g}, {GATE[2] + z:g})\nlight_color = Color(1, 0.64, 0.34, 1)\nlight_energy = {2.2 if fire else 0.8}\nlight_specular = 0.15\nomni_range = {5 if fire else 6}\n{FIRELIGHT if fire else ""}')
     # The tavern's own glow: three along the big window and one at the door, close to the wall.
     for k, z in enumerate((4.6, 5.7, 6.8, 2.7)):
         s.nodes.append(f'[node name="Tavern{k}" type="OmniLight3D" parent="Lamps"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, {9 + z:g})\nlight_color = Color(1, 0.62, 0.32, 1)\nlight_energy = 1.3\nomni_range = 3.6\n')
@@ -660,7 +710,16 @@ def landmark():
         if name == "child":
             s.nodes.append(CHILD)
             continue
-        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else ""}{"CueHeight = 1.15" + chr(10) if name == "cleric" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
+        s.nodes.append(f'[node name="{name}" parent="People" instance=ExtResource("person")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x:g}, 0, {z:g})\nPersonId = &"{name}"\nDefinition = ExtResource("who_{who}")\nIdleClip = &"{clip}"\nStartFrame = {i * 5 % 23}\n{f"ReachSize = Vector3({FAR[name][0]:g}, 1, {FAR[name][1]:g}){chr(10)}" if name in FAR else ""}{"Lift = 0.2" + chr(10) if clip == "lie" else "Lift = 0.59" + chr(10) if name == "raker" else ""}{"CueHeight = 1.15" + chr(10) if name == "cleric" else ""}{"TurnsToTalk = false" + chr(10) if clip in STAY_AT or name == "waiting4" else ""}Facing = Vector2({f"{way[0]}, {way[1]}" if isinstance(way, tuple) else f"{way}, 0"})\n')
+    s.exts.append('[ext_resource type="Script" path="res://scripts/world/HandFit.cs" id="hand_fit"]\n[ext_resource type="Script" path="res://scripts/world/ClipPart.cs" id="clip_part"]\n')
+    for name, who, clip, x, z, way in PEOPLE:
+        if name not in WORKS: continue
+        (px, py), (fx, fz) = WORKS[name], way if isinstance(way, tuple) else (way, 0)
+        off = (px - 63.5) * 0.02 / math.hypot(fx, fz); lies = clip == "lie"
+        s.nodes.append(f'[node name="Hands_{name}" type="Node3D" parent="People"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x + fx * off:g}, {(98 - py) * 0.02 + (0.17 if lies else 0):g}, {z + fz * off:g})\nscript = ExtResource("hand_fit")\nPersonId = &"{name}"\nClips = [&"{clip}"]\nPixel = Vector2i({px}, {py})\nSeconds = 0.01\n{"" if lies else "AcrossOnly = true" + chr(10)}')
+    for node, part, who, x, y, z, turn, axis, deg in CLIP_PARTS:
+        s.piece(node, "People", part, (x, y, z), turn)
+        s.nodes[-1] += f'script = ExtResource("clip_part")\nPersonId = &"{who}"\nClip = &"{next(p[2] for p in PEOPLE if p[0] == who)}"\nDegrees = PackedFloat32Array({", ".join(map(str, deg))})\nAxis = Vector3{axis}\n'
     s.nodes.append(CARRIER)
     s.nodes.append(DOUGH)
     s.nodes.append(FRIEND)
@@ -685,6 +744,11 @@ def landmark():
         shape = s.res("BoxShape3D", f"{w}, {h}, {d}", f"size = Vector3({w}, {h}, {d})")
         s.nodes.append(f'[node name="{n}" type="Area3D" parent="Zones"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x + w / 2:g}, {y}, {z + d / 2:g})\ncollision_layer = 0\ncollision_mask = 2\nmonitorable = false\n')
         s.nodes.append(f'[node name="Shape" type="CollisionShape3D" parent="Zones/{n}"]\nshape = {shape}\n')
+        if n in REACH:
+            # The second shape. HouseCutaway keeps only the first one's ground clear.
+            rx, rz, rw, rd = REACH[n]
+            shape = s.res("BoxShape3D", f"{rw}, {h}, {rd}", f"size = Vector3({rw}, {h}, {rd})")
+            s.nodes.append(f'[node name="Reach" type="CollisionShape3D" parent="Zones/{n}"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {rx + rw / 2 - x - w / 2:g}, 0, {rz + rd / 2 - z - d / 2:g})\nshape = {shape}\n')
     head = '''[gd_scene format=3]
 
 ; The lower ward as plain blocks, written by tools/art/lower_ward/blocks/build_blocks.py. Do not edit by hand.
@@ -695,11 +759,13 @@ def landmark():
 [ext_resource type="Script" path="res://scripts/world/HouseTint.cs" id="tint"]
 [ext_resource type="Shader" path="res://assets/shaders/cut_room.gdshader" id="cut_room"]
 [ext_resource type="Shader" path="res://assets/shaders/drain_scum.gdshader" id="scum"]
+[ext_resource type="Shader" path="res://assets/shaders/ward_far_haze.gdshader" id="far_haze"]
 [ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/drain_scum.png" id="scum_skin"]
 [ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/cut_planks.png" id="planks"]
 [ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_household.res" id="household_atlas"]
 [ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/fill_stone.png" id="fill_stone"]
 [ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/w1_reach.png" id="reach"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/cobble_field.png" id="cobbles"]
 [ext_resource type="Material" path="res://assets/models/scenery/ward/foot_shade.tres" id="foot_shade"]
 
 '''

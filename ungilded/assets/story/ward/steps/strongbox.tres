@@ -20,7 +20,6 @@ Sequence = ExtResource("ward_5b_mended")
 MarksFirst = "ward_5_open"
 Marks = "ward_5b_mended"
 Bars = true
-LeadSeconds = 1.2
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("2_entry")

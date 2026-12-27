@@ -450,6 +450,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["primordial-roar"])
 Animation = &"shout"
+ReleasePixel = Vector2i(106, 41)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_shed"]
@@ -475,6 +476,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(114, 76)
 FootMarginPixels = 6.0
 GroundAnchorX = 81.0
 FacesRight = true

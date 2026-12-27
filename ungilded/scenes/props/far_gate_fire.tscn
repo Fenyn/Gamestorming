@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+; The fire in a bowl of the far gate (tools/art/lower_ward/stone/build_gate.gd puts two in kings_road.tscn). Origin on the coals.
+; Its light is FarGate2 or FarGate3 in w1_ward.tscn.
+
+[ext_resource type="Shader" path="res://assets/shaders/far_fire.gdshader" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/ward/smoke_puff.png" id="puff"]
+
+[sub_resource type="ShaderMaterial" id="flame"]
+shader = ExtResource("fire")
+
+[sub_resource type="QuadMesh" id="card"]
+material = SubResource("flame")
+size = Vector2(1.5, 2.4)
+center_offset = Vector3(0, 1.2, 0)
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_ramp"]
+gradient = SubResource("fade")
+
+[sub_resource type="Curve" id="grow"]
+_data = [Vector2(0, 0.35), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.3, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="grow_curve"]
+curve = SubResource("grow")
+
+[sub_resource type="ParticleProcessMaterial" id="rise"]
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0.15, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.45
+initial_velocity_max = 0.65
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.8
+scale_max = 1.3
+scale_curve = SubResource("grow_curve")
+color_ramp = SubResource("fade_ramp")
+
+[sub_resource type="StandardMaterial3D" id="smoke"]
+transparency = 1
+shading_mode = 0
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.3, 0.29, 0.26, 0.22)
+albedo_texture = ExtResource("puff")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("smoke")
+
+[node name="FarGateFire" type="Node3D"]
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+extra_cull_margin = 1.0
+mesh = SubResource("card")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.1)
+cast_shadow = 0
+amount = 7
+lifetime = 5.0
+preprocess = 5.0
+visibility_aabb = AABB(-2, -0.5, -2, 4, 5, 4)
+process_material = SubResource("rise")
+draw_pass_1 = SubResource("quad")

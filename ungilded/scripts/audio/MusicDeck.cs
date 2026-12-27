@@ -16,8 +16,12 @@ public partial class MusicDeck : Node
     private float _volumeDb;
     private bool _held;
 
-    /// <summary>Go over to the track at <paramref name="path"/>. The track already on keeps its place and goes to the new volume.</summary>
-    public void Play(string path, float volumeDb, float seconds)
+    /// <summary>Seconds a track that starts partway in takes to be heard: it comes in on a beat.</summary>
+    private const float BeatSeconds = 0.04f;
+
+    /// <summary>Go over to the track at <paramref name="path"/>, <paramref name="from"/> seconds in. The track already on keeps its place
+    /// and goes to the new volume.</summary>
+    public void Play(string path, float volumeDb, float seconds, float from = 0f)
     {
         if (path == Path)
         {
@@ -49,9 +53,9 @@ public partial class MusicDeck : Node
         if (stream is AudioStreamOggVorbis ogg) ogg.Loop = true;
         _player = new AudioStreamPlayer { Stream = stream, Bus = Bus, VolumeDb = SilentDb };
         AddChild(_player);
-        _player.Play();
+        _player.Play(from);
         if (_held) _player.StreamPaused = true;
-        else FadeTo(volumeDb, seconds);
+        else FadeTo(volumeDb, from > 0f ? BeatSeconds : seconds);
     }
 
     /// <summary>Fade out and wait. <see cref="Release"/> goes on from the same place.</summary>

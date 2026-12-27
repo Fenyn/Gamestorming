@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Ungilded.Props;
 using Godot;
 
@@ -13,7 +14,8 @@ namespace Ungilded.Terrain;
 /// side, never fades.
 ///
 /// Owned per build by <see cref="TerrainStage"/>, which hands it the board box and every spawned
-/// tree. Does nothing until configured.
+/// tree. Does nothing until configured. While <see cref="Cut"/> is on, the shader cuts each model cleanly off the ground it
+/// covers, and this pass only takes away trees the camera stands in and ghosts flat sprites.
 /// </summary>
 [Tool]
 public partial class TreeFader : Node
@@ -48,6 +50,15 @@ public partial class TreeFader : Node
     private const float UnitHeight = 0.6f;
 
     private readonly List<TreeProp> _trees = new();
+
+    /// <summary>The clean cut the trees tracked from now on wear while it is on.</summary>
+    public TreeCut Cut { get; } = new();
+
+    /// <summary>Metres over the ground of a hanging part, such as the limb with the swing, that stay: the ropes and the seat.</summary>
+    private const float HangingStump = 2.9f;
+
+    /// <summary>Metres over the height of a bough at which its trunk ends, and the bough and its twigs.</summary>
+    private const float TrunkOver = 0.4f, TwigsOver = 0.6f;
 
     /// <summary>Where a tracked tree stands, whether it is ghosted, whether it is out of the camera's way whole, and the share
     /// of it drawn.</summary>
@@ -96,8 +107,24 @@ public partial class TreeFader : Node
     public void Track(TreeProp tree)
     {
         _trees.Add(tree);
+        tree.CutWith(Cut.Skin(tree.ModelMaterial));
         _states.Add(new State(Vector3.Inf, false, false, 1f));
         _dirty = true;
+    }
+
+    /// <summary>Add a tree that stands in a scene by hand, with the limb modelled apart from it on the same spot.</summary>
+    public void TrackPlaced(TreeProp tree)
+    {
+        Track(tree);
+        bool bough = tree.Bough != Vector3.Zero && Cut.On;
+        if (bough)
+        {
+            tree.CutWith(Cut.Skin(tree.ModelMaterial, TreeCut.Stump, tree.Bough.Y + TrunkOver));
+            Cut.AddBough(tree.GlobalPosition, tree.GlobalPosition + tree.Bough);
+        }
+        foreach (var part in tree.GetParent()?.GetChildren().OfType<MeshInstance3D>() ?? Enumerable.Empty<MeshInstance3D>())
+            if (new Vector2(part.Position.X - tree.Position.X, part.Position.Z - tree.Position.Z).IsZeroApprox() && part.Mesh != null)
+                part.MaterialOverride = Cut.Skin(part.Mesh.SurfaceGetMaterial(0), HangingStump, bough ? tree.Bough.Y + TwigsOver : 0f);
     }
 
     /// <summary>Hide every tree that covers one of <paramref name="units"/> (their feet, world space), until called with null.</summary>
@@ -113,6 +140,7 @@ public partial class TreeFader : Node
         if (!_configured || _trees.Count == 0) return;
         var camera = GetViewport()?.GetCamera3D();
         if (camera == null) return;
+        Cut.Step(camera.GlobalPosition, (float)delta);
         if (_dirty || camera != _camera || camera.GlobalTransform != _lastCamera) Look(camera);
         for (int i = _fading.Count - 1; i >= 0; i--)
         {
@@ -134,7 +162,8 @@ public partial class TreeFader : Node
             var state = _states[i];
             // A tree is tracked before its wood enters the scene, so its place is read on the first pass.
             if (!state.Foot.IsFinite()) _states[i] = state = state with { Foot = _trees[i].GlobalPosition };
-            bool hides = state.Foot.DistanceSquaredTo(eye) < reach * reach && Occludes(eye, state.Foot, _trees[i].Height);
+            bool cuts = _trees[i].Cuts;
+            bool hides = !cuts && state.Foot.DistanceSquaredTo(eye) < reach * reach && Occludes(eye, state.Foot, _trees[i].Height);
             if (hides != state.Faded)
             {
                 _trees[i].SetOccluding(hides);
@@ -142,7 +171,7 @@ public partial class TreeFader : Node
             }
             float near = state.Away ? ClearOfCamera : NearCamera;
             bool away = new Vector2(state.Foot.X - eye.X, state.Foot.Z - eye.Z).LengthSquared() < near * near
-                || CoversUnit(eye, state.Foot, _trees[i].Height);
+                || !cuts && CoversUnit(eye, state.Foot, _trees[i].Height);
             if (away != state.Away)
             {
                 _states[i] = state = state with { Away = away };

@@ -168,6 +168,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["fireball-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(173, 92)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_frenzy"]

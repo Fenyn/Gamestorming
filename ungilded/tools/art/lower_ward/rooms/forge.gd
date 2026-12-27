@@ -4,8 +4,9 @@ extends "kit.gd"
 func _initialize() -> void:
 	start()
 	forge_ground()
-	for name in ["forge_floor", "forge_north", "forge_west", "forge_east", "forge_door", "forge_step", "handcart", "grindstone", "forge_shelves", "iron_bars", "iron_plates", "small_forge", "bellows", "anvil", "forge_bench", "tool_rack", "horseshoe_heap", "horseshoe", "strongbox", "strongbox_open", "key_on_nail", "notes_table", "quench_tub", "wall_lamp", "coal_bin", "iron_scrap", "lantern", "low_rack", "forge_hood", "wall_peg"]:
+	for name in ["forge_floor", "forge_north", "forge_west", "forge_east", "forge_door", "forge_step", "handcart", "grindstone", "forge_shelves", "iron_bars", "iron_plates", "small_forge", "bellows", "anvil", "forge_bench", "tool_rack", "horseshoe_heap", "horseshoe", "strongbox", "strongbox_open", "notes_table", "quench_tub", "wall_lamp", "coal_bin", "iron_scrap", "lantern", "low_rack", "forge_hood", "wall_peg"]:
 		save(name, Callable(self, name))
+	load(HERE + "loose_brick.gd").make()
 	quit()
 
 
@@ -410,13 +411,6 @@ func strongbox_open() -> void:
 
 
 ## The nail is at the origin. The key hangs below it and faces +z.
-func key_on_nail() -> void:
-	box(Vector3(-0.16, -0.36, 0), Vector3(0.16, 0.1, 0.022), "patch")
-	box(Vector3(-0.012, -0.012, 0.02), Vector3(0.012, 0.012, 0.06), "edge")
-	for r in [[-0.05, -0.11, -0.03, -0.01], [0.03, -0.11, 0.05, -0.01], [-0.05, -0.02, 0.05, 0.0], [-0.05, -0.12, 0.05, -0.1], [-0.012, -0.27, 0.012, -0.12], [0.012, -0.27, 0.05, -0.245], [0.012, -0.225, 0.04, -0.2]]:
-		box(Vector3(r[0], r[1], 0.035), Vector3(r[2], r[3], 0.055), "edge")
-
-
 func notes_table() -> void:
 	for x in [-0.4, 0.4]:
 		for z in [-0.22, 0.22]: box(Vector3(x - 0.035, 0, z - 0.035), Vector3(x + 0.035, 0.46, z + 0.035), "beam")

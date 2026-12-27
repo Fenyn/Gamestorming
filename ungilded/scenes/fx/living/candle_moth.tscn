@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; A moth that visits a candle now and then. The node stands at the flame; give it the room's Air.
+
+[ext_resource type="Script" path="res://scripts/living/CandleMoth.cs" id="moth"]
+[ext_resource type="Texture2D" path="res://assets/fx/living/moth.res" id="art"]
+
+[node name="CandleMoth" type="Node3D" node_paths=PackedStringArray("Body")]
+script = ExtResource("moth")
+Body = NodePath("Body")
+
+[node name="Body" type="Sprite3D" parent="."]
+cast_shadow = 0
+pixel_size = 0.0115
+billboard = 1
+alpha_cut = 0
+texture_filter = 0
+texture = ExtResource("art")
+hframes = 4

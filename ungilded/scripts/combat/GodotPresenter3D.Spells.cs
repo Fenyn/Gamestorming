@@ -92,8 +92,8 @@ public sealed partial class GodotPresenter3D
                 _spellHealing.Add(healed);
             SpellEffectPlayed?.Invoke(effect);
         }
-        foreach (var link in links) PlaySpellLink(link);
-        foreach (var path in SpellVfxPaths.From(completed.Context)) PlaySpellPath(path);
+        foreach (var link in links) PlaySpellLink(link, completed.Caster);
+        foreach (var path in SpellVfxPaths.From(completed.Context)) PlaySpellPath(path, completed.Caster);
         _pendingSpellHealing.RemoveAll(healed => InCast(healed));
     }
 
@@ -151,6 +151,7 @@ public sealed partial class GodotPresenter3D
         {
             var direction = effect.GroundPosition - source.Position;
             effect.CastYaw = Mathf.Atan2(direction.X, direction.Z);
+            effect.Origin = SourceOf(source, SpellVfxCatalog.FromMouth(cue.SpellId));
         }
         if (cue.Stretch != null) effect.CastYaw = cue.Stretch.Yaw;
         _popupLayer.AddChild(effect);
@@ -160,7 +161,7 @@ public sealed partial class GodotPresenter3D
     private bool ConsumeSpellDamage(BattleEvent evt)
         => evt.Damage != null && _spellDamage.Remove(evt.Damage);
 
-    private void PlaySpellLink(SpellVfxLinkCue cue)
+    private void PlaySpellLink(SpellVfxLinkCue cue, ICharacter caster)
     {
         var scene = _spellLibrary?.LinkFor(cue.Family);
         if (scene == null || !TryGetUnit(cue.Source.UniqueId, out var source)
@@ -170,7 +171,7 @@ public sealed partial class GodotPresenter3D
             ? _popupLayer.ToLocal(unit.BodyEffectWorldPosition(camera, ImpactHeightFraction,
                 SpellContactClearance * UnitSizeFactor(unit)))
             : unit.Position + Vector3.Up * (unit.LiftMetres + unit.HpBarHeight * ImpactHeightFraction);
-        var start = Contact(source);
+        var start = (cue.Source == caster ? SourceOf(source, mouth: false) : null) ?? Contact(source);
         var link = scene.Instantiate<SpellLinkFx>();
         link.Position = start;
         link.EndOffset = Contact(target) - start;
@@ -187,7 +188,7 @@ public sealed partial class GodotPresenter3D
         return matched;
     }
 
-    private void PlaySpellPath(SpellVfxPathCue cue)
+    private void PlaySpellPath(SpellVfxPathCue cue, ICharacter caster)
     {
         var scene = _spellLibrary?.LinkFor(cue.Family);
         if (scene == null) return;
@@ -195,7 +196,7 @@ public sealed partial class GodotPresenter3D
             _height.CenterY(new PF2e.Vector2Int((int)MathF.Floor(point.x), (int)MathF.Floor(point.y)))
                 + ImpactHeightFraction, point.y);
         var link = scene.Instantiate<SpellLinkFx>();
-        link.Position = At(cue.Start);
+        link.Position = (TryGetUnit(caster.UniqueId, out var source) ? SourceOf(source, mouth: false) : null) ?? At(cue.Start);
         link.EndOffset = At(cue.End) - link.Position;
         link.FxScale = Mathf.Sqrt(cue.Power);
         _popupLayer.AddChild(link);

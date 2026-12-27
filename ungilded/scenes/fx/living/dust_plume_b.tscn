@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; The powder in a fall of dust. The node stands at the gap in the boards. Written by tools/vfx/living_room/build.py.
+
+[ext_resource type="Material" path="res://assets/fx/living/dust_plume_b.tres" id="plume"]
+
+[sub_resource type="QuadMesh" id="sheet"]
+size = Vector2(0.7, 1.5)
+center_offset = Vector3(0, -0.75, 0)
+
+[node name="DustPlumeB" type="MeshInstance3D"]
+material_override = ExtResource("plume")
+cast_shadow = 0
+mesh = SubResource("sheet")

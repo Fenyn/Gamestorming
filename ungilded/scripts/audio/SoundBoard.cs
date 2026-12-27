@@ -37,6 +37,7 @@ public partial class SoundBoard : Node
 
     private readonly List<AudioStreamPlayer> _players = new();
     private readonly Dictionary<string, ulong> _last = new();
+    private readonly Dictionary<string, int> _take = new();
     private int _next;
     private bool _fighting;
 
@@ -86,12 +87,20 @@ public partial class SoundBoard : Node
         if (_last.TryGetValue(name, out ulong last) && now - last < set.GapSeconds * 1000f) return true;
         _last[name] = now;
         var player = FreePlayer();
-        player.Stream = set.Takes[Random.Shared.Next(set.Takes.Count)];
-        player.VolumeDb = set.VolumeDb + volumeDb;
+        player.Stream = set.Takes[NextTake(name, set.Takes.Count)];
+        player.VolumeDb = set.VolumeDb + volumeDb - Random.Shared.NextSingle() * set.VolumeSpread;
         player.PitchScale = 1f + (Random.Shared.NextSingle() * 2f - 1f) * set.PitchSpread;
         player.Play();
         Played?.Invoke(name);
         return true;
+    }
+
+    /// <summary>A take at random, never the one that played last.</summary>
+    private int NextTake(string name, int count)
+    {
+        int take = Random.Shared.Next(count);
+        if (count > 1 && _take.TryGetValue(name, out int before) && take == before) take = (take + 1 + Random.Shared.Next(count - 1)) % count;
+        return _take[name] = take;
     }
 
     /// <summary>Play the "<paramref name="moment"/>_" sound of the first kind of magic in <paramref name="effect"/>.</summary>
@@ -116,18 +125,45 @@ public partial class SoundBoard : Node
 
     /// <summary>Go over to the music and ambience of a place or beat. One with no score changes nothing.
     /// The ambience is that of <paramref name="ambienceOf"/> where the bank has such a score.</summary>
-    public void EnterScene(string name, string ambienceOf = "")
+    /// <param name="seconds">Seconds the change takes. 0 takes <see cref="SceneFadeSeconds"/>.</param>
+    public void EnterScene(string name, string ambienceOf = "", float seconds = 0f)
     {
         if (!Bank.Scores.TryGetValue(name, out var score)) return;
-        Scene.Play(score.Music, score.MusicDb, SceneFadeSeconds);
+        if (seconds <= 0f) seconds = SceneFadeSeconds;
+        GD.Print($"[Sound] scene {name}{(_carriesInto == name ? ", under the fight's music" : "")}");
+        Scene.Play(score.Music, score.MusicDb, seconds, score.MusicFrom);
+        if (_carriesInto == name) return;
         var around = Bank.Scores.TryGetValue(ambienceOf, out var other) ? other : score;
-        Ambience.Play(around.Ambience, around.AmbienceDb, SceneFadeSeconds);
+        Ambience.Play(around.Ambience, around.AmbienceDb, seconds);
+        EndCarry(SceneFadeSeconds);
+    }
+
+    private string _carriesInto = "";
+
+    /// <summary>The fight's music goes on after the fight and through the scene <paramref name="name"/>, whose own waits for
+    /// <see cref="EndCarry"/>.</summary>
+    public void CarryFight(string name)
+    {
+        if (_fighting) _carriesInto = name;
+    }
+
+    /// <summary>The carried music of a fight fades over <paramref name="seconds"/>, and the scene's own comes in.</summary>
+    public void EndCarry(float seconds)
+    {
+        if (_carriesInto.Length == 0) return;
+        if (Bank.Scores.TryGetValue(_carriesInto, out var score)) Ambience.Play(score.Ambience, score.AmbienceDb, seconds);
+        GD.Print("[Sound] the fight's music fades");
+        _carriesInto = "";
+        _fighting = false;
+        Fight.Play("", 0f, seconds);
+        ReturnToScene();
     }
 
     /// <summary>Cut the music and the ambience at once. The next scene starts its own.</summary>
     public void Hush()
     {
         const float cut = 0.03f;
+        EndCarry(cut);
         Scene.Play("", 0f, cut);
         Ambience.Play("", 0f, cut);
     }
@@ -137,9 +173,11 @@ public partial class SoundBoard : Node
     {
         if (!Bank.Scores.TryGetValue(name, out var score)) return;
         _fighting = true;
+        _carriesInto = "";
+        GD.Print($"[Sound] fight {name}");
         Jingle.Stop();
         Scene.Hold(FightFadeSeconds);
-        Fight.Play(score.Music, score.MusicDb, FightFadeSeconds);
+        Fight.Play(score.Music, score.MusicDb, FightFadeSeconds, score.MusicFrom);
     }
 
     /// <summary>The fight is decided: its short piece plays, then the place's music comes back.</summary>
@@ -161,7 +199,7 @@ public partial class SoundBoard : Node
     /// <summary>The fight went away undecided.</summary>
     public void LeaveFight()
     {
-        if (!_fighting) return;
+        if (!_fighting || _carriesInto.Length > 0) return;
         _fighting = false;
         Fight.Play("", 0f, FightFadeSeconds);
         ReturnToScene();

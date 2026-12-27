@@ -7,14 +7,23 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="4_cue"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="8_face"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="12_hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="13_run"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StillCue.cs" id="14_still"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/BesideCue.cs" id="15_beside"]
 
 [sub_resource type="Resource" id="player_friend"]
 script = ExtResource("8_face")
 Actor = &"player"
 Toward = &"friend"
 
+[sub_resource type="Resource" id="friend_beside"]
+script = ExtResource("15_beside")
+Actor = &"friend"
+Other = &"player"
+
 [sub_resource type="Resource" id="friend_player"]
 script = ExtResource("8_face")
+Delay = 1.7
 Actor = &"friend"
 Toward = &"player"
 
@@ -23,16 +32,31 @@ script = ExtResource("12_hold")
 Actor = &"player"
 Pose = &"book"
 
-[sub_resource type="Resource" id="put_away"]
-script = ExtResource("12_hold")
+[sub_resource type="Resource" id="take_out"]
+script = ExtResource("13_run")
 Actor = &"player"
+Clips = Array[StringName]([&"book_out", &"book_tap"])
+Stays = true
+Then = Array[ExtResource("4_cue")]([SubResource("hold_book")])
+Seconds = 2.1
+Wait = true
+Delay = 0.2
+
+[sub_resource type="Resource" id="put_away"]
+script = ExtResource("13_run")
+Actor = &"player"
+Clips = Array[StringName]([&"book_away"])
+
+[sub_resource type="Resource" id="until_away"]
+script = ExtResource("14_still")
+AtMost = 2.0
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Player"
 Text = "The book will not wake. Its glass is black again."
 Emotion = 2
-StageCues = Array[ExtResource("4_cue")]([SubResource("player_friend"), SubResource("friend_player"), SubResource("hold_book")])
+StageCues = Array[ExtResource("4_cue")]([SubResource("friend_beside"), SubResource("player_friend"), SubResource("take_out"), SubResource("friend_player")])
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
@@ -63,3 +87,4 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("put_away")])
 script = ExtResource("1_seq")
 Id = "o2_book"
 Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05")])
+EndCues = Array[ExtResource("4_cue")]([SubResource("until_away")])

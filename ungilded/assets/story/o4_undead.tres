@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="DialogueSequence" format=3]
 
-; A one-armed man limps out of the bushes on Swing hill before l01. Before l03 he lifts his head and
-; turns toward the boys, and more of the dead come out of the trees. The fight follows l05.
+; A one-armed man limps out of the bushes on Swing hill before l01, and more of the dead come out of the trees as the boys
+; talk. No line waits for them: each walks at its own pace (EnterSpeed in o4_swing.tscn), and the fight after l05 begins where they
+; have got to. The one-armed man lifts his head once he stands, from l03 on.
+; The wind alone is heard as he comes. A low track starts under l01 and grows from l03.
 
 [ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
@@ -9,11 +11,12 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/FigureEnterCue.cs" id="enter"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="face"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/MusicCue.cs" id="music"]
 
 [sub_resource type="Resource" id="c_limp"]
 script = ExtResource("enter")
 Actor = &"one_armed"
-Seconds = 6.0
+Seconds = 2.2
 Wait = true
 
 
@@ -33,14 +36,26 @@ Stays = true
 [sub_resource type="Resource" id="c_rise"]
 script = ExtResource("enter")
 Actor = &"the_dead"
-Seconds = 4.5
-Delay = 1.5
-Wait = true
+Seconds = 0.0
+Delay = 3.0
+
+
+[sub_resource type="Resource" id="c_dread"]
+script = ExtResource("music")
+Score = "hill_dread"
+Seconds = 3.0
+Delay = 2.4
+
+
+[sub_resource type="Resource" id="c_grows"]
+script = ExtResource("music")
+Score = "hill_dread_grows"
+Seconds = 4.0
 
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
-StageCues = Array[ExtResource("cue")]([SubResource("c_limp")])
+StageCues = Array[ExtResource("cue")]([SubResource("c_limp"), SubResource("c_rise"), SubResource("c_dread")])
 Speaker = "The Player"
 Text = "You there! Are you hurt?"
 Emotion = 2
@@ -53,7 +68,7 @@ Emotion = 13
 
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
-StageCues = Array[ExtResource("cue")]([SubResource("c_look"), SubResource("c_lift"), SubResource("c_rise")])
+StageCues = Array[ExtResource("cue")]([SubResource("c_look"), SubResource("c_lift"), SubResource("c_grows")])
 Speaker = "The Player"
 Text = "Then the Cleric's tales were true. The dead do walk."
 Emotion = 8

@@ -234,7 +234,8 @@ func wash_door(w: float, h: float, a: float, b: float, top: float) -> void:
 		var q: Vector2 = line[i + 1]
 		k.surf(Vector3(mid, 0, 0), RIGHT, Vector3.DOWN, [Vector2(p.x, -h), Vector2(q.x, -h), Vector2(q.x, -q.y), Vector2(p.x, -p.y)], OUT, STONE)
 	surround_stones(Vector2(mid, 0), line, outer, 0.1, 0.12, ["stone_c"])
-	recess(a, b, 0, top, 2.5, ["plaster_a"], ["stone_c"], true)
+	# The room is 4 mm wider each way than the opening, so that its walls lie behind the stones at the door.
+	recess(a - 0.004, b + 0.004, 0, top, 2.5, ["plaster_a"], ["stone_c"], true)
 	# What stands inside stands where the room w6_washhouse has it: the copper on its fire, the tub, and two sheets on the rail.
 	turned(Vector3(b - 0.4, 0, -0.82), [[0, 0.52], [0.5, 0.5]], BRICK, "coal")
 	bowl(Vector3(b - 0.4, 0.46, -0.82), [[0.0, 0.38, 19], [0.12, 0.47, 14], [0.24, 0.49, 8], [0.35, 0.46, 3], [0.38, 0.52, 2], [0.41, 0.5, 0]])

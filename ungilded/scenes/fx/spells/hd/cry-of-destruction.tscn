@@ -691,6 +691,8 @@ _data = {
 
 [node name="CryOfDestruction" type="Node3D" unique_id=517248127 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_tr8ui")
+Source = Vector3(0, 0.75, -1.5)
+Reach = 3
 Family = "cry-of-destruction"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Dirt")])

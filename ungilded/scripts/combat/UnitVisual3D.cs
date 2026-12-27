@@ -202,6 +202,8 @@ public partial class UnitVisual3D : Node3D
 
     /// <summary>See <see cref="BillboardSpriteAnimator.ThrowReleasePoint"/>.</summary>
     public Vector3? ThrowReleasePoint => _sprite.ThrowReleasePoint;
+    /// <summary>See <see cref="BillboardSpriteAnimator.SourcePoint"/>.</summary>
+    public Vector3? SourcePoint(bool mouth) => _sprite.SourcePoint(mouth);
     /// <summary>See <see cref="BillboardSpriteAnimator.Projectile"/>.</summary>
     public (PackedScene Scene, Vector3 From)? Projectile => _sprite.Projectile;
     public PackedScene? AttackEffect => _sprite.AttackEffect;

@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+; The title's letters over the palace at the end of the ridge scene. Above the picture, below the fade.
+
+[ext_resource type="Script" path="res://scripts/story/TitleCard.cs" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/title/UngildedTitleLetters.png" id="2_art"]
+
+[node name="TitleDrop" type="CanvasLayer" node_paths=PackedStringArray("Art")]
+layer = 19
+script = ExtResource("1_card")
+Art = NodePath("Art")
+BlackSeconds = 0.6
+FadeInSeconds = 1.0
+HoldSeconds = 3.0
+FadeOutSeconds = 0.0
+SettleSteps = 6
+
+[node name="Art" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -886.0
+offset_top = -198.0
+offset_right = 71.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 5

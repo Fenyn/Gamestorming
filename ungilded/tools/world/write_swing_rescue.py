@@ -30,37 +30,31 @@ PALE_EASE, KEY_RIM_SHARE = 1.8, 0.15
 REST = {"zombie-farmer": 7, "zombie-smith": 1, "zombie-shepherd": 1, "zombie-farmwife": 1, "zombie-carter": 1}
 # Pictures, from 0, in which his body hides that fist.
 BITE_HIDES = {"tear": [2, 3, 4, 5]}
-SEARCH_FISTS = [(77, 80), (78, 68), (79, 66), (82, 62), (85, 56)]
-# Her other hand, with the map, in the last pictures of the search, and the back of the other soldier, with the pack, as he leads the Friend.
-MAP_FISTS = [(60, 82), (62, 83), (62, 80), (62, 80)]
-PACK_BACKS = {"take": [(52, 74)], "walk": [(52, 74), (52, 75), (52, 75), (52, 75), (52, 75), (52, 74), (52, 74), (52, 75), (52, 75), (52, 75), (52, 75), (52, 74)]}
-# Where that soldier has put the pack down beside him while the Captain speaks.
-PACK_BY = (22.35, 13.3)
+# The back of the other soldier, with the pack, as he leads the Friend.
+PACK_BACKS = {"wait": [(52, 74)] * 4, "walk": [(52, 74), (52, 75), (52, 75), (52, 75), (52, 75), (52, 74), (52, 74), (52, 75), (52, 75), (52, 75), (52, 75), (52, 74)]}
 # Seconds into the search at which she has the map off the grass.
 MAP_UP = 1.0
-# The boys' packs on the grass, which the Guard goes through.
-PACKS_AT, PACKS_SCALE = (20.32, 13.42), 1.0
 # Metres the dropped lantern rolls: past the Player, so that it does not burn out his hands and face as he is tied.
 LANTERN_ROLLS = 1.7
-# The picture of the Guard tying the Player: the middle between the two, metres from there to each one, and its length.
-TIE_X, TIE_Z, TIE_HALF, TIE_SECONDS = 19.67, 13.5, 0.32, 1.5
 WHEN = ["Always", "PlayerStood", "PlayerFell"]
 
 # The people, by actor name. To give one its own art, change its line in ART. The clips are side views, so they come in from
 # the left or the right of the screen and never up or down it.
 DEAD = 10
-PEOPLE = [(f"Dead{i + 1}", f"dead_{i + 1}", "zombie") for i in range(DEAD)] + [("Limper", "limper", "one_armed"), ("Pair", "pair", "bite"), ("Tie", "tie", "tie"), ("Hold", "hold", "hold"), ("Lead", "lead", "lead"),
-          ("SoldierOne", "soldier_1", "soldier_1"), ("SoldierTwo", "soldier_2", "soldier_2"), ("CaptainFigure", "captain", "captain"), ("BoundPlayer", "bound", "player_bound")]
-ART = {"hold": "res://assets/sprites/npcs/hold_back/sprite.tres",
+PEOPLE = [(f"Dead{i + 1}", f"dead_{i + 1}", "zombie") for i in range(DEAD)] + [("Limper", "limper", "one_armed"), ("Pair", "pair", "bite"), ("Kneel", "kneel", "kneel"), ("KneelWatch", "kneel_watch", "kneel_watch"), ("HandOver", "hand_over", "hand_over"),
+          ("Hold", "hold", "hold"), ("Lead", "lead", "lead"), ("WatchAxe", "watch_axe", "watch_axe"), ("WatchHalberd", "watch_halberd", "watch_halberd"),
+          ("SoldierOne", "soldier_1", "soldier_1"), ("SoldierTwo", "soldier_2", "soldier_2"), ("CaptainFigure", "captain", "captain")]
+ART = {"hold": "res://assets/sprites/npcs/hold_player_rope/sprite.tres",
        "lead": "res://assets/sprites/npcs/lead_off/sprite.tres",
-       "tie": "res://assets/sprites/npcs/tie/sprite.tres",
+       "kneel": "res://assets/sprites/npcs/kneel_rope/sprite.tres",
+       "kneel_watch": "res://assets/sprites/npcs/kneel_watch/sprite.tres",
+       "hand_over": "res://assets/sprites/npcs/hand_over/sprite.tres",
+       "watch_axe": "res://assets/sprites/npcs/garrison_axe/sprite.tres",
+       "watch_halberd": "res://assets/sprites/npcs/garrison_halberd/sprite.tres",
        "bite": "res://assets/sprites/npcs/bite/sprite.tres",
-       "player_bound": "res://assets/sprites/npcs/player_bound/sprite.tres",
        "captain": "res://assets/sprites/npcs/garrison_captain/sprite.tres",
        "soldier_1": "res://assets/sprites/npcs/garrison_falchion/sprite.tres",
        "soldier_2": "res://assets/sprites/npcs/garrison_falchion_2/sprite.tres"}
-# The clips of the boys getting up, once they are drawn.
-PLAYER_RISE, FRIEND_RISE = "", ""
 
 
 def stand(who, x, z, toward="", at=0.0):
@@ -88,21 +82,8 @@ def cut(x, z, distance, pitch, at=0.0, push=0.0, y=0.75):
 
 
 def back(who, x, z, toward, at, speed):
-    return dict(actor=who, act="Back", x=x, z=z, toward=toward, at=at, speed=speed)
-
-
-def limp(who, x, z, toward="", at=0.0):
-    return dict(go(who, x, z, toward, at), speed=0.35, clip="limp")
-
-
-def lunge(who, x, z, toward, at):
-    """The dead have no walk: a short quick lean onto someone."""
-    return dict(go(who, x, z, toward, at), speed=2.2)
-
-
-def led(who, x, z, at=0.0):
-    """A boy at his soldier's pace. His own walk clip slows down to match."""
-    return dict(go(who, x, z, at=at), speed=PACE["soldier_1"])
+    """The face stays where it is, and the feet keep to the ground at this slower pace."""
+    return dict(actor=who, act="Back", x=x, z=z, toward=toward, at=at, speed=speed, clip="walk_sheathed", clip_speed=PACE[who], eases=0.2, then="stand_sheathed")
 
 
 def turn(who, x, z, look, at=0.0):
@@ -114,96 +95,98 @@ def act(who, what, at=0.0, **more):
     return dict(actor=who, act=what, at=at, **more)
 
 
-# Behind the boys as the camera sees it, so the boys pass in front of the soldiers. BETWEEN is the gap between the two boys,
-# PACKS the Player's left side.
-BEHIND_FRIEND, BETWEEN, PACKS = (20.9, 12.2), (19.9, 12.4), (18.75, 12.7)
 # The game writes these three as the scene opens, from the places the fight left everyone in (OverrunPlan.cs). The marks of the steps
-# after them are for a Friend who fell at (20.6, 13.2) and a Player who came to (19.35, 13.5); they move with the Friend.
+# after them are for a Friend who fell at FRIEND; they move with the Friend.
 LIVE = ["open", "bite", "rescue"]
 # Where soldier_1, soldier_2 and the captain stand as those steps begin.
-MARKS = [(21.95, 12.95), (23.0, 12.2), (17.2, 12.7)]
+MARKS = [(20.87, 13.2), (22.75, 13.15), (18.0, 12.3)]
+# Where the two lie in those steps.
+FRIEND, PLAYER = (21.95, 13.15), (19.57, 13.5)
 
 
 def thing(what, name, at=0.0):
     return dict(act("", what, at), thing=name)
 
 
-def on_captain(at=0.0, push=0.1):
-    """From low beside the boys, up at him."""
-    return cut(17.9, 12.8, 4.4, 3, at, push, 0.95)
+# The middle of the picture of The Guard and the Player, on their knees and later standing, of the Friend and his soldier, and where these two come to as he is hauled away.
+# Then the Captain between the boys, one step nearer to the Friend, and out of the way, the Player's pack, and the two who keep watch.
+PAIR, LEAD, PULLED = (19.25, 13.5), (22.23, 13.15), (22.83, 13.15)
+CAPTAIN, NEAR, ASIDE, BAG = (20.85, 12.6), (21.11, 12.6), (20.75, 12.0), (17.7, 13.75)
+AXE, HALBERD = (24.5, 11.8), (17.1, 11.9)
 
 
-# Where the Friend stands with the other soldier behind him, and the middle of the picture of The Guard holding the Player back:
-# the two start in it 0.36 m apart, The Guard on the left.
-FRIEND_X, FRIEND_Z = 21.25, 13.15
-HOLD_X, HOLD_AT, HOLD_SECONDS = TIE_X - TIE_HALF - 0.08, 0.9, 1.18
-# In "packs": when the tying starts and when it is over.
-TIE_AT, TIED = 2.05, 2.05 + TIE_SECONDS
+def show(who, x, z, look, clip, at=0.0, then=""):
+    """a joined picture takes the place of its two people"""
+    return [turn(who, x, z, look, at), pose(who, clip, at + 0.02, then)]
+
+
+# Nothing closer than 5.0 m, and no pushing in. People who don't touch keep 0.1 m of clear space between them.
+def group(at=0.0, distance=7.9):
+    return cut(20.8, 13.1, distance, 10, at, 0.0, 0.7)
+
+
+def captain_shot(at=0.0):
+    return cut(20.8, 12.6, 7.4, 5, at, 0.0, 0.85)
+
+
+def slow(move, speed, of):
+    """slower than the walk was drawn for, with the feet still on the ground"""
+    return dict(move, speed=speed, clip="walk", clip_speed=of, eases=0.2)
+
 
 STEPS = [(name, None, []) for name in LIVE] + [
-    # The Guard cleans the blade and puts it away: the first good look at that face. Behind it the Friend gets up.
+    # "Easy, lads. It is over. Soldier, see to that arm." He passes behind the two and stops between the boys. The Guard cleans the blade, puts it away and goes round behind the Player. Then she has him up on his knees.
     ("captain", None, [
-        cut(21.95, 12.95, 3.4, 8, 0, 0.12, 0.95), pose("soldier_1", "wipe_sheathe", 0.15, "stand_sheathed"), act("soldier_1", "Face", toward="friend"),
-        cut(19.2, 13.1, 8.0, 12, 1.9, 0.08), pose("friend", "get_up_hurt", 2.1, "hold_arm"),
-        pose("captain", "sheathe", 2.3, "stand_sheathed"), act("captain", "Face", toward="friend"), act("player", "Face", 2.9, toward="captain"),
-        walk("captain", 17.9, 12.8, "friend", 3.3), on_captain(3.7)]),
-    # The soldiers come round them. The Guard goes to the arm.
+        cut(20.0, 13.0, 6.7, 6, 0, 0.0, 0.6), walk("captain", *CAPTAIN, "player", 0.1), pose("soldier_1", "wipe_sheathe", 0.0, "stand_sheathed"), walk("soldier_1", 19.1, 13.1, "player", 1.5),
+        turn("friend", *FRIEND, 1), turn("watch_axe", *AXE, -1), turn("watch_halberd", *HALBERD, 1),
+        group(3.2, 8.7), act("soldier_1", "Hide", 3.2), act("player", "Hide", 3.2), *show("kneel", *PAIR, 1, "pull_up", 3.2, "free")]),
+    # "You are no wildfolk. Where do you hail from?" The other soldier helps the Friend up and keeps hold of him.
     ("arm", None, [
-        cut(20.05, 13.0, 8.2, 12, 0, 0.06), walk("soldier_1", 21.35, 12.85, "friend", 0.1), walk("soldier_2", 22.4, 12.3, "friend", 0.4),
-        act("friend", "Face", 0.5, toward="soldier_1"), act("captain", "Face", 1.3, toward="player")]),
-    # Neither boy answers.
-    ("doubt", None, [
-        cut(20.0, 13.35, 4.0, 8, 0, 0.1, 0.9), act("player", "Face", 0.2, toward="friend"), act("friend", "Face", 0.55, toward="player"),
-        act("player", "Face", 1.5, toward="captain"), on_captain(1.9)]),
-    ("call", None, [
-        cut(20.95, 13.1, 4.2, 8, 0, 0.0, 0.7), act("soldier_1", "Face", 0.1, toward="captain"), act("captain", "Face", 0.3, toward="soldier_1")]),
-    # The mood turns on this one.
-    ("look", None, [
-        act("friend", "Face", toward="soldier_1"), act("soldier_1", "Face", toward="friend"), cut(20.85, 13.2, 3.5, 6, 0, 0.1, 0.75),
-        act("player", "Face", toward="friend")]),
-    ("verdict", None, [on_captain(), walk("captain", 17.35, 12.75, "player", 0.1)]),
-    # The Guard steps between the boys and the other soldier draws the Friend away. She ties the Player's hands, then turns to the packs,
-    # which the cut has put on the grass behind her.
+        cut(20.85, 13.1, 7.8, 9, 0, 0.0, 0.7), stand("friend", 12.5, 13.0), act("soldier_2", "Hide"), *show("lead", *LEAD, 1, "help_up", 0.0, "stand"),
+        act("captain", "Face", 0.2, toward="lead"), act("captain", "Face", 1.5, toward="player")]),
+    # No answer.
+    ("doubt", None, [cut(20.8, 13.35, 7.6, 8, 0, 0.0, 0.7), captain_shot(1.9)]),
+    # "Aurenthal, then. By the Royal Codes, you stand in breach of the Closing. Bind them." Its cue is on the line after, so that these words have been read. He goes one step towards the Friend.
+    ("bind", None, [captain_shot(), act("captain", "Face", 0.1, toward="player"), cut(22.2, 13.15, 5.4, 6, 1.2, 0.0, 0.75), *show("lead", *LEAD, -1, "wait", 1.2), walk("captain", *NEAR, "lead", 1.3),
+        act("kneel", "Hide", 1.25), cut(19.4, 13.5, 5.7, 7, 2.5, 0.0, 0.6), *show("kneel", *PAIR, 1, "tie", 2.5), thing("Show", "bind/Pack", 2.5),
+        # "Sir! A moment! Look at the boy's arm." She has gone round behind him.
+        group(4.2), pose("kneel", "back", 4.2, "tied"), act("captain", "Face", 4.55, toward="player"), act("captain", "Face", 5.4, toward="lead")]),
+    # "A foul affliction..."
+    ("look", None, [act("captain", "Face", toward="lead"), cut(22.1, 13.15, 5.0, 6, 0, 0.0, 0.75)]),
+    # "'Tis a corruption beyond the means of our treatments..." He looks at the Friend.
+    ("verdict", None, [act("captain", "Face", toward="lead"), cut(21.8, 12.8, 5.4, 4, 0, 0.0, 0.95)]),
+    # Before "And look here sir". The halberd soldier takes over the Player, she kneels at the bag.
     ("packs", None, [
-        cut(20.3, 13.0, 7.4, 12, 0), walk("soldier_2", FRIEND_X + 0.64, FRIEND_Z, "friend", 0.1),
-        dict(go("friend", FRIEND_X, FRIEND_Z, "player", 0.3), speed=0.62, clip_speed=0.62, clip="walk_hold_arm", then="hold_arm"),
-        walk("soldier_1", 20.7, 12.6, at=0.0), walk("soldier_1", TIE_X + TIE_HALF, TIE_Z, "player", 0.95), act("player", "Face", 0.6, toward="friend"),
-        cut(TIE_X + 0.1, TIE_Z, 4.1, 7, TIE_AT, 0.06, 0.78), dict(act("bound", "TakePlace", TIE_AT), other="player"), turn("bound", TIE_X - TIE_HALF, TIE_Z, 1, TIE_AT),
-        act("bound", "Hide", TIE_AT + 0.02), act("soldier_1", "Hide", TIE_AT), turn("tie", TIE_X, TIE_Z, 1, TIE_AT), pose("tie", "play", TIE_AT + 0.02),
-        dict(act("", "Sound", TIE_AT + 0.74), clip="step_grass"),
-        thing("Show", "packs/Packs", TIE_AT), turn("bound", TIE_X - TIE_HALF, TIE_Z, 1, TIED), turn("soldier_1", TIE_X + TIE_HALF, TIE_Z, -1, TIED),
-        pose("soldier_1", "stand_sheathed", TIED), act("tie", "Hide", TIED),
-        cut(20.3, 13.3, 5.0, 8, TIED + 0.35, 0.05, 0.62), act("soldier_1", "Face", TIED + 0.35, toward="friend"), pose("soldier_1", "search_pack", TIED + 0.6),
-        thing("Clear", "packs/Packs/Map", TIED + 0.6 + MAP_UP)]),
-    ("sentence", None, [cut(17.35, 12.75, 4.0, 3, 0, 0.05, 0.95), pose("soldier_1", "stand_sheathed", 0.3),
-        # Out of the picture she comes round behind the Player.
-        walk("soldier_1", 19.6, 12.75, at=0.5), walk("soldier_1", HOLD_X - 0.28, TIE_Z, "player", 1.6)]),
-    # The other soldier puts his blade away and lays a hand on the Friend's back, the Friend looks up, the Player starts for the Friend, and
-    # The Guard takes hold of the Player from behind. The Friend himself waits out of the picture: his lantern on the grass shows only while he does.
+        group(0, 8.3), dict(go("watch_halberd", 18.5, 13.0, "player"), speed=1.13, clip="walk"), cut(18.4, 13.5, 5.8, 8, 1.4, 0.0, 0.7), act("kneel", "Hide", 1.4), act("watch_halberd", "Hide", 1.4),
+        *show("kneel_watch", *PAIR, 1, "take", 1.4, "hold"), turn("soldier_1", 18.03, 13.6, -1, 1.4), pose("soldier_1", "search_bag", 1.5), thing("Clear", "bind/Pack/Map", 1.5 + MAP_UP),
+        # "And look here sir, a dagger with no guildmark, and a map of the city sewers." The Captain turns to her as she comes round behind the Player. She shows him both things and hands them over.
+        cut(22.1, 13.0, 5.2, 5, 4.7, 0.0, 0.8), turn("soldier_1", 18.6, 12.85, 1, 4.7), walk("soldier_1", 20.11, 12.85, "captain", 4.75), walk("captain", 21.11, 12.85, "soldier_1", 4.9),
+        cut(20.75, 13.0, 6.8, 8, 6.0, 0.0, 0.75), pose("soldier_1", "show_dagger", 6.4), pose("soldier_1", "show_map", 8.05),
+        act("soldier_1", "Hide", 9.6), act("captain", "Hide", 9.6), *show("hand_over", 20.59, 12.85, 1, "give", 9.6)]),
+    # "The one with rot is to be taken... The other shall be brought before The Magistrate..." While the picture is on him and the Friend she goes back to the Player. In the next one the Player is on his feet and she has him by the arm.
+    ("sentence", None, [
+        cut(22.15, 12.95, 5.2, 5, 0, 0.0, 0.85), act("hand_over", "Hide"), turn("captain", 21.11, 12.85, 1), turn("soldier_1", 20.11, 12.85, -1), walk("soldier_1", 18.9, 12.9, at=0.02),
+        group(2.4, 8.2), act("captain", "Face", 2.4, toward="player"), act("kneel_watch", "Hide", 2.4), act("soldier_1", "Hide", 2.4), *show("hold", *PAIR, 1, "hold", 2.4), turn("watch_halberd", *HALBERD, 1, 2.4)]),
+    # "Unhand him! Where he goes, I go!" The Captain steps back out of the line. The soldier hauls the Friend two steps to the right, both strain apart.
     ("resist", None, [
-        cut(20.35, 13.3, 5.6, 9, 0, 0.05, 0.75), thing("Clear", "packs/Packs"), thing("Show", "resist/PackBySoldier"),
-        stand("friend", 12.5, 13.0), act("soldier_2", "Hide"), turn("lead", FRIEND_X + 0.16, FRIEND_Z, -1), pose("lead", "take"),
-        turn("bound", TIE_X - TIE_HALF, TIE_Z, 1), turn("soldier_1", HOLD_X - 0.28, TIE_Z, 1), pose("soldier_1", "stand_sheathed"),
-        turn("hold", HOLD_X, TIE_Z, 1, HOLD_AT), pose("hold", "play", HOLD_AT + 0.02), act("player", "Hide", HOLD_AT), act("soldier_1", "Hide", HOLD_AT),
-        dict(act("", "Sound", HOLD_AT + 0.21), clip="step_grass"),
-        turn("bound", TIE_X - TIE_HALF, TIE_Z, 1, HOLD_AT + HOLD_SECONDS), turn("soldier_1", HOLD_X - 0.28, TIE_Z, 1, HOLD_AT + HOLD_SECONDS),
-        pose("soldier_1", "stand_sheathed", HOLD_AT + HOLD_SECONDS), act("hold", "Hide", HOLD_AT + HOLD_SECONDS)]),
-    ("peace", None, [cut(21.25, 13.15, 4.7, 7, 0, 0.06, 0.8)]),
-    # While the picture is on the Player, the other soldier takes up the pack.
-    ("swear", None, [cut(19.3, 13.4, 4.7, 7, 0, 0.06, 0.8), act("player", "Face", toward="lead"), thing("Clear", "resist/PackBySoldier", 0.5), thing("Show", "../HeldPack", 0.5)]),
-    ("answer", None, [cut(21.35, 13.15, 4.6, 7, 0, 0.05, 0.75), thing("Clear", "resist/PackBySoldier"), thing("Show", "../HeldPack")]),
-    # All of them go left, to the road: the Captain, the Player with the Guard behind, then the Friend with the other soldier. Each boy looks
-    # back at the other once. Then the swing and the lantern are left alone in the picture.
+        cut(21.0, 13.3, 8.2, 9, 0, 0.0, 0.75), act("soldier_1", "Hide"), act("kneel_watch", "Hide"), turn("hold", *PAIR, 1), back("captain", *ASIDE, "player", 0.0, 0.9), *show("lead", *LEAD, 1, "pull"), dict(go("lead", *PULLED, at=0.02), speed=0.45, clip="pull", then="tug"),
+        pose("hold", "strain", 0.2, "struggle"), turn("watch_halberd", *HALBERD, 1)]),
+    # "Peace, give them no cause to draw steel."
+    ("peace", None, [cut(22.55, 13.15, 5.5, 7, 0, 0.0, 0.8), dict(pose("lead", "give_in", 0.0, "given"), after_loop=True), dict(pose("hold", "sag", 0.0, "hold"), after_loop=True)]),
+    # "I will come for you. I swear it!"
+    ("swear", None, [cut(19.2, 13.4, 5.7, 7, 0, 0.0, 0.8), pose("hold", "hold")]),
+    # "See that you do."
+    ("answer", None, [cut(22.6, 13.15, 5.4, 7, 0, 0.0, 0.75), thing("Clear", "bind/Pack"), thing("Show", "../HeldPack"), *show("lead", *PULLED, -1, "wait"), act("captain", "Face", 0.05, toward="lead")]),
+    # All go left. The halberd soldier leads the way, then the Player and The Guard, the Friend and his soldier, the axe soldier, the Captain last. The lantern stays in the grass.
     ("led_off", None, [
-        cut(20.3, 11.6, 13.0, 11, y=1.0), walk("captain", 12.5, 12.6, at=0.1),
-        # The Guard makes room for the Player and falls in behind.
-        walk("soldier_1", 19.15, 12.75, "player", 0.1),
-        dict(go("player", 18.4, 13.4, "lead", 0.5), speed=0.67),
-        dict(go("player", 12.6, 13.2, at=2.7), speed=0.8), walk("soldier_1", 13.6, 12.9, at=1.9),
-        dict(go("lead", 13.4, 13.0, at=2.7), speed=0.8, clip="walk")]),
+        cut(20.6, 11.6, 16.0, 11, y=1.0), dict(go("hold", 11.6, 13.3, at=0.2), speed=0.8, clip="walk"), dict(go("watch_halberd", 11.0, 12.4, at=0.1), speed=1.13, clip="walk"), dict(go("lead", 14.2, 13.0, at=1.3), speed=0.8, clip="walk"),
+        slow(go("watch_axe", 14.6, 12.4, at=2.8), 0.89, 0.89), act("captain", "Face", 1.2, toward="lead"), dict(slow(go("captain", 14.8, 11.9, at=9.0), 0.9, 1.08), clip="walk_sheathed", then="stand_sheathed")]),
+    # The same in the mirrored scene, where the Friend is nearer to the road: the axe soldier leads the way, then the Friend and his soldier, the Player and The Guard, the halberd soldier, the Captain last.
+    ("led_off_turned", None, [
+        cut(20.6, 11.6, 16.0, 11, y=1.0), slow(go("watch_axe", 11.0, 12.4, at=0.1), 0.89, 0.89), dict(go("lead", 11.6, 13.0, at=0.2), speed=0.8, clip="walk"), dict(go("hold", 13.0, 13.3, at=0.5), speed=0.8, clip="walk"),
+        slow(go("watch_halberd", 15.0, 12.4, at=1.6), 0.9, 1.13), act("captain", "Face", 1.2, toward="lead"), act("captain", "Face", 5.0, toward="hold"), dict(slow(go("captain", 15.0, 11.9, at=9.0), 0.9, 1.08), clip="walk_sheathed", then="stand_sheathed")]),
 ]
-# The picture fades after this long and is black half a second later.
-CLOSING_SECONDS = 12.2
+CLOSING_SECONDS = 13.2
 
 
 def num(v):
@@ -216,12 +199,6 @@ def write():
         out.append(f'[node name="{name}" type="Node3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, {FLOOR}, 13)\n'
                    f'script = ExtResource("figure")\nActorId = &"{actor}"\nBeat = "{BEAT}"\nDefinition = ExtResource("{art}")\n'
                    'ActorScene = ExtResource("actor")\nLook = ExtResource("look")\nInFrame = false\n')
-    fists = ", ".join(f"{x}, {y}" for x, y in SEARCH_FISTS)
-    out.append('[node name="HeldDagger" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]\nvisible = false\nmaterial_overlay = SubResource("dagger_shine")\nmesh = ExtResource("dagger")\n'
-               f'script = ExtResource("held")\nBearer = NodePath("../SoldierOne")\nClip = &"search_pack"\nFist = PackedVector2Array({fists})\n')
-    fists = ", ".join(f"{x}, {y}" for x, y in MAP_FISTS)
-    out.append('[node name="HeldMap" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]\nvisible = false\nmaterial_overlay = SubResource("dagger_shine")\nmesh = ExtResource("map")\n'
-               f'script = ExtResource("held")\nBearer = NodePath("../SoldierOne")\nClip = &"search_pack"\nFist = PackedVector2Array({fists})\nLean = 80.0\nAlong = 0.0\nTip = 12.0\nLead = 0.62\nSize = 0.62\n')
     backs = ", ".join(f'&"{clip}": PackedVector2Array({", ".join(f"{x}, {y}" for x, y in at)})' for clip, at in PACK_BACKS.items())
     out.append('[node name="HeldPack" type="MeshInstance3D" parent="." node_paths=PackedStringArray("Bearer")]\nvisible = false\nmesh = ExtResource("pack_mesh")\n'
                f'script = ExtResource("held")\nBearer = NodePath("../Lead")\nFists = {{{backs}}}\nInHand = false\nLean = 0.0\nAlong = 0.0\nTip = 90.0\nLead = -0.14\nShift = Vector3(0, -0.2, 0)\nTurn = 25.0\n')
@@ -230,15 +207,15 @@ def write():
     fists_of = ", ".join(f'&"{clip}": PackedVector2Array({", ".join(f"{x}, {y}" for x, y in at)})' for clip, at in BITE_FISTS.items())
     hides_of = ", ".join(f'&"{clip}": PackedInt32Array({", ".join(map(str, at))})' for clip, at in BITE_HIDES.items())
     marks = ", ".join(f"{x}, {z}" for x, z in MARKS)
-    out.append('[node name="Rescue" type="Node3D" parent="." node_paths=PackedStringArray("BiteStep", "RescueStep", "Pool", "OneArmed", "Pair", "Steps", "Opening", "Closing")]\n'
-               f'script = ExtResource("mapscene")\nBeat = "{BEAT}"\nSteps = [{steps}]\nOpening = NodePath("open")\nClosing = NodePath("led_off")\n'
+    out.append('[node name="Rescue" type="Node3D" parent="." node_paths=PackedStringArray("BiteStep", "RescueStep", "Pool", "OneArmed", "Pair", "Steps", "Opening", "Closing", "ClosingTurned")]\n'
+               f'script = ExtResource("mapscene")\nBeat = "{BEAT}"\nSteps = [{steps}]\nOpening = NodePath("open")\nClosing = NodePath("led_off")\nClosingTurned = NodePath("led_off_turned")\n'
                f'BiteStep = NodePath("bite")\nRescueStep = NodePath("rescue")\nPool = [{pool}]\nOneArmed = NodePath("../Limper")\nPair = NodePath("../Pair")\n'
                f'Soldiers = Array[StringName]([&"soldier_1", &"soldier_2", &"captain"])\nSoldierSpeeds = PackedFloat32Array(3.3, 3.3, 3.5)\n'
-               f'SoldierMarks = PackedVector2Array({marks})\n'
+               f'SoldierMarks = PackedVector2Array({marks})\nWrittenFor = Vector2({FRIEND[0]}, {FRIEND[1]})\nPlayerMark = Vector2({PLAYER[0]}, {PLAYER[1]})\n'
                f'PairFists = {{{fists_of}}}\nPairHides = {{{hides_of}}}\n'
                + "".join(f'{key} = {value}\n' for key, value in RUN.items())
                + 'RestPictures = Dictionary[String, int]({' + ", ".join(f'"{key}": {value}' for key, value in REST.items()) + '})\n'
-               + f'PairBody = "zombie-farmer"\nHitFx = ExtResource("hit_fx")\nReach = 1.03\nKnockSeconds = 0.5\nSwingFromMiddle = 4.6\nLanternRolls = {LANTERN_ROLLS}\nClosingSeconds = {num(CLOSING_SECONDS)}\nPaleEase = {PALE_EASE}\nKeyRimShare = {KEY_RIM_SHARE}\n')
+               + f'PairBody = "zombie-farmer"\nHitFx = ExtResource("hit_fx")\nReach = 1.03\nKnockSeconds = 0.5\nSwingFromMiddle = 5.6\nLanternRolls = {LANTERN_ROLLS}\nClosingSeconds = {num(CLOSING_SECONDS)}\nPaleEase = {PALE_EASE}\nKeyRimShare = {KEY_RIM_SHARE}\n')
     for step, view, todo in STEPS:
         names = [f"{i + 1:02}_{m['actor'] or 'camera'}_{m['act'].lower()}" for i, m in enumerate(todo)]
         paths = '"Moves"' + (', "View"' if view else "")
@@ -269,16 +246,17 @@ def write():
                 node += f'Speed = {num(m["speed"])}\n'
             if m.get("clip_speed"):
                 node += f'ClipSpeed = {num(m["clip_speed"])}\n'
+            if m.get("eases"):
+                node += f'Eases = {num(m["eases"])}\n'
             if m.get("thing"):
                 node += f'Thing = NodePath("../../{m["thing"]}")\n'
+            if m.get("after_loop"):
+                node += "AfterLoop = true\n"
             for key in ("toward", "other", "clip", "then"):
                 if m.get(key):
                     node += f'{key.capitalize()} = &"{m[key]}"\n'
             out.append(node)
-    out.append(f'[node name="Packs" parent="Rescue/packs" instance=ExtResource("player_pack")]\ntransform = Transform3D({PACKS_SCALE}, 0, 0, 0, {PACKS_SCALE}, 0, 0, 0, {PACKS_SCALE}, {PACKS_AT[0]}, {FLOOR}, {PACKS_AT[1]})\n'
-               'visible = false\n')
-    out.append(f'[node name="PackBySoldier" type="MeshInstance3D" parent="Rescue/resist"]\ntransform = Transform3D(0.94, 0, -0.342, 0, 1, 0, 0.342, 0, 0.94, {PACK_BY[0]}, {FLOOR}, {PACK_BY[1]})\n'
-               'visible = false\nmesh = ExtResource("pack_mesh")\n')
+    out.append(f'[node name="Pack" parent="Rescue/bind" instance=ExtResource("player_pack")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {BAG[0]}, {FLOOR}, {BAG[1]})\nvisible = false\n')
     return "\n".join(out)
 
 
@@ -287,27 +265,17 @@ with open(PATH, encoding="utf-8", newline="") as f:
 for start in ('[node name="Biter"', '[node name="Dead1"'):
     if start in text:
         text = text[:text.index(start)]
-for old in ("plague", "soldier", "dead_behind", "biter", "dead_left", "dead_right", "limper"):
+for old in ("plague", "soldier", "dead_behind", "biter", "dead_left", "dead_right", "limper", "tie", "player_bound", "dagger", "map"):
     text = re.sub(rf'\[ext_resource [^\n]*id="{old}"\]\n', "", text)
 text = text.rstrip("\n") + "\n\n" + write()
 for key, kind, path in [("mapscene", "Script", "res://scripts/world/scenes/OverrunScene.cs"), ("step", "Script", "res://scripts/world/scenes/SceneStep.cs"),
                         ("move", "Script", "res://scripts/world/scenes/SceneMove.cs"), ("held", "Script", "res://scripts/world/scenes/HeldThing.cs"),
-                        ("dagger", "ArrayMesh", "res://assets/models/scenery/story/dagger.res"),
-                        ("hit_fx", "PackedScene", "res://scenes/fx/spells/hd/feat-hit-bludgeoning.tscn"), ("map", "ArrayMesh", "res://assets/models/scenery/story/court_map.res"), ("pack_mesh", "ArrayMesh", "res://assets/models/scenery/story/player_pack.res"),
+                        ("hit_fx", "PackedScene", "res://scenes/fx/spells/hd/feat-hit-bludgeoning.tscn"), ("pack_mesh", "ArrayMesh", "res://assets/models/scenery/story/player_pack.res"),
                         ("player_pack", "PackedScene", "res://scenes/world/landmarks/player_pack.tscn")] + [(k, "Resource", v) for k, v in ART.items()]:
     line = f'[ext_resource type="{kind}" path="{path}" id="{key}"]'
     old = re.search(rf'\[ext_resource [^\n]*id="{key}"\]', text)
     text = text.replace(old.group(0), line) if old else text.replace("\n[sub_resource", f"\n{line}\n[sub_resource", 1).replace(f"\n\n{line}", f"\n{line}\n", 1)
-if 'id="dagger_shine"' not in text:
-    # A little cold light over the blade, or it is lost against the trees at night.
-    text = text.replace("\n[node name", """
-[sub_resource type="StandardMaterial3D" id="dagger_shine"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(0.3, 0.33, 0.38, 1)
-
-[node name""", 1)
+text = re.sub(r'\[sub_resource [^\n]*id="dagger_shine"\]\n(?:[^\n]+\n)*\n?', "", text)
 people = ", ".join(f'NodePath("{p[0]}")' for p in PEOPLE)
 text = re.sub(r'NodePath\("DeadWest"\)[^\]]*\]', f'NodePath("DeadWest"), {people}]', text, count=1)
 if '"Scenes"' not in text.split("[node name", 2)[1]:

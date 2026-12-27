@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="KeyItemCatalog" format=3]
 
-; What the boys carry in the Prologue, for the party menu. The map and the lantern are for a run that began in the lower ward. The strongbox piece goes into the book's spine
+; What the boys carry in the Prologue, for the party menu. The bread, the map and the lantern are for a run that began in the lower ward. The strongbox piece goes into the book's spine
 ; in s6_book. The accident at the symbol leaves the book dead. The iron key has done its work once the S5 gate opens.
 
 [ext_resource type="Script" path="res://scripts/story/KeyItemCatalog.cs" id="1_catalog"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/party/key_key.png" id="key"]
 [ext_resource type="Texture2D" path="res://assets/ui/party/key_map.png" id="map"]
 [ext_resource type="Texture2D" path="res://assets/ui/party/key_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/ui/party/key_bread.png" id="bread"]
 
 [sub_resource type="Resource" id="i_piece"]
 script = ExtResource("2_item")
@@ -19,6 +20,14 @@ Name = "Strange Device"
 Fact = "It came from the Father's strongbox."
 Picture = ExtResource("piece")
 GoneAfter = "s6_book"
+
+[sub_resource type="Resource" id="i_bread"]
+script = ExtResource("2_item")
+Name = "Loaf of Bread"
+Fact = "The Mother sent it for the Father."
+Picture = ExtResource("bread")
+TakenBy = "ward_1_mother"
+GoneAfter = "ward_2_father"
 
 [sub_resource type="Resource" id="i_map"]
 script = ExtResource("2_item")
@@ -74,4 +83,4 @@ GoneAfter = "unlock:s5_collector_walk:B"
 
 [resource]
 script = ExtResource("1_catalog")
-Items = Array[ExtResource("2_item")]([SubResource("i_piece"), SubResource("i_map"), SubResource("i_lantern"), SubResource("i_letter"), SubResource("i_book"), SubResource("i_dead_book"), SubResource("i_dagger"), SubResource("i_key")])
+Items = Array[ExtResource("2_item")]([SubResource("i_piece"), SubResource("i_bread"), SubResource("i_map"), SubResource("i_lantern"), SubResource("i_letter"), SubResource("i_book"), SubResource("i_dead_book"), SubResource("i_dagger"), SubResource("i_key")])

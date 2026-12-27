@@ -50,6 +50,14 @@ public enum SceneAct
     Glide,
     /// <summary>Be drawn <see cref="SceneMove.Distance"/> metres nearer to the camera, as the map's figures are, from <see cref="SceneMove.Eases"/> seconds on.</summary>
     Pull,
+    /// <summary>The music of the fight before the scene fades over <see cref="SceneMove.Eases"/> seconds. Needs no actor.</summary>
+    EndFightMusic,
+    /// <summary>A hero on the ground crawls to the mark: <see cref="SceneMove.Clip"/> <see cref="SceneMove.EndsOn"/> times over, moving by
+    /// <see cref="MapScene.CrawlSteps"/>, and then <see cref="SceneMove.Then"/> from picture <see cref="SceneMove.StartsOn"/>.</summary>
+    Crawl,
+    /// <summary>The low plants of the map are gone up to <see cref="SceneMove.Distance"/> metres either side of the mark, and as far as
+    /// <see cref="MapScene.PlantsBefore"/> metres from it towards the camera. Needs no actor.</summary>
+    ClearPlants,
 }
 
 /// <summary>Whether a <see cref="SceneMove"/> depends on how the fight before the scene left the Player.</summary>
@@ -103,6 +111,9 @@ public partial class SceneMove : Marker3D
 
     /// <summary>One who eases stands on that last picture until the next move.</summary>
     [Export] public bool StaysOn { get; set; }
+
+    /// <summary>A <see cref="SceneAct.Pose"/> waits until the clip now running reaches its end.</summary>
+    [Export] public bool AfterLoop { get; set; }
 
     /// <summary>What a <see cref="SceneAct.Show"/> or a <see cref="SceneAct.Clear"/> is about.</summary>
     [Export] public Node3D? Thing { get; set; }

@@ -3413,6 +3413,8 @@ _data = {
 
 [node name="FeatBalefulShriek" type="Node3D" unique_id=816072642 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_fmecv")
+Source = Vector3(0, 1.25, 0)
+Reach = 12.5
 Family = "feat-baleful-shriek"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Rush"), NodePath("Effect/Haze")])

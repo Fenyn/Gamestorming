@@ -90,6 +90,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["terrifying-croak"])
 Animation = &"shout"
+ReleasePixel = Vector2i(70, 59)
 ImpactFrame = 3
 
 [resource]
@@ -102,6 +103,7 @@ AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(72, 58)
 FootMarginPixels = 6.0
 GroundAnchorX = 51.0
 FacesRight = true

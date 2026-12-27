@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+; Sparse dust all through a room, lit by the candles and windows near it. Written by tools/vfx/living_room/build.py.
+
+[ext_resource type="Material" path="res://assets/fx/living/dust_room.tres" id="way"]
+[ext_resource type="Material" path="res://assets/fx/living/mote.tres" id="mote"]
+
+[sub_resource type="QuadMesh" id="speck"]
+material = ExtResource("mote")
+
+[node name="DustInRoom" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 800
+lifetime = 3600.0
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = ExtResource("way")
+draw_pass_1 = SubResource("speck")

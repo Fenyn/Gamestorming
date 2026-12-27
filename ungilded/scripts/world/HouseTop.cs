@@ -4,26 +4,43 @@ using Godot;
 
 namespace Ungilded.World;
 
-/// <summary>The closed top of a cut house. It fills the outline of the walls that still stand, porches and notches left out.</summary>
+/// <summary>The closed top of a cut house. It fills the outline of the walls that still stand. The top of the foot fills
+/// the whole footprint, so an open shop front or a porch does not stay behind as a hole.</summary>
 public static class HouseTop
 {
-    /// <summary>Metres: how far under the cut the walls are read, how far over it the top lies, how far its rim comes down, and the
-    /// shortest piece of wall that counts.</summary>
-    private const float Under = 0.02f, Over = 0.015f, Rim = 0.06f, Shortest = 0.15f;
+    /// <summary>Metres: how far under the cut the walls are read, how far over it the top lies, how far its rim comes down, the
+    /// shortest piece of wall that counts, and how far behind the edge a closed opening lies.</summary>
+    private const float Under = 0.02f, Over = 0.015f, Rim = 0.06f, Shortest = 0.15f, Behind = 0.02f;
 
     /// <summary>A piece of wall that runs straight along x or z. It lies at <c>At</c> on the other axis and looks to its plus or minus side.</summary>
     private readonly record struct Wall(float At, float From, float To, int Looks);
 
     /// <param name="walls">The meshes of the floor that stands, and where each is in the space of the top.</param>
-    /// <param name="footprint">What the top fills when the walls give no outline.</param>
-    public static ArrayMesh Build(IEnumerable<(Mesh Mesh, Transform3D At)> walls, float height, Vector2 footprint, Material material)
+    /// <param name="footprint">In the space of the top. What it fills when the walls give no outline.</param>
+    /// <param name="ground">For the foot, and for a wall that is only a facing: where the ground is. Openings in the footprint are filled, and closed down to there.</param>
+    public static ArrayMesh Build(IEnumerable<(Mesh Mesh, Transform3D At)> walls, float height, Rect2 footprint, Material material, float? ground = null)
     {
         var (acrossX, acrossZ) = (new List<Wall>(), new List<Wall>());
         foreach (var (mesh, at) in walls) Slice(mesh, at, height - Under, acrossX, acrossZ);
         var (xs, zs) = (Lines(acrossX, acrossZ), Lines(acrossZ, acrossX));
+        if (ground != null) (xs, zs) = (With(xs, footprint.Position.X, footprint.End.X), With(zs, footprint.Position.Y, footprint.End.Y));
         var filled = Fill(acrossX, acrossZ, xs, zs);
-        if (!filled.Cast<bool>().Any(cell => cell)) (xs, zs, filled) = (new[] { 0f, footprint.X }, new[] { 0f, footprint.Y }, new[,] { { true } });
-        return Draw(xs, zs, filled, height + Over, material);
+        if (!filled.Cast<bool>().Any(cell => cell)) (xs, zs, filled) = (new[] { footprint.Position.X, footprint.End.X }, new[] { footprint.Position.Y, footprint.End.Y }, new[,] { { true } });
+        var openings = new bool[filled.GetLength(0), filled.GetLength(1)];
+        if (ground != null) FillFootprint(xs, zs, filled, openings, footprint);
+        return Draw(xs, zs, filled, openings, height + Over, ground ?? 0f, material);
+    }
+
+    private static float[] With(float[] lines, float from, float to) => lines.Append(Snap(from)).Append(Snap(to)).Distinct().Order().ToArray();
+
+    private static void FillFootprint(float[] xs, float[] zs, bool[,] filled, bool[,] openings, Rect2 footprint)
+    {
+        for (int x = 0; x + 1 < xs.Length; x++)
+            for (int z = 0; z + 1 < zs.Length; z++)
+            {
+                if (filled[x, z] || !footprint.HasPoint(new Vector2(xs[x] + xs[x + 1], zs[z] + zs[z + 1]) * 0.5f)) continue;
+                filled[x, z] = openings[x, z] = true;
+            }
     }
 
     private static void Slice(Mesh mesh, Transform3D at, float height, List<Wall> acrossX, List<Wall> acrossZ)
@@ -120,7 +137,7 @@ public static class HouseTop
                 filled[x, z] = !open[x, z];
     }
 
-    private static ArrayMesh Draw(float[] xs, float[] zs, bool[,] filled, float y, Material material)
+    private static ArrayMesh Draw(float[] xs, float[] zs, bool[,] filled, bool[,] openings, float y, float ground, Material material)
     {
         var tool = new SurfaceTool();
         tool.Begin(Mesh.PrimitiveType.Triangles);
@@ -133,6 +150,14 @@ public static class HouseTop
             foreach (var corner in new[] { a, b, c, a, c, d }) tool.AddVertex(corner);
         }
         var down = Vector3.Down * Rim;
+        void Side(Vector3 normal, Vector3 a, Vector3 b, bool opening)
+        {
+            Quad(normal, a, b, b + down, a + down);
+            if (!opening) return;
+            (a, b) = (a - normal * Behind, b - normal * Behind);
+            var foot = Vector3.Down * (y - ground);
+            Quad(normal, a, b, b + foot, a + foot);
+        }
         for (int z = 0; z < deep; z++)
         {
             for (int x = 0; x < wide; x++)
@@ -146,10 +171,10 @@ public static class HouseTop
             {
                 if (!filled[x, z]) continue;
                 Vector3 nw = new(xs[x], y, zs[z]), ne = new(xs[x + 1], y, zs[z]), se = new(xs[x + 1], y, zs[z + 1]), sw = new(xs[x], y, zs[z + 1]);
-                if (!In(x, z - 1)) Quad(Vector3.Forward, ne, nw, nw + down, ne + down);
-                if (!In(x, z + 1)) Quad(Vector3.Back, sw, se, se + down, sw + down);
-                if (!In(x - 1, z)) Quad(Vector3.Left, nw, sw, sw + down, nw + down);
-                if (!In(x + 1, z)) Quad(Vector3.Right, se, ne, ne + down, se + down);
+                if (!In(x, z - 1)) Side(Vector3.Forward, ne, nw, openings[x, z]);
+                if (!In(x, z + 1)) Side(Vector3.Back, sw, se, openings[x, z]);
+                if (!In(x - 1, z)) Side(Vector3.Left, nw, sw, openings[x, z]);
+                if (!In(x + 1, z)) Side(Vector3.Right, se, ne, openings[x, z]);
             }
         }
         return tool.Commit();

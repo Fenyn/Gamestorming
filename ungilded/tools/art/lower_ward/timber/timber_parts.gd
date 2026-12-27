@@ -47,6 +47,10 @@ func timber(a: Vector2, b: Vector2, thick := 0.22, proud := 0.06, region := wood
 	var p := Vector3(a.x, a.y, proud)
 	var q := Vector3(b.x, b.y, proud)
 	var n := (q - p).cross(OUT).normalized()
+	var by := k.lift([p + n * thick / 2, q + n * thick / 2, q - n * thick / 2, p - n * thick / 2], OUT)
+	proud += by
+	p.z += by
+	q.z += by
 	k.strip(p, q, n, thick, OUT, region)
 	if thick < 0.27: return
 	for s in [-1, 1]: k.strip(p + n * s * thick / 2 - OUT * proud / 2, q + n * s * thick / 2 - OUT * proud / 2, OUT, proud, n * s, region)
@@ -54,10 +58,16 @@ func timber(a: Vector2, b: Vector2, thick := 0.22, proud := 0.06, region := wood
 
 ## A window in its frame; c is the middle of its sill. lit: 0 dark, 1 bright, 2 dim.
 func casement(c: Vector2, w: float, h: float, lit: int, proud := 0.09) -> void:
+	proud += k.lift(plate(c.x - w / 2, c.x + w / 2, c.y, c.y + h, proud), OUT)
 	k.picture(Vector3(c.x - w / 2, c.y + h, proud), RIGHT * w, Vector3.DOWN * h, "case_frame")
 	if lit > 0: k.picture(Vector3(c.x - w * 0.375, c.y + h * 0.9, proud + 0.012), RIGHT * w * 0.75, Vector3.DOWN * h * 0.79, ["", "pane_lit", "pane_dim"][lit], true)
 	k.strip(Vector3(c.x - w / 2 - 0.06, c.y + 0.05, proud + 0.05), Vector3(c.x + w / 2 + 0.06, c.y + 0.05, proud + 0.05), UP, 0.12, OUT, "beam")
 	k.strip(Vector3(c.x - w / 2 - 0.06, c.y + 0.11, proud), Vector3(c.x + w / 2 + 0.06, c.y + 0.11, proud), OUT, 0.1, UP, "beam")
+
+
+## The corners of an upright sheet on a wall, z out from it.
+func plate(x0: float, x1: float, y0: float, y1: float, z: float) -> Array:
+	return [Vector3(x0, y0, z), Vector3(x1, y0, z), Vector3(x1, y1, z), Vector3(x0, y1, z)]
 
 
 func arched(x: float, y: float, w: float, h: float, region: String) -> void:
@@ -71,6 +81,7 @@ func arched(x: float, y: float, w: float, h: float, region: String) -> void:
 
 ## A run of soot down a wall, w wide and long metres down from its top middle.
 func soot(x: float, y: float, w: float, long: float, z := 0.075) -> void:
+	z += k.lift(plate(x - w / 2, x + w / 2, y - long, y, z), OUT)
 	k.picture(Vector3(x + w / 2, y, z), Vector3.DOWN * long, Vector3.LEFT * w, "soot_%d" % (k.rnd.randi_range(1, 3) if on_plaster else 5 if on_stone else 4))
 
 
@@ -122,7 +133,12 @@ func framed(w: float, h: float, tiles: Array, spec: String, ends := "lr") -> voi
 				for q in 4:
 					var y := lerpf(0.45, h - 0.4, q / 3.0) + k.rnd.randf_range(-0.05, 0.05)
 					var t := k.rnd.randf_range(-0.12, 0.12)
-					timber(Vector2(x0 - 0.12, y - t), Vector2(x1 + 0.12, y + t), 0.26, 0.09, "beam")
+					var a := Vector2(x0 - 0.12, y - t)
+					var b := Vector2(x1 + 0.12, y + t)
+					# At a corner the boards end under the post.
+					if i == 0 and "l" in ends: a = a.lerp(b, (0.2 - a.x) / (b.x - a.x))
+					if i == n - 1 and "r" in ends: b = a.lerp(b, (w - 0.2 - a.x) / (b.x - a.x))
+					timber(a, b, 0.26, 0.09, "beam")
 	sagging(Vector2(-0.08 if "l" in ends else 0.0, 0.13), Vector2(w + (0.08 if "r" in ends else 0.0), 0.13), k.rnd.randf_range(0.02, 0.06), 0.3, 0.12)
 	if "l" in ends: post(0.0, h, 1)
 	if "r" in ends: post(w, h, -1)
@@ -133,7 +149,8 @@ func framed(w: float, h: float, tiles: Array, spec: String, ends := "lr") -> voi
 ## A corner post with two notched bands. way: which way the wall runs from it.
 func post(x: float, h: float, way: int) -> void:
 	timber(Vector2(x + way * 0.12, 0), Vector2(x + way * 0.12, h), 0.34, 0.09)
-	for y in [0.5, h * 0.66]: k.beam(Vector3(x - way * 0.08, y, 0.06), Vector3(x + way * 0.32, y, 0.06), 0.13, 0.2, "beam", OUT, "sou")
+	# The bands of the two walls at a corner stand 3 mm apart in height, so that their tops do not flicker.
+	for y in [0.5 + way * 0.0015, h * 0.66 + way * 0.0015]: k.beam(Vector3(x - way * 0.08, y, 0.06), Vector3(x + way * 0.32, y, 0.06), 0.13, 0.2, "beam", OUT, "sou")
 
 
 ## A carved bracket at x under a floor that stands out by j over the wall behind it. The wall's frame stands at the outer face.
@@ -177,7 +194,7 @@ func gable(w: float, h: float, fills: Array, plain := false, hoist := false, lit
 		y = top
 		row += 1
 	if plain: return
-	for s in [0, w]: k.beam(Vector3(s, 0, 0.1), Vector3(w / 2, h, 0.1), 0.2, 0.3, wood, UP, "sod")
+	for s in [0, w]: k.beam(Vector3(s, 0, 0.103 if s else 0.1), Vector3(w / 2, h, 0.103 if s else 0.1), 0.2, 0.3, wood, UP, "sod")
 
 
 func attic(a: float, b: float, th: float, row: int, lit: int) -> void:
@@ -237,10 +254,12 @@ func steep_roof(length: float, d: float, h: float, tiles: Array, over := 0.4, sa
 			var in0 := Vector3(eave[i].x, eave[i].y, d / 2 + s * d / 2)
 			var in1 := Vector3(eave[i + 1].x, eave[i + 1].y, d / 2 + s * d / 2)
 			k.fan([eave[i] - UP * 0.1, eave[i + 1] - UP * 0.1, in1, in0], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO], Vector3.DOWN, "dark")
-		for x in [-over, length + over]:
+		for end in [-over, length + over]:
+			# The edge beams of the two slopes, and the two lengths of each, stand 3 mm apart where they cross.
+			var x: float = end + (0.003 if s < 0 else 0.0)
 			k.beam(Vector3(x, h - 0.08, d / 2), Vector3(x, h * knee - 0.1, d / 2 + s * d / 2 * (1.0 - knee)), 0.1, 0.3, wood, UP, "sod")
 			if short and x > 0.0: continue
-			k.beam(Vector3(x, h * knee - 0.08, d / 2 + s * d / 2 * (1.0 - knee)), Vector3(x, -0.2, d / 2 + s * (d / 2 + over + 0.1)), 0.1, 0.28, wood, UP, "sode")
+			k.beam(Vector3(x + 0.006, h * knee - 0.08, d / 2 + s * d / 2 * (1.0 - knee)), Vector3(x + 0.006, -0.2, d / 2 + s * (d / 2 + over + 0.1)), 0.1, 0.28, wood, UP, "sode")
 	for i in n: k.beam(Vector3(lerpf(-over, length + over, float(i) / n), h + 0.03 - sin(PI * i / n) * sag, d / 2), Vector3(lerpf(-over, length + over, float(i + 1) / n), h + 0.03 - sin(PI * (i + 1) / n) * sag, d / 2), 0.28, 0.14, "beam_dark", UP, "sou")
 
 

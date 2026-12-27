@@ -346,13 +346,14 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (anchor >= 0f && _enemyAnimation.Animation is { } clip) anchor += _enemyDefinition!.LeftPixels(clip);
         float offset = Texture != null && anchor >= 0f ? Texture.GetWidth() * 0.5f - anchor : 0f;
         // Sprite3D.Offset is in billboard pixel coordinates; FlipH flips UVs, not this offset.
-        Offset = new Vector2(FlipH ? -offset : offset, RiseOffset);
+        Offset = new Vector2(FlipH ? -offset : offset, RiseOffset) + _feetShift;
     }
 
     // ------------------------------------------------------------------ Per-frame
 
     public override void _Process(double delta)
     {
+        StandOnFeet();
         // Standalone (F6) blockout: no sheet configured, so there is nothing to animate.
         if (Frozen) return;
         if (!_isHero)

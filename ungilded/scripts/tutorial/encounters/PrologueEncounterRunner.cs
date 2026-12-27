@@ -96,7 +96,8 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         string key = $"encounter {index}";
         int attempt = NextAttempt(key);
         PrepareHeroes(key, attempt, index > 1 ? MinutesBetweenEncounters : 0);
-        await StartStage(index, attempt, scene, PrologueMaps.Encounter(index), CreateScript(index));
+        _wave = WaveFights.Of(index)?.From(_places);
+        await StartStage(index, attempt, scene, _wave?.Battle() ?? PrologueMaps.Encounter(index), CreateScript(index));
     }
 
     /// <summary>One more attempt at <paramref name="key"/>; the count so far plus one.</summary>
@@ -194,9 +195,20 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
 
     public WaveFightEnd? FightEnd { get; private set; }
 
+    /// <summary>The prepared fight that can't be won, or null.</summary>
+    private WaveFight? _wave;
+    private IReadOnlyDictionary<int, (float X, float Z)> _places = new Dictionary<int, (float X, float Z)>();
+
+    public bool GoesOnInPlace(int index) => WaveFights.Of(index) != null;
+
+    public void StartFrom(IReadOnlyDictionary<int, (float X, float Z)> places) => _places = places;
+
     public void Release(int index)
     {
         FightEnd = _script?.End;
+        if (_wave is { } wave && Scene != null && FightEnd != null) FightEnd = FightEnd with { View = Scene.ViewOnMap(wave.MapOffset.x, wave.MapOffset.y) };
+        _wave = null;
+        _places = new Dictionary<int, (float X, float Z)>();
         _fightHudShown = false;
         _stage?.Cancel();
         Scene?.EndHostedEncounter();
@@ -225,7 +237,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         return Scene;
     }
 
-    private EncounterScript CreateScript(int index) => WaveFights.Of(index) is { } waves ? new WaveFightScript(waves) : !Scripted ? new FreeFightScript(ClaimTip) : index switch
+    private EncounterScript CreateScript(int index) => _wave is { } waves ? new WaveFightScript(waves) : !Scripted ? new FreeFightScript(ClaimTip) : index switch
     {
         1 => new Encounter1Script(),
         2 => new Encounter2Script(),

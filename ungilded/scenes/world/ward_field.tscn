@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/w6_washhouse.tscn" id="mark7"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/w7_chapel.tscn" id="w8"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/w7_chapel.tscn" id="mark8"]
-[ext_resource type="PackedScene" path="res://scenes/world/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://scenes/world/save_point_chapel.tscn" id="save"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="camera"]
 [ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
@@ -121,6 +121,7 @@ script = ExtResource("camera")
 PitchMinDegrees = 22.0
 PitchMaxDegrees = 55.0
 ZoomMin = 11.0
+TalkDistance = 11.0
 ZoomMax = 20.0
 InitialPitchDegrees = 26.0
 ZoomSlot = 3

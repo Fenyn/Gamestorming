@@ -16,7 +16,7 @@ import collections, json, math, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
 RUN, NEAR, HALF = 2.5, .3, .2      # metres a second, metres, metres
-PAIRS = {"kiss": ("father", "mother"), "hug_cleric": ("father", "cleric"), "hug_player": ("father", "player_chained"), "hold_mother": ("mother", "cleric"), "hold_player": ("guard", "player_chained"), "mother_player": ("mother", "player_chained"), "help_up": ("guard_two", "player_chained"), "shove_in": ("guard", "player_bound")}
+PAIRS = {"kiss": ("father", "mother"), "hug_cleric": ("father", "cleric"), "hug_player": ("father", "player_chained"), "hold_mother": ("mother", "cleric"), "hold_player": ("guard", "player_chained"), "mother_player": ("mother", "player_chained"), "help_up": ("guard_two", "player_chained"), "shove_in": ("guard", "player_bound"), "hold_back": ("guard", "player_bound"), "hold_back_again": ("guard", "player_bound"), "held_rope": ("guard", "player_bound"), "kneeling": ("guard", "player_bound"), "lifted": ("guard", "player_kneeling"), "held_irons": ("guard", "player_chained")}
 SAME = {"father_dead": "father", "player_chained": "player_bound"}   # another picture of the same person
 # Size, doors in the north (z 0) and west (x 0) walls, fixed blocks in the room's own mesh, and doors on hinges with their length.
 ROOMS = {
@@ -26,7 +26,7 @@ ROOMS = {
     "c2_after": dict(room="back_room", size=(6.5, 7), north=[(.9, 1.8)], west=[], south=[], blocks=[], leaves={}),
     "c3_cell": dict(room="cell_room", size=(5.5, 5), north=[(3.55, 4.75)], west=[], south=[], blocks=[("ledge", 0, 0, 1.9, .62)], leaves={"Gate": -1.2}),
 }
-HOLDS = {"CupFather": ("father", {"cup", "drink", "toast", "cup_up", "cup_down", "cup_tremble"}), "CupMagistrate": ("magistrate", {"cup", "drink", "toast", "cup_up", "cup_down", "cup_tremble"}), "Bottle": ("father", {"pour_two"})}
+HOLDS = {"CupFather": ("father", {"cup", "drink", "toast", "cup_up", "cup_down", "cup_tremble"}), "CupMagistrate": ("magistrate", {"cup", "drink", "toast", "cup_up", "cup_down", "cup_tremble"}), "Bottle": ("father", {"pour_two", "pour"})}
 
 
 def clip_moves(clip): return clip in ("cup_up", "cup_down", "pour_two", "pour")   # the prop leaves or returns part way through these

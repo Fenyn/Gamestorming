@@ -244,6 +244,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["infrasonic-moan"])
 Animation = &"shout"
+ReleasePixel = Vector2i(83, 58)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_hold"]

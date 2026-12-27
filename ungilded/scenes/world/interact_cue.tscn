@@ -1,23 +1,50 @@
 [gd_scene format=3]
 
-; The interact key over an exit or an Examine spot the leader stands on. Font and colours are the
-; UI theme's hint keycap: Pixeloid Sans Bold, light cap colour with the dark keycap text colour as
-; the outline.
+; What the interact key does here: a thin gold line round the target and small words by it, as "(E) Talk".
+; The layer lies under every screen and menu. It moves the words last, after the camera.
 
 [ext_resource type="Script" path="res://scripts/world/InteractCue.cs" id="1_cue"]
-[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="2_bold"]
+[ext_resource type="Script" path="res://scripts/world/TargetGlow.cs" id="2_glow"]
+[ext_resource type="Shader" path="res://assets/shaders/target_line_sprite.gdshader" id="3_sprite"]
+[ext_resource type="Shader" path="res://assets/shaders/target_line_mask.gdshader" id="4_mask"]
+[ext_resource type="Shader" path="res://assets/shaders/target_line_mesh.gdshader" id="5_mesh"]
+[ext_resource type="Shader" path="res://assets/shaders/target_line_edge.gdshader" id="6_edge"]
 
-[node name="InteractCue" type="Label3D"]
+[sub_resource type="ShaderMaterial" id="sprite_line"]
+render_priority = 3
+shader = ExtResource("3_sprite")
+
+[sub_resource type="ShaderMaterial" id="mesh_edge"]
+render_priority = 6
+shader = ExtResource("6_edge")
+
+[sub_resource type="ShaderMaterial" id="mesh_line"]
+render_priority = 5
+shader = ExtResource("5_mesh")
+next_pass = SubResource("mesh_edge")
+
+[sub_resource type="ShaderMaterial" id="mesh_mask"]
+render_priority = 4
+shader = ExtResource("4_mask")
+next_pass = SubResource("mesh_line")
+
+[node name="InteractCue" type="Node3D"]
+process_priority = 1000
 script = ExtResource("1_cue")
-pixel_size = 0.008
-billboard = 1
-no_depth_test = true
-texture_filter = 0
-render_priority = 10
-outline_render_priority = 9
-modulate = Color(0.901961, 0.894118, 0.866667, 1)
-outline_modulate = Color(0.098039, 0.109804, 0.12549, 1)
-text = "E"
-font = ExtResource("2_bold")
-font_size = 32
-outline_size = 10
+
+[node name="Glow" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_glow")
+SpriteLine = SubResource("sprite_line")
+ModelMask = SubResource("mesh_mask")
+
+[node name="Layer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = -1
+visible = false
+
+[node name="Words" type="Label" parent="Layer"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_type_variation = &"HintRowLabel"
+theme_override_font_sizes/font_size = 18

@@ -450,6 +450,8 @@ _data = {
 
 [node name="BoneSpray" type="Node3D" unique_id=531818287 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_abaja")
+Source = Vector3(0, 0.75, -1.5)
+Reach = 3
 Family = "bone-spray"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Shed")])

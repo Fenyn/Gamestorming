@@ -148,6 +148,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["blood-drain"])
 Animation = &"drink"
+ReleasePixel = Vector2i(55, 30)
 ImpactFrame = 1
 
 [resource]

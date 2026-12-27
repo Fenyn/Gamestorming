@@ -38,6 +38,9 @@ public partial class SewerDressing
     public override Vector3? BodyItemAt(string beat) =>
         BodyItems.FirstOrDefault(i => i.TakenBy == beat && _glints.ContainsKey(i.Id)) is { } item ? (item.Sprite!.Flat ? _bodyItems[item.Id] : _glints[item.Id]).GlobalPosition : null;
 
+    public override Sprite3D? BodyItemBy(string beat) =>
+        BodyItems.FirstOrDefault(i => i.TakenBy == beat && _bodyItems.ContainsKey(i.Id)) is { } item ? _bodyItems[item.Id] : null;
+
     public override void SetGlints(IReadOnlyCollection<string> beats)
     {
         foreach (var item in BodyItems)

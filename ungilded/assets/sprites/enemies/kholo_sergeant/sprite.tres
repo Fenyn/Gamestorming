@@ -78,6 +78,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["bark-orders"])
 Animation = &"orders"
+ReleasePixel = Vector2i(89, 25)
 ImpactFrame = 2
 
 [resource]
@@ -90,6 +91,7 @@ AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(79, 34)
 FootMarginPixels = 6.0
 GroundAnchorX = 64.0
 FacesRight = true

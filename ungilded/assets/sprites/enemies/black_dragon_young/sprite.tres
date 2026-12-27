@@ -214,6 +214,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["breath-weapon"])
 Animation = &"breath"
+ReleasePixel = Vector2i(224, 112)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_frenzy"]
@@ -244,6 +245,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0149
+MouthPixel = Vector2i(212, 119)
 FootMarginPixels = 4.0
 GroundAnchorX = 128.0
 FacesRight = true

@@ -4,11 +4,11 @@ import os, re
 # What each person is and does. A name that is not here shows as "?" in the list.
 DOES = {
     "warden": "guard, stands at the wide stair", "pass1": "first in the queue at the pass clerk's hatch", "pass2": "in the same queue", "pass3": "last in the same queue", "drinker": "stands outside the tavern", "mate": "talks with the drinker", "sweeper": "sweeps the tavern street",
-    "child": "child, plays by the pump and runs to the market and back", "stallholder": "sells pots", "foodseller": "sells food", "buyer": "at the pot table", "washer": "washes at the trough", "washer2": "washes at the trough", "laundress": "hangs a sheet on the low rope", "pumpgirl": "works the pump",
-    "beggar": "sits by the bakehouse wall", "blind": "sits by the tavern's south wall", "idler": "old man, warms his hands at the oven", "dough": "girl at the barrow", "storeman": "by the guild store's door", "porter2": "rests by the hoist",
+    "child": "child, plays by the pump and runs to the market and back", "stallholder": "sells pots", "foodseller": "sells food", "buyer": "looks at the candle maker's rack", "washer": "washes at the trough", "washer2": "washes at the trough", "laundress": "hangs a sheet on the low rope", "pumpgirl": "works the pump",
+    "beggar": "sits at the end of the cooper's alley", "blind": "sits under the lantern of house E, across from the tavern", "idler": "old man, warms his hands at the oven", "dough": "girl at the barrow", "storeman": "by the guild store's door", "porter2": "rests by the hoist",
     "cooper": "drives a hoop onto a barrel", "coopermate": "the cooper's helper, stands", "neighbour": "by house G's door", "home_child": "child by house G's door", "tipgirl": "at the rubbish tip", "coalman": "shovels coal at the guild coal gate", "stone_woman": "old woman by the old garden wall of the king's time",
     "friend": "the Friend, for the story steps", "cleric": "the Cleric, tends the sick man", "sick": "lies on the bench", "waiting1": "at the rope", "waiting2": "child at the rope", "waiting3": "foundry hand at the rope, coughs", "waiting4": "sits by the straw bed",
-    "raker": "rakes the drain", "tanner1": "scrapes a hide", "tanner2": "stirs a vat", "carrier": "carries water from the pump to the washhouse", "porter": "carries sacks from the guild store to the wide stair", "doughcarrier": "carries dough along the back lane to the oven"}
+    "raker": "stands on the plank and rakes the drain", "tanner1": "scrapes a hide", "tanner2": "stirs a vat", "carrier": "carries water from the pump to the washhouse", "porter": "carries sacks from the guild store to the wide stair", "doughcarrier": "carries dough along the back lane to the oven"}
 SILENT = {"tanner1", "tanner2"}
 
 

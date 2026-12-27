@@ -49,9 +49,9 @@ Where the text stands: `design/cinema-text/NOTES.md`.
 
 Walks: `SPEED` in `stage.py` holds each walk's metres per second. A walk without a pace of its own moves at it. Nobody is put somewhere else at a cut. Everyone is placed once and walks from then on.
 
-Drinks: the Father pours from behind the west end of the bar, because from the front his stream falls short of the cups. The clips `pour_two`, `cup` (Father, Magistrate) and `blade` (Magistrate) come from `design/story-characters/acts/bar.py`, then `install_cast.py father magistrate`. While a cup or the dagger is in a hand, the loose one is hidden.
+Drinks: the Father and the Magistrate stand before the bar, not across it, and the camera looks straight at it (yaw 0). People are flat pictures turned to the camera. Seen from the end of the bar (yaw 84), their arms and waists reached into it. The cups and the bottle stand in the middle of the bar, where the hands reach them in the picture. The clips `pour_two`, `cup` (Father, Magistrate) and `blade` (Magistrate) come from `design/story-characters/acts/bar.py`, then `install_cast.py father magistrate`. While a cup or the dagger is in a hand, the loose one is hidden. The Magistrate keeps his cup in his hand from the toast to "It is time", so the Father fills only his own for the last round (`pour`). After line 11 the Magistrate walks off at the left and round behind the camera to (6.4, 6.1), so he never crosses the Father's face. Line 12 holds the bar picture for 1.5 s, so that a quick click does not show him on that way.
 
-Toast: the camera looks along the bar, where nothing hides the cups. The two stand 0.96 m apart and the cups touch 0.24 s into `toast`. `clink_sound.py` makes the sound, `assets/audio/cup_clink.tres`, and `SoundCue` plays it.
+Toast: the two stand 0.96 m apart and the cups touch 0.24 s into `toast`. `clink_sound.py` makes the sound, `assets/audio/cup_clink.tres`, and `SoundCue` plays it.
 
 Light: every lamp in the four rooms has a source, listed in `design/world/refs_court_tavern_cell/LIGHTS.md`. In the cell the barred gate is the only way in, and all light comes from its side. `ActorRim` on a room's root sets how strongly a lamp behind or beside a person lights their edge. `Outlines` names the people no lamp lights, such as the Stranger.
 

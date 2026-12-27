@@ -27,6 +27,7 @@ public partial class FadeOverlay : CanvasLayer
     public override void _Ready()
     {
         _black = GetNode<ColorRect>("%Black");
+        _still = GetNode<TextureRect>("%Still");
         SetOpaque(StartOpaque);
     }
 

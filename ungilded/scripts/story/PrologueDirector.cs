@@ -230,13 +230,20 @@ public partial class PrologueDirector : Node
         await LeaveSet(index);
     }
 
-    private async Task PlayEncounter(int encounter)
+    /// <param name="encounter">The encounter's number.</param>
+    /// <param name="goesInto">The score of the scene that goes on from the fight's last picture, with its music. Empty: the screen goes black.</param>
+    private async Task PlayEncounter(int encounter, string goesInto = "")
     {
         while (true)
         {
             await PrepareEncounter(encounter);
             var outcome = await RevealAndRun(() => Runner.Run(encounter));
-            await Fade.FadeIn(BlackoutSeconds);
+            if (goesInto.Length > 0 && outcome == EncounterOutcome.Victory)
+            {
+                Ungilded.Audio.SoundBoard.Instance?.CarryFight(goesInto);
+                await Fade.HoldStill();
+            }
+            else await Fade.FadeIn(BlackoutSeconds);
             Runner.Release(encounter);
             _prepared = 0;
             if (outcome == EncounterOutcome.Victory) return;

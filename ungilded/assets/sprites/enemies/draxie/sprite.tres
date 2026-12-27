@@ -136,6 +136,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["draxie-dust"])
 Animation = &"secret"
+ReleasePixel = Vector2i(75, 38)
 ImpactFrame = 2
 
 [resource]
@@ -148,6 +149,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.015
+MouthPixel = Vector2i(68, 43)
+CastPixel = Vector2i(68, 43)
 FootMarginPixels = 4.0
 GroundAnchorX = 44.0
 FacesRight = true

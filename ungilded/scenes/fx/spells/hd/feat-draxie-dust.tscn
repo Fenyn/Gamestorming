@@ -2762,6 +2762,8 @@ _data = {
 
 [node name="FeatDraxieDust" type="Node3D" unique_id=1223736730 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_nmddk")
+Source = Vector3(0, 0.85, -1.35)
+Reach = 3
 Family = "feat-draxie-dust"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Haze0"), NodePath("Effect/Haze1"), NodePath("Effect/Haze2"), NodePath("Effect/Haze3"), NodePath("Effect/Haze4"), NodePath("Effect/Haze5"), NodePath("Effect/Haze6"), NodePath("Effect/Haze7"), NodePath("Effect/Blown0"), NodePath("Effect/Settle0"), NodePath("Effect/Blown1"), NodePath("Effect/Settle1"), NodePath("Effect/Blown2"), NodePath("Effect/Settle2"), NodePath("Effect/Blown3"), NodePath("Effect/Settle3")])

@@ -96,6 +96,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["battle-cry"])
 Animation = &"cry"
+ReleasePixel = Vector2i(59, 42)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_refuse"]
@@ -114,6 +115,7 @@ AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(65, 57)
 FootMarginPixels = 6.0
 GroundAnchorX = 49.0
 FacesRight = true

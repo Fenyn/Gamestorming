@@ -196,6 +196,7 @@ public partial class CombatScene : Node3D
 
         _cameraRig.FrameBoard(GridSpace.BoardCenter(setup.GridWidth, setup.GridHeight, heights),
             setup.GridWidth, setup.GridHeight);
+        _cameraRig.KeepSharp = setup.KeepsBoardClear ? heights.StandingBox(setup.GridWidth, setup.GridHeight) : null;
         SpawnUnits();
         _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
         _ = Ungilded.Fx.SpellVfxWarmup.PrepareOverFrames(this, SpellEffects, session.Team1.Concat(session.Team2));
@@ -308,6 +309,7 @@ public partial class CombatScene : Node3D
             // The open room follows the tokens themselves, so a hole in a pillar glides with its unit.
             if (cutaway.OpenRoom) cutaway.SetFigures(_board.Units.Values.Where(u => u.IsVisibleInTree()).Select(u => u.GlobalPosition));
         }
+        if (_session != null && _terrain.CutsTrees) _terrain.SetTreeFigures(_board.Units.Values.Where(u => u.IsVisibleInTree()).Select(u => u.GlobalPosition));
         _rolls?.Tick(delta);
         foreach (var unit in _board.Units.Values)
         {

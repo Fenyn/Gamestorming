@@ -3,19 +3,24 @@ using Ungilded.UI;
 
 namespace Ungilded.Story;
 
-/// <summary>Title screen: the title art over the main page (Continue and Load while there is a
-/// save, Story, Freeplay, Options and Quit) or the chapter list, and the options, which take the whole screen. Esc goes back.</summary>
+/// <summary>Title screen: the title art over the main page (Continue while there is a
+/// save, Story, Load while there is a save, Options and Quit) or the chapter list, and the options, which take the whole screen. Esc goes back.</summary>
 public partial class TitleScreen : Control
 {
+    public enum Backgrounds { Chapel, Black }
+
+    /// <summary>What lies behind the title: the old chapel, with the title at the top and the menu at the lower right, or
+    /// nothing, with both in the middle.</summary>
+    [Export] public Backgrounds Background { get; set; } = Backgrounds.Chapel;
+
     /// <summary>Scene the Prologue chapter loads: the opening on the field, fights unscripted.</summary>
     [Export(PropertyHint.File, "*.tscn")] public string PrologueScenePath { get; set; } = "";
 
-    [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
-
-    /// <summary>Covers the load of a chapter or of Freeplay.</summary>
+    /// <summary>Covers the load of a chapter.</summary>
     [Export] public PackedScene LoadingScene { get; set; } = null!;
 
     private Control _main = null!, _chapters = null!, _options = null!, _stack = null!;
+    private TitleBackdrop? _backdrop;
     private SaveMenu _saves = null!;
     private Button _continue = null!, _load = null!, _story = null!, _prologue = null!, _optionsButton = null!;
     private OptionsPanel _optionsPanel = null!;
@@ -40,14 +45,26 @@ public partial class TitleScreen : Control
         _saves.Cancelled += () => UiFocus.Grab(_load);
         _story.Pressed += OpenChapters;
         _prologue.Pressed += StartPrologue;
-        GetNode<Button>("%Freeplay").Pressed += () => Start(FreeplayScenePath, nameof(FreeplayScenePath));
         _optionsButton.Pressed += OpenOptions;
         GetNode<Button>("%Quit").Pressed += Quit;
         GetNode<Button>("%ChaptersBack").Pressed += Back;
         _optionsPanel.BackPressed += Back;
+        if (Background == Backgrounds.Chapel) OpenChapel();
         ShowPage(_main);
         (_continue.Visible ? _continue : _story).GrabFocus();
         Audio.SoundBoard.Instance?.EnterScene("title");
+    }
+
+    /// <summary>Move the title and the menu to their places over the picture, and start to load it.</summary>
+    private void OpenChapel()
+    {
+        _backdrop = GetNode<TitleBackdrop>("%Backdrop");
+        _stack = GetNode<Control>("%PictureStack");
+        GetNode<Control>("%Art").Reparent(GetNode("%ArtPlace"), false);
+        var menu = GetNode("%MenuPlace");
+        _main.Reparent(menu, false);
+        _chapters.Reparent(menu, false);
+        _backdrop.Open();
     }
 
     public void StartPrologue()
@@ -84,6 +101,7 @@ public partial class TitleScreen : Control
     {
         foreach (var each in new[] { _main, _chapters, _options }) each.Visible = each == page;
         _stack.Visible = page != _options;
+        _backdrop?.Dim(page == _options);
     }
 
     public override void _UnhandledInput(InputEvent e)

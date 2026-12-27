@@ -1206,10 +1206,10 @@ tracks/0/path = NodePath("Way:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.26, 0.38, 0.5, 0.62, 0.95),
-"transitions": PackedFloat32Array(2, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.08, 0.14, 0.26, 0.38, 0.5, 0.62, 0.95),
+"transitions": PackedFloat32Array(0.4, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 2.12, 0.4), Vector3(0, 0.72, 1), Vector3(0, 1.12, 2.4), Vector3(0, 0.72, 4.2), Vector3(0, 0.92, 6.24), Vector3(0, 0.72, 8.04), Vector3(0, 0.72, 11.5)]
+"values": [Vector3(0, 0.144, 1), Vector3(0, 0.792, 1), Vector3(0, 0.72, 1.2), Vector3(0, 1.12, 2.4), Vector3(0, 0.72, 4.2), Vector3(0, 0.92, 6.24), Vector3(0, 0.72, 8.04), Vector3(0, 0.72, 11.5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -2119,6 +2119,9 @@ _data = {
 
 [node name="FeatBoulderRoll" type="Node3D" unique_id=309374884 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_ogdqx")
+Source = Vector3(0, 0.14, 1)
+Reach = 6
+Clearance = 0.9
 Family = "feat-boulder-roll"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/EvenDust0/Cloud"), NodePath("Effect/EvenDust0/Chips"), NodePath("Effect/EvenDust1/Cloud"), NodePath("Effect/EvenDust1/Chips"), NodePath("Effect/EvenDust2/Cloud"), NodePath("Effect/EvenDust2/Chips"), NodePath("Effect/EvenDust3/Cloud"), NodePath("Effect/EvenDust3/Chips"), NodePath("Effect/EvenDust4/Cloud"), NodePath("Effect/EvenDust4/Chips"), NodePath("Effect/EvenDust5/Cloud"), NodePath("Effect/EvenDust5/Chips"), NodePath("Effect/EvenDust6/Cloud"), NodePath("Effect/EvenDust6/Chips"), NodePath("Effect/EvenBreak/Crash")])

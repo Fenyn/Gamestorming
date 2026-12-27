@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+; The large map of the lower ward (scripts/ui/WardMap.cs), and the key hint for it at the top right of the field.
+; Sizes are in tiles of assets/world/screens/w1_ward.txt. The houses match HOUSES in tools/art/lower_ward/blocks/build_blocks.py.
+; PrologueDirector shows the hint and opens the map while the party is free in the ward.
+
+[ext_resource type="Script" path="res://scripts/ui/WardMap.cs" id="map"]
+[ext_resource type="Script" path="res://scripts/ui/WardMapView.cs" id="view"]
+[ext_resource type="Script" path="res://scripts/ui/MapPlace.cs" id="place"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.13
+
+[sub_resource type="Resource" id="place_0"]
+script = ExtResource("place")
+Name = "Tavern"
+Area = Rect2(11, 9, 10, 12)
+Door = "A"
+Rooms = PackedStringArray("w2_tavern", "w4_loft", "w5_store")
+
+[sub_resource type="Resource" id="place_1"]
+script = ExtResource("place")
+Name = "Forge"
+Area = Rect2(4, 0, 7, 8)
+Door = "B"
+Rooms = PackedStringArray("w3_forge")
+
+[sub_resource type="Resource" id="place_2"]
+script = ExtResource("place")
+Name = "Wash
+house"
+Area = Rect2(13, 24, 7, 4)
+Door = "E"
+Rooms = PackedStringArray("w6_washhouse")
+
+[sub_resource type="Resource" id="place_3"]
+script = ExtResource("place")
+Name = "Old
+Chapel"
+Area = Rect2(32, 6, 5, 8)
+Door = "F"
+Rooms = PackedStringArray("w7_chapel")
+DoorHidden = true
+
+[sub_resource type="Resource" id="place_4"]
+script = ExtResource("place")
+Area = Rect2(3, 15, 5, 8)
+Door = "D"
+Rooms = PackedStringArray("w5_neighbour")
+
+[sub_resource type="Resource" id="place_5"]
+script = ExtResource("place")
+Name = "Cooper"
+Area = Rect2(3, 8, 5, 7)
+
+[sub_resource type="Resource" id="place_6"]
+script = ExtResource("place")
+Name = "Pass
+Clerk"
+Area = Rect2(17, 2, 4, 7)
+
+[sub_resource type="Resource" id="place_7"]
+script = ExtResource("place")
+Name = "Guild
+Store"
+Area = Rect2(26, 16, 6, 5)
+
+[sub_resource type="Resource" id="place_8"]
+script = ExtResource("place")
+Name = "Foundry"
+Area = Rect2(32, 0, 15, 5)
+
+[sub_resource type="Resource" id="place_9"]
+script = ExtResource("place")
+Name = "Baker"
+Area = Rect2(18, 29, 5, 6)
+
+[sub_resource type="Resource" id="place_10"]
+script = ExtResource("place")
+Name = "Pump"
+Area = Rect2(24.3, 24.3, 1.4, 1.4)
+LabelOffset = Vector2(0, -1.5)
+
+[sub_resource type="Resource" id="place_11"]
+script = ExtResource("place")
+Name = "Market"
+Area = Rect2(27.55, 24, 1.1, 4.7)
+LabelOffset = Vector2(-3, 1.3)
+
+[sub_resource type="Resource" id="place_12"]
+script = ExtResource("place")
+Name = "Tannery"
+Area = Rect2(39, 30, 7, 3)
+Drawn = false
+
+[sub_resource type="Resource" id="place_13"]
+script = ExtResource("place")
+Name = "Coal Yard"
+Area = Rect2(5, 28, 2, 8)
+LabelOffset = Vector2(0.4, -5.4)
+Way = Vector2(0, 1)
+
+[sub_resource type="Resource" id="place_14"]
+script = ExtResource("place")
+Name = "Upper
+Ward"
+Area = Rect2(21, 0, 4, 7)
+LabelOffset = Vector2(0.08, 0)
+Drawn = false
+Way = Vector2(0, -1)
+
+[node name="WardMap" type="Node"]
+process_mode = 3
+script = ExtResource("map")
+
+[node name="Hint" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 17
+visible = false
+
+[node name="Open" parent="Hint" instance=ExtResource("key")]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 20.0
+grow_horizontal = 0
+theme = ExtResource("theme")
+Action = &"field_map"
+Caption = "Map"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 24
+visible = false
+
+[node name="Root" type="Control" parent="Screen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Screen/Root"]
+unique_name_in_owner = true
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 34.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Root/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Screen/Root/Panel/Rows"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_type_variation = &"PartyTitle"
+text = "Lower Ward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="Screen/Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="View" type="Control" parent="Screen/Root/Panel/Rows/Margin"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("view")
+ScreenId = "w1_ward"
+Places = Array[ExtResource("place")]([SubResource("place_0"), SubResource("place_1"), SubResource("place_2"), SubResource("place_3"), SubResource("place_4"), SubResource("place_5"), SubResource("place_6"), SubResource("place_7"), SubResource("place_8"), SubResource("place_9"), SubResource("place_10"), SubResource("place_11"), SubResource("place_12"), SubResource("place_13"), SubResource("place_14")])
+Houses = Array[Rect2]([Rect2(11, 2, 6, 7), Rect2(26, 7, 6, 7), Rect2(28, 14, 4, 2), Rect2(39, 5, 8, 9), Rect2(40, 14, 7, 7), Rect2(25, 0, 7, 7), Rect2(29, 24, 4, 6), Rect2(35, 24, 6, 6), Rect2(41, 24, 6, 6), Rect2(25, 29, 4, 3), Rect2(10, 24, 3, 4), Rect2(7, 28, 11, 8), Rect2(3, 28, 2, 8), Rect2(23, 34, 9, 4), Rect2(39, 33, 8, 5), Rect2(3, 36.2, 6, 1.8), Rect2(9, 36.2, 4, 1.8), Rect2(13, 36.2, 6, 1.8), Rect2(19, 36.2, 4, 1.8)])
+OuterWall = Rect2(0, 0, 3, 38)
+Tiles = Vector2i(47, 38)
+TilePixels = 24
+HouseColor = Color(0.105, 0.129, 0.157, 1)
+PlaceColor = Color(0.149, 0.192, 0.227, 1)
+OpenColor = Color(0.306, 0.235, 0.165, 1)
+WallColor = Color(0.18, 0.2, 0.22, 1)
+OpenLabel = &"PartyText"
+PlaceLabel = &"PartyMuted"
+
+[node name="Dot" type="Node2D" parent="Screen/Root/Panel/Rows/Margin/View"]
+unique_name_in_owner = true
+
+[node name="Edge" type="Polygon2D" parent="Screen/Root/Panel/Rows/Margin/View/Dot"]
+color = Color(0.054902, 0.070588, 0.082353, 1)
+polygon = PackedVector2Array(-4, -10, 4, -10, 10, -4, 10, 4, 4, 10, -4, 10, -10, 4, -10, -4)
+
+[node name="Fill" type="Polygon2D" parent="Screen/Root/Panel/Rows/Margin/View/Dot"]
+color = Color(0.901961, 0.862745, 0.776471, 1)
+polygon = PackedVector2Array(-3, -7, 3, -7, 7, -3, 7, 3, 3, 7, -3, 7, -7, 3, -7, -3)
+
+[node name="Arrow" type="Node2D" parent="Screen/Root/Panel/Rows/Margin/View"]
+unique_name_in_owner = true
+scale = Vector2(1.5, 1.5)
+
+[node name="Edge" type="Polygon2D" parent="Screen/Root/Panel/Rows/Margin/View/Arrow"]
+color = Color(0.054902, 0.070588, 0.082353, 1)
+polygon = PackedVector2Array(0, -11, 10, 9, 0, 6, -10, 9)
+
+[node name="Fill" type="Polygon2D" parent="Screen/Root/Panel/Rows/Margin/View/Arrow"]
+color = Color(0.901961, 0.862745, 0.776471, 1)
+polygon = PackedVector2Array(0, -7, 6, 6, 0, 3, -6, 6)
+
+[node name="HintPanel" type="PanelContainer" parent="Screen/Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -76.0
+offset_right = 96.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_type_variation = &"PartyHints"
+
+[node name="Back" parent="Screen/Root/HintPanel" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"ui_cancel"
+Caption = "Back"

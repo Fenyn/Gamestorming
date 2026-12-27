@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Godot.Collections;
 
@@ -38,4 +39,7 @@ public partial class DialogueSequence : Resource
 
     /// <summary>Seconds the set takes to go to black after the last cue. Zero uses the director's own.</summary>
     [Export] public float EndFadeSeconds { get; set; }
+
+    /// <summary>Some of its cues swing the camera on the field.</summary>
+    public bool SetsView => Lines.SelectMany(line => line.StageCues).Concat(EndCues).Any(cue => cue.SetsView);
 }

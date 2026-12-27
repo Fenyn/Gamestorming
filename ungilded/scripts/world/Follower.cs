@@ -55,11 +55,24 @@ public partial class Follower : Node3D
         get => _frozen;
         set
         {
+            if (value && !_frozen) _stride = (Engine.GetProcessFrames(), IsMoving ? _speed : 0f, _actor?.Sprite.DrawnFrame ?? 0);
             _frozen = value;
             if (value) SetMoving(false, 0f);
             else if (Target != null) _targetLast = Plane(Target.GlobalPosition);
         }
     }
+
+    /// <summary>Go on after a stop in this same frame, at the same step.</summary>
+    public void Resume()
+    {
+        Frozen = false;
+        if (_stride.Frame != Engine.GetProcessFrames() || _stride.Speed <= 0f) return;
+        SetMoving(true, _stride.Speed);
+        _actor?.Sprite.WalkFrom(_stride.Picture);
+    }
+
+    private (ulong Frame, float Speed, int Picture) _stride;
+    private float _speed;
 
     public bool IsMoving { get; private set; }
 
@@ -236,6 +249,7 @@ public partial class Follower : Node3D
     private void SetMoving(bool moving, float speed)
     {
         IsMoving = moving;
+        _speed = speed;
         if (_actor == null) return;
         _actor.Sprite.SetPace(moving, speed, ClipSpeed);
     }

@@ -30,7 +30,7 @@ public partial class FieldSegment
         if (ActorNode(id) is not (PartyWalker or Follower)) return false;
         var hero = ActorNode(id)!;
         if (hero is Follower { Posted: true } posted) posted.LeavePost();
-        if (WalkTo(hero, place.GlobalPosition, place.Facing)) _arrivals[hero] = arrived;
+        if (WalkTo(hero, place.GlobalPosition, place.Facing, walkSpeed > 0f ? walkSpeed : null, offFloor: place.OffFloor)) _arrivals[hero] = arrived;
         else
         {
             GD.PushWarning($"[FieldSegment] {id} has no clear floor to {mark}.");
@@ -51,10 +51,11 @@ public partial class FieldSegment
             return;
         }
         var talk = _talk;
+        int act = _act;
         _later++;
         GetTree().CreateTimer(seconds).Timeout += () =>
         {
-            if (!IsInstanceValid(this)) return;
+            if (!IsInstanceValid(this) || act != _act) return;
             _later--;
             if (IsInsideTree() && talk == _talk) then();
         };
@@ -71,5 +72,7 @@ public partial class FieldSegment
         _marks.Clear();
         _arrivals.Clear();
         _runs.Clear();
+        _pictureWaits.Clear();
+        _clipThings.Clear();
     }
 }

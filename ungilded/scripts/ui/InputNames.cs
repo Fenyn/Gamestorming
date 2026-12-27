@@ -54,6 +54,9 @@ public static class InputNames
     /// <summary>Field screens: examine the spot the leader stands in.</summary>
     public const string Interact = "interact";
 
+    /// <summary>Field screens: open or close the map of the lower ward.</summary>
+    public const string Map = "field_map";
+
     /// <summary>Debug builds: open or close the dev jump menu.</summary>
     public const string DevJump = "dev_jump_menu";
 

@@ -172,6 +172,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["grizzly-arrival"])
 Animation = &"shout"
+ReleasePixel = Vector2i(98, 57)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_rend"]

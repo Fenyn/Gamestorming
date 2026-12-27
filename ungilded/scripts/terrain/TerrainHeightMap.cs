@@ -71,6 +71,21 @@ public sealed class TerrainHeightMap
         return _layout.GetCornerHeights(p.x, p.y).SampleSurfaceHeight(0.5f, 0.5f) * HeightScale;
     }
 
+    /// <summary>The ground of a board from its lowest to its highest square someone can stand on, in world metres.</summary>
+    public Godot.Aabb StandingBox(int width, int height)
+    {
+        float low = float.MaxValue, high = float.MinValue;
+        for (int y = 0; _layout != null && y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                if (_layout.GetTile(x, y) is TileRole.Wall or TileRole.Empty) continue;
+                var corners = _layout.GetCornerHeights(x, y);
+                (low, high) = (System.Math.Min(low, corners.MinHeight * HeightScale), System.Math.Max(high, corners.MaxHeight * HeightScale));
+            }
+        if (low > high) low = high = 0f;
+        return new Godot.Aabb(new Godot.Vector3(0f, low, 0f), new Godot.Vector3(width, high - low, height));
+    }
+
     /// <summary>World Y of the ground at the foot of a tree. The rules count a tree as a wall, so its tile's own height is the top.
     /// Null for a tile with no tree.</summary>
     public float? TreeFootY(PF2eVec p)

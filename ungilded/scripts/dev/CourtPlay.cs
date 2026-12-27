@@ -73,7 +73,7 @@ public partial class CourtPlay : Node
     {
         try
         {
-            if (_director.Beats[start] is { Picture: { } picture } beat) await PlayPicture(picture, beat.Sequence!);
+            if (_director.Beats[start] is { Picture: { } picture } beat) await PlayPicture(picture, beat);
             else await _director.RunAsync(start);
         }
         catch (Exception e)
@@ -84,14 +84,16 @@ public partial class CourtPlay : Node
     }
 
     /// <summary>A painting and its lines without the walk that leads to it.</summary>
-    private async Task PlayPicture(PackedScene picture, DialogueSequence lines)
+    private async Task PlayPicture(PackedScene picture, PrologueBeat beat)
     {
+        var lines = beat.Sequence!;
         _scene = lines.Id;
         if (OS.GetCmdlineUserArgs().Contains("plainbox")) lines.TextPlace = null;
         _director.Picture.Open(picture);
         _director.Fade.SetOpaque(false);
         await _director.Picture.Arrive();
         await _director.Dialogue.Play(lines);
+        await _director.PlayOverPicture(beat);
     }
 
     private async Task Watch()

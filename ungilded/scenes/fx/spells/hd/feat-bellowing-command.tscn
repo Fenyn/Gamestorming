@@ -791,6 +791,8 @@ _data = {
 
 [node name="FeatBellowingCommand" type="Node3D" unique_id=901876539 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_p016p")
+Source = Vector3(0, 1.25, 0)
+Reach = 2.5
 Family = "feat-bellowing-command"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Rush"), NodePath("Effect/Haze")])

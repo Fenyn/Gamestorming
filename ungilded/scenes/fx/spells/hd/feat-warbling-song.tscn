@@ -1444,6 +1444,8 @@ _data = {
 
 [node name="FeatWarblingSong" type="Node3D" unique_id=477965983 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_ugc4r")
+Source = Vector3(0, 1.3, 0)
+Reach = 6.5
 Family = "feat-warbling-song"
 Effect = NodePath("Effect")
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])

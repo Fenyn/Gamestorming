@@ -92,6 +92,16 @@ public sealed class FieldStage : IFieldStage
 
     public void FrameDialogue(bool waiting = false) => Segment.FrameDialogue(waiting);
 
+    public bool FrameSoftly() => Segment.FrameSoftly();
+
+    public Task SettleSoftlyAsync() => Segment.SettleSoftlyAsync();
+
+    public void FrameTalk(bool close) => Segment.FrameTalk(close);
+
+    public void FrameQuiet(float metres) => Segment.FrameQuiet(metres);
+
+    public void FrameClose(float metres, double seconds) => Segment.FrameClose(metres, seconds);
+
     public void ReleaseDialogue() => Segment.ReleaseDialogue();
 
     public Task StepOutAsync(string trigger) => Segment.StepOutPacks(trigger);
@@ -108,10 +118,12 @@ public sealed class FieldStage : IFieldStage
 
     public Cutscene.IFieldCast? Cast => Segment;
 
-    public Task SuspendAsync()
+    public IReadOnlyDictionary<int, (float X, float Z)> FightPlaces(string trigger) => Segment.FightPlaces(trigger);
+
+    public Task SuspendAsync(bool keep = false)
     {
         Segment.PartyHp?.HideNow();
-        return Segment.SuspendAsync();
+        return Segment.SuspendAsync(keep);
     }
 
     public Task ResumeAsync() => Segment.ResumeAsync();

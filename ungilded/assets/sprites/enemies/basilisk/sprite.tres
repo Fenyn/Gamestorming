@@ -136,12 +136,14 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["petrifying-gaze"])
 Animation = &"stare"
+ReleasePixel = Vector2i(107, 19)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_glance"]
 script = ExtResource("clip_script")
 Keys = Array[String](["petrifying-glance"])
 Animation = &"glance"
+ReleasePixel = Vector2i(112, 44)
 ImpactFrame = 1
 
 [resource]

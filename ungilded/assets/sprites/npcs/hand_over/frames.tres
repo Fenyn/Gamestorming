@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_1.png" id="give_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_2.png" id="give_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_3.png" id="give_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_4.png" id="give_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_5.png" id="give_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_6.png" id="give_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_7.png" id="give_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_8.png" id="give_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_9.png" id="give_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_10.png" id="give_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_11.png" id="give_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/hand_over/give_12.png" id="give_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.60, "texture": ExtResource("give_1")}, {"duration": 0.90, "texture": ExtResource("give_2")}, {"duration": 0.90, "texture": ExtResource("give_3")}, {"duration": 1.70, "texture": ExtResource("give_4")}, {"duration": 1.10, "texture": ExtResource("give_5")}, {"duration": 1.10, "texture": ExtResource("give_6")}, {"duration": 1.10, "texture": ExtResource("give_7")}, {"duration": 4.80, "texture": ExtResource("give_8")}, {"duration": 1.00, "texture": ExtResource("give_9")}, {"duration": 0.90, "texture": ExtResource("give_10")}, {"duration": 0.90, "texture": ExtResource("give_11")}, {"duration": 2.00, "texture": ExtResource("give_12")}],
+"loop": false,
+"name": &"give",
+"speed": 10.0
+}]

@@ -166,6 +166,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/spike-volley"])
 Animation = &"liar"
+ReleasePixel = Vector2i(200, 62)
 ImpactFrame = 2
 OneSwing = true
 
@@ -181,6 +182,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(197, 111)
 FootMarginPixels = 4.0
 GroundAnchorX = 131.0
 FacesRight = true

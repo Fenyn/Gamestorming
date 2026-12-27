@@ -172,12 +172,14 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["haunting-melody"])
 Animation = &"song"
+ReleasePixel = Vector2i(52, 19)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_encore"]
 script = ExtResource("clip_script")
 Keys = Array[String](["sustain-haunting-melody"])
 Animation = &"encore"
+ReleasePixel = Vector2i(53, 18)
 ImpactFrame = 1
 
 [resource]
@@ -191,6 +193,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.015
+MouthPixel = Vector2i(61, 48)
+CastPixel = Vector2i(61, 48)
 FootMarginPixels = 4.0
 GroundAnchorX = 35.0
 FacesRight = true

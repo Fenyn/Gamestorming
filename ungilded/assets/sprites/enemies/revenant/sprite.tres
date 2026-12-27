@@ -202,6 +202,7 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["baleful-shriek"])
 Animation = &"shout"
+ReleasePixel = Vector2i(54, 30)
 ImpactFrame = 2
 
 [resource]
@@ -216,6 +217,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(61, 41)
 FootMarginPixels = 6.0
 GroundAnchorX = 39.0
 FacesRight = true

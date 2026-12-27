@@ -155,6 +155,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["caustic-mucus"])
 Animation = &"hawk"
+ReleasePixel = Vector2i(112, 46)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_frenzy"]
@@ -193,6 +194,7 @@ AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.0155
+MouthPixel = Vector2i(102, 33)
 FootMarginPixels = 4.0
 GroundAnchorX = 59.0
 FacesRight = true

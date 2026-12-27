@@ -2487,6 +2487,8 @@ _data = {
 
 [node name="FeatBlackDragonYoungBreathWeapon" type="Node3D" unique_id=1810939010 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_bd6yx")
+Source = Vector3(0, 0.95, -0.35)
+Reach = 12
 Family = "feat-black-dragon-young-breath-weapon"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Rush"), NodePath("Effect/Core"), NodePath("Effect/Drops"), NodePath("Effect/EvenWet0/Spray"), NodePath("Effect/EvenWet0/Fume"), NodePath("Effect/EvenWet1/Spray"), NodePath("Effect/EvenWet1/Fume"), NodePath("Effect/EvenWet2/Spray"), NodePath("Effect/EvenWet2/Fume"), NodePath("Effect/EvenWet3/Spray"), NodePath("Effect/EvenWet3/Fume"), NodePath("Effect/EvenWet4/Spray"), NodePath("Effect/EvenWet4/Fume"), NodePath("Effect/EvenWet5/Spray"), NodePath("Effect/EvenWet5/Fume"), NodePath("Effect/EvenWet6/Spray"), NodePath("Effect/EvenWet6/Fume"), NodePath("Effect/EvenWet7/Spray"), NodePath("Effect/EvenWet7/Fume"), NodePath("Effect/EvenEnd/Crown")])

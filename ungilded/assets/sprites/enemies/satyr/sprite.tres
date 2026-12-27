@@ -136,6 +136,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["play-the-pipes"])
 Animation = &"pipes"
+ReleasePixel = Vector2i(47, 25)
 ImpactFrame = 2
 LeftPixels = 8
 
@@ -149,6 +150,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(54, 37)
+CastPixel = Vector2i(55, 42)
 FootMarginPixels = 6.0
 GroundAnchorX = 46.0
 FacesRight = true

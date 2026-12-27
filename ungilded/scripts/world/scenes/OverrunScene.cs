@@ -90,6 +90,26 @@ public partial class OverrunScene : MapScene
     /// <summary>Seconds into the undead's strike at which it lands.</summary>
     [Export] public float StrikeLandsAt { get; set; } = 0.44f;
 
+    /// <summary>The picture (from 0) of that strike in which a fight that ends on the bite stops.</summary>
+    [Export] public int StrikeLandsOn { get; set; } = 11;
+
+    /// <summary>Straight after such a fight: seconds to the blow that fells the Player, and, where the Friend is down, until he stands again.</summary>
+    [Export] public float BlowSoon { get; set; } = 0.95f;
+    [Export] public float FriendUpAt { get; set; } = 1.6f;
+
+    /// <summary>After a fight that ended on the bite: seconds to the blow that fells the Player, the most metres the Player backs off before it,
+    /// how fast the Friend steps back, and how near the camera comes.</summary>
+    [Export] public float BlowOnBite { get; set; } = 0.8f;
+    [Export] public float PlayerBacksOnBite { get; set; } = 1.6f;
+    [Export] public float FriendBacksIn { get; set; } = 0.45f;
+    [Export] public float BiteDistance { get; set; } = 5f;
+
+    /// <summary>Metres to either side of the two in the bite that the undead behind them keep clear, so that no other head shows beside theirs.</summary>
+    [Export] public float HeadRoom { get; set; } = 0.6f;
+
+    /// <summary>The most seconds the bite waits for the others to come out of the way.</summary>
+    [Export] public float WaitsMost { get; set; } = 2f;
+
     /// <summary>The picture (from 0) of each creature's walk that is nearest to it standing: walks start and stop there.</summary>
     [Export] public Godot.Collections.Dictionary<string, int> RestPictures { get; set; } = new();
 
@@ -103,7 +123,7 @@ public partial class OverrunScene : MapScene
 
     /// <summary>Metres a second and metres at most that the Player backs off before it.</summary>
     [Export] public float PlayerBackSpeed { get; set; } = 1.4f;
-    [Export] public float PlayerBacksMost { get; set; } = 1.5f;
+    [Export] public float PlayerBacksMost { get; set; } = 2.4f;
 
     /// <summary>Seconds the Friend lies when the view goes to the Player, and from there to the Player's line.</summary>
     [Export] public float LiesFor { get; set; } = 0.77f;
@@ -184,6 +204,23 @@ public partial class OverrunScene : MapScene
     [Export] public Vector2[] SoldierMarks { get; set; } = System.Array.Empty<Vector2>();
     [Export] public Vector2 PlayerMark { get; set; } = new(19.35f, 13.5f);
 
+    /// <summary>How far the Player may lie from the Friend in those steps, metres to the side and towards the camera, and the metres that a cut may hide a
+    /// boy's shift by.</summary>
+    [Export] public Rect2 Apart { get; set; } = new(2.2f, -0.3f, 0.8f, 1.2f);
+    [Export] public float ShiftMost { get; set; } = 0.5f;
+    [Export] public StringName CrawlClip { get; set; } = "crawl";
+
+    /// <summary>Where the Captain waits in the mirrored scene when he comes from the road, and how the scene then closes, since the Friend is
+    /// nearer to the road.</summary>
+    [Export] public Vector2 CaptainWaits { get; set; } = new(24.4f, 12.3f);
+    [Export] public SceneStep? ClosingTurned { get; set; }
+
+    /// <summary>Metres a picture of both boys goes back for each metre they lie further apart.</summary>
+    [Export] public float WiderBack { get; set; } = 1.3f;
+
+    private SceneStep? _closing;
+    private readonly Dictionary<Node3D, (Transform3D At, float Distance)> _written = new();
+
     /// <summary>For a start of the story past the fight: where the Player, the Friend and then each undead stand, in place of
     /// <see cref="WaveFights.FirstUndeadEnd"/>, which undead hit the Friend, and whether the Player lies.</summary>
     [Export] public Vector2[] SetOut { get; set; } = System.Array.Empty<Vector2>();
@@ -208,14 +245,31 @@ public partial class OverrunScene : MapScene
         if (Opening != null) Write(Opening, plan.Open, 0f);
         Write(BiteStep, plan.Bite, plan.BiteSeconds);
         Write(RescueStep, plan.Rescue, plan.RescueSeconds);
+        _closing ??= Closing;
+        Closing = plan.Turned && ClosingTurned != null ? ClosingTurned : _closing;
+        foreach (var step in Steps.Where(s => s != BiteStep && s != RescueStep && s != Opening && s != _closing && s != ClosingTurned)) PutRound(step, plan);
+        // They leave by the road, on the left in both.
         var shift = plan.FriendFalls - WrittenFor;
-        foreach (var step in Steps.Append(Closing).OfType<SceneStep>().Where(s => s != BiteStep && s != RescueStep && s != Opening))
-            step.Position = new Vector3(shift.X, 0f, shift.Y);
+        if (Closing != null) Closing.Position = new Vector3(shift.X, 0f, shift.Y);
         // The empty swing stays in the last picture, wherever the boys were taken.
         if (Closing?.Moves.FirstOrDefault(m => m.Act == SceneAct.Cut) is { } last)
         {
             var at = ToLocal(last.GlobalPosition);
             last.GlobalPosition = ToGlobal(at with { X = Mathf.Clamp(at.X, SwingAt.X - SwingFromMiddle, SwingAt.X + SwingFromMiddle) });
+        }
+    }
+
+    /// <summary>Set the marks of <paramref name="step"/> round the boys where they now lie.</summary>
+    private void PutRound(SceneStep step, OverrunPlan plan)
+    {
+        foreach (var node in step.GetChildren().OfType<Node3D>())
+        {
+            var move = node as SceneMove;
+            if (!_written.TryGetValue(node, out var written)) _written[node] = written = (node.Transform, move?.Distance ?? 0f);
+            var mark = new Vector2(written.At.Origin.X, written.At.Origin.Z);
+            var at = plan.Placed(mark);
+            node.Transform = new Transform3D(plan.Turned ? Basis.FromScale(new Vector3(-1f, 1f, 1f)) * written.At.Basis : written.At.Basis, new Vector3(at.X, written.At.Origin.Y, at.Y));
+            if (move?.Act == SceneAct.Cut) move.Distance = written.Distance + (plan.Between(mark) ? WiderBack * Mathf.Max(0f, plan.Wider) : 0f);
         }
     }
 

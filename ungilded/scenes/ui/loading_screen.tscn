@@ -42,7 +42,8 @@ layout_mode = 2
 theme_type_variation = &"StoryStack"
 
 [node name="Art" type="TextureRect" parent="Root/Center/Stack"]
-custom_minimum_size = Vector2(900, 453)
+texture_filter = 1
+custom_minimum_size = Vector2(957, 408)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3_art")

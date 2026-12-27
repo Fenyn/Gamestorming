@@ -161,7 +161,7 @@ script = ExtResource("StepSwap5")
 Step = "test_open"
 Before = [NodePath("../BoxShut")]
 After = [NodePath("../BoxOpen")]
-Sound = "strongbox"
+Sound = "box_open"
 
 [node name="Strongbox" parent="." instance=ExtResource("ward_thing6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 1.5)

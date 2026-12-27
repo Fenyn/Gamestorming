@@ -21,6 +21,10 @@ public partial class DoorHours : Node
     /// <summary>The lines when the player tries the shut door. None shows the field's "Locked".</summary>
     [Export] public TalkEntry[] ShutTalks { get; set; } = Array.Empty<TalkEntry>();
 
+    /// <summary>The <see cref="WardPerson.PersonId"/> whose talk starts when the player tries the shut door, before any of
+    /// <see cref="ShutTalks"/>.</summary>
+    [Export] public StringName Calls { get; set; } = "";
+
     public override void _Ready() => AddToGroup(Group);
 
     public bool IsOpen(WorldState state) => state.StepDone(OpensAfter) && (ShutsAfter.Length == 0 || !state.StepDone(ShutsAfter));

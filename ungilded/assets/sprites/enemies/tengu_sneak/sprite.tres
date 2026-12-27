@@ -102,6 +102,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["feather-fan-dustup"])
 Animation = &"dust"
+ReleasePixel = Vector2i(108, 72)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_luck"]

@@ -182,6 +182,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             var spot = _kit.SpotScene.Instantiate<DungeonSpot>();
             spot.Name = spot.Id = spot.BeatId = thing.Id;
             spot.Kind = StorySpotKind.Examine;
+            spot.Verb = CueVerbs.ForDungeon(thing.Kind);
             spot.Position = Centre(Places(floor, room).At[thing.Id]);
             var model = spot.Stand(_kit.Models[thing.Kind], IsUsed(floor, room, thing));
             if (model.GetNodeOrNull<DungeonPerson>("%Person") is { } person) person.Avoid = Party;
@@ -193,7 +194,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             spot.Name = spot.Id = spot.BeatId = find.Id;
             spot.Kind = StorySpotKind.Examine;
             spot.CueHeight = find.CueHeight;
-            spot.Use = find.Name;
+            spot.Verb = CueVerbs.For(find.Kind);
             var place = PlaceOf(find, floor, room);
             spot.Position = place with { Y = 0f };
             if (find.Kind == RoomFindKind.Search) spot.Hang(_kit.GlintScene, place.Y, StateOf(floor, room, find.Id) is { Seen: true, Done: false });

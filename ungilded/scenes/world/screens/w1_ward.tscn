@@ -94,13 +94,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_i3vmj")
 
 [node name="F" type="Area3D" parent="Exits" unique_id=3091562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 0, 14.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 0, 15.5)
 script = ExtResource("4_c2snk")
 Id = "F"
 TargetScreen = "w7_chapel"
 TargetExit = "A"
 Door = "door"
-DoorSide = 3
+DoorSide = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/F" unique_id=63283435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

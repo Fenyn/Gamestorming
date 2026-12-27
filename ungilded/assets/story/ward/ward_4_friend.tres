@@ -5,9 +5,17 @@
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/MarkCue.cs" id="5_mark"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/WhiteOutCue.cs" id="6_black"]
-[ext_resource type="Script" path="res://scripts/story/cutscene/SoundCue.cs" id="7_sound"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/metal_wood_cracking_01_12.ogg" id="8_snap"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/BlackCutCue.cs" id="6_black"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/RunCue.cs" id="9_run"]
+[ext_resource type="PackedScene" path="res://scenes/story/cutscene/buckle_cut.tscn" id="8_cut"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/HoldCue.cs" id="12_hold"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/ReachCue.cs" id="13_reach"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/CloseViewCue.cs" id="14_close"]
+
+[sub_resource type="Resource" id="closer"]
+script = ExtResource("14_close")
+Metres = 7.0
+Seconds = 2.2
 
 [sub_resource type="Resource" id="player_to_friend"]
 script = ExtResource("5_mark")
@@ -20,20 +28,58 @@ script = ExtResource("4_face")
 Actor = &"friend"
 Toward = &"player"
 
+[sub_resource type="Resource" id="friend_easy"]
+script = ExtResource("12_hold")
+Actor = &"friend"
+Pose = &"easy"
+Stays = true
+
+[sub_resource type="Resource" id="friend_shows"]
+script = ExtResource("9_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_turn", &"bag_show"])
+Stays = true
+
+[sub_resource type="Resource" id="step_up"]
+script = ExtResource("13_reach")
+Actor = &"player"
+Other = &"friend"
+Hand = Vector2i(67, 68)
+At = Vector2i(55, 72)
+Wait = true
+
+[sub_resource type="Resource" id="friend_waits"]
+script = ExtResource("9_run")
+Actor = &"friend"
+Clips = Array[StringName]([&"bag_held"])
+Stays = true
+
+[sub_resource type="Resource" id="friend_back"]
+script = ExtResource("12_hold")
+Actor = &"friend"
+Pose = &"easy"
+Stays = true
+Delay = 1.6
+
 [sub_resource type="Resource" id="black"]
 script = ExtResource("6_black")
-Color = Color(0, 0, 0, 1)
-Seconds = 0.6
-
-[sub_resource type="Resource" id="snap"]
-script = ExtResource("7_sound")
-Sound = ExtResource("8_snap")
-Delay = 0.7
+Cut = ExtResource("8_cut")
+Actor = &"friend"
+Pixel = Vector2i(60, 72)
+Holds = 1.1
+Delay = 1.07
 Wait = true
+
+[sub_resource type="Resource" id="hand"]
+script = ExtResource("9_run")
+Actor = &"player"
+Clips = Array[StringName]([&"reach_over"])
+Stays = true
+Delay = 0.45
 
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
-StageCues = Array[ExtResource("3_cue")]([SubResource("player_to_friend"), SubResource("face_friend_player")])
+StageCues = Array[ExtResource("3_cue")]([SubResource("player_to_friend"), SubResource("face_friend_player"), SubResource("friend_easy")])
 Speaker = "The Player"
 Text = "Good morning, friend. Does the Cleric still fill your head with dead men?"
 Emotion = 3
@@ -76,6 +122,7 @@ Emotion = 6
 
 [sub_resource type="Resource" id="l08"]
 script = ExtResource("2_line")
+StageCues = Array[ExtResource("3_cue")]([SubResource("closer"), SubResource("friend_shows")])
 Speaker = "The Friend"
 Text = "But it is not broken."
 Emotion = 13
@@ -91,4 +138,4 @@ script = ExtResource("1_seq")
 Id = "ward_4_friend"
 Backdrop = 3
 Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04"), SubResource("l05"), SubResource("l06"), SubResource("l07"), SubResource("l08"), SubResource("l09")])
-EndCues = Array[ExtResource("3_cue")]([SubResource("black"), SubResource("snap")])
+EndCues = Array[ExtResource("3_cue")]([SubResource("friend_waits"), SubResource("step_up"), SubResource("hand"), SubResource("friend_back"), SubResource("black")])

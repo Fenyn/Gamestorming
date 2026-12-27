@@ -254,6 +254,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["primordial-roar"])
 Animation = &"shout"
+ReleasePixel = Vector2i(148, 77)
 ImpactFrame = 3
 LeftPixels = 28
 
@@ -301,6 +302,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(130, 87)
 FootMarginPixels = 6.0
 GroundAnchorX = 80.0
 FacesRight = true

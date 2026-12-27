@@ -8,7 +8,7 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Content;
 
 /// <summary>
-/// A fight the heroes are not meant to win: enemies keep coming until the Player drops or one of them hits or grabs the
+/// A fight the heroes are not meant to win: enemies keep coming until a hero drops or one of them bites or grabs the
 /// Friend, and the story goes on from there. Which spot starts it is the beat's own Trigger, so the fight can move to another place whole.
 /// Plain data, no Godot types.
 /// </summary>
@@ -24,8 +24,14 @@ public sealed record WaveFight
     /// <summary>Makes one of them for a team.</summary>
     public required System.Func<string, int, PF2e.Core.PF2eCharacter> Maker { get; init; }
 
-    /// <summary>The Strike an enemy uses on the Friend, because a hit with it can grab.</summary>
-    public string GrabStrike { get; init; } = "";
+    /// <summary>The Strike a <see cref="Biter"/> uses on the Friend. The fight ends as one hits, before any damage.</summary>
+    public string BiteStrike { get; init; } = "";
+
+    /// <summary>The Strike the others use on the Friend.</summary>
+    public string OtherStrike { get; init; } = "";
+
+    /// <summary>The music of the fight, a score of the sound bank.</summary>
+    public string Music { get; init; } = "battle";
 
     /// <summary>Where the enemies stand at the start.</summary>
     public required IReadOnlyList<PF2eVec> Start { get; init; }
@@ -44,17 +50,21 @@ public sealed record WaveFight
 
     /// <summary>What stops the fight, the moment it happens.</summary>
     public bool EndsWhenPlayerFalls { get; init; } = true;
-    public bool EndsWhenFriendHit { get; init; } = true;
+    public bool EndsWhenFriendFalls { get; init; } = true;
     public bool EndsWhenFriendGrabbed { get; init; } = true;
 
-    /// <summary>An enemy this many squares or fewer from the Friend goes for him, whoever is nearer.</summary>
-    public int FriendInReach { get; init; } = 5;
+    /// <summary>The share of the enemies that go for the Friend. Each one draws anew every round, and otherwise goes for the Player.</summary>
+    public float FriendPull { get; init; } = 0.35f;
+
+    /// <summary>What is added for one that is nearer to the Friend than to the Player, and for a <see cref="Biter"/>.</summary>
+    public float NearerPull { get; init; } = 0.2f;
+    public float BiterPull { get; init; } = 0.6f;
 
     /// <summary>For this many rounds the enemies leave the Friend alone and go for the Player. 0 lets them at him from the start.</summary>
     public int FriendSafeRounds { get; init; }
 
-    /// <summary>With this many already next to the Friend, the others choose their own target.</summary>
-    public int RoundFriend { get; init; } = 4;
+    /// <summary>At most this many go for the Friend at once.</summary>
+    public int RoundFriend { get; init; } = 3;
 
     /// <summary>The creature whose sprite an enemy of <see cref="Start"/> wears instead of its own, by its place in that list.</summary>
     public IReadOnlyDictionary<int, string> StartArt { get; init; } = new Dictionary<int, string>();
@@ -62,7 +72,7 @@ public sealed record WaveFight
     /// <summary>The creatures whose sprites the later enemies wear. Empty: each wears its own.</summary>
     public IReadOnlyList<string> Looks { get; init; } = System.Array.Empty<string>();
 
-    /// <summary>The one sprite whose wearers go for the Friend; the others go for the Player. One of them always stands. Empty: anyone may.</summary>
+    /// <summary>The one sprite whose wearers may bite the Friend. One of them always stands. Empty: anyone may.</summary>
     public string Biter { get; init; } = "";
 
     /// <summary>The sprite of the one who starts at number <paramref name="n"/>, from 0. Empty: its own.</summary>
@@ -90,6 +100,26 @@ public sealed record WaveFight
     public string BiomeId { get; init; } = "forest";
     public string LookId { get; init; } = "";
     public int Seed { get; init; } = 1;
+
+    /// <summary>The same fight with the first enemies where the talk before it left them, by their place in <see cref="Start"/>: metres on
+    /// the map. Each takes the nearest open tile.</summary>
+    public WaveFight From(IReadOnlyDictionary<int, (float X, float Z)> places)
+    {
+        if (places.Count == 0) return this;
+        var taken = new HashSet<PF2eVec> { Player, Friend };
+        var start = new List<PF2eVec>();
+        for (int i = 0; i < Start.Count; i++)
+        {
+            var (x, z) = places.TryGetValue(i, out var at) ? at : OnMap(Start[i]);
+            var tile = Open().Where(t => !taken.Contains(t)).MinBy(t => { var (tx, tz) = OnMap(t); return (tx - x) * (tx - x) + (tz - z) * (tz - z); });
+            taken.Add(tile);
+            start.Add(tile);
+        }
+        return this with { Start = start };
+    }
+
+    private IEnumerable<PF2eVec> Open() =>
+        from y in Enumerable.Range(0, Ground.Count) from x in Enumerable.Range(0, Ground[y].Length) where Ground[y][x] != '#' select new PF2eVec(x, y);
 
     /// <summary>A fresh board with the first enemies on it.</summary>
     public PrologueBattle Battle()

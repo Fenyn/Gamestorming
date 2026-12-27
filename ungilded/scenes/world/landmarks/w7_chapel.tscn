@@ -2,11 +2,300 @@
 
 ; The old chapel. The origin is the map's north-west tile. People, things and talks go here, beside the room.
 ; The room itself is written by tools/art/lower_ward/rooms/make_scenes.py. Its corner is 1 m west and 1 m north of the origin.
-; Aveline's statue is not here: it is the game's save point, on the map's save spot.
+; It is the place on the title screen (scenes/story/title_backgrounds/chapel.tscn) and is lit like it: no daylight, dim glass, lamplight
+; that falls through a broken place in the floor above, and candles. House E stands against the west wall: its bricks show behind that glass.
+; Aveline stands on her block behind the altar as she does there, but she is not here: she is the game's save point (save_point_chapel.tscn), on the map's save spot.
+; Of the title's ceiling only the broken ends are here (tools/art/title/chapel_ends.gd), each under the wall it goes away with.
+; Room/Air holds the dust, smoke, haze and draught (scripts/living/RoomAir.cs): turn them up or down there. The looks are the title's,
+; from tools/vfx/living_room/build.py.
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/chapel_room.tscn" id="room"]
+[ext_resource type="Shader" path="res://assets/shaders/chapel_night.gdshader" id="night"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_chapel.res" id="atlas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/title_chapel/house_e_wall.res" id="house_e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/title_chapel/ends_north.res" id="ends_n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/title_chapel/ends_west.res" id="ends_w"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/title_chapel/ends_east.res" id="ends_e"]
+[ext_resource type="Material" path="res://assets/fx/living/dust_beam.tres" id="m_dust_beam"]
+[ext_resource type="Material" path="res://assets/fx/living/dust_room.tres" id="m_dust_room"]
+[ext_resource type="Material" path="res://assets/fx/living/dust_fall_a.tres" id="m_dust_fall_a"]
+[ext_resource type="Material" path="res://assets/fx/living/glow_motes.tres" id="m_glow_motes"]
+[ext_resource type="Material" path="res://assets/fx/living/lamp_shaft_turning.tres" id="m_lamp_shaft_turning"]
+[ext_resource type="Material" path="res://assets/fx/living/flame.tres" id="m_flame"]
+[ext_resource type="Material" path="res://assets/fx/living/smoke.tres" id="m_smoke"]
+[ext_resource type="Material" path="res://assets/fx/living/haze_turning.tres" id="m_haze_turning"]
+[ext_resource type="Material" path="res://assets/fx/living/cloth.tres" id="m_cloth"]
+[ext_resource type="Material" path="res://assets/fx/living/ivy.tres" id="m_ivy"]
+[ext_resource type="Material" path="res://assets/fx/living/cobweb_small.tres" id="m_cobweb_small"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/dust_in_beam.tscn" id="s_dust_in_beam"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/dust_in_room.tscn" id="s_dust_in_room"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/dust_fall_a.tscn" id="s_dust_fall_a"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/glow_motes.tscn" id="s_glow_motes"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/smoke_wisp.tscn" id="s_smoke_wisp"]
+[ext_resource type="PackedScene" path="res://scenes/fx/living/candle_moth.tscn" id="s_candle_moth"]
+[ext_resource type="Script" path="res://scripts/living/RoomAir.cs" id="c_RoomAir"]
+[ext_resource type="Script" path="res://scripts/living/CandleLight.cs" id="c_CandleLight"]
+[ext_resource type="Script" path="res://scripts/living/LampWalker.cs" id="c_LampWalker"]
+
+[sub_resource type="ShaderMaterial" id="glass"]
+shader = ExtResource("night")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/glass = Vector3(0.3, 0.33, 0.4)
+
+[sub_resource type="ShaderMaterial" id="glass_south"]
+shader = ExtResource("night")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/glass = Vector3(0.05, 0.06, 0.09)
+
+[sub_resource type="ShaderMaterial" id="glass_west"]
+shader = ExtResource("night")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/glass = Vector3(0.17, 0.18, 0.21)
+shader_parameter/broken = true
+
+[sub_resource type="QuadMesh" id="shaft_sheet"]
+size = Vector2(1, 3.392)
+
+[sub_resource type="QuadMesh" id="haze_sheet"]
+size = Vector2(7, 0.9)
+
+[sub_resource type="PlaneMesh" id="web_small"]
+size = Vector2(0.34, 0.34)
+subdivide_width = 5
+subdivide_depth = 5
+orientation = 2
 
 [node name="Landmarks" type="Node3D"]
 
 [node name="Room" parent="." instance=ExtResource("room")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, -1)
+
+[node name="ChapelNorth" parent="Room/wall_n"]
+surface_material_override/1 = SubResource("glass")
+
+[node name="ChapelEast" parent="Room/wall_e"]
+surface_material_override/1 = SubResource("glass")
+
+[node name="ChapelSouth" parent="Room/wall_s"]
+surface_material_override/1 = SubResource("glass_south")
+
+[node name="ChapelWest" parent="Room/wall_w"]
+surface_material_override/1 = SubResource("glass_west")
+
+[node name="ChapelAltar" parent="Room/Things"]
+surface_material_override/0 = ExtResource("m_cloth")
+surface_material_override/1 = ExtResource("m_flame")
+
+[node name="ChapelIvy" parent="Room/wall_w"]
+surface_material_override/0 = ExtResource("m_ivy")
+
+[node name="ChapelLamp" parent="Room/Lamps"]
+surface_material_override/1 = ExtResource("m_flame")
+
+[node name="ChapelCandles" parent="Room/Lamps"]
+surface_material_override/1 = ExtResource("m_flame")
+
+[node name="ChapelStand" parent="Room/Lamps"]
+surface_material_override/1 = ExtResource("m_flame")
+
+[node name="HouseEWall" type="MeshInstance3D" parent="Room/wall_w"]
+mesh = ExtResource("house_e")
+
+[node name="BeamEndsNorth" type="MeshInstance3D" parent="Room/wall_n"]
+mesh = ExtResource("ends_n")
+
+[node name="BeamEndsWest" type="MeshInstance3D" parent="Room/wall_w"]
+mesh = ExtResource("ends_w")
+
+[node name="BeamEndsEast" type="MeshInstance3D" parent="Room/wall_e"]
+mesh = ExtResource("ends_e")
+
+[node name="GlassNear" parent="Room/Lights"]
+visible = false
+
+[node name="GlassMiddle" parent="Room/Lights"]
+visible = false
+
+[node name="BoardDay" parent="Room/Lights"]
+light_color = Color(0.66, 0.74, 0.88, 1)
+light_cull_mask = 4294443007
+light_energy = 1.3
+
+[node name="DoorDay" parent="Room/Lights"]
+light_color = Color(0.66, 0.74, 0.88, 1)
+light_cull_mask = 4294443007
+light_energy = 0.25
+
+[node name="Fill" parent="Room/Lights"]
+light_color = Color(0.7, 0.74, 0.84, 1)
+light_energy = 0.4
+
+[node name="AltarLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
+light_energy = 1.3
+script = ExtResource("c_CandleLight")
+Air = NodePath("../../Air")
+Flames = PackedInt32Array(1, 2, 3)
+GutterShare = 0.3
+
+[node name="StandLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
+light_energy = 0.42
+script = ExtResource("c_CandleLight")
+Air = NodePath("../../Air")
+Flames = PackedInt32Array(0)
+GutterShare = 0.3
+
+[node name="StandLight2" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
+light_energy = 0.36
+script = ExtResource("c_CandleLight")
+Air = NodePath("../../Air")
+Flames = PackedInt32Array(4, 5, 6)
+GutterShare = 0.35
+
+[node name="Above" type="Node3D" parent="Room"]
+
+[node name="LampAbove" type="OmniLight3D" parent="Room/Above"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.3, 4.3, 3)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 1.6
+light_specular = 0.0
+shadow_enabled = true
+omni_range = 3.2
+script = ExtResource("flicker")
+EnergySwing = 0.05
+GutterDepth = 0.06
+
+[node name="LampBeam" type="SpotLight3D" parent="Room/Above"]
+light_cull_mask = 4294443007
+transform = Transform3D(0.76259, 0.50204, -0.40794, -0, 0.63063, 0.77609, 0.64688, -0.59183, 0.48091, 0.40285, 3.9385, 3.2128)
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 5.0
+light_specular = 0.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 12.0
+
+[node name="OnPeople" type="OmniLight3D" parent="Room/Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.2, 3.6)
+light_color = Color(0.7, 0.78, 0.92, 1)
+light_energy = 0.6
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 5.5
+
+[node name="Shaft" type="MeshInstance3D" parent="Room/Above"]
+transform = Transform3D(0.92013, -0.36265, 0.14779, 0.39161, 0.85209, -0.34725, 0, 0.3774, 0.92605, 1.385, 1.795, 2.14)
+material_override = ExtResource("m_lamp_shaft_turning")
+cast_shadow = 0
+extra_cull_margin = 1.0
+mesh = SubResource("shaft_sheet")
+
+[node name="Air" type="Node3D" parent="Room"]
+script = ExtResource("c_RoomAir")
+DustLooks = Array[ShaderMaterial]([ExtResource("m_dust_beam"), ExtResource("m_dust_room"), ExtResource("m_dust_fall_a"), ExtResource("m_glow_motes")])
+ShaftLooks = Array[ShaderMaterial]([ExtResource("m_lamp_shaft_turning")])
+SmokeLooks = Array[ShaderMaterial]([ExtResource("m_smoke")])
+HazeLooks = Array[ShaderMaterial]([ExtResource("m_haze_turning")])
+StirredLooks = Array[ShaderMaterial]([ExtResource("m_flame"), ExtResource("m_cloth"), ExtResource("m_ivy"), ExtResource("m_cobweb_small")])
+
+[node name="Walker" type="Node" parent="Room/Air" node_paths=PackedStringArray("Air", "BeamLights", "BoardsGoWith")]
+script = ExtResource("c_LampWalker")
+Air = NodePath("..")
+BeamLooks = Array[ShaderMaterial]([ExtResource("m_lamp_shaft_turning"), ExtResource("m_dust_beam"), ExtResource("m_dust_fall_a")])
+BeamLights = [NodePath("../../Above/LampBeam")]
+BeamGroup = &"chapel_beam"
+BoardsGoWith = NodePath("../../Walls/Cut_wall_w")
+BeamFrom = Vector3(0.77, 3.24, 2.78)
+Falls = Array[ShaderMaterial]([ExtResource("m_dust_fall_a")])
+FallX = PackedFloat32Array(0.98)
+
+[node name="DustInBeam" parent="Room/Air" instance=ExtResource("s_dust_in_beam")]
+transform = Transform3D(0.72105, 0.5904, -0.36265, 0, 0.5234, 0.85209, 0.69288, -0.6144, 0.3774, 1.385, 1.795, 2.14)
+
+[node name="DustInRoom" parent="Room/Air" instance=ExtResource("s_dust_in_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 2.75)
+
+[node name="DustFallA" parent="Room/Air" instance=ExtResource("s_dust_fall_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 2.95, 2.45)
+
+[node name="GlowMotes" parent="Room/Air" instance=ExtResource("s_glow_motes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.58, 0.78)
+
+[node name="SmokeStand" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.31, 0.82)
+instance_shader_parameters/flame = 0.0
+
+[node name="SmokeLeft" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.1, 0.86)
+instance_shader_parameters/flame = 1.0
+
+[node name="SmokeRight" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.05, 0.86)
+instance_shader_parameters/flame = 2.0
+
+[node name="SmokeBowl" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.012, 1.027, 0.95)
+instance_shader_parameters/flame = 3.0
+instance_shader_parameters/share = 0.6
+
+[node name="SmokeLowA" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.07, 0.58, 0.32)
+instance_shader_parameters/flame = 4.0
+instance_shader_parameters/share = 0.7
+
+[node name="SmokeLowB" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0.55, 0.26)
+instance_shader_parameters/flame = 5.0
+instance_shader_parameters/share = 0.7
+
+[node name="SmokeLowC" parent="Room/Air" instance=ExtResource("s_smoke_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.52, 0.6, 0.25)
+instance_shader_parameters/flame = 6.0
+instance_shader_parameters/share = 0.7
+
+[node name="Moth" parent="Room/Air" node_paths=PackedStringArray("Air") instance=ExtResource("s_candle_moth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.36, 0.86)
+Air = NodePath("..")
+
+[node name="Haze1" type="MeshInstance3D" parent="Room/Air"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42, 1.3)
+material_override = ExtResource("m_haze_turning")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("haze_sheet")
+
+[node name="Haze2" type="MeshInstance3D" parent="Room/Air"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42, 2.4)
+material_override = ExtResource("m_haze_turning")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("haze_sheet")
+
+[node name="Haze3" type="MeshInstance3D" parent="Room/Air"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42, 3.5)
+material_override = ExtResource("m_haze_turning")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("haze_sheet")
+
+[node name="Haze4" type="MeshInstance3D" parent="Room/Air"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42, 4.6)
+material_override = ExtResource("m_haze_turning")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("haze_sheet")
+
+[node name="Haze5" type="MeshInstance3D" parent="Room/Air"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42, 5.7)
+material_override = ExtResource("m_haze_turning")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("haze_sheet")
+
+[node name="WebBeam" type="MeshInstance3D" parent="Room/wall_e"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58, 2.77, 2.24)
+material_override = ExtResource("m_cobweb_small")
+cast_shadow = 0
+mesh = SubResource("web_small")
+
+[editable path="Room"]

@@ -242,6 +242,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["sandstorm-breath"])
 Animation = &"breath"
+ReleasePixel = Vector2i(180, 53)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_guard"]
@@ -284,6 +285,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(170, 65)
 FootMarginPixels = 4.0
 GroundAnchorX = 105.0
 FacesRight = true

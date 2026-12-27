@@ -277,7 +277,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.5, 6.72)
 mesh = ExtResource("story/tankard")
 
 [node name="Bread" type="MeshInstance3D" parent="Things"]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 6.9, 0.68, 2.3)
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 5.42, 0.68, 2.5)
 mesh = ExtResource("loaf")
 
 [node name="Bowls" type="MeshInstance3D" parent="Things"]

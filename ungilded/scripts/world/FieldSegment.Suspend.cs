@@ -11,7 +11,7 @@ namespace Ungilded.World;
 /// combat scene): <see cref="SuspendAsync"/> notes where the party stands, frees the built floor,
 /// switches the look off (its environment, halo and tint go back) and hides the field;
 /// <see cref="ResumeAsync"/> builds that floor again and puts the party back. The field state stays
-/// in <see cref="State"/> throughout. The party stays frozen while parked, and after resume while
+/// in <see cref="State"/> throughout. A floor that is kept is not freed: it stands idle out of sight, and coming back takes a frame. The party stays frozen while parked, and after resume while
 /// the host still holds it.
 /// </summary>
 public partial class FieldSegment
@@ -24,7 +24,9 @@ public partial class FieldSegment
     /// <summary>True between <see cref="SuspendAsync"/> and <see cref="ResumeAsync"/>.</summary>
     public bool Suspended => _parked != null;
 
-    public async Task SuspendAsync()
+    private bool _keptFloor;
+
+    public async Task SuspendAsync(bool keep = false)
     {
         if (_parked != null) return;
         BeginMove();
@@ -32,7 +34,9 @@ public partial class FieldSegment
         var tile = GridSpace.WorldToGrid(at);
         _parked = new ParkedParty(CurrentFloor, tile, ParkedFacing(tile));
         Walker?.SetCollisionEnabled(false);
-        TearDownFloor();
+        _keptFloor = keep;
+        if (keep) ProcessMode = ProcessModeEnum.Disabled;
+        else TearDownFloor();
         Stage.SetLookActive(false);
         Camera.Camera.Current = false;
         Visible = false;
@@ -46,8 +50,12 @@ public partial class FieldSegment
         _parked = null;
         Visible = true;
         SetProcess(true);
-        if (MadeRooms != null) PlanWorld();
-        BuildFloor(parked.Floor);
+        if (_keptFloor) TakeBackFloor();
+        else
+        {
+            if (MadeRooms != null) PlanWorld();
+            BuildFloor(parked.Floor);
+        }
         Walker?.SetCollisionEnabled(true);
 
         var at = new Vector3(parked.Tile.x + 0.5f, 0f, parked.Tile.y + 0.5f);
@@ -58,6 +66,22 @@ public partial class FieldSegment
         Camera.SnapToFollowTarget();
         EndMove();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    /// <summary>Bring the kept floor back as a new build would leave it: in its own look, without whoever has played their beat.</summary>
+    private void TakeBackFloor()
+    {
+        _keptFloor = false;
+        ProcessMode = ProcessModeEnum.Inherit;
+        Stage.TakeBack();
+        ApplyDim();
+        ApplyLitRect(LitRect);
+        if (FloorLook() is { Length: > 0 } look) Stage.BlendLook(look, 0f);
+        foreach (var figure in _figures.Where(f => IsInstanceValid(f) && _screens.Keys.Any(id => BeatPlayed(id, f.Beat))).ToList())
+        {
+            _figures.Remove(figure);
+            figure.QueueFree();
+        }
     }
 
     /// <summary>The way the party faced when parked: the walker's last facing, else the inward

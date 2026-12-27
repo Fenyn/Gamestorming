@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living/stirred_solid.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_chapel.res" id="atlas"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/hangs = Vector2(3.1, 0.3)
+shader_parameter/stir = Vector2(0.024, 0.04)
+shader_parameter/folds = 7

@@ -207,6 +207,7 @@ ImpactFrame = 4
 script = ExtResource("clip_script")
 Keys = Array[String](["regal-shriek"])
 Animation = &"shout"
+ReleasePixel = Vector2i(138, 80)
 ImpactFrame = 2
 LeftPixels = 60
 
@@ -242,6 +243,7 @@ AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(131, 32)
 FootMarginPixels = 4.0
 GroundAnchorX = 77.0
 FacesRight = true

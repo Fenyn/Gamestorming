@@ -46,6 +46,7 @@ public partial class FieldSegment
         _swaps.AddRange(OnMaps<StepSwap>(StepSwap.Group).Select(found => found.Node));
         _things.AddRange(OnMaps<StepThing>(StepThing.Group).Select(found => found.Node));
         _marks.AddRange(OnMaps<TalkMark>(TalkMark.Group).Select(found => found.Node));
+        WireClipThings();
         ShowSwaps();
         RunMoment(atOnce: true);
     }
@@ -58,7 +59,7 @@ public partial class FieldSegment
             return;
         }
         if (person.Talks.Length == 0) person.Talks = TalksOf(person.Name);
-        person.Settle(at => Ground.HeightAt(at), Figures, () => Blocked || _moment != null);
+        person.Settle(at => Ground.HeightAt(at), Figures, HasRoom, () => Blocked || _moment != null);
         person.MoveOn(State, atOnce: true);
         if (person.Actor is { } actor)
         {
@@ -73,6 +74,17 @@ public partial class FieldSegment
         reach.LeaderStanding += OnStanding;
         _people[reach] = person;
         _spots.Add(reach);
+    }
+
+    /// <summary>Chest height, over kerbs and under signs.</summary>
+    private const float RoomRayHeight = 0.9f;
+
+    /// <summary>True when the floor from one place to the other is whole and nothing solid stands on it.</summary>
+    private bool HasRoom(Vector3 from, Vector3 to)
+    {
+        if (Walker == null || !ClearFloor(from, to)) return false;
+        var up = Vector3.Up * RoomRayHeight;
+        return GetWorld3D().DirectSpaceState.IntersectRay(PhysicsRayQueryParameters3D.Create(from + up, to + up, Walker.CollisionMask)).Count == 0;
     }
 
     private TalkEntry[] TalksOf(string name)
@@ -140,6 +152,8 @@ public partial class FieldSegment
         if (trigger != TalkTrigger) return;
         await WaitForSpeaker();
         if (!IsInstanceValid(this) || !IsInsideTree()) return;
+        await MeetAsync();
+        if (!IsInstanceValid(this) || !IsInsideTree()) return;
         if (_talk?.Person is TurnBack back) OpenView(back);
         await StandBesideAsync();
     }
@@ -178,6 +192,8 @@ public partial class FieldSegment
     {
         CloseView();
         _runs.Clear();
+        _pictureWaits.Clear();
+        RestClipThings();
         foreach (var person in _people.Values.Where(IsInstanceValid)) person.TalkOver();
         _talk = null;
         // Before anyone sets out for home from the place where the moment wants them.

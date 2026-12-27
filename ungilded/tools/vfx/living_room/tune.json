@@ -1,0 +1,122 @@
+{
+ "counts": {
+  "beam": 1500,
+  "room": 800,
+  "near": 30,
+  "fall": 16
+ },
+ "dust_beam": {
+  "size": [
+   0.0075,
+   0.0125
+  ],
+  "beam_share": 1.0,
+  "lamp_share": 0.0,
+  "settle": 0.001,
+  "turning": 0.15,
+  "patchy": 0.85,
+  "patch_size": 0.5,
+  "glints": 0.08
+ },
+ "dust_room": {
+  "size": [
+   0.0075,
+   0.012
+  ],
+  "beam_share": 0.0,
+  "lamp_share": 1.0,
+  "settle": 0.001,
+  "turning": 0.2,
+  "patchy": 0.5,
+  "patch_size": 0.9,
+  "glints": 0.05,
+  "own": [
+   0.2,
+   0.19,
+   0.18
+  ]
+ },
+ "dust_near": {
+  "size": [
+   0.006,
+   0.013
+  ],
+  "beam_share": 0.0,
+  "lamp_share": 0.0,
+  "settle": 0.001,
+  "turning": 0.06,
+  "patchy": 0.3,
+  "patch_size": 0.6,
+  "glints": 0.0,
+  "own": [
+   0.4,
+   0.35,
+   0.29
+  ],
+  "hurry": 0.25
+ },
+ "fall_a": {
+  "gap": 0.06,
+  "beam_share": 0.42,
+  "lamp_share": 1.1,
+  "size": [
+   0.0048,
+   0.0095
+  ]
+ },
+ "fall_b": {
+  "gap": 0.05,
+  "beam_share": 0.7,
+  "lamp_share": 1.1,
+  "size": [
+   0.0048,
+   0.0095
+  ]
+ },
+ "fall_c": {
+  "gap": 0.12,
+  "beam_share": 0.7,
+  "lamp_share": 1.1,
+  "size": [
+   0.0048,
+   0.0095
+  ]
+ },
+ "glow_motes": {
+  "rise": 0.5,
+  "seconds": 20,
+  "size": 0.009
+ },
+ "shaft": [
+  0.34,
+  0.23,
+  0.13
+ ],
+ "smoke": {
+  "sheet": [
+   0.6,
+   0.85
+  ],
+  "cell_size": 0.0115,
+  "climb": 0.17
+ },
+ "haze": 0.05,
+ "cloth": 0.075,
+ "ivy": 0.04,
+ "web": 0.4,
+ "plume_a": [
+  0.18,
+  0.141,
+  0.102
+ ],
+ "plume_b": [
+  0.102,
+  0.081,
+  0.06
+ ],
+ "plume_c": [
+  0.072,
+  0.054,
+  0.036
+ ]
+}

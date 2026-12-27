@@ -17,13 +17,19 @@ public partial class BlackCut : CanvasLayer
     /// <summary>Seconds of black from the first frame to the start of the return.</summary>
     [Export] public float BlackSeconds { get; set; } = 2.4f;
 
+    /// <summary>The music and the sounds of the place stop with the blow.</summary>
+    [Export] public bool Hushes { get; set; } = true;
+
+    /// <summary>What a cut on the walkable field moves to where the blow lands. Null: the effect has its own place.</summary>
+    [Export] public Node2D? Mark { get; set; }
+
     /// <summary>Seconds the view takes to come back.</summary>
     [Export] public float LiftSeconds { get; set; } = 1.4f;
 
     /// <summary>Play the effect and wait out the black.</summary>
     public async Task Strike()
     {
-        Audio.SoundBoard.Instance?.Hush();
+        if (Hushes) Audio.SoundBoard.Instance?.Hush();
         Anim.Play(StrikeAnimation);
         await ToSignal(GetTree().CreateTimer(BlackSeconds), SceneTreeTimer.SignalName.Timeout);
     }

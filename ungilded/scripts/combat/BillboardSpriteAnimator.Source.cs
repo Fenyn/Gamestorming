@@ -1,0 +1,28 @@
+using Godot;
+using Ungilded.Data;
+
+namespace Ungilded.Combat;
+
+/// <summary>Where on the drawn body a breath, a shout or a spell leaves it.</summary>
+public partial class BillboardSpriteAnimator
+{
+    /// <summary>Metres the point stands in front of the picture, so the body does not hide what starts there.</summary>
+    private const float SourceClearance = 0.12f;
+
+    /// <summary>World point of the mouth, or of the casting hand, in the frame on screen. An ability's own clip names its own
+    /// point. Null when the art marks none.</summary>
+    public Vector3? SourcePoint(bool mouth)
+    {
+        if (_isHero || Lying != LyingPose.None || _enemyDefinition is not { } art || ResolveCamera() is not { } camera) return null;
+        StringName shown = _enemyAnimation.Animation;
+        Vector2I pixel;
+        if (_enemyActing && _actionClip is { } clip && clip.ReleasePixel != Vector2I.Zero && clip.Animation == shown) pixel = clip.ReleasePixel;
+        else
+        {
+            pixel = mouth ? art.MouthPixel : shown == art.IdleAnimation && art.CastPixel != Vector2I.Zero ? art.CastPixel : HandPixel ?? art.CastPixel;
+            if (pixel == Vector2I.Zero) return null;
+            pixel.X += art.LeftPixels(shown);
+        }
+        return PixelPoint(pixel) is { } point ? point + (camera.GlobalPosition - point).Normalized() * SourceClearance : null;
+    }
+}

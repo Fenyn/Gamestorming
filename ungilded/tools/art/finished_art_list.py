@@ -172,7 +172,7 @@ OURS = (
     r"sprites/npcs/(glowing_woman|one_armed|garrison_(captain|(falchion|halberd|axe)(_2)?))/.+",
     r"sprites/npcs/(father|father_dead|mother|magistrate|cleric|stranger|friend_captive|player_bound|player_chained)/.+",
     r"sprites/npcs/(kiss|hug_cleric|hug_player|dungeon_merchant|dungeon_trainer)/.+",
-    r"sprites/npcs/(bite|tie|shove_in|lead_off|hold_back|hold_mother|hold_player|mother_player|help_up|court_clerk|townsfolk_[123])/.+",
+    r"sprites/npcs/(bite|tie|shove_in|lead_off|hold_back|hold_mother|hold_player|hold_player_rope|hold_player_irons|mother_player|help_up|kneel_rope|kneel_watch|hand_over|court_clerk|townsfolk_[123])/.+",
     r"sprites/npcs/ward_(beggar|blind|carrier|child|coalman|cooper|cooper_helper|foundry_[12]|girl|goodwife|idler)/.+",
     r"sprites/npcs/ward_(laundress|oven_woman|porter|raker|sick|stallholder|tanner|washer)/.+",
     r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|rabbit)/.+",  # shy animals, drawn by our scripts

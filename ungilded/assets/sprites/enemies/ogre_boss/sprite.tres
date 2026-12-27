@@ -158,6 +158,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["bellowing-command"])
 Animation = &"order"
+ReleasePixel = Vector2i(122, 83)
 ImpactFrame = 2
 
 [resource]
@@ -170,6 +171,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(110, 85)
 FootMarginPixels = 6.0
 GroundAnchorX = 88.0
 FacesRight = true

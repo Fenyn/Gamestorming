@@ -1146,6 +1146,8 @@ _data = {
 
 [node name="FeatDevastatingBlast" type="Node3D" unique_id=1606908035 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_os201")
+Source = Vector3(0, 1.1, -2.65)
+Reach = 6
 Family = "feat-devastating-blast"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Dark"), NodePath("Effect/Rush"), NodePath("Effect/Ash")])

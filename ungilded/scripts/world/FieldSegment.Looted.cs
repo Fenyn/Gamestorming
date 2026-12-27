@@ -30,8 +30,13 @@ public partial class FieldSegment
 
     private void OpenChest(StorySpot spot)
     {
-        // The chest stands on the spot's first tile; the spot may reach over the tile before it.
+        Stage.Look?.Dressing?.OpenChest(ChestTile(spot));
+    }
+
+    /// <summary>The chest stands on the spot's first tile; the spot may reach over the tile before it.</summary>
+    private Vector2I ChestTile(StorySpot spot)
+    {
         var tile = Plan.Merged(Plan.Global(spot.ScreenId, Plan.Screens[spot.ScreenId].Spots.First(s => s.Id == spot.Id).Tile));
-        Stage.Look?.Dressing?.OpenChest(new Vector2I(tile.x, tile.y));
+        return new Vector2I(tile.x, tile.y);
     }
 }

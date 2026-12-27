@@ -158,6 +158,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["sirocco-breath"])
 Animation = &"sneeze"
+ReleasePixel = Vector2i(62, 53)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_walk"]
@@ -177,6 +178,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0165
+MouthPixel = Vector2i(51, 45)
+CastPixel = Vector2i(51, 45)
 FootMarginPixels = 4.0
 GroundAnchorX = 33.0
 FacesRight = true

@@ -4,7 +4,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/tavern_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]
-[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkMark.cs" id="talk_mark"]
+[ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]
 [ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="swap"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/mother/sprite.tres" id="who_mother"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/townsfolk_2/sprite.tres" id="who_townsfolk_2"]
@@ -40,13 +41,41 @@ Facing = Vector2(-1, 0)
 
 [node name="Things" type="Node3D" parent="."]
 
-; The foot of the ladder. The Mother speaks as the Player comes down.
-[node name="ward_1" parent="Things" instance=ExtResource("thing")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
-ReachSize = Vector3(2.6, 1, 2.6)
+; Where the Player stands before the Mother, and where they take the loaf off the bar.
+[node name="MotherSide" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 5.55)
+script = ExtResource("talk_mark")
+MarkId = &"mother_side"
+Facing = Vector2(-1, 1)
+
+[node name="LoafMark" type="Marker3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.12)
+script = ExtResource("talk_mark")
+MarkId = &"bar_loaf"
+Facing = Vector2(0, -1)
 
 ; The loaf on the bar goes with the Player.
 [node name="Loaf" type="Node3D" parent="Things" node_paths=PackedStringArray("Before")]
 script = ExtResource("swap")
 Step = "ward_1_mother"
 Before = [NodePath("../../Room/Things/Bread")]
+
+; Every way out is shut until the Mother has spoken. Trying one starts her talk.
+[node name="doorA" type="Node" parent="."]
+script = ExtResource("hours")
+Exit = "A"
+OpensAfter = "ward_1_mother"
+Calls = &"mother"
+
+[node name="doorB" type="Node" parent="."]
+script = ExtResource("hours")
+Exit = "B"
+OpensAfter = "ward_1_mother"
+Calls = &"mother"
+
+[node name="doorC" type="Node" parent="."]
+script = ExtResource("hours")
+Exit = "C"
+OpensAfter = "ward_1_mother"
+Calls = &"mother"
+

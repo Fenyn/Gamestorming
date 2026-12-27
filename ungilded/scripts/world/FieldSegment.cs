@@ -168,8 +168,12 @@ public partial class FieldSegment : Node3D
     {
         KeepOpenLantern();
         KeepRuns();
+        KeepPictureWaits(delta);
+        KeepFeet(delta);
+        PassDay(delta);
         if (_leader == null) return;
         KeepTints();
+        if (!_moving) LookAtTalk();
         if (_moving)
         {
             // Behind the black after a door, so that nothing fades once the picture is back.
@@ -188,7 +192,6 @@ public partial class FieldSegment : Node3D
         ReportNearRoamer();
         DrainSeenFloods();
         if (!Blocked) CueStanding();
-        KeepCueClear();
     }
 
     /// <summary>Where the party stands, for the cutaway to keep in view: the leader, the walker and
@@ -266,6 +269,7 @@ public partial class FieldSegment : Node3D
         Stage.FieldBareTiles = BareTiles();
         Stage.Neighbours = Neighbours();
         Stage.LookId = FloorLook();
+        OpenDay();
         yield return null;
         foreach (var step in Stage.BuildSteps(render, Biome(), layout.Width, layout.Height, made || OpenAir.Is(Biome()) ? null : new HaloPlan { GroundFromEdge = true }))
             yield return step;

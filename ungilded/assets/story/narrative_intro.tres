@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/story/crawl/crawl_gates.tscn" id="c_gates"]
 [ext_resource type="PackedScene" path="res://scenes/story/crawl/crawl_cage.tscn" id="c_cage"]
 [ext_resource type="PackedScene" path="res://scenes/story/crawl/crawl_slum.tscn" id="c_slum"]
+[ext_resource type="PackedScene" path="res://scenes/story/crawl/crawl_sewer.tscn" id="c_sewer"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
 [ext_resource type="Script" path="res://scripts/story/cutscene/ShotCue.cs" id="4_shot"]
 
@@ -64,6 +65,7 @@ Scenery = ExtResource("c_slum")
 script = ExtResource("2_line")
 Text = "In the lightless depths of the Capital's sewers, two young explorers shall soon stumble upon a secret that will stir the embers of their dying kingdom and alter the tapestry of fate forever."
 IsNarration = true
+Scenery = ExtResource("c_sewer")
 RevealsSet = true
 StageCues = Array[ExtResource("3_cue")]([SubResource("shot_tunnel_from"), SubResource("shot_tunnel_to")])
 

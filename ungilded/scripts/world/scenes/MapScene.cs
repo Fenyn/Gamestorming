@@ -19,6 +19,9 @@ public partial class MapScene : Node3D
     /// <summary>Seconds the black stays on the opening while everyone takes their pose and the camera settles.</summary>
     [Export] public float OpeningSeconds { get; set; } = 1f;
 
+    /// <summary>Seconds the camera takes from the last picture of the fight before the scene to the scene's own, where no black lies between them.</summary>
+    [Export] public float JoinSeconds { get; set; } = 1.1f;
+
     /// <summary>Seconds of the closing step before the screen fades.</summary>
     [Export] public float ClosingSeconds { get; set; } = 3f;
 
@@ -27,6 +30,13 @@ public partial class MapScene : Node3D
 
     /// <summary>For a hero with a clip of the fall: metres forward in each of its pictures, so that the feet stand still.</summary>
     [Export] public float[] FallSteps { get; set; } = { 0f, 0.04f, 0.08f, 0.14f, 0.18f, 0.24f, 0.28f, 0.34f, 0.38f, 0.44f, 0.5f, 0.54f, 0.6f, 0.66f, 0.7f, 0.76f, 0.78f, 0.82f };
+
+    /// <summary>Metres forward in each picture of the crawl, so that the planted hand stands still.</summary>
+    [Export] public float[] CrawlSteps { get; set; } = { 0f, 0f, 0f, 0f, 0.04f, 0.08f, 0.14f, 0.22f, 0.24f };
+
+    /// <summary>For <see cref="SceneAct.ClearPlants"/>: metres towards the camera, and how tall a plant of the map may be to go.</summary>
+    [Export] public float PlantsBefore { get; set; } = 2.6f;
+    [Export] public float PlantsTall { get; set; } = 1f;
 
     [Export] public PackedScene? HitFx { get; set; }
     [Export] public float HitFxScale { get; set; } = 0.8f;

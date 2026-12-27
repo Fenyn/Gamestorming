@@ -71,12 +71,14 @@ public partial class FieldSegment
     /// away what the heroes hold.</summary>
     public void ReleaseDialogue()
     {
+        _talkView = _closeTalk = false;
         if (_scene != null) return;
         foreach (var hero in new[] { ActorOf(Walker), ActorOf(Companion) })
             if (hero != null && !HeldInMoment(hero.Sprite.HeldPose)) hero.Sprite.HeldPose = "";
         if (PartyHp is { } rows) rows.Quiet = false;
         Camera.ReleaseHold();
         Camera.ReleaseDialogue();
+        HardenCamera(SoftBlendSeconds);
         ContactCut.Clear();
     }
 
@@ -105,6 +107,7 @@ public partial class FieldSegment
     {
         foreach (var roamer in _roamers) roamer.Actor?.Freeze(true);
         foreach (var pack in _packs) pack.Freeze();
+        foreach (var figure in LiveFigures.Where(f => f.Present && f.FightPlace >= 0)) figure.Actor?.Freeze(true);
         GD.Print($"[FieldSegment] contact at {point}");
         ContactStarted?.Invoke(point);
         ContactCut.Play(Camera.Camera, point, ContactFlashAlpha, ContactFlashSeconds, ContactPushSeconds);

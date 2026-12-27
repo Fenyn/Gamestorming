@@ -1263,6 +1263,8 @@ _data = {
 
 [node name="FeatEyeBeams" type="Node3D" unique_id=366160989 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_fhys7")
+Source = Vector3(0, 1.05, 0.1)
+Reach = 3
 Family = "feat-eye-beams"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/EvenSeared0/Lick0"), NodePath("Effect/EvenSeared1/Lick1"), NodePath("Effect/EvenSeared2/Lick2"), NodePath("Effect/EvenSeared3/Lick3"), NodePath("Effect/EvenSeared4/Lick4"), NodePath("Effect/EvenSeared5/Lick5")])

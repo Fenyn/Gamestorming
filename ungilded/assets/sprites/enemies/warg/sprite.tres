@@ -188,6 +188,7 @@ AttackImpactFrame = 2
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.0146
+MouthPixel = Vector2i(102, 37)
 FootMarginPixels = 4.0
 GroundAnchorX = 53.0
 FacesRight = true

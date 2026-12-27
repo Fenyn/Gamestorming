@@ -27,6 +27,9 @@ public partial class StageCue : Resource
     /// <summary>True for a moment that is over by the next line: a line skipped before the cue starts leaves it out.</summary>
     public virtual bool Passing => false;
 
+    /// <summary>True for a cue that swings the camera on the field. A talk with one closes in from its first line.</summary>
+    public virtual bool SetsView => false;
+
     /// <summary>The actors the cue moves or poses. They finish what an earlier line left them before it plays.</summary>
     public virtual IEnumerable<StringName> People => [];
 

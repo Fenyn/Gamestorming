@@ -79,6 +79,7 @@ public partial class StockSpellFx : OneShotFx
         if (GroundAnchor != null)
             GroundAnchor.Transform = Effect.Transform.AffineInverse() * new Transform3D(
                 new Basis(Vector3.Up, CastYaw).Scaled(Vector3.One * SourceScale * FxScale), GroundPosition - Position);
+        StartAtOrigin();
         foreach (var path in Lights) GetNode<Light3D>(path).LightEnergy *= Power;
         foreach (var path in Emitters)
         {

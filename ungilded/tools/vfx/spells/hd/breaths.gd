@@ -52,7 +52,7 @@ static func avalanche(k: Kit, m: Dictionary, look: Dictionary) -> void:
 		k.curve(ball, "position", [[0, mouth], [start, mouth, 0.8], [land, first], [land + 0.09, first.lerp(second, 0.5) + Vector3.UP * (0.55 + big * 0.5), 1.6], [land + 0.2, second], [rest - 0.05, second.lerp(stop, 0.7) + Vector3.UP * 0.14], [rest, stop]])
 		var turns: float = run * along / big
 		k.curve(ball, "rotation", [[start, Vector3.ZERO], [rest, Vector3(minf(turns, 14.0), across * 2.0, random.randf_range(-2.5, 2.5))]])
-		k.curve(ball, "scale", [[0, Styles.HIDDEN], [start, Styles.HIDDEN], [start + 0.05, Vector3.ONE]])
+		k.curve(ball, "scale", [[0, Styles.HIDDEN], [start - 0.01, Styles.HIDDEN], [start, Vector3.ONE * 0.05], [lerpf(start, land, 0.45), Vector3.ONE * 0.14], [land, Vector3.ONE]])
 		k.param(ball, "dissolve", [[0, 0.0], [1.45, 0.0], [1.9, 1.05]])
 	var dust: ShaderMaterial = smoke(k, Color(0.2, 0.15, 0.12), Color(0.8, 0.68, 0.53), 0.72)
 	k.emit("Bank", 40, 0.02, 0.8, Vector2(0.9, 1.7), dust, {"radius": 0.3, "offset": mouth - Vector3(0, 0.5, 0), "direction": Vector3(0, -0.02, 1), "spread": 34.0, "flatness": 0.7, "speed": Vector2(0.9, 1.9) * run, "damping": Vector2(0.8, 1.3) * run, "burst": 0.5, "scale": [[0, 0.2], [0.4, 1.0], [1, 1.4]]})

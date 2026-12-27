@@ -235,6 +235,8 @@ _data = {
 
 [node name="FeatBasiliskPetrifyingGaze" type="Node3D" unique_id=34838724 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_qi7wf")
+Source = Vector3(0, 1.4, 0)
+Reach = 4.6
 Family = "feat-basilisk-petrifying-gaze"
 Effect = NodePath("Effect")
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])

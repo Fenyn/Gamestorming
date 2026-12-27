@@ -444,6 +444,8 @@ _data = {
 
 [node name="HauntingHymn" type="Node3D" unique_id=762002420 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_w15yw")
+Source = Vector3(0, 0.75, -1.5)
+Reach = 3
 Family = "haunting-hymn"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Stream"), NodePath("Effect/Rush"), NodePath("Effect/Shed")])

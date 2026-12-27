@@ -140,6 +140,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["constrict", "drink-blood"])
 Animation = &"squeeze"
+ReleasePixel = Vector2i(69, 49)
 ImpactFrame = 1
 
 [resource]
@@ -154,6 +155,7 @@ AttackImpactFrame = 3
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02
+MouthPixel = Vector2i(59, 44)
 FootMarginPixels = 6.0
 GroundAnchorX = 29.0
 FacesRight = true

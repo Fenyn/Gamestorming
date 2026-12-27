@@ -136,6 +136,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["generals-cry"])
 Animation = &"cry"
+ReleasePixel = Vector2i(91, 69)
 ImpactFrame = 2
 
 [resource]
@@ -148,6 +149,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(90, 73)
 FootMarginPixels = 6.0
 GroundAnchorX = 80.0
 FacesRight = true

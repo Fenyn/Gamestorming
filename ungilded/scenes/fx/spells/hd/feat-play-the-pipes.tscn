@@ -4878,6 +4878,8 @@ _data = {
 
 [node name="FeatPlayThePipes" type="Node3D" unique_id=1350422361 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_2np15")
+Source = Vector3(0, 1.2, 0)
+Reach = 12.5
 Family = "feat-play-the-pipes"
 Effect = NodePath("Effect")
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])

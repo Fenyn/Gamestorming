@@ -12,6 +12,7 @@
 !/fx/acid_splash/
 !/fx/death_dust/
 !/fx/flask_throw/
+!/fx/living/
 !/fx/spider_net/
 !/fx/thrown/
 !/fx/treat_wounds/
@@ -102,6 +103,11 @@
 !/sprites/npcs/
 /sprites/npcs/*
 !/sprites/npcs/glowing_woman/
+!/sprites/npcs/hand_over/
+!/sprites/npcs/kneel_watch/
+!/sprites/npcs/kneel_rope/
+!/sprites/npcs/hold_player_irons/
+!/sprites/npcs/hold_player_rope/
 !/sprites/npcs/ward_oven_woman/
 !/sprites/npcs/ward_idler/
 !/sprites/npcs/ward_coalman/

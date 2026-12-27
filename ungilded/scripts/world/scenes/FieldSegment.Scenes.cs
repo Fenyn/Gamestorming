@@ -31,7 +31,22 @@ public partial class FieldSegment
         _fought.Add(beat);
     }
 
-    /// <summary>Set the scene of <paramref name="beat"/> while the screen is black. False when the map has none.</summary>
+    /// <summary>Where each one of <paramref name="beat"/>'s talk stands who has a <see cref="FieldFigure.FightPlace"/>, in metres on the map.</summary>
+    public IReadOnlyDictionary<int, (float X, float Z)> FightPlaces(string beat)
+    {
+        var places = new Dictionary<int, (float X, float Z)>();
+        if (_scenes.FirstOrDefault(s => IsInstanceValid(s) && s.Beat == beat + AfterFight) is not { } map) return places;
+        foreach (var figure in LiveFigures.Where(f => f.Beat == beat && f.Present && f.FightPlace >= 0))
+        {
+            var at = map.ToLocal(figure.Actor?.GlobalPosition ?? figure.GlobalPosition);
+            places[figure.FightPlace] = (at.X, at.Z);
+        }
+        GD.Print("[FieldSegment] fight places " + string.Join(", ", places.Select(p => $"{p.Key}: {p.Value.X:0.0} {p.Value.Z:0.0}")));
+        return places;
+    }
+
+    /// <summary>Set the scene of <paramref name="beat"/> while the screen is black, or while a still of the fight stands over it. False when the map
+    /// has none.</summary>
     private async Task<bool> OpenSceneAsync(string beat)
     {
         string id = _fought.Contains(beat) ? beat + AfterFight : beat;
@@ -42,6 +57,15 @@ public partial class FieldSegment
         // Nothing the Player wears or shows is as pale as the undead.
         ActorOf(Walker)?.Sprite.SetPale(scene.PaleEase * 0.4f, scene.KeyRimShare);
         if (scene.Opening is { } opening) Play(opening);
+        if (_fightEnd?.View is { } view)
+        {
+            var pivot = scene.ToGlobal(new Vector3(view.X, 0f, view.Z));
+            pivot.Y = (Ground?.HeightAt(pivot) ?? pivot.Y) + view.Up;
+            Camera.JoinFrom(new CameraPose(pivot, view.Yaw, view.Pitch, view.Distance), new Vector2(view.ShiftX, view.ShiftY), scene.JoinSeconds);
+            // Its lights and its first pictures are up before the still goes.
+            for (int i = 0; i < 2; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            return true;
+        }
         await ToSignal(GetTree().CreateTimer(scene.OpeningSeconds), SceneTreeTimer.SignalName.Timeout);
         return true;
     }
@@ -70,6 +94,7 @@ public partial class FieldSegment
         _scene = null;
         _voices.Clear();
         _doubles.Clear();
+        _waiting.Clear();
         foreach (var hero in new Node3D?[] { Walker, Companion })
         {
             FinishApproach(hero);
@@ -135,6 +160,16 @@ public partial class FieldSegment
             SoundBoard.Instance?.Play(move.Clip);
             return;
         }
+        if (move.Act == SceneAct.EndFightMusic)
+        {
+            SoundBoard.Instance?.EndCarry(move.Eases);
+            return;
+        }
+        if (move.Act == SceneAct.ClearPlants)
+        {
+            if (_scene is { } bare) ClearPlants(move.GlobalPosition, move.Distance, bare);
+            return;
+        }
         if (move.Act is SceneAct.Show or SceneAct.Clear)
         {
             if (move.Thing is not { } thing) return;
@@ -188,8 +223,14 @@ public partial class FieldSegment
                 break;
             case SceneAct.Pose:
                 Upright(actor.Sprite);
-                actor.Sprite.HoldPose(move.Clip, stays: true, move.EndsOn);
-                ThenHold(actor.Sprite, move);
+                _waiting.Remove(move.Actor);
+                float rest = move.AfterLoop && !actor.Sprite.HeldPose.IsEmpty && actor.Sprite.DrawnClip is { } running ? actor.Sprite.ClipSeconds(running) - actor.Sprite.ClipAt : 0f;
+                if (rest <= 0f) TakePose(actor.Sprite, move);
+                else
+                {
+                    _waiting[move.Actor] = move;
+                    After(rest, () => { if (_waiting.GetValueOrDefault(move.Actor) == move) { _waiting.Remove(move.Actor); TakePose(actor.Sprite, move); } });
+                }
                 break;
             case SceneAct.Rewind:
                 actor.Sprite.RewindPose(move.Clip);
@@ -202,6 +243,9 @@ public partial class FieldSegment
                 if (move.Clip.IsEmpty) actor.Sprite.PlayHurt();
                 else actor.Sprite.HoldPose(move.Clip, stays: true);
                 if (!move.Other.IsEmpty) Struck(person, move);
+                break;
+            case SceneAct.Crawl:
+                Crawl(person, actor.Sprite, move);
                 break;
             case SceneAct.Hide:
                 actor.Visible = false;
@@ -250,6 +294,15 @@ public partial class FieldSegment
             sprite.AnimationSpeed = 1f;
             then(sprite);
         });
+    }
+
+    /// <summary>The pose each person takes next, once the clip now running is over.</summary>
+    private readonly Dictionary<StringName, SceneMove> _waiting = new();
+
+    private void TakePose(BillboardSpriteAnimator sprite, SceneMove move)
+    {
+        sprite.HoldPose(move.Clip, stays: true, move.EndsOn);
+        ThenHold(sprite, move);
     }
 
     private void ThenHold(BillboardSpriteAnimator sprite, SceneMove move)

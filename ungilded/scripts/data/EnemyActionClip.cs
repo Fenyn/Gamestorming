@@ -55,6 +55,7 @@ public partial class EnemyActionClip : Resource
     [Export] public int LeftPixels { get; set; }
     /// <summary>A <see cref="Ungilded.Fx.SpriteThrow"/> that leaves the body on the contact frame.</summary>
     [Export] public PackedScene? Projectile { get; set; }
-    /// <summary>Where it leaves, in pixels of the contact frame.</summary>
+    /// <summary>Where the projectile, breath, shout or gaze of this clip leaves the body, in pixels of the contact frame
+    /// (from the top left, unflipped). Zero uses the body's own mouth or hand.</summary>
     [Export] public Vector2I ReleasePixel { get; set; }
 }

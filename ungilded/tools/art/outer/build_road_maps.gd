@@ -24,11 +24,15 @@ const RUNS := {
 }
 
 
+## "-- walls" builds only the ruined walls.
 func _initialize() -> void:
-	for look in RAMPS:
-		material(look, RAMPS[look])
 	for name: String in RUNS:
 		save("outer_run_" + name, run.bind(RUNS[name], hash(name) % 1000))
+	if "walls" in OS.get_cmdline_user_args():
+		quit()
+		return
+	for look in RAMPS:
+		material(look, RAMPS[look])
 	save("outer_column", column.bind(2.3, 241))
 	save("outer_column_broken", column.bind(1.35, 242))
 	save("outer_rubble", rubble.bind(230))
@@ -145,14 +149,15 @@ func courses(x0: float, x1: float, thick: float, z: float, top: Callable, foot :
 		row += 1
 
 
-## A ruined wall along x, with its middle at the origin. Above the pillar tiles it is thinner.
+## A ruined wall along x, with its middle at the origin. Above the pillar tiles it is thinner. Its foot wraps the tiles:
+## the dark core stands 3 cm outside them and the stones outside that, so no two faces share a plane.
 func run(tops: Array, seed: int) -> void:
 	rnd.seed = seed
 	var half := tops.size() * 0.25
 	var top := func(x: float) -> float: return tops[clampi(int((x + half) * 2.0), 0, tops.size() - 1)]
 	for i in tops.size():
-		block(Vector3(-half + 0.25 + i * 0.5, 0.3, 0), Vector3(0.5, 0.62, 0.98), Basis.IDENTITY, "stone", 0.8, 0.0)
-	courses(-half - 0.02, half + 0.02, 1.04, 0.0, func(x: float): return minf(top.call(x), 0.8))
+		block(Vector3((-half + 0.25 + i * 0.5) * (half + 0.03) / half, 0.33, 0), Vector3(0.5 * (half + 0.03) / half, 0.68, 1.06), Basis.IDENTITY, "stone", 0.8, 0.0)
+	courses(-half - 0.1, half + 0.1, 1.15, 0.0, func(x: float): return minf(top.call(x), 0.8))
 	courses(-half - 0.02, half + 0.02, 0.62, 0.0, top, 0.78)
 
 

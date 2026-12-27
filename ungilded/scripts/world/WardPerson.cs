@@ -9,8 +9,8 @@ namespace Ungilded.World;
 /// <summary>
 /// Someone on a map whom the player can talk to again and again, or with no <see cref="FieldFigure.ActorScene"/> a thing to
 /// look at. Put scenes/world/ward_person.tscn or ward_thing.tscn anywhere in the map's landmark scene; the field finds it by
-/// its group. <see cref="Talks"/> holds the lines. With a <see cref="Path"/> they walk it and wait while the party stands in
-/// their way. The party can walk through them, so they never shut a lane.
+/// its group. <see cref="Talks"/> holds the lines. With a <see cref="Path"/> they walk it and stop only for a talk.
+/// The party can walk through them, so they never shut a lane.
 /// </summary>
 public partial class WardPerson : FieldFigure
 {
@@ -54,8 +54,8 @@ public partial class WardPerson : FieldFigure
     /// <summary>Seconds they stay at each end of the path and at each <see cref="PoseMark"/>, or at every point of a loop without one.</summary>
     [Export] public float PauseSeconds { get; set; } = 2.5f;
 
-    /// <summary>Metres to someone of the party in their way under which they stand still on their path.</summary>
-    [Export] public float StopDistance { get; set; } = 1.3f;
+    /// <summary>Metres they go to one side of their path round someone of the party. 0: they walk on through.</summary>
+    [Export] public float StepsAside { get; set; } = 0.5f;
 
     /// <summary>The step at which they leave their place for good, and the points they walk by. They stay at the last one. A map
     /// entered after that step has them there already.</summary>
@@ -83,21 +83,17 @@ public partial class WardPerson : FieldFigure
     /// <summary>Metres above the floor the key cue floats, or 0 for the field's own height.</summary>
     [Export] public float CueHeight { get; set; }
 
+    /// <summary>What the key does here, for the key cue. Empty: "Talk", or "Look" at a thing.</summary>
+    [Export] public string Verb { get; set; } = "";
+
+    /// <summary>The models the key cue lights up for a thing. Empty: the nearest with its name.</summary>
+    [Export] public GeometryInstance3D[] LitThings { get; set; } = Array.Empty<GeometryInstance3D>();
+
     /// <summary>Metres they are above the floor, for one who lies on a bench.</summary>
     [Export] public float Lift { get; set; }
 
     private readonly record struct Stop(Vector3 At, Vector2 Facing, StringName Clip);
 
-    /// <summary>Metres to someone of the party on any side under which they stand still.</summary>
-    private const float TouchDistance = 0.6f;
-
-    /// <summary>Metres farther off the party must be before they go on, so they do not start and stop by turns.</summary>
-    private const float ClearDistance = 0.3f;
-
-    /// <summary>The cosine of the widest angle off their way at which the party is still in it.</summary>
-    private const float InWayCosine = 0.5f;
-
-    private Func<IEnumerable<Vector3>>? _party;
     private Func<bool>? _allStill;
     private Stop[] _path = Array.Empty<Stop>();
     private bool[] _stays = Array.Empty<bool>();
@@ -107,7 +103,7 @@ public partial class WardPerson : FieldFigure
     private Stop? _pose;
     private int _next, _step = 1, _leg = -1;
     private float _pause;
-    private bool _talking, _walking, _waiting, _moved, _settled = true;
+    private bool _talking, _walking, _moved, _settled = true;
 
     public StorySpot Reach => GetNode<StorySpot>("%Reach");
 
@@ -147,11 +143,12 @@ public partial class WardPerson : FieldFigure
 
     /// <summary>Stand on the built floor and start. The points of the path stay where they are placed now, also under this node.</summary>
     /// <param name="party">Where each of the party stands.</param>
+    /// <param name="room">True when nothing stands on the floor between two places.</param>
     /// <param name="allStill">True while nobody walks their path: in a talk, a scene or a <see cref="WardMoment"/>.</param>
-    public void Settle(Func<Vector3, float> heightAt, Func<IEnumerable<Vector3>> party, Func<bool> allStill)
+    public void Settle(Func<Vector3, float> heightAt, Func<IEnumerable<Vector3>> party, Func<Vector3, Vector3, bool> room, Func<bool> allStill)
     {
         HeightAt = heightAt;
-        (_party, _allStill) = (party, allStill);
+        (_party, _room, _allStill) = (party, room, allStill);
         _path = Path.Select(point => point is PoseMark mark ? new Stop(mark.GlobalPosition, mark.Facing, mark.Clip) : new Stop(point.GlobalPosition, Vector2.Zero, "")).ToArray();
         bool everyPoint = !ThereAndBack && !Path.Any(point => point is PoseMark);
         _stays = Path.Select((point, i) => everyPoint || point is PoseMark || ThereAndBack && (i == 0 || i == Path.Length - 1)).ToArray();
@@ -191,12 +188,17 @@ public partial class WardPerson : FieldFigure
         Arrive(_home);
     }
 
-    public void TalkTo(Vector3 from)
+    private bool _turned;
+
+    /// <summary>Stop and turn to someone at <paramref name="from"/>. One who does not <see cref="TurnsToTalk"/> goes on with their work,
+    /// unless a cue of the talk <paramref name="asks"/> them to turn.</summary>
+    public void TalkTo(Vector3 from, bool asks = false)
     {
         _talking = true;
         if (Actor is not { } actor) return;
         Halt();
-        if (!TurnsToTalk || Seated) return;
+        if (!TurnsToTalk && !asks || Seated) return;
+        _turned = true;
         LeaveWork();
         actor.Face(Plane(from) - Plane(GlobalPosition));
     }
@@ -205,8 +207,10 @@ public partial class WardPerson : FieldFigure
     {
         if (!_talking) return;
         _talking = false;
+        bool turned = _turned;
+        _turned = false;
         if (GoHome()) return;
-        if (Actor == null || !TurnsToTalk || Seated || _walking) return;
+        if (Actor == null || !turned || Seated || _walking) return;
         if (_path.Length == 0 && _leg < 0) Face(_home.Facing);
         if (_pose == null && _path.Length > 0) StandOnPath(_pause > 0f ? _path[Before(_next)].Clip : "");
         else TakeUp(IdleClip);
@@ -245,7 +249,7 @@ public partial class WardPerson : FieldFigure
         }
         if (_talking || _settled) return;
         bool onPath = _pose == null && _path.Length > 0;
-        if (onPath && (_allStill?.Invoke() == true || PartyInWay()))
+        if (onPath && (_allStill?.Invoke() == true))
         {
             Halt();
             return;
@@ -286,21 +290,6 @@ public partial class WardPerson : FieldFigure
     /// <summary>The point they came from on the way to <paramref name="point"/>.</summary>
     private int Before(int point) => (point - _step + _path.Length) % _path.Length;
 
-    /// <summary>True while someone of the party stands close ahead, or touches them. While they pause nobody is in their way.</summary>
-    private bool PartyInWay()
-    {
-        if (_pause > 0f || _party == null) return _waiting = false;
-        var here = Plane(GlobalPosition);
-        var way = (Plane(_path[_next].At) - here).Normalized();
-        float more = _waiting ? ClearDistance : 0f;
-        return _waiting = _party().Any(member =>
-        {
-            var to = Plane(member) - here;
-            float far = to.Length();
-            return far < TouchDistance + more || far < StopDistance + more && to.Dot(way) > far * InWayCosine;
-        });
-    }
-
     private void SetSolid(bool solid)
     {
         if (GetNodeOrNull<CollisionObject3D>("Body") is not { } body) return;
@@ -311,15 +300,17 @@ public partial class WardPerson : FieldFigure
     /// <summary>One step of the walk. True once they are there.</summary>
     private bool StepToward(Vector3 goal, float speed, float delta)
     {
-        var way = Plane(goal) - Plane(GlobalPosition);
+        // The path itself, without what they lean from it.
+        var line = GlobalPosition - Aside(goal, delta, out var aside);
+        var way = Plane(goal) - Plane(line);
         float step = speed * delta;
         if (way.Length() <= step)
         {
-            GlobalPosition = OnGround(goal);
+            GlobalPosition = OnGround(goal + aside);
             return true;
         }
         way = way.Normalized();
-        GlobalPosition = OnGround(GlobalPosition + new Vector3(way.X, 0f, way.Y) * step);
+        GlobalPosition = OnGround(line + new Vector3(way.X, 0f, way.Y) * step + aside);
         float own = OnWay ? _wayClipSpeed : WalkClipSpeed;
         Actor!.Sprite.WalkClip = OnWay ? _wayClip : GoesBackEmpty ? "" : WalkClip;
         Actor.Face(way);

@@ -207,6 +207,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/create-boulder"])
 Animation = &"mold"
+ReleasePixel = Vector2i(168, 84)
 ImpactFrame = 2
 
 [sub_resource type="Resource" id="Clip_mow"]
@@ -225,6 +226,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(93, 63)
 FootMarginPixels = 6.0
 GroundAnchorX = 82.0
 FacesRight = true

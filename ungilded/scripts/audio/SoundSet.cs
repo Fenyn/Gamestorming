@@ -12,6 +12,9 @@ public partial class SoundSet : Resource
     /// <summary>How far the pitch may stray either way, as a share of 1.</summary>
     [Export] public float PitchSpread { get; set; } = 0.06f;
 
+    /// <summary>Up to this many dB softer, chosen each time.</summary>
+    [Export] public float VolumeSpread { get; set; }
+
     /// <summary>Seconds before the same sound may start again.</summary>
     [Export] public float GapSeconds { get; set; } = 0.05f;
 }

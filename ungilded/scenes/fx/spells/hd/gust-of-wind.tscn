@@ -1153,6 +1153,9 @@ _data = {
 
 [node name="GustOfWind" type="Node3D" unique_id=1341257705 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_lfppi")
+Source = Vector3(0, 0.85, -5.8)
+Reach = 12
+Gather = 1.5
 Family = "gust-of-wind"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Dirt0"), NodePath("Effect/Lines0"), NodePath("Effect/Dirt1"), NodePath("Effect/Lines1"), NodePath("Effect/Dirt2"), NodePath("Effect/Lines2"), NodePath("Effect/Dirt3"), NodePath("Effect/Lines3"), NodePath("Effect/Dirt4"), NodePath("Effect/Lines4"), NodePath("Effect/Dirt5"), NodePath("Effect/Lines5"), NodePath("Effect/Feathers")])

@@ -60,18 +60,23 @@ internal sealed partial class OverrunPlan
             Cut(stroke, lastBlow - 0.6f, crowded ? 9f : 6.5f, crowded ? 26f : 12f, 0.3f);
         }
 
+        Do("", SceneAct.EndFightMusic, lastBlow + 0.2f, eases: 3f);
         // Everyone comes together round the Friend for the talk.
         float still = lastBlow + _scene.StrokeSeconds + 0.1f, ends = still;
-        var shift = FriendFalls - _scene.WrittenFor;
-        CutTo(new[] { FriendFalls, _player, _scene.PlayerMark + shift }, still + 0.5f, 21f);
-        Do(Friend, SceneAct.Pull, still + 0.5f);
-        Do(Player, SceneAct.Rise, still);
-        ends = Mathf.Max(ends, Go(Player, _player, _scene.PlayerMark + shift, 1.6f, still + 0.6f, Friend));
+        ends = Mathf.Max(still + 1.6f, Meet(still + 0.5f));
         // The soldiers may still be on their way as the boys speak.
         for (int i = 0; i < soldiers.Length; i++)
         {
-            var mark = _scene.SoldierMarks[i] + shift;
+            var written = _scene.SoldierMarks[i];
+            // In the mirrored scene the Captain waits on the side he comes from.
+            if (Turned && i == captain && at[i].X < FriendFalls.X) written = _scene.CaptainWaits;
+            var mark = Placed(written);
             float leaves = i == captain ? free[i] : Mathf.Max(free[i], still + 0.2f * i);
+            if (Behind(at[i], mark) is { } clear)
+            {
+                leaves = Go(soldiers[i], at[i], clear, 1.05f, leaves, clip: "walk");
+                at[i] = clear;
+            }
             // One who comes past the boys goes round behind them.
             if ((at[i].X - FriendFalls.X) * (mark.X - FriendFalls.X) < 0f)
             {
@@ -82,10 +87,23 @@ internal sealed partial class OverrunPlan
                 float past = Mathf.Abs(FriendFalls.X - 2.1f - round.X) / Mathf.Max(0.1f, Mathf.Abs(mark.X - round.X)) * round.DistanceTo(mark) / 1.05f;
                 ends = Mathf.Max(ends, Mathf.Min(leaves + past, ends + 2f));
             }
-            Go(soldiers[i], at[i], mark, 1.05f, leaves, Friend, "walk");
+            else if (RoundBoys(at[i], mark) is { } bend)
+            {
+                leaves = Go(soldiers[i], at[i], bend, 1.05f, leaves, clip: "walk");
+                at[i] = bend;
+            }
+            // The one who sees to the Friend steps up to his head from behind him, not over him.
+            if (i != 0 && i != captain && (at[i].X - FriendFalls.X) * (mark.X - FriendFalls.X) < 0f)
+            {
+                var behind = new Vector2(mark.X, FriendFalls.Y - 0.6f);
+                leaves = Go(soldiers[i], at[i], behind, 1.05f, leaves, clip: "walk");
+                at[i] = behind;
+            }
+            // The first of them stands between the boys and watches the Player.
+            Go(soldiers[i], at[i], mark, 1.05f, leaves, i == 0 ? Player : Friend, "walk");
         }
         // The boys, alive and safe, for the lines that follow.
-        Cut((FriendFalls + _scene.PlayerMark + shift) * 0.5f, ends, 6f, 12f, 0.08f);
+        Cut((FriendFalls + _player) * 0.5f, ends, 6f + _scene.WiderBack * Mathf.Max(0f, Wider), 12f, 0.08f);
         RescueSeconds = ends + 0.7f;
 
         float Arrives(int who, Undead target) => free[who] + at[who].DistanceTo(MarkAt(target, at[who])) / _scene.SoldierSpeeds[who];

@@ -92,6 +92,28 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_6.png" id="look_down_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_7.png" id="look_down_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/look_down_8.png" id="look_down_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_1.png" id="show_dagger_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_2.png" id="show_dagger_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_3.png" id="show_dagger_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_4.png" id="show_dagger_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_5.png" id="show_dagger_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_6.png" id="show_dagger_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_dagger_7.png" id="show_dagger_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_1.png" id="show_map_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_2.png" id="show_map_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_3.png" id="show_map_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_4.png" id="show_map_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_5.png" id="show_map_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_6.png" id="show_map_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_7.png" id="show_map_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/show_map_8.png" id="show_map_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_1.png" id="search_bag_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_2.png" id="search_bag_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_3.png" id="search_bag_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_4.png" id="search_bag_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_5.png" id="search_bag_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_6.png" id="search_bag_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_7.png" id="search_bag_7"]
 
 [resource]
 animations = [{
@@ -153,5 +175,20 @@ animations = [{
 "frames": [{"duration": 1.20, "texture": ExtResource("look_down_1")}, {"duration": 1.30, "texture": ExtResource("look_down_2")}, {"duration": 2.60, "texture": ExtResource("look_down_3")}, {"duration": 1.30, "texture": ExtResource("look_down_4")}, {"duration": 1.50, "texture": ExtResource("look_down_5")}, {"duration": 1.10, "texture": ExtResource("look_down_6")}, {"duration": 1.10, "texture": ExtResource("look_down_7")}, {"duration": 4.90, "texture": ExtResource("look_down_8")}],
 "loop": false,
 "name": &"look_down",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("show_dagger_1")}, {"duration": 0.70, "texture": ExtResource("show_dagger_2")}, {"duration": 0.70, "texture": ExtResource("show_dagger_3")}, {"duration": 0.90, "texture": ExtResource("show_dagger_4")}, {"duration": 6.20, "texture": ExtResource("show_dagger_5")}, {"duration": 1.10, "texture": ExtResource("show_dagger_6")}, {"duration": 5.20, "texture": ExtResource("show_dagger_7")}],
+"loop": false,
+"name": &"show_dagger",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.80, "texture": ExtResource("show_map_1")}, {"duration": 0.90, "texture": ExtResource("show_map_2")}, {"duration": 1.00, "texture": ExtResource("show_map_3")}, {"duration": 0.80, "texture": ExtResource("show_map_4")}, {"duration": 0.80, "texture": ExtResource("show_map_5")}, {"duration": 0.80, "texture": ExtResource("show_map_6")}, {"duration": 1.00, "texture": ExtResource("show_map_7")}, {"duration": 9.00, "texture": ExtResource("show_map_8")}],
+"loop": false,
+"name": &"show_map",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.70, "texture": ExtResource("search_bag_1")}, {"duration": 1.10, "texture": ExtResource("search_bag_2")}, {"duration": 1.30, "texture": ExtResource("search_bag_3")}, {"duration": 1.70, "texture": ExtResource("search_bag_4")}, {"duration": 1.30, "texture": ExtResource("search_bag_5")}, {"duration": 1.50, "texture": ExtResource("search_bag_6")}, {"duration": 1.30, "texture": ExtResource("search_bag_7")}, {"duration": 1.90, "texture": ExtResource("search_bag_4")}, {"duration": 2.20, "texture": ExtResource("search_bag_5")}, {"duration": 2.60, "texture": ExtResource("search_bag_6")}, {"duration": 4.00, "texture": ExtResource("search_bag_7")}],
+"loop": false,
+"name": &"search_bag",
 "speed": 10.0
 }]

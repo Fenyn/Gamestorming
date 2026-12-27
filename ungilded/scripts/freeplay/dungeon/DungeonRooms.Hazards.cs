@@ -54,7 +54,7 @@ public sealed partial class DungeonRooms
             var spot = _kit.HazardSpotScene.Instantiate<HazardSpot>();
             spot.Name = spot.Id = spot.BeatId = HazardSpotId(hazard);
             spot.Kind = StorySpotKind.Examine;
-            spot.Use = site.Hazard.Kind.Name;
+            spot.Verb = CueVerbs.Disarm;
             spot.Position = Centre(hazard.At);
             spot.Stand(_kit.Hazards.Stand(site), site, hazard.Tiles.Max(tile => DungeonPlaces.Far(tile, hazard.At)) + SpotReach);
             scene.Spots.AddChild(spot);

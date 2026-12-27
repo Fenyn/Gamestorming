@@ -284,6 +284,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["spit-venom"])
 Animation = &"spit"
+ReleasePixel = Vector2i(150, 85)
 ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_hold"]

@@ -158,6 +158,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["flame-breath"])
 Animation = &"act"
+ReleasePixel = Vector2i(70, 48)
 ImpactFrame = 2
 LeftPixels = 4
 
@@ -178,6 +179,8 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.0165
+MouthPixel = Vector2i(54, 49)
+CastPixel = Vector2i(54, 49)
 FootMarginPixels = 4.0
 GroundAnchorX = 38.0
 FacesRight = true

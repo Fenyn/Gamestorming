@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living/smoke_wisp.gdshader" id="shader"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/wick = PackedVector4Array(1.02, 0.82, 1.31, 0.112, 1.4, 0.86, 1.1, 0.098, 2.6, 0.86, 1.05, 0.098, 2.012, 0.95, 1.027, 0.084, 3.07, 0.32, 0.58, 0.07, 3.33, 0.26, 0.55, 0.07, 3.52, 0.25, 0.6, 0.07, 0, 0, 0, 0)
+shader_parameter/sheet = Vector2(0.6, 0.85)
+shader_parameter/cell_size = 0.0115
+shader_parameter/climb = 0.17

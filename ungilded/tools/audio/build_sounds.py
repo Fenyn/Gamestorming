@@ -39,6 +39,7 @@ PACKS = {
     "lock": "SFX/OpenGameArt/door-lock-sounds",
     "doors": "SFX/OpenGameArt/door-open-door-close-set",
     "smith": "SFX/OpenGameArt/blacksmiths-hammer",
+    "anvil": "SFX/BigSoundBank/anvil-2",  # cut by cut_anvil.py
     "dog": "SFX/OpenGameArt/dog-sounds",
     "gear": "SFX/OpenGameArt/fantasy-weapons-and-apparel-sfx-library",
     "scrape": "SFX/OpenGameArt/scrapes",
@@ -117,8 +118,11 @@ snd("rustle", "rustle:rustle02 rustle:rustle09 rustle:rustle10 rustle:rustle12",
 snd("door_open", "doors:qubodup-DoorOpen05 doors:qubodup-DoorOpen08", -4)
 snd("door_shut", "doors:qubodup-DoorClose04 doors:qubodup-DoorClose08", -4)
 snd("hatch", "metal:metal_close_01", -4)
-snd("forge_hammer", "smith:blacksmithhammer", -3, PitchSpread=0.03)
-snd("forge_tap", "kimpact:impactMetal_light_00?", -20)
+snd("forge_hammer", "anvil:blow_*", -2, PitchSpread=0.04, VolumeSpread=1.5)
+snd("forge_hammer_light", "anvil:tap_*", -4, PitchSpread=0.05, VolumeSpread=2)
+snd("steps_outside", "mix:steps_outside", -8, 3.8)  # ward_2_father.tres plays the file itself
+snd("forge_tap", "anvil:tap_*", -17, 1.5, PitchSpread=0.05, VolumeSpread=2)
+snd("forge_hammer_old", "smith:blacksmithhammer", -3, PitchSpread=0.03)  # nothing plays it
 snd("pump", "mix:pump", -5)
 snd("pump_stroke", "mix:pump_stroke", -13, PitchSpread=0.04)
 snd("mallet", "mix:mallet_a mix:mallet_b", -10, PitchSpread=0.04)
@@ -130,7 +134,13 @@ snd("coal_throw", "obj2:sfx100v2_stones_*", -15)
 snd("wash", "wet:splash_09 wet:splash_12 wet:splash_14", -17, 0.8, PitchSpread=0.1, GapSeconds=0.3)
 snd("cough", "crea:cough_01 crea:cough_02", -15, PitchSpread=0.08)
 snd("broom", "mix:broom_a mix:broom_b", -12, GapSeconds=0.3)
-snd("strongbox", "mix:strongbox", -4)
+# The Player at the strongbox, who must not be heard (ClipSounds in w3_forge.tscn)
+snd("box_brick", "mix:box_brick", -20, PitchSpread=0.06)
+snd("buckle_break", "mix:buckle_break", -9, 0.8, PitchSpread=0.0)
+snd("box_unlock", "mix:box_unlock", -18, PitchSpread=0.02)
+snd("box_open", "mix:box_open", -20, PitchSpread=0.02)
+snd("box_paper", "obj:paper_01 obj:paper_03 obj:paper_04", -20, PitchSpread=0.04)
+snd("box_shut", "mix:box_shut", -20, PitchSpread=0.02)
 
 # Strikes
 snd("swing", "swish:swish-[1-9]", -9)
@@ -275,7 +285,7 @@ LONG = {
     "amb_hearth": ("SFX", "fireplace-sound-loop", "*.wav", -34, 1, 0),
 }
 
-# The music and the ambience of a place or beat, then how many dB to change each by.
+# The music and the ambience of a place or beat, then how many dB to change each by, then seconds into the music it starts at.
 SCORES = {
     "title": ("title", ""),
     "freeplay": ("camp", ""),
@@ -287,7 +297,10 @@ SCORES = {
     "beat:tutorial_narrative_intro": ("prologue", ""),
     "beat:o1_wake": ("meadow", "amb_morning"),
     "beat:o4_woman": ("stranger", "amb_wind"),
-    "beat:o4_undead": ("hill_night", "amb_crickets"),
+    "beat:o4_undead": ("", "amb_wind", 0, -5),
+    "hill_dread": ("sewer_deep", "amb_wind", 3, -5),
+    "hill_dread_grows": ("sewer_deep", "amb_wind", 8, -3),
+    "hill_fight": ("boss", "", 0, 0, 17.97),
     "beat:o4_bite": ("hill_night", "amb_crickets"),
     "beat:c1_court": ("court", ""),
     "beat:c2_tavern": ("tavern", "amb_hearth"),
@@ -484,7 +497,7 @@ def write_bank(sets, longs):
             if track:
                 assert track in longs, track
                 L.append(f'{key} = "{root}assets/audio/music/{track}.ogg"')
-        L += [f"{key} = {float(v)}" for key, v in zip(("MusicDb", "AmbienceDb"), db) if v]
+        L += [f"{key} = {float(v)}" for key, v in zip(("MusicDb", "AmbienceDb", "MusicFrom"), db) if v]
     L += ["\n[resource]", 'script = ExtResource("SoundBank")']
     L.append("Sounds = Dictionary[String, ExtResource(\"SoundSet\")]({\n" + ",\n".join(f'"{n}": SubResource("s_{n}")' for n in sets) + "\n})")
     L.append("Scores = Dictionary[String, ExtResource(\"SceneScore\")]({\n" + ",\n".join(f'"{n}": SubResource("c_{slug(n)}")' for n in SCORES) + "\n})")

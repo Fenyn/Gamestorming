@@ -235,6 +235,8 @@ _data = {
 
 [node name="FeatFocusGaze" type="Node3D" unique_id=694133231 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_crkv5")
+Source = Vector3(0, 1.4, 0)
+Reach = 4.6
 Family = "feat-focus-gaze"
 Effect = NodePath("Effect")
 Animations = Array[NodePath]([NodePath("Effect/LayersAnim")])

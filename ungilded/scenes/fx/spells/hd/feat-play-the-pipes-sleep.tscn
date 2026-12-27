@@ -7441,6 +7441,8 @@ _data = {
 
 [node name="FeatPlayThePipesSleep" type="Node3D" unique_id=596736842 node_paths=PackedStringArray("Effect")]
 script = ExtResource("1_pwjjy")
+Source = Vector3(0, 1.2, 0)
+Reach = 12.5
 Family = "feat-play-the-pipes-sleep"
 Effect = NodePath("Effect")
 TimelineEmitters = Array[NodePath]([NodePath("Effect/Drift0"), NodePath("Effect/Drift1"), NodePath("Effect/Drift2"), NodePath("Effect/Drift3"), NodePath("Effect/Drift4"), NodePath("Effect/Drift5"), NodePath("Effect/Drift6"), NodePath("Effect/Drift7"), NodePath("Effect/Drift8"), NodePath("Effect/Drift9"), NodePath("Effect/Drift10"), NodePath("Effect/Drift11"), NodePath("Effect/Drift12"), NodePath("Effect/Drift13")])

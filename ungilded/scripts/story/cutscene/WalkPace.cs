@@ -10,17 +10,30 @@ public readonly record struct WalkPace(float Metres, float Speed, float Ease)
     /// <summary>The share of the speed it starts and ends with: a first step has a length.</summary>
     private const float Least = 0.3f;
 
+    /// <summary>For a gait that drags: the share of its speed it loses and gains again, <see cref="Hitches"/> times on the way.</summary>
+    public float Hitch { get; init; }
+    public int Hitches { get; init; }
+
+    private float Turn => Mathf.Tau * Hitches / Mathf.Max(Seconds, 0.001f);
+
+    private float Dragged(float t) => Hitches > 0 ? t - Hitch / Turn * Mathf.Sin(Turn * t) : t;
+
     private float Ramp => Mathf.Min(Ease, Metres / (Speed * (1f + Least)));
 
     public float Seconds => 2f * Ramp + (Metres - Speed * Ramp * (1f + Least)) / Speed;
 
     /// <summary>The share of the speed after <paramref name="t"/> seconds.</summary>
-    public float ShareAt(float t) => Mathf.Lerp(Least, 1f, Mathf.Clamp(Mathf.Min(t, Seconds - t) / Mathf.Max(Ramp, 0.001f), 0f, 1f));
+    public float ShareAt(float t)
+    {
+        float own = Hitches > 0 ? 1f - Hitch * Mathf.Cos(Turn * t) : 1f;
+        t = Dragged(t);
+        return own * Mathf.Lerp(Least, 1f, Mathf.Clamp(Mathf.Min(t, Seconds - t) / Mathf.Max(Ramp, 0.001f), 0f, 1f));
+    }
 
     /// <summary>Metres covered after <paramref name="t"/> seconds.</summary>
     public float MetresAt(float t)
     {
-        t = Mathf.Clamp(t, 0f, Seconds);
+        t = Mathf.Clamp(Dragged(t), 0f, Seconds);
         if (t > Seconds - Ramp) return Metres - Start(Seconds - t);
         return t < Ramp ? Start(t) : Start(Ramp) + Speed * (t - Ramp);
     }

@@ -44,6 +44,16 @@ Offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(39, -20), Vector2i(118, -8),
 BareGround = Dictionary[String, Rect2i]({
 "o4_swing": Rect2i(13, 11, 13, 7)
 })
+DayRoads = Dictionary[String, PackedVector2Array]({
+"o2_meadows": PackedVector2Array(0, 35, 12, 35, 23, 30, 32, 28, 39, 28, 50, 31, 66, 33, 79, 32),
+"o3_ford": PackedVector2Array(0, 20, 19, 20, 25, 23, 33, 26, 41, 25, 43, 19, 41, 12, 42, 6, 42, 0)
+})
+DayTimes = Dictionary[String, Vector2]({
+"o1_hollow": Vector2(0, 0),
+"o2_meadows": Vector2(0, 0.54),
+"o3_ford": Vector2(0.54, 1),
+"o4_swing": Vector2(1, 1)
+})
 Landmarks = Dictionary[String, PackedScene]({
 "o1_hollow": ExtResource("mark1"),
 "o3_ford": ExtResource("mark3"),

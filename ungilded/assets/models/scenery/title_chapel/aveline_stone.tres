@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/prop_mesh.gdshader" id="1_l5mhn"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/title_chapel/aveline_stone.res" id="2_sknsv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l5mhn")
+shader_parameter/albedo_tex = ExtResource("2_sknsv")
+shader_parameter/roughness_value = 0.9
+shader_parameter/specular_value = 0.2
+shader_parameter/clip_behind_wall = false

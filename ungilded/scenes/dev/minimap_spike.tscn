@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/MinimapSpike.cs" id="1_spike"]
+[ext_resource type="PackedScene" path="res://scenes/story/prologue.tscn" id="2_prologue"]
+
+[node name="MinimapSpike" type="Node"]
+script = ExtResource("1_spike")
+PrologueScene = ExtResource("2_prologue")
+ShotDirectory = "res://dev_shots"
+Starts = Dictionary[String, Array]({
+"o2_meadows": [Vector2i(13, 35), Vector2i(33, 28), Vector2i(46, 30), Vector2i(66, 33)],
+"w1_ward": [Vector2i(24, 22), Vector2i(34, 24)],
+"s4_junction": [Vector2i(4, 6), Vector2i(9, 7)]
+})

@@ -15,10 +15,16 @@ public partial class HandFit : Node3D
     /// <summary>The pixel of the picture that lies on this point, from the top left, unflipped.</summary>
     [Export] public Vector2I Pixel { get; set; }
 
+    /// <summary>Move them only across the picture, for one who faces their work from the side. Seen from the front or from behind, they stand in their place.</summary>
+    [Export] public bool AcrossOnly { get; set; }
+
     /// <summary>Seconds the figure takes to its place, and back to its own.</summary>
     [Export] public float Seconds { get; set; } = 0.35f;
 
     private const int BeforeTheTools = 900;
+
+    /// <summary>How far across the picture the one faces, 0 to 1, for no shift and for the whole of it.</summary>
+    private const float SeenFromFront = 0.1f, SeenFromSide = 0.35f;
 
     private WardPerson? _owner;
     private float _share;
@@ -46,6 +52,11 @@ public partial class HandFit : Node3D
         var drawn = _owner!.GlobalPosition + actor.Sprite.PointOf(Pixel);
         var view = GlobalPosition - from;
         var gap = from + view * ((drawn - from).Dot(basis.Z) / view.Dot(basis.Z)) - drawn;
+        if (AcrossOnly)
+        {
+            float side = Mathf.Abs(new Vector3(_owner.Facing.X, 0f, _owner.Facing.Y).Normalized().Dot(basis.X));
+            return basis.X * (gap.Dot(basis.X) * Mathf.SmoothStep(SeenFromFront, SeenFromSide, side));
+        }
         var away = (-basis.Z with { Y = 0f }).Normalized();
         return basis.X * gap.Dot(basis.X) + away * (gap.Dot(basis.Y) / Mathf.Max(basis.Z.Y, 0.1f));
     }

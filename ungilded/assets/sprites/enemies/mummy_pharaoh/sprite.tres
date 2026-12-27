@@ -170,6 +170,7 @@ ImpactFrame = 6
 script = ExtResource("clip_script")
 Keys = Array[String](["sandstorm-wrath", "veil-of-sand"])
 Animation = &"breath"
+ReleasePixel = Vector2i(68, 36)
 ImpactFrame = 2
 
 [resource]
@@ -182,6 +183,7 @@ AttackImpactFrame = 7
 HurtAnimation = &"hurt"
 
 PixelSize = 0.02
+MouthPixel = Vector2i(52, 33)
 FootMarginPixels = 6.0
 GroundAnchorX = 47.0
 FacesRight = true

@@ -12,6 +12,9 @@ public partial class HandCarry : Sprite3D
     [Export] public string From { get; set; } = "";
     [Export] public string Until { get; set; } = "";
 
+    /// <summary>Pixels it sits above the hand's own, for a thing held from under and not by a handle.</summary>
+    [Export] public int Raise { get; set; }
+
     /// <summary>The clips that give it away. It is gone from then on, before the step counts as done.</summary>
     [Export] public StringName[] GivenIn { get; set; } = Array.Empty<StringName>();
 
@@ -40,7 +43,7 @@ public partial class HandCarry : Sprite3D
         PixelSize = _body.PixelSize;
         FlipH = _body.FlipH;
         float right = (hand.X + 0.5f - picture.GetWidth() * 0.5f) * (FlipH ? -1f : 1f);
-        Offset = _body.Offset + new Vector2(right, (picture.GetHeight() - Texture.GetHeight()) * 0.5f - hand.Y);
+        Offset = _body.Offset + new Vector2(right, (picture.GetHeight() - Texture.GetHeight()) * 0.5f - hand.Y + Raise);
         ForceUpdateTransform();
     }
 }

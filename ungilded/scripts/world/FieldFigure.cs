@@ -44,6 +44,15 @@ public partial class FieldFigure : Node3D
     /// <summary>Metres a second above which the way in is too short for that, and they walk up to their mark as others do.</summary>
     [Export] public float FastestEnter { get; set; } = 2.5f;
 
+    /// <summary>Metres a second they walk in at, however long that takes them. 0: the time the cue gives decides.</summary>
+    [Export] public float EnterSpeed { get; set; }
+
+    /// <summary>The share of that speed they lose and gain again in every pair of steps.</summary>
+    [Export(PropertyHint.Range, "0,0.9,0.05")] public float EnterHitch { get; set; }
+
+    /// <summary>Their number in the fight after the beat (<see cref="Content.WaveFight.Start"/>), which begins where they have got to. -1: none.</summary>
+    [Export] public int FightPlace { get; set; } = -1;
+
     /// <summary>The light they give off, which goes out with them.</summary>
     [Export] public Light3D? Light { get; set; }
 
@@ -88,8 +97,22 @@ public partial class FieldFigure : Node3D
         actor.Sprite.SetUnseen(1f);
         Restart();
         _tween!.TweenInterval(EnterDelay);
-        _tween.TweenCallback(Callable.From(() => { if (!WalkToStop(actor, seconds - EnterDelay)) actor.Walk(steps.Skip(1).ToList(), Facing, pace); }));
+        _tween.TweenCallback(Callable.From(() => { if (!Shamble(actor) && !WalkToStop(actor, seconds - EnterDelay)) actor.Walk(steps.Skip(1).ToList(), Facing, pace); }));
         _tween.TweenMethod(Callable.From<float>(actor.Sprite.SetUnseen), 1f, 0f, ShowSeconds);
+    }
+
+    /// <summary>The way in at <see cref="EnterSpeed"/>, with the stop clip after it where the art has one.</summary>
+    private bool Shamble(CutsceneActor actor)
+    {
+        if (EnterSpeed <= 0f || From == null || Definition is not { EaseMoveSpeed: > 0f } art) return false;
+        var (from, to) = (From.GlobalPosition, GlobalPosition);
+        float metres = new Vector2(to.X - from.X, to.Z - from.Z).Length();
+        float loop = BillboardSpriteAnimator.ClipSeconds(art.Frames, art.MoveAnimation) * art.EaseMoveSpeed;
+        if (metres < 0.1f || loop <= 0f) return false;
+        var pace = new WalkPace(metres, EnterSpeed, EnterEases) { Hitch = EnterHitch, Hitches = Mathf.RoundToInt(metres / loop) };
+        GoEased(to, pace, Facing, "", art.EaseMoveSpeed, art.StopFrom, stays: false, keepFacing: false);
+        if (!art.StopAnimation.IsEmpty) actor.Sprite.HoldPose(art.StopAnimation, stays: false);
+        return true;
     }
 
     /// <summary>The way in for art with a stop clip: the walk ends on the picture the stop starts from, and both take

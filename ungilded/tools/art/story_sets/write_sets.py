@@ -249,9 +249,9 @@ def tavern():
     s.mesh("DoorWest", "tavern_door_arch", (1.0, 0, -.02), 0, parent="Pieces")
     s.mesh("DoorEast", "tavern_door_arch", (2.4, 0, -.02), 180, parent="Pieces")
     s.mesh("BackDoor", "tavern_door", (-.02, 0, 5.3), 90, parent="Pieces")
-    s.mesh("Bottle", "bottle", (5.99, .68, 2.04), 0, parent="Pieces")
-    s.mesh("CupFather", "tankard", (6.05, .68, 2.19), 90, parent="Pieces")
-    s.mesh("CupMagistrate", "tankard", (6.02, .68, 2.33), -90, parent="Pieces")
+    s.mesh("Bottle", "bottle", (6.2, .68, 2.34), 0, parent="Pieces")
+    s.mesh("CupFather", "tankard", (6.05, .68, 2.34), 0, parent="Pieces")
+    s.mesh("CupMagistrate", "tankard", (5.91, .68, 2.34), 180, parent="Pieces")
     # The guests' own cups, in their hands until they get up.
     for name, at, turn in (("CupOne", (2.29, .5, 6.95), 0), ("CupTwo", (7.18, .5, 4.8), 180), ("CupThree", (8.62, .5, 4.85), 0)): s.mesh(name, "tankard", at, turn, parent="Pieces", extra="visible = false\n")
     s.mesh("CupTable", "tankard", (2.1, .5, 6.7), 0, parent="Pieces")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/title_backgrounds/bg_06_loft.gd" id="1"]
+
+[node name="bg_06_loft" type="Node3D"]
+script = ExtResource("1")
+title_at = Vector2(482, 170)
+menu_at = Vector2(1500, 640)
+letters_only = true

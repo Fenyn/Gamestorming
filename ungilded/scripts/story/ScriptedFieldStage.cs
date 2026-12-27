@@ -66,7 +66,7 @@ public sealed class ScriptedFieldStage : IFieldStage
 
     public Cutscene.IFieldCast? Cast => null;
 
-    public Task SuspendAsync()
+    public Task SuspendAsync(bool keep = false)
     {
         Record("field suspend");
         return Task.CompletedTask;

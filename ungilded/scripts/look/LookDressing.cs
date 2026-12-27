@@ -176,6 +176,15 @@ public abstract partial class LookDressing : Node3D
 
     /// <summary>The lever or sigil on the wall beside board tile <paramref name="tile"/>, or null.</summary>
     public virtual Node3D? WallPropBy(Vector2I tile) => null;
+
+    /// <summary>The chest on board tile <paramref name="tile"/>, or the lever, sigil or body by it, or null.</summary>
+    public virtual Node3D? ThingAt(Vector2I tile) => null;
+
+    /// <summary>The ladder, steps or hatch on board tile <paramref name="tile"/>, or null.</summary>
+    public virtual Node3D? ClimbAt(Vector2I tile) => null;
+
+    /// <summary>The item the story spot beat <paramref name="beat"/> takes, or null.</summary>
+    public virtual Sprite3D? BodyItemBy(string beat) => null;
 }
 
 /// <summary>A light a dressing placed: the board tile (board coordinates; a halo tile may lie

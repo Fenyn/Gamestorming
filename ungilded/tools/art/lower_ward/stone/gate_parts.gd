@@ -102,21 +102,13 @@ func great_lantern(at: Vector3, out: Vector3, reach := 0.6, size := 1.0) -> void
 	k.lamps.append(k.xf * (c - UP * 0.4 + out * 0.25))
 
 
-## A fire bowl on its foot; c is where the foot stands.
+## A fire bowl on its foot; c is where the foot stands. Its fire is scenes/props/far_gate_fire.tscn.
 func brazier(c: Vector3, size := 1.0) -> void:
 	k.collar(c + UP * 0.06 * size, UP, 0.26 * size, 0.12 * size, "goldplate", 8)
 	k.collar(c + UP * 0.24 * size, UP, 0.1 * size, 0.28 * size, "goldplate", 8)
 	drum(c, 0.36 * size, 0.62 * size, 0.16 * size, 0.46 * size, BRONZE, 10)
 	hoop(c, 0.6 * size, 0.7 * size, 0.5 * size, GOLD, 10)
 	k.collar(c + UP * 0.64 * size, UP, 0.4 * size, 0.06, "coal", 10)
-	for i in 4:
-		var a := PI * i / 4 + 0.3
-		var d := Vector3(cos(a), 0, sin(a))
-		var high: float = [1.05, 0.8, 0.95, 0.7][i] * size
-		var wide: float = [0.72, 0.6, 0.66, 0.56][i] * size
-		var region: String = ["flame_a", "flame_b"][i % 2]
-		k.picture(c + UP * (0.64 * size + high) - d * wide / 2, d * wide, Vector3.DOWN * high, region, true)
-		k.picture(c + UP * (0.64 * size + high) + d * wide / 2, -d * wide, Vector3.DOWN * high, region, true)
 	fires.append(k.xf * (c + UP * 1.25 * size))
 
 

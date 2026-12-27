@@ -43,6 +43,9 @@ public partial class Follower : Node3D
     /// <summary>Metres per second at which the walk clip's feet keep pace with the ground.</summary>
     [Export] public float ClipSpeed { get; set; } = 2f;
 
+    /// <summary>Metres someone who is put down somewhere keeps from furniture.</summary>
+    public const float PlaceRoom = 0.25f;
+
     /// <summary>The floor the follower stands on. Null keeps the current Y.</summary>
     public FieldGround? Ground { get; set; }
 
@@ -136,7 +139,7 @@ public partial class Follower : Node3D
             foreach (var offset in new[] { back, back.Orthogonal(), -back.Orthogonal() })
             {
                 var candidate = leader + new Vector3(offset.X, 0f, offset.Y);
-                if (!FloorAlong(leader, candidate)) continue;
+                if (Ground?.Clearance(candidate) < PlaceRoom || !FloorAlong(leader, candidate)) continue;
                 if (Taken?.Invoke(candidate) == true) shared ??= candidate;
                 else free ??= candidate;
             }
@@ -155,8 +158,8 @@ public partial class Follower : Node3D
         float height = from.Y;
         for (int i = 1; i <= steps; i++)
         {
-            if (!Ground.TryHeightAt(from.Lerp(to, (float)i / steps), out float floor)
-                || Mathf.Abs(floor - height) > PlaceStepHeight) return false;
+            var at = from.Lerp(to, (float)i / steps);
+            if (!Ground.TryHeightAt(at, out float floor) || Mathf.Abs(floor - height) > PlaceStepHeight || Ground.Clearance(at) < 0f) return false;
             height = floor;
         }
         return true;

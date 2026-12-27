@@ -116,21 +116,17 @@ kkkkkkkkkkkkkkkk
 .kSSkbfbffbkSSk.
 .kkkkkkkkkkkkkk.
 """,
-"sacks": """
-....kk.......
-...kyyk......
-....kk.......
-...kyyyk.....
-..kyyyyyk....
-..kyyyyfk....
-.kkyyyffkkk..
-.kyykkkkyyk..
-..kk....kk...
-.kyyk..kyyyk.
-kyyyyykyyyyyk
-kyyyyfkyyyyfk
-kyyyffkyyyffk
-kkkkkkkkkkkkk
+"sack": """
+...kk...
+..kyyk..
+...kk...
+..kyyk..
+.kyyyyk.
+kyyyyyfk
+kyyyyffk
+kyyyyffk
+kyyyfffk
+.kkkkkk.
 """,
 "stacks": """
 ....SS..SSS.........S...
@@ -212,34 +208,19 @@ kSkSkckSkckSk
 .kkkkkkkkkkk.
 ..kk.....kk..
 """,
-"lantern": """
-.......kkk.......
-......k...k......
-......k...k......
-.....kkkkkkk.....
-....kSSSSSSSk....
-.....kkkkkkk.....
-..g..kygWgyk..g..
-.....kgWWWgk.....
-.g...kgWWWgk...g.
-.....kgWWWgk.....
-..g..kygWgyk..g..
-.....kkkkkkk.....
-....kSSSSSSSk....
-....kkkkkkkkk....
-""",
 "hide": """
-kfkkkkkkkkfk
-kfkykkkkykfk
-kfkyykkyykfk
-kf.kyyyyk.fk
-kf.kyyfyk.fk
-kfkyyyyyykfk
-kfkyfyyyfkfk
-kfkykyfykykk
-kfk.kkkk.kfk
-kfkkkkkkkkfk
-.k........k.
+fffffffffffffff
+k.y..k.k.k..y.k
+f.yyyyyyyyyyy.f
+f..yyyyyyyyy..f
+f..yyyffyyyy..f
+f..yyyyyyyyf..f
+f..yyyyyfyyy..f
+f..yfyyyyyyy..f
+f.yyyyyyyyyyy.f
+f.y....y....y.f
+f......y......f
+fk...........kf
 """,
 "coal": """
 .....kkk.....
@@ -254,9 +235,9 @@ kkkkkkkkkkkkk
 """,
 "steps": """
 kkkkkkkkkkkkkkkk
-kpppppppppppppSk
-kSkkkkkkkkkkkkSk
-kSkSSSSSSSSSSkSk
+kcccccccccccccck
+kckkkkkkkkkkkkck
+kckppppppppppkck
 kSkkkkkkkkkkkkSk
 kSkkSSSSSSSSkkSk
 kSkkkkkkkkkkkkSk

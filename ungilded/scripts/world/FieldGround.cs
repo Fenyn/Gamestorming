@@ -10,7 +10,7 @@ namespace Ungilded.World;
 /// tile (0, 0) sits on. A field segment's stage stands at its plan origin; a lone screen's stage at
 /// its painted origin. Empty tiles and tiles off the layout are void: there is no floor there.
 /// </summary>
-public sealed class FieldGround
+public sealed partial class FieldGround
 {
     private readonly TerrainHeightMap _heights;
     private readonly MapLayout? _layout;

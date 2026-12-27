@@ -52,12 +52,13 @@ public partial class FieldSegment
         if (Walker == null) return null;
         var tile = GridSpace.WorldToGrid(Walker.GlobalPosition);
         if (Plan.RoomAt(tile) is not { } screen) return null;
-        var corner = Plan.Offsets[screen];
+        // The tile of the scene, not of the layout: it stays the same when the map grows to the north or the west.
+        var (corner, first) = (Plan.Offsets[screen], Plan.Screens[screen].Origin);
         var facing = ParkedFacing(tile);
         return new PlaceSave
         {
             Screen = screen, Exit = Plan.Screens[screen].StartExit,
-            X = tile.x - corner.x, Y = tile.y - corner.y, FacingX = facing.X, FacingY = facing.Y,
+            X = tile.x - corner.x + first.x, Y = tile.y - corner.y + first.y, FacingX = facing.X, FacingY = facing.Y,
         };
     }
 
@@ -65,7 +66,8 @@ public partial class FieldSegment
     public void StandAt(PlaceSave place)
     {
         var facing = new Vector2(place.FacingX, place.FacingY);
-        PlaceParty(TileCentre(place.Screen, new PF2eVec(place.X, place.Y)), facing);
+        var first = Plan.Screens[place.Screen].Origin;
+        PlaceParty(TileCentre(place.Screen, new PF2eVec(place.X - first.x, place.Y - first.y)), facing);
         if (facing != Vector2.Zero) Walker?.Face(facing);
         StartleRoamers();
         Camera.SnapToFollowTarget();

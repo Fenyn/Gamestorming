@@ -1,0 +1,10 @@
+source: ward_cooper
+fit: man
+at: -13 -3
+
+....H1H1..........
+..H1H1H1H1H1H1H0..
+..H1H1H1H1H1H1H0..
+H1H1H1H1H1H1H1H0..
+H2H2H1H2......H1..
+H2H2H2H2......H1H1

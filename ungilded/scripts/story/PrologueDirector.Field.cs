@@ -350,6 +350,7 @@ public partial class PrologueDirector
         if (!Fade.IsClear) await Fade.FadeOut(BoardRevealSeconds);
         Fade.DropStill(StillFadeSeconds);
         _fieldSequence = sequence;
+        stage.TextTop = Dialogue.TopFor(sequence);
         bool soft = story && !near && stage.FrameSoftly();
         if (near) stage.FrameTalk(close || sequence.SetsView);
         else if (!soft) stage.FrameDialogue(waiting: story);

@@ -13,7 +13,9 @@ uniform bool hover_behind_hidden = false;
 uniform vec4 hover_color : source_color = vec4(1.0);
 // World height of the water a swimmer stands in. Nothing of the outline is drawn under it.
 uniform float water_line = -100000.0;
-varying float body_depth;
+#include "res://assets/shaders/sprite_stand.gdshaderinc"
+
+varying vec3 stand;
 varying float world_y;
 
 void vertex() {
@@ -28,7 +30,8 @@ void vertex() {
         vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0),
         vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0),
         vec4(0.0, 0.0, 0.0, 1.0));
-    body_depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
+    stand = stand_at((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, (VIEW_MATRIX * vec4(MODEL_MATRIX[3].xyz, 1.0)).xyz, MODEL_MATRIX[3].xyz,
+        (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, 0.0, PROJECTION_MATRIX);
     world_y = (INV_VIEW_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).y;
 }
 
@@ -48,6 +51,7 @@ void fragment() {
     #endif
     vec4 view = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
     float surface_depth = -view.z / view.w;
+    float body_depth = stand_metres(stand_depth(stand), PROJECTION_MATRIX);
     if (hovered && body < 0.5 && max(max(left, right), max(above, below)) >= 0.5) {
         if (hover_behind_hidden && body_depth > surface_depth + 0.025) discard;
         ALBEDO = hover_color.rgb;

@@ -30,8 +30,7 @@ public partial class HeldThing : MeshInstance3D
     /// <summary>Degrees its flat side tips up to the light.</summary>
     [Export] public float Tip { get; set; } = 35f;
 
-    /// <summary>Metres nearer to the camera than the picture. The picture itself is drawn <see cref="FieldCreatureLook.DepthPullMetres"/> nearer,
-    /// so less than that is behind the body.</summary>
+    /// <summary>Metres nearer to the camera than the body. Below 0 is behind it.</summary>
     [Export] public float Lead { get; set; } = 0.04f;
 
     public override void _Process(double delta)
@@ -51,8 +50,10 @@ public partial class HeldThing : MeshInstance3D
         var along = view.X * (Mathf.Cos(angle) * flip) + view.Y * Mathf.Sin(angle);
         var face = view.Z.Rotated(along, Mathf.DegToRad(Tip) * flip * (Mathf.Cos(angle) < 0f ? 1f : -1f));
         var point = sprite.GlobalPosition + (view.X * (hand.X * flip + sprite.Offset.X) + view.Y * (sprite.Offset.Y - hand.Y)) * sprite.PixelSize;
+        point = sprite.OnBody(point, out float scale);
+        float size = Size * scale;
         var basis = new Basis(along, face, along.Cross(face)).Rotated(face, Mathf.DegToRad(Turn));
-        GlobalTransform = new Transform3D(basis.Scaled(Vector3.One * Size), point + along * Along + point.DirectionTo(camera.GlobalPosition) * Lead + basis * Shift);
+        GlobalTransform = new Transform3D(basis.Scaled(Vector3.One * size), point + along * (Along * scale) + point.DirectionTo(camera.GlobalPosition) * Lead + basis * Shift * scale);
         Visible = true;
     }
 }

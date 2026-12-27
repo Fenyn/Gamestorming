@@ -1,4 +1,3 @@
-using System;
 using Godot;
 
 namespace Ungilded.Story;
@@ -53,12 +52,9 @@ public partial class CinemaTextBox : PanelContainer
         var font = Text.GetThemeFont("normal_font");
         int size = Text.GetThemeFontSize("normal_font_size");
         string text = Text.GetParsedText();
-        float width = Mathf.Min(font.GetMultilineStringSize(text, HorizontalAlignment.Left, -1, size).X, room);
-        int rows = Rows(font, text, width + 1f, size);
-        // Rows of like length: the narrowest box that needs no more rows.
-        float step = width * 0.02f, least = width * 0.5f;
-        if (rows > 1)
-            while (width - step > least && Rows(font, text, width - step, size) == rows) width -= step;
+        float width = Mathf.Min(TextFit.Width(font, text, size), room);
+        width = TextFit.Narrowest(width, at => TextFit.Rows(font, text, at + 1f, size));
+        int rows = TextFit.Rows(font, text, width + 1f, size);
         float height = rows * (font.GetHeight(size) + Text.GetThemeConstant("line_separation"));
         Text.CustomMinimumSize = new Vector2(width + WidthSlack, height).Ceil();
         Arrange();
@@ -75,9 +71,6 @@ public partial class CinemaTextBox : PanelContainer
         return width;
     }
 
-    private static int Rows(Font font, string text, float width, int size) =>
-        Math.Max(1, Mathf.RoundToInt(font.GetMultilineStringSize(text, HorizontalAlignment.Left, width, size).Y / font.GetHeight(size)));
-
     private void Arrange()
     {
         if (_place == null) return;
@@ -85,7 +78,7 @@ public partial class CinemaTextBox : PanelContainer
         var size = GetCombinedMinimumSize();
         var last = (screen - ScreenMargin - size).Max(ScreenMargin);
         var at = _place.Spot == TextSpot.Free
-            ? (screen * _place.At - size * 0.5f).Clamp(ScreenMargin, last)
+            ? (screen * _place.At - size * _place.Pivot).Clamp(ScreenMargin, last)
             : ScreenMargin + (last - ScreenMargin) * _place.Share;
         Size = size;
         Position = at.Round();

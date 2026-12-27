@@ -40,7 +40,7 @@ public partial class SpriteRow : Sprite3D
     public SpriteRow() : this(new(), new(), new(), null, null) { }
 
     /// <summary>Take over the body's frame, flip and layers, and stand at this row's depth as the camera sees it.</summary>
-    public void Follow(Sprite3D leader, StringName clip, int frame, Camera3D? camera)
+    public void Follow(BillboardSpriteAnimator leader, StringName clip, int frame, Camera3D? camera)
     {
         Layers = leader.Layers;
         VisibilityRangeBegin = leader.VisibilityRangeBegin;
@@ -54,7 +54,10 @@ public partial class SpriteRow : Sprite3D
         var place = new Vector3(view.Z.X, 0f, view.Z.Z).Normalized() * _art.Forward
             + Vector3.Up * (HeroMiddle - whole) + view.Y * (own - HeroMiddle);
         Position = leader.GlobalBasis.Orthonormalized().Inverse() * place;
-        Lit?.SetShaderParameter("feet_y", -leader.Position.Y - place.Y);
+        float feet = -leader.Position.Y - place.Y;
+        Lit?.SetShaderParameter("feet_y", feet);
+        // Turned about the hero height the row is placed by, so its depth is that of its place on the ground.
+        SpriteStand.Set(this, leader.StandLean, HeroMiddle - own, feet);
         if (page == Texture) return;
         Texture = page;
         var normal = SpriteNormalPages.For(page);

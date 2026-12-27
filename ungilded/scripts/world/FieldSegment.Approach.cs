@@ -93,6 +93,10 @@ public partial class FieldSegment
         _ => null,
     };
 
+    /// <summary>Metres a straight walk may cut into the edge of a piece of furniture.</summary>
+    private const float ClipsFurniture = 0.1f;
+
+    /// <summary>True when someone can walk straight there: floor all the way, with no step in it and no furniture across it.</summary>
     private bool ClearFloor(Vector3 from, Vector3 to)
     {
         if (Ground == null) return true;
@@ -100,7 +104,8 @@ public partial class FieldSegment
         float height = from.Y;
         for (int i = 1; i <= steps; i++)
         {
-            if (!Ground.TryHeightAt(from.Lerp(to, (float)i / steps), out float floor) || Mathf.Abs(floor - height) > Walker.MaxStepHeight) return false;
+            var at = from.Lerp(to, (float)i / steps);
+            if (!Ground.TryHeightAt(at, out float floor) || Mathf.Abs(floor - height) > Walker.MaxStepHeight || Ground.Clearance(at) < -ClipsFurniture) return false;
             height = floor;
         }
         return true;

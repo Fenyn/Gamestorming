@@ -3,7 +3,10 @@ biome: ward
 seed: 72018
 start: A
 floor: 6
+origin: -1 -1
 exit: A -> w1_ward:E door e
 
-,,,  
-,,,,A
+,,,,,,
+,,,,,,
+,,,,,A
+,,,,,,

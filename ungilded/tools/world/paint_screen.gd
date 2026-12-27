@@ -149,6 +149,12 @@ func _build(data: Dictionary) -> Node3D:
 		_add_roamers(root, data)
 	if not data.get("packs", []).is_empty():
 		_add_packs(root, data)
+	var origin: Vector2i = data.origin
+	for holder in root.get_children():
+		if holder == cells or holder == stage:
+			continue
+		for mark: Node3D in holder.get_children():
+			mark.position += Vector3(origin.x, 0.0, origin.y)
 	return root
 
 
@@ -259,7 +265,7 @@ func _paint_cells(cells: GridMap, data: Dictionary) -> void:
 					orient = ScreenText.RAMP_ORIENT[c]
 			else:
 				item = _paving_under_door(data, x, z, c)
-			cells.set_cell_item(Vector3i(x, _level_at(data, x, z), z), item, orient)
+			cells.set_cell_item(Vector3i(x + data.origin.x, _level_at(data, x, z), z + data.origin.y), item, orient)
 
 
 ## A door in a town stands on the paving round it. Any other letter stands on plain floor.

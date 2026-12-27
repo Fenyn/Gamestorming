@@ -114,17 +114,18 @@ public partial class FieldSegment
 
     /// <summary>Teleport the leader and every party member to <paramref name="at"/>, then stand the
     /// follower behind the leader along <paramref name="facing"/>. Where the follower finds no room
-    /// behind or beside the leader, it takes the first floor tile around the leader within a step,
+    /// behind or beside the leader, or stands on someone, it takes the first floor tile around the leader within a step,
     /// so it never stands on the leader.</summary>
     private void PlaceParty(Vector3 at, Vector2 facing)
     {
+        at = Ground.ClearBeside(at, Follower.PlaceRoom);
         if (Leader != null) Place(Leader, at);
         foreach (var child in Party.GetChildren())
             if (child is Node3D member && member != Leader) Place(member, at);
         if (Companion == null) return;
         var lead = Leader?.GlobalPosition ?? at;
         Companion.PlaceBehind(lead, facing);
-        if (Companion.GlobalPosition.DistanceTo(lead) < Companion.Gap * HalfGap && FreeTileBeside(lead) is { } beside)
+        if ((Companion.GlobalPosition.DistanceTo(lead) < Companion.Gap * HalfGap || IsTaken(Companion.GlobalPosition)) && FreeTileBeside(lead) is { } beside)
             Companion.Teleport(beside);
         PlaceCrowd(facing);
     }
@@ -145,7 +146,7 @@ public partial class FieldSegment
                 if (dx == 0 && dy == 0) continue;
                 var near = new PF2e.Vector2Int(tile.x + dx, tile.y + dy);
                 var centre = new Vector3(near.x + 0.5f, 0f, near.y + 0.5f);
-                if (!Plan.IsFloor(near) || !Ground.TryHeightAt(centre, out float height) || Mathf.Abs(height - lead.Y) > step) continue;
+                if (!Plan.IsFloor(near) || !Ground.TryHeightAt(centre, out float height) || Mathf.Abs(height - lead.Y) > step || Ground.Clearance(centre) < Follower.PlaceRoom) continue;
                 if (!IsTaken(centre)) return centre;
                 shared ??= centre;
             }

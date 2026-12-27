@@ -58,11 +58,11 @@
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/heron.tscn" id="heron"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/o3_ford_sounds.tscn" id="sounds"]
 
+[sub_resource type="ConvexPolygonShape3D" id="beams_pile"]
+points = PackedVector3Array(-0.951, 0, -0.795, 0.579, 0, -0.0867, 0.228, 0, 0.638, -0.784, 0, 0.749, -1.05, 0, 0.144, -0.951, 0.8, -0.795, 0.579, 0.8, -0.0867, 0.228, 0.8, 0.638, -0.784, 0.8, 0.749, -1.05, 0.8, 0.144)
+
 [sub_resource type="BoxShape3D" id="box_15_16_07"]
 size = Vector3(1.5, 1.6, 0.7)
-
-[sub_resource type="BoxShape3D" id="box_18_08_09"]
-size = Vector3(1.8, 0.8, 0.9)
 
 [sub_resource type="BoxShape3D" id="box_20_06_07"]
 size = Vector3(2.0, 0.6, 0.7)
@@ -626,11 +626,11 @@ transform = Transform3D(0.9950, 0.0000, 0.0998, 0.0000, 1.0000, 0.0000, -0.0998,
 mesh = ExtResource("beams")
 
 [node name="BlockBeams1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9950, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.9950, 32.80, 2.050, 37.65)
+transform = Transform3D(0.9950, 0.0000, 0.0998, 0.0000, 1.0000, 0.0000, -0.0998, 0.0000, 0.9950, 32.70, 1.750, 37.60)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockBeams1"]
-shape = SubResource("box_18_08_09")
+shape = SubResource("beams_pile")
 
 [node name="TileHeap1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9553, 0.0000, 0.2955, 0.0000, 1.0000, 0.0000, -0.2955, 0.0000, 0.9553, 34.40, 1.750, 36.60)

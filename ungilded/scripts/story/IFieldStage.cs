@@ -64,6 +64,9 @@ public interface IFieldStage
     /// <summary>Completes when the party stands and the camera rests after <see cref="FrameSoftly"/>.</summary>
     Task SettleSoftlyAsync() => Task.CompletedTask;
 
+    /// <summary>The top edge of the text box of the lines that follow, in viewport heights from the top. Set it before the view is framed.</summary>
+    float? TextTop { set { } }
+
     /// <summary>Keep those who talk clear of the text box, for lines the player started. With <paramref name="close"/> the camera closes
     /// in on them, for lines that move it themselves.</summary>
     void FrameTalk(bool close) => FrameDialogue();

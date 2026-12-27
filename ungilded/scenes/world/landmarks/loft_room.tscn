@@ -50,7 +50,7 @@
 [ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
 
 [sub_resource type="BoxShape3D" id="inside"]
-size = Vector3(6, 3, 5)
+size = Vector3(5.98, 3, 4.98)
 
 [sub_resource type="StandardMaterial3D" id="dark"]
 shading_mode = 0
@@ -71,6 +71,96 @@ size = Vector2(60, 5)
 [sub_resource type="PlaneMesh" id="dark3"]
 material = SubResource("dark")
 size = Vector2(60, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids0"]
+points = PackedVector3Array(0.12, 0, 0.99, 0.12, 0, 0.13, 1.64, 0, 0.13, 1.64, 0, 0.99, 0.12, 1.2, 0.99, 0.12, 1.2, 0.13, 1.64, 1.2, 0.13, 1.64, 1.2, 0.99)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids1"]
+points = PackedVector3Array(0.14, 0, 1.88, 0.14, 0, 1.16, 0.62, 0, 1.16, 0.63, 0, 1.47, 0.63, 0, 1.57, 0.62, 0, 1.88, 0.14, 1.2, 1.88, 0.14, 1.2, 1.16, 0.62, 1.2, 1.16, 0.63, 1.2, 1.47, 0.63, 1.2, 1.57, 0.62, 1.2, 1.88)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids2"]
+points = PackedVector3Array(3.792, 0, 0.5, 3.822, 0, 0.407, 3.901, 0, 0.349, 3.999, 0, 0.349, 4.078, 0, 0.407, 4.108, 0, 0.5, 4.078, 0, 0.593, 3.999, 0, 0.651, 3.901, 0, 0.651, 3.822, 0, 0.593, 3.792, 1.2, 0.5, 3.822, 1.2, 0.407, 3.901, 1.2, 0.349, 3.999, 1.2, 0.349, 4.078, 1.2, 0.407, 4.108, 1.2, 0.5, 4.078, 1.2, 0.593, 3.999, 1.2, 0.651, 3.901, 1.2, 0.651, 3.822, 1.2, 0.593)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids3"]
+points = PackedVector3Array(1.998, 0, 2.273, 2.955, 0, 2.189, 3.002, 0, 2.727, 2.045, 0, 2.811, 1.998, 1.2, 2.273, 2.955, 1.2, 2.189, 3.002, 1.2, 2.727, 2.045, 1.2, 2.811)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids4"]
+points = PackedVector3Array(3.131, 0, 2.561, 3.131, 0, 2.438, 3.21, 0, 2.344, 3.331, 0, 2.322, 3.438, 0, 2.384, 3.48, 0, 2.5, 3.438, 0, 2.616, 3.331, 0, 2.677, 3.21, 0, 2.656, 3.131, 1.2, 2.561, 3.131, 1.2, 2.438, 3.21, 1.2, 2.344, 3.331, 1.2, 2.322, 3.438, 1.2, 2.384, 3.48, 1.2, 2.5, 3.438, 1.2, 2.616, 3.331, 1.2, 2.677, 3.21, 1.2, 2.656)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids5"]
+points = PackedVector3Array(5.445, 0, 0.5355, 5.434, 0, 0.4064, 5.594, 0, 0.2151, 5.724, 0, 0.2043, 5.915, 0, 0.3645, 5.926, 0, 0.4936, 5.871, 0, 0.6102, 5.766, 0, 0.6849, 5.636, 0, 0.6957, 5.52, 0, 0.6413, 5.445, 1.2, 0.5355, 5.434, 1.2, 0.4064, 5.594, 1.2, 0.2151, 5.724, 1.2, 0.2043, 5.915, 1.2, 0.3645, 5.926, 1.2, 0.4936, 5.871, 1.2, 0.6102, 5.766, 1.2, 0.6849, 5.636, 1.2, 0.6957, 5.52, 1.2, 0.6413)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids6"]
+points = PackedVector3Array(4.979, 0, 0.5515, 4.905, 0, 0.4451, 4.948, 0, 0.1993, 5.055, 0, 0.1254, 5.301, 0, 0.1685, 5.375, 0, 0.2749, 5.386, 0, 0.4031, 5.332, 0, 0.5207, 5.225, 0, 0.5946, 5.097, 0, 0.6058, 4.979, 1.2, 0.5515, 4.905, 1.2, 0.4451, 4.948, 1.2, 0.1993, 5.055, 1.2, 0.1254, 5.301, 1.2, 0.1685, 5.375, 1.2, 0.2749, 5.386, 1.2, 0.4031, 5.332, 1.2, 0.5207, 5.225, 1.2, 0.5946, 5.097, 1.2, 0.6058)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids7"]
+points = PackedVector3Array(5.577, 0, 1.346, 5.459, 0, 1.291, 5.374, 0, 1.057, 5.429, 0, 0.9394, 5.663, 0, 0.8538, 5.781, 0, 0.909, 5.854, 0, 1.014, 5.866, 0, 1.143, 5.811, 0, 1.261, 5.706, 0, 1.334, 5.577, 1.2, 1.346, 5.459, 1.2, 1.291, 5.374, 1.2, 1.057, 5.429, 1.2, 0.9394, 5.663, 1.2, 0.8538, 5.781, 1.2, 0.909, 5.854, 1.2, 1.014, 5.866, 1.2, 1.143, 5.811, 1.2, 1.261, 5.706, 1.2, 1.334)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids8"]
+points = PackedVector3Array(5.89, 0, 1.405, 5.895, 0, 1.41, 5.895, 0, 2.31, 5.89, 0, 2.315, 5.43, 0, 2.315, 5.425, 0, 2.31, 5.425, 0, 1.41, 5.43, 0, 1.405, 5.89, 1.2, 1.405, 5.895, 1.2, 1.41, 5.895, 1.2, 2.31, 5.89, 1.2, 2.315, 5.43, 1.2, 2.315, 5.425, 1.2, 2.31, 5.425, 1.2, 1.41, 5.43, 1.2, 1.405)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids9"]
+points = PackedVector3Array(5.817, 0, 2.269, 5.823, 0, 2.274, 5.866, 0, 2.892, 5.861, 0, 2.897, 5.383, 0, 2.931, 5.377, 0, 2.926, 5.334, 0, 2.308, 5.339, 0, 2.303, 5.817, 1.2, 2.269, 5.823, 1.2, 2.274, 5.866, 1.2, 2.892, 5.861, 1.2, 2.897, 5.383, 1.2, 2.931, 5.377, 1.2, 2.926, 5.334, 1.2, 2.308, 5.339, 1.2, 2.303)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids10"]
+points = PackedVector3Array(0.12, 0, 3.665, 0.115, 0, 3.66, 0.115, 0, 3.04, 0.12, 0, 3.035, 0.6, 0, 3.035, 0.605, 0, 3.04, 0.605, 0, 3.66, 0.6, 0, 3.665, 0.12, 1.2, 3.665, 0.115, 1.2, 3.66, 0.115, 1.2, 3.04, 0.12, 1.2, 3.035, 0.6, 1.2, 3.035, 0.605, 1.2, 3.04, 0.605, 1.2, 3.66, 0.6, 1.2, 3.665)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids11"]
+points = PackedVector3Array(0.236, 0, 2.803, 0.205, 0, 2.803, 0.105, 0, 2.765, 0.023, 0, 2.734, 0.023, 0, 2.554, 0.083, 0, 2.357, 0.265, 0, 2.242, 0.296, 0, 2.241, 0.296, 0, 2.422, 0.266, 0, 2.614, 0.236, 1.2, 2.803, 0.205, 1.2, 2.803, 0.105, 1.2, 2.765, 0.023, 1.2, 2.734, 0.023, 1.2, 2.554, 0.083, 1.2, 2.357, 0.265, 1.2, 2.242, 0.296, 1.2, 2.241, 0.296, 1.2, 2.422, 0.266, 1.2, 2.614)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids12"]
+points = PackedVector3Array(0.08903, 0, 4.383, 0.09366, 0, 4.377, 0.7122, 0, 4.334, 0.7175, 0, 4.339, 0.751, 0, 4.817, 0.7463, 0, 4.823, 0.1278, 0, 4.866, 0.1225, 0, 4.861, 0.08903, 1.2, 4.383, 0.09366, 1.2, 4.377, 0.7122, 1.2, 4.334, 0.7175, 1.2, 4.339, 0.751, 1.2, 4.817, 0.7463, 1.2, 4.823, 0.1278, 1.2, 4.866, 0.1225, 1.2, 4.861)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids13"]
+points = PackedVector3Array(0.7835, 0, 4.745, 0.7504, 0, 4.62, 0.875, 0, 4.403, 1, 0, 4.37, 1.217, 0, 4.495, 1.25, 0, 4.62, 1.216, 0, 4.745, 1.125, 0, 4.837, 0.9997, 0, 4.87, 0.8754, 0, 4.836, 0.7835, 1.2, 4.745, 0.7504, 1.2, 4.62, 0.875, 1.2, 4.403, 1, 1.2, 4.37, 1.217, 1.2, 4.495, 1.25, 1.2, 4.62, 1.216, 1.2, 4.745, 1.125, 1.2, 4.837, 0.9997, 1.2, 4.87, 0.8754, 1.2, 4.836)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids14"]
+points = PackedVector3Array(1.997, 0, 4.74, 2.079, 0, 4.542, 3.692, 0, 4.499, 4.005, 0, 4.495, 4.01, 0, 4.685, 3.713, 0, 4.884, 2.002, 0, 4.929, 1.997, 1.2, 4.74, 2.079, 1.2, 4.542, 3.692, 1.2, 4.499, 4.005, 1.2, 4.495, 4.01, 1.2, 4.685, 3.713, 1.2, 4.884, 2.002, 1.2, 4.929)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids15"]
+points = PackedVector3Array(2.09, 0, 4.561, 2.094, 0, 4.555, 2.525, 0, 4.464, 2.531, 0, 4.467, 2.61, 0, 4.839, 2.606, 0, 4.845, 2.175, 0, 4.936, 2.169, 0, 4.933, 2.09, 1.2, 4.561, 2.094, 1.2, 4.555, 2.525, 1.2, 4.464, 2.531, 1.2, 4.467, 2.61, 1.2, 4.839, 2.606, 1.2, 4.845, 2.175, 1.2, 4.936, 2.169, 1.2, 4.933)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids16"]
+points = PackedVector3Array(4.158, 0, 4.447, 4.163, 0, 4.442, 5.062, 0, 4.489, 5.066, 0, 4.494, 5.042, 0, 4.953, 5.037, 0, 4.958, 4.138, 0, 4.911, 4.134, 0, 4.906, 4.158, 1.2, 4.447, 4.163, 1.2, 4.442, 5.062, 1.2, 4.489, 5.066, 1.2, 4.494, 5.042, 1.2, 4.953, 5.037, 1.2, 4.958, 4.138, 1.2, 4.911, 4.134, 1.2, 4.906)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids17"]
+points = PackedVector3Array(3.285, 0, 4.508, 3.29, 0, 4.503, 3.907, 0, 4.449, 3.913, 0, 4.453, 3.955, 0, 4.932, 3.95, 0, 4.937, 3.333, 0, 4.991, 3.327, 0, 4.987, 3.285, 1.2, 4.508, 3.29, 1.2, 4.503, 3.907, 1.2, 4.449, 3.913, 1.2, 4.453, 3.955, 1.2, 4.932, 3.95, 1.2, 4.937, 3.333, 1.2, 4.991, 3.327, 1.2, 4.987)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids18"]
+points = PackedVector3Array(4.951, 0, 4.563, 4.955, 0, 4.558, 5.391, 0, 4.496, 5.396, 0, 4.501, 5.449, 0, 4.877, 5.445, 0, 4.882, 5.009, 0, 4.944, 5.004, 0, 4.939, 4.951, 1.2, 4.563, 4.955, 1.2, 4.558, 5.391, 1.2, 4.496, 5.396, 1.2, 4.501, 5.449, 1.2, 4.877, 5.445, 1.2, 4.882, 5.009, 1.2, 4.944, 5.004, 1.2, 4.939)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids19"]
+points = PackedVector3Array(5.509, 0, 4.522, 5.597, 0, 4.434, 5.74, 0, 4.44, 5.851, 0, 4.536, 5.89, 0, 4.668, 5.82, 0, 4.773, 5.692, 0, 4.803, 5.566, 0, 4.778, 5.468, 0, 4.696, 5.475, 0, 4.64, 5.509, 1.2, 4.522, 5.597, 1.2, 4.434, 5.74, 1.2, 4.44, 5.851, 1.2, 4.536, 5.89, 1.2, 4.668, 5.82, 1.2, 4.773, 5.692, 1.2, 4.803, 5.566, 1.2, 4.778, 5.468, 1.2, 4.696, 5.475, 1.2, 4.64)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids20"]
+points = PackedVector3Array(1.43, 0, 4.711, 1.43, 0, 4.588, 1.535, 0, 4.49, 1.681, 0, 4.48, 1.802, 0, 4.545, 1.827, 0, 4.669, 1.758, 0, 4.78, 1.651, 0, 4.853, 1.524, 0, 4.864, 1.49, 0, 4.819, 1.43, 1.2, 4.711, 1.43, 1.2, 4.588, 1.535, 1.2, 4.49, 1.681, 1.2, 4.48, 1.802, 1.2, 4.545, 1.827, 1.2, 4.669, 1.758, 1.2, 4.78, 1.651, 1.2, 4.853, 1.524, 1.2, 4.864, 1.49, 1.2, 4.819)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids21"]
+points = PackedVector3Array(4.865, 0, 0.3526, 4.876, 0, 0.4754, 4.779, 0, 0.5818, 4.634, 0, 0.6047, 4.508, 0, 0.5506, 4.473, 0, 0.4295, 4.532, 0, 0.3121, 4.632, 0, 0.2309, 4.757, 0, 0.2088, 4.796, 0, 0.2501, 4.865, 1.2, 0.3526, 4.876, 1.2, 0.4754, 4.779, 1.2, 0.5818, 4.634, 1.2, 0.6047, 4.508, 1.2, 0.5506, 4.473, 1.2, 0.4295, 4.532, 1.2, 0.3121, 4.632, 1.2, 0.2309, 4.757, 1.2, 0.2088, 4.796, 1.2, 0.2501)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids22"]
+points = PackedVector3Array(2.741, 0, 4.599, 3.126, 0, 4.572, 3.136, 0, 4.604, 3.142, 0, 4.639, 3.153, 0, 4.795, 3.152, 0, 4.83, 3.144, 0, 4.834, 2.759, 0, 4.85, 2.741, 1.2, 4.599, 3.126, 1.2, 4.572, 3.136, 1.2, 4.604, 3.142, 1.2, 4.639, 3.153, 1.2, 4.795, 3.152, 1.2, 4.83, 3.144, 1.2, 4.834, 2.759, 1.2, 4.85)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids23"]
+points = PackedVector3Array(1.76, 0, 0, 2.74, 0, 0, 2.74, 0, 0.7, 1.76, 0, 0.7, 1.76, 1.2, 0, 2.74, 1.2, 0, 2.74, 1.2, 0.7, 1.76, 1.2, 0.7)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids24"]
+points = PackedVector3Array(2.66, 0, 0.83, 2.82, 0, 0.83, 2.82, 0, 0.99, 2.66, 0, 0.99, 2.66, 1.2, 0.83, 2.82, 1.2, 0.83, 2.82, 1.2, 0.99, 2.66, 1.2, 0.99)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids25"]
+points = PackedVector3Array(4.82, 0, 0.83, 4.98, 0, 0.83, 4.98, 0, 0.99, 4.82, 0, 0.99, 4.82, 1.2, 0.83, 4.98, 1.2, 0.83, 4.98, 1.2, 0.99, 4.82, 1.2, 0.99)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids26"]
+points = PackedVector3Array(-1, 0, -1, 7, 0, -1, 7, 0, 0, -1, 0, 0, -1, 1.2, -1, 7, 1.2, -1, 7, 1.2, 0, -1, 1.2, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids27"]
+points = PackedVector3Array(-1, 0, 5, 7, 0, 5, 7, 0, 6, -1, 0, 6, -1, 1.2, 5, 7, 1.2, 5, 7, 1.2, 6, -1, 1.2, 6)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids28"]
+points = PackedVector3Array(-1, 0, 0, 0, 0, 0, 0, 0, 5, -1, 0, 5, -1, 1.2, 0, 0, 1.2, 0, 0, 1.2, 5, -1, 1.2, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids29"]
+points = PackedVector3Array(6, 0, 0, 7, 0, 0, 7, 0, 5, 6, 0, 5, 6, 1.2, 0, 7, 1.2, 0, 7, 1.2, 5, 6, 1.2, 5)
 
 [node name="Loft" type="Node3D"]
 
@@ -490,3 +580,96 @@ cull_mask = 0
 ambient_mode = 2
 ambient_color = Color(0.56, 0.57, 0.6, 1)
 ambient_color_energy = 1
+
+[node name="Solids" type="StaticBody3D" parent="." groups=["furniture"]]
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids5")
+
+[node name="Shape6" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids6")
+
+[node name="Shape7" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids7")
+
+[node name="Shape8" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids8")
+
+[node name="Shape9" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids9")
+
+[node name="Shape10" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids10")
+
+[node name="Shape11" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids11")
+
+[node name="Shape12" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids12")
+
+[node name="Shape13" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids13")
+
+[node name="Shape14" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids14")
+
+[node name="Shape15" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids15")
+
+[node name="Shape16" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids16")
+
+[node name="Shape17" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids17")
+
+[node name="Shape18" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids18")
+
+[node name="Shape19" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids19")
+
+[node name="Shape20" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids20")
+
+[node name="Shape21" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids21")
+
+[node name="Shape22" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids22")
+
+[node name="Shape23" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids23")
+
+[node name="Shape24" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids24")
+
+[node name="Shape25" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids25")
+
+[node name="Shape26" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids26")
+
+[node name="Shape27" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids27")
+
+[node name="Shape28" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids28")
+
+[node name="Shape29" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids29")

@@ -80,6 +80,7 @@ public partial class CreatureGlow : Node3D
         Emission.PixelSize = _body.PixelSize;
         Emission.FlipH = _body.FlipH;
         Emission.Offset = _body.Offset;
+        SpriteStand.Set(Emission, _body.StandLean);
         Emission.GlobalPosition = _body.GlobalPosition + basis.Z * EmissionLead;
         Light.GlobalPosition = organ + basis.Z * LightLead;
     }

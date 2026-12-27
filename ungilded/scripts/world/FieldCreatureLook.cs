@@ -6,7 +6,7 @@ namespace Ungilded.World;
 /// <summary>How a creature on the field is drawn so it reads against dark stone from the follow
 /// camera: no rim of its own, but a rim the scene's torches, braziers and the party's lantern give
 /// it from behind or beside (lit_sprite.gdshader), the party's lantern lighting it, a ground shadow,
-/// a pull toward the camera and the emote bubble over its head. Roamers and story packs share one;
+/// and the emote bubble over its head. Roamers and story packs share one;
 /// cutscene sets and combat boards never use it.</summary>
 [GlobalClass]
 public partial class FieldCreatureLook : Resource
@@ -26,9 +26,8 @@ public partial class FieldCreatureLook : Resource
 
     [Export(PropertyHint.Range, "0,1,0.05")] public float ShadowAlpha { get; set; } = 0.7f;
 
-    /// <summary>Metres the sprite is drawn nearer the camera. A camera-facing billboard leans back,
-    /// so a short creature one tile behind a cut wall's stub sinks behind it; this lifts it clear.</summary>
-    [Export(PropertyHint.Range, "0,1,0.05")] public float DepthPullMetres { get; set; } = 0.5f;
+    /// <summary>Metres the sprite is drawn nearer the camera. More than 0 puts it in front of whoever stands that much nearer.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float DepthPullMetres { get; set; }
 
     /// <summary>Share of the sprite's width the emote bubble moves toward the head.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float EmoteLeadShare { get; set; } = 0.3f;

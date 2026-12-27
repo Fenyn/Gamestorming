@@ -131,7 +131,7 @@ public partial class OverrunScene : MapScene
 
     /// <summary>Metres nearer to the camera that the map's figures are drawn (<see cref="FieldCreatureLook.DepthPullMetres"/>). The Friend comes to it as he
     /// backs off, so that he is as large in <see cref="PairRun"/> as before it.</summary>
-    [Export] public float FiguresPull { get; set; } = 0.5f;
+    [Export] public float FiguresPull { get; set; }
 
     /// <summary>Once, from the end of <see cref="Stops"/> played backwards to picture <see cref="WalkStartTo"/> (from 0) of the walk, over
     /// <see cref="WalkStartMetres"/> metres.</summary>

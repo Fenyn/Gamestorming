@@ -6,6 +6,8 @@ import json, math, os, random, re, sys
 import hooks
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools", "world"))
+import footprint
 W, H, FLOOR, FOOT = 47, 40, 2.5, 0.45
 
 # name, x, z, width, depth, floors, ridge height, look
@@ -121,10 +123,15 @@ OVERHEAD = [("covered_bridge", 21, 7.6, 7.95, 0, "CE", True), ("plank_bridge", 2
             ("washing_line_4a", 32, 6.4, 43, 0, SOUTH_FRONT, True), ("washing_line_4c", 32, 9.2, 45.2, 0, SOUTH_FRONT, True), ("washing_line_4b", 32, 7.2, 50.5, 0, SOUTH_BACK, True)]
 # On the south street, from its middle and its north end: name, x, z, quarter turns.
 SOUTH_THINGS = [("refuse_heap", -1.45, 3.4, 0), ("barrel_a", 1.55, 7.2, 0), ("barrel_c", 1.6, 8.0, 1), ("crate_a", -1.6, 9.4, 1), ("puddle_a", 0.3, 4.4, 0), ("puddle_b", -0.3, 11.5, 1), ("grime_edge", 2, 2, 1), ("grime_edge", 2, 8, 1), ("grime_edge", -2, 5, 3), ("grime_edge", -2, 11, 3)]
-# What stands in the way: name, corner x, z, width, depth and height.
-THINGS = [("Pump", 24, 24, 2, 2, 1.1), ("Stalls", 27.55, 24, 1.1, 4.7, 1), ("BottleSign", 28.5, 27.9, 1, 1.1, 1), ("CandleSign", 12.4, 22.9, 1.1, 1.1, 1), ("BedSign", 30.4, 32.95, 1.1, 1.05, 1), ("Barrow", 25.6, 27.9, 1.8, 0.9, 0.8), ("Wash", 20, 25.7, 1.35, 3.0, 0.8), ("Nook", 18, 28, 2, 1, 1), ("Store", 25.95, 21, 0.7, 1.25, 1), ("Handcart", 28.1, 21.4, 1.9, 1.1, 1), ("Porch", 32.63, 14, 1.84, 1.5, 2), ("StairSacks", 24.4, 7.75, 1.15, 0.95, 0.6), ("Oven", 23, 29.4, 0.6, 2.2, 1.5), ("BenchShort", 35.45, 15.55, 1.6, 1, 0.4),
-          ("CotWest", 32.1, 15.96, 1.0, 1.42, 0.4), ("CourtCrates", 32, 19, 1, 1, 0.8), ("Cot", 38, 18, 2, 2, 0.4), ("AlleyStop", 37, 15.05, 3, 0.8, 0.7), ("AlleySide", 36.9, 13.8, 0.5, 1.7, 0.7), ("Cooper", 8, 9.3, 1.3, 8.5, 1), ("WallHeap", 2.9, 24.75, 1.55, 3.2, 0.9), ("HatchA", 18, 21, 1.2, 1, 0.6), ("HatchT", 15, 23, 1.2, 1, 0.6), ("Candles", 9.9, 23.1, 1.7, 0.9, 1),
-          ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Tip", 32, 33.1, 1.3, 2.8, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("CoalSpill", 6.2, 27, 0.85, 1, 0.5), ("Tannery", 39.2, 30, 7.8, 3, 1), ("Rakes", 34.8, 30, 1.05, 0.45, 1), ("Muck", 35.05, 30.45, 0.95, 0.95, 0.4), ("LampPost", 21.07, 20.25, 0.7, 0.7, 1)]
+# What stands in the way beside the pieces: name, corner x, z, width, depth and height.
+THINGS = [("Stalls", 27.55, 24, 1.1, 4.7, 1), ("Porch", 32.63, 14, 1.84, 1.5, 2), ("Oven", 23, 29.4, 0.6, 2.2, 1.5), 
+          ("AlleyStop", 37, 15.05, 3, 0.8, 0.7), ("AlleySide", 36.9, 13.8, 0.5, 1.7, 0.7), 
+          ("SewerPit", 33, 34.1, 2, 1.9, 1), ("Privies", 29.4, 30, 2.4, 1.2, 2), ("Drain", 36, 29.9, 3.2, 6.2, 1), ("Tannery", 39.2, 30, 7.8, 3, 1), ("LampPost", 21.07, 20.25, 0.7, 0.7, 1)]
+# Pieces nobody bumps into: flat, over the head, on another piece, or inside a box of THINGS. All others get a collider cut to their outline.
+WALKED_OVER = {"old_road", "gutter_run", "garden_wall", "bank_edge", "drain_mouth", "plank_walk_drain", "raker_gate", "chapel_door", "ward_oven", "sick_blanket", "loose_board", "hang_rope",
+               "trestle_a", "trestle_b", "vat_a", "vat_b", "vat_c", "hide_frame", "hide_beam"}
+# Metres across under which a piece stops nobody. A sign's post is 0.1 m.
+SMALL = 0.08
 # Small fires and lamps at work: name, x, height, z, reach, strength and how yellow.
 GLOWS = [("WashRoom", 19.4, 1.3, 25.5, 3.6, 2.2, 0.62), ("Hoops", 9.1, 1.1, 9.8, 3.4, 1.7, 0.55), ("Foundry", 38, 1.8, 6.4, 7.0, 2.0, 0.45), ("Oven", 23.85, 0.72, 30.5, 3.2, 1.6, 0.55), ("CooperShop", 8.4, 1.8, 11.2, 3.0, 2.2, 0.64), ("Tanners", 42.5, 1.6, 30.9, 3.5, 0.6, 0.66)]
 
@@ -137,25 +144,25 @@ FIRELIGHT = 'script = ExtResource("flicker")\nEnergySwing = 0.28\nRangeSwing = 0
 AGES = {"OldStone": ((1.15, 1.08, 1.04), "DFR"), "OldTimber": ((1.05, 1.0, 0.94), "BCTUNOKQ"), "GuildBrick": ((0.88, 0.8, 0.78), "EPWX"), "LateBoards": ((0.87, 0.9, 0.93), "JGSVLYZ")}
 
 
-# The ward's people, without words: name, sprite, clip, x, z, and the way they face (1 east, -1 west, or x and z).
+# The ward's people, without words: name, sprite, clip, x, z, and the way they face (1 east, -1 west, or x and z). Each has a sprite of their own: design/story-characters/ward/looks.
 PEOPLE = [
     # Tavern street: a queue along the wall south of the pass clerk's hatch, two outside the tavern.
-    ("warden", "garrison_halberd", "stand", 22.0, 0.4, (0, 1)), ("pass1", "townsfolk_3", "stand", 21.55, 9.1, -1), ("pass2", "ward_goodwife", "stand", 21.6, 9.72, -1), ("pass3", "townsfolk_1", "stand", 21.55, 10.35, -1), ("drinker", "townsfolk_3", "stand", 25.0, 12.3, -1), ("mate", "ward_laundress", "stand", 24.4, 13.1, 1), ("sweeper", "townsfolk_1", "sweep", 22.1, 16.9, 1),
+    ("warden", "garrison_halberd", "stand", 22.0, 0.4, (0, 1)), ("pass1", "ward_pass_man", "stand", 21.55, 9.1, -1), ("pass2", "ward_pass_gran", "stand", 21.6, 9.72, -1), ("pass3", "ward_pass_elder", "stand", 21.55, 10.35, -1), ("drinker", "townsfolk_3", "stand", 25.0, 12.3, -1), ("mate", "ward_mate", "stand", 24.4, 13.1, 1), ("sweeper", "townsfolk_1", "sweep", 22.1, 16.9, 1),
     # The square: market, pump and washhouse.
-    ("child", "ward_child", "work", 22.5, 24.4, 1), ("stallholder", "ward_stallholder", "work", 28.78, 27.35, -1), ("foodseller", "ward_goodwife", "stand", 28.78, 25.2, -1), ("buyer", "townsfolk_3", "stand", 11.95, 22.95, (-1, 1)),
-    ("washer", "ward_washer", "work", 21.45, 26.55, -1), ("washer2", "ward_washer", "work", 21.45, 27.4, -1), ("laundress", "ward_laundress", "hang", 20.85, 24.25, (1, -1)), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, (-1, 1)),
+    ("child", "ward_child", "work", 22.5, 24.4, 1), ("stallholder", "ward_stallholder", "work", 28.78, 27.35, -1), ("foodseller", "ward_foodseller", "stand", 28.78, 25.2, -1), ("buyer", "ward_customer", "stand", 11.95, 22.95, (-1, 1)),
+    ("washer", "ward_washer", "work", 21.45, 26.55, -1), ("washer2", "ward_washer_2", "work", 21.45, 27.4, -1), ("laundress", "ward_laundress", "hang", 20.85, 24.25, (1, -1)), ("pumpgirl", "townsfolk_2", "pump", 25.75, 23.87, (-1, 1)),
     # At the bakehouse's door and its warm wall. The beggars sit away from the square: at the end of the cooper's alley, and under house E's lantern.
-    ("beggar", "ward_beggar", "work", 8.85, 19.75, 1), ("blind", "ward_blind", "stand", 25.1, 10.0, -1), ("dough", "ward_girl", "stand", 25.3, 28.1, 1), ("idler", "ward_idler", "warm", 23.6, 28.75, -1),
+    ("beggar", "ward_beggar", "work", 8.85, 19.75, 1), ("blind", "ward_blind", "stand", 25.1, 10.0, -1), ("dough", "ward_dough_girl", "stand", 25.3, 28.1, 1), ("idler", "ward_idler", "warm", 23.6, 28.75, -1),
     # The guild store.
-    ("storeman", "townsfolk_1", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter", "stand", 29.2, 22.5, -1),
+    ("storeman", "ward_storeman", "stand", 25.72, 21.55, 1), ("porter2", "ward_porter_2", "stand", 29.2, 22.5, -1),
     # The cooper, the wall foot and the coal yard's gate.
-    ("cooper", "ward_cooper", "work", 8.5, 12.85, (1, -1)), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_laundress", "stand", 7.3, 23.85, 1), ("home_child", "ward_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, (-1, 1)),
+    ("cooper", "ward_cooper", "work", 8.5, 12.85, (1, -1)), ("coopermate", "ward_cooper_helper", "stand", 8.6, 14.0, 1), ("neighbour", "ward_neighbour", "stand", 7.3, 23.85, 1), ("home_child", "ward_home_child", "stand", 7.8, 23.45, -1), ("tipgirl", "ward_tip_girl", "stand", 4.85, 25.35, -1), ("coalman", "ward_coalman", "shovel", 7.5, 26.65, (-1, 1)),
     # The Cleric's court.
-    ("cleric", "cleric", "tend", 35.43, 16.67, (1, -1)), ("sick", "ward_sick", "lie", 36.12, 15.98, (1, -1)), ("waiting1", "ward_laundress", "stand", 37.85, 14.65, -1), ("waiting2", "ward_child", "stand", 39.05, 14.62, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.58, -1), ("waiting4", "ward_beggar", "work", 32.85, 18.0, 1),
+    ("cleric", "cleric", "tend", 35.43, 16.67, (1, -1)), ("sick", "ward_sick", "lie", 36.12, 15.98, (1, -1)), ("waiting1", "ward_bride", "stand", 37.85, 14.65, -1), ("waiting2", "ward_tooth_child", "stand", 39.05, 14.62, -1), ("waiting3", "ward_foundry_1", "cough", 39.55, 14.58, -1), ("waiting4", "ward_rope_beggar", "work", 32.85, 18.0, 1),
     # By what is left of the king's garden wall.
     ("stone_woman", "ward_goodwife", "stand", 37.9, 21.2, -1),
     # The drain raker on the plank, so that his rake comes down in the water from every side but due south and north. Two tanners over the water.
-    ("raker", "ward_raker", "work", 38.1, 32.82, (-0.3, 1)), ("tanner1", "ward_tanner", "scrape", 43.55, 31.5, (1, -1)), ("tanner2", "ward_tanner", "stir", 40.95, 31.5, (-1, 1))]
+    ("raker", "ward_raker", "work", 38.1, 32.82, (-0.3, 1)), ("tanner1", "ward_tanner", "scrape", 43.55, 31.5, (1, -1)), ("tanner2", "ward_tanner_2", "stir", 40.95, 31.5, (-1, 1))]
 # They lie, sit or have both hands on a thing, so they do not turn to the one who talks to them.
 STAY_AT = {"lie", "work", "hang", "pump", "shovel", "scrape", "stir", "tend"}
 # The pixel of their picture where the hands are on the work, with its row: the thing is on the ground, so they keep to it as the view turns (HandFit.cs). The sick man's is his head on the bolster.
@@ -295,10 +302,10 @@ StillFrame = 0
 PauseSeconds = 5.0
 """
 # Foundry hands stand among them.
-CROWD = [("ward_blind", "townsfolk_3"), ("ward_girl", "townsfolk_1"), ("ward_laundress", "townsfolk_3"), ("ward_child", "ward_washer"), ("townsfolk_2", "ward_blind"), ("ward_goodwife", "ward_stallholder"), ("ward_girl", "ward_laundress")]
+CROWD = [("ward_blind_man", "ward_rope_smith"), ("ward_girl", "ward_rope_founder"), ("ward_rope_maid", "ward_foundry_2"), ("ward_rope_child", "ward_rope_widow"), ("ward_rope_woman", "ward_rope_cowl"), ("ward_rope_aunt", "ward_rope_trader"), ("ward_rope_girl", "ward_rope_wife")]
 # The first rows stand at the rope, where the default camera sees them. The rest fill the lane behind.
 ROWS = [(38.35, 14.62), (37.8, 13.8), (38.55, 13.82), (39.15, 13.9)] + [(37.5 + 0.95 * (i % 2) + 0.1 * (i // 2 % 2), 13.15 - 1.05 * (i // 2) - 0.4 * (i % 2)) for i in range(10)]
-FOUNDRY = {1: ("ward_foundry_2", "stand"), 3: ("ward_foundry_1", "stand"), 5: ("ward_foundry_2", "cough")}
+FOUNDRY = {5: ("ward_foundry_2", "cough")}
 PEOPLE += [(f"crowd{i}", *FOUNDRY.get(i, (who, "stand")), x, z, -1 if i < 4 else (1, -1)[(i // 2 + i) % 2]) for i, (who, (x, z)) in enumerate(zip([w for pair in CROWD for w in pair], ROWS))]
 
 
@@ -322,6 +329,7 @@ def picture():
     for r in ((39, 30, 7, 3), (29, 30, 3, 2), (8, 8, 3, 13), (3, 23, 7, 5), (33, 24, 2, 6), (23, 29, 2, 5), (25, 32, 7, 2), (32, 30, 7, 6), (37, 6, 2, 8)): rect(*r, ",")
     rect(36, 30, 3, 6, "~"); rect(32, 36, 7, 4, " "); rect(33, 34, 2, 2, " ")
     g[11][21], g[8][9], g[33][34], g[23][5], g[26][20], g[15][33] = "A", "B", "C", "D", "E", "F"
+    g[14][33] = "#"  # Under the chapel's porch.
     head = "screen: w1_ward\nbiome: ward\nseed: 72001\nstart: A\nfloor: 0\nexit: A -> w2_tavern:A door w\nexit: B -> w3_forge:A door n\nexit: C -> title hatch s\nexit: D -> w5_neighbour:A door n\nexit: E -> w6_washhouse:A door w\nexit: F -> w7_chapel:A door n\n\n"
     level = lambda x, z: str(CLIMB[z]) if z < len(CLIMB) and 21 <= x < 25 and CLIMB[z] else "."
     return head + "\n".join("".join(r).rstrip() for r in g) + "\n\n" + "\n".join("".join(level(x, z) for x in range(W)) for z in range(H)) + "\n"
@@ -605,6 +613,14 @@ def landmark():
     # Things that stand in the way.
     for n, x, z, w, d, h in THINGS:
         s.body(n + "Body", "Things", (w - 0.2, 2, d - 0.2), (x + w / 2, 1, z + d / 2))
+    # quarter turns as degrees, the way piece() turns them.
+    degrees = (0, -90, 180, 90, 45, 135)
+    stands = [(n, x, z, t, size[0] if size else 1) for n, x, z, t, *size in PIECES if n not in WALKED_OVER] + [(n, x, z, t, 1) for n, x, y, z, t, _ in FRONTS if n == "ladder"]
+    path = "res://assets/models/scenery/ward/%s.res"
+    outlines = footprint.measure(sorted({path % q[0] for q in stands}))
+    shapes, bodies = footprint.body([footprint.turned(o, x, z, degrees[t], size) for n, x, z, t, size in stands if footprint.wide(o := outlines[path % n]) >= SMALL], "Pieces", "Things")
+    s.subs += shapes
+    s.nodes += [b.replace(' groups=["furniture"]', "") for b in bodies]
     for k, (n, x, z, t, *size) in enumerate(PIECES): s.piece(f"Piece{k}_{n}", "Things", n, (x, 0, z), t, ' groups=["overhead_part"]' if n.startswith(("trestle", "post")) else "", *size)
     s.exts.append('[ext_resource type="PackedScene" path="res://scenes/props/ward_smoke.tscn" id="smoke"]\n')
     for k, (n, x, z, t) in enumerate(DIRT): s.piece(f"Dirt{k}_{n}", "Things", n, (x, 0, z), t)

@@ -1,63 +1,39 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Ungilded.World;
-using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.UI;
 
-/// <summary>The drawing of the <see cref="WardMap"/>, north up: houses, streets, doors, labels and the party. In a house the
-/// party is a dot by its door, since the rooms are not turned as the street is.</summary>
+/// <summary>The drawing of the <see cref="WardMap"/>, north up: the picture of the ward with doors, labels and the party over it.
+/// In a house the party is a dot by its door, since the rooms are not turned as the street is.</summary>
 public partial class WardMapView : Control
 {
     /// <summary>The screen of the field this is a map of.</summary>
     [Export] public string ScreenId { get; set; } = "";
 
-    [Export] public Godot.Collections.Array<MapPlace> Places { get; set; } = new();
+    [Export] public Texture2D Picture { get; set; } = null!;
 
-    /// <summary>Houses with no name, in tiles.</summary>
-    [Export] public Godot.Collections.Array<Rect2> Houses { get; set; } = new();
-    [Export] public Rect2 OuterWall { get; set; }
+    /// <summary>The same size as <see cref="Picture"/>, with the light outline of each house the party can be in.</summary>
+    [Export] public Texture2D Lit { get; set; } = null!;
 
-    /// <summary>Tiles across and down, and the pixels of one.</summary>
-    [Export] public Vector2I Tiles { get; set; }
-    [Export] public int TilePixels { get; set; } = 21;
+    /// <summary>The tile at the top left of the pictures.</summary>
+    [Export] public Vector2I Corner { get; set; }
+    [Export] public int TilePixels { get; set; } = 24;
     [Export] public float DoorPixels { get; set; } = 7f;
     [Export] public float LinePixels { get; set; } = 2f;
+    [Export] public int LabelOutline { get; set; } = 9;
 
-    [Export] public Color HouseColor { get; set; }
-    [Export] public Color PlaceColor { get; set; }
-    [Export] public Color OpenColor { get; set; }
-    [Export] public Color WallColor { get; set; }
+    [Export] public Godot.Collections.Array<MapPlace> Places { get; set; } = new();
 
-    [Export] public StringName OpenLabel { get; set; } = "";
-    [Export] public StringName PlaceLabel { get; set; } = "";
-
-    private readonly List<(MapPlace Place, Vector2 Door)> _doors = new();
-    private readonly List<(MapPlace Place, Label Label)> _labels = new();
     private Node2D _arrow = null!, _dot = null!;
-    private FloorPlan _plan = null!;
-    private MinimapGround _ground = null!;
+    private FloorPlan? _plan;
     private MapPlace? _inside;
 
     public override void _Ready()
     {
-        CustomMinimumSize = Tiles * TilePixels;
         _arrow = GetNode<Node2D>("%Arrow");
         _dot = GetNode<Node2D>("%Dot");
-        foreach (var place in Places.Where(place => place.Name.Length > 0))
-        {
-            var label = new Label
-            {
-                Text = place.Name,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                MouseFilter = MouseFilterEnum.Ignore,
-            };
-            AddChild(label);
-            MoveChild(label, 0);
-            _labels.Add((place, label));
-        }
+        foreach (var place in Places.Where(place => place.Name.Length > 0)) AddLabel(place);
     }
 
     public bool Covers(FieldSegment field) => field.World.FloorOf.ContainsKey(ScreenId);
@@ -65,32 +41,28 @@ public partial class WardMapView : Control
     public void Show(FieldSegment field, PartyWalker walker)
     {
         _plan = field.World.Floors[field.World.FloorOf[ScreenId]];
-        _ground = new MinimapGround(_plan, field.State);
-        FindDoors(field.State);
         _inside = Places.FirstOrDefault(place => place.Rooms.Contains(field.ActiveScreen));
-        foreach (var (place, label) in _labels)
-        {
-            label.ThemeTypeVariation = Opens(place) ? OpenLabel : PlaceLabel;
-            label.Size = label.GetMinimumSize();
-            label.Position = ((place.Area.GetCenter() + place.LabelOffset) * TilePixels - label.Size / 2f).Round();
-        }
         PlaceParty(field.ActiveScreen, walker);
         QueueRedraw();
     }
 
-    private void FindDoors(WorldState state)
+    private void AddLabel(MapPlace place)
     {
-        _doors.Clear();
-        var screen = _plan.Screens[ScreenId];
-        var seen = state.ExploredOf(ScreenId, screen.Layout.Width, screen.Layout.Height);
-        foreach (var place in Places.Where(place => place.Door.Length > 0))
+        var label = new Label
         {
-            var tile = screen.Exits.First(exit => exit.Id == place.Door).Tile;
-            if (!place.DoorHidden || seen.Has(tile.x, tile.y)) _doors.Add((place, new Vector2(tile.x + 0.5f, tile.y + 0.5f)));
-        }
+            Text = place.Name,
+            ThemeTypeVariation = place.LabelStyle,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        label.AddThemeConstantOverride("outline_size", LabelOutline);
+        label.AddThemeColorOverride("font_outline_color", UiColors.Ink);
+        if (place.LabelColor.A > 0f) label.AddThemeColorOverride("font_color", place.LabelColor);
+        AddChild(label);
+        MoveChild(label, 0);
+        label.Size = label.GetMinimumSize();
+        label.Position = (Pixels(place.Area.GetCenter() + place.LabelOffset) - label.Size / 2f).Round();
     }
-
-    private bool Opens(MapPlace place) => _doors.Any(door => door.Place == place);
 
     private void PlaceParty(string screen, PartyWalker walker)
     {
@@ -98,53 +70,44 @@ public partial class WardMapView : Control
         _dot.Visible = _inside != null;
         if (_arrow.Visible)
         {
-            var offset = _plan.Offsets[ScreenId];
-            _arrow.Position = new Vector2(walker.GlobalPosition.X - offset.x, walker.GlobalPosition.Z - offset.y) * TilePixels;
+            var offset = _plan!.Offsets[ScreenId];
+            _arrow.Position = Pixels(new Vector2(walker.GlobalPosition.X - offset.x, walker.GlobalPosition.Z - offset.y));
             _arrow.Rotation = walker.Facing.Angle() + Mathf.Pi / 2f;
         }
         else if (_inside is { } house)
         {
-            var tile = _plan.Screens[ScreenId].Exits.First(exit => exit.Id == house.Door).Tile;
-            var within = house.Area.Grow(-1f);
-            _dot.Position = new Vector2(tile.x + 0.5f, tile.y + 0.5f).Clamp(within.Position, within.End) * TilePixels;
+            var within = house.Area.Grow(-0.6f);
+            _dot.Position = Pixels(DoorOf(house).Clamp(within.Position, within.End));
         }
     }
 
     public override void _Draw()
     {
         if (_plan == null) return;
-        DrawRect(Pixels(OuterWall), WallColor);
-        foreach (var house in Houses) DrawHouse(house, HouseColor);
-        for (int y = 0; y < Tiles.Y; y++)
-            for (int x = 0; x < Tiles.X; x++)
-            {
-                var merged = _plan.Merged(_plan.Global(ScreenId, new PF2eVec(x, y)));
-                var kind = _ground.At(merged.x, merged.y);
-                if (kind == MinimapTile.Solid) continue;
-                DrawRect(Pixels(new Rect2(x, y, 1, 1)), kind == MinimapTile.Water ? UiColors.MinimapWater : UiColors.MinimapGround);
-            }
-        foreach (var place in Places.Where(place => place.Drawn)) DrawHouse(place.Area, place.Name.Length == 0 ? HouseColor : Opens(place) ? OpenColor : PlaceColor);
-        if (_inside != null) DrawRect(Pixels(_inside.Area), UiColors.Accent, false, LinePixels * 2f);
-        foreach (var (_, door) in _doors)
+        DrawTextureRect(Picture, new Rect2(Vector2.Zero, Size), false);
+        if (_inside != null)
         {
-            DrawDiamond(door * TilePixels, DoorPixels + LinePixels, UiColors.Ink);
-            DrawDiamond(door * TilePixels, DoorPixels, UiColors.MinimapExit);
+            var area = _inside.Area.Grow(0.5f);
+            var scale = Lit.GetSize() / Size;
+            var at = new Rect2(Pixels(area.Position), area.Size * TilePixels);
+            DrawTextureRectRegion(Lit, at, new Rect2(at.Position * scale, at.Size * scale));
         }
-        foreach (var (place, label) in _labels.Where(found => found.Place.Way != Vector2.Zero)) DrawWay(place, label);
+        foreach (var place in Places.Where(place => place.Door.Length > 0))
+        {
+            var door = Pixels(DoorOf(place));
+            DrawDiamond(door, DoorPixels + LinePixels, UiColors.Ink);
+            DrawDiamond(door, DoorPixels, UiColors.MinimapExit);
+        }
     }
 
-    private Rect2 Pixels(Rect2 tiles) => new(tiles.Position * TilePixels, tiles.Size * TilePixels);
+    private Vector2 DoorOf(MapPlace place)
+    {
+        var tile = _plan!.Screens[ScreenId].Exits.First(exit => exit.Id == place.Door).Tile;
+        return new Vector2(tile.x + 0.5f, tile.y + 0.5f);
+    }
 
-    private void DrawHouse(Rect2 tiles, Color color) => DrawRect(Pixels(tiles).Grow(-LinePixels / 2f), color);
+    private Vector2 Pixels(Vector2 tile) => (tile - Corner) * TilePixels;
 
     private void DrawDiamond(Vector2 at, float reach, Color color) => DrawColoredPolygon(
         new[] { at + new Vector2(0, -reach), at + new Vector2(reach, 0), at + new Vector2(0, reach), at + new Vector2(-reach, 0) }, color);
-
-    private void DrawWay(MapPlace place, Label label)
-    {
-        var way = place.Way.Normalized();
-        var side = way.Orthogonal() * DoorPixels * 1.5f;
-        var tip = label.Position + label.Size / 2f + way * (label.Size.Y / 2f + DoorPixels * 2f);
-        DrawColoredPolygon(new[] { tip, tip - way * DoorPixels * 1.5f + side, tip - way * DoorPixels * 1.5f - side }, UiColors.TextDim);
-    }
 }

@@ -3,16 +3,13 @@
 [ext_resource type="Script" path="res://scripts/combat/CreatureGlow.cs" id="1_glow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/emission_mask.png" id="2_mask"]
 [ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="3_pulse"]
+[ext_resource type="Shader" path="res://assets/shaders/sprite_glow.gdshader" id="glow_shader"]
 
-[sub_resource type="StandardMaterial3D" id="EmissionMaterial"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.92, 0.55, 0.24)
-albedo_texture = ExtResource("2_mask")
-billboard_mode = 1
-texture_filter = 0
+[sub_resource type="ShaderMaterial" id="EmissionMaterial"]
+shader = ExtResource("glow_shader")
+shader_parameter/sprite_tex = ExtResource("2_mask")
+shader_parameter/tint = Color(1, 0.92, 0.55, 0.24)
+shader_parameter/pixels = true
 
 [node name="FlashBeetleGlow" type="Node3D" node_paths=PackedStringArray("Emission", "Light")]
 script = ExtResource("1_glow")

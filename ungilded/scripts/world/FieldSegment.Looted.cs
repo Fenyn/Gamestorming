@@ -28,6 +28,28 @@ public partial class FieldSegment
         SetGlints();
     }
 
+    /// <summary>Metres a chest's collider lies inside its model on every side.</summary>
+    private const float ChestInset = 0.05f;
+
+    /// <summary>Give every chest a collider. The dressing has none, since the boards of the fights use the same chests.</summary>
+    private void WireChests()
+    {
+        foreach (var spot in _spots)
+        {
+            if (spot.Kind != StorySpotKind.Chest || Stage.Look?.Dressing?.ThingAt(ChestTile(spot)) is not { } chest) continue;
+            var models = Models(chest);
+            if (models.Count == 0) continue;
+            var box = models.Select(model => model.GlobalTransform * model.GetAabb()).Aggregate((all, one) => all.Merge(one));
+            var body = new StaticBody3D { Name = $"Chest_{spot.Id}", CollisionMask = 0 };
+            body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(box.Size.X - ChestInset * 2f, ChestTall, box.Size.Z - ChestInset * 2f) } });
+            _screens[spot.ScreenId].AddChild(body);
+            body.GlobalPosition = box.GetCenter() with { Y = box.Position.Y + ChestTall * 0.5f };
+        }
+    }
+
+    /// <summary>Metres a chest's collider stands up. The party's body starts 0.3 m over the floor.</summary>
+    private const float ChestTall = 1f;
+
     private void OpenChest(StorySpot spot)
     {
         Stage.Look?.Dressing?.OpenChest(ChestTile(spot));

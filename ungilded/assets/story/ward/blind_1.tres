@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Blind Beggar"
-Text = "They say Aveline lit the first sun."
+Text = "They say 'twas Aveline who first lit the sun."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")

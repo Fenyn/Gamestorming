@@ -9,10 +9,9 @@ using Ungilded.Settings;
 namespace Ungilded.Story;
 
 /// <summary>
-/// FFT-style dialogue box along the bottom of the screen. Each line shows the speaker's portrait
+/// FFT-style dialogue box at the bottom of the screen, as large as the longest line of its talk. Each line shows the speaker's portrait
 /// for its <see cref="Emotion"/> on the speaker's side, a name plate and a typewriter reveal.
-/// Both portrait slots always keep their space, so the text column never moves; the unused one is
-/// transparent. Narration lines show no portrait or name and use <see cref="NarrationVariation"/>.
+/// Narration lines show no portrait or name and use <see cref="NarrationVariation"/>.
 /// A line with blank-line paragraph breaks shows one paragraph per page. A click, Enter or Space
 /// first completes the reveal, then advances. Calls made while a sequence plays queue behind it.
 /// While open it holds a <see cref="ModalStack"/> entry and swallows left clicks to the board; the
@@ -91,8 +90,9 @@ public partial class DialogueBox : CanvasLayer
 
     private Control _root = null!;
     private Control _box = null!;
-    private Control _leftFrame = null!;
-    private Control _rightFrame = null!;
+    private Control _leftTile = null!;
+    private Control _rightTile = null!;
+    private Control _column = null!;
     private PortraitView _leftPortrait = null!;
     private PortraitView _rightPortrait = null!;
     private PortraitView _portrait = null!;
@@ -112,8 +112,10 @@ public partial class DialogueBox : CanvasLayer
     {
         _root = GetNode<Control>("%Root");
         _box = GetNode<Control>("%Box");
-        _leftFrame = GetNode<Control>("%LeftFrame");
-        _rightFrame = GetNode<Control>("%RightFrame");
+        _panel = GetNode<Control>("%TextPanel");
+        _column = GetNode<Control>("%Column");
+        _leftTile = GetNode<Control>("%LeftTile");
+        _rightTile = GetNode<Control>("%RightTile");
         _leftPortrait = GetNode<PortraitView>("%LeftPortrait");
         _rightPortrait = GetNode<PortraitView>("%RightPortrait");
         _portrait = _leftPortrait;
@@ -197,6 +199,7 @@ public partial class DialogueBox : CanvasLayer
         await previous;
         try
         {
+            FitBox(lines, place);
             if (lines.Count > 0) Open();
             foreach (var line in lines) await ShowLine(line, line.TextPlace ?? place);
         }
@@ -218,14 +221,14 @@ public partial class DialogueBox : CanvasLayer
         }
         _root.Visible = true;
         CurrentLine = line;
-        var speaker = line.IsNarration ? null : FindPortraits(line.Speaker);
-        bool hasFace = speaker != null && speaker.Has(speaker.For(line.Emotion));
+        var speaker = FaceOf(line);
+        bool hasFace = speaker != null;
         bool cinema = UseBox(place, hasFace);
         hasFace &= !cinema || place!.ShowPortrait;
         bool left = speaker?.Side != PortraitSide.Right;
 
-        SetSlotShown(_leftFrame, hasFace && !cinema && left);
-        SetSlotShown(_rightFrame, hasFace && !cinema && !left);
+        _leftTile.Visible = hasFace && !cinema && left;
+        _rightTile.Visible = hasFace && !cinema && !left;
         _speaker = hasFace ? speaker : null;
         _portrait = cinema ? _cinema.Portrait : left ? _leftPortrait : _rightPortrait;
         _portrait.FlipH = speaker?.FlipH ?? false;
@@ -233,12 +236,12 @@ public partial class DialogueBox : CanvasLayer
         ClearOtherPortraits();
         _talking = null;
 
-        _name.Visible = !line.IsNarration && line.Speaker.Length > 0;
+        _name.Visible = ShowsName(line);
         _name.Text = line.Speaker;
-        _text.ThemeTypeVariation = line.IsNarration ? NarrationVariation : SpeechVariation;
+        _text.ThemeTypeVariation = VariationOf(line);
         _text.VerticalAlignment = line.IsNarration ? NarrationAlignment : VerticalAlignment.Top;
 
-        var pages = line.Text.Split(PageBreak, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var pages = PagesOf(line);
         for (int i = 0; i < pages.Length; i++)
         {
             var shown = ShowPage(pages[i]);
@@ -257,9 +260,6 @@ public partial class DialogueBox : CanvasLayer
         SetRevealed(0);
         return done.Task;
     }
-
-    private static void SetSlotShown(Control slot, bool shown) =>
-        slot.Modulate = slot.Modulate with { A = shown ? 1f : 0f };
 
     private SpeakerPortraits? FindPortraits(string speaker)
     {

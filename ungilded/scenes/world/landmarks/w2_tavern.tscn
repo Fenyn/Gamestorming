@@ -8,8 +8,8 @@
 [ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]
 [ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="swap"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/mother/sprite.tres" id="who_mother"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/townsfolk_2/sprite.tres" id="who_townsfolk_2"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_goodwife/sprite.tres" id="who_ward_goodwife"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_mop_woman/sprite.tres" id="who_ward_mop_woman"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_tavern_gran/sprite.tres" id="who_ward_tavern_gran"]
 
 [node name="Landmarks" type="Node3D"]
 
@@ -28,14 +28,14 @@ Facing = Vector2(-1, 0)
 [node name="regular1" parent="People" instance=ExtResource("person")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 3.2)
 PersonId = &"regular1"
-Definition = ExtResource("who_townsfolk_2")
+Definition = ExtResource("who_ward_mop_woman")
 IdleClip = &"stand"
 Facing = Vector2(1, 0)
 
 [node name="regular2" parent="People" instance=ExtResource("person")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 3.3)
 PersonId = &"regular2"
-Definition = ExtResource("who_ward_goodwife")
+Definition = ExtResource("who_ward_tavern_gran")
 IdleClip = &"stand"
 Facing = Vector2(-1, 0)
 

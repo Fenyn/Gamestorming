@@ -7,7 +7,7 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qw8fa"]
 
-[node name="w3_forge" type="Node3D" unique_id=1294056860]
+[node name="w3_forge" type="Node3D" unique_id=1514960835]
 script = ExtResource("1_ese85")
 ScreenId = "w3_forge"
 BiomeId = "ward"
@@ -15,22 +15,22 @@ Seed = 72018
 StartExit = "A"
 Floor = 3
 
-[node name="Cells" type="GridMap" parent="." unique_id=1824839825]
+[node name="Cells" type="GridMap" parent="." unique_id=1707162701]
 unique_name_in_owner = true
 mesh_library = ExtResource("2_f61e7")
 cell_size = Vector3(1, 0.25, 1)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(4, 0, 7, 5, 0, 7, 2, 1, 7, 4, 1, 7, 5, 1, 7, 0, 2, 7, 2, 2, 7, 4, 2, 7, 5, 2, 7, 0, 3, 7, 2, 3, 7, 3, 3, 7, 4, 3, 7, 5, 3, 7, 0, 4, 7, 1, 4, 7, 2, 4, 7, 3, 4, 7, 4, 4, 7, 5, 4, 7, 3, 5, 7, 4, 5, 7, 5, 5, 7)
+"cells": PackedInt32Array(65535, 65535, 7, 0, 65535, 7, 1, 65535, 7, 2, 65535, 7, 3, 65535, 7, 4, 65535, 7, 5, 65535, 7, 6, 65535, 7, 65535, 0, 7, 0, 0, 7, 1, 0, 7, 2, 0, 7, 3, 0, 7, 4, 0, 7, 5, 0, 7, 6, 0, 7, 65535, 1, 7, 0, 1, 7, 1, 1, 7, 2, 1, 7, 3, 1, 7, 4, 1, 7, 5, 1, 7, 6, 1, 7, 65535, 2, 7, 0, 2, 7, 1, 2, 7, 2, 2, 7, 3, 2, 7, 4, 2, 7, 5, 2, 7, 6, 2, 7, 65535, 3, 7, 0, 3, 7, 1, 3, 7, 2, 3, 7, 3, 3, 7, 4, 3, 7, 5, 3, 7, 6, 3, 7, 65535, 4, 7, 0, 4, 7, 1, 4, 7, 2, 4, 7, 3, 4, 7, 4, 4, 7, 5, 4, 7, 6, 4, 7, 65535, 5, 7, 0, 5, 7, 1, 5, 7, 2, 5, 7, 3, 5, 7, 4, 5, 7, 5, 5, 7, 6, 5, 7)
 }
 
-[node name="Stage" parent="." unique_id=548077392 instance=ExtResource("3_gb2wf")]
+[node name="Stage" parent="." unique_id=958571784 instance=ExtResource("3_gb2wf")]
 unique_name_in_owner = true
 
-[node name="Exits" type="Node3D" parent="." unique_id=67724779]
+[node name="Exits" type="Node3D" parent="." unique_id=1121720595]
 unique_name_in_owner = true
 
-[node name="A" type="Area3D" parent="Exits" unique_id=230964856]
+[node name="A" type="Area3D" parent="Exits" unique_id=2006878841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.5)
 script = ExtResource("4_wcbx4")
 Id = "A"
@@ -39,9 +39,9 @@ TargetExit = "B"
 Door = "door"
 DoorSide = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=672527155]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=2022331431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_qw8fa")
 
-[node name="Spots" type="Node3D" parent="." unique_id=703664605]
+[node name="Spots" type="Node3D" parent="." unique_id=1236365011]
 unique_name_in_owner = true

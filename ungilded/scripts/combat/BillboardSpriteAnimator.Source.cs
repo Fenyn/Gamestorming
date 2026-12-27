@@ -23,6 +23,6 @@ public partial class BillboardSpriteAnimator
             if (pixel == Vector2I.Zero) return null;
             pixel.X += art.LeftPixels(shown);
         }
-        return PixelPoint(pixel) is { } point ? point + (camera.GlobalPosition - point).Normalized() * SourceClearance : null;
+        return PixelPoint(pixel) is { } drawn && OnBody(drawn) is var point ? point + (camera.GlobalPosition - point).Normalized() * SourceClearance : null;
     }
 }

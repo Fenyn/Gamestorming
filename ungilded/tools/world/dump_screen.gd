@@ -198,6 +198,7 @@ func _read(root: Node) -> Dictionary:
 		"start": str(_prop(root, "StartExit", "")),
 		"yaw": roundi(float(_prop(root, "StartYaw", ScreenText.DEFAULT_YAW))),
 		"floor": int(_prop(root, "Floor", 0)),
+		"origin": lo,
 		"exits": exits,
 		"spots": spots,
 		"torches": torches,

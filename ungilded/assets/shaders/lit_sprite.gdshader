@@ -73,7 +73,7 @@ uniform float shadow_push = 0.1;
 uniform bool shadow_in_plane = false;
 // Dims the pale colours of the page more than the dark ones, so that skin keeps its steps in a strong light. 0 leaves all as drawn.
 uniform float pale_ease = 0.0;
-// Metres the quad moves toward the camera, so a sprite pinned to a body draws over it.
+// Metres the quad moves toward the camera, in its place and its depth, so a sprite pinned to a body draws over it.
 uniform float toward_camera = 0.0;
 
 // 0 draws the sprite whole; 1 discards every texel.
@@ -134,6 +134,9 @@ uniform int crowd_count = 0;
 uniform float crowd_shade : hint_range(0.0, 1.0) = 0.6;
 uniform vec2 crowd_reach = vec2(0.3, 0.75);
 
+#include "res://assets/shaders/sprite_stand.gdshaderinc"
+
+varying vec3 stand;
 varying float across;
 // The rim's edge texels: x a right edge, y a left edge, z a top edge (as the camera sees them).
 varying vec3 rim_edges;
@@ -234,6 +237,8 @@ void vertex() {
 		vec4(0.0, scale.y, 0.0, 0.0),
 		vec4(0.0, 0.0, scale.z, 0.0),
 		vec4(0.0, 0.0, 0.0, 1.0));
+	stand = shadow_pass ? vec3(-10.0) : stand_at((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, anchor, origin,
+		(VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, toward_camera, PROJECTION_MATRIX);
 }
 
 // Share of the row's colour that stays at a point of the view, behind the creatures in the crowd.
@@ -256,6 +261,7 @@ float crowd_light(vec3 point, mat4 view_matrix) {
 }
 
 void fragment() {
+	DEPTH = stand.x < -5.0 ? FRAGCOORD.z : stand_depth(stand);
 	vec4 tex = texture(sprite_tex, UV);
 	if (coat > 0.0) {
 		vec2 bit = floor(UV * vec2(textureSize(sprite_tex, 0)));

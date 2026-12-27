@@ -7,7 +7,7 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vbpct"]
 
-[node name="w6_washhouse" type="Node3D" unique_id=435280429]
+[node name="w6_washhouse" type="Node3D" unique_id=1546400021]
 script = ExtResource("1_6gdli")
 ScreenId = "w6_washhouse"
 BiomeId = "ward"
@@ -15,22 +15,22 @@ Seed = 72018
 StartExit = "A"
 Floor = 6
 
-[node name="Cells" type="GridMap" parent="." unique_id=1637623452]
+[node name="Cells" type="GridMap" parent="." unique_id=996846429]
 unique_name_in_owner = true
 mesh_library = ExtResource("2_0a6d2")
 cell_size = Vector3(1, 0.25, 1)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(0, 0, 7, 1, 0, 7, 2, 0, 7, 0, 1, 7, 1, 1, 7, 2, 1, 7, 3, 1, 7, 4, 1, 7)
+"cells": PackedInt32Array(65535, 65535, 7, 0, 65535, 7, 1, 65535, 7, 2, 65535, 7, 3, 65535, 7, 4, 65535, 7, 65535, 0, 7, 0, 0, 7, 1, 0, 7, 2, 0, 7, 3, 0, 7, 4, 0, 7, 65535, 1, 7, 0, 1, 7, 1, 1, 7, 2, 1, 7, 3, 1, 7, 4, 1, 7, 65535, 2, 7, 0, 2, 7, 1, 2, 7, 2, 2, 7, 3, 2, 7, 4, 2, 7)
 }
 
-[node name="Stage" parent="." unique_id=1782312438 instance=ExtResource("3_ldyl6")]
+[node name="Stage" parent="." unique_id=1729798873 instance=ExtResource("3_ldyl6")]
 unique_name_in_owner = true
 
-[node name="Exits" type="Node3D" parent="." unique_id=765253792]
+[node name="Exits" type="Node3D" parent="." unique_id=453081029]
 unique_name_in_owner = true
 
-[node name="A" type="Area3D" parent="Exits" unique_id=2138510139]
+[node name="A" type="Area3D" parent="Exits" unique_id=1210006452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 1.5)
 script = ExtResource("4_5t6y5")
 Id = "A"
@@ -39,9 +39,9 @@ TargetExit = "E"
 Door = "door"
 DoorSide = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=1969234091]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=238657583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_vbpct")
 
-[node name="Spots" type="Node3D" parent="." unique_id=1528527989]
+[node name="Spots" type="Node3D" parent="." unique_id=1722360835]
 unique_name_in_owner = true

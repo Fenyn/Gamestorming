@@ -3,8 +3,11 @@ biome: ward
 seed: 72018
 start: A
 floor: 4
+origin: -1 -1
 exit: A -> w2_tavern:C hatch e
 
-,,,,   
-,  ,   
-,,,A  ,
+,,,,,, 
+,,,,,, 
+,,,,,, 
+,,,,A ,
+,,,,,, 

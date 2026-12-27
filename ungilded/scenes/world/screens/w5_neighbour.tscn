@@ -7,7 +7,7 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kferm"]
 
-[node name="w5_neighbour" type="Node3D" unique_id=943428581]
+[node name="w5_neighbour" type="Node3D" unique_id=832350207]
 script = ExtResource("1_hw1yt")
 ScreenId = "w5_neighbour"
 BiomeId = "ward"
@@ -15,22 +15,22 @@ Seed = 72018
 StartExit = "A"
 Floor = 1
 
-[node name="Cells" type="GridMap" parent="." unique_id=531351013]
+[node name="Cells" type="GridMap" parent="." unique_id=1804548496]
 unique_name_in_owner = true
 mesh_library = ExtResource("2_mctdu")
 cell_size = Vector3(1, 0.25, 1)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(1, 0, 7, 2, 0, 7, 0, 1, 7, 1, 1, 7, 1, 2, 7)
+"cells": PackedInt32Array(65535, 65535, 7, 0, 65535, 7, 1, 65535, 7, 2, 65535, 7, 3, 65535, 7, 65535, 0, 7, 0, 0, 7, 1, 0, 7, 2, 0, 7, 3, 0, 7, 65535, 1, 7, 0, 1, 7, 1, 1, 7, 2, 1, 7, 3, 1, 7, 65535, 2, 7, 0, 2, 7, 1, 2, 7, 2, 2, 7, 3, 2, 7)
 }
 
-[node name="Stage" parent="." unique_id=1122006713 instance=ExtResource("3_nfb7n")]
+[node name="Stage" parent="." unique_id=1422581975 instance=ExtResource("3_nfb7n")]
 unique_name_in_owner = true
 
-[node name="Exits" type="Node3D" parent="." unique_id=1527384105]
+[node name="Exits" type="Node3D" parent="." unique_id=736092293]
 unique_name_in_owner = true
 
-[node name="A" type="Area3D" parent="Exits" unique_id=1058752981]
+[node name="A" type="Area3D" parent="Exits" unique_id=1999409284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
 script = ExtResource("4_akuk6")
 Id = "A"
@@ -39,9 +39,9 @@ TargetExit = "D"
 Door = "door"
 DoorSide = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=1847602225]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/A" unique_id=2042774485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_kferm")
 
-[node name="Spots" type="Node3D" parent="." unique_id=204568227]
+[node name="Spots" type="Node3D" parent="." unique_id=481932728]
 unique_name_in_owner = true

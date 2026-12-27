@@ -13,6 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / "tools/world"))
+import footprint
+
 WARD = ROOT / "assets/models/scenery/ward"
 N, W, E, S, T = "wall_n", "wall_w", "wall_e", "wall_s", "Things"
 # model, parent, position, turn in degrees, lean back in degrees
@@ -23,6 +26,8 @@ LOFT = {
     # Fades while it hides someone: see "overhead_part" in CODE_HOWTO.md.
     "overhead": ["Line"],
     "holes": [(5, 3)],
+    # Solid parts of the walls and the roof, x and z from and to: the chimney and two posts.
+    "frame": [(1.76, 0, 2.74, 0.7), (2.66, 0.83, 2.82, 0.99), (4.82, 0.83, 4.98, 0.99)],
     "not_on_people": ["SkylightBeam", "WindowBeam"],
     # Tiles (x, z) that nothing stands on: one tile wide from the hatch to the window, the wash things and the bed, and round the table.
     "clear": [(4, 3), (3, 3), (2, 3), (1, 3), (1, 2), (1, 1), (2, 1), (3, 1), (4, 1), (4, 2)],
@@ -68,6 +73,8 @@ LOFT = {
 FORGE = {
     "root": "Forge",
     "size": (8, 7),
+    # Two posts.
+    "frame": [(3.28, 0.48, 3.52, 0.74), (5.18, 0.48, 5.42, 0.74)],
     "ambient": (0.6, 0.56, 0.54, 0.95),
     # Tiles (x, z) that nothing stands on: the two-wide walk from the door to the strongbox, and round to the bench.
     "clear": [(x, z) for x in (5, 6) for z in range(1, 7)] + [(3, 4), (4, 4), (3, 5), (4, 5), (4, 6), (2, 5), (1, 5), (1, 4), (1, 3), (3, 3), (3, 2)],
@@ -136,6 +143,8 @@ FORGE = {
 HOME = {
     "root": "Home",
     "size": (5, 4),
+    # The hearth.
+    "frame": [(3.0, 0, 4.2, 0.8)],
     "ambient": (0.52, 0.56, 0.6, 1.15),
     "overhead": ["Line"],
     "not_on_people": ["TableCandle"],
@@ -223,6 +232,8 @@ LAUNDRY = {
 CHAPEL = {
     "root": "Chapel",
     "size": (4, 7),
+    # The step the altar stands on, and the post that props the west wall.
+    "frame": [(0, 0, 4, 1.0), (0.16, 4.47, 0.56, 4.77)],
     "tall": 3.0,
     "ambient": (0.47, 0.54, 0.63, 0.62),
     # Aveline's statue is the game's save point. The field stands it on its block behind the altar, at x 2, z 0.33, 0.45 up, from the map's save spot and SavePointInset and SavePointLift in ward_field.tscn.
@@ -291,17 +302,17 @@ def walls(room):
 
 
 def picture(name, room, seed, floor, letter, exits):
-    """The map: a tile that is not on the clear list is void, so nobody walks there.
+    """The map: all of the room is floor but its holes. What stands on it has colliders of its own (solids).
     Every room has a floor number of its own. The game builds all maps of one floor together, side by side.
-    The picture starts at the first clear tile, x 1 and z 1, so the map's landmark scene puts the room at -1, -1."""
+    The picture starts at the room's corner, which is tile -1, -1 of the map: the landmark scenes put the room there."""
     w, d = room.get("tiles", room["size"])
-    rows = [["," if (x, z) in room["clear"] else " " for x in range(w)] for z in range(d)]
+    rows = [["," for _ in range(w)] for _ in range(d)]
     for (x, z), c in letter.items(): rows[z][x] = c
     # The terrain lays ground over every tile outside the map and leaves the empty ones inside it open. A tile past the far wall, which nobody can
     # reach, keeps a hole in the floor inside the map.
-    for x, z in room.get("holes", []): rows[z] += [" ", ","]
-    wide = max(len("".join(r).rstrip()) for r in rows) - 1
-    text = "screen: %s\nbiome: ward\nseed: %d\nstart: A\nfloor: %d\n%s\n\n%s\n" % (name, seed, floor, "\n".join(exits), "\n".join("".join(r[1:]).rstrip().ljust(wide) for r in rows[1:] if "".join(r).strip()))
+    for x, z in room.get("holes", []): rows[z][x:] = [" ", ","]
+    wide = max(len(r) for r in rows)
+    text = "screen: %s\nbiome: ward\nseed: %d\nstart: A\nfloor: %d\norigin: -1 -1\n%s\n\n%s\n" % (name, seed, floor, "\n".join(exits), "\n".join("".join(r).ljust(wide) for r in rows))
     (ROOT / "assets/world/screens").mkdir(parents=True, exist_ok=True)
     (ROOT / "assets/world/screens" / (name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
@@ -334,6 +345,28 @@ def surround(room):
     r, g, b, energy = room["ambient"]
     nodes.append('[node name="RoomAmbient" type="ReflectionProbe" parent="."]\ntransform = %s\nblend_distance = 0.0\nintensity = 0.0\nsize = Vector3(%g, 5, %g)\ninterior = true\ncull_mask = 0\nambient_mode = 2\nambient_color = Color(%g, %g, %g, 1)\nambient_color_energy = %g\n' % (place((w / 2, 1.0, d / 2)), w + 0.5, d + 0.5, r, g, b, energy))
     return shapes, nodes
+
+
+# Nobody bumps into these: they hang, lie flat, lean on a wall or stand in a doorway.
+NOT_SOLID = ("_floor", "_step", "_ground", "_view", "_lid", "_door", "_door_frame", "_door_arch", "_window", "_soap", "_weeds", "_ivy", "_runner", "broom", "boots", "rug", "rope_coil", "chapel_post", "forge_hood")
+# Metres over the floor from which a thing stands on another one, and metres across under which it is too small to stop anyone.
+LIFTED, SMALL = 0.3, 0.3
+
+
+def model_path(model):
+    path = "res://assets/models/scenery/%s.res" % (model if "/" in model else "ward/" + model)
+    return path.replace("scenery/ward/../room_cuts/", "room_cuts/").replace("scenery/../room_cuts/", "room_cuts/")
+
+
+def solids(room):
+    """The outlines of all that stands in a room, in its own metres: its things and items, the parts of its frame, and its four walls."""
+    stands = [(t[0], t[2], (t + (0,))[3]) for t in room["things"] if t[2] != (0, 0, 0)] + [(t[0], t[3], (t + (0,))[4]) for t in room["items"]]
+    stands = [t for t in stands if t[1][1] < LIFTED and not t[0].endswith(NOT_SOLID)]
+    outlines = footprint.measure(sorted({model_path(t[0]) for t in stands}))
+    found = [footprint.turned(outlines[model_path(m)], at[0], at[2], turn) for m, at, turn in stands if footprint.wide(outlines[model_path(m)]) >= SMALL]
+    w, d = room["size"]
+    walls = [(-1, -1, w + 1, 0), (-1, d, w + 1, d + 1), (-1, 0, 0, d), (w, 0, w + 1, d)]
+    return found + [footprint.box(*b) for b in list(room.get("frame", [])) + walls]
 
 
 def write(name, room, note):
@@ -375,7 +408,11 @@ def write(name, room, note):
         shapes, dark = surround(room)
         boxes += shapes
         nodes += dark
-    # In the game the map blocks the tiles. The solids serve the checks in the draft project.
+    if game:
+        shapes, bodies = footprint.body(solids(room))
+        boxes += shapes
+        nodes += bodies
+    # The boxes serve the checks in the draft project.
     for i, (at, size) in enumerate([] if game else room["solids"]):
         boxes.append('[sub_resource type="BoxShape3D" id="solid%d"]\nsize = Vector3(%g, %g, %g)\n' % (i, *size))
         nodes.append('[node name="Solid%d" type="CollisionShape3D" parent="Solids"]\ntransform = %s\nshape = SubResource("solid%d")\n' % (i + 1, place(at), i))

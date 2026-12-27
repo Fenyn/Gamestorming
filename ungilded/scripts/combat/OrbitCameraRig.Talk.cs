@@ -12,8 +12,14 @@ namespace Ungilded.Combat;
 /// </summary>
 public partial class OrbitCameraRig
 {
-    /// <summary>The lowest place on screen for the feet of those who talk, in viewport heights below the centre: a little above the text box.</summary>
+    /// <summary>The lowest place on screen for the feet of those who talk, in viewport heights below the centre, while <see cref="TextTop"/> is not known.</summary>
     [Export] public float TalkFeetAt { get; set; } = 0.165f;
+
+    /// <summary>Viewport heights kept free between their feet and the text box.</summary>
+    [Export] public float TalkFeetGap { get; set; } = 0.027f;
+
+    /// <summary>The top edge of the talk's text box, in viewport heights from the top. Null until a talk sets it, and again after it.</summary>
+    public float? TextTop { get; set; }
 
     /// <summary>Viewport heights kept free of them at the top and the sides.</summary>
     [Export] public float TalkEdge { get; set; } = 0.05f;
@@ -129,6 +135,7 @@ public partial class OrbitCameraRig
     {
         var window = _camera.GetViewport().GetVisibleRect().Size;
         float side = window.X / Mathf.Max(1f, window.Y) * 0.5f - TalkEdge, distance = ViewDistance;
+        float lowest = TextTop is { } edge ? edge - 0.5f - TalkFeetGap : TalkFeetAt;
         float tan = 2f * Mathf.Tan(Mathf.DegToRad(_camera.Fov) * 0.5f);
         float yaw = Mathf.DegToRad(_yaw), pitch = Mathf.DegToRad(_pitch);
         var back = new Vector3(Mathf.Sin(yaw) * Mathf.Cos(pitch), Mathf.Sin(pitch), Mathf.Cos(yaw) * Mathf.Cos(pitch));
@@ -139,7 +146,7 @@ public partial class OrbitCameraRig
         {
             var foot = At(at);
             var head = At(at + Vector3.Up * TalkHeadHeight);
-            high.Y = Mathf.Min(high.Y, (TalkFeetAt - foot.Y) / foot.Z);
+            high.Y = Mathf.Min(high.Y, (lowest - foot.Y) / foot.Z);
             low.Y = Mathf.Max(low.Y, (TalkEdge - 0.5f - head.Y) / head.Z);
             high.X = Mathf.Min(high.X, (side - foot.X) / foot.Z);
             low.X = Mathf.Max(low.X, (-side - foot.X) / foot.Z);
@@ -176,6 +183,7 @@ public partial class OrbitCameraRig
     /// <summary>Let go of the talk's point. The pivot goes back to the party over the blend, also while the party walks.</summary>
     private void LeaveTalk()
     {
+        TextTop = null;
         _talkFeet = null;
         if (_talkPoint == null) return;
         _talkPoint = null;

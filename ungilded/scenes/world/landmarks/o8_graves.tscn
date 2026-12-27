@@ -21,19 +21,19 @@
 size = Vector3(0.7, 1.2, 0.4)
 
 [sub_resource type="BoxShape3D" id="box_1"]
-size = Vector3(0.7, 1.4, 0.7)
-
-[sub_resource type="BoxShape3D" id="box_2"]
 size = Vector3(0.7, 2.0, 0.45)
 
-[sub_resource type="BoxShape3D" id="box_3"]
+[sub_resource type="BoxShape3D" id="box_2"]
 size = Vector3(0.7, 2.2, 0.7)
 
-[sub_resource type="BoxShape3D" id="box_4"]
+[sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(0.8, 1.0, 0.4)
 
-[sub_resource type="BoxShape3D" id="box_5"]
+[sub_resource type="BoxShape3D" id="box_4"]
 size = Vector3(5.2, 3.0, 4.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="cut_outer_column_broken"]
+points = PackedVector3Array(-0.384, 0, 0.072, -0.374, 0, -0.38, 0.093, 0, -0.386, 0.381, 0, -0.386, 1.431, 0, -0.049, 1.457, 0, 0.025, 1.431, 0, 0.215, 1.408, 0, 0.343, 0.684, 0, 0.569, -0.382, 0, 0.373, -0.384, 1.2, 0.072, -0.374, 1.2, -0.38, 0.093, 1.2, -0.386, 0.381, 1.2, -0.386, 1.431, 1.2, -0.049, 1.457, 1.2, 0.025, 1.431, 1.2, 0.215, 1.408, 1.2, 0.343, 0.684, 1.2, 0.569, -0.382, 1.2, 0.373)
 
 [node name="Landmarks" type="Node3D"]
 
@@ -48,7 +48,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterCrypt1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("box_5")
+shape = SubResource("box_4")
 
 [node name="OuterRunLow51" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 9.500, 1.000, 4.500)
@@ -97,7 +97,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveB1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7981, -0.0000, -0.0558, 0.0000, 0.8000, 0.0000, 0.0558, -0.0000, 0.7981, 9.500, 1.000, 7.200)
@@ -116,7 +116,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveA1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveA2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0046, -0.0000, 0.0175, 0.0000, 1.0048, 0.0000, -0.0175, 0.0000, 1.0046, 9.500, 1.000, 10.350)
@@ -129,7 +129,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveA2/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7995, -0.0000, 0.0279, 0.0000, 0.8000, 0.0000, -0.0279, 0.0000, 0.7995, 9.500, 1.000, 11.200)
@@ -148,7 +148,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveB2/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveC1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0500, -0.1476, 0.0000, 0.1476, 1.0500, 0.0000, -0.0000, 0.0000, 1.0603, 7.500, 0.713, 13.350)
@@ -161,7 +161,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveC1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab3" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7981, -0.0000, 0.0558, 0.0000, 0.8000, 0.0000, -0.0558, 0.0000, 0.7981, 7.500, 0.425, 14.200)
@@ -180,7 +180,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveCross1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveCross2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9902, -0.0000, 0.1392, 0.0000, 0.9999, 0.0000, -0.1392, 0.0000, 0.9902, 11.500, 0.956, 13.350)
@@ -193,7 +193,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveCross2/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveA3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0031, -0.0526, -0.1233, 0.0530, 1.0106, 0.0000, 0.1232, -0.0065, 1.0045, 8.500, 0.250, 16.350)
@@ -206,7 +206,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveA3/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveC2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0288, -0.0000, 0.0359, 0.0000, 1.0294, 0.0000, -0.0359, 0.0000, 1.0288, 10.500, 0.270, 16.350)
@@ -219,7 +219,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveC2/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveC3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0237, -0.0000, 0.0179, 0.0000, 1.0238, 0.0000, -0.0179, 0.0000, 1.0237, 12.500, 0.581, 16.350)
@@ -232,7 +232,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveC3/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab4" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7995, -0.0000, 0.0279, 0.0000, 0.8000, 0.0000, -0.0279, 0.0000, 0.7995, 12.500, 0.500, 17.200)
@@ -251,7 +251,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveA4/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7995, -0.0000, -0.0279, 0.0000, 0.8000, 0.0000, 0.0279, -0.0000, 0.7995, 17.500, 1.000, 16.200)
@@ -270,7 +270,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveCross3/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab6" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7981, -0.0000, -0.0558, 0.0000, 0.8000, 0.0000, 0.0558, -0.0000, 0.7981, 19.500, 1.000, 16.200)
@@ -289,7 +289,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveC4/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveSlab7" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7995, -0.0000, -0.0279, 0.0000, 0.8000, 0.0000, 0.0279, -0.0000, 0.7995, 21.500, 1.000, 16.200)
@@ -308,7 +308,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveC5/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveCross4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0596, 0.1868, 0.0188, -0.1869, 1.0597, 0.0000, -0.0185, -0.0033, 1.0759, 19.500, 1.000, 19.350)
@@ -321,7 +321,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveCross4/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveA5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9227, -0.0000, 0.0484, 0.0000, 0.9240, 0.0000, -0.0484, 0.0000, 0.9227, 21.500, 1.000, 19.350)
@@ -334,7 +334,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveA5/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveB3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0702, -0.1504, -0.0377, 0.1505, 1.0708, 0.0000, 0.0374, -0.0053, 1.0807, 23.500, 1.000, 19.350)
@@ -347,7 +347,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveB3/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterGraveB4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0088, -0.0000, 0.1598, 0.0000, 1.0213, 0.0000, -0.1598, 0.0000, 1.0088, 25.500, 1.000, 19.350)
@@ -360,7 +360,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterGraveB4/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="StandingStone1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9848, -0.0000, 0.1736, 0.0000, 1.0000, 0.0000, -0.1736, 0.0000, 0.9848, 4.500, 0.250, 16.400)
@@ -373,7 +373,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="StandingStone1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
-shape = SubResource("box_2")
+shape = SubResource("box_1")
 
 [node name="OuterGraveCross5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9823, -0.1556, -0.1045, 0.1564, 0.9877, 0.0000, 0.1032, -0.0164, 0.9945, 7.400, 0.250, 16.600)
@@ -416,8 +416,7 @@ mesh = ExtResource("outer_column_broken")
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterColumnBroken1/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-shape = SubResource("box_1")
+shape = SubResource("cut_outer_column_broken")
 
 [node name="OuterColumn1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 26.600, 2.000, 8.600)
@@ -430,4 +429,4 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterColumn1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-shape = SubResource("box_3")
+shape = SubResource("box_2")

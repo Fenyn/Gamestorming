@@ -423,7 +423,12 @@ public partial class HandLantern : Sprite3D
         var camera = GetViewport()?.GetCamera3D();
         if (camera == null) return;
         var basis = camera.GlobalBasis;
-        var flame = GlobalPosition + (basis.X * sprite.Offset.X + basis.Y * (sprite.Offset.Y + offsetToFlame)) * sprite.PixelSize;
+        float flameUp = (sprite.Offset.Y + offsetToFlame) * sprite.PixelSize;
+        var flame = GlobalPosition + basis.X * (sprite.Offset.X * sprite.PixelSize) + basis.Y * flameUp;
+        // At the depth of the body, which leans about the middle of its picture.
+        float lean = (_body as BillboardSpriteAnimator)?.StandLean ?? SpriteStand.Upright;
+        SpriteStand.Set(sprite, lean);
+        SpriteStand.Set((GeometryInstance3D)Glow, lean, -flameUp);
         Glow.GlobalPosition = flame + basis.Z * (_behind ? GlowLeadBehind : GlowLead);
         float lead = LightLead.Y * (_dropped is { } fall ? Mathf.Lerp(1f, DroppedLead, Mathf.Min(1f, fall.Time / Mathf.Max(DropSeconds, 0.01f))) : 1f);
         Light.GlobalPosition = flame + Vector3.Up * LightLead.X + basis.Z * lead;

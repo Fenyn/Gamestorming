@@ -56,6 +56,9 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
     /// <summary>Half the side of the foot square whose corners are probed, metres.</summary>
     [Export] public float FootRadius { get; set; } = 0.25f;
 
+    /// <summary>Metres from the middle of the body to furniture under which it stands inside it. Its own radius keeps it farther off.</summary>
+    private const float StuckRoom = 0.15f;
+
     /// <summary>The floor the body stands on. Null keeps the current Y.</summary>
     public FieldGround? Ground { get; set; }
 
@@ -163,7 +166,9 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         float speed = held == HoldToWalk ? WalkSpeed : RunSpeed;
         var before = GlobalPosition;
         Velocity = direction * speed;
-        MoveAndSlide();
+        // A scene can leave the body inside a piece of furniture. It walks out of it any way it likes.
+        if (Ground?.Clearance(before) < StuckRoom) GlobalPosition += Velocity * (float)delta;
+        else MoveAndSlide();
         var after = Ground == null ? GlobalPosition : KeepFooting(before, GlobalPosition);
         if (Ground != null) after.Y = Ground.HeightAt(after);
         GlobalPosition = after;

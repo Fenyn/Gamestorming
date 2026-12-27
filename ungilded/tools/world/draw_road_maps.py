@@ -8,7 +8,11 @@ import os
 import random
 import sys
 
+import footprint
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+# A collider cut to the model (footprint.py).
+OUTLINE = "outline"
 CHARS = "." + "123456789abcdefghijklmnopqrstuvwxyz"
 METRES = 0.25  # a height level
 
@@ -118,7 +122,7 @@ class Map:
                          + (corner(tx, ty + 1) * (1 - fx) + corner(tx + 1, ty + 1) * fx) * fz)
 
     def stand(self, model, x, z, turn=0.0, solid=None, scale=1.0, tilt=0.0, material="outer", y_at=None):
-        """solid: the size of its collider in metres, before the turn."""
+        """solid: the size of its collider in metres, before the turn, or OUTLINE for one cut to the model."""
         self.landmarks.append((model, x, self.ground(x, z) if y_at is None else y_at, z, turn, solid, scale, tilt, material))
 
     def write(self, name, headers):
@@ -132,13 +136,18 @@ class Map:
     def write_landmarks(self, name):
         models = sorted({m[0] for m in self.landmarks})
         materials = sorted({m[8] for m in self.landmarks})
-        shapes = sorted({m[5] for m in self.landmarks if m[5]})
+        shapes = sorted({m[5] for m in self.landmarks if m[5] and m[5] != OUTLINE})
+        cut = sorted({m[0] for m in self.landmarks if m[5] == OUTLINE})
+        outlines = footprint.measure([f"res://assets/models/scenery/{m}.res" for m in cut]) if cut else {}
         out = ["[gd_scene format=3]", "", "; Written by tools/world/draw_road_maps.py. The origin is the map's north-west corner, one metre to a tile.", ""]
         out += [f'[ext_resource type="Material" path="res://assets/models/scenery/scenery_{m}.tres" id="{m}"]' for m in materials]
         out += [f'[ext_resource type="ArrayMesh" path="res://assets/models/scenery/{m}.res" id="{m}"]' for m in models]
         out.append("")
         for i, s in enumerate(shapes):
             out += [f'[sub_resource type="BoxShape3D" id="box_{i}"]', f"size = Vector3({s[0]}, {s[1]}, {s[2]})", ""]
+        for m in cut:
+            points = ", ".join(f"{x:.4g}, {up:g}, {z:.4g}" for up in (0, footprint.TALL) for x, z in outlines[f"res://assets/models/scenery/{m}.res"])
+            out += [f'[sub_resource type="ConvexPolygonShape3D" id="cut_{m}"]', f"points = PackedVector3Array({points})", ""]
         out += ['[node name="Landmarks" type="Node3D"]', ""]
         count = {}
         for model, x, y, z, turn, solid, scale, tilt, material in self.landmarks:
@@ -159,8 +168,8 @@ class Map:
             if solid:
                 out += [f'[node name="Body" type="StaticBody3D" parent="{node}"]', "collision_mask = 0", "",
                         f'[node name="Shape" type="CollisionShape3D" parent="{node}/Body"]',
-                        f"transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, {solid[1] / 2}, 0)",
-                        f'shape = SubResource("box_{shapes.index(solid)}")', ""]
+                        *([f'shape = SubResource("cut_{model}")'] if solid == OUTLINE else
+                          [f"transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, {solid[1] / 2}, 0)", f'shape = SubResource("box_{shapes.index(solid)}")']), ""]
         folder = os.path.join(ROOT, "scenes/world/landmarks")
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, name + ".tscn"), "w", newline="\n") as f:
@@ -256,8 +265,8 @@ def old_road():
     wall(m, "low_5", 31, 39, 5)
     wall(m, "low_2", 38, 39, 2)
     m.stand("outer_column", 31.5, 33.5, 0, solid=(0.7, 2.2, 0.7))
-    m.stand("outer_column_broken", 28.6, 33.5, 160, solid=(0.7, 1.4, 0.7))
-    m.stand("outer_column_broken", 31.5, 36.7, 20, solid=(0.7, 1.4, 0.7))
+    m.stand("outer_column_broken", 28.6, 33.5, 160, solid=OUTLINE)
+    m.stand("outer_column_broken", 31.5, 36.7, 20, solid=OUTLINE)
     for x, y, t in ((37.4, 38.3, 20), (30.2, 40.3, 200), (41.3, 37.3, 80), (34.6, 36.0, 130), (27.8, 35.0, 300)):
         m.stand("outer_rubble", x, y, t)
     # What is left of a field wall.
@@ -356,7 +365,7 @@ def graves():
     m.stand("outer_grave_cross", 7.4, 16.6, -6, solid=(0.7, 1.2, 0.4), tilt=9)
     for x, y, t in ((19.0, 5.4, 40), (27.6, 17.6, 10), (17.6, 21.4, 200)):
         m.stand("outer_rubble", x, y, t)
-    m.stand("outer_column_broken", 20.4, 8.6, 60, solid=(0.7, 1.4, 0.7))
+    m.stand("outer_column_broken", 20.4, 8.6, 60, solid=OUTLINE)
     m.stand("outer_column", 26.6, 8.6, 0, solid=(0.7, 2.2, 0.7))
 
     m.clear(5, 17, 3)

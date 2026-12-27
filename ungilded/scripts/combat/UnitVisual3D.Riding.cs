@@ -41,7 +41,12 @@ public partial class UnitVisual3D
         return saddle - basis.Z * behind - Vector3.Up * (middle + rider.LiftMetres) - basis.Y * (seat - middle);
     }
 
-    private void PushShadow() => _sprite.SetShadowPush(Riding || Ridden ? PairShadowPush : null);
+    private void PushShadow()
+    {
+        _sprite.SetShadowPush(Riding || Ridden ? PairShadowPush : null);
+        // The seat is placed in the plane of the pictures, so the pair keeps their depth.
+        _sprite.StandLean = Riding || Ridden ? 0f : SpriteStand.Board;
+    }
 
     public void SetCarrier(UnitVisual3D? mount)
     {

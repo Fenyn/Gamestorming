@@ -209,6 +209,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
             _litFeet = -Position.Y;
             _lit.SetShaderParameter(FeetParameter, _litFeet);
         }
+        KeepStand();
         if (_litRim != Ungilded.Look.LookScene.ActiveKeyRim * _keyRimShare)
         {
             _litRim = Ungilded.Look.LookScene.ActiveKeyRim * _keyRimShare;

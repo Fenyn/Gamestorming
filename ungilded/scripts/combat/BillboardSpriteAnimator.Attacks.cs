@@ -234,11 +234,11 @@ public partial class BillboardSpriteAnimator
     /// camera draws it. The sprite is a full billboard, so the point lies in the camera's plane.</summary>
     public Vector3? ThrowReleasePoint
         => !_isHero && Lying == LyingPose.None && _enemyDefinition is { Frames: { } frames } definition
-            && IsStrike(frames, definition.ThrowAnimation, definition.ThrowReleaseFrame) ? PixelPoint(definition.ThrowReleasePixel) : null;
+            && IsStrike(frames, definition.ThrowAnimation, definition.ThrowReleaseFrame) && PixelPoint(definition.ThrowReleasePixel) is { } point ? OnBody(point) : null;
 
     /// <summary>What the playing clip throws, and the world point it leaves from.</summary>
     public (PackedScene Scene, Vector3 From)? Projectile
-        => _actionClip is { Projectile: { } scene } clip && PixelPoint(clip.ReleasePixel) is { } from ? (scene, from) : null;
+        => _actionClip is { Projectile: { } scene } clip && PixelPoint(clip.ReleasePixel) is { } from ? (scene, OnBody(from)) : null;
 
     /// <summary>World point of a pixel of the drawn frame, or null when no camera draws it.</summary>
     private Vector3? PixelPoint(Vector2I pixel)

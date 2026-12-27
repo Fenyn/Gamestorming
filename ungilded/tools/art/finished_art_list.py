@@ -174,7 +174,9 @@ OURS = (
     r"sprites/npcs/(kiss|hug_cleric|hug_player|dungeon_merchant|dungeon_trainer)/.+",
     r"sprites/npcs/(bite|tie|shove_in|lead_off|hold_back|hold_mother|hold_player|hold_player_rope|hold_player_irons|mother_player|help_up|kneel_rope|kneel_watch|hand_over|court_clerk|townsfolk_[123])/.+",
     r"sprites/npcs/ward_(beggar|blind|carrier|child|coalman|cooper|cooper_helper|foundry_[12]|girl|goodwife|idler)/.+",
+    r"sprites/npcs/ward_(pass_man|pass_gran|pass_elder|mate|storeman|foodseller|washer_2|customer|porter_2|dough_girl|neighbour|home_child|tip_girl|bride|tooth_child|rope_beggar|blind_man|rope_cowl|rope_founder|rope_smith|rope_maid|rope_wife|rope_child|rope_widow|rope_woman|rope_aunt|rope_trader|rope_girl|tanner_2|mop_woman|tavern_gran|patron_[123])/.+",  # design/story-characters/ward/looks
     r"sprites/npcs/ward_(laundress|oven_woman|porter|raker|sick|stallholder|tanner|washer)/.+",
+    r"sprites/npcs/folk_[a-z0-9_]+/.+",
     r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|rabbit)/.+",  # shy animals, drawn by our scripts
     r"portraits/stranger\.png",                     # design/story-characters/portraits/hood_portrait.py, drawn from code
     r"sprites/decor/lantern(_mended|_out)?(_n)?\.png",  # tools/art/draw_lantern.py and draw_mended_lantern.py

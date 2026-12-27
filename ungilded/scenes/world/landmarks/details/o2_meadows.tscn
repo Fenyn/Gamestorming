@@ -69,6 +69,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/crow.tscn" id="crow"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/o2_meadows_sounds.tscn" id="sounds"]
 
+[sub_resource type="ConvexPolygonShape3D" id="beams_pile"]
+points = PackedVector3Array(-0.951, 0, -0.795, 0.579, 0, -0.0867, 0.228, 0, 0.638, -0.784, 0, 0.749, -1.05, 0, 0.144, -0.951, 0.8, -0.795, 0.579, 0.8, -0.0867, 0.228, 0.8, 0.638, -0.784, 0.8, 0.749, -1.05, 0.8, 0.144)
+
 [sub_resource type="CylinderShape3D" id="post_04_12"]
 radius = 0.4
 height = 1.2
@@ -78,9 +81,6 @@ size = Vector3(1.2, 0.7, 0.5)
 
 [sub_resource type="BoxShape3D" id="box_15_16_08"]
 size = Vector3(1.5, 1.6, 0.8)
-
-[sub_resource type="BoxShape3D" id="box_18_08_10"]
-size = Vector3(1.8, 0.8, 1.0)
 
 [sub_resource type="CylinderShape3D" id="post_075_10"]
 radius = 0.75
@@ -702,11 +702,11 @@ transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987,
 mesh = ExtResource("beams")
 
 [node name="BlockBeams1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 15.40, 0.300, 48.50)
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 15.50, 0.000, 48.60)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockBeams1"]
-shape = SubResource("box_18_08_10")
+shape = SubResource("beams_pile")
 
 [node name="Tiles1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 15.60, 0.000, 49.90)

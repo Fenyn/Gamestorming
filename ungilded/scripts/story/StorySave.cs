@@ -19,7 +19,7 @@ public sealed class StorySave
     public PartySave Party { get; set; } = new();
 }
 
-/// <summary>Where the party stands: a layout tile of a screen, an exit of that screen for the field to open at, and
+/// <summary>Where the party stands: a tile of a screen's scene, an exit of that screen for the field to open at, and
 /// the way the leader faces.</summary>
 public sealed class PlaceSave
 {

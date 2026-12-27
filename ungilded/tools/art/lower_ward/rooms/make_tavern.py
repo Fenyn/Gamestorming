@@ -14,14 +14,8 @@ DAY, LAMP, FIRE = (0.80, 0.84, 0.90), (1, 0.773, 0.549), (1, 0.545, 0.275)
 CUT = "../room_cuts/rooms_rooms_"
 TAVERN = {
     "root": "Tavern", "size": (10, 8), "ambient": (0.68, 0.63, 0.58, 1.05), "not_on_people": ["DoorBeam", "WindowBeam"],
-    "rows": [" A,,      ",
-             ",,,,,,,,, ",
-             "C,,,      ",
-             ",,,,,,,,  ",
-             "B,,,,,    ",
-             ",,,,,,    ",
-             "   ,,,,,,,",
-             "   ,,,   ,"],
+    # All of the room is floor. The letters are its doors.
+    "rows": [" A".ljust(10).replace(" ", ","), "," * 10, "C" + "," * 9, "," * 10, "B" + "," * 9] + ["," * 10] * 3,
     "things": [
         ("tavern_in_floor", ".", (0, 0, 0)), ("tavern_in_north", N, (0, 0, 0)), ("tavern_in_west", W, (0, 0, 0)), ("tavern_in_east", E, (0, 0, 0)), ("tavern_in_beams", N, (0, 0, 0)),
         ("story/tavern_door_frame", N, (1.7, 0, 0)), ("story/tavern_door_arch", N, (1.0, 0, -0.02), 100), ("story/tavern_door_arch", N, (2.4, 0, -0.02), 180), ("story/tavern_door", W, (-0.02, 0, 5.3), 90),
@@ -46,12 +40,7 @@ TAVERN = {
 }
 STORE = {
     "root": "Store", "size": (6.5, 7), "ambient": (0.55, 0.55, 0.6, 0.85),
-    "rows": [" A,   ",
-             ",,,   ",
-             ",,,,, ",
-             ",,,,, ",
-             "  ,,, ",
-             "  ,,  "],
+    "rows": [",A,,,,,"] + ["," * 7] * 6,
     "things": [
         ("store_in_floor", ".", (0, 0, 0)), ("store_in_north", N, (0, 0, 0)), ("store_in_west", W, (0, 0, 0)), ("store_in_east", E, (0, 0, 0)), ("store_in_beams", N, (0, 0, 0)),
         ("story/store_shelf", N, (5.55, 0, 0.12)), ("story/tavern_barrel_table", T, (4.6, 0, 1.6)), ("story/candle", T, (4.72, 0.51, 1.8)), (CUT + "barrel_stack", T, (0.7, 0, 4.7), 90), (CUT + "sacks", T, (5.7, 0, 3.3), -70), (CUT + "crate", T, (3, 0, 0.6), 6), (CUT + "barrel", T, (5.9, 0, 2.2)),

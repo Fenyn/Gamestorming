@@ -8,7 +8,7 @@ public partial class UnitVisual3D
     public Vector3 BodyEffectWorldPosition(Camera3D camera, float heightFraction, float clearance)
     {
         var axis = ToGlobal(Vector3.Up * (LiftMetres + HpBarHeight * heightFraction));
-        return Presentation.BillboardContact.Position(axis, _sprite.GlobalPosition, camera.GlobalBasis.Z,
-            clearance * GlobalBasis.Y.Length());
+        var toward = camera.GlobalBasis.Z.Normalized();
+        return _sprite.OnBody(Presentation.BillboardContact.Position(axis, _sprite.GlobalPosition, toward, 0f)) + toward * (clearance * GlobalBasis.Y.Length());
     }
 }

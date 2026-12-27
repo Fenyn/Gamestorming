@@ -11,7 +11,7 @@ static func parse(text: String) -> Dictionary:
 		lines.remove_at(lines.size() - 1)
 	var n := lines.size()
 	var h := {
-		"screen": "", "biome": "", "seed": "", "start": "", "yaw": ScreenText.DEFAULT_YAW, "floor": 0,
+		"screen": "", "biome": "", "seed": "", "start": "", "yaw": ScreenText.DEFAULT_YAW, "floor": 0, "origin": Vector2i.ZERO,
 		"exits": [], "spots": [], "torches": [], "props": [], "roamers": [], "packs": [],
 	}
 	var i := 0
@@ -76,6 +76,7 @@ static func parse(text: String) -> Dictionary:
 		"start": h.start,
 		"yaw": h.yaw,
 		"floor": h.floor,
+		"origin": h.origin,
 		"exits": h.exits,
 		"spots": h.spots,
 		"torches": h.torches,
@@ -110,6 +111,11 @@ static func _parse_header(h: Dictionary, line: String, line_no: int) -> Dictiona
 			if not value.is_valid_int():
 				return ScreenText.fail(line_no, "floor must be an integer, got '%s'" % value)
 			h.floor = int(value)
+		"origin":
+			var parts := value.split(" ", false)
+			if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int():
+				return ScreenText.fail(line_no, "origin must be two integers, got '%s'" % value)
+			h.origin = Vector2i(int(parts[0]), int(parts[1]))
 		"yaw":
 			if not value.is_valid_int() or not (int(value) % 90 == 0 or int(value) == ScreenText.DEFAULT_YAW):
 				return ScreenText.fail(line_no, "yaw must be a multiple of 90 degrees, got '%s'" % value)

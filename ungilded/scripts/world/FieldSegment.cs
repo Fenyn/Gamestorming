@@ -279,6 +279,7 @@ public partial class FieldSegment : Node3D
         ShowNeighbourLandmarks();
         foreach (var step in FindRoomCuts()) yield return step;
         Ground = GroundOf(layout);
+        Ground.AddFurniture(RoomLayer);
         if (Walker != null) Walker.Ground = Ground;
         foreach (var follower in _followers) follower.Ground = Ground;
 
@@ -287,6 +288,7 @@ public partial class FieldSegment : Node3D
         WireGates();
         yield return null;
         WireSpots();
+        WireChests();
         WireTorches();
         SetPulledLevers();
         SetLooted();

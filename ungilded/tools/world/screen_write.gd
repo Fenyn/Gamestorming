@@ -13,6 +13,9 @@ static func write(data: Dictionary) -> String:
 		out.append("yaw: %d" % data.yaw)
 	if data.get("floor", 0) != 0:
 		out.append("floor: %d" % data.floor)
+	var origin: Vector2i = data.get("origin", Vector2i.ZERO)
+	if origin != Vector2i.ZERO:
+		out.append("origin: %d %d" % [origin.x, origin.y])
 	for e in data.exits:
 		var target: String = e.target_screen
 		if e.target_exit != "":

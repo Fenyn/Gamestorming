@@ -48,7 +48,7 @@ public partial class FieldSegment
         foreach (var spot in spots)
         {
             var at = new Vector3(spot.X, friend.GlobalPosition.Y, spot.Y);
-            if (!ClearFloor(walker.GlobalPosition, at)) continue;
+            if (Ground.Clearance(at) < Follower.PlaceRoom || !ClearFloor(walker.GlobalPosition, at)) continue;
             if (!WalkTo(friend, at, talk.Person is { } person and not TurnBack ? Flat(person.GlobalPosition) - spot : walker.Facing)) continue;
             while (IsInstanceValid(this) && IsInsideTree() && _approaches.ContainsKey(friend)) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             return;

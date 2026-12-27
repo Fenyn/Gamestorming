@@ -32,16 +32,16 @@ size = Vector3(0.3, 2.0, 0.3)
 size = Vector3(0.5, 1.2, 0.5)
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.7, 1.4, 0.7)
-
-[sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(0.7, 2.0, 0.45)
 
-[sub_resource type="BoxShape3D" id="box_4"]
+[sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(0.7, 2.2, 0.7)
 
-[sub_resource type="BoxShape3D" id="box_5"]
+[sub_resource type="BoxShape3D" id="box_4"]
 size = Vector3(0.8, 1.4, 4.0)
+
+[sub_resource type="ConvexPolygonShape3D" id="cut_outer_column_broken"]
+points = PackedVector3Array(-0.384, 0, 0.072, -0.374, 0, -0.38, 0.093, 0, -0.386, 0.381, 0, -0.386, 1.431, 0, -0.049, 1.457, 0, 0.025, 1.431, 0, 0.215, 1.408, 0, 0.343, 0.684, 0, 0.569, -0.382, 0, 0.373, -0.384, 1.2, 0.072, -0.374, 1.2, -0.38, 0.093, 1.2, -0.386, 0.381, 1.2, -0.386, 1.431, 1.2, -0.049, 1.457, 1.2, 0.025, 1.431, 1.2, 0.215, 1.408, 1.2, 0.343, 0.684, 1.2, 0.569, -0.382, 1.2, 0.373)
 
 [node name="Landmarks" type="Node3D"]
 
@@ -122,7 +122,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterColumn1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-shape = SubResource("box_4")
+shape = SubResource("box_3")
 
 [node name="OuterColumnBroken1" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.9397, 0.0000, 0.3420, 0.0000, 1.0000, 0.0000, -0.3420, 0.0000, -0.9397, 28.600, 1.750, 33.500)
@@ -134,8 +134,7 @@ mesh = ExtResource("outer_column_broken")
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterColumnBroken1/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-shape = SubResource("box_2")
+shape = SubResource("cut_outer_column_broken")
 
 [node name="OuterColumnBroken2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9397, -0.0000, 0.3420, 0.0000, 1.0000, 0.0000, -0.3420, 0.0000, 0.9397, 31.500, 1.750, 36.700)
@@ -147,8 +146,7 @@ mesh = ExtResource("outer_column_broken")
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterColumnBroken2/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-shape = SubResource("box_2")
+shape = SubResource("cut_outer_column_broken")
 
 [node name="OuterRubble1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.9397, -0.0000, 0.3420, 0.0000, 1.0000, 0.0000, -0.3420, 0.0000, 0.9397, 37.400, 1.750, 38.300)
@@ -318,7 +316,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="StandingStone1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
-shape = SubResource("box_3")
+shape = SubResource("box_2")
 
 [node name="OuterBridgeWest1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 63.000, 1.750, 26.500)
@@ -331,7 +329,7 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="OuterBridgeWest1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-shape = SubResource("box_5")
+shape = SubResource("box_4")
 
 [node name="OuterBridgeEast1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 69.000, 1.750, 26.500)

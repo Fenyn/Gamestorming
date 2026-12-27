@@ -11,7 +11,7 @@ public partial class WardJump : Resource
     [Export] public string Screen { get; set; } = "";
     [Export] public string Exit { get; set; } = "A";
 
-    /// <summary>The tile of <see cref="Screen"/>, counted from its north-west corner.</summary>
+    /// <summary>The tile of <see cref="Screen"/>, as its scene counts them.</summary>
     [Export] public Vector2I Tile { get; set; }
     [Export] public Vector2 Facing { get; set; } = Vector2.Down;
 

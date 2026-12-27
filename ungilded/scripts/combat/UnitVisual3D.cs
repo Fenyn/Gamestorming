@@ -296,6 +296,7 @@ public partial class UnitVisual3D : Node3D
 
     private void ConfigureSprite()
     {
+        PushShadow();
         _sprite.Facing = _facing;
         string? heroFolder = _isHero ? HeroSpriteMap.FolderFor(_character.Id) : null;
         if (heroFolder != null && !HeroSpriteMap.IsAuthored(heroFolder))

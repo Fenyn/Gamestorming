@@ -96,6 +96,8 @@ public sealed class FieldStage : IFieldStage
 
     public Task SettleSoftlyAsync() => Segment.SettleSoftlyAsync();
 
+    public float? TextTop { set => Segment.Camera.TextTop = value; }
+
     public void FrameTalk(bool close) => Segment.FrameTalk(close);
 
     public void FrameQuiet(float metres) => Segment.FrameQuiet(metres);

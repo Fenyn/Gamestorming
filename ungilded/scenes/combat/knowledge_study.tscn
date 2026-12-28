@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+; A hero studies a creature (Recall Knowledge). Board lies under the HUD and over the look's grading: the dark board with its
+; pool of light, the hero, the ghost journal page, the creature redrawn from the lit picture, the loose pixels. Sparks fly over the HUD.
+
+[ext_resource type="Script" path="res://scripts/combat/study/KnowledgeStudy.cs" id="study"]
+[ext_resource type="Script" path="res://scripts/combat/study/StudySprite.cs" id="sprite"]
+[ext_resource type="Script" path="res://scripts/combat/study/StudyMarks.cs" id="marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ghost_journal_page.tscn" id="page"]
+[ext_resource type="Shader" path="res://assets/shaders/study_board.gdshader" id="board"]
+[ext_resource type="Shader" path="res://assets/shaders/study_body.gdshader" id="body"]
+[ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="bold"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/krpg_bookflip2_20.ogg" id="Page"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic_magical_1_0_22.ogg" id="Rise"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/magic_magical_3_22.ogg" id="Full"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactbell_heavy_000_22.ogg" id="Bell"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactsoft_heavy_001_20.ogg" id="Thud"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dark_fout_02_16.ogg" id="Fizzle"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/metal_wood_cracking_04_12.ogg" id="Crack"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactglass_light_000_20.ogg" id="Glass"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kimpact_impactsoft_heavy_000_20.ogg" id="Stamp"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/obj_paper_03_20.ogg" id="SheetSound"]
+
+[sub_resource type="ShaderMaterial" id="BoardLook"]
+shader = ExtResource("board")
+
+[sub_resource type="ShaderMaterial" id="BodyLook"]
+shader = ExtResource("body")
+
+[node name="KnowledgeStudy" type="Node" node_paths=PackedStringArray("BoardLayer", "SparkLayer", "Dark", "HeroSprite", "CreatureSprite", "Marks", "Sparks", "Page", "StudySounds", "SuccessSounds", "CriticalSounds", "FailureSounds", "CriticalFailureSounds", "SealSounds", "FlySounds")]
+process_priority = 100
+script = ExtResource("study")
+BoardLayer = NodePath("Board")
+SparkLayer = NodePath("SparkLayer")
+Dark = NodePath("Board/Dark")
+HeroSprite = NodePath("Board/Hero")
+CreatureSprite = NodePath("Board/Creature")
+Marks = NodePath("Board/Marks")
+Sparks = NodePath("SparkLayer/Sparks")
+Page = NodePath("Board/GhostJournalPage")
+StudySounds = [NodePath("Page")]
+SuccessSounds = [NodePath("Rise")]
+CriticalSounds = [NodePath("Full"), NodePath("Bell")]
+FailureSounds = [NodePath("Thud"), NodePath("Fizzle")]
+CriticalFailureSounds = [NodePath("Crack"), NodePath("Glass")]
+SealSounds = [NodePath("Stamp")]
+FlySounds = [NodePath("Sheet")]
+
+[node name="Page" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Page")
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Rise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Rise")
+volume_db = -9.0
+bus = &"Effects"
+
+[node name="Full" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Full")
+volume_db = -9.0
+bus = &"Effects"
+
+[node name="Bell" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Bell")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Thud" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Thud")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Fizzle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Fizzle")
+volume_db = -12.0
+bus = &"Effects"
+
+[node name="Crack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Crack")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="Glass" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Glass")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Stamp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Stamp")
+volume_db = -5.0
+bus = &"Effects"
+
+[node name="Sheet" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("SheetSound")
+volume_db = -7.0
+bus = &"Effects"
+
+; Last, because layers of one number stack by their place among their siblings and the look's grading comes early.
+[node name="Board" type="CanvasLayer" parent="."]
+layer = 0
+visible = false
+
+[node name="Dark" type="ColorRect" parent="Board"]
+material = SubResource("BoardLook")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hero" type="Node2D" parent="Board"]
+script = ExtResource("sprite")
+Look = SubResource("BodyLook")
+
+[node name="GhostJournalPage" parent="Board" node_paths=PackedStringArray("Flyer") instance=ExtResource("page")]
+Flyer = NodePath("../../SparkLayer/Flyer")
+
+[node name="Creature" type="Node2D" parent="Board"]
+script = ExtResource("sprite")
+Look = SubResource("BodyLook")
+
+[node name="Marks" type="Node2D" parent="Board"]
+script = ExtResource("marks")
+MarkFont = ExtResource("bold")
+
+[node name="SparkLayer" type="CanvasLayer" parent="."]
+layer = 2
+visible = false
+
+[node name="Flyer" type="TextureRect" parent="SparkLayer"]
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Sparks" type="Node2D" parent="SparkLayer"]
+script = ExtResource("marks")
+MarkFont = ExtResource("bold")

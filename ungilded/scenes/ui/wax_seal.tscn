@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; The wax seal of a finished journal page. It draws itself in whole pixels to fit its size, 21 to a side.
+
+[ext_resource type="Script" path="res://scripts/ui/WaxSeal.cs" id="seal"]
+
+[node name="WaxSeal" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("seal")

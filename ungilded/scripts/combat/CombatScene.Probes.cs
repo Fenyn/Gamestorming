@@ -150,7 +150,7 @@ public partial class CombatScene
     /// <summary>Dev use: the timeline.</summary>
     public Ungilded.UI.TurnOrderBar TurnBar => _turnBar;
 
-    /// <summary>Dev use: how many gold tutorial tiles the board shows.</summary>
+    /// <summary>Dev use: how many guide tiles the board shows.</summary>
     public int GuideTileCount => _moveBands.GuideTileCount;
 
     /// <summary>Dev use: the combat log as plain text, one line per row.</summary>

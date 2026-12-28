@@ -42,7 +42,7 @@ public partial class FreeplayDirector
             var stats = definition.StatBlock;
             var fields = KnowledgeRevealOrder.Fields.Select(row => new DetailFieldValue(row.Label,
                 journal.IsFieldRevealed(id, row.Field) ? CreatureFacts.Value(row.Field, definition, stats) : CreatureFacts.Unknown)).ToArray();
-            CampFields(_assembly.Right, new("Level", stats.CreatureLevel.ToString()), fields);
+            CampFields(_assembly.Right, new("Level", journal.IsComplete(id) ? stats.CreatureLevel.ToString() : CreatureFacts.Unknown), fields);
         }
     }
 }

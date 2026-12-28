@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_figure.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_command.tscn" id="command"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/journal_row.tscn" id="journal_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wax_seal.tscn" id="wax_seal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/party_header.tscn" id="header"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options"]
@@ -286,7 +288,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 script = ExtResource("list")
-RowScene = ExtResource("row")
+RowScene = ExtResource("journal_row")
 
 [node name="Creature" type="PanelContainer" parent="Root/JournalPage"]
 layout_mode = 2
@@ -312,6 +314,14 @@ theme_type_variation = &"PartyMuted"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
+
+[node name="CreatureSeal" parent="Root/JournalPage/Creature" instance=ExtResource("wax_seal")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(63, 63)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
 
 [node name="OptionsPage" type="CenterContainer" parent="Root"]
 unique_name_in_owner = true

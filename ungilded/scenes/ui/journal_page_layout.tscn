@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+; A journal page laid out: the name and the count, short facts on the left, long ones on the right and below, and an empty
+; Window for the creature. Loose holds the ink drawing and the wax seal over the paper.
+
+[ext_resource type="Script" path="res://scripts/combat/study/JournalPageLayout.cs" id="layout"]
+[ext_resource type="Script" path="res://scripts/combat/study/GhostPageSheet.cs" id="sheet"]
+[ext_resource type="Script" path="res://scripts/combat/study/InkDrawing.cs" id="drawing"]
+[ext_resource type="Shader" path="res://assets/shaders/study_ink.gdshader" id="ink"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ghost_page_fact.tscn" id="fact"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wax_seal.tscn" id="seal"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxEmpty" id="NoFrame"]
+
+[sub_resource type="ShaderMaterial" id="InkLook"]
+shader = ExtResource("ink")
+
+[node name="JournalPageLayout" type="PanelContainer" node_paths=PackedStringArray("Sheet", "Margins", "CreatureName", "Level", "Count", "Window", "Drawing", "Seal", "Facts")]
+offset_right = 640.0
+offset_bottom = 440.0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_styles/panel = SubResource("NoFrame")
+script = ExtResource("layout")
+Sheet = NodePath("Sheet")
+Margins = NodePath("PageMargin")
+CreatureName = NodePath("PageMargin/Rows/Head/CreatureName")
+Level = NodePath("PageMargin/Rows/Head/Level")
+Count = NodePath("PageMargin/Rows/Head/Count")
+Window = NodePath("PageMargin/Rows/Middle/Window")
+Drawing = NodePath("Loose/Drawing")
+Seal = NodePath("Loose/Seal")
+Facts = [NodePath("PageMargin/Rows/Middle/Left/AC"), NodePath("PageMargin/Rows/Middle/Left/HP"), NodePath("PageMargin/Rows/Middle/Left/Fort"), NodePath("PageMargin/Rows/Middle/Left/Ref"), NodePath("PageMargin/Rows/Middle/Left/Will"), NodePath("PageMargin/Rows/Middle/Left/Perception"), NodePath("PageMargin/Rows/Middle/Right/Weakness"), NodePath("PageMargin/Rows/Middle/Right/Resist"), NodePath("PageMargin/Rows/Middle/Right/Immune"), NodePath("PageMargin/Rows/Middle/Right/Speed"), NodePath("PageMargin/Rows/Foot/Strikes"), NodePath("PageMargin/Rows/Foot/Traits")]
+
+[node name="Sheet" type="Control" parent="." node_paths=PackedStringArray("Head", "Foot")]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("sheet")
+Head = NodePath("../PageMargin/Rows/Head")
+Foot = NodePath("../PageMargin/Rows/Foot")
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Rows" type="VBoxContainer" parent="PageMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Head" type="HBoxContainer" parent="PageMargin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="CreatureName" type="Label" parent="PageMargin/Rows/Head"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Level" type="Label" parent="PageMargin/Rows/Head"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Room" type="Control" parent="PageMargin/Rows/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Count" type="Label" parent="PageMargin/Rows/Head"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Middle" type="HBoxContainer" parent="PageMargin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Left" type="VBoxContainer" parent="PageMargin/Rows/Middle"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Window" type="Control" parent="PageMargin/Rows/Middle"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Right" type="VBoxContainer" parent="PageMargin/Rows/Middle"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Foot" type="HBoxContainer" parent="PageMargin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="AC" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 1
+
+[node name="HP" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 2
+
+[node name="Fort" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 4
+
+[node name="Ref" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 8
+
+[node name="Will" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 16
+
+[node name="Perception" parent="PageMargin/Rows/Middle/Left" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 4096
+
+[node name="Weakness" parent="PageMargin/Rows/Middle/Right" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 128
+Lines = 2
+
+[node name="Resist" parent="PageMargin/Rows/Middle/Right" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 64
+Lines = 2
+
+[node name="Immune" parent="PageMargin/Rows/Middle/Right" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 256
+Lines = 2
+
+[node name="Speed" parent="PageMargin/Rows/Middle/Right" instance=ExtResource("fact")]
+layout_mode = 2
+Field = 32
+Lines = 2
+
+[node name="Strikes" parent="PageMargin/Rows/Foot" instance=ExtResource("fact")]
+layout_mode = 2
+size_flags_horizontal = 3
+Field = 512
+Lines = 2
+
+[node name="Traits" parent="PageMargin/Rows/Foot" instance=ExtResource("fact")]
+layout_mode = 2
+size_flags_horizontal = 3
+Field = 2048
+Lines = 2
+
+; Room for the seal.
+[node name="SealRoom" type="Control" parent="PageMargin/Rows/Foot"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Loose" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Drawing" type="Control" parent="Loose"]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("drawing")
+Look = SubResource("InkLook")
+
+[node name="Seal" parent="Loose" instance=ExtResource("seal")]
+visible = false
+layout_mode = 0
+offset_right = 63.0
+offset_bottom = 63.0

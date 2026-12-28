@@ -10,7 +10,15 @@ namespace Ungilded.Knowledge;
 /// <summary>One journal field as printed: "AC 16" when known, "AC ?" when not.</summary>
 /// <param name="Wide">True for a field whose value runs long (weaknesses, strikes): a card gives
 /// it a row of its own.</param>
-public sealed record JournalFact(string Text, bool Known, bool Wide = false);
+public sealed record JournalFact(string Text, bool Known, bool Wide = false)
+{
+    /// <summary>The fact's name and its value: "AC" and "16".</summary>
+    public (string Caption, string Value) Split()
+        => Text.IndexOf(' ') is > 0 and var at ? (Text[..at], Text[(at + 1)..]) : ("", Text);
+
+    /// <summary>A list that may break into lines only after a comma, so "fire 10" stays whole.</summary>
+    public static string BreakAtCommas(string list) => list.Replace(' ', '\u00a0').Replace(",\u00a0", ", ");
+}
 
 /// <summary>Journal fields as concise labelled values ("AC 16", "Fort +7", "Weakness fire 5"), "?" when
 /// unknown. Reads a stat block and its definition, so it serves live combatants and the outpost.</summary>
@@ -20,6 +28,9 @@ public static class CreatureFacts
 
     public static string Pair(CreatureKnowledgeField field, EnemyDefinition? def, CreatureStatBlockData stats, bool known)
         => $"{KnowledgeRevealOrder.LabelFor(field)} {(known ? Value(field, def, stats) : Unknown)}";
+
+    /// <summary>"Lv 5" once every fact of the creature is known, "Lv ?" before.</summary>
+    public static string LevelText(int level, bool complete) => $"Lv {(complete ? level.ToString() : Unknown)}";
 
     /// <summary>Every journal field in reveal order.</summary>
     public static IReadOnlyList<JournalFact> Facts(EnemyDefinition? def, CreatureStatBlockData stats, Func<CreatureKnowledgeField, bool> known)

@@ -9,6 +9,7 @@ public partial class PartyJournalPage : HBoxContainer
 {
     private Label _name = null!, _known = null!;
     private VBoxContainer _facts = null!;
+    private Control _seal = null!;
     private IReadOnlyList<JournalGroupView> _creatures = new List<JournalGroupView>();
 
     public PartyRowList List { get; private set; } = null!;
@@ -19,20 +20,22 @@ public partial class PartyJournalPage : HBoxContainer
         _name = GetNode<Label>("%CreatureName");
         _known = GetNode<Label>("%CreatureKnown");
         _facts = GetNode<VBoxContainer>("%CreatureFacts");
+        _seal = GetNode<Control>("%CreatureSeal");
         List.Lit += ShowCreature;
     }
 
     public void Show(IReadOnlyList<JournalGroupView> creatures)
     {
         _creatures = creatures;
-        List.SetRows(creatures.Count, (row, i) => row.Text = creatures[i].Name);
+        List.SetRows(creatures.Count, (row, i) => (row.Text, row.Marked) = (creatures[i].Name, creatures[i].Complete));
     }
 
     private void ShowCreature(int index)
     {
         var creature = _creatures[index];
         _name.Text = creature.Name;
-        _known.Text = creature.KnownText;
+        _known.Text = $"{creature.LevelText}   {creature.KnownText}";
+        _seal.Visible = creature.Complete;
         foreach (var child in _facts.GetChildren())
         {
             _facts.RemoveChild(child);

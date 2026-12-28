@@ -44,13 +44,9 @@ public partial class CombatScene
 
     private void OnKnowledgeLearned(ICharacter target, DegreeOfSuccess degree)
     {
-        if (Journal == null || target.CreatureStats == null) return;
-        IReadOnlyList<CreatureKnowledgeField> fields = _tutorial.RevealFor(_session, target, degree, Journal, SpeciesName(target));
-        if (fields.Count == 0) return;
-        _log.AppendEntry(CombatJournalRows.LearnedLine(target, _session.Letters.BaseNameFor(target), fields),
-            (int)CombatLogSeverity.Info, false);
-        RefreshJournal();
-        _cards.Refresh();
+        if (_studies?.Claim(target, degree) == true) return;
+        var fields = RevealTo(target, degree);
+        if (fields.Count > 0) ShowLearned(target, fields);
     }
 
     private void RefreshJournal()

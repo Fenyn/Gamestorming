@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/CombatJournalPanel.cs" id="1_journal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/journal_facts_grid.tscn" id="2_facts"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wax_seal.tscn" id="3_seal"]
 
 [node name="CombatJournalPanel" type="PanelContainer"]
 anchors_preset = 1
@@ -15,6 +16,7 @@ grow_horizontal = 0
 theme_type_variation = &"CombatLogSurface"
 script = ExtResource("1_journal")
 FactsScene = ExtResource("2_facts")
+SealScene = ExtResource("3_seal")
 MaxScrollHeight = 640.0
 
 [node name="Content" type="VBoxContainer" parent="."]

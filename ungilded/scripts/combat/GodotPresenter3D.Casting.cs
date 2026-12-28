@@ -104,7 +104,7 @@ public sealed partial class GodotPresenter3D
     /// <summary>The creature's own clip for an ability, up to its contact frame.</summary>
     private async Task PlayAbilityClip(BattleEvent evt)
     {
-        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || !TryGet(evt.Source, out var actor)) return;
+        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || StudyDirector.Replaces(id) || !TryGet(evt.Source, out var actor)) return;
         if (id == PF2e.Actions.ChangeShapeAction.Id)
         {
             string? shape = evt.Get<string>(AbilityEventKeys.Shape);
@@ -129,7 +129,7 @@ public sealed partial class GodotPresenter3D
 
     private bool PlayAbilityEffect(BattleEvent evt)
     {
-        if (AbilityOf(evt) is not { } id) return false;
+        if (AbilityOf(evt) is not { } id || StudyDirector.Replaces(id)) return false;
         if (SpellVfxCatalog.AbilityLook(id, evt.Source) is { } look) return PlayAbilityLook(evt, look);
         if (SpellVfxCatalog.AbilityFamily(id) is not { } family
             || _spellLibrary?.For(family) is not { } scene || !TryGet(evt.Target ?? evt.Source, out var on)) return false;

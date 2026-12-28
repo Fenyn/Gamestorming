@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+; The journal page of the creature under study: as light on the board, and as paper once every fact is known.
+
+[ext_resource type="Script" path="res://scripts/combat/study/GhostJournalPage.cs" id="page"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal_page_layout.tscn" id="layout"]
+[ext_resource type="Shader" path="res://assets/shaders/study_page.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="PageLook"]
+shader = ExtResource("shader")
+
+[node name="GhostJournalPage" type="TextureRect" node_paths=PackedStringArray("GhostView", "PaperView", "Ghost", "Paper")]
+material = SubResource("PageLook")
+mouse_filter = 2
+expand_mode = 1
+script = ExtResource("page")
+GhostView = NodePath("GhostView")
+PaperView = NodePath("PaperView")
+Ghost = NodePath("GhostView/Ghost")
+Paper = NodePath("PaperView/Paper")
+
+[node name="GhostView" type="SubViewport" parent="."]
+transparent_bg = true
+disable_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size_2d_override_stretch = true
+render_target_update_mode = 0
+
+[node name="Ghost" parent="GhostView" instance=ExtResource("layout")]
+
+[node name="PaperView" type="SubViewport" parent="."]
+transparent_bg = true
+disable_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size_2d_override_stretch = true
+render_target_update_mode = 0
+
+[node name="Paper" parent="PaperView" instance=ExtResource("layout")]
+NameInk = Color(0.208, 0.161, 0.106, 1)
+CountInk = Color(0.431, 0.337, 0.243, 1)
+LabelInk = Color(0.51, 0.404, 0.302, 1)
+ValueInk = Color(0.208, 0.161, 0.106, 1)
+WeaknessInk = Color(0.612, 0.227, 0.129, 1)
+
+[node name="Sheet" parent="PaperView/Paper" index="0"]
+Solid = true
+Fill = Color(0.886, 0.835, 0.722, 1)
+Ink = Color(0.553, 0.451, 0.322, 1)
+
+[editable path="PaperView/Paper"]

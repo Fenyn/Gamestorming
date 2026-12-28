@@ -266,6 +266,7 @@ public partial class CombatScene : Node3D
             pause = AiActionPacing.Wait(tree, evt, session.IsPlayerControlled(evt.Source), AiActionDelaySeconds * PresentationPace, presenter.CancellationToken);
         }
         if (_rolls is { } rolls) await rolls.Before(evt);
+        if (_studies is { } studies) await studies.Before(evt, presenter.CancellationToken);
         await pause;
         logBridge.Present(evt);
         if (evt.Type is BattleEventType.AttackRolled or BattleEventType.SpellCast
@@ -280,6 +281,7 @@ public partial class CombatScene : Node3D
         await presenter.Present(evt);
         _projector.Presented(evt);
         if (_rolls is { } played) await played.After(evt);
+        if (_studies is { } studied) await studied.Settle(presenter.CancellationToken);
         if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed
             or BattleEventType.CreatureDied
             || evt.Type == BattleEventType.AttackRolled && evt.Degree < PF2e.Data.DegreeOfSuccess.Success)

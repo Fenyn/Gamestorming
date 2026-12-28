@@ -13,6 +13,9 @@ namespace Ungilded.UI;
 public partial class CombatJournalPanel : PanelContainer
 {
     [Export] public PackedScene? FactsScene { get; set; }
+    /// <summary>Shown beside a creature whose every fact is known.</summary>
+    [Export] public PackedScene? SealScene { get; set; }
+    [Export] public float SealSize { get; set; } = 42;
     [Export] public float MaxScrollHeight { get; set; } = 640;
 
     private VBoxContainer _groups = null!;
@@ -51,8 +54,18 @@ public partial class CombatJournalPanel : PanelContainer
             var box = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             box.AddThemeConstantOverride("separation", 4);
             string title = group.Letters.Length > 0 ? $"{group.Name}  {group.Letters}" : group.Name;
-            box.AddChild(new Label { Text = title, ThemeTypeVariation = ThemeNames.RowLabel, MouseFilter = MouseFilterEnum.Ignore });
-            box.AddChild(new Label { Text = group.KnownText, ThemeTypeVariation = ThemeNames.HintLabel, MouseFilter = MouseFilterEnum.Ignore });
+            var words = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            words.AddThemeConstantOverride("separation", 4);
+            words.AddChild(new Label { Text = title, ThemeTypeVariation = ThemeNames.RowLabel, MouseFilter = MouseFilterEnum.Ignore });
+            words.AddChild(new Label { Text = $"{group.LevelText}   {group.KnownText}", ThemeTypeVariation = ThemeNames.HintLabel, MouseFilter = MouseFilterEnum.Ignore });
+            var head = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+            head.AddChild(words);
+            if (group.Complete && SealScene?.Instantiate<WaxSeal>() is { } seal)
+            {
+                seal.CustomMinimumSize = Vector2.One * SealSize;
+                head.AddChild(seal);
+            }
+            box.AddChild(head);
             if (FactsScene?.Instantiate<JournalFactsGrid>() is { } grid)
             {
                 box.AddChild(grid);

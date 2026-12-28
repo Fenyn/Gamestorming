@@ -89,7 +89,7 @@ public partial class FreeplayDirector
         _fieldParty = string.Join(",", walkers);
         _searched.Clear();
         _met = null;
-        _rooms = new DungeonRooms(dungeon, Dungeon!) { Party = walkers };
+        _rooms = new DungeonRooms(dungeon, Dungeon!) { Party = walkers, HasWounded = Session.Place?.Rescue == null ? null : () => Session.HasWounded };
         _rooms.Entered += OnRoomEntering;
         var field = Dungeon!.FieldScene.Instantiate<FieldSegment>();
         field.MadeRooms = _rooms;
@@ -169,6 +169,16 @@ public partial class FreeplayDirector
             case DungeonThing.Camp: UsePlace(FreeplayNodeKind.Camp); return;
             case DungeonThing.Shop: UsePlace(FreeplayNodeKind.Merchant); return;
             case DungeonThing.Retraining: UsePlace(FreeplayNodeKind.Retraining); return;
+            case DungeonThing.Wounded:
+                string name = Session.TakeWounded();
+                Save();
+                Callable.From(() =>
+                {
+                    if (Field != field) return;
+                    field.Refresh();
+                    field.Say($"{name} joins");
+                }).CallDeferred();
+                return;
             case DungeonThing.Treasure:
                 field.Say(Session.OpenTreasure());
                 Ungilded.Audio.SoundBoard.Instance?.Play("chest");
@@ -276,15 +286,16 @@ public partial class FreeplayDirector
         _middle.AddChild(_dungeonMap);
         _dungeonMap.Show(dungeon, _rooms ?? new DungeonRooms(dungeon, Dungeon!));
         Button(_footer, $"Rest · {TravelRestHours} h", () => { Session.Rest(false); Save(); ShowRun(); },
-            "Restore HP, spells, focus, and equipment. Threat rises by 1 after every second rest here, or after every fourth at a camp.");
+            "Restore HP, spells, focus, and equipment." + (Home != null ? "" : " Threat rises by 1 after every second rest here, or after every fourth at a camp."));
         PrimaryButton("Back", CloseFieldMenu);
     }
 
     private void ShowDungeonFacts(FreeplayRun run, DungeonRun dungeon)
     {
-        CampHeading(_left, dungeon.CurrentFloor.ThemeId.Capitalize());
+        CampHeading(_left, Session.Place?.Name ?? dungeon.CurrentFloor.ThemeId.Capitalize());
         int seen = Enumerable.Range(0, dungeon.CurrentFloor.Rooms.Length).Count(room => dungeon.State(dungeon.Floor, room).Seen);
         AddPairs(_left, ("Floor", $"{dungeon.Floor + 1} / {dungeon.Layout.Floors.Length}", ""), ("Rooms seen", $"{seen}", ""));
+        if (Home != null) { ShowTripFacts(run); return; }
         const string banked = "Kept when the expedition ends, by return, defeat or abandon.";
         AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("Bosses", $"{run.Bosses}", ""),
             ("Banked roster XP", $"{run.BankedExperience}", banked), ("Banked points", $"{run.BankedPoints}", banked));
@@ -326,10 +337,12 @@ public partial class FreeplayDirector
             if (door.Link < 0 || !dungeon.IsHidden(dungeon.Floor, door.Link) || _searched.Contains(door.Link)
                 || !RoomWalk.Squares(door.Exit, room.Width, room.Height).Any(square => DungeonPlaces.Far(square, at) <= Dungeon!.SecretReach)) continue;
             _searched.Add(door.Link);
+            int before = Session.Progress.Points;
             if (!Session.Search(door.Link, Dungeon!.SecretDc + Session.Run.Threat)) continue;
+            int points = Session.Progress.Points - before;
             Save();
             field.Refresh();
-            field.Say("Secret door");
+            field.Say(points > 0 ? $"Secret door · {points} points" : "Secret door");
             return;
         }
     }

@@ -51,7 +51,7 @@ public sealed partial class DungeonRooms
         if (FindHere(room, spot) is not { } find) return true;
         if (_run.State(floor, index).Foes.Count > 0) return false;
         if (find.Kind == RoomFindKind.Look) return true;
-        return StateOf(floor, index, spot) is { Done: false } state && (find.Kind == RoomFindKind.Use || state.Seen);
+        return StateOf(floor, index, spot) is { Done: false } state && (find.Kind != RoomFindKind.Search || state.Seen);
     }
 
     /// <summary>The finds taken, and the ones this dungeon left empty.</summary>

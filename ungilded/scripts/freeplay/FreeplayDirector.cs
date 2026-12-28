@@ -27,7 +27,7 @@ public partial class FreeplayDirector : Node3D
     [Export] public int StartingLevelXp { get; set; } = 1200;
     [Export] public int MaximumLevel { get; set; } = 10;
     [Export] public int FeatCost { get; set; } = 3;
-    [Export] public int HeroCost { get; set; } = 8;
+    [Export] public int SpecialtyCost { get; set; } = 8;
     [Export] public int PotionCost { get; set; } = 4;
     [Export] public int WeaponCost { get; set; } = 8;
     [Export] public int RuneCost { get; set; } = 35;
@@ -44,7 +44,6 @@ public partial class FreeplayDirector : Node3D
     private FreeplayMap _map = null!;
     private SquadAssembly _assembly = null!;
     private Control _runScreen = null!;
-    private string _selectedHero = "player";
     private bool _loaded;
     private bool _combatFinished;
 
@@ -59,21 +58,9 @@ public partial class FreeplayDirector : Node3D
         _map = GetNode<FreeplayMap>("%WorldMap"); _map.TravelRequested += id => Travel(id, overFrames: true);
         _assembly = GetNode<SquadAssembly>("%SquadAssembly");
         _runScreen = GetNode<Control>("%Screen");
-        _assembly.EditRequested += slot => Guard(() => ShowCharacter(Session.Progress.Party[slot]));
-        _assembly.ReadinessRequested += slot => Guard(() => ShowReadyChoice(Session.Progress.Party[slot]));
-        _assembly.EquipmentRequested += (slot, equipment) => Guard(() => ShowEquipment(Session.Progress.Party[slot], equipment));
-        _assembly.SpellbookRequested += slot => Guard(() => ShowSpellbook(Session.Progress.Party[slot]));
-        _assembly.SpellRankRequested += rank => Guard(() => ShowSpellbook(_selectedHero, rank));
-        _assembly.ReplaceRequested += slot => Guard(() => ShowRoster(slot));
-        _assembly.DepartRequested += () => Guard(Embark);
         _assembly.BackRequested += () => Guard(_campBack ?? ShowCamp);
-        _assembly.UnlocksRequested += () => Guard(ShowUnlocks);
-        _assembly.HeroesRequested += () => Guard(() => ShowRoster());
-        _assembly.BlueprintsRequested += () => Guard(ShowBlueprints);
-        _assembly.AchievementsRequested += () => Guard(() => ShowAchievements());
-        _assembly.BestiaryRequested += () => Guard(() => ShowBestiary());
-        WireCharacterEditor();
-        _assembly.TitleRequested += () => Guard(() => { Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
+        WireSetup();
+        WireHome();
         GetNode<Button>("%TitleButton").Pressed += () => Guard(() =>
         { if (_loaded) Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
         if (_loading == null) Guard(() => new StagedWork(OpenSteps()).Finish());
@@ -92,14 +79,18 @@ public partial class FreeplayDirector : Node3D
     {
         GD.PushError($"[Freeplay] {e}"); _notice.Text = e.Message; _ui.Visible = true;
         if (_assembly.Visible) _assembly.ShowError(e.Message);
+        if (_setup.Visible) _setup.ShowNotice(e.Message);
     }
-    public void Save() => _save.Write(Session.Progress);
+    public void Save()
+    {
+        if (Home != null) Home.Save(Session.Progress); else _save.Write(Session.Progress);
+    }
     private void Clear()
     {
         foreach (var container in new Node[] { _left, _middle, _right, _footer })
             foreach (var child in container.GetChildren()) { container.RemoveChild(child); child.QueueFree(); }
         _map.Visible = false; _ui.Visible = true;
-        _assembly.SetActive(false); _runScreen.Visible = true;
+        _assembly.SetActive(false); _setup.Close(); _runScreen.Visible = true;
         _notice.Text = Session.Notice;
         if (Session.Progress.Run == null) CloseField();
         ResetRunChrome();
@@ -116,6 +107,7 @@ public partial class FreeplayDirector : Node3D
     }
     public void Embark()
     {
+        if (Home != null) { EmbarkFromHome(); return; }
         if (Dungeon == null) Session.Start(Random.Shared.Next());
         else Session.StartDungeon(Random.Shared.Next(), Dungeon.Floors, Dungeon.RoomsPerFloor);
         Save(); ShowRun();
@@ -156,6 +148,7 @@ public partial class FreeplayDirector : Node3D
         _combatFinished = false;
         _combat.Journal = Session.Journal;
         Session.ReleasePartyForCombat();
+        Session.MealBeforeFight();
         var setup = Session.Run.Dungeon is { } dungeon ? DungeonFight(dungeon)
             : FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes, Session.FieldMounts());
         return setup with { Music = FightMusic };
@@ -179,7 +172,7 @@ public partial class FreeplayDirector : Node3D
     }
     private void OpenFight(CombatSetup setup)
     {
-        _assembly.SetActive(false); _ui.Visible = false; _combat!.SetPresentationVisible(true); _combat.StartEncounter(setup);
+        _assembly.SetActive(false); _setup.Close(); _ui.Visible = false; _combat!.SetPresentationVisible(true); _combat.StartEncounter(setup);
         SetPauseAbandon(true);
     }
     public void ContinueCombat() => Guard(() =>

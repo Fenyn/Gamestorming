@@ -16,7 +16,7 @@ public sealed partial class FreeplaySession
     public void DealHazards(DungeonKit kit)
     {
         var dungeon = Run.Dungeon!;
-        dungeon.Here.Hazards ??= DungeonHazards.Deal(dungeon, dungeon.Floor, dungeon.Room, FindLevel, new DungeonRooms(dungeon, kit));
+        dungeon.Here.Hazards ??= Place != null ? new() : DungeonHazards.Deal(dungeon, dungeon.Floor, dungeon.Room, FindLevel, new DungeonRooms(dungeon, kit));
     }
 
     /// <summary>The one look for a hazard, by the hero who searches best.</summary>
@@ -98,6 +98,8 @@ public sealed partial class FreeplaySession
     {
         if (hazard.Passed || hazard.Find().Spring == HazardSpring.Push) return;
         hazard.Passed = true;
-        Run.Experience += HazardNumbers.Experience(hazard.Level, Run.Level);
+        int xp = HazardNumbers.Experience(hazard.Level, Run.Level);
+        Run.Experience += xp;
+        if (Trip != null) EarnXp(xp);
     }
 }

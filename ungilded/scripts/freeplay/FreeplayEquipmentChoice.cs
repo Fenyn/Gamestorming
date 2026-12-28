@@ -26,7 +26,7 @@ public static class FreeplayEquipmentChoices
         void Add(string id, string name, bool owned, bool starter, int level, bool proficient, string proficiency)
         {
             var missing = new List<string>();
-            if (level > progress.StartingLevel) return;
+            if (level > progress.LevelOf(hero.Id)) return;
             if (!proficient) missing.Add(proficiency);
             if (occupied) missing.Add("One free hand");
             choices.Add(new(id, name, FreeplayAccess.Blueprint(owned), starter, missing));

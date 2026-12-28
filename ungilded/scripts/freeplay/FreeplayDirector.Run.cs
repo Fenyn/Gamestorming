@@ -26,9 +26,9 @@ public partial class FreeplayDirector
         if (run.Defeated)
         {
             CampHeading(_middle, "Defeat");
-            CampContext(_middle, $"Lost: {run.Gold} gold, run equipment");
+            CampContext(_middle, Home != null ? $"Lost: {run.Gold} gold, finds" : $"Lost: {run.Gold} gold, run equipment");
             _rightColumn.Visible = false;
-            PrimaryButton("Back to party", () => { Session.Finish(false); Save(); ShowCamp(); }); return;
+            PrimaryButton(Home != null ? HomeWord : "Back to party", () => EndRun(false)); return;
         }
         if (Session.PrepareDraft() is { } draft)
         {
@@ -67,7 +67,8 @@ public partial class FreeplayDirector
         {
             case FreeplayNodeKind.Exit:
                 if (run.Dungeon is { } stairs) ShowStairs(stairs);
-                Button(_middle, "Return", () => { Session.Finish(true); Save(); ShowCamp(); },
+                if (Home != null) Button(_middle, HomeWord, () => EndRun(true), "End the trip with everything found on it.");
+                else Button(_middle, "Return", () => EndRun(true),
                     "Bank 80 roster XP and 2 points, plus 1 point per 25 gold. Run equipment and remaining gold expire."); break;
             case FreeplayNodeKind.Camp:
                 Button(_middle, $"Rest · {CampRestHours} h", () => { Session.Rest(true); Save(); ShowRun(); },
@@ -121,6 +122,8 @@ public partial class FreeplayDirector
             if (FreeplayPreparation.Applies(h))
                 Button(card.Actions, "Prepare", () => ShowPreparation(h.Id),
                     "Fill spell slots from the spellbook. Slots change after a rest.", run.Defeated || run.Drafts.Count > 0 || !acts);
+            if (FreeplayFlexibility.Applies(h))
+                Button(card.Actions, "Prepare", () => ShowDailyFeat(h.Id), FreeplayFlexibility.Hover, run.Defeated || run.Drafts.Count > 0 || !acts);
             Button(card.Actions, "Drink potion", () => { Session.Drink(h.Id); Save(); ShowRun(); },
                 "Restore 1d8 HP outside combat.", run.Potions == 0 || h.Health.IsFullHealth || run.Defeated || !FreeplaySession.CanDrink(h));
             if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(h, "scoundrels-surprise"))

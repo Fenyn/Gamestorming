@@ -8,36 +8,24 @@
 [ext_resource type="Theme" path="res://scenes/freeplay/assembly_theme.tres" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/world_map.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/squad_assembly.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/party_setup.tscn" id="setup"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_action_detail.tscn" id="action_detail"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_granted_detail.tscn" id="granted_detail"]
 [ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="detail_fields"]
 [ext_resource type="PackedScene" path="res://scenes/ui/equipment_detail_fields.tscn" id="equipment_fields"]
-[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_palette_row.tscn" id="spell_palette"]
-[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_slot.tscn" id="spell_slot"]
-[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_palette.tscn" id="spell_palette_layout"]
-[ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="spell_icons"]
-[ext_resource type="PackedScene" path="res://scenes/freeplay/spellbook_preview.tscn" id="spell_preview"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tag_list.tscn" id="tags"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_stat_tile.tscn" id="stat_tile"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/run_hero_card.tscn" id="hero_card"]
 [ext_resource type="Resource" path="res://scenes/freeplay/dungeon/dungeon_kit.tres" id="dungeon_kit"]
 
-[ext_resource type="PackedScene" path="res://scenes/freeplay/character_field_group.tscn" id="character_fields"]
 
-[ext_resource type="PackedScene" path="res://scenes/freeplay/equipment_comparison_row.tscn" id="comparison"]
 
-[ext_resource type="PackedScene" path="res://scenes/freeplay/character_stat_section.tscn" id="stat_section"]
-[ext_resource type="PackedScene" path="res://scenes/freeplay/detail_divider.tscn" id="detail_divider"]
 
 [node name="Freeplay" type="Node3D"]
 script = ExtResource("1")
 CombatScene = ExtResource("2")
 LoadingScene = ExtResource("loading")
 Dungeon = ExtResource("dungeon_kit")
-CharacterFieldGroupScene = ExtResource("character_fields")
-EquipmentComparisonRowScene = ExtResource("comparison")
-CharacterStatSectionScene = ExtResource("stat_section")
-DetailDividerScene = ExtResource("detail_divider")
 ButtonScene = ExtResource("3")
 LabelScene = ExtResource("4")
 ActionDetailScene = ExtResource("action_detail")
@@ -45,11 +33,6 @@ GrantedDetailScene = ExtResource("granted_detail")
 DetailFieldGroupScene = ExtResource("detail_fields")
 EquipmentFieldGroupScene = ExtResource("equipment_fields")
 TagListScene = ExtResource("tags")
-SpellbookPaletteScene = ExtResource("spell_palette")
-SpellbookSlotScene = ExtResource("spell_slot")
-SpellbookPaletteLayoutScene = ExtResource("spell_palette_layout")
-SpellIcons = ExtResource("spell_icons")
-SpellbookPreviewScene = ExtResource("spell_preview")
 HeroCardScene = ExtResource("hero_card")
 TitleScenePath = "res://scenes/story/title.tscn"
 SavePath = "user://freeplay.json"
@@ -58,7 +41,7 @@ PartyWinsPerLevel = PackedInt32Array(1, 2, 3, 4, 6, 8, 10, 13, 16)
 StartingLevelXp = 1200
 MaximumLevel = 10
 FeatCost = 3
-HeroCost = 8
+SpecialtyCost = 8
 PotionCost = 4
 WeaponCost = 8
 RuneCost = 35
@@ -161,7 +144,7 @@ text = "Menu"
 [node name="Notice" type="Label" parent="FreeplayUI/Screen/Margin/Stack"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.71, 0.4, 1)
+theme_override_colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
 
@@ -294,3 +277,5 @@ text = "Save and quit to title"
 [node name="SquadAssembly" parent="FreeplayUI" instance=ExtResource("7")]
 unique_name_in_owner = true
 
+[node name="PartySetup" parent="FreeplayUI" instance=ExtResource("setup")]
+unique_name_in_owner = true

@@ -10,6 +10,7 @@ public partial class FreeplayDirector
     {
         var reward = Session.PreviewCombatReward(won);
         if (reward == null) return new();
+        if (Home != null) return TripRewards(reward);
         var run = Session.Run;
         var progress = Session.Progress;
         var party = Session.Rules.ProjectPartyLevel(run.Level, run.Experience, reward.PartyXp);

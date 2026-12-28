@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_camp.tscn" id="camp"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_shop.tscn" id="shop"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_retraining.tscn" id="train"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_wounded.tscn" id="wounded"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_stairs.tscn" id="stairs"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/find_panel.tscn" id="find"]
 [ext_resource type="PackedScene" path="res://scenes/story/dialogue_box.tscn" id="speech"]
@@ -50,6 +51,7 @@ Models = Dictionary[String, PackedScene]({
 "camp": ExtResource("camp"),
 "shop": ExtResource("shop"),
 "retraining": ExtResource("train"),
+"wounded": ExtResource("wounded"),
 "up": ExtResource("stairs"),
 "down": ExtResource("stairs"),
 "stairs_desert": ExtResource("stairs_desert"),

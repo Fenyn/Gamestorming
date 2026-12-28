@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 using PF2e.MapGen;
 using PF2e.MapGen.Dungeons;
 using Ungilded.Terrain;
 
 namespace Ungilded.Freeplay;
 
-/// <summary>What a find holds.</summary>
-public enum DungeonReward { Gold, Potion, Hint }
+/// <summary>What a find holds. <see cref="Item"/> and <see cref="Tunnel"/> only turn up on trips from home.</summary>
+public enum DungeonReward { Gold, Potion, Hint, Item, Tunnel }
 
 /// <summary>A find dealt to a room, and what the party did about it. Saved with the room.</summary>
 public sealed class DungeonFindState
@@ -16,6 +17,9 @@ public sealed class DungeonFindState
     public string Id { get; set; } = "";
     public DungeonReward Reward { get; set; }
     public int Gold { get; set; }
+    /// <summary>The stash item of a <see cref="DungeonReward.Item"/>, and how many.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Item { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int Count { get; set; }
     /// <summary>The party has looked for it, and seen it.</summary>
     public bool Looked { get; set; }
     public bool Seen { get; set; }
@@ -84,6 +88,6 @@ public static class DungeonFinds
         return dealt.Where(d => d.Room == room).Select(d => d.Find).ToList();
     }
 
-    private static IEnumerable<RoomFind> Pool(string roomId)
-        => RoomDressing.For(roomId)?.Finds.Where(find => find.Kind != RoomFindKind.Look) ?? Enumerable.Empty<RoomFind>();
+    public static IEnumerable<RoomFind> Pool(string roomId)
+        => RoomDressing.For(roomId)?.Finds.Where(find => find.Kind is RoomFindKind.Search or RoomFindKind.Use) ?? Enumerable.Empty<RoomFind>();
 }

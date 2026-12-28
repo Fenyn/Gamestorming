@@ -6,6 +6,11 @@
 [ext_resource type="Shader" uid="uid://brto6821irko8" path="res://assets/shaders/combat_outskirts_mist.gdshader" id="outskirts_mist"]
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
 [ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="look_meadow_day"]
+[ext_resource type="PackedScene" path="res://scenes/looks/farm.tscn" id="look_farm"]
+[ext_resource type="PackedScene" path="res://scenes/looks/barn.tscn" id="look_barn"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cellar.tscn" id="look_cellar"]
+[ext_resource type="PackedScene" path="res://scenes/looks/old_orchard.tscn" id="look_old_orchard"]
+[ext_resource type="PackedScene" path="res://scenes/looks/mill_stream.tscn" id="look_mill_stream"]
 [ext_resource type="PackedScene" path="res://scenes/looks/swing_night.tscn" id="look_swing_night"]
 [ext_resource type="PackedScene" path="res://scenes/looks/sewer.tscn" id="look_sewer"]
 [ext_resource type="PackedScene" path="res://scenes/looks/cave.tscn" id="look_cave"]
@@ -31,6 +36,11 @@ OutskirtsMistShader = ExtResource("outskirts_mist")
 Looks = Dictionary[String, PackedScene]({
 "forest": ExtResource("look_forest"),
 "meadow_day": ExtResource("look_meadow_day"),
+"farm": ExtResource("look_farm"),
+"barn": ExtResource("look_barn"),
+"cellar": ExtResource("look_cellar"),
+"old_orchard": ExtResource("look_old_orchard"),
+"mill_stream": ExtResource("look_mill_stream"),
 "swing_night": ExtResource("look_swing_night"),
 "sewer": ExtResource("look_sewer"),
 "cave": ExtResource("look_cave"),

@@ -31,6 +31,9 @@ public sealed partial class DungeonRooms : IMadeRooms
     /// <summary>The heroes of the run, who nobody in a room looks like.</summary>
     public IReadOnlyList<StringName> Party { get; init; } = Array.Empty<StringName>();
 
+    /// <summary>Whether someone still lies wounded in the boss's room. Null when nobody ever does.</summary>
+    public Func<bool>? HasWounded { get; init; }
+
     /// <summary>The party goes into a room, by id and exit.</summary>
     public event Action<string, string>? Entered;
 
@@ -55,12 +58,14 @@ public sealed partial class DungeonRooms : IMadeRooms
         return layout;
     }
 
-    /// <summary>The things in a room, whether used or not.</summary>
-    public IEnumerable<DungeonThing> Things(int floor, int room)
+    /// <summary>The things in a room, whether used or not. The wounded show once the boss is beaten, unless <paramref name="always"/>.</summary>
+    public IEnumerable<DungeonThing> Things(int floor, int room, bool always = false)
     {
+        if (HasWounded is { } lies && floor == _run.Layout.Floors.Length - 1 && room == _run.Layout.Floors[floor].BossRoom
+            && (always || _run.State(floor, room).Cleared && lies())) yield return new DungeonThing(DungeonThing.Wounded);
         foreach (var held in _run.OpenedFrom(floor, room))
             yield return new DungeonThing(held.Kind == DungeonLockKind.Key ? DungeonThing.Key : DungeonThing.Lever, held.Link);
-        string? kind = _run.Layout.Floors[floor].Rooms[room].Role switch
+        string? kind = _run.RoleOf(_run.Layout.Floors[floor].Rooms[room]) switch
         {
             DungeonRole.Treasure => DungeonThing.Treasure,
             DungeonRole.Camp => DungeonThing.Camp,
@@ -87,7 +92,7 @@ public sealed partial class DungeonRooms : IMadeRooms
         var layout = data.Build();
         foreach (var door in data.Doors.Where(door => !door.Used)) RoomWalk.WallUp(layout, door.Exit);
         var finds = Dressing(floor, room)?.Finds.Select(find => RoomDressing.SquareOf(find, layout.Mirrored)).ToList();
-        return _places[id] = DungeonPlaces.Of(layout, data, Stairs(floor, room, always: true).Concat(Things(floor, room).Select(thing => thing.Id)), finds);
+        return _places[id] = DungeonPlaces.Of(layout, data, Stairs(floor, room, always: true).Concat(Things(floor, room, always: true).Select(thing => thing.Id)), finds);
     }
 
     /// <summary>The stairs of a room. The ones in the boss's room show once the boss is beaten, unless <paramref name="always"/>.</summary>
@@ -194,7 +199,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             spot.Name = spot.Id = spot.BeatId = find.Id;
             spot.Kind = StorySpotKind.Examine;
             spot.CueHeight = find.CueHeight;
-            spot.Verb = CueVerbs.For(find.Kind);
+            spot.Verb = StateOf(floor, room, find.Id)?.Reward == DungeonReward.Tunnel ? CueVerbs.Open : CueVerbs.For(find.Kind);
             var place = PlaceOf(find, floor, room);
             spot.Position = place with { Y = 0f };
             if (find.Kind == RoomFindKind.Search) spot.Hang(_kit.GlintScene, place.Y, StateOf(floor, room, find.Id) is { Seen: true, Done: false });

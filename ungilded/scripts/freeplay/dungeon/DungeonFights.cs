@@ -28,26 +28,30 @@ public static class DungeonFights
 
     /// <summary>The creatures an XP budget buys on this floor, by name, the strongest first.</summary>
     /// <param name="deepWater">The room has water to swim in. Fish and the like only come there.</param>
-    public static List<string> Roll(DataManager data, string biome, int budget, int threat, string boss, Random rng, bool deepWater)
+    /// <param name="pack">The only creatures that live here, by name, or null for any.</param>
+    /// <param name="leader">The creature that leads them, by name, or null for a boss out of the pool.</param>
+    public static List<string> Roll(DataManager data, string biome, int budget, int threat, string boss, Random rng, bool deepWater, string[]? pack = null, string? leader = null)
     {
-        var able = FreeplayEncounters.EligibleCreatures(data).Where(c => deepWater || c.CreatureTraits?.HasTraitById("aquatic") != true).ToArray();
+        var able = FreeplayEncounters.EligibleCreatures(data).Where(c => pack?.Contains(c.CreatureName) != false).Where(c => deepWater || c.CreatureTraits?.HasTraitById("aquatic") != true).ToArray();
         var pool = able.Where(c => c.StatBlock.CreatureLevel - threat is >= -LevelsUnder and <= LevelsOver).ToArray();
         if (pool.Length == 0) pool = able;
         int Xp(EnemyDefinition c) => EncounterXPCalculator.GetCreatureXP(c.StatBlock.CreatureLevel, threat);
         var foes = new List<EnemyDefinition>();
         int left = budget;
-        if (boss.Length > 0)
+        if (leader != null && Find(data, leader) is { } named) Add(named);
+        else if (boss.Length > 0)
         {
             var leaders = pool.Where(c => Xp(c) >= budget * BossShare && Xp(c) <= budget).ToArray();
             var themed = leaders.Where(c => Traits(boss).Any(t => c.CreatureTraits?.HasTraitById(t) == true)).ToArray();
             if (themed.Length > 0) leaders = themed;
             if (leaders.Length > 0) Add(RoomChoice.Pick(leaders, biome, rng));
         }
+        int rest = leader != null ? left : budget;
         // One kind of creature often makes up most of a fight.
         EnemyDefinition? kind = null;
         while (foes.Count < MostFoes)
         {
-            var fits = pool.Where(c => Xp(c) <= left && Xp(c) * MostFoes >= budget).ToArray();
+            var fits = pool.Where(c => Xp(c) <= left && Xp(c) * MostFoes >= rest).ToArray();
             if (fits.Length == 0) break;
             if (kind == null || !fits.Contains(kind) || rng.Next(2) == 0) kind = RoomChoice.Pick(fits, biome, rng);
             Add(kind);

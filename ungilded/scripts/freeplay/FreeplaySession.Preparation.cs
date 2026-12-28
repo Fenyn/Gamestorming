@@ -43,7 +43,7 @@ public sealed partial class FreeplaySession
     private void EnsureWizardBooks()
     {
         foreach (var build in Run.Party.Where(b => b.WizardBook == null && FreeplayRoster.Find(b.HeroId).Class == "Wizard"))
-            build.WizardBook = FreeplayPreparation.Default(PresetCharacters.BuildFreeplay(build, Run.Level));
+            build.WizardBook = FreeplayPreparation.Default(PresetCharacters.BuildFreeplay(build, Run.LevelOf(build.HeroId)));
     }
 
     private sealed record WizardHero(PF2eCharacter Hero, FreeplayBuild Build);
@@ -111,6 +111,19 @@ public sealed partial class FreeplaySession
         if (FreeplayWizardChassis.Thesis(choice) != ArcaneThesis.ExperimentalSpellshaping
             || FreeplayWizardChassis.DailySpellshapeOptions(hero.Stats.Level, build).All(o => o.Id != optionId)) return false;
         choice.DailySpellshapeFeat = optionId; build.Wizard = choice;
+        Capture(); Rebuild(); Capture(); return true;
+    }
+
+    /// <summary>The feats Combat Flexibility offers a hero of the run, today's included.</summary>
+    public IReadOnlyList<FreeplayOption> DailyFeats(string heroId)
+        => FreeplayFlexibility.Options(Run.Party.First(b => b.HeroId == heroId), Run.LevelOf(heroId), Progress.Unlocked);
+
+    /// <summary>Combat Flexibility: today's fighter feat, while daily preparations are open.</summary>
+    public bool SetDailyFeat(string heroId, string optionId)
+    {
+        if (!PreparationOpenFor(heroId) || !FreeplayFlexibility.Applies(Heroes.First(h => h.Id == heroId))) return false;
+        if (DailyFeats(heroId).All(option => option.Id != optionId)) return false;
+        Run.Party.First(b => b.HeroId == heroId).DailyFeat = optionId;
         Capture(); Rebuild(); Capture(); return true;
     }
 
@@ -198,7 +211,7 @@ public sealed partial class FreeplaySession
     public (PF2eCharacter Hero, FreeplayWizardBook Book)? CampWizardBook(string heroId)
     {
         if (Progress.Run != null || !Progress.Heroes.Contains(heroId)) return null;
-        var hero = PresetCharacters.BuildFreeplay(Progress.PreviewBuild(heroId), Progress.StartingLevel);
+        var hero = PresetCharacters.BuildFreeplay(Progress.PreviewBuild(heroId), HeroState.Level(heroId));
         if (!FreeplayPreparation.Applies(hero)) return null;
         return (hero, FreeplayPreparation.Book(Progress.PreviewBuild(heroId), hero));
     }
@@ -216,25 +229,25 @@ public sealed partial class FreeplaySession
         var spell = CampGrantableSpells(heroId).FirstOrDefault(s => s.SpellId == spellId);
         if (spell == null) return false;
         if (spell.Spell.IsCantrip) book.Cantrips.Add(spell.SpellId); else book.Spells.Add(spell.SpellId);
-        Progress.BuildFor(heroId).WizardBook = book;
-        return true;
+        return SetCampBook(heroId, book);
+    }
+
+    private bool SetCampBook(string heroId, FreeplayWizardBook book)
+    {
+        var build = Progress.PreviewBuild(heroId); build.WizardBook = book.Copy();
+        return Progress.SetBuild(build);
     }
 
     /// <summary>Camp: take a free-pick spell out of the saved book, which returns the pick.</summary>
     public bool CampRemoveFromSpellbook(string heroId, string spellId)
     {
         if (CampWizardBook(heroId) is not (_, { } book)) return false;
-        if (book.Cantrips.Remove(spellId) || book.Spells.Remove(spellId))
-        {
-            Progress.BuildFor(heroId).WizardBook = book;
-            return true;
-        }
-        return false;
+        return (book.Cantrips.Remove(spellId) || book.Spells.Remove(spellId)) && SetCampBook(heroId, book);
     }
 
     /// <summary>Whether a failed attempt at this spell still waits for a higher party level.</summary>
     public bool LearnBlocked(string heroId, string spellId)
-        => WizardBook(heroId)?.Failed.Any(f => f.SpellId == spellId && f.Level >= Run.Level) == true;
+        => WizardBook(heroId)?.Failed.Any(f => f.SpellId == spellId && f.Level >= Run.LevelOf(heroId)) == true;
 
     /// <summary>Learn a Spell at a merchant: pay for materials and roll the tradition's skill. Returns null when it cannot start.</summary>
     public LearnSpellResult? LearnSpell(string heroId, string spellId, int? d20 = null)
@@ -250,7 +263,7 @@ public sealed partial class FreeplaySession
         Run.Gold -= result.Cost;
         var book = build.WizardBook!;
         if (result.Learned) book.Learned.Add(spell.SpellId);
-        else { book.Failed.RemoveAll(f => f.SpellId == spell.SpellId); book.Failed.Add(new(spell.SpellId, Run.Level)); }
+        else { book.Failed.RemoveAll(f => f.SpellId == spell.SpellId); book.Failed.Add(new(spell.SpellId, Run.LevelOf(heroId))); }
         var resting = BeginIdleRest(hero);
         AdvanceClock(result.Time); AdvanceEquipmentTime(result.Time);
         EndIdleRest(resting, result.Time);

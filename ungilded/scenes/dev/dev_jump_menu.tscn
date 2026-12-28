@@ -54,7 +54,7 @@ Tile = Vector2i(31, 32)
 Facing = Vector2(1, 0)
 Done = PackedStringArray("ward_1_mother", "ward_2_father", "ward_3_cleric", "ward_4_friend", "ward_5_burner", "ward_5_open", "ward_5b_mended")
 
-[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("BeatTemplate", "SpellRangeButton", "BrawlRoomButton", "SceneryButton")]
+[node name="DevJumpMenu" type="CanvasLayer" node_paths=PackedStringArray("HomesteadButton", "BeatTemplate", "SpellRangeButton", "BrawlRoomButton", "SceneryButton")]
 process_mode = 3
 layer = 40
 visible = false
@@ -76,6 +76,8 @@ BrawlRoomScenePath = "res://scenes/dev/brawl_room.tscn"
 BrawlRoomButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/BrawlRoom")
 SceneryButton = NodePath("Center/Frame/Rows/DebugTabs/Jump/JumpRows/Scenery")
 FreeplayScenePath = "res://scenes/freeplay/freeplay.tscn"
+HomesteadScenePath = "res://scenes/homestead/homestead.tscn"
+HomesteadButton = NodePath("Center/Frame/Rows/DebugTabs/Freeplay/Content/OpenHomestead")
 BeatTemplate = NodePath("BeatTemplate")
 
 [node name="Dim" type="Panel" parent="."]
@@ -128,6 +130,10 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 text = "Open Freeplay"
+
+[node name="OpenHomestead" type="Button" parent="Center/Frame/Rows/DebugTabs/Freeplay/Content"]
+layout_mode = 2
+text = "Open homestead"
 
 [node name="FreeplayPanel" parent="Center/Frame/Rows/DebugTabs/Freeplay/Content" instance=ExtResource("2_freeplay")]
 unique_name_in_owner = true

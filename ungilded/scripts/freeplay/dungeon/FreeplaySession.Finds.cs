@@ -15,13 +15,14 @@ public sealed partial class FreeplaySession
     public int FindDc => PF2eRules.GetDCByLevel(FindLevel);
 
     /// <summary>The danger of the floor without what rests add, so that a find is worth the same whenever the party gets there.</summary>
-    private int FindLevel => Math.Max(1, Run.StartingLevel + Run.Dungeon!.Floor);
+    private int FindLevel => Math.Max(1, Run.PlaceLevel ?? Run.StartingLevel + Run.Dungeon!.Floor);
 
     /// <summary>Deal the finds of the room the party is in, once.</summary>
     public void DealFinds()
     {
         var dungeon = Run.Dungeon!;
-        dungeon.Here.Finds ??= DungeonFinds.Deal(dungeon.CurrentFloor, dungeon.Room, FindLevel, Rules.PotionCost);
+        dungeon.Here.Finds ??= Place is { } place ? TripFinds.Deal(dungeon.CurrentFloor, dungeon.Room, place, Progress.Stories)
+            : DungeonFinds.Deal(dungeon.CurrentFloor, dungeon.Room, FindLevel, Rules.PotionCost);
     }
 
     /// <summary>One look for a hidden find. The best of the party's Perception checks counts.</summary>
@@ -53,6 +54,12 @@ public sealed partial class FreeplaySession
         if (find.Done) return "";
         find.Done = true;
         string got = "";
+        if (find.Reward is DungeonReward.Item or DungeonReward.Tunnel)
+        {
+            got = find.Reward == DungeonReward.Item ? BringItem(find, critical) : OpenTunnel();
+            Capture();
+            return got;
+        }
         if (find.Reward == DungeonReward.Hint) got = Hint();
         if (find.Reward == DungeonReward.Potion || find.Reward == DungeonReward.Hint && got.Length == 0)
         {
@@ -75,8 +82,8 @@ public sealed partial class FreeplaySession
         int secret = Enumerable.Range(0, dungeon.CurrentFloor.Links.Length).FirstOrDefault(link => dungeon.IsHidden(dungeon.Floor, link), -1);
         if (secret >= 0)
         {
-            dungeon.Find(dungeon.Floor, secret);
-            return "Secret door on the map";
+            int points = FindSecret(secret);
+            return points > 0 ? $"Secret door on the map · {points} points" : "Secret door on the map";
         }
         var held = dungeon.CurrentFloor.Locks.FirstOrDefault(l => dungeon.IsShut(dungeon.Floor, l.Link) && !dungeon.HasKey(dungeon.Floor, l.Link)
             && !dungeon.State(dungeon.Floor, l.OpenedFrom).Seen && !dungeon.Marked.Contains(DungeonRun.RoomId(dungeon.Floor, l.OpenedFrom)));

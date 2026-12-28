@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; Trips out of the homestead: the setup screens and the dungeon of Freeplay on the homestead's save and clock.
+
+[ext_resource type="PackedScene" path="res://scenes/freeplay/freeplay.tscn" id="freeplay"]
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadTrips.cs" id="trips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="loading"]
+
+[node name="Expedition" node_paths=PackedStringArray("Home") instance=ExtResource("freeplay")]
+Home = NodePath("Trips")
+
+[node name="Trips" type="Node" parent="."]
+script = ExtResource("trips")
+DataFile = "res://assets/homestead/farm.json"
+TripFile = "res://assets/homestead/trips.json"
+BuildingFile = "res://assets/homestead/buildings.json"
+SaveFile = "user://homestead.json"
+HomesteadPath = "res://scenes/homestead/homestead.tscn"
+LoadingScene = ExtResource("loading")

@@ -60,14 +60,20 @@ public sealed class DungeonRun
 
     public const string Down = "down", Up = "up";
 
-    public static DungeonRun New(int seed, int floors, int rooms, int partySize)
+    public static DungeonRun New(int seed, int floors, int rooms, int partySize, string theme = "")
     {
-        var layout = DungeonGenerator.Generate(new DungeonRequest { Seed = seed, Floors = floors, RoomsPerFloor = rooms, PartySize = partySize });
+        var layout = DungeonGenerator.Generate(new DungeonRequest { Seed = seed, Floors = floors, RoomsPerFloor = rooms, PartySize = partySize,
+            Themes = theme == "" ? [] : [theme] });
         var run = new DungeonRun { Layout = layout };
         run.Room = layout.Floors[0].StartRoom;
         run.Door = run.FrontDoor;
         return run;
     }
+
+    /// <summary>Whether the dungeon offers retraining. A merchant stands there when it does not.</summary>
+    public bool Retraining { get; set; }
+
+    public DungeonRole RoleOf(DungeonRoom room) => room.Role == DungeonRole.Retraining && !Retraining ? DungeonRole.Shop : room.Role;
 
     public DungeonFloor CurrentFloor => Layout.Floors[Floor];
     public DungeonRoom CurrentRoom => CurrentFloor.Rooms[Room];

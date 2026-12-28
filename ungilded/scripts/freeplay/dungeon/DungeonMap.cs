@@ -15,7 +15,7 @@ public partial class DungeonMap : Control
     [Export] public Color Thing { get; set; } = new(0.24f, 0.23f, 0.22f);
     [Export] public Color Way { get; set; } = new(0.3f, 0.29f, 0.27f);
     [Export] public Color ShutWay { get; set; } = new(0.62f, 0.3f, 0.24f);
-    [Export] public Color HereLine { get; set; } = new(0.98f, 0.77f, 0.34f);
+    [Export] public Color HereLine { get; set; } = new(1f, 0.98f, 0.92f);
     [Export] public Color Words { get; set; } = new(0.9f, 0.86f, 0.78f);
     [Export] public int WordSize { get; set; } = 16;
     [Export] public float Margin { get; set; } = 24f;
@@ -117,7 +117,7 @@ public partial class DungeonMap : Control
     private static string RoomWords(DungeonRun run, DungeonFloor floor, int index)
     {
         if (index == floor.BossRoom && run.State(run.Floor, index).Cleared) return run.OnLastFloor ? "Way out" : "Stairs down";
-        return floor.Rooms[index].Role switch
+        return run.RoleOf(floor.Rooms[index]) switch
         {
             DungeonRole.Entrance => run.Floor == 0 ? "Entrance" : "Stairs up",
             DungeonRole.Boss => "Boss",

@@ -11,7 +11,7 @@ namespace Ungilded.Freeplay;
 /// key or lever opens, or -1.</summary>
 public readonly record struct DungeonThing(string Kind, int Link = -1)
 {
-    public const string Treasure = "treasure", Key = "key", Lever = "lever", Camp = "camp", Shop = "shop", Retraining = "retraining";
+    public const string Treasure = "treasure", Key = "key", Lever = "lever", Camp = "camp", Shop = "shop", Retraining = "retraining", Wounded = "wounded";
 
     public string Id => Link < 0 ? Kind : $"{Kind}{Link}";
 }

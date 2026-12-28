@@ -50,9 +50,7 @@ public partial class FreeplayDirector
     public void AbandonRun()
     {
         SetRunMenu(false);
-        Session.Abandon();
-        Save();
-        ShowCamp();
+        EndRun(false, abandoned: true);
     }
 
     /// <summary>Offer Abandon run in the Esc pause menu while a fight runs, or withdraw it.</summary>
@@ -101,6 +99,8 @@ public partial class FreeplayDirector
         _timeTile.Present($"{run.Hours % 24:00}:00");
         _threatTile.Present($"{run.Threat}", null, run.Dungeon == null ? "Threat rises each day. Travel and rest advance time."
             : "The level of the monsters. It rises by 1 on each floor and with rest.");
+        _potionTile.Present($"{run.Potions}", null, "Healing potions. Each restores 1d8 HP outside combat.");
+        if (Home != null) { PresentTripStats(run); return; }
         if (run.Level >= MaximumLevel) _levelTile.Present($"{run.Level}");
         else
         {
@@ -108,7 +108,6 @@ public partial class FreeplayDirector
             _levelTile.Present($"{run.Level}", (float)run.Experience / needed, $"XP {run.Experience} / {needed}");
         }
         _goldTile.Present($"{run.Gold}", null, "Run gold. It expires when the expedition ends; 25 gold banks 1 point on return.");
-        _potionTile.Present($"{run.Potions}", null, "Healing potions. Each restores 1d8 HP outside combat.");
     }
 
     private RunHeroCard AddHeroCard()

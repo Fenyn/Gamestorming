@@ -26,6 +26,10 @@ public static class FreeplayAchievements
         new("ten-victories", "Ten victories", 10, "Win 10 battles", HeroId: "aldric"),
     };
 
+    /// <summary>The achievements of a save. At home a won fight opens nothing: options cost points or come with the story.</summary>
+    public static IReadOnlyList<FreeplayAchievement> For(FreeplayProgress progress)
+        => progress.Home == null ? All : [];
+
     public static FreeplayAchievement? ForOption(FreeplayOption option) => option.Boss == null ? null
         : All.FirstOrDefault(achievement => achievement.Boss == option.Boss);
     public static FreeplayAchievement? ForHero(FreeplayHero hero) => All.FirstOrDefault(achievement => achievement.HeroId == hero.Id);
@@ -42,7 +46,7 @@ public static class FreeplayAchievements
     {
         var earned = PreviewVictory(progress, boss);
         progress.Victories++;
-        if (boss != null) progress.Achievements.Add($"boss-{boss}");
+        if (boss != null && progress.Home == null) progress.Achievements.Add($"boss-{boss}");
         Reconcile(progress);
         return earned;
     }
@@ -51,18 +55,17 @@ public static class FreeplayAchievements
     {
         var after = new FreeplayProgress { Victories = progress.Victories + 1, Achievements = new(progress.Achievements) };
         if (boss != null) after.Achievements.Add($"boss-{boss}");
-        return All.Where(achievement => !progress.Achievements.Contains(achievement.Id) && State(achievement, after).Earned).ToArray();
+        return For(progress).Where(achievement => !progress.Achievements.Contains(achievement.Id) && State(achievement, after).Earned).ToArray();
     }
 
     /// <summary>Repairs earned rewards in older saves without repeating currency or random rewards.</summary>
     public static void Reconcile(FreeplayProgress progress)
     {
-        foreach (var achievement in All)
+        foreach (var achievement in For(progress))
         {
             if (!State(achievement, progress).Earned) continue;
             progress.Achievements.Add(achievement.Id);
-            progress.Unlocked.UnionWith(achievement.OptionIds);
-            if (achievement.HeroId is { } heroId) progress.Heroes.Add(heroId);
+            progress.UnlockStory(achievement.Id);
         }
     }
 }

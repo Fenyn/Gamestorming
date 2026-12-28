@@ -10,7 +10,7 @@ public partial class FreeplayDirector
     public void ShowAchievements(string? selectedId = null)
     {
         var p = Session.Progress;
-        var achievements = FreeplayAchievements.All;
+        var achievements = FreeplayAchievements.For(p);
         int earned = achievements.Count(a => FreeplayAchievements.State(a, p).Earned);
         CampDetail("Achievements", $"{earned} / {achievements.Count} earned", true);
         CampHeading(_assembly.Left, "Progress");
@@ -35,27 +35,6 @@ public partial class FreeplayDirector
                 new("Progress", $"{state.Current} / {state.Target}"), new("Goal", achievement.Goal));
             _assembly.Right.AddChild(new HSeparator());
             CampFields(_assembly.Right, new("Unlocks", string.Join("\n", achievement.Rewards)));
-            if (achievement.HeroId != null) Button(_assembly.Right, "View character", () =>
-            {
-                _selectedHero = achievement.HeroId; ShowRoster();
-                SetCampBack(() => ShowAchievements(achievement.Id), "Back to achievements");
-            });
-            if (achievement.OptionIds.Count > 0) Button(_assembly.Right, "View feats", () =>
-            {
-                var option = FreeplayOptions.Find(achievement.OptionIds[0]);
-                ShowUnlockChoices(option.Slot, option.Id);
-                SetCampBack(() => ShowAchievements(achievement.Id), "Back to achievements");
-            });
         }
-    }
-
-    private void CampAchievement(Node parent, FreeplayAchievement? achievement, Action back)
-    {
-        if (achievement == null) return;
-        Button(parent, "View achievement", () =>
-        {
-            ShowAchievements(achievement.Id);
-            SetCampBack(back, "Back");
-        }, achievement.Name);
     }
 }

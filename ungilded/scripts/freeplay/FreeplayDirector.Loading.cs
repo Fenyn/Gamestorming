@@ -40,33 +40,33 @@ public partial class FreeplayDirector : ILoadsInSteps
 
     private IEnumerable<Func<bool>?> OpenSteps()
     {
-        _save = new(ProjectSettings.GlobalizePath(SavePath));
-        var progress = _save.Load();
+        if (Home == null) _save = new(ProjectSettings.GlobalizePath(SavePath));
+        var progress = Home?.Open() ?? _save.Load();
         foreach (string id in progress.Party) EnemySpriteMap.Request(HeroSpriteMap.FolderFor(id));
         yield return null;
-        Session = new(progress, new(RunLevelXp, StartingLevelXp, MaximumLevel, FeatCost, HeroCost,
-            PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PartyWinsPerLevel));
+        Session = new(progress, new(RunLevelXp, StartingLevelXp, MaximumLevel, FeatCost, SpecialtyCost,
+            PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PartyWinsPerLevel), Home?.Rules);
+        if (Home != null) Session.HeroState.Absence = Home.Absence;
         _loaded = true;
         _openShare = 0.2f;
         yield return null;
         if (Session.Progress.Run?.PendingOutcome is { } pending)
         { Session.ResolveCombat(pending); Session.Run.PendingOutcome = null; Save(); }
-        if (Dungeon != null && Session.ReturnOldRun()) Save();
+        if (Home != null)
+        {
+            if (Session.RunIsOld) { EndRun(true); yield break; }
+        }
+        else if (Dungeon != null && Session.ReturnOldRun()) Save();
         if (Session.Progress.Run == null)
         {
-            var heroes = Session.Progress.Heroes.ToList();
-            foreach (string id in heroes)
-            {
-                Session.PrepareBuild(id);
-                _openShare += 0.6f / heroes.Count;
-                yield return null;
-            }
+            _openShare = 0.6f;
             yield return () => progress.Party.All(id => EnemySpriteMap.IsReady(HeroSpriteMap.FolderFor(id)));
             ShowCamp();
         }
         else if (Session.Run.Current is { Kind: FreeplayNodeKind.Battle or FreeplayNodeKind.Boss } && !Session.Run.CurrentResolved) StartFight();
         else ShowRun();
         _openShare = 1f;
-        Ungilded.Dev.DevJumpMenu.Instance?.BindFreeplay(this);
+        // The debug commands edit the shared roster and the Freeplay save.
+        if (Home == null) Ungilded.Dev.DevJumpMenu.Instance?.BindFreeplay(this);
     }
 }

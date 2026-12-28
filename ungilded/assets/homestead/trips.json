@@ -1,0 +1,110 @@
+{
+  "startHeroes": ["player", "elara", "fenwick", "tharr"],
+  "levelXp": 1000,
+  "homeShare": 0.5,
+  "restDays": 3,
+  "longRestHours": 8,
+  "potion": "healing_potion",
+  "join": "average",
+  "points": { "building": 1, "floor": 2, "secret": 2, "boss": 3 },
+  "places": [
+    {
+      "id": "overgrown_farms",
+      "name": "Overgrown farms",
+      "theme": "farm",
+      "floors": 1,
+      "rooms": [5, 7],
+      "level": 1,
+      "packs": [
+        ["Goblin Warrior", "Goblin Commando", "Goblin Dog"],
+        ["Goblin Warrior", "Goblin Dog"],
+        ["Giant Rat", "Viper"],
+        ["Guard Dog", "Wolf"]
+      ],
+      "haul": [
+        { "items": ["timber"], "count": 8, "found": 2 },
+        { "items": ["stone"], "count": 5, "found": 1 },
+        { "items": ["turnip_seed", "carrot_seed", "potato_seed"], "count": 4, "found": 1 },
+        { "items": ["herbs"], "count": 3, "found": 1 }
+      ],
+      "findGold": 8,
+      "chestGold": 12,
+      "key": { "item": "crypt_gate_key", "story": "crypt_gate", "chances": [0.34, 0.6, 1] },
+      "tunnel": { "find": "tunnel", "name": "Tunnel", "story": "crypt_tunnel" },
+      "stories": []
+    },
+    {
+      "id": "graveyard_crypt",
+      "name": "Graveyard crypt",
+      "theme": "graveyard",
+      "floors": 1,
+      "rooms": [5, 6],
+      "level": 2,
+      "packs": [
+        ["Skeleton Guard", "Skeletal Champion"],
+        ["Zombie Shambler", "Plague Zombie", "Zombie Brute"],
+        ["Ghoul Stalker", "Ghoul Soldier", "Crawling Hand"]
+      ],
+      "haul": [
+        { "items": ["timber"], "count": 2, "found": 2 },
+        { "items": ["stone"], "count": 8, "found": 0 },
+        { "items": ["grave_goods"], "count": 2, "found": 2 },
+        { "items": ["grave_goods"], "count": 1, "found": 1 }
+      ],
+      "findGold": 10,
+      "chestGold": 0,
+      "boss": { "name": "Wight", "pack": ["Skeleton Guard"], "gold": 25 },
+      "stories": ["crypt_gate", "crypt_tunnel"]
+    },
+    {
+      "id": "old_mine",
+      "name": "Old mine",
+      "theme": "old_mine",
+      "floors": 1,
+      "rooms": [2, 2],
+      "level": 3,
+      "packs": [["Wolf"]],
+      "haul": [{ "items": ["iron"], "count": 4, "found": 0 }],
+      "findGold": 10,
+      "chestGold": 0,
+      "boss": {
+        "name": "Dire Wolf", "pack": ["Wolf", "Wolf"], "exact": true, "gold": 30,
+        "first": { "items": { "iron": 12 }, "story": "old_mine_won" }
+      },
+      "stories": [],
+      "after": "graveyard_crypt",
+      "rescue": { "hero": "arkus", "story": "hero_arkus_mine" }
+    }
+  ],
+  "stash": [
+    {
+      "heading": "Crops",
+      "items": [
+        { "id": "turnip", "name": "Turnip" },
+        { "id": "carrot", "name": "Carrot" },
+        { "id": "potato", "name": "Potato" },
+        { "id": "apple", "name": "Apple", "whenOwned": true },
+        { "id": "egg", "name": "Egg", "whenOwned": true }
+      ]
+    },
+    {
+      "heading": "Seeds",
+      "items": [
+        { "id": "turnip_seed", "name": "Turnip seeds" },
+        { "id": "carrot_seed", "name": "Carrot seeds" },
+        { "id": "potato_seed", "name": "Potato seeds" }
+      ]
+    },
+    {
+      "heading": "Materials",
+      "items": [
+        { "id": "timber", "name": "Timber" },
+        { "id": "stone", "name": "Stone" },
+        { "id": "iron", "name": "Iron" },
+        { "id": "herbs", "name": "Herbs" },
+        { "id": "grave_goods", "name": "Grave goods", "whenOwned": true }
+      ]
+    },
+    { "heading": "Supplies", "items": [{ "id": "healing_potion", "name": "Healing potion" }, { "id": "crypt_gate_key", "name": "Crypt gate key", "whenOwned": true }] }
+  ]
+}

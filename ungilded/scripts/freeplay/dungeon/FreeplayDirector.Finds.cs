@@ -29,7 +29,7 @@ public partial class FreeplayDirector
         switch (find.Kind)
         {
             case RoomFindKind.Look: _ = LookAt(find); break;
-            case RoomFindKind.Search when state != null: Take(find, state, critical: false); break;
+            case RoomFindKind.Search or RoomFindKind.Gather when state != null: Take(find, state, critical: false); break;
             case RoomFindKind.Use when state != null: OfferFind(find, state); break;
         }
     }
@@ -47,7 +47,7 @@ public partial class FreeplayDirector
             }
             string speaker = Session.Heroes.FirstOrDefault(hero => hero.Id == field.HeroIds[0])?.Name ?? "";
             _findSpeech.Portraits = new() { HeroFace(speaker, field.HeroIds[0]) };
-            await _findSpeech.Say(new Ungilded.Story.DialogueLine { Speaker = speaker, Text = find.Line, TextPlace = Dungeon!.SpeechPlace });
+            await _findSpeech.Say(new Ungilded.Story.DialogueLine { Speaker = speaker, Text = Session.Place != null && find.TripLine.Length > 0 ? find.TripLine : find.Line, TextPlace = Dungeon!.SpeechPlace });
         }
         catch (Exception e) { ShowFault(e); }
         finally { if (IsInstanceValid(field)) field.Held = false; }

@@ -17,20 +17,24 @@ public sealed partial class FreeplaySession
     /// <summary>Rest points of a long rest at a camp and anywhere else.</summary>
     private const int CampRestPoints = 1, OpenRestPoints = 2;
 
-    public void StartDungeon(int seed, int floors, int rooms)
+    public void StartDungeon(int seed, int floors, int rooms, string theme = "")
     {
         if (Progress.Run != null) throw new InvalidOperationException("An expedition is already active.");
-        PrepareBuilds();
-        Progress.Run = FreeplayRun.StartDungeon(Progress, seed, floors, rooms);
+        CommitParty();
+        Progress.Run = FreeplayRun.StartDungeon(Progress, seed, floors, rooms, theme);
+        SetRetraining();
         Rebuild();
         Capture();
         Notice = "";
     }
 
+    public bool RunIsOld => Progress.Run is { Defeated: false } run && run.Dungeon?.Stands() != true;
+
     /// <summary>A run that can't go on, from before the dungeons or from rooms that have changed since, ends as a return.</summary>
     public bool ReturnOldRun()
     {
-        if (Progress.Run is not { Defeated: false } run || run.Dungeon is { } dungeon && dungeon.Stands()) return false;
+        if (!RunIsOld) return false;
+        var run = Run;
         run.Drafts.Clear();
         Bank(80, 2 + run.Gold / 25);
         Close("Returned");
@@ -49,9 +53,12 @@ public sealed partial class FreeplaySession
         bool first = !state.Seen;
         List<string> Roll(int budget, string boss)
         {
+            if (boss.Length > 0 && Place?.Boss is { Exact: true } fixedFoes) return fixedFoes.Pack.Prepend(fixedFoes.Name).ToList();
             var layout = data.Build();
             bool deep = Enumerable.Range(0, layout.Width * layout.Height).Any(i => layout.Holds(i % layout.Width, i / layout.Width, SquareFeature.DeepWater));
-            return DungeonFights.Roll(DataManager.Instance, data.BiomeId, budget, Run.Threat, boss, rng, deep);
+            return DungeonFights.Roll(DataManager.Instance, data.BiomeId, budget, Run.Threat, boss, rng, deep,
+                boss.Length > 0 && Place?.Boss is { } waits ? waits.Pack : Place?.Packs is { } packs ? packs[rng.Next(packs.Length)] : null,
+                boss.Length > 0 ? Place?.Boss?.Name : null);
         }
         state.Seen = true;
         state.Visits++;
@@ -122,14 +129,22 @@ public sealed partial class FreeplaySession
         if (state.Looted) return "";
         state.Looted = true;
         Use(FreeplayNodeKind.Treasure);
-        int gold = 15 + Run.Threat * 5;
+        int gold = Place?.ChestGold ?? 15 + Run.Threat * 5;
         Run.Gold += gold;
         Notice = $"{gold} gold";
         UnlockBlueprint();
+        if (Place != null) FindKey(Place);
         string found = Notice;
         Continue();
         Capture();
         return found;
+    }
+
+    /// <summary>A secret door is found. Gives the points it pays.</summary>
+    private int FindSecret(int link)
+    {
+        Run.Dungeon!.Find(Run.Dungeon.Floor, link);
+        return PaySecret();
     }
 
     /// <summary>One look for a secret door. The best of the party's Perception checks counts.</summary>
@@ -138,7 +153,7 @@ public sealed partial class FreeplaySession
         var dungeon = Run.Dungeon!;
         var rng = new Random(FreeplayRun.Mix(dungeon.CurrentRoom.Seed, dungeon.Here.Visits, link));
         bool found = Heroes.Where(CanAct).ToList().Any(hero => rng.Next(1, 21) + StatsCalculator.CalculatePerception(hero) >= dc);
-        if (found) dungeon.Find(dungeon.Floor, link);
+        if (found) FindSecret(link);
         return found;
     }
 

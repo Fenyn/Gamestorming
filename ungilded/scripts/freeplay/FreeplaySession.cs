@@ -8,7 +8,7 @@ using PF2e.Data;
 
 namespace Ungilded.Freeplay;
 
-public sealed record FreeplayRules(int RunLevelXp, int StartingLevelXp, int MaxLevel, int FeatCost, int HeroCost,
+public sealed record FreeplayRules(int RunLevelXp, int StartingLevelXp, int MaxLevel, int FeatCost, int SpecialtyCost,
     int PotionCost, int WeaponCost, int RuneCost, int TravelRestHours, int CampRestHours,
     int[]? PartyWinsPerLevel = null)
 {
@@ -29,18 +29,26 @@ public sealed partial class FreeplaySession
 {
     public FreeplayProgress Progress { get; }
     public FreeplayRules Rules { get; }
+    public FreeplayHeroState HeroState { get; }
     public FreeplayRun Run => Progress.Run ?? throw new InvalidOperationException("No active run.");
     public List<PF2eCharacter> Heroes { get; } = new();
     /// <summary>The monster manual the freeplay fights read and teach. Every change is copied into
     /// <see cref="FreeplayProgress.Bestiary"/>, so the next save keeps it.</summary>
     public Knowledge.MonsterJournal Journal { get; }
-    public FreeplaySession(FreeplayProgress progress, FreeplayRules rules)
+    public FreeplaySession(FreeplayProgress progress, FreeplayRules rules, TripRules? trip = null)
     {
-        Progress = progress; Rules = rules;
+        Progress = progress; Rules = rules; Trip = trip; HeroState = new(progress, rules);
         Journal = Knowledge.MonsterJournal.Restore(progress.Bestiary);
         Journal.Changed += () => Progress.Bestiary = Journal.Capture();
         FreeplayAchievements.Reconcile(progress);
-        if (progress.Run != null) Rebuild();
+        if (progress.Run != null) { SetRetraining(); Rebuild(); }
+    }
+
+    /// <summary>A run offers retraining only while confirmed choices may change.</summary>
+    private void SetRetraining()
+    {
+        Run.Retraining = Progress.RespecAllowed;
+        if (Run.Dungeon is { } dungeon) dungeon.Retraining = Progress.RespecAllowed;
     }
 
     public void PrepareBuilds()
@@ -52,13 +60,13 @@ public sealed partial class FreeplaySession
     public void PrepareBuild(string id)
     {
         var build = Progress.BuildFor(id);
-        foreach (var slot in FreeplayOptions.Slots(id, Progress.StartingLevel, build.Instinct))
+        foreach (var slot in FreeplayOptions.Slots(id, HeroState.Level(id), build.Instinct))
         {
             if (build.Picks.Any(p => p.Level == slot.Level && p.Slot == slot.Kind)) continue;
             if (!FreeplayOptions.HasCandidates(build, slot, Progress.Unlocked)) continue;
             var hero = PresetCharacters.BuildFreeplay(build, slot.Level);
             hero.BuildChoices.FaithRetrainingAllowed = true;
-            var option = FreeplayOptions.Eligible(build, slot, hero, Progress.Unlocked).FirstOrDefault();
+            var option = FreeplayDefaults.Suggest(id, FreeplayOptions.Eligible(build, slot, hero, Progress.Unlocked));
             if (option != null)
             {
                 if (option.Id == "splinter-faith" && slot.Level > 1) build.SplinterRetrained = true;
@@ -66,10 +74,28 @@ public sealed partial class FreeplaySession
             }
         }
     }
+    /// <summary>Fill every open choice of a hero with the suggested one.</summary>
+    public void Suggest(string id)
+    {
+        PrepareBuild(id);
+        var build = Progress.BuildFor(id);
+        for (int level = 2; level <= HeroState.Level(id); level++)
+        {
+            var (boosts, skill) = FreeplayAdvances.Suggested(build, level);
+            if (boosts.Length > 0 && FreeplayAdvances.Boosts(build, level) == null) build.Boosts.Add(new(level, boosts));
+            if (skill is { } increase && FreeplayAdvances.SkillIncrease(build, level) == null) build.SkillIncreases.Add(new(level, increase));
+        }
+    }
+    /// <summary>A departure confirms every choice the party has made.</summary>
+    private void CommitParty()
+    {
+        Progress.EnforceCommitments();
+        foreach (string id in Progress.Party.Where(Progress.Heroes.Contains).ToList()) Progress.Commit(id, HeroState.Level(id), HeroState.Level(id));
+    }
     public void Start(int seed)
     {
         if (Progress.Run != null) throw new InvalidOperationException("An expedition is already active.");
-        PrepareBuilds(); Progress.Run = FreeplayRun.Start(Progress, seed); Rebuild(); Capture();
+        CommitParty(); Progress.Run = FreeplayRun.Start(Progress, seed); Rebuild(); Capture();
         Notice = "";
     }
     private readonly HashSet<string> _unsavedLogged = new(StringComparer.Ordinal);
@@ -85,7 +111,7 @@ public sealed partial class FreeplaySession
         var batches = new Dictionary<Guid, PoisonBatch>();
         foreach (var build in Run.Party)
         {
-            var hero = PresetCharacters.BuildFreeplay(build, Run.Level);
+            var hero = PresetCharacters.BuildFreeplay(build, Run.LevelOf(build.HeroId));
             if (Run.Resources.TryGetValue(hero.Id, out var state))
                 state.Restore(hero, batches, false,
                     identity => Heroes.FirstOrDefault(member => PF2e.Utilities.CharacterIdentity.Get(member) == identity));
@@ -129,16 +155,17 @@ public sealed partial class FreeplaySession
             // (frightened, persistent damage, prone, wounded, drained and the like) runs on as time passes.
             foreach (var hero in Heroes.Where(hero => !hero.Health.IsDead)) hero.Conditions.EndEncounterConditions();
             RecoverDownedHeroes();
+            MealAfterFight();
         }
         if (Run.Defeated) { Capture(); return; }
         bool boss = Run.Current.Kind == FreeplayNodeKind.Boss;
         Run.Wins++;
         var earned = FreeplayAchievements.RecordVictory(Progress, boss ? Run.Current.Boss : null);
         int points = reward!.Points, xp = reward.RosterXp;
-        Bank(xp, points);
+        if (Trip != null) PayFight(reward, boss); else Bank(xp, points);
         Run.Gold += reward.Gold;
         Run.Experience += reward.PartyXp;
-        Notice = $"Victory · +{points} points · +{xp} roster XP";
+        Notice = Trip != null ? $"Victory · +{reward.PartyXp} XP" : $"Victory · +{points} points · +{xp} roster XP";
         if (boss)
         {
             Run.Bosses++;
@@ -147,7 +174,7 @@ public sealed partial class FreeplaySession
         foreach (var achievement in earned)
             Notice += $" · Achievement: {achievement.Name} · Reward: {string.Join(", ", achievement.Rewards)}";
         Capture();
-        while (Run.Level < Rules.MaxLevel && Run.Experience >= Rules.PartyXpRequired(Run.Level))
+        while (Trip == null && Run.Level < Rules.MaxLevel && Run.Experience >= Rules.PartyXpRequired(Run.Level))
         {
             Run.Experience -= Rules.PartyXpRequired(Run.Level); Run.Level++; Rebuild();
             QueueDrafts(Run.Level);
@@ -172,7 +199,7 @@ public sealed partial class FreeplaySession
             if (draft.Options.Length > 0) return draft;
             int index = Run.Party.FindIndex(b => b.HeroId == draft.HeroId);
             var build = Run.Party[index];
-            int slotIndex = Array.IndexOf(new[] { FreeplayOptions.Class, FreeplayOptions.Archetype, FreeplayOptions.Skill, FreeplayOptions.General, FreeplayOptions.Fury }, draft.Slot);
+            int slotIndex = Array.IndexOf(new[] { FreeplayOptions.Class, FreeplayOptions.Archetype, FreeplayOptions.Skill, FreeplayOptions.General, FreeplayOptions.Fury, FreeplayOptions.Feature }, draft.Slot);
             var actor = PresetCharacters.BuildFreeplay(build, draft.Level);
             actor.BuildChoices.FaithRetrainingAllowed = false;
             draft.Options = FreeplayOptions.Offer(build, new(draft.Level, draft.Slot),
@@ -211,8 +238,9 @@ public sealed partial class FreeplaySession
     {
         var bp = FindBlueprintReward();
         if (bp == null) return;
-        if (bp.Armor) Progress.ArmorBlueprints.Add(bp.Id); else Progress.Blueprints.Add(bp.Id);
-        Notice += $" · Blueprint: {bp.Name}";
+        if (Run.Haul is { } haul) (bp.Armor ? haul.Armors : haul.Weapons).Add(bp.Id);
+        else if (bp.Armor) Progress.ArmorBlueprints.Add(bp.Id); else Progress.Blueprints.Add(bp.Id);
+        Notice += Run.Haul != null ? $" · {bp.Name}" : $" · Blueprint: {bp.Name}";
     }
     public bool Rest(bool campsite)
     {
@@ -243,7 +271,9 @@ public sealed partial class FreeplaySession
             foreach (var item in PF2e.Utilities.ItemRules.Owned(hero)) if (item.Durability is { } durability) durability.Repair(durability.Structure.MaxHP);
             PF2e.Utilities.DailyPreparationRules.Prepare(hero);
             hero.CooldownTracker?.ResetDailyUses();
-            PresetCharacters.RefreshFreeplayCasting(hero, Run.Party.First(b => b.HeroId == hero.Id));
+            var build = Run.Party.First(b => b.HeroId == hero.Id);
+            PresetCharacters.RefreshFreeplayCasting(hero, build);
+            Ungilded.Rules.HeroFamiliars.Prepare(hero, build.Familiar, heal: true);
         }
         RestMounts();
         MarkDailyPreparations();
@@ -299,7 +329,7 @@ public sealed partial class FreeplaySession
         => Retrain(heroId, optionId, null);
     public bool Retrain(string heroId, string optionId, FreeplayBuild? faith)
     {
-        if (Run.Current?.Kind != FreeplayNodeKind.Retraining || !Run.CurrentResolved || Run.Drafts.Count > 0) return false;
+        if (!Progress.RespecAllowed || Run.Current?.Kind != FreeplayNodeKind.Retraining || !Run.CurrentResolved || Run.Drafts.Count > 0) return false;
         var build = Run.Party.First(b => b.HeroId == heroId);
         if (build.Picks.Count == 0) return false;
         var old = build.Picks[^1]; var candidate = build.Copy(); candidate.Picks.RemoveAt(candidate.Picks.Count - 1);
@@ -332,7 +362,7 @@ public sealed partial class FreeplaySession
     {
         string summary = $"{outcome} · Day {Run.Day} · {Run.Wins} victories · {Run.Bosses} bosses\n"
             + $"Roster XP +{Run.BankedExperience} · Points +{Run.BankedPoints}";
-        Progress.Run = null; Heroes.Clear(); SeatParty(); PrepareBuilds(); return Notice = summary;
+        Progress.Run = null; Heroes.Clear(); SeatParty(); return Notice = summary;
     }
     private bool AtShop => !Run.Defeated && Run.CurrentResolved && Run.Current?.Kind == FreeplayNodeKind.Merchant;
 }

@@ -45,7 +45,7 @@ public static class FreeplayEquipment
         .OrderBy(a => a.Tier).ThenBy(a => a.Level).ThenBy(a => a.Name).ToArray();
     public static ImportedEquipment? ArmorItem(string id) => BasicArmors.FirstOrDefault(item => Id(item) == id);
     public static IEnumerable<ImportedEquipment> Armors(PF2eCharacter hero, FreeplayProgress progress) => BasicArmors
-        .Where(e => progress.ArmorBlueprints.Contains(Id(e)) && e.Level <= progress.StartingLevel)
+        .Where(e => progress.ArmorBlueprints.Contains(Id(e)) && e.Level <= progress.LevelOf(hero.Id))
         .Where(e => ArmorProficiency(hero, e.ToArmorDefinition().Category) >= ProficiencyLevel.Trained)
         .OrderBy(e => e.AcBonus).ThenBy(e => e.Name);
     public static ProficiencyLevel ArmorProficiency(PF2eCharacter hero, ArmorCategory category)
@@ -80,8 +80,9 @@ public static class FreeplayEquipment
     }
     public static IEnumerable<FreeplayBlueprint> Available(FreeplayHero hero, FreeplayProgress progress)
     {
-        var character = Presets.PresetCharacters.BuildFreeplay(progress.PreviewBuild(hero.Id), progress.StartingLevel);
-        return Blueprints.Where(b => !IsShieldAttachment(b.Weapon) && b.Level <= progress.StartingLevel && progress.Blueprints.Contains(b.Id) && Proficient(character, b.Weapon));
+        int level = progress.LevelOf(hero.Id);
+        var character = Presets.PresetCharacters.BuildFreeplay(progress.PreviewBuild(hero.Id), level);
+        return Blueprints.Where(b => !IsShieldAttachment(b.Weapon) && b.Level <= level && progress.Blueprints.Contains(b.Id) && Proficient(character, b.Weapon));
     }
     public static void Equip(PF2eCharacter hero, string slug)
     {

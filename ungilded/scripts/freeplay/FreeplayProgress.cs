@@ -3,27 +3,45 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Ungilded.Freeplay;
 
 public sealed class FreeplayProgress
 {
-    public int Version { get; set; } = 1;
+    public const int CurrentVersion = 2;
+    public const int PartySize = 4;
+    public int Version { get; set; } = CurrentVersion;
     public int Points { get; set; }
     public int Experience { get; set; }
     public int StartingLevel { get; set; } = 1;
     public int Victories { get; set; }
-    public HashSet<string> Unlocked { get; set; } = new(FreeplayOptions.StarterUnlocks)
-        { "sudden-charge", "nimble-dodge", "battle-medicine", "toughness", "fleet", "incredible-initiative" };
+    public HashSet<string> Unlocked { get; set; } = new(FreeplayUnlocks.Starters);
+    /// <summary>Story events that have happened, by <see cref="FreeplayStory"/> id.</summary>
+    public HashSet<string> Stories { get; set; } = new();
     public HashSet<string> Heroes { get; set; } = FreeplayRoster.All.Where(h => h.Starter).Select(h => h.Id).ToHashSet();
     public HashSet<string> Blueprints { get; set; } = new();
     public HashSet<string> ArmorBlueprints { get; set; } = new() { "leather-armor", "hide-armor", "splint-mail" };
     public HashSet<string> Achievements { get; set; } = new();
     public List<string> Party { get; set; } = new() { "player", "elara", "fenwick", "tharr" };
     public Dictionary<string, FreeplayBuild> Builds { get; set; } = new();
+    /// <summary>What each hero has confirmed, by hero id.</summary>
+    public Dictionary<string, FreeplayCommitment> Commitments { get; set; } = new();
+    /// <summary>Lets <see cref="Respec"/> and retraining change confirmed choices.</summary>
+    public bool RespecAllowed { get; set; }
     /// <summary>Freeplay's own monster manual, by species slug. Story mode keeps a separate journal.</summary>
     public Dictionary<string, Knowledge.JournalEntryData> Bestiary { get; set; } = new();
     public FreeplayRun? Run { get; set; }
+    /// <summary>Heroes with a level each. Null in Freeplay, where the roster shares <see cref="StartingLevel"/>.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public HomeRoster? Home { get; set; }
+
+    public int LevelOf(string heroId) => Home?.Peek(heroId).Level ?? StartingLevel;
+
+    /// <summary>The highest level a hero has.</summary>
+    [JsonIgnore] public int TopLevel => Home == null ? StartingLevel : Heroes.Max(LevelOf);
+
+    /// <summary>The level the monsters and the shops go by: the party's average, a half rounded down.</summary>
+    [JsonIgnore] public int PartyLevel => Home == null ? StartingLevel : Math.Max(1, (int)Math.Ceiling(Party.Average(LevelOf) - 0.5));
 
     public FreeplayBuild BuildFor(string id)
     {
@@ -33,18 +51,65 @@ public sealed class FreeplayProgress
     }
     public FreeplayBuild PreviewBuild(string id) => Builds.TryGetValue(id, out var build)
         ? build.Copy() : new() { HeroId = id, Weapon = FreeplayRoster.Find(id).Weapon };
-    public bool BuyOption(string id, int cost)
+    /// <summary>Change a hero's build between runs. False when it changes a confirmed choice or uses a locked option.</summary>
+    public bool SetBuild(FreeplayBuild build)
     {
-        var option = FreeplayOptions.Find(id);
-        if (option.Factory().Category == PF2e.RuleEvents.FeatureCategory.ClassFeature) return false;
-        if (option.Boss != null || Unlocked.Contains(id) || Points < cost) return false;
-        Points -= cost; Unlocked.Add(id); return true;
+        if (Run != null || !Heroes.Contains(build.HeroId) || !FreeplayLock.Allows(Commitments.GetValueOrDefault(build.HeroId), build)
+            || !FreeplayUnlocks.Used(build).All(Unlocked.Contains)) return false;
+        Builds[build.HeroId] = build;
+        return true;
     }
-    public bool BuyHero(string id, int cost)
+
+    /// <summary>Put a hero in a place of the party. False when the hero is locked or already in it.</summary>
+    public bool SetPartyMember(int slot, string heroId)
     {
-        if (!FreeplayRoster.All.Any(h => h.Id == id) || Heroes.Contains(id) || Points < cost) return false;
-        Points -= cost; Heroes.Add(id); return true;
+        if (Run != null || slot < 0 || slot > Party.Count || slot >= PartySize || !Heroes.Contains(heroId) || Party.Contains(heroId)) return false;
+        if (slot == Party.Count) Party.Add(heroId); else Party[slot] = heroId;
+        return true;
     }
+
+    /// <summary>Confirm a hero's choices up to a level. They cannot change after this.</summary>
+    /// <param name="heroLevel">The level the hero has reached.</param>
+    public bool Commit(string heroId, int level, int heroLevel)
+    {
+        if (Run != null || !Heroes.Contains(heroId)) return false;
+        var build = BuildFor(heroId);
+        var hero = Presets.PresetCharacters.BuildFreeplay(build, heroLevel);
+        Commitments[heroId] = FreeplayLock.Take(Commitments.GetValueOrDefault(heroId), build, hero, Math.Min(level, heroLevel));
+        return true;
+    }
+
+    public bool IsCommitted(string heroId, FreeplaySlot slot) => Commitments.GetValueOrDefault(heroId)?.Build.Picks
+        .Any(pick => pick.Level == slot.Level && pick.Slot == slot.Kind) == true;
+
+    /// <summary>Open a hero's confirmed choices again. Does nothing until <see cref="RespecAllowed"/>.</summary>
+    public bool Respec(string heroId) => RespecAllowed && Run == null && Commitments.Remove(heroId);
+
+    /// <summary>Put confirmed choices back in every build that differs from them.</summary>
+    public void EnforceCommitments()
+    {
+        foreach (var (heroId, commitment) in Commitments) FreeplayLock.Restore(commitment.Build, BuildFor(heroId));
+    }
+
+    /// <summary>Record a story event and open what it gives.</summary>
+    /// <param name="join">The level of a hero it brings, in a save where each has their own.</param>
+    public bool UnlockStory(string id, JoinLevel join = JoinLevel.Average)
+    {
+        if (FreeplayUnlocks.Stories.FirstOrDefault(story => story.Id == id) is not { } story) return false;
+        Stories.Add(id); Unlocked.UnionWith(story.Options);
+        var there = Heroes.ToArray();
+        foreach (string hero in story.Heroes) if (Heroes.Add(hero)) Home?.Seat(hero, there, join);
+        return true;
+    }
+
+    /// <summary>Open a feat or a specialty with points.</summary>
+    public bool Buy(string key, FreeplayRules rules)
+    {
+        if (!FreeplayUnlocks.Known.Contains(key) || Unlocked.Contains(key)
+            || FreeplayUnlocks.Source(key, rules, this).Points is not { } cost || Points < cost) return false;
+        Points -= cost; Unlocked.UnionWith(FreeplayUnlocks.Bundle(key)); return true;
+    }
+
     public void Bank(int xp, int points, int levelThreshold, int maxLevel)
     {
         Experience += xp; Points += points;
@@ -58,22 +123,52 @@ public sealed class FreeplaySave
 {
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, IncludeFields = true };
     private readonly string _path;
+    private bool _checked;
     public FreeplaySave(string path) => _path = path;
     public FreeplayProgress Load()
     {
         if (!File.Exists(_path)) return new();
         var result = JsonSerializer.Deserialize<FreeplayProgress>(File.ReadAllText(_path), Json)
             ?? throw new InvalidDataException("Freeplay save is empty.");
-        if (result.Version != 1) throw new InvalidDataException($"Unsupported freeplay save version: {result.Version}");
-        result.Unlocked.UnionWith(FreeplayOptions.StarterUnlocks);
+        if (result.Version is < 1 or > FreeplayProgress.CurrentVersion) throw new InvalidDataException($"Unsupported freeplay save version: {result.Version}");
+        Mend(result);
+        return result;
+    }
+
+    /// <summary>Bring what was read up to what the game has now.</summary>
+    public static void Mend(FreeplayProgress result)
+    {
+        result.Unlocked.UnionWith(FreeplayUnlocks.Starters);
         FreeplaySaveRepair.Repair(result);
         FreeplayPickRepair.Repair(result);
         FreeplayAchievements.Reconcile(result);
-        return result;
+        if (result.Version < FreeplayProgress.CurrentVersion) Upgrade(result);
+        result.EnforceCommitments();
     }
+    /// <summary>A save from before specialties were locked: whatever its builds use stays open, and no choice is confirmed.</summary>
+    private static void Upgrade(FreeplayProgress progress)
+    {
+        foreach (var build in progress.Builds.Values.Concat(progress.Run?.Party ?? new()))
+            if (FreeplayRoster.All.Any(hero => hero.Id == build.HeroId)) progress.Unlocked.UnionWith(FreeplayUnlocks.Used(build).SelectMany(FreeplayUnlocks.Bundle));
+        progress.Version = FreeplayProgress.CurrentVersion;
+    }
+
+    /// <summary>The path an older save is copied to before the first write in the new form.</summary>
+    public string BackupPath => _path + ".v1-backup";
+
+    private void BackUpOlder()
+    {
+        if (!File.Exists(_path) || File.Exists(BackupPath)) return;
+        using var saved = JsonDocument.Parse(File.ReadAllText(_path));
+        if (saved.RootElement.TryGetProperty(nameof(FreeplayProgress.Version), out var version) && version.GetInt32() == FreeplayProgress.CurrentVersion) return;
+        File.Copy(_path, BackupPath);
+    }
+
     public void Write(FreeplayProgress progress)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+        if (!_checked) BackUpOlder();
+        _checked = true;
         string temp = _path + ".tmp";
         File.WriteAllText(temp, JsonSerializer.Serialize(progress, Json));
         File.Move(temp, _path, overwrite: true);

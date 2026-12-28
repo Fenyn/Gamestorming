@@ -9,6 +9,9 @@ public sealed record FreeplayBlueprintReward(string Id, string Name, bool Armor)
 public sealed record FreeplayCombatReward(int PartyXp, int RosterXp, int Points, int Gold,
     FreeplayBlueprintReward? Blueprint, IReadOnlyList<FreeplayAchievement> Achievements)
 {
+    /// <summary>Stash items by id that come with the win.</summary>
+    public IReadOnlyDictionary<string, int> Items { get; init; } = new Dictionary<string, int>();
+
     public static (int Level, int Experience) ProjectLevel(int level, int experience, int gain,
         int threshold, int maximumLevel, bool scaling = false)
         => ProjectLevel(level, experience, gain, maximumLevel, current => threshold * (scaling ? current : 1));

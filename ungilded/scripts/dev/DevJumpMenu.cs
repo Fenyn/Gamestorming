@@ -9,13 +9,15 @@ using Ungilded.Terrain;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Debug builds only: freeplay testing controls and jumps to story beats, the spell range or the brawl room.
+/// Debug builds only: freeplay testing controls, the homestead, and jumps to story beats, the spell range or the brawl room.
 /// Pauses the tree while open. Freeplay owns its commands; this autoload only routes them.
 /// </summary>
 public partial class DevJumpMenu : CanvasLayer
 {
     public static DevJumpMenu? Instance { get; private set; }
     [Export(PropertyHint.File, "*.tscn")] public string FreeplayScenePath { get; set; } = "";
+    [Export(PropertyHint.File, "*.tscn")] public string HomesteadScenePath { get; set; } = "";
+    [Export] public Button HomesteadButton { get; set; } = null!;
     [Export(PropertyHint.File, "*.tscn")] public string PrologueScenePath { get; set; } = "";
     [Export(PropertyHint.File, "*.tscn")] public string TitleScenePath { get; set; } = "";
     [Export(PropertyHint.File, "*.tscn")] public string SpellRangeScenePath { get; set; } = "";
@@ -86,6 +88,7 @@ public partial class DevJumpMenu : CanvasLayer
             RefreshFreeplay(_freeplay?.ExecuteDebugCommand(command, amount) ?? "Open Freeplay first.");
         GetNode<Button>("%CloseDebug").Pressed += Close;
         GetNode<Button>("%OpenFreeplay").Pressed += () => OpenScene(FreeplayScenePath);
+        HomesteadButton.Pressed += () => OpenScene(HomesteadScenePath);
         _entries = GetNode<Container>("%Entries");
         _title = GetNode<Button>("%Title");
         _title.Pressed += () => Jump(null);

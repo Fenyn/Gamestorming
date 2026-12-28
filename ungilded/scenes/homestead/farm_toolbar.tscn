@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+; Twelve slots along the bottom, and the name of the item just taken in hand.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmToolbar.cs" id="bar"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/item_slot.tscn" id="slot"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+
+[node name="FarmToolbar" type="VBoxContainer"]
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_constants/separation = 8
+script = ExtResource("bar")
+SlotScene = ExtResource("slot")
+Keys = PackedStringArray("1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=")
+
+[node name="Name" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PartyHints"
+
+[node name="NameText" type="Label" parent="Name"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SetupText"
+text = "Turnip seeds"
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Slots" type="HBoxContainer" parent="Panel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6

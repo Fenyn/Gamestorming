@@ -39,6 +39,19 @@ public static class InputNames
     public const string MenuPrev = "menu_prev";
     public const string MenuNext = "menu_next";
 
+    /// <summary>Freeplay setup: turn to a party member.</summary>
+    public const string MenuTab1 = "menu_tab_1";
+    public const string MenuTab2 = "menu_tab_2";
+    public const string MenuTab3 = "menu_tab_3";
+    public const string MenuTab4 = "menu_tab_4";
+    public const string SetupSuggest = "setup_suggest";
+    public const string SetupConfirm = "setup_confirm";
+    public const string SetupDepart = "setup_depart";
+    public const string SetupBlueprints = "setup_blueprints";
+    public const string SetupBestiary = "setup_bestiary";
+    public const string SetupAchievements = "setup_achievements";
+    public const string SetupTitle = "setup_title";
+
     /// <summary>Party menu: hand the lit item to another hero.</summary>
     public const string MenuGive = "menu_give";
 
@@ -56,6 +69,25 @@ public static class InputNames
 
     /// <summary>Field screens: open or close the map of the lower ward.</summary>
     public const string Map = "field_map";
+
+    /// <summary>Homestead: use the held item on the square in front.</summary>
+    public const string FarmUse = "farm_use";
+
+    /// <summary>Homestead: take the slot before or after in hand, and show the next row of the backpack.</summary>
+    public const string FarmSlotPrev = "farm_slot_prev";
+    public const string FarmSlotNext = "farm_slot_next";
+    public const string FarmRow = "farm_row";
+
+    /// <summary>Homestead, on the gamepad: open and close the backpack, and lift or drop an item in it.</summary>
+    public const string FarmPack = "farm_pack";
+    public const string FarmPackMove = "farm_pack_move";
+
+    /// <summary>Homestead: take a slot of the toolbar in hand, first to last.</summary>
+    public static readonly System.Collections.Generic.List<StringName> FarmSlots = new()
+    {
+        "farm_slot_1", "farm_slot_2", "farm_slot_3", "farm_slot_4", "farm_slot_5", "farm_slot_6",
+        "farm_slot_7", "farm_slot_8", "farm_slot_9", "farm_slot_10", "farm_slot_11", "farm_slot_12",
+    };
 
     /// <summary>Debug builds: open or close the dev jump menu.</summary>
     public const string DevJump = "dev_jump_menu";

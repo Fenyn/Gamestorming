@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+; The backpack on the menu key. The first row is the toolbar.
+
+[ext_resource type="Script" path="res://scripts/homestead/BackpackPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/item_slot.tscn" id="slot"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.13
+
+[node name="BackpackPage" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+visible = false
+script = ExtResource("page")
+SlotScene = ExtResource("slot")
+MoveCaption = "Move"
+CloseCaption = "Close"
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Middle" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page" type="VBoxContainer" parent="Root/Middle"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Middle/Page"]
+layout_mode = 2
+theme_type_variation = &"PartyTitle"
+text = "Backpack"
+
+[node name="Panel" type="PanelContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Root/Middle/Page/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Rows" type="VBoxContainer" parent="Root/Middle/Page/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopRow" type="GridContainer" parent="Root/Middle/Page/Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 12
+
+[node name="Line" type="HSeparator" parent="Root/Middle/Page/Panel/Margin/Rows"]
+layout_mode = 2
+
+[node name="OtherRows" type="GridContainer" parent="Root/Middle/Page/Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 12
+
+[node name="ItemName" type="Label" parent="Root/Middle/Page/Panel/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"SetupText"
+
+[node name="Foot" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+
+[node name="Keys" type="PanelContainer" parent="Root/Middle/Page/Foot"]
+layout_mode = 2
+theme_type_variation = &"PartyHints"
+
+[node name="Hints" type="HBoxContainer" parent="Root/Middle/Page/Foot/Keys"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+script = ExtResource("hints")
+HintScene = ExtResource("key")
+
+[node name="Gap" type="Control" parent="Root/Middle/Page/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="GameMenu" type="Button" parent="Root/Middle/Page/Foot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"SetupTab"
+text = "Game menu"
+
+[node name="Lifted" type="TextureRect" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2

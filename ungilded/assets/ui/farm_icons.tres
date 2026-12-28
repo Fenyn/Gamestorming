@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="ItemIconCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ItemIconCatalog.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/hoe.png" id="hoe"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/watering_can.png" id="watering_can"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/scythe.png" id="scythe"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/pickaxe.png" id="pickaxe"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/axe.png" id="axe"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/iron_axe.png" id="iron_axe"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/turnip_seed.png" id="turnip_seed"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/carrot_seed.png" id="carrot_seed"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/potato_seed.png" id="potato_seed"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/turnip.png" id="turnip"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/carrot.png" id="carrot"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/potato.png" id="potato"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/timber.png" id="timber"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/iron.png" id="iron"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/herbs.png" id="herbs"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/apple.png" id="apple"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/egg.png" id="egg"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/grave_goods.png" id="grave_goods"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/turnip_soup.png" id="turnip_soup"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/carrot_stew.png" id="carrot_stew"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/farm_breakfast.png" id="farm_breakfast"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/apple_pie.png" id="apple_pie"]
+
+[resource]
+script = ExtResource("1")
+Icons = Dictionary[String, Texture2D]({
+"hoe": ExtResource("hoe"),
+"watering_can": ExtResource("watering_can"),
+"scythe": ExtResource("scythe"),
+"pickaxe": ExtResource("pickaxe"),
+"axe": ExtResource("axe"),
+"iron_axe": ExtResource("iron_axe"),
+"turnip_seed": ExtResource("turnip_seed"),
+"carrot_seed": ExtResource("carrot_seed"),
+"potato_seed": ExtResource("potato_seed"),
+"turnip": ExtResource("turnip"),
+"carrot": ExtResource("carrot"),
+"potato": ExtResource("potato"),
+"coin": ExtResource("coin"),
+"timber": ExtResource("timber"),
+"stone": ExtResource("stone"),
+"iron": ExtResource("iron"),
+"herbs": ExtResource("herbs"),
+"apple": ExtResource("apple"),
+"egg": ExtResource("egg"),
+"grave_goods": ExtResource("grave_goods"),
+"turnip_soup": ExtResource("turnip_soup"),
+"carrot_stew": ExtResource("carrot_stew"),
+"farm_breakfast": ExtResource("farm_breakfast"),
+"apple_pie": ExtResource("apple_pie")
+})

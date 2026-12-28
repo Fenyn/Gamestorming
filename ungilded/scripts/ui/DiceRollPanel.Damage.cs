@@ -13,6 +13,9 @@ public partial class DiceRollPanel
     /// <summary>The damage dice that have landed and still show.</summary>
     public System.Collections.Generic.IReadOnlyList<DamageDie> DamageDice => _dice.Landed;
 
+    /// <summary>True while the row prints the damage.</summary>
+    public virtual bool DamageShown => _damage.Visible && _damage.Modulate.A >= 1;
+
     /// <summary>What joins the damage dice on show, or "".</summary>
     public string DamageBonus => _current?.Damage?.Bonus ?? "";
 
@@ -28,7 +31,7 @@ public partial class DiceRollPanel
         _current.Result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _current.DiceDone = _resting = _fading = ResultShowing = false;
         _phase = Phase.Beat;
-        Modulate = Modulate with { A = 1 };
+        KeepUp();
         ShowSettledRow();
         RollDamageDice(_current);
     }

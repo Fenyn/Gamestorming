@@ -172,7 +172,7 @@ public partial class CombatScene
         if (CombatRoll.Parse(checkLine) is not { } roll) return;
         roll = roll with { Totals = totals, Card = _log.Cards.Read(roll, context) };
         CheckPlateShown?.Invoke(roll);
-        _ = RevealChecks(_dice.ShowRoll(roll, context));
+        _ = RevealChecks(_dice.ShowRoll(roll, context, place: _heldChecks.LastOrDefault()));
     }
 
     /// <summary>The log prints the checks once their die has landed.</summary>

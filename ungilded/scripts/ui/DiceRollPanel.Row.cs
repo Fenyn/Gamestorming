@@ -20,18 +20,15 @@ public partial class DiceRollPanel
     /// <summary>The widest result beside a three-digit damage number that leaves the gap between the two sides open.</summary>
     [Export] public float OutcomeWidth { get; set; } = 250;
 
-    public RollFaceView From => _from;
-    public RollFaceView To => _to;
-
     /// <summary>The row's texts as drawn: result, label and damage.</summary>
-    public string RowText => string.Join(" | ", new[]
+    public virtual string RowText => string.Join(" | ", new[]
     {
         _outcome.Text, _label.Text,
         _damage.Visible ? $"{_damageAmount.Text} {_damageTypes.Text}" : "",
     }.Where(text => text.Length > 0));
 
     /// <summary>Every row text is in place from the start of a beat; the beat only reveals it.</summary>
-    private void FillRow(CombatRoll roll, RollDamage? damage)
+    protected virtual void FillRow(CombatRoll roll, RollDamage? damage)
     {
         FillDamage(damage);
         _from.Render(roll.Card.From);
@@ -68,15 +65,17 @@ public partial class DiceRollPanel
         => label.GetThemeFont("font").GetStringSize(label.Text, HorizontalAlignment.Left, -1, size).X <= width;
 
     /// <summary>The finished row, less a damage number whose dice are still to roll.</summary>
-    private void ShowSettledRow()
+    protected virtual void ShowSettledRow()
     {
         SetResultAlpha(1);
         _outcome.Scale = Vector2.One;
     }
 
-    private void SetResultAlpha(float alpha)
+    protected virtual void SetResultAlpha(float alpha)
     {
-        foreach (var node in new CanvasItem[] { _label, _outcome, _damage })
-            node.Modulate = node.Modulate with { A = node == _damage && _current is { DiceDone: false } ? 0 : alpha };
+        foreach (var node in new CanvasItem[] { _label, _outcome }) node.Modulate = node.Modulate with { A = alpha };
+        SetDamageAlpha(_current is { DiceDone: false } ? 0 : alpha);
     }
+
+    protected virtual void SetDamageAlpha(float alpha) => _damage.Modulate = _damage.Modulate with { A = alpha };
 }

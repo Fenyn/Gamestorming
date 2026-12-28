@@ -71,6 +71,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         RollBreakdown? breakdown = null;
         if (!entry.IsDetail)
         {
+            if (line.Contains(" casts ", StringComparison.Ordinal)) _spared.Clear();
             var attacked = Find(CombatLogFormat.AttackTarget(line));
             _subject = attacked ?? Trailing(line);
             _actor = _units.Where(unit => line.StartsWith(unit.Name + " ", StringComparison.Ordinal))
@@ -79,6 +80,7 @@ internal sealed partial class CombatLogBridge : IDisposable
         }
         else
         {
+            if (Spared.Match(line) is { Success: true } spared) _spared.Add(spared.Groups["who"].Value);
             if (entry.Roll != null) breakdown = ModifierBreakdown.FromLog(entry.Roll);
             message = CombatLogMasks.Mask(line, _subject, _enemies, _knowledge);
         }
@@ -190,6 +192,18 @@ internal sealed partial class CombatLogBridge : IDisposable
         return $"{match.Groups[1].Value} {match.Groups[2].Value.ToLowerInvariant()} {tiles * MovementActions.FeetPerTile} ft";
     }
 
+    /// <summary>The engine's reasons for leaving a creature out of a spell: "Giant Rat A is immune to fire effects".</summary>
+    private static readonly System.Text.RegularExpressions.Regex Spared = new(@"^(?<who>.+?) (?:is immune to|does not hear) .+$");
+
+    /// <summary>The creatures the engine gave such a reason for since the last cast began.</summary>
+    private readonly HashSet<string> _spared = new();
+
+    /// <summary>True when a save spell left the creature alone before any save. The engine keeps its default degree, a
+    /// critical success, for it. A result set without a die, such as an assigned failure, did something to the target.</summary>
+    internal static bool NeverSaved(SpellTargetResult result)
+        => result.RollKind == null && !result.ConcealmentMiss && !result.TargetAffected && !result.ConditionApplied
+            && result.HealingApplied == 0 && result.DamageResult is not { TotalDamage: > 0 };
+
     private void OnSpell(SpellCompletionEvent evt)
     {
         if (_disposed || !_units.Contains(evt.Caster) || evt.Context is not { IsPreview: false } ctx
@@ -211,6 +225,12 @@ internal sealed partial class CombatLogBridge : IDisposable
         foreach (var target in ctx.TargetResults)
         {
             if (target.Target == null || target.HealingApplied > 0 || target.IsSecondaryDamage) continue;
+            if (save && NeverSaved(target))
+            {
+                if (!_spared.Contains(target.Target.Name))
+                    _panel.AppendEntry($"{target.Target.Name} is unaffected.", (int)CombatLogSeverity.Info, true);
+                continue;
+            }
             // A spell result keeps its degree from the target's side, a spell attack's included.
             string result = target.Degree switch {
                 DegreeOfSuccess.CriticalSuccess => save ? "critically saves" : "is critically missed",

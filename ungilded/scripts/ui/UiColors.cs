@@ -155,6 +155,9 @@ public static class UiColors
     /// <summary>Full-screen backdrop behind modals.</summary>
     public static Color ModalDim => Get("modal_dim");
 
+    /// <summary>The word of a critical success on the dice. The same red as CritInk on combat_log_entry.tscn.</summary>
+    public static Color RollCrit => Get("roll_crit");
+
     private static Color[]? _logSeverity;
     public static Color LogAlly => Get("log_ally");
     public static Color LogEnemy => Get("log_enemy");

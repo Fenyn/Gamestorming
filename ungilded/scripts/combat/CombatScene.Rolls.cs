@@ -15,10 +15,12 @@ public partial class CombatScene
             name => session.Team1.Concat(session.Team2).FirstOrDefault(unit => unit.Name == name), () => _presenter.CancellationToken, () => _presenter.ClearPopups());
         _presenter.DamageApplied += _rolls.NoteDamage;
         _rolls.WatchHealing(session.Team1.Concat(session.Team2));
+        WatchStudies(session, _rolls);
     }
 
     private void StopWatchingRolls()
     {
+        StopWatchingStudies();
         if (_rolls == null) return;
         if (_presenter != null) _presenter.DamageApplied -= _rolls.NoteDamage;
         _rolls.Dispose();

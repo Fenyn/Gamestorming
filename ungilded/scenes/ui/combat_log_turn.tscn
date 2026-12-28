@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="2_display"]
 
 [sub_resource type="StyleBoxEmpty" id="bare"]
-content_margin_top = 14.0
+content_margin_top = 22.0
 
 [sub_resource type="Theme" id="sides"]
 CombatLogHeading/colors/ally = Color(0.662745, 0.811765, 0.603922, 1)

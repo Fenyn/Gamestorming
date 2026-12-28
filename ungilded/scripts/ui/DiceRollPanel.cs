@@ -7,7 +7,7 @@ namespace Ungilded.UI;
 /// <summary>
 /// Shows each resolved d20 without rolling gameplay dice. A pixel die rolls across the panel, takes in its modifiers
 /// and makes way for the result, and then the damage dice of a hit roll and make way for the damage; a result the engine sent with no die fills the row directly; with the dice reveal off only the settled row
-/// shows.
+/// shows. In a fight <see cref="RollTray"/> plays the same beats in the combat log.
 /// One roll shows at a time: <see cref="Ungilded.Combat.RollDirector"/> hands each over as the board reaches it and
 /// awaits its outcome.
 /// A click, Enter or Esc skips a beat to the settled row.
@@ -16,7 +16,7 @@ public partial class DiceRollPanel : PanelContainer
 {
     private enum Phase { Idle, Beat, Settled }
 
-    private sealed class Pending
+    protected sealed class Pending
     {
         public required CombatRoll Roll;
         public required string Context;
@@ -24,18 +24,20 @@ public partial class DiceRollPanel : PanelContainer
         /// <summary>The damage dice have made way for the number, or there are none to roll.</summary>
         public bool DiceDone;
         public RollDamage? Damage;
+        /// <summary>The roll's place in the combat log, or null for its newest action.</summary>
+        public LogSpot? Place;
     }
 
-    private RollDie _die = null!;
-    private DamageDice _dice = null!;
-    private RollModifiers _modifiers = null!;
+    protected RollDie _die = null!;
+    protected DamageDice _dice = null!;
+    protected RollModifiers _modifiers = null!;
     private RollFaceView _from = null!;
     private RollFaceView _to = null!;
     private Label _label = null!;
     private Label _outcome = null!;
-    private Pending? _current;
+    protected Pending? _current;
     private Phase _phase;
-    private Tween? _tween;
+    protected Tween? _tween;
     private bool _animationsEnabled = true;
 
     [Export] public bool AnimationsEnabled
@@ -47,7 +49,7 @@ public partial class DiceRollPanel : PanelContainer
     /// <summary>Multiplier on every beat, hold and fade: 1.25 plays them a quarter slower.</summary>
     public float Pace { get; set; } = 1f;
 
-    private Tween NewTween() => CreateTween().SetSpeedScale(1f / Pace);
+    protected Tween NewTween() => CreateTween().SetSpeedScale(1f / Pace);
 
     /// <summary>True from the outcome's arrival until the row fades.</summary>
     public bool ResultShowing { get; private set; }
@@ -64,6 +66,10 @@ public partial class DiceRollPanel : PanelContainer
     /// <summary>The total on the die once its modifiers have joined it.</summary>
     public int? DieTotal => _die.Total;
 
+    /// <summary>The two sides of the roll on show, or of the last one.</summary>
+    public RollFighter? FromSide => _last?.Roll.Card.From;
+    public RollFighter? ToSide => _last?.Roll.Card.To;
+
     /// <summary>The roll on show, or null.</summary>
     public CombatRoll? Showing => _current?.Roll;
 
@@ -79,6 +85,12 @@ public partial class DiceRollPanel : PanelContainer
         _die = GetNode<RollDie>("%Die");
         _dice = GetNode<DamageDice>("%DamageDice");
         _modifiers = GetNode<RollModifiers>("%Modifiers");
+        BindRow();
+        ClearRoll();
+    }
+
+    protected virtual void BindRow()
+    {
         _from = GetNode<RollFaceView>("%From");
         _to = GetNode<RollFaceView>("%To");
         _label = GetNode<Label>("%RollLabel");
@@ -86,7 +98,6 @@ public partial class DiceRollPanel : PanelContainer
         _damage = GetNode<Control>("%RollDamage");
         _damageAmount = GetNode<Label>("%DamageAmount");
         _damageTypes = GetNode<Label>("%DamageTypes");
-        ClearRoll();
     }
 
     public void ClearRoll()
@@ -103,8 +114,20 @@ public partial class DiceRollPanel : PanelContainer
         _pinned = false;
         _resting = _fading = false;
         _hold = HoldKind.None;
-        Visible = false;
+        PutAway();
     }
+
+    /// <summary>Bring the whole row on screen for a roll. <paramref name="done"/>: it has no die left to throw.</summary>
+    protected virtual void BringUp(bool done) => KeepUp();
+
+    /// <summary>The whole row, back from a fade.</summary>
+    protected virtual void KeepUp()
+    {
+        Modulate = Modulate with { A = 1 };
+        Visible = true;
+    }
+
+    protected virtual void PutAway() => Visible = false;
 
     private void ClearDie()
     {
@@ -117,10 +140,11 @@ public partial class DiceRollPanel : PanelContainer
     /// <summary>Put a roll on the panel in place of the one there. The task ends once its outcome and damage are up.</summary>
     /// <param name="damage">The damage the row prints.</param>
     /// <param name="settled">Straight to the result, for a roll that has played already.</param>
-    public Task ShowRoll(CombatRoll roll, string context, RollDamage? damage = null, bool settled = false)
+    /// <param name="place">The line of the combat log the roll belongs to.</param>
+    public Task ShowRoll(CombatRoll roll, string context, RollDamage? damage = null, bool settled = false, LogSpot? place = null)
     {
         var result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var next = new Pending { Roll = roll, Context = context, Result = result, Damage = damage };
+        var next = new Pending { Roll = roll, Context = context, Result = result, Damage = damage, Place = place };
         _tween?.Kill();
         _current?.Result.TrySetResult();
         Start(next, settled || !AnimationsEnabled);
@@ -139,8 +163,7 @@ public partial class DiceRollPanel : PanelContainer
         _dice.Clear();
         next.DiceDone = !AnimationsEnabled || !(next.Damage?.Dice.Count > 0);
         FillRow(next.Roll, next.Damage);
-        Modulate = Modulate with { A = 1 };
-        Visible = true;
+        BringUp(next.DiceDone && (settled || !next.Roll.HasDie));
         _phase = Phase.Beat;
         if (settled)
         {
@@ -152,7 +175,7 @@ public partial class DiceRollPanel : PanelContainer
     }
 
     /// <summary>The result is up: roll the damage dice, or finish the row.</summary>
-    private void AfterResult()
+    protected void AfterResult()
     {
         if (_current is { DiceDone: false }) RollDamageDice(_current);
         else Settle();
@@ -184,7 +207,7 @@ public partial class DiceRollPanel : PanelContainer
     }
 
     /// <summary>Jump the showing beat to the settled row and release the presenter.</summary>
-    public void Skip()
+    public virtual void Skip()
     {
         if (_phase != Phase.Beat || _current == null) return;
         _tween?.Kill();
@@ -192,7 +215,7 @@ public partial class DiceRollPanel : PanelContainer
         _dice.Clear();
         _current.DiceDone = true;
         ShowSettledRow();
-        Modulate = Modulate with { A = 1 };
+        KeepUp();
         Settle();
     }
 }

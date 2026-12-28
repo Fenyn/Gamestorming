@@ -26,14 +26,18 @@ public partial class DamageDice : Control
     [Export] public float BounceHeight { get; set; } = 14;
     /// <summary>The part of a die's roll the drop takes; the bounce takes the rest.</summary>
     [Export] public float DropShare { get; set; } = 0.6f;
-    [Export] public float RollSeconds { get; set; } = 0.17f;
-    /// <summary>Between the first die's start and the last one's.</summary>
-    [Export] public float SpreadSeconds { get; set; } = 0.05f;
-    [Export] public float HoldSeconds { get; set; } = 0.14f;
+    [Export] public float RollSeconds { get; set; } = 0.26f;
+    /// <summary>Between two dice's starts, and the most between the first and the last.</summary>
+    [Export] public float StepSeconds { get; set; } = 0.14f;
+    [Export] public float MostSpreadSeconds { get; set; } = 0.42f;
+    [Export] public float HoldSeconds { get; set; } = 0.20f;
     /// <summary>The bonus drops into the dice in this time.</summary>
-    [Export] public float AddSeconds { get; set; } = 0.10f;
+    [Export] public float AddSeconds { get; set; } = 0.17f;
     /// <summary>The middle of the bonus box over the dice's place, on the panel's top edge.</summary>
     [Export] public float BonusLift { get; set; } = 22;
+    /// <summary>One row of dice moves down this much to leave the box its place. Over two rows the box moves up instead.</summary>
+    [Export] public float BonusDrop { get; set; }
+    [Export] public float TwoRowLift { get; set; }
     [Export] public float LeaveSeconds { get; set; } = 0.06f;
 
     private readonly List<DamageDie> _dice = new();
@@ -42,7 +46,9 @@ public partial class DamageDice : Control
     private float _time;
 
     /// <summary>Seconds of the whole beat at pace 1.</summary>
-    public float Seconds => RollSeconds + SpreadSeconds + HoldSeconds + Adding + LeaveSeconds;
+    public float Seconds => RollSeconds + Spread + HoldSeconds + Adding + LeaveSeconds;
+
+    private float Spread => Mathf.Min(StepSeconds * (_dice.Count - 1), MostSpreadSeconds);
 
     private float Adding => _bonus.Length > 0 ? AddSeconds : 0;
 
@@ -50,7 +56,15 @@ public partial class DamageDice : Control
     public float Leaving => Mathf.Clamp((_time - Seconds + LeaveSeconds) / LeaveSeconds, 0, 1);
 
     /// <summary>The dice on show, once they have all landed.</summary>
-    public IReadOnlyList<DamageDie> Landed => _time >= RollSeconds + SpreadSeconds ? _dice : Array.Empty<DamageDie>();
+    public IReadOnlyList<DamageDie> Landed => _time >= RollSeconds + Spread ? _dice : Array.Empty<DamageDie>();
+
+    /// <summary>The width the dice and the box over them take.</summary>
+    public float WidthOf(RollDamage damage)
+    {
+        int count = Mathf.Min(damage.Dice.Count, Most), across = count > 3 ? (count + 1) / 2 : count;
+        float box = damage.Bonus.Length > 0 && count > 0 ? RollChip.Width(this, damage.Bonus) : 0;
+        return Mathf.Max(across * Cell * (count <= LargeCount ? LargeScale : SmallScale), box);
+    }
 
     public void Begin(RollDamage damage, bool enemy)
     {
@@ -81,12 +95,12 @@ public partial class DamageDice : Control
         for (int i = 0; i < _dice.Count; i++)
         {
             int row = i < first ? 0 : 1, inRow = row == 0 ? first : _dice.Count - first, column = i - row * first;
-            var rest = Size / 2 + new Vector2(column - (inRow - 1) / 2f, row - (rows - 1) / 2f) * Cell * scale;
-            float since = _time - (_dice.Count > 1 ? SpreadSeconds * i / (_dice.Count - 1) : 0);
+            var rest = Size / 2 + new Vector2(0, _bonus.Length > 0 && rows == 1 ? BonusDrop : 0) + new Vector2(column - (inRow - 1) / 2f, row - (rows - 1) / 2f) * Cell * scale;
+            float since = _time - (_dice.Count > 1 ? Spread * i / (_dice.Count - 1) : 0);
             if (since >= 0) DrawDie(_dice[i], rest, since / RollSeconds, scale);
         }
-        float add = _bonus.Length > 0 ? Mathf.Clamp((_time - RollSeconds - SpreadSeconds - HoldSeconds) / AddSeconds, 0, 1) : 1;
-        if (add < 1) RollChip.Boxed(this, _bonus, new Vector2(Size.X / 2, Mathf.Lerp(-BonusLift, Size.Y / 2, add * add)), 1);
+        float add = _bonus.Length > 0 ? Mathf.Clamp((_time - RollSeconds - Spread - HoldSeconds) / AddSeconds, 0, 1) : 1;
+        if (add < 1) RollChip.Boxed(this, _bonus, new Vector2(Size.X / 2, Mathf.Lerp(-BonusLift - (rows > 1 ? TwoRowLift : 0), Size.Y / 2, add * add)), 1);
     }
 
     private void DrawDie(DamageDie die, Vector2 rest, float t, int scale)

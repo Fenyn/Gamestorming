@@ -35,10 +35,10 @@ public sealed class CombatLogFormat
     /// <summary>A fighter's name as the log prints it, kept on one line and in the colour of its side.
     /// Null when <paramref name="name"/> is not a fighter.</summary>
     public LogUnit? Name(string name) => !_enemies.TryGetValue(name, out bool enemy) ? null
-        : new LogUnit(new LogSpan(ShortName(name), enemy ? LogInk.Enemy : LogInk.Ally, true));
+        : new LogUnit(new LogSpan(ShortName(name), enemy ? LogInk.Enemy : LogInk.Ally));
 
     /// <summary>The words of <paramref name="text"/>, with each fighter's name as one unit.</summary>
-    public List<LogUnit> Words(string text, bool bold = false)
+    public List<LogUnit> Words(string text)
     {
         var units = new List<LogUnit>();
         int cursor = 0;
@@ -59,7 +59,7 @@ public sealed class CombatLogFormat
         void Split(string part)
         {
             foreach (string word in part.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                units.Add(new LogUnit(new LogSpan(word, Bold: bold)));
+                units.Add(new LogUnit(new LogSpan(word)));
         }
     }
 

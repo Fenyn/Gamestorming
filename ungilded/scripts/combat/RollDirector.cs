@@ -29,6 +29,8 @@ internal sealed partial class RollDirector : IDisposable
         public required CombatRoll Roll;
         public required string Context;
         public LogSpot? Spot;
+        /// <summary>Its line in the log, or the action it was made in when it has none.</summary>
+        public LogSpot? Place;
         public StrikeContext? Strike;
         public DamageResult? Damage;
         public RollDamage? Healing;
@@ -44,6 +46,11 @@ internal sealed partial class RollDirector : IDisposable
         /// <summary>A Strike whose blow or damage number is still to come.</summary>
         public bool Open => IsStrike && !(Swung && (Strike is not { Hit: true, SuppressDamageDelivery: false } || Result == null));
     }
+
+    /// <summary>A roll is about to play, and its result and damage are up. Each comes once a roll, with the title of its
+    /// action, also when the dice reveal is off or the roll is skipped. A fight that ends mid-roll raises no landing.</summary>
+    internal event Action<CombatRoll, string>? RollStarted;
+    internal event Action<CombatRoll, string>? RollLanded;
 
     private readonly DiceRollPanel _dice;
     private readonly CombatLogPanel _log;
@@ -63,15 +70,22 @@ internal sealed partial class RollDirector : IDisposable
         (_dice, _log, _events, _tree, _find, _token, _clearBoard) = (dice, log, events, tree, find, token, clearBoard);
         _log.RollObserved += Note;
         _events.StrikeResolved += OnStrike;
+        if (_dice is RollTray tray) tray.MoreToCome = SaveWaits;
     }
+
+    /// <summary>Another creature's save against the action in this row is still to play.</summary>
+    private bool SaveWaits(CombatLogEntryView row)
+        => _entries.Any(entry => entry is { Shown: false, Roll: { IsSave: true, HasDie: true } } && entry.Place?.Row == row);
 
     public void Dispose()
     {
         _log.RollObserved -= Note;
         _events.StrikeResolved -= OnStrike;
         StopWatchingHealing();
+        if (GodotObject.IsInstanceValid(_dice) && _dice is RollTray tray) tray.MoreToCome = null;
         if (GodotObject.IsInstanceValid(_log)) foreach (var entry in _entries) Reveal(entry);
         _entries.Clear();
+        _owed.Clear();
         _onShow = null;
     }
 
@@ -87,6 +101,7 @@ internal sealed partial class RollDirector : IDisposable
     private void Add(Entry entry)
     {
         entry.Step = _step;
+        entry.Place = entry.Spot ?? _log.Newest;
         _entries.Add(entry);
         _idle = 0;
         if (entry.Spot != null) _log.SetHeld(entry.Spot, true);
@@ -129,9 +144,7 @@ internal sealed partial class RollDirector : IDisposable
             return _entries.FirstOrDefault(e => e.Healing != null && e.Source == evt.Source && e.Target == evt.Target);
         if (evt.Type != BattleEventType.DamageDealt || evt.Damage == null) return null;
         if (_entries.LastOrDefault(e => ReferenceEquals(e.Result, evt.Damage)) is { } own) return own;
-        // Strikes that combine their damage (Double Slice) deliver it in one event after the last of them.
-        return _onShow is { Swung: true, Strike: { Hit: true, SuppressDamageDelivery: true } last }
-            && last.Attacker == evt.Source && last.Defender == evt.Target ? _onShow : null;
+        return OwedFor(evt);
     }
 
     /// <summary>Show the roll <paramref name="evt"/> plays out, and first any earlier one that has no event.</summary>
@@ -144,6 +157,7 @@ internal sealed partial class RollDirector : IDisposable
             await PlayLoose(_ => true, wait: false);
             _thrown.Clear();
             _healed.Clear();
+            if (_presenting == 1) _owed.Clear();
             // A turn can end while its last Strike still plays.
             foreach (var entry in _entries.Where(entry => !entry.Shown || _presenting == 1).ToList())
             {
@@ -156,10 +170,14 @@ internal sealed partial class RollDirector : IDisposable
         if (Match(evt) is { } match)
         {
             int index = _entries.IndexOf(match);
-            await PlayLoose(entry => _entries.IndexOf(entry) < index, wait: false);
+            // A hit whose damage comes late has left the list, and so has every roll before it.
+            if (index >= 0) await PlayLoose(entry => _entries.IndexOf(entry) < index, wait: false);
+            if (match.Strike is { SuppressDamageDelivery: false } next) _owed.RemoveAll(entry => entry.Strike!.Attacker == next.Attacker);
             if (evt.Type == BattleEventType.DamageDealt) match.Damage ??= evt.Damage;
             match.Source ??= evt.Source;
             await Show(match);
+            // Nothing more joins this line, so its tray closes while the board plays the blow.
+            if (evt.Type != BattleEventType.AttackRolled || match.Strike is { Hit: false }) _dice.Pinned = false;
             return;
         }
         if (AiActionPacing.IsActionCue(evt.Type))
@@ -184,7 +202,8 @@ internal sealed partial class RollDirector : IDisposable
     {
         if (Match(evt) is { } match)
         {
-            if (evt.Type == BattleEventType.AttackRolled) match.Swung = true;
+            if (evt.Type == BattleEventType.AttackRolled) { match.Swung = true; Owe(match); }
+            else if (evt.Type == BattleEventType.DamageDealt) Settle(match, evt.Damage);
             if (evt.Type is BattleEventType.DamageDealt or BattleEventType.Healed || !match.Open)
             {
                 _entries.Remove(match);
@@ -237,6 +256,8 @@ internal sealed partial class RollDirector : IDisposable
     private async Task Show(Entry entry)
     {
         var damage = Thrown(entry, entry.Healing ?? RollDamage.From(entry.Result));
+        bool first = !entry.Shown;
+        if (first) RollStarted?.Invoke(entry.Roll, entry.Context);
         _dice.Pinned = true;
         if (_onShow == entry && _dice.Showing == entry.Roll) _dice.SetDamage(damage);
         else
@@ -244,11 +265,12 @@ internal sealed partial class RollDirector : IDisposable
             // The saves of one area keep their numbers up together.
             bool sameArea = entry.Roll.IsSave && _onShow is { Roll.IsSave: true } last && last.Context == entry.Context;
             if (!entry.Shown && !sameArea) _clearBoard();
-            _ = _dice.ShowRoll(entry.Roll, entry.Context, damage, settled: entry.Shown);
+            _ = _dice.ShowRoll(entry.Roll, entry.Context, damage, settled: entry.Shown, place: entry.Place);
         }
         (_onShow, entry.Shown) = (entry, true);
         await _dice.WaitForResultsAsync(_token());
         Reveal(entry);
+        if (first) RollLanded?.Invoke(entry.Roll, entry.Context);
     }
 
     /// <summary>The dice an area has rolled since the last action began, each with its action.</summary>

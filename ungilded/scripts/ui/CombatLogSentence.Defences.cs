@@ -1,4 +1,6 @@
+using System;
 using System.Text.RegularExpressions;
+using Ungilded.Combat;
 
 namespace Ungilded.UI;
 
@@ -24,6 +26,7 @@ public sealed partial class CombatLogSentence
 
     private static string WithoutDefences(string text)
     {
+        if (text.StartsWith(CombatJournalRows.LearnedPrefix, StringComparison.Ordinal)) return text;
         text = DefenceValue.Replace(DefenceNote.Replace(text, ""), "");
         text = DefenceWord.Replace(DefenceClause.Replace(text, ""), "");
         return DegreeWords.InText(DegreeEnd.Replace(text, end => " " + DegreeWords.Short(end.Groups["degree"].Value, attack: false)));
@@ -37,17 +40,17 @@ public sealed partial class CombatLogSentence
         : CheckRoll($"{save.Groups["who"].Value}: {save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
             int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value) with { IsSave = true, DcMasked = true };
 
-    /// <summary>A creature's save against an ability: its roll, then the damage that follows on the same line.</summary>
+    /// <summary>A creature's save against an ability: its result, then the damage that follows on the same line.</summary>
     private bool RolledSave(string text, CombatRoll? named)
     {
         if (SaveRoll.Match(text) is not { Success: true } save || _format.Name(save.Groups["who"].Value) == null) return false;
         string who = save.Groups["who"].Value;
         var line = Line(who);
         line.Saved = true;
-        Say(line.Units, who, "rolls");
+        Say(line.Units, who);
         var roll = CheckRoll($"{save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
             int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value);
-        line.Units.Add(RollUnit(named == null ? roll : roll with { Modifiers = named.Modifiers, Breakdown = named.Breakdown }));
+        line.Units.Add(ResultUnit((named == null ? roll : roll with { Modifiers = named.Modifiers, Breakdown = named.Breakdown }) with { IsSave = true }));
         return true;
     }
 }

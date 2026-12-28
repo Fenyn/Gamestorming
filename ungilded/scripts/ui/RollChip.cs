@@ -26,7 +26,7 @@ public static class RollChip
         Number(on, text, center, UiColors.Text with { A = alpha });
     }
 
-    private static float TextWidth(Control on, string text) => Bold(on).GetStringSize(text, HorizontalAlignment.Left, -1, FontSize).X;
+    public static float TextWidth(Control on, string text) => Bold(on).GetStringSize(text, HorizontalAlignment.Left, -1, FontSize).X;
 
     private static Font Bold(Control on) => on.GetThemeFont("font", "CombatLogCaption");
 }

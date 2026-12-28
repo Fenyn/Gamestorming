@@ -6,6 +6,7 @@ namespace Ungilded.UI;
 public partial class CombatLogTip : PanelContainer
 {
     [Export] public GridContainer Parts { get; set; } = null!;
+    [Export] public Control Rule { get; set; } = null!;
     [Export] public Label SumValue { get; set; } = null!;
     [Export] public Label SumLabel { get; set; } = null!;
     [Export] public LabelSettings ValueStyle { get; set; } = null!;
@@ -26,6 +27,8 @@ public partial class CombatLogTip : PanelContainer
         }
         (SumValue.Text, SumLabel.Text) = tip.Rows[^1];
         SumValue.Modulate = sumColor;
+        SumValue.Visible = SumValue.Text.Length > 0;
+        Parts.Visible = Rule.Visible = tip.Rows.Count > 1;
         Visible = true;
         ResetSize();
         GlobalPosition = new Vector2(corner.X - Size.X, Mathf.Max(0, corner.Y - Size.Y)).Round();

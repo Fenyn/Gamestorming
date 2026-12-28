@@ -28,13 +28,14 @@ font = ExtResource("2_body")
 font_size = 27
 font_color = Color(0.909804, 0.92549, 0.913725, 1)
 
-[node name="CombatLogTip" type="PanelContainer" node_paths=PackedStringArray("Parts", "SumValue", "SumLabel")]
+[node name="CombatLogTip" type="PanelContainer" node_paths=PackedStringArray("Parts", "Rule", "SumValue", "SumLabel")]
 visible = false
 z_index = 5
 mouse_filter = 2
 theme_override_styles/panel = SubResource("box")
 script = ExtResource("1")
 Parts = NodePath("Col/Parts")
+Rule = NodePath("Col/Rule")
 SumValue = NodePath("Col/Sum/Value")
 SumLabel = NodePath("Col/Sum/Label")
 ValueStyle = SubResource("value")

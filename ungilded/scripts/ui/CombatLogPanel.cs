@@ -21,15 +21,13 @@ public partial class CombatLogPanel : Control
     [Export] public int CompactActions { get; set; } = 3;
     [Export] public float CompactMaxHeight { get; set; } = 420f;
 
-    /// <summary>Opacity of the shown actions in the closed log, newest first.</summary>
-    [Export] public float[] AgeOpacity { get; set; } = { 1f };
-
-    /// <summary>Pixels between actions in the closed and in the opened log.</summary>
-    [Export] public int CompactGap { get; set; } = 16;
-    [Export] public int HistoryGap { get; set; } = 8;
-
     /// <summary>Pixels between the log's text and an open breakdown.</summary>
     [Export] public float TipGap { get; set; } = 60f;
+
+    /// <summary>The rule between two actions, and the pixels between it and the action under it.</summary>
+    [Export] public Color RuleInk { get; set; } = Colors.White;
+    [Export] public float RuleHeight { get; set; } = 2f;
+    [Export] public float RuleGap { get; set; } = 6f;
 
     private static readonly Regex MoveLine = new(@"^.+ (strides|crawls|steps) (\d+ ft|to \(\d+, \d+\))$", RegexOptions.IgnoreCase);
 
@@ -73,6 +71,8 @@ public partial class CombatLogPanel : Control
         _latest = GetNode<Button>("%Latest");
         _tip = GetNode<CombatLogTip>("%Tip");
         _latest.Pressed += JumpToLatest;
+        _entries.SortChildren += _entries.QueueRedraw;
+        _entries.Draw += DrawRules;
         _shell.GuiInput += input =>
         {
             if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }) return;
@@ -208,19 +208,34 @@ public partial class CombatLogPanel : Control
                 full = shown == CompactActions || (shown > 0 && height > CompactMaxHeight);
                 recent = !full;
             }
-            row.Visible = Expanded || recent;
-            row.Modulate = Colors.White with { A = Expanded || !recent || AgeOpacity.Length == 0 ? 1f : AgeOpacity[Mathf.Min(shown, AgeOpacity.Length - 1)] };
+            row.Visible = Expanded || recent || row == _trayRow;
             if (recent) shown++;
         }
+        Node? above = null;
+        foreach (var child in _entries.GetChildren())
+        {
+            if (child is not CanvasItem { Visible: true }) continue;
+            // A heading already sets its turn apart.
+            if (child is CombatLogEntryView entry) entry.Ruled = above is CombatLogEntryView;
+            above = child;
+        }
+        _entries.QueueRedraw();
         _shell.Visible = shown > 0 || (Expanded && _headings.Count > 0);
         if (_tipOwner is { Visible: false }) HideTip();
+    }
+
+    private void DrawRules()
+    {
+        foreach (var row in _rows)
+            if (row.Visible && row.Ruled)
+                _entries.DrawRect(new Rect2(0, row.Position.Y - RuleGap - RuleHeight, _entries.Size.X, RuleHeight), RuleInk);
     }
 
     public override void _Process(double delta)
     {
         if (_settle <= 0) return;
-        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0 : Mathf.Min(_entries.GetCombinedMinimumSize().Y, CompactMaxHeight));
-        if (_follow) _scroll.ScrollVertical = (int)_scroll.GetVScrollBar().MaxValue;
+        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0 : _trayRow != null ? TrayBox() : Mathf.Min(_entries.GetCombinedMinimumSize().Y, CompactMaxHeight));
+        if (_follow) _scroll.ScrollVertical = (int)(_scroll.GetVScrollBar().MaxValue - (_trayRow == null ? 0 : _scroll.GetVScrollBar().Page + TrayLift));
         _settle--;
         RefreshFollowing();
     }
@@ -247,6 +262,7 @@ public partial class CombatLogPanel : Control
 
     public void ClearLog()
     {
+        CloseTray();
         foreach (var child in _entries.GetChildren()) { _entries.RemoveChild(child); child.QueueFree(); }
         _rows.Clear();
         _headings.Clear();
@@ -264,10 +280,10 @@ public partial class CombatLogPanel : Control
         HideTip();
         _shell.SizeFlagsVertical = _scroll.SizeFlagsVertical = expanded ? SizeFlags.ExpandFill : SizeFlags.ShrinkBegin;
         _scroll.VerticalScrollMode = expanded ? ScrollContainer.ScrollMode.Auto : ScrollContainer.ScrollMode.ShowNever;
-        _entries.AddThemeConstantOverride("separation", expanded ? HistoryGap : CompactGap);
         foreach (var heading in _headings) heading.Visible = expanded;
         foreach (var row in _rows) row.Render(_format, expanded);
         RefreshRows();
+        if (TrayRow != null) _box = Settled();
         JumpToLatest();
     }
 

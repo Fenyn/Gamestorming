@@ -20,14 +20,12 @@ public partial class DiceRollPanel
         _tween = NewTween();
         Audio.SoundBoard.Instance?.Play("dice");
         var sum = _modifiers.Of(roll);
-        _die.Begin(roll, sum.Joins);
+        _die.Begin(roll, RollModifiers.Joins(sum));
         SetResultAlpha(0);
-        // The roller stands on the left, except that a save is rolled by its target.
-        var roller = roll.IsSave && _to.Visible ? _to : _from;
-        _modifiers.Begin(sum, _die, roller == _from);
+        _modifiers.Begin(sum, _die, RollerLeft(roll));
         _tween.TweenMethod(Callable.From<float>(time =>
         {
-            _die.ShowAt(time, GetGlobalRect(), roller.GetGlobalRect().GetCenter().X);
+            _die.ShowAt(time, GetGlobalRect(), StartX(roll));
             _modifiers.Follow();
             SetResultAlpha(_die.Leaving);
         }), 0f, _die.Seconds, _die.Seconds);
@@ -38,6 +36,12 @@ public partial class DiceRollPanel
         }));
     }
 
+    /// <summary>The roller stands on the left, except that a save is rolled by its target.</summary>
+    protected virtual bool RollerLeft(CombatRoll roll) => !(roll.IsSave && _to.Visible);
+
+    /// <summary>Where on screen the die comes in.</summary>
+    protected virtual float StartX(CombatRoll roll) => (RollerLeft(roll) ? _from : _to).GetGlobalRect().GetCenter().X;
+
     private void RollDamageDice(Pending roll)
     {
         // The dice belong to the one who acts, also when the target rolled a save.
@@ -47,7 +51,7 @@ public partial class DiceRollPanel
         _tween.TweenMethod(Callable.From<float>(time =>
         {
             _dice.ShowAt(time);
-            _damage.Modulate = _damage.Modulate with { A = _dice.Leaving };
+            SetDamageAlpha(_dice.Leaving);
         }), 0f, _dice.Seconds, _dice.Seconds);
         _tween.TweenCallback(Callable.From(() =>
         {
@@ -58,7 +62,7 @@ public partial class DiceRollPanel
         }));
     }
 
-    private void BuildShort()
+    protected virtual void BuildShort()
     {
         var tween = _tween = NewTween();
         SetResultAlpha(0);
@@ -84,20 +88,25 @@ public partial class DiceRollPanel
     private void EndHold()
     {
         _tween = null;
-        if (_pinned) _resting = true;
+        if (StaysUp) _resting = true;
         else FadeAway();
     }
 
-    private void FadeAway()
+    /// <summary>True keeps the row up past its hold.</summary>
+    protected virtual bool StaysUp => _pinned;
+
+    protected void FadeAway()
     {
         _resting = false;
         _fading = true;
         _tween?.Kill();
         _tween = NewTween();
-        _tween.TweenProperty(this, "modulate:a", 0f, FadeSeconds);
+        BuildFade(_tween);
         _tween.TweenCallback(Callable.From(Finish));
         if (_hold == HoldKind.Paused) _tween.Pause();
     }
+
+    protected virtual void BuildFade(Tween tween) => tween.TweenProperty(this, "modulate:a", 0f, FadeSeconds);
 
     private void Finish()
     {
@@ -106,7 +115,7 @@ public partial class DiceRollPanel
         _phase = Phase.Idle;
         _fading = false;
         ResultShowing = false;
-        Visible = false;
+        PutAway();
         _tween = null;
     }
 }

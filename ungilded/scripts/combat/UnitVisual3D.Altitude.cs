@@ -143,6 +143,7 @@ public partial class UnitVisual3D
     {
         if (_character != null) RefreshLying();
         StandClear();
+        StepAside((float)delta);
         if (_lift == null || _walking || _dead || _character == null) return;
         bool sinks = _character.AltitudeFeet < 0 && _lift.AltitudeFeet >= 0;
         _sinkWait = sinks ? _sinkWait + delta : 0;

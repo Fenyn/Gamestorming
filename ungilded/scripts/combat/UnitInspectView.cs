@@ -43,6 +43,12 @@ public sealed record UnitInspectView
     /// <summary>Character or creature level; 0 when unknown.</summary>
     public int Level { get; init; }
 
+    /// <summary>"Lv 5", or "Lv ?" for an enemy whose journal page is not complete. Empty draws nothing.</summary>
+    public string LevelText { get; init; } = "";
+
+    /// <summary>False while <see cref="LevelText"/> hides the level.</summary>
+    public bool LevelKnown { get; init; } = true;
+
     /// <summary>Class name for a hero ("Wizard"), empty for creatures.</summary>
     public string ClassName { get; init; } = "";
 

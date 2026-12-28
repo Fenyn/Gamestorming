@@ -33,12 +33,14 @@ public partial class HudGeometry : Node
     private readonly List<Rect2> _panelScratch = new();
 
     /// <summary>Fill <paramref name="panels"/> with the drawn HUD panels, in HUD pixels.</summary>
-    public void HudPanels(List<Rect2> panels)
+    /// <param name="boardCard">Count the target's card, which gives way to the others.</param>
+    public void HudPanels(List<Rect2> panels, bool boardCard = true)
     {
         panels.Clear();
         if (Encounter.Session == null) return;
-        foreach (var card in new[] { HeroCard, ActorCard, TargetCard })
+        foreach (var card in new[] { HeroCard, ActorCard })
             if (card.IsVisibleInTree()) panels.Add(card.GetGlobalRect());
+        if (boardCard && TargetCard.IsVisibleInTree() && TargetCard.Modulate.A > 0) panels.Add(TargetCard.GetGlobalRect());
         if (Log.IsVisibleInTree() && Log.ShownRect.HasArea()) panels.Add(Log.ShownRect);
         if (TurnBar.IsVisibleInTree()) panels.Add(TurnBar.ContentRect);
         if (ActionBar.MenuRect.HasArea()) panels.Add(ActionBar.MenuRect);
@@ -75,7 +77,7 @@ public partial class HudGeometry : Node
     /// null when it has no visible token or part of it is behind the camera.</summary>
     public Rect2? UnitScreenRect(ICharacter unit)
     {
-        if (!Board.Units.TryGetValue(unit.UniqueId, out var visual) || !visual.IsVisibleInTree()) return null;
+        if (Board.Units.Shown(unit.UniqueId) is not { } visual || !visual.IsVisibleInTree()) return null;
         var camera = CameraRig.Camera;
         var right = camera.GlobalBasis.X * (TeamRing.RadiusPerTile * unit.TileWidth);
         var feet = visual.GlobalPosition;

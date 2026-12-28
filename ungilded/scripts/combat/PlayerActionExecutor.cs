@@ -163,6 +163,13 @@ public sealed partial class PlayerActionExecutor
     public Forecast? GetSpellTargetPreview(ICharacter actor, string id, int variant, PF2eVec tile, PF2e.Vector2? point = null)
         => Query(() => _spells.GetTargetPreview(actor, id, variant, tile, point));
 
+    /// <summary>The forecasts for the chosen creatures of a cast at several, led by <paramref name="shown"/>'s.</summary>
+    public Forecast? GetSpellCreaturesPreview(ICharacter actor, string id, int variant, IReadOnlyList<ICharacter> creatures, ICharacter? shown)
+        => Query(() => _spells.GetCreaturesPreview(actor, id, variant, creatures, shown));
+
+    /// <summary>Forecasts are reused while one aim lasts; the controller drops them as the aim ends.</summary>
+    internal void ForgetPreviews() => _spells.ForgetPreviews();
+
     public Forecast? GetAbilityTargetPreview(ICharacter actor, string id, PF2eVec tile) => Query<Forecast?>(() =>
     {
         var plan = _skills.GetSkillTargets(actor, id);

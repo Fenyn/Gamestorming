@@ -9,13 +9,13 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Tutorial.Encounters;
 
 /// <summary>Encounter 3's round 3 (spec section 8, tutorial pacing pass): each hero's turn opens with
-/// the full menu, no target filter and no move lock. Gold tiles mark where the hero would flank a
+/// the full menu, no target filter and no move lock. White tiles mark where the hero would flank a
 /// living rat and refresh after every action. Every hero Strike is forced to hit, with dice chosen
 /// by its target, so the PDF table's outcome holds whatever order the player picks.</summary>
 internal sealed partial class Encounter3Script
 {
-    internal const string PlayerFreeTip = "Two rats are still up. The gold tiles flank them.";
-    internal const string FriendFreeTip = "Finish the last rat. The gold tile flanks it.";
+    internal const string PlayerFreeTip = "Two rats are still up. The white tiles flank them.";
+    internal const string FriendFreeTip = "Finish the last rat. The white tile flanks it.";
 
     /// <summary>The Player's Strike on Rat 5 leaves it low.</summary>
     private static readonly int[] PlayerRat5Dice = { 1 };

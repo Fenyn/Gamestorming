@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Ungilded.Combat;
+using Ungilded.Knowledge;
 
 namespace Ungilded.UI;
 
@@ -19,6 +20,9 @@ public partial class ForecastCard : Control
     [Export] public StringName DetailsAction { get; set; } = "forecast_details";
     [Export] public int MaxWarnings { get; set; } = 3;
 
+    /// <summary>Off where the target's card on the board carries the forecast: only the held details show here.</summary>
+    [Export] public bool CardShown { get; set; } = true;
+
     /// <summary>Gap between the card's top edge and the row hover above it.</summary>
     [Export] public float PopupGap { get; set; } = 8f;
 
@@ -27,6 +31,12 @@ public partial class ForecastCard : Control
 
     /// <summary>Follows the target's name when the cast affects more creatures: "+2".</summary>
     [Export] public string OthersFormat { get; set; } = " +{0}";
+
+    /// <summary>Joins the action and the first roll in the title of the details panel.</summary>
+    [Export] public string DetailsTitleFormat { get; set; } = "{0}: {1}";
+
+    /// <summary>What the player knows of the target, listed last in the details panel. Empty for a hero or a group.</summary>
+    public IReadOnlyList<JournalFact> TargetFacts { get; set; } = System.Array.Empty<JournalFact>();
 
     private Label _header = null!;
     private RollRow[] _rows = null!;
@@ -53,6 +63,7 @@ public partial class ForecastCard : Control
     public IEnumerable<string> DetailTitles => _detailLedgers.Select(l => l.TitleText);
 
     private readonly List<LedgerView> _detailLedgers = new();
+    private LedgerView? _factsLedger;
 
     /// <summary>The details panel's ledger columns: 1, or 2 when one column is too tall for the free space.
     /// It goes back to 1 each time the panel opens.</summary>
@@ -62,12 +73,12 @@ public partial class ForecastCard : Control
         set
         {
             _detailsColumn.Columns = value;
-            foreach (var ledger in _detailLedgers) ledger.SetLineWidth(value > 1 ? NarrowLedgerWidth : WideLedgerWidth, wrap: value > 1);
+            foreach (var ledger in _factsLedger != null ? _detailLedgers.Append(_factsLedger) : _detailLedgers) ledger.SetLineWidth(value > 1 ? NarrowLedgerWidth : WideLedgerWidth, wrap: value > 1);
             _detailsPanel.Size = Vector2.Zero;
         }
     }
 
-    /// <summary>Global x range the row hover stays inside, set by the host to keep it off the target card.</summary>
+    /// <summary>Global x range the row hover stays inside, set by the host to keep it off the combat log.</summary>
     public (float Left, float Right)? PopupBounds { get; set; }
 
     /// <summary>Global rectangle the details column is placed in: its left and bottom edges anchor the column.
@@ -83,6 +94,8 @@ public partial class ForecastCard : Control
         _hoverLedger = GetNode<LedgerView>("%HoverLedger");
         _detailsPanel = GetNode<Control>("%DetailsPanel");
         _detailsColumn = GetNode<GridContainer>("%DetailsColumn");
+        _cardPanel.Visible = CardShown;
+        if (!CardShown) CustomMinimumSize = Vector2.Zero;
         foreach (var row in _rows)
         {
             row.Hovered += OnRowHovered;
@@ -143,7 +156,11 @@ public partial class ForecastCard : Control
             bool held = DetailsHeld();
             if (held != _detailsPanel.Visible) SetDetails(held);
         }
-        _cardPanel.Size = _cardPanel.GetCombinedMinimumSize();
+        if (CardShown)
+        {
+            _cardPanel.Size = _cardPanel.GetCombinedMinimumSize();
+            CustomMinimumSize = CustomMinimumSize with { Y = _cardPanel.Size.Y };
+        }
         PlaceHover();
         PlaceDetails();
     }
@@ -156,10 +173,18 @@ public partial class ForecastCard : Control
         if (!_detailsPanel.Visible) return;
         ForecastNodes.Clear(_detailsColumn);
         _detailLedgers.Clear();
+        _factsLedger = null;
         _detailsColumn.Columns = 1;
         _detailsPanel.Size = Vector2.Zero;
         foreach (var roll in _forecast!.Rolls) Ledger().RenderRoll(roll, withNote: false);
         if (_forecast.Result is { } result) Ledger().RenderResult(result, _forecast.Deciding?.Ledger.Side ?? RollSide.Check);
+        if (_detailLedgers.Count > 0) _detailLedgers[0].Retitle(string.Format(DetailsTitleFormat, _forecast.Action, _detailLedgers[0].TitleText));
+        if (TargetFacts.Count > 0)
+        {
+            _factsLedger = Ledger();
+            _detailLedgers.Remove(_factsLedger);
+            _factsLedger.RenderFacts(_forecast.Target, TargetFacts);
+        }
         PlaceDetails();
     }
 

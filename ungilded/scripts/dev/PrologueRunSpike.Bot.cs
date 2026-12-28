@@ -137,7 +137,7 @@ public partial class PrologueRunSpike
         if (!scene.IsPlayerTurn || scene.Controller is not { Busy: false } controller) return;
         if (controller.Mode == PlayerTurnMode.Moving)
         {
-            // The board with Move chosen: gold tiles alone on a guided move, the blue bands on a free one.
+            // The board with Move chosen: white tiles alone on a guided move, the blue bands on a free one.
             if (_runner.Hooks.MoveTiles is { Count: > 0 }) await Capture(GuidedMoveShot);
             else if (_freeMoveBegun)
             {
@@ -153,7 +153,7 @@ public partial class PrologueRunSpike
     private const string FreeMoveShot = "prologue_move_free.png";
     private bool _freeMoveBegun;
 
-    /// <summary>One order, as the restrictions allow it: Move then the gold tile, the allowed skill,
+    /// <summary>One order, as the restrictions allow it: Move then the white tile, the allowed skill,
     /// bomb or Strike on the one allowed target, else End Turn. With no restriction the bot ends the turn.</summary>
     private bool Act(CombatScene scene, PlayerTurnController controller)
     {
@@ -191,7 +191,7 @@ public partial class PrologueRunSpike
                     .OrderBy(t => t.x).ThenBy(t => t.y).Cast<PF2eVec?>().FirstOrDefault();
                 if (wrong is { } tile)
                 {
-                    // The undimmed Stride tip lets a click off the gold tiles reach the board, and
+                    // The undimmed Stride tip lets a click off the white tiles reach the board, and
                     // the move filter refuses it with the wrong-tile tip.
                     if (scene.TileScreenPoint(tile) is { } point)
                         _wrongTilePassed = _director.Popup.StepShowing && !_director.Popup.CutoutContains(point)
@@ -278,10 +278,9 @@ public partial class PrologueRunSpike
     /// cutout with no hover, while the rat is hovered, and after the hover leaves.</summary>
     private async Task CheckHeldPreview(CombatScene scene)
     {
-        var card = scene.CommandBar.Decision.Card;
+        Control card = scene.TargetCard;
         await Frames(2);
         _previewHeld = PreviewInCutout(card);
-        GD.Print($"[PrologueRun] e1_05 preview:{card.TooltipText.Replace('\n', ' ')}");
         if (scene.Session!.Team2.FirstOrDefault(c => c.Health?.IsAlive == true) is { } rat)
         {
             scene.HoverTile(rat.GridPosition);

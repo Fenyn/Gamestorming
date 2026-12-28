@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+; The chance beside a creature's HP bar when a cast affects more creatures than there is room for tags.
+
+[sub_resource type="StyleBoxFlat" id="box"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.070588, 0.094118, 0.129412, 0.94)
+
+[node name="ChanceChip" type="Label"]
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+theme_override_styles/normal = SubResource("box")

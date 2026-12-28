@@ -5,14 +5,14 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>
-/// The FFT instruction pill at the top centre and the button-hint row along the bottom edge.
+/// The FFT instruction pill at the top centre and the button hints along the bottom edge.
 /// Renders a <see cref="CommandPrompt"/> and nothing else; the scene decides when to show it.
 /// </summary>
 public partial class CommandPromptView : Control
 {
     [Export] public Control Pill { get; set; } = null!;
     [Export] public Label Instruction { get; set; } = null!;
-    [Export] public HBoxContainer Hints { get; set; } = null!;
+    [Export] public HFlowContainer Hints { get; set; } = null!;
 
     public string InstructionText => Instruction.Text;
     public bool PillShown => Pill.Visible;
@@ -42,6 +42,7 @@ public partial class CommandPromptView : Control
         foreach (var hint in prompt.Hints) AddHint(hint);
     }
 
+    /// <summary>A keycap and its label share a box, so a row never breaks between them.</summary>
     private void AddHint(KeyHint hint)
     {
         _hintLabels.Add(hint.Label);
@@ -53,7 +54,10 @@ public partial class CommandPromptView : Control
             ThemeTypeVariation = ThemeNames.HintKeycapLabel,
             MouseFilter = MouseFilterEnum.Ignore,
         });
-        Hints.AddChild(keycap);
-        Hints.AddChild(new Label { Text = hint.Label, ThemeTypeVariation = ThemeNames.HintRowLabel, MouseFilter = MouseFilterEnum.Ignore });
+        var pair = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+        pair.AddThemeConstantOverride("separation", Hints.GetThemeConstant("h_separation"));
+        pair.AddChild(keycap);
+        pair.AddChild(new Label { Text = hint.Label, ThemeTypeVariation = ThemeNames.HintRowLabel, MouseFilter = MouseFilterEnum.Ignore });
+        Hints.AddChild(pair);
     }
 }

@@ -12,14 +12,13 @@ using Ungilded.UI;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// The live forecast card. The harness fight runs with an empty journal. Each case aims an action through the
-/// live controller, hovers its target and checks the card the decision slot draws: the headline chance against
+/// The live forecast. The harness fight runs with an empty journal. Each case aims an action through the
+/// live controller, hovers its target and checks what the board card and the details draw: the headline chance against
 /// Core's own preview, bands that add to 100, the Sneak gate product, the per-degree effects, the HP ghosts on
-/// the target card and the token's world bar, the "Details" key hint, the row hover and the held details panel
-/// (on screen, clear of the acting hero, the target, the cards and the timeline) and a card whose top edge stays
-/// put. Cases: masked Strike, Strike, Strike with MAP and cover, Trip, Fear, Underhanded Assault, a bomb, a spell
+/// the target card and the token's world bar, the "Details" key hint and the held details panel
+/// (on screen, clear of the acting hero, the target, the cards and the timeline). Cases: masked Strike, Strike, Strike with MAP and cover, Trip, Fear, Underhanded Assault, a bomb, a spell
 /// attack, a heal on the ally and an area spell. Rendered with UNGILDED_SHOT_DIRECTORY set, it also saves each
-/// case at rest, with the row hover, the result hover and the details panel, plus the Strike at 1600x900.
+/// case at rest and with the details panel, plus the Strike at 1600x900.
 /// </summary>
 public partial class ForecastSpike : SpikeBase
 {
@@ -41,7 +40,6 @@ public partial class ForecastSpike : SpikeBase
 
     private string _directory = "";
     private Forecast? _lastForecast;
-    private Rect2? _cardHome;
     private readonly List<string> _counts = new();
 
     private bool Capturing => !Headless && _directory.Length > 0;
@@ -82,6 +80,11 @@ public partial class ForecastSpike : SpikeBase
         var exec = session.PlayerActions;
         try
         {
+            if (OS.GetEnvironment("UNGILDED_FORECAST_ONLY") == "corner")
+            {
+                await CornerLook(scene);
+                return;
+            }
             Check("the hero can stand next to the rat", exec.Query(() => ForecastHarness.PlaceForStrike(scene, hero, ally, rat)));
             await StrikeCase(scene, hero, rat, "4_masked_strike", masked: true);
             ForecastHarness.RevealAll(scene.Journal, rat);
@@ -112,15 +115,12 @@ public partial class ForecastSpike : SpikeBase
     {
         var window = GetWindow();
         var size = window.Size;
-        var home = _cardHome;
-        _cardHome = null;
         window.Size = SmallWindow;
         await WaitSeconds(SettleSeconds);
         try { await run(); }
         finally
         {
             window.Size = size;
-            _cardHome = home;
             await WaitSeconds(SettleSeconds);
         }
     }

@@ -1,0 +1,250 @@
+[gd_scene load_steps=8 format=3]
+
+; The target's card on the board. With an action aimed: name and chance, outcome and critical, HP with the loss, warnings.
+; With none: name and level, HP, the four defences and what else is known. BoardCardPresenter places it. The Unused box
+; holds the parts of a unit card this one does not draw.
+
+[ext_resource type="Script" path="res://scripts/ui/UnitInspectPanel.cs" id="1_uip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pip_row.tscn" id="2_pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal_facts_grid.tscn" id="3_facts"]
+[ext_resource type="Script" path="res://scripts/ui/HpGhost.cs" id="4_ghost"]
+[ext_resource type="Script" path="res://scripts/ui/ActionGlyph.cs" id="5_glyph"]
+[ext_resource type="Script" path="res://scripts/ui/board/BoardCardRows.cs" id="6_rows"]
+[ext_resource type="StyleBox" path="res://scenes/ui/board/board_panel.tres" id="8_panel"]
+
+[node name="BoardTargetCard" type="PanelContainer"]
+custom_minimum_size = Vector2(320, 0)
+offset_right = 320.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("8_panel")
+script = ExtResource("1_uip")
+HpFormat = "{0}"
+HpTiers = false
+
+[node name="BoardCardRows" type="Node" parent="." node_paths=PackedStringArray("Card", "NameLabel", "LevelSlot", "Chance", "Figures", "Outcome", "Crit", "HpBar", "Warnings", "Known", "WideFacts")]
+unique_name_in_owner = true
+script = ExtResource("6_rows")
+Card = NodePath("..")
+NameLabel = NodePath("../Col/NameRow/NameLabel")
+LevelSlot = NodePath("../Col/NameRow/LevelSlot")
+Chance = NodePath("../Col/NameRow/Chance")
+Figures = NodePath("../Col/Figures")
+Outcome = NodePath("../Col/Figures/Outcome")
+Crit = NodePath("../Col/Figures/Crit")
+HpBar = NodePath("../Col/StatRow/HpBar")
+Warnings = NodePath("../Col/Warnings")
+Known = NodePath("../Col/Known")
+WideFacts = NodePath("../Col/Known/KnowledgeWide")
+Panel = ExtResource("8_panel")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="NameRow" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Badge" type="PanelContainer" parent="Col/NameRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"LetterBadge"
+
+[node name="BadgeLabel" type="Label" parent="Col/NameRow/Badge"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LetterBadgeLabel"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Col/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"CardName"
+text_overrun_behavior = 3
+
+[node name="LevelSlot" type="HBoxContainer" parent="Col/NameRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LevelLabel" type="Label" parent="Col/NameRow/LevelSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="Chance" type="Label" parent="Col/NameRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+theme_override_colors/font_color = Color(0.956863, 0.956863, 0.933333, 1)
+theme_override_font_sizes/font_size = 45
+
+[node name="Figures" type="HBoxContainer" parent="Col"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Outcome" type="Label" parent="Col/Figures"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="Crit" type="Label" parent="Col/Figures"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+theme_override_colors/font_color = Color(1, 0.180392, 0.180392, 1)
+
+[node name="StatRow" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HpBar" type="ProgressBar" parent="Col/StatRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"HpBarHigh"
+show_percentage = false
+
+[node name="HpGhost" type="Control" parent="Col/StatRow/HpBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_ghost")
+LossBands = true
+
+[node name="HpLabel" type="Label" parent="Col/StatRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="Warnings" type="Label" parent="Col"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+text_overrun_behavior = 3
+
+[node name="Known" type="VBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ShieldLabel" type="Label" parent="Col/Known"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="AcLabel" type="Label" parent="Col/Known"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="KnowledgeGrid" parent="Col/Known" instance=ExtResource("3_facts")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 8
+columns = 4
+Stacked = true
+
+[node name="KnowledgeWide" parent="Col/Known" instance=ExtResource("3_facts")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+columns = 1
+KnownOnly = true
+
+[node name="HiddenCallout" type="Label" parent="Col/Known"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"TutorialCallout"
+
+[node name="SharingLabel" type="Label" parent="Col/Known"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"ChipLabel"
+
+[node name="ConditionsLabel" type="Label" parent="Col/Known"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"ChipLabel"
+
+[node name="Unused" type="HBoxContainer" parent="Col"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Accent" type="ColorRect" parent="Col/Unused"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PortraitFrame" type="PanelContainer" parent="Col/Unused"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Col/Unused/PortraitFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ClassLabel" type="Label" parent="Col/Unused"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActionPips" parent="Col/Unused" instance=ExtResource("2_pips")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReactionSlot" type="Control" parent="Col/Unused"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Reaction" type="Control" parent="Col/Unused/ReactionSlot"]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_glyph")

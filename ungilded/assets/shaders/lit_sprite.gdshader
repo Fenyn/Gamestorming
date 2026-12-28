@@ -424,8 +424,14 @@ void fragment() {
 	float struck_fill = smoothstep(0.5, 0.85, struck.a);
 	ALBEDO = tex.rgb * tint * (1.0 - struck.a * struck_fill);
 	EMISSION = struck.rgb * struck.a * (0.35 * struck_fill + 0.9 * dot(tex.rgb, vec3(0.3, 0.55, 0.15)));
+	// SeeThroughSprite.cs compiles this file a second time with SEE_THROUGH defined. ALPHA starts as the
+	// instance's own opacity.
+	#ifdef SEE_THROUGH
+	ALPHA *= tex.a * COLOR.a;
+	#else
 	ALPHA = tex.a * COLOR.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	#endif
 	for (int i = 0; i < unlit_count; i++) {
 		if (distance(tex.rgb, unlit_colours[i]) < 0.004) {
 			ALBEDO = vec3(0.0);

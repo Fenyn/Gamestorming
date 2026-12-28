@@ -7,7 +7,7 @@ namespace Ungilded.Combat;
 /// <summary>Keeps the reaction prompt beside the creature that set it off, every frame, with the
 /// pointer at it. The box never covers the reactor and keeps off the HUD panels and the
 /// roll banner where it can. With the creature off screen the box sits beside the reactor;
-/// with neither on screen it docks at the bottom centre, above the roll panel.</summary>
+/// with neither on screen it docks at the bottom centre.</summary>
 public partial class ReactionPromptPlacement : Node
 {
     [Export] public ReactionPromptPanel Prompt { get; set; } = null!;
@@ -18,6 +18,9 @@ public partial class ReactionPromptPlacement : Node
     [Export] public HudGeometry Geometry { get; set; } = null!;
     [Export] public HudSelection Selection { get; set; } = null!;
     [Export] public CombatBoard Board { get; set; } = null!;
+
+    /// <summary>Pixels under a docked prompt, from the bottom of the screen.</summary>
+    [Export] public float DockRise { get; set; } = 160f;
 
     private readonly List<Rect2> _panels = new();
     private readonly List<Rect2> _keepOff = new();
@@ -41,10 +44,10 @@ public partial class ReactionPromptPlacement : Node
         ReactorRect = source != null ? reactor : null;
         if (trigger is not { } bounds)
         {
-            Prompt.DockBottom(Dice.GetGlobalRect());
+            Prompt.DockBottom(new Rect2(screen.Position.X, screen.End.Y - DockRise, screen.Size.X, DockRise));
             return;
         }
-        Geometry.HudPanels(_panels);
+        Geometry.HudPanels(_panels, boardCard: false);
         if (HeroFaces.IsVisibleInTree()) _panels.Add(HeroFaces.GetGlobalRect());
         if (Dice.IsVisibleInTree()) _panels.Add(Dice.GetGlobalRect());
         _keepOff.Clear();

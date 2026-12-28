@@ -15,6 +15,7 @@ script = ExtResource("1_slot")
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+CardShown = false
 
 [node name="HintRow" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

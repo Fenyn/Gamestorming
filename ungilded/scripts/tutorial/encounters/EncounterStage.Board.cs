@@ -6,7 +6,7 @@ using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Tutorial.Encounters;
 
-/// <summary>The board queries the scripts place gold tiles and scripted moves with.</summary>
+/// <summary>The board queries the scripts place white tiles and scripted moves with.</summary>
 internal sealed partial class EncounterStage
 {
     /// <summary>Free orthogonal neighbours of <paramref name="target"/> the actor reaches with one Stride.</summary>

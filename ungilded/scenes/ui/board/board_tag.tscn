@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3]
+
+; One creature of several a cast affects: its letter or name and the chance, then the HP bar. The width follows the words.
+
+[ext_resource type="Script" path="res://scripts/ui/board/BoardTag.cs" id="1_tag"]
+[ext_resource type="Script" path="res://scripts/ui/HpGhost.cs" id="3_ghost"]
+[ext_resource type="StyleBox" path="res://scenes/ui/board/board_panel.tres" id="4_panel"]
+
+[node name="BoardTag" type="Panel" node_paths=PackedStringArray("NameLabel", "Chance", "Result", "Hp", "Ghost")]
+offset_right = 110.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("1_tag")
+NameLabel = NodePath("Row/Name")
+Chance = NodePath("Row/Chance")
+Result = NodePath("Row/Result")
+Hp = NodePath("Hp")
+Ghost = NodePath("Hp/Ghost")
+Box = ExtResource("4_panel")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 9.0
+offset_top = 4.0
+offset_right = -9.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="Chance" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+theme_override_colors/font_color = Color(0.956863, 0.956863, 0.933333, 1)
+theme_override_font_sizes/font_size = 27
+
+[node name="Result" type="Label" parent="Row"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+
+[node name="Hp" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 9.0
+offset_top = 35.0
+offset_right = -9.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_type_variation = &"HpBarHigh"
+show_percentage = false
+
+[node name="Ghost" type="Control" parent="Hp"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_ghost")
+LossBands = true

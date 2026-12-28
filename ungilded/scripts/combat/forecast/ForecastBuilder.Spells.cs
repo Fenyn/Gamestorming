@@ -88,7 +88,8 @@ internal static partial class ForecastBuilder
         int likely = bands == null || bands.Failure >= bands.CritFailure ? 1 : 0;
         string? effect = perDegree[likely]?.Full ?? perDegree[1 - likely]?.Full;
         return new ResultBlock(failure?.Min, failure?.Max, parts, perDegree, damaging ? null : effect, $"{save.SaveName} save",
-            damaging ? DamageCaption : EffectCaption, LabelStrip: hasEffect, save.DamageFormula ?? "");
+            damaging ? DamageCaption : EffectCaption, LabelStrip: hasEffect, save.DamageFormula ?? "")
+            { Type = damaging ? SpellType(spell, variant) : "" };
     }
 
     /// <summary>A spell that rolls nothing: its healing or its damage as a range, and the HP bars' change.</summary>
@@ -111,10 +112,14 @@ internal static partial class ForecastBuilder
         var parts = new[] { new ResultPart(caption, formula.ToString() + (bonus > 0 ? $"+{bonus}" : "")) };
         return forecast with
         {
-            Result = new ResultBlock(range.Min, range.Max, parts, null, null, spell.ActionName, caption, false, formula.ToString()),
+            Result = new ResultBlock(range.Min, range.Max, parts, null, null, spell.ActionName, caption, false, formula.ToString())
+                { Type = healing ? "" : SpellType(spell, variant) },
             Hp = HpChangeOf(actor, target, range, healing),
         };
     }
+
+    private static string SpellType(SpellCastAction spell, SpellCostVariant? variant)
+        => TypeName(variant?.DamageTypeOverride ?? spell.Spell.DamageType);
 
     /// <summary>The target's save degrees by zone, crit failure first.</summary>
     private static IReadOnlyList<string> SaveDegreeWords => new[] { "Crit fail", "Failure", "Success", "Crit success" };

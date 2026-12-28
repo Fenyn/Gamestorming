@@ -88,8 +88,9 @@ internal static partial class ForecastBuilder
         };
     }
 
-    /// <summary>The forecast for one creature of several, with the count of the others.</summary>
-    public static Forecast WithOthers(Forecast forecast, int others) => forecast with { OtherTargets = Math.Max(0, others) };
+    /// <summary>The forecast at <paramref name="shown"/> with every creature's own behind it.</summary>
+    public static Forecast Group(IReadOnlyList<Forecast> each, int shown)
+        => each.Count < 2 ? each[shown] : each[shown] with { OtherTargets = each.Count - 1, Targets = each };
 
     private static RollStep AttackStep(ICharacter actor, ICharacter target, AttackPreviewData data, RollStep? gate, int row,
         List<Warning> warnings)

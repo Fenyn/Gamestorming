@@ -17,7 +17,7 @@ namespace Ungilded.Tutorial.Encounters;
 internal sealed class Encounter1Script : EncounterScript
 {
 	internal const string FriendHoldsBack = "The Friend holds back.";
-	internal const string WrongTile = "Click one of the gold tiles to move adjacent to the rat.";
+	internal const string WrongTile = "Click one of the white tiles to move adjacent to the rat.";
 	internal const string ActionsTip = "You get 3 actions each turn. Stride and Strike cost 1 action each.";
 	internal const string PreviewTip = "A total that meets or beats the rat's AC deals the Damage shown. The rat's AC is unknown yet, "
 		+ "so the preview shows ? for it.";
@@ -67,8 +67,8 @@ internal sealed class Encounter1Script : EncounterScript
 		S.Release(gate);
 		await S.Rule("e1_01_actions", TutorialFocus.ActionPips(player), ActionsTip, "3 actions");
 
-		// One tip covers the Move entry and the gold tiles for the whole move. The menu closes once
-		// Move is picked, so the cutout then holds the gold tiles alone.
+		// One tip covers the Move entry and the white tiles for the whole move. The menu closes once
+		// Move is picked, so the cutout then holds the white tiles alone.
 		S.MoveTo(S.FreeNeighbours(player, _rat), WrongTile);
 		S.Allow("Move");
 		var moveFocus = (TutorialFocus.Command("Move") + TutorialFocus.GuideTiles

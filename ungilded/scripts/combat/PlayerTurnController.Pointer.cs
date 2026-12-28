@@ -68,8 +68,11 @@ public sealed partial class PlayerTurnController
                 HoverSquares(pos);
                 break;
 
-            case PlayerTurnMode.SelectingSpellTarget:
             case PlayerTurnMode.SelectingSpellTargets:
+                PreviewPicks(pos);
+                break;
+
+            case PlayerTurnMode.SelectingSpellTarget:
                 AttackPreviewChanged?.Invoke(pos.HasValue
                     ? _exec.GetSpellTargetPreview(_current, _pendingSpellId, _pendingVariant, pos.Value) : null);
                 break;
@@ -109,6 +112,16 @@ public sealed partial class PlayerTurnController
                 }
                 break;
         }
+    }
+
+    /// <summary>Forecast a cast at several against the creatures picked so far and the one under the pointer.</summary>
+    private void PreviewPicks(PF2eVec? pos)
+    {
+        var hovered = pos is { } at && _spellTiles.Contains(at) && _exec.GetSpellTargetAt(at, _aimed) is { } found
+            && found.Health?.IsAlive == true ? found : null;
+        var creatures = new List<PF2e.Core.ICharacter>(_selectedSpellTargets);
+        if (hovered != null && !creatures.Contains(hovered)) creatures.Add(hovered);
+        AttackPreviewChanged?.Invoke(_exec.GetSpellCreaturesPreview(_current!, _pendingSpellId, _pendingVariant, creatures, hovered));
     }
 
     /// <summary>The Strike forecast against <paramref name="target"/> while Strike aims and it is a
@@ -192,6 +205,7 @@ public sealed partial class PlayerTurnController
                     SpellTargetsChanged?.Invoke(_selectedSpellTargets.Count, _spellTargetLimit);
                     if (_selectedSpellTargets.Count == _spellTargetLimit)
                         ConfirmSpellTargets();
+                    else PreviewPicks(pos);
                 }
                 break;
 

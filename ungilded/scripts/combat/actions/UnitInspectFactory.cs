@@ -109,6 +109,8 @@ internal static class UnitInspectFactory
         int hp = shownHp ?? c.Health?.CurrentHP ?? 0;
         int maxHp = c.Health?.MaxHP ?? 0;
         int ac = StatsCalculator.CalculateAC(c);
+        int level = isCreature ? c.CreatureStats!.Level : c.Stats?.Level ?? 0;
+        bool levelKnown = BestiaryGate.Complete(knowledge, c);
 
         return new UnitInspectView
         {
@@ -118,7 +120,9 @@ internal static class UnitInspectFactory
             Hp = hp,
             MaxHp = maxHp,
             Ac = ac,
-            Level = isCreature ? c.CreatureStats!.Level : c.Stats?.Level ?? 0,
+            Level = level,
+            LevelText = isCreature || level > 0 ? CreatureFacts.LevelText(level, levelKnown) : "",
+            LevelKnown = levelKnown,
             ClassName = isCreature ? "" : c.Stats?.CharacterClass?.ClassName ?? "",
             HeroId = isCreature ? "" : c.Id,
             Reaction = ActiveCharacterView.ReactionOf(c),

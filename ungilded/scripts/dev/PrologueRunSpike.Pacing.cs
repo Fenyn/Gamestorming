@@ -103,7 +103,7 @@ public partial class PrologueRunSpike
 
     // ---------------------------------------------------------------- Observers
 
-    /// <summary>At a round 3 tip: the menu is whole, no target filter, and the gold tiles lock nothing.</summary>
+    /// <summary>At a round 3 tip: the menu is whole, no target filter, and the white tiles lock nothing.</summary>
     private void NoteGuidedTurnStart(CombatScene? scene, string id)
     {
         if (id is not ("e3_20_free" or "e3_24_free") || scene == null) return;

@@ -16,6 +16,15 @@ public partial class HpGhost : Control
     /// <summary>Alpha of the stripes over a possible gain.</summary>
     [Export] public float GainHatchAlpha { get; set; } = 0.75f;
 
+    /// <summary>Draw a loss as plain bands: the HP some outcomes remove dimmed, the HP all of them remove bright.</summary>
+    [Export] public bool LossBands { get; set; }
+
+    /// <summary>How much of the empty bar shows through the HP only some outcomes remove, with <see cref="LossBands"/>.</summary>
+    [Export] public float UncertainDim { get; set; } = 0.45f;
+
+    /// <summary>The HP every outcome removes, with <see cref="LossBands"/>.</summary>
+    [Export] public Color LostColor { get; set; } = new(0.956863f, 0.956863f, 0.933333f);
+
     private int _hp, _maxHp, _min, _max;
     private bool _healing;
 
@@ -46,6 +55,12 @@ public partial class HpGhost : Control
             return;
         }
         float nowLoss = X(_hp), certainLoss = X(_hp - _min), possibleLoss = X(_hp - _max);
+        if (LossBands)
+        {
+            if (certainLoss > possibleLoss) DrawRect(new Rect2(possibleLoss, 0, certainLoss - possibleLoss, bar.Size.Y), UiColors.Inset with { A = UncertainDim });
+            if (nowLoss > certainLoss) DrawRect(new Rect2(certainLoss, 0, nowLoss - certainLoss, bar.Size.Y), LostColor);
+            return;
+        }
         if (nowLoss > certainLoss) DrawRect(new Rect2(certainLoss, 0, nowLoss - certainLoss, bar.Size.Y), UiColors.Inset);
         if (certainLoss > possibleLoss) Hatch(new Rect2(possibleLoss, 0, certainLoss - possibleLoss, bar.Size.Y), UiColors.Inset);
     }

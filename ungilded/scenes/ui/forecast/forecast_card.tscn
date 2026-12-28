@@ -5,15 +5,14 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/forecast/ledger.tscn" id="4_ledger"]
 [ext_resource type="Resource" path="res://scenes/ui/forecast/forecast_palette.tres" id="5_pal"]
 
-; The root keeps the height of a two-roll card (header + two rows), so the panel's top edge stays put when a
-; one-roll forecast replaces a two-roll one. The panel itself is as tall as its rows.
+; The root is as tall as the panel, so the card sits on what is under it and grows upwards with a second roll.
 
 [node name="ForecastCard" type="Control"]
-custom_minimum_size = Vector2(560, 146)
+custom_minimum_size = Vector2(560, 94)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 560.0
-offset_bottom = 146.0
+offset_bottom = 94.0
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("1_card")

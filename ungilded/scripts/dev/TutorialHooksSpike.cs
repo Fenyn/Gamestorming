@@ -20,7 +20,7 @@ namespace Ungilded.Dev;
 /// board, fixed tiles): command and move restriction, forced dice and <see cref="TutorialHooks.D20For"/>,
 /// auto-pass, scripted enemy turns, the stride gate, forced reveal order with the card's ??? rows,
 /// an HP threshold, and a party wipe followed by a restart. Initiative is rolled, so each check
-/// runs on whichever turn it needs. Rendered, it saves the board with gold tiles and a disabled
+/// runs on whichever turn it needs. Rendered, it saves the board with white tiles and a disabled
 /// command to <see cref="ShotPath"/>.
 /// </summary>
 public partial class TutorialHooksSpike : SpikeBase
@@ -29,7 +29,7 @@ public partial class TutorialHooksSpike : SpikeBase
     [Export(PropertyHint.Range, "1,10,1")] public int StartLevel { get; set; } = 2;
     [Export] public int CombatSeed { get; set; } = 1337;
     /// <summary>Rats start left of the heroes: the command menu opens to the hero's right, so the
-    /// gold tiles stay clear of it in the capture.</summary>
+    /// white tiles stay clear of it in the capture.</summary>
     [Export] public Vector2I HeroTile { get; set; } = new(8, 6);
     [Export] public Vector2I FriendTile { get; set; } = new(9, 6);
     [Export] public Vector2I RatATile { get; set; } = new(4, 6);
@@ -42,7 +42,7 @@ public partial class TutorialHooksSpike : SpikeBase
     [Export] public float PollSeconds { get; set; } = 0.1f;
 
     private const string FriendLine = "The Friend holds back.";
-    private const string MoveHint = "Click a gold tile.";
+    private const string MoveHint = "Click a white tile.";
     private const string Callout = "Some details are unknown.";
 
     private readonly TutorialHooks _hooks = new();
@@ -242,7 +242,7 @@ public partial class TutorialHooksSpike : SpikeBase
         Check("restricted: the Move hotkey still works", moveKey && controller.Mode == PlayerTurnMode.Moving);
         controller.Cancel();
 
-        // As Encounter 1 does: the gold tiles are the far rat's free orthogonal neighbours in range.
+        // As Encounter 1 does: the white tiles are the far rat's free orthogonal neighbours in range.
         var reachable = exec.GetReachableTiles(_hero);
         var gold = session.Team2.Where(r => r.Health.IsAlive)
             .OrderByDescending(r => Chebyshev(r.GridPosition, _hero.GridPosition))
@@ -256,7 +256,7 @@ public partial class TutorialHooksSpike : SpikeBase
         var goal = gold[0];
 
         _hooks.RestrictMoveTo(gold, MoveHint);
-        Check($"the board shows {gold.Length} gold tiles", _scene.GuideTileCount == gold.Length);
+        Check($"the board shows {gold.Length} white tiles", _scene.GuideTileCount == gold.Length);
         Check($"the forecast slot shows the move hint ('{bar.Decision.HintText}')", bar.Decision.HintText == MoveHint);
         if (!Headless && ShotPath.Length > 0)
         {
@@ -276,7 +276,7 @@ public partial class TutorialHooksSpike : SpikeBase
             _hero.GridPosition.Equals(goal) && _hero.Actions.TotalActionsRemaining == actions - 1);
         _hooks.ClearMoveRestriction();
         _hooks.ClearCommandRestriction();
-        Check("the gold tiles clear", _scene.GuideTileCount == 0);
+        Check("the white tiles clear", _scene.GuideTileCount == 0);
 
         var target = session.Team2.First(r => r.Health.IsAlive && Chebyshev(r.GridPosition, goal) == 1);
         await StrikeHitThenMiss(session, controller, target);

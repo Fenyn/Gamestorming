@@ -300,6 +300,7 @@ public sealed partial class PlayerTurnController
 
     private void ClearTransient()
     {
+        _exec.ForgetPreviews();
         _featDestinationChoice?.TrySetResult(null);
         _featTargetChoice?.TrySetResult(null!);
         _featDestinationChoice = null;

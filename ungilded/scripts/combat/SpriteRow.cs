@@ -22,6 +22,8 @@ public partial class SpriteRow : Sprite3D
     /// among the rows is nearer than this, and a wall is not.</summary>
     private const float SharedDepth = 0.9f;
 
+    private readonly SeeThroughSprite _seeThrough;
+
     public ShaderMaterial? Lit { get; }
     public ShaderMaterial? Outline { get; }
 
@@ -32,6 +34,7 @@ public partial class SpriteRow : Sprite3D
         PixelSprite.Configure(this);
         Billboard = leader.Billboard;
         MaterialOverride = Lit = (ShaderMaterial?)lit?.Duplicate();
+        _seeThrough = new SeeThroughSprite(this);
         MaterialOverlay = Outline = (ShaderMaterial?)outline?.Duplicate();
         Outline?.SetShaderParameter("depth_bias", SharedDepth);
         Outline?.SetShaderParameter("hover_behind_hidden", true);
@@ -44,6 +47,7 @@ public partial class SpriteRow : Sprite3D
     {
         Layers = leader.Layers;
         VisibilityRangeBegin = leader.VisibilityRangeBegin;
+        _seeThrough.Set(leader.Transparency);
         PixelSize = leader.PixelSize;
         FlipH = leader.FlipH;
         Offset = leader.Offset;

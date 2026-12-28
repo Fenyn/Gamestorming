@@ -17,14 +17,17 @@ internal static partial class ForecastBuilder
         if (string.IsNullOrEmpty(data.DamageFormula)) return null;
         var parts = new List<ResultPart>();
         if (!string.IsNullOrEmpty(data.DamageDice))
-            parts.Add(new(data.WeaponName, $"{data.DamageDice} {data.DamageType.ToString().ToLowerInvariant()}"));
+            parts.Add(new(data.WeaponName, $"{data.DamageDice} {TypeName(data.DamageType)}"));
         parts.AddRange(ForecastDamage.Parts(actor, target, data).Select(p => new ResultPart(p.Label, p.Amount)));
         var hit = DamageRange(actor, target, data);
         parts.Add(new(RangeLabel, ForecastText.Range(hit.Min, hit.Max)));
         var crit = DefencesKnown(actor, target) ? data.CritDamageAfterDefences : data.CritDamage;
         if (!crit.IsEmpty) parts.Add(new(CritLabel, ForecastText.Range(crit.Min, crit.Max)));
-        return new ResultBlock(hit.Min, hit.Max, parts, null, null, DamageCaption, DamageCaption, LabelStrip: false, data.DamageFormula ?? "");
+        return new ResultBlock(hit.Min, hit.Max, parts, null, null, DamageCaption, DamageCaption, LabelStrip: false, data.DamageFormula ?? "")
+            { Type = TypeName(data.DamageType) };
     }
+
+    private static string TypeName(DamageType type) => type.ToString().ToLowerInvariant();
 
     /// <summary>A plain hit's damage, after the target's defences when the bestiary knows them.</summary>
     private static DamageRange DamageRange(ICharacter actor, ICharacter target, AttackPreviewData data)
@@ -115,7 +118,7 @@ internal static partial class ForecastBuilder
 
     private static string MapHover(int value) => $"The multiple attack penalty for this attack is {value}.";
 
-    private const string ImmuneLabel = "Immune";
+    internal const string ImmuneLabel = "Immune";
     private const string RangeLabel = "Range";
     private const string CritLabel = "Crit";
     private const string MoreMark = "+";

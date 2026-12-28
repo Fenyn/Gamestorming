@@ -4,7 +4,7 @@ using Godot;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Name plates for the target, the reactor and the creature that set the reaction off; a letter
+/// A name plate for the reactor; a letter
 /// badge on every living enemy, so the board matches the log ("Goblin B") while the timeline numbers
 /// change each turn. Each frame, plates and HP plates step aside so none covers another.
 /// </summary>
@@ -41,9 +41,9 @@ public partial class BoardPlates : Node
         foreach (var (id, visual) in Board.Units)
         {
             bool target = id == Selection.PlayerTargetId || id == Selection.ActionTargetId;
-            // FFT style: the crystal, the card and the timeline mark the actor, so only a target, a
-            // reactor or the trigger of an open reaction prompt carries its name over the board.
-            bool plate = target || id == Selection.ReactorId || Selection.PromptOpen && id == Selection.ReactionSourceId;
+            // FFT style: the crystal, the card and the timeline mark the actor, and the board card or tag
+            // names a target or the trigger of a reaction prompt, so only a reactor carries its name over the board.
+            bool plate = id == Selection.ReactorId;
             // The enemy letter rides with the timeline number beside the HP bar ("3C"); the separate
             // badge shows only when the unit has no number (off the timeline).
             bool badge = visual.Character.TeamId != 1 && visual.Character.Health?.IsAlive == true
@@ -66,7 +66,7 @@ public partial class BoardPlates : Node
         foreach (var visual in Board.Units.Values)
         {
             var bar = visual.HpPlate;
-            if (!visual.Ridden && bar.IsVisibleInTree() && !camera.IsPositionBehind(bar.GlobalPosition))
+            if (!visual.Ridden && !bar.Muted && bar.IsVisibleInTree() && !camera.IsPositionBehind(bar.GlobalPosition))
                 _hpPlates.Add((ZoomScale.Depth(camera, bar.GlobalPosition), bar));
             if (visual.Carrier is { } mount) _carrying[bar] = mount.HpPlate;
             if (visual.Plate.PlateVisible) _visiblePlates.Add(visual.Plate);

@@ -20,7 +20,7 @@ namespace Ungilded.Dev;
 /// <summary>
 /// Plays the whole parked Tutorial (tutorial.tscn) after the title: advances every narration page,
 /// dialogue line and popup, and plays each hero turn by following the tutorial's restrictions (the
-/// allowed command, the gold tiles, the one allowed target), as a player would. Encounter 4's first
+/// allowed command, the white tiles, the one allowed target), as a player would. Encounter 4's first
 /// attempt is forced to a wipe; the retry runs both heroes on AI with high d20s for the party and
 /// low ones for the enemies. Checks every scripted beat of the four encounters, the threshold and
 /// victory lines, the Defeat and fresh Prepare, and the return to the title. Rendered, it saves
@@ -282,7 +282,7 @@ public partial class PrologueRunSpike : SpikeBase
         string[] e1Expected = { "e1_01_actions", "e1_02_move", PrologueEncounterRunner.WrongTileTip, "e1_04_strike",
             "e1_05_preview", "e1_06_map", "e1_07_end_turn", "e1_08_flee", "e1_08_reaction" };
         Check($"E1 tips run in order, one tip for the whole Stride ({string.Join(", ", e1)})", e1.SequenceEqual(e1Expected));
-        Check("E1: the Stride tip lets a click on a tile off the gold set through to the board, and the wrong-tile tip shows",
+        Check("E1: the Stride tip lets a click on a tile off the white set through to the board, and the wrong-tile tip shows",
             _wrongTilePassed && e1.Contains(PrologueEncounterRunner.WrongTileTip));
         var undimmed = UndimmedTips.Where(id => tips.Any(t => t.Id == id)).ToArray();
         var dimWrong = tips.Where(t => UndimmedTips.Contains(t.Id) == t.Dimmed).ToArray();

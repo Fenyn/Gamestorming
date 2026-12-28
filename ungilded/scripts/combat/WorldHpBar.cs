@@ -288,6 +288,28 @@ public partial class WorldHpBar : Node3D
 
     public bool TempShown => _tempFill.Visible;
 
+    /// <summary>The number and the bar are off because a tag beside the creature shows both. The plate's own
+    /// <see cref="Node3D.Visible"/> stays with the rules that own it.</summary>
+    public bool Muted
+    {
+        get => _muted;
+        set
+        {
+            if (value == _muted) return;
+            _muted = value;
+            foreach (var part in Parts) UnitVisual3D.Draw(part, !value);
+        }
+    }
+
+    private bool _muted;
+
+    public void SetTransparency(float transparency)
+    {
+        foreach (var part in Parts) part.Transparency = transparency;
+    }
+
+    private GeometryInstance3D[] Parts => new GeometryInstance3D[] { _bg, _fill, _tempFill, _number, _ghostSolid, _ghostHatch };
+
     private static StandardMaterial3D BarMaterial(Color color) => new()
     {
         ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,

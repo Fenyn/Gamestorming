@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+; The action the tags belong to, right of the hero card.
+
+[ext_resource type="Script" path="res://scripts/ui/board/AreaActionPanel.cs" id="1_panel"]
+
+[node name="AreaActionPanel" type="PanelContainer" node_paths=PackedStringArray("Action", "Roll", "Outcome", "Type")]
+custom_minimum_size = Vector2(334, 72)
+offset_right = 334.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_type_variation = &"UnitCard"
+script = ExtResource("1_panel")
+Action = NodePath("Col/Top/Action")
+Roll = NodePath("Col/Bottom/Roll")
+Outcome = NodePath("Col/Top/Outcome")
+Type = NodePath("Col/Bottom/Type")
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Top" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Action" type="Label" parent="Col/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+text_overrun_behavior = 3
+
+[node name="Outcome" type="Label" parent="Col/Top"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"EmphasisLabel"
+
+[node name="Bottom" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Roll" type="Label" parent="Col/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Type" type="Label" parent="Col/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HintLabel"

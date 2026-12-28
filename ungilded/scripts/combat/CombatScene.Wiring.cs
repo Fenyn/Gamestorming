@@ -31,7 +31,7 @@ public partial class CombatScene
         var controller = _controller;
         _session.CombatantRemoved += character =>
         {
-            _board.Units.Remove(character.UniqueId);
+            _board.Units.Retire(character.UniqueId);
             _projector.ForgetUnit(character);
             _presenter.RetireUnit(character);
             _projector.RefreshBarVisibility();

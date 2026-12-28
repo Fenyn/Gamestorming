@@ -39,6 +39,14 @@ public partial class UnitInspectPanel : PanelContainer
     /// gave cards on one band different heights.</summary>
     [Export] public bool ShowConditions { get; set; } = true;
 
+    /// <summary>How the HP line prints "6/8".</summary>
+    [Export] public string HpFormat { get; set; } = "HP {0}";
+
+    /// <summary>The HP bar changes colour as HP falls.</summary>
+    [Export] public bool HpTiers { get; set; } = true;
+
+    private StringName _levelStyle = "";
+
     public string NameText => _nameLabel.Text;
 
     /// <summary>The enemy letter on the badge, empty when the badge is hidden.</summary>
@@ -84,8 +92,10 @@ public partial class UnitInspectPanel : PanelContainer
 
     /// <summary>Pulse the knowledge row whose label is <paramref name="field"/> ("Abilities"), with
     /// no change to its text. False when the card shows no such row.</summary>
-    public bool PulseKnowledgeRow(string field)
-        => Visible && FindRow(field) is { } row && row.Grid.Pulse(row.Index);
+    public bool PulseKnowledgeRow(string field) => Visible && FindRow(field) is { } row && row.Grid.Pulse(row.Index);
+
+    /// <summary>Light the back of that row once. False when the card shows no such row.</summary>
+    public bool FlashKnowledgeRow(string field, Color colour) => Visible && FindRow(field) is { } row && row.Grid.Flash(row.Index, colour);
 
     /// <summary>The grid that draws the row labelled <paramref name="label"/>, and its index there.</summary>
     private (JournalFactsGrid Grid, int Index)? FindRow(string label)
@@ -105,6 +115,7 @@ public partial class UnitInspectPanel : PanelContainer
         _portraitFrame = GetNode<PanelContainer>("%PortraitFrame");
         _portrait = GetNode<TextureRect>("%Portrait");
         _levelLabel = GetNode<Label>("%LevelLabel");
+        _levelStyle = _levelLabel.ThemeTypeVariation;
         _classLabel = GetNode<Label>("%ClassLabel");
         _actionPips = GetNode<PipRow>("%ActionPips");
         _reactionSlot = GetNode<Control>("%ReactionSlot");
@@ -159,8 +170,8 @@ public partial class UnitInspectPanel : PanelContainer
         var wideRows = view.KnowledgeRows.Where(r => r.Wide).ToArray();
         _knowledge.Visible = shortRows.Length > 0;
         _knowledge.Render(shortRows);
-        _knowledgeWide.Visible = wideRows.Length > 0;
         _knowledgeWide.Render(wideRows);
+        _knowledgeWide.Visible = _knowledgeWide.AnyShown;
         _shortTexts = shortRows.Select(r => r.Text).ToArray();
         _wideTexts = wideRows.Select(r => r.Text).ToArray();
         KnowledgeTexts = _shortTexts.Concat(_wideTexts).ToArray();
@@ -168,7 +179,8 @@ public partial class UnitInspectPanel : PanelContainer
         _callout.Visible = view.HiddenCallout.Length > 0 && view.KnowledgeRows.Any(r => !r.Known);
         _portrait.Texture = UnitPortraits.For(view.HeroId, view.SpriteFolder);
         _portraitFrame.ThemeTypeVariation = view.IsAlly ? ThemeNames.TurnChipAlly : ThemeNames.TurnChipEnemy;
-        _levelLabel.Text = view.Level > 0 ? $"Lv {view.Level}" : "";
+        _levelLabel.Text = view.LevelText;
+        _levelLabel.ThemeTypeVariation = view.LevelKnown ? _levelStyle : ThemeNames.HintLabel;
         _classLabel.Text = view.ClassName;
         _actionPips.Visible = view.MaxActions > 0;
         if (view.MaxActions > 0) _actionPips.SetActionEconomy(view.ActionsRemaining, view.MaxActions);
@@ -180,8 +192,8 @@ public partial class UnitInspectPanel : PanelContainer
         _hpBar.MaxValue = maxHp;
         _hpBar.Value = System.Math.Clamp(view.Hp, 0, maxHp);
         _hpBar.ThemeTypeVariation =
-            ThemeNames.HpBarFor(view.MaxHp > 0 ? (float)view.Hp / view.MaxHp : 0f);
-        _hpLabel.Text = view.HpText.Length > 0 ? $"HP {view.HpText}" : "";
+            HpTiers ? ThemeNames.HpBarFor(view.MaxHp > 0 ? (float)view.Hp / view.MaxHp : 0f) : ThemeNames.HpBarHigh;
+        _hpLabel.Text = view.HpText.Length > 0 ? string.Format(HpFormat, view.HpText) : "";
         if (view.TempHp > 0) _hpLabel.Text += $"  Temp {view.TempHp}";
         _hpLabel.Visible = view.HpText.Length > 0 && !Masked(view.HpText);
         _shieldLabel.Text = view.ShieldText;

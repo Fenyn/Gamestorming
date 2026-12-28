@@ -169,12 +169,12 @@ internal sealed class FightTips
         _s.Session.Run(() => flanks = FlankingRules.IsFlankingAttacker(rat, hero));
         var tile = !flanks && Actions(hero) >= FlankMoveActions ? FlankTile(hero, rat) : null;
         if (!flanks && tile == null || !Claim(FlankingId)) return false;
-        if (tile is { } gold) await ShowFlankTile(hero, rat, gold, $"{FlankTip} The gold tile flanks {name}.");
+        if (tile is { } gold) await ShowFlankTile(hero, rat, gold, $"{FlankTip} The white tile flanks {name}.");
         else await ShowInMenu(hero, FlankingId, TutorialFocus.Units(rat), $"{FlankTip} You flank {name} now.", "flank", "off-guard");
         return true;
     }
 
-    /// <summary>The rule beside the gold tile. The tile is a hint: every move stays open. It stays lit
+    /// <summary>The rule beside the white tile. The tile is a hint: every move stays open. It stays lit
     /// through the move order, also after a click closes the box.</summary>
     private async Task ShowFlankTile(ICharacter hero, ICharacter rat, PF2eVec tile, string text)
     {

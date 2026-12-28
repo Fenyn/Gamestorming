@@ -174,9 +174,19 @@ public partial class BillboardSpriteAnimator : Sprite3D
         if (MaterialOverride is not ShaderMaterial authored) return;
         _lit = (ShaderMaterial)authored.Duplicate();
         MaterialOverride = _lit;
+        _seeThrough = new SeeThroughSprite(this);
         RenderingServer.FramePreDraw += RefreshLighting;
         TreeExiting += () => RenderingServer.FramePreDraw -= RefreshLighting;
         RefreshLighting();
+    }
+
+    private SeeThroughSprite? _seeThrough;
+
+    /// <summary>Draw the body see-through; 0 draws it whole.</summary>
+    public void SetSeeThrough(float transparency)
+    {
+        if (_seeThrough != null) _seeThrough.Set(transparency);
+        else Transparency = transparency;
     }
 
     /// <summary>Fill the drawing with a colour for a spell's contact; alpha is the share, 0 for none.</summary>

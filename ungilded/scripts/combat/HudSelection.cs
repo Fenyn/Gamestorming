@@ -15,6 +15,15 @@ public partial class HudSelection : Node
     public int? PlayerTargetId { get; set; }
     public int? ActionTargetId { get; set; }
 
+    /// <summary>The one creature the shown forecast names, or null.</summary>
+    public int? PreviewTargetId { get; set; }
+
+    /// <summary>The target of the player's confirmed action, while it plays out.</summary>
+    public int? ResolvingTargetId { get; set; }
+
+    /// <summary>The aimed or resolving action affects several creatures, so no single one takes the target card.</summary>
+    public bool GroupAim { get; set; }
+
     /// <summary>The unit that may react while the reaction prompt is open.</summary>
     public int? ReactorId { get; set; }
 
@@ -41,6 +50,9 @@ public partial class HudSelection : Node
     {
         PlayerTargetId = null;
         ActionTargetId = null;
+        PreviewTargetId = null;
+        ResolvingTargetId = null;
+        GroupAim = false;
     }
 
     /// <summary>Back to the state a new encounter starts in. The intro flag belongs to the intro;

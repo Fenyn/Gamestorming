@@ -19,16 +19,16 @@ public enum FocusPart
     Command,
     /// <summary>One knowledge row on a creature's card.</summary>
     KnowledgeRow,
-    /// <summary>The d20 roll banner at the bottom centre.</summary>
+    /// <summary>The d20 roll in the combat log.</summary>
     RollBanner,
     /// <summary>The turn order down the left edge.</summary>
     Timeline,
     /// <summary>A unit's condition icons on the timeline.</summary>
     Condition,
     JournalButton,
-    /// <summary>The live move bands and the gold tiles.</summary>
+    /// <summary>The live move bands and the white tiles.</summary>
     MoveBand,
-    /// <summary>The live gold tiles a restricted move accepts.</summary>
+    /// <summary>The live white tiles a restricted move accepts.</summary>
     GuideTiles,
     /// <summary>A fixed set of board tiles.</summary>
     Tiles,

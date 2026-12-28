@@ -1,5 +1,6 @@
 using Godot;
 using Ungilded.Combat;
+using Ungilded.Knowledge;
 
 namespace Ungilded.UI;
 
@@ -90,6 +91,25 @@ public partial class LedgerView : VBoxContainer
             Line(words[zone], perDegree[zone]?.Full ?? NoEffect, perDegree[zone] != null ? Palette!.Value : Palette!.Dim);
     }
 
+    public void RenderFacts(string title, System.Collections.Generic.IReadOnlyList<JournalFact> facts)
+    {
+        Clear(title);
+        foreach (var fact in facts)
+        {
+            var (caption, value) = fact.Split();
+            var label = Line(caption, fact.Known ? JournalFact.BreakAtCommas(value) : CreatureFacts.Unknown, fact.Known ? Palette!.Value : Palette!.Dim);
+            if (!fact.Wide) continue;
+            label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            label.SizeFlagsStretchRatio = WideShare;
+            label.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        }
+    }
+
+    /// <summary>How much wider than its caption a long fact may run before it wraps.</summary>
+    [Export] public float WideShare { get; set; } = 3f;
+
+    public void Retitle(string title) => _title.Text = title;
+
     private void Clear(string title)
     {
         _title.Text = title;
@@ -97,7 +117,7 @@ public partial class LedgerView : VBoxContainer
         _captions.Clear();
     }
 
-    private void Line(string caption, string value, Color tone)
+    private Label Line(string caption, string value, Color tone)
     {
         var line = LineScene!.Instantiate<HBoxContainer>();
         _lines.AddChild(line);
@@ -108,6 +128,7 @@ public partial class LedgerView : VBoxContainer
         var label = line.GetNode<Label>("%Value");
         label.Text = value;
         label.AddThemeColorOverride("font_color", tone);
+        return label;
     }
 
     private void Note(string text)

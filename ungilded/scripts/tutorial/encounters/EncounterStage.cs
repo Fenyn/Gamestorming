@@ -192,7 +192,7 @@ internal sealed partial class EncounterStage
 
     public void MoveTo(IEnumerable<PF2eVec> tiles, string wrongTile) => Hooks.RestrictMoveTo(tiles, wrongTile);
 
-    /// <summary>Gold tiles that suggest a move and restrict nothing.</summary>
+    /// <summary>White tiles that suggest a move and restrict nothing.</summary>
     public void HintMoveTo(IEnumerable<PF2eVec> tiles) => Hooks.HintMoveTo(tiles);
 
     public void ClearMove() => Hooks.ClearMoveRestriction();

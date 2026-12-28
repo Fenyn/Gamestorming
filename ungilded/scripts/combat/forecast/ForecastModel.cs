@@ -78,7 +78,11 @@ public sealed record DegreeEffect(string Short, string Full);
 public sealed record ResultBlock(
     int? DamageMin, int? DamageMax, IReadOnlyList<ResultPart> Parts,
     IReadOnlyList<DegreeEffect?>? PerDegree, string? Effect, string LedgerTitle, string RestCaption, bool LabelStrip,
-    string Formula = "");
+    string Formula = "")
+{
+    /// <summary>The main damage's type ("fire"), empty when nothing is dealt.</summary>
+    public string Type { get; init; } = "";
+}
 
 /// <summary>The HP change the board's HP bars preview on <see cref="TargetId"/>: a loss of
 /// <see cref="Min"/> to <see cref="Max"/>, or a gain when <see cref="Healing"/>.</summary>
@@ -93,6 +97,9 @@ public sealed record Forecast(string Action, string Target, IReadOnlyList<RollSt
     /// <summary>The <see cref="PF2e.Core.ICharacter.UniqueId"/> of the creature the card names.</summary>
     public int TargetId { get; init; }
     public int OtherTargets { get; init; }
+
+    /// <summary>One forecast for each creature a cast at several affects, the shown one included; empty for a single target.</summary>
+    public IReadOnlyList<Forecast> Targets { get; init; } = System.Array.Empty<Forecast>();
     public HpChange? Hp { get; init; }
     public string? Hover { get; init; }
 

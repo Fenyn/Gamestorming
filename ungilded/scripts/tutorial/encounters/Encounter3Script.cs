@@ -25,7 +25,7 @@ internal sealed partial class Encounter3Script : EncounterScript
 {
     internal const string FlankingTip = "Allies on opposite sides of an enemy flank it. A flanked enemy is off-guard "
         + "to its flankers: -2 AC against their attacks.";
-    internal const string FlankStep = "Stride to the gold tile to flank the rat.";
+    internal const string FlankStep = "Stride to the white tile to flank the rat.";
     /// <summary>The start of the tip after the first flask lands.</summary>
     internal const string SplashTipStart = "The flask hit ";
     internal const string FlankedTip = "This rat is off-guard. Sneak Attack adds {0} to the Friend's Strikes against it.";

@@ -70,7 +70,7 @@ public partial class CombatScene
     {
         StopEncounter();
         _projector.Reset();
-        _board.Units.Clear();
+        _board.Units.Reset();
 
         _encounter.Release();
 

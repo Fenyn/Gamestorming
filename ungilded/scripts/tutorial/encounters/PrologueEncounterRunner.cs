@@ -289,7 +289,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         if (_fightHudShown) Scene.SetHudVisible(!_dialogue.IsShowing);
     }
 
-    /// <summary>A move to a tile off the gold set: a step tip on the gold tiles repeats the step's
+    /// <summary>A move to a tile off the white set: a step tip on the white tiles repeats the step's
     /// instruction until the move restriction changes.</summary>
     private async void ShowRefusal()
     {
@@ -299,7 +299,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
         var tiles = Hooks.MoveTiles;
         try
         {
-            // The box sits off the move bands, next to the gold tiles it points at.
+            // The box sits off the move bands, next to the white tiles it points at.
             using (stage.Step(WrongTileTip, (TutorialFocus.GuideTiles + TutorialFocus.MoveBand.AsContext()).Undimmed(), hint))
                 while (ReferenceEquals(Hooks.MoveTiles, tiles) && !stage.Finished) await stage.NextFrame();
         }

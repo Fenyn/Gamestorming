@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Ungilded.UI;
 using Godot;
@@ -6,8 +7,8 @@ using PF2e.Core;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// The FFT unit cards: the hero card bottom left, and the band on the centre axis with the attacker
-/// card bottom left, the target card bottom right and the roll panel between them.
+/// The FFT unit cards: the hero card and the attacker card bottom left, and the target card, which
+/// <see cref="BoardCardPresenter"/> places on the board beside its creature.
 /// </summary>
 public partial class UnitCardProjector : Node
 {
@@ -23,6 +24,9 @@ public partial class UnitCardProjector : Node
     /// <summary>The units the band's two cards show now, or null.</summary>
     public ICharacter? ActorCardUnit { get; private set; }
     public ICharacter? TargetCardUnit { get; private set; }
+
+    /// <summary>Raised after the band's two cards render.</summary>
+    public event System.Action? BandChanged;
 
     private CombatSession? Session => Encounter.Session;
 
@@ -67,10 +71,15 @@ public partial class UnitCardProjector : Node
         ActorCard.Render(ActorCardUnit != null && session != null ? InspectFor(session, ActorCardUnit) : null);
         int? targetId = Selection.PinnedCreature?.UniqueId ?? (reactor != null ? Selection.ReactionSourceId ?? actor?.UniqueId
             : band ? Selection.ActionTargetId ?? Selection.ReactorId
-            : Selection.PlayerTargetId ?? Selection.HoveredId ?? (ActionBar.Visible ? Selection.FocusedMember : null));
-        ICharacter? target = targetId is { } id && Board.Units.TryGetValue(id, out var unit) ? unit.Character : null;
+            : Selection.GroupAim ? null
+            : Selection.PreviewTargetId ?? Selection.PlayerTargetId ?? Selection.ResolvingTargetId ?? Selection.HoveredId
+                ?? (ActionBar.Visible ? Selection.FocusedMember : null));
+        // A creature the action killed keeps its card until the action has played out.
+        bool struck = band || targetId == Selection.ResolvingTargetId;
+        ICharacter? target = targetId is not { } id ? null : (struck ? Board.Units.Shown(id) : Board.Units.GetValueOrDefault(id))?.Character;
         TargetCardUnit = target != null && target != left && !Selection.Finished ? target : null;
         TargetCard.Render(TargetCardUnit != null && session != null ? InspectFor(session, TargetCardUnit) : null);
+        BandChanged?.Invoke();
     }
 
     public void ClearBand()
@@ -90,7 +99,7 @@ public partial class UnitCardProjector : Node
         return shown;
     }
 
-    /// <summary>The roll panel keeps one place. A forecast or a sub-menu that opens over it ends its hold.</summary>
+    /// <summary>A forecast or a sub-menu that opens over the roll in the log ends its hold.</summary>
     public void ClearRollPanel()
     {
         if (!Dice.Visible || !ActionBar.Visible) return;
@@ -107,7 +116,7 @@ public partial class UnitCardProjector : Node
         {
             Letter = session.Letters.LetterFor(character),
             BaseName = session.Letters.BaseNameFor(character),
-            SpriteFolder = (Board.Units.TryGetValue(character.UniqueId, out var token) ? token.ShapeFolder : null) ?? CombatBoard.EnemyFolderFor(session, character) ?? "",
+            SpriteFolder = Board.Units.Shown(character.UniqueId)?.ShapeFolder ?? CombatBoard.EnemyFolderFor(session, character) ?? "",
             SharingText = session.Grid.SharingWith(character) is { Count: > 0 } others ? $"Same square: {string.Join(", ", others.Select(o => o.Name))}" : "",
         });
         // The command menu's top row shows the commanded hero's actions and reaction.

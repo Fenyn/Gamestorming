@@ -143,8 +143,10 @@ public partial class UnitVisual3D : Node3D
         RefreshSelection();
     }
     public void SetFocused(bool focused) { _focused = focused; RefreshSelection(); }
-    private void RefreshSelection() => _sprite.SetHoverHighlight(OutlineShown,
-        ShownActive && _isHero ? UiColors.CharacterAccent(_character.Id) : UiColors.Accent);
+    private Color? _aimed;
+
+    /// <summary>Outline the body in <paramref name="color"/>, also through what stands in front, or null for none.</summary>
+    public void SetAimed(Color? color) { _aimed = color; RefreshSelection(); }
 
     /// <summary>See <see cref="BillboardSpriteAnimator.PlaySwing"/>.</summary>
     public bool PlaySwing() => _sprite.PlaySwing();

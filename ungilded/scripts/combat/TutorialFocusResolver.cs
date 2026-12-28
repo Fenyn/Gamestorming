@@ -30,6 +30,7 @@ public partial class TutorialFocusResolver : Node
     [Export] public HeroFaceStrip HeroFaces { get; set; } = null!;
 
     [Export] public UnitCardProjector Cards { get; set; } = null!;
+    [Export] public BoardCardPresenter BoardCards { get; set; } = null!;
     [Export] public TargetingPresenter Targeting { get; set; } = null!;
     [Export] public HudGeometry Geometry { get; set; } = null!;
     [Export] public HudSelection Selection { get; set; } = null!;
@@ -183,8 +184,7 @@ public partial class TutorialFocusResolver : Node
             case FocusPart.GuideTiles: AddTiles(quads, (session.Tutorial?.MoveTiles ?? TutorialBridge.NoTiles).ToArray()); break;
             case FocusPart.Tiles: AddTiles(quads, target.Tiles ?? TutorialBridge.NoTiles); break;
             case FocusPart.AttackPreview:
-                var preview = ActionBar.Decision.Card;
-                AddPart(quads, preview.IsVisibleInTree() ? preview : null);
+                foreach (var preview in BoardCards.ForecastParts()) AddPart(quads, preview);
                 break;
         }
     }

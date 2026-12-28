@@ -104,7 +104,7 @@ public partial class UnitVisual3D
         DrawBody(presence != TokenPresence.Swallowed);
         if (_shadow != null) _shadow.Visible = body && !Riding;
         _ring.Visible = body && !_walking && !_ringHidden;
-        _sprite.Transparency = presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
+        ShowSeeThrough();
         if (!_dead && _character.Health?.IsDead != true) _pick.SetPickable(presence is not (TokenPresence.Hidden or TokenPresence.Swallowed));
     }
 
@@ -197,11 +197,11 @@ public partial class UnitVisual3D
     /// was lit by keeps a link to it after it is freed.</summary>
     public static void Draw(GeometryInstance3D thing, bool drawn) => thing.VisibilityRangeBegin = drawn ? 0f : OutOfSight;
 
-    /// <summary>Hide the body from the cameras. Its children keep their light.</summary>
+    /// <summary>Hide the body from the cameras. Its children keep their light. A see-through body hides its lantern.</summary>
     private void DrawBody(bool drawn)
     {
         Draw(_sprite, drawn);
-        GetNode<HandLantern>("%Lantern").DrawBody(drawn);
+        GetNode<HandLantern>("%Lantern").DrawBody(drawn && _asideShare <= 0f);
     }
 
     /// <summary>Tint the body while the creature holds a polymorph form.</summary>

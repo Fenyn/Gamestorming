@@ -40,6 +40,9 @@ public partial class DecisionSlot : VBoxContainer
     /// <summary>The forecast card itself, with its rows, hover and details panels.</summary>
     public ForecastCard Forecast => _forecast;
 
+    /// <summary>The hint line with its buttons.</summary>
+    public Control HintRow => _hintRow;
+
     public string HintText => _hint.Text;
     public Button ConfirmTargetsButton => _confirmTargets;
     public Button ConfirmOrderButton => _confirmOrder;

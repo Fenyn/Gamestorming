@@ -89,7 +89,7 @@ public sealed partial class TutorialHooks
     /// <summary>Raised with the tile of a refused move click. No action is spent.</summary>
     public event Action<PF2eVec>? MoveRefused;
 
-    /// <summary>Only <paramref name="tiles"/> accept a move click. They show as gold tiles on the
+    /// <summary>Only <paramref name="tiles"/> accept a move click. They show as white tiles on the
     /// board; the move bands still draw for the rest.</summary>
     public void RestrictMoveTo(IEnumerable<PF2eVec> tiles, string hint)
     {
@@ -102,7 +102,7 @@ public sealed partial class TutorialHooks
     /// <summary>True when <see cref="MoveTiles"/> are only a suggestion: every tile accepts a move.</summary>
     public bool MoveTilesAreHint { get; private set; }
 
-    /// <summary>Show <paramref name="tiles"/> as gold tiles over the move bands without restricting
+    /// <summary>Show <paramref name="tiles"/> as white tiles over the move bands without restricting
     /// the move: every tile accepts a click, and no wrong-tile tip shows.</summary>
     public void HintMoveTo(IEnumerable<PF2eVec> tiles)
     {

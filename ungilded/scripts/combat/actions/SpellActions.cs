@@ -40,6 +40,33 @@ internal sealed class SpellActions
         _resolveSpell = resolveSpell;
     }
 
+    /// <summary>The last forecast at several creatures, reused while the same ones stay in the aim.</summary>
+    private Forecast? _forecast;
+    private string _forecastKey = "";
+    private ICharacter[] _forecastFor = Array.Empty<ICharacter>();
+
+    /// <summary>Drop the reused forecast: an aim ended or an action ran, so its numbers may be old.</summary>
+    internal void ForgetPreviews() => _forecast = null;
+
+    /// <summary>A forecast for each of <paramref name="targets"/>, led by the one for <paramref name="shown"/>.</summary>
+    internal Forecast? GetCreaturesPreview(ICharacter caster, string spellId, int variantIndex, IReadOnlyList<ICharacter> targets,
+        ICharacter? shown = null)
+    {
+        if (targets.Count == 0 || Find(caster, spellId) is not { } spell) return null;
+        var variant = ResolveVariant(caster, spell, variantIndex);
+        if (targets.Count == 1) return ForecastBuilder.Spell(caster, targets[0], spell, variant);
+        int lead = 0;
+        for (int i = 0; i < targets.Count; i++)
+            if (targets[i] == shown) lead = i;
+        string key = $"{caster.UniqueId}|{spellId}|{variantIndex}";
+        bool same = _forecast != null && key == _forecastKey && targets.SequenceEqual(_forecastFor);
+        if (same && _forecast!.TargetId == targets[lead].UniqueId) return _forecast;
+        var each = same ? _forecast!.Targets
+            : targets.Select(t => ForecastBuilder.Spell(caster, t, spell, variant)).ToArray();
+        (_forecastKey, _forecastFor) = (key, targets.ToArray());
+        return _forecast = ForecastBuilder.Group(each, lead);
+    }
+
     // ---------------------------------------------------------------- Queries
 
     /// <summary>Every castable spell / cost-variant for the action bar, with UI-facing text + gating.</summary>
@@ -122,10 +149,7 @@ internal sealed class SpellActions
     {
         var spell = Find(caster, spellId);
         if (spell == null || squares.Count == 0) return null;
-        var targets = SquaresResult(squares).AffectedCharacters;
-        if (targets.Count == 0) return null;
-        return ForecastBuilder.WithOthers(ForecastBuilder.Spell(caster, targets[0], spell, ResolveVariant(caster, spell, variantIndex)),
-            targets.Count - 1);
+        return GetCreaturesPreview(caster, spellId, variantIndex, SquaresResult(squares).AffectedCharacters);
     }
 
     private SpellCastAction? Find(ICharacter caster, string spellId)
@@ -242,7 +266,7 @@ internal sealed class SpellActions
     // ---------------------------------------------------------------- Commands
 
     /// <summary>The forecast for the creature on <paramref name="aim"/> (or the first one the area covers), with
-    /// the count of the other creatures the cast affects.</summary>
+    /// a forecast for every creature the cast affects.</summary>
     internal Forecast? GetTargetPreview(ICharacter caster, string spellId, int variantIndex, PF2eVec aim, PF2e.Vector2? point = null)
     {
         var plan = GetSpellTargets(caster, spellId, variantIndex);
@@ -256,9 +280,8 @@ internal sealed class SpellActions
             && KindOf(spell, ResolveVariant(caster, spell, variantIndex)) != TargetingKind.AreaAim) targets.Add(target);
         var living = targets.Where(t => t.Health?.IsAlive == true).ToList();
         if (living.Count == 0) return null;
-        var shown = living.FirstOrDefault(t => t.GridPosition.Equals(aim) || Shared.At(aim) == t) ?? living[0];
-        return ForecastBuilder.WithOthers(ForecastBuilder.Spell(caster, shown, spell, ResolveVariant(caster, spell, variantIndex)),
-            living.Count - 1);
+        var shown = living.FirstOrDefault(t => t.GridPosition.Equals(aim) || Shared.At(aim) == t);
+        return GetCreaturesPreview(caster, spellId, variantIndex, living, shown);
     }
 
     /// <summary>
@@ -416,6 +439,7 @@ internal sealed class SpellActions
             if (occ.Health?.IsDead == false && seen.Add(occ))
                 result.AffectedCharacters.Add(occ);
         GrantedActions.AddRiders(result, null);
+        if (spell is Ungilded.Rules.IEnemiesOnlyArea) Ungilded.Rules.ShatterMind.Spare(caster, result.AffectedCharacters);
         return result;
     }
 

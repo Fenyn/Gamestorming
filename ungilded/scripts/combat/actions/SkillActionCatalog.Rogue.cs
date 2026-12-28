@@ -18,7 +18,7 @@ internal static partial class SkillActionCatalog
             {
                 // Shared fighter actions already have targeting and execution metadata.
                 if (factory() is HaftStrikerStanceAction or HaftStrikeAction) continue;
-                yield return factory() is FanesFourberieAction or DrawPlayingCardAction or MasqueradeOfSeasonsAction or PoisonWeaponAction or ScoundrelsSurpriseAction ? new SkillActionDefinition
+                yield return factory() is PoisonWeaponAction or ScoundrelsSurpriseAction ? new SkillActionDefinition
                 { Id = factory().ActionId, GrantedOnly = true, Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self, Factory = factory,
                     NoTargetReason = _ => "No eligible equipment" } : RogueTargetAction(factory, true);
             }
@@ -27,7 +27,6 @@ internal static partial class SkillActionCatalog
         yield return ItemSelfAction(() => new DrawCarriedItemAction());
         yield return ItemSelfAction(() => new StowHeldItemAction());
         yield return ItemSelfAction(() => new SneakAction());
-        yield return ItemSelfAction(() => new ClearDazzlingDiversionAction());
         yield return ItemSelfAction(() => new ApplyPoisonAction());
     }
     private static SkillActionDefinition RogueTargetAction(Func<BaseAction> factory, bool granted, Func<ICharacter, bool>? show = null) => new()

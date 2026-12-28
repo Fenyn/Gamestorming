@@ -21,6 +21,12 @@ public class OpenContentHostTests
         foreach (string folder in new[] { "feats", "spells", "equipment" })
             foreach (string path in Directory.EnumerateFiles(Path.Combine(HostData.PacksRoot, folder), "*.json", SearchOption.AllDirectories))
                 (OpenContent.Allows(File.ReadAllText(path)) ? OpenEverywhere : ClosedSomewhere).Add($"{folder}/{Path.GetFileNameWithoutExtension(path)}");
+        foreach (string path in Directory.EnumerateFiles(Path.Combine(HostData.OwnEntries, "feats"), "*.json", SearchOption.AllDirectories))
+        {
+            Assert.That(JsonDocument.Parse(File.ReadAllText(path)).RootElement.GetProperty("system").GetProperty("publication").GetProperty("license").GetString(),
+                Is.EqualTo("ORC"), path);
+            OpenEverywhere.Add($"feats/{Path.GetFileNameWithoutExtension(path)}");
+        }
         Assert.That(ClosedSomewhere, Is.Not.Empty);
     }
 
@@ -54,10 +60,26 @@ public class OpenContentHostTests
     {
         var save = new FreeplayProgress { Heroes = ["elara", "player", "sera"], Party = ["elara", "player", "sera"] };
         save.Builds["elara"] = new() { HeroId = "elara", Weapon = "talwar", Picks = [new(2, FreeplayOptions.Class, "minor-magic")] };
+        save.Builds["hilde"] = new() { HeroId = "hilde", Weapon = "staff", Picks = [new(6, FreeplayOptions.Class, "eidolons-opportunity")] };
         FreeplaySaveRepair.Repair(save);
         FreeplayPickRepair.Repair(save);
-        Assert.That(save.Party, Does.Not.Contain("sera"));
+        Assert.That(save.Party, Does.Contain("sera"));
+        Assert.That(save.Builds["hilde"].Picks.Select(pick => pick.Option), Is.EqualTo(new[] { "eidolons-retort" }));
         Assert.That(save.Builds["elara"].Picks.Select(pick => pick.Option), Does.Not.Contain("minor-magic"));
         Assert.DoesNotThrow(() => PresetCharacters.BuildFreeplay(JsonSerializer.Deserialize<FreeplayBuild>(JsonSerializer.Serialize(save.Builds["elara"]))!, 3));
     }
+
+    [Test]
+    public void SaveRepairKeepsEverySpellAHeroCanStillHave() => Assert.Multiple(() =>
+    {
+        foreach (var hero in FreeplayRoster.All)
+            foreach (int level in new[] { 1, 5, 10 })
+            {
+                var spells = PresetCharacters.BuildFreeplay(new() { HeroId = hero.Id }, level).Spellcasting;
+                if (spells == null) continue;
+                Assert.That(spells.Cantrips.Concat(spells.LeveledSpells).Select(spell => spell.SpellId).Where(id => !FreeplaySpellbook.Exists(id)),
+                    Is.Empty, $"{hero.Id} {level}");
+            }
+        foreach (string id in new[] { "needle-darts", "admonishing-ray-rank-3" }) Assert.That(FreeplaySpellbook.Exists(id), Is.False, id);
+    });
 }

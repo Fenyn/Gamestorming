@@ -18,15 +18,6 @@ public static partial class ActionDetails
         }
         switch (option)
         {
-            case "command-undead":
-                fields.RemoveAll(field => field.Label is "Damage" or "Healing" or "1 action" or "2 actions" or "3 actions");
-                card = card with { ActionCost = null, RulesText = "", Description = "Replace a single-target Harm's effects with an attempt to command one undead creature. The spell's normal actions and slot cost still apply." };
-                Set("Actions", "1 or 2, as for single-target Harm");
-                Set("Targets", "One undead creature at least 3 levels below you");
-                Set("Defense", "Will save; an existing controller also saves and uses the better result.");
-                Set("Failure", "Controlled minion for 1 minute; 1 hour on a critical failure.");
-                Set("Critical success", "Unaffected and immune to Command Undead for 24 hours.");
-                break;
             case "versatile-font":
                 Set("Divine font", "Prepare Heal and Harm within the same daily font slot total, at your highest spell rank.");
                 break;
@@ -46,7 +37,7 @@ public static partial class ActionDetails
             case "reflexive-shield":
                 Set("Reflex saves", "Your raised shield's circumstance AC bonus also applies.");
                 Set("Shield Block", "You can block damage you take from a Reflex save, regardless of damage type."); break;
-            case "eidolons-opportunity": Set("Actor", "Your eidolon"); break;
+            case "eidolons-retort": Set("Actor", "Your eidolon"); break;
             case "directed-channel":
                 Set("Channel mode", "Choose a 30 ft emanation or an aimed 60 ft cone.");
                 break;
@@ -104,15 +95,6 @@ public static partial class ActionDetails
                 Set("Range", "Adjacent creature using the triggering magical ability");
                 Set("Sanctification", "The Strike gains your holy or unholy trait.");
                 Set("Allied save bonus", "+2 circumstance on a hit; +3 on a critical hit, against the triggering effect.");
-                break;
-            case "prayer-touched-weapon":
-                Set("Additional damage", "1d6 vitality; harms undead and creatures with void healing.");
-                Set("Duration", "All Strikes with the chosen weapon until your turn ends.");
-                break;
-            case "detonating-spell":
-                Set("Targets", "One creature; the spell must deal damage to it.");
-                Set("Splash", "Damage equal to the spell's rank to adjacent creatures, excluding the original target.");
-                Set("Damage type", "A type the spell dealt to its target.");
                 break;
             case "turn-undead":
                 // Preset Heal/Harm lack the dual-effect channel data required by these hooks.

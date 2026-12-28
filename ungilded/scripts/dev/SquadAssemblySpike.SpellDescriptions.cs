@@ -58,10 +58,7 @@ public partial class SquadAssemblySpike
                 MeaningfulDescription(card.Description) && (option.Id == "restorative-strike"
                     ? card.Description.Contains("heal yourself", StringComparison.OrdinalIgnoreCase) && card.ActionCost == 1
                         && Field(card, "Healing").Length > 0 && Field(card, "2 actions").Length == 0 && Field(card, "3 actions").Length == 0
-                    : option.Id == "command-undead"
-                        ? Field(card, "Defense").Contains("Will") && Field(card, "Failure").Contains("Controlled")
-                            && Field(card, "Healing").Length == 0 && Field(card, "Damage").Length == 0
-                        : card.Description == PresetSpells.Get(card.Id)!.Description)
+                    : card.Description == PresetSpells.Get(card.Id)!.Description)
                 && Field(card, "Relation").Length > 0));
         }
     }

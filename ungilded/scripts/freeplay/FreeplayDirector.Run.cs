@@ -43,12 +43,8 @@ public partial class FreeplayDirector
                 string status = Session.Progress.Unlocked.Contains(id) ? "Unlocked" : "This run only";
                 _assembly.AddChoice(_middle, option.Name, status, "", false, group, () => Guard(() =>
                 {
-                    if (id == "minor-magic") ShowMinorMagicSelection(draft.HeroId, null,
-                        choice => { Session.Choose(id, choice); Save(); ShowRun(); }, ShowRun);
-                    else if (id == "elemental-evolution") ShowEvolutionSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
-                        damage => { Session.Choose(id, null, damage); Save(); ShowRun(); }, ShowRun);
-                    else if (FreeplayFaithSelections.RequiresChoice(id)) ShowFaithFeatSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
-                        id, draft.Level, false, choice => { Session.Choose(id, null, null, choice); Save(); ShowRun(); }, ShowRun);
+                    if (FreeplayFaithSelections.RequiresChoice(id)) ShowFaithFeatSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
+                        id, draft.Level, false, choice => { Session.Choose(id, choice); Save(); ShowRun(); }, ShowRun);
                     else { Session.Choose(id); Save(); ShowRun(); }
                 }), option.Description);
             }
@@ -133,8 +129,6 @@ public partial class FreeplayDirector
                     idle || !PF2e.Utilities.DisguiseRules.HasKit(h));
             if (FreeplayEmblazon.HasFeat(h))
                 Button(card.Actions, "Emblazon", () => ShowEmblazon(h.Id), "Mark a weapon or shield with your deity's symbol. Takes 10 minutes.", idle);
-            if (FalseFaithRules.HasFeature(h))
-                Button(card.Actions, "False Faith", () => ShowFalseFaith(h.Id), "Pray to Droskar for 1 hour to use another deity's symbol and prayers.", idle);
             if (PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))
                 Button(card.Actions, "Treat Wounds", () => ShowTreatWounds(h.Id), "Attempt a Medicine check to heal one party member. Takes 10 minutes.", idle);
             if (ill && PF2e.Utilities.SkillCalculator.GetProficiency(h, PF2e.Data.Skill.Medicine) >= PF2e.Data.ProficiencyLevel.Trained && Ungilded.Rules.HealersToolkit.Carries(h))

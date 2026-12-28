@@ -2,15 +2,15 @@
 Ungilded test build: rules content notice
 =========================================
 
-The rules data in this game uses material from the books listed below. The books come under two
-licences, the ORC License and the Open Game License 1.0a.
+The rules data in this game uses material from the books listed below. All of it is under the ORC
+License.
 
 Ungilded is not published, endorsed or approved by Paizo Inc.
 
 This notice is for a private test build. It is not final. The last part lists what is still open.
 
 ============================
-1. Which licence covers what
+1. What comes from the books
 ============================
 
 The "pf2e" folder beside the game holds the rules data. Each entry names its book and its licence in
@@ -18,26 +18,21 @@ its "publication" field. Items nested in a creature file carry a "publication" f
 
 The rules for spells are inside the game program. They come from these books.
 
-  ORC License (304 spells): Pathfinder #215: To Blot Out the Sun; Pathfinder Adventure Path:
+  304 spells: Pathfinder #215: To Blot Out the Sun; Pathfinder Adventure Path:
   Gatewalkers; Pathfinder Adventure: Prey for Death; Pathfinder Battlecry!; Pathfinder Dark Archive
   (Remastered); Pathfinder Howl of the Wild; Pathfinder Lost Omens Divine Mysteries; Pathfinder Lost
   Omens Rival Academies; Pathfinder Lost Omens Shining Kingdoms; Pathfinder Player Core; Pathfinder
   Player Core 2.
 
-  Open Game License 1.0a (62 spells): Pathfinder Rage of Elements.
+The Magus and the Summoner, inside the program and in the "pf2e" folder, come from Pathfinder
+Impossible Magic.
 
-Every entry in the pf2e folder is marked ORC. The game program still contains rules code and text
-marked OGL that the game does not offer. Besides those spells, it comes from these books:
-
-  Pathfinder #148: Fires of the Haunted City; Pathfinder #159: All or Nothing; Pathfinder #178:
-  Punks in a Powder Keg; Pathfinder Advanced Player's Guide; Pathfinder Bestiary; Pathfinder Book of
-  the Dead; Pathfinder Core Rulebook; Pathfinder Lost Omens Character Guide; Pathfinder Lost Omens
-  Firebrands; Pathfinder Lost Omens Gods & Magic; Pathfinder Lost Omens Impossible Lands; Pathfinder
-  Lost Omens Knights of Lastwall; Pathfinder Lost Omens Pathfinder Society Guide; Pathfinder Secrets
-  of Magic.
+The names of many creatures, some items, the gods and some spells and schools are Ungilded's own. The
+"pf2e" folder keeps the books' names only in file names and ids.
 
 The data files come from the Pathfinder Second Edition system for Foundry VTT, version 8.1.2,
-https://github.com/foundryvtt/pf2e.
+https://github.com/foundryvtt/pf2e. The entries from Pathfinder Impossible Magic come from a newer
+copy of the same source.
 
 =============
 2. ORC Notice
@@ -51,47 +46,7 @@ Attribution
 
 This product is based on the following Licensed Material:
 
-  Gatewalkers Player’s Guide (Remastered) © 2025, Paizo Inc.; Authors: James Case, Ivis K. Flanagan,
-      Patrick Renie, and Mark Seifter
-  Pathfinder Adventure Path #201: Pactbreaker © 2024, Paizo Inc.; Authors: Andrew White, with John
-      Compton, Josh Foster, and Diego Valdez.
-  Pathfinder Adventure Path #202: Severed at the Root © 2024, Paizo Inc.; Authors: Jessica Catalan,
-      with John Compton and Alexi Greer.
-  Pathfinder Adventure Path #203: Shepherd of Decay © 2024, Paizo Inc.; Authors: Mike Kimmel, with
-      Logan Bonner, Jessica Catalan, John Compton, and Sen H.H.S.
-  Pathfinder Adventure Path #204: Stage Fright © 2024, Paizo Inc.; Authors: Richard Pett, with Rue
-      Dickey, Sasha Laranoa Harving, Katrina Hennessy, James Jacobs, Dave Nelson, and Isis
-      Wozniakowska.
-  Pathfinder Adventure Path #205: Singer, Stalker, Skinsaw Man © 2024, Paizo Inc.; Authors: Kendra
-      Leigh Speedling, with Minty Belmont, James Jacobs, Chesley Oxendine, and Isabelle Thorne.
-  Pathfinder Adventure Path #206: Bring the House Down © 2024, Paizo Inc.; Authors: Sen H.H.S.
-  Pathfinder Adventure Path #207: The Resurrection Flood © 2024, Paizo Inc.; Authors: Brian
-      Duckwitz, with John Compton and Michelle Y. Kim.
-  Pathfinder Adventure Path #208: Hoof, Cinder, and Storm © 2024, Paizo Inc.; Authors: David
-      Schwartz and Shay Snow, with Leo Glass and Ruvaid Virk.
-  Pathfinder Adventure Path #209: Destroyer's Doom © 2024, Paizo Inc.; Authors: Kendra Leigh
-      Speedling, with John Compton, Michelle Y. Kim, and Genevieve Rudat Olejnik.
-  Pathfinder Adventure Path #210: Whispers in the Dirt © 2025, Paizo Inc.; Authors: Jason Bulmahn,
-      with James Jacobs, Michelle Y. Kim, Grady Wang, Scott D. Young.
-  Pathfinder Adventure Path #211: The Secret of Deathstalk Tower © 2025, Paizo Inc.; Authors: James
-      Jacobs with Aoife Ester and Linda Zayas-Palmer.
-  Pathfinder Adventure Path #212: A Voice in the Blight © 2025, Paizo Inc.; Authors: Rigby Bendele,
-      with James Jacobs.
-  Pathfinder Adventure Path #213: Thirst for Blood © 2025, Paizo Inc.; Authors: Luis Loza, with
-      Brian Bauman, Adam Daigle, and Jim Groves.
   Pathfinder Adventure Path #215: To Blot Out the Sun © 2025, Paizo Inc.; Author: Jessica Catalan.
-  Pathfinder Adventure Path #216: The Acropolis Pyre © 2025, Paizo Inc.; Authors: John Compton and
-      Kendra Leigh Speedling, with Adam Daigle
-  Pathfinder Adventure Path #217: Death Sails a Wine-Dark Sea © 2025, Paizo Inc.; Authors: Brian
-      Duckwitz, with Rigby Bendele and John Compton.
-  Pathfinder Adventure Path #218: Titanbane © 2025, Paizo Inc.; Authors: Dave Nelson, with Rigby
-      Bendele, John Compton, James Jacobs, Erik Mona, and Jack Wery.
-  Pathfinder Adventure Path #219: Lord of the Trinity Star © 2025, Paizo Inc.; Authors: Michelle Y.
-      Kim, with Jeremy Corff, Steven T. Helt, James Jacobs, and Erin Roberts.
-  Pathfinder Adventure Path #220: Crypt of Runes © 2025, Paizo Inc. Authors: Bill Fischer, with
-      Laura Lynn Horst and Greg A. Vaughan.
-  Pathfinder Adventure Path #221: Into the Apocalypse Archive © 2025, Paizo Inc.; Author: Jessica
-      Redekop, with Jeremy Corff, Bill Fischer, James Jacobs, and Linda Zayas-Palmer.
   Pathfinder Adventure Path: Gatewalkers © 2025, Paizo Inc.; Authors: James Jacobs, Jason Keeley,
       and James L. Sutter with Ivis K. Flanagan, Jacob W. Michaels, Patrick Renie, Jordan Shiveley,
       and Rodney Sloan
@@ -102,8 +57,6 @@ This product is based on the following Licensed Material:
       Rue Dickey, John Godek III, Alastor Guzman, Luis Loza, Dennis Muldoon, Ianara Natividad,
       Collette Quach, Stephen Radney- MacFarland, Mikhail Rekun, Mark Seifter, Shay Snow, Kendra
       Leigh Speedling, Andrew White, and Linda Zayas-Palmer.
-  Pathfinder Claws of the Tyrant © 2025, Paizo Inc.; Authors: Alexander Augunas, Rigby Bendele, and
-      Erin Roberts, with Joseph Blomquist and Sasha Laranoa Harving.
   Pathfinder Dark Archive (Remastered) © 2026, Paizo Inc. Authors: James Case, Mikhail Rekun, and
       Mark Seifter, with Rigby Bendele, Logan Bonner, Dan Cascone, Jessica Catalan, Banana Chan,
       Ivis K. Flanagan, Sen H.H.S., Kay Hashimoto, Patrick Hurley, Jason Keeley, Joshua Kim, Avi
@@ -130,6 +83,14 @@ This product is based on the following Licensed Material:
       Luis Loza, Letterio Mammoliti, Jonathan “Ryomasa” Mendoza, Quinn Murphy, Dave Nelson, Mikhail
       Rekun, Kai Revius, Ember Rose, Simone D. Sallé, Michael Sayre, Shay Snow, Levi Steadman, Kyle
       Tam, Ruvaid Virk, and Andrew White
+  Pathfinder Impossible Magic © 2026 Paizo Inc., Authors: Kate Baker, Minty Belmont, Rigby Bendele,
+      Joshua Birdsong, Chris Bissette, Logan Bonner, James Case, Jessica Catalan, Katina Davis,
+      Jesse Decker, Caryn DiMarco, Chris Eng, Ivis K. Flanagan, Leo Glass, Sen H.H.S., Joan Hong,
+      Joshua Kim, Daniel Kwan, Luis Loza, Ron Lundeen, Derry Luttrell, Jonathan “Ryomasa” Mendoza,
+      Jacob W. Michaels, Jaime Reyes Mondragon, Ianara Natividad, Kenneth Olson, Chesley Oxendine,
+      Collette Quach, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Simone D. Sallé, Mark
+      Seifter, Shay Snow, Kendra Leigh Speedling, Shu Qing Tan, Tan Shao Han, Mari Tokuda, Ruvaid
+      Virk, Grady Wang, Andrew White, Landon Winkler, and Isis Wozniakowska
   Pathfinder Lost Omens Divine Mysteries © 2024, Paizo Inc.; Authors: Misha Bushyager, Jessica
       Catalan, Carlos Cisco, Rue Dickey, Brian Duckwitz, Aoife Ester, Eleanor Ferron, Ivis K.
       Flanagan, Tomas Gimenez Rioja, Leo Glass, Alastor Guzman, Thurston Hillman, Laura Lynn Horst,
@@ -138,15 +99,6 @@ This product is based on the following Licensed Material:
       Morgan Nuncio, Kevin Thien Vu Long Nguyen, Daniel “Drakoniques” Oleh, Pam Punzalan, Jessica
       Redekop, Erin Roberts, quinn b. rodriguez, Michael Sayre, Mark Seifter, Austin Taylor, Isis
       Wozniakowska, and Sebastian Yu¯¯e
-  Pathfinder Lost Omens Draconic Codex © 2025, Authors: Joshua Birdsong, Chris Bissette, Jeremy
-      Blum, Alyx Bui, Hiromi Cota, Katina Davis, Caryn DiMarco, Dana Ebert, Sen H.H.S., Kent
-      Hamilton, Laura Lynn Horst, Michelle Y. Kim, Letterio Mammoliti, Jonathan “Ryomasa” Mendoza,
-      Matt Morris, Collette Quach, Mikhail Rekun, Erin Roberts, Simone D. Sallé, Rodney Sloan,
-      Kendra Leigh Speedling, Isabelle Thorne, Ruvaid Virk, Jacob W. Michaels, Andrew White, Shan
-      Wolf, and Brian Yaksha.
-  Pathfinder Lost Omens Hellfire Dispatches © 2026, Authors: Rigby Bendele, Caryn DiMarco, Jason
-      Keeley, Stephanie Lundeen, Liane Merciel, Matt Morris, Erin Roberts, Kendra Leigh Speedling,
-      Tan Shao Han, Andrew White, and Landon Winkler
   Pathfinder Lost Omens Rival Academies © 2025, Authors: Joshua Birdsong, Sharang Biswas, Jeremy
       Blum, Jessica Catalan, Carlos Cisco, Aoife Ester, Laura Lynn Horst, Stephanie Lundeen,
       Mahpiya, Andrew Mullen, Collette Quach, Mikhail Rekun, Erin Roberts, Mark Seifter, Navaar
@@ -171,17 +123,6 @@ This product is based on the following Licensed Material:
       Renie, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Chris S. Sims, Amber Stewart,
       Jeffrey Swank, William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya
       Woldridge, and Linda Zayas-Palmer
-  Pathfinder NPC Core © 2025, Paizo Inc. Authors: Raychael Allor, Alexander Augunas, Rigby Bendele,
-      Jesse Benner, John Bennett, Joshua Birdsong, Chris Bissette, Jeremy Blum, Logan Bonner,
-      Clinton J. Boomer, Dan Cascone, Jessica Catalan, Paris Crenshaw, Katina Davis, Rue Dickey,
-      Robert N. Emerson, Chris Eng, Eleanor Ferron, Josh Foster, Matthew Fu, Andrew D. Geels, T.H.
-      Gulliver, Sen H.H.S., Kev Hamilton, Sasha Laranoa Harving, Katrina Hennessy, BJ Hensley,
-      Vanessa Hoskins, Patrick Hurley, Sara Jeffers, Michelle Jones, Erik Keith, Michelle Y. Kim,
-      Jason LeMaitre, Christiana Lewis, Luis Loza, Colm Lundberg, Maryssa Mari, Jacob W. Michaels,
-      Zac Moran, Matt Morris, Patchen Mortimer, K. Tessa Newton, Stephen Radney-MacFarland, Jessica
-      Redekop, Mikhail Rekun, Alistair Rigg, David N. Ross, Tony Saunders, Shay Snow, Joel Southall,
-      Kendra Leigh Speedling, Levi Steadman, Christina Stiles, Kyle Tam, Jamie Trollope, Ruvaid
-      Virk, Grady Wang, Andrew White, Jackson Wood, Isis Wozniakowska, and Basil Wright.
   Pathfinder Player Core © 2023 Paizo Inc., Designed by Logan Bonner, Jason Bulmahn, Stephen
       Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner,
       Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond,
@@ -197,10 +138,6 @@ This product is based on the following Licensed Material:
       Mortimer, Stephen Radney-MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N.
       Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Jason Tondro, Clark Valentine, Andrew
       White, Landon Winkler, and Tonya Woldridge.
-  Pathfinder Revenge of the Runelords Player's Guide © 2025, Paizo Inc.; Author: James Jacobs
-  Pathfinder Season of Ghosts Adventure Path © 2026 Paizo Inc., Authors: Dan Cascone, Eleanor
-      Ferron, Sen H.H.S., Joan Hong, and Liane Merciel, with Jeremy Blum, Dana Ebert, James Jacobs,
-      Joshua Kim, Michelle Y. Kim, Tan Shao Han, and Grady Wang.
   Pathfinder Treasure Vault (Remastered) © 2025, Paizo Inc.; Authors: Michael Sayre, Mark Seifter,
       and Kendra Leigh Speedling, with Logan Bonner, Dan Cascone, Jessica Catalan, Kim Frandsen,
       Andrew Geels, Sen H.H.S., Steven Hammond, Joshua Kim, Dustin Knight, Luis Loza, Jacob W.
@@ -230,263 +167,25 @@ Expressly Designated Licensed Material
 
 None.
 
-=========================
-3. Open Game License 1.0a
-=========================
-
-The game mechanics marked OGL in the game program are Open Game Content. The Product Identity of
-Paizo Inc. is not Open Game Content. That covers its names, characters, places, story, art and
-trademarks.
-
-The full licence follows. Its Section 15 lists the copyright notices of the books.
-
-OPEN GAME LICENSE Version 1.0a
-
-The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of
-the Coast, Inc ("Wizards"). All Rights Reserved.
-
-1. Definitions: (a)"Contributors" means the copyright and/or trademark owners who have contributed
-Open Game Content; (b)"Derivative Material" means copyrighted material including derivative works
-and translations (including into other computer languages), potation, modification, correction,
-addition, extension, upgrade, improvement, compilation, abridgment or other form in which an
-existing work may be recast, transformed or adapted; (c) "Distribute" means to reproduce, license,
-rent, lease, sell, broadcast, publicly display, transmit or otherwise distribute; (d)"Open Game
-Content" means the game mechanic and includes the methods, procedures, processes and routines to the
-extent such content does not embody the Product Identity and is an enhancement over the prior art
-and any additional content clearly identified as Open Game Content by the Contributor, and means any
-work covered by this License, including translations and derivative works under copyright law, but
-specifically excludes Product Identity. (e) "Product Identity" means product and product line names,
-logos and identifying marks including trade dress; artifacts; creatures characters; stories,
-storylines, plots, thematic elements, dialogue, incidents, language, artwork, symbols, designs,
-depictions, likenesses, formats, poses, concepts, themes and graphic, photographic and other visual
-or audio representations; names and descriptions of characters, spells, enchantments, personalities,
-teams, personas, likenesses and special abilities; places, locations, environments, creatures,
-equipment, magical or supernatural abilities or effects, logos, symbols, or graphic designs; and any
-other trademark or registered trademark clearly identified as Product identity by the owner of the
-Product Identity, and which specifically excludes the Open Game Content; (f) "Trademark" means the
-logos, names, mark, sign, motto, designs that are used by a Contributor to identify itself or its
-products or the associated products contributed to the Open Game License by the Contributor (g)
-"Use", "Used" or "Using" means to use, Distribute, copy, edit, format, modify, translate and
-otherwise create Derivative Material of Open Game Content. (h) "You" or "Your" means the licensee in
-terms of this agreement.
-
-2. The License: This License applies to any Open Game Content that contains a notice indicating that
-the Open Game Content may only be Used under and in terms of this License. You must affix such a
-notice to any Open Game Content that you Use. No terms may be added to or subtracted from this
-License except as described by the License itself. No other terms or conditions may be applied to
-any Open Game Content distributed using this License.
-
-3. Offer and Acceptance: By Using the Open Game Content You indicate Your acceptance of the terms of
-this License.
-
-4. Grant and Consideration: In consideration for agreeing to use this License, the Contributors
-grant You a perpetual, worldwide, royalty-free, non-exclusive license with the exact terms of this
-License to Use, the Open Game Content.
-
-5. Representation of Authority to Contribute: If You are contributing original material as Open Game
-Content, You represent that Your Contributions are Your original creation and/or You have sufficient
-rights to grant the rights conveyed by this License.
-
-6. Notice of License Copyright: You must update the COPYRIGHT NOTICE portion of this License to
-include the exact text of the COPYRIGHT NOTICE of any Open Game Content You are copying, modifying
-or distributing, and You must add the title, the copyright date, and the copyright holder's name to
-the COPYRIGHT NOTICE of any original Open Game Content you Distribute.
-
-7. Use of Product Identity: You agree not to Use any Product Identity, including as an indication as
-to compatibility, except as expressly licensed in another, independent Agreement with the owner of
-each element of that Product Identity. You agree not to indicate compatibility or co-adaptability
-with any Trademark or Registered Trademark in conjunction with a work containing Open Game Content
-except as expressly licensed in another, independent Agreement with the owner of such Trademark or
-Registered Trademark. The use of any Product Identity in Open Game Content does not constitute a
-challenge to the ownership of that Product Identity. The owner of any Product Identity used in Open
-Game Content shall retain all rights, title and interest in and to that Product Identity.
-
-8. Identification: If you distribute Open Game Content You must clearly indicate which portions of
-the work that you are distributing are Open Game Content.
-
-9. Updating the License: Wizards or its designated Agents may publish updated versions of this
-License. You may use any authorized version of this License to copy, modify and distribute any Open
-Game Content originally distributed under any version of this License.
-
-10. Copy of this License: You MUST include a copy of this License with every copy of the Open Game
-Content You Distribute.
-
-11. Use of Contributor Credits: You may not market or advertise the Open Game Content using the name
-of any Contributor unless You have written permission from the Contributor to do so.
-
-12. Inability to Comply: If it is impossible for You to comply with any of the terms of this License
-with respect to some or all of the Open Game Content due to statute, judicial order, or governmental
-regulation then You may not Use any Open Game Material so affected.
-
-13. Termination: This License will terminate automatically if You fail to comply with all terms
-herein and fail to cure such breach within 30 days of becoming aware of the breach. All sublicenses
-shall survive the termination of this License.
-
-14. Reformation: If any provision of this License is held to be unenforceable, such provision shall
-be reformed only to the extent necessary to make it enforceable.
-
-15. COPYRIGHT NOTICE
-
-  Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.
-  System Reference Document. Copyright 2000. Wizards of the Coast, Inc; Authors: Jonathan Tweet,
-      Monte Cook, Skip Williams, based on material by E. Gary Gygax and Dave Arneson.
-  Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Authors: Logan Bonner, Jason
-      Bulmahn, Stephen Radney-MacFarland, and Mark Seifter.
-  Pathfinder Rage of Elements © 2023, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, James Case,
-      Jessica Catalan, Andrew D. Geels, Sen H.H.S., Patrick Hurley, Jason Keeley, Luis Loza, Mark
-      Moreland, Jonathan Morgantini, AJ Neuro, Jessica Redekop, Solomon St. John, Michael Sayre,
-      Mark Seifter, Shahreena Shahrani, Shay Snow, Levi Steadman, Mari Tokuda, Ruvaid Virk, Andrew
-      White, and Linda Zayas-Palmer.
-  Pathfinder Adventure Path #148: Fires of the Haunted City © 2019, Paizo Inc.; Authors: Linda
-      Zayas-Palmer, with Owen K.C. Stephens, James L. Sutter, and Greg Vaughan.
-  Daemon, Piscodaemon from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published
-      and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary
-      Gygax.
-  Pathfinder Adventure Path #159: All or Nothing © 2020, Paizo Inc.; Authors: Jason Keeley, with
-      Alexander Augunas, Jessica Catalan, Stephen Glicker, Mike Kimmel, Alex Riggs, and Mike Welham.
-  Pathfinder Adventure Path #178: Punks in a Powder Keg © 2022, Paizo Inc.; Authors: Vanessa
-      Hoskins, with Stephanie Lundeen and Matt Morris.
-  Genie, Marid from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax.
-  Pathfinder Advanced Player’s Guide © 2020, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander
-      Augunas, Kate Baker, Brian Bauman, Logan Bonner, Carlos Cabrera, James Case, Jessica Catalan,
-      John Compton, Paris Crenshaw, Jesse Decker, Fabby Garza Marroquín, Steven Hammond, Sasha
-      Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Erik Keith, Lyz
-      Liddell, Luis Loza, Ron Lundeen, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland,
-      Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Kendra
-      Leigh Speedling, Jason Tondro, Clark Valentine, and Andrew White.
-  Daemon, Guardian from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Ian
-      McDowall.
-  Dark Creeper from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Rik
-      Shepard.
-  Dark Stalker from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Simon Muth.
-  Dragon, Faerie from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Brian
-      Jaeger and Gary Gygax.
-  Mite from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and distributed
-      by Frog God Games; Author: Scott Greene, based on original material by Ian Livingstone and
-      Mark Barnes.
-  Pathfinder Bestiary (Second Edition) © 2019, Paizo Inc.; Authors: Alexander Augunas, Logan Bonner,
-      Jason Bulmahn, John Compton, Paris Crenshaw, Adam Daigle, Eleanor Ferron, Leo Glass, Thurston
-      Hillman, James Jacobs, Jason Keeley, Lyz Liddell, Ron Lundeen, Robert G. McCreary, Tim
-      Nightengale, Stephen Radney-MacFarland, Alex Riggs, David N. Ross, Michael Sayre, Mark
-      Seifter, Chris S. Sims, Jeffrey Swank, Jason Tondro, Tonya Woldridge, and Linda Zayas-Palmer.
-  Demon Lord, Orcus from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene and Clark Peterson, based on material by
-      Gary Gygax.
-  Pathfinder Book of the Dead © 2022, Paizo Inc.; Authors: Brian Bauman, Tineke Bolleman. Logan
-      Bonner, Jason Bulmahn, Jessica Catalan, John Compton, Chris Eng, Logan Harper, Michelle Jones,
-      Jason Keeley, Luis Loza, Ron Lundeen, Liane Merciel, Patchen Mortimer, Quinn Murphy, Jessica
-      Redekop, Mikhail Rekun, Solomon St. John, Michael Sayre, Mark Seifter, Sen.H.H.S., Kendra
-      Leigh Speedling, Jason Tondro, Andrew White.
-  Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Designers: Logan Bonner, Jason
-      Bulmahn, Stephen Radney-MacFarland, and Mark Seifter.
-  Pathfinder Lost Omens Character Guide (Second Edition) © 2019, Paizo Inc.; Authors: John Compton,
-      Sasha Lindley Hall, Amanda Hamon, Mike Kimmel, Luis Loza, Ron Lundeen, Matt Morris, Patchen
-      Mortimer, Andrew Mullen, Mikhail Rekun, Micheal Sayre, Owen K.C. Stephens, Isabelle Thorne,
-      and Linda Zayas-Palmer.
-  Pathfinder Lost Omens Firebrands © 2023, Paizo Inc.; Authors: James Beck, Rigby Bendele, Jessica
-      Catalan, Dana Ebert, Sen H.H.S., Joan Hong, Aaron Lascano, Luis Loza, Ron Lundeen, Stephanie
-      Lundeen, Matt Morris, Jessica Redekop, Erin Roberts, Michael Sayre, Shahreena Shahrani, and
-      Ruvaid Virk.
-  Pathfinder Lost Omens Gods & Magic (Second Edition) © 2020, Paizo Inc.; Authors: Robert Adducci,
-      Amirali Attar Olyaee, Calder CaDavid, James Case, Adam Daigle, Katina Davis, Leo Glass, Joshua
-      Grinlinton, James Jacobs, Virginia Jordan, Jason Keeley, Jacky Leung, Lyz Liddell, Ron
-      Lundeen, Stephanie Lundeen, Jacob W. Michaels, Matt Morris, Dave Nelson, Samantha Phelan,
-      Jennifer Povey, Jessica Redekop, Nathan Reinecke, Patrick Renie, David N. Ross, Simone D.
-      Sallé, Michael Sayre, David Schwartz, Shahreena Shahrani, Isabelle Thorne, Marc Thuot, Jason
-      Tondro, and Diego Valdez.
-  Basidirond from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax
-  Grippli from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax.
-  Pathfinder Lost Omens: Impossible Lands © 2022, Paizo Inc.; Authors: Mariam Ahmad, Saif Ansari,
-      Alexandria Bustion, Basheer Ghouse, Michelle Jones, TJ Kahn, Matt Morris, Dave Nelson, Mikhail
-      Rekun, Michael Sayre, Tan Shao Han, Ruvaid Virk, Jabari Weathers, and Brian Yaksha
-  Soul Eater from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by David Cook.
-  Yellow Musk Creeper from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published
-      and distributed by Frog God Games; Author: Scott Greene, based on original material by Albie
-      Fiore.
-  Yellow Musk Zombie from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published
-      and distributed by Frog God Games; Author: Scott Greene, based on original material by Albie
-      Fiore.
-  Pathfinder Lost Omens Knights of Lastwall © 2022, Paizo Inc.; Authors: Banana Chan, Jessica
-      Catalan, Ryan Costello, Katina Davis, Alastor Guzman, Ron Lundeen, Ianara Natividad, Erin
-      Roberts, Ashton Sperry, and Isabelle Thorne
-  The Book of Fiends © 2003, Green Ronin Publishing; Authors: Aaron Loeb, Erik Mona, Chris Pramas,
-      and Robert J. Schwalb.
-  Armies of the Abyss © 2002, Green Ronin Publishing; Authors: Erik Mona and Chris Pramas.
-  The Avatar's Handbook © 2003, Green Ronin Publishing; Authors: Jesse Decker and Chris Thomasson.
-  Book of the Righteous © 2002, Aaron Loeb.
-  Legions of Hell © 2001, Green Ronin Publishing; Author: Chris Pramas.
-  The Unholy Warrior's Handbook © 2003, Green Ronin Publishing; Author: Robert J. Schwalb.
-  Pathfinder Lost Omens Pathfinder Society Guide © 2020, Paizo Inc.; Authors: Kate Baker, James
-      Case, John Compton, Vanessa Hoskins, Mike Kimmel, Ron Lundeen, Dennis Muldoon, kieran t.
-      newton, Michael Sayre, Clark Valentine, Tonya Woldridge, and Linda Zayas-Palmer
-  Angel, Monadic Deva from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published
-      and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary
-      Gygax.
-  Angel, Movanic Deva from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published
-      and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary
-      Gygax.
-  Demon, Nabasu from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax.
-  Demon, Shadow from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and
-      distributed by Frog God Games; Author: Scott Greene, based on original material by Neville
-      White.
-  Pathfinder Secrets of Magic © 2021, Paizo Inc.; Authors: Amirali Attar Olyaee, Kate Baker, Minty
-      Belmont, Logan Bonner, James Case, Jessica Catalan, John Compton, Katina Davis, Jesse Decker,
-      Chris Eng, Eleanor Ferron, Leo Glass, Joan Hong, Vanessa Hoskins, Jason Keeley, Joshua Kim,
-      Luis Loza, Ron Lundeen, Liane Merciel, David N. Ross, Ianara Natividad, Chesley Oxendine,
-      Stephen Radney-MacFarland, Shiv Ramdas, Mikhail Rekun, Simone D. Sallé, Michael Sayre, Mark
-      Seifter, Sen H.H.S., Shay Snow, Kendra Leigh Speedling, Tan Shao Han, Calliope Lee Taylor,
-      Mari Tokuda, Jason Tondro, Clark Valentine, Ruvaid Virk, Andrew White, Landon Winkler, Tonya
-      Woldridge, and Isis Wozniakowska.
-
-  Ungilded. The copyright date and holder are still to be added.
-
 ==============
-4. Not settled
+3. Not settled
 ==============
 
-These titles are in the build, but the source used for this notice has no copyright line for them.
+Pathfinder Bestiary 2 is named by 1 nested item marked ORC. The source lists the book under the Open
+Game License.
 
-Marked ORC:
-  Paizo Blog: Foolish Housekeeping and Other Articles (8 entries)
-  Pathfinder Adventure Path: Hellbreakers (27 entries)
-  Pathfinder Beginner Box (1 entry)
-  Pathfinder Beginner Box: Secrets of the Unlit Star (5 entries)
-  Pathfinder Society Scenario #6-09: The Power of Legends (3 entries)
-
-For these titles, the licence mark in the data differs from the licence the book is listed under
-here.
-
-  Pathfinder Bestiary 2: 1 nested item marked ORC. The source lists the book under the Open Game
-      License, so its line is not printed here.
-
-Nested items with no book title:
-
-  Marked OGL: 0
-  Marked ORC: 2,198
+953 nested items name no book. They are marked ORC, and most sit in a creature from Pathfinder
+Monster Core.
 
 Problems in the source's copyright lines:
 
-  Pathfinder Guns & Gears, marked ORC: the source gives the remastered book the same line as the
-      2021 book.
-  Pathfinder NPC Core: another passage sat in the middle of one author's name. This notice leaves
-      that passage out.
+  Pathfinder Guns & Gears: the source gives the remastered book the same line as the 2021 book.
   Pathfinder Lost Omens Divine Mysteries: the last author's name is damaged in the source and
       appears here as found.
-  No copyright holder in the line: Pathfinder Lost Omens Draconic Codex; Pathfinder Lost Omens
-      Hellfire Dispatches; Pathfinder Lost Omens Rival Academies; Pathfinder Lost Omens Shining
-      Kingdoms.
+  No copyright holder in the line: Pathfinder Lost Omens Rival Academies; Pathfinder Lost Omens
+      Shining Kingdoms.
 
-The copyright holder's name for Ungilded itself is still to be added in the ORC part and in Section
-15 of the Open Game License.
+The copyright holder's name for Ungilded itself is still to be added in the ORC part.
 
 The copyright lines come from https://2e.aonprd.com/Licenses.aspx, a copy kept by a third party.
 They have not been checked against the books.

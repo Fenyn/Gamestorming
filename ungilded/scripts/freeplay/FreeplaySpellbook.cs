@@ -24,7 +24,17 @@ public static partial class FreeplaySpellbook
         return CantripCatalog(db).Concat(db.Spells.OfType<SpellCastAction>().Where(s => !s.SpellId.Contains("-rank-")
             && (PresetSpells.Get(s.SpellId) != null || UtilityIds.Contains(s.SpellId)) && !s.Spell.IsFocusSpell))
             .Concat(ExplorationCatalog()).Concat(CurriculumCatalog())
-            .Where(s => OpenContent.AllowsSpell(s.SpellId)).DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
+            .DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
+    }
+
+    /// <summary>Whether the game can still make the spell that a save names.</summary>
+    internal static bool Exists(string? id)
+    {
+        if (string.IsNullOrEmpty(id)) return true;
+        string spell = id.Split("-rank-")[0];
+        PresetSpells.EnsureRegistered();
+        return PF2e.Spellcasting.Catalog.SpellCatalog.Has(spell) || PresetSpells.Get(spell) != null || UtilityIds.Contains(spell)
+            || SpellDatabase.Instance.Spells.Any(known => known.SpellId == spell);
     }
 
     /// <summary>The catalog and the spells the hero's god grants.</summary>
@@ -102,10 +112,6 @@ public static partial class FreeplaySpellbook
     {
         var casting = hero.Spellcasting;
         var assigned = Assigned(hero, rank);
-        if (hero.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
-            return rank != 0 || slot < 0 || slot >= assigned.Count ? new() : catalog
-                .Where(spell => PF2e.RuleEvents.Features.MinorMagicFeature.IsEligible(spell, casting.PrimaryTradition)
-                    && assigned.Where((_, index) => index != slot).All(other => BaseId(other) != spell.SpellId)).ToList();
         if (casting == null || rank < 0 || rank > casting.HighestSlotRank
             || slot < 0 || slot >= assigned.Count || WayfarerCasting.IsGift(hero, assigned[slot])) return new();
         var others = assigned.Where((_, i) => i != slot).ToArray();
@@ -152,11 +158,6 @@ public static partial class FreeplaySpellbook
     {
         if (rank == 0) id = NormalizeCantripId(id);
         if (build.HeroId != hero.Id || !CanAssign(hero, rank, slot, id)) return false;
-        if (hero.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
-        {
-            var ids = Assigned(hero, 0).Select(BaseId).ToArray(); ids[slot] = id;
-            build.MinorMagic = new(hero.Spellcasting.PrimaryTradition, ids); return true;
-        }
         var existing = build.Spells.Where(s => s.Rank == rank && s.Slot == slot).ToArray();
         if (existing.Length == 1 && existing[0].SpellId == id) return false;
         build.Spells.RemoveAll(s => s.Rank == rank && s.Slot == slot);
@@ -176,8 +177,6 @@ public static partial class FreeplaySpellbook
         var casting = hero.Spellcasting;
         if (casting == null) return;
         var catalog = Catalog(hero);
-        if (hero.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
-        { FreeplayMinorMagic.Apply(hero, build); return; }
         foreach (var group in build.Spells.GroupBy(p => p.Rank))
         {
             int rank = group.Key;

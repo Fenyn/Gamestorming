@@ -49,13 +49,6 @@ public partial class SpellCoverageSpike
 
     private static readonly Dictionary<string, Func<Arena, Task>> Setups = new()
     {
-        ["elemental-counter"] = a =>
-        {
-            AddSpell(a.Caster, "hydraulic-push");
-            a.ExpectedAdditionalSlotCost = 1;
-            a.D20 = 20;
-            return Task.CompletedTask;
-        },
         ["earthbind"] = a => { a.Enemy.AltitudeFeet = 20; return Task.CompletedTask; },
         ["swear-oath"] = a =>
         {
@@ -75,14 +68,7 @@ public partial class SpellCoverageSpike
         },
         ["sacred-beasts"] = a => { a.Caster.BuildChoices.Deity = Ungilded.Data.PresetDeities.Aveline; return Task.CompletedTask; },
         ["hippocampus-retreat"] = a => { Flood(a, 4); return Task.CompletedTask; },
-        ["instant-armor"] = a =>
-        {
-            var armor = PF2e.Import.GameDataLoader.FindEquipment("leather-armor")?.ToArmorDefinition();
-            if (armor != null) a.Caster.Equipment.EquipArmor(armor);
-            return Task.CompletedTask;
-        },
         ["lock-item"] = a => { a.Target = a.Ally; return Task.CompletedTask; },
-        ["magnetic-attraction"] = a => { a.D20 = 20; return Task.CompletedTask; },
         ["animal-vision"] = a => { a.Target = a.Enemy; a.D20 = 1; return Task.CompletedTask; },
         ["shatter"] = a =>
         {

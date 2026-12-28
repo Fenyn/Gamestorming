@@ -17,7 +17,7 @@ namespace Ungilded.Content;
 /// The two Prologue pregens (spec section 4), level 1 only. The Player is a Guard Fighter with a
 /// longsword, scale mail and a steel shield, and a torch in the pack. The Friend is a Criminal Alchemist (Bomber) with a
 /// dagger, leather armour, Sneak Attack 1d6, and the versatile vials and lesser acid flasks of her
-/// daily preparations. Both are Wintertouched Humans. Requires GameDataLoader (equipment comes from
+/// daily preparations. Both are Skilled Humans. Requires GameDataLoader (equipment comes from
 /// the packs).
 /// </summary>
 public static class PrologueCast
@@ -57,6 +57,7 @@ public static class PrologueCast
             ShieldSlug = "steel-shield",
             WeaponGroup = WeaponGroup.Sword,
             ChosenSkills = new[] { Skill.Medicine, Skill.Acrobatics, Skill.Survival },
+            HeritageSkill = Skill.Society,
             Lores = new[] { PrologueOrigins.WarfareLore },
             Feats = new[] { PrologueOrigins.GeneralTraining(), PrologueOrigins.SuddenCharge() },
             // Prerequisites read skills, so the pick is checked once skills are trained.
@@ -94,6 +95,7 @@ public static class PrologueCast
                 Skill.Medicine, Skill.Nature, Skill.Acrobatics, Skill.Arcana,
                 Skill.Deception, Skill.Intimidation, Skill.Society,
             },
+            HeritageSkill = Skill.Survival,
             Lores = new[] { PrologueOrigins.AlchemyLore },
             Feats = new[] { PrologueOrigins.GeneralTraining(), PrologueOrigins.SneakAttack(FriendSneakAttackDie) },
             GeneralFeat = _ => PrologueOrigins.IncredibleInitiative(),
@@ -144,6 +146,7 @@ public static class PrologueCast
         public string? ShieldSlug;
         public WeaponGroup WeaponGroup;
         public Skill[] ChosenSkills = Array.Empty<Skill>();
+        public Skill HeritageSkill;
         public string[] Lores = Array.Empty<string>();
         public CharacterFeature[] Feats = Array.Empty<CharacterFeature>();
         public Func<PF2eCharacter, CharacterFeature> GeneralFeat = null!;
@@ -162,7 +165,7 @@ public static class PrologueCast
             TeamId = spec.TeamId,
             Class = spec.Class,
             Ancestry = ancestry,
-            Heritage = PrologueOrigins.Wintertouched(),
+            Heritage = PrologueOrigins.SkilledHuman(),
             Background = spec.Background,
             Strength = ScoreFor(AbilityScore.Strength, spec.Boosts),
             Dexterity = ScoreFor(AbilityScore.Dexterity, spec.Boosts),
@@ -174,6 +177,7 @@ public static class PrologueCast
             BuildChoices = new CharacterBuildChoices
             {
                 ChosenWeaponGroup = spec.WeaponGroup,
+                ChosenHeritageSkill = spec.HeritageSkill,
                 FormulaBook = spec.FormulaBook,
             },
             MainHand = spec.MainHand,

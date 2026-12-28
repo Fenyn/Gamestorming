@@ -65,12 +65,12 @@ public partial class SpellIconSpike : SpikeBase
             ("preset-force-barrage", "force-barrage"), ("preset-frostbite", "frostbite"),
             ("freeplay-grim-tendrils", "grim-tendrils"), ("feat-haunting-hymn", "haunting-hymn"),
             ("freeplay-searing-light", "holy-light"), ("preset-ignition", "ignition"),
-            ("freeplay-lightning-bolt", "lightning-bolt"), ("freeplay-needle-darts", "needle-darts"),
+            ("freeplay-lightning-bolt", "lightning-bolt"),
             ("freeplay-inner-radiance-torrent", "noise-blast"), ("freeplay-slow", "slow"),
             ("preset-soothe", "soothe"), ("preset-telekinetic-projectile", "telekinetic-projectile"),
-            ("feat-timber", "timber"), ("feat-void-warp", "void-warp"),
+            ("feat-void-warp", "void-warp"),
             ("freeplay-shocking-grasp", "thunderstrike"), ("freeplay-thunderstrike", "thunderstrike"),
-            ("freeplay-scorching-ray", "blazing-bolt"), ("freeplay-acid-arrow", "splinter-volley"),
+            ("freeplay-scorching-ray", "blazing-bolt"),
         ];
         WriteRuntimeInventory(catalogIds, presetIds, freeplayCatalogIds, rosterSpellIds, allRuntimeIds, aliases);
 

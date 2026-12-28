@@ -108,7 +108,7 @@ public sealed class MonsterJournal : ICreatureKnowledgeProvider
         {
             string key = Key(id);
             if (key.Length == 0 || saved == null) continue;
-            var entry = new Entry { Name = string.IsNullOrWhiteSpace(saved.Name) ? key : saved.Name };
+            var entry = new Entry { Name = string.IsNullOrWhiteSpace(saved.Name) ? key : PF2e.Import.OwnNames.Creature(saved.Name) };
             foreach (string field in saved.Fields ?? Array.Empty<string>())
                 if (Enum.TryParse(field, out CreatureKnowledgeField parsed)
                     && KnowledgeRevealOrder.Fields.Any(row => row.Field == parsed))

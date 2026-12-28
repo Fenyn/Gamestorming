@@ -15,21 +15,21 @@ public partial class SquadAssemblySpike
         var previousRun = progress.Run; var unlocked = progress.Unlocked.ToArray(); int points = progress.Points;
         try
         {
-            progress.StartingLevel = 6; progress.Unlocked.Add("versatile-font"); progress.Unlocked.Add("command-undead");
+            progress.StartingLevel = 6; progress.Unlocked.Add("versatile-font");
             progress.Builds["tharr"] = new() { HeroId = "tharr", Deity = "thessora", Font = DivineFontType.Harm,
                 Picks = [new(2, FreeplayOptions.Class, "versatile-font")] };
             screen.ShowCharacterFeats("tharr");
             Press(assembly.Left.GetChildren().OfType<Button>().Single(button => Caption(button).StartsWith("Faith and font\n")));
             Check("The Cleric loadout opens its deity picker", assembly.Left.GetChildren().OfType<AssemblyChoice>().Select(row => row.Title)
                 .SequenceEqual(FreeplayFaith.Available.Select(FreeplayFaith.Name)));
-            SelectChoice(assembly.Right, "Harmful font"); SelectChoice(assembly.Right, "Neutral evil");
+            SelectChoice(assembly.Right, "Harmful font");
             SelectChoice(assembly.Right, "Heal 2 / Harm 3");
             Check("Faith previews preserve the saved preparation until assigned", progress.BuildFor("tharr").HealingFontSlots == null);
             await Capture("cleric_faith.png");
             Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Assign faith"));
             var saved = store.Load().BuildFor("tharr");
             Check("Faith assignment saves the font split without spending points", saved.Deity == "thessora" && saved.Font == DivineFontType.Harm
-                && saved.HealingFontSlots == 2 && saved.LegacyEvilAligned && progress.Points == points);
+                && saved.HealingFontSlots == 2 && progress.Points == points);
             screen.ShowDoctrine("tharr"); SelectChoice(assembly.Left, "Cloistered Cleric");
             Check("Thessora doctrine choices use its four supported domains", assembly.Right.GetChildren().OfType<AssemblyChoice>()
                 .Select(row => row.Title).Order().SequenceEqual(new[] { "Destruction", "Knowledge", "Magic", "Protection" }));

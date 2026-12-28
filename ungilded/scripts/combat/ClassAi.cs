@@ -13,19 +13,21 @@ internal static class ClassAi
     {
         var feature=WayfarerFeature.Find(actor);
         if (feature==null) { await FeatAi.Act(actor,executor,stopped); return; }
-        var state=WayfarerFeature.State(actor);
         string[] sequence=feature.Class switch
         {
             "Champion"=>["lay-on-hands"], "Witch"=>["clinging-ice"], "Monk"=>["flurry-of-blows"],
-            "Ranger"=>["hunt-prey"], "Druid"=>["cornucopia"], "Magus"=>state.SpellstrikeReady?["spellstrike"]:["dimensional-assault","recharge-spellstrike"],
+            "Ranger"=>["hunt-prey"], "Druid"=>["cornucopia"],
             "Oracle"=>["weapon-trance"],
+            "Magus"=>WayfarerFeature.State(actor).SpellstrikeReady?["arcane-cascade","spellstrike"]:["dimensional-assault","force-fang","recharge-spellstrike"],
+            "Summoner"=>["manifest-eidolon","eidolon-advance","act-together","beasts-charge","eidolon-strike"],
             "Thaumaturge"=>["chalice","exploit-vulnerability"], "Bard"=>["courageous-anthem"],
             "Psychic"=>["unleash-psyche","amped-daze"], "Swashbuckler"=>["braggarts-boast","confident-finisher"],
-            "Summoner"=>["manifest-eidolon","eidolon-advance","act-together","eidolon-strike"], _=>[],
+            _=>[],
         };
         foreach (string id in sequence)
         {
             if (actor.Health?.IsAlive!=true || stopped()) return;
+            if (id=="force-fang" && !Ungilded.Presets.RosterFeats.Has(actor,id)) continue;
             var action=new ClassAction(ClassActions.All.Single(a=>a.Id==id));
             if (action.Spec.Range==0)
             {

@@ -37,12 +37,6 @@ internal static partial class SkillActionCatalog
         },
         new SkillActionDefinition
         {
-            Id = "release-shield-grip", Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
-            Factory = () => new ReleaseShieldGripAction(), ShowWhen = ShieldWeaponRules.IsTwoHanded,
-            NoTargetReason = _ => "Shield is not held in two hands",
-        },
-        new SkillActionDefinition
-        {
             Id = "throw-weapon", Kind = TargetingKind.SingleEnemy, Mode = SkillExecutionMode.Tile,
             Factory = () => new ThrowWeaponAction(),
             ShowWhen = actor => ThrowWeaponAction.GetWeapons(actor).Count > 0,

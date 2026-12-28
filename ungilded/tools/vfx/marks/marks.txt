@@ -1,20 +1,20 @@
 # What build_marks.py cannot tell from abilities.txt, looks.txt and extras.txt. A name is the effect scene's, without .tscn.
 # boon: helps the one it shows on, so it leaves a sheen in its own colour and nothing on the floor.
-boon resist-energy enlarge feet-to-fins humanoid-form invisibility levitate pest-form water-walk elemental-counter air-bubble gentle-landing
-boon animal-form blazing-armory blur charitable-urge clad-in-metal claws-of-the-otter cleanse-affliction clear-mind dancing-shield darkvision
-boon everlight light false-vitality gecko-grip hidebound instant-armor helpful-reload loose-times-arrow marvelous-mount oaken-resilience
-boon one-with-plants penumbral-disguise share-life slough-skin sound-body sure-footing tremorsense safe-passage see-the-unseen wooden-double
-boon angelic-wings augmented-body ancestral-memories cloud-dragons-cloak dive-and-breach elemental-absorption elemental-motion embrace-the-pit
-boon extend-blood-magic fey-disappearance fortify-summoning ghostly-weapon halcyon-mists heroism hypercognition insect-form lotus-walk
-boon magics-vessel protectors-sacrifice sand-form scholarly-recollection share-burden sudden-shift swear-oath tempest-cloak tentacular-limbs
-boon undeaths-blessing wings-of-the-valkyrie word-of-truth whirling-scarves conductive-weapon guidance shield runic-weapon mystic-armor
-boon runic-body fleet-step tailwind jump warp-step infuse-vitality wooden-fists penumbral-shroud hippocampus-retreat sure-strike take-root
-boon glass-shield protection sanctuary shielded-arm forbidding-ward anticipate-peril spirit-link eat-fire haste bracing-tendrils ghoulish-cravings
+boon resist-energy enlarge feet-to-fins humanoid-form invisibility levitate pest-form water-walk air-bubble gentle-landing
+boon animal-form blur charitable-urge claws-of-the-otter cleanse-affliction clear-mind dancing-shield darkvision
+boon everlight light false-vitality gecko-grip hidebound helpful-reload loose-times-arrow marvelous-mount oaken-resilience
+boon one-with-plants penumbral-disguise share-life slough-skin sound-body sure-footing safe-passage see-the-unseen
+boon angelic-wings augmented-body ancestral-memories elemental-motion embrace-the-pit
+boon extend-blood-magic fey-disappearance fortify-summoning ghostly-weapon halcyon-mists heroism hypercognition insect-form
+boon magics-vessel protectors-sacrifice scholarly-recollection share-burden sudden-shift swear-oath tentacular-limbs
+boon undeaths-blessing wings-of-the-valkyrie word-of-truth whirling-scarves guidance shield runic-weapon mystic-armor
+boon runic-body fleet-step tailwind jump warp-step infuse-vitality penumbral-shroud hippocampus-retreat sure-strike
+boon protection sanctuary forbidding-ward anticipate-peril spirit-link haste bracing-tendrils ghoulish-cravings
 boon arcane-boon divine-boon occult-boon primal-boon liberating-command shared-invisibility protective-wards spiritual-armament
-boon feat-chalice feat-root-to-life feat-devoted-guardian feat-anoint-ally feat-battle-cry-2 feat-bark-orders-2 feat-bellowing-command-2
+boon feat-chalice feat-root-to-life feat-anoint-ally feat-battle-cry-2 feat-bark-orders-2 feat-bellowing-command-2
 boon feat-chaotic-spawning-2 feat-feeding-time-2 feat-luminous-fire feat-calming-bioluminescence angelic-halo
-heal heal lay-on-hands stabilize soothe healers-blessing endure cauterize-wounds feat-administer-first-aid
-heal feat-forced-regeneration feat-shed-armor feat-fiendish-healing feat-renewed-vigor feat-second-wind-rage feat-inner-strength
+heal heal lay-on-hands stabilize soothe healers-blessing endure feat-administer-first-aid
+heal feat-shed-armor feat-fiendish-healing feat-renewed-vigor feat-second-wind-rage feat-inner-strength
 # kind <kind> <names>: where the material says the wrong thing
 kind blood feat-blood-soak
 kind mind mad-monkeys feat-draxie-dust feat-calming-bioluminescence
@@ -24,26 +24,26 @@ kind shadow feat-frightful-moan feat-poltergeist-frighten
 kind wind toss-air feat-sandstorm-breath feat-sandstorm-wrath feat-forceful-winds feat-feather-fan-dustup shifting-sand antlion-trap
 kind pierce feat-hit-piercing feat-hit-piercing-critical
 kind blunt feat-hit-bludgeoning feat-hit-bludgeoning-critical
-kind blunt feat-knock-sense feat-dazing-blow feat-graffiti-egg
+kind blunt feat-dazing-blow feat-graffiti-egg
 kind water toss-water
 kind plant toss-wood
 kind stone toss-metal elemental-toss stone-hit
 kind wind web
 # size <small|medium|big> <names>
-size big thunderstrike summon-elemental breathe-fire feat-white-dragon-young-ground-slam feat-explosion feat-starlight-blast feat-electrical-burst
-size big feat-hellfire-breath feat-winter-breath feat-tremor feat-swallow-whole feat-soul-lock spout noise-blast exploding-earth hydraulic-push
+size big thunderstrike summon-elemental breathe-fire feat-explosion feat-starlight-blast feat-electrical-burst
+size big feat-hellfire-breath feat-winter-breath feat-tremor feat-swallow-whole feat-soul-lock spout noise-blast hydraulic-push
 size medium feat-petrifying-glance-2 feat-basilisk-petrifying-gaze-2 feat-focus-gaze-2 rage feat-hit-slashing-critical feat-hit-piercing-critical
 size medium feat-hit-bludgeoning-critical feat-hit-fire-critical feat-hit-cold-critical feat-hit-electricity-critical feat-hit-sonic-critical
 size medium feat-hit-force-critical feat-hit-vitality-critical feat-hit-void-critical feat-hit-spirit-critical feat-hit-mental-critical feat-hit-poison-critical
 size medium feat-flaming-stroke feat-eye-beams feat-eye-beams-fire feat-eye-beams-cold gravity-well feat-belly-grease
-size medium feat-roar feat-battle-cry feat-bark-orders feat-frightening-display feat-goblin-song feat-painful-cry feat-piteous-moan feat-challenging-shriek feat-hunted-fear feat-warbling-song feat-rattling-spear feat-haunting-melody feat-sustain-haunting-melody feat-play-the-pipes feat-play-the-pipes-charm feat-play-the-pipes-sleep feat-play-the-pipes-fear bless benediction gentle-breeze burrow-ward focusing-hum
+size medium feat-battle-cry feat-bark-orders feat-frightening-display feat-goblin-song feat-painful-cry feat-piteous-moan feat-challenging-shriek feat-hunted-fear feat-warbling-song feat-rattling-spear feat-haunting-melody feat-sustain-haunting-melody feat-play-the-pipes feat-play-the-pipes-charm feat-play-the-pipes-sleep feat-play-the-pipes-fear bless benediction focusing-hum
 size small ignition electric-arc frostbite daze
 # also <kind> <names>: a second kind that marks the floor too
-also cold feat-white-dragon-young-ground-slam
+also cold
 # tint <material> <names>: colours of another material, as named in shapes.gd
 # none <reason> | <names>: left out on purpose
-none it aims or studies and touches nobody | feat-hunt-prey feat-spirit-hunter feat-recall-knowledge feat-tap-into-blood-recall-knowledge feat-seek feat-battle-assessment feat-analyze-weakness feat-exploit-vulnerability feat-predictable feat-seek-illusory-creature feat-seek-illusions feat-feint feat-overextending-feint feat-sly-disarm feat-steal feat-plant-evidence feat-watch-your-back-2 feat-tap-into-blood-reposition feat-behold-far phantasmal-treasure unexpected-windfall
-none a wall stands for its whole duration and is its own mark | wall-of-shrubs wall-of-shadow wall-of-thorns wall-of-wind interposing-earth dividing-trench pave-ground
+none it aims or studies and touches nobody | feat-hunt-prey feat-spirit-hunter feat-recall-knowledge feat-tap-into-blood-recall-knowledge feat-seek feat-analyze-weakness feat-exploit-vulnerability feat-predictable feat-seek-illusory-creature feat-seek-illusions feat-feint feat-overextending-feint feat-sly-disarm feat-steal feat-plant-evidence feat-watch-your-back-2 feat-tap-into-blood-reposition feat-behold-far phantasmal-treasure unexpected-windfall
+none a wall stands for its whole duration and is its own mark | wall-of-shadow wall-of-thorns wall-of-wind dividing-trench
 none it only makes a lasting thing appear, which then stays | figment illusory-creature illusory-object ghostly-carrier phantasmal-minion summon-animal summon-undead summon-lesser-servitor summon-fey summon-plant-or-fungus protector-tree floating-flame web grease mist darkness mud-pit feat-construct-trap feat-summon-steed feat-phantom-mount feat-split
 
 
@@ -53,26 +53,26 @@ kind pierce feat-great-white-shark-savage feat-megalodon-savage feat-strafing-ch
 kind pierce feat-darting-strike feat-griffon-pounce feat-swoop feat-boar-charge feat-three-headed-strike-goat-horns
 kind pierce feat-mandibles feat-opportune-snack feat-spring-upon-prey feat-skittering-assault feat-capturing-grab
 # Bites filed as blood: the teeth close, and the wound is holes, not a brown wash over the whole creature
-kind pierce feat-unstoppable-charge-jaws feat-avenging-bite feat-gluttons-rush feat-gnaw feat-hungry-winds-jaws feat-pharyngeal-jaws
-kind pierce feat-rat-swarm-swarming-bites-2 feat-ravenous-bites feat-ravenous-bites-2 feat-reactive-gnaw feat-three-headed-strike feat-worry
+kind pierce feat-avenging-bite feat-gluttons-rush feat-hungry-winds-jaws feat-pharyngeal-jaws
+kind pierce feat-rat-swarm-swarming-bites-2 feat-ravenous-bites feat-ravenous-bites-2 feat-three-headed-strike feat-worry
 # Arrows, thrown weapons, quills, needles, splinters and bone shards
 kind pierce feat-double-shot feat-triple-shot feat-quick-draw-throw feat-throw-weapon feat-rebounding-toss feat-spike-volley feat-hair-barrage
-kind pierce feat-hunters-aim feat-vengeful-throw barbed-spear bone-spray needle-darts magnetic-acceleration feat-splinter-spray splinter-volley
+kind pierce feat-hunters-aim feat-vengeful-throw barbed-spear feat-splinter-spray
 # Stabs: the picture is a thrust, not a cut
-kind pierce feat-exacting-strike feat-combat-assessment feat-confident-finisher feat-dual-stab feat-dual-stab-2 feat-mug feat-stellas-stab-and-snag
+kind pierce feat-exacting-strike feat-combat-assessment feat-confident-finisher feat-dual-stab feat-dual-stab-2 feat-mug
 kind pierce feat-aquatic-dash feat-advantageous-assault feat-twist-the-knife
 
 # Clubs, fists, shields, tails, hooves, heads and coils
 kind blunt feat-hill-giant-wide-swing feat-zombie-hulk-wide-swing feat-clobbering-charge feat-bushwhack feat-barreling-charge feat-wrestle
-kind blunt feat-everstand-strike feat-shield-strike feat-shield-push feat-haft-strike feat-tail-lash feat-tail-trip feat-sudden-retreat
+kind blunt feat-shield-strike feat-shield-push feat-haft-strike feat-tail-lash feat-sudden-retreat
 kind blunt feat-constrict feat-wrap-in-coils feat-quetz-coatl-wrap-in-coils feat-predatory-grab feat-ogre-boss-trip feat-tangle-prey
 kind blunt feat-trample-2 feat-iron-warden-inexorable-march-2 feat-brutal-crush feat-berserk-slam
 kind blunt feat-pinch-2 feat-pry extra-hyaenodon-bonecrunching-bite
 # Ropes, strands, tentacles and tongues: a lash or a drag draws no blood
-kind blunt lashing-rope feat-pull-the-strands feat-pull-the-strands-2 feat-flurry-of-strands feat-reactive-lash feat-roper-strike-strand
+kind blunt lashing-rope feat-roper-strike-strand
 kind blunt feat-storm-of-tentacles extra-roper-sticky-strand extra-globster-nauseating-slap extra-boggard-scout-tongue-grab extra-boggard-warrior-tongue-grab
 # Rocks, furniture and a falling dead tree (the tree now leaves moss and flowers along its path)
-kind blunt telekinetic-projectile animated-assault timber
+kind blunt telekinetic-projectile animated-assault
 
 # Claws and blades that were filed as plant or healing
 kind hit feat-chase-prey feat-form-strike feat-restorative-strike
@@ -96,26 +96,26 @@ kind spirit extra-ghast-paralysis extra-xulgath-leader-weakening-strike curse-of
 kind stone leaden-steps
 
 # These help the one they show on. The rages now leave their own user washed in brown with blood on the floor
-boon rage feat-blood-frenzy feat-berserk feat-ferocity
-boon friendly-push warping-pull magnetic-repulsion helpful-wood-spirits
-heal soothing-blossoms ibexs-harvest
+boon rage feat-berserk feat-ferocity
+boon friendly-push warping-pull
+heal ibexs-harvest
 # Their flowers stay on the floor, but the allies in them are no longer wrapped in leaves like prey
-also plant soothing-blossoms ibexs-harvest helpful-wood-spirits
+also plant ibexs-harvest
 
 # A critical hit with vitality harms, and the healing motes say the opposite
 kind light feat-hit-vitality-critical
 
 # Left out
-none it goes for a held item and leaves the creature alone | magnetic-attraction lock-item feat-disarm feat-sabotage
+none it goes for a held item and leaves the creature alone | lock-item feat-disarm feat-sabotage
 none the web or the structure stands on the board and is its own mark | extra-hunting-spider-web-trap extra-web-lurker-web-trap steel-fortifications
-none it only makes a lasting thing appear, which then stays | feat-manifest-eidolon feat-shadow-spawn feat-wight-spawn feat-ground-manipulation
-none a guard or a fighting stance, and nothing touches the creature | feat-parry feat-dueling-parry feat-twin-parry feat-coil feat-disarming-stance feat-everstand-stance feat-haft-striker-stance feat-point-blank-stance feat-ricochet-stance
-none it readies a weapon or an item, not the body | feat-apply-poison feat-poison-weapon feat-homunculus-poison feat-load-sachet feat-sprinkle-pixie-dust feat-call-wizardly-tools feat-telekinetic-storm-2 feat-extend-strands
+none it only makes a lasting thing appear, which then stays | feat-shadow-spawn feat-wight-spawn
+none a guard or a fighting stance, and nothing touches the creature | feat-parry feat-dueling-parry feat-twin-parry feat-coil feat-disarming-stance feat-haft-striker-stance feat-point-blank-stance feat-ricochet-stance
+none it readies a weapon or an item, not the body | feat-apply-poison feat-poison-weapon feat-homunculus-poison feat-load-sachet feat-sprinkle-pixie-dust feat-call-wizardly-tools feat-telekinetic-storm-2
 none it is done to a corpse | feat-reap
 
 # Too little for the moment: huge monsters and one signature strike had the mark of a dagger hit
 size medium feat-megalodon-breach feat-megalodon-savage feat-breach feat-orca-breach feat-leaping-charge
-size medium feat-iron-warden-inexorable-march-2 feat-spellstrike feat-focused-assault
+size medium feat-iron-warden-inexorable-march-2 feat-focused-assault
 
 # A touch of their own. Skeletons and a landing bulette break the paving, a wyvern comes down from the air
 also stone rouse-skeletons feat-leaping-charge feat-powerful-dive
@@ -128,15 +128,15 @@ also shadow feat-drink-blood
 
 # Own touches: a second kind on the floor where the ability itself has two sides
 # Its roar breaks the floor in its own picture too
-also stone feat-primordial-roar feat-explosion feat-elemental-explosion feat-devastating-blast
+also stone feat-primordial-roar feat-explosion feat-devastating-blast
 # It arrives with the cold
 also cold feat-grizzly-arrival
 # A moan from the dark, and the lamps suffer for it
-also shadow feat-infrasonic-moan
+also shadow
 # Rain comes with the hurricane, and the wave is mostly water
 also water feat-hurricane-blast
 # All the elements at once
-also fire elemental-annihilation-wave
+also fire
 # The ash blows outward with the cinders
 also wind feat-cinder-dispersal
 # It is chewed and held in a throat, and no thought is troubled
@@ -174,17 +174,17 @@ boon fungal-hyphae feat-cut-free
 # broken paving is wrong for a pinch, a pull, a grapple and a squeeze. Move feat-pinch out of "kind blunt"; take the other
 # three out of "size medium" (feat-pull-the-strands is in an older line, feat-quetz-coatl-wrap-in-coils in the first batch)
 kind pierce feat-pinch
-size small feat-pull-the-strands feat-bushwhack feat-quetz-coatl-wrap-in-coils
+size small feat-bushwhack feat-quetz-coatl-wrap-in-coils
 # These have their own colours, so the blood on the floor starts pale grey or cream and turns red after about 1 s
 # (hit_medium_2.png row 4, pierce_medium_8.png rows 9 to 12). Steel leaves the kind's own colours alone.
 # Skip this line if MarkFit.Tint is changed to keep GroundGlow for hit, pierce and blood
 tint steel feat-rush feat-leaping-charge feat-breach feat-orca-breach feat-megalodon-breach feat-megalodon-savage
 # The floor broke before the tree landed
-size small timber
+size small
 
 # Group "elements": fire, cold, lightning, stone, water, acid, poison.
 # A curse of drying out sets persistent fire damage. Now it breaks the paving.
-kind fire dehydrate
+kind fire
 # A blow or shot drawn in fire colours. Rage and aim burn nobody, so soot is wrong.
 kind hit feat-furious-finish feat-furious-finish-throw feat-furious-flailing-2
 kind pierce feat-deadly-aim
@@ -192,20 +192,20 @@ kind pierce feat-deadly-aim
 kind mind diabolic-edict
 size small diabolic-edict
 # The rocket bursts high in the air as red light. Now it scorches 6 squares of floor all round (fire_big_0 row 10).
-kind light signal-skyrocket
+kind light
 # As light at medium its red rays cover the whole board (changed_el_0 row 0), so small.
-size small signal-skyrocket
+size small
 # Claws and hooks. Lifted paving under a claw swipe looks like a different attack (stone_medium_0 rows 1, 3, 6, 8, 9).
-kind hit feat-claw-frenzy feat-claw-frenzy-2 feat-clawed-feet feat-advanced-weaponry feat-dragging-strike feat-draconic-frenzy feat-draconic-frenzy-2
+kind hit feat-clawed-feet feat-draconic-frenzy feat-draconic-frenzy-2
 # Curses of thirst and hunger drain the creature. Now cup-of-dust breaks the floor.
 kind spirit cup-of-dust feast-of-ashes
 size small cup-of-dust
 # The mummy's choke deals void damage.
 kind shadow feat-choking-pain
 # Coral crusts over the creature. Now blue water runs down under red coral.
-kind stone coral-scourge
+kind stone
 # These protect or help the one they show on.
-boon shattering-gem rubble-step rousing-splash
+boon shattering-gem
 heal feat-bound-in-death
 # A thrown boulder and a burst out of the ground leave nothing on the floor today (stone_small_0 row 9, stone_small_10 rows 10 to 13).
 size medium feat-hill-giant-throw-rock feat-stone-bulwark-throw-rock feat-adamantine-dragon-young-throw-rock feat-create-boulder feat-burrowing-pounce
@@ -228,15 +228,15 @@ kind mind extra-irnakurse-mind-lash extra-vescavor-queen-rage-pheromones extra-p
 # Void damage that lasts.
 kind shadow extra-tomb-jelly-tomb-curse
 # The other summons are left out. These two mark the arriving ally as if it had been struck (lightning_big_0 row 1).
-none it only makes a lasting thing appear, which then stays | summon-elemental summon-construct pillar-of-water
+none it only makes a lasting thing appear, which then stays | summon-elemental summon-construct
 # It hardens the ground and harms nobody who stands on it. Now it breaks 3 squares of paving all round.
-none it hardens the ground and touches nobody above it | burrow-ward
+none it hardens the ground and touches nobody above it |
 # Signature touches. The adamantine dragon's avalanche, the frost giant's swing and the ground slam already have one.
 # Holy moonlight that freezes: rays under the ice.
 also light moonlight-ray
 # Metal spikes break out of the floor, the same picture as cave-fangs, which is stone and big. The poison drops do not show (poison_medium_0_new row 9).
-kind stone noxious-metals
-size big noxious-metals
+kind stone
+size big
 # Group "unseen": sonic, wind, mind, light, spirit, shadow. Checked against the marks.txt of 27 Dec 13:02, repeats left out.
 
 # Rally cries. They help allies, yet the main effect puts grey rings on those allies at medium weight,
@@ -246,12 +246,12 @@ also sonic feat-battle-cry feat-bark-orders feat-bellowing-command feat-chaotic-
 # A bard's own song on himself
 boon feat-lingering-composition
 # Kind winds and a hum that steadies whoever is in it. A soothing breeze left brown streaks over the whole board (wind_medium_0 row 2, wind_big_0 row 4)
-boon gentle-breeze cleanse-air propulsive-breeze focusing-hum
+boon focusing-hum
 # A mine laid in the caster's own mind as a ward
 boon animus-mine
 
 # Weapon Strikes filed by the colour of their picture: a cut now greys the legs, drains the body or puts a band of light on it
-kind hit feat-quick-reversal feat-skirmish-strike slashing-gust feat-twin-feint feat-united-assault
+kind hit feat-quick-reversal feat-skirmish-strike feat-twin-feint
 kind pierce feat-lunge feat-parting-shot feat-skirmish-strike-throw feat-underhanded-assault feat-revealing-stab feat-assisting-shot feat-spirit-shot feat-unicorn-powerful-charge
 kind blunt feat-flurry-of-blows feat-flurry-of-blows-2 feat-brutish-shove feat-wing-thrash feat-circling-attack
 # The poltergeist throws chairs and crockery (spirit_small_0 rows 3 and 4)
@@ -295,14 +295,14 @@ none it only dulls sound and touches nobody | whispering-quiet
 none the riches lie in the area and touch nobody | appearance-of-wealth
 
 # late <seconds> <names>: it falls or is thrown, and the marks wait until it lands. sweep <seconds> <names>: how long it takes to cross its area.
-late 0.52 timber
-sweep 0.06 timber
-size medium timber
-kind stone timber
+late 0.52
+sweep 0.06
+size medium
+kind stone
 late 0.2 hurtling-stone diabolic-edict
 late 0.44 feat-starlight-blast
 late 0.13 caustic-blast feat-disgusting-demise
-late 0.72 feat-antenna-disarm feat-otyugh-reposition
+late 0.72 feat-otyugh-reposition
 late 0.34 feat-focus-gaze-2 feat-basilisk-petrifying-gaze-2 feat-petrifying-glance-2
 late 0.18 feat-adamantine-dragon-young-avalanche-breath pummeling-rubble
 sweep 0.45 feat-adamantine-dragon-young-avalanche-breath pummeling-rubble feat-forceful-winds

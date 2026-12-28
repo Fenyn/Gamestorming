@@ -37,16 +37,11 @@ telekinetic-maneuver force net - ray - squares
 vampiric-feast blood drain - - -
 warping-pull arcane rift pull - - spiral
 water-walk water tide - - - ripples
-wooden-double wood shell leaves - - petals
-eat-fire fire pull - - -
-elemental-counter arcane stack icon:shield - -
 air-bubble wind bubbles - - - ripples
 curse-of-recoil occult tethers icon:arrow - - heptagram
 deja-vu mind dial - - - ripples
-flourishing-flora wood bloom petals - burst1 petals
 gentle-landing wind swirl feathers - - spiral
 illusory-object illusion pillar - - burst4 hexes
-interposing-earth earth wall crack - -
 protector-tree wood tree leaves - -
 schadenfreude mind loom - - - circles
 shattering-gem earth orbit shatter - - hexes
@@ -54,33 +49,24 @@ summon-fey mind flock petals - - circles
 summon-lesser-servitor divine shafts feathers - - circles
 summon-plant-or-fungus wood gate spores - -
 tether force tethers - ray - squares
-wall-of-shrubs wood wall leaves - -
 acid-grip acid grasp pool - - stain
 advanced-scurvy acid bubbles - - - stain
 albatross-curse occult flock feathers - - heptagram
 animal-form primal grow slash - - petals
 animus-mine mind blast - - - zigzag
-blazing-armory fire lances - - - rays
 blood-vendetta blood tethers - - - stain
 blur illusion curtains fade - - ripples
-brine-dragon-bile acid crown pool lob - stain
-burrow-ward earth slabs crack - emanation3
 calm mind curtains petals - burst2 circles
-cauterize-wounds fire flames - - -
 charitable-urge divine crest icon:coin - - circles
-clad-in-metal metal shell - - - squares
 claws-of-the-otter water slash - - - ripples
 cleanse-affliction vitality fountain - - - ripples
-cleanse-air wind tide feathers - burst6
 clear-mind vitality solid - - - circles
 dancing-shield metal orbit icon:shield - - hexes
 darkvision shadow loom - - - spiral
 deafness occult waves icon:ear - - zigzag
-elemental-zone primal swirl crack - burst4 hexes
 entangling-flora wood coil petals - burst4 petals
 everlight light solid - - - petals
 expeditious-excavation earth slabs rubble - cube1
-exploding-earth earth blast rubble lob - cracks
 false-vitality void shell icon:heart - - heptagram
 fear-the-sun light shafts - - - rays
 feast-of-ashes sand cloud embers - -
@@ -90,28 +76,20 @@ frog-tongue acid slash - ray - stain
 fungal-hyphae wood tethers spores - - petals
 fungal-infestation acid cloud spores breath cone3
 gecko-grip primal crest icon:hand - - hexes
-gentle-breeze wind curtains petals - burst8
 ghoulish-cravings blood loom - - - stain
 helpful-reload wind orbit icon:arrow - - squares
-helpful-wood-spirits wood flock leaves - burst1 petals
 hidebound hide shell - - - cracks
-instant-armor metal orbit shell - - squares
 laughing-fit mind orbit icon:mask - - zigzag
 lock-item metal cage - - - squares
 loose-times-arrow time dial - - - spiral
-magnetic-attraction metal pull - - -
-magnetic-repulsion metal blast - - - zigzag
 marvelous-mount illusion stack feathers - -
 oaken-resilience wood tree - - - petals
 one-with-plants wood bloom leaves - - petals
 paranoia occult orbit icon:eye - - heptagram
-pave-ground earth wall - - line12
 penumbral-disguise shadow curtains icon:mask - - spiral
 phantasmal-treasure illusion rain icon:coin - - circles
-propulsive-breeze wind tide - - - zigzag
 radiant-field light shafts waves - burst4 petals
 reapers-lantern void flames icon:skull - emanation1 heptagram
-rubble-step earth slabs rubble - -
 share-life vitality drain icon:heart - - circles
 shatter sound shatter waves - - zigzag
 shrink arcane solid - - - hexes
@@ -123,48 +101,33 @@ steel-fortifications metal spikes crack - -
 sticky-fire fire flames scorch lob - stain
 summon-elemental storm sky crack - - zigzag
 sure-footing vitality stack leaves - -
-tremorsense earth slabs icon:eye - - ripples
 vomit-swarm acid cloud slash breath cone6
 web silk web - - burst2
 anointed-ground divine pool waves - burst6
 antlion-trap sand pull pool - burst3
 aqueous-orb water shell waves - - ripples
 behold-the-weave arcane script icon:eye - - circles
-blastback wind blast crack - emanation4 rays
 blindness shadow net icon:eye - - spiral
 blister-bomb acid crown spores lob burst1 stain
 bracing-tendrils force coil crack - - hexes
-cave-fangs earth spikes rubble - burst4
 chilling-darkness shadow lances frost ray - rays
-cloud-dragons-cloak mist cloud storm - - spiral
-coral-scourge coral coil pool - - ripples
 crisis-of-faith divine shatter icon:mask - - rays
 croak-voice acid bubbles icon:ear - - ripples
 cup-of-dust sand drain - - - cracks
 curse-of-lost-time time dial - - - heptagram
-dive-and-breach water fountain pool - - ripples
 dividing-trench earth wall rubble - -
-elemental-absorption storm pull shell - - hexes
-elemental-annihilation-wave storm burst crack breath cone6
 focusing-hum sound curtains icon:eye - emanation3 ripples
 gravity-well void pull crack - burst6
 heroism divine shafts icon:sword - - rays
 hypercognition mind stars icon:eye - - hexes
 insect-form primal flock orbit - - petals
 lashing-rope silk coil slash - - zigzag
-lotus-walk water bloom petals - - ripples
 mad-monkeys primal orbit slash - burst1 petals
-magnetic-acceleration metal burst - bolt - zigzag
 moonlight-ray frost shafts light ray - circles
-noxious-metals metal spikes spores - burst4
-pillar-of-water water pillar waves - - ripples
 rouse-skeletons bone spikes crack - burst2
-sand-form sand fountain - - - spiral
 sea-of-thought mind pool waves - burst3 circles
 shared-invisibility illusion fade waves - emanation6 hexes
 shifting-sand sand tide waves - burst4
-soothing-blossoms wood rain petals - burst2 petals
-tempest-cloak wind swirl storm - - zigzag
 wall-of-shadow shadow wall - - -
 wall-of-thorns wood wall spikes - -
 wall-of-wind wind wall - - -
@@ -235,7 +198,6 @@ thunderstrike storm sky waves - - zigzag
 lightning-bolt storm jolt scorch - - cracks
 breathe-fire fire dragonfire - - cone3
 telekinetic-projectile earth crag waves bolt:rock -
-needle-darts steel quills - bolt:needles -
 divine-lance divine javelin light - -
 void-warp void voidmaw - - - spiral
 vitality-lash vitality lash petals - - petals
@@ -250,7 +212,6 @@ guidance light beacon - - - rays
 runic-weapon arcane imbue light - - squares
 mystic-armor arcane raiment - - - squares
 # The other common spells.
-signal-skyrocket fire skyrocket - - burst6
 live-wire storm lash - - - zigzag
 caustic-blast acid rupture spores lob burst1 stain
 puff-of-poison venom reek spores - - stain
@@ -261,7 +222,6 @@ acidic-burst acid burst pool - emanation1 stain
 noxious-vapors venom cloud spores - emanation2 stain
 chilling-spray frost breath - - cone3
 briny-bolt water burst pool bolt - ripples
-dehydrate sand cinders embers - burst1 cracks
 phase-bolt arcane skewer waves bolt - hexes
 phantom-pain illusion rend - - - zigzag
 grim-tendrils void creepers - - line6
@@ -278,15 +238,12 @@ haunting-hymn spirit breath - - cone3
 sacred-beasts divine cat_land light - burst1 rays
 spirit-link spirit tethers icon:heart - - circles
 gouging-claw bone rake blood - -
-slashing-gust wind slash feathers bolt - spiral
 gale-blast wind expel feathers - emanation1 zigzag
 hydraulic-push water riptide - bolt - ripples
 gust-of-wind wind jet feathers - line12
 kinetic-ram force ram_horns - - - rays
 pummeling-rubble rock breath - - cone3
 shockwave earth breath - - cone3
-weaken-earth sand shatter crack - - cracks
-timber wood treefall - - line3
 tangle-vine vine tethers leaves - - petals
 spout water blast pool - cube1 ripples
 scatter-scree rock slabs rubble - line2 cracks
@@ -294,13 +251,9 @@ bramble-bush vine thrash leaves - cube1 petals
 mud-pit hide mire - - burst3 stain
 soothe mind waves petals - - petals
 stabilize vitality regrow - - - circles
-rousing-splash water douse - - - ripples
-glass-shield frost aegis - - - hexes
 protection divine shell waves - - circles
 sanctuary light pillar - - - circles
-shielded-arm metal plating - - - hexes
 forbidding-ward arcane guard icon:shield - - hexes
-take-root vine coil leaves - - cracks
 sure-strike light reticle - - -
 fleet-step wind spur - - - spiral
 tailwind wind wings feathers - -
@@ -308,9 +261,7 @@ endure vitality grow icon:heart - -
 anticipate-peril light insight icon:eye - -
 liberating-command light shatter icon:arrow - - rays
 runic-body force script - - - squares
-conductive-weapon storm imbue - - - zigzag
 infuse-vitality vitality orbit icon:sword - - petals
-wooden-fists wood grow icon:hand - - petals
 penumbral-shroud shadow cloak - - - spiral
 hippocampus-retreat water orbit waves - - ripples
 leaden-steps iron mired - - - squares
@@ -321,13 +272,9 @@ warp-step illusion floorfold - - - squares
 jump wind leapoff - - -
 blazing-bolt fire thrust scorch ray - rays
 blistering-invective fire script icon:mask - - rays
-splinter-volley wood quills - bolt:quill -
-bone-spray bone breath - - cone3
 noise-blast sound blast waves - burst2 zigzag
 slow time dial - - - spiral
 holy-light divine lances light ray - rays
-admonishing-ray force daze - ray -
-agonizing-despair shadow maw - - - heptagram
 stupefy mind mindlash - - - spiral
 force-bolt force shot - bolt - hexes
 crashing-wave water breath - - cone6

@@ -25,13 +25,7 @@ public partial class SkillOutcomeSpike
             arena.Target.Health.GrantTempHP(1000); arena.Grid.MoveCreature(arena.Target, new PF2eVec(2, 1));
             var actor = arena.Actor; var shield = actor.Equipment.EquippedShield;
             shield.SetWeaponAttachment(new WeaponInstance(GameDataLoader.FindEquipment("shield-boss").ToWeaponDefinition()));
-            actor.Features.GrantFeature(FreeplayOptions.Find("agile-shield-grip-fighter").Factory());
-            actor.Features.GrantFeature(FreeplayOptions.Find("everstand-stance-fighter").Factory());
-            foreach (string id in new[] { "agile-shield-grip-fighter", "everstand-stance-fighter", "combat-assessment-fighter" })
-                Check($"{id}: unlockable at level one", FreeplayOptions.Find(id).Level == 1 && !FreeplayOptions.StarterUnlocks.Contains(id));
-            Check("Agile Shield Grip completes through catalog", await arena.Executor.ExecuteSelfSkill(actor, "agile-shield-grip") == ActionExecutionResult.Completed);
             var attachment = shield.WeaponAttachment;
-            Check("shield boss becomes d4 and agile", attachment.DamageDice.DieSize == 4 && attachment.IsAgile);
             actor.Combat.IncrementAttackCount(); PF2e.Data.StrikeContext resolved = null!;
             void Observe(ResolvedStrikeEvent strike) { if (strike.Attacker == actor) resolved = strike.Context; }
             arena.Runtime.Events.StrikeResolved += Observe;
@@ -41,22 +35,17 @@ public partial class SkillOutcomeSpike
                 Check("Shield Strike completes through catalog", await arena.Executor.ExecuteSkillAction(actor, "shield-strike", arena.Target.GridPosition) == ActionExecutionResult.Completed);
             }
             finally { arena.Runtime.Events.StrikeResolved -= Observe; }
-            Check("Shield Strike uses attachment instance and agile MAP", resolved?.Weapon == attachment && resolved.MAP == -4);
+            Check("Shield Strike uses attachment instance and full MAP", resolved?.Weapon == attachment && resolved.MAP == -5);
             actor.Actions.RefillActions(); actor.Combat.ResetTurnState();
             var main = actor.Equipment.MainHandWeapon;
-            Check("Everstand refuses an occupied bracing hand", await arena.Executor.ExecuteSelfSkill(actor, "everstand-stance") == ActionExecutionResult.Rejected);
             Check("Release Weapon is a free command", await arena.Executor.ExecuteSelfSkill(actor, "release-weapon") == ActionExecutionResult.Completed && actor.Actions.TotalActionsRemaining == 3);
             Check("released weapon remains recoverable", arena.Runtime.Weapons.Released.Any(item => item.Weapon == main));
-            Check("Everstand enters through catalog", await arena.Executor.ExecuteSelfSkill(actor, "everstand-stance") == ActionExecutionResult.Completed);
-            Check("Everstand occupies two hands and changes d4 to d6", !actor.Appendages.HasFreeHand && attachment.DamageDice.DieSize == 6 && !attachment.IsAgile);
-            Check("Everstand increases only block Hardness", ShieldWeaponRules.GetBlockHardness(actor) == shield.Hardness + 2);
-            Check("Release Shield Grip ends the stance for free", await arena.Executor.ExecuteSelfSkill(actor, "release-shield-grip") == ActionExecutionResult.Completed
-                && actor.Actions.TotalActionsRemaining == 2 && !ShieldWeaponRules.EverstandActive(actor));
             Check("released primary can be picked up after freeing the hand", await arena.Executor.ExecuteSelfSkill(actor, "pick-up-released-weapon") == ActionExecutionResult.Completed
                 && actor.Equipment.MainHandWeapon == main);
         }
         using (var arena = new Arena())
         {
+            Check("combat-assessment-fighter: unlockable at level one", FreeplayOptions.Find("combat-assessment-fighter").Level == 1 && !FreeplayOptions.StarterUnlocks.Contains("combat-assessment-fighter"));
             arena.Target.Health.GrantTempHP(1000); arena.Grid.MoveCreature(arena.Target, new PF2eVec(2, 1));
             arena.Actor.Features.GrantFeature(FreeplayOptions.Find("combat-assessment-fighter").Factory());
             int knowledge = 0;
@@ -77,8 +66,7 @@ public partial class SkillOutcomeSpike
     private void CheckShieldAttachmentBuilds()
     {
         var progress = new FreeplayProgress(); var roster = FreeplayRoster.Find("player");
-        var build = new FreeplayBuild { HeroId = "player", Weapon = "longsword", OffHand = "shield-boss",
-            Picks = new() { new FreeplayPick(1, FreeplayOptions.Class, "agile-shield-grip-fighter") } };
+        var build = new FreeplayBuild { HeroId = "player", Weapon = "longsword", OffHand = "shield-boss" };
         var actor = PresetCharacters.BuildFreeplay(build, 1);
         Check("shield attachment blueprint initially locked", !FreeplayEquipmentChoices.For(roster, FreeplayEquipmentSlot.OffHand, actor, progress).Single(choice => choice.Id == "shield-boss").CanEquip);
         progress.Blueprints.Add("shield-boss");
@@ -87,13 +75,12 @@ public partial class SkillOutcomeSpike
         Check("attachment build preserves its main weapon and shield", actor.Equipment.MainHandWeapon.WeaponDef.BaseWeaponId == "longsword"
             && actor.Equipment.OffHandWeapon == null && actor.Equipment.EquippedShield.WeaponAttachment.WeaponDef.BaseWeaponId == "shield-boss");
         var shield = actor.Equipment.EquippedShield;
-        shield.AgileGrip = true; shield.WeaponAttachment.PotencyBonus = 1; shield.WeaponAttachment.Striking = StrikingRuneLevel.Striking;
+        shield.WeaponAttachment.PotencyBonus = 1; shield.WeaponAttachment.Striking = StrikingRuneLevel.Striking;
         shield.TakeDamage(2); var snapshot = FreeplayResources.Capture(actor);
         var rebuilt = PresetCharacters.BuildFreeplay(build, 1); snapshot.Restore(rebuilt);
         var restored = rebuilt.Equipment.EquippedShield;
-        Check("shield grip, damage and runes survive a resource rebuild", restored.AgileGrip && restored.CurrentHP == shield.CurrentHP
-            && restored.WeaponAttachment.PotencyBonus == 1 && restored.WeaponAttachment.Striking == StrikingRuneLevel.Striking
-            && restored.WeaponAttachment.DamageDice.DieSize == 4 && restored.WeaponAttachment.IsAgile);
+        Check("shield damage and runes survive a resource rebuild", restored.CurrentHP == shield.CurrentHP
+            && restored.WeaponAttachment.PotencyBonus == 1 && restored.WeaponAttachment.Striking == StrikingRuneLevel.Striking);
         var main = actor.Equipment.MainHandWeapon; FreeplayEquipment.Equip(actor, "shield-spikes");
         Check("expedition attachment equip preserves the main weapon and shield HP", actor.Equipment.MainHandWeapon == main
             && actor.Equipment.EquippedShield == shield && shield.CurrentHP == restored.CurrentHP && shield.WeaponAttachment.WeaponDef.BaseWeaponId == "shield-spikes");

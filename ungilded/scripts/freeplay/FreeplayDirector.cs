@@ -31,7 +31,6 @@ public partial class FreeplayDirector : Node3D
     [Export] public int PotionCost { get; set; } = 4;
     [Export] public int WeaponCost { get; set; } = 8;
     [Export] public int RuneCost { get; set; } = 35;
-    [Export] public int PlayingCardCost { get; set; } = 1;
     [Export] public int TravelRestHours { get; set; } = 8;
     [Export] public int CampRestHours { get; set; } = 4;
     public FreeplaySession Session { get; private set; } = null!;

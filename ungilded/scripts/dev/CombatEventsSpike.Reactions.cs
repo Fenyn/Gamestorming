@@ -86,35 +86,6 @@ public partial class CombatEventsSpike
         finally { await fight.End(); }
     }
 
-    private async Task CheckSharedHealth()
-    {
-        var summoner = PresetCharacters.BuildWayfarer(BulwarkWayfarers.Find("hilde")!, 1);
-        var attacker = Attacker();
-        var fight = await Fight.Start(Setup(summoner, (attacker, new PF2eVec(8, 6))));
-        try
-        {
-            if (!Ensure("Shared HP: the summoner's turn starts", fight.Started)) return;
-            var eidolon = EidolonLink.For(summoner)?.Eidolon;
-            if (!Ensure("Shared HP: the summoner has an eidolon", eidolon != null)) return;
-            var grid = fight.Session.Grid;
-            var tile = new[] { new PF2eVec(1, 0), new PF2eVec(0, 1), new PF2eVec(-1, 0), new PF2eVec(0, -1) }
-                .Select(step => eidolon!.GridPosition + step)
-                .FirstOrDefault(t => grid.GetTile(t) is { IsBlocked: false } && grid.GetGroundOccupant(t) == null);
-            fight.Session.Run(() => grid.MoveCreature(attacker, tile));
-            attacker.Actions.RefillActions();
-            fight.Runtime.Random.EnqueueD20(fight.Session.Query(() => TutorialHooks.D20For(attacker, eidolon!, DegreeOfSuccess.Success)) ?? 15);
-            fight.Runtime.Random.EnqueueDie(8);
-
-            Check("Shared HP: the strike on the eidolon completes", await fight.Actions.ExecuteStrike(attacker, eidolon!) == ActionExecutionResult.Completed);
-            var damage = fight.Outcomes.OfType<DamageOutcome>().ToList();
-            Check("Shared HP: one damage outcome for the shared pool, named for the summoner",
-                damage.Count == 1 && ReferenceEquals(damage[0].Target, summoner) && ReferenceEquals(damage[0].Pool, eidolon!.Health));
-            Check($"Shared HP: one presented hit for two bodies ({fight.Order()})", fight.Order() == "Atk,Dmg");
-            CheckOnce("Shared HP", fight);
-        }
-        finally { await fight.End(); }
-    }
-
     private async Task CheckStrideSteps()
     {
         var hero = Fighter();

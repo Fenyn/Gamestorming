@@ -35,7 +35,7 @@ public class FreeplayMapRuntimeHostTests
         Assert.That(session.Heroes.All(h => EncounterRuntime.Of(h) == session.Exploration), Is.True, "the party is back on the map");
 
         while (session.PrepareDraft() is { } draft)
-            session.Choose(draft.Options[0], draft.Options[0] == "minor-magic" ? FreeplayMinorMagic.Default() : null);
+            session.Choose(draft.Options[0]);
         Assert.That(session.Heroes.All(h => EncounterRuntime.Of(h) == session.Exploration), Is.True, "a rebuilt party is seated");
         Assert.That(session.Run.Continue(), Is.True);
         Assert.That(session.Rest(false), Is.True);

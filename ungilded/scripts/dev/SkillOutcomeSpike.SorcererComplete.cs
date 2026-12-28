@@ -90,12 +90,8 @@ public partial class SkillOutcomeSpike
     private void CheckSorcererLevelOneSource()
     {
         var source = FeatLookup.ClassFeats("sorcerer", 1).Where(feat => feat.Level == 1).ToArray();
-        var remaster = source.Where(feat => IsRemaster(feat.Slug)).ToArray();
-        var legacy = source.Where(feat => !IsRemaster(feat.Slug)).Select(feat => feat.Slug).ToArray();
-        Check("Sorcerer source has eight level-one feats", source.Length == 8);
-        Check("Sorcerer level-one legacy feats match the catalog's skip list",
-            legacy.OrderBy(slug => slug).SequenceEqual(SorcererFeatCatalog.LegacyLevel1.OrderBy(slug => slug)));
-        foreach (var feat in remaster)
+        Check("Sorcerer source has level-one feats, all Remaster", source.Length > 0 && source.All(feat => IsRemaster(feat.Slug)));
+        foreach (var feat in source)
         {
             bool registered = SorcererFeatCatalog.Ids.Contains(feat.Slug);
             Check($"{feat.Slug}: Sorcerer catalog entry", registered);

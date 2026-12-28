@@ -16,7 +16,7 @@ public static class FreeplaySight
     private static readonly Dictionary<string, VisionType> Sights = new()
     {
         ["Human"] = VisionType.Normal, ["Halfling"] = VisionType.Normal,
-        ["Elf"] = VisionType.LowLight, ["Gnome"] = VisionType.LowLight, ["Nagaji"] = VisionType.LowLight,
+        ["Elf"] = VisionType.LowLight, ["Gnome"] = VisionType.LowLight, ["Snakefolk"] = VisionType.LowLight,
         ["Dwarf"] = VisionType.Darkvision, ["Goblin"] = VisionType.Darkvision, ["Orc"] = VisionType.Darkvision,
         // Leshies have low-light vision; the fungus heritage gives darkvision.
         ["Fungus Leshy"] = VisionType.Darkvision,

@@ -11,9 +11,7 @@ public sealed record FreeplayHero(string Id, string Name, string Class, bool Sta
 
 public static class FreeplayRoster
 {
-    /// <summary>The Magus and the Summoner are not under the ORC licence, so their heroes wait for another class.</summary>
-    private static readonly string[] HiddenClasses = ["Magus", "Summoner"];
-    public static readonly IReadOnlyList<FreeplayHero> All = Create().Where(h => !HiddenClasses.Contains(h.Class)).ToList();
+    public static readonly IReadOnlyList<FreeplayHero> All = Create();
     public static FreeplayHero Find(string id) => All.First(h => h.Id == id);
     private static List<FreeplayHero> Create()
     {
@@ -47,29 +45,15 @@ public sealed class FreeplayBuild
     public DivineFontType Font { get; set; } = DivineFontType.Heal;
     public int? HealingFontSlots { get; set; }
     public SanctificationType? Sanctification { get; set; }
-    public LegacyAlignment? Alignment { get; set; }
-    public bool LegacyEvilAligned
-    {
-        get => Alignment is LegacyAlignment.LawfulEvil or LegacyAlignment.NeutralEvil or LegacyAlignment.ChaoticEvil;
-        set
-        {
-            if (value && !LegacyEvilAligned) Alignment = LegacyAlignment.NeutralEvil;
-            else if (!value && LegacyEvilAligned) Alignment = LegacyAlignment.Neutral;
-        }
-    }
-    public string SyncreticDeity { get; set; } = "";
-    public string SyncreticDomain { get; set; } = "";
     public List<string> SplinterDomains { get; set; } = new();
     public bool SplinterRetrained { get; set; }
     public string Emblazon { get; set; } = "";
     public string Instinct { get; set; } = "fury";
     public string InstinctChoice { get; set; } = "";
-    public DamageType? ElementalEvolutionDamage { get; set; }
     public string Bloodline { get; set; } = SorcererChoice.DefaultBloodline;
     public string BloodlineChoice { get; set; } = SorcererChoice.DefaultChoice;
     public List<FreeplaySignature> Signatures { get; set; } = new();
     public Skill MastermindSkill { get; set; } = Skill.Arcana;
-    public FreeplayMinorMagicChoice? MinorMagic { get; set; }
     public List<FreeplaySpellPick> Spells { get; set; } = new();
     public List<FreeplayPick> Picks { get; set; } = new();
     /// <summary>Wizard spellbook. Null uses the default book for the hero's level.</summary>
@@ -78,11 +62,10 @@ public sealed class FreeplayBuild
     public FreeplayWizardChoice? Wizard { get; set; }
     public FreeplayBuild Copy() => new() { WizardBook = WizardBook?.Copy(), Wizard = Wizard?.Copy(), HeroId = HeroId, Weapon = Weapon, OffHand = OffHand, Armor = Armor, Racket = Racket, MastermindSkill = MastermindSkill,
         Doctrine = Doctrine, DoctrineDomain = DoctrineDomain, Emblazon = Emblazon, Instinct = Instinct, InstinctChoice = InstinctChoice,
-        Deity = Deity, Font = Font, HealingFontSlots = HealingFontSlots, Sanctification = Sanctification, Alignment = Alignment,
-        SyncreticDeity = SyncreticDeity, SyncreticDomain = SyncreticDomain, SplinterDomains = SplinterDomains.ToList(), SplinterRetrained = SplinterRetrained,
-        ElementalEvolutionDamage = ElementalEvolutionDamage,
+        Deity = Deity, Font = Font, HealingFontSlots = HealingFontSlots, Sanctification = Sanctification,
+        SplinterDomains = SplinterDomains.ToList(), SplinterRetrained = SplinterRetrained,
         Bloodline = Bloodline, BloodlineChoice = BloodlineChoice, Signatures = Signatures.Select(s => s with { }).ToList(),
-        MinorMagic = MinorMagic?.Copy(), Spells = Spells.Select(p => p with { }).ToList(), Picks = Picks.Select(p => p with { }).ToList() };
+        Spells = Spells.Select(p => p with { }).ToList(), Picks = Picks.Select(p => p with { }).ToList() };
 }
 
 public sealed record FreeplaySpellPick(int Rank, int Slot, string SpellId);

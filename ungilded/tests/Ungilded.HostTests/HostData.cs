@@ -41,14 +41,21 @@ public static class HostData
             if (_loaded) return;
             var loader = new PackLoader(PacksRoot);
             loader.LoadAll();
-            FeatLookup.Index(PacksRoot);
+            IndexFeats();
             Assert.That(loader.EquipmentCount, Is.GreaterThan(0), "pack load produced no equipment");
             _loaded = true;
         }
     }
 
-    private static string DefaultRoot() =>
+    /// <summary>The project's entries from books newer than the pack.</summary>
+    public static string OwnEntries { get; } = Metadata("OwnEntries");
+
+    public static void IndexFeats() => FeatLookup.Index(PacksRoot, OwnEntries);
+
+    private static string DefaultRoot() => Metadata("Pf2eTestDataDefault");
+
+    private static string Metadata(string key) =>
         typeof(HostData).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(a => a.Key == "Pf2eTestDataDefault")?.Value
-        ?? throw new InvalidOperationException("Pf2eTestDataDefault assembly metadata is missing.");
+            .FirstOrDefault(a => a.Key == key)?.Value
+        ?? throw new InvalidOperationException($"{key} assembly metadata is missing.");
 }

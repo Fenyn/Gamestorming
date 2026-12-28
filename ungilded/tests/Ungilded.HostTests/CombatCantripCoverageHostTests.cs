@@ -112,17 +112,17 @@ public class CombatCantripCoverageHostTests
     {
         var build = new FreeplayBuild { HeroId = "tharr" };
         var actor = PresetCharacters.BuildFreeplay(build, 2);
-        var metal = NeedleDartsMetalSources.Get(actor).Single(item => item.ItemId == SpellcastingMaterials.IronFragmentId);
+        var metal = ItemRules.Owned(actor).Single(item => item.ItemId == SpellcastingMaterials.IronFragmentId);
         var snapshot = FreeplayResources.Capture(actor);
         var restored = PresetCharacters.BuildFreeplay(build, 2);
         snapshot.Restore(restored);
-        Assert.That(NeedleDartsMetalSources.Get(restored).Single(item => item.ItemId == metal.ItemId).InstanceId, Is.EqualTo(metal.InstanceId));
+        Assert.That(ItemRules.Owned(restored).Single(item => item.ItemId == metal.ItemId).InstanceId, Is.EqualTo(metal.InstanceId));
         snapshot.Weapons!.OtherItems = snapshot.Weapons.OtherItems.Where(item => item.Id != metal.ItemId).ToArray();
         snapshot.Restore(restored);
-        Assert.That(NeedleDartsMetalSources.Get(restored).Any(item => item.ItemId == metal.ItemId), Is.False);
+        Assert.That(ItemRules.Owned(restored).Any(item => item.ItemId == metal.ItemId), Is.False);
         snapshot.SpellMaterialsInitialized = false;
         snapshot.Restore(restored);
-        Assert.That(NeedleDartsMetalSources.Get(restored).Count(item => item.ItemId == metal.ItemId), Is.EqualTo(1), "old caster saves receive the new ordinary component once");
+        Assert.That(ItemRules.Owned(restored).Count(item => item.ItemId == metal.ItemId), Is.EqualTo(1), "old caster saves receive the new ordinary component once");
     }
 
     private static IEnumerable<string> SourceCantrips(SpellcastingTradition tradition)

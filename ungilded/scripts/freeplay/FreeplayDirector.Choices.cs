@@ -85,9 +85,7 @@ public partial class FreeplayDirector
                     p.Builds[heroId] = replacement;
                     Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
                 }
-                if (option.Id == "minor-magic") ShowMinorMagicSelection(heroId, build.MinorMagic,
-                    choice => { replacement.MinorMagic = choice; Assign(); }, () => ShowBuildChoices(heroId, slot, option.Id));
-                else if (FreeplayFaithSelections.RequiresChoice(option.Id)) ShowFaithFeatSelection(candidate, option.Id, slot.Level, true,
+                if (FreeplayFaithSelections.RequiresChoice(option.Id)) ShowFaithFeatSelection(candidate, option.Id, slot.Level, true,
                     choice => { FreeplayFaithSelections.Apply(replacement, choice); Assign(); }, () => ShowBuildChoices(heroId, slot, option.Id));
                 else Assign();
             }, disabled: !p.Heroes.Contains(heroId) || assigned || !eligible.Contains(option.Id));

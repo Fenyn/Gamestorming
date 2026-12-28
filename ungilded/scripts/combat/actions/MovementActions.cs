@@ -26,7 +26,7 @@ internal sealed class MovementActions
     private readonly StrideAction _stride;
     private readonly CrawlAction _crawl = new();
 
-    /// <param name="stride">The Stride this surface spends, when it needs extra traits (the eidolon's).</param>
+    /// <param name="stride">The Stride this surface spends, when it needs extra traits.</param>
     internal MovementActions(BattleGrid grid, BattleEventEmitter events, StrideAction? stride = null)
     {
         _grid = grid;

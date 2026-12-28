@@ -1,7 +1,7 @@
 """Builds the zip for a tester: python tools/release/tester_build.py export|zip|all
 
 export  Writes a release export of the "Windows Tester" preset to OUT, with the pf2e rules data the game
-        reads beside the exe (ORC licence entries only), a README.txt and the licence texts. The export log goes to OUT_ROOT/export.log.
+        reads beside the exe (pack_data.py), a README.txt and the licence texts. The export log goes to OUT_ROOT/export.log.
         It first writes the preset's exclude filter from STORY_SPRITES and FREEPLAY_FOLDERS in
         addons/tester_export, so Godot never opens the Freeplay art. The plugin skips the same files as a check.
 zip     Packs OUT into OUT_ROOT/Ungilded_v<version>.zip and lists what is in it. An older zip of the same version goes to OUT_ROOT/older.
@@ -10,20 +10,17 @@ all     Does both.
 The version is application/config/version in project.godot. The title screen, the reports and the exe show it too.
 
 The feedback address comes from a file outside the repo (addons/tester_export) and is never printed."""
-import collections, datetime, json, pathlib, re, shutil, subprocess, sys, zipfile
+import collections, datetime, pathlib, re, shutil, subprocess, sys, zipfile
+
+import pack_data
 
 PROJECT = pathlib.Path(__file__).resolve().parents[2]
 GODOT = r"G:\Godot\Godot_v4.6.2-stable_mono_win64\Godot_v4.6.2-stable_mono_win64_console.exe"
-PACKS = pathlib.Path(r"F:\dev\Pf2e.Core\Data\pf2e-source\packs\pf2e")
-# What PackLoader and FeatLookup read.
-PACK_FOLDERS = ["conditions", "equipment", "feats", "class-features", "pathfinder-monster-core", "pathfinder-bestiary"]
-CREATURE_FOLDERS = ["pathfinder-monster-core", "pathfinder-bestiary"]
 OUT_ROOT = pathlib.Path(r"G:\ug_tester_build")
 OUT = OUT_ROOT / "Ungilded"
 PRESET = "Windows Tester"
 PRESETS = PROJECT / "export_presets.cfg"
 PLUGIN = PROJECT / "addons/tester_export/tester_export_plugin.gd"
-EQUIPMENT_IMPORTER = PACKS.parents[3] / "Pf2e.Core/Import/EquipmentImporter.cs"
 DOTNET = pathlib.Path(r"C:\Program Files\dotnet")
 # The Pathfinder rules notice (legal/ORC_REVIEW.md). It goes beside the exe once the file exists.
 PATHFINDER_NOTICE = PROJECT / "legal/PATHFINDER_NOTICE.txt"
@@ -90,90 +87,14 @@ def write_filter():
     print(f"exclude filter: {len(own)} own patterns, {len(generated)} for Freeplay art")
 
 
-def unused_equipment():
-    """Names of the equipment files that Core's importer reads and drops. The kept types come from its source."""
-    kinds = re.search(r'if \(((?:dto\.Type != "\w+"(?: && )?)+)\)', EQUIPMENT_IMPORTER.read_text(encoding="utf-8-sig"))
-    if not kinds:
-        sys.exit(f"The equipment type rule was not found in {EQUIPMENT_IMPORTER}")
-    kept = set(re.findall(r'"(\w+)"', kinds[1]))
-    # A file without a type goes along, so the game reports it as it does here.
-    unused = {p.name for p in (PACKS / "equipment").glob("*.json")
-              if (kind := json.loads(p.read_text(encoding="utf-8-sig")).get("type")) and kind not in kept}
-    print(f"equipment: {len(unused)} files left out, types kept: {', '.join(sorted(kept))}")
-    return unused
-
-
-def licence(entry):
-    system = entry.get("system", {})
-    return ((system.get("details") or {}).get("publication") or system.get("publication") or {}).get("license")
-
-
-def closed_entries():
-    """Files whose own entry is not under the ORC licence, by folder. scripts/data/OpenContent.cs skips the same ones at load."""
-    closed = {}
-    for folder in PACK_FOLDERS:
-        closed[folder] = {p for p in (PACKS / folder).rglob("*.json")
-                          if '"OGL"' in (text := p.read_text(encoding="utf-8-sig")) and licence(json.loads(text)) != "ORC"}
-        print(f"{folder}: {len(closed[folder])} files not under the ORC licence left out")
-    return closed
-
-
-# Text that names the publisher's world. scripts/data/OpenContent.cs makes the creature changes at load.
-OWN_WORDS = (
-    (", such as Erastil's favored weapon,", ","),
-    ("Darklands spider venom", "underground spider venom"),
-    ("Developed by Alkenstar scouts who", "Developed by scouts who"),
-)
-
-
-def own_words(path):
-    text = new = path.read_text(encoding="utf-8")
-    for old, own in OWN_WORDS:
-        new = new.replace(old, own)
-    if new != text:
-        path.write_text(new, encoding="utf-8")
-
-
-def clean_creature(path):
-    """Take the pack's description and every item of another licence out of a copied creature file."""
-    creature = json.loads(path.read_text(encoding="utf-8-sig"))
-    details = creature.get("system", {}).get("details")
-    if details is None:
-        return
-    details["publicNotes"] = ""
-    items = []
-    for item in creature.get("items", []):
-        if licence(item) == "OGL":
-            same = PACKS / "equipment" / (item["name"].lower().replace(" ", "-").replace("'", "") + ".json")
-            if not same.exists() or licence(swap := json.loads(same.read_text(encoding="utf-8-sig"))) != "ORC":
-                continue
-            item = swap | {"_id": item["_id"]}
-        items.append(item)
-    creature["items"] = items
-    path.write_text(json.dumps(creature, ensure_ascii=False), encoding="utf-8")
-
-
 def export():
-    unused = unused_equipment()
-    closed = closed_entries()
     write_filter()
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT_ROOT / "export.log", "w", encoding="utf8") as log:
         code = subprocess.run([GODOT, "--headless", "--path", str(PROJECT), "--export-release", PRESET, str(OUT / "Ungilded.exe")],
                               stdout=log, stderr=subprocess.STDOUT, creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS).returncode
     print("export exit code", code)
-    # An earlier export may hold files that no longer ship. The copy below writes the folder again.
-    shutil.rmtree(OUT / "pf2e", ignore_errors=True)
-    for folder in PACK_FOLDERS:
-        shutil.copytree(PACKS / folder, OUT / "pf2e" / folder,
-                        ignore=lambda d, names: [n for n in names if not (n.endswith(".json") or (pathlib.Path(d) / n).is_dir())
-                                                 or pathlib.Path(d) / n in closed[folder] or (folder == "equipment" and n in unused)])
-    for folder in CREATURE_FOLDERS:
-        for path in (OUT / "pf2e" / folder).glob("*.json"):
-            clean_creature(path)
-    for folder in (*CREATURE_FOLDERS, "equipment"):
-        for path in (OUT / "pf2e" / folder).glob("*.json"):
-            own_words(path)
+    pack_data.build(OUT / "pf2e")
     (OUT / "README.txt").write_text(README, encoding="utf8", newline="\r\n")
     shutil.copy2(PROJECT / "assets/audio/FluidR3_LICENSE.txt", OUT)
     (OUT / PATHFINDER_NOTICE.name).unlink(missing_ok=True)

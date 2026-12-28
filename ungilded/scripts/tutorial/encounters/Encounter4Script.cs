@@ -110,7 +110,7 @@ internal sealed class Encounter4Script : EncounterScript
         S.Unlock();
     }
 
-    private string TyrantName => _tyrant.CreatureStats?.SourceDefinition?.CreatureName ?? _tyrant.Name;
+    private string TyrantName => _tyrant.CreatureStats?.SourceDefinition?.ShownName ?? _tyrant.Name;
 
     /// <summary>Rows from a hero that the sludge tip outlines: the stretch of the band level with the
     /// heroes, its full width, not the whole board's length of it.</summary>

@@ -48,7 +48,7 @@ public partial class SpellVfxRange
         ("spiritual-armament", "tharr", -1, false, false), ("mist", "grub", -1, false, false),
         // The spells made from parts.
         ("paralyze", "fenwick", -1, false, false), ("grasping-vine", "fenwick", -1, false, false),
-        ("cave-fangs", "fenwick", -1, false, false), ("resist-energy", "fenwick", -1, true, false),
+        ("resist-energy", "fenwick", -1, true, false),
         ("vampiric-feast", "fenwick", -1, false, false), ("summon-undead", "fenwick", -1, false, false),
         ("unexpected-windfall", "fenwick", -1, false, false),
     };
@@ -156,7 +156,7 @@ public partial class SpellVfxRange
         RangeCamera.GlobalPosition = centre + (CaptureEye - CaptureLookAt);
         RangeCamera.LookAt(centre);
         if (test.Id == "dragons-rage-breath") PF2e.Utilities.RageRules.Begin(caster);
-        RangeCamera.Fov = test.Id is "dragons-rage-breath" or "fireball" or "mist" or "cave-fangs" ? 40 : 28;
+        RangeCamera.Fov = test.Id is "dragons-rage-breath" or "fireball" or "mist" ? 40 : 28;
         _shakeRest = RangeCamera.GlobalPosition;
         _shakeSource = _combat.FindChildren("*", nameof(ShakePivot), true, false).OfType<ShakePivot>().FirstOrDefault();
         var actions = session.PlayerActions;

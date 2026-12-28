@@ -16,7 +16,7 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
     public override bool SupportsExplicitExecutionResults => true;
 
     /// <summary>The first Strike of a Strike-making class action. The host previews Dimensional Assault from its
-    /// landing square (<see cref="TeleportDestination"/>).</summary>
+    /// landing square (<see cref="MagusActions.Landing"/>).</summary>
     public StrikeRequest? OpeningStrike(ICharacter actor, ICharacter target) => Spec.Id switch
     {
         "flurry-of-blows" or "spellstrike" => new StrikeRequest { Source = this, MapAttacks = 2 },
@@ -30,19 +30,24 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
         IsFreeAction = spec.Cost == 0; RequiresTarget = spec.Range > 0;
         TargetMode = spec.Ally ? TargetMode.Allies : TargetMode.Enemies; CanTargetSelf = spec.Ally;
         Traits = new TraitCollection();
-        foreach (string trait in spec.Id switch { "braggarts-boast" => new[] { "emotion", "fear", "mental" }, "amped-daze" => new[] { "mental" }, _ => Array.Empty<string>() })
+        foreach (string trait in TraitsOf(spec.Id))
             Traits.AddTrait(new TraitDefinition { TraitId = trait, DisplayName = char.ToUpperInvariant(trait[0]) + trait[1..] });
-        if (spec.Id is "recharge-spellstrike" or "hunt-prey" or "exploit-vulnerability" or "manifest-eidolon")
-            Traits.AddTrait(new TraitDefinition { TraitId = "concentrate", DisplayName = "Concentrate" });
-        if (spec.Id == "manifest-eidolon")
-        {
-            Traits.AddTrait(new TraitDefinition { TraitId = TraitIds.Manipulate, DisplayName = "Manipulate" });
-            Traits.AddTrait(new TraitDefinition { TraitId = "teleportation", DisplayName = "Teleportation" });
-            Traits.AddTrait(new TraitDefinition { TraitId = "primal", DisplayName = "Primal" });
-        }
-        if (spec.Id is "eidolon-strike" or "eidolon-advance")
-            Traits.AddTrait(new TraitDefinition { TraitId = EidolonLink.EidolonTraitId, DisplayName = "Eidolon" });
     }
+
+    private static string[] TraitsOf(string id) => id switch
+    {
+        "braggarts-boast" => ["emotion", "fear", "mental"],
+        "amped-daze" => ["mental"],
+        "hunt-prey" or "exploit-vulnerability" or "recharge-spellstrike" or "boost-eidolon" => ["concentrate"],
+        "arcane-cascade" => ["concentrate", "stance"],
+        "dimensional-assault" => ["concentrate", "teleportation"],
+        "evolution-surge" => ["concentrate", "manipulate", "morph"],
+        "manifest-eidolon" => ["concentrate", "manipulate", "teleportation", "primal"],
+        "act-together" => ["tandem"],
+        "primal-roar" => ["auditory", EidolonLink.EidolonTraitId],
+        "eidolon-strike" or "eidolon-jab" or "advanced-weaponry" or "beasts-charge" or "eidolon-advance" => [EidolonLink.EidolonTraitId],
+        _ => [],
+    };
 
     public override bool CanPerform(ICharacter actor, ICharacter target = null!)
     {
@@ -57,23 +62,24 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
         var s = WayfarerFeature.State(actor);
         return Spec.Id switch
         {
+            "spellstrike" => s.SpellstrikeReady,
+            "recharge-spellstrike" => !s.SpellstrikeReady,
+            "arcane-cascade" => !ArcaneCascadeFeature.IsActive(actor) && !actor.Combat.EnteredStanceThisTurn,
+            "dimensional-assault" => target == null || MagusActions.Landing(RuntimeFor(actor),actor,target).HasValue,
+            "act-together" => !s.ActTogetherUsed && EidolonLink.For(actor)?.CanActTogether(target) == true,
+            "eidolon-strike" or "eidolon-jab" or "advanced-weaponry" => EidolonLink.For(actor)?.CanStrike(target) == true,
+            "beasts-charge" => EidolonLink.For(actor) is { CanAct: true } link && (target == null || link.ChargeSquare(target).HasValue),
+            "eidolon-advance" or "boost-eidolon" or "evolution-surge" or "primal-roar" => EidolonLink.For(actor)?.CanAct == true,
+            "manifest-eidolon" => EidolonLink.For(actor)?.CanManifest == true,
             "lingering-composition" => !s.LingeringUsed,
             "weapon-trance" => !s.WeaponTrance,
-            "dimensional-assault" => target == null || TeleportDestination(RuntimeFor(actor),actor,target).HasValue,
             "rage" => !s.Raging,
             "flurry-of-blows" => !actor.Combat.UsedFlourishThisTurn,
             "hunt-prey" or "exploit-vulnerability" => target == null || s.Prey != target,
-            "spellstrike" => s.SpellstrikeReady,
-            "recharge-spellstrike" => !s.SpellstrikeReady,
-            "arcane-cascade" => !s.Cascade && (actor.Combat.CastSpellThisTurn || s.SpellCastThisTurn),
             "clinging-ice" or "life-boost" => !s.HexUsed,
             "chalice" => !s.ChaliceDrained,
             "unleash-psyche" => s.CastLastTurn && s.PsycheTurns == 0 && s.PsycheRecovery == 0,
             "confident-finisher" => s.Panache && !s.FinisherUsed,
-            "act-together" => !s.ActTogetherUsed && EidolonLink.For(actor)?.CanActTogether(target)==true,
-            "eidolon-strike" => EidolonLink.For(actor)?.CanStrike(target) == true,
-            "eidolon-advance" or "boost-eidolon" => EidolonLink.For(actor)?.CanAct == true,
-            "manifest-eidolon" => EidolonLink.For(actor)?.CanManifest == true,
             _ => true,
         };
     }
@@ -91,6 +97,7 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
             spell.Runtime = RuntimeFor(actor);
             var spellResult = await spell.ExecuteWithResultAsync(actor,target);
             if (Spec.Id == "clinging-ice" && spellResult != ActionExecutionResult.Rejected) s.HexUsed = true;
+            if (Spec.Id == "force-fang" && spellResult == ActionExecutionResult.Completed) s.SpellstrikeReady = true;
             return spellResult;
         }
         if (Spec.Id == "braggarts-boast")
@@ -98,10 +105,7 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
             return await new BraggartDemoralize { ActionName = "Demoralize", ActionCostCount = 1, Runtime = RuntimeFor(actor) }
                 .ExecuteWithResultAsync(actor,target);
         }
-        if (Spec.Id=="eidolon-advance")
-        {
-            return await EidolonLink.For(actor)!.Advance(target);
-        }
+        if (Spec.Id == "eidolon-advance") return await EidolonLink.For(actor)!.Advance(target);
         var runtime = RequireRuntime(actor);
         var commitment = CommitCost(actor);
         if (commitment == ActionCommitResult.Rejected) return ActionExecutionResult.Rejected;
@@ -126,24 +130,10 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
                 if (damaged && target.Health.IsAlive && Ungilded.Presets.RosterFeats.Has(actor,"stunning-blows")) await StunningBlows.Resolve(runtime,actor,target,this);
                 break;
             case "hunt-prey": s.Prey = target; break;
-            case "spellstrike":
-                s.SpellstrikeReady = false; s.Spellstriking = true; s.SpellCastThisTurn = true;
-                try { result = await StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteStrike(actor,target,this,onComplete:done)); }
-                finally { s.Spellstriking = false; actor.Combat.IncrementAttackCount(); }
-                break;
             case "weapon-trance":
                 s.WeaponTrance = true; s.TranceUntil = s.Turns+10;
                 actor.Stats.CharacterClass.MartialWeaponProficiency = actor.Stats.CharacterClass.SimpleWeaponProficiency;
                 break;
-            case "dimensional-assault":
-                var landing = TeleportDestination(runtime,actor,target);
-                if (!landing.HasValue) return ActionExecutionResult.Disrupted;
-                runtime.MovementPolicy.Grid.MoveCreature(actor,landing.Value);
-                s.SpellstrikeReady=true; s.SpellCastThisTurn=true;
-                result = await StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteStrike(actor,target,this,onComplete:done));
-                break;
-            case "recharge-spellstrike": s.SpellstrikeReady = true; break;
-            case "arcane-cascade": s.Cascade = true; break;
             case "exploit-vulnerability":
                 int[] dc = {14,15,16,18,19,20,22,23,24,26,27};
                 var check = await SkillCheckResolver.ResolveVsDCAsync(actor,Skill.Occultism,dc[Math.Clamp(target.StatProvider.Level,0,10)],false,this,
@@ -166,6 +156,44 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
                 { s.Buff(ally,"Courageous Anthem",StatType.AttackRoll,1); s.Buff(ally,"Courageous Anthem",StatType.DamageDealt,1); s.FearSaves(ally); }
                 break;
             case "unleash-psyche": s.PsycheTurns = 2; FeatEncounter.State(actor).UnleashSequence=actor.Combat.ActionSequence; break;
+            case "spellstrike": result = await MagusActions.Spellstrike(actor,target,this); break;
+            case "dimensional-assault": result = await MagusActions.DimensionalAssault(runtime,actor,target,this); break;
+            case "recharge-spellstrike": s.SpellstrikeReady = true; break;
+            case "arcane-cascade": result = await MagusActions.ArcaneCascade(runtime,actor); break;
+            case "act-together":
+                s.ActTogetherUsed=true; EidolonLink.For(actor)!.UseActTogether();
+                var arc=Ungilded.Data.PresetSpells.Get(Ungilded.Data.PresetSpells.ElectricArcId)!;
+                var linkedSpell=new SpellCastAction { Runtime=runtime,SpellId="act-together-arc",ActionName="Act Together: Electric Arc",Spell=arc.Spell,
+                    ActionCostCount=0,IsFreeAction=true,RequiresTarget=true,TargetMode=TargetMode.Enemies,Area=arc.Area,
+                    Traits = new TraitCollection(new[]
+                    {
+                        new TraitDefinition { TraitId = TraitIds.Concentrate, DisplayName = "Concentrate" },
+                        new TraitDefinition { TraitId = TraitIds.Manipulate, DisplayName = "Manipulate" },
+                    }) };
+                var linkedResult = await linkedSpell.ExecuteWithResultAsync(actor,target);
+                if (linkedResult != ActionExecutionResult.Completed) result = ActionExecutionResult.Disrupted;
+                if (target.Health.IsAlive && actor.Health.IsAlive
+                    && await EidolonLink.For(actor)!.Strike(target,this) != ActionExecutionResult.Completed)
+                    result = ActionExecutionResult.Disrupted;
+                break;
+            case "eidolon-strike": case "eidolon-jab": case "advanced-weaponry":
+                result = await EidolonLink.For(actor)!.Strike(target,this);
+                if (result == ActionExecutionResult.Rejected) result = ActionExecutionResult.Disrupted;
+                break;
+            case "beasts-charge":
+                result = await EidolonLink.For(actor)!.Charge(target,this);
+                if (result == ActionExecutionResult.Rejected) result = ActionExecutionResult.Disrupted;
+                break;
+            case "primal-roar": await new PrimalRoar { Runtime = runtime }.ResolveAsync(runtime,EidolonLink.For(actor)!.Eidolon); break;
+            case "manifest-eidolon":
+                if (!await CheckManipulateReactionAsync(actor) || !EidolonLink.For(actor)!.Manifest()) result = ActionExecutionResult.Disrupted;
+                break;
+            case "evolution-surge":
+                if (await CheckManipulateReactionAsync(actor)) EidolonLink.For(actor)!.Surge(); else result = ActionExecutionResult.Disrupted;
+                break;
+            case "boost-eidolon":
+                FeatEncounter.State(actor).Reinforced=false; EidolonLink.For(actor)!.Eidolon.Modifiers.RemoveModifier(FeatEncounter.State(actor).BuffId);
+                s.Buff(EidolonLink.For(actor)!.Eidolon,"Boost Eidolon",StatType.DamageDealt,2); break;
             case "confident-finisher":
                 s.ResolvingFinisher = true;
                 try
@@ -185,51 +213,9 @@ public sealed class ClassAction : BaseAction, IOpeningStrike
                 }
                 finally { WayfarerFeature.SetPanache(actor,false); s.ResolvingFinisher = false; s.FinisherUsed = true; }
                 break;
-            case "act-together":
-                s.ActTogetherUsed=true; EidolonLink.For(actor)!.UseActTogether();
-                var arc=Ungilded.Data.PresetSpells.Get(Ungilded.Data.PresetSpells.ElectricArcId)!;
-                var linkedSpell=new SpellCastAction { Runtime=runtime,SpellId="act-together-arc",ActionName="Act Together: Electric Arc",Spell=arc.Spell,
-                    ActionCostCount=0,IsFreeAction=true,RequiresTarget=true,TargetMode=TargetMode.Enemies,Area=arc.Area,
-                    Traits = new TraitCollection(new[]
-                    {
-                        new TraitDefinition { TraitId = TraitIds.Concentrate, DisplayName = "Concentrate" },
-                        new TraitDefinition { TraitId = TraitIds.Manipulate, DisplayName = "Manipulate" },
-                    }) };
-                var linkedResult = await linkedSpell.ExecuteWithResultAsync(actor,target);
-                if (linkedResult != ActionExecutionResult.Completed) result = ActionExecutionResult.Disrupted;
-                if (target.Health.IsAlive && actor.Health.IsAlive
-                    && await EidolonLink.For(actor)!.Strike(target,this) != ActionExecutionResult.Completed)
-                    result = ActionExecutionResult.Disrupted;
-                break;
-            case "eidolon-strike":
-                result = await EidolonLink.For(actor)!.Strike(target,this);
-                if (result == ActionExecutionResult.Rejected) result = ActionExecutionResult.Disrupted;
-                break;
-
-            case "manifest-eidolon":
-                if (!await CheckManipulateReactionAsync(actor) || !EidolonLink.For(actor)!.Manifest()) result = ActionExecutionResult.Disrupted;
-                break;
-            case "evolution-surge":
-                EidolonLink.For(actor)!.Surge(); break;
-            case "boost-eidolon": FeatEncounter.State(actor).Reinforced=false; EidolonLink.For(actor)!.Eidolon.Modifiers.RemoveModifier(FeatEncounter.State(actor).BuffId); s.Buff(EidolonLink.For(actor)!.Eidolon,"Boost Eidolon",StatType.DamageDealt,2); break;
         }
         if (result == ActionExecutionResult.Completed) runtime.Events.Log($"{actor.Name}: {ActionName}");
         return result;
-    }
-
-    /// <summary>The square Dimensional Assault lands the actor on next to <paramref name="target"/>, or null.</summary>
-    internal static PF2e.Vector2Int? TeleportDestination(EncounterRuntime? runtime,ICharacter actor,ICharacter target)
-    {
-        var grid=runtime?.MovementPolicy.Grid;
-        if (grid==null) return null;
-        int range=Math.Max(1,Ungilded.Combat.MovementActions.SpeedInTiles(actor)/2);
-        for (int dx=-1;dx<=target.TileWidth;dx++)
-            for (int dy=-1;dy<=target.TileWidth;dy++)
-            {
-                var p=target.GridPosition+new PF2e.Vector2Int(dx,dy);
-                if (Math.Max(Math.Abs(p.x-actor.GridPosition.x),Math.Abs(p.y-actor.GridPosition.y))<=range && grid.CanCreatureFit(p,actor.TileWidth,ignore:actor)) return p;
-            }
-        return null;
     }
 
     public static string? Restriction(ICharacter actor, BaseAction action)

@@ -312,6 +312,8 @@ public static partial class PresetCharacters
         public WeaponDefinition? MainHand { get; init; }
         public WeaponDefinition? OffHand { get; init; }
         public string? ArmorSlug { get; init; }
+        /// <summary>Armor that is not in the equipment data. Used before <see cref="ArmorSlug"/>.</summary>
+        public ArmorDefinition? Armor { get; init; }
         public string? ShieldSlug { get; init; }
         public DeityDefinition? Deity { get; init; }
         public WeaponGroup ChosenWeaponGroup { get; init; } = WeaponGroup.Sword;
@@ -356,7 +358,7 @@ public static partial class PresetCharacters
             },
             MainHand = spec.MainHand,
             OffHand = spec.OffHand,
-            Armor = spec.ArmorSlug != null ? FindArmor(spec.ArmorSlug) : null,
+            Armor = spec.Armor ?? (spec.ArmorSlug != null ? FindArmor(spec.ArmorSlug) : null),
             Shield = spec.ShieldSlug != null ? FindShield(spec.ShieldSlug) : null,
             TrainedSkills = spec.ExtraTrainedSkills ?? Array.Empty<Skill>(),
             ConfigureSpellcasting = spec.BeforeFeatures,

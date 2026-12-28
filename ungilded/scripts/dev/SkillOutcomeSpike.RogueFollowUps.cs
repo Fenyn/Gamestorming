@@ -17,7 +17,7 @@ public partial class SkillOutcomeSpike
 {
     private async Task CheckRogueFollowUps()
     {
-        foreach (string id in new[] { "shove-down", "twist-the-knife", "watch-your-back", "slice-and-swipe", "skirmish-strike" })
+        foreach (string id in new[] { "shove-down", "twist-the-knife", "watch-your-back", "skirmish-strike" })
             Check($"{id}: native rogue level-six option is available", FreeplayOptions.Find(id).Level == 6 && FreeplayOptions.Find(id).Heroes.Contains("elara"));
         using (var arena = new Arena())
         {
@@ -52,18 +52,6 @@ public partial class SkillOutcomeSpike
             Check("Watch Your Back executes through the host", await arena.Executor.ExecuteSkillAction(arena.Actor, "watch-your-back", arena.Target.GridPosition) == ActionExecutionResult.Completed);
             Check("Watch Your Back retains its source and minute duration", WatchYourBackRules.Capture(arena.Target).SingleOrDefault() is { RemainingSeconds: 60 } effect
                 && effect.Source == CharacterIdentity.Get(arena.Actor));
-        }
-        using (var arena = new Arena())
-        {
-            arena.Actor.Features.GrantFeature(RogueFeatCatalog.Create("slice-and-swipe"));
-            arena.Actor.Equipment.StowOffHand(); arena.Actor.Equipment.StowShield(arena.Actor);
-            arena.Actor.Equipment.MainHandWeapon.WeaponDef.DamageType = DamageType.Slashing;
-            arena.Grid.PlaceCreature(arena.Target, new(2, 1)); arena.Target.Health.GrantTempHP(1000);
-            var token = new ItemInstance(new MiscItemDefinition { ItemId = "test-token", ItemName = "Token", Bulk = 0 }); CarriedItemRules.Add(arena.Target, token);
-            arena.Runtime.Random.EnqueueD20(20);
-            Check("Slice and Swipe resolves its attack through the host", await arena.Executor.ExecuteSkillAction(arena.Actor, "slice-and-swipe", arena.Target.GridPosition) == ActionExecutionResult.Completed);
-            Check("Slice and Swipe transfers the selected item for one action", arena.Actor.Appendages.FindSlotWithItem(token) != null
-                && arena.Actor.Actions.TotalActionsRemaining == 2 && arena.Actor.Combat.UsedFlourishThisTurn);
         }
         foreach (bool first in new[] { true, false })
         {

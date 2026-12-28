@@ -9,7 +9,7 @@ namespace Ungilded.Content;
 
 /// <summary>
 /// The ancestry, heritage, backgrounds and level 1 feats of the Prologue pregens, copied from the
-/// pack entries (ancestries/human.json, heritages/human/wintertouched-human.json,
+/// pack entries (ancestries/human.json, heritages/human/skilled-human.json,
 /// backgrounds/guard.json, backgrounds/criminal.json, feats/...). Pf2e.Core has no importer for
 /// ancestries or backgrounds, so they are authored here. Every call returns fresh instances: a
 /// feature holds per-character handlers.
@@ -31,21 +31,21 @@ public static class PrologueOrigins
 		}),
 	};
 
-	public static HeritageDefinition Wintertouched() => new()
+	/// <summary>Trained in one skill, which is the character's ChosenHeritageSkill.</summary>
+	public static HeritageDefinition SkilledHuman() => new()
 	{
-		DefinitionId = "wintertouched-human",
-		HeritageName = "Wintertouched Human",
-		Description = "Cold resistance equal to half your level (minimum 1).",
+		DefinitionId = "skilled-human",
+		HeritageName = "Skilled Human",
+		Description = "Trained in one extra skill.",
 		GrantedFeatures = new List<CharacterFeature>
 		{
-			new HalfLevelResistanceFeature
+			new SkilledHumanFeature
 			{
-				FeatureId = "wintertouched-human",
-				DisplayName = "Wintertouched Human",
-				Description = "Cold resistance equal to half your level (minimum 1).",
+				FeatureId = "skilled-human",
+				DisplayName = "Skilled Human",
+				Description = "Trained in one extra skill.",
 				Category = FeatureCategory.HeritageFeature,
 				LevelRequirement = 1,
-				ResistanceType = DamageType.Cold,
 			},
 		},
 	};

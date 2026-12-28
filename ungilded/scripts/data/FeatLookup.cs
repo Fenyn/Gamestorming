@@ -45,11 +45,23 @@ public static class FeatLookup
         }
     }
 
-    /// <summary>Walk the pack once and remember where every slug lives. Safe to call again.</summary>
-    public static void Index(string dataRoot)
+    /// <summary>The entries of books that are newer than the pack, kept in the project with the pack's folders.
+    /// A build carries them in its pack folder (tools/release/pack_data.py).</summary>
+    public const string OwnEntriesPath = "res://rules_data/impossible-magic";
+
+    /// <summary>Walk the pack once and remember where every slug lives. An entry in a later folder replaces an earlier one.
+    /// Safe to call again.</summary>
+    public static void Index(string dataRoot, params string[] newer)
     {
         Paths.Clear();
         Cache.Clear();
+        IndexFolder(dataRoot);
+        foreach (string root in newer) IndexFolder(root);
+    }
+
+    private static void IndexFolder(string dataRoot)
+    {
+        var before = new HashSet<string>(Paths.Keys);
         foreach (string folder in Folders)
         {
             string dir = Path.Combine(dataRoot, folder);
@@ -59,7 +71,7 @@ public static class FeatLookup
                 string slug = Path.GetFileNameWithoutExtension(file);
                 // The feats folder wins over class-features on a slug collision: the feat card is
                 // the one the sheet links from.
-                if (folder == Folders[0] || !Paths.ContainsKey(slug)) Paths[slug] = file;
+                if (folder == Folders[0] || before.Contains(slug) || !Paths.ContainsKey(slug)) Paths[slug] = file;
             }
         }
     }
@@ -99,7 +111,7 @@ public static class FeatLookup
         {
             foreach (var t in list.EnumerateArray())
             {
-                if (t.GetString() is { Length: > 0 } trait) traits.Add(trait);
+                if (t.GetString() is { Length: > 0 } trait) traits.Add(PF2e.Import.OwnNames.Text(trait));
             }
         }
 

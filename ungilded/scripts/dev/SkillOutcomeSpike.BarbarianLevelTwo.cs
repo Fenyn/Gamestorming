@@ -86,6 +86,5 @@ public partial class SkillOutcomeSpike
         }
         Check("Shared Intimidating Strike remains available to Fighter and Barbarian", FreeplayOptions.Find("intimidating-strike").Heroes.Contains("player")
             && FreeplayOptions.Find("intimidating-strike").Heroes.Contains("arkus"));
-        Check("Elemental Evolution retains its instinct prerequisite", !new ElementalEvolutionFeature().MeetsPrerequisites(Build("acute-scent")));
     }
 }

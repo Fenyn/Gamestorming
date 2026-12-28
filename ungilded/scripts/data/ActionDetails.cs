@@ -28,7 +28,7 @@ public static partial class ActionDetails
         if (action is ClassAction classAction)
         {
             if (classAction.Spec.Focus > 0) Add(fields, "Cost", $"{classAction.Spec.Focus} Focus Point");
-            // ClassAction ranges are scan limits; the named host rules below supply weapon/eidolon reach.
+            // ClassAction ranges are scan limits; the named host rules below supply weapon and eidolon reach.
             if (classAction.Spec.Range > 0 && !HostFields.ContainsKey(id))
                 Add(fields, "Range", Feet(classAction.Spec.Range * 5));
         }

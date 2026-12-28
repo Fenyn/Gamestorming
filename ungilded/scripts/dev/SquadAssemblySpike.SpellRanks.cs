@@ -10,7 +10,7 @@ public partial class SquadAssemblySpike
 {
     private void CheckSpellRankRules()
     {
-        foreach (string heroId in FreeplayRoster.All.Where(h => h.Class is "Wizard" or "Cleric" or "Sorcerer" or "Psychic" or "Magus" or "Summoner").Select(h => h.Id))
+        foreach (string heroId in FreeplayRoster.All.Where(h => h.Class is "Wizard" or "Cleric" or "Sorcerer" or "Psychic").Select(h => h.Id))
         foreach (int level in new[] { 1, 3, 10 })
         {
             var build = new FreeplayBuild { HeroId = heroId };
@@ -50,11 +50,6 @@ public partial class SquadAssemblySpike
         int unavailable = shortage[2].Slots.Single(s => s.State == FreeplaySpellSlotState.Unavailable).Index;
         Check("unavailable repertoire position cannot become an assignment", !FreeplaySpellbook.CanAssign(sorcerer, 2, unavailable,
             FreeplaySpellbook.BaseId(FreeplaySpellbook.Assigned(sorcerer, 2)[0])));
-        string summonerId = FreeplayRoster.All.Single(h => h.Class == "Summoner").Id;
-        var summoner = PresetCharacters.BuildFreeplay(new FreeplayBuild { HeroId = summonerId }, 5);
-        var retained = FreeplaySpellbookLayout.Ranks(summoner, 10)[1];
-        Check("retained low-rank repertoire stays inspectable after casting slots move", summoner.Spellcasting.GetMaxSlots(1) == 0
-            && retained.IsAvailable && retained.AssignedCount > 0 && retained.Slots.All(s => s.State == FreeplaySpellSlotState.Assigned));
     }
 
     private async Task CheckSpellRankInteraction(FreeplayDirector screen, SquadAssembly ui)

@@ -131,7 +131,7 @@ public partial class SpellVfxRange : Node
                 ("force-barrage", "fenwick", 0), ("grease", "fenwick", 0), ("heal", "tharr", 1),
                 ("shield", "fenwick", -1), ("guidance", "tharr", -1), ("fear", "flick", -1),
                 ("frostbite", "fenwick", -1), ("caustic-blast", "fenwick", -1), ("divine-lance", "tharr", -1),
-                ("void-warp", "flick", -1), ("slashing-gust", "grub", -1), ("tangle-vine", "fenwick", -1),
+                ("void-warp", "flick", -1), ("tangle-vine", "fenwick", -1),
                 ("spout", "grub", -1), ("scatter-scree", "fenwick", -1), ("haunting-hymn", "flick", -1) };
             if (args.Contains("--study")) cases = cases.Where(item => item.Item1 is "electric-arc" or "void-warp" or "ignition").ToArray();
             if (CoverageGroup(args) is { } group) cases = CoverageCases(group);
@@ -202,7 +202,7 @@ public partial class SpellVfxRange : Node
                     _combat.AddChild(wall);
                 }
                 bool chain = id == "electric-arc" && args.Contains("--chain");
-                bool multi = chain || id is "blazing-bolt" or "splinter-volley";
+                bool multi = chain || id is "blazing-bolt";
                 var cast = multi ? session.PlayerActions.ExecuteCastTargets(caster, castId, variant, session.Team2.ToArray())
                     : id == "grease"
                     ? session.PlayerActions.ExecuteCastSquares(caster, castId, variant,

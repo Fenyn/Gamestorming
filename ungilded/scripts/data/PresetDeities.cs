@@ -52,8 +52,6 @@ public static partial class PresetDeities
         FontSpellIdentity = PresetSpells.HealIdentity,
 
         AllowedSanctification = SanctificationType.Holy,
-        LegacyGoodAligned = true,
-        AllowedFollowerAlignments = [LegacyAlignment.LawfulGood, LegacyAlignment.NeutralGood, LegacyAlignment.ChaoticGood],
 
         // Scimitar (martial sword) — resolved from the pack so the equipped weapon and the
         // favored weapon are the same definition instance (see BuildTharr).

@@ -98,12 +98,12 @@ internal sealed partial class SkillActions
         => new ChargeReachabilityQuery(_grid, actor, Runtime?.Spatial).FindDestination(target);
 
     /// <summary>The square the host moves <paramref name="actor"/> to before the action's Strike, so the forecast
-    /// reads flanking, cover, range and light from there: the Sudden Charge square and the Dimensional Assault
-    /// landing. Null for an action that Strikes from where the actor stands or lets Core pick the square.</summary>
+    /// reads flanking, cover, range and light from there: the Sudden Charge square and the Dimensional
+    /// Assault landing. Null for an action that Strikes from where the actor stands or lets Core pick the square.</summary>
     internal PF2eVec? StrikeOrigin(ICharacter actor, BaseAction action, ICharacter target) => action switch
     {
         SuddenChargeAction => FindChargeTile(actor, target),
-        Ungilded.Rules.ClassAction { Spec.Id: "dimensional-assault" } => Ungilded.Rules.ClassAction.TeleportDestination(Encounter, actor, target),
+        Ungilded.Rules.ClassAction { Spec.Id: "dimensional-assault" } => Ungilded.Rules.MagusActions.Landing(Encounter, actor, target),
         _ => null,
     };
 }

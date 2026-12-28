@@ -8,11 +8,6 @@ namespace Ungilded.Freeplay;
 
 public partial class FreeplayDirector
 {
-    private static string AlignmentLabel(LegacyAlignment alignment)
-    {
-        string name = System.Text.RegularExpressions.Regex.Replace(alignment.ToString(), "([a-z])([A-Z])", "$1 $2").ToLowerInvariant();
-        return char.ToUpperInvariant(name[0]) + name[1..];
-    }
     public void ShowFaith(string heroId)
     {
         if (FreeplayRoster.Find(heroId).Class != "Cleric") return;
@@ -25,7 +20,7 @@ public partial class FreeplayDirector
                 id == FreeplayFaith.Normalize(draft.Deity), deities, () => Guard(() =>
                 {
                     draft.Deity = id; draft.Font = DivineFontType.Heal; draft.Sanctification = null;
-                    draft.Alignment = null; draft.HealingFontSlots = null; Preview();
+                    draft.HealingFontSlots = null; Preview();
                 }));
         Preview();
 
@@ -33,7 +28,7 @@ public partial class FreeplayDirector
         {
             ClearCampPreview();
             var candidate = FreeplayFaith.Change(draft, draft.Deity, draft.Font, FreeplayFaith.Sanctification(draft),
-                draft.LegacyEvilAligned, draft.HealingFontSlots, progress.StartingLevel);
+                draft.HealingFontSlots, progress.StartingLevel);
             var hero = PresetCharacters.BuildFreeplay(candidate, progress.StartingLevel);
             var deity = hero.BuildChoices.Deity; var font = hero.Spellcasting.DivineFont;
             CampHeading(_assembly.Right, FreeplayFaith.Name(candidate.Deity));

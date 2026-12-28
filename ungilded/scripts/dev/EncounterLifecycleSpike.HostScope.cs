@@ -177,7 +177,7 @@ public partial class EncounterLifecycleSpike
         var member = ArmedTarget(1);
         var stranger = ArmedTarget(1);
         scope.Registry.Register(member);
-        var parry = new RosterFeatAction("spell-parry");
+        var parry = new RosterFeatAction("psi-strikes");
         bool memberThrew = false, strangerRejected = false, cancelledStops = false;
         using (foreign.Enter())
         {

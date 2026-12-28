@@ -14,8 +14,7 @@ namespace Ungilded.Data;
 ///
 /// Spells come from the Core <see cref="SpellCatalog"/> under their pack ids. The old
 /// <c>preset-*</c> and <c>freeplay-*</c> ids still resolve through <see cref="Get"/>, so saves keep working.
-/// Heal and Harm keep their host ids on the Core definitions. Force Bolt and Sudden Bolt are not in
-/// the Core catalog and stay host definitions.
+/// Heal and Harm keep their host ids on the Core definitions.
 /// </summary>
 public static partial class PresetSpells
 {
@@ -42,7 +41,6 @@ public static partial class PresetSpells
     public const string HealId = "preset-heal";
     public const string HarmId = "freeplay-harm";
     public const string ForceBoltId = "force-bolt";
-    public const string SuddenBoltId = "freeplay-sudden-bolt";
 
     private const string RankSuffix = "-rank-";
 
@@ -97,7 +95,6 @@ public static partial class PresetSpells
         all.Single(s => s.SpellId == SlowId).Description = "Slows the target, so it regains fewer actions at the start of each turn.";
         all.Add(DivineSpellCatalog.Heal(HealId));
         all.Add(DivineSpellCatalog.Harm(HarmId));
-        all.Add(BuildSuddenBolt());
 
         _canonical.AddRange(all);
         foreach (var s in all)
@@ -128,19 +125,4 @@ public static partial class PresetSpells
         string? canonical = HostAliases.GetValueOrDefault(spellId) ?? SpellCatalog.Resolve(spellId);
         return canonical != null && _byId.TryGetValue(canonical, out spell) ? spell : null;
     }
-
-    private static SpellCastAction BuildSuddenBolt() => new()
-    {
-        SpellId = SuddenBoltId, ActionName = "Sudden Bolt", ActionCostCount = 2, RequiresTarget = true,
-        Description = "Call down a bolt of lightning that deals electricity damage to a foe.",
-        TargetMode = TargetMode.Enemies, MaxTargets = 1, Area = new AreaDefinition { RangeInFeet = 30 },
-        Spell = new SpellDefinition
-        {
-            SpellLevel = 2,
-            Traditions = new List<SpellcastingTradition> { SpellcastingTradition.Arcane, SpellcastingTradition.Primal },
-            DefenseType = SpellDefenseType.BasicSave, SaveType = SavingThrow.Reflex,
-            DamageFormula = new DiceFormula(4, 12, 0), DamageType = DamageType.Electricity,
-            HeightenIncrement = 1, HeightenBonusDamage = new DiceFormula(2, 12, 0),
-        },
-    };
 }

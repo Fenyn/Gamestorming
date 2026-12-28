@@ -8,8 +8,8 @@ internal static partial class SkillActionCatalog
 {
     private static IEnumerable<SkillActionDefinition> BarbarianDefinitions()
     {
-        foreach (Func<BaseAction> factory in new Func<BaseAction>[] { () => new ShakeItOffAction(), () => new SecondWindRageAction(), () => new BashingChargeAction(), () => new GhostWranglerAction(),
-            () => new InnerStrengthAction(), () => new SpiritsInterferenceAction(), () => new GiantsStatureAction(), () => new InstinctAreaAction(false), () => new InstinctAreaAction(true) })
+        foreach (Func<BaseAction> factory in new Func<BaseAction>[] { () => new ShakeItOffAction(), () => new SecondWindRageAction(), () => new BashingChargeAction(),
+            () => new InnerStrengthAction(), () => new SpiritsInterferenceAction(), () => new GiantsStatureAction(), () => new DragonsRageBreathAction() })
             yield return new SkillActionDefinition { Id = factory().ActionId, GrantedOnly = true, Kind = TargetingKind.SelfArea,
                 Mode = SkillExecutionMode.Self, Factory = factory, NoTargetReason = _ => "Requirements are not met", SignaturePriority = 20 };
         yield return RogueTargetAction(() => new FuriousFinishAction(), true);

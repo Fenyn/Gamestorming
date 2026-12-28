@@ -58,13 +58,6 @@ public sealed partial class CombatSession
     /// <summary>Dismissed, recalled out of play or dead: the familiar leaves the board.</summary>
     private void OnFamiliarEnded(Companion companion, CompanionEndReason reason) => RemoveCombatant(companion.Creature);
 
-    private void ReleaseFamiliars()
-    {
-        foreach (var bond in _familiarBonds)
-            if (bond.Companion != null) bond.Companion.Ended -= OnFamiliarEnded;
-        _familiarBonds.Clear();
-    }
-
     /// <summary>A combatant that left the board and came back (a re-manifested eidolon).</summary>
     public event System.Action<ICharacter>? CombatantRestored;
 
@@ -73,8 +66,14 @@ public sealed partial class CombatSession
     /// <summary>The link has placed the eidolon and registered it; the session takes it back.</summary>
     private void OnEidolonManifested(Ungilded.Rules.EidolonLink link)
     {
-        if (!_removed.Remove(link.Eidolon)) return;
-        CombatantRestored?.Invoke(link.Eidolon);
+        if (_removed.Remove(link.Eidolon)) CombatantRestored?.Invoke(link.Eidolon);
+    }
+
+    private void ReleaseFamiliars()
+    {
+        foreach (var bond in _familiarBonds)
+            if (bond.Companion != null) bond.Companion.Ended -= OnFamiliarEnded;
+        _familiarBonds.Clear();
     }
 
     /// <summary>Watch a summoned creature so its damage and death reach the presenter.</summary>

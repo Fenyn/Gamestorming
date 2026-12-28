@@ -58,6 +58,6 @@ public partial class PrologueEncounterRunner : IPartySource
         {
             var creature = PrologueBestiary.Find(id)!;
             var facts = CreatureFacts.Facts(creature, creature.StatBlock, fact => Journal.IsFieldRevealed(id, fact));
-            return new JournalGroupView(creature.CreatureName, "", CreatureFacts.KnownText(facts), facts);
+            return new JournalGroupView(creature.ShownName, "", CreatureFacts.KnownText(facts), facts);
         }).ToList();
 }

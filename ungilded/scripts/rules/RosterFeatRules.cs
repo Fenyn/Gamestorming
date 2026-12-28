@@ -26,7 +26,7 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
         bus.Subscribe<SavingThrowContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<DamageRollContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<AttackRollContext>(this,RuleEventPriority.Bonus);
-        if (id=="basic-lesson" && c.Spellcasting.MaxFocusPoints<3) { c.Spellcasting.IncrementMaxFocusPoints(1); _addedFocus=true; }
+        if (id is "basic-lesson" or "force-fang" && c.Spellcasting.MaxFocusPoints<3) { c.Spellcasting.IncrementMaxFocusPoints(1); _addedFocus=true; }
     }
     public override void OnRevoked(ICharacter c,RuleEventBus bus)
     {
@@ -56,8 +56,6 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
         var s=FeatEncounter.State(_owner);
         if (id=="esoteric-warden" && s.WardTarget==ctx.Source && s.WardSave>0)
         { ctx.Modifiers.Add(ModifierType.Status,s.WardSave); s.WardSave=0; }
-        if (id=="spell-parry" && s.Parrying && ctx.SourceAction is SpellAction)
-            ctx.Modifiers.Add(ModifierType.Circumstance,1);
     }
     public void HandleEvent(AttackRollContext ctx)
     {

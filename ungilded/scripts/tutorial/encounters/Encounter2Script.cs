@@ -24,7 +24,7 @@ internal sealed class Encounter2Script : EncounterScript
 
 	/// <summary>The AC tip, naming the studied creature's kind: what is learned is kept per kind.</summary>
 	internal static string AcTip(ICharacter creature)
-		=> $"Facts you learn apply to every {creature.CreatureStats?.SourceDefinition?.CreatureName ?? creature.Name}.";
+		=> $"Facts you learn apply to every {creature.CreatureStats?.SourceDefinition?.ShownName ?? creature.Name}.";
 
 	private ICharacter _rat1 = null!, _rat2 = null!;
 

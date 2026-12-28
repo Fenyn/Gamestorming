@@ -39,7 +39,7 @@ public partial class FreeplayDirector
                     () => Session.BuyPoison(hero.Id, id), $"{poison.Exposure} poison. Fortitude DC {poison.SaveDC}."));
             }
             foreach (var (mount, animal) in FreeplayMounts.For(Ungilded.Autoload.DataManager.Instance, hero))
-                choices.Add(new(mount.Kind, animal.CreatureName, mount.Gold, "", [], () => Session.BuyMount(hero.Id, mount.Kind),
+                choices.Add(new(mount.Kind, animal.ShownName, mount.Gold, "", [], () => Session.BuyMount(hero.Id, mount.Kind),
                     $"{animal.StatBlock.MaxHP} HP, Speed {animal.StatBlock.SpeedInFeet} feet. {hero.Name} starts each fight on its back. It takes one action for each Command an Animal."
                         + (mount.Trained ? "" : " It panics when a fight begins or it is attacked, and runs until its rider commands it."),
                     Session.Run.Mounts.GetValueOrDefault(hero.Id)?.Kind == mount.Kind));

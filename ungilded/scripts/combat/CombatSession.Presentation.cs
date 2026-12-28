@@ -17,7 +17,7 @@ namespace Ungilded.Combat;
 /// Ungilded Strike executor resolves its Strikes that way) and a bomb throw (the bomb executor
 /// plays every throw). Every other strike is the session's: a reaction, or a strike by the side
 /// whose turn it is not (Retributive Strike), plays at once, as the engine drains it; a strike by
-/// the acting side (Sudden Charge, a flurry, a feat or eidolon strike, an AI feat strike) waits and
+/// the acting side (Sudden Charge, a flurry, a feat strike, an AI feat strike) waits and
 /// plays, one per result with its degree, before the next event of that action.</para>
 ///
 /// <para><b>Outcomes.</b> Every HP change, death and condition is a typed outcome with an engine

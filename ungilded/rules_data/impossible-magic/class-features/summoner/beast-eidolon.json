@@ -1,0 +1,27 @@
+{
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "otherTags": [
+        "summoner-eidolon"
+      ],
+      "rarity": "common",
+      "value": [
+        "summoner"
+      ]
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Pathfinder Impossible Magic"
+    }
+  }
+}

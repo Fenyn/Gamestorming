@@ -21,26 +21,6 @@ public partial class SkillOutcomeSpike
     {
         using (var arena = new Arena())
         {
-            arena.Actor.Features.GrantFeature(new MasqueradeOfSeasonsFeature());
-            string trait = "water";
-            Task<string> Choose(ICharacter _, string __, IReadOnlyList<string> ___) => Task.FromResult(trait);
-            arena.Runtime.Choices.OptionRequested += Choose;
-            try
-            {
-                Check("Masquerade uses self targeting", SkillActionCatalog.Get(MasqueradeOfSeasonsFeature.Id)?.Mode == SkillExecutionMode.Self);
-                Check("Masquerade enters through the host", await arena.Executor.ExecuteSelfSkill(arena.Actor, MasqueradeOfSeasonsFeature.Id) == ActionExecutionResult.Completed);
-                trait = "cold";
-                Check("Masquerade reenters in the same turn through the host", await arena.Executor.ExecuteSelfSkill(arena.Actor, MasqueradeOfSeasonsFeature.Id) == ActionExecutionResult.Completed);
-                Check("Masquerade retains the chosen trait with two action payments", MasqueradeOfSeasonsFeature.SelectedTrait(arena.Actor) == "cold"
-                    && arena.Actor.Actions.TotalActionsRemaining == 1);
-                var hit = new DamageResult { TotalDamage = 8, DamageType = DamageType.Bludgeoning, EffectTraits = new[] { "cold" } };
-                arena.Actor.Health.TakeDamage(hit);
-                Check("Masquerade mitigates physical damage from a matching effect", hit.ResistanceApplied == 5);
-            }
-            finally { arena.Runtime.Choices.OptionRequested -= Choose; }
-        }
-        using (var arena = new Arena())
-        {
             var ally = PrologueCast.BuildFriend(teamId: 1); arena.Register(ally); arena.Grid.PlaceCreature(ally, new(1, 2));
             arena.Actor.Features.GrantFeature(new ScoutsWarningFeature());
             ally.Conditions.AddCondition(ConditionDatabase.Instance.Deafened);

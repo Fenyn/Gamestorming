@@ -6,6 +6,6 @@
     <RootNamespace>Delve</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="F:\dev\Pf2e.Core\Pf2e.Core\Pf2e.Core.csproj" />
+    <ProjectReference Include="F:\dev\Pf2e.Core\Pf2e.Core\Pf2e.Core.csproj" AdditionalProperties="Pf2eClosedContent=true" />
   </ItemGroup>
 </Project>

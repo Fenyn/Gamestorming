@@ -31,10 +31,6 @@ public partial class SpellVfxRange
                         tile.BodyOfWater = true;
                     }
                 return "Wet terrain";
-            case "slashing-gust":
-                _casters[0].Equipment.StowMainHand();
-                _casters[0].Equipment.StowOffHand();
-                return "Both hands free";
             case "vitality-lash":
                 return "Undead target";
             default:

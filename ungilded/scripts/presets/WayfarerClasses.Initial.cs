@@ -20,8 +20,8 @@ internal static partial class WayfarerClasses
         "Thaumaturge" => Initial("thaumaturge", "Thaumaturge", 8, AbilityScore.Charisma, [2, 2, 1, 2, 1, 1, 1, 1, 0, 0], [Skill.Arcana, Skill.Nature, Skill.Occultism, Skill.Religion], 3),
         "Bard" => Initial("bard", "Bard", 8, AbilityScore.Charisma, [2, 1, 1, 2, 1, 1, 1, 0, 0, 1], [Skill.Occultism, Skill.Performance], 4),
         "Psychic" => Initial("psychic", "Psychic", 6, AbilityScore.Intelligence, [1, 1, 1, 2, 0, 1, 0, 0, 0, 1], [Skill.Occultism], 3),
+        "Summoner" => Initial("summoner", "Summoner", 10, AbilityScore.Charisma, [1, 2, 1, 2, 0, 1, 0, 0, 0, 1], [Skill.Intimidation, Skill.Nature], 3),
         "Swashbuckler" => Initial("swashbuckler", "Swashbuckler", 10, AbilityScore.Dexterity, [2, 1, 2, 2, 1, 1, 1, 0, 0, 0], [Skill.Acrobatics], 4),
-        "Summoner" => Initial("summoner", "Summoner", 10, AbilityScore.Charisma, [1, 2, 1, 2, 0, 1, 0, 0, 0, 1], [], 3),
         "Sorcerer" => Initial("sorcerer", "Sorcerer", 6, AbilityScore.Charisma, [1, 1, 1, 2, 0, 1, 0, 0, 0, 1], [], 2),
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, "No native class definition"),
     };

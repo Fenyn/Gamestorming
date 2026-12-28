@@ -18,7 +18,7 @@ public partial class SquadAssemblySpike
         screen.ShowCharacterFeats("arkus"); await Capture("barbarian_instinct_loadout.png");
         Press(assembly.Left.GetChildren().OfType<Button>().Single(row => Caption(row).StartsWith("Instinct\n")));
         Check("Barbarian loadout opens instinct selection", assembly.GetNode<Label>("%DetailSubtitle").Text == "Barbarian instinct");
-        Check("Instinct menu contains seven native instincts", assembly.Left.GetChildren().OfType<AssemblyChoice>().Select(row => row.Title).Order()
+        Check("Instinct menu contains the native instincts", assembly.Left.GetChildren().OfType<AssemblyChoice>().Select(row => row.Title).Order()
             .SequenceEqual(FreeplayInstincts.Available.Select(RosterFeats.Name).Order()));
         Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Animal"));
         Check("Animal menu previews without changing the saved build", progress.BuildFor("arkus").Instinct == "fury");
@@ -39,20 +39,6 @@ public partial class SquadAssemblySpike
         Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Dragon"));
         Check("Dragon menu contains all fifty bundled dragon choices", assembly.Right.GetChildren().OfType<AssemblyChoice>().Count() == 50);
         await Capture("barbarian_dragons.png");
-        Press(assembly.Left.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Elemental"));
-        Check("Element menu contains every primary element and damage combination", assembly.Right.GetChildren().OfType<AssemblyChoice>().Count() == 11);
-        await Capture("barbarian_elements.png");
-        progress.Builds["arkus"] = new() { HeroId = "arkus", Weapon = original.Weapon, Instinct = "elemental", InstinctChoice = "earth-bludgeoning",
-            Picks = [new(2, FreeplayOptions.Class, "elemental-evolution")] };
-        screen.ShowInstinct("arkus");
-        Check("Elemental Evolution exposes both legal secondary types", assembly.Right.GetChildren().OfType<AssemblyChoice>()
-            .Count(row => row.GetNode<Label>("%ChoiceContext").Text == "Secondary Rage damage") == 2);
-        Press(assembly.Right.GetChildren().OfType<AssemblyChoice>().Single(row => row.Title == "Piercing"));
-        await Capture("barbarian_elemental_evolution.png");
-        Press(assembly.Right.GetChildren().OfType<Button>().Single(row => Caption(row) == "Assign instinct"));
-        var evolved = progress.BuildFor("arkus");
-        Check("Elemental Evolution persists its selected type and creates the configured native feat", store.Load().BuildFor("arkus").ElementalEvolutionDamage == PF2e.Data.DamageType.Piercing
-            && PresetCharacters.BuildFreeplay(evolved, 3).Features.ActiveFeatures.OfType<ElementalEvolutionFeature>().Single().SecondaryDamage == PF2e.Data.DamageType.Piercing);
         progress.Builds["arkus"] = original; store.Write(progress); screen.ShowCamp();
     }
 }

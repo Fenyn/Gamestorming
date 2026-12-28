@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Ungilded.Rules;
 using PF2e.Classes;
 using PF2e.Equipment;
@@ -18,7 +19,7 @@ internal static partial class WayfarerClasses
         "Monk" => "Quiet Hand", "Ranger" => "Precision edge", "Druid" => "Leaf order",
         "Magus" => "Laughing Shadow", "Oracle" => "Battle mystery", "Thaumaturge" => "Chalice implement",
         "Bard" => "Maestro muse", "Psychic" => "Silent Whisper", "Swashbuckler" => "Braggart style",
-        "Summoner" => "Earth eidolon", _ => name,
+        "Summoner" => "Stone eidolon", _ => name,
     };
 
     internal static ClassDefinition Build(string name, int level, SorcererChoice? sorcerer = null)
@@ -51,6 +52,12 @@ internal static partial class WayfarerClasses
         if (name == "Druid")
             c.ClassFeatures.Add(new() { Level = 1, Feature = new WildEmpathyFeature
                 { FeatureId = "voice-of-nature", DisplayName = "Voice of Nature", Category = FeatureCategory.ClassFeature } });
+        if (name == "Magus") c.ClassFeatures.Add(new() { Level = 1, Feature = new ArcaneCascadeFeature() });
+        if (name == "Summoner")
+        {
+            c.ClassFeatures.Add(new() { Level = 3, Feature = new SignatureSpellsFeature(WayfarerCasting.SignatureSelector(null)) });
+            c.ClassFeatures.Add(new() { Level = 7, Feature = EidolonSymbiosis() });
+        }
         // Campaign level band: 1-10. Fresh and persistent characters query the same progression.
         void Bump(int at, ProficiencyLevel rank, params ProficiencyTarget[] targets)
         {
@@ -76,11 +83,18 @@ internal static partial class WayfarerClasses
             case "Thaumaturge": Bump(3,e,ProficiencyTarget.Reflex); Bump(7,m,ProficiencyTarget.Will); Bump(9,m,ProficiencyTarget.Perception); Bump(9,e,ProficiencyTarget.ClassDC); break;
             case "Bard": Bump(3,e,ProficiencyTarget.Reflex); Bump(9,e,ProficiencyTarget.Fortitude); Bump(9,m,ProficiencyTarget.Will); break;
             case "Psychic": Bump(5,e,ProficiencyTarget.Reflex); Bump(5,m,ProficiencyTarget.Will); Bump(9,e,ProficiencyTarget.Fortitude); break;
-            case "Swashbuckler": Bump(3,e,ProficiencyTarget.Fortitude); Bump(7,m,ProficiencyTarget.Reflex); Bump(9,e,ProficiencyTarget.ClassDC); break;
             case "Summoner": Bump(3,e,ProficiencyTarget.Perception); Bump(9,e,ProficiencyTarget.Reflex); break;
+            case "Swashbuckler": Bump(3,e,ProficiencyTarget.Fortitude); Bump(7,m,ProficiencyTarget.Reflex); Bump(9,e,ProficiencyTarget.ClassDC); break;
         }
         return c;
     }
+
+    private static CharacterFeature EidolonSymbiosis() => new()
+    {
+        FeatureId = "eidolon-symbiosis", DisplayName = "Eidolon Symbiosis", Category = FeatureCategory.ClassFeature, LevelRequirement = 7,
+        Description = "Your eidolon gains Primal Roar and weapon specialization.",
+        GrantedActions = [new ClassAction(ClassActions.All.Single(action => action.Id == "primal-roar"))],
+    };
 
     internal static WeaponDefinition PowerfulFist() => new()
     {

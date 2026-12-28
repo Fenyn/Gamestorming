@@ -11,11 +11,11 @@ internal static class SignatureAbilities
         ["lay-on-hands"] = 10, ["clinging-ice"] = 10, ["life-boost"] = 20,
         ["flurry-of-blows"] = 10, ["hunt-prey"] = 10, ["cornucopia"] = 10,
         ["spellstrike"] = 10, ["recharge-spellstrike"] = 20, ["dimensional-assault"] = 30,
+        ["act-together"] = 10, ["eidolon-strike"] = 20, ["eidolon-advance"] = 30,
         ["weapon-trance"] = 10, ["exploit-vulnerability"] = 10, ["chalice"] = 20,
         ["courageous-anthem"] = 10, ["lingering-composition"] = 20,
         ["amped-daze"] = 10, ["unleash-psyche"] = 20,
         ["braggarts-boast"] = 10, ["confident-finisher"] = 20,
-        ["act-together"] = 10, ["eidolon-strike"] = 20, ["eidolon-advance"] = 30,
         ["preset-heal"] = 10, ["force-bolt"] = 10,
     };
 

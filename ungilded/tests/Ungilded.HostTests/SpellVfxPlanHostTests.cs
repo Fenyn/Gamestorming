@@ -175,7 +175,7 @@ public class SpellVfxPlanHostTests
             && !(id.LastIndexOf('-') is > 0 and var kind && System.Enum.TryParse<PF2e.Data.DamageType>(id[(kind + 1)..], true, out _) && monsters.Contains(id[..kind]))
             && id is not ("constrict" or "capturing-grab" or "knockdown" or "push" or "homunculus-poison")).ToList();
         var renamed = ids.Where(id => known.TryGetValue(id, out var name) && name != id).ToList();
-        Assert.That(unknown, Is.Empty);
+        Assert.That(string.Join(" ", unknown), Is.Empty);
         Assert.That(renamed, Is.Empty, "the presenter would look these up under another id");
     }
 

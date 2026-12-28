@@ -72,7 +72,6 @@ public partial class SquadAssemblySpike : SpikeBase
         if (OS.GetEnvironment("UNGILDED_FAITH_ONLY") == "1")
         {
             await CheckFaithSelection(screen, assembly, store);
-            await CheckFalseFaithSelection(screen, assembly, store);
             screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); return;
         }
         if (arkusParty)
@@ -312,8 +311,6 @@ public partial class SquadAssemblySpike : SpikeBase
         await CheckEmblazonSelection(screen, assembly, store);
         await CheckTreatWoundsSelection(screen, assembly, store);
         await CheckSacredGroundSelection(screen, assembly, store);
-        await CheckFalseFaithSelection(screen, assembly, store);
-        await CheckMinorMagicSelection(screen, assembly, store);
         await CheckCombatCantripSelection(screen, assembly, store);
         screen.ShowRoster(1); await Capture("squad_roster.png");
         screen.ShowUnlocks(); await Capture("squad_unlocks.png");

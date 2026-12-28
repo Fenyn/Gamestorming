@@ -195,7 +195,19 @@ public class AreaAimHostTests
         var caster = PrologueCast.BuildPlayer();
         grid.PlaceCreature(caster, new PF2eVec(6, 4));
         scope.Registry.Register(caster);
-        var wave = SpellCatalog.Create("elemental-annihilation-wave");
+        var wave = new SpellCastAction
+        {
+            SpellId = "cone-variant", ActionName = "Cone variant", ActionCostCount = 1, TargetMode = TargetMode.Any,
+            Spell = new SpellDefinition
+            {
+                SpellLevel = 1, DefenseType = SpellDefenseType.BasicSave, SaveType = SavingThrow.Reflex, DamageType = DamageType.Fire,
+                CostVariants = new()
+                {
+                    new SpellCostVariant { ActionCost = 1, IsAreaEffect = true, IsSelfCentered = true, TargetMode = TargetMode.Any,
+                        DamageFormula = new DiceFormula(1, 6, 0), Area = new AreaDefinition { Type = AreaType.Cone, SizeInFeet = 15 } },
+                },
+            },
+        };
         var executor = new PlayerActionExecutor(new BattleRunner(scope.Runtime), grid, id => id == wave.SpellId ? wave : null);
 
         var plan = executor.GetSpellTargets(caster, wave.SpellId, 0);

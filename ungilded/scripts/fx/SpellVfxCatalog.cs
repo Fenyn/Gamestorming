@@ -117,7 +117,6 @@ public static partial class SpellVfxCatalog
         result["frostbite"] = new("hd-frostbite", SpellVfxPlacement.Ground, Cast: "frost", Power: 1);
         result["force-barrage"] = new("hd-force-shard", SpellVfxPlacement.Ground, Cast: "force", Bolt: "force", Power: 1);
         result["heal"] = new("hd-heal", SpellVfxPlacement.Ground, "hd-vitality-lash", Cast: "vitality", Power: 1);
-        result["freeplay-sudden-bolt"] = new("hd-thunderstrike", SpellVfxPlacement.Ground, Cast: "storm", Power: 1);
         result["haste"] = new("hd-haste", SpellVfxPlacement.Ground, Cast: "time", Power: 1);
         SpellVfxProfile? toss = new("hd-ignition", SpellVfxPlacement.Ground, Element: "fire", Cast: "fire", Bolt: "fire", Power: 1);
         foreach (var (element, cast, bolt) in new[] { ("wood", "wood", "log"), ("water", "water", "blob"), ("metal", "metal", "spike"), ("air", "wind", "gust") })

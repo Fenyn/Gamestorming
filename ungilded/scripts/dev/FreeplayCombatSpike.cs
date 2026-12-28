@@ -108,7 +108,7 @@ public partial class FreeplayCombatSpike : SpikeBase
                 int points = session.Progress.Points; director.ContinueCombat();
                 next.EmitSignal(Button.SignalName.Pressed);
                 Check("second Continue cannot duplicate rewards", session.Progress.Points == points);
-                while (session.PrepareDraft() is { } draft) session.Choose(draft.Options[0], draft.Options[0] == "minor-magic" ? FreeplayMinorMagic.Default() : null);
+                while (session.PrepareDraft() is { } draft) session.Choose(draft.Options[0]);
                 Check("all heroes remain controllable party members", session.Heroes.Count == 4);
                 session.Run.Continue(); session.Rest(false); director.Save(); director.ShowRun();
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

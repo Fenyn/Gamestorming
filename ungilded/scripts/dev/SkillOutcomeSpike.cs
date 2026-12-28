@@ -35,11 +35,10 @@ public partial class SkillOutcomeSpike : SpikeBase
         await CheckOffTurnFeatPicker();
         await CheckRemainingFighterCommands();
         await CheckLevelOneSharedFighterCommands();
-        await CheckCompletedFighterRange();
+        CheckCompletedFighterRange();
         await CheckRogueLevelOneCommands();
         await CheckRogueLevelTwoCommands();
         await CheckRogueReactionPresentation();
-        await CheckMinorMagic();
         await CheckUnderhandedAssault();
         await CheckRogueBatch();
         await CheckRogueMovementAndSeasons();

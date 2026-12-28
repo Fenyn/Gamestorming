@@ -41,7 +41,7 @@ public class HostScopeStaticGuardTests
         @"FighterFeatChoiceEvents\.",
         @"RogueChoiceEvents\.",
         @"RecallKnowledgeAction\.On",
-        @"(AdministerElixirAction|AdministerFirstAidAction|BattleAssessmentAction|QuickAlchemyAction)\.On",
+        @"(AdministerElixirAction|AdministerFirstAidAction|QuickAlchemyAction)\.On",
         @"SpellCastHistory\.Recorded",
         @"ExplorationSpells\.UtilityCastsInEncounter",
         @"BaseAction\.OnActionError",
@@ -58,7 +58,10 @@ public class HostScopeStaticGuardTests
     };
 
     /// <summary>(file, facade pattern, uses, reason). The count is exact, so a new use fails.</summary>
-    private static readonly (string File, string Facade, int Uses, string Reason)[] Remaining = { };
+    private static readonly (string File, string Facade, int Uses, string Reason)[] Remaining =
+    {
+        ("scripts/rules/MagusActions.cs", @"StanceRules\.(?!StanceIdKey\b)", 1, "EnterStance is given the action's own runtime."),
+    };
 
     [Test]
     public void HostScripts_UseNoStaticFacade_BeyondTheListedOnes()

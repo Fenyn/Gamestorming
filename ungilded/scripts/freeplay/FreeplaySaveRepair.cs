@@ -41,7 +41,7 @@ public static class FreeplaySaveRepair
         if (progress.Run?.Party.Any(build => !Plays(build.HeroId)) == true) progress.Run = null;
         if (progress.Run is not { } run) return;
         foreach (var build in run.Party) Repair(build);
-        foreach (var draft in run.Drafts.Where(d => d.Options.Any(id => !OpenContent.AllowsFeat(id)))) draft.Options = [];
+        foreach (var draft in run.Drafts.Where(d => d.Options.Any(id => !FreeplayOptions.All.Any(option => option.Id == id)))) draft.Options = [];
         foreach (var state in run.Resources.Values) Repair(state);
         foreach (var room in run.Dungeon?.Rooms.Values.ToList() ?? new())
             room.Foes = room.Foes.Select(name => StandIns.GetValueOrDefault(name, name)).ToList();
@@ -62,21 +62,17 @@ public static class FreeplaySaveRepair
             (build.Deity, build.Sanctification, build.HealingFontSlots) = ("aveline", null, null);
             if (build.Weapon == "light-hammer") build.Weapon = "";
         }
-        build.ElementalEvolutionDamage = null;
-        build.MinorMagic = null;
-        build.Alignment = null;
-        (build.SyncreticDeity, build.SyncreticDomain) = ("", "");
-        build.Spells.RemoveAll(pick => !OpenContent.AllowsSpell(pick.SpellId));
-        build.Signatures.RemoveAll(pick => !OpenContent.AllowsSpell(pick.SpellId));
+        build.Spells.RemoveAll(pick => !FreeplaySpellbook.Exists(pick.SpellId));
+        build.Signatures.RemoveAll(pick => !FreeplaySpellbook.Exists(pick.SpellId));
         if (build.WizardBook is { } book)
         {
-            foreach (var list in new[] { book.Cantrips, book.Spells, book.Learned }) list.RemoveAll(id => !OpenContent.AllowsSpell(id));
-            if (!OpenContent.AllowsSpell(book.Split?.SpellId)) book.Split = null;
+            foreach (var list in new[] { book.Cantrips, book.Spells, book.Learned }) list.RemoveAll(id => !FreeplaySpellbook.Exists(id));
+            if (!FreeplaySpellbook.Exists(book.Split?.SpellId)) book.Split = null;
         }
         if (build.Wizard is { } wizard)
         {
-            if (!OpenContent.AllowsSpell(wizard.StaffCantrip)) wizard.StaffCantrip = null;
-            if (!OpenContent.AllowsSpell(wizard.StaffSpell)) wizard.StaffSpell = null;
+            if (!FreeplaySpellbook.Exists(wizard.StaffCantrip)) wizard.StaffCantrip = null;
+            if (!FreeplaySpellbook.Exists(wizard.StaffSpell)) wizard.StaffSpell = null;
         }
         if (GameDataLoader.Equipment.Count == 0) return;
         string starter = FreeplayRoster.Find(build.HeroId).Weapon;
@@ -89,9 +85,8 @@ public static class FreeplaySaveRepair
 
     private static void Repair(FreeplayResources state)
     {
-        if (state.Weapons != null) state.Weapons.Decks = [];
         if (state.Spells == null) return;
         for (int i = 0; i < state.Spells.Length; i++)
-            state.Spells[i].SpellIds = state.Spells[i].SpellIds?.Where(OpenContent.AllowsSpell).ToArray();
+            state.Spells[i].SpellIds = state.Spells[i].SpellIds?.Where(FreeplaySpellbook.Exists).ToArray();
     }
 }

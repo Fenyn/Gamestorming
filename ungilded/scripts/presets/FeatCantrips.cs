@@ -26,9 +26,9 @@ internal static class FeatCantrips
     private static string[] ExtraIds(ICharacter c) => c.Id switch
         {
             "fenwick"=>[PresetSpells.DazeId,"feat-caustic-blast"],
-            "sera"=>[PresetSpells.IgnitionId,PresetSpells.TelekineticProjectileId],
             "oskar"=>["feat-void-warp","feat-haunting-hymn"],
             "flick"=>["gouging-claw","feat-caustic-blast"],
+            "sera"=>[PresetSpells.TelekineticProjectileId,"gouging-claw"],
             _=>[],
         };
 }

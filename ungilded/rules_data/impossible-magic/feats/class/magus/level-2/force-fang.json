@@ -1,0 +1,24 @@
+{
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "level": {
+      "value": 2
+    },
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "magus"
+      ]
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Pathfinder Impossible Magic"
+    }
+  }
+}

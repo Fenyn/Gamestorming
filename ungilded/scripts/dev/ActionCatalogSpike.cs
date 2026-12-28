@@ -68,9 +68,9 @@ public partial class ActionCatalogSpike : SpikeBase
         }
         finally { charge.ActionName = name; }
 
-        var spellstrike = new ClassAction(ClassActions.All.Single(a => a.Id == "spellstrike"));
-        Check("Spellstrike: Ignition uses its stable preview identity",
-            ForecastBuilder.Ability(hero, friend, spellstrike)?.Deciding?.Ledger.Side == RollSide.Attack);
+        var finisher = new ClassAction(ClassActions.All.Single(a => a.Id == "confident-finisher"));
+        Check("Confident Finisher uses its stable preview identity",
+            ForecastBuilder.Ability(hero, friend, finisher)?.Deciding?.Ledger.Side == RollSide.Attack);
         Check("unknown explicit IDs do not fall back to a different action",
             SkillActionCatalog.IdForGrantedAction(new StandAction { ActionId = "unknown" }) == null);
         CheckIdentityPolicy(hero);

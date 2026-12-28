@@ -9,7 +9,7 @@ public sealed partial class FreeplaySession
     private void AdvanceEquipmentTime(TimeSpan elapsed)
     {
         var diseases = DiseaseStages();
-        FreeplayPlayingCards.Advance(Heroes, elapsed); ItemRules.AdvanceTime(Heroes, elapsed);
+        ItemRules.AdvanceTime(Heroes, elapsed);
         foreach (var hero in Heroes)
         { WatchYourBackRules.AdvanceTime(hero, elapsed); hero.Combat.Rage.AdvanceTime(elapsed); }
         // Exploration has no reaction prompt owner. Saves and damage resolve synchronously here.

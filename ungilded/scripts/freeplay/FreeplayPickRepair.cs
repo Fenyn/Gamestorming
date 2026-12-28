@@ -9,6 +9,9 @@ namespace Ungilded.Freeplay;
 /// </summary>
 public static class FreeplayPickRepair
 {
+    /// <summary>Feats that came back under another id.</summary>
+    private static readonly Dictionary<string, string> Renamed = new() { ["eidolons-opportunity"] = "eidolons-retort" };
+
     public static void Repair(FreeplayProgress progress)
     {
         var known = FreeplayOptions.All.Select(o => o.Id).ToHashSet();
@@ -22,6 +25,8 @@ public static class FreeplayPickRepair
     {
         known ??= FreeplayOptions.All.Select(o => o.Id).ToHashSet();
         if (FreeplayRoster.All.All(h => h.Id != build.HeroId)) return 0;
+        for (int i = 0; i < build.Picks.Count; i++)
+            if (Renamed.TryGetValue(build.Picks[i].Option, out string? now)) build.Picks[i] = build.Picks[i] with { Option = now };
         return build.Picks.RemoveAll(pick => !known.Contains(pick.Option)
             || !FreeplayOptions.Slots(build.HeroId, pick.Level, build.Instinct).Contains(new FreeplaySlot(pick.Level, pick.Slot)));
     }

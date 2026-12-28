@@ -18,18 +18,6 @@ internal static partial class SkillActionCatalog
         yield return FighterStrikeChoice("restorative-strike", () => new RestorativeStrikeAction());
         yield return new SkillActionDefinition
         {
-            Id = "command-undead", GrantedOnly = true, SignaturePriority = 25,
-            Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self, Factory = () => new CommandUndeadAction(),
-            NoTargetReason = _ => "Requires Command Undead",
-        };
-        yield return new SkillActionDefinition
-        {
-            Id = "prayer-touched-weapon", GrantedOnly = true, SignaturePriority = 25,
-            Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self, Factory = () => new PrayerTouchedWeaponAction(),
-            NoTargetReason = _ => "Requires a non-cantrip divine cast as your last action and a wielded weapon",
-        };
-        yield return new SkillActionDefinition
-        {
             Id = "raise-symbol", GrantedOnly = true, SignaturePriority = 25,
             Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self, Factory = () => new RaiseSymbolAction(),
             NoTargetReason = _ => "Requires a wielded religious symbol",

@@ -17,7 +17,7 @@ public partial class SkillOutcomeSpike
 {
     private async Task CheckRogueLevelTwoCommands()
     {
-        foreach (string id in new[] { "brutal-beating", "distracting-feint", "unbalancing-blow", "mobility", "quick-draw", "strong-arm", "clever-gambit", "minor-magic", "underhanded-assault", "fanes-fourberie" })
+        foreach (string id in new[] { "brutal-beating", "distracting-feint", "unbalancing-blow", "mobility", "quick-draw", "strong-arm", "clever-gambit", "underhanded-assault" })
         {
             var option = FreeplayOptions.Find(id);
             Check($"{id}: source-level native Rogue implementation", option.Level == 2 && option.Factory().GetType().Assembly == typeof(BaseAction).Assembly);

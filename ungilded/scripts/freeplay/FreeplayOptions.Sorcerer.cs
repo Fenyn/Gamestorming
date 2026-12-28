@@ -9,14 +9,11 @@ public static partial class FreeplayOptions
     /// <summary>Catalog feats whose rules need host support that does not exist yet. None are pending.</summary>
     private static bool SorcererHostPending(string id) => false;
 
-    /// <summary>Freeplay offers Remaster feats only (user ruling 2026-10-26).</summary>
-    private static bool SorcererLegacy(string id) => SorcererFeatCatalog.LegacyLevel6.Contains(id);
-
     private static void AddSorcererOptions(List<FreeplayOption> result)
     {
         foreach (string id in SorcererFeatCatalog.Ids)
         {
-            if (SorcererHostPending(id) || SorcererLegacy(id)) continue;
+            if (SorcererHostPending(id)) continue;
             string optionId = id switch { "widen-spell" => "widen-spell-flick", "steady-spellcasting" => "steady-spellcasting-flick",
                 "quickened-casting" => "quickened-casting-flick", _ => id };
             int existing = result.FindIndex(option => option.Id == optionId);

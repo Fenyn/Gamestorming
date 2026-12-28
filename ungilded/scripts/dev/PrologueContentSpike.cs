@@ -82,10 +82,10 @@ public partial class PrologueContentSpike : SpikeBase
         Check($"Player AC 17 (got {StatsCalculator.CalculateAC(player)})", StatsCalculator.CalculateAC(player) == 17);
         Check($"Friend AC 17 (got {StatsCalculator.CalculateAC(friend)})", StatsCalculator.CalculateAC(friend) == 17);
         Check($"Player Speed 25 ft (got {StatsCalculator.GetEffectiveSpeed(player)})", StatsCalculator.GetEffectiveSpeed(player) == 25);
-        Check("both are Human, Wintertouched", new[] { player, friend }.All(h =>
-            h.Stats.Ancestry?.AncestryName == "Human" && h.Stats.Heritage?.HeritageName == "Wintertouched Human"));
-        Check("both resist cold 1", player.DefenseProfile.GetResistance(DamageType.Cold) == 1
-            && friend.DefenseProfile.GetResistance(DamageType.Cold) == 1);
+        Check("both are Human, Skilled", new[] { player, friend }.All(h =>
+            h.Stats.Ancestry?.AncestryName == "Human" && h.Stats.Heritage?.HeritageName == "Skilled Human"));
+        Check("the heritage trains one more skill for both", player.Skills.GetProficiency(Skill.Society) == ProficiencyLevel.Trained
+            && friend.Skills.GetProficiency(Skill.Survival) == ProficiencyLevel.Trained);
         Check("backgrounds Guard and Criminal",
             player.Stats.Background?.BackgroundName == "Guard" && friend.Stats.Background?.BackgroundName == "Criminal");
 

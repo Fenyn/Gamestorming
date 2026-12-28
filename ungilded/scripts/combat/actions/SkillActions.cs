@@ -322,9 +322,7 @@ internal sealed partial class SkillActions
             Extra = SpellCastKeys.For(action),
             Source = actor,
             Target = target,
-            Description = action is BattleAssessmentAction { LastOutcome: { } assessment }
-                ? $"{actor.Name} assesses {target.Name}: " + (assessment.Facts.Count == 0 ? "No information" : string.Join("; ", assessment.Facts.Select(fact => fact.Label)))
-                : $"{actor.Name} uses {action.ActionName} on {target.Name}"
+            Description = $"{actor.Name} uses {action.ActionName} on {target.Name}"
         });
 
         await _events.EmitPositionSync(target, targetFrom);
@@ -357,7 +355,7 @@ internal sealed partial class SkillActions
 
         int preHp = actor.Health?.CurrentHP ?? 0;
         var from = actor.GridPosition;
-        var secondary = action is BarrelingChargeAction or InstinctAreaAction or RageAction or SecondWindRageAction ? Encounter?.World.Registry?.All.Where(c => c != actor && c.Health != null)
+        var secondary = action is BarrelingChargeAction or DragonsRageBreathAction or RageAction or SecondWindRageAction ? Encounter?.World.Registry?.All.Where(c => c != actor && c.Health != null)
             .ToDictionary(c => c, c => c.Health.CurrentHP) : null;
         ActionExecutionResult result;
         var channel = Channel;

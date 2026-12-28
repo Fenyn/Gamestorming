@@ -35,6 +35,7 @@ public sealed class EngineEncounterScope : IDisposable
 
     /// <summary>This encounter's reaction manager, already subscribed to the reaction events.</summary>
     public ReactionManager Reactions { get; }
+    public SpellExposure SpellExposure { get; }
     public SharedHealthEffects SharedHealth { get; }
     public EncounterRuntime Runtime { get; } = new();
     public CancellationToken Cancellation => _cancellation;
@@ -126,6 +127,7 @@ public sealed class EngineEncounterScope : IDisposable
             // Reactions: a subscribed ReactionManager OWNS damage delivery (its damage handler runs
             // reactions then calls the applyDamage continuation). It replaces the old pass-through — never
             // both, or the multicast event would deliver damage twice.
+            SpellExposure = new SpellExposure(Runtime);
             SharedHealth = new SharedHealthEffects(Runtime);
             // Movement reaction handlers run in subscription order, so the gate goes in first.
             if (movementGate != null)
@@ -208,6 +210,7 @@ public sealed class EngineEncounterScope : IDisposable
     {
         using var binding = Runtime.EnterForCleanup();
 
+        SpellExposure?.Dispose();
         SharedHealth?.Dispose();
         _counteractRiders?.Dispose();
         if (_movementGate != null)

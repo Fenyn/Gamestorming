@@ -23,7 +23,7 @@ public static class FeatEncounter
         {
             if (actor!=c || s.Epoch!=epoch) return;
             if (!s.PsiUnleashed || WayfarerFeature.State(c).PsycheTurns<=0) s.PsiStrikes=false;
-            s.Turn++; s.PsiUsed=false; s.Parrying=false;
+            s.Turn++; s.PsiUsed=false;
             c.Modifiers.RemoveModifier(s.BuffId);
             EidolonLink.For(c)?.Eidolon.Modifiers.RemoveModifier(s.BuffId);
             s.Reinforced=false;
@@ -65,7 +65,7 @@ public sealed class FeatState
 {
     public Guid Epoch,BuffId=Guid.NewGuid();
     public int Turn,LastSpellSequence=-1,UnleashSequence=-1,PsiTurns;
-    public bool Aiming,DeadlyAim,Parrying,Reinforced,PsiStrikes,PsiUsed,PsiUnleashed;
+    public bool Aiming,DeadlyAim,Reinforced,PsiStrikes,PsiUsed,PsiUnleashed;
     public PF2e.Equipment.WeaponInstance? PsiWeapon;
     public ICharacter? WardTarget;
     public int WardAC,WardSave;
@@ -74,7 +74,7 @@ public sealed class FeatState
     {
         c.Actions?.TryConsumeBonusReaction(BonusReactionType.ShieldBlock);
         c.Modifiers.RemoveModifier(BuffId); EidolonLink.For(c)?.Eidolon.Modifiers.RemoveModifier(BuffId);
-        Turn=0; LastSpellSequence=-1; Aiming=DeadlyAim=Parrying=Reinforced=PsiStrikes=PsiUsed=false;
+        Turn=0; LastSpellSequence=-1; Aiming=DeadlyAim=Reinforced=PsiStrikes=PsiUsed=false;
         WardTarget=null; WardAC=WardSave=0; PsiWeapon=null; PsiUnleashed=false;
     }
 }

@@ -16,10 +16,7 @@ exacting-strike steel thrust - hit -
 snagging-strike steel yank - hit -
 combat-assessment steel thrust icon:eye hit -
 swipe steel sweep - hit -
-united-assault divine crossed - hit - rays
-everstand-strike metal smash icon:shield hit -
 haft-strike wood sweep - hit -
-knock-sense light daze - hit -
 slam-down earth smash - hit - cracks
 dual-handed-assault steel cleave - hit - rays
 advantageous-assault blood thrust - hit -
@@ -30,7 +27,6 @@ revealing-stab light thrust icon:eye hit -
 intimidating-strike blood cleave icon:skull hit -
 brutish-shove wind charge - hit -
 combat-grab steel yank icon:hand hit -
-dragging-strike earth yank - hit - cracks
 sleek-reposition silk sweep - hit - spiral
 lunge wind thrust - hit -
 sudden-charge steel charge - hit - zigzag
@@ -43,19 +39,13 @@ form-strike primal rend - hit -
 shield-strike metal smash - hit -
 channel-smite divine cleave - hit - rays
 restorative-strike vitality charge icon:heart hit - petals
-spellstrike arcane cleave - hit - heptagram
-dimensional-assault arcane charge - hit - squares
 confident-finisher metal thrust - hit - rays
-eidolon-strike earth pummel - hit - cracks
-advanced-weaponry earth rend - hit - cracks
 twin-feint shadow crossed - hit -
 underhanded-assault shadow thrust - hit -
 quick-draw metal sweep - hit -
 head-stomp earth daze - hit - cracks
 mug metal thrust icon:coin hit -
-stellas-stab-and-snag silk thrust icon:hand hit -
 twist-the-knife blood thrust icon:drop hit - stain
-slice-and-swipe steel sweep icon:hand hit -
 skirmish-strike wind crossed - hit - spiral
 # Shots and throws
 assisting-shot light shot - hit -
@@ -73,11 +63,9 @@ bleed-out blood shot icon:drop hit - stain
 # Rage, forms and the body
 second-wind-rage vitality flames - self -
 shake-it-off wind burst - self -
-ghost-wrangler spirit imbue - self -
 inner-strength primal crest icon:heart self - hexes
 spirits-interference spirit swirl - self - spiral
 giants-stature earth pillar - self - cracks
-elemental-explosion fire blast - self emanation3 cracks
 moment-of-clarity mind stars icon:eye self -
 renewed-vigor vitality crest icon:heart self - petals
 # Grips, shoves and tricks
@@ -106,7 +94,6 @@ tumble-through wind swirl - self -
 recall-knowledge light study - target -
 tap-into-blood-recall-knowledge blood study - target -
 seek light study - target -
-battle-assessment steel study - target -
 analyze-weakness blood study - target -
 exploit-vulnerability occult study - target -
 predictable mind study - target -
@@ -115,27 +102,19 @@ seek-illusions illusion panes - self - squares
 # Guards and stances
 parry steel guard - self -
 dueling-parry metal guard - self -
-spell-parry arcane panes icon:hand self -
 point-blank-stance steel stance icon:arrow self -
-everstand-stance metal stance icon:shield self -
 haft-striker-stance wood stance icon:axe self -
 ricochet-stance wind stance icon:arrow self -
 disarming-stance silk stance icon:hand self -
 inspiring-marshal-stance light stance icon:sword self - rays
-fanes-fourberie illusion stance icon:mask self -
-masquerade-of-seasons-stance primal stance icon:mask self - petals
-arcane-cascade arcane stance icon:bolt self - squares
-devoted-guardian divine shell icon:shield target -
 weapon-trance divine imbue - self - rays
 # Charged weapons
-prayer-touched-weapon light imbue - self -
 bespell-strikes arcane imbue - self -
 psi-strikes force imbue - self -
 poison-weapon acid imbue - self -
 apply-poison acid imbue - self -
 # Faith
 raise-symbol divine shafts icon:shield self - rays
-command-undead void crest icon:skull self - heptagram
 cast-down divine crest icon:hand self - rays
 divine-infusion divine imbue - self - petals
 chalice vitality fountain icon:drop target -
@@ -149,7 +128,6 @@ unleash-psyche mind burst icon:eye self - rays
 reach-spell arcane script icon:arrow self -
 widen-spell arcane waves - self - circles
 split-shot force orbit icon:arrow self -
-detonating-spell fire orbit icon:bolt self -
 diverting-vortex arcane swirl - self - spiral
 energy-ward storm shell - self - hexes
 safeguard-spell divine panes icon:shield self -
@@ -158,15 +136,10 @@ nonlethal-spell silk script icon:hand self -
 energy-ablation frost panes icon:shield self - hexes
 explosive-arrival fire pillar - self - heptagram
 spell-protection-array arcane orbit icon:shield self - heptagram
-recharge-spellstrike arcane pull icon:sword self -
 call-wizardly-tools arcane gate icon:book self -
 drain-bonded-item arcane pull icon:book self - heptagram
 drain-familiar occult pull icon:heart self - heptagram
 # The eidolon
-manifest-eidolon earth pillar - self - heptagram
-evolution-surge earth crest icon:arrow self -
-boost-eidolon primal crest icon:sword self -
-reinforce-eidolon earth shell icon:shield self - hexes
 # Monster areas. They play on AbilityStarted. around: from the monster outward. line: from its edge along the line. burst: thrown at a corner.
 hellfire-breath fire dragonfire scorch aim cone3
 spray-acid acid spew - aim cone6
@@ -181,21 +154,15 @@ terrifying-croak primal roar - around emanation6 ripples
 terrifying-croak+ primal quail - around -
 regal-shriek divine roar - around emanation6 rays
 regal-shriek+ divine dread - around -
-roar water roar - around emanation6 spiral
-roar+ water dread - around -
 challenging-shriek blood roar icon:sword around emanation6 zigzag
 challenging-shriek+ blood quail icon:sword around -
 frightening-display earth drumming - around emanation6 cracks
 frightening-display+ earth quail - around -
-bloodcurdling-screech occult roar - around emanation6 zigzag
-bloodcurdling-screech+ occult dread - around -
 # These two reach further than the board: 60 and 100 feet.
 baleful-shriek spirit wail - around emanation12
 baleful-shriek+ spirit seized - around -
 primordial-roar primal bellow - around emanation20 cracks
 primordial-roar+ hide dread - around -
-screeching-advance occult roar - around emanation6 rays
-screeching-advance+ occult dread - around -
 # trail: one stride of it at a time, and the + row on each creature run down.
 trample earth hooves - trail -
 trample+ hide smash - trail -
@@ -215,7 +182,6 @@ constrict scale coil - reach -
 wrap-in-coils scale coil - reach - spiral
 coil scale coil - self - spiral
 suck-blood blood drain - reach -
-blood-drain blood drain - reach - spiral
 drink-blood blood drain icon:heart reach - petals
 worry blood chomp - reach -
 swallow-whole blood maw pull reach -
@@ -225,7 +191,6 @@ drag earth yank - hit -
 wrestle hide smash - hit - cracks
 maul hide rend - hit - stain
 death-roll water roll - hit -
-gnaw blood chomp - hit -
 gnashing-grip acid chomp - hit -
 engulf jelly slick - trail -
 engulf+ jelly shell - trail -
@@ -241,7 +206,6 @@ vengeful-throw blood shot - hit -
 wing-thrash wind sweep - hit - spiral
 sudden-shove earth push - aim -
 clawed-feet earth rend - hit - cracks
-tail-trip hide yank - hit -
 tail-lash hide sweep - hit -
 slink shadow burst - self -
 ghost-dodge spirit burst - self -
@@ -260,9 +224,7 @@ battle-cry blood roar icon:sword around emanation6 rays
 battle-cry+ blood crest icon:sword around -
 bark-orders light roar icon:arrow around emanation6
 bark-orders+ light crest icon:arrow around -
-blood-frenzy blood flames - self -
 consume-flesh blood chomp icon:heart self - stain
-shift-form water swirl - self - spiral
 spirit-hunter spirit reticle - target -
 spirit-shot spirit shot - hit -
 # Thrown and laid. The grenade's scene goes by its damage.
@@ -302,10 +264,6 @@ devour-all earth devour - trail -
 devour-all+ earth smash - trail - cracks
 # Bigger monsters: what they breathe and throw.
 adamantine-dragon-young:avalanche-breath earth avalanche - aim cone6
-black-dragon-young:breath-weapon acid jet - line line12
-white-dragon-young:breath-weapon frost blizzard - aim cone6
-white-dragon-young:ground-slam earth tremor frost around emanation2 cracks
-white-dragon-young:ground-slam+ earth smash - around -
 chill-breath frost rime - aim cone3
 winter-breath frost blizzard - aim cone3
 devastating-blast void ruin - aim cone6
@@ -328,8 +286,6 @@ spreading-flames fire flareup - tile emanation1
 warbling-song illusion warble - around emanation6 petals
 warbling-song+ illusion addled - around -
 staccato-strike illusion staccato - target - zigzag
-infrasonic-moan shadow undertone - around emanation6
-infrasonic-moan+ shadow dread - around -
 soul-scream toxin lament - around emanation2
 soul-scream+ toxin addled - around -
 sustain-soul-scream toxin lament - around emanation2
@@ -356,20 +312,12 @@ hill-giant:throw-rock earth crag - hit fly:rock
 stone-bulwark:throw-rock marble crag - hit fly:marble
 adamantine-dragon-young:throw-rock adamant crag - hit fly:adamant
 create-boulder rock crag - hit fly:boulder
-claw-frenzy earth rake - hit2 - cracks
-claw-frenzy+ earth rake - hit2 - cracks
 chase-prey primal rake - hit -
 chase-prey+ earth dash - trail -
-unstoppable-charge blood rake - hit - cracks
-unstoppable-charge+ earth hooves - trail -
-unstoppable-charge@jaws blood chomp - hit - cracks
 dual-stab steel thrust - hit2 -
 dual-stab+ steel thrust - hit2 -
 roper:strike@strand tendril lash - hit -
 storm-of-tentacles flesh lash - hit - stain
-vine-lash vine lash - hit -
-vine-lash+ vine thrash - around emanation2
-hateful-tide water riptide - hit - ripples
 punishing-momentum venom stinger - hit - stain
 powerful-dive bone swoop - hit - cracks
 shadow-chain void shackle - hit -
@@ -456,28 +404,20 @@ push-or-pull-10-feet water backwash - target -
 push-or-pull-5-feet water backwash - target -
 ochre-jelly:constrict acid coil - reach -
 salamander:constrict fire coil - reach - cracks
-tentacle-transfer toxin tethers - target -
 mandibles chitin chomp - hit -
 opportune-snack chitin chomp - hit - stain
 pharyngeal-jaws flesh gullet - hit -
 pierce-armor iron prise - hit - cracks
-pull-the-strands tendril haul - around -
-pull-the-strands+ tendril yank - around -
-envelop shadow shroud - target -
 predatory-grab scale grasp - target -
 # What a monster does on somebody else's turn
-reactive-gnaw flesh chomp - hit -
 retaliatory-strike frost wallop - hit -
-freezing-blood frost spurt - target -
 living-landslide:crumble earth founder - self -
 stone-mauler:crumble rock founder - self -
 furious-flailing blood rake - hit -
 furious-flailing+ fire fling - around -
 furious-roar fire fling - self -
-vigorous-shake acid fling - self -
 pus-burst mucus pus - target -
 biting-snakes venom snakebites - hit -
-reactive-lash tendril lash - hit -
 twisting-tail venom swath - hit -
 savage venom stinger - hit -
 skittering-reposition chitin dash - trail -
@@ -486,7 +426,6 @@ ogre-boss:trip steel tumble - target -
 deadly-cleave blood swath - hit - stain
 wing-deflection sand ricochet - self -
 swat-projectile rock ricochet - self -
-catch-rock rock ricochet - self -
 hop-dodge wood sidestep - self -
 resilient-form adamant plating - self -
 flash-of-insight amber insight - self -
@@ -507,7 +446,6 @@ basilisk:petrifying-gaze+ rock petrify - around -
 petrifying-glance venom stare - around -
 petrifying-glance+ rock petrify - around -
 # What a monster does for itself or its side
-armor-of-flames fire mantle - self -
 bellowing-command hide roar - around emanation2
 bellowing-command+ metal spur - around -
 blood-soak blood soak - self -
@@ -518,13 +456,10 @@ feeding-time blood rattle - around emanation2
 feeding-time+ blood gnash - around -
 drench water douse - around emanation1
 tidal-master:drench water douse - around emanation2
-extend-strands tendril strands - self -
-forced-regeneration flesh regrow - self -
 shed-armor flesh regrow - self -
 generals-cry blood shout - aim -
 generals-cry+ blood dread - aim -
 generals-cry-stride metal dash - trail -
-ground-manipulation clay mire - self -
 harden-chitin iron plating - self -
 hush sound stillness - self -
 shadowcloak shadow cloak - self -
@@ -607,9 +542,7 @@ scamper earth clawfall - trail -
 swift-leap shadow clawfall - trail -
 goblin-scuttle earth bootfall - trail -
 swim-away water sidestep - self -
-shadow-shift shadow burst - self -
 tighten-coils amber:6a4418,c08c40,f4dc98 python_squeeze - reach -
-flurry-of-strands tendril lash - hit -
 # What monsters do to prey that can't fight back, and to their own kind
 ghoul-whispers spirit:26242e,7c7c90,c8c8d4 ghoul_murmur - target -
 implant-eggs wasp egg_clutch - target -
@@ -694,7 +627,6 @@ soul-lock spirit:1c3048,6ca4d8,e8f8ff soul_gulp - reach -
 eat-soul-gem spirit:1c3048,6ca4d8,e8f8ff gem_crunch - self -
 
 # The last ones with an event and no look.
-antenna-disarm clay:43170a,b4501c,ffb060 feeler_stroke - target -
 otyugh:reposition clay:3c2020,744640,a87468 tentacle_haul - target -
 final-night shadow final_night - around emanation4
 final-night+ shadow flame_pinch - self -
@@ -726,7 +658,6 @@ goblin-dog:buck hide:3a2428,8c5c58,d89890 buck_off - self -
 juke hide:3a2428,8c5c58,d89890 tail_feint - self -
 assisted-mount light wing_stair - self -
 phantom-mount spirit grave_steed - tile -
-shape-ice frost ice_shaped - tile emanation1
 deep-plunge water undertow - self -
 descend-on-a-web silk web_line - self -
 spring-upon-prey hide:3a2018,8c5c44,d8b48c tarantula_grip - hit -

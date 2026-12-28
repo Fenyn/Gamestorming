@@ -69,7 +69,7 @@ public partial class DataManager : Node
         _loader = new PackLoader(packPath);
         PF2e.Spellcasting.Summoning.SummonCreatures.PackRoot = packPath;
         _loader.LoadAll(msg => GD.Print($"[DataManager] {msg}"));
-        FeatLookup.Index(packPath);
+        FeatLookup.Index(packPath, ProjectSettings.GlobalizePath(FeatLookup.OwnEntriesPath));
         _loader.ValidateRequiredContent(ProjectSettings.GlobalizePath(PackLoader.ManifestResourcePath), GD.PushError, msg => GD.Print($"[DataManager] {msg}"));
 
         GD.Print(

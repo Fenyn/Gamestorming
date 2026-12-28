@@ -58,6 +58,7 @@ public sealed partial class CombatSession
     /// </summary>
     private EngineEncounterScope? _scope;
 
+    private readonly List<EidolonLink> _eidolons = new();
     private readonly HashSet<ICharacter> _removed = new();
     public event Action<ICharacter>? CombatantRemoved;
 
@@ -66,7 +67,6 @@ public sealed partial class CombatSession
     private readonly HashSet<ICharacter> _aiControlled = new();
     private readonly HashSet<ICharacter> _commandable = new();
     // Team 1 but not the party: they fight for free and their survival never decides the encounter.
-    private readonly List<EidolonLink> _eidolons = new();
     private readonly HashSet<ICharacter> _allies = new();
     private AllyAiRules _allyAi = AllyAiRules.Default;
     // Allies toggled to auto-use reactions (skip the prompt). Default is empty = everyone PROMPTS.

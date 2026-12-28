@@ -27,7 +27,7 @@ public partial class PrologueEncounterRunner
             for (int i = 0; i < Encounter3Flasks; i++) Friend!.Equipment.Consumables.TryConsume(AlchemicalItems.AcidFlaskLesserId);
         foreach (var spawn in PrologueMaps.Encounter(index).Enemies)
             if (PrologueBestiary.Find(spawn.CreatureId) is { } creature)
-                Journal.MarkEncountered(creature.KnowledgeKey, creature.CreatureName);
+                Journal.MarkEncountered(creature.KnowledgeKey, creature.ShownName);
         if (index == 3)
         {
             Player.Health.RestoreToFull();

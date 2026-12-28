@@ -37,9 +37,6 @@ public partial class EncounterLifecycleSpike : SpikeBase
         await CheckExternalRuntimeOwner();
         await CheckTutorialTurnStartedTeardown();
         await CheckDeferredTutorialTeardown();
-        await CheckLinkedSpellIsolation(healing: true);
-        await CheckLinkedSpellIsolation(healing: false);
-        CheckEidolonCompanion();
         await CheckServiceTeardownUnderAnotherRuntime();
         CheckExplicitSpatialHandleOwnership();
         CheckCapturedFlankingRegistry();

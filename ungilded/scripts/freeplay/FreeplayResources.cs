@@ -23,7 +23,6 @@ public sealed partial class FreeplayResources
     public int UnarmedPotency { get; set; }
     public StrikingRuneLevel UnarmedStriking { get; set; }
     public string[] UnarmedRunes { get; set; } = [];
-    public bool ShieldAgileGrip { get; set; }
     public int? ShieldWeaponPotency { get; set; }
     public int? ShieldWeaponStriking { get; set; }
     public SpellLevelSnapshot[]? Spells { get; set; }
@@ -56,7 +55,6 @@ public sealed partial class FreeplayResources
             Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, IsDead = hero.Health.IsDead, ShieldHp = snapshot.ShieldHP,
             SpellMaterialsInitialized = hero.Spellcasting != null,
             Weapons = FreeplayWeaponInventory.Capture(hero),
-            FalseFaith = FreeplayFalseFaithState.Capture(hero),
             CharacterIdentity = PF2e.Utilities.CharacterIdentity.Get(hero), Disguise = DisguiseRules.Capture(hero),
             PoisonPreparation = PoisonRules.CurrentBatch(hero) is { } batch ? new() { Id = batch.Id, Creator = batch.Creator, Expired = batch.Expired } : null,
             Afflictions = PoisonAfflictionRules.Capture(hero),
@@ -79,18 +77,14 @@ public sealed partial class FreeplayResources
             UnarmedPotency = hero.Equipment.UnarmedAttack?.PotencyBonus ?? 0,
             UnarmedStriking = hero.Equipment.UnarmedAttack?.Striking ?? StrikingRuneLevel.None,
             UnarmedRunes = hero.Equipment.UnarmedAttack?.PropertyRunes.Select(rune => rune.ItemId).ToArray() ?? [],
-            ShieldAgileGrip = hero.Equipment.EquippedShield?.AgileGrip ?? false,
             ShieldWeaponPotency = hero.Equipment.EquippedShield?.WeaponAttachment?.PotencyBonus,
             ShieldWeaponStriking = hero.Equipment.EquippedShield?.WeaponAttachment is { } attachment ? (int)attachment.Striking : null,
         };
     }
     public void Restore(PF2eCharacter hero) => Restore(hero, null);
-    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared)
-        => Restore(hero, shared, null);
     /// <param name="sources">Finds a condition's source creature by its identity (the party members rebuilt so far). The
     /// hero itself is always found; a source not found restores as none.</param>
-    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared,
-        System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches, bool restoreAfflictions = true,
+    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches, bool restoreAfflictions = true,
         Func<Guid, ICharacter?>? sources = null)
     {
         batches ??= new();
@@ -104,7 +98,7 @@ public sealed partial class FreeplayResources
         if (CharacterIdentity != Guid.Empty) PF2e.Utilities.CharacterIdentity.Restore(hero, CharacterIdentity);
         if (PoisonPreparation != null) PoisonRules.RestoreBatch(hero, new PoisonItemSnapshot { Batch = PoisonPreparation }.RestoreBatch(batches));
         DisguiseRules.Restore(hero, Disguise);
-        Weapons?.Restore(hero, shared, batches);
+        Weapons?.Restore(hero, batches);
         if (!SpellMaterialsInitialized) Ungilded.Characters.SpellcastingMaterials.Give(hero);
         if (UnarmedPotency > 0 || UnarmedStriking != StrikingRuneLevel.None || UnarmedRunes.Length > 0)
         {
@@ -116,7 +110,6 @@ public sealed partial class FreeplayResources
         hero.Equipment.Shield?.SetCurrentShieldHP(ShieldHp);
         if (hero.Equipment.EquippedShield is { } shield)
         {
-            shield.AgileGrip = ShieldAgileGrip;
             if (shield.WeaponAttachment is { } attachment)
             {
                 if (ShieldWeaponPotency.HasValue) attachment.PotencyBonus = ShieldWeaponPotency.Value;
@@ -153,7 +146,6 @@ public sealed partial class FreeplayResources
         else hero.Health.RestoreSavedHP(Hp <= 0 ? 0 : Math.Max(1, hero.Health.MaxHP - (MaxHp - Hp)));
         RageExhaustionRules.Restore(hero, RageExhaustion);
         WatchYourBackRules.Restore(hero, Watched);
-        FalseFaith?.Restore(hero);
         if (!restoreAfflictions) return;
         PoisonAfflictionRules.Restore(hero, Afflictions);
         RestoreLasting(hero, null);

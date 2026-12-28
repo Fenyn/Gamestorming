@@ -25,9 +25,9 @@ internal static class ActionMenuGroups
         ["point-blank-stance"] = ActionMenuGroup.Abilities, ["ricochet-stance"] = ActionMenuGroup.Abilities,
 
         ["parry"] = ActionMenuGroup.Abilities, ["twin-parry"] = ActionMenuGroup.Abilities,
-        ["dueling-parry"] = ActionMenuGroup.Abilities, ["agile-shield-grip"] = ActionMenuGroup.Abilities,
-        ["everstand-stance"] = ActionMenuGroup.Abilities, ["disarming-stance"] = ActionMenuGroup.Abilities,
-        ["inspiring-marshal-stance"] = ActionMenuGroup.Abilities, ["devoted-guardian"] = ActionMenuGroup.Abilities,
+        ["dueling-parry"] = ActionMenuGroup.Abilities,
+        ["disarming-stance"] = ActionMenuGroup.Abilities,
+        ["inspiring-marshal-stance"] = ActionMenuGroup.Abilities,
         ["shielded-stride"] = ActionMenuGroup.Abilities, ["renewed-vigor"] = ActionMenuGroup.Abilities,
         ["stand"] = ActionMenuGroup.Abilities, ["escape"] = ActionMenuGroup.Abilities, ["cut-free"] = ActionMenuGroup.Abilities, ["strike-object"] = ActionMenuGroup.Abilities,
         ["hide"] = ActionMenuGroup.Abilities, ["end-take-cover"] = ActionMenuGroup.Abilities,

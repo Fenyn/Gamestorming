@@ -1,0 +1,26 @@
+{
+  "system": {
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "level": {
+      "value": 6
+    },
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "eidolon",
+        "evolution",
+        "summoner"
+      ]
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Pathfinder Impossible Magic"
+    }
+  }
+}

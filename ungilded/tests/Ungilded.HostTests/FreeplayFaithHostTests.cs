@@ -20,7 +20,7 @@ public class FreeplayFaithHostTests
                 {
                     string at = $"{id} {doctrine} {level}";
                     var start = new FreeplayBuild { HeroId = "tharr", Doctrine = doctrine };
-                    var build = FreeplayFaith.Change(start, id, start.Font, default, false, null, level);
+                    var build = FreeplayFaith.Change(start, id, start.Font, default, null, level);
                     build.Weapon = "";
                     var hero = PresetCharacters.BuildFreeplay(build, level);
                     var god = hero.BuildChoices.Deity;

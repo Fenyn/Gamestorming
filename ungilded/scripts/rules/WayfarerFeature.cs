@@ -29,7 +29,7 @@ public sealed class WayfarerFeature : CharacterFeature
     {
         Class = name; FeatureId = $"{name.ToLowerInvariant()}-identity"; DisplayName = specialty;
         Description = ClassActions.Description(name); Category = FeatureCategory.ClassFeature; LevelRequirement = 1;
-        GrantedActions = ClassActions.For(name).Where(a=>a.Id!="life-boost" && a.Id!="rage").Select(a => (BaseAction)new ClassAction(a)).ToList();
+        GrantedActions = ClassActions.For(name).Where(a=>!ClassActions.GrantedLater.Contains(a.Id)).Select(a => (BaseAction)new ClassAction(a)).ToList();
     }
 
     public override void OnGranted(ICharacter c, RuleEventBus bus)
@@ -92,7 +92,7 @@ public sealed class WayfarerFeature : CharacterFeature
         void Resolved(SpellCompletionEvent _) { s.ExposedToSpell=false; }
         var events = EncounterBinding.Events(turns);
         events.SpellResolved += Resolved;
-        void Cast(ICharacter actor) { if (actor == c) s.SpellCastThisTurn = true; }
+        void Cast(ICharacter actor) { if (actor == c) { s.SpellCastThisTurn = true; s.SpellTypes = null; } }
         events.SpellCasted += Cast;
         turns.OnTurnStart += Start;
         return new Binding(() => { turns.OnTurnStart -= Start; events.SpellCasted -= Cast; events.SpellResolved -= Resolved; if (s.BindingId!=bindingId) return; SetPanache(c,false); s.ResetEncounter(); if (feature.Class=="Oracle") c.Stats.CharacterClass.MartialWeaponProficiency=ProficiencyLevel.Untrained; c.Health?.ClearTempHP(s); });
@@ -174,14 +174,12 @@ public sealed class WayfarerFeature : CharacterFeature
             }
             // A preview runs before the action sets its flag, so the action itself also counts.
             bool finisher = s.ResolvingFinisher || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "confident-finisher" };
-            bool spellstriking = s.Spellstriking || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "spellstrike" };
             bool precise = ctx.StrikeHasTrait("agile") || ctx.StrikeHasTrait("finesse");
             if (name == "Swashbuckler" && precise && ctx.GetAttackType()==AttackType.Melee)
                 Bonus(finisher ? "Confident finisher" : "Precise strike", finisher ? 0 : level >= 9 ? 4 : level >= 5 ? 3 : 2,
                     DamageType.Precision, finisher ? new DiceFormula(2 + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0),6,0) : null);
-            if (name == "Magus" && spellstriking)
-                Bonus("Spellstrike: Ignition", 0, DamageType.Fire, new DiceFormula((level + 1) / 2 + 1,6,0));
-            if (name == "Magus" && s.Cascade && ctx.GetAttackType()==AttackType.Melee) Bonus("Arcane cascade", level >= 7 ? 2 : 1, DamageType.Fire);
+            if (name == "Magus" && (s.Spellstriking || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "spellstrike" }))
+                Bonus("Spellstrike: Ignition", 0, DamageType.Fire, MagusActions.IgnitionDamage(owner));
             if (level >= 7 && name is "Barbarian" or "Champion" or "Monk" or "Ranger" or "Magus" or "Thaumaturge" or "Swashbuckler")
                 Bonus("Weapon specialization", 2);
         }
@@ -206,15 +204,19 @@ public sealed class WayfarerState
         }
     }
     public ICharacter? Prey;
-    public bool Panache, Cascade, Spellstriking, ResolvingFinisher, FinisherUsed, PrecisionUsed, HexUsed;
-    public bool SpellstrikeReady = true, CastLastTurn, SpellCastThisTurn;
+    public bool Panache, ResolvingFinisher, FinisherUsed, PrecisionUsed, HexUsed;
+    public bool CastLastTurn, SpellCastThisTurn;
+    public bool Spellstriking, ActTogetherUsed, SpellstrikeReady = true;
+    /// <summary>The damage a magus's own action cast this turn could deal. Null reads the last spell cast.</summary>
+    public DamageType[]? SpellTypes;
+    public DamageType CascadeDamage = DamageType.Force;
     public readonly Guid PanacheModifier=Guid.NewGuid();
     public Guid BindingId;
     public int Turns, PsycheTurns, PsycheRecovery, Cursebound;
     public Dictionary<Guid,string> ActiveBuffs = new();
     public bool ChaliceDrained, WeaponTrance, ExposedToSpell;
     public int TranceUntil, BuffsExpireAt;
-    public bool LingeringUsed, ActTogetherUsed;
+    public bool LingeringUsed;
     public int NextAnthemRounds=1;
     public List<RegenerationEffect> Regeneration = new();
     private readonly List<(ICharacter Target, FearSave Handler)> _fearBuffs = new();
@@ -248,8 +250,8 @@ public sealed class WayfarerState
     }
     public void ResetEncounter()
     {
-        ClearBuffs(); BuffsExpireAt=0; NextAnthemRounds=1; LingeringUsed=false; ActTogetherUsed=false; Regeneration.Clear(); Prey = null; Raging = Panache = Cascade = Spellstriking = ResolvingFinisher = FinisherUsed = PrecisionUsed = HexUsed = false;
-        ExposedToSpell=false; WeaponTrance=false; TranceUntil=0; SpellstrikeReady = true; Turns = PsycheTurns = PsycheRecovery = 0;
+        ClearBuffs(); BuffsExpireAt=0; NextAnthemRounds=1; LingeringUsed=ActTogetherUsed=Spellstriking=false; SpellstrikeReady=true; SpellTypes=null; CascadeDamage=DamageType.Force; Regeneration.Clear(); Prey = null; Raging = Panache = ResolvingFinisher = FinisherUsed = PrecisionUsed = HexUsed = false;
+        ExposedToSpell=false; WeaponTrance=false; TranceUntil=0; Turns = PsycheTurns = PsycheRecovery = 0;
         CastLastTurn = SpellCastThisTurn = false;
         // Cursebound and the drained chalice persist until Refocus / ten-minute recovery.
     }

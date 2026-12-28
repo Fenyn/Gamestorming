@@ -13,11 +13,13 @@ internal static class ClassMagic
         int rank = (caster.StatProvider.Level+1)/2;
         int dice, size;
         DamageType type;
-        SavingThrow save;
+        SavingThrow save = SavingThrow.Reflex;
+        int flat = 0;
         switch (spec.Id)
         {
             case "clinging-ice": dice=rank; size=4; type=DamageType.Cold; save=SavingThrow.Reflex; break;
             case "amped-daze": dice=1+2*((rank-1)/2); size=10; type=DamageType.Mental; save=SavingThrow.Will; break;
+            case "force-fang": dice=flat=1+(rank-1)/2; size=4; type=DamageType.Force; break;
             default: return null;
         }
         // Construct per execution. Its formula is already heightened, so the shared source spell
@@ -29,14 +31,14 @@ internal static class ClassMagic
             Area = new AreaDefinition { RangeInFeet = spec.Range*5 },
             Traits = new TraitCollection(new[]
             {
-                new TraitDefinition { TraitId="concentrate",DisplayName="Concentrate" },
+                new TraitDefinition { TraitId=flat>0?"force":"concentrate",DisplayName=flat>0?"Force":"Concentrate" },
                 new TraitDefinition { TraitId="manipulate",DisplayName="Manipulate" },
             }),
             Spell = new SpellDefinition
             {
                 SpellLevel = spec.Focus>0 ? 1 : 0, IsFocusSpell = spec.Focus>0,
-                DefenseType = SpellDefenseType.BasicSave,
-                SaveType = save, DamageType = type, DamageFormula = new DiceFormula(dice,size,0),
+                DefenseType = flat>0 ? SpellDefenseType.None : SpellDefenseType.BasicSave,
+                SaveType = save, DamageType = type, DamageFormula = new DiceFormula(dice,size,flat),
             },
         };
     }

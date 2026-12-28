@@ -18,7 +18,7 @@ public partial class SkillOutcomeSpike
 {
     private async Task CheckBarbarianLevelFourBatch()
     {
-        string[] shared = ["swipe", "barreling-charge", "farabellus-flip", "inured-to-alchemy"];
+        string[] shared = ["swipe", "barreling-charge"];
         foreach (string id in shared.Concat(["scars-of-steel", "wounded-rage", "supernatural-senses"]))
         {
             var option = FreeplayOptions.Find(shared.Contains(id) ? id + "-fighter" : id);

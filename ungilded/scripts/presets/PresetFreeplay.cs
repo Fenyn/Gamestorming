@@ -60,9 +60,6 @@ public static partial class PresetCharacters
                 ChosenWeaponGroup = weapon?.Group ?? WeaponGroup.Sword,
                 Deity = deity,
                 ChosenDivineFont = deity != null ? FreeplayFaith.Font(build) : null,
-                LegacyAlignment = deity != null ? FreeplayFaith.Alignment(build) : null,
-                SecondaryDeity = deity != null ? FreeplayFaith.SecondaryDeity(build) : null,
-                SyncreticDomain = deity != null ? FreeplayFaith.SecondaryDomain(build) : null,
                 SplinterDomains = deity != null ? FreeplayFaith.SelectedDomains(build).ToList() : new(),
                 FaithRetrainingAllowed = build.SplinterRetrained,
                 Sanctification = deity != null ? FreeplayFaith.Sanctification(build) : SanctificationType.None,
@@ -96,18 +93,12 @@ public static partial class PresetCharacters
                 var option = FreeplayOptions.Find(pick.Option);
                 var earlier = build.Copy(); earlier.Picks = build.Picks.TakeWhile(p => p != pick).ToList();
                 if (!FreeplayOptions.Eligible(earlier, new(n, pick.Slot), c).Any(o => o.Id == option.Id)) continue;
-                var feature = new LeveledFeature { Level = n, Feature = option.Id == "minor-magic"
-                    ? new PF2e.RuleEvents.Features.MinorMagicFeature(_ => FreeplayMinorMagic.Selection(build.MinorMagic ?? FreeplayMinorMagic.Default()))
-                    : option.Id == "elemental-evolution" ? new PF2e.RuleEvents.Features.ElementalEvolutionFeature(
-                        FreeplayInstincts.EvolutionDamage(build.InstinctChoice, build.ElementalEvolutionDamage))
-                    : FreeplayFaithSelections.Feature(option, c, pick.Level, build.SplinterRetrained) };
+                var feature = new LeveledFeature { Level = n, Feature = FreeplayFaithSelections.Feature(option, c, pick.Level, build.SplinterRetrained) };
                 if (pick.Slot == FreeplayOptions.Archetype) c.Features.AddFreeArchetypeFeat(feature);
                 else c.Features.AddChosenFeat(feature);
                 c.Features.ResolveAndGrantFeatures();
             }
         }
-        if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(c, "fanes-fourberie"))
-            CarriedItemRules.Add(c, new PF2e.Equipment.PlayingCardDeck());
         if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(c, "scoundrels-surprise"))
             CarriedItemRules.Add(c, new PF2e.Equipment.ItemInstance(new PF2e.Equipment.MiscItemDefinition
             { ItemId = "disguise-kit", ItemName = "Disguise kit", Bulk = 0.1f, Description = "Cosmetics and tools for disguises." }));
@@ -169,8 +160,6 @@ public static partial class PresetCharacters
     public static void RefreshFreeplayCasting(PF2eCharacter c, FreeplayBuild build)
     {
         if (c.Spellcasting == null) return;
-        if (c.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
-        { FreeplayMinorMagic.Apply(c, build); return; }
         var focus = c.Spellcasting.LeveledSpells.Where(s => s.Spell.IsFocusSpell).ToArray();
         c.Spellcasting.Cantrips.Clear();
         PrepareFreeplayCasting(c);

@@ -29,7 +29,7 @@ public partial class CombatScene
     }
 
     private static string SpeciesName(ICharacter creature)
-        => creature.CreatureStats?.SourceDefinition?.CreatureName ?? creature.Name;
+        => creature.CreatureStats?.SourceDefinition?.ShownName ?? creature.Name;
 
     /// <summary>Every species in the fight is encountered from its first turn on the board, listed
     /// under its knowledge id, so a variant and its base creature are one entry.</summary>

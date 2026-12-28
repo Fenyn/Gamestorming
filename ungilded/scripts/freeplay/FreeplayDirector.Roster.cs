@@ -85,8 +85,6 @@ public partial class FreeplayDirector
         if (h.Class == "Cleric") Button(_assembly.Left, $"Doctrine\n{FreeplayDoctrines.Name(build.Doctrine)}", () => ShowDoctrine(heroId));
         if (h.Class == "Cleric") Button(_assembly.Left, $"Faith and font\n{FreeplayFaith.Name(build.Deity)}", () => ShowFaith(heroId));
         if (FreeplayEmblazon.HasFeat(character)) Button(_assembly.Left, "Emblazon Armament", () => ShowEmblazon(heroId));
-        if (character.Spellcasting != null && character.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
-            Button(_assembly.Left, $"Minor Magic\n{character.Spellcasting.PrimaryTradition}", () => ShowMinorMagic(heroId));
         CampHeading(_assembly.Left, "Feats & archetypes");
         var feats = new ButtonGroup();
         var actionable = FreeplayReadiness.ActionableSlots(build, p.StartingLevel, p.Unlocked);

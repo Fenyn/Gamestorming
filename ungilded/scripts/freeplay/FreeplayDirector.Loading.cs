@@ -45,7 +45,7 @@ public partial class FreeplayDirector : ILoadsInSteps
         foreach (string id in progress.Party) EnemySpriteMap.Request(HeroSpriteMap.FolderFor(id));
         yield return null;
         Session = new(progress, new(RunLevelXp, StartingLevelXp, MaximumLevel, FeatCost, HeroCost,
-            PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PlayingCardCost, PartyWinsPerLevel));
+            PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PartyWinsPerLevel));
         _loaded = true;
         _openShare = 0.2f;
         yield return null;

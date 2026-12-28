@@ -23,9 +23,7 @@ public static partial class FreeplayOptions
 {
     public const string Class = "Class feat", Archetype = "Free archetype", General = "General feat", Skill = "Skill feat";
     public const string Fury = "Fury feat";
-    /// <summary>Feats the game may use, without those that only a hidden hero can take.</summary>
-    public static readonly IReadOnlyList<FreeplayOption> All = Create().Where(option => OpenContent.AllowsFeat(option.Id)
-        && (option.Heroes.Length == 0 || option.Heroes.Any(id => FreeplayRoster.All.Any(hero => hero.Id == id)))).ToList();
+    public static readonly IReadOnlyList<FreeplayOption> All = Create().ToList();
     public static readonly IReadOnlySet<string> StarterUnlocks = new HashSet<string>
     {
         "sudden-charge", "nimble-dodge", "reactive-shield-fighter", "raging-intimidation", "tumble-behind-swashbuckler",
@@ -55,12 +53,8 @@ public static partial class FreeplayOptions
             "Distracting Feint", "A successful Feint also penalizes the target's Perception and Reflex saves.", 2));
         Add("double-slice-fighter", 1, ["player"], () => Spellshape("double-slice-fighter", "Double Slice",
             "Strike with two melee weapons against one target.", new PF2e.Actions.DoubleSliceAction(), 1));
-        Add("agile-shield-grip-fighter", 1, ["player"], () => Mark(new AgileShieldGripFeature(), "agile-shield-grip-fighter", "Agile Shield Grip",
-            "Use one action to change a one-handed shield boss or shield spikes to d4 damage and agile. Use it again to restore the normal grip.", 1));
         Add("combat-assessment-fighter", 1, ["player"], () => Mark(new CombatAssessmentFeature(), "combat-assessment-fighter", "Combat Assessment",
             "Make a melee Strike. On a hit, optionally Recall Knowledge at no extra action cost; a critical hit grants +2 circumstance to the check. The target becomes immune to Combat Assessment for 1 day.", 1));
-        Add("everstand-stance-fighter", 1, ["player"], () => Mark(new EverstandStanceFeature(), "everstand-stance-fighter", "Everstand Stance",
-            "Wield your shield with both hands. Its boss or spikes gains one weapon die step, and Shield Block gains 2 Hardness.", 1));
         Add("exacting-strike-fighter", 1, ["player"], () => Mark(new ExactingStrikeFeature(), "exacting-strike-fighter", "Exacting Strike",
             "A failed Strike does not increase your multiple attack penalty.", 1));
         Add("snagging-strike-fighter", 1, ["player"], () => Mark(new SnaggingStrikeFeature(), "snagging-strike-fighter", "Snagging Strike",
@@ -79,8 +73,6 @@ public static partial class FreeplayOptions
             "Strike with a two-handed melee weapon, then attempt a free Shove.", 2));
         Add("combat-grab-fighter", 2, ["player"], () => Mark(new CombatGrabFeature(), "combat-grab-fighter", "Combat Grab",
             "Make a melee Strike with one hand free. On a hit, grab the target.", 2));
-        Add("dragging-strike-fighter", 2, ["player"], () => Mark(new DraggingStrikeFeature(), "dragging-strike-fighter", "Dragging Strike",
-            "On a hit, pull a foe your size or smaller closer and make it off-guard.", 2));
         Add("dueling-parry-fighter", 2, ["player"], () => Mark(new DuelingParryFeature(), "dueling-parry-fighter", "Dueling Parry",
             "Gain a +2 circumstance bonus to AC until your next turn while wielding one one-handed melee weapon.", 2));
         Add("twin-parry-fighter", 4, ["player"], () => Mark(new TwinParryFeature(new PF2e.Equipment.TwinParryEffect()), "twin-parry-fighter", "Twin Parry",

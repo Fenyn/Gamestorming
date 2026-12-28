@@ -73,8 +73,6 @@ public partial class EncounterLifecycleSpike
     private async Task CheckFaultedSessionTeardown()
     {
         var setup = LifecycleSetup();
-        var summoner = (PF2eCharacter)setup.Party[0].Unit;
-        summoner.Features.GrantFeature(new WayfarerFeature("Summoner", "Lifecycle summoner"));
         var session = new CombatSession();
         var started = new TaskCompletionSource();
         Task? run = null;
@@ -82,15 +80,12 @@ public partial class EncounterLifecycleSpike
         var owner = session.Runtime!;
         var turns = owner.World.Turns;
         var registry = owner.World.Registry;
-        var link = EidolonLink.For(summoner);
         var failure = new InvalidOperationException("Lifecycle encounter-end failure");
         void FailEnd() => throw failure;
         session.SetPresenter(_ => Task.CompletedTask);
         session.PlayerTurnStarted += _ => started.TrySetResult();
         try
         {
-            Check("faulted teardown fixture has an encounter-owned eidolon", link != null);
-            if (link == null) return;
             run = session.RunAsync();
             Check("faulted teardown fixture reaches an active player turn", await CompletesNormally(started.Task)
                 && turns.IsEncounterActive);
@@ -99,8 +94,6 @@ public partial class EncounterLifecycleSpike
             try { session.Teardown(); }
             catch (InvalidOperationException error) when (ReferenceEquals(error, failure)) { reported = true; }
             Check("session teardown reports the encounter-end callback fault", reported);
-            Check("faulted teardown still removes the eidolon binding and grid occupant", EidolonLink.For(summoner) == null
-                && session.Grid.GetGroundOccupant(link.Eidolon.GridPosition) != link.Eidolon);
             Check("faulted teardown still clears owned world and reactions", owner.Cancellation.IsCancellationRequested
                 && owner.World.Registry == null && owner.World.Turns == null && registry.All.Count == 0
                 && !owner.Reactions.HasDamageReactionSubscriber);

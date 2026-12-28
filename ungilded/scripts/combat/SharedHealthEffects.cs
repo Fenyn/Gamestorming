@@ -57,11 +57,7 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
     {
         if (_disposed) return Task.CompletedTask;
         if (_links.Any(l=>l.Owner==target || l.Eidolon==target)) _damageBodies[damage]=target;
-        if (_caster!=null && source==_caster)
-        {
-            _spellTargets[damage]=target;
-            if (WayfarerFeature.Find(target)?.Class=="Oracle") WayfarerFeature.State(target).ExposedToSpell=true;
-        }
+        if (_caster!=null && source==_caster) _spellTargets[damage]=target;
         return Task.CompletedTask;
     }
     public void HandleEvent(DamageMitigationContext ctx)
@@ -70,7 +66,7 @@ public sealed class SharedHealthEffects : IDisposable, IRuleEventHandler<DamageM
         if (_damageBodies.Remove(ctx.DamageResult,out var actualBody))
         {
             var reinforced=_links.FirstOrDefault(l=>l.Eidolon==actualBody && FeatEncounter.State(l.Owner).Reinforced);
-            if (reinforced!=null) ctx.DamageReduction=Math.Max(ctx.DamageReduction,(reinforced.Owner.StatProvider.Level+1)/4);
+            if (reinforced!=null) ctx.DamageReduction=Math.Max(ctx.DamageReduction,Math.Max(1,(reinforced.Owner.StatProvider.Level+1)/4));
         }
         if (!_spellTargets.TryGetValue(ctx.DamageResult,out var body)) return;
         var link=_links.FirstOrDefault(l=>l.Owner==body || l.Eidolon==body);

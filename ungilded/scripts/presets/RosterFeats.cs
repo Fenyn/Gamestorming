@@ -27,13 +27,13 @@ public static class RosterFeats
         ["josen"] = [new(2,"stunning-blows"),new(6,"guarded-movement"),new(10,"stand-still")],
         ["thistle"] = [new(2,"hunters-aim"),new(6,"scouts-warning"),new(10,"deadly-aim")],
         ["grub"] = [new(2,"poison-resistance"),new(6,"steady-spellcasting"),new(10,"reach-spell")],
-        ["sera"] = [new(2,"spell-parry"),new(6,"reactive-strike"),new(10,"cantrip-expansion")],
         ["oskar"] = [new(2,"cantrip-expansion"),new(6,"steady-spellcasting"),new(10,"reach-spell")],
         ["hazel"] = [new(1,"root-to-life"),new(6,"esoteric-warden"),new(10,"sympathetic-vulnerabilities")],
+        ["sera"] = [new(2,"force-fang"),new(6,"reactive-strike"),new(10,"cantrip-expansion")],
         ["wynn"] = [new(2,"well-versed"),new(6,"steady-spellcasting"),new(10,"reach-spell")],
         ["vasska"] = [new(2,"mental-buffer"),new(6,"steady-spellcasting"),new(10,"psi-strikes")],
         ["raven"] = [new(2,"tumble-behind-swashbuckler"),new(6,"combination-finisher"),new(10,"precise-finisher")],
-        ["hilde"] = [new(2,"reinforce-eidolon"),new(6,"eidolons-opportunity"),new(10,"advanced-weaponry")],
+        ["hilde"] = [new(2,"reinforce-eidolon"),new(6,"eidolons-retort"),new(10,"alacritous-action")],
         ["flick"] = [new(2,"cantrip-expansion"),new(6,"steady-spellcasting"),new(10,"reach-spell")],
     };
     public static bool Has(ICharacter c,string id) => c.Features?.ActiveFeatures.Any(f=>f.FeatureId.Replace('_','-')==id)==true;
@@ -75,20 +75,21 @@ public static class RosterFeats
         f.LevelRequirement=MinimumLevel(id);
         if (RosterFeatAction.Ids.Contains(id)) f.GrantedActions.Add(new RosterFeatAction(id));
         if (id=="basic-lesson") f.GrantedActions.Add(new ClassAction(ClassActions.All.Single(a=>a.Id=="life-boost")));
+        if (id=="force-fang") f.GrantedActions.Add(new ClassAction(ClassActions.All.Single(a=>a.Id==id)));
         return f;
     }
     public static string Name(string id) => id switch
     {
         "tumble-behind-swashbuckler"=>"Tumble Behind", "basic-lesson"=>"Basic Lesson (Life)",
         "youre-next"=>"You're Next",
-        "hunters-aim"=>"Hunter's Aim", "scouts-warning"=>"Scout's Warning", "eidolons-opportunity"=>"Eidolon's Opportunity",
+        "hunters-aim"=>"Hunter's Aim", "scouts-warning"=>"Scout's Warning", "eidolons-retort"=>"Eidolon's Retort",
         _=>System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(id.Replace('-',' ')),
     };
     public static int MinimumLevel(string id) => id switch
     {
-        "healing-hands" or "sudden-charge" or "nimble-dodge" or "youre-next" or "tumble-behind-swashbuckler" or "root-to-life" or "well-versed" or "mental-buffer" or "reach-spell" or "advanced-weaponry"=>1,
+        "healing-hands" or "sudden-charge" or "nimble-dodge" or "youre-next" or "tumble-behind-swashbuckler" or "root-to-life" or "well-versed" or "mental-buffer" or "reach-spell"=>1,
         "shielded-stride" or "dread-striker" or "guarded-movement" or "stand-still" or "scouts-warning" or "psi-strikes"=>4,
-        "steady-spellcasting" or "reactive-strike" or "reflexive-shield" or "gang-up" or "sympathetic-vulnerabilities" or "combination-finisher" or "precise-finisher" or "eidolons-opportunity"=>6,
+        "steady-spellcasting" or "reactive-strike" or "reflexive-shield" or "gang-up" or "sympathetic-vulnerabilities" or "combination-finisher" or "precise-finisher" or "eidolons-retort"=>6,
         "renewed-vigor"=>8,
         "quick-shield-block" or "opportune-backstab" or "sly-striker" or "deadly-aim"=>8,
         "certain-strike"=>10, _=>2,
@@ -116,10 +117,7 @@ public static class RosterFeats
         ["renewed-vigor"]="One action while raging: gain temporary HP equal to half your level plus your Constitution modifier, or your level plus that modifier if you made an attack action this turn. These temporary HP last until your rage ends.",
         ["hunters-aim"]="Two actions: make a ranged Strike against your hunted prey with +2 circumstance to the attack roll. The Strike ignores lesser cover.",
         ["deadly-aim"]="One action: make a ranged Strike against your hunted prey at -2 to hit and +4 circumstance damage. The damage bonus increases to +6 at level 11 and +8 at level 15.",
-        ["spell-parry"]="One action with a free hand: gain +1 circumstance AC and +1 circumstance to saves against spells that target you until the start of your next turn.",
         ["root-to-life"]="One action: stabilize an adjacent dying ally. The ally remains unconscious at 0 HP.",
-        ["reinforce-eidolon"]="One action: your eidolon gains +1 status AC and saves, and resistance to all damage equal to half your spell rank, rounded down, until your next turn. Replaces Boost Eidolon.",
-        ["eidolons-opportunity"]="Your eidolon gains Reactive Strike: a reaction to make a melee Strike against a foe in reach that moves, uses a manipulate action, or makes a ranged attack. It ignores multiple attack penalties and disrupts a manipulate action on a critical hit.",
         ["psi-strikes"]="Free action immediately after casting a spell or using Unleash Psyche: your wielded weapon deals 1d6 extra force damage until the end of this turn, or until your unleashed psyche subsides. Once per turn.",
         ["quick-shield-block"]="At the start of each turn, gain one extra reaction usable only to Shield Block.",
         ["healing-hands"]="Heal uses d10s instead of d8s, including variable-action casts.",
@@ -127,6 +125,10 @@ public static class RosterFeats
         ["cantrip-expansion"]="Prepare two additional cantrips each day, or add two cantrips to your spontaneous repertoire.",
         ["reach-spell"]="One action: your next spell's range increases by 30 feet; touch becomes 30 feet. An intervening action loses this benefit.",
         ["basic-lesson"]="Lesson of Life grants Life Boost and increases your focus pool by 1 (maximum 3).",
+        ["force-fang"]="You learn Force Fang, a conflux spell: one action, 1d4+1 force damage to a foe in your melee reach, with no attack roll. Your focus pool increases by 1.",
+        ["reinforce-eidolon"]="One action: your eidolon gains +1 status AC and saves, and resistance to all damage equal to half your spell rank (minimum 1), until your next turn. Replaces Boost Eidolon.",
+        ["eidolons-retort"]="Your eidolon gains a reaction: a melee Strike against a foe in its reach that moves, uses a manipulate action, or makes a ranged attack. It ignores multiple attack penalties and disrupts a manipulate action on a critical hit.",
+        ["alacritous-action"]="Your eidolon's Speed increases by 10 feet.",
         ["mental-buffer"]="Resist mental damage equal to half your level (minimum 1), or your level while Unleash Psyche is active.",
         ["poison-resistance"]="Poison resistance equal to half your level, and +1 status to saves against poison.",
         ["well-versed"]="+1 circumstance to saves against auditory, illusion, linguistic, sonic or visual effects.",
@@ -137,6 +139,5 @@ public static class RosterFeats
         ["scouts-warning"]="Before rolling Perception, Stealth, or Survival for initiative, warn allies visually or audibly. Allies that perceive the warning gain +1 circumstance to initiative, or +2 while you Scout.",
         ["sympathetic-vulnerabilities"]="Personal antithesis also affects non-humanoid creatures of exactly the same kind as your exploited target.",
         ["esoteric-warden"]="Successful Exploit Vulnerability wards your AC against the next attack and your next save from that creature (+1 status, +2 on a critical success). Once per creature per day; exploiting again ends the previous ward.",
-        ["advanced-weaponry"]="Earth eidolon's stone fist gains versatile slashing. Eidolon Slash uses this alternative damage type.",
     };
 }

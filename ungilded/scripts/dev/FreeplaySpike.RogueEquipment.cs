@@ -44,8 +44,8 @@ public partial class FreeplaySpike
         var dose = ItemRules.Owned(hero).OfType<PoisonDose>().First(); CarriedItemRules.Remove(hero, dose); CarriedItemRules.Add(holder, dose);
         var sourceState = FreeplayResources.Capture(hero); var holderState = FreeplayResources.Capture(holder);
         var newSource = PresetCharacters.BuildFreeplay(build, 4); var newHolder = PresetCharacters.BuildFreeplay(new FreeplayBuild { HeroId = "player" }, 4);
-        var batches = new Dictionary<Guid, PoisonBatch>(); var decks = new Dictionary<Guid, PlayingCardDeck>();
-        sourceState.Restore(newSource, decks, batches); holderState.Restore(newHolder, decks, batches);
+        var batches = new Dictionary<Guid, PoisonBatch>();
+        sourceState.Restore(newSource, batches); holderState.Restore(newHolder, batches);
         var sharedDose = ItemRules.Owned(newHolder).OfType<PoisonDose>().Single();
         Check("Another character cannot apply a creator-only prepared dose", !PoisonRules.CanApply(newHolder, sharedDose));
         DailyPreparationRules.Prepare(newSource); Check("New preparations expire transferred doses after party reconstruction", sharedDose.Expired);

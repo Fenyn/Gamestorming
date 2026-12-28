@@ -17,45 +17,7 @@ public partial class SquadAssemblySpike
         var progress = screen.Session.Progress; var original = progress.BuildFor("tharr").Copy();
         try
         {
-            progress.Unlocked.UnionWith(["syncretism", "splinter-faith", "false-faith"]);
-            screen.ShowFaith("tharr"); SelectChoice(assembly.Left, "Droskar");
-            Check("Droskar exposes only its harmful font and evil follower alignments",
-                assembly.Right.GetChildren().OfType<AssemblyChoice>().Any(row => row.Title == "Harmful font")
-                && !assembly.Right.GetChildren().OfType<AssemblyChoice>().Any(row => row.Title == "Healing font")
-                && new[] { "Lawful evil", "Neutral evil", "Chaotic evil" }.All(title => assembly.Right.GetChildren().OfType<AssemblyChoice>().Any(row => row.Title == title)));
-            await Capture("cleric_droskar_faith.png");
-            Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Assign faith"));
-            var saved = store.Load().BuildFor("tharr");
-            Check("Assigning Droskar saves its harmful font and compatible alignment", saved.Deity == "droskar"
-                && saved.Font == DivineFontType.Harm && FreeplayFaith.Alignment(saved) == LegacyAlignment.NeutralEvil);
-            screen.ShowDoctrine("tharr"); SelectChoice(assembly.Left, "Cloistered Cleric"); SelectChoice(assembly.Right, "Trickery");
-            Check("The Droskar doctrine preview nests its executable focus reaction",
-                Descendants<GrantedDetailPanel>(assembly.Right).Any(panel => panel.Card.Detail?.Id == "sudden-shift"));
-            var shift = Descendants<GrantedDetailPanel>(assembly.Right).Single(panel => panel.Card.Detail?.Id == "sudden-shift").Card.Detail!;
-            Check("A self-only focus reaction displays self range and target", new[] { "Range", "Targets" }
-                .All(label => shift.Fields.Any(field => field.Label == label && field.Value == "Self")));
-            await Capture("cleric_droskar_doctrine.png");
-
-            progress.Builds["tharr"] = new()
-            {
-                HeroId = "tharr", Deity = "aveline", Alignment = LegacyAlignment.NeutralGood,
-                Doctrine = "cloistered-cleric", DoctrineDomain = "healing",
-                Picks = [new(2, FreeplayOptions.Class, "syncretism")],
-            };
-            screen.ShowFaith("tharr");
-            Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Secondary deity"));
-            SelectChoice(assembly.Left, "Thessora"); SelectChoice(assembly.Right, "Magic");
-            Check("Syncretism frames the selected secondary domain spell separately",
-                Descendants<GrantedDetailPanel>(assembly.Right).Any(panel => panel.Card.Detail?.Id == "magics-vessel"));
-            await Capture("cleric_syncretism_configuration.png");
-            Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Confirm selection"));
-            saved = store.Load().BuildFor("tharr");
-            var hero = PresetCharacters.BuildFreeplay(saved, progress.StartingLevel);
-            Check("Syncretism selection saves its secondary deity and domain without replacing the primary",
-                saved.Deity == "aveline" && saved.SyncreticDeity == "thessora" && saved.SyncreticDomain == "magic"
-                && hero.BuildChoices.Deity.DefinitionId == "aveline" && hero.Features.ActiveFeatures.OfType<SyncretismFeature>().Any()
-                && hero.Spellcasting.LeveledSpells.Any(spell => spell.SpellId == "magics-vessel"));
-
+            progress.Unlocked.UnionWith(["splinter-faith"]);
             progress.Builds["tharr"] = new()
             {
                 HeroId = "tharr", Deity = "aveline", Doctrine = "cloistered-cleric", DoctrineDomain = "healing",
@@ -72,7 +34,7 @@ public partial class SquadAssemblySpike
                 Descendants<GrantedDetailPanel>(assembly.Right).Any(panel => panel.Card.Detail?.Id == "protectors-sacrifice"));
             await Capture("cleric_splinter_configuration.png");
             Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Confirm selection"));
-            saved = store.Load().BuildFor("tharr"); hero = PresetCharacters.BuildFreeplay(saved, progress.StartingLevel);
+            var saved = store.Load().BuildFor("tharr"); var hero = PresetCharacters.BuildFreeplay(saved, progress.StartingLevel);
             Check("Splinter Faith saves its four selected domains and retraining context",
                 saved.SplinterDomains.Count == 4 && saved.SplinterDomains.Contains("protection") && !saved.SplinterDomains.Contains("truth")
                 && saved.SplinterRetrained && DeityDomainRules.Primary(hero).Any(domain => domain.DefinitionId == "protection"));

@@ -34,7 +34,7 @@ internal static class WayfarerCasting
             },
             ProgressionFormula = SpellProgressionFormula.Explicit, ExplicitSlotsByRank = Slots(name, level),
             CantripsKnown = name == "Champion" ? 0 : 5,
-            UsesSignatureSpells = name == "Sorcerer",
+            UsesSignatureSpells = name is "Sorcerer" or "Summoner",
         };
     }
 
@@ -48,8 +48,7 @@ internal static class WayfarerCasting
             bool unlocking = level == rank * 2 - 1;
             slots[rank] = name switch
             {
-                "Magus" or "Summoner" => rank < top - 1 ? 0 : level == 1 ? 1 : 2,
-                "Psychic" => unlocking ? 1 : 2,
+                "Psychic" or "Magus" or "Summoner" => unlocking ? 1 : 2,
                 "Oracle" or "Sorcerer" => unlocking ? 3 : 4,
                 _ => unlocking ? 2 : 3,
             };

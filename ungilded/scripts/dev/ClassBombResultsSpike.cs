@@ -28,7 +28,6 @@ public partial class ClassBombResultsSpike : SpikeBase
         await CheckHexDelegation();
         await CheckRosterStrike();
         await CheckCentralizedFeatCommands();
-        await CheckComposite();
         foreach (string mode in new[] { "rejected", "disrupted", "miss" }) await CheckBomb(mode);
     }
 
@@ -79,23 +78,6 @@ public partial class ClassBombResultsSpike : SpikeBase
         arena.Runtime.Random.EnqueueD20(1);
         Check("Resolved roster strike miss is Completed", await action.ExecuteWithResultAsync(arena.Actor, arena.Target) == ActionExecutionResult.Completed);
         Check("Resolved roster strike accrues MAP", arena.Actor.Combat.AttacksMadeThisTurn == 1);
-    }
-
-    private async Task CheckComposite()
-    {
-        using var arena = new Arena(Wayfarer("hilde"));
-        using var link = new EidolonLink(arena.Actor, arena.Grid, arena.Runner);
-        arena.Grid.MoveCreature(arena.Target, new PF2eVec(3, 1));
-        arena.Grid.MoveCreature(link.Eidolon, new PF2eVec(2, 1));
-        var blocked = BlockConcentrate(arena.Actor);
-        arena.Runtime.Random.EnqueueD20(1);
-        Check("Paid Act Together with rejected inner spell is Disrupted", await Class("act-together").ExecuteWithResultAsync(arena.Actor, arena.Target) == ActionExecutionResult.Disrupted);
-        Check("Composite preserves paid cost and usage", arena.Actor.Actions.TotalActionsRemaining == 1 && WayfarerFeature.State(arena.Actor).ActTogetherUsed);
-        arena.Actor.Conditions.RemoveCondition(blocked);
-        arena.Actor.Actions.RefillActions();
-        arena.Target.Conditions.AddCondition(new ConditionDefinition { Condition = Condition.Unnoticed });
-        Check("Eidolon strike reports explicit resolver cancellation", await Class("eidolon-strike").ExecuteWithResultAsync(arena.Actor, arena.Target) == ActionExecutionResult.Disrupted);
-        Check("Cancelled eidolon strike preserves the shared cost", arena.Actor.Actions.TotalActionsRemaining == 2);
     }
 
     private async Task CheckBomb(string mode)

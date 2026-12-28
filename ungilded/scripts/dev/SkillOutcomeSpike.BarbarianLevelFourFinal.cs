@@ -21,7 +21,7 @@ public partial class SkillOutcomeSpike
     {
         var source = Data.FeatLookup.ClassFeats("barbarian", 4).Where(feat => feat.Level == 4).ToArray();
         Check("Barbarian level four has fourteen source feats", source.Length == 14);
-        string[] shared = ["swipe", "barreling-charge", "farabellus-flip", "inured-to-alchemy"];
+        string[] shared = ["swipe", "barreling-charge"];
         foreach (var feat in source)
         {
             var option = FreeplayOptions.Find(shared.Contains(feat.Slug) ? feat.Slug + "-fighter" : feat.Slug);
@@ -68,14 +68,6 @@ public partial class SkillOutcomeSpike
         }
         using (var arena = new Arena())
         {
-            var hero = Build("ghost-wrangler"); hero.Features.GrantFeature(new SpiritInstinctFeature());
-            Check("Ghost Wrangler becomes eligible with Spirit instinct", FreeplayOptions.Eligible(new() { HeroId = "arkus" }, new(4, FreeplayOptions.Class), hero).Any(o => o.Id == "ghost-wrangler"));
-            hero.Features.GrantFeature(new GhostWranglerFeature()); arena.Register(hero); RageRules.Begin(hero);
-            Check("Ghost Wrangler executes through its player command", await arena.Executor.ExecuteSelfSkill(hero, "ghost-wrangler") == ActionExecutionResult.Completed
-                && GhostWranglerRules.Active(hero) && GhostWranglerRules.HasGhostTouch(hero, WeaponAttackCalculator.DefaultUnarmedInstance));
-        }
-        using (var arena = new Arena())
-        {
             var hero = Build("raging-athlete"); arena.Register(hero); arena.Grid.PlaceCreature(hero, new(1, 4)); RageRules.Begin(hero);
             Task<PF2e.Vector2Int?> Choose(ICharacter _, ICharacter __, IReadOnlyList<PF2e.Vector2Int> choices)
                 => Task.FromResult<PF2e.Vector2Int?>(choices.Contains(new(5, 4)) ? new(5, 4) : null);
@@ -103,7 +95,7 @@ public partial class SkillOutcomeSpike
         }
         var fury = Build("oversized-throw");
         var eligible = FreeplayOptions.Eligible(new() { HeroId = "arkus" }, new(4, FreeplayOptions.Class), fury).Select(o => o.Id).ToArray();
-        Check("Fury cannot select Animal or Spirit feats", !eligible.Intersect(new[] { "brutal-crush", "rip-and-tear", "creature-comforts", "ghost-wrangler", "spiritual-guides" }).Any());
+        Check("Fury cannot select Animal or Spirit feats", !eligible.Intersect(new[] { "brutal-crush", "rip-and-tear", "creature-comforts", "spiritual-guides" }).Any());
         Check("Supernatural Senses requires Acute Scent or innate scent in freeplay", !eligible.Contains("supernatural-senses"));
         foreach (var mode in new[] { MovementMode.Climb, MovementMode.Swim })
         {

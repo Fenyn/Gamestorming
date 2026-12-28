@@ -20,7 +20,6 @@ public sealed class FreeplayWeaponInventory
     public FreeplayCarriedWeapon[] Items { get; set; } = [];
     public FreeplayCarriedShield[] Shields { get; set; } = [];
     public FreeplayCarriedItem[] OtherItems { get; set; } = [];
-    public FreeplayDeck[] Decks { get; set; } = [];
     public FreeplayCarriedLight[] Lights { get; set; } = [];
     public bool ShieldHeld { get; set; }
     public bool ShieldBraced { get; set; }
@@ -36,14 +35,13 @@ public sealed class FreeplayWeaponInventory
         var equipment = hero.Equipment;
         return new()
         {
-            Decks = FreeplayPlayingCards.Capture(hero),
             Lights = CarriedLights.HeldLights(hero).Concat(CarriedLights.Stowed(hero)).Distinct()
                 .Select(item => new FreeplayCarriedLight(item.ItemId,
                     hero.Appendages.MainHand?.HeldItem == item ? "main" : hero.Appendages.OffHand?.HeldItem == item ? "off" : "", item.CaptureState())).ToArray(),
             ShieldState = equipment.EquippedShield?.CaptureState(), AttachmentState = equipment.EquippedShield?.WeaponAttachment?.CaptureState(),
             ArmorState = equipment.WornArmor?.CaptureState(),
             OtherItems = equipment.CarriedItems.Concat(PF2e.Actions.StowHeldItemAction.Held(hero))
-                .Where(item => item is not WeaponInstance && item is not ShieldInstance && item is not PlayingCardDeck && item.Light == null).Distinct()
+                .Where(item => item is not WeaponInstance && item is not ShieldInstance && item.Light == null).Distinct()
                 .Select(item => new FreeplayCarriedItem(item.ItemId, item.ItemName, item.Definition.Description, item.Bulk,
                     item.Definition.Traits?.Traits.Select(trait => trait.TraitId).ToArray() ?? [], item.CloselyGuarded, item.TimeConsumingToRemove,
                     hero.Appendages.MainHand?.HeldItem == item ? "main" : hero.Appendages.OffHand?.HeldItem == item ? "off" : "", item.CaptureState(), item.Definition.IsMetal)).ToArray(),
@@ -55,17 +53,14 @@ public sealed class FreeplayWeaponInventory
                     (int)(shield.WeaponAttachment?.Striking ?? PF2e.Data.StrikingRuneLevel.None), shield.WeaponAttachment?.PropertyRunes.Select(rune => rune.ItemId).ToArray() ?? [],
                     shield.CaptureState(), shield.WeaponAttachment?.CaptureState())).ToArray(),
             Items = equipment.CarriedItems.OfType<WeaponInstance>()
-                .Concat(new[] { equipment.MainHandWeapon, equipment.OffHandWeapon }.OfType<WeaponInstance>()).Where(weapon => weapon is not PlayingCardWeapon && weapon.Light == null).Distinct()
+                .Concat(new[] { equipment.MainHandWeapon, equipment.OffHandWeapon }.OfType<WeaponInstance>()).Where(weapon => weapon.Light == null).Distinct()
                 .Select(weapon => new FreeplayCarriedWeapon(weapon.ItemId, weapon.PotencyBonus, (int)weapon.Striking,
                     weapon.PropertyRunes.Select(rune => rune.ItemId).ToArray(), weapon.ShotsRemaining, weapon.ReloadProgress,
                     weapon == equipment.MainHandWeapon ? "main" : weapon == equipment.OffHandWeapon ? "off" : "", weapon.ItemName, weapon.CaptureState(), weapon.BuiltForSize)).ToArray(),
         };
     }
     public void Restore(PF2eCharacter hero) => Restore(hero, null);
-    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared)
-        => Restore(hero, shared, null);
-    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PlayingCardDeck>? shared,
-        System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches)
+    public void Restore(PF2eCharacter hero, System.Collections.Generic.Dictionary<Guid, PoisonBatch>? batches)
     {
         batches ??= new();
         // Resolve carried weapon definitions before changing the loadout.
@@ -160,6 +155,5 @@ public sealed class FreeplayWeaponInventory
             if (!restored) throw new InvalidOperationException($"Could not restore {light.ItemName} in {saved.Hand} hand.");
             if (saved.Hand == "") equipment.CarryItem(light);
         }
-        FreeplayPlayingCards.Restore(hero, Decks, shared, batches);
     }
 }

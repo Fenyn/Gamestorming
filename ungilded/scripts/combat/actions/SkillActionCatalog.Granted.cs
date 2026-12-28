@@ -67,35 +67,8 @@ internal static partial class SkillActionCatalog
             TargetFilter = (_, actor) => target => new CombatAssessmentAction().CanPerform(actor, target),
             NoTargetReason = _ => "No enemy in melee reach, or target is immune",
         },
-        new SkillActionDefinition
-        {
-            Id = "agile-shield-grip", GrantedOnly = true, Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
-            Factory = () => new AgileShieldGripAction(), NoTargetReason = _ => "Requires a one-handed shield boss or shield spikes",
-        },
-        new SkillActionDefinition
-        {
-            Id = "everstand-stance", GrantedOnly = true, Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
-            Factory = () => new EverstandStanceAction(), NoTargetReason = _ => "Requires a shield and a free hand to brace it",
-        },
         FighterFeatDefinition("swipe", () => new SwipeAction(), 20),
-        new SkillActionDefinition
-        {
-            Id = "devoted-guardian", GrantedOnly = true, Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile,
-            Factory = () => new DevotedGuardianAction(), RangeTiles = _ => 1, TargetsAny = true,
-            TargetFilter = (_, actor) => target => new DevotedGuardianAction().CanPerform(actor, target),
-            NoTargetReason = _ => "Raise a Shield immediately before guarding an adjacent creature",
-        },
-        FighterStrikeChoice("united-assault", () => new UnitedAssaultAction()),
-        FighterStrikeChoice("everstand-strike", () => new EverstandStrikeAction()),
         FighterStrikeChoice("haft-strike", () => new HaftStrikeAction()),
-        new SkillActionDefinition
-        {
-            Id = "knock-sense", GrantedOnly = true, Kind = TargetingKind.SingleAlly, Mode = SkillExecutionMode.Tile,
-            Factory = () => new KnockSenseAction(), TargetsEnemies = false,
-            RangeTiles = actor => StrikeWeaponChoiceRules.GetWeapons(actor).Select(w => w.GetRangeInTiles()).DefaultIfEmpty(0).Max(),
-            TargetFilter = (_, actor) => target => new KnockSenseAction().CanPerform(actor, target),
-            NoTargetReason = _ => "No confused ally within weapon range",
-        },
         FighterSelfChoice("lightning-swap", () => new LightningSwapAction()),
         FighterSelfChoice("haft-striker-stance", () => new HaftStrikerStanceAction()),
         FighterSelfChoice("barreling-charge", () => new BarrelingChargeAction()),
@@ -141,7 +114,6 @@ internal static partial class SkillActionCatalog
         FighterFeatDefinition("intimidating-strike", () => new PF2e.Actions.IntimidatingStrikeAction(), 25),
         FighterFeatDefinition("brutish-shove", () => new PF2e.Actions.BrutishShoveAction(), 20),
         FighterFeatDefinition("combat-grab", () => new PF2e.Actions.CombatGrabAction(), 20),
-        FighterFeatDefinition("dragging-strike", () => new PF2e.Actions.DraggingStrikeAction(), 20),
         FighterFeatDefinition("rebounding-toss", () => new PF2e.Actions.ReboundingTossAction(), 18),
         FighterFeatDefinition("sleek-reposition", () => new PF2e.Actions.SleekRepositionAction(), 20),
         new SkillActionDefinition

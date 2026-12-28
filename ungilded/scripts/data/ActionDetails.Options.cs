@@ -37,7 +37,7 @@ public static partial class ActionDetails
         else
         {
             cards.Add(new ActionDetail { Id = option.Id, Name = feature.DisplayName,
-                Description = option.Id == "eidolons-opportunity" ? "Your eidolon gains Reactive Strike." : feature.Description,
+                Description = option.Id == "eidolons-retort" ? "Your eidolon gains Reactive Strike." : feature.Description,
                 Use = ActionUseKind.Passive, Traits = featTraits,
                 Fields = option.Id is "directed-channel" or "selective-energy" or "turn-undead"
                     ? Rows("Requirements", option.Id is "directed-channel" or "selective-energy" ? "An area Heal or Harm." : ChannelRequirement) : [] });
@@ -64,7 +64,7 @@ public static partial class ActionDetails
                     bool channel = option.Id is "directed-channel" or "selective-energy" or "turn-undead";
                     card = ApplyOptionRules(option.Id, card, preserveDescription: id is "heal" or "harm");
                     cards.Add(WithRelationship(card, channel ? "Related action"
-                        : option.Id == "eidolons-opportunity" ? "Granted action" : "Modified action"));
+                        : option.Id == "eidolons-retort" ? "Granted action" : "Modified action"));
                 }
             }
         return cards;
@@ -172,7 +172,8 @@ public static partial class ActionDetails
         ["stunning-blows"] = ["flurry-of-blows"], ["mental-buffer"] = ["unleash-psyche"],
         ["combination-finisher"] = ["confident-finisher"], ["precise-finisher"] = ["confident-finisher"],
         ["esoteric-warden"] = ["exploit-vulnerability"], ["sympathetic-vulnerabilities"] = ["exploit-vulnerability"],
-        ["eidolons-opportunity"] = ["reactive-strike"], ["medic-dedication"] = ["battle-medicine"],
+        ["eidolons-retort"] = ["reactive-strike"], ["force-fang"] = ["force-fang"],
+        ["medic-dedication"] = ["battle-medicine"],
         ["steady-spellcasting"] = ["cast-a-spell"], ["steady-spellcasting-flick"] = ["cast-a-spell"],
         ["steady-spellcasting-tharr"] = ["cast-a-spell"], ["spell-penetration"] = ["cast-a-spell"],
         ["irresistible-magic"] = ["cast-a-spell"], ["cast-down"] = ["heal", "harm"],
@@ -180,8 +181,6 @@ public static partial class ActionDetails
         ["channel-smite"] = ["strike", "heal", "harm"], ["raise-symbol"] = ["raise-a-shield"],
         ["restorative-strike"] = ["heal", "harm", "strike"],
         ["divine-rebuttal"] = ["strike"],
-        ["prayer-touched-weapon"] = ["strike"], ["detonating-spell"] = ["cast-a-spell"],
-        ["command-undead"] = ["harm"],
         ["versatile-font"] = ["heal", "harm"],
         ["cantrip-expansion"] = ["cast-a-spell"], ["advanced-school-spell"] = ["cast-a-spell"],
     };

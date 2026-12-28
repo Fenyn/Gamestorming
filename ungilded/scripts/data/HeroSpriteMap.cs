@@ -32,6 +32,8 @@ public static class HeroSpriteMap
         [PresetCharacters.FenwickId] = Root + "fenwick",
         ["arkus"] = Root + "arkus",
         ["flick"] = Root + "flick",
+        ["sera"] = Root + "sera",
+        ["hilde"] = Root + "hilde",
         ["hilde-eidolon"] = Root + "slate_eidolon",
         [PresetCharacters.ElaraId] = Root + "elara",
         [PresetCharacters.RavenId] = Root + "raven",

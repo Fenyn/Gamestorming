@@ -34,7 +34,7 @@ internal static partial class SkillActionCatalog
         foreach (Func<BaseAction> factory in new Func<BaseAction>[]
         {
             () => new WidenSpellAction(), () => new BespellStrikesAction(), () => new SplitShotAction(),
-            () => new DetonatingSpellAction(), () => new DivertingVortexAction(), () => new EnergyWardAction(),
+            () => new DivertingVortexAction(), () => new EnergyWardAction(),
             () => new SafeguardSpellAction(),
         })
             yield return new SkillActionDefinition

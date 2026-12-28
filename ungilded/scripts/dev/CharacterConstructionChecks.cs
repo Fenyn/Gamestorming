@@ -26,7 +26,7 @@ internal static class CharacterConstructionChecks
             && player.TeamId == 7 && friend.TeamId == 7);
         check("Prologue preserves ancestry, heritage and background",
             player.Stats.Ancestry?.AncestryName == "Human"
-            && friend.Stats.Heritage?.HeritageName == "Wintertouched Human"
+            && friend.Stats.Heritage?.HeritageName == "Skilled Human"
             && player.Stats.Background?.BackgroundName == "Guard"
             && friend.Stats.Background?.BackgroundName == "Criminal");
         check("Prologue skill choices and background training precede feat choice",
@@ -35,9 +35,9 @@ internal static class CharacterConstructionChecks
             && player.Skills.GetSpecificLoreProficiency(PrologueOrigins.WarfareLore) == ProficiencyLevel.Trained
             && player.Features.GetFeatureById(PrologueOrigins.IntimidatingGlareId) != null
             && player.Features.GetFeatureById(PrologueOrigins.IntimidatingProwessId) == null);
-        check("Prologue heritage grants visible resistance to both characters",
-            player.DefenseProfile.GetResistance(DamageType.Cold) == 1
-            && friend.DefenseProfile.GetResistance(DamageType.Cold) == 1);
+        check("Prologue heritage trains one more skill for both characters",
+            player.Skills.GetProficiency(Skill.Society) == ProficiencyLevel.Trained
+            && friend.Skills.GetProficiency(Skill.Survival) == ProficiencyLevel.Trained);
         check("Friend keeps daily alchemy after construction",
             friend.Equipment.Consumables.GetCount(AlchemicalItems.AcidFlaskLesserId) == 8
             && AlchemistDailyPreparation.GetVersatileVialCount(friend) == 6);

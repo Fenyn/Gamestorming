@@ -46,24 +46,16 @@ public partial class FreeplayDirector
                 .Select(r => r.Label == $"Level {option.Level}" ? $"Level {option.Level}+ feat slot" : r.Label).ToList();
             if (chosen.Contains(option.Id)) missing.Add("Already assigned in an earlier slot");
             CampRequirements(_right, missing);
-            bool reselectMagic = option.Id == pick.Option && option.Id == "minor-magic";
-            bool reselectEvolution = option.Id == pick.Option && option.Id == "elemental-evolution";
             bool reselectFaith = option.Id == pick.Option && FreeplayFaithSelections.RequiresChoice(option.Id);
-            Button(_right, reselectFaith ? "Change selection" : reselectMagic ? "Change cantrips" : reselectEvolution ? "Change damage type" : option.Id == pick.Option ? "Assigned" : "Retrain", () =>
+            Button(_right, reselectFaith ? "Change selection" : option.Id == pick.Option ? "Assigned" : "Retrain", () =>
             {
-                if (option.Id == pick.Option && !reselectMagic && !reselectEvolution && !reselectFaith || !eligible.Contains(option.Id)) return;
-                void Retrain(FreeplayMinorMagicChoice? magic)
-                { if (Session.Retrain(selected.HeroId, option.Id, magic)) { Save(); ShowRun(); } }
-                if (option.Id == "minor-magic") ShowMinorMagicSelection(selected.HeroId, selected.MinorMagic,
-                    Retrain, () => { ShowRun(); ShowRetraining(selected.HeroId); });
-                else if (option.Id == "elemental-evolution") ShowEvolutionSelection(selected, damage =>
-                { if (Session.Retrain(selected.HeroId, option.Id, null, damage)) { Save(); ShowRun(); } }, () => { ShowRun(); ShowRetraining(selected.HeroId); });
-                else if (FreeplayFaithSelections.RequiresChoice(option.Id)) ShowFaithFeatSelection(candidate, option.Id, pick.Level, true,
-                    choice => { if (Session.Retrain(selected.HeroId, option.Id, null, null, choice)) { Save(); ShowRun(); } },
+                if (option.Id == pick.Option && !reselectFaith || !eligible.Contains(option.Id)) return;
+                if (FreeplayFaithSelections.RequiresChoice(option.Id)) ShowFaithFeatSelection(candidate, option.Id, pick.Level, true,
+                    choice => { if (Session.Retrain(selected.HeroId, option.Id, choice)) { Save(); ShowRun(); } },
                     () => { ShowRun(); ShowRetraining(selected.HeroId); });
-                else Retrain(null);
+                else if (Session.Retrain(selected.HeroId, option.Id)) { Save(); ShowRun(); }
             }, "Replace the most recent feat on one character. This consumes the retraining visit.",
-                option.Id == pick.Option && !reselectMagic && !reselectEvolution && !reselectFaith || !eligible.Contains(option.Id));
+                option.Id == pick.Option && !reselectFaith || !eligible.Contains(option.Id));
             CampFields(_right, new("Starting loadouts", Session.Progress.Unlocked.Contains(option.Id) ? "Unlocked" : "Locked"));
             CampContext(_right, "Starting loadout unlocks").TooltipText = "Starting loadout unlocks do not restrict expedition feat choices or retraining.";
             _right.AddChild(new HSeparator());

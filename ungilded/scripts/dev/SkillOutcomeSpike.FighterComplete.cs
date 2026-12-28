@@ -18,7 +18,7 @@ namespace Ungilded.Dev;
 
 public partial class SkillOutcomeSpike
 {
-    private async Task CheckCompletedFighterRange()
+    private void CheckCompletedFighterRange()
     {
         var source = FeatLookup.ClassFeats("fighter", 6).ToArray();
         Check("Fighter source audit includes every supported feat tier", new[] { 1, 2, 4, 6 }.All(level => source.Any(feat => feat.Level == level)));
@@ -34,29 +34,9 @@ public partial class SkillOutcomeSpike
                     && SkillActionCatalog.IdForGrantedAction(action) != null));
             }
         }
-        foreach (string id in new[] { "devoted-guardian", "lightning-swap", "united-assault", "barreling-charge", "everstand-strike", "farabellus-flip",
-            "haft-striker-stance", "inured-to-alchemy", "knock-sense", "pain-tolerance", "shield-wall" })
+        foreach (string id in new[] { "lightning-swap", "barreling-charge", "haft-striker-stance" })
             Check($"{id}: requires an unlock", !FreeplayOptions.StarterUnlocks.Contains(id + "-fighter"));
-        using (var arena = new Arena())
-        {
-            arena.Grid.MoveCreature(arena.Target, new PF2eVec(2, 1));
-            arena.Actor.Features.GrantFeature(new UnitedAssaultFeature()); arena.Runtime.Random.EnqueueD20(20);
-            Check("United Assault executes through the host catalog", await arena.Executor.ExecuteSkillAction(arena.Actor, "united-assault", arena.Target.GridPosition) == ActionExecutionResult.Completed);
-        }
-        using (var arena = new Arena())
-        {
-            arena.Grid.MoveCreature(arena.Target, new PF2eVec(2, 1)); arena.Actor.Features.GrantFeature(new DevotedGuardianFeature());
-            arena.Actor.Equipment.RaiseShield(arena.Actor);
-            int before = StatsCalculator.CalculateAC(arena.Target);
-            Check("Devoted Guardian can target an adjacent creature through the catalog", await arena.Executor.ExecuteSkillAction(arena.Actor, "devoted-guardian", arena.Target.GridPosition) == ActionExecutionResult.Completed);
-            Check("Devoted Guardian applies its circumstance AC", StatsCalculator.CalculateAC(arena.Target) == before + 1);
-        }
         CheckWeaponInventoryPersistence();
-        var build = new FreeplayBuild { HeroId = "player", Weapon = "longsword", OffHand = "shield",
-            Picks = new() { new FreeplayPick(1, FreeplayOptions.Class, "everstand-stance-fighter") } };
-        var fighter = PresetCharacters.BuildFreeplay(build, 4);
-        var everstand = FreeplayOptions.Find("everstand-strike-fighter");
-        Check("Everstand Strike sees its owned stance prerequisite", FreeplayOptionRequirements.Check(everstand, fighter, new() { "everstand-stance-fighter" }).All(req => req.Met));
     }
     private void CheckWeaponInventoryPersistence()
     {

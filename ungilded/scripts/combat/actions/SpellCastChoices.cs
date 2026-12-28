@@ -111,7 +111,7 @@ internal static class SpellCastChoices
         var candidate = options[0];
         if (options.Count > 1)
         {
-            var labels = options.Select(o => $"{o.Name}, level {o.Level}").ToArray();
+            var labels = options.Select(o => $"{PF2e.Import.OwnNames.Creature(o.Name)}, level {o.Level}").ToArray();
             var picked = await execution.RequireRuntime(caster).Choices.RequestOption(caster, execution.ActionName, labels);
             int index = Array.IndexOf(labels, picked);
             if (index < 0) return false;

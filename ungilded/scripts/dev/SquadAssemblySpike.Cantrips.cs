@@ -17,10 +17,10 @@ public partial class SquadAssemblySpike
         {
             progress.StartingLevel = 6; progress.Run = null;
             foreach (var fixture in new[] {
-                ("imperial", "arcane", "live-wire", "glass-shield"),
+                ("imperial", "arcane", "live-wire", "shield"),
                 ("angelic", "divine", "vitality-lash", "forbidding-ward"),
-                ("aberrant", "occult", "phase-bolt", "haunting-hymn"),
-                ("elemental", "primal", "spout", "take-root") })
+                ("aberrant", "occult", "telekinetic-projectile", "haunting-hymn"),
+                ("elemental", "primal", "spout", "bramble-bush") })
             {
                 var (bloodline, tradition, attack, support) = fixture;
                 progress.Builds["flick"] = new() { HeroId = "flick", Bloodline = bloodline,
@@ -41,8 +41,7 @@ public partial class SquadAssemblySpike
                         rows.Select(row => row.SpellId).Distinct().Count() == rows.Length
                         && rows.All(row => !row.SpellId.StartsWith("feat-")));
                     Check($"{tradition} restricts elemental cantrips to their traditions at {resolution}",
-                        rows.Any(row => row.SpellId == "elemental-counter") == (tradition is "arcane" or "primal")
-                        && rows.Any(row => row.SpellId == "bramble-bush") == (tradition is "arcane" or "primal"));
+                        rows.Any(row => row.SpellId == "bramble-bush") == (tradition is "arcane" or "primal"));
                     var preview = Descendants<SpellbookPreview>(ui.Middle).Single();
                     Check($"{tradition} previews the selected combat cantrip at {resolution}", preview.Card.Detail?.Id == attack);
                     CheckSpellRankBounds(ui, resolution); CheckSpellBarBounds(ui, resolution);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -7,7 +8,11 @@ using Ungilded.Presets;
 using PF2e.ActionSystem;
 using PF2e.Actions;
 using PF2e.Companions;
+using PF2e.Conditions;
 using PF2e.Core;
+using PF2e.Data;
+using PF2e.Equipment;
+using PF2e.RuleEvents.Contexts;
 using PF2e.TurnManagement;
 using PF2e.Grid;
 using PF2e.Utilities;
@@ -44,14 +49,14 @@ public sealed class EidolonLink : IDisposable
 
     public EidolonLink(PF2eCharacter owner, BattleGrid grid, BattleRunner runner)
     {
-        Owner=owner; _grid=grid; Eidolon=PresetCharacters.BuildEarthEidolon(owner);
+        Owner=owner; _grid=grid; Eidolon=PresetCharacters.BuildStoneEidolon(owner);
         var stride=new StrideAction();
         stride.Traits.AddTrait(new TraitDefinition { TraitId=EidolonTraitId });
         _movement=new MovementActions(grid,new BattleEventEmitter(runner),stride);
-        Companion=CompanionRules.For(Eidolon) ?? CompanionRules.Bind(owner,Eidolon,PresetCharacters.EidolonProfile());
+        Companion=CompanionRules.For(Eidolon) ?? CompanionRules.Bind(owner,Eidolon,CompanionProfile.Eidolon());
         _turns=runner.Runtime?.World.Turns ?? EncounterRuntime.Of(owner)?.World.Turns;
         if (_turns != null) Companion.Attach(_turns);
-        var spot=FreeSquare(3) ?? throw new InvalidOperationException("No legal tile for Hilde's earth eidolon.");
+        var spot=FreeSquare(3) ?? throw new InvalidOperationException("No legal tile for Hilde's eidolon.");
         grid.PlaceCreature(Eidolon,spot);
         Companion.Ended+=OnCompanionEnded;
         Links.Remove(owner); Links.Add(owner,this);
@@ -115,10 +120,51 @@ public sealed class EidolonLink : IDisposable
     public bool CanActTogether(ICharacter? target) => Companion.CanActTogether && CanStrike(target);
     /// <summary>Spend this round's Act Together. The caller pays the cost (<see cref="ActTogetherAction.PairCost"/>).</summary>
     public bool UseActTogether() => Companion.UseActTogether();
-    public Task<ActionExecutionResult> Strike(ICharacter target,BaseAction action)
+    private readonly WeaponInstance _jab = new(PresetCharacters.EidolonAttack("Stone jab",6,DamageType.Bludgeoning,TraitIds.Agile,TraitIds.Finesse));
+    /// <summary>The stone fist as Advanced Weaponry's versatile slashing lets it strike.</summary>
+    private readonly WeaponInstance _slash = new(PresetCharacters.EidolonAttack("Stone fist",8,DamageType.Slashing));
+
+    /// <param name="action">Its id picks the attack: the jab, the slash, or the stone fist.</param>
+    public Task<ActionExecutionResult> Strike(ICharacter target,BaseAction action,Action<AttackRollContext>? modifyAttack=null)
         => !CanStrike(target) || target == null
             ? Task.FromResult(ActionExecutionResult.Rejected)
-            : StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteStrike(Eidolon,target,action,onComplete:done));
+            : StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteRequest(Eidolon,target,new StrikeRequest { Source=action,
+                Weapon=action.ActionId switch { "eidolon-jab"=>_jab, "advanced-weaponry"=>_slash, _=>null }, ModifyAttackRoll=modifyAttack },onComplete:done));
+
+    private const int ChargeBonusTiles = 4;
+    /// <summary>Where Beast's Charge ends: a square in reach of the foe within two Strides, one that earns the bonus first.
+    /// Null when no such square is free or the foe is already in reach.</summary>
+    public (PF2e.Vector2Int Square,bool Bonus)? ChargeSquare(ICharacter target)
+    {
+        if (!CanAct || ReachRules.IsWithinReach(Eidolon,target,1)) return null;
+        var request=MovementActions.BuildRequest(Eidolon,MovementActions.SpeedInTiles(Eidolon)*2);
+        return Pathfinder.FindReachableTiles(_grid,request)
+            .Where(entry=>entry.Value.Cost>0 && _grid.CanCreatureFit(entry.Key,Eidolon.TileWidth,ignore:Eidolon)
+                && ReachRules.IsWithinReach(entry.Key,Eidolon.TileWidth,target.GridPosition,target.TileWidth,1,0))
+            .Select(entry=>(Square:entry.Key,Bonus:IsStraightCharge(Pathfinder.FindPath(_grid,Eidolon.GridPosition,entry.Key,request)),entry.Value.Cost))
+            .OrderByDescending(end=>end.Bonus).ThenBy(end=>end.Cost)
+            .Select(end=>((PF2e.Vector2Int,bool)?)(end.Square,end.Bonus)).FirstOrDefault();
+    }
+
+    /// <summary>At least 20 feet from the start with every step on the line between start and end.</summary>
+    private bool IsStraightCharge(IReadOnlyList<PF2e.Vector2Int>? path)
+    {
+        if (path == null || path.Count < 2) return false;
+        var (start,end)=(path[0],path[^1]);
+        int steps=Math.Max(Math.Abs(end.x-start.x),Math.Abs(end.y-start.y));
+        if (path.Count-1 != steps || AreaCalculator.GetPF2eDistance(start,Eidolon.TileWidth,end,Eidolon.TileWidth) < ChargeBonusTiles) return false;
+        for (int i=1;i<steps;i++)
+            if (2*Math.Abs((path[i].x-start.x)*steps-(end.x-start.x)*i) > steps || 2*Math.Abs((path[i].y-start.y)*steps-(end.y-start.y)*i) > steps) return false;
+        return true;
+    }
+
+    /// <summary>Beast's Charge: Stride twice, then Strike, with +1 circumstance to attack after 20 feet in a straight line.</summary>
+    public async Task<ActionExecutionResult> Charge(ICharacter target,BaseAction action)
+    {
+        if (ChargeSquare(target) is not { } end) return ActionExecutionResult.Rejected;
+        if (await _movement.ExecuteCharge(Eidolon,end.Square) != ActionExecutionResult.Completed || !CanAct) return ActionExecutionResult.Disrupted;
+        return await Strike(target,action,end.Bonus ? roll => roll.Modifiers.Add(ModifierType.Circumstance,1,action.ActionName) : null);
+    }
     public async Task<ActionExecutionResult> Advance(ICharacter target)
     {
         if (!CanAct || target == null) return ActionExecutionResult.Rejected;

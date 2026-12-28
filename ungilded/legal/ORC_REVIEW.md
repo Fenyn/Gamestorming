@@ -67,10 +67,23 @@ Anthony asked for the OGL content to go and ORC content to take its place. The g
 - The Magus and the Summoner (Sera and Hilde) are hidden, because both classes are OGL. The Elemental instinct is out. The School of Magical Technologies is ORC, but five of its spells are OGL, so it is hidden.
 - `legal/PATHFINDER_NOTICE.txt` now follows the filtered data. Tester builds up to 0.1.3 still hold the older content.
 
+## Update, 2026-12-28: OGL code out, own names in
+
+- The OGL spells, feats, items, monster abilities, the Elemental instinct and the old Magus and Summoner rules are out of `Pf2e.Core` and the game. A search of the built `Ungilded.dll` and `Pf2e.Core.dll` found none of the 108 removed ids, and every hit on another OGL entry's name is a plain word, an ORC monster ability, a trait label or an old save key. Delve still uses four OGL monster abilities from `Pf2e.Core/Closed`, which Ungilded does not compile.
+- `Pf2e.Core/Import/OwnNames.cs` holds the shown names for 80 monsters, 9 items and the words in ability names, tags and languages. Ids, file names, art folders and save keys keep the old names. The full list is in `G:\ug_orc\names_table.md`.
+- `tools/release/pack_data.py` writes the shipped `pf2e` folder: 43 conditions, 142 items, 309 creatures and 345 feats and class features, all ORC, without the pack's descriptions of items, creatures and feats. `tests/Ungilded.HostTests/ShippedDataHostTests.cs` checks that the folder loads with the same rules as the full pack.
+- The book names under each school are off the screen. The credits stay in `PATHFINDER_NOTICE.txt`, which no longer has an OGL part.
+- Tester builds up to 0.1.3 still hold the older content.
+
+## Update, 2026-12-28 (later): Magus and Summoner from Impossible Magic
+
+- Sera (Magus) and Hilde (Summoner) are back, written from Pathfinder Impossible Magic, which is ORC. No rule comes from Secrets of Magic.
+- `rules_data/impossible-magic` holds the 10 feat and class feature entries they use, without descriptions. They come from a newer copy of the Foundry source. `FeatLookup` reads them after the pack, and `tools/release/pack_data.py` copies them into the shipped `pf2e` folder.
+- Hilde's eidolon is a beast eidolon called Stone Eidolon. The Elemental eidolon is OGL (Rage of Elements).
+- `PATHFINDER_NOTICE.txt` has the book's credit line, from the Archives of Nethys licence page.
+
 Still to do:
 
-1. Take the OGL code and rules text out of `Pf2e.Core`. The program still contains them, so the notice keeps its OGL part. The draft in `G:\ug_orc\work\core` builds, and Delve builds against it. About 40 Core test files and the Ungilded code for the removed classes and feats still need work.
-2. Paizo names. Done on 2026-12-27, with ids unchanged: three wizard schools, the five Rooted Wisdom branches, Spirit Axes, and the names in the text of Behold the Weave, Sacred Beasts, Summon Lesser Servitor, the longbow, the Caligni Skulker poison and the Forked Bipod. Anthony may still change them. `tools/SpellGen/OwnNames.cs` in the `Pf2e.Core` checkout keeps them when spell files are generated again. Left: Shroud of the Mantis (no screen shows it yet, planned name Shroud of the Quiet Blade), "Droskar" in the False Faith code that the game no longer offers, the book names under each school in Freeplay, and the names in gear and feat text in the `pf2e` folder, such as Klar and Razor Disc.
-3. Gods. Added on 2026-12-28 in `scripts/data/PresetDeities.Lesser.cs`, with mechanics from Lost Omens Divine Mysteries: Castavel, Jorrimund, Ruvene, Thessora, Nevarine, Emmerin and Haldrim can be picked beside Aveline. Nethys and Droskar are out. Twelve domains were added the same day for them, all with ORC spells from Pathfinder Player Core: Air, Creation, Death, Family, Freedom, Indulgence, Might, Nature, Secrecy, Travel, Water and Wealth. Left: Cities and Fate. Their first spells do nothing in a fight, so the game does not offer them.
-4. Trim the dev spikes that name removed content. `squad_assembly_spike` stops at the Elemental instinct.
-5. Settle the open points at the end of `legal/PATHFINDER_NOTICE.txt`.
+1. The program keeps the old names of monsters and four gods or places in ids and lookup keys. No screen shows them.
+2. Settle the open points at the end of `legal/PATHFINDER_NOTICE.txt`.
+3. The Cities and Fate domains are not offered, because their first spells do nothing in a fight.

@@ -9,7 +9,7 @@ using PF2e.Data;
 namespace Ungilded.Freeplay;
 
 public sealed record FreeplayRules(int RunLevelXp, int StartingLevelXp, int MaxLevel, int FeatCost, int HeroCost,
-    int PotionCost, int WeaponCost, int RuneCost, int TravelRestHours, int CampRestHours, int PlayingCardCost = 1,
+    int PotionCost, int WeaponCost, int RuneCost, int TravelRestHours, int CampRestHours,
     int[]? PartyWinsPerLevel = null)
 {
     public static IReadOnlyList<int> DefaultPartyWinsPerLevel { get; } = Array.AsReadOnly(new[] { 1, 2, 3, 4, 6, 8, 10, 13, 16 });
@@ -82,13 +82,12 @@ public sealed partial class FreeplaySession
     {
         Heroes.Clear();
         EnsureWizardBooks();
-        var decks = new Dictionary<Guid, PlayingCardDeck>();
         var batches = new Dictionary<Guid, PoisonBatch>();
         foreach (var build in Run.Party)
         {
             var hero = PresetCharacters.BuildFreeplay(build, Run.Level);
             if (Run.Resources.TryGetValue(hero.Id, out var state))
-                state.Restore(hero, decks, batches, false,
+                state.Restore(hero, batches, false,
                     identity => Heroes.FirstOrDefault(member => PF2e.Utilities.CharacterIdentity.Get(member) == identity));
             Heroes.Add(hero);
             if (Run.Exploration.TryGetValue(hero.Id, out var activity)) PF2e.Utilities.ExplorationActivityRules.Set(hero, activity);
@@ -185,29 +184,21 @@ public sealed partial class FreeplaySession
     }
     public bool Choose(string id)
         => Choose(id, null);
-    public bool Choose(string id, FreeplayMinorMagicChoice? magic)
-        => Choose(id, magic, null);
-    public bool Choose(string id, FreeplayMinorMagicChoice? magic, DamageType? evolution)
-        => Choose(id, magic, evolution, null);
-    public bool Choose(string id, FreeplayMinorMagicChoice? magic, DamageType? evolution, FreeplayBuild? faith)
+    public bool Choose(string id, FreeplayBuild? faith)
     {
         var draft = PrepareDraft();
         if (draft == null || !draft.Options.Contains(id)) return false;
-        if (id == "minor-magic" && !FreeplayMinorMagic.IsValid(magic!)) return false;
         var build = Run.Party.First(b => b.HeroId == draft.HeroId);
         if (FreeplayFaithSelections.RequiresChoice(id))
         {
             var candidate = build.Copy();
             if (faith != null) FreeplayFaithSelections.Apply(candidate, faith);
-            if (FreeplayFaith.Alignment(candidate) != FreeplayFaith.Alignment(build)) return false;
             var actor = PresetCharacters.BuildFreeplay(candidate, draft.Level);
             actor.BuildChoices.FaithRetrainingAllowed = false;
             if (!FreeplayOptions.Eligible(candidate, new(draft.Level, draft.Slot), actor).Any(option => option.Id == id)) return false;
         }
-        if (id == "elemental-evolution" && (!evolution.HasValue || !FreeplayInstincts.EvolutionChoices(build.InstinctChoice).Contains(evolution.Value))) return false;
-        Capture(); if (id == "minor-magic") build.MinorMagic = magic!.Copy();
+        Capture();
         if (faith != null && FreeplayFaithSelections.RequiresChoice(id)) FreeplayFaithSelections.Apply(build, faith);
-        if (id == "elemental-evolution") build.ElementalEvolutionDamage = evolution;
         build.Picks.Add(new(draft.Level, draft.Slot, id));
         Run.Drafts.RemoveAt(0); Rebuild(); Capture(); PrepareDraft(); return true;
     }
@@ -285,7 +276,7 @@ public sealed partial class FreeplaySession
     {
         var hero = Heroes.First(h => h.Id == heroId);
         var weapon = unarmed ? hero.Equipment.EnsureUnarmedAttack()
-            : hero.Equipment.MainHandWeapon is PlayingCardWeapon card ? card.Deck.Enchantment : hero.Equipment.MainHandWeapon;
+            : hero.Equipment.MainHandWeapon;
         if (!AtShop || Run.Level < 2 || Run.Gold < Rules.RuneCost || weapon == null || weapon.PotencyBonus >= 1 && weapon.Striking != StrikingRuneLevel.None) return false;
         if (weapon.PotencyBonus == 0) weapon.PotencyBonus = 1;
         else if (Run.Level >= 4) weapon.Striking = StrikingRuneLevel.Striking;
@@ -306,11 +297,7 @@ public sealed partial class FreeplaySession
     }
     public bool Retrain(string heroId, string optionId)
         => Retrain(heroId, optionId, null);
-    public bool Retrain(string heroId, string optionId, FreeplayMinorMagicChoice? magic)
-        => Retrain(heroId, optionId, magic, null);
-    public bool Retrain(string heroId, string optionId, FreeplayMinorMagicChoice? magic, DamageType? evolution)
-        => Retrain(heroId, optionId, magic, evolution, null);
-    public bool Retrain(string heroId, string optionId, FreeplayMinorMagicChoice? magic, DamageType? evolution, FreeplayBuild? faith)
+    public bool Retrain(string heroId, string optionId, FreeplayBuild? faith)
     {
         if (Run.Current?.Kind != FreeplayNodeKind.Retraining || !Run.CurrentResolved || Run.Drafts.Count > 0) return false;
         var build = Run.Party.First(b => b.HeroId == heroId);
@@ -321,11 +308,8 @@ public sealed partial class FreeplaySession
         var hero = PresetCharacters.BuildFreeplay(candidate, old.Level);
         hero.BuildChoices.FaithRetrainingAllowed = true;
         if (!FreeplayOptions.Eligible(candidate, new(old.Level, old.Slot), hero).Any(o => o.Id == optionId)) return false;
-        if (optionId == "minor-magic" && !FreeplayMinorMagic.IsValid(magic!)) return false;
-        if (optionId == "elemental-evolution" && (!evolution.HasValue || !FreeplayInstincts.EvolutionChoices(build.InstinctChoice).Contains(evolution.Value))) return false;
-        Capture(); if (optionId == "minor-magic") build.MinorMagic = magic!.Copy();
+        Capture();
         if (FreeplayFaithSelections.RequiresChoice(optionId)) FreeplayFaithSelections.Apply(build, candidate);
-        if (optionId == "elemental-evolution") build.ElementalEvolutionDamage = evolution;
         build.Picks[^1] = old with { Option = optionId }; Rebuild(); Capture();
         Continue(); Notice = "Retraining complete"; return true;
     }

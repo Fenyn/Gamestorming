@@ -33,13 +33,11 @@ public partial class SpellOutcomeSpike : SpikeBase
         await CheckClericSpells(grid);
         await CheckDomainSpells(grid);
         await CheckClericLevelTwo(grid);
-        await CheckClericDamageBatch(grid);
         await CheckClericChannelBatch(grid);
         await CheckClericInfusionBatch(grid);
         await CheckClericMartialBatch(grid);
         await CheckClericRestorativeBatch(grid);
         await CheckClericAlliedSaveBatch(grid);
-        await CheckClericSharedBatch(grid);
         await CheckClericFontBatch(grid);
         await CheckHostOutcomes(grid);
         await CheckPotencyBonus();

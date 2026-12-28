@@ -25,11 +25,6 @@ public static class FreeplayFaith
     /// <summary>The line under the name in the list of gods.</summary>
     public static string Summary(string id) => God(id) is { } god ? $"{god.StreetName}: {god.StandsFor}" : "";
     public static DivineFontType Font(FreeplayBuild build) => Deity(build).AllowsFont(build.Font) ? build.Font : Deity(build).DefaultFont;
-    public static LegacyAlignment Alignment(FreeplayBuild build)
-    {
-        if (build.Alignment is { } chosen && Deity(build).AllowsFollowerAlignment(chosen)) return chosen;
-        return God(build.Deity) == null ? LegacyAlignment.NeutralGood : LegacyAlignment.Neutral;
-    }
     public static IReadOnlyList<SanctificationType> Sanctifications(FreeplayBuild build) => God(build.Deity)?.Sanctifications ?? [SanctificationType.Holy];
     public static SanctificationType Sanctification(FreeplayBuild build) => build.Sanctification is { } chosen
         && Sanctifications(build).Contains(chosen) ? chosen : Sanctifications(build)[0];
@@ -50,19 +45,6 @@ public static class FreeplayFaith
         string preferred = God(build.Deity)?.Domains[0] ?? "healing";
         return domains.Contains(preferred) ? preferred : domains.FirstOrDefault() ?? Deity(build).Domains[0].DefinitionId;
     }
-    public static DeityDefinition SecondaryDeity(FreeplayBuild build)
-    {
-        string primary = Normalize(build.Deity);
-        string? selected = Available.FirstOrDefault(id => id == build.SyncreticDeity && id != primary);
-        selected ??= Available.FirstOrDefault(id => id != primary && Deity(id).AllowsFollowerAlignment(Alignment(build)))
-            ?? Available.First(id => id != primary);
-        return Deity(selected);
-    }
-    public static DomainDefinition SecondaryDomain(FreeplayBuild build)
-    {
-        var deity = SecondaryDeity(build);
-        return deity.Domains.FirstOrDefault(domain => domain.DefinitionId == build.SyncreticDomain) ?? deity.Domains[0];
-    }
     public static int SlotCount(int level) => level >= 15 ? 6 : level >= 5 ? 5 : 4;
     public static int HealingSlots(FreeplayBuild build, PF2eCharacter hero)
     {
@@ -81,13 +63,11 @@ public static class FreeplayFaith
         font.CompleteFontPreparation();
     }
     public static FreeplayBuild Change(FreeplayBuild build, string deity, DivineFontType font, SanctificationType sanctification,
-        bool evil, int? healingSlots, int level)
+        int? healingSlots, int level)
     {
         var candidate = build.Copy(); candidate.Deity = Normalize(deity); candidate.Font = font; candidate.Font = Font(candidate);
         candidate.Sanctification = sanctification; candidate.Sanctification = Sanctification(candidate);
-        candidate.LegacyEvilAligned = evil; candidate.Alignment = Alignment(candidate); candidate.HealingFontSlots = healingSlots;
-        candidate.SyncreticDeity = SecondaryDeity(candidate).DefinitionId;
-        candidate.SyncreticDomain = SecondaryDomain(candidate).DefinitionId;
+        candidate.HealingFontSlots = healingSlots;
         candidate.DoctrineDomain = Domain(candidate, candidate.DoctrineDomain);
         var result = FreeplayDoctrines.Change(candidate, candidate.Doctrine, candidate.DoctrineDomain, level);
         var hero = PresetCharacters.BuildFreeplay(result, level);

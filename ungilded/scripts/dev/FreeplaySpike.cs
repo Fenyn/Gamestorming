@@ -27,7 +27,6 @@ public partial class FreeplaySpike : SpikeBase
         if (OS.GetEnvironment("UNGILDED_SALVE_ONLY") == "1") { await SalveChecks(); return; }
         await CheckWizardPreparationAsync();
         CheckWizardChassis();
-        CheckMinorMagicRunChoices();
         CheckBarbarianCompletion();
         CheckClericFoundations();
         CheckClericDomains();
@@ -38,10 +37,8 @@ public partial class FreeplaySpike : SpikeBase
         CheckClericTreatment();
         CheckSacredGround();
         CheckClericAlternateAccess();
-        CheckClericSharedAccess();
         CheckClericFaith();
         CheckClericFaithCompletion();
-        await CheckFalseFaithAsync();
         await CheckClericExclusionPrompt();
         CheckSorcererBloodlineSave();
         CheckRogueEquipmentPersistence();
@@ -133,7 +130,7 @@ public partial class FreeplaySpike : SpikeBase
             Check("choice outside offer rejected", !session.Choose("does-not-exist"));
             string pick = options.FirstOrDefault(o => !progress.Unlocked.Contains(o)) ?? options[0];
             bool locked = !progress.Unlocked.Contains(pick); sawLocked |= locked;
-            session.Choose(pick, pick == "minor-magic" ? FreeplayMinorMagic.Default() : null);
+            session.Choose(pick);
             Check("temporary picks do not become permanent unlocks", !locked || !progress.Unlocked.Contains(pick));
         }
         Check("draft can offer locked options", sawLocked);
@@ -165,7 +162,7 @@ public partial class FreeplaySpike : SpikeBase
         session.Run.Continue();
         Enter(session, FreeplayNodeKind.Boss, 702); session.ResolveCombat(true);
         Check("specific boss permanently unlocks reward", progress.Unlocked.Contains("quick-shield-block"));
-        while (session.PrepareDraft() is { } d) session.Choose(d.Options[0], d.Options[0] == "minor-magic" ? FreeplayMinorMagic.Default() : null);
+        while (session.PrepareDraft() is { } d) session.Choose(d.Options[0]);
         session.Run.Continue(); Enter(session, FreeplayNodeKind.Retraining, 704);
         var retraining = session.Run.Party[0].Copy(); var replaced = retraining.Picks[^1]; retraining.Picks.RemoveAt(retraining.Picks.Count - 1);
         var replacement = FreeplayOptions.Eligible(retraining, new(replaced.Level, replaced.Slot), PresetCharacters.BuildFreeplay(retraining, replaced.Level))

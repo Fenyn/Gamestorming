@@ -22,7 +22,7 @@ public partial class FreeplayDirector
         foreach (string school in FreeplayWizardChassis.Schools)
         {
             var entry = WizardSchoolCatalog.Get(school);
-            _assembly.AddChoice(_assembly.Left, entry.DisplayName, entry.Source, school == saved.School ? "Assigned" : "Available",
+            _assembly.AddChoice(_assembly.Left, entry.DisplayName, "", school == saved.School ? "Assigned" : "Available",
                 school == saved.School, group, () => Guard(() => Preview(WithSchool(school))), FreeplayWizardChassis.SchoolDescription(school));
         }
         Preview(saved);

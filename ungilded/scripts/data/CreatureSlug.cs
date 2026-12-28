@@ -4,7 +4,7 @@ namespace Ungilded.Data;
 public static class CreatureSlug
 {
     /// <summary>Lowercase, runs of non-alphanumerics collapsed to single hyphens, the factory's
-    /// Elite/Weak name prefix dropped.</summary>
+    /// Elite/Weak name prefix dropped, a shown name turned back into the pack's.</summary>
     public static string Normalize(string? name)
     {
         if (string.IsNullOrEmpty(name)) return "";
@@ -24,8 +24,8 @@ public static class CreatureSlug
             }
         }
         string slug = sb.ToString();
-        if (slug.StartsWith("elite-")) return slug["elite-".Length..];
-        if (slug.StartsWith("weak-")) return slug["weak-".Length..];
-        return slug;
+        if (slug.StartsWith("elite-")) slug = slug["elite-".Length..];
+        else if (slug.StartsWith("weak-")) slug = slug["weak-".Length..];
+        return PF2e.Import.OwnNames.PackSlug(slug);
     }
 }

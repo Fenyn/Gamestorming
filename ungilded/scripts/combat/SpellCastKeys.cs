@@ -17,7 +17,7 @@ public static class SpellCastKeys
     public static Dictionary<string, object> For(BaseAction action)
     {
         var extra = new Dictionary<string, object> { [Ability] = ActionIdentity.Of(action) };
-        if (action is InstinctAreaAction { AimedAt: { } aim }) extra[AbilityEventKeys.Aim] = aim;
+        if (action is DragonsRageBreathAction { AimedAt: { } aim }) extra[AbilityEventKeys.Aim] = aim;
         return extra;
     }
 

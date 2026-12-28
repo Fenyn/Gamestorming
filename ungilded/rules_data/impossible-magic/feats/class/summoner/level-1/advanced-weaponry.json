@@ -1,0 +1,25 @@
+{
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "evolution",
+        "summoner"
+      ]
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Pathfinder Impossible Magic"
+    }
+  }
+}

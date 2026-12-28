@@ -21,6 +21,7 @@
   <ItemGroup>
     <Using Include="NUnit.Framework" />
     <AssemblyMetadata Include="Pf2eTestDataDefault" Value="$(Pf2eTestDataDefault)" />
+    <AssemblyMetadata Include="OwnEntries" Value="$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'rules_data', 'impossible-magic'))" />
   </ItemGroup>
 
   <ItemGroup>

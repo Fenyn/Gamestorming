@@ -12,14 +12,13 @@ public static class ClassStatus
         foreach (var buff in s.ActiveBuffs.Values.Distinct()) yield return buff;
         var feats=FeatEncounter.State(c);
         if (PF2e.Utilities.ReachSpellRules.IsPending(c)) yield return "Reach Spell ready";
-        if (feats.Parrying) yield return "Spell Parry";
-        if (feats.Reinforced) yield return "Eidolon reinforced";
         if (feats.PsiStrikes && (feats.PsiTurns==feats.Turn || feats.PsiUnleashed && s.PsycheTurns>0)) yield return "Psi Strikes";
+        if (feats.Reinforced) yield return "Eidolon reinforced";
         if (WayfarerFeature.Find(c)==null) yield break;
         if (s.Raging) yield return "Raging";
         if (s.Panache) yield return "Panache";
         if (s.Prey!=null) yield return $"Marked: {s.Prey.Name}";
-        if (s.Cascade) yield return "Arcane Cascade";
+        if (ArcaneCascadeFeature.IsActive(c)) yield return "Arcane Cascade";
         if (s.WeaponTrance) yield return "Weapon Trance";
         if (s.PsycheTurns>0) yield return "Psyche unleashed";
         if (s.Cursebound>0) yield return $"Cursebound {s.Cursebound}";

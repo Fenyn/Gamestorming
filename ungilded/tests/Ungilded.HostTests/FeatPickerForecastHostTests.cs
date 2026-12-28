@@ -183,7 +183,7 @@ public class FeatPickerForecastHostTests
     public async Task DimensionalAssault_ForecastsAndStrikesFromTheLandingSquare()
     {
         var magus = PresetCharacters.BuildWayfarer(BulwarkWayfarers.Find("sera")!, 1);
-        // The first open square around the rat is (4,1); the ally on it moves the landing to (4,2),
+        // Two squares beside the rat are nearest. The first is (4,1); the ally on it moves the landing to (4,2),
         // across the rat from a second ally, so the landing flanks and the start does not.
         using var board = new Board(magus, new PF2eVec(2, 2), new PF2eVec(5, 2), new PF2eVec(4, 1));
         var flanker = PrologueCast.BuildFriend(teamId: 1);

@@ -83,6 +83,7 @@ __pycache__/
 !/ungilded/scripts/dev/BrawlTrigger*.cs*
 !/ungilded/scripts/dev/CombatSmokeSpike.Pushed.cs*
 !/ungilded/scripts/dev/CourtPlay.cs*
+!/ungilded/scripts/dev/ForecastSpike.Corner.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.ActionClip.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.AtEase.cs*
 !/ungilded/scripts/dev/PrologueContentSpike.HurtClip.cs*
@@ -98,6 +99,9 @@ __pycache__/
 !/ungilded/scripts/dev/WardJump.cs*
 !/ungilded/scripts/dev/WardPlay.cs*
 /ungilded/**/*.bak
+# The hens are bought art (LimeZu, Modern Farm). Their scenes and crop script stay local with them.
+/ungilded/scenes/world/wildlife/hen_*.tscn
+/ungilded/tools/art/hens/
 
 # --- zenith ---
 /zenith/assets/adventure_map

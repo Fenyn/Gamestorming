@@ -78,6 +78,22 @@ rooms_snow_pine_far_[abc] rooms_snow_rock_[abc] rooms_snow_rock_low rooms_snow_r
 rooms_snow_woodpile rooms_swamp_dead_[abc] rooms_swamp_rock rooms_urns standing_stone tree_great tree_round_[ab]
 tree_swing tree_swing_limb
 life_bee_hole life_crypt_door life_hearth_mouth
+life_barn_back life_barn_door life_barn_door_flat life_barn_hay_a life_barn_hay_b life_barn_hay_c life_barn_loft_front
+life_barn_low life_barn_post life_barn_rafters life_barn_rail life_barn_side life_barn_stall_a life_barn_stall_b
+life_barn_stub life_crop_carrot_1 life_crop_carrot_2 life_crop_carrot_3 life_crop_carrot_4 life_crop_potato_1
+life_crop_potato_2 life_crop_potato_3 life_crop_potato_4 life_crop_turnip_1 life_crop_turnip_2 life_crop_turnip_3
+life_crop_turnip_4 life_mill_house life_mill_stones life_mill_wheel life_soil_dry life_soil_wet life_tunnel_open
+life_tunnel_shut life_yard_board life_yard_bridge_east life_yard_bridge_west life_yard_chop life_yard_damp_a
+life_yard_damp_b life_yard_footing_a life_yard_footing_b life_yard_footing_c life_yard_furrow_a life_yard_furrow_b
+life_yard_furrow_c life_yard_leanto life_yard_plough life_yard_ruts life_yard_scarecrow life_yard_straw_a
+life_yard_straw_b life_yard_stump life_yard_tent
+""",
+    # tools/art/homestead: build_houses.gd and houses.gd, textured by draw_house_atlas.py
+    "homestead/": """
+apple atlas_houses barn barn_lit bread_oven coop coop_lit cut_stones egg farmhouse_1 farmhouse_1_lit farmhouse_2
+farmhouse_2_lit frame_barn frame_farmhouse frame_kitchen frame_smithy frame_trading_post hen_fence hen_gate hen_post
+houses_glow houses_solid kitchen kitchen_lit lumber market_cart scaffold smithy smithy_lit trading_post
+trading_post_lit
 """,
     # tools/art/room_life
     "rooms/": """
@@ -192,6 +208,7 @@ OURS = (
     *(rf"models/scenery/{folder}({'|'.join(names.split())})\.(res|tres|tscn|json|png)" for folder, names in SCENERY.items()),
     r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
     r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
+    r"homestead/(farm|buildings|trips)\.json",      # the homestead's own rules data, no art
     r"rooms/[a-z_]+\.tres",                         # tools/world/room_life, text only
     r"story/outside/[^/]+\.tres",                   # the talks on the outside maps, text only
     r"audio/sfx/bees_hum\.res",                     # tools/art/outer/build_insects.gd, made by code

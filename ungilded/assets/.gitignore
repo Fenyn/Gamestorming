@@ -20,6 +20,11 @@
 /models/*
 !/models/props/
 !/models/scenery/
+!/homestead/
+/homestead/*
+!/homestead/farm.json
+!/homestead/buildings.json
+!/homestead/trips.json
 !/rooms/
 !/shaders/
 !/world/
@@ -70,6 +75,8 @@
 /sprites/decor/sewer/*
 !/sprites/decor/sewer/seeker_*.png*
 !/sprites/wildlife/
+# Bought: cropped from LimeZu's Modern Farm.
+/sprites/wildlife/hen_*/
 
 # One line for each hero and creature folder, because the same folders hold bought heroes and rats.
 !/sprites/heroes/

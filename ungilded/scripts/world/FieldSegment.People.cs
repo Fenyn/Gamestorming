@@ -20,6 +20,9 @@ public partial class FieldSegment
     private readonly List<StepSwap> _swaps = new();
     private FieldTalk? _talk;
 
+    /// <summary>A talk with a person of the field is under way.</summary>
+    public bool Talking => _talk != null;
+
     /// <summary>The folder with the lines of those whose scene gives them no <see cref="WardPerson.Talks"/>: the
     /// <see cref="DialogueSequence"/> "name_1.tres", by the name of their node in small letters. Without that file they are silent.</summary>
     [Export(PropertyHint.Dir)] public string WordsFolder { get; set; } = "";

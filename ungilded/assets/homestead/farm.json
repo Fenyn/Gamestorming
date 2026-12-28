@@ -1,0 +1,37 @@
+{
+  "clock": { "dayStart": 360, "dayEnd": 1440, "minutesPerSecond": 1, "season": "Spring" },
+  "canSquares": 20,
+  "startGold": 20,
+  "packRows": 2,
+  "tools": [
+    { "id": "hoe", "name": "Hoe", "works": ["till"] },
+    { "id": "watering_can", "name": "Watering can", "works": ["water"] },
+    { "id": "scythe", "name": "Scythe", "works": ["weeds"] },
+    { "id": "pickaxe", "name": "Pickaxe", "works": ["stone"] },
+    { "id": "axe", "name": "Axe", "works": ["stump"] },
+    { "id": "iron_axe", "name": "Iron axe", "works": ["stump"], "made": true }
+  ],
+  "packGoods": ["apple", "egg", "timber", "stone", "iron", "herbs", "grave_goods"],
+  "startItems": { "turnip_seed": 12, "carrot_seed": 6, "potato_seed": 6 },
+  "crops": [
+    { "id": "turnip", "name": "Turnip", "seed": "turnip_seed", "wateredDays": 4, "harvest": 1 },
+    { "id": "carrot", "name": "Carrot", "seed": "carrot_seed", "wateredDays": 4, "harvest": 1 },
+    { "id": "potato", "name": "Potato", "seed": "potato_seed", "wateredDays": 6, "harvest": 2 }
+  ],
+  "fields": [
+    {
+      "id": "field_1", "x": 20, "y": 30, "width": 10, "height": 6, "open": true,
+      "ground": [
+        "wsw......w",
+        "www......w",
+        "tww......s",
+        "wws......w",
+        "wwwwswwwww",
+        "wtwwwwwwtw"
+      ]
+    },
+    { "id": "field_2", "x": 32, "y": 30, "width": 10, "height": 6 },
+    { "id": "field_3", "x": 20, "y": 38, "width": 10, "height": 6 },
+    { "id": "field_4", "x": 32, "y": 38, "width": 10, "height": 6 }
+  ]
+}

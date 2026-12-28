@@ -24,6 +24,7 @@ internal static class SkirtFeatures
     // Distinct hash / noise streams off the one layout seed.
     private const int TreeSalt = 0x5B17;
     private const int PatchSalt = 0x2C4D;
+    private const int ThicketSalt = 0x3D91;
     private const int DissolveSalt = 0x6E2B;
     private const int GrassSalt = 0x47C5;
 
@@ -152,25 +153,39 @@ internal static class SkirtFeatures
         MapLayout skirt, MapLayout board, SkirtStyle style, int margin, List<(int X, int Y)> trees)
     {
         if (style.TreeDensityNear <= 0f && style.TreeDensityFar <= 0f) return;
+        var ways = style.ClearWays ? new SkirtWays(board, margin) : null;
+        int seed = board.Seed + style.TreeSalt;
 
         for (int sy = 0; sy < skirt.Height; sy++)
         {
             for (int sx = 0; sx < skirt.Width; sx++)
             {
                 int d = SkirtLayout.TileRing(sx, sy, margin, board);
-                if (d < 2) continue;
+                if (d < Math.Max(2, style.LevelRings + 1)) continue;
 
                 var role = skirt.GetTile(sx, sy);
                 if (role is not (TileRole.Ground or TileRole.DifficultTerrain)) continue;
                 if (NearWater(skirt, sx, sy) || skirt.GetSurface(sx, sy) == SurfaceType.Ice) continue;
+                if (ways?.Keeps(sx, sy) == true) continue;
 
                 float t = (float)d / margin;
                 float chance = style.TreeDensityNear + (style.TreeDensityFar - style.TreeDensityNear) * t;
-                if (MapHash.Hash01(sx, sy, board.Seed + TreeSalt) < chance)
+                if (style.ThicketTiles > 0f) chance *= Thicket(sx, sy, style, seed);
+                if (d == style.TreeLineRing && SkirtRelief.Noise(sx / LineTiles, sy / LineTiles, seed + ThicketSalt + 1) > LineGap) chance = LineChance;
+                if (MapHash.Hash01(sx, sy, seed + TreeSalt) < chance)
                     trees.Add((sx, sy));
             }
         }
     }
+
+    /// <summary>How long the pieces of a tree line are, the share of it that is gone, and how thick the rest stands.</summary>
+    private const float LineTiles = 6f, LineGap = 0.42f, LineChance = 0.5f;
+
+    /// <summary>Where thickets stand, and how much denser they are than an even spread.</summary>
+    private const float ThicketFrom = 0.6f, ThicketGain = 5f;
+
+    private static float Thicket(int sx, int sy, SkirtStyle style, int seed)
+        => SkirtRelief.Noise(sx / style.ThicketTiles, sy / style.ThicketTiles, seed + ThicketSalt) > ThicketFrom ? ThicketGain : 0f;
 
     /// <summary>
     /// Enclosed biome: the halo is solid wall. The only openings are corridors continuing a board

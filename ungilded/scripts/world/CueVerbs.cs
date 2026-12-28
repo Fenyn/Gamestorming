@@ -5,7 +5,7 @@ namespace Ungilded.World;
 /// <summary>The word the key cue shows for each kind of thing the interact key works on.</summary>
 public static class CueVerbs
 {
-    public const string Fallback = "Use", Look = "Look", Take = "Take", Pull = "Pull", Open = "Open", Climb = "Climb", Enter = "Enter", Disarm = "Disarm";
+    public const string Fallback = "Use", Look = "Look", Take = "Take", Pull = "Pull", Open = "Open", Climb = "Climb", Enter = "Enter", Disarm = "Disarm", Gather = "Gather";
 
     private static readonly Dictionary<StorySpotKind, string> Spots = new()
     {
@@ -32,6 +32,7 @@ public static class CueVerbs
         ["camp"] = "Rest",
         ["shop"] = "Talk",
         ["retraining"] = "Talk",
+        ["wounded"] = "Help",
     };
 
     public static string For(StorySpotKind kind) => Spots.GetValueOrDefault(kind, Fallback);
@@ -44,6 +45,7 @@ public static class CueVerbs
     {
         Terrain.RoomFindKind.Look => Look,
         Terrain.RoomFindKind.Search => Take,
+        Terrain.RoomFindKind.Gather => Gather,
         _ => Fallback,
     };
 }

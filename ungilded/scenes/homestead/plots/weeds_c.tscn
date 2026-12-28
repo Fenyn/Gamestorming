@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+; Weeds on a square of the first field.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_a.res" id="grass_low_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_b.res" id="grass_low_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_tall_a.res" id="grass_tall_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bramble_a.res" id="life_bramble_a"]
+
+[node name="WeedsC" type="Node3D"]
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.734, 0, -0.576, 0, 0.933, 0, 0.576, 0, -0.734, 0.05, 0, 0.00)
+mesh = ExtResource("life_bramble_a")
+instance_shader_parameters/sway = 0.02
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.455, 0, -0.849, 0, 0.964, 0, 0.849, 0, -0.455, 0.00, 0, 0.30)
+mesh = ExtResource("grass_tall_a")
+instance_shader_parameters/sway = 0.12
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.969, 0, -0.036, 0, 0.970, 0, 0.036, 0, -0.969, -0.30, 0, 0.00)
+mesh = ExtResource("grass_low_b")
+instance_shader_parameters/sway = 0.12
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.338, 0, 0.694, 0, 0.772, 0, -0.694, 0, 0.338, -0.00, 0, -0.30)
+mesh = ExtResource("grass_low_a")
+instance_shader_parameters/sway = 0.12

@@ -54,7 +54,7 @@ internal static class SkirtHeights
     private static void Target(
         int[] h, bool[] frozen, int gw, int gh, MapLayout board, SkirtStyle style, int margin)
     {
-        float span = margin - 1;
+        float span = margin - 1 - style.LevelRings;
         float amplitude = style.HillAmplitudeElevations * Units;
         float frequency = Math.Max(2f, style.HillFrequency);
         float ox = MapHash.Hash01(HillSalt, 0, board.Seed) * 251f + 0.37f;
@@ -73,7 +73,7 @@ internal static class SkirtHeights
 
                 // The sway samples a second noise channel (the offsets swapped) and is faded by
                 // sin so t stays exact at the board edge and the rim — only the middle wanders.
-                float ring = SkirtLayout.VertexRing(vx, vy, margin, board);
+                float ring = Math.Max(0f, SkirtLayout.VertexRing(vx, vy, margin, board) - style.LevelRings);
                 float sway = (MapGenMath.PerlinNoise(vx / frequency + oy, vy / frequency + ox) - 0.5f)
                              * ContourSway;
                 float t = Math.Clamp(ring / span + sway * MathF.Sin(MathF.PI * ring / span), 0f, 1f);

@@ -22,6 +22,8 @@ instance uniform float shown = 1.0;
 instance uniform float fill = 0.0;
 // 1: a tree the camera stands in is not drawn. TreeFader does this for a tree that is a node of its own; the numbers match.
 instance uniform float clears_eye = 0.0;
+// Metres the wind moves it at one metre above its foot. 0 stands still.
+instance uniform float sway = 0.0;
 
 #include "res://assets/shaders/look_halo.gdshaderinc"
 #include "res://assets/shaders/occluder_fade.gdshaderinc"
@@ -62,6 +64,12 @@ vec3 on_tree_plane(vec3 world, vec3 eye, vec3 foot) {
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (sway > 0.0) {
+		vec3 foot = MODEL_MATRIX[3].xyz;
+		float gust = 0.6 * sin(TIME * 1.1 - foot.x * 0.35 - foot.z * 0.2) + 0.4 * sin(TIME * 2.7 + foot.x * 1.7 + foot.z * 2.3);
+		world_pos.xz += vec2(0.9, 0.4) * (0.35 + gust) * sway * max(world_pos.y - foot.y, 0.0);
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(world_pos, 1.0)).xyz;
+	}
 }
 
 void fragment() {

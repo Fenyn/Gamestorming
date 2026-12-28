@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_4it3q"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_wapay"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_crop_carrot.res" id="3_ugvwy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4it3q")
+shader_parameter/indexed = null
+shader_parameter/atlas = ExtResource("2_wapay")
+shader_parameter/palette = ExtResource("3_ugvwy")
+shader_parameter/shade_steps = null
+shader_parameter/tree_cuts = null
+shader_parameter/tree_cut_origin = null
+shader_parameter/tree_cut_rect = null
+shader_parameter/tree_cut_span = null
+shader_parameter/tree_cut_round = null
+shader_parameter/tree_cut_stump = null
+shader_parameter/tree_cut_rear = null
+shader_parameter/tree_cut_wood = null
+shader_parameter/tree_cut_holes = null
+shader_parameter/tree_cut_hole_count = null

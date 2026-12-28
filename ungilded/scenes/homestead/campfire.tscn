@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+; The settlers' cooking fire: a ring of stones, the flame rows of the pack's fire bowl, and thin smoke. It gives no rule light.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/fire_ring.res" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_0.png" id="b0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_1.png" id="b1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/sewer/brazier_2.png" id="b2"]
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
+[ext_resource type="PackedScene" path="res://scenes/props/ward_smoke.tscn" id="smoke"]
+
+[sub_resource type="AtlasTexture" id="flame_0"]
+atlas = ExtResource("b0")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="flame_1"]
+atlas = ExtResource("b1")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="flame_2"]
+atlas = ExtResource("b2")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("flame_0")}, {"duration": 1.0, "texture": SubResource("flame_1")}, {"duration": 1.0, "texture": SubResource("flame_2")}],
+"loop": true,
+"name": &"burn",
+"speed": 7.0
+}]
+
+[node name="Campfire" type="Node3D"]
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ring")
+
+[node name="Flame" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+cast_shadow = 0
+pixel_size = 0.013
+billboard = 2
+texture_filter = 0
+alpha_cut = 1
+sprite_frames = SubResource("frames")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 2.2
+omni_range = 5.0
+omni_attenuation = 1.4
+script = ExtResource("flicker")
+
+[node name="Smoke" parent="." instance=ExtResource("smoke")]
+transform = Transform3D(0.7, 0, 0, 0, 1.2, 0, 0, 0, 0.7, 0, 0.7, 0)

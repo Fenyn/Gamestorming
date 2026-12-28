@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+; A few leaves carried over the homestead by the wind. Origin 5 m above the middle of the map.
+
+[sub_resource type="Gradient" id="kinds_ramp"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4, 0.75)
+colors = PackedColorArray(0.42, 0.55, 0.24, 1, 0.66, 0.6, 0.28, 1, 0.62, 0.42, 0.22, 1)
+
+[sub_resource type="GradientTexture1D" id="kinds"]
+gradient = SubResource("kinds_ramp")
+
+[sub_resource type="ParticleProcessMaterial" id="drift"]
+emission_shape = 3
+emission_box_extents = Vector3(28, 1.5, 20)
+direction = Vector3(0.9, -0.25, 0.4)
+spread = 12.0
+initial_velocity_min = 0.5
+initial_velocity_max = 0.9
+gravity = Vector3(0, -0.06, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -70.0
+angular_velocity_max = 70.0
+scale_min = 0.7
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+color_initial_ramp = SubResource("kinds")
+
+[sub_resource type="StandardMaterial3D" id="leaf"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("leaf")
+size = Vector2(0.11, 0.06)
+
+[node name="DriftingLeaves" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 26
+lifetime = 12.0
+preprocess = 12.0
+visibility_aabb = AABB(-34, -8, -24, 76, 12, 54)
+process_material = SubResource("drift")
+draw_pass_1 = SubResource("quad")

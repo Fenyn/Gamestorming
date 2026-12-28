@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+; The clock with the gold, the toolbar, the backpack page and the page of offers. Every look is in assets/ui/party_menu_theme.tres.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadHud.cs" id="hud"]
+[ext_resource type="Resource" path="res://assets/ui/farm_icons.tres" id="icons"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/clock_panel.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/farm_toolbar.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/backpack_page.tscn" id="page"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/offer_page.tscn" id="offers"]
+
+[node name="HomesteadHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("hud")
+Icons = ExtResource("icons")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+
+[node name="Toolbar" parent="." instance=ExtResource("bar")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Backpack" parent="." instance=ExtResource("page")]
+unique_name_in_owner = true
+
+[node name="Offers" parent="." instance=ExtResource("offers")]
+unique_name_in_owner = true

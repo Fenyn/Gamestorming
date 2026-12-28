@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+; The homestead mode, opened from the F9 menu. The numbers are in assets/homestead/farm.json.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMode.cs" id="mode"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/homestead_field.tscn" id="field"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/farm_plots.tscn" id="plots"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/farm_hands.tscn" id="hands"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/day_light.tscn" id="light"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/homestead_hud.tscn" id="hud"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_well.res" id="well"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bedroll.res" id="bedroll"]
+[ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="loading"]
+[ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="follower"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/building_sites.tscn" id="sites"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/passing_cart.tscn" id="cart"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/hardwoods.tscn" id="woods"]
+
+[node name="Homestead" type="Node" node_paths=PackedStringArray("Field", "Fade", "Plots", "Hands", "Light", "Hud", "Sites", "Woods", "Bedroll", "CampBed", "CartSpot", "Beds", "CampSpots")]
+script = ExtResource("mode")
+DataFile = "res://assets/homestead/farm.json"
+TripFile = "res://assets/homestead/trips.json"
+BuildingFile = "res://assets/homestead/buildings.json"
+SaveFile = "user://homestead.json"
+Field = NodePath("Field")
+Fade = NodePath("Field/Fade")
+Plots = NodePath("Plots")
+Hands = NodePath("Hands")
+Light = NodePath("Light")
+Hud = NodePath("Screen/Hud")
+Sites = NodePath("Sites")
+Woods = NodePath("Woods")
+Bedroll = NodePath("Bedroll")
+CampBed = NodePath("CampBed")
+CartScene = ExtResource("cart")
+CartSpot = NodePath("CartSpot")
+CollectSound = "pickup"
+Beds = [NodePath("Bedroll/Wake"), NodePath("Bedroll/Wake2"), NodePath("Bedroll/Wake3"), NodePath("Bedroll/Wake4")]
+CampSpots = [NodePath("Camp/Lead"), NodePath("Camp/Second"), NodePath("Camp/Third"), NodePath("Camp/Fourth")]
+WestRoad = Rect2(-1, 24.5, 1.8, 4)
+ExpeditionPath = "res://scenes/homestead/expedition.tscn"
+LoadingScene = ExtResource("loading")
+FollowerScene = ExtResource("follower")
+SettlerPrefix = "homestead_"
+Latecomers = PackedStringArray("arkus")
+PathOpenText = "Forest path open"
+
+[node name="Field" parent="." instance=ExtResource("field")]
+unique_name_in_owner = true
+
+[node name="Plots" parent="." instance=ExtResource("plots")]
+
+[node name="Well" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 20)
+script = ExtResource("place")
+Verb = "Fill"
+Reach = 1.7
+WordHeight = 1.9
+Things = [NodePath("Model")]
+
+[node name="Model" type="MeshInstance3D" parent="Well"]
+transform = Transform3D(1.0592, 0, 0.4478, 0, 1.15, 0, -0.4478, 0, 1.0592, 0, 0, 0)
+mesh = ExtResource("well")
+
+[node name="Bedroll" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.7, 0, 11.3)
+script = ExtResource("place")
+Use = 1
+Verb = "Sleep"
+Reach = 1.35
+WordHeight = 1.0
+Things = [NodePath("Model")]
+
+[node name="Model" type="MeshInstance3D" parent="Bedroll"]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0.02, 0)
+mesh = ExtResource("bedroll")
+
+[node name="Wake" type="Marker3D" parent="Bedroll"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0.3)
+
+[node name="Wake2" type="Marker3D" parent="Bedroll"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -0.5)
+
+[node name="Wake3" type="Marker3D" parent="Bedroll"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0.7)
+
+[node name="Wake4" type="Marker3D" parent="Bedroll"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 0.1)
+
+[node name="CampBed" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0, 19)
+
+[node name="Board" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 22.9)
+script = ExtResource("place")
+Use = 2
+Verb = "Plan"
+Reach = 1.5
+WordHeight = 2.2
+
+[node name="CartSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 25.6)
+
+[node name="Camp" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 0, 20.4)
+
+[node name="Lead" type="Marker3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Second" type="Marker3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, -0.5)
+
+[node name="Third" type="Marker3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.1)
+
+[node name="Fourth" type="Marker3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 0.8)
+
+[node name="Hands" parent="." node_paths=PackedStringArray("Field", "Places") instance=ExtResource("hands")]
+Field = NodePath("../Field")
+Places = [NodePath("../Well"), NodePath("../Bedroll"), NodePath("../Board")]
+
+[node name="Light" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("light")]
+Field = NodePath("../Field")
+
+[node name="Sites" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("sites")]
+Field = NodePath("../Field")
+
+[node name="Woods" parent="." instance=ExtResource("woods")]
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="Screen" instance=ExtResource("hud")]

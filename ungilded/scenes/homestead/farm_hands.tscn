@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+; The square in front of the leader, gold where the held item works.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmHands.cs" id="hands"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
+[ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="glow"]
+
+[sub_resource type="PlaneMesh" id="square"]
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="line"]
+render_priority = 2
+shader = ExtResource("glow")
+shader_parameter/tint = Color(0.93, 0.97, 1, 0.9)
+shader_parameter/fill_alpha = 0.03
+shader_parameter/rim_width = 0.045
+shader_parameter/rim_alpha = 0.9
+shader_parameter/rim_boost = 0.1
+shader_parameter/bevel = 0.0
+shader_parameter/pulse_depth = 0.0
+
+[node name="FarmHands" type="Node3D"]
+script = ExtResource("hands")
+WorksTint = Color(0.93, 0.97, 1, 0.9)
+IdleTint = Color(0.7, 0.74, 0.78, 0.5)
+Sounds = Dictionary[int, String]({
+1: "rustle",
+2: "drain_rake",
+3: "step_grass",
+4: "wash",
+5: "pickup"
+})
+FillSound = "pump_stroke"
+FullText = "Can is full"
+
+[node name="Spot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Outline" type="MeshInstance3D" parent="Spot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("square")
+surface_material_override/0 = SubResource("line")
+
+[node name="Cue" parent="." instance=ExtResource("cue")]
+unique_name_in_owner = true

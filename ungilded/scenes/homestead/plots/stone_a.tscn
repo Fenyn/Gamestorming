@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+; A stone on a square of the first field.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/boulder_a.res" id="boulder_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_a.res" id="grass_low_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rock.res" id="rock"]
+
+[sub_resource type="CylinderShape3D" id="post"]
+radius = 0.32
+height = 0.7
+
+[node name="StoneA" type="Node3D"]
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.719, 0, -0.038, 0, 0.720, 0, 0.038, 0, -0.719, 0.00, -0.08, 0.00)
+mesh = ExtResource("boulder_a")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.686, 0, 0.412, 0, 0.800, 0, -0.412, 0, -0.686, 0.30, 0, 0.25)
+mesh = ExtResource("grass_low_a")
+instance_shader_parameters/sway = 0.12
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.976, 0, -0.699, 0, 1.200, 0, 0.699, 0, -0.976, -0.33, 0, 0.24)
+mesh = ExtResource("rock")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("post")

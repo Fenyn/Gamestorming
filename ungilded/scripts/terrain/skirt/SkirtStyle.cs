@@ -44,6 +44,21 @@ public sealed record SkirtStyle
     /// the woodland thickens as it recedes and never fences the board in.</summary>
     public float TreeDensityFar { get; init; }
 
+    /// <summary>Tiles across a thicket of the halo, with bare ground between thickets. 0 spreads the trees evenly.</summary>
+    public float ThicketTiles { get; init; }
+
+    /// <summary>The ring a broken line of trees follows round the board, as along old field borders, or 0 for none.</summary>
+    public int TreeLineRing { get; init; }
+
+    /// <summary>Rings round the board that stay level and without trees, so a room's props can stand on them.</summary>
+    public int LevelRings { get; init; }
+
+    /// <summary>Keep trees off the ways out of an authored room, and off the ground between its starts and the camera.</summary>
+    public bool ClearWays { get; init; }
+
+    /// <summary>Added to the seed of the trees, so two rooms of one seed don't get the same ones.</summary>
+    public int TreeSalt { get; init; }
+
     /// <summary>0 = open halo (a forest-style skirt of hills and trees). Above 0 = ENCLOSED halo:
     /// every halo tile is wall, except corridors that continue a board-edge Ground/Water tile
     /// straight outward for <c>WallRings + 1</c> rings before being sealed off.</summary>

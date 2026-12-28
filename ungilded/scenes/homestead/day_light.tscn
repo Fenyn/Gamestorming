@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+; The light through the day on the homestead. The moon takes over from the sun while neither shines.
+
+[ext_resource type="Script" path="res://scripts/homestead/DayLight.cs" id="light"]
+[ext_resource type="Script" path="res://scripts/homestead/DayLightKey.cs" id="key"]
+
+[sub_resource type="Resource" id="t0600"]
+script = ExtResource("key")
+Minute = 360.0
+Bearing = 112.0
+Height = 24.0
+Light = Color(0.88, 0.9, 1, 1)
+Energy = 1.9
+Shade = Color(0.54, 0.68, 0.96, 1)
+ShadeEnergy = 1.0
+SkyTop = Color(0.3, 0.46, 0.74, 1)
+SkyRim = Color(0.78, 0.82, 0.88, 1)
+Haze = Color(0.68, 0.76, 0.88, 1)
+
+[sub_resource type="Resource" id="t0800"]
+script = ExtResource("key")
+Minute = 480.0
+Bearing = 130.0
+Height = 38.0
+Light = Color(1, 0.95, 0.88, 1)
+Energy = 2.3
+Shade = Color(0.62, 0.72, 0.88, 1)
+ShadeEnergy = 0.84
+SkyTop = Color(0.26, 0.47, 0.79, 1)
+SkyRim = Color(0.8, 0.84, 0.88, 1)
+Haze = Color(0.7, 0.78, 0.86, 1)
+
+[sub_resource type="Resource" id="t1200"]
+script = ExtResource("key")
+Minute = 720.0
+Bearing = 185.0
+Height = 60.0
+Light = Color(1, 0.97, 0.88, 1)
+Energy = 2.9
+Shade = Color(0.68, 0.76, 0.86, 1)
+ShadeEnergy = 0.86
+SkyTop = Color(0.22, 0.47, 0.82, 1)
+SkyRim = Color(0.72, 0.83, 0.92, 1)
+Haze = Color(0.66, 0.77, 0.86, 1)
+
+[sub_resource type="Resource" id="t1500"]
+script = ExtResource("key")
+Minute = 900.0
+Bearing = 212.0
+Height = 48.0
+Light = Color(1, 0.93, 0.78, 1)
+Energy = 2.7
+Shade = Color(0.66, 0.73, 0.86, 1)
+ShadeEnergy = 0.82
+SkyTop = Color(0.24, 0.46, 0.79, 1)
+SkyRim = Color(0.76, 0.82, 0.88, 1)
+Haze = Color(0.68, 0.76, 0.84, 1)
+
+[sub_resource type="Resource" id="t1730"]
+script = ExtResource("key")
+Minute = 1050.0
+Bearing = 234.0
+Height = 30.0
+Light = Color(1, 0.86, 0.64, 1)
+Energy = 2.8
+Shade = Color(0.62, 0.64, 0.8, 1)
+ShadeEnergy = 0.78
+SkyTop = Color(0.3, 0.42, 0.68, 1)
+SkyRim = Color(0.96, 0.76, 0.56, 1)
+Haze = Color(0.86, 0.72, 0.6, 1)
+
+[sub_resource type="Resource" id="t1900"]
+script = ExtResource("key")
+Minute = 1140.0
+Bearing = 246.0
+Height = 17.0
+Light = Color(1, 0.82, 0.56, 1)
+Energy = 2.1
+Shade = Color(0.52, 0.58, 0.74, 1)
+ShadeEnergy = 0.82
+SkyTop = Color(0.26, 0.3, 0.56, 1)
+SkyRim = Color(0.95, 0.66, 0.45, 1)
+Haze = Color(0.74, 0.62, 0.54, 1)
+
+[sub_resource type="Resource" id="t2000"]
+script = ExtResource("key")
+Minute = 1200.0
+Bearing = 252.0
+Height = 10.0
+Light = Color(1, 0.72, 0.52, 1)
+Energy = 0.0
+Shade = Color(0.4, 0.48, 0.82, 1)
+ShadeEnergy = 0.92
+SkyTop = Color(0.14, 0.18, 0.4, 1)
+SkyRim = Color(0.52, 0.42, 0.54, 1)
+Haze = Color(0.42, 0.42, 0.58, 1)
+
+[sub_resource type="Resource" id="t2001"]
+script = ExtResource("key")
+Minute = 1201.0
+Bearing = 140.0
+Height = 46.0
+Light = Color(0.52, 0.68, 1, 1)
+Energy = 0.0
+Shade = Color(0.4, 0.48, 0.82, 1)
+ShadeEnergy = 0.92
+SkyTop = Color(0.14, 0.18, 0.4, 1)
+SkyRim = Color(0.52, 0.42, 0.54, 1)
+Haze = Color(0.42, 0.42, 0.58, 1)
+
+[sub_resource type="Resource" id="t2115"]
+script = ExtResource("key")
+Minute = 1275.0
+Bearing = 150.0
+Height = 50.0
+Light = Color(0.52, 0.68, 1, 1)
+Energy = 1.35
+Shade = Color(0.32, 0.44, 0.82, 1)
+ShadeEnergy = 0.95
+SkyTop = Color(0.05, 0.08, 0.22, 1)
+SkyRim = Color(0.14, 0.2, 0.38, 1)
+Haze = Color(0.2, 0.28, 0.48, 1)
+
+[sub_resource type="Resource" id="t2400"]
+script = ExtResource("key")
+Minute = 1440.0
+Bearing = 185.0
+Height = 56.0
+Light = Color(0.52, 0.68, 1, 1)
+Energy = 1.45
+Shade = Color(0.3, 0.42, 0.82, 1)
+ShadeEnergy = 0.92
+SkyTop = Color(0.04, 0.07, 0.2, 1)
+SkyRim = Color(0.11, 0.16, 0.33, 1)
+Haze = Color(0.17, 0.25, 0.45, 1)
+
+[node name="DayLight" type="Node"]
+script = ExtResource("light")
+Keys = Array[ExtResource("key")]([SubResource("t0600"), SubResource("t0800"), SubResource("t1200"), SubResource("t1500"), SubResource("t1730"), SubResource("t1900"), SubResource("t2000"), SubResource("t2001"), SubResource("t2115"), SubResource("t2400")])

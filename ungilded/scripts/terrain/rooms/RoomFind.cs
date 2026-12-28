@@ -13,6 +13,8 @@ public enum RoomFindKind
     Search,
     /// <summary>One hero tries a skill on it.</summary>
     Use,
+    /// <summary>Something to carry home from a trip, free once the room is safe.</summary>
+    Gather,
 }
 
 /// <summary>Something in a room the party can look at, search or use.</summary>
@@ -28,8 +30,14 @@ public partial class RoomFind : Resource
     /// <summary>What a hero says, for a <see cref="RoomFindKind.Look"/>.</summary>
     [Export] public string Line { get; set; } = "";
 
+    /// <summary>What they say on a trip from the homestead, or empty for <see cref="Line"/>.</summary>
+    [Export] public string TripLine { get; set; } = "";
+
     /// <summary>The skills to choose from and what each does here, for a <see cref="RoomFindKind.Use"/>.</summary>
     [Export] public Array<RoomFindWay> Ways { get; set; } = new();
+
+    /// <summary>The stash item a <see cref="RoomFindKind.Gather"/> gives, by its id in assets/homestead/trips.json.</summary>
+    [Export] public string Material { get; set; } = "";
 
     /// <summary>The sound of success.</summary>
     [Export] public string Sound { get; set; } = "pickup";

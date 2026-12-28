@@ -11,7 +11,8 @@ dress("pond_clearing",
       p("r/life_lily_a", 11.6, 9.6, 20, 1, 0.01), p("r/life_lily_b", 8.6, 10.4, 80, 1, 0.012), p("r/life_lily_b", 12.0, 7.4, 200, 1, 0.012),
       many("r/life_iris_a", [(6.1, 10.7), (13.4, 11.7, 60), (6.4, 6.6, 120)]), many("r/life_iris_b", [(6.4, 11.1, 40), (13.8, 6.4, 90)]), many("r/life_rush_a", [(13.6, 5.5), (6.3, 7.4, 60), (12.9, 12.2, 200)]), many("r/life_rush_b", [(13.2, 5.2), (5.9, 11.6)]),
       many("r/life_reed_b", [(13.9, 5.0), (6.6, 5.9, 90)]), p("r/life_fern_a", 4.6, 12.6), p("r/life_fern_c", 3.3, 3.4), p("w/mud_track", 12.0, 3.1, 170, (1.0, 1, 0.7), 0.012), scatter("pond_clearing", ["r/flowers_mixed", "r/flowers_red", "r/mushroom"], 10),
-      lamps=[], finds=dict(look=(6.8, 3.6), log=(16.0, 2.6), trap=(7.4, 5.5), bucket=(12.4, 4.4)))
+      many("s/drift_branch", [(4.6, 13.2, 70, 1.5), (5.2, 13.6, 10, 1.4), (4.9, 12.9, 130, 1.5)], find="wood", trip=True, solid=False), many("r/life_nettle_b", [(17.4, 13.3, 0, 0.8), (17.9, 13.7, 80, 0.75)], find="herbs", trip=True),
+      lamps=[], finds=dict(look=(6.8, 3.6), log=(16.0, 2.6), trap=(7.4, 5.5), bucket=(12.4, 4.4), wood=(4.9, 13.2), herbs=(17.6, 13.5)))
 
 GREEN = ["r/life_fern_a", "r/life_fern_b", "r/life_fern_c"]
 DAPPLE, DUSK = (0.85, 1.0, 0.75), (0.8, 0.95, 1.0)
@@ -68,7 +69,8 @@ dress("woodcutters_yard",
       p("w/sack_b", 12.4, 8.3, 20, 0.8, find="logs"), p("s/scrap_bark", 12.4, 8.3, 20, 2.4, 0.012, find="logs", after=True),
       many("w/mud_track", [(6.6, 9.4, 10, 0.9, 0.012), (12.6, 10.2, 170, 0.9, 0.012)]), many("s/scrap_bark", [(8.2, 9.3, 0, 2.4), (6.3, 8.4, 60, 2.2), (10.2, 6.3, 100, 2.4), (13.6, 8.2, 20, 2.2), (5.2, 9.9, 130, 2.4), (9.4, 10.2, 40, 2.2)]), many("chips", [(8.8, 6.5), (6.8, 5.8, 60), (12.0, 5.4, 100)]),
       many("s/branch", [(4.2, 11.4, 20), (15.8, 5.3, 80), (7.6, 12.6, 140)]), scatter("woodcutters_yard", ["s/scrap_bark", "s/scrap_straw"], 24, ":", 1, (1.5, 2.3)), scatter("woodcutters_yard", GREEN, 5), scatter("woodcutters_yard", ["r/mushroom", "r/flowers_mixed"], 9, ".", 2),
-      lamps=[(9.6, 8.2, 2.6, DAPPLE, 1.6, 5.5), (14.2, 9.8, 2.2, DAPPLE, 0.8, 4.0)], finds=dict(look=(9.4, 8.2), logs=(12.4, 8.5), chest=(14.3, 9.8)), own=[(9, 7), (14, 9)])
+      p("w/wood_stack", 5.6, 12.6, 20, 1.3, find="wood", trip=True, solid=False), p("r/life_beams", 14.4, 5.6, 0, 0.55, find="beams", trip=True, solid=False), many("r/life_nettle_a", [(1.4, 13.4, 0, 0.85), (1.9, 13.0, 90, 0.75)], find="herbs", trip=True),
+      lamps=[(9.6, 8.2, 2.6, DAPPLE, 1.6, 5.5), (14.2, 9.8, 2.2, DAPPLE, 0.8, 4.0)], finds=dict(look=(9.4, 8.2), logs=(12.4, 8.5), chest=(14.3, 9.8), wood=(5.6, 12.9), beams=(14.4, 5.9), herbs=(1.6, 13.2)), own=[(9, 7), (14, 9)])
 
 dress("old_graveyard",
       # Dug this week.

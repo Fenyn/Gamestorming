@@ -14,7 +14,7 @@ SIZES = json.loads((HERE / "sizes.json").read_text())
 FOLDERS = {"w": "scenery/ward/", "s": "scenery/sewer/", "r": "scenery/", "c": "room_cuts/", "t": "scenery/story/", "": "scenery/rooms/"}
 FILMS = ("moss_", "stain", "crack_", "dust", "ash", "gap", "scorch", "tideline", "rust_run", "ice_", "dug", "mural", "prints", "carpet", "s/foam", "s/web", "s/worn", "s/rag_crumbs", "s/scrap", "s/grease",
          "s/tally", "s/lime_floor", "s/lime_wall", "s/lye", "s/drag", "w/puddle", "w/mud_track", "w/paving", "w/grime", "r/life_ruts", "r/life_lily", "r/life_foam", "r/life_road_grass", "r/rooms_drift", "w/rug")
-SOFT = ("r/life_rush", "r/life_reed", "r/life_iris", "r/life_fern", "r/life_nettle", "r/bush_low", "r/grass", "r/life_bramble", "c/rooms_swamp_reed", "c/rooms_swamp_fern", "tuft", "dead_weed")
+SOFT = ("r/life_rush", "r/life_reed", "r/life_iris", "r/life_fern", "r/life_nettle", "r/bush_low", "r/grass", "r/life_bramble", "c/rooms_swamp_reed", "c/rooms_swamp_fern", "tuft", "dead_weed", "r/life_meadow", "r/life_crop")
 SOLID_HIGH, SOLID_WIDE = 0.42, 0.5
 WALLS, SHUT = "#T", "#ToIHXD"
 
@@ -27,7 +27,8 @@ def dress(key, *pieces, lamps=(), finds=None, own=(), tidy=False):
 
 def p(model, x, z, turn=0, size=1.0, y=0.0, **o):
     """One piece. find: the find it shows the state of, after: only once that is used up. back or front: it keeps to that wall when the
-    room is mirrored, z then counts from the wall. mz, mt: its place and turn in the mirrored room. solid=False: people step over it."""
+    room is mirrored, z then counts from the wall. mz, mt: its place and turn in the mirrored room. solid=False: people step over it.
+    trip: only trips from home show it, so the grass under it stays in Freeplay. outside: it stands on the land round the room."""
     return dict(model=model, x=x, z=z, turn=turn, size=size, y=y, **o)
 
 
@@ -102,7 +103,7 @@ def check(key, data, pieces, finds):
         room, side = Room(data, mirrored), " mirrored" if mirrored else ""
         for piece in pieces:
             at = place(piece, room, mirrored, room.h)
-            if room.at(math.floor(at[0] + .1 * math.sin(math.radians(at[2]))), math.floor(at[1] + .1 * math.cos(math.radians(at[2])))) == "#": bad.append(f"{piece['model']} at {at[0]:.1f},{at[1]:.1f}{side} is inside a wall")
+            if not piece.get("outside") and room.at(math.floor(at[0] + .1 * math.sin(math.radians(at[2]))), math.floor(at[1] + .1 * math.cos(math.radians(at[2])))) == "#": bad.append(f"{piece['model']} at {at[0]:.1f},{at[1]:.1f}{side} is inside a wall")
             for q in covers(piece, *at):
                 if room.walk(*q): bad.append(f"{piece['model']} at {at[0]:.1f},{at[1]:.1f}{side} stands on open square {q} '{room.at(*q)}'")
         for name, spot in finds.items():
@@ -157,7 +158,7 @@ def write(key, data, spec):
             spots3 = []
             for piece in of:
                 x, z, turn = place(piece, room, i == 1, room.h); spots3 += basis(turn, scale(piece), piece.get("tip", 0)) + [x, piece["y"], z]
-                if i == 0 and not model.startswith(FILMS):
+                if i == 0 and not model.startswith(FILMS) and not piece.get("trip"):
                     ox, _, oz, w, _, d = SIZES[model][:6]; r = max(w * scale(piece)[0], d * scale(piece)[2]) / 2
                     bare |= {(a, b) for a in range(math.floor(x - r * .8), math.floor(x + r * .8) + 1) for b in range(math.floor(z - r * .8), math.floor(z + r * .8) + 1)}
             each = [", ".join(num(v) for v in spots3[k:k + 12]) for k in range(0, len(spots3), 12)]
@@ -172,10 +173,11 @@ def write(key, data, spec):
     for name, label, kind, ways, sound in listed:
         if name not in spots: continue
         at = [place(spots[name], room, i == 1, room.h) for i, room in enumerate(sides)]
-        lines = [f'script = ExtResource("{script["RoomFind"]}")', f'Id = "{name}"', f'Name = "{label}"', f'Kind = {("look", "search", "use").index(kind)}',
+        lines = [f'script = ExtResource("{script["RoomFind"]}")', f'Id = "{name}"', f'Name = "{label}"', f'Kind = {("look", "search", "use", "gather").index(kind)}',
                  f"Place = {vec((at[0][0], 0, at[0][1]))}", f"MirroredPlace = {vec((at[-1][0], 0, at[-1][1]))}"]
-        if kind == "look": lines.append(f'Line = "{words["look"][1]}"')
-        if ways: lines.append(f'Ways = Array[ExtResource("{script["RoomFindWay"]}")]([' + ", ".join(
+        if kind == "look": lines += [f'{key} = "{text}"' for key, text in zip(("Line", "TripLine"), words["look"][1:])]
+        if kind == "gather": lines.append(f'Material = "{ways}"')
+        elif ways: lines.append(f'Ways = Array[ExtResource("{script["RoomFindWay"]}")]([' + ", ".join(
             sub(("Resource", [f'script = ExtResource("{script["RoomFindWay"]}")', f"Skill = {skill(s)}", f'Verb = "{verb}"'])) for s, verb in ways) + "])")
         if sound: lines.append(f'Sound = "{sound}"')
         if spots[name].get("cue"): lines.append(f"CueHeight = {num(spots[name]['cue'])}")

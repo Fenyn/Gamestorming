@@ -28,6 +28,9 @@ SETS = {
               p("r/life_reed_b", -1.42, .16, 10, .95), p("r/life_reed_a", 2.42, -.05, 100, .95), p("r/life_reed_a", -2.42, -.05, 280, .95)],
 }
 
+# The farm's hedges are the wood's.
+SETS["farm"] = SETS["forest"]
+
 
 def write(biome, pieces):
     groups = {}

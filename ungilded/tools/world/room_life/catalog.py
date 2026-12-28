@@ -4,7 +4,7 @@ CORE = 'F:/dev/Pf2e.Core/Pf2e.Core/'
 DIR = CORE + 'MapGen/Rooms/'
 def rooms():
     out={}
-    for theme in ('Sewer','Cave','Crypt','Tomb','Desert','Forest','Snow','Swamp'):
+    for theme in ('Sewer','Cave','Crypt','Tomb','Desert','Forest','Snow','Swamp','Farm'):
         t=open(f'{DIR}RoomCatalog.{theme}.cs',encoding='utf-8-sig').read()
         for b in re.split(r'\n            new\(\)\n',t)[1:]:
             g=lambda k:re.search(k+r' = "([^"]*)"',b)

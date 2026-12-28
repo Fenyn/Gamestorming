@@ -36,6 +36,9 @@ public static class TileDecor
     /// <summary>Chance a water tile gets a sprite, in a biome whose water grows anything.</summary>
     private const float WaterChance = 0.3f;
 
+    /// <summary>Clumps: tiles across one, the noise at its edge and its heart, what still grows between them, and how far one kind spreads.</summary>
+    private const float ClumpTiles = 3f, ClumpEdge = 0.56f, ClumpHeart = 0.64f, StrayChance = 0.05f, RoadThin = 0.2f, KindTiles = 5f, KindMix = 0.3f;
+
     /// <summary>Difficult terrain always gets two, half the time a third — the density IS the tell.</summary>
     private const float DifficultThirdChance = 0.5f;
 
@@ -120,6 +123,12 @@ public static class TileDecor
                         * Mathf.Sin(y * 0.33f - x * 0.19f - phase);
                     chance *= 0.35f + patch * 1.3f;
                     float roll = MapHash.Hash01(x, y, seed + SaltPlace);
+                    if (theme.DecorInClumps)
+                    {
+                        float thick = SkirtRelief.Noise(x / ClumpTiles, y / ClumpTiles, seed + SaltPlace) - (surface == SurfaceType.Dirt ? RoadThin : 0f);
+                        count = thick > ClumpHeart ? 3 : thick > ClumpEdge ? (roll < 0.5f ? 2 : 1) : roll < StrayChance ? 1 : 0;
+                        break;
+                    }
                     count = roll < chance ? (MapHash.Hash01(x, y, seed + SaltPlace + 1) < GroundSecondChance * density ? 2 : 1) : 0;
                     break;
                 case TileRole.DifficultTerrain:
@@ -140,7 +149,7 @@ public static class TileDecor
             // Halo decor darkens with the terrain under it (look_halo.gdshaderinc), as halo trees do.
             float shade = haloShade?.Invoke(Ring(x, y, gridWidth, gridHeight, margin)) ?? 1f;
             for (int i = 0; i < count; i++)
-                PlaceOne(root, models, defs, textures, layout, heightMap, x, y, seed, i, shade, theme.LitProps, defs != set.Difficult && role == TileRole.DifficultTerrain);
+                PlaceOne(root, models, defs, textures, layout, heightMap, x, y, seed, i, shade, theme.LitProps, defs != set.Difficult && role == TileRole.DifficultTerrain, theme.DecorInClumps);
         }
 
         root.Models.AddRange(SceneryGlow.Light(models.Build(root)));
@@ -188,9 +197,12 @@ public static class TileDecor
         int index,
         float shade,
         bool lit,
-        bool fill)
+        bool fill,
+        bool clumped)
     {
-        var def = PickWeighted(defs, MapHash.Hash01(x + index * 73, y, seed + SaltPick));
+        float pick = MapHash.Hash01(x + index * 73, y, seed + SaltPick);
+        if (clumped) pick = Mathf.PosMod(SkirtRelief.Noise(x / KindTiles, y / KindTiles, seed + SaltPick) * 2f + pick * KindMix, 1f);
+        var def = PickWeighted(defs, pick);
 
         // Flat patches need a level surface; on a sloped tile fall back to the first billboard def.
         if (def.Flat && layout != null && layout.GetCornerHeights(x, y).HeightSpan != 0)
@@ -214,7 +226,7 @@ public static class TileDecor
             ? def.Height * 0.5f * 1.45f // rotated square: corners swing out to the half-diagonal
             : def.Height * tex.GetWidth() / tex.GetHeight() * 0.5f;
         // A thicket fills its square and leans over the edge.
-        float maxRadius = fill ? OffsetMax : Mathf.Min(OffsetMax, 0.5f - halfWidth - 0.04f);
+        float maxRadius = fill || clumped ? OffsetMax : Mathf.Min(OffsetMax, 0.5f - halfWidth - 0.04f);
         float minRadius = Mathf.Min(OffsetMin, Mathf.Max(0f, maxRadius));
         float angle = (fill ? index / 3f + 0.3f * MapHash.Hash01(x, y, seed + SaltAngle) : MapHash.Hash01(x + index * 31, y, seed + SaltAngle)) * Mathf.Tau;
         float radius = minRadius

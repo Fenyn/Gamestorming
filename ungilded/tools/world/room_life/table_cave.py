@@ -82,9 +82,11 @@ dress("mine",
       p("w/crate_c", 22.5, 4.5, 80), p("s/shovel", 22.2, 5.3, 160), p("w/rope_coil", 22.5, 4.5, 0, 1.2, 0.36),
       # The one vein they left.
       p("c/rooms_cave_crystals", 18.5, 2.4, 0, 0.9, find="vein"), p("c/rooms_cave_crystals", 18.5, 2.4, 0, 0.55, find="vein", after=True), p("chips", 18.0, 3.0, 0, 1.2, find="vein", after=True),
+      p("r/boulder_b", 3.4, 11.4, 30, 0.9, find="ore", trip=True, solid=False), p("w/iron_scrap", 3.4, 11.7, 20, 0.5, find="ore", trip=True, solid=False), p("chips", 3.4, 11.4, find="ore", after=True),
+      p("r/boulder_a", 21.4, 7.5, 80, 0.9, find="ore_2", trip=True, solid=False), p("chips", 21.4, 7.5, find="ore_2", after=True),
       scatter("mine", ["chips", "r/pebble"], 16),
       lamps=[(23.2, 12.0, 1.4, DIM, 2.4, 5.5), (5.6, 3.2, 1.6, DIM, 1.0, 4.0), (18.5, 2.9, 0.9, (0.45, 0.75, 1.0), 1.6, 4.0), (10.6, 8.8, 1.5, DIM, 1.2, 4.0)],
-      finds=dict(look=(5.5, 2.7), paybox=(23.5, 11.6), cart=(10.5, 8.6), vein=(18.5, 2.7)), own=[(5, 2), (10, 8), (14, 10), (21, 12), (23, 11), (22, 4), (18, 2)])
+      finds=dict(look=(5.5, 2.7), paybox=(23.5, 11.6), cart=(10.5, 8.6), vein=(18.5, 2.7), ore=(3.4, 11.4), ore_2=(21.4, 7.5)), own=[(5, 2), (10, 8), (14, 10), (21, 12), (23, 11), (22, 4), (18, 2)])
 
 RING = [(-.5, -.2, 0), (-.32, .42, 70), (.45, .28, 120), (.42, -.33, 200), (0, -.52, 20), (.08, .55, 160)]
 dress("cave_mouth",

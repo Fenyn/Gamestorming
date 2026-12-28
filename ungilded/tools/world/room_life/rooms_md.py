@@ -3,7 +3,7 @@ import pathlib
 import catalog, plan
 
 OUT = pathlib.Path(__file__).parents[3] / "design/room_life/ROOMS.md"
-KIND = {"search": "search", "use": "skill"}
+KIND = {"search": "search", "use": "skill", "gather": "gather"}
 REMOVED = [
     ("The punt in the cistern", "Two keepers never needed one. It was in the sample room only."),
     ("The stone stair box in desert, forest, snow and swamp rooms", "Nobody builds a stone box in the open. The stairs now go down through a door in a rock."),
@@ -22,11 +22,11 @@ for key, room in catalog.rooms().items():
         theme = room["theme"]
         lines += ["", f"## {theme}"]
     entry = plan.ROOMS[key]
-    label, line = entry["look"]
+    label, line = entry["look"][:2]
     lines += ["", f"### {room['name']} (`{key}`)", "", entry["story"], ""]
     lines += [f"- {prop}: {why}" for prop, why in entry["props"]]
     lines += ["", f"Look at: {label}. \"{line}\"", "", "Finds:", ""]
     for _, name, kind, ways, _ in entry["finds"]:
-        lines.append(f"- {name} ({KIND[kind]})" + (": " + ", or ".join(f"{verb} ({skill})" for skill, verb in ways) if ways else ""))
+        lines.append(f"- {name} ({KIND[kind]})" + (": " + ", or ".join(f"{verb} ({skill})" for skill, verb in ways) if kind == "use" else f": {ways}" if ways else ""))
 OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(len(plan.ROOMS), "rooms", OUT)

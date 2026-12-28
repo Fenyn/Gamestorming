@@ -1,6 +1,8 @@
 """The plan of all Freeplay rooms: who used each, what stands there and why, what a hero says about it, and what can be found.
 
 A find is (id, name, kind, ways, sound). Kind "search" needs no roll once it is seen. Kind "use" offers its ways, each (skill, verb).
+Kind "gather" is a stash item for the homestead, and only a trip from there shows it.
+The words of a look can have a second line, which a hero says on such a trip instead.
 rooms_md.py writes design/room_life/ROOMS.md from this, and dress.py takes the words of the finds from it."""
 
 ROOMS = {}
@@ -11,6 +13,7 @@ def room(key, story, props, look, finds):
 
 
 def search(key, name, sound="pickup"): return key, name, "search", [], sound
+def gather(key, name, material, sound="pickup"): return key, name, "gather", material, sound
 def use(key, name, *ways, sound="chest"): return key, name, "use", list(ways), sound
 
 
@@ -69,8 +72,8 @@ room("dig_site", "A scholar paid a crew to dig up an old road, and the money ran
      [search("sieve", "Sieve"), use("crate", "Scholar's crate", ("Crafting", "Draw the nails"), ("Athletics", "Break it open"), sound="chest"), use("stone", "Carved stone", ("Society", "Read the carving"), ("Occultism", "Study the marks"), sound="page")])
 room("mine", "The silver ran out in the lower gallery and the miners walked off without their last pay.",
      [("rails and cart", "the last cart is half full"), ("props and fallen beams", "nobody mends props in a dead mine"), ("coal bin and lamps", "the crew room"), ("pay box", "the owner left it empty, or nearly")],
-     ("Mine cart", "Rock, all of it. The silver was gone long before the miners were."),
-     [use("paybox", "Pay box", ("Thievery", "Pick the lock"), ("Athletics", "Break the lid"), sound="strongbox"), search("cart", "Mine cart"), use("vein", "Bright vein", ("Crafting", "Cut it out"), ("Athletics", "Swing a pick"), sound="mallet")])
+     ("Mine cart", "Rock, all of it. The silver was gone long before the miners were.", "Rock, all of it. The iron is still in the walls."),
+     [use("paybox", "Pay box", ("Thievery", "Pick the lock"), ("Athletics", "Break the lid"), sound="strongbox"), search("cart", "Mine cart"), use("vein", "Bright vein", ("Crafting", "Cut it out"), ("Athletics", "Swing a pick"), sound="mallet"), gather("ore", "Iron ore", "iron"), gather("ore_2", "Iron ore", "iron")])
 room("cave_mouth", "Shepherds shelter here from storms and always leave dry wood for the next one.",
      [("fire ring and stacked wood", "the shepherds' rule"), ("bed of leaves", "the driest spot"), ("sheep bones", "one winter was hard"), ("grass and leaves blown in", "the mouth faces the wind")],
      ("Dry wood", "Shepherds left this for whoever came next."),
@@ -90,27 +93,27 @@ room("burial_hall", "One family buried its dead here for nine generations, and l
      [("burst coffin, lid and drag marks", "it went out by the south door"), ("the family's stone and offering table", "the living still bring candles"), ("coffins in pairs", "husbands and wives lie together"),
       ("urn shelves", "servants of the house"), ("cracked column with a prop under it", "someone tried to save the roof"), ("wall niche", "the founder's gifts, hidden from the heirs")],
      ("Coffin lid", "These scratches are on the inside."),
-     [search("niche", "Niche behind the slab", "chest"), use("coffin", "Sealed coffin", ("Religion", "Give the blessing first"), ("Athletics", "Shift the lid"), sound="mallet"), search("urns", "Broken urns")])
+     [search("niche", "Niche behind the slab", "chest"), use("coffin", "Sealed coffin", ("Religion", "Give the blessing first"), ("Athletics", "Shift the lid"), sound="mallet"), search("urns", "Broken urns"), gather("rubble", "Fallen stone", "stone")])
 room("catacombs", "Monks stacked the poor here by street and by year, and marked each stack so that kin could find it.",
      [("bone shelves with marks", "a street and a year on each"), ("ladder and lamp", "the monk who kept order"), ("candles before one shelf", "somebody still visits")],
      ("Marked shelf", "A street and a year. So their families could find them."),
-     [search("shelf", "Bone shelf"), use("case", "Monk's case", ("Thievery", "Pick the lock"), ("Religion", "Name the saint on it"), sound="chest"), search("bricks", "Loose bricks")])
+     [search("shelf", "Bone shelf"), use("case", "Monk's case", ("Thievery", "Pick the lock"), ("Religion", "Name the saint on it"), sound="chest"), search("bricks", "Loose bricks"), gather("rubble", "Fallen stone", "stone")])
 room("crypt_stair", "Mourners came down these stairs with the dead and stopped at the turn to pay the porter.",
      [("statues at the turn", "they face whoever comes down"), ("porter's bench and bier", "the coffin rested here"), ("wreaths and candle stubs", "left by people who went no further")],
      ("Statue", "The hands are worn smooth. People held them on the way down."),
-     [search("wreaths", "Old wreaths"), search("bench", "Porter's bench")])
+     [search("wreaths", "Old wreaths"), search("bench", "Porter's bench"), gather("rubble", "Fallen stone", "stone")])
 room("sealed_tomb", "The mourners sealed one lord in with four stone guards and all the food he asked for.",
      [("great coffin on its step", "the lord"), ("four statues", "guards who need no pay"), ("jars and plates of dust", "the food")],
      ("Plates", "A whole feast, gone to dust."),
-     [use("coffin", "Great coffin", ("Athletics", "Shift the lid"), ("Crafting", "Find the balance"), sound="mallet"), search("jars", "Food jars"), use("statue", "Loose statue hand", ("Thievery", "Turn the hand"), ("Occultism", "Read the gesture"), sound="lever"), search("slab", "Loose slab")])
+     [use("coffin", "Great coffin", ("Athletics", "Shift the lid"), ("Crafting", "Find the balance"), sound="mallet"), search("jars", "Food jars"), use("statue", "Loose statue hand", ("Thievery", "Turn the hand"), ("Occultism", "Read the gesture"), sound="lever"), search("slab", "Loose slab"), gather("rubble", "Fallen stone", "stone")])
 room("ossuary", "When the crypt was full the monks boiled the old bones and built with them.",
      [("bone mounds and shelves", "sorted by kind"), ("copper and scoop", "the monks' work"), ("one skull with a name on it", "the monk who began it")],
      ("Named skull", "They wrote his name on it. The others don't have one."),
-     [search("mound", "Bone mound"), use("chest", "Monks' chest", ("Thievery", "Pick the lock"), ("Religion", "Open it with the prayer"), sound="chest")])
+     [search("mound", "Bone mound"), use("chest", "Monks' chest", ("Thievery", "Pick the lock"), ("Religion", "Open it with the prayer"), sound="chest"), gather("rubble", "Fallen stone", "stone")])
 room("flooded_crypt", "The river rose under the crypt and the coffins floated from their places.",
      [("coffins at odd angles", "where the water set them down"), ("tide marks and moss", "it has been higher"), ("wreath on the water", "someone came after the flood")],
      ("Tide mark", "The water stood up to here. Everything floated."),
-     [use("coffin", "Wedged coffin", ("Athletics", "Lift it free"), ("Crafting", "Prise the lid"), sound="mallet"), search("silt", "Silt")])
+     [use("coffin", "Wedged coffin", ("Athletics", "Lift it free"), ("Crafting", "Prise the lid"), sound="mallet"), search("silt", "Silt"), gather("rubble", "Fallen stone", "stone")])
 
 # Tomb
 
@@ -159,7 +162,7 @@ room("caravan_stop", "Traders stop here on the way to the coast, and today they 
 room("pond_clearing", "A fisher from the village comes here for eels and mends traps on the bank.",
      [("short stage with a bucket", "the fisher stands here to lift the traps"), ("eel traps drying", "one is always being mended"), ("log seat and cold fire", "eels cook quickly"), ("lilies, reeds and iris", "still water")],
      ("Eel trap", "Still wet. The fisher was here this morning."),
-     [search("log", "Hollow log"), use("trap", "Sunken trap", ("Athletics", "Haul it in"), ("Survival", "Hook the line"), sound="step_water"), search("bucket", "Fisher's bucket")])
+     [search("log", "Hollow log"), use("trap", "Sunken trap", ("Athletics", "Haul it in"), ("Survival", "Hook the line"), sound="step_water"), search("bucket", "Fisher's bucket"), gather("wood", "Driftwood", "timber"), gather("herbs", "Bankside herbs", "herbs")])
 room("hollow_grove", "Something large slept under the great trees, and charcoal burners left when they found the bed.",
      [("nest of branches", "far too big for a bear"), ("burners' shelter and cold heap", "they left the last load"), ("scratched trunks", "at twice a person's height")],
      ("Scratched trunk", "I can't reach the lowest one."),
@@ -179,7 +182,7 @@ room("sunken_lane", "Carts wore this lane down between its banks until one broke
 room("woodcutters_yard", "The woodcutters stopped work at noon and hid the axes, because something was in the trees.",
      [("stumps, logs and racks", "their trade"), ("dinner on a log", "left at noon"), ("no axes", "hidden, so that nobody could use them")],
      ("Dinner", "Bread, cheese, two bites gone. They got up and ran."),
-     [search("logs", "Log stack"), use("chest", "Tool chest", ("Thievery", "Pick the lock"), ("Crafting", "Lift the hinges"), sound="chest")])
+     [search("logs", "Log stack"), use("chest", "Tool chest", ("Thievery", "Pick the lock"), ("Crafting", "Lift the hinges"), sound="chest"), gather("wood", "Split logs", "timber"), gather("beams", "Squared beams", "timber"), gather("herbs", "Nettles", "herbs")])
 room("old_graveyard", "The village that buried its dead here is gone, but one grave is new.",
      [("headstones in rows", "the village"), ("new grave with a spade", "someone was here this week"), ("mausoleum", "the one rich family"), ("fallen wall", "nobody has mended it")],
      ("New grave", "The village is gone. So who dug this?"),
@@ -234,3 +237,27 @@ room("mud_island", "People leave gifts here for what lives in the mud, and it le
      [("skull poles", "a warning, or a thank-you"), ("gifts at the edge", "nobody goes further"), ("bones in the mud", "some did")],
      ("Gifts", "Bread, beads, a doll. They're feeding it."),
      [search("gifts", "Muddy gifts"), use("mud", "Something in the mud", ("Athletics", "Pull it out"), ("Survival", "Probe with a pole"), sound="rustle"), search("bones", "Bones"), search("log", "Hollow log")])
+
+
+# Farm. The finds of kind "gather" only show on a trip from the homestead.
+
+room("farmyard", "The family loaded the cart, took the horse and never came back for the rest.",
+     [("barn with one whole wall", "three winters without a roof"), ("loaded cart with no horse", "they left with the horse alone"), ("well under a rotten cover", "still sweet"), ("field gone to turnips and weeds", "it seeds itself")],
+     ("Well", "The cover's gone, but the water smells clean."),
+     [search("hay", "Hay in the corner"), search("cart", "Loaded cart"), gather("beams", "Old beams", "timber"), gather("rubble", "Fallen stone", "stone"), gather("seeds", "Wild turnips", "turnip_seed"), gather("herbs", "Nettles", "herbs")])
+room("barn_interior", "Whoever kept this barn swept it before leaving. Something has nested in the stalls since.",
+     [("hay in the loft", "the last cutting"), ("four stalls", "two cows, a horse and a calf"), ("plough and harness", "too heavy to carry off")],
+     ("Stall", "Four stalls, and a small one for a calf."),
+     [search("heap", "Hay heap"), search("sacks", "Sacks in the loft"), gather("beams", "Old beams", "timber"), gather("boards", "Stacked boards", "timber")])
+room("mill_stream", "The mill ground for three farms. The wheel broke in a flood and nobody was left to mend it.",
+     [("wheel with two paddles gone", "the flood"), ("millstones by the door", "taken out to be dressed"), ("sacks at the wall", "never collected")],
+     ("Mill wheel", "Two paddles gone, and the rest would still turn."),
+     [search("trap", "Eel trap"), search("stones", "Millstones"), gather("beams", "Washed-up timber", "timber"), gather("rubble", "Fallen stone", "stone"), gather("herbs", "Streamside herbs", "herbs"), gather("grain", "Seed basket", "carrot_seed")])
+room("old_orchard", "The trees still fruit each year, and boars and birds are the only ones who pick it.",
+     [("trees in rows", "planted by hand"), ("ladder and baskets", "left in the middle of a harvest"), ("fallen trunk", "last winter's storm"), ("shelter against the far wall", "a picker slept here")],
+     ("Picking ladder", "They stopped halfway up the tree."),
+     [search("shelter", "Picker's shelter"), search("basket", "Apple baskets"), gather("timber", "Cut logs", "timber"), gather("rubble", "Wall stones", "stone"), gather("herbs", "Orchard herbs", "herbs"), gather("seeds", "Seed basket", "potato_seed")])
+room("root_cellar", "The farm kept its winter food here. Roots have come through the wall, and so has something else.",
+     [("shelves of jars", "three years of preserves"), ("sacks and a lantern", "somebody sorted potatoes here last week"), ("boarded gap behind the roots", "older than the farm")],
+     ("Shelves", "Plums, beans, more plums. Someone labelled every jar."),
+     [search("jars", "Jars at the back"), search("sacks", "Potato sacks"), search("tunnel", "Boarded wall", sound="mallet"), gather("beams", "Old beams", "timber"), gather("rubble", "Fallen stone", "stone"), gather("herbs", "Dried herbs", "herbs"), gather("seeds", "Seed potatoes", "potato_seed")])

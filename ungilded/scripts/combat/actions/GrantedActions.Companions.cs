@@ -24,7 +24,7 @@ internal sealed partial class GrantedActions
 
     private IEnumerable<Offer> CompanionOffers(ICharacter actor)
     {
-        if (CompanionRules.For(actor) is { Master: { } master } own && own.Profile.CommandActionId != null && !own.HasEnded)
+        if (CompanionRules.For(actor) is { Master: { } master } own && (own.Profile.CommandActionId != null || own.Profile.ShareActionBudget) && !own.HasEnded)
         {
             yield return new Offer($"{Prefix}release:{actor.UniqueId}", $"Back to {master.Name}", new DirectCompanionAction(master.Name), Targeting.Self)
             {
@@ -32,6 +32,17 @@ internal sealed partial class GrantedActions
                 Run = (_, _) => { ControlChanged?.Invoke(null); return Task.FromResult(ActionExecutionResult.Completed); },
             };
         }
+
+        if (CompanionRules.For(actor) is { HasEnded: false } familiar)
+            foreach (var extra in familiar.ExtraActions)
+                yield return new Offer($"{Prefix}familiar:{extra.ActionId}", extra.ActionName, extra, Targeting.Self)
+                {
+                    Group = ActionMenuGroup.Skills, Pinned = true, Description = extra.Description ?? "",
+                    Blocked = () => extra.CanPerform(actor) ? null : FamiliarBlock(actor, extra),
+                    Run = (_, _) => extra.ExecuteWithResultAsync(actor),
+                };
+
+        if (Ungilded.Rules.EidolonLink.For(actor) is { CanAct: true, Eidolon: var eidolon }) yield return DirectOffer(eidolon);
 
         var views = CompanionQuery.ForMaster(actor).Where(v => OnBoard(v.Creature)).ToList();
         foreach (var id in CommandIds)
@@ -60,14 +71,23 @@ internal sealed partial class GrantedActions
         foreach (var view in views)
         {
             if (view.CommandAction == null || !view.Commanded || view.ActionsRemaining <= 0) continue;
-            var creature = view.Creature;
-            yield return new Offer($"{Prefix}direct:{creature.UniqueId}", creature.Name, new DirectCompanionAction(creature.Name), Targeting.Self)
-            {
-                Group = ActionMenuGroup.Skills, Pinned = true, Quiet = true,
-                Run = (_, _) => { ControlChanged?.Invoke(creature); return Task.FromResult(ActionExecutionResult.Completed); },
-            };
+            yield return DirectOffer(view.Creature);
         }
     }
+
+    private static string FamiliarBlock(ICharacter familiar, BaseAction action)
+    {
+        if ((familiar.Actions?.TotalActionsRemaining ?? 0) < action.ActionCostCount) return "Not enough actions";
+        if (familiar.CooldownTracker?.HasUsesRemaining(action.CooldownKey, action.UsesPerEncounter, action.UsesPerDay) == false) return "Used today";
+        return action is RestorativeFamiliarAction ? "Not in its master's space" : "Focus pool is full";
+    }
+
+    /// <summary>Hands the menu to a creature the actor directs.</summary>
+    private Offer DirectOffer(ICharacter creature) => new($"{Prefix}direct:{creature.UniqueId}", creature.Name, new DirectCompanionAction(creature.Name), Targeting.Self)
+    {
+        Group = ActionMenuGroup.Skills, Pinned = true, Quiet = true,
+        Run = (_, _) => { ControlChanged?.Invoke(creature); return Task.FromResult(ActionExecutionResult.Completed); },
+    };
 
     private static bool Commandable(ICharacter master, string id, ICharacter target)
         => CompanionQuery.ForMaster(master).Any(v => v.Creature == target && v.CanCommand && v.CommandAction?.ActionId == id);

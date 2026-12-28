@@ -14,6 +14,7 @@ public partial class SpellCoverageSpike
     private sealed record PackSpell(string Id, int Rank, bool Focus);
 
     private const int MaxRank = 3;
+    private const string OpenLicence = "ORC";
 
     private static string PackRoot()
     {
@@ -21,7 +22,7 @@ public partial class SpellCoverageSpike
         return string.IsNullOrWhiteSpace(root) ? DataManager.DefaultPackPath : root;
     }
 
-    /// <summary>Remaster common spells of rank 3 or lower with a tradition (no rituals, no focus spells),
+    /// <summary>Remaster common spells under the ORC licence, of rank 3 or lower with a tradition (no rituals, no focus spells),
     /// plus the Remaster sorcerer focus spells of rank 3 or lower.</summary>
     private static List<PackSpell> ReadPackScope()
     {
@@ -36,6 +37,7 @@ public partial class SpellCoverageSpike
             if (!doc.RootElement.TryGetProperty("system", out var system)) continue;
             if (!system.TryGetProperty("publication", out var publication)
                 || !publication.TryGetProperty("remaster", out var remaster) || remaster.ValueKind != JsonValueKind.True) continue;
+            if (publication.GetProperty("license").GetString() != OpenLicence) continue;
             var traits = system.GetProperty("traits");
             var values = traits.TryGetProperty("value", out var v) ? v.EnumerateArray().Select(e => e.GetString() ?? "").ToHashSet() : new();
             int level = system.GetProperty("level").GetProperty("value").GetInt32();
@@ -61,7 +63,7 @@ public partial class SpellCoverageSpike
         int leveled = scope.Count(s => !s.Focus && s.Rank > 0);
         int focus = scope.Count(s => s.Focus);
         GD.Print($"  pack scope: {cantrips} cantrips, {leveled} rank 1-3 spells, {focus} sorcerer focus spells");
-        Check("pack scope is 343 Remaster spells and 22 sorcerer focus spells", cantrips + leveled == 343 && focus == 22);
+        Check("pack scope is 278 ORC Remaster spells and 22 sorcerer focus spells", cantrips + leveled == 278 && focus == 22);
         var missing = scope.Where(s => !SpellCatalog.Has(s.Id)).Select(s => s.Id).ToList();
         foreach (string id in missing) GD.Print($"  missing from SpellCatalog: {id} ({LaneOf(id)})");
         Check($"every in-scope id resolves in SpellCatalog ({scope.Count - missing.Count}/{scope.Count})", missing.Count == 0);

@@ -16,8 +16,12 @@ public sealed class EidolonFeature : CharacterFeature, IRuleEventHandler<DamageR
     private const int SpecializationLevel = 7;
     private ICharacter? _owner;
 
-    public EidolonFeature()
+    public EidolonFeature(ICharacter summoner)
     {
+        // The summoner's list keeps the Strikes as shortcuts; here they stand under the eidolon's own commands.
+        GrantedActions = summoner.Features.GetAllGrantedActions().OfType<ClassAction>()
+            .Where(action => action.Spec.PlayerListed && action.Spec.Id != "eidolon-strike" && action.Traits.HasTraitById(EidolonLink.EidolonTraitId))
+            .Select(action => (BaseAction)new ClassAction(action.Spec)).ToList();
         FeatureId = "beast-eidolon"; DisplayName = "Beast eidolon"; Category = FeatureCategory.ClassFeature; LevelRequirement = 1;
         Description = "Hilde's bonded companion";
     }

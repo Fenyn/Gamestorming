@@ -3,7 +3,7 @@ using Godot;
 namespace Ungilded.UI;
 
 /// <summary>The spell hover: a detail card while the pointer rests on a chip that carries one. It sits
-/// right of the sub-menu where it fits, else above the sub-menu against the right edge, short until the
+/// right of the sub-menu where it fits, else above the sub-menu against the right margin, short until the
 /// Details key is held. The wheel over the chip scrolls its rulebook text, and the card stays while
 /// the pointer moves onto it.</summary>
 public partial class ActionBar
@@ -11,6 +11,9 @@ public partial class ActionBar
     /// <summary>Pixels between the hover, the sub-menu and the screen edge.</summary>
     [Export] public float HoverGap { get; set; } = 8f;
     [Export] public float ScreenMargin { get; set; } = 16f;
+
+    /// <summary>Pixels at the right of the screen that sub-menus and hovers keep clear, for the combat log.</summary>
+    [Export] public float RightMargin { get; set; } = 16f;
 
     /// <summary>Width of the full card and of the short one.</summary>
     [Export] public float HoverWidth { get; set; } = 560f;
@@ -53,7 +56,7 @@ public partial class ActionBar
         var size = _hover.GetCombinedMinimumSize();
         var origin = GetGlobalRect().Position;
         // Above the sub-menu the two share a right edge, unless the sub-menu is narrower than the card.
-        float right = Mathf.Min(Size.X - ScreenMargin, Mathf.Max(menu.End.X - origin.X, _bar.GetGlobalRect().End.X - origin.X + HoverGap + size.X));
+        float right = Mathf.Min(Size.X - RightMargin, Mathf.Max(menu.End.X - origin.X, _bar.GetGlobalRect().End.X - origin.X + HoverGap + size.X));
         bool beside = BesideFits(menu, size.X);
         float x = beside ? menu.End.X - origin.X + HoverGap : right - size.X;
         float bottom = beside ? menu.End.Y - origin.Y : menu.Position.Y - origin.Y - HoverGap;
@@ -62,7 +65,7 @@ public partial class ActionBar
     }
 
     private bool BesideFits(Rect2 menu, float width)
-        => menu.End.X - GetGlobalRect().Position.X + HoverGap + width <= Size.X - ScreenMargin;
+        => menu.End.X - GetGlobalRect().Position.X + HoverGap + width <= Size.X - RightMargin;
 
     private void PresentHover(ChipSpec? spec)
     {

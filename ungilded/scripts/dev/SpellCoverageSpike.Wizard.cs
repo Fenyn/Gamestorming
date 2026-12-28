@@ -31,6 +31,8 @@ public partial class SpellCoverageSpike
     private static readonly Dictionary<string, string> NotBuilt = new()
     {
         ["Trade Items"] = "Core has no item swap between creatures",
+        ["Needle Darts"] = "the spell is not under the ORC licence",
+        ["Wooden Double"] = "the spell is not under the ORC licence",
     };
 
     static SpellCoverageSpike()
@@ -53,6 +55,9 @@ public partial class SpellCoverageSpike
         hero.TeamId = 1;
         return hero;
     }
+
+    /// <summary>The pack file name of a spell, which stays the same when the game shows its own name.</summary>
+    private static string PackSlug(string name) => name.ToLowerInvariant().Replace("'", "").Replace(' ', '-');
 
     /// <summary>Every Remaster wizard school in the pack: its initial school spell and its rank 0-3 curriculum are Core spells.</summary>
     private void CheckWizardSchools()
@@ -89,7 +94,7 @@ public partial class SpellCoverageSpike
             }
             foreach (string name in names)
             {
-                if (byName.ContainsKey(name.ToLowerInvariant())) continue;
+                if (byName.ContainsKey(name.ToLowerInvariant()) || SpellCatalog.Has(PackSlug(name))) continue;
                 if (NotBuilt.TryGetValue(name, out var reason)) GD.Print($"  wizard curriculum spell not built: {slug}: {name} ({reason})");
                 else missing.Add($"{slug}: {name}");
             }

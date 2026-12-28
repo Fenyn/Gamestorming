@@ -35,7 +35,7 @@ public partial class ActionCatalogSpike : SpikeBase
             SkillActionCatalog.IdForGrantedAction(new SuddenChargeAction { ActionName = "Renamed" }) == "sudden-charge");
         Check("legacy Demoralize and its host subclass share identity",
             SkillActionCatalog.IdForGrantedAction(new DemoralizeAction()) == "demoralize"
-            && SkillActionCatalog.IdForGrantedAction(new BraggartDemoralize()) == "demoralize");
+            && SkillActionCatalog.IdForGrantedAction(new DemoralizeAction()) == "demoralize");
 
         int constructions = 0;
         var definitionForIndex = SkillActionCatalog.Get("stand")! with

@@ -34,7 +34,7 @@ internal static class WayfarerCasting
             },
             ProgressionFormula = SpellProgressionFormula.Explicit, ExplicitSlotsByRank = Slots(name, level),
             CantripsKnown = name == "Champion" ? 0 : 5,
-            UsesSignatureSpells = name is "Sorcerer" or "Summoner",
+            UsesSignatureSpells = name is "Sorcerer" or "Summoner" or "Bard" or "Oracle" or "Psychic",
         };
     }
 
@@ -122,16 +122,33 @@ internal static class WayfarerCasting
     private static bool SameSpell(SpellAction a, SpellAction b) => Canonical(BaseId(a)) == Canonical(BaseId(b));
     private static string Canonical(string id) => SpellCatalog.Resolve(id) ?? id;
 
-    /// <summary>The bloodline's gift spells up to the highest slot rank, cantrip first. Gifts ignore the tradition.</summary>
+    /// <summary>The spells a class feature adds by rank, cantrip first: the battle mystery, and the Silent Whisper mind.</summary>
+    private static readonly Dictionary<string, string?[]> ClassGifts = new()
+    {
+        ["Oracle"] = ["shield", "sure-strike", "telekinetic-maneuver"], ["Psychic"] = [null, null, "stupefy", "heroism"],
+    };
+
+    /// <summary>The spell the hero's bloodline, mystery or mind grants at a rank, or null.</summary>
+    private static string? GiftId(ICharacter c, int rank)
+    {
+        if (SorcererBloodlineFeature.Get(c) is { } bloodline)
+            return rank <= BloodlineDefinition.MaxGiftRank ? bloodline.Bloodline.GetGiftSpellId(rank, bloodline.Choice) : null;
+        return Ungilded.Rules.WayfarerFeature.Find(c)?.Class is { } name && ClassGifts.TryGetValue(name, out var gifts) && rank < gifts.Length ? gifts[rank] : null;
+    }
+
+    /// <summary>A psychic knows its mind's spell besides one spell for each slot.</summary>
+    internal static int ExtraKnown(ICharacter c, int rank)
+        => Ungilded.Rules.WayfarerFeature.Find(c)?.Class == "Psychic" && GiftId(c, rank) != null ? 1 : 0;
+
+    /// <summary>The gift spells up to the highest slot rank, cantrip first. Gifts ignore the tradition.</summary>
     internal static List<SpellCastAction> Gifts(PF2eCharacter c)
     {
         var result = new List<SpellCastAction>();
-        var bloodline = SorcererBloodlineFeature.Get(c);
-        if (bloodline == null || c.Spellcasting == null) return result;
+        if (c.Spellcasting == null) return result;
         int top = c.Spellcasting.HighestSlotRank;
         for (int rank = 0; rank <= Math.Min(top, BloodlineDefinition.MaxGiftRank); rank++)
         {
-            string? id = bloodline.Bloodline.GetGiftSpellId(rank, bloodline.Choice);
+            string? id = GiftId(c, rank);
             if (string.IsNullOrEmpty(id) || ResolveGift(id) is not { } spell) continue;
             if (rank > 0 && spell.Spell.SpellLevel < rank) spell = Ranked(spell, rank);
             result.Add(spell);
@@ -145,24 +162,20 @@ internal static class WayfarerCasting
         return SpellCatalog.TryCreate(id, out var created) ? created : null;
     }
 
-    /// <summary>True when the spell is the bloodline's gift spell at its rank.</summary>
+    /// <summary>True when the spell is a gift spell at its rank.</summary>
     internal static bool IsGift(ICharacter c, SpellAction spell)
     {
-        var bloodline = SorcererBloodlineFeature.Get(c);
-        if (bloodline == null || spell?.Spell == null || spell.Spell.IsFocusSpell) return false;
-        int rank = spell.Spell.SpellLevel;
-        if (rank > BloodlineDefinition.MaxGiftRank) return false;
-        string? gift = bloodline.Bloodline.GetGiftSpellId(rank, bloodline.Choice);
+        if (spell?.Spell == null || spell.Spell.IsFocusSpell) return false;
+        if (spell.SpellId == Ungilded.Rules.ShatterMind.Id) return true;
+        string? gift = GiftId(c, spell.Spell.SpellLevel);
         return !string.IsNullOrEmpty(gift) && Canonical(gift) == Canonical(BaseId(spell));
     }
 
     /// <summary>True when the spell id, or the Core spell it aliases, is one of the bloodline's gift spells at any rank.</summary>
     internal static bool IsGiftId(ICharacter c, string spellId)
     {
-        var bloodline = SorcererBloodlineFeature.Get(c);
-        if (bloodline == null) return false;
         string canonical = Canonical(spellId.Split("-rank-")[0]);
-        return bloodline.GiftSpellIds(BloodlineDefinition.MaxGiftRank).Any(id => Canonical(id) == canonical);
+        return Enumerable.Range(0, BloodlineDefinition.MaxGiftRank + 1).Any(rank => GiftId(c, rank) is { Length: > 0 } id && Canonical(id) == canonical);
     }
 
     /// <summary>

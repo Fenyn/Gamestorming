@@ -53,10 +53,12 @@ public partial class ActionBar
 
         AddSpellEntries(state);
         foreach (var skill in state.SkillEntries.OrderByDescending(s => s.IsCharacterAbility))
-            _entries.Add(new MenuEntry(SkillChip(skill), skill.Group, () => SkillChipPressed?.Invoke(skill.ActionId))
+            _entries.Add(new MenuEntry(SkillChip(skill), skill.Group, skill.HasOptions ? () => SetFlyout(skill.Group, skill.ActionId)
+                : () => SkillChipPressed?.Invoke(skill.ActionId))
             {
+                SpellBase = skill.OptionOf, Nested = skill.OptionOf.Length > 0, Fold = skill.HasOptions,
                 Pinned = skill.Pinned, Priority = skill.Pinned ? 0 : skill.SignaturePriority,
-                Section = skill.Group switch
+                Section = skill.OptionOf.Length > 0 ? state.SkillEntries.First(s => s.ActionId == skill.OptionOf).Name : skill.Group switch
                 {
                     ActionMenuGroup.Spells => CantripSection,
                     ActionMenuGroup.Abilities => skill.IsCharacterAbility || skill.ActionId == "shield-strike" ? OwnSection : "Maneuvers",
@@ -148,11 +150,13 @@ public partial class ActionBar
         Id = SkillPrefix + skill.ActionId, Name = skill.Name, Icon = SkillIcon(skill),
         ActionCost = skill.ActionCost, CostText = SpellOutCost(skill.ActionCost, skill.CostText),
         BadgeText = skill.BadgeText, Enabled = _interactable && skill.Castable && Allowed(skill.Name),
-        Description = skill.Description, UnavailableReason = skill.UnavailableReason,
+        Description = skill.Description, UnavailableReason = skill.UnavailableReason, Card = skill.Card,
     };
 
     private Texture2D? SkillIcon(SkillEntryView skill)
     {
+        if (skill.SpellId.Length > 0) return SpellIcons?.ForSpell(skill.SpellId);
+        if (skill.OptionOf.Length > 0) return AbilityIcons?.For(skill.OptionOf);
         if (skill.Group == ActionMenuGroup.Spells && SpellIcons is { } icons
             && icons.Icons.TryGetValue(skill.ActionId, out var spellIcon)) return spellIcon;
         // "strike-with:0" names a weapon slot after the colon; every such Strike shares one icon.

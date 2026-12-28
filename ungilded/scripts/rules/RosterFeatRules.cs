@@ -26,7 +26,7 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
         bus.Subscribe<SavingThrowContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<DamageRollContext>(this,RuleEventPriority.Bonus);
         bus.Subscribe<AttackRollContext>(this,RuleEventPriority.Bonus);
-        if (id is "basic-lesson" or "force-fang" && c.Spellcasting.MaxFocusPoints<3) { c.Spellcasting.IncrementMaxFocusPoints(1); _addedFocus=true; }
+        if ((id is "basic-lesson" or "force-fang" || RosterFeats.Lessons.Contains(id)) && c.Spellcasting.MaxFocusPoints<3) { c.Spellcasting.IncrementMaxFocusPoints(1); _addedFocus=true; }
     }
     public override void OnRevoked(ICharacter c,RuleEventBus bus)
     {
@@ -65,7 +65,7 @@ public sealed class RosterFeatRules(string id) : CharacterFeature,
         { int existing=_owner.Modifiers.GetAllModifiers(StatType.AC).Where(m=>m.Type==ModifierType.Status).Select(m=>m.Value).DefaultIfEmpty(0).Max(); ctx.DefenderACBonus+=Math.Max(0,s.WardAC-existing); s.WardAC=0; }
         if (ctx.Attacker!=_owner) return;
         if (id=="combination-finisher" && (WayfarerFeature.State(_owner).ResolvingFinisher
-            || ctx.IsPreview && ctx.SourceAction is ClassAction { Spec.Id: "confident-finisher" }))
+            || ctx.IsPreview && SwashbucklerFeats.IsFinisher(ctx.SourceAction)))
         {
             int n=_owner.Combat.AttacksMadeThisTurn;
             int desired=n==0?0:-(ctx.StrikeHasTrait("agile")?3:4)*Math.Min(2,n);

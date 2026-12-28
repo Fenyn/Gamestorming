@@ -11,6 +11,15 @@ internal static class FeatAi
 {
     internal static async Task Act(ICharacter actor,PlayerActionExecutor executor,Func<bool> stopped)
     {
+        foreach (var spec in FeatActions.All)
+        {
+            if (actor.Health?.IsAlive != true || stopped()) return;
+            var action = FeatActions.Create(spec.Id);
+            if (!action.CanPerform(actor) || !spec.Autobattle(actor)) continue;
+            if (spec.Reach == null) { await executor.ExecuteSelfSkill(actor, spec.Id); continue; }
+            var foe = CombatantQuery.TargetsInRange(executor.Runtime?.World.Registry, actor, spec.Reach(actor), true).FirstOrDefault(t => action.CanPerform(actor, t));
+            if (foe != null) await executor.ExecuteSkillAction(actor, spec.Id, foe.GridPosition);
+        }
         foreach(var id in new[]{"root-to-life","hunters-aim","deadly-aim","psi-strikes","renewed-vigor","reinforce-eidolon"})
         {
             if (actor.Health?.IsAlive!=true || stopped()) return;

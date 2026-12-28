@@ -32,6 +32,7 @@ public sealed partial class PlayerTurnController
 
     private void ResetControl(ICharacter? owner)
     {
+        Ungilded.Rules.EidolonLink.MarkActing(owner ?? _turnOwner, owner);
         _turnOwner = owner;
         _controlPending = false;
         _controlTarget = null;
@@ -47,6 +48,7 @@ public sealed partial class PlayerTurnController
             _controlTarget = null;
             SetActing(target != null && CanAct(target) ? target : _turnOwner);
         }
+        if (Ungilded.Rules.EidolonLink.TakeHandOff(_turnOwner) is { } next) SetActing(CanAct(next) ? next : _turnOwner);
         if (DirectingCompanion && (!CanAct(_current!) || (_current!.Actions?.TotalActionsRemaining ?? 0) <= 0))
             SetActing(_turnOwner);
     }
@@ -55,6 +57,7 @@ public sealed partial class PlayerTurnController
     {
         if (creature == null || ReferenceEquals(creature, _current)) return;
         _current = creature;
+        Ungilded.Rules.EidolonLink.MarkActing(_turnOwner, creature);
         ActingCreatureChanged?.Invoke(creature);
     }
 }

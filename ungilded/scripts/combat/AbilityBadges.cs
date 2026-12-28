@@ -22,14 +22,19 @@ internal static class AbilityBadges
             "spellstrike" => state.SpellstrikeReady ? "Ready" : "Spent",
             "recharge-spellstrike" when state.SpellstrikeReady => "Ready",
             "arcane-cascade" when ArcaneCascadeFeature.IsActive(actor) => "Active",
+            "act-together" when EidolonLink.For(actor)?.TandemReady == true => "Ready",
             "act-together" when state.ActTogetherUsed => "Spent",
             "rage" when state.Raging => "Active",
             "weapon-trance" when state.WeaponTrance => "Active",
             "hunt-prey" when state.Prey != null => "Marked",
-            "chalice" when state.ChaliceDrained => "Spent",
+            "chalice" when state.ChaliceUsed => "Spent",
+            "chalice" when state.ChaliceDrained => "Sips",
+            "exploit-vulnerability" when state.ExploitUsed => "Spent",
+            "exploit-vulnerability" when state.Prey != null => "Marked",
+            "eat-cornucopia" or "cornucopia" when state.Food > 0 => $"{state.Food} left",
             "confident-finisher" => state.FinisherUsed ? "Spent" : state.Panache ? "Panache" : "No Panache",
             "unleash-psyche" => state.PsycheTurns > 0 ? "Active" : state.PsycheRecovery > 0 ? "Recovering" : "",
-            _ => "",
+            _ => FeatActions.Find(id)?.Badge(actor) ?? "",
         };
         int focus = ClassActions.All.FirstOrDefault(a => a.Id == id)?.Focus ?? 0;
         return status.Length > 0 ? status : focus > 0 ? $"{focus} Focus" : "";

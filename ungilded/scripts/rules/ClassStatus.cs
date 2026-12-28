@@ -17,7 +17,8 @@ public static class ClassStatus
         if (WayfarerFeature.Find(c)==null) yield break;
         if (s.Raging) yield return "Raging";
         if (s.Panache) yield return "Panache";
-        if (s.Prey!=null) yield return $"Marked: {s.Prey.Name}";
+        if (s.Prey!=null) yield return s.Mortal is { } weakness ? $"Marked: {s.Prey.Name} ({weakness.Subject} {weakness.Value})" : $"Marked: {s.Prey.Name}";
+        if (DruidFood.Pieces(c) > 0) yield return $"Cornucopia: {DruidFood.Pieces(c)} food";
         if (ArcaneCascadeFeature.IsActive(c)) yield return "Arcane Cascade";
         if (s.WeaponTrance) yield return "Weapon Trance";
         if (s.PsycheTurns>0) yield return "Psyche unleashed";
@@ -32,7 +33,7 @@ public static class ClassStatus
         {
             var s=WayfarerFeature.State(c);
             if (feature.Class=="Magus") parts.Add(s.SpellstrikeReady?"Spellstrike ready":"Spellstrike spent");
-            if (feature.Class=="Thaumaturge") parts.Add(s.ChaliceDrained?"Chalice drained":"Chalice full");
+            if (feature.Class=="Thaumaturge") parts.Add(s.ChaliceDrained?"Chalice: sips only":"Chalice full");
             if (feature.Class=="Swashbuckler") parts.Add(s.FinisherUsed?"Finisher used":s.Panache?"Panache":"No Panache");
         }
         return string.Join("  ",parts);

@@ -224,15 +224,33 @@ internal static partial class SkillActionCatalog
         },
     }).Concat(ClassActions.All.Select(spec => new SkillActionDefinition
     {
-        Id = spec.Id, GrantedOnly = true,
+        Id = spec.Id, GrantedOnly = true, ShowWhen = spec.PlayerListed ? null : _ => false,
         SignaturePriority = SignatureAbilities.Priority(spec.Id), OpeningStrike = spec.OpeningStrike,
-        Kind = spec.Range == 0 ? TargetingKind.SelfArea : spec.Ally ? TargetingKind.SingleAlly : TargetingKind.SingleEnemy,
+        Kind = spec.Range == 0 ? TargetingKind.SelfArea : spec.AnyTarget ? TargetingKind.SingleAny : spec.Ally ? TargetingKind.SingleAlly : TargetingKind.SingleEnemy,
         Mode = spec.Range == 0 ? SkillExecutionMode.Self : SkillExecutionMode.Tile,
         Factory = () => spec.Id == "rage" ? new RageAction() : new ClassAction(spec), RangeTiles = spec.Range == 0 ? null : actor => SpellReach.ClassRange(actor,spec),
-        TargetsEnemies = !spec.Ally,
+        TargetsEnemies = !spec.Ally, TargetsAny = spec.AnyTarget,
         TargetFilter = (_, actor) => target => new ClassAction(spec).CanPerform(actor,target),
         NoTargetReason = _ => "No eligible target in range, or class resource unavailable",
-    })).Concat(RosterFeatAction.Ids.Select(FeatDefinition)).Concat(RogueDefinitions()).Concat(BarbarianDefinitions()).Concat(SorcererDefinitions()).Concat(WizardDefinitions()).Concat(ClericDefinitions()).Concat(IllusionDefinitions()).Concat(LightDefinitions()).Concat(PreparedCastingDefinitions()).ToArray();
+    })).Concat(RosterFeatAction.Ids.Select(FeatDefinition)).Concat(FeatActions.All.Select(FeatDefinition)).Append(BonMotDefinition()).Concat(RogueDefinitions()).Concat(BarbarianDefinitions()).Concat(SorcererDefinitions()).Concat(WizardDefinitions()).Concat(ClericDefinitions()).Concat(IllusionDefinitions()).Concat(LightDefinitions()).Concat(PreparedCastingDefinitions()).ToArray();
+
+    private static SkillActionDefinition FeatDefinition(FeatActionSpec spec) => new()
+    {
+        Id = spec.Id, GrantedOnly = true, SignaturePriority = 25, OpeningStrike = spec.Strike != null,
+        Kind = spec.Reach == null ? TargetingKind.SelfArea : TargetingKind.SingleEnemy,
+        Mode = spec.Reach == null ? SkillExecutionMode.Self : SkillExecutionMode.Tile,
+        Factory = () => FeatActions.Create(spec.Id), RangeTiles = spec.Reach,
+        TargetFilter = (_, actor) => target => FeatActions.Create(spec.Id).CanPerform(actor, target),
+        NoTargetReason = _ => "No eligible foe in reach, or a requirement is not met",
+    };
+
+    private static SkillActionDefinition BonMotDefinition() => new()
+    {
+        Id = "bon-mot", GrantedOnly = true, Kind = TargetingKind.SingleEnemy, Mode = SkillExecutionMode.Tile,
+        Factory = () => new BonMotAction(), RangeTiles = _ => BonMotAction.Range,
+        TargetFilter = (_, actor) => target => new BonMotAction().CanPerform(actor, target),
+        NoTargetReason = _ => "No foe within 30 ft shares a language",
+    };
 
     private static SkillActionDefinition FeatDefinition(string id)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,19 @@ public sealed partial class CombatSession
         if (options.Count == 1 || !IsPlayerControlled(actor) || ReactionPromptHandler == null) return options[0];
         int index = await ChooseFromList(actor, null, purpose, options);
         return index >= 0 ? options[index] : null!;
+    }
+    /// <summary>The engine asks inside the hit, so the answer lands as tracked work before the action ends. Skip applies nothing.</summary>
+    private void ChooseDebilitation(ICharacter attacker, ICharacter target, List<PF2e.Data.DebilitationOption> options,
+        PF2e.Data.DebilitationType defaultType, Action<PF2e.Data.DebilitationType> apply)
+    {
+        if (!IsPlayerControlled(attacker) || ReactionPromptHandler == null) { apply(defaultType); return; }
+        Runtime.Lifetime.Track(Ask());
+
+        async Task Ask()
+        {
+            int index = await ChooseFromList(attacker, target, "Debilitating Strike", options.Select(option => option.Label).ToList());
+            if (index >= 0) apply(options[index].Type);
+        }
     }
     private async Task<ItemInstance> ChooseRogueItem(ICharacter owner, ICharacter target, string purpose, IReadOnlyList<ItemInstance> items)
     {
@@ -128,6 +142,16 @@ public sealed partial class CombatSession
             ReactionName = march.ActionName, Title = "Bar the way?", AcceptLabel = "Bar",
             Trigger = $"{monster.Name} marches at {creature.Name}.",
             Description = $"Fortitude save. On a success {monster.Name} stops. Any result but a critical success deals the damage of its fist. If you skip, it pushes {creature.Name} back.",
+        });
+    }
+    /// <summary>Whether the hero takes the fixed Assurance result. Autobattle keeps Core's own answer.</summary>
+    private Task<bool> DecideAssurance(ICharacter actor, ICharacter target, PF2e.Data.Skill skill, int result, bool likely)
+    {
+        if (!IsPlayerControlled(actor) || _autoReactions.Contains(actor) || ReactionPromptHandler == null) return Task.FromResult(likely);
+        return ReactionPromptHandler(new ReactionPromptView
+        {
+            ReactorName = actor.Name, ReactorId = actor.UniqueId, SourceId = target?.UniqueId ?? actor.UniqueId,
+            ReactionName = "Assurance", Title = $"{skill} check", AcceptLabel = $"Take {result}", Description = $"Take {result}, or roll.",
         });
     }
     private Task<bool> DecideTripWeaponRelease(ICharacter actor, PF2e.Equipment.WeaponInstance weapon)

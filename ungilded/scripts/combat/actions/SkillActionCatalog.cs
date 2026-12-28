@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using PF2e.Actions;
+using Ungilded.Rules;
 
 namespace Ungilded.Combat;
 
@@ -24,7 +25,7 @@ internal static partial class SkillActionCatalog
 
     internal static readonly IReadOnlyList<SkillActionDefinition> Basic = All.Where(d => !d.GrantedOnly).ToArray();
 
-    internal static SkillActionDefinition? Get(string id) => Index.Get(id);
+    internal static SkillActionDefinition? Get(string id) => Index.Get(ActionOptionIds.ActionId(id));
 
     internal static string? IdForGrantedAction(BaseAction action) => Index.IdFor(action);
 }

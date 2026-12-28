@@ -91,8 +91,8 @@ public partial class ActionBar
         _flyout.AddSheet(sections, FlyoutRoom, System.Math.Max(PlainSheetRows, (most + 1) / 2));
     }
 
-    /// <summary>Pixels from the menu's right side to the screen margin.</summary>
-    private float FlyoutRoom => GetGlobalRect().End.X - ScreenMargin - HoverGap - _bar.GetGlobalRect().End.X;
+    /// <summary>Pixels from the menu's right side to the right margin.</summary>
+    private float FlyoutRoom => GetGlobalRect().End.X - RightMargin - HoverGap - _bar.GetGlobalRect().End.X;
 
     private static int SpellRowOrder(string section) => section switch
     {

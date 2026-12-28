@@ -54,7 +54,7 @@ public partial class ClassBombResultsSpike : SpikeBase
         using var arena = new Arena(Wayfarer("spore"));
         var action = Class("clinging-ice");
         var block = BlockConcentrate(arena.Actor);
-        Check("Outer hex validation can pass before delegated spell validation", action.CanPerform(arena.Actor, arena.Target));
+        Check("A hex is a concentrate action, so a block on those stops it", !action.CanPerform(arena.Actor, arena.Target));
         Check("Hex propagates delegated rejection", await action.ExecuteWithResultAsync(arena.Actor, arena.Target) == ActionExecutionResult.Rejected);
         Check("Rejected delegated hex preserves HexUsed and cost", !WayfarerFeature.State(arena.Actor).HexUsed && arena.Actor.Actions.TotalActionsRemaining == 3);
         arena.Actor.Conditions.RemoveCondition(block);

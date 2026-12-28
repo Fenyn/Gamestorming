@@ -29,10 +29,17 @@ public static class FeatEncounter
             s.Reinforced=false;
             if (RosterFeats.Has(c,"quick-shield-block")) c.Actions.GrantBonusReaction(BonusReactionType.ShieldBlock);
         }
+        void End(ICharacter actor)
+        {
+            if (actor!=c || s.Epoch!=epoch || !s.Prayed) return;
+            s.Prayed=false; c.Spellcasting?.ConsumeFocusPoint();
+        }
+        var health=DivineHealthAura.Bind(c);
+        var wounds=ImplementAdept.Watch(c,turns.Runtime);
         void Cast(ICharacter actor) { if (actor==c) s.LastSpellSequence=c.Combat.ActionSequence; }
         var events = EncounterBinding.Events(turns);
-        turns.OnTurnStart+=Start; events.SpellCasted+=Cast;
-        return new Release(()=> { turns.OnTurnStart-=Start; events.SpellCasted-=Cast; if(s.Epoch==epoch)s.Clear(c); });
+        turns.OnTurnStart+=Start; turns.OnTurnEnd+=End; events.SpellCasted+=Cast;
+        return new Release(()=> { turns.OnTurnStart-=Start; turns.OnTurnEnd-=End; health.Dispose(); wounds.Dispose(); events.SpellCasted-=Cast; if(s.Epoch==epoch)s.Clear(c); });
     }
     public static void Prepare(IReadOnlyList<ICharacter> team)
     {
@@ -43,6 +50,9 @@ public static class FeatEncounter
         var id=Guid.NewGuid();
         if (RosterFeats.Has(c,"guarded-movement"))
             c.Modifiers.AddModifier(new ConditionModifier { Source="Guarded Movement",SourceInstanceId=id,TargetStat=StatType.AC,Type=ModifierType.Circumstance,Value=4 });
+        if (ChampionBlessings.GuardsMovement(c))
+            foreach (var stat in new[] { StatType.AC, StatType.Fortitude, StatType.Reflex, StatType.Will })
+                c.Modifiers.AddModifier(new ConditionModifier { Source="Blessed Swiftness",SourceInstanceId=id,TargetStat=stat,Type=ModifierType.Status,Value=2 });
         return new Release(()=>c.Modifiers.RemoveModifier(id));
     }
     public static void Ward(ICharacter c,ICharacter target,DegreeOfSuccess degree)
@@ -66,6 +76,8 @@ public sealed class FeatState
     public Guid Epoch,BuffId=Guid.NewGuid();
     public int Turn,LastSpellSequence=-1,UnleashSequence=-1,PsiTurns;
     public bool Aiming,DeadlyAim,Reinforced,PsiStrikes,PsiUsed,PsiUnleashed;
+    /// <summary>Desperate Prayer gave a Focus Point that is lost at the end of this turn.</summary>
+    public bool Prayed;
     public PF2e.Equipment.WeaponInstance? PsiWeapon;
     public ICharacter? WardTarget;
     public int WardAC,WardSave;

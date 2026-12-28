@@ -12,8 +12,22 @@ using PF2e.Utilities;
 
 namespace Ungilded.Rules;
 
-public sealed class RosterFeatAction : BaseAction, IOpeningStrike
+public sealed class RosterFeatAction : BaseAction, IOpeningStrike, IOptionedAction
 {
+    private const string Stabilize = "stabilize", Tend = "tend";
+
+    /// <summary>Root to Life takes 1 action, or 2 to end persistent damage as well.</summary>
+    public IReadOnlyList<ActionOption> Options(ICharacter actor) => Id == "root-to-life"
+        ? [new(Stabilize, "1 action", "The ally is stable at 0 HP."), new(Tend, "2 actions", "The ally is stable at 0 HP. Roll a DC 10 flat check to end each kind of persistent damage on it.")]
+        : [];
+
+    public string? Option { get; private init; }
+
+    public BaseAction With(string key) => new RosterFeatAction(Id) { Option = key, Runtime = Runtime, ActionCostCount = key == Tend ? 2 : ActionCostCount };
+
+    /// <summary>A concealed target needs no flat check for Hunter's Aim.</summary>
+    public override bool IgnoresConcealment => Id == "hunters-aim";
+
     /// <summary>Hunter's Aim and Deadly Aim Strike the prey; Hunter's Aim ignores lesser cover.</summary>
     public StrikeRequest? OpeningStrike(ICharacter c, ICharacter target) => Id switch
     {
@@ -47,11 +61,12 @@ public sealed class RosterFeatAction : BaseAction, IOpeningStrike
             Traits.AddTrait(new TraitDefinition { TraitId="concentrate",DisplayName="Concentrate" });
         if (id is "hunters-aim" or "deadly-aim")
             Traits.AddTrait(new TraitDefinition { TraitId="attack",DisplayName="Attack" });
+        if (id=="deadly-aim") Traits.AddTrait(new TraitDefinition { TraitId=TraitIds.Flourish,DisplayName="Flourish" });
         Description=id switch
         {
-            "hunters-aim"=>"Two actions: a ranged Strike against your hunted prey with +2 circumstance to the attack. Ignores lesser cover.",
-            "deadly-aim"=>"One action: a ranged Strike against your hunted prey at -2 to hit and +4 circumstance damage (+6 at level 11).",
-            "root-to-life"=>"One action: stabilize an adjacent dying ally at 0 HP. The ally remains unconscious.",
+            "hunters-aim"=>"Two actions: a ranged Strike against your hunted prey with +2 circumstance to the attack. Ignores lesser cover and concealment.",
+            "deadly-aim"=>"One action: a ranged Strike against your hunted prey at -2 to hit and +4 circumstance damage (+6 at level 11). One flourish per turn.",
+            "root-to-life"=>"One or two actions: stabilize an adjacent dying ally at 0 HP. The ally remains unconscious. With two actions, also roll a DC 10 flat check to end each kind of persistent damage on it.",
             "reinforce-eidolon"=>"One action: your eidolon gains +1 status AC and saves, and resistance to all damage equal to half spell rank (minimum 1), until your next turn. Replaces Boost Eidolon.",
             "psi-strikes"=>"Free action after casting or unleashing: your wielded weapon gains 1d6 force damage this turn, or until your active psyche subsides. Once per turn.",
             _=>throw new InvalidOperationException("No description registered for this feat action."),
@@ -80,6 +95,12 @@ public sealed class RosterFeatAction : BaseAction, IOpeningStrike
     public override async Task<ActionExecutionResult> ExecuteWithResultAsync(ICharacter c,ICharacter target=null!)
     {
         if (c == null || !CanPerform(c,target) || RequiresTarget && target==null) return ActionExecutionResult.Rejected;
+        if (Option==null && Options(c) is { Count: > 0 } options)
+        {
+            string? pick = await RequireRuntime(c).Choices.RequestOption(c, ActionName, options.Select(option => option.Name).ToList());
+            return options.FirstOrDefault(option => option.Name==pick) is { } chosen
+                ? await With(chosen.Key).ExecuteWithResultAsync(c,target) : ActionExecutionResult.Rejected;
+        }
         var commitment = CommitCost(c);
         if (commitment == ActionCommitResult.Rejected) return ActionExecutionResult.Rejected;
         if (commitment == ActionCommitResult.Disrupted) return ActionExecutionResult.Disrupted;
@@ -87,7 +108,12 @@ public sealed class RosterFeatAction : BaseAction, IOpeningStrike
         var s=FeatEncounter.State(c);
         switch(Id)
         {
-            case "root-to-life": target.Health.DyingSystem.Stabilize(); break;
+            case "root-to-life":
+                target.Health.DyingSystem.Stabilize();
+                if (Option==Tend)
+                    foreach (var type in Enum.GetValues<DamageType>())
+                        if (target.Conditions.FindPersistentDamage(type)!=null) target.Conditions.AttemptAssistedRecovery(type);
+                break;
             case "reinforce-eidolon":
                 WayfarerFeature.State(c).ClearBuffs();
                 s.Reinforced=true; var eidolon=EidolonLink.For(c)!.Eidolon;

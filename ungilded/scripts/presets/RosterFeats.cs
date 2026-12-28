@@ -36,6 +36,19 @@ public static class RosterFeats
         ["hilde"] = [new(2,"reinforce-eidolon"),new(6,"eidolons-retort"),new(10,"alacritous-action")],
         ["flick"] = [new(2,"cantrip-expansion"),new(6,"steady-spellcasting"),new(10,"reach-spell")],
     };
+    /// <summary>The lessons besides Life that Basic Lesson can teach. Each grants a hex and a spell for the familiar.</summary>
+    public static readonly string[] Lessons = ["lesson-dreams", "lesson-elements", "lesson-protection", "lesson-vengeance"];
+
+    private static readonly Dictionary<string, (string Hex, string Spell)> LessonGrants = new()
+    {
+        ["basic-lesson"] = ("life-boost", "spirit-link"), ["lesson-dreams"] = ("veil-of-dreams", "sleep"),
+        ["lesson-elements"] = ("elemental-betrayal", "breathe-fire"), ["lesson-protection"] = ("blood-ward", "mystic-armor"),
+        ["lesson-vengeance"] = ("needle-of-vengeance", "phantom-pain"),
+    };
+
+    /// <summary>The spell the witch's lesson adds to the spells it can prepare, or null.</summary>
+    public static string? LessonSpell(ICharacter c) => LessonGrants.FirstOrDefault(lesson => Has(c, lesson.Key)).Value.Spell;
+
     public static bool Has(ICharacter c,string id) => c.Features?.ActiveFeatures.Any(f=>f.FeatureId.Replace('_','-')==id)==true;
     public static void Apply(PF2eCharacter c)
     {
@@ -46,6 +59,9 @@ public static class RosterFeats
             var feature=Build(pick.Id);
             c.Features.AddChosenFeat(new LeveledFeature { Level=pick.Level,Feature=feature });
         }
+        for (int level=1; level<=c.Stats.Level; level++)
+            if (Ungilded.Freeplay.FreeplayOptions.DefaultFeature(c.Id,level) is { } standing && !Has(c,standing.FeatureId))
+                c.Features.AddChosenFeat(new LeveledFeature { Level=level,Feature=standing });
         c.Features.ResolveAndGrantFeatures();
     }
     public static CharacterFeature Build(string id)
@@ -74,13 +90,15 @@ public static class RosterFeats
         f.Description=Descriptions[id];
         f.LevelRequirement=MinimumLevel(id);
         if (RosterFeatAction.Ids.Contains(id)) f.GrantedActions.Add(new RosterFeatAction(id));
-        if (id=="basic-lesson") f.GrantedActions.Add(new ClassAction(ClassActions.All.Single(a=>a.Id=="life-boost")));
+        if (LessonGrants.TryGetValue(id, out var lesson)) f.GrantedActions.Add(ClassActions.Create(lesson.Hex));
         if (id=="force-fang") f.GrantedActions.Add(new ClassAction(ClassActions.All.Single(a=>a.Id==id)));
         return f;
     }
     public static string Name(string id) => id switch
     {
         "tumble-behind-swashbuckler"=>"Tumble Behind", "basic-lesson"=>"Basic Lesson (Life)",
+        "lesson-dreams"=>"Basic Lesson (Dreams)", "lesson-elements"=>"Basic Lesson (Elements)",
+        "lesson-protection"=>"Basic Lesson (Protection)", "lesson-vengeance"=>"Basic Lesson (Vengeance)",
         "youre-next"=>"You're Next",
         "hunters-aim"=>"Hunter's Aim", "scouts-warning"=>"Scout's Warning", "eidolons-retort"=>"Eidolon's Retort",
         _=>System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(id.Replace('-',' ')),
@@ -115,16 +133,20 @@ public static class RosterFeats
         ["raging-intimidation"]="You can Demoralize while raging, despite its concentrate trait.",
         ["second-wind"]="Gain Rage temporary HP during recovery. When that Rage ends, become fatigued until 10 minutes of rest.",
         ["renewed-vigor"]="One action while raging: gain temporary HP equal to half your level plus your Constitution modifier, or your level plus that modifier if you made an attack action this turn. These temporary HP last until your rage ends.",
-        ["hunters-aim"]="Two actions: make a ranged Strike against your hunted prey with +2 circumstance to the attack roll. The Strike ignores lesser cover.",
+        ["hunters-aim"]="Two actions: make a ranged Strike against your hunted prey with +2 circumstance to the attack roll. The Strike ignores lesser cover and concealment.",
         ["deadly-aim"]="One action: make a ranged Strike against your hunted prey at -2 to hit and +4 circumstance damage. The damage bonus increases to +6 at level 11 and +8 at level 15.",
-        ["root-to-life"]="One action: stabilize an adjacent dying ally. The ally remains unconscious at 0 HP.",
+        ["root-to-life"]="One or two actions: stabilize an adjacent dying ally at 0 HP. The ally remains unconscious. With two actions, also roll a DC 10 flat check to end each kind of persistent damage on it.",
         ["psi-strikes"]="Free action immediately after casting a spell or using Unleash Psyche: your wielded weapon deals 1d6 extra force damage until the end of this turn, or until your unleashed psyche subsides. Once per turn.",
         ["quick-shield-block"]="At the start of each turn, gain one extra reaction usable only to Shield Block.",
         ["healing-hands"]="Heal uses d10s instead of d8s, including variable-action casts.",
         ["steady-spellcasting"]="When a reaction would disrupt your spellcasting, a DC 15 flat check prevents disruption.",
         ["cantrip-expansion"]="Prepare two additional cantrips each day, or add two cantrips to your spontaneous repertoire.",
         ["reach-spell"]="One action: your next spell's range increases by 30 feet; touch becomes 30 feet. An intervening action loses this benefit.",
-        ["basic-lesson"]="Lesson of Life grants Life Boost and increases your focus pool by 1 (maximum 3).",
+        ["basic-lesson"]="You learn the hex Life Boost and can prepare Spirit Link. Your focus pool increases by 1, to a maximum of 3.",
+        ["lesson-dreams"]="You learn the hex Veil of Dreams and can prepare Sleep. Your focus pool increases by 1, to a maximum of 3.",
+        ["lesson-elements"]="You learn the hex Elemental Betrayal and can prepare Breathe Fire. Your focus pool increases by 1, to a maximum of 3.",
+        ["lesson-protection"]="You learn the hex Blood Ward and can prepare Mystic Armor. Your focus pool increases by 1, to a maximum of 3.",
+        ["lesson-vengeance"]="You learn the hex Needle of Vengeance and can prepare Phantom Pain. Your focus pool increases by 1, to a maximum of 3.",
         ["force-fang"]="You learn Force Fang, a conflux spell: one action, 1d4+1 force damage to a foe in your melee reach, with no attack roll. Your focus pool increases by 1.",
         ["reinforce-eidolon"]="One action: your eidolon gains +1 status AC and saves, and resistance to all damage equal to half your spell rank (minimum 1), until your next turn. Replaces Boost Eidolon.",
         ["eidolons-retort"]="Your eidolon gains a reaction: a melee Strike against a foe in its reach that moves, uses a manipulate action, or makes a ranged attack. It ignores multiple attack penalties and disrupts a manipulate action on a critical hit.",

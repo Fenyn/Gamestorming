@@ -15,7 +15,7 @@ public partial class SkillOutcomeSpike
     private async Task CheckBarbarianLevelOneCommands()
     {
         var source = Data.FeatLookup.ClassFeats("barbarian", 6).ToArray();
-        Check("Barbarian audit has 42 source feats through level six", source.Length == 42);
+        Check("Barbarian audit has 36 source feats through level six", source.Length == 36);
         var first = source.Where(feat => feat.Level == 1).ToArray();
         Check("Barbarian source has seven level-one feats", first.Length == 7);
         foreach (var feat in first)

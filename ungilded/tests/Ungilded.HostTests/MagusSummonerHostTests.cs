@@ -67,6 +67,14 @@ public class MagusSummonerHostTests
             return await action.ExecuteWithResultAsync(Hero, target!);
         }
 
+        /// <summary>Use an action with one of its options picked.</summary>
+        public Task<ActionExecutionResult> UseWith(string id, string option, ICharacter? target = null)
+        {
+            var action = (ClassAction)Action(id).With(option);
+            action.Runtime = Scope.Runtime;
+            return action.ExecuteWithResultAsync(Hero, target!);
+        }
+
         public async Task<StrikeContext> StrikeOf(string id, int d20, ICharacter? target = null)
         {
             StrikeContext? strike = null;
@@ -120,6 +128,44 @@ public class MagusSummonerHostTests
         var strike = await board.StrikeOf("spellstrike", d20);
         Assert.That(strike.Degree, Is.EqualTo(burns ? DegreeOfSuccess.CriticalSuccess : DegreeOfSuccess.Success));
         Assert.That(board.Foe.Conditions.HasCondition(Condition.PersistentDamage), Is.EqualTo(burns));
+    }
+
+    [Test]
+    public void SpellstrikeOffersEveryCantripAndSlotSpellThatNeedsARollOrASave()
+    {
+        using var board = Sera(5);
+        var keys = board.Action("spellstrike").Options(board.Hero).Select(option => option.Key).ToList();
+        foreach (string spell in new[] { "ignition/Melee", "electric-arc", "frostbite", "fear", "fear-rank-2" })
+            Assert.That(keys, Has.Exactly(1).EqualTo(spell));
+        Assert.That(keys, Has.None.StartsWith("force-barrage"), "needs neither an attack roll nor a save");
+    }
+
+    [TestCase(1, false)] [TestCase(6, true)] [TestCase(15, true)]
+    public async Task ASaveSpellInASpellstrikeIsLostOnlyOnACriticallyFailedStrike(int strike, bool saves)
+    {
+        using var board = Sera(5);
+        var casting = board.Hero.Spellcasting;
+        int before = board.Foe.Health.CurrentHP;
+        board.Foe.Modifiers.AddModifier(new ConditionModifier { Source = "test", SourceInstanceId = Guid.NewGuid(), TargetStat = StatType.AC, Type = ModifierType.Circumstance, Value = 5 });
+        board.Scope.Runtime.Random.EnqueueD20(strike);
+        board.Scope.Runtime.Random.EnqueueD20(2);
+        Assert.That(await board.UseWith("spellstrike", "fear", board.Foe), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(casting.GetCastableLeveledSpells().Any(spell => spell.SpellId == "fear"), Is.False, "the slot is spent either way");
+        Assert.That(board.Foe.Conditions.HasCondition(Condition.Frightened), Is.EqualTo(saves));
+        Assert.That(board.Foe.Health.CurrentHP, strike == 15 ? Is.LessThan(before) : Is.EqualTo(before), "only a hit adds the weapon's damage");
+        Assert.That(board.Hero.Combat.AttacksMadeThisTurn, Is.EqualTo(2));
+    }
+
+    [Test]
+    public async Task ASpellstrikesDamageMeetsAResistanceOnce_AndSetsTheCascadesTypes()
+    {
+        using var board = Sera();
+        var strike = await board.StrikeOf("spellstrike", 19);
+        Assert.That(1000 - board.Foe.Health.CurrentHP, Is.EqualTo(strike.DamageResult!.TotalDamage), "Strike and spell land as one instance");
+        Assert.That(MagusActions.CascadeTypes(board.Hero), Is.EquivalentTo(new[] { DamageType.Force, DamageType.Fire }));
+        board.Hero.Actions.RefillActions();
+        Assert.That(await board.UseWith("arcane-cascade", "Fire"), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(WayfarerFeature.State(board.Hero).CascadeDamage, Is.EqualTo(DamageType.Fire));
     }
 
     [Test]
@@ -191,15 +237,80 @@ public class MagusSummonerHostTests
         Assert.That(board.Hero.Health.CurrentHP, Is.EqualTo(healing ? 53 : 47));
     }
 
+    [TestCase(true)] [TestCase(false)]
+    public async Task ActTogether_GivesTheOtherBodyOneFreeSingleAction(bool hildeFirst)
+    {
+        using var board = Hilde();
+        var (link, actions) = (board.Link!, board.Hero.Actions);
+        Assert.That(await board.Use("act-together"), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(actions.TotalActionsRemaining, Is.EqualTo(3), "readying it costs nothing");
+        await board.Use(hildeFirst ? "boost-eidolon" : "eidolon-jab", hildeFirst ? null : board.Foe);
+        Assert.That(actions.BaseActionsRemaining, Is.EqualTo(2));
+        Assert.That(EidolonLink.TakeHandOff(board.Hero), Is.SameAs(hildeFirst ? link.Eidolon : board.Hero), "the menu goes to the other body");
+        var eidolonOnly = board.Action("eidolon-jab").Traits;
+        Assert.That(actions.HasActionsFor(3, eidolonOnly), Is.False, "the free action pays for single actions only");
+        await board.Use(hildeFirst ? "eidolon-jab" : "boost-eidolon", hildeFirst ? board.Foe : null);
+        Assert.That(actions.BaseActionsRemaining, Is.EqualTo(2), "the second part is free");
+        Assert.That(EidolonLink.TakeHandOff(board.Hero), Is.SameAs(board.Hero));
+        Assert.That(board.Action("act-together").CanPerform(board.Hero), Is.False, "once per turn");
+    }
+
+    [Test]
+    public async Task ActTogether_FreeActionIsNotForTheBodyThatActedFirst()
+    {
+        using var board = Hilde();
+        await board.Use("act-together");
+        await board.Use("boost-eidolon");
+        Assert.That(board.Hero.Actions.HasActionsFor(3, board.Action("boost-eidolon").Traits), Is.False);
+        EidolonLink.MarkActing(board.Hero, board.Link!.Eidolon);
+        Assert.That(board.Link.Directed, Is.True);
+        await new StrikeAction { Runtime = board.Scope.Runtime }.ExecuteWithResultAsync(board.Link.Eidolon, board.Foe);
+        Assert.That(board.Hero.Actions.BaseActionsRemaining, Is.EqualTo(2), "a directed eidolon's ordinary Strike uses it");
+    }
+
+    [Test]
+    public async Task ManifestEidolon_SendsAManifestedEidolonAway_AndBringsItBack()
+    {
+        using var board = Hilde();
+        Assert.That(await board.Use("manifest-eidolon"), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(board.Link!.IsManifested, Is.False);
+        board.Hero.Actions.RefillActions();
+        Assert.That(await board.Use("manifest-eidolon"), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(board.Link.IsManifested, Is.True);
+    }
+
+    [TestCase("climb", MovementMode.Climb)] [TestCase("swim", MovementMode.Swim)] [TestCase("fly", MovementMode.Fly)]
+    public async Task EvolutionSurge_GrantsTheChosenSpeed(string option, MovementMode mode)
+    {
+        using var board = Hilde(9);
+        var eidolon = board.Link!.Eidolon;
+        Assert.That(StatsCalculator.GetEffectiveSpeed(eidolon, mode), Is.Zero);
+        Assert.That(await board.UseWith("evolution-surge", option), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(StatsCalculator.GetEffectiveSpeed(eidolon, mode), Is.GreaterThanOrEqualTo(25));
+    }
+
+    [Test]
+    public async Task EvolutionSurge_LargeReachesTenFeet_AndSpellRankLimitsTheChoices()
+    {
+        using var board = Hilde(5, new(1, 1));
+        var eidolon = board.Link!.Eidolon;
+        Assert.That(board.Action("evolution-surge").Options(board.Hero).Select(option => option.Key), Does.Contain("large").And.Not.Contain("huge"));
+        board.Grid.MoveCreature(eidolon, new(3, 1));
+        Assert.That(board.Link.CanStrike(board.Foe), Is.False);
+        Assert.That(await board.UseWith("evolution-surge", "large"), Is.EqualTo(ActionExecutionResult.Completed));
+        Assert.That(eidolon.TileWidth, Is.EqualTo(2));
+        Assert.That(board.Link.CanStrike(board.Foe), Is.True);
+    }
+
     [Test]
     public async Task ActTogether_CastsAndStrikesForTwoActions_OncePerTurn()
     {
         using var board = Hilde();
-        var strike = await board.StrikeOf("act-together", 19);
+        var strike = await board.StrikeOf("act-together-arc", 19);
         Assert.That(strike.Attacker, Is.SameAs(board.Link!.Eidolon));
         Assert.That(board.Hero.Actions.TotalActionsRemaining, Is.EqualTo(1));
         board.Hero.Actions.RefillActions();
-        Assert.That(board.Action("act-together").CanPerform(board.Hero, board.Foe), Is.False);
+        Assert.That(board.Action("act-together-arc").CanPerform(board.Hero, board.Foe), Is.False);
     }
 
     [Test]

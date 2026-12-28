@@ -148,6 +148,10 @@ public sealed partial class CombatSession
     private void QueueReveal(ICharacter actor, ICharacter target, DegreeOfSuccess degree)
         => _pendingReveals.Add((actor, target, degree));
 
+    /// <summary>Take one queued reveal out, for a view that shows it with its own roll.</summary>
+    internal bool TakeReveal(ICharacter actor, ICharacter target, DegreeOfSuccess degree)
+        => _pendingReveals.Remove((actor, target, degree));
+
     /// <summary>Hand the queued reveals of <paramref name="actor"/> (null: everyone) to the scene.</summary>
     private void ReleaseReveals(ICharacter? actor)
     {

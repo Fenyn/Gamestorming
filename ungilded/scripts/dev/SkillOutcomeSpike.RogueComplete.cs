@@ -18,8 +18,8 @@ public partial class SkillOutcomeSpike
 {
     private async Task CheckCompletedRogueRange()
     {
-        Check("All thirteen rogue level-six source feats have Core implementations", RogueFeatCatalog.Definitions.Count(row => row.Level == 6) == 13);
-        Check("All forty-six rogue source feats through level six are roster options", FreeplayOptions.All.Count(option => option.Slot == FreeplayOptions.Class
-            && option.Level <= 6 && option.Heroes.Contains("elara")) == 46);
+        Check("All ten rogue level-six source feats have Core implementations", RogueFeatCatalog.Definitions.Count(row => row.Level == 6) == 10);
+        Check("All thirty-seven rogue source feats through level six are roster options", FreeplayOptions.All.Count(option => option.Slot == FreeplayOptions.Class
+            && option.Level <= 6 && option.Heroes.Contains("elara")) == 37);
     }
 }

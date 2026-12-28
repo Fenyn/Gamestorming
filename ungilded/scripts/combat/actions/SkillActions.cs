@@ -9,6 +9,7 @@ using PF2e.Events;
 using PF2e.Grid;
 using PF2e.Spellcasting.Compulsion;
 using PF2e.Utilities;
+using Ungilded.Rules;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -78,12 +79,34 @@ internal sealed partial class SkillActions
                 bool hasTargets = SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.Self || (SkillActionCatalog.Get(id)?.Mode == SkillExecutionMode.MoveTile
                     ? GetMoveTiles(character, id).Count > 0
                     : GetSkillTargets(character, id).Tiles.Count > 0);
-                if (list.All(e => e.ActionId != id))
-                    list.Add(BuildSkillEntry(character, action, id, hasTargets, actions, true));
+                if (list.Any(e => e.ActionId == id)) continue;
+                var options = (action as IOptionedAction)?.Options(character);
+                if (options is not { Count: > 1 }) list.Add(BuildSkillEntry(character, action, id, hasTargets, actions, true));
+                else AddOptionEntries(list, character, action, id, options, actions);
             }
         }
 
         return list;
+    }
+
+    /// <summary>The action's own row, usable while one of its options is, and a row for each option.</summary>
+    private void AddOptionEntries(List<SkillEntryView> list, ICharacter character, BaseAction action, string id,
+        IReadOnlyList<ActionOption> options, int actions)
+    {
+        var rows = new List<SkillEntryView>();
+        foreach (var option in options)
+        {
+            string optionId = ActionOptionIds.Join(id, option.Key);
+            bool hasTargets = SkillActionCatalog.Get(id)?.RangeTiles == null || GetSkillTargets(character, optionId).Tiles.Count > 0;
+            rows.Add(BuildSkillEntry(character, ((IOptionedAction)action).With(option.Key), optionId, hasTargets, actions, true) with
+            {
+                Name = option.Name, Description = option.Description, OptionOf = id, SignaturePriority = 0, BadgeText = "",
+                SpellId = option.Spell?.SpellId ?? "",
+                Card = option.Spell == null ? null : Ungilded.Data.ActionDetails.ForSpell(option.Spell, effectiveRank: option.Spell.GetPlannedCastRank(character)),
+            });
+        }
+        list.Add(BuildSkillEntry(character, action, id, rows.Any(row => row.Castable), actions, true) with { HasOptions = true });
+        list.AddRange(rows);
     }
 
     /// <summary>One action-bar chip for a skill / maneuver / feat action, with its gating text.</summary>
@@ -101,7 +124,7 @@ internal sealed partial class SkillActions
         {
             ActionId = id,
             IsCharacterAbility = owned,
-            Group = ActionMenuGroups.For(id, action, owned),
+            Group = ActionMenuGroups.For(ActionOptionIds.ActionId(id), action, owned),
             Pinned = ActionMenuGroups.IsPinned(id),
             SignaturePriority = owned ? def?.SignaturePriority ?? 0 : 0,
             BadgeText = AbilityBadges.For(character, id),
@@ -436,8 +459,9 @@ internal sealed partial class SkillActions
     {
         var def = SkillActionCatalog.Get(id);
         if (def == null) return null;
-        return !def.GrantedOnly ? def.CreateAction()
-            : actor.Features?.GetAllGrantedActions().FirstOrDefault(a => SkillActionCatalog.IdForGrantedAction(a) == id);
+        var action = !def.GrantedOnly ? def.CreateAction()
+            : actor.Features?.GetAllGrantedActions().FirstOrDefault(a => SkillActionCatalog.IdForGrantedAction(a) == def.Id);
+        return ActionOptionIds.Key(id) is { } key ? (action as IOptionedAction)?.With(key) : action;
     }
 
     private static Task<ActionExecutionResult> ExecuteReported(BaseAction action, ICharacter actor, ICharacter? target = null)

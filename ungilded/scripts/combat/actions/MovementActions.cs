@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using PF2e.Actions;
 using PF2e.Conditions;
@@ -32,7 +33,13 @@ internal sealed class MovementActions
         _grid = grid;
         _events = events;
         _stride = stride ?? new StrideAction();
+        if (stride == null && events.Runtime is { } runtime) Surfaces.AddOrUpdate(runtime, this);
     }
+
+    private static readonly ConditionalWeakTable<EncounterRuntime, MovementActions> Surfaces = new();
+
+    /// <summary>The movement surface of the encounter, for an action that moves another creature.</summary>
+    internal static MovementActions? Of(EncounterRuntime runtime) => Surfaces.TryGetValue(runtime, out var surface) ? surface : null;
 
     // ---------------------------------------------------------------- Queries
 
@@ -49,6 +56,10 @@ internal sealed class MovementActions
             if (_step.CanPerformAt(character, neighbor, _grid))
                 result.Add(neighbor);
         }
+        if (result.Count > 0 && Ungilded.Rules.MonkStances.StepFeet(character) is > FeetPerTile and var feet)
+            for (int x = -2; x <= 2; x++)
+                for (int y = -2; y <= 2; y++)
+                    if (LongStepRules.FindPath(character, new(character.GridPosition.x + x, character.GridPosition.y + y), feet, _grid) is { } path) result.Add(path[^1]);
         return result;
     }
 
@@ -140,11 +151,16 @@ internal sealed class MovementActions
     }
 
     /// <summary>Step to an adjacent tile (1 action, no reactions).</summary>
-    internal async Task<ActionExecutionResult> ExecuteStep(ICharacter character, PF2eVec dest)
+    internal Task<ActionExecutionResult> ExecuteStep(ICharacter character, PF2eVec dest) => ExecuteStep(character, dest, _step);
+
+    /// <summary>The Step of another action, such as one an ally grants.</summary>
+    internal async Task<ActionExecutionResult> ExecuteStep(ICharacter character, PF2eVec dest, StepAction step)
     {
         var from = character.GridPosition;
-        _step.Destination = dest;
-        var result = _step.ExecuteWithResult(character, grid: _grid);
+        var legs = LongStepRules.FindPath(character, dest, Ungilded.Rules.MonkStances.StepFeet(character), _grid);
+        step.Destination = legs?[0] ?? dest;
+        var result = step.ExecuteWithResult(character, grid: _grid);
+        if (result == ActionExecutionResult.Completed && legs is { Length: > 1 }) step.ExecuteSubordinate(character, legs[1], _grid);
         if (result != ActionExecutionResult.Completed)
             return result;
 

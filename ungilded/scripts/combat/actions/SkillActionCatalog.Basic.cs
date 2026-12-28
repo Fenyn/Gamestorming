@@ -92,6 +92,12 @@ internal static partial class SkillActionCatalog
         },
         new SkillActionDefinition
         {
+            Id = EatFoodAction.Id, SignaturePriority = 2, Kind = TargetingKind.SelfArea, Mode = SkillExecutionMode.Self,
+            Factory = () => new EatFoodAction(), ShowWhen = actor => DruidFood.Holder(actor) != null,
+            NoTargetReason = _ => "You are at full HP",
+        },
+        new SkillActionDefinition
+        {
             Id = "strike-object", SignaturePriority = 2,
             Kind = TargetingKind.SingleAny, Mode = SkillExecutionMode.Tile, TargetsAny = true,
             Factory = () => new StrikeObjectAction(), RangeTiles = _ => AnyRange,
@@ -142,7 +148,7 @@ internal static partial class SkillActionCatalog
             Kind = TargetingKind.SingleEnemy,
             Mode = SkillExecutionMode.Tile,
             LegacyActionType = typeof(DemoralizeAction),
-            Factory = () => new BraggartDemoralize
+            Factory = () => new DemoralizeAction
             {
                 ActionName = "Demoralize", ActionCostCount = 1,
                 RequiresTarget = true, TargetMode = TargetMode.Enemies

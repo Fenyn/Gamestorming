@@ -25,6 +25,8 @@ public sealed partial class CombatSession
         choices.StrikeStepPerformed += QueueFeatStep;
         choices.AggressiveBlockMoveRequested += DecideAggressiveBlockMove;
         choices.BarTheWayRequested += DecideBarTheWay;
+        choices.AssuranceRequested += DecideAssurance;
+        choices.DebilitationChoice += ChooseDebilitation;
     }
 
     private void UnsubscribeChoices(EncounterChoices choices)
@@ -46,6 +48,8 @@ public sealed partial class CombatSession
         choices.StrikeStepPerformed -= QueueFeatStep;
         choices.AggressiveBlockMoveRequested -= DecideAggressiveBlockMove;
         choices.BarTheWayRequested -= DecideBarTheWay;
+        choices.AssuranceRequested -= DecideAssurance;
+        choices.DebilitationChoice -= ChooseDebilitation;
         choices.UtilityCastsInEncounter = null!;
     }
 }

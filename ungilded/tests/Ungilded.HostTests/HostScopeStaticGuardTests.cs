@@ -61,6 +61,7 @@ public class HostScopeStaticGuardTests
     private static readonly (string File, string Facade, int Uses, string Reason)[] Remaining =
     {
         ("scripts/rules/MagusActions.cs", @"StanceRules\.(?!StanceIdKey\b)", 1, "EnterStance is given the action's own runtime."),
+        ("scripts/rules/MonkStances.cs", @"StanceRules\.(?!StanceIdKey\b)", 1, "EnterStance is given the action's own runtime."),
     };
 
     [Test]

@@ -23,7 +23,7 @@ namespace Ungilded.Rules;
 /// (<see cref="Companion"/>), which shares HP, actions and MAP and ticks the eidolon's conditions on Hilde's turn.
 /// The eidolon unmanifests when Hilde is reduced to 0 HP or dies, and Manifest Eidolon brings it back
 /// (Impossible Magic pg. 64).</summary>
-public sealed class EidolonLink : IDisposable
+public sealed partial class EidolonLink : IDisposable
 {
     /// <summary>Trait on the eidolon's own actions, so the arrival action pool accepts only them.</summary>
     public const string EidolonTraitId = "eidolon";
@@ -60,24 +60,33 @@ public sealed class EidolonLink : IDisposable
         grid.PlaceCreature(Eidolon,spot);
         Companion.Ended+=OnCompanionEnded;
         Links.Remove(owner); Links.Add(owner,this);
+        ShareRunes();
+        _events=(runner.Runtime ?? EncounterRuntime.Of(owner))?.Events;
+        if (_events != null) _events.ActionCommitted+=OnActionCommitted;
     }
 
-    private PF2e.Vector2Int? FreeSquare(int maxRadius)
+    private PF2e.Vector2Int? FreeSquare(int maxRadius) => FreeSquares(maxRadius) is { Count: > 0 } squares ? squares[0] : null;
+
+    /// <summary>Every open square within <paramref name="maxRadius"/> of the summoner, nearest first.</summary>
+    private List<PF2e.Vector2Int> FreeSquares(int maxRadius)
     {
+        var squares=new List<PF2e.Vector2Int>();
         var origin=Owner.GridPosition;
         for (int radius=1;radius<=maxRadius;radius++)
             for (int dx=-radius;dx<=radius;dx++)
                 for (int dy=-radius;dy<=radius;dy++)
                 {
                     var pos=origin+new PF2e.Vector2Int(dx,dy);
-                    if (_grid.CanCreatureFit(pos,1) && _grid.GetGroundOccupant(pos)==null) return pos;
+                    if (_grid.CanCreatureFit(pos,1) && _grid.GetGroundOccupant(pos)==null) squares.Add(pos);
                 }
-        return null;
+        return squares;
     }
 
     private void OnCompanionEnded(Companion companion, CompanionEndReason reason)
     {
         Owner.Actions?.RemoveActionPool(ArrivalPoolId);
+        EndTandem();
+        EndSurge();
         _grid.RemoveCreature(Eidolon);
         Unmanifested?.Invoke(this);
     }
@@ -86,7 +95,7 @@ public sealed class EidolonLink : IDisposable
     public string? ManifestBlockedReason()
     {
         if (_disposed) return "The eidolon is gone.";
-        if (IsManifested) return "The eidolon is already manifested.";
+        if (IsManifested) return null;
         if (Owner.Health?.IsAlive != true || Owner.Health.CurrentHP <= 0) return $"{Owner.Name} has 0 HP.";
         if (FreeSquare(1)==null) return $"No open space next to {Owner.Name}.";
         return null;
@@ -94,12 +103,26 @@ public sealed class EidolonLink : IDisposable
 
     public bool CanManifest => ManifestBlockedReason()==null;
 
-    /// <summary>The eidolon appears in an open space next to Hilde and can then take a single action:
-    /// a one-action pool that only the eidolon's own actions can spend, gone at the end of the turn.</summary>
-    public bool Manifest()
+    /// <summary>Whether Manifest Eidolon goes ahead, and the square the eidolon appears in: the player's pick, or the first
+    /// free one for everyone else. A manifested eidolon has no square, because the action sends it away.</summary>
+    public async Task<(bool Goes, PF2e.Vector2Int? Square)> PickManifestSquare(EncounterRuntime runtime)
+    {
+        if (!CanManifest) return (false,null);
+        if (IsManifested) return (true,null);
+        var squares=FreeSquares(1);
+        var square=squares.Count==1 || !runtime.Choices.AnswersDestination ? squares[0] : await runtime.Choices.RequestDestination(Owner,Owner,squares);
+        return (square != null,square);
+    }
+
+    /// <summary>Manifest Eidolon: a manifested eidolon leaves. Otherwise it appears in <paramref name="square"/> and can then
+    /// take a single action: a one-action pool that only the eidolon can spend, gone at the end of the turn.</summary>
+    public bool Manifest(PF2e.Vector2Int? square = null)
     {
         if (!CanManifest) return false;
-        _grid.PlaceCreature(Eidolon,FreeSquare(1)!.Value);
+        if (IsManifested) return Companion.Dismiss();
+        var spot=square is { } picked && _grid.CanCreatureFit(picked,1) ? picked : FreeSquare(1);
+        if (spot == null) return false;
+        _grid.PlaceCreature(Eidolon,spot.Value);
         if (_turns != null)
         {
             Companion.Attach(_turns);
@@ -107,15 +130,16 @@ public sealed class EidolonLink : IDisposable
         }
         Owner.Actions?.AddActionPool(new ActionPool(ArrivalPoolId,"Eidolon",1,priority:10)
         {
-            ExpiresAtEndOfTurn=true, RemoveWhenEmpty=true,
-            CustomRestriction=traits => traits?.HasTraitById(EidolonTraitId)==true,
+            ExpiresAtEndOfTurn=true, RemoveWhenEmpty=true, MostActionsPerActivity=1, CustomRestriction=EidolonActs,
         });
         Manifested?.Invoke(this);
         return true;
     }
 
     public bool CanStrike(ICharacter? target) => CanAct && (target==null ||
-        ReachRules.IsWithinReach(Eidolon,target,1));
+        ReachRules.IsWithinReach(Eidolon,target,Reach));
+    /// <summary>Squares its attacks reach: a Large or Huge evolution reaches farther.</summary>
+    private int Reach => WeaponRangeRules.RangeTiles(Eidolon,_jab);
     /// <summary>Act Together with an eidolon Strike as the eidolon's part: once per round, in reach.</summary>
     public bool CanActTogether(ICharacter? target) => Companion.CanActTogether && CanStrike(target);
     /// <summary>Spend this round's Act Together. The caller pays the cost (<see cref="ActTogetherAction.PairCost"/>).</summary>
@@ -132,18 +156,28 @@ public sealed class EidolonLink : IDisposable
                 Weapon=action.ActionId switch { "eidolon-jab"=>_jab, "advanced-weaponry"=>_slash, _=>null }, ModifyAttackRoll=modifyAttack },onComplete:done));
 
     private const int ChargeBonusTiles = 4;
-    /// <summary>Where Beast's Charge ends: a square in reach of the foe within two Strides, one that earns the bonus first.
-    /// Null when no such square is free or the foe is already in reach.</summary>
-    public (PF2e.Vector2Int Square,bool Bonus)? ChargeSquare(ICharacter target)
+    /// <summary>Every square Beast's Charge can end in: in reach of the foe within two Strides, those that earn the bonus first.
+    /// Empty when no such square is free or the foe is already in reach.</summary>
+    public IReadOnlyList<(PF2e.Vector2Int Square,bool Bonus)> ChargeSquares(ICharacter target)
     {
-        if (!CanAct || ReachRules.IsWithinReach(Eidolon,target,1)) return null;
+        if (!CanAct || ReachRules.IsWithinReach(Eidolon,target,Reach)) return Array.Empty<(PF2e.Vector2Int,bool)>();
         var request=MovementActions.BuildRequest(Eidolon,MovementActions.SpeedInTiles(Eidolon)*2);
         return Pathfinder.FindReachableTiles(_grid,request)
             .Where(entry=>entry.Value.Cost>0 && _grid.CanCreatureFit(entry.Key,Eidolon.TileWidth,ignore:Eidolon)
-                && ReachRules.IsWithinReach(entry.Key,Eidolon.TileWidth,target.GridPosition,target.TileWidth,1,0))
+                && ReachRules.IsWithinReach(entry.Key,Eidolon.TileWidth,target.GridPosition,target.TileWidth,Reach,0))
             .Select(entry=>(Square:entry.Key,Bonus:IsStraightCharge(Pathfinder.FindPath(_grid,Eidolon.GridPosition,entry.Key,request)),entry.Value.Cost))
             .OrderByDescending(end=>end.Bonus).ThenBy(end=>end.Cost)
-            .Select(end=>((PF2e.Vector2Int,bool)?)(end.Square,end.Bonus)).FirstOrDefault();
+            .Select(end=>(end.Square,end.Bonus)).ToList();
+    }
+
+    public (PF2e.Vector2Int Square,bool Bonus)? ChargeSquare(ICharacter target) => ChargeSquares(target) is { Count: > 0 } ends ? ends[0] : null;
+
+    /// <summary>The square the player ends the charge in, or the best one for everyone else. Null when the player backs out.</summary>
+    public async Task<PF2e.Vector2Int?> PickChargeSquare(EncounterRuntime runtime,ICharacter target)
+    {
+        var squares=ChargeSquares(target).Select(end=>end.Square).ToList();
+        if (squares.Count==0) return null;
+        return squares.Count==1 || !runtime.Choices.AnswersDestination ? squares[0] : await runtime.Choices.RequestDestination(Owner,target,squares);
     }
 
     /// <summary>At least 20 feet from the start with every step on the line between start and end.</summary>
@@ -159,9 +193,11 @@ public sealed class EidolonLink : IDisposable
     }
 
     /// <summary>Beast's Charge: Stride twice, then Strike, with +1 circumstance to attack after 20 feet in a straight line.</summary>
-    public async Task<ActionExecutionResult> Charge(ICharacter target,BaseAction action)
+    public async Task<ActionExecutionResult> Charge(ICharacter target,BaseAction action,PF2e.Vector2Int square)
     {
-        if (ChargeSquare(target) is not { } end) return ActionExecutionResult.Rejected;
+        var ends=ChargeSquares(target).Where(option=>option.Square==square).ToList();
+        if (ends.Count==0) return ActionExecutionResult.Rejected;
+        var end=ends[0];
         if (await _movement.ExecuteCharge(Eidolon,end.Square) != ActionExecutionResult.Completed || !CanAct) return ActionExecutionResult.Disrupted;
         return await Strike(target,action,end.Bonus ? roll => roll.Modifiers.Add(ModifierType.Circumstance,1,action.ActionName) : null);
     }
@@ -174,22 +210,15 @@ public sealed class EidolonLink : IDisposable
         var destination=candidates.OrderBy(Distance).FirstOrDefault(Eidolon.GridPosition);
         return await _movement.ExecuteStride(Eidolon,destination);
     }
-    private int _surgeUntil;
-    public void Tick() { if (WayfarerFeature.State(Owner).Turns>=_surgeUntil) Eidolon.Modifiers.RemoveModifier(_surge); }
-    private readonly Guid _surge = Guid.NewGuid();
-    public void Surge()
-    {
-        _surgeUntil=WayfarerFeature.State(Owner).Turns+10;
-        Eidolon.Modifiers.RemoveModifier(_surge);
-        Eidolon.Modifiers.AddModifier(new PF2e.Conditions.ConditionModifier { Source="Evolution Surge",SourceInstanceId=_surge,
-            TargetStat=PF2e.Conditions.StatType.Speed,Type=PF2e.Conditions.ModifierType.Status,Value=20 });
-    }
     public void Dispose()
     {
         if (_disposed) return;
         _disposed=true;
         if (For(Owner)==this) Links.Remove(Owner);
         Companion.Ended-=OnCompanionEnded;
+        if (_events != null) _events.ActionCommitted-=OnActionCommitted;
+        EndTandem();
+        EndSurge();
         Owner.Actions?.RemoveActionPool(ArrivalPoolId);
         Companion.Dispose();
         _grid.RemoveCreature(Eidolon);

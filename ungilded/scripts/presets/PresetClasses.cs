@@ -89,6 +89,10 @@ public static class PresetClasses
             new LeveledFeature { Level = 1, Feature = BuildShieldBlock() },
             new LeveledFeature { Level = 3, Feature = BuildBravery() },
             new LeveledFeature { Level = 5, Feature = BuildWeaponMastery() },
+            new LeveledFeature { Level = 7, Feature = Named(new BattlefieldSurveyorFeature(), "battlefield-surveyor", "Battlefield Surveyor", 7, "+2 circumstance bonus to Perception for initiative.") },
+            new LeveledFeature { Level = 7, Feature = WeaponSpecialization() },
+            new LeveledFeature { Level = 9, Feature = new SaveMasteryFeature(SavingThrow.Fortitude, "battle-hardened", "Battle Hardened", 9) },
+            new LeveledFeature { Level = 9, Feature = Named(new CombatFlexibilityFeature(), "combat-flexibility", "Combat Flexibility", 9, "One more fighter feat of level 8 or lower, picked at daily preparations.") },
         };
 
         // Level-gated proficiency increases (see class doc above for Remaster citations).
@@ -101,10 +105,23 @@ public static class PresetClasses
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.MartialWeapon, NewProficiency = ProficiencyLevel.Master },
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.UnarmedAttack, NewProficiency = ProficiencyLevel.Master },
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.AdvancedWeapon, NewProficiency = ProficiencyLevel.Expert },
+            // Battlefield Surveyor (L7) and Battle Hardened (L9).
+            new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.Perception, NewProficiency = ProficiencyLevel.Master },
+            new ProficiencyProgression { Level = 9, Target = ProficiencyTarget.Fortitude, NewProficiency = ProficiencyLevel.Master },
         };
 
         fighter.Subclasses = new List<SubclassDefinition> { BuildSentinelSubclass() };
         return fighter;
+    }
+
+    private static WeaponSpecializationFeature WeaponSpecialization() => Named(new WeaponSpecializationFeature(), "weapon-specialization",
+        "Weapon Specialization", 7, "Your Strikes deal 2 more damage with weapons at expert rank, 3 at master and 4 at legendary.");
+
+    private static T Named<T>(T feature, string id, string name, int level, string description) where T : CharacterFeature
+    {
+        (feature.FeatureId, feature.DisplayName, feature.LevelRequirement, feature.Description) = (id, name, level, description);
+        feature.Category = FeatureCategory.ClassFeature;
+        return feature;
     }
 
     /// <summary>Bravery (Fighter core class feature, L3) — upgrades a success on a Will save vs a fear
@@ -314,6 +331,11 @@ public static class PresetClasses
             new LeveledFeature { Level = 1, Feature = BuildSurpriseAttack() },
             new LeveledFeature { Level = 3, Feature = BuildDenyAdvantage() },
             new LeveledFeature { Level = 5, Feature = BuildWeaponTricks() },
+            new LeveledFeature { Level = 7, Feature = new SaveMasteryFeature(SavingThrow.Reflex, "evasive-reflexes", "Evasive Reflexes", 7) },
+            new LeveledFeature { Level = 7, Feature = WeaponSpecialization() },
+            new LeveledFeature { Level = 9, Feature = new SaveMasteryFeature(SavingThrow.Fortitude, "rogue-resilience", "Rogue Resilience", 9) },
+            new LeveledFeature { Level = 9, Feature = Named(new DebilitatingStrikeFeature(), "debilitating-strike", "Debilitating Strike", 9,
+                "When your Strike hits an off-guard creature and deals damage, make it Enfeebled 1 or cut its Speeds by 10 feet until the end of your next turn.") },
         };
 
         // Weapon Tricks (L5): simple/martial/unarmed Trained → Expert (see class doc for the
@@ -323,6 +345,10 @@ public static class PresetClasses
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.SimpleWeapon, NewProficiency = ProficiencyLevel.Expert },
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.MartialWeapon, NewProficiency = ProficiencyLevel.Expert },
             new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.UnarmedAttack, NewProficiency = ProficiencyLevel.Expert },
+            // Evasive Reflexes and Perception Mastery (L7), Rogue Resilience (L9).
+            new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.Reflex, NewProficiency = ProficiencyLevel.Master },
+            new ProficiencyProgression { Level = 7, Target = ProficiencyTarget.Perception, NewProficiency = ProficiencyLevel.Master },
+            new ProficiencyProgression { Level = 9, Target = ProficiencyTarget.Fortitude, NewProficiency = ProficiencyLevel.Expert },
         };
 
         rogue.Subclasses = new List<SubclassDefinition> { BuildThiefSubclass() };
@@ -496,12 +522,16 @@ public static class PresetClasses
         cleric.ClassFeatures = new List<LeveledFeature>
         {
             new LeveledFeature { Level = 1, Feature = BuildHealingFont() },
+            new LeveledFeature { Level = 9, Feature = new SaveMasteryFeature(SavingThrow.Will, "resolute-faith", "Resolute Faith", 9) },
         };
 
         // Deity's favored weapon is Trained from L1 (cleric.json attacks.other rank 1).
         cleric.ProficiencyProgressions = new List<ProficiencyProgression>
         {
             new ProficiencyProgression { Level = 1, Target = ProficiencyTarget.FavoredWeapon, NewProficiency = ProficiencyLevel.Trained },
+            // Perception Expertise (L5) and Resolute Faith (L9).
+            new ProficiencyProgression { Level = 5, Target = ProficiencyTarget.Perception, NewProficiency = ProficiencyLevel.Expert },
+            new ProficiencyProgression { Level = 9, Target = ProficiencyTarget.Will, NewProficiency = ProficiencyLevel.Master },
         };
 
         cleric.Subclasses = new List<SubclassDefinition> { BuildWarpriestSubclass() };

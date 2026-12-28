@@ -103,6 +103,13 @@ public sealed record SkillEntryView
     /// in the executor from the exact gate that failed. Empty when castable, or when the cause
     /// isn't determinable — the tooltip then adds nothing.</summary>
     public string UnavailableReason { get; init; } = "";
+    /// <summary>True when pressing the entry lists its options instead of using it.</summary>
+    public bool HasOptions { get; init; }
+    /// <summary>The entry this one is an option of, or empty.</summary>
+    public string OptionOf { get; init; } = "";
+    /// <summary>The spell an option stands for, or empty; it gives the row its icon.</summary>
+    public string SpellId { get; init; } = "";
+    public Ungilded.Data.ActionDetail? Card { get; init; }
 }
 
 /// <summary>

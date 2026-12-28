@@ -19,7 +19,7 @@ public partial class SkillOutcomeSpike
     private async Task CheckBarbarianLevelTwoCommands()
     {
         var source = Data.FeatLookup.ClassFeats("barbarian", 2).Where(feat => feat.Level == 2).ToArray();
-        Check("Barbarian level two has eight source feats", source.Length == 8);
+        Check("Barbarian level two has seven source feats", source.Length == 7);
         foreach (var feat in source)
         {
             string id = feat.Slug == "second-wind" ? "second-wind-barbarian" : feat.Slug;

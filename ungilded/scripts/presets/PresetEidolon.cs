@@ -37,7 +37,7 @@ public static partial class PresetCharacters
             MainHand = EidolonAttack("Stone fist", 8, DamageType.Bludgeoning),
             Armor = new ArmorDefinition { ItemName = "Stone hide", Category = ArmorCategory.Unarmored, ACBonus = 2, DexCap = 3 },
         });
-        result.Features.GrantFeature(new EidolonFeature());
+        result.Features.GrantFeature(new EidolonFeature(summoner));
         foreach (var skill in Enum.GetValues<Skill>()) result.Skills.SetProficiency(skill, summoner.Skills.GetProficiency(skill));
         if (RosterFeats.Has(summoner, "alacritous-action")) result.Stats.BaseSpeedInFeet += AlacritousFeet;
         if (RosterFeats.Has(summoner, "eidolons-retort"))

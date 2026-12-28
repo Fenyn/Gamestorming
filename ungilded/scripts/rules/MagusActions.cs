@@ -17,29 +17,39 @@ internal static class MagusActions
 
     private static int Rank(ICharacter actor) => (actor.StatProvider.Level + 1) / 2;
 
-    /// <summary>The damage Ignition adds to a Spellstrike: its melee d6s, one more each rank.</summary>
-    internal static DiceFormula IgnitionDamage(ICharacter actor) => new(Rank(actor) + 1, 6, 0);
+    /// <summary>The spell <paramref name="option"/> names, or the first one a Spellstrike could carry.</summary>
+    internal static SpellstrikeSpells.Choice? ChosenSpell(ICharacter actor, string? option)
+        => SpellstrikeSpells.Available(actor).FirstOrDefault(spell => option == null || spell.Key == option);
 
-    /// <summary>One melee Strike that carries Ignition. Both attacks count toward the penalty after the Spellstrike.</summary>
-    internal static async Task<ActionExecutionResult> Spellstrike(ICharacter actor, ICharacter target, BaseAction action)
+    internal static bool CanSpellstrike(ICharacter actor, ICharacter? target, string? option)
+        => ChosenSpell(actor, option) is { } spell && new SpellstrikeAction { Spell = spell }.CanPerform(actor, target);
+
+    /// <summary>Core casts the chosen spell into the Strike and pays the actions and the slot.</summary>
+    internal static async Task<ActionExecutionResult> Spellstrike(EncounterRuntime runtime, ICharacter actor, ICharacter target, ClassAction action)
     {
+        if (ChosenSpell(actor, action.Option) is not { } spell) return ActionExecutionResult.Rejected;
+        var result = await new SpellstrikeAction { Spell = spell, Source = action, Runtime = runtime }.ExecuteWithResultAsync(actor, target);
+        if (result == ActionExecutionResult.Rejected) return result;
         var state = WayfarerFeature.State(actor);
-        state.SpellstrikeReady = false; state.Spellstriking = true; state.SpellCastThisTurn = true; state.SpellTypes = [DamageType.Fire];
-        void Burn(StrikeContext strike)
-        {
-            if (strike.Degree == DegreeOfSuccess.CriticalSuccess && strike.Defender?.Health?.IsDead == false)
-                strike.Defender.Conditions?.ApplyPersistentDamage(new DiceFormula(Rank(actor), 6, 0), DamageType.Fire, actor);
-        }
-        try { return await StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteStrike(actor, target, action, onHit: Burn, onComplete: done)); }
-        finally { state.Spellstriking = false; actor.Combat.IncrementAttackCount(); }
+        state.SpellstrikeReady = false; state.SpellCastThisTurn = true;
+        state.SpellTypes = spell.Damage(actor) is { NumberOfDice: > 0 } ? [spell.DamageType] : [];
+        return result;
     }
 
-    internal static async Task<ActionExecutionResult> DimensionalAssault(EncounterRuntime runtime, ICharacter actor, ICharacter target, BaseAction action)
+    internal static async Task<ActionExecutionResult> DimensionalAssault(EncounterRuntime runtime, ICharacter actor, ICharacter target, BaseAction action,
+        PF2e.Vector2Int landing)
     {
-        if (Landing(runtime, actor, target) is not { } landing) return ActionExecutionResult.Disrupted;
         runtime.MovementPolicy.Grid.MoveCreature(actor, landing);
         Recharge(actor);
         return await StrikeExecution.ResolveAsync(done => StrikeResolver.ExecuteStrike(actor, target, action, onComplete: done));
+    }
+
+    /// <summary>The square Dimensional Assault lands on: the player's pick, or the nearest one for everyone else.</summary>
+    internal static async Task<PF2e.Vector2Int?> PickLanding(EncounterRuntime runtime, ICharacter actor, ICharacter target)
+    {
+        var squares = Landings(runtime, actor, target);
+        if (squares.Count == 0) return null;
+        return squares.Count == 1 || !runtime.Choices.AnswersDestination ? squares[0] : await runtime.Choices.RequestDestination(actor, target, squares);
     }
 
     /// <summary>A conflux spell of one or more actions recharges Spellstrike.</summary>
@@ -51,9 +61,13 @@ internal static class MagusActions
 
     /// <summary>The nearest free square in reach of <paramref name="target"/> that Dimensional Assault can take the actor to, or null.</summary>
     internal static PF2e.Vector2Int? Landing(EncounterRuntime? runtime, ICharacter actor, ICharacter target)
+        => Landings(runtime, actor, target) is { Count: > 0 } squares ? squares[0] : null;
+
+    /// <summary>Every free square in reach of <paramref name="target"/> that Dimensional Assault can take the actor to, nearest first.</summary>
+    private static List<PF2e.Vector2Int> Landings(EncounterRuntime? runtime, ICharacter actor, ICharacter target)
     {
         var grid = runtime?.MovementPolicy.Grid;
-        if (grid == null || target == null) return null;
+        if (grid == null || target == null) return new();
         int speed = Ungilded.Combat.MovementActions.SpeedInTiles(actor), range = Rank(actor) >= FullSpeedRank ? speed : speed / 2;
         var origin = actor.GridPosition;
         int Distance(PF2e.Vector2Int square) => AreaCalculator.GetPF2eDistance(origin, actor.TileWidth, square, actor.TileWidth);
@@ -63,21 +77,13 @@ internal static class MagusActions
                 squares.Add(target.GridPosition + new PF2e.Vector2Int(dx, dy));
         return squares.Where(square => Distance(square) <= range && grid.CanCreatureFit(square, actor.TileWidth, ignore: actor)
                 && runtime!.Spatial.HasLineOfEffect?.Invoke(origin, square) != false)
-            .OrderBy(Distance).Select(square => (PF2e.Vector2Int?)square).FirstOrDefault();
+            .Distinct().OrderBy(Distance).ToList();
     }
 
     /// <summary>Enter the stance. After a spell this turn, its damage may take a type that spell could deal.</summary>
-    internal static async Task<ActionExecutionResult> ArcaneCascade(EncounterRuntime runtime, ICharacter actor)
+    internal static ActionExecutionResult ArcaneCascade(EncounterRuntime runtime, ICharacter actor, string? option)
     {
-        var state = WayfarerFeature.State(actor);
-        var types = CascadeTypes(actor);
-        var chosen = DamageType.Force;
-        if (types.Count > 1)
-        {
-            string pick = await runtime.Choices.RequestOption(actor, "Arcane Cascade damage", types.Select(type => type.ToString()).ToList());
-            chosen = types.FirstOrDefault(type => type.ToString() == pick, DamageType.Force);
-        }
-        state.CascadeDamage = chosen;
+        WayfarerFeature.State(actor).CascadeDamage = CascadeTypes(actor).FirstOrDefault(type => type.ToString() == option, DamageType.Force);
         return StanceRules.EnterStance(runtime, actor, ArcaneCascadeFeature.StanceId) ? ActionExecutionResult.Completed : ActionExecutionResult.Disrupted;
     }
 

@@ -22,6 +22,7 @@ public partial class ActionBar
         Resized += Redock;
         VisibilityChanged += Redock;
         Redock();
+        WireColumn();
         if (DockCard == null) return;
         DockCard.Resized += Redock;
         DockCard.VisibilityChanged += Redock;
@@ -45,6 +46,7 @@ public partial class ActionBar
         // Whole pixels, so the pixel font lands on the screen grid and stays crisp.
         _stack.Position = new Vector2(bottomLeft.X, bottomLeft.Y - size.Y).Round();
         PlaceAimPanel();
+        QueueColumn();
     }
 
     /// <summary>FFT style: the menu closes while the player picks a tile or a target, and opens

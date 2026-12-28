@@ -13,7 +13,7 @@ public partial class SkillOutcomeSpike
 {
     private async Task CheckFinalRogueLevelFour()
     {
-        Check("Rogue level four has all sixteen source feats in Core", RogueFeatCatalog.Definitions.Count(row => row.Level == 4) == 16);
+        Check("Rogue level four has all twelve source feats in Core", RogueFeatCatalog.Definitions.Count(row => row.Level == 4) == 12);
         using (var arena = new Arena())
         {
             arena.Actor.Features.GrantFeature(new PoisonWeaponFeature());

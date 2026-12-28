@@ -30,13 +30,16 @@ internal static partial class WayfarerClasses
     {
         DefinitionId = id, ClassName = name, Description = $"{name} adventurer.",
         HitPointsPerLevel = hp, KeyAbility = key,
-        PerceptionProficiency = (ProficiencyLevel)p[0],
-        FortitudeProficiency = (ProficiencyLevel)p[1], ReflexProficiency = (ProficiencyLevel)p[2], WillProficiency = (ProficiencyLevel)p[3],
+        PerceptionProficiency = Rank(p[0]),
+        FortitudeProficiency = Rank(p[1]), ReflexProficiency = Rank(p[2]), WillProficiency = Rank(p[3]),
         SimpleWeaponProficiency = ProficiencyLevel.Trained, UnarmedAttackProficiency = ProficiencyLevel.Trained,
-        MartialWeaponProficiency = (ProficiencyLevel)p[4],
-        UnarmoredProficiency = (ProficiencyLevel)p[5], LightArmorProficiency = (ProficiencyLevel)p[6],
-        MediumArmorProficiency = (ProficiencyLevel)p[7], HeavyArmorProficiency = (ProficiencyLevel)p[8],
-        SpellProficiency = (ProficiencyLevel)p[9], ClassDCProficiency = ProficiencyLevel.Trained,
+        MartialWeaponProficiency = Rank(p[4]),
+        UnarmoredProficiency = Rank(p[5]), LightArmorProficiency = Rank(p[6]),
+        MediumArmorProficiency = Rank(p[7]), HeavyArmorProficiency = Rank(p[8]),
+        SpellProficiency = Rank(p[9]), ClassDCProficiency = ProficiencyLevel.Trained,
         AutoTrainedSkills = new(skills), AdditionalSkillChoices = extra,
     };
+
+    /// <summary>The packs number the ranks 0 to 4. Core counts each rank as its bonus, 0 to 8.</summary>
+    private static ProficiencyLevel Rank(int pack) => (ProficiencyLevel)(2 * pack);
 }

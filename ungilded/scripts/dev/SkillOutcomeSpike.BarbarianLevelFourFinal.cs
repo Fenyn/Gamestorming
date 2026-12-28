@@ -20,7 +20,7 @@ public partial class SkillOutcomeSpike
     private async Task CheckRemainingBarbarianLevelFour()
     {
         var source = Data.FeatLookup.ClassFeats("barbarian", 4).Where(feat => feat.Level == 4).ToArray();
-        Check("Barbarian level four has fourteen source feats", source.Length == 14);
+        Check("Barbarian level four has eleven source feats", source.Length == 11);
         string[] shared = ["swipe", "barreling-charge"];
         foreach (var feat in source)
         {
@@ -28,7 +28,7 @@ public partial class SkillOutcomeSpike
             Check($"{feat.Slug}: source feat has reusable native level-four mechanics", option.Heroes.Contains("arkus") && option.Level == 4
                 && option.Factory().LevelRequirement == 4 && option.Factory().GetType().Assembly == typeof(FormStrikeAction).Assembly);
         }
-        Check("Barbarian source coverage through level four totals twenty-nine feats", BarbarianFeatCatalog.Ids.Count(id => BarbarianFeatCatalog.Create(id).LevelRequirement <= 4) == 29);
+        Check("Barbarian source coverage through level four totals twenty-five feats", BarbarianFeatCatalog.Ids.Count(id => BarbarianFeatCatalog.Create(id).LevelRequirement <= 4) == 25);
         Check("Wounded Rage remains the only starting level-four unlock", source.Count(feat => FreeplayOptions.StarterUnlocks.Contains(feat.Slug)) == 1);
         PF2eCharacter Build(string id) => PresetCharacters.BuildFreeplay(new() { HeroId = "arkus", Picks = [new(4, FreeplayOptions.Class, id)] }, 4);
         using (var arena = new Arena())

@@ -15,8 +15,8 @@ public static class FreeplayPickRepair
     public static void Repair(FreeplayProgress progress)
     {
         var known = FreeplayOptions.All.Select(o => o.Id).ToHashSet();
-        progress.Unlocked.RemoveWhere(id => !known.Contains(id));
-        foreach (var build in progress.Builds.Values) Repair(build, known);
+        progress.Unlocked.RemoveWhere(id => !FreeplayUnlocks.Known.Contains(id));
+        foreach (var build in progress.Builds.Values.Concat(progress.Commitments.Values.Select(c => c.Build))) Repair(build, known);
         foreach (var build in progress.Run?.Party ?? new List<FreeplayBuild>()) Repair(build, known);
     }
 

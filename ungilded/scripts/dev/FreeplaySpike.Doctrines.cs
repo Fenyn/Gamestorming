@@ -15,13 +15,17 @@ public partial class FreeplaySpike
         Check("Old Cleric saves retain Warpriest doctrine", legacy.Doctrine == "warpriest"
             && PresetCharacters.BuildFreeplay(legacy, 1).Features.ActiveFeatures.OfType<ShieldBlockFeature>().Count() == 1);
         var warpriest = new FreeplayBuild { HeroId = "tharr", Doctrine = "warpriest", Picks =
-            [new(1, FreeplayOptions.Class, "healing-hands"), new(2, FreeplayOptions.Class, "warpriests-armor")] };
+            [new(2, FreeplayOptions.Class, "warpriests-armor")] };
         var armored = PresetCharacters.BuildFreeplay(warpriest, 2);
         Check("Warpriest's Armor unlocks heavy armor at level two", FreeplayOptions.Find("warpriests-armor").Level == 2
             && !FreeplayOptions.StarterUnlocks.Contains("warpriests-armor")
             && FreeplayEquipment.ArmorProficiency(armored, ArmorCategory.Heavy) == ProficiencyLevel.Trained);
         var cloistered = FreeplayDoctrines.Change(warpriest, "cloistered-cleric", "truth", 3);
-        Check("Doctrine switching preserves compatible feats and removes Warpriest-only feats", cloistered.Picks.Any(p => p.Option == "healing-hands")
+        var trained = new FreeplayBuild { HeroId = "tharr", Doctrine = "warpriest", Picks =
+            [new(2, FreeplayOptions.Class, "healing-hands"), new(4, FreeplayOptions.Class, "warpriests-armor")] };
+        var retrained = FreeplayDoctrines.Change(trained, "cloistered-cleric", "truth", 4);
+        Check("Doctrine switching preserves compatible feats and removes Warpriest-only feats", retrained.Picks.Any(p => p.Option == "healing-hands")
+            && retrained.Picks.All(p => p.Option != "warpriests-armor")
             && cloistered.Picks.All(p => p.Option != "warpriests-armor") && cloistered.Armor == "");
         var copied = cloistered.Copy(); var saved = JsonSerializer.Deserialize<FreeplayBuild>(JsonSerializer.Serialize(copied))!;
         var cloth = PresetCharacters.BuildFreeplay(saved, 3);

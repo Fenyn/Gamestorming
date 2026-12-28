@@ -10,19 +10,18 @@ public partial class FreeplayDirector
 {
     public void ShowEmblazon(string heroId)
     {
-        var progress = Session.Progress; bool inRun = progress.Run != null; var build = progress.PreviewBuild(heroId);
-        var actor = inRun ? Session.Heroes.FirstOrDefault(h => h.Id == heroId) : PresetCharacters.BuildFreeplay(build, progress.StartingLevel);
+        if (Session.Progress.Run == null) return;
+        var build = Session.Progress.PreviewBuild(heroId);
+        var actor = Session.Heroes.FirstOrDefault(h => h.Id == heroId);
         if (actor == null || !FreeplayEmblazon.HasFeat(actor)) return;
         CampDetail(actor.Name, "Emblazon Armament"); _assembly.Stage.Focus(heroId);
-        SetCampBack(() => { if (inRun) ShowRun(); else ShowCharacterFeats(heroId); }, inRun ? "Back to run" : "Back to loadout");
+        SetCampBack(ShowRun, "Back to run");
         var choices = FreeplayEmblazon.Choices(actor).ToArray(); var group = new ButtonGroup();
-        if (!inRun) _assembly.AddChoice(_assembly.Left, "None", "", build.Emblazon == "" ? "Assigned" : "", build.Emblazon == "", group,
-            () => Guard(() => Preview("")));
         foreach (var choice in choices)
             _assembly.AddChoice(_assembly.Left, choice.Item.ItemName, RosterFeats.Name(choice.Slot),
                 EmblazonArmamentRules.IsReligiousSymbol(choice.Item) ? "Emblazoned" : "", choice.Slot == build.Emblazon, group,
                 () => Guard(() => Preview(choice.Slot)));
-        Preview(choices.Any(choice => choice.Slot == build.Emblazon) ? build.Emblazon : inRun ? choices.FirstOrDefault().Slot ?? "" : "");
+        Preview(choices.Any(choice => choice.Slot == build.Emblazon) ? build.Emblazon : choices.FirstOrDefault().Slot ?? "");
 
         void Preview(string slot)
         {
@@ -35,14 +34,9 @@ public partial class FreeplayDirector
                 if (item.Emblazon is { } mark)
                     CampFields(_assembly.Right, new DetailFieldValue("Symbol", mark.DeityId), new DetailFieldValue("Remaining", $"{mark.RemainingSeconds / 86400:0.#} days"));
             }
-            bool busy = inRun && (Session.Run.Defeated || Session.Run.Drafts.Count > 0 || Session.Run.Current != null && !Session.Run.CurrentResolved);
-            Button(_assembly.Right, inRun ? "Emblazon · 10 min" : slot == build.Emblazon ? "Assigned" : "Assign armament", () =>
-            {
-                if (inRun) { Session.EmblazonArmament(heroId, slot); Save(); ShowRun(); return; }
-                if (progress.Run != null || !progress.Heroes.Contains(heroId)) return;
-                var replacement = build.Copy(); replacement.Emblazon = slot; progress.Builds[heroId] = replacement;
-                Session.PrepareBuilds(); Save(); ShowCharacterFeats(heroId);
-            }, disabled: busy || inRun && item == null || !inRun && (slot == build.Emblazon || !progress.Heroes.Contains(heroId)));
+            bool busy = Session.Run.Defeated || Session.Run.Drafts.Count > 0 || Session.Run.Current != null && !Session.Run.CurrentResolved;
+            Button(_assembly.Right, "Emblazon · 10 min", () => { Session.EmblazonArmament(heroId, slot); Save(); ShowRun(); },
+                disabled: busy || item == null);
         }
     }
 }

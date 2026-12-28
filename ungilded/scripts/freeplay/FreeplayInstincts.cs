@@ -19,6 +19,8 @@ public static class FreeplayInstincts
             : $"{w.ItemName}: {w.DamageDice} {w.DamageType.ToString().ToLowerInvariant()}"
             + (w.Traits == null ? "" : " (" + string.Join(", ", w.Traits.Traits.Select(t => t.TraitId)) + ")"))),
         DragonInstinctFeature dragon => $"{RosterFeats.Name(dragon.Tradition)}; {dragon.DragonDamageType.ToString().ToLowerInvariant()} breath and Rage damage.",
+        GiantInstinctFeature => $"From level 9, Rage resists bludgeoning and {choice} damage.",
+        SuperstitionInstinctFeature => $"From level 9, Rage resists damage from {choice.Replace("-", " and ")} spells.",
         _ => ""
     };
     public static string Choice(string instinct, string choice)
@@ -35,6 +37,8 @@ public static class FreeplayInstincts
         definition.ClassFeatures.RemoveAll(f => f.Feature is FuryInstinctFeature);
         definition.ClassFeatures.Add(new LeveledFeature { Level = 1,
             Feature = BarbarianInstinctCatalog.Create(build.Instinct, Choice(build.Instinct, build.InstinctChoice)) });
+        definition.ClassFeatures.Single(f => f.Feature is RagingResistanceFeature).Feature
+            = new RagingResistanceFeature(Choice(build.Instinct, build.InstinctChoice));
         return definition;
     }
     public static string Description(string instinct) => instinct switch

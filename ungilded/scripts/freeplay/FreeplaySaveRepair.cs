@@ -35,7 +35,8 @@ public static class FreeplaySaveRepair
         progress.Party.RemoveAll(id => !Plays(id));
         foreach (string id in progress.Heroes.Where(id => !progress.Party.Contains(id)).ToList())
             if (progress.Party.Count < PartySize) progress.Party.Add(id);
-        foreach (var build in progress.Builds.Values) Repair(build);
+        foreach (string id in progress.Commitments.Keys.Where(id => !Plays(id)).ToList()) progress.Commitments.Remove(id);
+        foreach (var build in progress.Builds.Values.Concat(progress.Commitments.Values.Select(c => c.Build))) Repair(build);
 
         // A run cannot go on without one of its heroes.
         if (progress.Run?.Party.Any(build => !Plays(build.HeroId)) == true) progress.Run = null;

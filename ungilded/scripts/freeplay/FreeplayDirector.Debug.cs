@@ -43,7 +43,7 @@ public partial class FreeplayDirector
                     progress.Bank(Math.Min(amount, int.MaxValue - progress.Experience), 0, StartingLevelXp, MaximumLevel); break;
                 case FreeplayDebugCommand.SetStartingLevel: progress.StartingLevel = Math.Clamp(amount, 1, MaximumLevel); break;
                 case FreeplayDebugCommand.UnlockHeroes: progress.Heroes.UnionWith(FreeplayRoster.All.Select(hero => hero.Id)); break;
-                case FreeplayDebugCommand.UnlockOptions: progress.Unlocked.UnionWith(FreeplayOptions.All.Select(option => option.Id)); break;
+                case FreeplayDebugCommand.UnlockOptions: progress.Unlocked.UnionWith(FreeplayUnlocks.Known); break;
                 case FreeplayDebugCommand.UnlockBlueprints:
                     progress.Blueprints.UnionWith(FreeplayEquipment.Blueprints.Select(item => item.Id));
                     progress.ArmorBlueprints.UnionWith(FreeplayEquipment.ArmorBlueprints.Select(item => item.Id)); break;
@@ -62,7 +62,6 @@ public partial class FreeplayDirector
                     ReplaceDebugProgress(new FreeplaySave(DebugBackupPath).Load()); break;
                 default: return "Unknown debug command.";
             }
-            if (Session.Progress.Run == null) Session.PrepareBuilds();
             Save();
             if (Session.Progress.Run == null) ShowCamp(); else ShowRun();
             return command switch
@@ -87,16 +86,11 @@ public partial class FreeplayDirector
         // Construct and validate before replacing the running session. Never dispose the old session
         // first: a malformed backup must not strand the director with a disposed exploration runtime.
         var replacement = new FreeplaySession(progress, Session.Rules);
-        try
-        {
-            if (progress.Run == null) replacement.PrepareBuilds();
-            _save.Write(progress);
-        }
+        try { _save.Write(progress); }
         catch { replacement.Dispose(); throw; }
         CloseField();
         Session.Dispose();
         Session = replacement;
-        _selectedHero = "player";
         _campBack = null;
     }
 }

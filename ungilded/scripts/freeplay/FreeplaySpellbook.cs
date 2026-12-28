@@ -34,13 +34,17 @@ public static partial class FreeplaySpellbook
         string spell = id.Split("-rank-")[0];
         PresetSpells.EnsureRegistered();
         return PF2e.Spellcasting.Catalog.SpellCatalog.Has(spell) || PresetSpells.Get(spell) != null || UtilityIds.Contains(spell)
-            || SpellDatabase.Instance.Spells.Any(known => known.SpellId == spell);
+            || spell is Ungilded.Rules.ShatterMind.Id or Ungilded.Rules.ShatterMind.Amped || SpellDatabase.Instance.Spells.Any(known => known.SpellId == spell);
     }
 
     /// <summary>The catalog and the spells the hero's god grants.</summary>
     private static List<SpellCastAction> Catalog(PF2eCharacter hero)
     {
         var catalog = Catalog();
+        if (RosterFeats.LessonSpell(hero) is { } taught && PF2e.Spellcasting.Catalog.SpellCatalog.TryCreate(taught, out var lesson))
+            return catalog.Append(lesson).DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
+        if (Ungilded.Rules.StudiousSpells.Book(hero).ToList() is { Count: > 0 } studied)
+            return catalog.Concat(studied).DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
         if (hero.BuildChoices?.Deity is not { } god) return catalog;
         return catalog.Concat(god.GrantedSpells.Select(grant => grant.Spell).OfType<SpellCastAction>()).DistinctBy(BaseId)
             .OrderBy(s => s.ActionName).ToList();
@@ -89,7 +93,7 @@ public static partial class FreeplaySpellbook
             foreach (var spell in pool.Where(s => !s.Spell.IsCantrip && s.Spell.SpellLevel <= rank && !WayfarerCasting.IsGiftId(hero, s.SpellId)))
             {
                 var assigned = Assigned(hero, rank);
-                if (assigned.Count >= casting.GetMaxSlots(rank)) break;
+                if (assigned.Count >= casting.GetMaxSlots(rank) + WayfarerCasting.ExtraKnown(hero, rank)) break;
                 if (assigned.Any(s => BaseId(s) == spell.SpellId)) continue;
                 var learned = WayfarerCasting.Ranked(spell, rank);
                 casting.LearnSpell(learned); casting.LeveledSpells.Add(learned);
@@ -143,7 +147,7 @@ public static partial class FreeplaySpellbook
     }
 
     private static bool OnSpellList(PF2eCharacter hero, SpellCastAction spell, int rank)
-        => spell.Spell.Traditions.Contains(hero.Spellcasting.PrimaryTradition) || hero.BuildChoices?.Deity?.GrantedSpells
+        => spell.Spell.Traditions.Contains(hero.Spellcasting.PrimaryTradition) || RosterFeats.LessonSpell(hero) == spell.SpellId || hero.BuildChoices?.Deity?.GrantedSpells
             .Any(grant => grant.SpellRank <= rank && BaseId(grant.Spell) == spell.SpellId) == true;
 
     public static bool CanAssign(PF2eCharacter hero, int rank, int slot, string id)

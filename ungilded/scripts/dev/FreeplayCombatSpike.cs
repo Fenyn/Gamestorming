@@ -150,7 +150,7 @@ public partial class FreeplayCombatSpike : SpikeBase
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Check("abandon mid-fight ends the run on the party screen", session.Progress.Run == null
-            && director.GetNode<Control>("%SquadAssembly").Visible && !menu.IsOpen && !GetTree().Paused);
+            && director.GetNode<Control>("%PartySetup").Visible && !menu.IsOpen && !GetTree().Paused);
         Check("abandon mid-fight stops the encounter and withdraws the menu entry",
             director.ActiveCombat!.ProcessMode == ProcessModeEnum.Disabled && menu.AbandonRun == null);
         Check("abandon mid-fight keeps banked points", session.Progress.Points == points);

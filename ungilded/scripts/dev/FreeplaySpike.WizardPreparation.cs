@@ -130,13 +130,6 @@ public partial class FreeplaySpike
         var screen = FreeplayScene.Instantiate<FreeplayDirector>();
         screen.SavePath = SavePath; AddChild(screen);
         await WaitSeconds(1);
-        screen.ShowWizardSchool("fenwick"); await WaitSeconds(.5f);
-        SaveViewportCapture(directory.PathJoin("freeplay_wizard_school.png"), new(1600, 900));
-        screen.ShowWizardThesis("fenwick"); await WaitSeconds(.5f);
-        SaveViewportCapture(directory.PathJoin("freeplay_wizard_thesis.png"), new(1600, 900));
-        screen.ShowSpellbook("fenwick"); await WaitSeconds(.5f);
-        screen.ShowCampWizardBook("fenwick"); await WaitSeconds(.5f);
-        SaveViewportCapture(directory.PathJoin("freeplay_camp_wizard_book.png"), new(1600, 900));
         screen.Embark(); await WaitSeconds(.5f);
         screen.ShowPreparation("fenwick"); await WaitSeconds(.5f);
         SaveViewportCapture(directory.PathJoin("freeplay_preparation.png"), new(1600, 900));

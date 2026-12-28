@@ -28,7 +28,7 @@ public partial class FreeplaySpike
         var all = PresetCharacters.BuildFreeplay(saved, 6);
         Check("Repeated Domain Initiate selections survive JSON and grant four spells with a three-point pool", all.Features.ActiveFeatures.OfType<DomainInitiateFeature>().Count() == 4
             && all.Spellcasting.LeveledSpells.Count(s => s.Spell.IsFocusSpell) == 4 && all.Spellcasting.MaxFocusPoints == 3);
-        var progress = new FreeplayProgress { StartingLevel = 2, Party = ["tharr", "player", "arkus", "elara"] };
+        var progress = new FreeplayProgress { RespecAllowed = true, StartingLevel = 2, Party = ["tharr", "player", "arkus", "elara"] };
         var session = new FreeplaySession(progress, Rules); session.Start(9553); session.Run.Drafts.Clear();
         session.Run.Drafts.Add(new() { HeroId = "tharr", Level = 2, Slot = FreeplayOptions.Class, Options = ["domain-initiate-healing"] });
         Check("A locked domain can be selected from a run draft", session.Choose("domain-initiate-healing")

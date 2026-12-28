@@ -28,7 +28,7 @@ public static partial class FreeplayOptions
     {
         "sudden-charge", "nimble-dodge", "reactive-shield-fighter", "raging-intimidation", "tumble-behind-swashbuckler",
         "cantrip-expansion", "reach-spell", "healing-hands", "shake-it-off", "wounded-rage", "reactive-strike-barbarian",
-    };
+    }.Concat(ClassChoices.FeatureIds).Concat(ClassChoices.Lessons).ToHashSet();
     public static FreeplayOption Find(string id) => All.First(f => f.Id == id);
 
     private static List<FreeplayOption> Create()
@@ -156,6 +156,12 @@ public static partial class FreeplayOptions
         result.Add(new("battle-medicine", Skill, [], 1, PresetClasses.BuildBattleMedicine));
         result.Add(new("cat-fall", Skill, [], 1, () => MarkSkill(new CatFallFeature(), "cat-fall", "Cat Fall",
             "Treat falls as 10 feet shorter, or 25 feet with expert Acrobatics and 50 feet with master Acrobatics. Legendary Acrobatics prevents fall damage.")));
+        result.Add(new("powerful-leap", Skill, [], 2, () =>
+        {
+            var feat = MarkSkill(new PowerfulLeapFeature(), "powerful-leap", "Powerful Leap",
+                "Leap 5 feet farther, and jump 5 feet up with a vertical Leap.");
+            feat.LevelRequirement = 2; return feat;
+        }));
         result.Add(new("intimidating-glare", Skill, [], 1, Ungilded.Content.PrologueOrigins.IntimidatingGlare));
         result.Add(new("intimidating-prowess", Skill, [], 2, Ungilded.Content.PrologueOrigins.IntimidatingProwess));
         result.Add(new("toughness", General, [], 1, () => Named(new ToughnessFeature(), "toughness", "Toughness", "Maximum HP increases by your level. Recovery checks have a DC 1 lower.")));
@@ -169,6 +175,8 @@ public static partial class FreeplayOptions
         AddClericOptions(result);
         AddSorcererOptions(result);
         AddWizardOptions(result);
+        AddClassFeatureOptions(result);
+        AddLowLevelFeats(result);
         return result;
     }
 
@@ -206,12 +214,16 @@ public static partial class FreeplayOptions
     {
         string cls = FreeplayRoster.Find(heroId).Class;
         if (LevelOneClassFeat.Contains(cls)) yield return new(1, Class);
+        if (HasFeatureChoice(cls, 1)) yield return new(1, Feature);
         if (cls == "Rogue") yield return new(1, Skill);
         if (cls == "Barbarian" && instinct == "fury") yield return new(1, Fury);
         for (int n = 2; n <= level; n++)
         {
-            if (n % 2 == 0) { yield return new(n, Class); yield return new(n, Archetype); }
+            if (HasFeatureChoice(cls, n)) yield return new(n, Feature);
+            if (n % 2 == 0) yield return new(n, Class);
+            // Before the archetype: Medic Dedication needs Battle Medicine.
             if (n % 2 == 0 || cls == "Rogue") yield return new(n, Skill);
+            if (n % 2 == 0) yield return new(n, Archetype);
             if (n % 4 == 3) yield return new(n, General);
         }
     }
@@ -219,6 +231,7 @@ public static partial class FreeplayOptions
     public static List<FreeplayOption> Eligible(FreeplayBuild build, FreeplaySlot slot, PF2eCharacter hero,
         IReadOnlySet<string>? unlocked = null)
     {
+        hero = FreeplayFlexibility.Permanent(build, hero);
         if (slot.Kind == Fury && !hero.Features.ActiveFeatures.OfType<FuryInstinctFeature>().Any()) return [];
         var chosen = build.Picks.Where(p => p.Level <= slot.Level).Select(p => p.Option).ToHashSet();
         return Candidates(build, slot, unlocked, chosen).Where(o => !FreeplayDoctrines.Granted(hero, o) && !FreeplayWizardChassis.Granted(hero, o)
@@ -234,17 +247,21 @@ public static partial class FreeplayOptions
         IReadOnlySet<string>? unlocked, HashSet<string> chosen)
         => All.Where(option => MatchesSlot(option, slot)
             && (option.Heroes.Length == 0 || option.Heroes.Contains(build.HeroId))
+            && (slot.Kind != Class || ReachesLevel(option, build.HeroId, slot.Level))
             && (unlocked == null || unlocked.Contains(option.Id))
             && !chosen.Contains(option.Id)
-            && option.Factory().Category != FeatureCategory.ClassFeature);
+            && !(ClassChoices.Lessons.Contains(option.Id) && chosen.Overlaps(ClassChoices.Lessons))
+            && IsChoice(option));
+
+    /// <summary>A class feature is a choice only in its own kind of slot; elsewhere the class grants it.</summary>
+    private static bool IsChoice(FreeplayOption option) => option.Slot == Feature || option.Factory().Category != FeatureCategory.ClassFeature;
 
     public static IEnumerable<FreeplayOption> ForSlot(FreeplaySlot slot) => All.Where(option =>
-        MatchesSlot(option, slot)
-        && option.Factory().Category != FeatureCategory.ClassFeature);
+        MatchesSlot(option, slot) && IsChoice(option));
 
     private static bool MatchesSlot(FreeplayOption option, FreeplaySlot slot)
         => option.Slot == (slot.Kind == Fury ? Class : slot.Kind)
-            && option.Level <= (slot.Kind == Fury ? 1 : slot.Level);
+            && (slot.Kind == Feature ? option.Level == slot.Level : option.Level <= (slot.Kind == Fury ? 1 : slot.Level));
 
     private static bool Prerequisites(FreeplayOption o, PF2eCharacter hero, HashSet<string> chosen)
         => FreeplayOptionRequirements.Check(o, hero, chosen).All(r => r.Met);
@@ -252,6 +269,7 @@ public static partial class FreeplayOptions
     public static string[] Offer(FreeplayBuild build, FreeplaySlot slot, PF2eCharacter hero, int seed)
     {
         var candidates = Eligible(build, slot, hero);
+        if (slot.Kind == Feature) return candidates.Select(o => o.Id).ToArray();
         var random = new Random(seed);
         for (int i = candidates.Count - 1; i > 0; i--)
         { int j = random.Next(i + 1); (candidates[i], candidates[j]) = (candidates[j], candidates[i]); }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PF2e.Classes;
@@ -21,8 +22,10 @@ public static class FreeplayBloodlines
     /// <summary>The saved sub-choice when it belongs to the bloodline, otherwise its default.</summary>
     public static string Choice(string bloodline, string? choice) => new SorcererChoice(bloodline, choice).ChoiceId ?? "";
 
-    public static SorcererChoice ChoiceFor(FreeplayBuild build) => new(build.Bloodline, build.BloodlineChoice,
-        rank => build.Signatures.FirstOrDefault(s => s.Rank == rank)?.SpellId);
+    public static SorcererChoice ChoiceFor(FreeplayBuild build) => new(build.Bloodline, build.BloodlineChoice, Signatures(build));
+
+    /// <summary>The signature spell the player picked for each rank, or null.</summary>
+    public static Func<int, string?> Signatures(FreeplayBuild build) => rank => build.Signatures.FirstOrDefault(s => s.Rank == rank)?.SpellId;
 
     public static ClassDefinition Class(FreeplayBuild build, int level) => WayfarerClasses.Build("Sorcerer", level, ChoiceFor(build));
 

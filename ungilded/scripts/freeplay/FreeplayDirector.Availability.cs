@@ -32,17 +32,4 @@ public partial class FreeplayDirector
         var values = requirements.Distinct().ToArray();
         if (values.Length > 0) CampFields(parent, new(label, string.Join("\n", values)));
     }
-
-    private static string OptionContext(FreeplayOption option, FreeplayAccess access)
-        => $"Level {option.Level}" + (access.Owned ? "" : option.Boss != null
-            ? $" / {FreeplayAccess.BossName(option.Boss)} boss" : $" / {access.Cost} points");
-
-    private void CampFeatRequirements(Node parent, FreeplayOption option)
-    {
-        CampFields(parent, new("Feat slot", $"Level {option.Level}+"));
-        if (option.Heroes.Length > 0)
-            CampFields(parent, new("Classes", string.Join(", ", option.Heroes.Select(id => FreeplayRoster.Find(id).Class).Distinct())));
-        CampRequirements(parent, FreeplayOptionRequirements.Describe(option)
-            .Where(value => value != $"Level {option.Level}"));
-    }
 }

@@ -230,6 +230,13 @@ public partial class SquadAssembly : Control
         { unlocks.Hide(); journal.Hide(); }
     }
 
+    public override void _UnhandledInput(InputEvent input)
+    {
+        if (!IsDetail || !GetNode<Button>("%Back").IsVisibleInTree() || !input.IsActionPressed(Ungilded.UI.InputNames.UiCancel)) return;
+        GetViewport().SetInputAsHandled();
+        BackRequested?.Invoke();
+    }
+
     private static void ClearRows(Node node)
     {
         foreach (var child in node.GetChildren()) { node.RemoveChild(child); child.QueueFree(); }

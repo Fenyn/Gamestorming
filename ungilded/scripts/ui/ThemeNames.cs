@@ -13,6 +13,7 @@ public static class ThemeNames
     public const string Keycap = "Keycap";
     public const string ChipLabel = "ChipLabel";
     public const string HintLabel = "HintLabel";
+    public const string EmphasisLabel = "EmphasisLabel";
     public const string PipFilled = "PipFilled";
     public const string PipSpent = "PipSpent";
     public const string PipPreview = "PipPreview";
@@ -101,6 +102,14 @@ public static class ThemeNames
     public const string PartyValue = "PartyValue";
     public const string PartyValueUp = "PartyValueUp";
     public const string PartyValueDown = "PartyValueDown";
+
+    /// <summary>Freeplay setup screens, in the party menu theme.</summary>
+    public const string SetupText = "SetupText";
+    public const string SetupBody = "SetupBody";
+    public const string SetupSmall = "SetupSmall";
+    public const string SetupRows = "SetupRows";
+    public const string SetupGrid = "SetupGrid";
+    public const string SetupHeading = "SetupHeading";
 
     /// <summary>HP-bar variation for a remaining-HP ratio — same 0.5 / 0.25 thresholds as
     /// <see cref="UiColors.HpFillColor"/>.</summary>

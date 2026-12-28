@@ -34,7 +34,7 @@ public partial class FreeplaySpike
         var weapons = FreeplayEquipmentChoices.For(FreeplayRoster.Find("tharr"), FreeplayEquipmentSlot.Weapon, magicScholar, new());
         Check("Changing faith grants its basic weapon while enforcing the previous weapon's proficiency", weapons.Any(choice => choice.Id == "staff" && choice.CanEquip)
             && weapons.Any(choice => choice.Id == "scimitar" && !choice.CanEquip));
-        using var session = new FreeplaySession(new() { Run = new() { Level = 2, Party = [later.Copy()],
+        using var session = new FreeplaySession(new() { RespecAllowed = true, Run = new() { Level = 2, Party = [later.Copy()],
             Current = new(1, FreeplayNodeKind.Retraining, 0, "forest", ""), CurrentResolved = true } }, Rules);
         Check("Retraining can reconfigure an existing Splinter feat", session.Retrain("tharr", "splinter-faith", later)
             && session.Heroes.Single().Features.ActiveFeatures.OfType<SplinterFaithFeature>().Any());

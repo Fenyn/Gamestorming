@@ -34,7 +34,7 @@ public static partial class PresetCharacters
             "Sorcerer" => FreeplayBloodlines.Class(build, level),
             "Cleric" => PresetClasses.BuildCleric().ResolveSubclass(FreeplayDoctrines.Subclass(build)),
             "Wizard" => FreeplayWizardChassis.Class(build, level),
-            _ => WayfarerClasses.Build(h.Class, level),
+            _ => WayfarerClasses.Build(h.Class, level, signature: FreeplayBloodlines.Signatures(build)),
         };
         string weaponId = string.IsNullOrEmpty(build.Weapon) ? deity != null ? FreeplayFaith.StarterWeapon(build) : h.Weapon : build.Weapon;
         var weapon = h.Class == "Monk" && weaponId == "fist" ? WayfarerClasses.PowerfulFist() : FindWeapon(weaponId);
@@ -86,18 +86,35 @@ public static partial class PresetCharacters
         // Replay choices at their original level so prerequisites cannot borrow future increases.
         for (int n = 1; n <= level; n++)
         {
-            if (n > 1) LevelUpApplicator.ApplyLevelUp(c, n - 1, n);
+            if (n > 1) LevelUpApplicator.ApplyLevelUp(c, n - 1, n, FreeplayAdvances.Choices(build, n, c));
             c.Features.ResolveAndGrantFeatures();
+            if (!build.Picks.Any(p => p.Level == n && p.Slot == FreeplayOptions.Feature) && FreeplayOptions.DefaultFeature(h.Id, n) is { } standing)
+            {
+                c.Features.AddChosenFeat(new LeveledFeature { Level = n, Feature = standing });
+                c.Features.ResolveAndGrantFeatures();
+            }
             foreach (var pick in build.Picks.Where(p => p.Level == n))
             {
                 var option = FreeplayOptions.Find(pick.Option);
                 var earlier = build.Copy(); earlier.Picks = build.Picks.TakeWhile(p => p != pick).ToList();
-                if (!FreeplayOptions.Eligible(earlier, new(n, pick.Slot), c).Any(o => o.Id == option.Id)) continue;
+                if (!FreeplayOptions.Eligible(earlier, new(n, pick.Slot), c).Any(o => o.Id == option.Id))
+                {
+                    // An adept benefit whose implement was changed since: the class feature falls back to its default.
+                    if (pick.Slot == FreeplayOptions.Feature && FreeplayOptions.DefaultFeature(h.Id, n) is { } fallback)
+                        c.Features.AddChosenFeat(new LeveledFeature { Level = n, Feature = fallback });
+                    c.Features.ResolveAndGrantFeatures();
+                    continue;
+                }
                 var feature = new LeveledFeature { Level = n, Feature = FreeplayFaithSelections.Feature(option, c, pick.Level, build.SplinterRetrained) };
                 if (pick.Slot == FreeplayOptions.Archetype) c.Features.AddFreeArchetypeFeat(feature);
                 else c.Features.AddChosenFeat(feature);
                 c.Features.ResolveAndGrantFeatures();
             }
+        }
+        if (FreeplayFlexibility.Today(build, c) is { } today)
+        {
+            c.Features.AddChosenFeat(new LeveledFeature { Level = today.Level, Feature = FreeplayFaithSelections.Feature(today, c) });
+            c.Features.ResolveAndGrantFeatures();
         }
         if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(c, "scoundrels-surprise"))
             CarriedItemRules.Add(c, new PF2e.Equipment.ItemInstance(new PF2e.Equipment.MiscItemDefinition
@@ -115,6 +132,8 @@ public static partial class PresetCharacters
         if (c.Skills.GetProficiency(Skill.Medicine) >= ProficiencyLevel.Trained) Ungilded.Rules.HealersToolkit.Give(c);
         FreeplaySymbols.Materialize(c, religiousSymbol);
         SpellcastingMaterials.Give(c);
+        Ungilded.Rules.HeroFamiliars.Prepare(c, build.Familiar, heal: true);
+        Ungilded.Rules.ClassUpkeep.Refresh(c);
         c.Health.Initialize();
         return c;
     }
@@ -169,6 +188,7 @@ public static partial class PresetCharacters
         FreeplaySpellbook.FillSlots(c, build);
         FreeplaySpellbook.Apply(c, build);
         FreeplayPreparation.Apply(c, build);
+        Ungilded.Rules.ShatterMind.Teach(c);
         WayfarerCasting.RefreshSignatures(c);
     }
 }

@@ -161,12 +161,14 @@ public class FreeplayReadinessParityHostTests
             if (build.Picks.Any(pick => pick.Level == slot.Level && pick.Slot == slot.Kind)) continue;
             var hero = PresetCharacters.BuildFreeplay(build, slot.Level);
             hero.BuildChoices.FaithRetrainingAllowed = true;
-            var option = LegacyEligible(build, slot, hero, unlocked).FirstOrDefault();
+            var option = FreeplayDefaults.Suggest(build.HeroId, LegacyEligible(build, slot, hero, unlocked));
             if (option == null) continue;
             if (option.Id == "splinter-faith" && slot.Level > 1) build.SplinterRetrained = true;
             build.Picks.Add(new(slot.Level, slot.Kind, option.Id));
         }
     }
+
+    private static bool Lesson(string id) => id == "basic-lesson" || RosterFeats.Lessons.Contains(id);
 
     // Does not call Eligible, ForSlot, HasCandidates or their shared catalog filter.
     private static List<FreeplayOption> LegacyEligible(FreeplayBuild build, FreeplaySlot slot,
@@ -175,8 +177,9 @@ public class FreeplayReadinessParityHostTests
         if (slot.Kind == FreeplayOptions.Fury && !hero.Features.ActiveFeatures.OfType<FuryInstinctFeature>().Any()) return new();
         var chosen = build.Picks.Where(pick => pick.Level <= slot.Level).Select(pick => pick.Option).ToHashSet();
         return FreeplayOptions.All.Where(option => option.Slot == (slot.Kind == FreeplayOptions.Fury ? FreeplayOptions.Class : slot.Kind)
-            && option.Level <= (slot.Kind == FreeplayOptions.Fury ? 1 : slot.Level)
-            && option.Factory().Category != FeatureCategory.ClassFeature)
+            && (slot.Kind == FreeplayOptions.Feature ? option.Level == slot.Level : option.Level <= (slot.Kind == FreeplayOptions.Fury ? 1 : slot.Level))
+            && (slot.Kind == FreeplayOptions.Feature || option.Factory().Category != FeatureCategory.ClassFeature))
+            .Where(option => !Lesson(option.Id) || !chosen.Any(Lesson))
             .Where(option => !chosen.Contains(option.Id) && !FreeplayDoctrines.Granted(hero, option)
                 && !FreeplayWizardChassis.Granted(hero, option)
                 && (option.Heroes.Length == 0 || option.Heroes.Contains(build.HeroId))

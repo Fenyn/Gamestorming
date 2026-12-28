@@ -53,25 +53,37 @@ public sealed class FreeplayBuild
     public string Bloodline { get; set; } = SorcererChoice.DefaultBloodline;
     public string BloodlineChoice { get; set; } = SorcererChoice.DefaultChoice;
     public List<FreeplaySignature> Signatures { get; set; } = new();
+    /// <summary>The familiar's daily abilities. A place with no pick has a default.</summary>
+    public List<string> Familiar { get; set; } = new();
     public Skill MastermindSkill { get; set; } = Skill.Arcana;
     public List<FreeplaySpellPick> Spells { get; set; } = new();
     public List<FreeplayPick> Picks { get; set; } = new();
+    /// <summary>Attribute boosts and skill increases the player chose. A level without one uses the engine's own choice.</summary>
+    public List<FreeplayBoosts> Boosts { get; set; } = new();
+    public List<FreeplaySkillIncrease> SkillIncreases { get; set; } = new();
     /// <summary>Wizard spellbook. Null uses the default book for the hero's level.</summary>
     public FreeplayWizardBook? WizardBook { get; set; }
     /// <summary>Wizard school and thesis. Null uses School of Battle Magic and Spell Blending.</summary>
     public FreeplayWizardChoice? Wizard { get; set; }
-    public FreeplayBuild Copy() => new() { WizardBook = WizardBook?.Copy(), Wizard = Wizard?.Copy(), HeroId = HeroId, Weapon = Weapon, OffHand = OffHand, Armor = Armor, Racket = Racket, MastermindSkill = MastermindSkill,
+    /// <summary>The fighter feat Combat Flexibility gives today. Null uses a default one.</summary>
+    public string? DailyFeat { get; set; }
+    public FreeplayBuild Copy() => new() { DailyFeat = DailyFeat, WizardBook = WizardBook?.Copy(), Wizard = Wizard?.Copy(), Familiar = Familiar.ToList(), HeroId = HeroId, Weapon = Weapon, OffHand = OffHand, Armor = Armor, Racket = Racket, MastermindSkill = MastermindSkill,
         Doctrine = Doctrine, DoctrineDomain = DoctrineDomain, Emblazon = Emblazon, Instinct = Instinct, InstinctChoice = InstinctChoice,
         Deity = Deity, Font = Font, HealingFontSlots = HealingFontSlots, Sanctification = Sanctification,
         SplinterDomains = SplinterDomains.ToList(), SplinterRetrained = SplinterRetrained,
         Bloodline = Bloodline, BloodlineChoice = BloodlineChoice, Signatures = Signatures.Select(s => s with { }).ToList(),
-        Spells = Spells.Select(p => p with { }).ToList(), Picks = Picks.Select(p => p with { }).ToList() };
+        Spells = Spells.Select(p => p with { }).ToList(), Picks = Picks.Select(p => p with { }).ToList(),
+        Boosts = Boosts.Select(b => b with { Abilities = b.Abilities.ToArray() }).ToList(), SkillIncreases = SkillIncreases.ToList() };
 }
 
 public sealed record FreeplaySpellPick(int Rank, int Slot, string SpellId);
 
 /// <summary>The signature spell a sorcerer chose for one spell rank.</summary>
 public sealed record FreeplaySignature(int Rank, string SpellId);
+
+public sealed record FreeplayBoosts(int Level, AbilityScore[] Abilities);
+
+public sealed record FreeplaySkillIncrease(int Level, Skill Skill);
 
 public sealed record FreeplayPick(int Level, string Slot, string Option);
 public sealed record FreeplaySlot(int Level, string Kind)

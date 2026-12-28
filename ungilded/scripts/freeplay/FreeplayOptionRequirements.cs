@@ -60,8 +60,14 @@ public static class FreeplayOptionRequirements
             yield return new(OptionName(required), (_, chosen) => chosen.Contains(required));
         if (option.Id == "intimidating-prowess")
             yield return new("Strength 16", (hero, _) => hero.Stats.Strength >= 16);
+        if (option.Slot == FreeplayOptions.Skill && Presets.SkillFeats.All.FirstOrDefault(row => row.Id == option.Id) is { } feat)
+            yield return new("Trained " + string.Join(" or ", feat.Skills), (hero, _) => feat.Skills.Any(skill => hero.Skills.GetProficiency(skill) >= ProficiencyLevel.Trained));
+        if (option.Id.StartsWith("mercy-")) yield return Devotion("lay-on-hands");
+        if (option.Id == Rules.ChampionFeats.Security) yield return Devotion("shields-of-the-spirit");
         if (option.Id == "cat-fall")
             yield return Trained(Skill.Acrobatics);
+        if (option.Id == "powerful-leap")
+            yield return new("Expert Athletics", (hero, _) => hero.Skills.GetProficiency(Skill.Athletics) >= ProficiencyLevel.Expert);
         if (option.Id.StartsWith("widen-spell-") || option.Id.StartsWith("quickened-casting-")
             || option.Id == "spell-penetration")
             yield return new("Spellcasting", (hero, _) => hero.Spellcasting != null);
@@ -98,6 +104,7 @@ public static class FreeplayOptionRequirements
 
     private static Requirement Trained(Skill skill) => new($"Trained {skill}",
         (hero, _) => hero.Skills.GetProficiency(skill) >= ProficiencyLevel.Trained);
+    private static Requirement Devotion(string id) => new(OptionName(id), (hero, _) => Presets.RosterFeats.Has(hero, id));
     private static Requirement ShieldBlock() => new("Shield Block",
         (hero, _) => hero.Features.ActiveFeatures.Any(f => f is ShieldBlockFeature));
     private static string OptionName(string id) => FreeplayOptions.Find(id).Name;

@@ -62,17 +62,17 @@ public partial class FreeplaySpike : SpikeBase
             && nimbleDodge.Contains("against that attack") && nimbleDodge.Contains("encumbered"));
         Check("Reflexive Shield describes both the save bonus and its Shield Block trigger", FreeplayOptions.Find("reflexive-shield").Description.Contains("Reflex saves")
             && FreeplayOptions.Find("reflexive-shield").Description.Contains("regardless of damage type"));
-        var progress = new FreeplayProgress();
+        var progress = new FreeplayProgress { RespecAllowed = true };
         Check("six starter classes", progress.Heroes.SetEquals(new[] { "player", "arkus", "elara", "flick", "fenwick", "tharr" }));
         Check("one character per class", FreeplayRoster.All.Select(h => h.Class).Distinct().Count() == FreeplayRoster.All.Count);
         foreach (var h in FreeplayRoster.All)
         {
-            var build = new FreeplayBuild { HeroId = h.Id, Weapon = h.Weapon };
+            var build = new FreeplayBuild { HeroId = h.Id, Weapon = h.Weapon, DailyFeat = "" };
             foreach (int level in new[] { 1, 2, 5, 10 })
             {
                 var hero = PresetCharacters.BuildFreeplay(build, level);
                 Check($"{h.Class} level {level}: HP and class, no preset feats", hero.Stats.Level == level && hero.Health.MaxHP > 0
-                    && hero.Features.ChosenFeats.Count == 0 && hero.Features.FreeArchetypeFeats.Count == 0);
+                    && hero.Features.ChosenFeats.All(f => FreeplayOptions.Find(f.Feature.FeatureId).Slot == FreeplayOptions.Feature) && hero.Features.FreeArchetypeFeats.Count == 0);
             }
         }
         foreach (string casterId in new[] { "fenwick", "flick" })
@@ -206,7 +206,7 @@ public partial class FreeplaySpike : SpikeBase
             screen.GetNode<Button>("%AbandonYes").EmitSignal(Button.SignalName.Pressed);
             await WaitSeconds(.5f);
             Check("Abandon run returns to party building", screen.Session.Progress.Run == null
-                && screen.GetNode<Control>("%SquadAssembly").Visible);
+                && screen.GetNode<Control>("%PartySetup").Visible);
             screen.QueueFree(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
         await CheckBestiaryAsync(data);

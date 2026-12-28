@@ -1,0 +1,308 @@
+[gd_scene format=3]
+
+; The party screen between trips. Every look is in assets/ui/party_menu_theme.tres.
+
+[ext_resource type="Script" path="res://scripts/freeplay/setup/PartySetup.cs" id="setup"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/squad_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/roster_tile.tscn" id="tile"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/hero_banner.tscn" id="banner"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/hero_strip.tscn" id="strip"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/setup_list.tscn" id="list"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/setup_choice_panel.tscn" id="choice"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/setup_prompt.tscn" id="prompt"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="items"]
+[ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="spells"]
+
+[node name="PartySetup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("setup")
+TileScene = ExtResource("tile")
+ItemIcons = ExtResource("items")
+SpellIcons = ExtResource("spells")
+BannerLeft = 700.0
+StripLeft = 1272.0
+BannerGap = 8.0
+BuildRows = 14
+
+[node name="Stage" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="Room" type="SubViewport" parent="Stage"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 3
+
+[node name="SquadStage" parent="Stage/Room" instance=ExtResource("stage")]
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 0.62)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 36.0
+offset_right = 464.0
+offset_bottom = 96.0
+theme_type_variation = &"PartyTitle"
+text = "Party"
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 500.0
+offset_top = 46.0
+offset_right = 1500.0
+offset_bottom = 86.0
+theme_type_variation = &"SetupBody"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PointsLine" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1556.0
+offset_top = 40.0
+offset_right = 1856.0
+offset_bottom = 88.0
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Word" type="Label" parent="PointsLine"]
+layout_mode = 2
+theme_type_variation = &"PartyMuted"
+text = "Points"
+
+[node name="Points" type="Label" parent="PointsLine"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupNumber"
+
+[node name="Left" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 112.0
+offset_right = 684.0
+offset_bottom = 976.0
+theme_type_variation = &"PartyPanel"
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 114.0
+offset_right = 682.0
+offset_bottom = 168.0
+theme_override_constants/separation = 0
+
+[node name="RosterTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Roster"
+
+[node name="BuildTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Build"
+
+[node name="GearTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Gear"
+
+[node name="SpellsTab" type="Button" parent="Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Spells"
+
+[node name="RosterPage" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 78.0
+offset_top = 178.0
+offset_right = 682.0
+offset_bottom = 964.0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="RosterGrid" type="GridContainer" parent="RosterPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="SlotPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 80.0
+offset_top = 178.0
+offset_right = 668.0
+offset_bottom = 962.0
+theme_override_constants/separation = 10
+
+[node name="Head" type="HBoxContainer" parent="SlotPage"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeroName" type="Label" parent="SlotPage/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PartyName"
+
+[node name="HeroClass" type="Label" parent="SlotPage/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupBody"
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="HeroXp" type="Label" parent="SlotPage/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupSmall"
+size_flags_vertical = 4
+
+[node name="ListScroll" type="ScrollContainer" parent="SlotPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" parent="SlotPage/ListScroll" instance=ExtResource("list")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Suggest" type="Button" parent="SlotPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"SetupAct"
+text = "Use suggested build"
+
+[node name="ConfirmLevel" type="Button" parent="SlotPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"SetupAct"
+text = "Confirm level 1"
+
+[node name="Middle" parent="." instance=ExtResource("choice")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 700.0
+offset_top = 112.0
+offset_right = 1256.0
+offset_bottom = 976.0
+
+[node name="Banners" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 1920.0
+offset_bottom = 976.0
+mouse_filter = 2
+
+[node name="Banner1" parent="Banners" instance=ExtResource("banner")]
+layout_mode = 0
+
+[node name="Banner2" parent="Banners" instance=ExtResource("banner")]
+layout_mode = 0
+
+[node name="Banner3" parent="Banners" instance=ExtResource("banner")]
+layout_mode = 0
+
+[node name="Banner4" parent="Banners" instance=ExtResource("banner")]
+layout_mode = 0
+
+[node name="Strips" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 1920.0
+offset_bottom = 976.0
+mouse_filter = 2
+
+[node name="Strip1" parent="Strips" instance=ExtResource("strip")]
+visible = false
+layout_mode = 0
+
+[node name="Strip2" parent="Strips" instance=ExtResource("strip")]
+visible = false
+layout_mode = 0
+
+[node name="Strip3" parent="Strips" instance=ExtResource("strip")]
+visible = false
+layout_mode = 0
+
+[node name="Strip4" parent="Strips" instance=ExtResource("strip")]
+visible = false
+layout_mode = 0
+
+[node name="Hints" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 1006.0
+offset_right = 1534.0
+offset_bottom = 1050.0
+theme_override_constants/separation = 18
+script = ExtResource("hints")
+HintScene = ExtResource("key")
+
+[node name="Depart" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1556.0
+offset_top = 996.0
+offset_right = 1856.0
+offset_bottom = 1060.0
+theme_type_variation = &"SetupAct"
+text = "Depart"
+
+[node name="Prompt" parent="." instance=ExtResource("prompt")]
+unique_name_in_owner = true
+layout_mode = 1

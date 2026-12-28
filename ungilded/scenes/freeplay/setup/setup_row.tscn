@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/setup/SetupRow.cs" id="row"]
+[ext_resource type="Script" path="res://scripts/freeplay/setup/ActionPips.cs" id="pips"]
+[ext_resource type="Script" path="res://scripts/freeplay/setup/RankMarks.cs" id="marks"]
+
+[node name="SetupRow" type="Button"]
+custom_minimum_size = Vector2(0, 40)
+theme_type_variation = &"PartyRow"
+flat = true
+script = ExtResource("row")
+LeadWidth = 164.0
+CellWidth = 78.0
+
+[node name="Line" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Lead" type="Label" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupSmall"
+
+[node name="Icon" type="TextureRect" parent="Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"SetupText"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Cost" type="Control" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("pips")
+
+[node name="Note" type="Label" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupSmall"
+
+[node name="Marks" type="Control" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("marks")
+
+[node name="Cells" type="HBoxContainer" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupHeading"
+
+[node name="Face" type="TextureRect" parent="Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tick" type="Label" parent="Line"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SetupText"
+text = "✓"

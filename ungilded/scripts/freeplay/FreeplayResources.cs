@@ -14,7 +14,11 @@ public sealed partial class FreeplayResources
     public int MaxHp { get; set; }
     /// <summary>A dead hero stays dead through a Rebuild and a reload. False in older saves.</summary>
     public bool IsDead { get; set; }
+    /// <summary>The familiar's wounds or death. Null without one and in older saves.</summary>
+    public PF2e.Companions.CompanionSnapshot? Familiar { get; set; }
     public int ShieldHp { get; set; }
+    /// <summary>The shield's maximum HP at the capture; null in older saves.</summary>
+    public int? ShieldMaxHp { get; set; }
     public int Focus { get; set; }
     public int Font { get; set; }
     public DivineFontPreparationState? FontPreparation { get; set; }
@@ -52,7 +56,7 @@ public sealed partial class FreeplayResources
         var snapshot = PartyMemberSnapshot.CaptureFrom(hero.UniqueId, hero);
         return new()
         {
-            Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, IsDead = hero.Health.IsDead, ShieldHp = snapshot.ShieldHP,
+            Hp = snapshot.CurrentHP, MaxHp = snapshot.MaxHP, IsDead = hero.Health.IsDead, Familiar = snapshot.Companions?.FirstOrDefault(), ShieldHp = snapshot.ShieldHP, ShieldMaxHp = hero.Equipment?.MaxShieldHP,
             SpellMaterialsInitialized = hero.Spellcasting != null,
             Weapons = FreeplayWeaponInventory.Capture(hero),
             CharacterIdentity = PF2e.Utilities.CharacterIdentity.Get(hero), Disguise = DisguiseRules.Capture(hero),
@@ -107,7 +111,11 @@ public sealed partial class FreeplayResources
             foreach (string id in UnarmedRunes) unarmed.PropertyRunes.Add(PropertyRuneRegistry.CreateDefinition(id)
                 ?? throw new InvalidOperationException($"Unknown unarmed rune: {id}"));
         }
-        hero.Equipment.Shield?.SetCurrentShieldHP(ShieldHp);
+        // A shield that grew since the capture keeps the damage it had taken.
+        Ungilded.Rules.ClassUpkeep.Refresh(hero);
+        Ungilded.Rules.HeroFamiliars.RestoreHealth(hero, Familiar);
+        if (hero.Equipment.Shield is { ShieldInstance: { } worn } shieldState)
+            shieldState.SetCurrentShieldHP(ShieldHp <= 0 ? 0 : ShieldHp + Math.Max(0, worn.MaxHP - (ShieldMaxHp ?? worn.ShieldDef.MaxHP)));
         if (hero.Equipment.EquippedShield is { } shield)
         {
             if (shield.WeaponAttachment is { } attachment)

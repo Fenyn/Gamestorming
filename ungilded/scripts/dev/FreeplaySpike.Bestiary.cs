@@ -59,7 +59,7 @@ public partial class FreeplaySpike
         string ac = creature.StatBlock.AC.ToString();
         Check("the camp Bestiary lists the species met", assembly.GetNode<Label>("%DetailTitle").Text == "Bestiary" && rows.Length == 1);
         Check($"the camp Bestiary shows revealed fields and masks the rest ({string.Join(" / ", preview)})",
-            preview.Contains(creature.CreatureName) && preview.Contains(ac) && preview.Contains(CreatureFacts.Unknown));
+            preview.Contains(PF2e.Import.OwnNames.Creature(creature.CreatureName)) && preview.Contains(ac) && preview.Contains(CreatureFacts.Unknown));
         if (!Headless) SaveViewportCapture(ShotPath.PathJoin("freeplay_bestiary.png"), new(1600, 900));
         director.QueueFree();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

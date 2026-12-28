@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/freeplay/setup/SetupPrompt.cs" id="prompt"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/setup/setup_list.tscn" id="list"]
+
+[node name="SetupPrompt" type="Control"]
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("prompt")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 190.0
+offset_right = 1420.0
+offset_bottom = 890.0
+mouse_filter = 2
+color = Color(0.070588, 0.094118, 0.129412, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 190.0
+offset_right = 1420.0
+offset_bottom = 890.0
+theme_type_variation = &"PartyPanel"
+
+[node name="Pad" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Col" type="VBoxContainer" parent="Panel/Pad"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PromptTitle" type="Label" parent="Panel/Pad/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PartyName"
+
+[node name="LineScroll" type="ScrollContainer" parent="Panel/Pad/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Lines" parent="Panel/Pad/Col/LineScroll" instance=ExtResource("list")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Pad/Col"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Cancel" type="Button" parent="Panel/Pad/Col/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"SetupAct"
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="Confirm" type="Button" parent="Panel/Pad/Col/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"SetupAct"
+size_flags_horizontal = 3
+text = "Confirm"
